@@ -93,6 +93,10 @@ export default async function AgentsPage() {
           { top: "76%", left: "93%", size: "w-11 h-11", brand: "trello", delay: "2.0s", anim: "animate-float-reverse" },
           { top: "88%", left: "6%", size: "w-10 h-10", brand: "linkedin", delay: "0.8s", anim: "animate-float-gentle" },
           { top: "86%", left: "87%", size: "w-12 h-12", brand: "dropbox", delay: "1.6s", anim: "animate-float-reverse" },
+          { top: "30%", left: "48%", size: "w-9 h-9", brand: "slack", delay: "0.3s", anim: "animate-float-gentle" },
+          { top: "50%", left: "50%", size: "w-9 h-9", brand: "asana", delay: "1.0s", anim: "animate-float-reverse" },
+          { top: "70%", left: "50%", size: "w-9 h-9", brand: "stripe", delay: "1.7s", anim: "animate-float-gentle" },
+          { top: "12%", left: "50%", size: "w-9 h-9", brand: "airtable", delay: "2.1s", anim: "animate-float-reverse" },
         ]}
       />
 
