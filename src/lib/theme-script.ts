@@ -9,6 +9,8 @@ export function themeInitScript(): string {
     document.documentElement.classList.remove('light','dark');
     document.documentElement.classList.add(r);
     document.documentElement.setAttribute('data-theme', r);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', r === 'light' ? '#eef0f5' : '#0a0a0f');
   } catch {}
 })();`;
 }

@@ -25,8 +25,8 @@ function applyTheme(theme: Theme) {
   root.classList.remove("light", "dark");
   root.classList.add(resolved);
   root.setAttribute("data-theme", resolved);
-  // For Tailwind dark mode class strategy we also toggle "dark" class; light = no dark
-  // Keep both for CSS overrides
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", resolved === "light" ? "#eef0f5" : "#0a0a0f");
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

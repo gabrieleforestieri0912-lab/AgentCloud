@@ -324,6 +324,12 @@
   display: none; /* Chrome, Safari, Opera */
 }
 
+/* Testo su riempimento scuro inline (palette "paper" della waitlist):
+   deve restare bianco anche in chiaro, dove .text-white diventa inchiostro. */
+.text-fixed-white {
+  color: #ffffff !important;
+}
+
 /* ─── Reusable dark gradient classes ─── */
 .dark-gradient-main {
   background: linear-gradient(180deg, #0a0a0f 0%, #12121a 58%, #0a0a0f 100%);
@@ -336,35 +342,36 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LIGHT THEME — Premium redesign
-   Goal: as polished and rich as the dark theme, not a flat white clone.
+   LIGHT THEME — carta + slate
+   Superfici avorio-freddo, inchiostro grigio ardesia (non nero), accenti
+   alla saturazione del brand. Il vecchio mapping spingeva ogni tinta
+   verso 600/700 e il testo a #0d0e1c: troppo contrasto, “fotocopia”
+   dello scuro invece di un chiaro autonomo.
    ═══════════════════════════════════════════════════════════════════ */
 
-/* ── Token del tema chiaro ──
-   Un unico posto per inchiostro, superfici e azzurro: le regole sotto li
-   usano invece di ripetere valori sparsi, così la palette resta coerente. */
+/* ── Token del tema chiaro ── */
 html.light {
-  color-scheme: light;            /* controlli nativi (input, select, scrollbar) chiari */
-  --ac-ink: #0d0e1c;             /* testo principale: nero pieno */
-  --ac-ink-2: #23243a;
-  --ac-ink-3: #3a3b53;
-  --ac-muted: #4d4e66;           /* testo secondario (6.9:1 su bianco) */
-  --ac-muted-2: #5b5c75;         /* testo terziario (6.0:1) */
-  --ac-muted-3: #6b6c85;         /* etichette piccole (5.1:1) */
-  --ac-surface: #ffffff;
-  --ac-surface-2: #f5f7fc;
-  --ac-surface-3: #eceff8;
-  --ac-page: #f3f5fa;
-  --ac-line: rgba(13, 14, 28, 0.08);
-  --ac-line-2: rgba(13, 14, 28, 0.14);
+  color-scheme: light;
+  --ac-ink: #2f3340;             /* titolo/corpo: ardesia, non nero */
+  --ac-ink-2: #414656;
+  --ac-ink-3: #5a6070;
+  --ac-muted: #6d7384;
+  --ac-muted-2: #808698;
+  --ac-muted-3: #949aab;
+  --ac-surface: #fbfcfe;
+  --ac-surface-2: #f1f3f8;
+  --ac-surface-3: #e7eaf1;
+  --ac-page: #eef0f5;
+  --ac-line: rgba(47, 51, 64, 0.08);
+  --ac-line-2: rgba(47, 51, 64, 0.12);
   --ac-azure: #038bfe;
-  --ac-azure-ink: #0259b0;       /* azzurro per testo/link su chiaro (6.9:1) */
-  --ac-azure-fill: #0468d4;      /* riempimenti pieni con testo bianco sopra */
-  --ac-azure-fill-hover: #0357b0;
-  --ac-azure-soft: rgba(3, 139, 254, 0.10);
-  --ac-azure-line: rgba(3, 139, 254, 0.32);
-  --ac-card-shadow: 0 1px 2px rgba(13, 14, 28, 0.04), 0 10px 26px -14px rgba(13, 14, 28, 0.14);
-  --ac-card-shadow-hover: 0 2px 4px rgba(13, 14, 28, 0.05), 0 18px 40px -18px rgba(3, 139, 254, 0.35);
+  --ac-azure-ink: #1570c9;       /* link/etichette: leggibile, non navy */
+  --ac-azure-fill: #038bfe;      /* bottoni: stesso azzurro del brand */
+  --ac-azure-fill-hover: #027ae0;
+  --ac-azure-soft: rgba(3, 139, 254, 0.08);
+  --ac-azure-line: rgba(3, 139, 254, 0.22);
+  --ac-card-shadow: 0 1px 2px rgba(47, 51, 64, 0.04), 0 12px 28px -18px rgba(47, 51, 64, 0.10);
+  --ac-card-shadow-hover: 0 2px 6px rgba(47, 51, 64, 0.05), 0 16px 36px -18px rgba(3, 139, 254, 0.14);
 }
 html.dark {
   color-scheme: dark;
@@ -378,43 +385,45 @@ html.light body {
 
 /* ── Page-level gradient backgrounds — chiaro con riflesso azzurro ── */
 html.light .dark-gradient-main {
-  background: linear-gradient(170deg, #f8fafe 0%, #eef3fc 34%, #f6f8fd 66%, #edf2fb 100%) !important;
+  background: linear-gradient(170deg, #f6f7fb 0%, #eef0f5 42%, #f4f5f9 100%) !important;
 }
 html.light .dark-gradient-subtle {
-  background: linear-gradient(170deg, #f3f6fc 0%, #f8fafe 100%) !important;
+  background: linear-gradient(170deg, #f1f3f8 0%, #f7f8fb 100%) !important;
 }
 html.light .dark-gradient-cta {
-  background: linear-gradient(135deg, #eef3fc 0%, #f8fafe 52%, #eaf0fb 100%) !important;
+  background: linear-gradient(135deg, #eef0f5 0%, #f7f8fb 52%, #eceef4 100%) !important;
 }
 html.light .bg-black {
   background: var(--ac-page) !important;
 }
 
 /* ── Section / page containers ── */
-html.light .bg-neutral-950,
+html.light .bg-neutral-950 {
+  background-color: var(--ac-page) !important;
+}
 html.light .bg-neutral-950\/90 {
-  background-color: rgba(255,255,255,0.78) !important;
-  backdrop-filter: blur(20px) saturate(1.6);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  background-color: rgba(251, 252, 254, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
 }
 html.light .bg-neutral-950\/80,
 html.light .bg-neutral-950\/70,
 html.light .bg-neutral-950\/60 {
-  background-color: rgba(255,255,255,0.88) !important;
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  background-color: rgba(251, 252, 254, 0.86) !important;
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
 }
 html.light .bg-neutral-950\/50,
 html.light .bg-neutral-950\/40,
 html.light .bg-neutral-950\/30,
 html.light .bg-neutral-950\/20,
 html.light .bg-neutral-950\/10 {
-  background-color: rgba(255,255,255,0.65) !important;
+  background-color: rgba(241, 243, 248, 0.7) !important;
 }
 
 /* ── Cards & panels — bianco, ombra azzurrata, bordo tenue ── */
 html.light .bg-neutral-900 {
-  background: linear-gradient(135deg, #ffffff 0%, #fbfcfe 100%) !important;
+  background: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%) !important;
   border-color: var(--ac-line) !important;
   box-shadow: var(--ac-card-shadow) !important;
 }
@@ -464,27 +473,27 @@ html.light .bg-neutral-50 {
 
 /* ── Overlay chiari su fondo scuro → velature scure su chiaro ── */
 html.light .bg-white\/5 {
-  background-color: rgba(13, 14, 28, 0.035) !important;
+  background-color: rgba(47, 51, 64, 0.035) !important;
 }
 html.light .bg-white\/10 {
-  background-color: rgba(13, 14, 28, 0.05) !important;
+  background-color: rgba(47, 51, 64, 0.05) !important;
 }
 html.light .bg-white\/15,
 html.light .bg-white\/20 {
-  background-color: rgba(13, 14, 28, 0.07) !important;
+  background-color: rgba(47, 51, 64, 0.07) !important;
 }
 /* Stesse velature ma con opacità arbitraria (`bg-white/[0.02]`): chat e
    dashboard ne fanno largo uso e senza mappatura il pannello resterebbe
    bianco su bianco, senza superficie riconoscibile. */
-html.light .bg-white\/\[0\.02\] { background-color: rgba(13, 14, 28, 0.025) !important; }
-html.light .bg-white\/\[0\.03\] { background-color: rgba(13, 14, 28, 0.035) !important; }
-html.light .bg-white\/\[0\.04\] { background-color: rgba(13, 14, 28, 0.045) !important; }
-html.light .bg-white\/\[0\.06\] { background-color: rgba(13, 14, 28, 0.06) !important; }
+html.light .bg-white\/\[0\.02\] { background-color: rgba(47, 51, 64, 0.025) !important; }
+html.light .bg-white\/\[0\.03\] { background-color: rgba(47, 51, 64, 0.035) !important; }
+html.light .bg-white\/\[0\.04\] { background-color: rgba(47, 51, 64, 0.045) !important; }
+html.light .bg-white\/\[0\.06\] { background-color: rgba(47, 51, 64, 0.06) !important; }
 
 /* ── Tinte di accento: su chiaro restano soffuse ma più presenti ── */
-html.light .bg-brand-500\/5,  html.light .bg-brand-500\/10 { background-color: rgba(3, 139, 254, 0.09) !important; }
-html.light .bg-brand-500\/15, html.light .bg-brand-500\/20 { background-color: rgba(3, 139, 254, 0.13) !important; }
-html.light .bg-brand-500\/25, html.light .bg-brand-500\/30 { background-color: rgba(3, 139, 254, 0.17) !important; }
+html.light .bg-brand-500\/5,  html.light .bg-brand-500\/10 { background-color: rgba(3, 139, 254, 0.06) !important; }
+html.light .bg-brand-500\/15, html.light .bg-brand-500\/20 { background-color: rgba(3, 139, 254, 0.09) !important; }
+html.light .bg-brand-500\/25, html.light .bg-brand-500\/30 { background-color: rgba(3, 139, 254, 0.12) !important; }
 html.light .bg-brand-500\/\[0\.04\] { background-color: rgba(3, 139, 254, 0.05) !important; }
 html.light .bg-brand-500\/\[0\.08\] { background-color: rgba(3, 139, 254, 0.08) !important; }
 html.light .bg-emerald-500\/5,  html.light .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.10) !important; }
@@ -499,9 +508,9 @@ html.light .bg-blue-500\/15   { background-color: rgba(2, 101, 200, 0.12) !impor
 html.light .bg-green-500\/10, html.light .bg-green-500\/20 { background-color: rgba(21, 128, 61, 0.12) !important; }
 html.light .bg-sky-500\/15, html.light .bg-cyan-500\/20, html.light .bg-teal-500\/20 { background-color: rgba(3, 139, 254, 0.12) !important; }
 html.light .bg-orange-500\/15, html.light .bg-orange-500\/20 { background-color: rgba(194, 65, 12, 0.12) !important; }
-html.light .bg-neutral-500\/10, html.light .bg-neutral-500\/15 { background-color: rgba(13, 14, 28, 0.06) !important; }
+html.light .bg-neutral-500\/10, html.light .bg-neutral-500\/15 { background-color: rgba(47, 51, 64, 0.06) !important; }
 
-/* ── Riempimenti pieni: azzurro più profondo, testo sempre bianco ── */
+/* ── Riempimenti pieni: tinte del brand, testo chiaro sopra ── */
 html.light .bg-brand-400,
 html.light .bg-brand-500,
 html.light .bg-brand-600 {
@@ -509,25 +518,25 @@ html.light .bg-brand-600 {
   color: #ffffff;
 }
 html.light .bg-emerald-500,
-html.light .bg-emerald-600 { background-color: #047857 !important; color: #ffffff; }
-html.light .bg-green-500  { background-color: #15803d !important; color: #ffffff; }
-html.light .bg-red-500    { background-color: #dc2626 !important; color: #ffffff; }
+html.light .bg-emerald-600 { background-color: #10b981 !important; color: #ffffff; }
+html.light .bg-green-500  { background-color: #22c55e !important; color: #ffffff; }
+html.light .bg-red-500    { background-color: #f43f5e !important; color: #ffffff; }
 html.light .bg-amber-500,
-html.light .bg-amber-600  { background-color: #b45309 !important; color: #ffffff; }
-html.light .bg-orange-500 { background-color: #c2410c !important; color: #ffffff; }
-html.light .bg-purple-500 { background-color: #6d28d9 !important; color: #ffffff; }
-html.light .bg-violet-500 { background-color: #6d28d9 !important; color: #ffffff; }
-html.light .bg-pink-500   { background-color: #be185d !important; color: #ffffff; }
-html.light .bg-indigo-500 { background-color: #4f46e5 !important; color: #ffffff; }
+html.light .bg-amber-600  { background-color: #f59e0b !important; color: #ffffff; }
+html.light .bg-orange-500 { background-color: #fb923c !important; color: #ffffff; }
+html.light .bg-purple-500 { background-color: #8b5cf6 !important; color: #ffffff; }
+html.light .bg-violet-500 { background-color: #8b5cf6 !important; color: #ffffff; }
+html.light .bg-pink-500   { background-color: #ec4899 !important; color: #ffffff; }
+html.light .bg-indigo-500 { background-color: #818cf8 !important; color: #ffffff; }
 html.light .bg-blue-500,
-html.light .bg-blue-600   { background-color: #0265c8 !important; color: #ffffff; }
+html.light .bg-blue-600   { background-color: var(--ac-azure-fill) !important; color: #ffffff; }
 html.light .bg-cyan-500,
-html.light .bg-teal-500   { background-color: #0e7490 !important; color: #ffffff; }
-html.light .bg-rose-500   { background-color: #be123c !important; color: #ffffff; }
-html.light .bg-emerald-400 { background-color: #047857 !important; color: #ffffff; }
-html.light .bg-red-400     { background-color: #dc2626 !important; color: #ffffff; }
-html.light .bg-purple-400  { background-color: #6d28d9 !important; color: #ffffff; }
-html.light .bg-yellow-400  { background-color: #b45309 !important; color: #ffffff; }
+html.light .bg-teal-500   { background-color: #22d3ee !important; color: #0f172a; }
+html.light .bg-rose-500   { background-color: #fb7185 !important; color: #ffffff; }
+html.light .bg-emerald-400 { background-color: #34d399 !important; color: #ffffff; }
+html.light .bg-red-400     { background-color: #fb7185 !important; color: #ffffff; }
+html.light .bg-purple-400  { background-color: #a78bfa !important; color: #ffffff; }
+html.light .bg-yellow-400  { background-color: #fbbf24 !important; color: #1f2937; }
 
 /* Il testo dentro un riempimento colorato resta bianco: vale sia quando la
    classe è sullo stesso elemento (bottone azzurro) sia sui suoi figli. */
@@ -576,18 +585,20 @@ html.light :is(.bg-brand-400, .bg-brand-500, .bg-brand-600, .bg-emerald-500, .bg
   color: #ffffff;
 }
 
-/* ── Gerarchia del testo: inchiostro scuro e contrasto verificato ── */
+/* ── Gerarchia del testo: ardesia, non nero ── */
 html.light .text-white {
   color: var(--ac-ink) !important;
 }
 html.light .text-black {
-  color: #0b0c18 !important;
+  color: var(--ac-ink) !important;
 }
-html.light .text-white\/90 { color: rgba(13, 14, 28, 0.92) !important; }
-html.light .text-white\/80 { color: rgba(13, 14, 28, 0.82) !important; }
-html.light .text-white\/70 { color: rgba(13, 14, 28, 0.72) !important; }
-html.light .text-white\/40 { color: rgba(13, 14, 28, 0.48) !important; }
-html.light .text-white\/15 { color: rgba(13, 14, 28, 0.22) !important; }
+html.light .text-white\/90 { color: rgba(47, 51, 64, 0.86) !important; }
+html.light .text-white\/80 { color: rgba(47, 51, 64, 0.74) !important; }
+html.light .text-white\/70 { color: rgba(47, 51, 64, 0.62) !important; }
+html.light .text-white\/40 { color: rgba(47, 51, 64, 0.42) !important; }
+html.light .text-white\/15 { color: rgba(47, 51, 64, 0.22) !important; }
+html.light .text-transparent { color: transparent !important; }
+html.light .caret-white { caret-color: var(--ac-ink) !important; }
 html.light .text-neutral-50,
 html.light .text-neutral-100,
 html.light .text-neutral-200 {
@@ -607,11 +618,10 @@ html.light .text-neutral-600 {
 }
 html.light .text-neutral-700,
 html.light .text-neutral-800 {
-  color: #6c6d88 !important;
+  color: var(--ac-muted) !important;
 }
-/* Su un fondo scuro (chips, bottoni pieni) il testo neutro resta chiaro */
 html.light .text-neutral-900 {
-  color: #10111f !important;
+  color: var(--ac-ink) !important;
 }
 
 /* ── Accenti: le tinte 300/400 su chiaro diventano il 600/700 equivalente ── */
@@ -624,51 +634,51 @@ html.light .text-brand-400\/40 { color: rgba(2, 101, 200, 0.45) !important; }
 html.light .text-emerald-300,
 html.light .text-emerald-400,
 html.light .text-emerald-500,
-html.light .text-emerald-600 { color: #047857 !important; }
+html.light .text-emerald-600 { color: #059669 !important; }
 html.light .text-green-300,
-html.light .text-green-400 { color: #15803d !important; }
+html.light .text-green-400 { color: #16a34a !important; }
 html.light .text-amber-200,
 html.light .text-amber-300,
-html.light .text-amber-400 { color: #92400e !important; }
-html.light .text-red-200\/70 { color: rgba(185, 28, 28, 0.85) !important; }
+html.light .text-amber-400 { color: #d97706 !important; }
+html.light .text-red-200\/70 { color: rgba(225, 29, 72, 0.8) !important; }
 html.light .text-red-300,
-html.light .text-red-400 { color: #b91c1c !important; }
+html.light .text-red-400 { color: #e11d48 !important; }
 html.light .text-purple-300,
 html.light .text-purple-400,
-html.light .text-violet-300 { color: #6d28d9 !important; }
-html.light .text-pink-400 { color: #be185d !important; }
-html.light .text-pink-700 { color: #9d174d !important; }
+html.light .text-violet-300 { color: #7c3aed !important; }
+html.light .text-pink-400 { color: #db2777 !important; }
+html.light .text-pink-700 { color: #be185d !important; }
 html.light .text-blue-300,
-html.light .text-blue-400 { color: #0265c8 !important; }
+html.light .text-blue-400 { color: var(--ac-azure-ink) !important; }
 html.light .text-sky-300,
 html.light .text-sky-400,
-html.light .text-cyan-400 { color: #0e7490 !important; }
-html.light .text-indigo-400 { color: #4f46e5 !important; }
-html.light .text-orange-400 { color: #c2410c !important; }
-html.light .text-yellow-400 { color: #a16207 !important; }
+html.light .text-cyan-400 { color: #0891b2 !important; }
+html.light .text-indigo-400 { color: #6366f1 !important; }
+html.light .text-orange-400 { color: #ea580c !important; }
+html.light .text-yellow-400 { color: #ca8a04 !important; }
 html.light .text-amber-100,
-html.light .text-amber-500 { color: #b45309 !important; }
+html.light .text-amber-500 { color: #d97706 !important; }
 html.light .text-brand-100,
 html.light .text-brand-200,
 html.light .text-brand-300,
 html.light .text-brand-400,
 html.light .text-brand-500 { color: var(--ac-azure-ink) !important; }
 html.light .text-cyan-200,
-html.light .text-cyan-300 { color: #0e7490 !important; }
-html.light .text-emerald-200 { color: #047857 !important; }
+html.light .text-cyan-300 { color: #0891b2 !important; }
+html.light .text-emerald-200 { color: #059669 !important; }
 html.light .text-indigo-200,
-html.light .text-indigo-300 { color: #4f46e5 !important; }
+html.light .text-indigo-300 { color: #6366f1 !important; }
 html.light .text-neutral-100 { color: var(--ac-ink-2) !important; }
-html.light .text-purple-200 { color: #6d28d9 !important; }
-html.light .text-red-500 { color: #dc2626 !important; }
-html.light .text-sky-200 { color: #0265c8 !important; }
+html.light .text-purple-200 { color: #7c3aed !important; }
+html.light .text-red-500 { color: #e11d48 !important; }
+html.light .text-sky-200 { color: var(--ac-azure-ink) !important; }
 html.light .fill-amber-400 { fill: #d97706 !important; }
 
 /* ── Placeholder dei campi ── */
 html.light .placeholder-neutral-500::placeholder,
 html.light .placeholder-neutral-400::placeholder,
 html.light .placeholder-neutral-600::placeholder,
-html.light .placeholder-white\/50::placeholder { color: #82839a !important; }
+html.light .placeholder-white\/50::placeholder { color: #9aa1b2 !important; }
 
 /* ── Bordi: niente bianco puro su chiaro, azzurro per gli accenti ── */
 html.light .border-white {
@@ -679,22 +689,22 @@ html.light .border-white\/5 {
 }
 html.light .border-white\/10,
 html.light .border-white\/15 {
-  border-color: rgba(13, 14, 28, 0.10) !important;
+  border-color: rgba(47, 51, 64, 0.10) !important;
 }
 html.light .border-white\/20,
 html.light .border-white\/25,
 html.light .border-white\/30 {
-  border-color: rgba(13, 14, 28, 0.15) !important;
+  border-color: rgba(47, 51, 64, 0.15) !important;
 }
 /* Bordi a opacità arbitraria: un capello chiaro al 6-8% sparisce su fondo
    bianco, quindi in chiaro diventa il capello scuro equivalente. */
 html.light .border-white\/\[0\.06\] { border-color: var(--ac-line) !important; }
-html.light .border-white\/\[0\.08\] { border-color: rgba(13, 14, 28, 0.10) !important; }
+html.light .border-white\/\[0\.08\] { border-color: rgba(47, 51, 64, 0.10) !important; }
 html.light .border-neutral-900,
 html.light .border-neutral-800,
 html.light .border-neutral-700,
 html.light .border-neutral-700\/60 { border-color: var(--ac-line) !important; }
-html.light .border-neutral-500 { border-color: rgba(13, 14, 28, 0.18) !important; }
+html.light .border-neutral-500 { border-color: rgba(47, 51, 64, 0.18) !important; }
 /* Azzurro: bordo più pieno, è la firma del tema chiaro */
 html.light .border-brand-400,
 html.light .border-brand-500,
@@ -718,43 +728,43 @@ html.light .border-green-500\/30 { border-color: rgba(21, 128, 61, 0.32) !import
 html.light .border-purple-500\/20 { border-color: rgba(109, 40, 217, 0.28) !important; }
 /* Divisori e anelli */
 html.light .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: var(--ac-line) !important; }
-html.light .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(13, 14, 28, 0.10) !important; }
-html.light .ring-white { --tw-ring-color: rgba(13, 14, 28, 0.12) !important; }
-html.light .ring-white\/\[0\.06\] { --tw-ring-color: rgba(13, 14, 28, 0.09) !important; }
-html.light .ring-neutral-900 { --tw-ring-color: rgba(13, 14, 28, 0.10) !important; }
+html.light .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(47, 51, 64, 0.10) !important; }
+html.light .ring-white { --tw-ring-color: rgba(47, 51, 64, 0.12) !important; }
+html.light .ring-white\/\[0\.06\] { --tw-ring-color: rgba(47, 51, 64, 0.09) !important; }
+html.light .ring-neutral-900 { --tw-ring-color: rgba(47, 51, 64, 0.10) !important; }
 html.light .ring-brand-500,
 html.light .ring-brand-500\/50 { --tw-ring-color: rgba(3, 139, 254, 0.45) !important; }
 html.light .ring-brand-500\/30,
 html.light .ring-brand-500\/20 { --tw-ring-color: rgba(3, 139, 254, 0.28) !important; }
 
 /* ── Hover / focus: azzurro di rinforzo, mai "spento" ── */
-html.light .hover\:bg-white\/5:hover { background-color: rgba(13, 14, 28, 0.045) !important; }
-html.light .hover\:bg-white\/10:hover { background-color: rgba(13, 14, 28, 0.06) !important; }
+html.light .hover\:bg-white\/5:hover { background-color: rgba(47, 51, 64, 0.045) !important; }
+html.light .hover\:bg-white\/10:hover { background-color: rgba(47, 51, 64, 0.06) !important; }
 html.light .hover\:bg-white\/15:hover,
-html.light .hover\:bg-white\/20:hover { background-color: rgba(13, 14, 28, 0.08) !important; }
-html.light .hover\:bg-white\/\[0\.02\]:hover { background-color: rgba(13, 14, 28, 0.03) !important; }
-html.light .hover\:bg-white\/\[0\.03\]:hover { background-color: rgba(13, 14, 28, 0.04) !important; }
-html.light .hover\:bg-white\/\[0\.04\]:hover { background-color: rgba(13, 14, 28, 0.05) !important; }
-html.light .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(13, 14, 28, 0.07) !important; }
-html.light .hover\:border-white\/\[0\.12\]:hover { border-color: rgba(13, 14, 28, 0.16) !important; }
+html.light .hover\:bg-white\/20:hover { background-color: rgba(47, 51, 64, 0.08) !important; }
+html.light .hover\:bg-white\/\[0\.02\]:hover { background-color: rgba(47, 51, 64, 0.03) !important; }
+html.light .hover\:bg-white\/\[0\.03\]:hover { background-color: rgba(47, 51, 64, 0.04) !important; }
+html.light .hover\:bg-white\/\[0\.04\]:hover { background-color: rgba(47, 51, 64, 0.05) !important; }
+html.light .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(47, 51, 64, 0.07) !important; }
+html.light .hover\:border-white\/\[0\.12\]:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
 html.light .hover\:bg-neutral-800:hover { background: linear-gradient(135deg, #eef2fa 0%, #e5eaf6 100%) !important; }
 html.light .hover\:bg-neutral-800\/60:hover,
 html.light .hover\:bg-neutral-800\/50:hover { background-color: #eaeef8 !important; }
 html.light .hover\:bg-neutral-700:hover,
 html.light .hover\:bg-neutral-700\/60:hover,
 html.light .hover\:bg-neutral-700\/50:hover { background-color: #e0e5f2 !important; }
-html.light .hover\:bg-neutral-900:hover { background: #ffffff !important; }
-html.light .hover\:text-white:hover { color: #05060f !important; }
+html.light .hover\:bg-neutral-900:hover { background: var(--ac-surface) !important; }
+html.light .hover\:text-white:hover { color: var(--ac-ink) !important; }
 html.light .hover\:text-neutral-200:hover { color: var(--ac-ink-2) !important; }
 html.light .hover\:text-neutral-300:hover { color: var(--ac-ink-3) !important; }
-html.light .hover\:border-white\/20:hover { border-color: rgba(13, 14, 28, 0.16) !important; }
-html.light .hover\:border-white\/25:hover { border-color: rgba(13, 14, 28, 0.18) !important; }
-html.light .hover\:border-white\/10:hover { border-color: rgba(13, 14, 28, 0.12) !important; }
+html.light .hover\:border-white\/20:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
+html.light .hover\:border-white\/25:hover { border-color: rgba(47, 51, 64, 0.18) !important; }
+html.light .hover\:border-white\/10:hover { border-color: rgba(47, 51, 64, 0.12) !important; }
 /* Bottoni azzurri: hover più profondo, non più chiaro */
 html.light .hover\:bg-brand-400:hover,
 html.light .hover\:bg-brand-500:hover,
 html.light .hover\:bg-brand-600:hover { background: var(--ac-azure-fill-hover) !important; }
-html.light .hover\:bg-brand-500\/10:hover { background-color: rgba(3, 139, 254, 0.14) !important; }
+html.light .hover\:bg-brand-500\/10:hover { background-color: rgba(3, 139, 254, 0.10) !important; }
 html.light .hover\:border-brand-500\/30:hover,
 html.light .hover\:border-brand-500\/40:hover { border-color: var(--ac-azure-line) !important; }
 html.light .focus\:border-brand-500:focus { border-color: var(--ac-azure) !important; }
@@ -762,70 +772,127 @@ html.light .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105
 html.light .hover\:bg-red-500\/10:hover { background-color: rgba(220, 38, 38, 0.14) !important; }
 
 /* ── Ombre: profondità morbida, alone azzurro sugli elementi interattivi ── */
-html.light .shadow-black\/20 { --tw-shadow-color: rgba(13, 14, 28, 0.06) !important; }
-html.light .shadow-black\/30 { --tw-shadow-color: rgba(13, 14, 28, 0.08) !important; }
-html.light .shadow-black\/40 { --tw-shadow-color: rgba(13, 14, 28, 0.10) !important; }
+html.light .shadow-black\/20 { --tw-shadow-color: rgba(47, 51, 64, 0.06) !important; }
+html.light .shadow-black\/30 { --tw-shadow-color: rgba(47, 51, 64, 0.08) !important; }
+html.light .shadow-black\/40 { --tw-shadow-color: rgba(47, 51, 64, 0.10) !important; }
 html.light .shadow-2xl {
-  --tw-shadow: 0 32px 64px -24px rgba(13, 14, 28, 0.16), 0 0 0 1px rgba(13, 14, 28, 0.03) !important;
+  --tw-shadow: 0 32px 64px -24px rgba(47, 51, 64, 0.16), 0 0 0 1px rgba(47, 51, 64, 0.03) !important;
 }
 html.light .shadow-xl {
-  --tw-shadow: 0 24px 48px -20px rgba(13, 14, 28, 0.14), 0 0 0 1px rgba(13, 14, 28, 0.03) !important;
+  --tw-shadow: 0 24px 48px -20px rgba(47, 51, 64, 0.14), 0 0 0 1px rgba(47, 51, 64, 0.03) !important;
 }
 html.light .shadow-lg {
-  --tw-shadow: 0 16px 32px -18px rgba(13, 14, 28, 0.14) !important;
+  --tw-shadow: 0 16px 32px -18px rgba(47, 51, 64, 0.14) !important;
 }
 html.light .shadow-md {
-  --tw-shadow: 0 8px 20px -12px rgba(13, 14, 28, 0.12) !important;
+  --tw-shadow: 0 8px 20px -12px rgba(47, 51, 64, 0.12) !important;
 }
 html.light .shadow-sm {
-  --tw-shadow: 0 1px 3px rgba(13, 14, 28, 0.06) !important;
+  --tw-shadow: 0 1px 3px rgba(47, 51, 64, 0.06) !important;
 }
 /* Aloni colorati: presenti ma discreti */
-html.light .shadow-brand-500\/5  { --tw-shadow-color: rgba(3, 139, 254, 0.10) !important; }
-html.light .shadow-brand-500\/10 { --tw-shadow-color: rgba(3, 139, 254, 0.14) !important; }
+html.light .shadow-brand-500\/5  { --tw-shadow-color: rgba(3, 139, 254, 0.06) !important; }
+html.light .shadow-brand-500\/10 { --tw-shadow-color: rgba(3, 139, 254, 0.08) !important; }
 html.light .shadow-brand-500\/20,
-html.light .shadow-brand-500\/25 { --tw-shadow-color: rgba(3, 139, 254, 0.20) !important; }
-html.light .shadow-brand-500\/30 { --tw-shadow-color: rgba(3, 139, 254, 0.26) !important; }
+html.light .shadow-brand-500\/25 { --tw-shadow-color: rgba(3, 139, 254, 0.12) !important; }
+html.light .shadow-brand-500\/30 { --tw-shadow-color: rgba(3, 139, 254, 0.16) !important; }
 html.light .shadow-emerald-500\/20 { --tw-shadow-color: rgba(5, 150, 105, 0.18) !important; }
 html.light .shadow-orange-500\/25 { --tw-shadow-color: rgba(194, 65, 12, 0.18) !important; }
-html.light .shadow-white\/5 { --tw-shadow-color: rgba(13, 14, 28, 0.05) !important; }
+html.light .shadow-white\/5 { --tw-shadow-color: rgba(47, 51, 64, 0.05) !important; }
 
 /* ── Vignette radiali inline (glow decorativi) — alone azzurro tenue ── */
 html.light [style*="radial-gradient"] {
-  opacity: 0.55 !important;
-  filter: saturate(0.9) !important;
+  opacity: 0.32 !important;
+  filter: saturate(0.75) !important;
 }
 
-/* ── Testo con gradiente (titoli hero) — stop più profondi su chiaro ── */
+/* ── Titoli a gradiente: tinte del brand, non 600/700 scuriti ── */
 html.light .from-brand-400,
-html.light .from-brand-500 { --tw-gradient-from: #0265c8 !important; }
+html.light .from-brand-500 { --tw-gradient-from: #038bfe !important; }
 html.light .from-brand-500\/\[0\.04\] { --tw-gradient-from: rgba(3, 139, 254, 0.06) !important; }
-html.light .to-purple-500\/\[0\.04\] { --tw-gradient-to: rgba(109, 40, 217, 0.06) !important; }
-html.light .via-brand-500 { --tw-gradient-via: #038bfe !important; }
+html.light .to-purple-500\/\[0\.04\] { --tw-gradient-to: rgba(139, 92, 246, 0.08) !important; }
+html.light .via-brand-500 { --tw-gradient-via: #5cb8ff !important; }
 html.light .to-fuchsia-400,
-html.light .to-fuchsia-500 { --tw-gradient-to: #a21caf !important; }
-html.light .to-pink-500 { --tw-gradient-to: #be185d !important; }
+html.light .to-fuchsia-500 { --tw-gradient-to: #d946ef !important; }
+html.light .to-pink-400,
+html.light .to-pink-500 { --tw-gradient-to: #f472b6 !important; }
 html.light .to-purple-400,
 html.light .to-purple-500,
-html.light .to-purple-600 { --tw-gradient-to: #6d28d9 !important; }
-html.light .to-amber-500\/20 { --tw-gradient-to: rgba(180, 83, 9, 0.16) !important; }
+html.light .to-purple-600 { --tw-gradient-to: #a78bfa !important; }
+html.light .to-amber-500\/20 { --tw-gradient-to: rgba(245, 158, 11, 0.18) !important; }
 html.light .from-emerald-500,
-html.light .to-emerald-600 { --tw-gradient-from: #047857 !important; --tw-gradient-to: #065f46 !important; }
-html.light .from-green-500 { --tw-gradient-from: #15803d !important; }
-html.light .from-orange-500 { --tw-gradient-from: #c2410c !important; }
-html.light .from-cyan-500 { --tw-gradient-from: #0e7490 !important; }
-html.light .to-blue-500 { --tw-gradient-to: #0265c8 !important; }
+html.light .to-emerald-600 { --tw-gradient-from: #34d399 !important; --tw-gradient-to: #10b981 !important; }
+html.light .from-green-500 { --tw-gradient-from: #4ade80 !important; }
+html.light .from-orange-500 { --tw-gradient-from: #fb923c !important; }
+html.light .from-cyan-500 { --tw-gradient-from: #22d3ee !important; }
+html.light .to-blue-500 { --tw-gradient-to: #38bdf8 !important; }
+html.light .from-amber-400 { --tw-gradient-from: #fbbf24 !important; }
+html.light .from-white { --tw-gradient-from: var(--ac-ink) !important; }
+html.light .via-neutral-100 { --tw-gradient-via: var(--ac-ink-2) !important; }
+html.light .to-neutral-300 { --tw-gradient-to: var(--ac-muted) !important; }
+html.light .to-brand-300 { --tw-gradient-to: var(--ac-azure) !important; }
+html.light .from-white\/\[0\.08\] { --tw-gradient-from: rgba(255, 255, 255, 0.55) !important; }
 /* Pannelli gradiente che in scuro sono quasi neri: in chiaro diventano superficie */
 html.light .from-neutral-900,
 html.light .via-neutral-900,
-html.light .to-neutral-950 { --tw-gradient-from: #ffffff !important; --tw-gradient-via: #fbfcfe !important; --tw-gradient-to: #f5f7fc !important; }
+html.light .to-neutral-950 { --tw-gradient-from: #fbfcfe !important; --tw-gradient-via: #f5f6fa !important; --tw-gradient-to: #eef0f5 !important; }
 html.light .from-brand-950\/50 { --tw-gradient-from: rgba(3, 139, 254, 0.08) !important; }
 html.light .to-purple-950\/30 { --tw-gradient-to: rgba(109, 40, 217, 0.07) !important; }
 /* Sottilissime venature bianche → venature scure */
-html.light .via-white\/5 { --tw-gradient-via: rgba(13, 14, 28, 0.05) !important; }
-html.light .via-white\/10 { --tw-gradient-via: rgba(13, 14, 28, 0.08) !important; }
+html.light .via-white\/5 { --tw-gradient-via: rgba(47, 51, 64, 0.05) !important; }
+html.light .via-white\/10 { --tw-gradient-via: rgba(47, 51, 64, 0.08) !important; }
 html.light .underline,
-html.light .decoration-brand-400\/40 { text-decoration-color: rgba(2, 101, 200, 0.45) !important; }
+html.light .decoration-brand-400\/40 { text-decoration-color: rgba(3, 139, 254, 0.4) !important; }
+
+/* Bottoni send con from-[#038bfe]: il testo resta bianco sul riempimento. */
+html.light [class*="from-[#038bfe]"],
+html.light [class*="from-[#038bfe]"] svg,
+html.light [class*="from-[#038bfe]"].text-white,
+html.light [class*="from-[#038bfe]"] .text-white {
+  color: #ffffff !important;
+}
+html.light [class*="from-[#038bfe]"] {
+  --tw-gradient-to: #3d9ef0 !important;
+  box-shadow: 0 4px 14px -6px rgba(3, 139, 254, 0.35) !important;
+}
+
+/* CTA pieno brand → viola: in chiaro resta azzurro, non caramella magenta. */
+html.light .from-brand-500.to-purple-600,
+html.light .from-brand-500.to-purple-500,
+html.light .bg-gradient-to-br.from-brand-500.to-purple-600,
+html.light .bg-gradient-to-br.from-brand-500.to-purple-500,
+html.light .bg-gradient-to-r.from-brand-500.to-purple-500,
+html.light .bg-linear-to-br.from-brand-500.to-purple-600,
+html.light .bg-linear-to-br.from-brand-500.to-purple-500 {
+  --tw-gradient-from: #038bfe !important;
+  --tw-gradient-to: #5b8ef0 !important;
+}
+html.light .hover\:from-brand-400:hover { --tw-gradient-from: #2ea3ff !important; }
+html.light .hover\:to-purple-400:hover { --tw-gradient-to: #7aa8f5 !important; }
+
+/* Superfici con hex scuro (chat Ghost, CLI auth) che bypassano le utility. */
+html.light [class*="bg-[#0b0913]"],
+html.light [class*="bg-[#0A0A0F]"],
+html.light [class*="bg-[#0a0a0f]"] {
+  background-color: var(--ac-page) !important;
+  box-shadow: none !important;
+}
+html.light [class*="bg-[#12101c]"],
+html.light [class*="from-[#12101c]"],
+html.light [class*="via-[#12101c]"] {
+  background-color: #f3f1f8 !important;
+  --tw-gradient-from: #f3f1f8 !important;
+  --tw-gradient-via: rgba(243, 241, 248, 0.7) !important;
+}
+html.light [class*="bg-[#13131A]"],
+html.light [class*="bg-[#13131a]"] {
+  background-color: var(--ac-surface) !important;
+}
+html.light [class*="bg-[#17171C]"],
+html.light [class*="bg-[#17171c]"] {
+  background-color: var(--ac-input) !important;
+  color: var(--ac-ink) !important;
+}
 
 /* ── Marchi (loghi dei brand) ──
    Alcuni loghi ufficiali sono quasi neri (Apple, GitHub, Notion) e in scuro
@@ -844,7 +911,7 @@ html.light .brand-mark-themed {
    regole CSS vincono sugli attributi di presentazione, quindi il tema chiaro
    li ridipinge da qui, senza toccare i grafici. */
 html.light .recharts-cartesian-grid line {
-  stroke: rgba(13, 14, 28, 0.07) !important;
+  stroke: rgba(47, 51, 64, 0.07) !important;
 }
 html.light .recharts-cartesian-axis-tick-value {
   fill: var(--ac-muted-2) !important;
@@ -852,19 +919,19 @@ html.light .recharts-cartesian-axis-tick-value {
 
 /* ── Veli e modali: scuriscono senza diventare nero pece ── */
 html.light .bg-black\/70,
-html.light .bg-black\/60 { background-color: rgba(13, 14, 28, 0.34) !important; }
-html.light .bg-black\/40 { background-color: rgba(13, 14, 28, 0.22) !important; }
+html.light .bg-black\/60 { background-color: rgba(47, 51, 64, 0.34) !important; }
+html.light .bg-black\/40 { background-color: rgba(47, 51, 64, 0.22) !important; }
 html.light .bg-black\/25,
-html.light .bg-black\/20 { background-color: rgba(13, 14, 28, 0.14) !important; }
+html.light .bg-black\/20 { background-color: rgba(47, 51, 64, 0.14) !important; }
 
 /* ── Bolle brand fluttuanti (hero) ── */
 html.light [class*="rounded-full"][class*="bg-neutral-900"] {
-  background: linear-gradient(135deg, #ffffff 0%, #f4f6fc 100%) !important;
+  background: linear-gradient(135deg, #fbfcfe 0%, #f1f3f8 100%) !important;
   border-color: var(--ac-line) !important;
-  box-shadow: 0 6px 20px -8px rgba(3, 139, 254, 0.25), 0 2px 6px -2px rgba(13, 14, 28, 0.06) !important;
+  box-shadow: 0 6px 18px -10px rgba(47, 51, 64, 0.12), 0 1px 3px rgba(47, 51, 64, 0.04) !important;
 }
 html.light [class*="rounded-full"][class*="shadow-[0"] {
-  box-shadow: 0 6px 20px -8px rgba(3, 139, 254, 0.25) !important;
+  box-shadow: 0 8px 20px -12px rgba(47, 51, 64, 0.14) !important;
 }
 /* Etichette di ruolo sulle bolle */
 html.light .bg-black\/40.backdrop-blur-sm {
@@ -875,15 +942,15 @@ html.light .bg-black\/40.backdrop-blur-sm {
 /* ── Footer chiaro ── */
 html.light footer.bg-black,
 html.light footer.text-white {
-  background: linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%) !important;
+  background: linear-gradient(180deg, #f7f8fb 0%, #eef0f5 100%) !important;
   color: var(--ac-ink) !important;
 }
 html.light footer.border-white\/5 { border-color: var(--ac-line) !important; }
-html.light footer.border-white\/10 { border-color: rgba(13, 14, 28, 0.10) !important; }
+html.light footer.border-white\/10 { border-color: rgba(47, 51, 64, 0.10) !important; }
 
 /* ── Focus visibile: anello azzurro su ogni controllo ── */
 html.light :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ac-azure) !important;
+  outline: 2px solid rgba(3, 139, 254, 0.55) !important;
   outline-offset: 2px;
 }
 html.light input:focus,
@@ -893,7 +960,7 @@ html.light textarea:focus {
   box-shadow: 0 0 0 3px var(--ac-azure-soft) !important;
 }
 html.light ::selection {
-  background: rgba(3, 139, 254, 0.20);
+  background: rgba(3, 139, 254, 0.18);
   color: var(--ac-ink);
 }
 /* Campi con accento: l'azzurro resta leggibile anche da soli */
@@ -902,7 +969,7 @@ html.light .accent-brand-500 { accent-color: var(--ac-azure); }
 /* ── Hover non coperti sopra: stesse tinte, nessuna sorpresa in chiaro ── */
 html.light .hover\:bg-white\/80:hover { background-color: rgba(255, 255, 255, 0.8) !important; }
 html.light .hover\:bg-neutral-600:hover { background-color: #d5dae8 !important; }
-html.light .hover\:bg-neutral-900:hover { background-color: #ffffff !important; }
+html.light .hover\:bg-neutral-900:hover { background-color: var(--ac-surface) !important; }
 html.light .hover\:bg-neutral-900\/60:hover,
 html.light .hover\:bg-neutral-900\/80:hover,
 html.light .hover\:bg-neutral-800\/70:hover { background-color: #f2f4fa !important; }
@@ -911,7 +978,7 @@ html.light .hover\:bg-brand-500\/25:hover { background-color: rgba(3, 139, 254, 
 html.light .hover\:bg-emerald-500\/20:hover,
 html.light .hover\:bg-emerald-500\/25:hover { background-color: rgba(5, 150, 105, 0.16) !important; }
 html.light .hover\:bg-red-500\/15:hover { background-color: rgba(220, 38, 38, 0.16) !important; }
-html.light .hover\:border-white\/15:hover { border-color: rgba(13, 14, 28, 0.14) !important; }
+html.light .hover\:border-white\/15:hover { border-color: rgba(47, 51, 64, 0.14) !important; }
 html.light .hover\:border-brand-500\/20:hover,
 html.light .hover\:border-brand-500\/50:hover,
 html.light .hover\:border-brand-500\/60:hover { border-color: var(--ac-azure-line) !important; }
@@ -929,7 +996,7 @@ html.light .hover\:text-red-300:hover,
 html.light .hover\:text-red-400:hover { color: #dc2626 !important; }
 
 /* ── Group-hover: in chiaro seguono le stesse regole degli hover ── */
-html.light .group:hover .group-hover\:bg-white\/10 { background-color: rgba(13, 14, 28, 0.06) !important; }
+html.light .group:hover .group-hover\:bg-white\/10 { background-color: rgba(47, 51, 64, 0.06) !important; }
 html.light .group:hover .group-hover\:bg-brand-500\/15,
 html.light .group:hover .group-hover\:bg-brand-500\/20 { background-color: rgba(3, 139, 254, 0.16) !important; }
 html.light .group:hover .group-hover\:bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.16) !important; }
@@ -938,9 +1005,184 @@ html.light .group:hover .group-hover\:text-brand-300,
 html.light .group:hover .group-hover\:text-brand-400 { color: var(--ac-azure-ink) !important; }
 
 /* ── Scrollbar ── */
-html.light ::-webkit-scrollbar-thumb { background: #c3c8d8; border-radius: 8px; }
-html.light ::-webkit-scrollbar-thumb:hover { background: #a6adc4; }
-html.light * { scrollbar-color: #c3c8d8 transparent; }
+html.light ::-webkit-scrollbar-thumb { background: #cdd2de; border-radius: 8px; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #b4bac8; }
+html.light * { scrollbar-color: #cdd2de transparent; }
+
+/* ── Sintassi codice in chiaro (GitHub Light, su bg-neutral-950 rimappato) ── */
+html.light .hljs { color: #3d4454; background: transparent; }
+html.light .hljs-comment,
+html.light .hljs-quote,
+html.light .hljs-meta { color: #8b919e; }
+html.light .hljs-keyword,
+html.light .hljs-selector-tag,
+html.light .hljs-literal,
+html.light .hljs-doctag { color: #cf222e; }
+html.light .hljs-string,
+html.light .hljs-regexp,
+html.light .hljs-addition,
+html.light .hljs-attribute { color: #0a7ea4; }
+html.light .hljs-number,
+html.light .hljs-symbol,
+html.light .hljs-bullet,
+html.light .hljs-variable,
+html.light .hljs-property { color: #1570c9; }
+html.light .hljs-title,
+html.light .hljs-section,
+html.light .hljs-name,
+html.light .hljs-selector-id,
+html.light .hljs-selector-class { color: #6f42c1; }
+html.light .hljs-type,
+html.light .hljs-built_in { color: #c2410c; }
+html.light .hljs-tag { color: #116329; }
+html.light .hljs-subst { color: #3d4454; }
+
+/* ── Classi non coperte dalle regole sopra ──
+   Emerso dall'audit systemico delle classi colore usate nei componenti:
+   superfici, gradienti, bordi, testi e ombre scritti dark-first che senza
+   mappatura restano scuri, diventano invisibili o perdono leggibilità. */
+
+/* Superfici e gradienti con hex scuro hardcoded (WaitlistForm): in chiaro
+   la pagina waitlist torna carta chiara come il resto del sito. */
+html.light [class*="bg-[#1e1e24]"] { background-color: var(--ac-page) !important; }
+html.light [class*="from-[#25252d]"] { --tw-gradient-from: #f6f7fb !important; }
+html.light [class*="via-[#1e1e24]"] { --tw-gradient-via: #eef0f5 !important; }
+html.light [class*="to-[#121214]"] { --tw-gradient-to: #f4f5f9 !important; }
+/* La "carta" della waitlist: su fondo chiaro diventa superficie bianca
+   con ombra, così i pannelli del rango restano distinguibili. */
+html.light [class*="bg-[#F7F5F0]"] {
+  background: var(--ac-surface) !important;
+  box-shadow: var(--ac-card-shadow) !important;
+}
+/* Velo in basso della hero waitlist */
+html.light [class*="to-white/3"] { --tw-gradient-to: rgba(251, 252, 254, 0.6) !important; }
+
+/* Riempimenti pieni hardcoded: il testo/SVG bianco sopra deve restare
+   bianco (in chiaro .text-white diventa inchiostro e lo vanificherebbe). */
+html.light :is([class*="bg-[#038BFE]"], [class*="bg-[#2EA3FF]"], [class*="bg-[#10B981]"],
+  [class*="bg-[#6366F1]"], [class*="bg-[#818CF8]"], [class*="bg-[#25D366]"]):is(.text-white,
+  .text-white\/90, .text-white\/80, .text-white\/70),
+html.light :is([class*="bg-[#038BFE]"], [class*="bg-[#2EA3FF]"], [class*="bg-[#10B981]"],
+  [class*="bg-[#6366F1]"], [class*="bg-[#818CF8]"], [class*="bg-[#25D366]"])
+  :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70) {
+  color: #ffffff !important;
+}
+html.light :is([class*="bg-[#038BFE]"], [class*="bg-[#2EA3FF]"], [class*="bg-[#10B981]"],
+  [class*="bg-[#6366F1]"], [class*="bg-[#818CF8]"], [class*="bg-[#25D366]"]) svg {
+  color: #ffffff;
+}
+
+/* Testi con hex hardcoded (pagine CLI/device, waitlist): i grigi pensati
+   per il fondo scuro diventano i toni del tema chiaro. */
+html.light [class*="text-[#9CA3AF]"] { color: var(--ac-muted-2) !important; }
+html.light [class*="text-[#6B7280]"] { color: var(--ac-muted) !important; }
+html.light [class*="text-[#038BFE]"] { color: var(--ac-azure-ink) !important; }
+html.light [class*="text-[#10B981]"] { color: #059669 !important; }
+html.light [class*="text-[#6366F1]"],
+html.light [class*="text-[#818CF8]"] { color: #4f46e5 !important; }
+html.light [class*="text-[#E2A33D]"] { color: #b45309 !important; }
+
+/* Gradienti con opacità su neutral-900: senza mappatura restano pannelli
+   scuri traslucidi su fondo chiaro (composer chat, countdown, card). */
+html.light .from-neutral-900\/70,
+html.light .from-neutral-900\/80,
+html.light .from-neutral-900\/90,
+html.light .from-neutral-900\/95 { --tw-gradient-from: #fbfcfe !important; }
+html.light .via-neutral-900\/70,
+html.light .via-neutral-900\/80,
+html.light .via-neutral-900\/85,
+html.light .via-neutral-900\/90,
+html.light .via-neutral-900\/95 { --tw-gradient-via: rgba(251, 252, 254, 0.88) !important; }
+html.light .to-neutral-900\/70,
+html.light .to-neutral-900\/80,
+html.light .to-neutral-900\/90,
+html.light .to-neutral-950\/90 { --tw-gradient-to: #eef0f5 !important; }
+
+/* Superfici neutre con opacità alta: in chiaro tornano ai toni chiari */
+html.light .bg-neutral-800\/95 { background-color: var(--ac-surface-2) !important; }
+html.light .bg-neutral-400 { background-color: #9aa2b6 !important; }
+
+/* Velature nere senza mappatura: diventano velature scure tenue (o chiare
+   sopra le thumbnail, dove il play icona diventa inchiostro). */
+html.light .bg-black\/30 { background-color: rgba(47, 51, 64, 0.14) !important; }
+html.light .bg-black\/35 { background-color: rgba(251, 252, 254, 0.5) !important; }
+
+/* Testi chiari (tinte 100/200) pensati per il fondo scuro: invisibili sul
+   chiaro, diventano i toni 600/700 leggibili. */
+html.light .text-red-200,
+html.light .text-red-200\/80 { color: #e11d48 !important; }
+html.light .text-amber-100\/70,
+html.light .text-amber-100\/80,
+html.light .text-amber-200\/80,
+html.light .text-amber-200\/90 { color: #b45309 !important; }
+html.light .text-amber-400\/80 { color: #d97706 !important; }
+html.light .text-emerald-100\/80,
+html.light .text-emerald-200\/60,
+html.light .text-emerald-200\/70 { color: #047857 !important; }
+html.light .text-emerald-300\/80,
+html.light .text-emerald-500\/70 { color: #059669 !important; }
+html.light .text-green-100,
+html.light .text-green-200 { color: #16a34a !important; }
+html.light .text-sky-200\/70 { color: var(--ac-azure-ink) !important; }
+html.light .text-brand-300\/80 { color: var(--ac-azure-ink) !important; }
+html.light .text-neutral-950 { color: var(--ac-ink) !important; }
+
+/* Bordi sottili bianchi senza mappatura: su fondo chiaro spariscono */
+html.light .border-white\/\[0\.07\] { border-color: var(--ac-line) !important; }
+html.light .border-white\/\[0\.1\] { border-color: rgba(47, 51, 64, 0.12) !important; }
+html.light .border-white\/\[0\.12\] { border-color: rgba(47, 51, 64, 0.14) !important; }
+html.light .border-white\/\[0\.14\],
+html.light .hover\:border-white\/\[0\.14\]:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
+
+/* Bordi d'accento non mappati: stessa scala degli altri override */
+html.light .border-brand-400\/30,
+html.light .border-brand-400\/40,
+html.light .border-brand-400\/60,
+html.light .border-brand-500\/70 { border-color: var(--ac-azure-line) !important; }
+html.light .focus\:border-brand-400\/60:focus { border-color: var(--ac-azure) !important; }
+html.light .border-amber-500\/15,
+html.light .border-amber-500\/40,
+html.light .border-amber-400\/25 { border-color: rgba(180, 83, 9, 0.28) !important; }
+html.light .border-red-500\/25,
+html.light .border-red-500\/60 { border-color: rgba(220, 38, 38, 0.3) !important; }
+html.light .border-emerald-400\/25,
+html.light .border-emerald-500\/15 { border-color: rgba(5, 150, 105, 0.28) !important; }
+html.light .focus\:border-emerald-500\/60:focus { border-color: rgba(5, 150, 105, 0.5) !important; }
+html.light .border-green-500\/20 { border-color: rgba(21, 128, 61, 0.28) !important; }
+html.light .border-purple-400\/30 { border-color: rgba(109, 40, 217, 0.3) !important; }
+html.light .border-sky-400\/30 { border-color: rgba(3, 139, 254, 0.3) !important; }
+
+/* Velature tinte senza mappatura: restano presenti ma delicate */
+html.light .bg-amber-500\/5,
+html.light .bg-amber-500\/\[0\.06\] { background-color: rgba(180, 83, 9, 0.07) !important; }
+html.light .bg-purple-500\/10 { background-color: rgba(109, 40, 217, 0.1) !important; }
+html.light .bg-cyan-500\/15 { background-color: rgba(8, 145, 178, 0.12) !important; }
+html.light .bg-emerald-400\/10 { background-color: rgba(5, 150, 105, 0.1) !important; }
+html.light .bg-emerald-500\/\[0\.06\] { background-color: rgba(5, 150, 105, 0.07) !important; }
+html.light .bg-sky-400\/10 { background-color: rgba(3, 139, 254, 0.1) !important; }
+html.light .bg-red-500\/\[0\.06\] { background-color: rgba(220, 38, 38, 0.07) !important; }
+html.light .bg-brand-500\/40 { background-color: rgba(3, 139, 254, 0.18) !important; }
+
+/* Velature bianche senza mappatura: su superfici chiare spariscono */
+html.light .bg-white\/6,
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/\[0\.07\],
+html.light .bg-white\/\[0\.08\] { background-color: rgba(47, 51, 64, 0.06) !important; }
+html.light .bg-white\/\[0\.12\] { background-color: rgba(47, 51, 64, 0.09) !important; }
+html.light .hover\:bg-white\/\[0\.05\]:hover,
+html.light .hover\:bg-white\/\[0\.07\]:hover { background-color: rgba(47, 51, 64, 0.05) !important; }
+html.light .hover\:bg-white\/\[0\.12\]:hover { background-color: rgba(47, 51, 64, 0.09) !important; }
+
+/* Ombre nere senza mappatura: profondità morbida come le altre */
+html.light .shadow-black\/25 { --tw-shadow-color: rgba(47, 51, 64, 0.07) !important; }
+html.light .shadow-black\/50 { --tw-shadow-color: rgba(47, 51, 64, 0.11) !important; }
+html.light .shadow-black\/60 { --tw-shadow-color: rgba(47, 51, 64, 0.12) !important; }
+html.light .shadow-black\/70 { --tw-shadow-color: rgba(47, 51, 64, 0.13) !important; }
+
+/* Sottolineature bianche o troppo chiare: tornano visibili */
+html.light .decoration-white { text-decoration-color: rgba(47, 51, 64, 0.35) !important; }
+html.light .decoration-brand-300\/40 { text-decoration-color: rgba(3, 139, 254, 0.45) !important; }
+html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(3, 139, 254, 0.55) !important; }
 
 /* ═══════════════════════════════════════════════════════════════════
    RESPONSIVE OVERRIDES

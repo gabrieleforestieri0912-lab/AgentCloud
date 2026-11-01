@@ -644,14 +644,14 @@ export default function WaitlistForm({ initialTotal }: { initialTotal: number })
                     <p className="text-xs font-bold" style={{ color: "#15231F", fontFamily: "'Space Grotesk', sans-serif" }}>{w.queueLinkLabel as string}</p>
                     <div className="mt-2 flex gap-2">
                       <code className="min-w-0 flex-1 truncate rounded-full border px-3 py-2.5 text-xs" style={{ backgroundColor: "#F7F5F0", borderColor: "#4B6357", color: "#15231F" }}>{referralLink || (w.rankGenerating as string)}</code>
-                      <button onClick={copyLink} className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-white" style={{ backgroundColor: "#15231F" }}>
+                      <button onClick={copyLink} className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-fixed-white" style={{ backgroundColor: "#15231F" }}>
                         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />} {copied ? (w.queueCopied as string) : (w.queueCopy as string)}
                       </button>
                     </div>
                     <div className="mt-3 grid grid-cols-4 gap-1.5 xs:gap-2">
-                      <a href={`https://wa.me/?text=${shareTextEncoded}`} target="_blank" rel="noopener noreferrer" className="rounded-full py-2.5 text-center text-[11px] xs:text-xs font-bold text-white" style={{ backgroundColor: "#4B6357" }}>WA</a>
+                      <a href={`https://wa.me/?text=${shareTextEncoded}`} target="_blank" rel="noopener noreferrer" className="rounded-full py-2.5 text-center text-[11px] xs:text-xs font-bold text-fixed-white" style={{ backgroundColor: "#4B6357" }}>WA</a>
                       <a href={`https://twitter.com/intent/tweet?text=${shareTextEncoded}`} target="_blank" rel="noopener noreferrer" className="rounded-full border bg-white py-2.5 text-center text-[11px] xs:text-xs font-bold" style={{ borderColor: "#15231F", color: "#15231F" }}>X</a>
-                      <a href={`mailto:?subject=${encodeURIComponent("AgentCloud Waitlist")}&body=${shareTextEncoded}`} className="rounded-full py-2.5 text-center text-[11px] xs:text-xs font-bold text-white" style={{ backgroundColor: "#15231F" }}>Email</a>
+                      <a href={`mailto:?subject=${encodeURIComponent("AgentCloud Waitlist")}&body=${shareTextEncoded}`} className="rounded-full py-2.5 text-center text-[11px] xs:text-xs font-bold text-fixed-white" style={{ backgroundColor: "#15231F" }}>Email</a>
                       <a href={`sms:?&body=${shareTextEncoded}`} className="rounded-full py-2.5 text-center text-[11px] xs:text-xs font-bold text-white" style={{ backgroundColor: "#E2A33D", color: "#15231F" }}>SMS</a>
                     </div>
                   </div>
@@ -664,7 +664,7 @@ export default function WaitlistForm({ initialTotal }: { initialTotal: number })
                         {ahead.map((a) => (
                           <li key={a.rank} className="flex items-center justify-between gap-2 rounded-xl border bg-white px-2.5 xs:px-3 py-2" style={{ borderColor: "#4B6357" }}>
                             <span className="flex min-w-0 items-center gap-2">
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#4B6357" }}>#{a.rank}</span>
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-fixed-white" style={{ backgroundColor: "#4B6357" }}>#{a.rank}</span>
                               <span className="truncate text-sm font-medium" style={{ color: "#15231F" }}>{a.emailMasked}</span>
                             </span>
                             <span className="shrink-0 text-[11px] xs:text-xs" style={{ color: "#4B6357" }}>{w.rankAheadRow as string}</span>
