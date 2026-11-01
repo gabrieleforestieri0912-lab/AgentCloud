@@ -188,6 +188,15 @@ export const PROVIDER_CATALOG = [
     hasApiProxy: true,
   },
   {
+    id: "shopify",
+    label: "Shopify",
+    brand: "shopify",
+    category: "E-commerce",
+    authType: "oauth2",
+    scopes: ["read_products", "read_orders", "read_customers", "write_products"],
+    hasApiProxy: true,
+  },
+  {
     id: "woocommerce",
     label: "WooCommerce",
     brand: "woocommerce",
