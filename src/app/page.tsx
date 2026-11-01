@@ -13,7 +13,6 @@ import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
-import HeroBubbles from "@/components/HeroBubbles";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -35,8 +34,6 @@ export default async function Home() {
           }}
         />
       </div>
-      <HeroBubbles variant="page" />
-
       <main
         id="main-content"
         className="relative z-10"

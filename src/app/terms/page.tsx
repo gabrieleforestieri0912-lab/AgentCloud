@@ -6,7 +6,6 @@ import Navbar from "@/components/Navbar";
 // dizionario i18n, con metadati generati per lingua.
 
 import Footer from "@/components/Footer";
-import HeroBubbles from "@/components/HeroBubbles";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getLegalDocument } from "@/lib/i18n/legal";
@@ -34,9 +33,6 @@ export default async function TermsPage() {
             "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%)",
         }}
       />
-
-      {/* Costellazioni fluttuanti di app e agenti ai lati — spalmate su tutta l'altezza */}
-      <HeroBubbles variant="full" />
 
       <Navbar />
       <section className="relative z-10 px-4 pb-20 pt-28 sm:px-6 lg:px-8">

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getResend } from "@/lib/resend";
 import { apiErrorMessage } from "@/lib/i18n/api-errors";
 import { FROM_EMAIL } from "@/lib/email-config";
+import { verifyAdminApiToken } from "@/lib/admin-token";
 
 /**
  * POST /api/email/send
@@ -16,9 +17,7 @@ import { FROM_EMAIL } from "@/lib/email-config";
  * irraggiungibile.
  */
 export async function POST(request: Request) {
-  const authHeader = request.headers.get("authorization") || "";
-  const adminToken = process.env.ADMIN_API_TOKEN;
-  if (!adminToken || authHeader !== `Bearer ${adminToken}`) {
+  if (!verifyAdminApiToken(request)) {
     return NextResponse.json(
       { error: await apiErrorMessage("unauthorized") },
       { status: 401 },

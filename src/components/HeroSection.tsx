@@ -32,6 +32,7 @@ import { AGENTS } from "@/lib/agents";
 import { BRAND_TO_PROVIDER, INTEGRATIONS } from "@/lib/integrations";
 import { IMPLEMENTED_PROVIDERS } from "@/lib/integrations/catalog";
 import { expandedHeroChip } from "@/lib/i18n/hero-chips";
+import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 
 // Numero nel badge della hero: SOLO integrazioni davvero collegabili, cioè
 // flag UI `available` + backend implementato (adapter + proxy + tool).
@@ -99,6 +100,7 @@ export default function HeroSection() {
   // Tooltip dell'avatar nei messaggi utente: nome e email quando disponibili.
   const accountTooltip = accountTooltipLabel(accountName, accountEmail);
   const [showLimitModal, setShowLimitModal] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const heroColumnRef = useRef<HTMLDivElement>(null);
@@ -491,7 +493,7 @@ export default function HeroSection() {
 
       {/* Wrapper flessibile esterno per schermi larghi */}
       <div
-        className={`w-full max-w-7xl 3xl:max-w-[1720px] mx-auto flex items-center justify-between relative ${
+        className={`w-full max-w-7xl 3xl:max-w-430 mx-auto flex items-center justify-between relative ${
           hasMessages ? "h-full min-h-0" : ""
         }`}
       >
@@ -632,7 +634,7 @@ export default function HeroSection() {
                                       key={file.id}
                                       src={file.previewUrl}
                                       alt={file.name || dict.common.imageAttached}
-                                      className="max-h-20 max-w-[120px] rounded-lg object-cover border border-white/10"
+                                      className="max-h-20 max-w-30 rounded-lg object-cover border border-white/10"
                                       loading="lazy"
                                     />
                                   ) : (
@@ -746,10 +748,17 @@ export default function HeroSection() {
                     disabled={isTyping}
                     onPick={(files) => attach.addFiles(files, attachLabels)}
                   />
-                  <textarea
-                    ref={textareaRef}
+                  <LinkAwareTextarea
+                    inputRef={textareaRef}
                     value={input}
-                    onChange={(e) => setInput(e.target.value)}
+                    onChange={setInput}
+                     onFocus={() => {
+                       if (!isAuthed) {
+                         setShowAuthModal(true);
+                         textareaRef.current?.blur();
+                       }
+                     }}
+                     readOnly={!isAuthed}
                     onKeyDown={handleKeyDown}
                     onPaste={attach.makePaste(attachLabels)}
                     placeholder={
@@ -758,7 +767,8 @@ export default function HeroSection() {
                         : dict.hero.placeholderEmpty
                     }
                     rows={1}
-                    className="flex-1 min-w-0 bg-transparent text-base text-white placeholder-neutral-500 outline-none resize-none leading-relaxed font-medium py-2.5"
+                    wrapperClassName="flex-1 min-w-0"
+                    className="leading-relaxed font-medium py-2.5"
                     style={{ minHeight: "44px", maxHeight: "140px" }}
                   />
                   {hasMessages && (
@@ -794,7 +804,7 @@ export default function HeroSection() {
                     className={`shrink-0 w-11 h-11 flex items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
                       (!input.trim() && attach.attachments.length === 0) || isTyping
                         ? "bg-neutral-800 text-neutral-600 shadow-none"
-                        : "bg-gradient-to-br from-[#038bfe] to-[#0066cc] text-white shadow-[0_0_16px_rgba(3,139,254,0.45),0_4px_12px_rgba(0,0,0,0.3)] hover:brightness-110 hover:scale-105 hover:shadow-[0_0_22px_rgba(3,139,254,0.6),0_4px_12px_rgba(0,0,0,0.3)] active:scale-95"
+                        : "bg-linear-to-br from-brand-500 to-[#0066cc] text-white shadow-[0_0_16px_rgba(3,139,254,0.45),0_4px_12px_rgba(0,0,0,0.3)] hover:brightness-110 hover:scale-105 hover:shadow-[0_0_22px_rgba(3,139,254,0.6),0_4px_12px_rgba(0,0,0,0.3)] active:scale-95"
                     }`}
                   >
                     {isTyping ? (
@@ -894,6 +904,7 @@ export default function HeroSection() {
       </div>
 
       <DemoLimitModal open={showLimitModal} onClose={() => setShowLimitModal(false)} />
+      <DemoLimitModal open={showAuthModal} onClose={() => setShowAuthModal(false)} />
     </section>
   );
 }

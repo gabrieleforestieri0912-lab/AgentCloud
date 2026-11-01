@@ -78,6 +78,7 @@ Gli schemi Supabase sono separati per fase:
 - **`supabase/schema.sql`** — piattaforma completa (quando è disponibile): aggiunge agenti, billing/usage (`subscriptions`, `user_agents`, `agent_runs`), notifiche azioni agenti (`agent_notifications`), `waitlist`, `rate_limits` e il bootstrap di `agents_registry`.
 - **`supabase/schema-shopify-oauth.sql`** — tabelle dell'OAuth multi-tenant Shopify (`shopify_connections`, token cifrati).
 - **`supabase/schema-integrations.sql`** — layer generico multi-tenant (`tenant_integrations`, provider consentiti `notion/slack/hubspot/google_sheets/github/clickup/asana`, RLS).
+- **`supabase/schema-profiles-role-guard.sql`** — impedisce agli utenti di scrivere `profiles.role`: trigger + GRANT di colonna, così nessuno può autopromuoversi ad admin via PostgREST. Va applicato dopo `schema-admin-role.sql`.
 
 Esegui lo schema scelto (Supabase SQL Editor o `supabase db push`) — **rieseguilo dopo ogni aggiornamento** (idempotente).
 

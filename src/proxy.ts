@@ -348,11 +348,24 @@ export async function proxy(request: NextRequest) {
     // Riusa il client della resolveSession (uno per richiesta): prima ricreava
     // un secondo client con `cookies()` di next/headers, che nel proxy NON è
     // disponibile — la query falliva ogni volta e il check girava a vuoto.
+    const SETUP_EXEMPT_PATHS = [
+      // Il setup stesso (ovvio) e le superfici che restano usabili senza:
+      // l'account (cancellare/refare l'onboarding) e le integrazioni, che è
+      // la destinazione dei callback OAuth in corso non interrompibile.
+      "/onboarding",
+      "/account",
+      "/dashboard/integrations",
+    ];
+    const setupExempt = SETUP_EXEMPT_PATHS.some(
+      (prefix) => pathname === prefix || pathname.startsWith(prefix + "/"),
+    );
     if (!isAuthRoute && !pathname.startsWith("/api/")) {
       try {
         const { data: profile } = await supabase
           .from("profiles")
-          .select("auth_method_completed, role")
+          .select(
+            "auth_method_completed, role, onboarding_decided, onboarding_completed_at, onboarding_skipped",
+          )
           .eq("id", user.id)
           .maybeSingle();
 
@@ -373,6 +386,34 @@ export async function proxy(request: NextRequest) {
           // Precompila l'email del waitlist-user: deve poter richiedere in un
           // clic il link di accesso (non conosce la password provvisoria).
           url.search = `reason=complete_account&email=${encodeURIComponent(user.email ?? "")}`;
+          url.hash = "";
+          const redirectRes = NextResponse.redirect(url);
+          return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
+        }
+
+        // ─── Guard setup guidato ──────────────────────────────────────────
+        // Solo i profili con `onboarding_decided = false` vengono accompagnati
+        // a /onboarding (i profili esistenti al deploy sono marcati true dalla
+        // migrazione: nessuno già attivo viene bloccato). Fail-open su errore
+        // di query: niente guardomania che manda in loop la piattaforma.
+        const onboarding = profile as {
+          onboarding_decided?: boolean | null;
+          onboarding_completed_at?: string | null;
+          onboarding_skipped?: boolean | null;
+        } | null;
+        const needsSetup =
+          !setupExempt &&
+          Boolean(profile) &&
+          onboarding?.onboarding_decided === false &&
+          !onboarding?.onboarding_completed_at &&
+          !onboarding?.onboarding_skipped;
+        if (needsSetup) {
+          const url = request.nextUrl.clone();
+          url.pathname = "/onboarding";
+          // Se l'utente stava aprendo una pagina precisa (es. /chat?agent=…),
+          // al termine del setup ci torniamo. Lunghezza difensiva.
+          const returnTo = pathname + request.nextUrl.search;
+          url.search = returnTo.length <= 300 ? `returnTo=${encodeURIComponent(returnTo)}` : "";
           url.hash = "";
           const redirectRes = NextResponse.redirect(url);
           return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;

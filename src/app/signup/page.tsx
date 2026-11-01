@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Home, Loader2, Mail, User } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
-import HeroBubbles from "@/components/HeroBubbles";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -227,9 +226,6 @@ export default function SignupPage() {
             "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%)",
         }}
       />
-
-      {/* Costellazioni fluttuanti di app e agenti ai lati del form */}
-      <HeroBubbles />
 
       <section className="relative z-10 flex min-h-dvh items-center justify-center px-4 py-6 sm:py-10">
         <div className="w-full max-w-md">

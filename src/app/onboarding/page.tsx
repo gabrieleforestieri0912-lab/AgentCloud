@@ -6,7 +6,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
 import { getEnabledAgentSlugs, AGENTS, localizeAgent } from "@/lib/agents";
 import { getLocale } from "@/lib/i18n/locale";
-import { getOnboardingCopy } from "@/lib/i18n/onboarding";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 import type { OnboardingAnswers } from "@/lib/onboarding/constants";
 import OnboardingClient from "./onboarding-client";
@@ -101,7 +100,6 @@ export default async function OnboardingPage(props: {
   return (
     <OnboardingClient
       locale={locale}
-      copy={getOnboardingCopy(locale)}
       agents={agents}
       eligibleSlugs={eligibleSlugs}
       ownedSlugs={ownedSlugs}

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { listTenants } from "@/lib/tenants";
+import { verifyAdminApiToken } from "@/lib/admin-token";
 
 export async function GET(req: Request) {
-  const token = process.env.ADMIN_API_TOKEN;
-  if (!token || req.headers.get("authorization") !== `Bearer ${token}`) {
+  if (!verifyAdminApiToken(req)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const url = new URL(req.url);

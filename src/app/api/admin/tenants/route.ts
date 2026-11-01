@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { listTenants, registerTenant } from "@/lib/tenants";
 import { logAudit } from "@/lib/audit";
+import { verifyAdminApiToken } from "@/lib/admin-token";
 
 function isAdmin(req: Request) {
-  const token = process.env.ADMIN_API_TOKEN;
-  return Boolean(token && req.headers.get("authorization") === `Bearer ${token}`);
+  return verifyAdminApiToken(req);
 }
 
 export async function GET(req: Request) {

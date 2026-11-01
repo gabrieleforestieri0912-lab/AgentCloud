@@ -17,7 +17,7 @@
  * - Movimento: preset di `prefers-reduced-motion` rispettato (fade senza slide).
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Sparkles, AlertCircle, Check, PartyPopper } from "lucide-react";
@@ -38,7 +38,7 @@ import {
 } from "@/lib/onboarding/constants";
 import { recommendAgents } from "@/lib/onboarding/recommendation";
 import type { Locale } from "@/lib/i18n/constants";
-import type { OnboardingCopy } from "@/lib/i18n/onboarding";
+import { getOnboardingCopy, type OnboardingCopy } from "@/lib/i18n/onboarding";
 
 type AgentCandidate = PickerAgent & {
   priceCents: number;
@@ -47,7 +47,6 @@ type AgentCandidate = PickerAgent & {
 
 type Props = {
   locale: Locale;
-  copy: OnboardingCopy;
   agents: AgentCandidate[];
   eligibleSlugs: string[];
   ownedSlugs: string[];
@@ -94,9 +93,122 @@ function starterPrompt(copy: OnboardingCopy, answers: OnboardingAnswers): string
   return copy.screen8.starterStudent;
 }
 
+/** Una voce selezionabile delle schermate a scelta singola/multipla. */
+type Option = {
+  id: string;
+  label: string;
+  hint?: string;
+  emoji?: string;
+};
+
+/**
+ * Gruppo di opzioni selezionabili — riusato da cinque schermate.
+ *
+ * Vive FUORI dal componente di proposito: dichiarato nel render sarebbe un
+ * componente nuovo a ogni render, quindi React smonterebbe e rimonterebbe i
+ * pulsanti a ogni cambio di stato (focus e animazioni persi) e lo segnala come
+ * errore (`react-hooks/static-components`). `useReducedMotion` si legge qui.
+ */
+function OptionGroup({
+  options,
+  values,
+  onToggle,
+  multi = false,
+  variant = "card",
+}: {
+  options: Option[];
+  values: string[];
+  onToggle: (id: string) => void;
+  multi?: boolean;
+  variant?: "card" | "chip" | "tool";
+}) {
+  const reducedMotion = useReducedMotion();
+  return (
+    <div
+      role={multi ? "group" : "radiogroup"}
+      aria-orientation="vertical"
+      className={
+        variant === "chip"
+          ? "flex flex-wrap gap-2"
+          : "grid gap-3 sm:grid-cols-2"
+      }
+    >
+      {options.map((option, index) => {
+        const selected = values.includes(option.id);
+        if (variant === "chip") {
+          return (
+            <motion.button
+              key={option.id}
+              type="button"
+              data-option-index={index}
+              role={multi ? undefined : "radio"}
+              aria-pressed={multi ? selected : undefined}
+              aria-checked={multi ? undefined : selected}
+              tabIndex={multi ? (selected ? 0 : -1) : undefined}
+              whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+              onClick={() => onToggle(option.id)}
+              className={`rounded-full border px-4 py-2.5 text-sm font-bold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                selected
+                  ? "border-brand-500/70 bg-brand-500/15 text-brand-200"
+                  : "border-white/10 bg-neutral-900 text-neutral-200 hover:border-white/25 hover:bg-neutral-800"
+              }`}
+            >
+              {option.label}
+            </motion.button>
+          );
+        }
+        return (
+          <motion.button
+            key={option.id}
+            type="button"
+            data-option-index={index}
+            role={multi ? undefined : "radio"}
+            aria-pressed={multi ? selected : undefined}
+            aria-checked={multi ? undefined : selected}
+            whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+            onClick={() => onToggle(option.id)}
+            className={`group relative flex items-start gap-3 rounded-2xl border p-4 text-left transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+              variant === "tool" ? "items-center" : ""
+            } ${
+              selected
+                ? "border-brand-500/60 bg-brand-500/10 shadow-lg shadow-brand-500/10"
+                : "border-white/10 bg-neutral-900 hover:border-white/20 hover:bg-neutral-800/60"
+            }`}
+          >
+            <span
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${
+                variant === "tool" && !option.emoji
+                  ? "" // il logo brand è già colorato dal suo SVG
+                  : selected ? "bg-brand-500/15" : "bg-white/5"
+              }`}
+            >
+              {option.emoji ? <span aria-hidden>{option.emoji}</span> : null}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className={`block font-bold ${variant === "tool" ? "text-sm" : "text-[15px]"} text-white`}>
+                {option.label}
+              </span>
+              {option.hint && (
+                <span className="mt-0.5 block text-xs leading-relaxed text-neutral-400">{option.hint}</span>
+              )}
+            </span>
+            <span
+              aria-hidden
+              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                selected ? "border-brand-400 bg-brand-500 text-white" : "border-white/20"
+              }`}
+            >
+              {selected && <Check size={12} strokeWidth={3} />}
+            </span>
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function OnboardingClient({
   locale,
-  copy,
   agents,
   eligibleSlugs,
   ownedSlugs,
@@ -108,10 +220,22 @@ export default function OnboardingClient({
 }: Props) {
   const router = useRouter();
   const reducedMotion = useReducedMotion();
+  // I testi si risolvono QUI, non nel server component: `copy` contiene anche
+  // funzioni (nav.stepOf, screen6.languageDefault, screen8.returnNote) e React
+  // non serializza le funzioni nelle props server → client (la pagina andava in
+  // 500 con "Functions cannot be passed directly to Client Components").
+  const copy = getOnboardingCopy(locale);
 
   const [step, setStep] = useState(() => Math.min(Math.max(initialStep, 0), TOTAL - 1));
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [answers, setAnswers] = useState<OnboardingAnswers>(initialAnswers);
+  // Ripresa a metà: quello che è già stato salvato vince sempre. Chi arriva
+  // per la prima volta parte però col nome del profilo (Google/email) già
+  // scritto — è il senso dell'avviso "Arriva da Google: cambialo pure".
+  const [answers, setAnswers] = useState<OnboardingAnswers>(() =>
+    initialAnswers.displayName || !initialName
+      ? initialAnswers
+      : { ...initialAnswers, displayName: initialName },
+  );
   // Slug scelto per il default; null = schermata 7 non ancora toccata.
   const [defaultAgent, setDefaultAgent] = useState<string | null>(
     typeof initialAnswers.defaultAgentSlug === "string" ? initialAnswers.defaultAgentSlug : null,
@@ -122,16 +246,14 @@ export default function OnboardingClient({
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [leaving, setLeaving] = useState<"chat" | "dashboard" | null>(null);
 
-  // Patch sempre COMPLETA: le risposte accumulato si riflettono tutte a ogni
-  // POST — un retry automatico non dipende da stati intermediali persi.
-  const answersRef = useRef(answers);
-  answersRef.current = answers;
-
+  // Patch sempre COMPLETA: le risposte accumulate si riflettono tutte a ogni
+  // POST — un retry automatico non dipende da stati intermedi persi. Lo stato
+  // arriva dalla closure di `answers` (niente ref scritto durante il render).
   const persist = useCallback(async (stepIndex: number, extra: OnboardingPatch = {}, action?: "complete" | "skip") => {
     setSaveNotice(null);
     const body = JSON.stringify({
       step: stepIndex,
-      patch: { ...answersRef.current, ...extra },
+      patch: { ...answers, ...extra },
       ...(action ? { action } : {}),
     });
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -147,8 +269,8 @@ export default function OnboardingClient({
         // Slug non valido restituito dal server: si accetta, senza default.
         if (data?.warning === "defaultAgentSlug_invalid") {
           setDefaultAgent("");
-          if (typeof answersRef.current.defaultAgentSlug !== "undefined") {
-            answersRef.current.defaultAgentSlug = "";
+          if (typeof answers.defaultAgentSlug !== "undefined") {
+            setAnswers((prev) => ({ ...prev, defaultAgentSlug: "" }));
           }
           return true;
         }
@@ -159,7 +281,7 @@ export default function OnboardingClient({
     }
     setSaveNotice(copy.nav.saveError);
     return false;
-  }, [copy]);
+  }, [answers, copy]);
 
   /** Avanza a passo successivo, con persistenza e senza doppioni. */
   const goNext = useCallback(async () => {
@@ -267,111 +389,6 @@ export default function OnboardingClient({
     saveDefaultAgent(slug);
     await persist(TOTAL - 1, { defaultAgentSlug: slug }, "complete");
     router.push("/dashboard");
-  }
-
-  // ── Opzioni selezionabili (riusata da 5 schermate) ───────────────────────
-  type Option = {
-    id: string;
-    label: string;
-    hint?: string;
-    emoji?: string;
-  };
-
-  function OptionGroup({
-    options,
-    values,
-    onToggle,
-    multi = false,
-    variant = "card",
-  }: {
-    options: Option[];
-    values: string[];
-    onToggle: (id: string) => void;
-    multi?: boolean;
-    variant?: "card" | "chip" | "tool";
-  }) {
-    return (
-      <div
-        role={multi ? "group" : "radiogroup"}
-        aria-orientation="vertical"
-        className={
-          variant === "chip"
-            ? "flex flex-wrap gap-2"
-            : "grid gap-3 sm:grid-cols-2"
-        }
-      >
-        {options.map((option, index) => {
-          const selected = values.includes(option.id);
-          if (variant === "chip") {
-            return (
-              <motion.button
-                key={option.id}
-                type="button"
-                data-option-index={index}
-                role={multi ? undefined : "radio"}
-                aria-pressed={multi ? selected : undefined}
-                aria-checked={multi ? undefined : selected}
-                tabIndex={multi ? (selected ? 0 : -1) : undefined}
-                whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-                onClick={() => onToggle(option.id)}
-                className={`rounded-full border px-4 py-2.5 text-sm font-bold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
-                  selected
-                    ? "border-brand-500/70 bg-brand-500/15 text-brand-200"
-                    : "border-white/10 bg-neutral-900 text-neutral-200 hover:border-white/25 hover:bg-neutral-800"
-                }`}
-              >
-                {option.label}
-              </motion.button>
-            );
-          }
-          return (
-            <motion.button
-              key={option.id}
-              type="button"
-              data-option-index={index}
-              role={multi ? undefined : "radio"}
-              aria-pressed={multi ? selected : undefined}
-              aria-checked={multi ? undefined : selected}
-              whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-              onClick={() => onToggle(option.id)}
-              className={`group relative flex items-start gap-3 rounded-2xl border p-4 text-left transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
-                variant === "tool" ? "items-center" : ""
-              } ${
-                selected
-                  ? "border-brand-500/60 bg-brand-500/10 shadow-lg shadow-brand-500/10"
-                  : "border-white/10 bg-neutral-900 hover:border-white/20 hover:bg-neutral-800/60"
-              }`}
-            >
-              <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${
-                  variant === "tool" && !option.emoji
-                    ? "" // il logo brand è già colorato dal suo SVG
-                    : selected ? "bg-brand-500/15" : "bg-white/5"
-                }`}
-              >
-                {option.emoji ? <span aria-hidden>{option.emoji}</span> : null}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className={`block font-bold ${variant === "tool" ? "text-sm" : "text-[15px]"} text-white`}>
-                  {option.label}
-                </span>
-                {option.hint && (
-                  <span className="mt-0.5 block text-xs leading-relaxed text-neutral-400">{option.hint}</span>
-                )}
-              </span>
-              <span
-                aria-hidden
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                  selected ? "border-brand-400 bg-brand-500 text-white" : "border-white/20"
-                }`}
-              >
-                {selected && <Check size={12} strokeWidth={3} />}
-              </span>
-            </motion.button>
-          );
-        })}
-      </div>
-    );
   }
 
   // ── Costruzione contenuto schermata corrente ─────────────────────────────

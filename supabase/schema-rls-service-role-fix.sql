@@ -1,52 +1,3 @@
--- =============================================================================
--- Fix RLS — policy "Service role" senza `to service_role`
---
--- Motivo (documentato in supabase/schema.sql:110-115): una policy
--- `for all using (true)` SENZA la clausola `to service_role` vale per TUTTI
--- i ruoli, incluso `anon` e `authenticated`. Significa che chiunque fosse
--- loggato (o anche anonimo) poteva leggere, modificare ed eliminare le righe
--- di TUTTI i tenant su queste tabelle:
---
---   * tenant_integrations, shopify_connections, google_connections  → token
---     OAuth cifrati + metadata e stato delle connessioni altrui
---   * conversation_agents                                          → associazioni chat
---   * waitlist_referral_codes / referrals / social_actions         → codici e crediti
---   * profiles (policy duplicata in schema-waitlist.sql, più debole
---     dell'originale di schema.sql)
---   * subscriptions, user_agents, agent_runs, agent_notifications,
---     carts, cart_items → copie DB PRE-d536f67 di schema.sql: la versione
---     corretta del file è nel repository ma non è mai stata rieseguita
---     sul database
---   * waitlist_points (view) → una vista di Postgres gira con i diritti
---     del proprietario (postgres), che la RLS non filtra: con il grant
---     di default esposta a anon, mostrava email e punti di tutta la
---     waitlist senza autenticazione
---
--- Verificato sul database di produzione il 2026-10-31 con la anon key:
---   * 12 tabelle leggibili e scrivibili da anon (probe di scrittura:
---     l'insert passava la RLS e fermava solo il NOT NULL);
---   * la view waitlist_points restituiva 21 email.
--- Le tabelle conversation_agents e waitlist_referrals erano vuote e quindi
--- non osservabili in lettura, ma hanno la stessa policy rotta nei file.
---
--- I token restano cifrati a lato applicazione (AES-256-GCM, chiave server):
--- l'esposizione non è in chiaro, ma il danno resta (lettura metadata
--- cross-tenant, distruzione/tampering, bypass di disconnessioni).
---
--- File idempotente: enable RLS + drop + recreate con la variante corretta.
--- Applicarlo DOPO gli schema-*.sql di riferimento (altrimenti i file
--- originali riscrivono la versione rotta se re-applicati).
---
--- Nota: su Supabase il service role ha BYPASSRLS, quindi la policy è di
--- fatto documentazione — ma va resa corretta lo stesso: senza `to
--- service_role` il problema non riguarda il service role, riguarda TUTTI.
--- Le policy per-utente ("Users can …") vengono ricreate nella forma
--- canonica di schema.sql: se nel DB mancano, altrimenti gli utenti
--- perderebbero l'accesso alle proprie righe dopo il fix.
--- =============================================================================
-
--- 0. RLS attiva su tutte le tabelle toccate (se già attiva non fa nulla;
---    se qualcuna fosse rimasta senza RLS, le policy da sole non bastano)
 alter table public.tenant_integrations      enable row level security;
 alter table public.shopify_connections      enable row level security;
 alter table public.google_connections       enable row level security;
@@ -247,12 +198,4 @@ create policy "Service role can manage cart_items"
   using (true)
   with check (true);
 
--- 15. waitlist_points (view, schema-waitlist-ranking.sql:153)
--- Una vista Postgres esegue le query come il suo proprietario (postgres),
--- che la RLS non filtra: con il grant di default a anon la view restituiva
--- email + punti di TUTTA la waitlist a chiunque. Nessun codice la legge
--- direttamente (grep: zero `.from("waitlist_points")` in src) — il posto
--- di giusto sono le RPC security definer (waitlist_ranking,
--- waitlist_leaderboard_preview) che mascherano le email e restano
--- invariate: girano come postgres, proprietario della view.
 revoke select on public.waitlist_points from anon, authenticated;

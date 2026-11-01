@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { verifyCronOrAdminToken } from "@/lib/admin-token";
 import {
   executeBackgroundRun,
   finalizeAbandonedRun,
@@ -49,22 +50,10 @@ const RETRY_BASE_DELAY_MS = 5_000;
 const RETRY_MAX_DELAY_MS = 15 * 60_000;
 
 function authorized(request: Request): boolean {
-  const cronToken = process.env.CRON_SECRET;
-  const adminToken = process.env.ADMIN_API_TOKEN;
-  const authHeader = request.headers.get("authorization") || "";
   // Vercel Cron invoca i suoi endpoint con questo header (non con Bearer):
   // accettato SE il valore combacia con CRON_SECRET — stesso segreto, canale
   // diverso (la produzione gira su Vercel, il cron può arrivare da lì).
-  const vercelCron = request.headers.get("x-vercel-cron-authorization") || "";
-  return (
-    (cronToken !== undefined &&
-      cronToken !== "" &&
-      authHeader === `Bearer ${cronToken}`) ||
-    (cronToken !== undefined && cronToken !== "" && vercelCron === cronToken) ||
-    (adminToken !== undefined &&
-      adminToken !== "" &&
-      authHeader === `Bearer ${adminToken}`)
-  );
+  return verifyCronOrAdminToken(request, { allowVercelCronHeader: true });
 }
 
 function intParam(

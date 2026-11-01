@@ -761,25 +761,31 @@ export default function ChatInterface({
       setInviteCopied(true);
       window.setTimeout(() => setInviteCopied(false), 2000);
     };
+    // Fallback select + execCommand: serve sia dove la Clipboard API non
+    // esiste (context non secure, webview) sia quando writeText RIFIUTA
+    // (permesso negato, documento non focalizzato). Prima il rifiuto finiva
+    // in un catch silenzioso: l'utente cliccava "Copia link" e non succedeva
+    // nulla, senza alcun indizio.
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        done();
+      } catch {
+        // Il link resta visibile nel banner: l'utente può copiarlo a mano.
+      }
+      document.body.removeChild(ta);
+    };
     if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(url).then(done).catch(() => {});
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
       return;
     }
-    // Fallback dove la Clipboard API non c'è (context non secure, webview):
-    // select + execCommand, stessa procedura dei link di condivisione.
-    const ta = document.createElement("textarea");
-    ta.value = url;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      done();
-    } catch {
-      // Il link resta visibile nel banner: l'utente può copiarlo a mano.
-    }
-    document.body.removeChild(ta);
+    fallback();
   }, [dailyLimit]);
   // Id dell'ultimo messaggio utente inviato: la sua bolla entra con
   // l'animazione `animate-msg-send` (si azzera da sola dopo l'animazione).

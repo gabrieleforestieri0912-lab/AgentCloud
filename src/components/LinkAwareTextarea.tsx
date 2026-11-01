@@ -27,12 +27,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { splitComposerSegments } from "@/lib/link-segments";
 import { highlightCode, loadHighlighter, type Highlighter } from "@/lib/code-highlight";
 
-// Su SSR useLayoutEffect non fa nulla e React lo segnala: lato server uso
-// useEffect, lato client useLayoutEffect (prima del paint, così il livello
-// speculare è già allineato).
-const useIsomorphicLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
 /** Escape minimo per il testo che NON passa da highlight.js (già escaped). */
 function escapeHtml(text: string): string {
   return text
@@ -116,7 +110,7 @@ export default function LinkAwareTextarea({
 
   // Allinea il livello speculare al textarea: copia i valori calcolati
   // (padding, font, wrapping) e tiene sincronizzato lo scroll.
-  useIsomorphicLayoutEffect(() => {
+  useLayoutEffect(() => {
     const ta = inputRef?.current;
     const mirror = mirrorRef.current;
     if (!ta || !mirror) return;
@@ -164,7 +158,7 @@ export default function LinkAwareTextarea({
                 aria-hidden="true"
                 // Stesso font del textarea (copiato nel livello): cambiare
                 // famiglia/dimensione disallineerebbe caret e righe.
-                className="hljs rounded-lg bg-white/[0.06] text-neutral-200"
+                className="hljs rounded-lg bg-white/6 text-neutral-200"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             ) : (

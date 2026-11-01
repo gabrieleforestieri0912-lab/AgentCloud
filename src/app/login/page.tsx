@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Home, Loader2, Mail } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
-import HeroBubbles from "@/components/HeroBubbles";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
 import { t } from "@/lib/i18n/dictionaries";
@@ -492,9 +491,6 @@ export default function LoginPage() {
             "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%)",
         }}
       />
-
-      {/* Costellazioni fluttuanti di app e agenti ai lati del form */}
-      <HeroBubbles />
 
       {/* Torna alla home — fissato in alto a sinistra della pagina.
           Su questa pagina la navbar non è renderizzata. */}

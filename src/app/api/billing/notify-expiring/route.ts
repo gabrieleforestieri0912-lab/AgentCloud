@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { verifyCronOrAdminToken } from "@/lib/admin-token";
 import { notifyAllExpiringSubscriptions } from "@/lib/billing/subscription-notifications";
 import { getLocale } from "@/lib/i18n/locale";
 
@@ -21,18 +22,7 @@ import { getLocale } from "@/lib/i18n/locale";
  * query `?token=` è disabilitato (finirebbe nei log/proxy).
  */
 function authorized(request: Request): boolean {
-  const cronToken = process.env.CRON_SECRET;
-  const adminToken = process.env.ADMIN_API_TOKEN;
-  const authHeader = request.headers.get("authorization") || "";
-
-  return (
-    (cronToken !== undefined &&
-      cronToken !== "" &&
-      authHeader === `Bearer ${cronToken}`) ||
-    (adminToken !== undefined &&
-      adminToken !== "" &&
-      authHeader === `Bearer ${adminToken}`)
-  );
+  return verifyCronOrAdminToken(request);
 }
 
 async function handle(request: Request) {

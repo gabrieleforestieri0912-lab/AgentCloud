@@ -8,9 +8,12 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import AccountClient from "./account-client";
 import SettingsClient from "../settings/settings-client";
 import SettingsShell from "@/components/SettingsShell";
+import SetupPreferences from "@/components/SetupPreferences";
 import { listShopifyConnections } from "@/lib/shopify/connections";
 import { getGoogleConnectionSummary } from "@/lib/google/connections";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
+import { getEnabledAgentSlugs, AGENTS, localizeAgent } from "@/lib/agents";
 import { KeyRound } from "lucide-react";
 
 export default async function AccountPage() {
@@ -33,8 +36,7 @@ export default async function AccountPage() {
   let shopifyShops: string[] = [];
   let googleEmail: string | null = null;
 
-  const db = createAdminClient();
-  if (db) {
+  const db = createAdminClient();  if (db) {
     const { data: agents } = await db
       .from("user_agents")
       .select("agent_slug")
@@ -49,6 +51,54 @@ export default async function AccountPage() {
   googleEmail = g?.googleEmail ?? null;
 
   const dict = getDictionary(locale);
+
+  // ── Sezione "Chat" (Impostazioni) ─────────────────────────────────────────
+  // Agente predefinito, tono, lingua e rifare-onboarding: i valori iniziali
+  // vengono dal profilo (onboarding + KV della chat). Gli agenti proposti
+  // sono quelli online o posseduti, localizzati: stessi criteri dell'onboarding.
+  const ownedAccountAgents = await getOwnedAgentSlugs(user.id, user);
+  const accountAgents = Array.from(
+    new Set([...getEnabledAgentSlugs(), ...ownedAccountAgents]),
+  )
+    .map((slug) => {
+      const catalog = AGENTS.find((a) => a.slug === slug);
+      const localized = catalog ? localizeAgent(catalog, locale) : null;
+      return {
+        slug,
+        name: localized?.name ?? slug,
+        shortName: localized?.shortName ?? slug,
+        category: (localized?.category ?? "") as string,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const accountProfile = db
+    ? (
+        await db
+          .from("profiles")
+          .select("onboarding")
+          .eq("id", user.id)
+          .maybeSingle()
+      ).data as { onboarding?: Record<string, unknown> } | null
+    : null;
+  const savedAnswers = (accountProfile?.onboarding ?? {}) as {
+    defaultAgentSlug?: string;
+    tone?: string;
+    language?: string;
+  };
+  // Il default attivo lo decide la KV della chat (fonte che la chat legge
+  // davvero); profiles.onboarding è solo la copia di comodo.
+  let kvDefaultAgent = "";
+  if (db) {
+    const { data: pref } = await db
+      .from("user_preferences")
+      .select("value")
+      .eq("user_id", user.id)
+      .eq("key", "agentcloud_chat_default_agent")
+      .maybeSingle();
+    kvDefaultAgent = typeof pref?.value === "string" ? pref.value : "";
+  }
+  const initialDefaultAgent =
+    kvDefaultAgent || savedAnswers.defaultAgentSlug || "";
 
   return (
     <SettingsShell email={email} account={accountIdentityFromUser(user)}>
@@ -95,6 +145,14 @@ export default async function AccountPage() {
 
           {/* Preferenze: lingua, notifiche, aspetto, privacy e dati */}
           <div id="preferences" className="mt-8 scroll-mt-24">
+            {/* Chat: agente predefinito, tono/lingua, rifai onboarding */}
+            <SetupPreferences
+              initialDefaultAgent={initialDefaultAgent}
+              initialTone={savedAnswers.tone ?? ""}
+              initialLanguage={savedAnswers.language ?? ""}
+              agents={accountAgents}
+            />
+            <div className="h-8" />
             <SettingsClient isMock={false} email={email} />
           </div>
         </div>
