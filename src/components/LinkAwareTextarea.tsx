@@ -40,6 +40,8 @@ export type LinkAwareTextareaProps = {
   onChange: (value: string) => void;
   onKeyDown?: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
   onPaste?: (e: React.ClipboardEvent<HTMLTextAreaElement>) => void;
+  onFocus?: () => void;
+  readOnly?: boolean;
   placeholder?: string;
   /** Classi del textarea (padding, colore di sfondo, placeholder…). */
   className?: string;
@@ -57,6 +59,8 @@ export default function LinkAwareTextarea({
   onChange,
   onKeyDown,
   onPaste,
+  onFocus,
+  readOnly,
   placeholder,
   className = "",
   wrapperClassName = "",
@@ -195,6 +199,8 @@ export default function LinkAwareTextarea({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={onKeyDown}
         onPaste={onPaste}
+        onFocus={onFocus}
+        readOnly={readOnly}
         placeholder={placeholder}
         rows={rows}
         aria-label={ariaLabel}
