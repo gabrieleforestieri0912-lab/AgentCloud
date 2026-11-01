@@ -673,16 +673,6 @@ export default function HeroSection() {
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                             <circle cx="12" cy="7" r="4" />
                           </svg>
-                          {accountAvatarUrl && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={accountAvatarUrl}
-                              alt=""
-                              referrerPolicy="no-referrer"
-                              className="absolute inset-0 h-full w-full object-cover"
-                              onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
-                            />
-                          )}
                         </div>
                       )}
                     </div>
