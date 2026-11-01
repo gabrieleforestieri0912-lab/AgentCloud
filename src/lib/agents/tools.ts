@@ -76,6 +76,7 @@ import {
   formatEditorialCalendarMarkdown,
   schedulePost,
 } from "@/lib/tools/social";
+import { buildPresentationHtml, PALETTES } from "@/lib/presentation";
 
 export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
   web_search: {
@@ -1114,6 +1115,32 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
     },
   },
 
+  create_presentation: {
+    name: "create_presentation",
+    description:
+      "Create a premium presentation deck (self-contained HTML, 16:9, keyboard navigation, speaker notes, PDF export). Call it with the design system and the slide content, then deliver the result: reproduce the returned HTML EXACTLY inside one <agentcloud_file id=\"deck-slug\" name=\"deck-slug.html\" type=\"html\" title=\"...\"> block at the end of your message, with 1-2 intro sentences before it. Never paste the HTML as visible text. Act as an art director: one message-title per slide, message-titles not labels, never empty filler slides.",
+    input_schema: {
+      type: "object",
+      properties: {
+        title: { type: "string", description: "Deck title (used as <title> and cover)" },
+        subtitle: { type: "string", description: "Optional deck subtitle / one-line context" },
+        author: { type: "string", description: "Optional author or team shown on the cover" },
+        palette: {
+          type: "string",
+          description: `Visual direction. One of: ${Object.keys(PALETTES).join(", ")}. Pick the one that fits the topic and tone — never randomly.`,
+        },
+        lang: { type: "string", description: "UI language: it, en, es, de, fr (default it)" },
+        slides: {
+          type: "array",
+          description:
+            "2-30 slides. Each: {layout, title, subtitle?, body?, items?, columns?, chart?, callout?, value?, action?, attribution?, notes?, tone?}. Layouts and their fields: cover {title, subtitle?, author via deck}; section {title, subtitle?}; big-statement {title, subtitle?, body?}; big-number {value, title, subtitle?}; split {title, subtitle?, body?, items[0]={title,text}}; cards {title, subtitle?, items[2-4]={title,text}}; timeline {title, items[2-6]={title,text}}; comparison {title, columns[2]={heading, points[]}}; chart {title, chart[2-8]={label,value,highlight?}, callout?}; quote {title=quote, attribution?}; closing {title, subtitle?, body?, action={label,url?}}. Every slide except cover/section needs a MESSAGE-title (e.g. \"Sales grew 40%\", never a bare label like \"Results\"). notes = 2-4 speaker sentences, always fill them. tone: dark|light, omit to alternate automatically.",
+          items: { type: "object" },
+        },
+      },
+      required: ["title", "slides"],
+    },
+  },
+
   create_artifact: {
     name: "create_artifact",
     description:
@@ -1597,6 +1624,38 @@ export async function executeTool(
       const lang = typeof input.lang === "string" ? input.lang : "it";
       const r = buildFlashcardsHtml({ title, cards, lang });
       if (!r.ok) return r.error;
+      return r.html;
+    }
+
+    case "create_presentation": {
+      // L'input arriva come JSON dal modello: slides è array nativo o stringa.
+      const raw = (input as unknown as Record<string, unknown>).slides;
+      let slides: unknown = raw;
+      if (typeof slides === "string" && slides.trim()) {
+        try {
+          slides = JSON.parse(slides);
+        } catch {
+          return "create_presentation requires slides as an array of slide objects.";
+        }
+      }
+      // Il builder valida layout, palette e contrasto, e restituisce errori
+      // leggibili: un deck rotto non viene mai consegnato come finito.
+      const r = buildPresentationHtml({
+        title: input.title,
+        subtitle: input.subtitle,
+        author: input.author,
+        palette: input.palette,
+        lang: input.lang,
+        slides,
+      });
+      if (!r.ok) return r.error;
+      try {
+        logAudit("tool_exec_success", {
+          tool: "create_presentation",
+          slideCount: r.slideCount,
+          palette: r.palette,
+        });
+      } catch {}
       return r.html;
     }
 

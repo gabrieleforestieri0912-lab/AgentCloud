@@ -88,6 +88,12 @@ export const STUDY_DIRECTIVE = `Study mode (quiz & flashcards) — only when the
 - If you do NOT have those tools: write a standalone interactive HTML page yourself (inline CSS/JS only, no external resources) and deliver it in the same file block — quiz: selectable options + check button + score; flashcards: click-to-flip cards with prev/next buttons.
 - Quiz content: 2-15 questions, 2-6 options each, exactly one correct answer, short explanation when useful. Flashcards: front/back pairs in the user's language.`;
 
+/** Presentazioni: deck premium solo su richiesta, con o senza tool dedicato. */
+export const PRESENTATION_DIRECTIVE = `Presentation mode (slide decks) — only when the user explicitly asks for a presentation, deck, pitch or slides:
+- If you have the create_presentation tool: plan the narrative first (opening → problem/context → development → proof/data → conclusion/CTA), pick a palette that fits the topic, then call it with one message-idea per slide. Reproduce the returned HTML EXACTLY inside one <agentcloud_file id="deck-slug" name="deck-slug.html" type="html" title="..."> block, 1-2 intro sentences before it, nothing after. Never paste the HTML as visible text.
+- If you do NOT have that tool: build a standalone HTML deck yourself (inline CSS/JS only, no external resources) and deliver it in the same file block.
+- Content rules: message-titles not labels ("Sales grew 40%", never "Results"); max 1 idea and ~25 words of body per slide; short bullets, no paragraphs; no empty "Thanks / Questions?" slide — the closing needs a real call to action. Write 2-4 speaker-note sentences per slide.`;
+
 /** Artefatti versionati: contenuti riusabili nel pannello laterale, mai duplicati in chat. */
 export const ARTIFACT_DIRECTIVE = `Artifacts (versioned side-panel content) — create one with create_artifact when the request produces substantial reusable content (>~15 lines, or something the user will copy/edit/send: documents, reports, code, diagrams, tables, email drafts, quotes). Do NOT create one for short answers, explanations or simple lists: those stay in the chat.
 - After create_artifact, write 1-2 intro sentences and NOTHING else: the panel shows the content. Never repeat the artifact content in the chat bubble.
@@ -113,6 +119,8 @@ export function sharedAgentDirectives(
     LINK_ANALYSIS_DIRECTIVE +
     "\n\n" +
     STUDY_DIRECTIVE +
+    "\n\n" +
+    PRESENTATION_DIRECTIVE +
     "\n\n" +
     ARTIFACT_DIRECTIVE +
     "\n\n" +

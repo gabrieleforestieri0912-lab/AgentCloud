@@ -40,6 +40,7 @@ export const SIDE_EFFECT_TOOLS: ReadonlySet<string> = new Set([
   "update_artifact",
   "flashcards_create",
   "quiz_create",
+  "create_presentation",
   "run_python",
   // Shopify / WooCommerce (scrittura)
   "shopify_create_product",
