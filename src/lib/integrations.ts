@@ -180,11 +180,6 @@ export const INTEGRATIONS: Integration[] = [
     available: false,
     description: "Messaggi e template",
   },
-    category: "Video",
-    agentSlug: "community-manager",
-    available: false,
-    description: "Canale YouTube, commenti e analytics",
-  },
   {
     name: "YouTube",
     brand: "youtube",
@@ -193,6 +188,7 @@ export const INTEGRATIONS: Integration[] = [
     available: false,
     description: "Canale YouTube, commenti e analytics",
   },
+  {
     name: "HubSpot",
     brand: "hubspot",
     category: "CRM",

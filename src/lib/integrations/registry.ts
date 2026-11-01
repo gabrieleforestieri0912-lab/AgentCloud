@@ -16,6 +16,24 @@ import { microsoftOutlookProvider } from "./providers/microsoftOutlook";
 import { googleDocsProvider } from "./providers/googleDocs";
 import { googleFormsProvider } from "./providers/googleForms";
 import { googleAnalyticsProvider } from "./providers/googleAnalytics";
+import { googleBusinessProfileProvider } from "./providers/googleBusinessProfile";
+import { googleYoutubeProvider } from "./providers/googleYoutube";
+import { linkedinProvider } from "./providers/linkedin";
+import { whatsappBusinessProvider } from "./providers/whatsappBusiness";
+import { zohoCrmProvider } from "./providers/zohoCrm";
+import { discordProvider } from "./providers/discord";
+import { facebookPagesProvider } from "./providers/facebookPages";
+import { metaInstagramProvider } from "./providers/metaInstagram";
+import { telegramProvider } from "./providers/telegram";
+import { prestashopProvider } from "./providers/prestashop";
+import { eventbriteProvider } from "./providers/eventbrite";
+import { resendProvider } from "./providers/resend";
+import { brevoProvider } from "./providers/brevo";
+import { mailerliteProvider } from "./providers/mailerlite";
+import { typeformProvider } from "./providers/typeform";
+import { freshdeskProvider } from "./providers/freshdesk";
+import { crispProvider } from "./providers/crisp";
+import { tidioProvider } from "./providers/tidio";
 
 /**
  * Mappa adapter: `Record<ImplementedProvider, IntegrationProvider>` è
@@ -45,6 +63,24 @@ const registry: Record<ImplementedProvider, IntegrationProvider> = {
   google_docs: googleDocsProvider,
   google_forms: googleFormsProvider,
   google_analytics: googleAnalyticsProvider,
+  google_business_profile: googleBusinessProfileProvider,
+  google_youtube: googleYoutubeProvider,
+  linkedin: linkedinProvider,
+  whatsapp_business: whatsappBusinessProvider,
+  zoho_crm: zohoCrmProvider,
+  discord: discordProvider,
+  facebook_pages: facebookPagesProvider,
+  meta_instagram: metaInstagramProvider,
+  telegram: telegramProvider,
+  prestashop: prestashopProvider,
+  eventbrite: eventbriteProvider,
+  resend: resendProvider,
+  brevo: brevoProvider,
+  mailerlite: mailerliteProvider,
+  typeform: typeformProvider,
+  freshdesk: freshdeskProvider,
+  crisp: crispProvider,
+  tidio: tidioProvider,
 };
 
 export function getProvider(provider: string): IntegrationProvider | null {
