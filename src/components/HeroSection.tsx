@@ -15,7 +15,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
-import HeroBubbles from "./HeroBubbles";
 import MarkdownText from "./MarkdownText";
 import DemoLimitModal from "./DemoLimitModal";
 import { useAccountSession, accountTooltipLabel } from "@/lib/use-account-session";
@@ -489,10 +488,6 @@ export default function HeroSection() {
 
       {/* Hairline decorativa in alto */}
       <div className="absolute inset-x-0 top-16 h-px bg-linear-to-r from-transparent via-brand-500/20 to-transparent" />
-
-      {/* Costellazioni fluttuanti ai lati dell'hero: aziende/app a sinistra,
-          avatar degli agenti a destra (nascoste sotto lg). */}
-      <HeroBubbles />
 
       {/* Wrapper flessibile esterno per schermi larghi */}
       <div
