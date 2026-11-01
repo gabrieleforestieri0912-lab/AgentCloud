@@ -45,6 +45,14 @@ export const INTEGRATIONS: Integration[] = [
     description: "Prenotazioni e disponibilità",
   },
   {
+    name: "YouTube",
+    brand: "youtube",
+    category: "Video",
+    agentSlug: "community-manager",
+    available: false,
+    description: "Canale YouTube, commenti e analytics",
+  },
+  {
     name: "HubSpot",
     brand: "hubspot",
     category: "CRM",
