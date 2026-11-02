@@ -1453,3 +1453,26 @@ html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(
 .chat-glass-bg {
   background: linear-gradient(135deg, #c8dff7 0%, #ddeeff 30%, #eef5ff 60%, #d0e8ff 100%);
 }
+
+/* -- Account Menu Popup Animation -- */
+@keyframes scale-up-menu {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-scaleUp {
+  animation: scale-up-menu 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fade-in-bg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fadeIn {
+  animation: fade-in-bg 0.4s ease forwards;
+}

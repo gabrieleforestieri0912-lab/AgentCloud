@@ -122,7 +122,7 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: [
         { url: "/agentcloud-transparent.png", sizes: "512x512", type: "image/png" },
-        { url: "/favicon.png", type: "image/png" },
+        { url: "/agentcloud-transparent.png", type: "image/png" },
       ],
       apple: "/agentcloud-transparent.png",
       shortcut: "/agentcloud-transparent.png",
