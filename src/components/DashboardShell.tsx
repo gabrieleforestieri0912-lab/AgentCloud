@@ -28,6 +28,7 @@ export default function DashboardShell({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [pendingApprovals, setPendingApprovals] = useState(0);
   const pathname = usePathname();
   const { dict } = useLanguage();
   const ds = dict.dashboardShell;
@@ -39,6 +40,18 @@ export default function DashboardShell({
         if (data.dashboard === false) setShowOnboarding(true);
       })
       .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const load = () => {
+      fetch("/api/agents/approvals?count=1")
+        .then((r) => r.json())
+        .then((data: { pending?: number }) => setPendingApprovals(data.pending ?? 0))
+        .catch(() => {});
+    };
+    load();
+    const id = setInterval(load, 30000);
+    return () => clearInterval(id);
   }, []);
 
   // Scroll lock del body mentre il drawer laterale è aperto su mobile.
@@ -140,6 +153,11 @@ export default function DashboardShell({
               >
                 <Icon size={13} className="shrink-0" />
                 {label}
+                {href === "/dashboard/approvals" && pendingApprovals > 0 && (
+                  <span className="ml-auto inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500/20 px-1.5 text-[10px] font-bold text-amber-300">
+                    {pendingApprovals}
+                  </span>
+                )}
               </Link>
             );
           })}

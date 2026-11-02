@@ -9,7 +9,7 @@ import { getSessionUser, createClient } from "@/lib/supabase/server";
  * vincola già a auth.uid()::text = tenant_id — il filtro esplicito è
  * ridondanza strutturale a difesa del codice.
  */
-export async function GET() {
+export async function GET(req: Request) {
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -17,6 +17,19 @@ export async function GET() {
   const client = await createClient();
   if (!client) {
     return NextResponse.json({ error: "db_unavailable" }, { status: 500 });
+  }
+
+  const url = new URL(req.url);
+  if (url.searchParams.get("count") === "1") {
+    const { count, error } = await client
+      .from("agent_approvals")
+      .select("id", { count: "exact", head: true })
+      .eq("tenant_id", user.id)
+      .eq("stato", "pending");
+    if (error) {
+      return NextResponse.json({ error: "db_unavailable" }, { status: 500 });
+    }
+    return NextResponse.json({ pending: count ?? 0 }, { headers: { "Cache-Control": "no-store" } });
   }
 
   const { data, error } = await client
