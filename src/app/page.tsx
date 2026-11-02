@@ -3,7 +3,6 @@ import HeroSection from "@/components/HeroSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import MarketplaceSection from "@/components/MarketplaceSection";
 import ProblemSolutionSection from "@/components/ProblemSolutionSection";
-import DashboardSection from "@/components/DashboardSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import IntegrationsSection from "@/components/IntegrationsSection";
 import UseCasesSection from "@/components/UseCasesSection";
@@ -43,7 +42,6 @@ export default async function Home() {
         <HowItWorksSection />
         <MarketplaceSection />
         <ProblemSolutionSection />
-        <DashboardSection />
         <FeaturesSection />
         <IntegrationsSection />
         <AppsSection />
