@@ -1477,12 +1477,13 @@ chat: {
     emailSubject: "Richiesta AgentCloud",
     followUpdates: "Seguici per gli aggiornamenti:",
     // Hero / nuova landing
-    heroTitleA: "Agenti AI che lavorano",
-    heroTitleB: "per la tua azienda.",
+    heroTitleA: "Il tuo e-commerce.",
+    heroTitleB: "Un team di agenti AI.",
     heroSub:
-      "Crea agenti AI che rispondono ai clienti, gestiscono email e automatizzano i workflow mentre tu dormi. Nessun codice.",
+      "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
     heroTrust: "Niente spam. Una sola email quando tocca a te. Disiscrizione in 1 click.",
-    heroCta: "Entra in waitlist",
+    heroCta: "Prova gratis 14 giorni",
+heroCta2: "Scopri gli agenti",
     heroJoined: "Sei in lista",
     demoLiveBadge: "Demo live",
     demoInputPlaceholder: "Chiedi all'agente...",

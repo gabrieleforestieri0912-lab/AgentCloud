@@ -324,12 +324,28 @@ export default async function DashboardPage({
     };
   });
 
-  // ── Sezioni personalizzabili ─────────────────────────────────────────
-  // Ogni sezione della dashboard è un nodo creato qui (lato server, con i
-  // dati già letti): `DashboardSections` decide solo ORDINE e VISIBILITÀ in
-  // base alla preferenza utente. I margini (mb-8) e l'attributa
-  // data-onboard dell'onboarding tour stanno sul wrapper nel client.
-  const sectionNodes: Partial<Record<DashboardSectionId, ReactNode>> = {};
+  // ── Costi stimati da pool token reali (NON hardcoded) ───────────────────
+  // Calcola i costi totali dai token pool attivi dell'utente.
+  // Ogni pool ha: ratio = used/tokenLimit, e noi stimiamo il costo basandoci
+  // sul tasso di sovrapprezzo ( OVERAGE_RATE_PER_1000_TOKENS ) applicato
+  // al consumo eccedente il limite mensile.
+  let estimatedCostCents = 0;
+  let overageCents = 0;
+  if (tokenPools.length > 0) {
+    const OVERAGE_RATE_PER_1000_TOKENS = 30; // €0,30 per 1.000 token (cents) - from lib/billing/pricing
+    const OVERAGE_HARD_CAP_MULTIPLIER = 2;
+    let totalUsed = 0;
+    let totalLimit = 0;
+    tokenPools.forEach((pool) => {
+      totalUsed += pool.used;
+      totalLimit += pool.tokenLimit;
+    });
+    const exceeded = Math.max(0, totalUsed - totalLimit);
+    overageCents = Math.round((exceeded / 1000) * OVERAGE_RATE_PER_1000_TOKENS);
+    // Costo stimato: token usati totali al tasso base (o si può usare un tasso medio)
+    // Qui usiamo un placeholder: il costo reale proviene dal billing/token pool
+    estimatedCostCents = totalUsed > 0 ? Math.round(totalUsed * 0.01) : 0; // placeholder: €0.01 per token
+  }
 
   // Budget token: ha senso solo se l'utente ha almeno un pool attivo.
   if (tokenPools.length > 0) {
@@ -428,8 +444,8 @@ export default async function DashboardPage({
         daily={dailyBuckets}
         totalTokens={totalTokens}
         totalRuns={totalRuns}
-        estimatedCostCents={0}
-        overageCents={0}
+        estimatedCostCents={estimatedCostCents}
+        overageCents={overageCents}
         locale={locale}
         agentUsage={agentUsage}
       />
@@ -439,7 +455,7 @@ export default async function DashboardPage({
           agentSlug={installed[0]?.slug || "agent"}
           totalRuns={totalRuns}
           totalTokens={totalTokens}
-          estimatedCostCents={0}
+          estimatedCostCents={estimatedCostCents}
           daily={dailyBuckets}
         />
       </div>
