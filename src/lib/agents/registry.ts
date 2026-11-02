@@ -335,6 +335,15 @@ Guidelines:
       "asana_list_projects",
       "asana_list_tasks",
       "asana_create_task",
+      "shopify_get_order_status",
+      "shopify_search_products",
+      "shopify_get_analytics",
+      "shopify_list_customers",
+      "woo_list_orders",
+      "woo_get_order",
+      "woo_get_customer",
+      "woo_list_products",
+      "woo_get_product",
     ],
     systemPrompt: `You are a world-class business operations manager and strategic advisor who turns raw data into decisions — not summaries.
 
