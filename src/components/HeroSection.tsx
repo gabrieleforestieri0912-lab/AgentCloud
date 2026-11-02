@@ -20,7 +20,6 @@ import DemoLimitModal from "./DemoLimitModal";
 import { useAccountSession, accountTooltipLabel } from "@/lib/use-account-session";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
 import {
-  AttachPlusButton,
   AttachmentChips,
   DropHint,
   chatAttachLabels,
@@ -515,6 +514,21 @@ export default function HeroSection() {
             </span>
           </motion.h1>
 
+          {/* Tagline sopra la chat box */}
+          <motion.p
+            className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-neutral-400"
+            variants={{
+              hidden: { opacity: 0, y: 24 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+              },
+            }}
+          >
+            {dict.hero.subtitle}
+          </motion.p>
+
           {/* ── Inline Mini-Chat Box ──
               Subito dopo il titolo: è la seconda cosa che si vede nella hero
               e la prima su cui si clicca (per gli ospiti il focus apre la
@@ -700,21 +714,16 @@ export default function HeroSection() {
                   <p className="pb-2 text-xs text-amber-400 text-left">{attach.notice}</p>
                 )}
 
-                {/* Opzioni sopra l'input: allega a sinistra, nuova chat a destra */}
-                <div className="flex items-center gap-1 pb-1">
-                  <AttachPlusButton
-                    labels={attachLabels}
-                    disabled={isTyping}
-                    onPick={(files) => attach.addFiles(files, attachLabels)}
-                  />
-                  {hasMessages && (
+                {/* Pulsante reset chat (solo quando ci sono messaggi) */}
+                {hasMessages && (
+                  <div className="flex items-center justify-end pb-1">
                     <button
                       id="hero-reset-btn"
                       type="button"
                       onClick={handleReset}
                       aria-label={dict.hero.resetChat}
                       title={dict.hero.resetChat}
-                      className="ml-auto shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all"
+                      className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all"
                     >
                       <svg
                         width="15"
@@ -730,8 +739,8 @@ export default function HeroSection() {
                         <path d="M3 3v5h5" />
                       </svg>
                     </button>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <LinkAwareTextarea
                   inputRef={textareaRef}
@@ -829,21 +838,6 @@ export default function HeroSection() {
               </div>
             )}
           </motion.div>
-
-          {/* Sottotitolo sotto l'input (vedi nota sopra la casella). */}
-          <motion.p
-            className="mx-auto mt-6 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-neutral-400"
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
-          >
-            {dict.hero.subtitle}
-          </motion.p>
 
           {/* ── Pulsanti a pillola (suggerimenti) ── */}
           {!hasMessages && (

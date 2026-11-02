@@ -227,7 +227,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
       <header
         className="fixed left-0 right-0 top-0 z-50"
       >
-        <div className="mx-auto mt-3 max-w-7xl 3xl:max-w-[1720px] px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12">
+        <div className="mt-3 px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10">
           <div className="flex h-16 items-center gap-6 rounded-full border border-white/10 bg-neutral-950 px-3 sm:px-6 shadow-lg shadow-black/20">
             <Link href="/" className="group flex shrink-0 items-center gap-2.5">
               <div className="relative h-9 w-9">
@@ -413,6 +413,27 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                 </div>
               ))}
 
+              {/* Link rapidi fissi: puntano alle sezioni complete */}
+              <div className="flex items-center gap-1 ml-2 border-l border-white/10 pl-3">
+                <Link
+                  href="/agents"
+                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  Agenti
+                </Link>
+                <Link
+                  href="/integrations"
+                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  Integrazioni
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  Prezzi
+                </Link>
+              </div>
             </nav>
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
