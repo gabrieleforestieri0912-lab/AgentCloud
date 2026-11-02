@@ -91,8 +91,8 @@ type TooltipPayloadEntry = { color?: string; name?: string; value: number };
 function CustomTooltip({ active, payload, label, locale }: { active?: boolean; payload?: TooltipPayloadEntry[]; label?: string; locale?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-neutral-900/95 backdrop-blur-xl px-4 py-3 shadow-xl">
-      <p className="text-xs font-bold text-white mb-1">{label}</p>
+    <div className="rounded-xl border border-white/80 bg-white/95 backdrop-blur-xl px-4 py-3 shadow-xl">
+      <p className="text-xs font-bold text-neutral-900 mb-1">{label}</p>
       {payload.map((entry: TooltipPayloadEntry, i: number) => (
         <p key={i} className="text-xs text-neutral-400">
           <span style={{ color: entry.color }} className="font-bold">
@@ -146,13 +146,13 @@ export default function DashboardCharts({
       {/* Stat cards row */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Runs */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+        <div className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
           <div className="flex items-center gap-3 mb-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15">
               <Activity size={18} className="text-brand-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-white">
+              <p className="text-2xl font-bold text-neutral-900">
                 {formatCompact(totalRuns, locale)}
               </p>
               <p className="text-xs text-neutral-500">
@@ -184,13 +184,13 @@ export default function DashboardCharts({
         </div>
 
         {/* Tokens */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+        <div className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
           <div className="flex items-center gap-3 mb-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/15">
               <Coins size={18} className="text-purple-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-white">
+              <p className="text-2xl font-bold text-neutral-900">
                 {formatCompact(totalTokens, locale)}
               </p>
               <p className="text-xs text-neutral-500">
@@ -204,13 +204,13 @@ export default function DashboardCharts({
         </div>
 
         {/* Cost */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+        <div className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
           <div className="flex items-center gap-3 mb-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15">
               <Zap size={18} className="text-emerald-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-white">
+              <p className="text-2xl font-bold text-neutral-900">
                 {formatCurrency(estimatedCostCents, locale)}
               </p>
               <p className="text-xs text-neutral-500">
@@ -224,13 +224,13 @@ export default function DashboardCharts({
         </div>
 
         {/* Overage */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+        <div className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
           <div className="flex items-center gap-3 mb-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/15">
               <BarChart3 size={18} className="text-orange-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-white">
+              <p className="text-2xl font-bold text-neutral-900">
                 {formatCurrency(overageCents, locale)}
               </p>
               <p className="text-xs text-neutral-500">
@@ -247,8 +247,8 @@ export default function DashboardCharts({
       {/* Charts row */}
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         {/* Runs bar chart */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+        <div className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-4">
             <BarChart3 size={16} className="text-brand-400" />
             {dc.runsLast7}
           </h3>
@@ -260,7 +260,7 @@ export default function DashboardCharts({
           ) : (
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={daily} barCategoryGap="20%">
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.05)" />
                 <XAxis
                   dataKey="label"
                   tick={{ fill: "#737373", fontSize: 11 }}
@@ -286,8 +286,8 @@ export default function DashboardCharts({
         </div>
 
         {/* Agent usage pie chart */}
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+        <div className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-4">
             <Zap size={16} className="text-purple-400" />
             {dc.usageByAgent}
           </h3>
@@ -334,7 +334,7 @@ export default function DashboardCharts({
                   <span className="truncate text-neutral-400 flex-1">
                     {entry.name}
                   </span>
-                  <span className="font-bold text-white">{entry.value}</span>
+                  <span className="font-bold text-neutral-900">{entry.value}</span>
                 </div>
               ))}
             </div>
@@ -344,8 +344,8 @@ export default function DashboardCharts({
 
       {/* Token usage area chart */}
       {daily.some((d) => d.tokens > 0) && (
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+        <div className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-neutral-900 mb-4">
             <Coins size={16} className="text-purple-400" />
             {dc.tokensPerDay}
           </h3>
@@ -357,7 +357,7 @@ export default function DashboardCharts({
                   <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.05)" />
               <XAxis
                 dataKey="label"
                 tick={{ fill: "#737373", fontSize: 11 }}

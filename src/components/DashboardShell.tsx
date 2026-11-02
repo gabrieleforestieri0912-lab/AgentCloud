@@ -12,6 +12,7 @@ import DashboardOnboarding from "./DashboardOnboarding";
 import { useLanguage } from "./LanguageProvider";
 import { useResizableSidebar, SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH } from "@/lib/useResizableSidebar";
 import { hydrateMissingPreferences } from "@/lib/preferences-sync";
+import GlassBackground from "./GlassBackground";
 
 /** Larghezza della sidebar del dashboard in px (preferenza, vedi il hook). */
 const SIDEBAR_WIDTH_KEY = "agentcloud_dashboard_sidebar_width";
@@ -95,7 +96,7 @@ export default function DashboardShell({
     void hydrateMissingPreferences();
   }, []);
   return (
-    <div className="flex h-dvh bg-neutral-950">
+    <GlassBackground>
       {showOnboarding && (
         <DashboardOnboarding onComplete={() => setShowOnboarding(false)} />
       )}
@@ -108,14 +109,14 @@ export default function DashboardShell({
         <aside
           style={sidebarResize.isDesktop ? { width: sidebarResize.width } : undefined}
           className={`
-            fixed lg:static inset-y-0 left-0 z-40 w-72 bg-neutral-950/80 backdrop-blur-2xl border-r border-white/[0.06]
+            fixed lg:static inset-y-0 left-0 z-40 w-72 bg-white/65 backdrop-blur-2xl border-r border-black/[0.06]
             flex flex-col h-dvh shrink-0 transition-transform duration-300
             ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
           `}
         >
         {/* Header — stesso stile della sidebar della chat: logo a sinistra,
             pillola di chiusura a destra. */}
-        <div className="flex items-center justify-between p-4 border-b border-white/[0.06]">
+        <div className="flex items-center justify-between p-4 border-b border-black/[0.06]">
           <Link
             href="/"
             className="flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80"
@@ -124,7 +125,7 @@ export default function DashboardShell({
             <span className="relative h-7 w-7 overflow-hidden rounded-lg">
               <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="28px" />
             </span>
-            <span className="text-sm font-bold tracking-tight text-white">AgentCloud</span>
+            <span className="text-sm font-bold tracking-tight text-neutral-800">AgentCloud</span>
           </Link>
           <button
             onClick={() => setMobileOpen(false)}
@@ -147,8 +148,8 @@ export default function DashboardShell({
                 onClick={() => setMobileOpen(false)}
                 className={`flex h-9 items-center gap-2 rounded-xl px-3 text-xs font-bold transition-all ${
                   active
-                    ? "bg-white text-neutral-900"
-                    : "text-neutral-400 hover:text-white hover:bg-white/5"
+                    ? "bg-brand-500/15 text-brand-700 shadow-sm"
+                    : "text-neutral-600 hover:text-neutral-900 hover:bg-black/5"
                 }`}
               >
                 <Icon size={13} className="shrink-0" />
@@ -167,8 +168,8 @@ export default function DashboardShell({
             aria-expanded={personalizationOpen || personalizationActive}
             className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-all ${
               personalizationActive
-                ? "bg-white text-neutral-900"
-                : "text-neutral-400 hover:text-white hover:bg-white/5"
+                ? "bg-brand-500/15 text-brand-700"
+                : "text-neutral-600 hover:text-neutral-900 hover:bg-black/5"
             }`}
           >
             <Sparkles size={13} className="shrink-0" />
@@ -176,7 +177,7 @@ export default function DashboardShell({
             <ChevronDown size={13} className={`shrink-0 transition-transform duration-200 ${(personalizationOpen || personalizationActive) ? "rotate-180" : ""}`} />
           </button>
           {(personalizationOpen || personalizationActive) && (
-            <div className="ml-5 space-y-1 border-l border-white/[0.06] pl-2">
+            <div className="ml-5 space-y-1 border-l border-black/[0.06] pl-2">
               {personalization.map(({ href, label, icon: Icon }) => {
                 const active = pathname === href || pathname.startsWith(href + "/");
                 return (
@@ -186,8 +187,8 @@ export default function DashboardShell({
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
                       active
-                        ? "text-white"
-                        : "text-neutral-400 hover:text-white hover:bg-white/5"
+                        ? "text-brand-700"
+                        : "text-neutral-600 hover:text-neutral-900 hover:bg-black/5"
                     }`}
                   >
                     <Icon size={12} className="shrink-0" />
@@ -199,7 +200,7 @@ export default function DashboardShell({
           )}
         </nav>
         {/* Account */}
-        <div data-onboard="dashboard-account" className="p-2 border-t border-white/[0.06]">
+        <div data-onboard="dashboard-account" className="p-2 border-t border-black/[0.06]">
           <SidebarAccount
             account={account}
             sidebarWidth={sidebarResize.width}
@@ -231,16 +232,16 @@ export default function DashboardShell({
             onClick={() => setMobileOpen(true)}
             data-onboard="dashboard-mobile-menu"
             aria-label={dict.navbar.menu}
-            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-neutral-900/80 text-neutral-400 backdrop-blur hover:text-white"
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/70 text-neutral-600 backdrop-blur hover:text-neutral-900"
           >
             <Menu size={16} />
           </button>
         </div>
         <AppHeader variant="dashboard" subtitle={email} />
-        <div className="flex-1 overflow-y-auto bg-neutral-950">
+        <div className="flex-1 overflow-y-auto">
           {children}
         </div>
       </div>
-    </div>
+    </GlassBackground>
   );
 }

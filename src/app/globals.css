@@ -1447,3 +1447,9 @@ html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(
 .hljs-strong {
   font-weight: 700;
 }
+
+
+/* Sfondo glassmorphic per chat e dashboard */
+.chat-glass-bg {
+  background: linear-gradient(135deg, #c8dff7 0%, #ddeeff 30%, #eef5ff 60%, #d0e8ff 100%);
+}

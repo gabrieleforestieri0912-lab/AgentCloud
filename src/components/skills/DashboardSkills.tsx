@@ -80,9 +80,9 @@ export default function DashboardSkills({
   }
 
   return (
-    <section className="rounded-lg border border-white/5 bg-neutral-900 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 p-5">
-        <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+    <section className="rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] p-5">
+        <h2 className="flex items-center gap-2 text-xl font-bold text-neutral-900">
           <Sparkles size={18} className="text-brand-400" />
           {dict.dashboardTitle}
         </h2>
@@ -112,7 +112,7 @@ export default function DashboardSkills({
 
       {items.length === 0 ? (
         <div className="p-10 text-center">
-          <p className="text-base font-bold text-white">{dict.dashboardEmptyTitle}</p>
+          <p className="text-base font-bold text-neutral-900">{dict.dashboardEmptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-sm text-neutral-400">
             {dict.dashboardEmptyBody}
           </p>
@@ -124,7 +124,7 @@ export default function DashboardSkills({
           </Link>
         </div>
       ) : (
-        <div className="divide-y divide-white/5">
+        <div className="divide-y divide-black/[0.06]">
           {items.map((skill) => (
             <div
               key={skill.installedId}
@@ -132,10 +132,10 @@ export default function DashboardSkills({
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-bold text-white">{skill.name}</p>
+                  <p className="font-bold text-neutral-900">{skill.name}</p>
                   <RiskBadge risk={skill.risk} dict={dict} />
                   {skill.owner === "user" && (
-                    <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-300">
+                    <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-700">
                       {dict.ownerUser}
                     </span>
                   )}
@@ -149,7 +149,7 @@ export default function DashboardSkills({
               </div>
 
               <div>
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-neutral-800">
                   {skill.uses} {dict.dashboardUses.toLowerCase()}
                 </p>
                 {skill.lastUsedAt && (
@@ -161,7 +161,7 @@ export default function DashboardSkills({
 
               <div>
                 {skill.uses > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-600">
                     <CheckCircle2 size={13} />
                     {Math.round((skill.successes / skill.uses) * 100)}%
                   </span>
@@ -171,10 +171,10 @@ export default function DashboardSkills({
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-neutral-400">
+                <p className="text-xs font-semibold text-neutral-500">
                   {dict.tokens}
                 </p>
-                <p className="text-sm font-bold text-neutral-300">
+                <p className="text-sm font-bold text-neutral-800">
                   {skill.tokens.toLocaleString("it-IT")}
                 </p>
               </div>
