@@ -16,7 +16,17 @@ import AgentIcon from "./AgentIcon";
 export default function MarketplaceSection() {
   const { dict, locale } = useLanguage();
   const mp = dict.marketplace;
-  const previewAgents = AGENTS.slice(0, 6).map((a) => localizeAgent(a, locale));
+  const ECOMMERCE_AGENT_SLUGS = [
+    "support-agent",
+    "order-shipping-manager",
+    "business-manager",
+    "inventory-logistics",
+    "cart-recovery-agent",
+  ];
+  const previewAgents = ECOMMERCE_AGENT_SLUGS.map((slug) => {
+    const a = AGENTS.find((agent) => agent.slug === slug);
+    return a ? localizeAgent(a, locale) : null;
+  }).filter((a): a is NonNullable<typeof a> => Boolean(a));
   // Cifre derivate dal catalogo reale: né "15 agenti" né "6 categorie" scritti
   // a mano, che invecchierebbero da soli al primo agente nuovo.
   const categories = new Set(AGENTS.map((a) => a.category)).size;
@@ -99,11 +109,19 @@ export default function MarketplaceSection() {
         >
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-                {t(mp.previewStats, { count: AGENTS.length, cats: categories, price: formatAgentMinPrice(locale) })}
+              <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
+                {locale === "it"
+                  ? "Squadra E-commerce Completa"
+                  : t(mp.previewStats, { count: AGENTS.length, cats: categories, price: formatAgentMinPrice(locale) })}
               </p>
-              <h3 className="mt-1 text-2xl font-bold tracking-tight text-white">{mp.previewTitle}</h3>
-              <p className="mt-1 max-w-xl text-sm font-semibold leading-5 text-neutral-400">{mp.previewSubtitle}</p>
+              <h3 className="mt-1 text-2xl font-bold tracking-tight text-white">
+                {locale === "it" ? "5 Agenti specializzati per far scalare il tuo store" : mp.previewTitle}
+              </h3>
+              <p className="mt-1 max-w-xl text-sm font-semibold leading-5 text-neutral-400">
+                {locale === "it"
+                  ? "Customer care h24, tracciamento spedizioni, report vendite, scorte magazzino e recupero carrelli: ogni agente lavora per il tuo brand."
+                  : mp.previewSubtitle}
+              </p>
             </div>
             <Link href="/agents" className="text-sm font-bold text-brand-400 hover:text-brand-300">{mp.viewAllLink}</Link>
           </div>

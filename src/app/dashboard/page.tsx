@@ -347,6 +347,9 @@ export default async function DashboardPage({
     estimatedCostCents = totalUsed > 0 ? Math.round(totalUsed * 0.01) : 0; // placeholder: €0.01 per token
   }
 
+  // ── Sezioni personalizzabili ─────────────────────────────────────────
+  const sectionNodes: Partial<Record<DashboardSectionId, ReactNode>> = {};
+
   // Budget token: ha senso solo se l'utente ha almeno un pool attivo.
   if (tokenPools.length > 0) {
     sectionNodes.budget = (

@@ -318,6 +318,50 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
       "Pianifica sul calendario social",
     ],
   },
+  "order-shipping-manager": {
+    name: "Controllo Ordini e Spedizioni",
+    shortName: "Ordini e Spedizioni",
+    category: "E-commerce & Logistica",
+    industry: "E-commerce, brand DTC e store online",
+    description:
+      "Traccia gli ordini dei clienti, monitora i corrieri e risolve ritardi di spedizione in tempo reale.",
+    longDescription:
+      "L'agente Controllo Ordini e Spedizioni monitora costantemente lo stato di evasione e consegna per ogni ordine del tuo e-commerce. Integrato con Shopify, WooCommerce e i corrieri (DHL, GLS, UPS, Poste), fornisce aggiornamenti istantanei ai clienti e segnala le anomalie prima che diventino reclami.",
+    tasks: [
+      "Tracciamento ordini in tempo reale",
+      "Sincronizzazione corrieri e lettere di vettura",
+      "Avvisi proattivi su ritardi di spedizione",
+      "Risposte automatiche di tracking spedizione",
+    ],
+    workflow: [
+      "Ricevi il nuovo ordine dallo store",
+      "Sincronizza il tracking dal corriere",
+      "Monitora le tappe di consegna",
+      "Invia aggiornamenti al cliente",
+    ],
+  },
+  "cart-recovery-agent": {
+    name: "Marketing Assistant",
+    shortName: "Marketing Assistant",
+    category: "Marketing & Vendite",
+    industry: "Store online, brand e-commerce e merchant",
+    description:
+      "Recupera carrelli abbandonati con sconti personalizzati e attiva sequenze di follow-up via email e WhatsApp.",
+    longDescription:
+      "Il Marketing Assistant trasforma i carrelli abbandonati in ordini completati. Identifica i clienti che non hanno finalizzato l'acquisto, genera coupon e link di carrello con sconto istantaneo, e invia sequenze di riattivazione mirate via WhatsApp ed email per massimizzare il conversion rate.",
+    tasks: [
+      "Rilevamento carrelli abbandonati in tempo reale",
+      "Generazione link checkout con sconti dinamici",
+      "Sequenze di recupero su WhatsApp ed Email",
+      "Analisi del tasso di recupero e incremento vendite",
+    ],
+    workflow: [
+      "Intercetta il carrello abbandonato",
+      "Prepara offerta su misura",
+      "Invia messaggio di recupero",
+      "Traccia la conversione e il ROI",
+    ],
+  },
   "inventory-logistics": {
     name: "Inventory & Logistics Agent",
     shortName: "Logistics Agent",

@@ -131,6 +131,8 @@ export const AGENT_ROLE_FIT: Record<string, readonly Role[]> = {
   "shopify-agent": ["solo-founder", "operations", "finance-ops"],
   "lead-capture": ["sales-rep", "marketer", "data-analyst"],
   "support-agent": ["customer-success", "community-lead", "operations"],
+  "order-shipping-manager": ["operations", "customer-success", "solo-founder"],
+  "cart-recovery-agent": ["marketer", "sales-rep", "solo-founder"],
   "calendar-booking": ["solo-founder", "operations", "sales-rep", "product-manager"],
   "quote-agent": ["solo-founder", "sales-rep", "finance-ops"],
   "reviews-agent": ["customer-success", "community-lead", "solo-founder"],
@@ -161,10 +163,11 @@ export const AGENT_ROLE_FIT: Record<string, readonly Role[]> = {
  * abbonamenti per ecosystem.
  */
 export const POPULAR_PREFERENCE = [
-  "personal-assistant",
-  "email-manager",
+  "support-agent",
+  "order-shipping-manager",
   "business-manager",
-  "research-agent",
+  "inventory-logistics",
+  "cart-recovery-agent",
 ] as const;
 
 export const STUDENT_PREFERENCE = [
