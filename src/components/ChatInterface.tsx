@@ -3238,11 +3238,11 @@ export default function ChatInterface({
     setTimeout(() => inputRef.current?.focus(), 0);
   }
 
-  // Selettore agente: sotto l'input a destra (come il modello in Claude),
-  // con il disclaimer a sinistra. `align` ancora il menu a destra così
-  // non esce dal contenitore.
-  /** Barra input unica: riga compatta "+" / testo / invio, disclaimer e
-      selettore agente sotto. Stesso blocco in chat vuota, progetto e thread. */
+  // Selettore agente: in cima a destra, dentro la riga delle opzioni.
+  // `align` ancora il menu a destra così non esce dal contenitore.
+  /** Barra input unica: casella a pillola con le opzioni sopra ("+", voce,
+      selettore agente), il testo al centro e l'invio in basso a destra,
+      disclaimer sotto la casella. Stesso blocco in chat vuota, progetto e thread. */
   const renderChatInput = () => {
     const canSend =
       (input.trim().length > 0 || attach.attachments.length > 0) && !isTyping && !!activeId;
@@ -3263,15 +3263,12 @@ export default function ChatInterface({
       >
         <div className="relative">
           <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
-          <AttachmentChips
-            items={attach.attachments}
-            onRemove={attach.remove}
-            removeLabel={(name) => dict.chat.removeAttachment.replace("{name}", name)}
-            imageAlt={dict.common.imageAttached}
-          />
-          {attach.notice && <p className="mb-2 text-center text-xs text-amber-400">{attach.notice}</p>}
-          <div className="flex items-center gap-0.5 rounded-xl border border-white/10 bg-neutral-800 px-1.5 py-1 shadow-lg shadow-black/25 transition-all focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5">
-            <div className="flex h-8 shrink-0 items-center">
+          {/* Casella a pillola grande, stessa forma della hero: tutte le
+              altre opzioni in cima, il testo al centro, l'invio in basso a
+              destra. Il disclaimer resta sotto la casella. */}
+          <div className="rounded-[28px] border border-white/10 bg-neutral-800 px-3 pb-2.5 pt-2 shadow-lg shadow-black/25 transition-all focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5">
+            {/* Opzioni sopra l'input */}
+            <div className="flex items-center gap-1 pb-1">
               <ChatPlusMenu
                 labels={plusLabels}
                 disabled={isTyping}
@@ -3288,7 +3285,19 @@ export default function ChatInterface({
                 webSearch={webSearchEnabled}
                 onToggleWebSearch={setWebSearchEnabled}
               />
+              <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
+              {/* Selettore agente a destra, sempre in vista sopra il testo. */}
+              <div className="ml-auto flex h-8 shrink-0 items-center">
+                {renderAgentPicker("right")}
+              </div>
             </div>
+            <AttachmentChips
+              items={attach.attachments}
+              onRemove={attach.remove}
+              removeLabel={(name) => dict.chat.removeAttachment.replace("{name}", name)}
+              imageAlt={dict.common.imageAttached}
+            />
+            {attach.notice && <p className="pb-2 text-xs text-amber-400">{attach.notice}</p>}
             <LinkAwareTextarea
               inputRef={inputRef}
               value={input}
@@ -3297,21 +3306,21 @@ export default function ChatInterface({
               onPaste={attach.makePaste(attachLabels)}
               placeholder={dict.chat.placeholder}
               rows={1}
-              wrapperClassName="flex-1"
-              className="px-1 py-1 leading-[24px]"
-              style={{ fieldSizing: "content", minHeight: "32px", maxHeight: "160px" } as React.CSSProperties}
+              wrapperClassName="w-full"
+              className="px-1 pt-0.5 pb-2 leading-[24px]"
+              style={{ fieldSizing: "content", minHeight: "76px", maxHeight: "160px" } as React.CSSProperties}
             />
-            <div className="flex h-8 shrink-0 items-center gap-0.5">
-              <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
+            {/* Invio in basso a destra */}
+            <div className="flex justify-end">
               {isTyping ? (
                 <button
                   type="button"
                   onClick={() => activeId && stopStreaming(activeId)}
                   aria-label={dict.chat.activity.stopGeneration}
                   title={dict.chat.activity.stopGeneration}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-white transition-all hover:bg-neutral-600"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-white transition-all hover:bg-neutral-600"
                 >
-                  <Square size={14} fill="currentColor" />
+                  <Square size={15} fill="currentColor" />
                 </button>
               ) : (
                 <button
@@ -3320,20 +3329,19 @@ export default function ChatInterface({
                   disabled={!canSend}
                   aria-label={dict.chat.sendMessage}
                   title={dict.chat.sendMessage}
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
                     canSend
                       ? "bg-gradient-to-br from-[#038bfe] to-[#0066cc] text-white shadow-[0_0_12px_rgba(3,139,254,0.4)] hover:brightness-110 hover:scale-105 active:scale-95"
-                      : "bg-transparent text-neutral-500 hover:text-neutral-300"
+                      : "bg-neutral-700/70 text-neutral-400"
                   }`}
                 >
-                  <ArrowUp size={16} strokeWidth={2.5} />
+                  <ArrowUp size={18} strokeWidth={2.5} />
                 </button>
               )}
             </div>
           </div>
-          <div className="mt-1.5 flex items-center justify-between gap-3 px-1">
-            <p className="min-w-0 flex-1 text-left text-[12px] leading-[18px] text-neutral-500">{dict.chat.disclaimer}</p>
-            {renderAgentPicker("right")}
+          <div className="mt-1.5 px-1">
+            <p className="text-[12px] leading-[18px] text-neutral-500">{dict.chat.disclaimer}</p>
           </div>
         </div>
       </div>
@@ -4432,7 +4440,7 @@ export default function ChatInterface({
             <div
               ref={attachMessages}
               onScroll={handleMessagesScroll}
-              className="flex-1 overflow-y-auto px-3 sm:px-6 pt-14 pb-44 sm:pb-40"
+              className="flex-1 overflow-y-auto px-3 sm:px-6 pt-14 pb-64 sm:pb-60"
             >
             <div ref={contentRef} className="space-y-6 mx-auto max-w-4xl">
             {messages.map((msg, msgIndex) => {

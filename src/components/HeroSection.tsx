@@ -546,21 +546,11 @@ export default function HeroSection() {
             </span>
           </motion.h1>
 
-          <motion.p
-            className="mx-auto mt-5 sm:mt-7 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-neutral-400"
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
-          >
-            {dict.hero.subtitle}
-          </motion.p>
-
-          {/* ── Inline Mini-Chat Box ── */}
+          {/* ── Inline Mini-Chat Box ──
+              Subito dopo il titolo: è la seconda cosa che si vede nella hero
+              e la prima su cui si clicca (per gli ospiti il focus apre la
+              finestra di accesso). Il sottotitolo sta sotto, così la casella
+              non finisce mai "in fondo" allo sguardo. */}
           <motion.div
             className="mx-auto mt-10 max-w-xl"
             variants={{
@@ -578,12 +568,14 @@ export default function HeroSection() {
                 precedente aggiungeva una seconda barra e nascondeva il
                 contesto della risposta. */}
             <div
-              className={`bg-neutral-900 rounded-3xl border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out flex flex-col relative`}
+              className={`bg-neutral-900 rounded-[28px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 focus-within:shadow-[0_16px_44px_rgba(3,139,254,0.16)]`}
               onDragEnter={attach.onDragEnter}
               onDragOver={attach.onDragOver}
               onDragLeave={attach.onDragLeave}
               onDrop={attach.makeDrop(attachLabels)}
             >
+              {/* Trascinamento file: copre l'intera casella, messaggi compresi. */}
+              <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
               {/* ── Messages area ── */}
               {hasMessages && (
                 <div className="px-5 pt-5 pb-2 space-y-3 text-left">
@@ -710,56 +702,43 @@ export default function HeroSection() {
                 </div>
               )}
 
-              {/* ── Input row ── */}
+              {/* ── Composer ───────────────────────────────────────────────
+                  Forma a pillola grande: tutte le altre opzioni stanno in
+                  cima, il testo occupa il corpo della casella e l'invio è in
+                  basso a destra (stessa grammatica della chat completa).
+                  Cliccare il box mette a fuoco l'input e, per gli ospiti,
+                  apre la finestra di accesso. */}
               <div
-                className={`${hasMessages ? "border-t border-white/10" : ""} relative`}
+                className={`relative px-3 pb-3 ${
+                  hasMessages ? "border-t border-white/10 pt-3" : "pt-1.5"
+                }`}
+                onClick={(e) => {
+                  // I pulsanti gestiscono il click da soli: senza questa
+                  // guardia il focus ruberebbe il tasto a chi sta cliccando.
+                  if ((e.target as HTMLElement).closest("button")) return;
+                  textareaRef.current?.focus();
+                }}
               >
-                <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
                 {attach.attachments.length > 0 && (
-                  <div className="px-4 pt-3">
-                    <AttachmentChips
-                      items={attach.attachments}
-                      onRemove={attach.remove}
-                      removeLabel={(name) =>
-                        dict.chat.removeAttachment.replace("{name}", name)
-                      }
-                      imageAlt={dict.common.imageAttached}
-                    />
-                  </div>
+                  <AttachmentChips
+                    items={attach.attachments}
+                    onRemove={attach.remove}
+                    removeLabel={(name) =>
+                      dict.chat.removeAttachment.replace("{name}", name)
+                    }
+                    imageAlt={dict.common.imageAttached}
+                  />
                 )}
                 {attach.notice && (
-                  <p className="px-5 pt-2 text-xs text-amber-400 text-left">{attach.notice}</p>
+                  <p className="pb-2 text-xs text-amber-400 text-left">{attach.notice}</p>
                 )}
-                <div
-                  className={`flex items-center gap-2 px-5 ${hasMessages ? "py-3" : "py-4"}`}
-                >
+
+                {/* Opzioni sopra l'input: allega a sinistra, nuova chat a destra */}
+                <div className="flex items-center gap-1 pb-1">
                   <AttachPlusButton
                     labels={attachLabels}
                     disabled={isTyping}
                     onPick={(files) => attach.addFiles(files, attachLabels)}
-                  />
-                  <LinkAwareTextarea
-                    inputRef={textareaRef}
-                    value={input}
-                    onChange={setInput}
-                     onFocus={() => {
-                       if (!isAuthed) {
-                         setShowAuthModal(true);
-                         textareaRef.current?.blur();
-                       }
-                     }}
-                     readOnly={!isAuthed}
-                    onKeyDown={handleKeyDown}
-                    onPaste={attach.makePaste(attachLabels)}
-                    placeholder={
-                      hasMessages
-                        ? dict.hero.placeholderContinued
-                        : dict.hero.placeholderEmpty
-                    }
-                    rows={1}
-                    wrapperClassName="flex-1 min-w-0"
-                    className="leading-relaxed font-medium py-2.5"
-                    style={{ minHeight: "44px", maxHeight: "140px" }}
                   />
                   {hasMessages && (
                     <button
@@ -768,7 +747,7 @@ export default function HeroSection() {
                       onClick={handleReset}
                       aria-label={dict.hero.resetChat}
                       title={dict.hero.resetChat}
-                      className="shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-800 text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all"
+                      className="ml-auto shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all"
                     >
                       <svg
                         width="15"
@@ -785,13 +764,41 @@ export default function HeroSection() {
                       </svg>
                     </button>
                   )}
+                </div>
+
+                <LinkAwareTextarea
+                  inputRef={textareaRef}
+                  value={input}
+                  onChange={setInput}
+                   onFocus={() => {
+                     if (!isAuthed) {
+                       setShowAuthModal(true);
+                       textareaRef.current?.blur();
+                     }
+                   }}
+                   readOnly={!isAuthed}
+                  onKeyDown={handleKeyDown}
+                  onPaste={attach.makePaste(attachLabels)}
+                  placeholder={
+                    hasMessages
+                      ? dict.hero.placeholderContinued
+                      : dict.hero.placeholderEmpty
+                  }
+                  rows={1}
+                  wrapperClassName="w-full"
+                  className="leading-relaxed font-medium pt-0.5 pb-2"
+                  style={{ minHeight: "88px", maxHeight: "160px" }}
+                />
+
+                {/* Invio in basso a destra */}
+                <div className="flex justify-end">
                   <button
                     id="hero-send-btn"
                     onClick={handleSend}
                     disabled={(!input.trim() && attach.attachments.length === 0) || isTyping}
                     aria-label={dict.hero.sendMessage}
                     title={dict.hero.sendMessage}
-                    className={`shrink-0 w-11 h-11 flex items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
+                    className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
                       (!input.trim() && attach.attachments.length === 0) || isTyping
                         ? "bg-neutral-800 text-neutral-600 shadow-none"
                         : "bg-linear-to-br from-brand-500 to-[#0066cc] text-white shadow-[0_0_16px_rgba(3,139,254,0.45),0_4px_12px_rgba(0,0,0,0.3)] hover:brightness-110 hover:scale-105 hover:shadow-[0_0_22px_rgba(3,139,254,0.6),0_4px_12px_rgba(0,0,0,0.3)] active:scale-95"
@@ -855,6 +862,21 @@ export default function HeroSection() {
               </div>
             )}
           </motion.div>
+
+          {/* Sottotitolo sotto l'input (vedi nota sopra la casella). */}
+          <motion.p
+            className="mx-auto mt-6 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-neutral-400"
+            variants={{
+              hidden: { opacity: 0, y: 24 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+              },
+            }}
+          >
+            {dict.hero.subtitle}
+          </motion.p>
 
           {/* ── Pulsanti a pillola (suggerimenti) ── */}
           {!hasMessages && (
