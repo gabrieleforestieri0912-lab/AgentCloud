@@ -31,12 +31,8 @@ import {
   localizeAgent,
   type Agent,
 } from "@/lib/agents";
-import { ShoppingCart, MessageSquare } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
-import NotificationBell from "./NotificationBell";
-import { useCart } from "./CartProvider";
-import CartPreview from "./CartPreview";
 
 type MenuKey = "marketplace" | "solutions" | "integrations" | "pricing";
 
@@ -123,8 +119,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
   const isSignedIn = Boolean(session);
   const isAccessVisitor = false;
   const showAsLoggedIn = isSignedIn || isAccessVisitor;
-  const { count: cartCount } = useCart();
-
   const userMeta = session?.user?.user_metadata as
     | { full_name?: string; avatar_url?: string; picture?: string }
     | undefined;
@@ -142,8 +136,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
     : "AD";
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
-  const [cartMenuOpen, setCartMenuOpen] = useState(false);
-  const cartMenuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!userMenuOpen) return;
     const onClick = (e: MouseEvent) => {
@@ -153,22 +145,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
   }, [userMenuOpen]);
-  useEffect(() => {
-    if (!cartMenuOpen) return;
-    const onClick = (e: MouseEvent) => {
-      if (cartMenuRef.current && !cartMenuRef.current.contains(e.target as Node))
-        setCartMenuOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setCartMenuOpen(false);
-    };
-    document.addEventListener("mousedown", onClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onClick);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [cartMenuOpen]);
 
   async function handleSignOut() {
     try { await createClient().auth.signOut(); } catch {}
@@ -252,8 +228,8 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
         className="fixed left-0 right-0 top-0 z-50"
       >
         <div className="mx-auto mt-3 max-w-7xl 3xl:max-w-[1720px] px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12">
-          <div className="flex h-16 items-center justify-between rounded-full border border-white/10 bg-neutral-950 px-3 sm:px-6 shadow-lg shadow-black/20">
-            <Link href="/" className="group flex items-center gap-2.5">
+          <div className="flex h-16 items-center gap-6 rounded-full border border-white/10 bg-neutral-950 px-3 sm:px-6 shadow-lg shadow-black/20">
+            <Link href="/" className="group flex shrink-0 items-center gap-2.5">
               <div className="relative h-9 w-9">
                 <Image
                   src="/agentcloud.png"
@@ -268,7 +244,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-1 lg:flex">
+            <nav className="hidden flex-1 items-center gap-1 lg:flex">
               {menuItems.map((item) => (
                 <div
                   key={item.key}
@@ -310,11 +286,11 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                       >
                         <div className="rounded-2xl border border-white/10 bg-neutral-900/95 backdrop-blur-xl shadow-2xl shadow-black/40 animate-fade-in-up p-4">
                           {item.key === "marketplace" && (
-                            <div className="w-80">
+                            <div className="w-[480px]">
                               <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
                                 {dict.chat.featuredAgents}
                               </p>
-                              <div className="grid grid-cols-2 gap-2">
+                              <div className="grid grid-cols-3 gap-2">
                                 {featuredAgents.map((agent) => (
                                     <Link
                                       key={agent.slug}
@@ -346,7 +322,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                             )}
 
                             {item.key === "solutions" && (
-                              <div className="w-80">
+                              <div className="w-[480px]">
                                 <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
                                   {dict.chat.solutions}
                                 </p>
@@ -370,11 +346,11 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                             )}
 
                             {item.key === "integrations" && (
-                              <div className="w-[420px] max-w-[90vw]">
+                              <div className="w-[600px] max-w-[90vw]">
                                 <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
                                   {t(dict.chat.integrationsCount, { count: INTEGRATIONS.filter((i) => i.available).length })}
                                 </p>
-                                <div className="grid max-h-[320px] grid-cols-4 gap-1 overflow-y-auto pr-1 scrollbar-thin">
+                                <div className="grid max-h-[360px] grid-cols-5 gap-1 overflow-y-auto pr-1 scrollbar-thin">
                                   {INTEGRATIONS.map((integration) => {
                                     const href =
                                       integration.available && integration.agentSlug
@@ -410,7 +386,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                             )}
 
                             {item.key === "pricing" && (
-                              <div className="grid grid-cols-3 gap-2 w-80">
+                              <div className="grid grid-cols-3 gap-2 w-[420px]">
                                 {dict.navbar.pricingItems.map(({ plan, price, text }) => (
                                   <Link
                                     key={plan}
@@ -447,35 +423,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                 {authLoaded ? (
                   showAsLoggedIn ? (
                 <div className="flex items-center gap-3">
-                  <Link
-                    href="/chat"
-                    className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400"
-                  >
-                    <MessageSquare size={14} />
-                    {dict.chat.aiChat}
-                  </Link>
-                  <div ref={cartMenuRef} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setCartMenuOpen((v) => !v)}
-                      aria-label={dict.navbar.ariaCart}
-                      aria-expanded={cartMenuOpen}
-                      className="relative flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center text-neutral-400 transition-colors hover:text-white"
-                    >
-                      <ShoppingCart size={18} strokeWidth={1.75} />
-                      {cartCount > 0 && (
-                        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-sm">
-                          {cartCount}
-                        </span>
-                      )}
-                    </button>
-                    {cartMenuOpen && (
-                      <div className="absolute right-0 top-full z-50 mt-2 w-80">
-                        <CartPreview onNavigate={() => setCartMenuOpen(false)} />
-                      </div>
-                    )}
-                  </div>
-                  <NotificationBell />
+                  
                   <div ref={userMenuRef} className="relative">
                     <button
                       onClick={() => setUserMenuOpen((v) => !v)}
