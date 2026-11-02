@@ -591,7 +591,7 @@ stillQuestions: "Hai ancora domande?",
     extra: [
       {
         q: "Posso collegare il mio negozio Shopify?",
-        a: "L’integrazione Shopify è temporaneamente in “Prossimamente”: non è ancora collegabile. Stiamo completando il connettore — nel frattempo puoi usare tutte le altre integrazioni già disponibili.",
+        a: "Sì: dalla pagina Integrazioni (o scrivendo “collega Shopify” in chat) colleghi il tuo negozio in 2 click — bastano l’URL del negozio e l’autorizzazione, nessuna chiave da copiare.",
       },
       {
         q: "Cosa significano i “5 messaggi gratis al giorno”?",
@@ -3263,7 +3263,7 @@ stillQuestions: "Still have questions?",
     extra: [
       {
         q: "Can I connect my Shopify store?",
-        a: "The Shopify integration is temporarily “Coming soon”: it isn't connectable yet. We're finishing the connector — meanwhile you can use all the other integrations that are already available.",
+        a: "Yes: from the Integrations page (or by typing “connect Shopify” in chat) you link your store in 2 clicks — just the store URL and the authorization, no keys to copy.",
       },
       {
         q: "What do the “5 free messages a day” mean?",
@@ -5909,7 +5909,7 @@ stillQuestions: "¿Aún tienes preguntas?",
     extra: [
       {
         q: "¿Puedo conectar mi tienda de Shopify?",
-        a: "La integración de Shopify está temporalmente en «Próximamente»: todavía no se puede conectar. Estamos terminando el conector — mientras tanto puedes usar todas las demás integraciones ya disponibles.",
+        a: "Sí: desde la página de integraciones (o escribiendo «conectar Shopify» en el chat) vinculas tu tienda en 2 clics — solo la URL de la tienda y la autorización, sin claves que copiar.",
       },
       {
         q: "¿Qué significan los «5 mensajes gratis al día»?",
@@ -8553,7 +8553,7 @@ browseMarketplace: "Marktplatz durchsuchen",
     extra: [
       {
         q: "Kann ich meinen Shopify-Shop verbinden?",
-        a: "Die Shopify-Integration ist vorübergehend „Demnächst“: Sie ist noch nicht verbindbar. Wir fertigen den Connector — in der meantime kannst du alle anderen bereits verfügbaren Integrationen nutzen.",
+        a: "Ja: Über die Seite Integrationen (oder mit „Shopify verbinden“ im Chat) verbindest du deinen Shop in 2 Klicks — nur die Shop-URL und die Freigabe, keine Schlüssel zum Kopieren.",
       },
       {
         q: "Was bedeuten „5 Gratis-Nachrichten pro Tag“?",
@@ -11197,7 +11197,7 @@ browseMarketplace: "Parcourir la marketplace",
     extra: [
       {
         q: "Puis-je connecter ma boutique Shopify ?",
-        a: "L’intégration Shopify est temporairement « Bientôt » : elle n’est pas encore connectable. Nous finalisons le connecteur — en attendant, vous pouvez utiliser toutes les autres intégrations déjà disponibles.",
+        a: "Oui : depuis la page Intégrations (ou en écrivant « connecter Shopify » dans le chat), vous reliez votre boutique en 2 clics — seulement l’URL de la boutique et l’autorisation, aucune clé à copier.",
       },
       {
         q: "Que signifient les « 5 messages gratuits par jour » ?",

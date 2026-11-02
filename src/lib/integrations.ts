@@ -17,15 +17,15 @@ export type Integration = {
 };
 
 export const INTEGRATIONS: Integration[] = [
-  // Shopify è temporaneamente in "Prossimamente": l'integrazione non è
-  // collegabile per il momento. `available: false` è l'unico interruttore:
-  // pagina pubblica, dashboard, card agente e bottone Connetti derivano da qui.
+  // Shopify: collegabile. `available` è l'unico interruttore: pagina pubblica,
+  // dashboard, card agente, bottone Connetti della card inline e FAQ derivano
+  // da qui. (Il backend ha le rotte install/callback/session/status/webhooks.)
   {
     name: "Shopify",
     brand: "shopify",
     category: "E-commerce",
     agentSlug: "shopify-agent",
-    available: false,
+    available: true,
     description: "Sincronizza prodotti, ordini e carrello",
   },
   {
