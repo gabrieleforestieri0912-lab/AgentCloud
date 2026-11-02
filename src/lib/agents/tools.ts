@@ -623,7 +623,24 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
   gmail_send: {
     name: "gmail_send",
     description:
-      "Send an email via the connected Gmail account (requires Gmail modify scope).",
+      "Send an email via the connected Gmail account (requires Gmail modify scope). Use after explicit user approval.",
+    input_schema: {
+      type: "object",
+      properties: {
+        to: { type: "string", description: "Recipient email (comma-separated for multiple)" },
+        subject: { type: "string", description: "Email subject" },
+        body: { type: "string", description: "Email body (plain text or HTML)" },
+        cc: { type: "string", description: "CC recipients, comma-separated (optional)" },
+        bcc: { type: "string", description: "BCC recipients, comma-separated (optional)" },
+      },
+      required: ["to", "subject", "body"],
+    },
+  },
+
+  gmail_create_draft: {
+    name: "gmail_create_draft",
+    description:
+      "Create a Gmail draft (does not send). Use this when you want to prepare a response for user review before sending. The draft appears in the user's Gmail Drafts folder.",
     input_schema: {
       type: "object",
       properties: {
@@ -3020,6 +3037,51 @@ export async function executeTool(
         return `Email sent to ${to} (id: ${json.id ?? "unknown"}). Subject: "${subject}"`;
       } catch (e) {
         return `Gmail send network error: ${e instanceof Error ? e.message : String(e)}`;
+      }
+    }
+
+    case "gmail_create_draft": {
+      if (!context.userId || context.userId === "anonymous") {
+        return "gmail_create_draft requires a connected Google account. Please log in and connect Gmail from the dashboard, then retry.";
+      }
+      const to = sanitizeText(input.to || "", 500);
+      const subject = sanitizeText(input.subject || "", 500);
+      const body = (input.body || "").toString().slice(0, 10000);
+      const cc = sanitizeText(input.cc || "", 500);
+      const bcc = sanitizeText(input.bcc || "", 500);
+      if (!to || !isValidEmail(to.split(",")[0].trim())) return "gmail_create_draft requires a valid 'to' email.";
+      if (!subject) return "gmail_create_draft requires a subject.";
+      if (!body) return "gmail_create_draft requires a body.";
+      const tokenData = await getGoogleTokenForContext(context);
+      if (!tokenData) return "No Google account connected. Connect Gmail from the dashboard (or via chat panel for admin), then retry.";
+      try {
+        const headers = [
+          `To: ${to}`,
+          `Subject: ${subject}`,
+          `Content-Type: text/plain; charset="UTF-8"`,
+          `MIME-Version: 1.0`,
+          ...(cc ? [`Cc: ${cc}`] : []),
+          ...(bcc ? [`Bcc: ${bcc}`] : []),
+        ];
+        const raw = headers.join("\r\n") + "\r\n\r\n" + body;
+        const encoded = Buffer.from(raw)
+          .toString("base64")
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+        const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/drafts", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${tokenData.accessToken}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ message: { raw: encoded } }),
+        });
+        if (!res.ok) {
+          const txt = await res.text();
+          return `Gmail draft creation failed: ${res.status} ${res.statusText} - ${txt}`;
+        }
+        const json = (await res.json()) as { id?: string };
+        return `Gmail draft created (id: ${json.id ?? "unknown"}). You can find it in your Gmail Drafts folder. To: ${to}, Subject: "${subject}"`;
+      } catch (e) {
+        return `Gmail draft creation network error: ${e instanceof Error ? e.message : String(e)}`;
       }
     }
 

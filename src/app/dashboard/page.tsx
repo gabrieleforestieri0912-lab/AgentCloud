@@ -267,12 +267,11 @@ export default async function DashboardPage({
       ? savedPreferences.agentcloud_dashboard_sections
       : null;
 
-  // ── Grafici: bucket giornalieri degli ultimi 7 giorni + costi ─────────
+  // ── Grafici: bucket giornalieri degli ultimi 7 giorni ─────────
   // Costruisce i bucket giornalieri (7 giorni) a partire dalle run del mese
   // (se il DB è disponibile), con una leggera aggregazione in memoria; se non
   // ci sono run il grafico mostra lo stato vuoto.
   let dailyBuckets: Array<{ label: string; date: string; runs: number; tokens: number }> = [];
-  const overageCentsTotal = 0;
   if (dbAvailable) {
     // Verrà popolato dopo il fetch delle run qui sopra; segnaposto così
     // TypeScript conosce la forma. I dailyBuckets reali sono calcolati sotto
@@ -429,8 +428,8 @@ export default async function DashboardPage({
         daily={dailyBuckets}
         totalTokens={totalTokens}
         totalRuns={totalRuns}
-        estimatedCostCents={overageCentsTotal}
-        overageCents={overageCentsTotal}
+        estimatedCostCents={0}
+        overageCents={0}
         locale={locale}
         agentUsage={agentUsage}
       />
@@ -440,7 +439,7 @@ export default async function DashboardPage({
           agentSlug={installed[0]?.slug || "agent"}
           totalRuns={totalRuns}
           totalTokens={totalTokens}
-          estimatedCostCents={overageCentsTotal}
+          estimatedCostCents={0}
           daily={dailyBuckets}
         />
       </div>
