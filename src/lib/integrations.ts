@@ -117,12 +117,12 @@ export const INTEGRATIONS: Integration[] = [
     description: "Contatti e campagne",
   },
   {
-    name: "MailerLite",
-    brand: "mailerlite",
-    category: "Email",
-    agentSlug: "email-manager",
-    available: false,
-    description: "Iscritti e campagne",
+    name: "Mailchimp",
+    brand: "mailchimp",
+    category: "Email Marketing",
+    agentSlug: "marketing-manager",
+    available: true,
+    description: "Email marketing e campagne",
   },
   {
     name: "Typeform",
