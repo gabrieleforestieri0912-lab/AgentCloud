@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
       // ogni client stanno nella sua pagina dedicata. I vecchi link finiscono
       // sull'indice "App ed estensioni" invece di diventare un 404.
       { source: "/install", destination: "/apps", permanent: true },
+      // Redirect di cortesia per documentazione
+      { source: "/documentation", destination: "/docs", permanent: true },
+      { source: "/documentation/:path*", destination: "/docs/:path*", permanent: true },
     ];
   },
   async headers() {

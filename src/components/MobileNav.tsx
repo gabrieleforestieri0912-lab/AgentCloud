@@ -139,6 +139,16 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
       label: dict.navbar.integrations,
       href: "/integrations",
     },
+    {
+      id: "docs",
+      label: "Documentation",
+      href: "/docs",
+    },
+    {
+      id: "changelog",
+      label: "Changelog",
+      href: "/changelog",
+    },
   ];
 
   // Azioni rapide come elenco organizzato: stessa voce ovunque, con badge

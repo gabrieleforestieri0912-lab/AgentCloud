@@ -44,6 +44,8 @@ export default function Footer() {
 
   const companyLinks = [
     { label: dict.footer.about, href: "/about" },
+    { label: "Documentation", href: "/docs" },
+    { label: "Changelog", href: "/changelog" },
     { label: dict.footer.faq, href: "/#faq" },
     { label: dict.footer.contact, href: "/contact" },
   ];

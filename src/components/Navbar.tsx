@@ -433,6 +433,18 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                 >
                   Prezzi
                 </Link>
+                <Link
+                  href="/docs"
+                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  Docs
+                </Link>
+                <Link
+                  href="/changelog"
+                  className="hidden xl:flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  Changelog
+                </Link>
               </div>
             </nav>
 

@@ -7,7 +7,7 @@
  */
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Sparkles } from "lucide-react";
+import { ChevronDown, Sparkles, BookOpen } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 export default function FAQSection() {
@@ -72,17 +72,15 @@ export default function FAQSection() {
               <button
                 className="w-full flex items-center justify-between px-6 py-4.5 text-left focus:outline-none cursor-pointer"
                 onClick={() =>
-                  setOpenIndexes(
-                    prev => {
-                      const next = new Set(prev);
-                      if (next.has(i)) {
-                        next.delete(i);
-                      } else {
-                        next.add(i);
-                      }
-                      return next;
+                  setOpenIndexes((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(i)) {
+                      next.delete(i);
+                    } else {
+                      next.add(i);
                     }
-                  )
+                    return next;
+                  })
                 }
                 aria-expanded={openIndexes.has(i)}
                 aria-controls={`faq-answer-${i}`}
@@ -116,15 +114,23 @@ export default function FAQSection() {
           ))}
         </div>
 
-        {/* Contact info */}
-        <div className="text-center mt-10">
-          <p className="text-sm font-semibold text-neutral-400">
-            {dict.faq.stillQuestions}{" "}
+        {/* Contact info & Docs Link */}
+        <div className="text-center mt-10 space-y-2">
+          <p className="text-sm font-semibold text-neutral-400 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span>{dict.faq.stillQuestions}</span>
             <Link
               href="/contact"
-              className="text-brand-400 font-bold hover:text-brand-300"
+              className="text-brand-400 font-bold hover:text-brand-300 transition-colors"
             >
               {dict.faq.contactSupport}
+            </Link>
+            <span className="text-neutral-600 hidden sm:inline">•</span>
+            <Link
+              href="/docs"
+              className="inline-flex items-center gap-1.5 text-neutral-300 font-bold hover:text-brand-400 transition-colors"
+            >
+              <BookOpen size={14} className="text-brand-400" />
+              <span>Cerca nella documentazione</span>
             </Link>
           </p>
         </div>

@@ -4,6 +4,7 @@ import { AGENTS } from "@/lib/agents";
 import { SKILL_PLUGINS, allCatalogSkills } from "@/lib/skills/catalog";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
 import { hasLaunched } from "@/lib/waitlist-constants";
+import { DOC_PAGES } from "@/content/docs";
 
 const BASE_URL = getSiteUrl();
 
@@ -67,6 +68,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${BASE_URL}/docs`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/changelog`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       // Guida "Crea la tua competenza": arriva dal catalogo, quindi è
       // indicizzabile insieme a `/skills`.
       url: `${BASE_URL}/docs/skills`,
@@ -82,8 +95,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       // Indice "App ed estensioni": pubblica e linkata da home e footer.
-      // `/install` non è nel sitemap: la pagina "generale" è stata eliminata
-      // (ora reindirizza a /apps) e ogni client ha la sua pagina dedicata.
       url: `${BASE_URL}/apps`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -120,6 +131,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.1,
     },
   ];
+
+  // Pagine dinamiche della documentazione
+  const docsRoutes: MetadataRoute.Sitemap = DOC_PAGES.map((page) => ({
+    url: `${BASE_URL}/docs/${page.slug.join("/")}`,
+    lastModified: page.updatedAt ? new Date(page.updatedAt) : new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
   // Ogni client dell'ecosistema ha la propria pagina di dettaglio, aperta
   // dalle card di /apps: vanno indicizzate come /apps.
@@ -165,11 +184,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  // Le pagine agente espongono la tab Competenze: già coperte dalle rotte
-  // agente qui sotto, quindi nessuna voce aggiuntiva.
-
   return [
     ...staticRoutes,
+    ...docsRoutes,
     ...clientRoutes,
     ...featureRoutes,
     ...agentRoutes,
