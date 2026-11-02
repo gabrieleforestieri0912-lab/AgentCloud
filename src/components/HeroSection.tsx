@@ -28,28 +28,8 @@ import {
 } from "@/components/ChatAttachments";
 import { buildVisionText, composeUserContent, toVisionBlocks } from "@/lib/chat-attachments";
 import type { ChatAttachment } from "@/lib/chat-attachments";
-import { AGENTS } from "@/lib/agents";
-import { BRAND_TO_PROVIDER, INTEGRATIONS } from "@/lib/integrations";
-import { IMPLEMENTED_PROVIDERS } from "@/lib/integrations/catalog";
 import { expandedHeroChip } from "@/lib/i18n/hero-chips";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
-
-// Numero nel badge della hero: SOLO integrazioni davvero collegabili, cioè
-// flag UI `available` + backend implementato (adapter + proxy + tool).
-// Le voci "Prossimamente" restano fuori anche se qualcuno accendesse
-// `available` senza backend. Gmail/Calendar usano il flusso Google legacy
-// (fuori catalogo) e sono funzionanti, quindi contano.
-const LEGACY_GOOGLE_BRANDS: ReadonlySet<string> = new Set([
-  "gmail",
-  "googlecalendar",
-]);
-const IMPLEMENTED = IMPLEMENTED_PROVIDERS as readonly string[];
-const LIVE_INTEGRATIONS = INTEGRATIONS.filter((i) => {
-  if (!i.available) return false;
-  const provider = BRAND_TO_PROVIDER[i.brand];
-  if (provider) return IMPLEMENTED.includes(provider);
-  return LEGACY_GOOGLE_BRANDS.has(i.brand);
-}).length;
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -517,16 +497,6 @@ export default function HeroSection() {
             },
           }}
         >
-          <motion.div
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3.5 py-1.5"
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-            }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-400 animate-pulse" />
-            <span className="text-xs font-bold tracking-widest uppercase text-brand-300">{t(dict.hero.badge, { count: AGENTS.length, n: LIVE_INTEGRATIONS })}</span>
-          </motion.div>
           <motion.h1
             className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-extrabold leading-[1.08] tracking-tight text-white"
             variants={{
