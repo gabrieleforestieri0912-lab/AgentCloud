@@ -3,12 +3,16 @@
 /**
  * Header dell'area applicativa (chat/dashboard).
  *
- * Mostra le azioni rapide in alto a destra: carrello e notifiche per la dashboard,
- * garantendo coerenza di accesso agli acquisti e agli avvisi.
+ * Mostra le azioni rapide in alto a destra: carrello, notifiche e avatar account,
+ * con accesso immediato al nuovo menù account in stile glassmorphic.
  */
+import { useEffect, useState } from "react";
 import type { ChatTextSize } from "@/lib/chat-settings";
+import { createClient } from "@/lib/supabase/client";
+import { avatarThumbnail } from "@/lib/avatar";
 import CartButton from "./CartButton";
 import NotificationBell from "./NotificationBell";
+import AccountMenu from "./AccountMenu";
 
 export type QuickSettings = {
   /** Agenti che l'utente può usare (stesso elenco del selettore in chat). */
@@ -29,19 +33,41 @@ type AppHeaderProps = {
   quickSettings?: QuickSettings;
 };
 
-export default function AppHeader({ variant }: AppHeaderProps) {
+export default function AppHeader({ subtitle }: AppHeaderProps) {
+  const [email, setEmail] = useState<string>(subtitle || "");
+  const [fullName, setFullName] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data }) => {
+      const u = data.session?.user;
+      if (u) {
+        setEmail(u.email || subtitle || "");
+        const meta = u.user_metadata as { full_name?: string; avatar_url?: string; picture?: string } | undefined;
+        if (meta?.full_name) setFullName(meta.full_name);
+        const rawPic = meta?.avatar_url || meta?.picture;
+        if (rawPic) setAvatarUrl(avatarThumbnail(rawPic, 64));
+      }
+    }).catch(() => {});
+  }, [subtitle]);
+
   return (
-    // Header trasparente e sovrapposto: solo i bottoni fluttuanti in alto a destra.
-    // Il contenitore non intercetta i click (il contenuto scorre sotto) e il margine negativo
-    // annulla l'altezza, così non ruba spazio verticale.
+    // Header trasparente e sovrapposto: i bottoni fluttuanti in alto a destra.
     <header className="pointer-events-none sticky top-0 z-40 -mb-14 flex h-14 items-start justify-end px-4 pt-3 sm:px-6">
       <div className="pointer-events-auto flex items-center gap-2">
-        {variant === "dashboard" && (
-          <div className="flex items-center gap-1.5 rounded-full border border-white/80 bg-white/75 backdrop-blur-xl px-2 py-1 shadow-sm">
-            <CartButton className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/5 hover:text-neutral-900" />
-            <NotificationBell className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/5 hover:text-neutral-900" />
-          </div>
-        )}
+        <div className="flex items-center gap-1.5 rounded-full border border-white/80 bg-white/75 backdrop-blur-xl px-2 py-1 shadow-sm">
+          <CartButton className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/5 hover:text-neutral-900" />
+          <NotificationBell className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/5 hover:text-neutral-900" />
+          <div className="h-4 w-px bg-black/10 mx-0.5" />
+          <AccountMenu
+            email={email}
+            avatarUrl={avatarUrl}
+            labelBase={fullName}
+            position="top-right"
+            compactAvatar={true}
+          />
+        </div>
       </div>
     </header>
   );
