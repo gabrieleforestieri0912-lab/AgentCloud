@@ -92,7 +92,12 @@ import { avatarThumbnail } from "@/lib/avatar";
 import type { AccountIdentity } from "@/lib/account-identity";
 import AgentIcon from "./AgentIcon";
 import { AGENTS, localizeAgent, type Agent } from "@/lib/agents";
-import { INTEGRATIONS, requestedConnectProviders } from "@/lib/integrations";
+import {
+  INTEGRATIONS,
+  requestedConnectProviders,
+  extractConnectMarkers,
+  stripConnectMarkers,
+} from "@/lib/integrations";
 import {
   HERO_CONVERSATION_STORAGE_KEY,
   HERO_CONVERSATION_HISTORY_KEY,
@@ -252,28 +257,6 @@ function formatRelativeTime(dateStr: string, loc: string) {
     // Locale non supportato dal runtime: sotto si ricade sull'ora esatta.
   }
   return formatTime(dateStr);
-}
-
-function extractConnectProviders(text: string): string[] {
-  const providers: string[] = [];
-  const markerRe = /\[\[CONNECT:([a-zA-Z0-9_\-]+)\]\]/g;
-  let m: RegExpExecArray | null;
-  while ((m = markerRe.exec(text)) !== null) {
-    if (m[1] && !providers.includes(m[1].toLowerCase())) providers.push(m[1].toLowerCase());
-  }
-  // also handle JSON marker from tool: {"type":"connection_required","provider":"shopify"}
-  const jsonRe = /"type"\s*:\s*"connection_required"[^}]*"provider"\s*:\s*"([^"]+)"/g;
-  while ((m = jsonRe.exec(text)) !== null) {
-    if (m[1] && !providers.includes(m[1].toLowerCase())) providers.push(m[1].toLowerCase());
-  }
-  return providers;
-}
-
-function stripConnectMarkers(text: string): string {
-  return text
-    .replace(/\[\[CONNECT:[a-zA-Z0-9_\-]+\]\]/g, "")
-    .replace(/\{"type":"connection_required"[^}]+\}/g, "")
-    .trim();
 }
 
 function extractCartSlugs(text: string): string[] {
@@ -2435,7 +2418,7 @@ export default function ChatInterface({
           agentSlugs: conv.agentSlugs ?? [],
           messages: conv.messages.map((m) => ({
             role: m.role,
-            content: m.content.replace(/\[\[CONNECT:[a-zA-Z0-9_\-]+\]\]/g, "").trim(),
+            content: stripConnectMarkers(m.content).trim(),
             agentSlug: m.agentSlug,
             agentName: m.agentName,
             created_at: m.created_at,
@@ -4534,7 +4517,7 @@ export default function ChatInterface({
                   >
                     {msg.role === "assistant" ? (
                       (() => {
-                        const providers = extractConnectProviders(msg.content);
+                        const providers = extractConnectMarkers(msg.content);
                         const cartSlugs = extractCartSlugs(msg.content);
                         const disconnected = extractDisconnectedProviders(msg.content);
                         const cleanText = stripDisconnectedMarkers(stripCartMarkers(stripConnectMarkers(msg.content)));

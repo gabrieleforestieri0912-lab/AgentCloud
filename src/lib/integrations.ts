@@ -859,21 +859,106 @@ const CONNECT_WINDOW = 140;
 const NEGATION_WINDOW = 30;
 
 /**
+ * Risolve un token trovato in un marker sull'id canonico della card.
+ *
+ * Confronto tollerante: maiuscole/minuscole, spazi, trattini e underscore non
+ * contano, così passano sia gli id ("sheets") sia i nomi che il modello
+ * inventa riformattandoli ("Google Sheets" → "googlesheets"). Restituisce null
+ * se il provider non è collegabile: in quel caso né la card viene generata né
+ * il token viene rimosso dal testo — meglio vedere il token grezzo che
+ * cancellare parole che potrebbero essere prosa.
+ */
+function resolveConnectProvider(raw: string | undefined | null): string | null {
+  const key = String(raw ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!key) return null;
+  for (const { id, names } of CONNECTABLE_PROVIDERS) {
+    if (key === id.replace(/[^a-z0-9]/g, "")) return id;
+    if (names.some((n) => n.toLowerCase().replace(/[^a-z0-9]/g, "") === key)) return id;
+  }
+  return null;
+}
+
+/** Forma canonica: `[[CONNECT:provider]]`. */
+const CONNECT_MARKER_CANONICAL_RE = /\[\[CONNECT:\s*([a-zA-Z0-9_\- ]+?)\s*\]\]/gi;
+/** `[CONNECT:x]` / `<CONNECT:x>`: una sola coppia di delimitatori. */
+const CONNECT_MARKER_LOOSE_RE = /[\[<]CONNECT:\s*([a-zA-Z0-9_\- ]+?)\s*[\]>]/gi;
+/** `[SHOPIFY_CONNECTOR]` / `[Google Calendar Connector]`: solo tra quadri,
+ *  anche doppi (`[[X_CONNECTOR]]`), perché i quadri lo rendono macchinoso. */
+const CONNECTOR_BRACKET_RE = /\[+\s*([A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*)[ _-]CONNECTOR\s*\]+/gi;
+/** `SHOPIFY_CONNECTOR` / `google_sheets_connector` senza quadri: serve
+ *  l'underscore (prosa come "the shopify connector" non lo contiene) e il gate
+ *  sul catalogo scarta i token che non sono app reali. */
+const CONNECTOR_BARE_RE = /\b([A-Za-z0-9]+(?:_[A-Za-z0-9]+)*)_connector\b/gi;
+/** Blob JSON del tool rimasto nel testo, campi in qualsiasi ordine. */
+const CONNECTION_JSON_RE = /\{[^{}]*"type"\s*:\s*"connection_required"[^{}]*\}/g;
+
+/**
  * Marker `[[CONNECT:<id>]]` scritti nel testo (dal modello o dal risultato di
  * `request_integration_connect`). La UI li trasforma nella card con logo +
  * bottone "Connetti"; il server li usa per decidere quali eventi `connection`
  * inviare. Condiviso tra server e client così i due non divergono mai.
+ *
+ * Il parser è tollerante sulle forme: il modello non rispetta sempre la sintassi
+ * canonica. Oltre a `[[CONNECT:x]]` riconosce parentesi singole o angolari
+ * (`[CONNECT:x]`, `<CONNECT:x>`), il token in stile "inventato" che ha prodotto
+ * in produzione (`[SHOPIFY_CONNECTOR]`, `GOOGLE_CALENDAR_CONNECTOR`) e il blob
+ * JSON del tool rimasto nel testo ("type":"connection_required", campi in
+ * qualsiasi ordine). Prima esisteva solo la forma canonica e quelle varianti
+ * finivano a video come testo grezzo invece della card "Connetti".
+ *
+ * Solo i provider che esistono davvero nel catalogo vengono estratti: un token
+ * sconosciuto non genera card (l'URL di autorizzazione non esisterebbe) e
+ * resta visibile nel testo.
  */
 export function extractConnectMarkers(text: string): string[] {
   if (!text) return [];
   const providers: string[] = [];
-  const markerRe = /\[\[CONNECT:([a-zA-Z0-9_\-]+)\]\]/g;
-  let m: RegExpExecArray | null;
-  while ((m = markerRe.exec(text)) !== null) {
-    const id = m[1]?.toLowerCase();
+  const add = (raw: string | undefined | null) => {
+    const id = resolveConnectProvider(raw);
     if (id && !providers.includes(id)) providers.push(id);
+  };
+
+  for (const re of [
+    CONNECT_MARKER_CANONICAL_RE,
+    CONNECT_MARKER_LOOSE_RE,
+    CONNECTOR_BRACKET_RE,
+    CONNECTOR_BARE_RE,
+  ]) {
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) add(m[1]);
   }
+
+  CONNECTION_JSON_RE.lastIndex = 0;
+  let jm: RegExpExecArray | null;
+  while ((jm = CONNECTION_JSON_RE.exec(text)) !== null) {
+    add(/"provider"\s*:\s*"([^"]+)"/.exec(jm[0])?.[1]);
+  }
+
   return providers;
+}
+
+/**
+ * Rimuove dal testo i marker di connessione prima di mostrarlo.
+ *
+ * Le forme macchina ([[CONNECT:x]], [CONNECT:x], blob JSON) vengono tolte
+ * sempre: non hanno senso per l'utente. I token `X_CONNECTOR` invece vengono
+ * tolti SOLO quando risolvono su un provider reale, perché sono l'unica forma
+ * che può coincidere con parole normali: cancellare "shopify_connector" di
+ * prosa sarebbe peggio di vederlo.
+ */
+export function stripConnectMarkers(text: string): string {
+  if (!text) return text;
+  let out = text.replace(CONNECTION_JSON_RE, "");
+  out = out.replace(CONNECT_MARKER_CANONICAL_RE, "");
+  out = out.replace(CONNECT_MARKER_LOOSE_RE, "");
+  out = out.replace(CONNECTOR_BRACKET_RE, (full, raw: string) =>
+    resolveConnectProvider(raw) ? "" : full,
+  );
+  out = out.replace(CONNECTOR_BARE_RE, (full, raw: string) =>
+    resolveConnectProvider(raw) ? "" : full,
+  );
+  return out;
 }
 
 /**
