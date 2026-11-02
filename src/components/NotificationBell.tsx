@@ -88,7 +88,7 @@ function t(template: string, values: Record<string, string | number>): string {
   );
 }
 
-export default function NotificationBell() {
+export default function NotificationBell({ className }: { className?: string } = {}) {
   const { locale, dict } = useLanguage();
   const [agentItems, setAgentItems] = useState<AgentNotification[]>([]);
   const [subItems, setSubItems] = useState<SubscriptionNotification[]>([]);
@@ -424,7 +424,7 @@ export default function NotificationBell() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={dict.notifications.title}
-        className="relative flex h-8 w-8 items-center justify-center text-neutral-400 transition-colors hover:text-white"
+        className={className ?? "relative flex h-8 w-8 items-center justify-center text-neutral-400 transition-colors hover:text-white"}
       >
         <Bell size={18} strokeWidth={1.75} />
         {unreadCount > 0 && (

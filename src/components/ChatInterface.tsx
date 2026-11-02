@@ -85,6 +85,8 @@ import type { ChatAttachment } from "@/lib/chat-attachments";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { createClient } from "@/lib/supabase/client";
 import BrandLogo from "./BrandLogo";
+import CartButton from "./CartButton";
+import NotificationBell from "./NotificationBell";
 import AgentAvatar from "./AgentAvatar";
 import AgentSubscribeCard from "./AgentSubscribeCard";
 import TypingDots from "./TypingDots";
@@ -4029,6 +4031,8 @@ export default function ChatInterface({
                 <Share2 size={15} />
               </button>
             )}
+            <CartButton className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white" />
+            <NotificationBell className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white" />
             {/* Torna alla dashboard: pillola bianca come "Nuova chat", con
                 l'etichetta invece della sola icona. */}
             <Link
