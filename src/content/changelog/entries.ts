@@ -6,29 +6,33 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     date: "November 2, 2026",
     isoDate: "2026-11-02",
     version: "v0.5.0",
-    title: "Split-screen Auth, New Account Menu & Help Center",
+    title: "Split-Screen Sky Auth, Redesigned Account Menu & Help Center",
     summary:
-      "A complete overhaul of the authentication flow featuring dynamic sky visuals, improved account quick-settings, credit balance tracking, and the new interactive Help Center.",
+      "A major visual and functional update introducing our interactive sky authentication experience, granular account controls with live credits, and an instant-search Help Center.",
     tags: ["New", "Improved"],
     docLink: {
       href: "/docs/getting-started/create-account",
-      label: "Read Auth Documentation",
+      label: "Read Auth & Account Documentation",
     },
     changes: [
       {
-        text: "Introduced split-screen authentication experience with high-resolution 3D cloud visuals and direct Google OAuth login.",
+        text: "Introduced split-screen authentication with high-definition 3D cloud atmosphere and 1-click Google OAuth login.",
         tag: "New",
       },
       {
-        text: "Redesigned Account Menu with live credit counters, theme and background-style switcher, and direct Help Center access.",
+        text: "Redesigned Account Menu featuring a live available credits counter, instant theme switcher (Light, Dark, System), and background cloud effects toggle.",
+        tag: "New",
+      },
+      {
+        text: "Launched searchable Help Center with category accordions and direct escalation to support staff.",
+        tag: "New",
+      },
+      {
+        text: "Integrated quick notifications bell and cart checkout preview directly into dashboard and chat top headers.",
         tag: "Improved",
       },
       {
-        text: "Added dedicated Help Center with searchable FAQ categories and direct priority support escalation.",
-        tag: "New",
-      },
-      {
-        text: "Integrated cart preview and quick notifications directly into the dashboard and chat headers.",
+        text: "Brand-new custom 404 error experience and animated system loading screens.",
         tag: "Improved",
       },
     ],
@@ -38,9 +42,9 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     date: "October 28, 2026",
     isoDate: "2026-10-28",
     version: "v0.4.8",
-    title: "E-commerce Operations & Shopify Integration",
+    title: "Shopify Store Automation & E-commerce Agent Suite",
     summary:
-      "Enhanced autonomous agent workflows for online merchants, including daily business reports, catalog sync, and order management.",
+      "Full two-click Shopify integration paired with specialized autonomous agents to handle order tracking, stock replenishment, and morning sales briefs.",
     tags: ["New", "Improved"],
     docLink: {
       href: "/docs/integrations/shopify",
@@ -48,20 +52,48 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     },
     changes: [
       {
-        text: "Added two-click Shopify integration with store connection verification and webhook synchronizations.",
+        text: "Two-click OAuth Shopify connector syncing products, live inventory counts, and order fulfillment states.",
         tag: "New",
       },
       {
-        text: "Business Manager Agent can now analyze live order flows, inventory stock levels, and revenue trends.",
+        text: "Business Manager Agent can now analyze live store performance, calculate net sales, and alert on low-stock items.",
         tag: "New",
       },
       {
-        text: "Customer Support Agent now references real-time order history to answer customer inquiries accurately.",
+        text: "Customer Support Agent can now consult real-time order history to answer delivery questions accurately.",
         tag: "Improved",
       },
       {
-        text: "Improved rate limiting and quota handling for external webhook listeners.",
+        text: "Added automatic webhook verification and hardened external webhook ingress security.",
         tag: "Security",
+      },
+    ],
+  },
+  {
+    id: "2026-10-20",
+    date: "October 20, 2026",
+    isoDate: "2026-10-20",
+    version: "v0.4.5",
+    title: "Apps & Client Ecosystem Showcase",
+    summary:
+      "Unveiling dedicated feature portals and technical previews for our upcoming Desktop, Mobile, CLI, and Chrome extension surfaces.",
+    tags: ["New"],
+    docLink: {
+      href: "/docs/apps/ecosystem-overview",
+      label: "Explore Client Ecosystem",
+    },
+    changes: [
+      {
+        text: "Published dedicated overview portals for Desktop (/desktop), Mobile (/mobile), CLI (/cli), and Browser Extension (/extension).",
+        tag: "New",
+      },
+      {
+        text: "Added quick-copy command components for terminal workflow previews.",
+        tag: "New",
+      },
+      {
+        text: "Standardized 'Coming Soon' and 'Available' status indicators across the product footprint.",
+        tag: "Improved",
       },
     ],
   },
@@ -70,32 +102,59 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     date: "October 15, 2026",
     isoDate: "2026-10-15",
     version: "v0.4.0",
-    title: "Multi-Agent Chat Interface & Autonomous Approvals",
+    title: "Autonomous Approvals Gatekeeper & Multi-Format Report Exports",
     summary:
-      "A redesigned workspace allowing you to interact with AI agents seamlessly, request file generations, and review pending autonomous action approvals.",
-    tags: ["New", "Improved"],
+      "Human-in-the-loop safety controls allowing teams to inspect and approve high-stakes actions, alongside direct document exports.",
+    tags: ["New", "Security", "Fixed"],
     docLink: {
-      href: "/docs/chat/using-chat",
-      label: "Read Chat Documentation",
+      href: "/docs/agents/autonomous-schedules",
+      label: "Read Autonomous Approvals Guide",
     },
     changes: [
       {
-        text: "Redesigned chat pill interface with fluid file attachment previews and multi-modal voice inputs.",
+        text: "Human Approvals queue: high-stakes agent operations (refunds, mass outreach) pause for admin sign-off before executing.",
+        tag: "Security",
+      },
+      {
+        text: "One-click export of agent outputs to Microsoft Excel (.xlsx), PDF documents (.pdf), and Microsoft Word (.docx).",
         tag: "New",
       },
       {
-        text: "Approval center inside dashboard to review agent-initiated actions (emails, refunds, inventory edits) before execution.",
-        tag: "New",
+        text: "Expanded chat input composer with file attachment previews and audio dictation support.",
+        tag: "Improved",
       },
       {
-        text: "Export completed agent workflows to Excel, PDF, or Word with one click.",
-        tag: "New",
-      },
-      {
-        text: "Resolved layout jump issues when virtual keyboard toggles on mobile browsers.",
+        text: "Fixed viewport layout shift on mobile Safari and Chrome when virtual keyboards open.",
         tag: "Fixed",
       },
     ],
   },
+  {
+    id: "2026-09-30",
+    date: "September 30, 2026",
+    isoDate: "2026-09-30",
+    version: "v0.3.5",
+    title: "Custom Agent Skills & Community Plugin Catalog",
+    summary:
+      "Extending agents with modular SKILL.md packages and community plugin bundles for tailored operational logic.",
+    tags: ["New", "Improved"],
+    docLink: {
+      href: "/docs/skills",
+      label: "Create a Skill in 10 Minutes",
+    },
+    changes: [
+      {
+        text: "Launched SKILL.md specification for defining custom agent procedures, risk profiles, and reference data.",
+        tag: "New",
+      },
+      {
+        text: "Built downloadable starter skill template and in-browser validator checking security bounds and line limits.",
+        tag: "New",
+      },
+      {
+        text: "Introduced Plugins catalog (/plugins) with one-click package installation.",
+        tag: "New",
+      },
+    ],
+  },
 ];
-

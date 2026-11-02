@@ -315,5 +315,73 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
       },
     ],
   },
+  {
+    slug: ["getting-started", "how-to-read-the-changelog"],
+    title: "How to Read the Changelog",
+    description: "Understand release cadence, tag definitions (New, Improved, Fixed, Security, Coming soon), and RSS notifications.",
+    sectionId: "getting-started",
+    order: 5,
+    headings: [
+      { id: "release-cadence", title: "Release Cadence", level: 2 },
+      { id: "tags-guide", title: "Release Tags Explained", level: 2 },
+      { id: "stay-updated", title: "Staying Informed (RSS)", level: 2 },
+      { id: "next-steps", title: "Next Steps", level: 3 },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        text: "The AgentCloud Changelog tracks all platform enhancements, agent updates, connector rollouts, and infrastructure hardening.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Release Cadence",
+        id: "release-cadence",
+      },
+      {
+        type: "paragraph",
+        text: "Updates are published continuously and bundled into formal weekly release notes every Monday. Each entry features an immutable anchor link (/changelog#YYYY-MM-DD).",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Release Tags Explained",
+        id: "tags-guide",
+      },
+      {
+        type: "table",
+        table: {
+          headers: ["Tag", "Badge Color", "Meaning & User Impact"],
+          rows: [
+            ["New", "Green", "New features, newly activated agent specialists, or net-new UI interfaces."],
+            ["Improved", "Blue", "Performance optimizations, expanded model context, or smoother workflow steps."],
+            ["Fixed", "Orange", "Bug resolutions, UI alignment corrections, or browser-specific fixes."],
+            ["Security", "Purple", "Authentication enhancements, token encryption upgrades, and audit protections."],
+            ["Coming soon", "Gray", "Architectural previews for upcoming platforms and developer tooling."],
+          ],
+        },
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Staying Informed (RSS)",
+        id: "stay-updated",
+      },
+      {
+        type: "paragraph",
+        text: "Subscribe directly to our standard RSS 2.0 feed at /changelog/rss.xml using Slack RSS bots, Feedly, or your preferred reader.",
+      },
+      {
+        type: "heading",
+        level: 3,
+        title: "Next Steps",
+        id: "next-steps",
+      },
+      {
+        type: "paragraph",
+        text: "Browse our live timeline at /changelog or explore the marketplace catalog at /agents.",
+      },
+    ],
+  },
 ];
 
