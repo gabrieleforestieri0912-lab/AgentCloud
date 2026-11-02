@@ -3249,7 +3249,7 @@ export default function ChatInterface({
           {/* Casella a pillola grande, stessa forma della hero: tutte le
               altre opzioni in cima, il testo al centro, l'invio in basso a
               destra. Il disclaimer resta sotto la casella. */}
-          <div className="rounded-[28px] border border-white/10 bg-neutral-800 px-3 pb-2.5 pt-2 shadow-lg shadow-black/25 transition-all focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5">
+          <div className="rounded-[32px] border border-white/10 bg-neutral-800 px-5 sm:px-6 pb-4 pt-3.5 shadow-lg shadow-black/25 transition-all focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5">
             {/* Opzioni sopra l'input */}
             <div className="flex items-center gap-1 pb-1">
               <ChatPlusMenu
@@ -3290,11 +3290,11 @@ export default function ChatInterface({
               placeholder={dict.chat.placeholder}
               rows={1}
               wrapperClassName="w-full"
-              className="px-1 pt-0.5 pb-2 leading-[24px]"
-              style={{ fieldSizing: "content", minHeight: "76px", maxHeight: "160px" } as React.CSSProperties}
+              className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px]"
+              style={{ fieldSizing: "content", minHeight: "110px", maxHeight: "220px" } as React.CSSProperties}
             />
             {/* Invio in basso a destra */}
-            <div className="flex justify-end">
+            <div className="flex justify-end pt-1 pr-0.5">
               {isTyping ? (
                 <button
                   type="button"

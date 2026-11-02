@@ -131,7 +131,7 @@ export default function HeroSection() {
     const ta = textareaRef.current;
     if (!ta) return;
     ta.style.height = "auto";
-    ta.style.height = Math.min(ta.scrollHeight, 140) + "px";
+    const minH = 110; const maxH = 220; ta.style.height = `${Math.max(minH, Math.min(ta.scrollHeight, maxH))}px`;
   }, [input]);
 
   // Tiene in vista il messaggio più recente. Scorre la COLONNA centrale
@@ -537,7 +537,7 @@ export default function HeroSection() {
                 precedente aggiungeva una seconda barra e nascondeva il
                 contesto della risposta. */}
             <div
-              className={`bg-neutral-900 rounded-[28px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 focus-within:shadow-[0_16px_44px_rgba(3,139,254,0.16)]`}
+              className={`bg-neutral-900 rounded-[32px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 focus-within:shadow-[0_16px_44px_rgba(3,139,254,0.16)]`}
               onDragEnter={attach.onDragEnter}
               onDragOver={attach.onDragOver}
               onDragLeave={attach.onDragLeave}
@@ -678,9 +678,7 @@ export default function HeroSection() {
                   Cliccare il box mette a fuoco l'input e, per gli ospiti,
                   apre la finestra di accesso. */}
               <div
-                className={`relative px-3 pb-3 ${
-                  hasMessages ? "border-t border-white/10 pt-3" : "pt-1.5"
-                }`}
+                className={`relative px-5 sm:px-6 pb-4 ${hasMessages ? "border-t border-white/10 pt-4" : "pt-4"}`}
                 onClick={(e) => {
                   // I pulsanti gestiscono il click da soli: senza questa
                   // guardia il focus ruberebbe il tasto a chi sta cliccando.
@@ -755,12 +753,12 @@ export default function HeroSection() {
                   }
                   rows={1}
                   wrapperClassName="w-full"
-                  className="leading-relaxed font-medium pt-0.5 pb-2"
-                  style={{ minHeight: "88px", maxHeight: "160px" }}
+                  className="leading-[26px] font-medium pt-1 pb-2 text-[15px] sm:text-[16px]"
+                  style={{ minHeight: "110px", maxHeight: "220px" }}
                 />
 
                 {/* Invio in basso a destra */}
-                <div className="flex justify-end">
+                <div className="flex justify-end pt-1 pr-0.5">
                   <button
                     id="hero-send-btn"
                     onClick={handleSend}
