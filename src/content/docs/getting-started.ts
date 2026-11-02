@@ -1,0 +1,319 @@
+import type { DocPage } from "@/lib/docs";
+import { PRICING_TIERS } from "@/lib/billing/pricing";
+
+const trialTier = PRICING_TIERS.find((p) => p.id === "trial");
+
+export const GETTING_STARTED_PAGES: DocPage[] = [
+  {
+    slug: ["getting-started", "what-is-agentcloud"],
+    title: "What is AgentCloud",
+    description: "An overview of AgentCloud architecture, autonomous AI agents, and how operations are automated without code.",
+    sectionId: "getting-started",
+    order: 1,
+    headings: [
+      { id: "overview", title: "Platform Overview", level: 2 },
+      { id: "autonomous-vs-chatbots", title: "Autonomous Agents vs Chatbots", level: 2 },
+      { id: "how-it-works", title: "How It Works in 3 Steps", level: 2 },
+      { id: "next-steps", title: "Next Steps", level: 3 },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        text: "AgentCloud is a specialized platform that deploys autonomous AI agents to manage e-commerce, customer communications, marketing operations, and daily reporting without requiring technical setup.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Platform Overview",
+        id: "overview",
+      },
+      {
+        type: "paragraph",
+        text: "Instead of generic language model prompts, AgentCloud pairs pre-trained AI agents with native tool connectors (Shopify, Google Workspace, Slack, calendars). Agents execute concrete tasks, analyze live metrics, and draft actionable business artifacts.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Autonomous Agents vs Chatbots",
+        id: "autonomous-vs-chatbots",
+      },
+      {
+        type: "table",
+        table: {
+          headers: ["Capability", "Standard Chatbots", "AgentCloud Autonomous Agents"],
+          rows: [
+            ["Tool Interaction", "Read-only text answers", "Executes verified actions in connected apps"],
+            ["Trigger Modes", "User must manually prompt every time", "Runs on scheduled cron intervals or live webhooks"],
+            ["Safety & Approvals", "Unchecked automated outputs", "Deterministic human-in-the-loop review queue"],
+            ["Deliverables", "Markdown text in chat", "Downloadable Excel spreadsheets, PDFs, and slide decks"],
+          ],
+        },
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "How It Works in 3 Steps",
+        id: "how-it-works",
+      },
+      {
+        type: "steps",
+        steps: [
+          {
+            title: "Select an Agent Specialist",
+            body: "Choose an agent from our curated marketplace tailored to customer support, sales management, or inventory tracking.",
+          },
+          {
+            title: "Connect your Tools",
+            body: "Grant permissions in two clicks via secure OAuth (Shopify store, Gmail inbox, or Google Calendar).",
+          },
+          {
+            title: "Set Schedules and Goals",
+            body: "Let your agent generate morning business summaries, track abandoned checkouts, or resolve incoming customer tickets.",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        callout: {
+          type: "tip",
+          title: "Complete Control",
+          content: "You retain full authority. Critical actions like customer refunds or external mass emails always request your confirmation before execution.",
+        },
+      },
+      {
+        type: "heading",
+        level: 3,
+        title: "Next Steps",
+        id: "next-steps",
+      },
+      {
+        type: "paragraph",
+        text: "Create your free account or proceed to the 5-minute setup guide to deploy your first agent.",
+      },
+    ],
+  },
+  {
+    slug: ["getting-started", "create-account"],
+    title: "Creating your Account",
+    description: "Sign up via Google OAuth or email, select your business workspace, and start with instant free credits.",
+    sectionId: "getting-started",
+    order: 2,
+    headings: [
+      { id: "authentication-methods", title: "Authentication Methods", level: 2 },
+      { id: "signup-walkthrough", title: "Step-by-Step Registration", level: 2 },
+      { id: "workspace-defaults", title: "Workspace Configuration", level: 2 },
+      { id: "next-steps", title: "Next Steps", level: 3 },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Setting up an account requires no credit card. New accounts automatically receive instant evaluation credits to start chatting with agents right away.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Authentication Methods",
+        id: "authentication-methods",
+      },
+      {
+        type: "list",
+        items: [
+          "Continue with Google: Instant 1-click authentication using your Google or Google Workspace credentials.",
+          "Work Email & Password: Sign up with any valid email address and secure password.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Step-by-Step Registration",
+        id: "signup-walkthrough",
+      },
+      {
+        type: "steps",
+        steps: [
+          {
+            title: "Open Registration Page",
+            body: "Go to agentcloud.agency/signup or click 'Sign Up' in the header navigation.",
+          },
+          {
+            title: "Choose Auth Provider",
+            body: "Select 'Continue with Google' for fastest setup or enter your email address.",
+          },
+          {
+            title: "Confirm Your Email",
+            body: "If using standard email signup, click the verification link sent directly to your inbox.",
+          },
+          {
+            title: "Access the Workspace",
+            body: "You are immediately redirected to the AgentCloud workspace with your trial allocation active.",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        callout: {
+          type: "info",
+          title: "Data Sovereignty",
+          content: "Your user profile and workspace configurations are stored strictly within isolated databases with row-level security.",
+        },
+      },
+      {
+        type: "heading",
+        level: 3,
+        title: "Next Steps",
+        id: "next-steps",
+      },
+      {
+        type: "paragraph",
+        text: "After logging in, deploy your first agent or explore the pre-built marketplace catalog.",
+      },
+    ],
+  },
+  {
+    slug: ["getting-started", "first-agent"],
+    title: "Deploy your First Agent in 5 Minutes",
+    description: "A fast-track tutorial to activate a pre-configured agent, verify tool permissions, and run an initial task.",
+    sectionId: "getting-started",
+    order: 3,
+    headings: [
+      { id: "prerequisites", title: "Prerequisites", level: 2 },
+      { id: "step-by-step", title: "5-Minute Quickstart", level: 2 },
+      { id: "verifying-output", title: "Verifying Activity Output", level: 2 },
+      { id: "next-steps", title: "Next Steps", level: 3 },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Follow these rapid steps to activate your first agent specialist and run an automated workflow.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Prerequisites",
+        id: "prerequisites",
+      },
+      {
+        type: "list",
+        items: [
+          "An active AgentCloud account.",
+          "Access to the tool you want the agent to interact with (e.g., Shopify store URL or Gmail account).",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "5-Minute Quickstart",
+        id: "step-by-step",
+      },
+      {
+        type: "steps",
+        steps: [
+          {
+            title: "Navigate to the Marketplace",
+            body: "Visit /agents and browse available specialists (e.g. Business Manager or Customer Support Agent).",
+          },
+          {
+            title: "Click Activate Agent",
+            body: "Open the agent details page and click 'Activate' to attach the agent to your workspace.",
+          },
+          {
+            title: "Grant Tool Access",
+            body: "Click 'Connect' on the tool panel to link Shopify, Google Workspace, or Slack in 2 clicks.",
+          },
+          {
+            title: "Send your First Prompt",
+            body: "Navigate to /chat, select your active agent, and send an initial command such as 'Summarize my recent orders'.",
+          },
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Verifying Activity Output",
+        id: "verifying-output",
+      },
+      {
+        type: "paragraph",
+        text: "Once executed, the agent responds in chat and logs the action in your Dashboard activity stream with timestamped tool execution data.",
+      },
+      {
+        type: "heading",
+        level: 3,
+        title: "Next Steps",
+        id: "next-steps",
+      },
+      {
+        type: "paragraph",
+        text: "Configure a recurring daily schedule or connect additional tools in the Integrations settings.",
+      },
+    ],
+  },
+  {
+    slug: ["getting-started", "free-plan-and-trial"],
+    title: "Free Plan & 14-Day Trial",
+    description: "Understand the free daily message allowance, trial limits, token quotas, and how quotas reset automatically.",
+    sectionId: "getting-started",
+    order: 4,
+    headings: [
+      { id: "daily-free-messages", title: "Daily Free Messages", level: 2 },
+      { id: "trial-allocation", title: "14-Day Free Trial", level: 2 },
+      { id: "quota-reset", title: "Midnight Quota Reset", level: 2 },
+      { id: "next-steps", title: "Next Steps", level: 3 },
+    ],
+    blocks: [
+      {
+        type: "paragraph",
+        text: "AgentCloud offers both a 14-day free trial and a daily message allowance so you can test agent capabilities without upfront commitments.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Daily Free Messages",
+        id: "daily-free-messages",
+      },
+      {
+        type: "paragraph",
+        text: "Every free account includes 5 free messages per day across all agents. The message count is workspace-wide (not per agent) and requires no payment method.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "14-Day Free Trial",
+        id: "trial-allocation",
+      },
+      {
+        type: "paragraph",
+        text: `The dedicated trial period provides full access to ${trialTier?.agentLimitDisplay || "5 active agents"} and ${trialTier?.tokenDisplay || "100.000 tokens"} to run workflows and test automation schedules.`,
+      },
+      {
+        type: "callout",
+        callout: {
+          type: "warning",
+          title: "Trial Expiration",
+          content: "When the 14-day trial concludes, your automations pause safely without unexpected charges. You can upgrade to Starter or Pro at any time to resume uninterrupted execution.",
+        },
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Midnight Quota Reset",
+        id: "quota-reset",
+      },
+      {
+        type: "paragraph",
+        text: "Daily free message quotas reset automatically every night at 00:00 UTC. Your remaining allowance is displayed in the chat input bar and Account Menu.",
+      },
+      {
+        type: "heading",
+        level: 3,
+        title: "Next Steps",
+        id: "next-steps",
+      },
+      {
+        type: "paragraph",
+        text: "Review our Plans & Pricing guide when your team is ready for unlimited conversations and multi-agent coordination.",
+      },
+    ],
+  },
+];
+
