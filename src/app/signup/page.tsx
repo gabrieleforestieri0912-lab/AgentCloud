@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Home, Loader2, Mail, User } from "lucide-react";
+import { Home, Loader2 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import AuthSkySide from "@/components/auth/AuthSkySide";
+import AppleIcon from "@/components/auth/AppleIcon";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -16,10 +19,6 @@ import {
   resetClientAttemptThrottle,
   HONEYPOT_FIELD_NAME,
 } from "@/lib/forms-security";
-
-// Pagina di registrazione (client): come il login, applica in sequenza
-// honeypot anti-bot, throttling anti-spam e validazioni preventive prima di
-// creare l'utente su Supabase Auth.
 
 /**
  * Codice referral della persona che ha inviato il link (/signup?ref=…), o
@@ -130,24 +129,18 @@ export default function SignupPage() {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
-                  "Authorization": `Bearer ${data.session.access_token}`,
-                  "apikey": anonKey,
+                  Authorization: `Bearer ${data.session.access_token}`,
+                  apikey: anonKey,
                 },
                 body: JSON.stringify({ session_token: sessionToken }),
               });
             } catch {
-              // Non-blocking: user still has normal account
+              // Non-blocking
             }
-            // Clear the cookie
             document.cookie = "waitlist_session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
           }
         }
-        // Referral: prima del flip di auth_method_completed si registra il
-        // referrer sul profilo (best-effort). L'ORDINE CONTA: è il passaggio a
-        // completed=true che accredita i 3 messaggi extra al referrer (trigger
-        // nel DB), quindi referred_by deve essere già scritto. Se la colonna
-        // non esiste ancora (migrazione non applicata) questo primo PATCH
-        // fallisce in silenzio e la registrazione resta identica a prima.
+        // Referral: prima del flip di auth_method_completed si registra il referrer sul profilo
         try {
           const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
           const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
@@ -159,9 +152,9 @@ export default function SignupPage() {
                 method: "PATCH",
                 headers: {
                   "Content-Type": "application/json",
-                  "Authorization": `Bearer ${data.session.access_token}`,
-                  "apikey": anonKey,
-                  "Prefer": "return=minimal",
+                  Authorization: `Bearer ${data.session.access_token}`,
+                  apikey: anonKey,
+                  Prefer: "return=minimal",
                 },
                 body: JSON.stringify({ referred_by: refCode }),
               },
@@ -172,13 +165,15 @@ export default function SignupPage() {
             method: "PATCH",
             headers: {
               "Content-Type": "application/json",
-              "Authorization": `Bearer ${data.session.access_token}`,
-              "apikey": anonKey,
-              "Prefer": "return=minimal",
+              Authorization: `Bearer ${data.session.access_token}`,
+              apikey: anonKey,
+              Prefer: "return=minimal",
             },
             body: JSON.stringify({ auth_method_completed: true }),
           });
-          try { await fetch("/api/waitlist/complete-referral", { method: "POST" }); } catch {}
+          try {
+            await fetch("/api/waitlist/complete-referral", { method: "POST" });
+          } catch {}
         } catch {
           // Non-blocking
         }
@@ -216,171 +211,215 @@ export default function SignupPage() {
     }
   }
 
+  async function handleApple() {
+    setError("");
+    try {
+      const supabase = createClient();
+      const redirectTo = `${window.location.origin}/auth/callback`;
+      const { error: err } = await supabase.auth.signInWithOAuth({
+        provider: "apple",
+        options: { redirectTo },
+      });
+      if (err) setError(err.message || "Registrazione con Apple non disponibile.");
+    } catch {
+      setError(a.errors.network);
+    }
+  }
+
   return (
-    <main className="relative min-h-dvh overflow-x-hidden dark-gradient-main">
-      {/* Sfondo decorativo — stesso linguaggio visivo dell'hero */}
-      <div
-        className="absolute inset-0 opacity-[0.35] pointer-events-none select-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%)",
-        }}
-      />
+    <main className="flex min-h-dvh w-full overflow-hidden bg-[#eef5fc]">
+      {/* ── Colonna Sinistra (Desktop): Cielo sfumato con logo e nuvola 3D ── */}
+      <AuthSkySide />
 
-      <section className="relative z-10 flex min-h-dvh items-center justify-center px-4 py-6 sm:py-10">
-        <div className="w-full max-w-md">
-          {/* Torna alla home — su questa pagina la navbar non è renderizzata.
-              Allineato a sinistra, non centrato. */}
-          <div className="mb-6 flex justify-start">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
-            >
-              <Home size={14} className="text-brand-400" />
-              {dict.legal.terms.backHome}
-            </Link>
-          </div>
-
-          <div className="mb-6 text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-white">
-              {a.signup.title}
-            </h1>
-            <p className="mt-2 text-neutral-400">{a.signup.hint}</p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-2xl shadow-black/40">
-            <form onSubmit={handleEmailSignup} className="space-y-4">
-              {/* Campo trappola Honeypot Anti-Bot invisibile */}
-              <div
-                style={{
-                  position: "absolute",
-                  left: "-9999px",
-                  opacity: 0,
-                  height: 0,
-                  width: 0,
-                  overflow: "hidden",
-                }}
-                aria-hidden="true"
-              >
-                <input
-                  type="text"
-                  name={HONEYPOT_FIELD_NAME}
-                  value={honeypotValue}
-                  onChange={(e) => setHoneypotValue(e.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
-
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-semibold text-neutral-300">
-                  {a.signup.name}
-                </span>
-                <div className="relative">
-                  <User
-                    size={15}
-                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"
-                  />
-                  <input
-                    type="text"
-                    autoComplete="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder={a.signup.namePlaceholder}
-                    className="w-full rounded-xl border border-white/10 bg-neutral-800 py-2.5 pl-10 pr-4 text-base text-white placeholder-neutral-500 outline-none transition-all focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
-                  />
-                </div>
-              </label>
-
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-semibold text-neutral-300">
-                  {a.signup.email}
-                </span>
-                <input
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={a.signup.emailPlaceholder}
-                  className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-base text-white placeholder-neutral-500 outline-none transition-all focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
-                />
-              </label>
-
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-semibold text-neutral-300">
-                  {a.signup.password}
-                </span>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  autoComplete="new-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={a.signup.passwordPlaceholder}
-                  className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-base text-white placeholder-neutral-500 outline-none transition-all focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
-                />
-              </label>
-
-              {error && (
-                <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
-                  {error}
-                </p>
-              )}
-              {success && (
-                <p className="rounded-lg border border-green-500/30 bg-green-500/10 px-3 py-2 text-sm text-green-300">
-                  {success}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={loading || !email || password.length < 8}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-all hover:bg-brand-400 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {loading ? (
-                  <Loader2 size={16} className="animate-spin" />
-                ) : (
-                  <Mail size={16} />
-                )}
-                {a.signup.submit}
-              </button>
-            </form>
-
-            <div className="my-5 flex items-center gap-3">
-              <span className="h-px flex-1 bg-white/10" />
-              <span className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
-                o
-              </span>
-              <span className="h-px flex-1 bg-white/10" />
+      {/* ── Colonna Destra: Modulo di registrazione ── */}
+      <div className="flex min-h-dvh flex-1 flex-col justify-between p-6 sm:p-10 lg:p-12 xl:p-16 overflow-y-auto">
+        {/* Header mobile con logo */}
+        <div className="flex lg:hidden items-center justify-between mb-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="relative h-8 w-8 overflow-hidden rounded-lg bg-white p-1 shadow-sm">
+              <Image
+                src="/agentcloud-transparent.png"
+                alt="AgentCloud"
+                fill
+                className="object-contain p-0.5"
+                priority
+              />
             </div>
+            <span className="text-xl font-bold tracking-tight text-neutral-900">
+              AgentCloud
+            </span>
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-xs font-semibold text-neutral-600 hover:text-neutral-900 shadow-sm"
+          >
+            <Home size={13} />
+            <span>Home</span>
+          </Link>
+        </div>
 
+        {/* Card centrale del form */}
+        <div className="mx-auto my-auto w-full max-w-[390px] py-4">
+          <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900 mb-6">
+            {a.signup.title}
+          </h1>
+
+          {/* Social login buttons: Google, Apple */}
+          <div className="space-y-2.5">
             <button
+              type="button"
               onClick={handleGoogle}
               disabled={googleLoading}
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-neutral-800 px-5 py-3 text-sm font-bold text-white transition-all hover:bg-neutral-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-3 rounded-xl bg-[#1b1c20] hover:bg-[#2c2d33] text-white py-3 px-4 font-semibold text-sm shadow-sm transition-all active:scale-[0.99] disabled:opacity-60"
             >
               {googleLoading ? (
-                <Loader2 size={16} className="animate-spin" />
+                <Loader2 size={16} className="animate-spin text-neutral-300" />
               ) : (
                 <BrandLogo slug="google" size={17} />
               )}
-              {a.signup.google}
+              <span>Continua con Google</span>
             </button>
 
-            <p className="mt-6 text-center text-sm text-neutral-400">
-              {a.signup.prompt}{" "}
-              <Link
-                href="/login"
-                className="font-bold text-brand-400 transition-colors hover:text-brand-300"
-              >
-                {a.signup.link}
-              </Link>
-            </p>
+            <button
+              type="button"
+              onClick={handleApple}
+              className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-white hover:bg-neutral-50 text-neutral-900 border border-black/[0.08] py-3 px-4 font-semibold text-sm shadow-sm transition-all active:scale-[0.99]"
+            >
+              <AppleIcon size={17} />
+              <span>Continua con Apple</span>
+            </button>
           </div>
+
+          {/* Divisore */}
+          <div className="relative my-6 flex items-center justify-center">
+            <div className="w-full border-t border-black/[0.08]" />
+            <span className="absolute bg-[#eef5fc] px-3 text-xs font-medium text-neutral-400">
+              oppure
+            </span>
+          </div>
+
+          {/* Form Registrazione */}
+          <form onSubmit={handleEmailSignup} className="space-y-3.5">
+            {/* Campo Honeypot invisibile anti-bot */}
+            <div
+              style={{
+                position: "absolute",
+                left: "-9999px",
+                opacity: 0,
+                height: 0,
+                width: 0,
+                overflow: "hidden",
+              }}
+              aria-hidden="true"
+            >
+              <input
+                type="text"
+                name={HONEYPOT_FIELD_NAME}
+                value={honeypotValue}
+                onChange={(e) => setHoneypotValue(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-neutral-700">
+                {a.signup.name}
+              </span>
+              <input
+                type="text"
+                autoComplete="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={a.signup.namePlaceholder}
+                className="w-full rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 shadow-sm"
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-neutral-700">
+                Email
+              </span>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={a.signup.emailPlaceholder}
+                className="w-full rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 shadow-sm"
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-neutral-700">
+                Password
+              </span>
+              <input
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={a.signup.passwordPlaceholder}
+                className="w-full rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 shadow-sm"
+              />
+            </label>
+
+            {error && (
+              <p className="rounded-xl border border-red-500/20 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-600 font-medium">
+                {error}
+              </p>
+            )}
+            {success && (
+              <p className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-700 font-medium">
+                {success}
+              </p>
+            )}
+
+            {/* Bottone Continua bianco rounded-xl */}
+            <button
+              type="submit"
+              disabled={loading || !email || password.length < 8}
+              className="mt-2 w-full flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-neutral-50 border border-black/[0.1] py-3 px-4 font-bold text-sm text-neutral-900 shadow-sm transition-all hover:shadow active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            >
+              {loading ? (
+                <Loader2 size={16} className="animate-spin text-neutral-600" />
+              ) : null}
+              <span>Continua</span>
+            </button>
+          </form>
+
+          {/* Link ad accesso */}
+          <p className="mt-6 text-center text-sm text-neutral-600 font-medium">
+            {a.signup.prompt}{" "}
+            <Link
+              href="/login"
+              className="font-bold text-brand-600 hover:text-brand-700 transition-colors"
+            >
+              {a.signup.link}
+            </Link>
+          </p>
         </div>
-      </section>
+
+        {/* Note legali a piè di pagina come nel riferimento */}
+        <p className="mx-auto w-full max-w-[390px] text-center text-[11px] leading-relaxed text-neutral-400 mt-6">
+          Continuando, accetti i{" "}
+          <Link href="/terms" className="underline hover:text-neutral-700 transition-colors">
+            Termini di servizio
+          </Link>{" "}
+          di AgentCloud e dichiari di aver letto l&apos;
+          <Link href="/privacy" className="underline hover:text-neutral-700 transition-colors">
+            Informativa sulla privacy
+          </Link>{" "}
+          e la{" "}
+          <Link href="/terms" className="underline hover:text-neutral-700 transition-colors">
+            Politica sui rimborsi
+          </Link>
+          .
+        </p>
+      </div>
     </main>
   );
 }
