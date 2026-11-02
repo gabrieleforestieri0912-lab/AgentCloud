@@ -199,11 +199,11 @@ const it = {
   },
 
   hero: {
-    titleA: "Gestisci la tua attività",
-    titleConnector: "con",
-    titleB: "l'Esecuzione AI",
+    titleA: "Il tuo e-commerce.",
+    titleConnector: "",
+    titleB: "Un team di agenti AI.",
     subtitle:
-      "Chiedi qualsiasi cosa. La nostra IA la pianifica, la esegue e la collega ai tuoi strumenti.",
+      "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
     placeholderEmpty: "Dicci cosa vorresti automatizzare...",
     placeholderContinued: "Continua la conversazione...",
     sendMessage: "Invia messaggio",
@@ -212,11 +212,11 @@ const it = {
     aiError:
       "Il servizio AI non è disponibile in questo momento. Riprova tra poco.",
     chips: [
-      "E-commerce",
+      "Prova gratis 14 giorni",
+      "Scopri gli agenti",
       "Shopify",
-      "Vendite & lead",
-      "Acquisizione lead",
-      "Stato ordini",
+      "WooCommerce",
+      "Gmail",
     ],
     roles: [
       "Product Manager",
@@ -338,7 +338,7 @@ howItWorks: {
   },
 
   problemSolution: {
-    badge: "Problema → Soluzione per PMI",
+    badge: "Per e-commerce italiani",
     titleA: "Dove perdi tempo,",
     titleB: "l’agente lo fa per te",
     subtitle:
@@ -370,6 +370,45 @@ howItWorks: {
           "Reviews Agent monitora Google Business, analizza sentiment e propone bozze empatiche da approvare; Support Agent scala solo se serve umano.",
         agent: "Reviews & Reputation / Support",
         workflow: "Fetch → Analizza tono → Bozza → Pubblica su approvazione",
+      },
+      {
+        problem:
+          "Email clienti di supporto, tracking, resi, rimborsi: ore al giorno per rispondere.",
+        solution:
+          "Support Agent classifica email, consulta ordini Shopify/Woo in tempo reale, prepara risposte con tono brand. Tu approvi, lui invia.",
+        agent: "Support Agent",
+        workflow: "Email in arrivo → Classifica → Consulta ordine → Bozza → Tu approvi → Invia",
+      },
+      {
+        problem: "Ordini bloccati, pagamenti falliti, indirizzi sospetti: scansioni manuali.",
+        solution:
+          "Order & Shipping Manager monitora ordini, identifica problemi, invia notifiche proattive. Operazioni critiche solo con il tuo via libera.",
+        agent: "Order & Shipping Manager",
+        workflow: "Monitora ordini → Flagga anomalie → Notifica → Tu decidi → Esegue",
+      },
+      {
+        problem:
+          "Scorte basse, prodotti fermi, overstock: magazzino senza previsioni.",
+        solution:
+          "Inventory Manager calcola velocity, prevede domanda (4-8 settimane), propone prezzi per overstock. Avvisi prima che si esaurisca.",
+        agent: "Inventory Manager",
+        workflow: "Analizza vendite → Prevede domanda → Propone prezzi → Avvisa scorte basse",
+      },
+      {
+        problem:
+          "Report giornalieri, KPI, anomale: perdere tempo su fogli di calcolo.",
+        solution:
+          "Business Manager genera report automatici (vende, top prodotti, problemi), li salva in DB e li invia via email ogni mattina alle 8.",
+        agent: "Business Manager",
+        workflow: "Schedulazione 8:00 → Legge dati → Genera report → Salva DB → Invia email",
+      },
+      {
+        problem:
+          "Carrelli abbandonati, clienti inattivi: recupero manuale e poco frequente.",
+        solution:
+          "Marketing & Cart Recovery identifica carrelli abbandonati, segmenta clienti, propone campagne email personalizzate via Mailchimp.",
+        agent: "Marketing & Cart Recovery",
+        workflow: "Identifica carrelli → Segmenta clienti → Bozza campagne → Tu approvi → Invia",
       },
     ],
   },
@@ -2871,11 +2910,11 @@ export const en: Dictionary = {
   },
 
   hero: {
-    titleA: "Run Your Business",
-    titleConnector: "with",
-    titleB: "AI Execution",
+    titleA: "Your e-commerce.",
+    titleConnector: "",
+    titleB: "A team of AI agents.",
     subtitle:
-      "Ask for anything. Our AI will plan it, execute it, and connect it to your tools.",
+      "Automate customer care, orders, inventory, and marketing. Your AI agents work for you, while you stay in control.",
     placeholderEmpty: "Tell us what you'd like to automate...",
     placeholderContinued: "Continue the conversation...",
     sendMessage: "Send message",
@@ -2884,11 +2923,11 @@ export const en: Dictionary = {
     aiError:
       "The AI service is unavailable right now. Please try again shortly.",
     chips: [
-      "E-commerce",
+      "Try free 14 days",
+      "Discover agents",
       "Shopify",
-      "Sales & Leads",
-      "Lead capture",
-      "Order status",
+      "WooCommerce",
+      "Gmail",
     ],
     roles: [
       "Product Manager",
@@ -5517,11 +5556,11 @@ export const es: Dictionary = {
   },
 
   hero: {
-    titleA: "Gestiona tu negocio",
-    titleConnector: "con",
-    titleB: "Ejecución IA",
+    titleA: "Tu e-commerce.",
+    titleConnector: "",
+    titleB: "Un equipo de agentes IA.",
     subtitle:
-      "Pide lo que quieras. Nuestra IA lo planifica, lo ejecuta y lo conecta a tus herramientas.",
+      "Automatiza atención al cliente, pedidos, inventario y marketing. Tus agentes IA trabajan para ti, mientras tú mantienes el control.",
     placeholderEmpty: "Dinos qué te gustaría automatizar...",
     placeholderContinued: "Continúa la conversación...",
     sendMessage: "Enviar mensaje",
@@ -5530,11 +5569,11 @@ export const es: Dictionary = {
     aiError:
       "El servicio de IA no está disponible ahora. Inténtalo de nuevo pronto.",
     chips: [
-      "E-commerce",
+      "Prueba gratis 14 días",
+      "Descubre los agentes",
       "Shopify",
-      "Ventas y leads",
-      "Captura de leads",
-      "Estado de pedidos",
+      "WooCommerce",
+      "Gmail",
     ],
     roles: [
       "Product Manager",
@@ -8161,11 +8200,11 @@ export const de: Dictionary = {
   },
 
   hero: {
-    titleA: "Führe dein Unternehmen",
-    titleConnector: "mit",
-    titleB: "KI-Ausführung",
+    titleA: "Dein E-Commerce.",
+    titleConnector: "",
+    titleB: "Ein Team von KI-Agenten.",
     subtitle:
-      "Frag einfach. Unsere KI plant es, führt es aus und verbindet es mit deinen Tools.",
+      "Automatisiere Kundenservice, Bestellungen, Lager und Marketing. Deine KI-Agenten arbeiten für dich, während du die Kontrolle behältst.",
     placeholderEmpty: "Sag uns, was du automatisieren möchtest...",
     placeholderContinued: "Gespräch fortsetzen...",
     sendMessage: "Nachricht senden",
@@ -8174,11 +8213,11 @@ export const de: Dictionary = {
     aiError:
       "Der KI-Dienst ist gerade nicht verfügbar. Bitte versuche es gleich erneut.",
     chips: [
-      "E-commerce",
+      "14 Tage kostenlos testen",
+      "Agenten entdecken",
       "Shopify",
-      "Vertrieb & Leads",
-      "Lead-Erfassung",
-      "Bestellstatus",
+      "WooCommerce",
+      "Gmail",
     ],
     roles: [
       "Product Manager",
@@ -10805,11 +10844,11 @@ export const fr: Dictionary = {
   },
 
   hero: {
-    titleA: "Gérez votre entreprise",
-    titleConnector: "avec",
-    titleB: "Exécution IA",
+    titleA: "Votre e-commerce.",
+    titleConnector: "",
+    titleB: "Une équipe d'agents IA.",
     subtitle:
-      "Demandez ce que vous voulez. Notre IA le planifie, l'exécute et le connecte à vos outils.",
+      "Automatisez le service client, les commandes, le stock et le marketing. Vos agents IA travaillent pour vous, tout en gardant le contrôle.",
     placeholderEmpty: "Dites-nous ce que vous souhaitez automatiser...",
     placeholderContinued: "Continuer la conversation...",
     sendMessage: "Envoyer le message",
@@ -10818,11 +10857,11 @@ export const fr: Dictionary = {
     aiError:
       "Le service IA est momentanément indisponible. Réessayez sous peu.",
     chips: [
-      "E-commerce",
+      "Essai gratuit 14 jours",
+      "Découvrir les agents",
       "Shopify",
-      "Ventes & leads",
-      "Capture de leads",
-      "Statut des commandes",
+      "WooCommerce",
+      "Gmail",
     ],
     roles: [
       "Product Manager",

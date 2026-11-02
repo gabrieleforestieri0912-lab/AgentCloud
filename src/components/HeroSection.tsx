@@ -539,8 +539,7 @@ export default function HeroSection() {
             }}
           >
             {dict.hero.titleA}
-            <br />
-            {dict.hero.titleConnector}{" "}
+            {" "}
             <span className="relative inline-block px-6 py-2.5 text-white bg-linear-to-r from-orange-500 to-pink-500 rounded-[28px] rounded-bl-sm shadow-lg shadow-orange-500/25 select-none leading-none align-middle mt-2">
               {dict.hero.titleB}
             </span>
