@@ -121,9 +121,11 @@ export async function generateMetadata(): Promise<Metadata> {
     // dopo un cambio serve un re-crawl della home da Search Console.
     icons: {
       icon: [
-        { url: "/favicon.png", sizes: "512x512", type: "image/png" },
+        { url: "/agentcloud-transparent.png", sizes: "512x512", type: "image/png" },
+        { url: "/favicon.png", type: "image/png" },
       ],
-      apple: "/apple-touch-icon.png",
+      apple: "/agentcloud-transparent.png",
+      shortcut: "/agentcloud-transparent.png",
     },
     openGraph: {
       type: "website",
