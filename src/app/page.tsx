@@ -10,6 +10,7 @@ import AppsSection from "@/components/AppsSection";
 import SecuritySection from "@/components/SecuritySection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
+import PricingSection from "@/components/PricingSection";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import LandingBackgroundIcons from "@/components/LandingBackgroundIcons";
@@ -49,6 +50,7 @@ export default async function Home() {
         <IntegrationsSection />
         <AppsSection />
         <UseCasesSection />
+        <PricingSection />
         <SecuritySection />
         <FAQSection />
         <CTASection />
