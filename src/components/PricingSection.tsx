@@ -1,5 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { PRICING_TIERS } from "@/lib/billing/pricing";
+import { getPricingCopy } from "@/lib/i18n/pricing";
+import { DATE_LOCALES } from "@/lib/i18n/constants";
+import { useLanguage } from "./LanguageProvider";
 import {
   Check,
   Zap,
@@ -16,12 +21,88 @@ import {
  * markup. La pagina /pricing la riusa identica, cambiando solo il titolo in
  * h1 tramite la prop `asPage` (SEO: la pagina dedicata mantiene l'h1, la
  * landing un h2 perché un documento con più h1 perde gerarchia).
+ *
+ * I testi arrivano dal dizionario dedicato (i18n/pricing.ts, tutte le
+ * lingue); prezzi, token e limiti restano su PRICING_TIERS così la tabella
+ * di confronto non può andare in disallineamento con i piani veri.
  */
 export default function PricingSection({
   asPage = false,
 }: {
   asPage?: boolean;
 }) {
+  const { locale } = useLanguage();
+  const c = getPricingCopy(locale);
+  const fmt = new Intl.NumberFormat(DATE_LOCALES[locale]).format;
+
+  const trial = PRICING_TIERS.find((t) => t.id === "trial")!;
+  const starter = PRICING_TIERS.find((t) => t.id === "starter")!;
+  const pro = PRICING_TIERS.find((t) => t.id === "pro")!;
+  const tierCopy = (id: "trial" | "starter" | "pro") => c.tiers[id];
+
+  // Le prime tre righe derivano dai tiers (prezzo, agenti, token): numeri
+  // veri, formattati con la lingua attiva. Le altre righe sono testo puro.
+  const tableRows: { label: string; cells: [string, string, string] }[] = [
+    {
+      label: c.table.rows.monthlyPrice,
+      cells: [
+        trial.priceDisplay,
+        starter.priceDisplay + tierCopy("starter").billingPeriod,
+        pro.priceDisplay + tierCopy("pro").billingPeriod,
+      ],
+    },
+    {
+      label: c.table.rows.agents,
+      cells: [
+        c.table.cells.trialAgents,
+        c.table.cells.starterAgents,
+        tierCopy("pro").agentLimitDisplay,
+      ],
+    },
+    {
+      label: c.table.rows.tokens,
+      cells: [fmt(trial.tokens), fmt(starter.tokens), fmt(pro.tokens)],
+    },
+    {
+      label: c.table.rows.supportAgent,
+      cells: [c.table.cells.included, c.table.cells.included, c.table.cells.included],
+    },
+    {
+      label: c.table.rows.orders,
+      cells: [c.table.cells.included, c.table.cells.included, c.table.cells.included],
+    },
+    {
+      label: c.table.rows.reports,
+      cells: [c.table.cells.included, c.table.cells.included, c.table.cells.advanced],
+    },
+    {
+      label: c.table.rows.inventory,
+      cells: [c.table.cells.included, c.table.cells.optionIn3, c.table.cells.withAlert],
+    },
+    {
+      label: c.table.rows.marketing,
+      cells: [c.table.cells.included, c.table.cells.optionIn3, c.table.cells.emailWhats],
+    },
+    {
+      label: c.table.rows.integration,
+      cells: [c.table.cells.includedF, c.table.cells.includedF, c.table.cells.includedF],
+    },
+    {
+      label: c.table.rows.channels,
+      cells: ["Web Chat", "Web Chat + Email", "Web + Email + WhatsApp"],
+    },
+    {
+      label: c.table.rows.support,
+      cells: [
+        c.table.cells.supportTrial,
+        c.table.cells.supportStarter,
+        c.table.cells.supportPro,
+      ],
+    },
+  ];
+
+  const Head = asPage ? "h1" : "h2";
+
   return (
     <section id="prezzi" className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
@@ -29,41 +110,29 @@ export default function PricingSection({
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-400">
             <Sparkles size={14} />
-            Piani e Prezzi Trasparenti
+            {c.badge}
           </div>
-          {asPage ? (
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              Il tuo e-commerce.{" "}
-              <span className="bg-linear-to-r from-brand-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
-                Un team AI al tuo fianco.
-              </span>
-            </h1>
-          ) : (
-            <h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              Il tuo e-commerce.{" "}
-              <span className="bg-linear-to-r from-brand-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
-                Un team AI al tuo fianco.
-              </span>
-            </h2>
-          )}
-          <p className="mt-5 text-lg leading-8 text-neutral-400">
-            Inizia subito con la prova completa di 14 giorni: zero vincoli, nessuna carta di credito.
-            Passa a Starter per automatizzare i flussi chiave o attiva Pro per l&apos;intera squadra.
-          </p>
+          <Head className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            {c.titleA}{" "}
+            <span className="bg-linear-to-r from-brand-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
+              {c.titleB}
+            </span>
+          </Head>
+          <p className="mt-5 text-lg leading-8 text-neutral-400">{c.subtitle}</p>
 
           {/* Quick trust pill */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-neutral-400">
             <span className="flex items-center gap-1.5">
               <ShieldCheck size={16} className="text-emerald-400" />
-              14 giorni gratis senza carta
+              {c.pills.free}
             </span>
             <span className="flex items-center gap-1.5">
               <Store size={16} className="text-brand-400" />
-              Shopify &amp; WooCommerce compatibile
+              {c.pills.platforms}
             </span>
             <span className="flex items-center gap-1.5">
               <Zap size={16} className="text-amber-400" />
-              Setup in 2 minuti
+              {c.pills.setup}
             </span>
           </div>
         </div>
@@ -71,9 +140,8 @@ export default function PricingSection({
         {/* Pricing cards grid */}
         <div className="mt-14 grid gap-8 lg:grid-cols-3 lg:items-stretch">
           {PRICING_TIERS.map((tier) => {
-            const isStarter = tier.id === "starter";
+            const copy = tierCopy(tier.id);
             const isPro = tier.id === "pro";
-            const isTrial = tier.id === "trial";
 
             return (
               <div
@@ -85,7 +153,7 @@ export default function PricingSection({
                 }`}
               >
                 {/* Popular badge */}
-                {tier.badge && (
+                {copy.badge && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                     <span
                       className={`rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider ${
@@ -94,7 +162,7 @@ export default function PricingSection({
                           : "border border-white/10 bg-neutral-800 text-neutral-300"
                       }`}
                     >
-                      {tier.badge}
+                      {copy.badge}
                     </span>
                   </div>
                 )}
@@ -103,16 +171,16 @@ export default function PricingSection({
                   {/* Tier Title & Agent Count */}
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="text-2xl font-bold text-white">{tier.name}</h3>
+                      <h3 className="text-2xl font-bold text-white">{copy.name}</h3>
                       <div className="mt-1 flex items-center gap-1.5 text-xs font-bold text-brand-400">
                         <Bot size={14} />
-                        {tier.agentLimitDisplay}
+                        {copy.agentLimitDisplay}
                       </div>
                     </div>
                   </div>
 
                   <p className="mt-4 text-sm leading-6 text-neutral-400">
-                    {tier.description}
+                    {copy.description}
                   </p>
 
                   {/* Price display */}
@@ -121,17 +189,17 @@ export default function PricingSection({
                       {tier.priceDisplay}
                     </span>
                     <span className="text-sm font-semibold text-neutral-400">
-                      {tier.billingPeriod}
+                      {copy.billingPeriod}
                     </span>
                   </div>
 
                   {/* Feature list */}
                   <div className="mt-6 space-y-3.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-neutral-400">
-                      Cosa include:
+                      {c.includes}
                     </p>
                     <ul className="space-y-2.5 text-sm">
-                      {tier.features.map((feature, idx) => (
+                      {copy.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-neutral-300">
                           <Check
                             size={16}
@@ -158,15 +226,11 @@ export default function PricingSection({
                         : "border border-white/10 bg-white/5 text-white hover:bg-white/10 hover:border-white/20"
                     }`}
                   >
-                    {tier.cta}
+                    {copy.cta}
                     <ArrowRight size={16} />
                   </Link>
                   <p className="mt-2.5 text-center text-xs text-neutral-500">
-                    {isTrial
-                      ? "Nessuna carta richiesta • 14 giorni pieni"
-                      : isStarter
-                      ? "Disdici online in 1 click in ogni momento"
-                      : "Fatturazione aziendale con SLA incluso"}
+                    {c.ctaNotes[tier.id as "trial" | "starter" | "pro"]}
                   </p>
                 </div>
               </div>
@@ -178,90 +242,58 @@ export default function PricingSection({
         <div className="mt-20 sm:mt-28">
           <div className="text-center">
             <h3 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Confronta i dettagli dei piani
+              {c.table.heading}
             </h3>
-            <p className="mt-3 text-base text-neutral-400">
-              Tutto ciò che serve per scegliere la configurazione giusta per il tuo volume di vendite.
-            </p>
+            <p className="mt-3 text-base text-neutral-400">{c.table.sub}</p>
           </div>
 
           <div className="mt-10 overflow-x-auto rounded-3xl border border-white/10 bg-neutral-900/50 p-4 sm:p-6">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-neutral-400">
-                  <th className="py-4 font-bold text-white">Funzionalità e Agenti</th>
-                  <th className="py-4 text-center font-bold text-neutral-300">Trial (14 gg)</th>
-                  <th className="py-4 text-center font-bold text-brand-400">Starter</th>
-                  <th className="py-4 text-center font-bold text-purple-400">Pro</th>
+                  <th className="py-4 font-bold text-white">{c.table.th.features}</th>
+                  <th className="py-4 text-center font-bold text-neutral-300">
+                    {c.table.th.trial}
+                  </th>
+                  <th className="py-4 text-center font-bold text-brand-400">
+                    {c.table.th.starter}
+                  </th>
+                  <th className="py-4 text-center font-bold text-purple-400">
+                    {c.table.th.pro}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 text-neutral-300">
-                <tr>
-                  <td className="py-3.5 font-medium">Prezzo mensile</td>
-                  <td className="py-3.5 text-center font-bold text-white">€0</td>
-                  <td className="py-3.5 text-center font-bold text-white">€9,99/mese</td>
-                  <td className="py-3.5 text-center font-bold text-white">€99/mese</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Numero agenti contemporanei</td>
-                  <td className="py-3.5 text-center">5 (in prova)</td>
-                  <td className="py-3.5 text-center font-semibold text-brand-400">3 agenti a scelta</td>
-                  <td className="py-3.5 text-center font-semibold text-purple-400">Tutti i 5 agenti</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Token inclusi al mese</td>
-                  <td className="py-3.5 text-center">50.000</td>
-                  <td className="py-3.5 text-center">300.000</td>
-                  <td className="py-3.5 text-center font-semibold text-white">1.500.000</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Assistente Clienti (support-agent)</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Controllo Ordini &amp; Spedizioni (order-shipping-manager)</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Report &amp; Insight Vendite (business-manager)</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-emerald-400">Avanzato + Predittivo</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Gestione Magazzino &amp; Scorte (inventory-logistics)</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-neutral-400">Opzione nei 3 agenti</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso con alert</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Marketing Assistant &amp; Carrelli (cart-recovery-agent)</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso</td>
-                  <td className="py-3.5 text-center text-neutral-400">Opzione nei 3 agenti</td>
-                  <td className="py-3.5 text-center text-emerald-400">Incluso (Email &amp; WhatsApp)</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Integrazione Shopify &amp; WooCommerce</td>
-                  <td className="py-3.5 text-center text-emerald-400">Inclusa</td>
-                  <td className="py-3.5 text-center text-emerald-400">Inclusa</td>
-                  <td className="py-3.5 text-center text-emerald-400">Inclusa</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Canali di messaggistica</td>
-                  <td className="py-3.5 text-center">Web Chat</td>
-                  <td className="py-3.5 text-center">Web Chat + Email</td>
-                  <td className="py-3.5 text-center font-semibold text-white">Web + Email + WhatsApp</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 font-medium">Supporto e assistenza</td>
-                  <td className="py-3.5 text-center">Email standard</td>
-                  <td className="py-3.5 text-center">Email prioritaria entro 24h</td>
-                  <td className="py-3.5 text-center font-semibold text-purple-400">Dedicato 7/7 con SLA</td>
-                </tr>
+                {tableRows.map(({ label, cells }, rowIdx) => (
+                  <tr key={label}>
+                    <td className="py-3.5 font-medium">{label}</td>
+                    {cells.map((cell, colIdx) => {
+                      // Tono coerente con la versione precedente: le celle
+                      // "incluso" in verde, prezzo/limiti in evidenza.
+                      const green = new Set([
+                        c.table.cells.included,
+                        c.table.cells.includedF,
+                        c.table.cells.advanced,
+                        c.table.cells.withAlert,
+                        c.table.cells.emailWhats,
+                      ]).has(cell);
+                      let tone = "";
+                      if (green) tone = "text-emerald-400";
+                      else if (rowIdx === 0) tone = "font-bold text-white";
+                      else if (rowIdx === 1 && colIdx === 1)
+                        tone = "font-semibold text-brand-400";
+                      else if (rowIdx === 1 && colIdx === 2)
+                        tone = "font-semibold text-purple-400";
+                      else if (rowIdx === 2 && colIdx === 2)
+                        tone = "font-semibold text-white";
+                      return (
+                        <td key={colIdx} className={`py-3.5 text-center ${tone}`}>
+                          {cell}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -269,25 +301,23 @@ export default function PricingSection({
 
         {/* Bottom CTA Card */}
         <div className="mt-20 overflow-hidden rounded-3xl border border-brand-500/30 bg-linear-to-r from-brand-950 via-neutral-900 to-purple-950/40 p-8 text-center sm:p-12">
-          <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
-            Pronto a moltiplicare l&apos;efficienza del tuo e-commerce?
-          </h3>
+          <h3 className="text-2xl font-extrabold text-white sm:text-3xl">{c.bottom.title}</h3>
           <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-neutral-300">
-            Collega il tuo store in 2 minuti e lascia che i tuoi agenti AI gestiscano clienti, tracking e magazzino.
+            {c.bottom.sub}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/onboarding"
               className="inline-flex items-center gap-2 rounded-2xl bg-brand-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-brand-500/30 hover:bg-brand-400"
             >
-              Inizia la prova gratuita di 14 giorni
+              {c.bottom.primary}
               <ArrowRight size={16} />
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-bold text-neutral-300 hover:bg-white/10 hover:text-white"
             >
-              Parla con un esperto
+              {c.bottom.secondary}
             </Link>
           </div>
         </div>

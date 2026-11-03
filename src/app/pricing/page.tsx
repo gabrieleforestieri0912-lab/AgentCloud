@@ -3,12 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PricingSection from "@/components/PricingSection";
 import { HelpCircle } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "Prezzi e Piani · AgentCloud",
-  description:
-    "Piani semplici e trasparenti per il tuo e-commerce. Prova gratuita di 14 giorni senza carta di credito. Starter da €9,99/mese e Pro da €99/mese.",
-};
+import { getLocale } from "@/lib/i18n/locale";
+import { getPricingCopy } from "@/lib/i18n/pricing";
 
 /**
  * Pagina prezzi: il contenuto (intestazione, card dei piani, tabella di
@@ -16,6 +12,13 @@ export const metadata: Metadata = {
  * renderizzata nella landing con id="prezzi". Qui viene montata come pagina
  * dedicata (titolo in h1) e resta solo il blocco FAQ specifico dei piani.
  */
+export async function generateMetadata(): Promise<Metadata> {
+  const { meta } = getPricingCopy(await getLocale());
+  return {
+    title: meta.title,
+    description: meta.description,
+  };
+}
 export default function PricingPage() {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950 text-white">
