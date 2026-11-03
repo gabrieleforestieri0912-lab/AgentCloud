@@ -390,7 +390,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                                 {dict.navbar.pricingItems.map(({ plan, price, text }) => (
                                   <Link
                                     key={plan}
-                                    href="/#cta"
+                                    href="/#prezzi"
                                     className="rounded-lg p-3 text-center transition-colors hover:bg-white/5"
                                   >
                                     <p className="text-sm font-bold text-white">
@@ -414,19 +414,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
               ))}
 
               {/* Link rapidi fissi: puntano alle sezioni complete */}
-              <div className="flex items-center gap-1 ml-2 border-l border-white/10 pl-3">
-                <Link
-                  href="/agents"
-                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
-                >
-                  Agenti
-                </Link>
-                <Link
-                  href="/integrations"
-                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
-                >
-                  Integrazioni
-                </Link>
+              <div className="flex items-center gap-1 ml-2">
                 <Link
                   href="/pricing"
                   className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
