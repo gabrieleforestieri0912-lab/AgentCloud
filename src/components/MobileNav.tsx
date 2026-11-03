@@ -193,6 +193,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
       label: dict.navbar.integrations,
       href: "/integrations",
     },
+    {
+      // Pagina sicurezza: voce semplice come le integrazioni, nessun
+      // sottomenu — è una singola pagina di contenuto.
+      id: "security",
+      label: dict.navbar.security,
+      href: "/security",
+    },
   ];
 
   // Azioni rapide come elenco organizzato: stessa voce ovunque, con badge

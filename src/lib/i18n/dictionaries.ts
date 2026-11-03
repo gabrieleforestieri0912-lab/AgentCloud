@@ -156,6 +156,8 @@ const it = {
     openMenu: "Apri navigazione",
     closeMenu: "Chiudi navigazione",
     startNow: "Inizia Ora",
+    pricing: "Prezzi",
+    security: "Sicurezza",
     dashboardLabel: "Dashboard",
     accountLabel: "Account",
     cartLabel: "Carrello",
@@ -511,6 +513,86 @@ howItWorks: {
         desc: "Esporta o cancella i tuoi dati quando vuoi dalle impostazioni, in linea con il GDPR.",
       },
     ],
+    metaTitle: "Sicurezza e privacy: come proteggiamo i tuoi dati | AgentCloud",
+    metaDescription:
+      "Cifratura TLS e AES-256-GCM, dati separati per account, nessun addestramento sulle tue conversazioni, responsabili del trattamento elencati. Tutto spiegato.",
+    lead:
+      "Questa pagina apre il cofano: cosa proteggiamo, come lo facciamo e cosa puoi fare tu. I dettagli legali completi sono nell'informativa privacy — qui li spieghiamo in modo semplice.",
+    deepTitle: "Come proteggiamo i tuoi dati",
+    deep: [
+      {
+        title: "Cifratura su ogni tragitto",
+        text: "Tutto ciò che viaggia tra il tuo browser e AgentCloud passa su TLS. I token con cui colleghi Shopify, Google e gli altri servizi sono cifrati a riposo con AES-256-GCM e le chiavi restano solo sul server: nel database non giace mai una credenziale in chiaro.",
+      },
+      {
+        title: "Dati separati per account",
+        text: "Il database applica la row level security: ogni riga è visibile solo all'account proprietario. Agenti, conversazioni, abbonamenti e connessioni di un utente non sono raggiungibili da un altro — per progetto, non per promessa.",
+      },
+      {
+        title: "Minimo privilegio, ovunque",
+        text: "L'accesso ai sistemi segue il principio del minimo privilegio, i segreti sono cifrati e gestiti solo lato server, e il rate limiting protegge da abusi. Ogni agente usa solo le integrazioni che gli servono davvero.",
+      },
+      {
+        title: "Accesso al tuo account",
+        text: "Ti registri con email o Google tramite Supabase Auth: le password sono conservate solo come hash con salt, mai in chiaro. Le sessioni sono sicure, le integrazioni le revochi in un click e il controllo resta nel tuo account.",
+      },
+      {
+        title: "La tua carta resta a Stripe e PayPal",
+        text: "Carta e credenziali di pagamento le raccolgono direttamente Stripe e PayPal. I nostri server ricevono solo un token, il circuito della carta e le ultime cifre: non vediamo né salviamo il numero completo.",
+      },
+      {
+        title: "Le tue conversazioni non addestrano modelli",
+        text: "Né noi né il fornitore del modello (Anthropic) usiamo i contenuti delle chat per addestrare modelli di intelligenza artificiale. Le conversazioni non vengono vendute e non sono usate per finalità pubblicitarie.",
+      },
+      {
+        title: "GDPR: esporta, cancella, controlla",
+        text: "Dalle impostazioni esporti o cancelli i tuoi dati quando vuoi. Per l'esercizio dei diritti (accesso, rettifica, cancellazione, opposizione) basta scrivere a privacy@agentcloud.agency: rispondiamo come previsto dalla legge.",
+      },
+    ],
+    subprocessorsTitle: "Chi vede i tuoi dati",
+    subprocessorsText:
+      "Poche mani, tutte dichiarate: questi sono i fornitori che trattano dati per nostro conto, ciascuno limitato al proprio ruolo.",
+    subprocessors: [
+      { name: "Supabase", role: "database e autenticazione" },
+      { name: "Stripe", role: "pagamenti e fatturazione" },
+      { name: "PayPal", role: "pagamenti e fatturazione" },
+      { name: "Resend", role: "email transazionali (benvenuto, ricevute, avvisi)" },
+      { name: "Anthropic", role: "inferenza del modello AI" },
+      { name: "Google", role: "accesso con account Google e servizi collegati" },
+      { name: "Vercel", role: "hosting e statistiche web aggregate" },
+      { name: "Shopify, Slack, Notion, HubSpot…", role: "le integrazioni che colleghi tu" },
+    ],
+    transfersTitle: "Dati fuori dall'Europa",
+    transfersText:
+      "Alcuni fornitori si trovano fuori dallo Spazio Economico Europeo (Vercel, Supabase, Anthropic e Stripe negli Stati Uniti). Per i trasferimenti ci basiamo sulle Clausole Contrattuali Standard della Commissione europea e, dove applicabile, sulla certificazione EU-US Data Privacy Framework, insieme alla cifratura in transito e a riposo.",
+    faqTitle: "Domande frequenti sulla sicurezza",
+    faq: [
+      {
+        q: "Chi può leggere le mie conversazioni?",
+        a: "Solo il tuo account, grazie alle regole di row level security del database. L'accesso degli operatori è limitato alla pura necessità tecnica, secondo il principio del minimo privilegio.",
+      },
+      {
+        q: "Usate i miei dati per allenare l'IA?",
+        a: "No. Né noi né Anthropic usiamo i contenuti delle conversazioni per addestrare modelli. I dati non vengono venduti né usati per pubblicità.",
+      },
+      {
+        q: "Dove sono conservati i miei dati?",
+        a: "Su infrastruttura gestita da Supabase e Vercel, con cifratura in transito e a riposo. Per i dettagli sui fornitori e sui trasferimenti vedi qui sopra.",
+      },
+      {
+        q: "Posso cancellare tutto?",
+        a: "Sì: dalle impostazioni esporti i dati in formato JSON e puoi cancellare l'account e i dati collegati. Per richieste specifiche scrivi a privacy@agentcloud.agency.",
+      },
+      {
+        q: "Come segnalo una vulnerabilità?",
+        a: "Scrivi a privacy@agentcloud.agency con i dettagli: leggiamo ogni segnalazione e rispondiamo. Ringraziamo chi ci aiuta a rendere la piattaforma più sicura.",
+      },
+    ],
+    ctaTitle: "Il resto è nell'informativa",
+    ctaText:
+      "Privacy e termini contengono i dettagli completi: finalità, conservazione, diritti e responsabili del trattamento.",
+    ctaPrimary: "Informativa privacy",
+    ctaSecondary: "Termini di servizio",
   },
 
   integrations: {
@@ -2873,6 +2955,8 @@ export const en: Dictionary = {
     openMenu: "Open navigation",
     closeMenu: "Close navigation",
     startNow: "Start Now",
+    pricing: "Pricing",
+    security: "Security",
     dashboardLabel: "Dashboard",
     accountLabel: "Account",
     cartLabel: "Cart",
@@ -3189,6 +3273,86 @@ howItWorks: {
         desc: "Export or delete your data whenever you want from settings, in line with GDPR.",
       },
     ],
+    metaTitle: "Security and privacy: how we protect your data | AgentCloud",
+    metaDescription:
+      "TLS and AES-256-GCM encryption, data separated per account, no training on your conversations, processors listed. All explained.",
+    lead:
+      "This page pops the hood: what we protect, how we do it and what you can do. The full legal details live in the privacy policy — here we explain them in plain language.",
+    deepTitle: "How we protect your data",
+    deep: [
+      {
+        title: "Encryption on every hop",
+        text: "Everything traveling between your browser and AgentCloud goes over TLS. The tokens you use to connect Shopify, Google and the other services are encrypted at rest with AES-256-GCM and the keys stay on the server: no credential ever sits in the database in plain text.",
+      },
+      {
+        title: "Data separated per account",
+        text: "The database enforces row level security: every row is visible only to the owning account. Another user's agents, conversations, subscriptions and connections are unreachable — by design, not by promise.",
+      },
+      {
+        title: "Least privilege, everywhere",
+        text: "Access to systems follows the least-privilege principle, secrets are encrypted and handled server-side only, and rate limiting protects against abuse. Each agent only uses the integrations it actually needs.",
+      },
+      {
+        title: "Access to your account",
+        text: "You sign in with email or Google through Supabase Auth: passwords are stored only as salted hashes, never in plain text. Sessions are secure, you can revoke integrations in one click, and control stays in your account.",
+      },
+      {
+        title: "Your card stays with Stripe and PayPal",
+        text: "Stripe and PayPal collect your card and payment credentials directly. Our servers only receive a token, the card network and the last few digits: we never see or store the full number.",
+      },
+      {
+        title: "Your conversations don't train models",
+        text: "Neither we nor the model provider (Anthropic) use chat contents to train AI models. Conversations are never sold and are not used for advertising.",
+      },
+      {
+        title: "GDPR: export, delete, control",
+        text: "From settings you can export or delete your data at any time. To exercise your rights (access, rectification, erasure, objection) just write to privacy@agentcloud.agency: we reply as the law requires.",
+      },
+    ],
+    subprocessorsTitle: "Who sees your data",
+    subprocessorsText:
+      "Few hands, all declared: these are the providers that process data on our behalf, each limited to its own role.",
+    subprocessors: [
+      { name: "Supabase", role: "database and authentication" },
+      { name: "Stripe", role: "payments and billing" },
+      { name: "PayPal", role: "payments and billing" },
+      { name: "Resend", role: "transactional email (welcome, receipts, alerts)" },
+      { name: "Anthropic", role: "AI model inference" },
+      { name: "Google", role: "Google account sign-in and connected services" },
+      { name: "Vercel", role: "hosting and aggregate web analytics" },
+      { name: "Shopify, Slack, Notion, HubSpot…", role: "the integrations you connect" },
+    ],
+    transfersTitle: "Data outside Europe",
+    transfersText:
+      "Some providers are located outside the European Economic Area (Vercel, Supabase, Anthropic and Stripe in the United States). For transfers we rely on the European Commission's Standard Contractual Clauses and, where applicable, the EU-US Data Privacy Framework certification, together with encryption in transit and at rest.",
+    faqTitle: "Security frequently asked questions",
+    faq: [
+      {
+        q: "Who can read my conversations?",
+        a: "Only your account, thanks to the database's row level security rules. Operator access is limited to strict technical necessity, following the least-privilege principle.",
+      },
+      {
+        q: "Do you use my data to train AI?",
+        a: "No. Neither we nor Anthropic use conversation contents to train models. Data is never sold nor used for advertising.",
+      },
+      {
+        q: "Where is my data stored?",
+        a: "On infrastructure run by Supabase and Vercel, with encryption in transit and at rest. For details on providers and transfers, see above.",
+      },
+      {
+        q: "Can I delete everything?",
+        a: "Yes: from settings you can export your data as JSON and delete your account and its data. For specific requests write to privacy@agentcloud.agency.",
+      },
+      {
+        q: "How do I report a vulnerability?",
+        a: "Write to privacy@agentcloud.agency with the details: we read every report and reply. We thank everyone who helps us make the platform more secure.",
+      },
+    ],
+    ctaTitle: "The rest is in the policy",
+    ctaText:
+      "Privacy and terms contain the full details: purposes, retention, rights and data processors.",
+    ctaPrimary: "Privacy policy",
+    ctaSecondary: "Terms of service",
   },
 
   integrations: {
@@ -5525,6 +5689,8 @@ export const es: Dictionary = {
     openMenu: "Abrir navegación",
     closeMenu: "Cerrar navegación",
     startNow: "Empezar ahora",
+    pricing: "Precios",
+    security: "Seguridad",
     dashboardLabel: "Panel",
     accountLabel: "Cuenta",
     cartLabel: "Carrito",
@@ -5841,6 +6007,86 @@ howItWorks: {
         desc: "Exporta o borra tus datos cuando quieras desde los ajustes, de acuerdo con el RGPD.",
       },
     ],
+    metaTitle: "Seguridad y privacidad: cómo protegemos tus datos | AgentCloud",
+    metaDescription:
+      "Cifrado TLS y AES-256-GCM, datos separados por cuenta, sin entrenamiento con tus conversaciones, responsables del tratamiento listados. Todo explicado.",
+    lead:
+      "Esta página abre el capó: qué protegemos, cómo lo hacemos y qué puedes hacer tú. Los detalles legales completos están en la política de privacidad — aquí los explicamos en lenguaje sencillo.",
+    deepTitle: "Cómo protegemos tus datos",
+    deep: [
+      {
+        title: "Cifrado en cada tramo",
+        text: "Todo lo que viaja entre tu navegador y AgentCloud pasa por TLS. Los tokens con los que conectas Shopify, Google y los demás servicios están cifrados en reposo con AES-256-GCM y las claves solo permanecen en el servidor: en la base de datos nunca hay una credencial en claro.",
+      },
+      {
+        title: "Datos separados por cuenta",
+        text: "La base de datos aplica row level security: cada fila solo es visible para la cuenta propietaria. Los agentes, conversaciones, suscripciones y conexiones de otro usuario son inalcanzables — por diseño, no por promesa.",
+      },
+      {
+        title: "Mínimo privilegio, en todas partes",
+        text: "El acceso a los sistemas sigue el principio del mínimo privilegio, los secretos están cifrados y se gestionan solo en el servidor, y el rate limiting protege contra abusos. Cada agente usa solo las integraciones que realmente necesita.",
+      },
+      {
+        title: "Acceso a tu cuenta",
+        text: "Entras con email o Google mediante Supabase Auth: las contraseñas se guardan solo como hash con sal, nunca en claro. Las sesiones son seguras, revocas las integraciones en un clic y el control queda en tu cuenta.",
+      },
+      {
+        title: "Tu tarjeta se queda con Stripe y PayPal",
+        text: "Stripe y PayPal recogen directamente tu tarjeta y tus credenciales de pago. Nuestros servidores solo reciben un token, la red de la tarjeta y las últimas cifras: no vemos ni guardamos el número completo.",
+      },
+      {
+        title: "Tus conversaciones no entrenan modelos",
+        text: "Ni nosotros ni el proveedor del modelo (Anthropic) usamos el contenido de los chats para entrenar modelos de IA. Las conversaciones no se venden ni se usan para publicidad.",
+      },
+      {
+        title: "RGPD: exporta, borra, controla",
+        text: "Desde los ajustes exportas o borras tus datos cuando quieras. Para ejercer tus derechos (acceso, rectificación, supresión, oposición) basta escribir a privacy@agentcloud.agency: respondemos como marca la ley.",
+      },
+    ],
+    subprocessorsTitle: "Quién ve tus datos",
+    subprocessorsText:
+      "Pocas manos, todas declaradas: estos son los proveedores que tratan datos por nuestro cuenta, cada uno limitado a su propio rol.",
+    subprocessors: [
+      { name: "Supabase", role: "base de datos y autenticación" },
+      { name: "Stripe", role: "pagos y facturación" },
+      { name: "PayPal", role: "pagos y facturación" },
+      { name: "Resend", role: "emails transaccionales (bienvenida, recibos, avisos)" },
+      { name: "Anthropic", role: "inferencia del modelo de IA" },
+      { name: "Google", role: "acceso con cuenta de Google y servicios conectados" },
+      { name: "Vercel", role: "hosting y estadísticas web agregadas" },
+      { name: "Shopify, Slack, Notion, HubSpot…", role: "las integraciones que conectas tú" },
+    ],
+    transfersTitle: "Datos fuera de Europa",
+    transfersText:
+      "Algunos proveedores se encuentran fuera del Espacio Económico Europeo (Vercel, Supabase, Anthropic y Stripe en Estados Unidos). Para las transferencias nos basamos en las Cláusulas Contractuales Estándar de la Comisión Europea y, cuando corresponda, en la certificación EU-US Data Privacy Framework, junto con el cifrado en tránsito y en reposo.",
+    faqTitle: "Preguntas frecuentes sobre seguridad",
+    faq: [
+      {
+        q: "¿Quién puede leer mis conversaciones?",
+        a: "Solo tu cuenta, gracias a las reglas de row level security de la base de datos. El acceso de los operadores se limita a la pura necesidad técnica, según el principio del mínimo privilegio.",
+      },
+      {
+        q: "¿Usáis mis datos para entrenar la IA?",
+        a: "No. Ni nosotros ni Anthropic usamos el contenido de las conversaciones para entrenar modelos. Los datos no se venden ni se usan para publicidad.",
+      },
+      {
+        q: "¿Dónde se guardan mis datos?",
+        a: "En infraestructura gestionada por Supabase y Vercel, con cifrado en tránsito y en reposo. Para detalles sobre proveedores y transferencias, mira arriba.",
+      },
+      {
+        q: "¿Puedo borrar todo?",
+        a: "Sí: desde los ajustes exportas los datos en formato JSON y puedes borrar la cuenta y sus datos. Para peticiones concretas escribe a privacy@agentcloud.agency.",
+      },
+      {
+        q: "¿Cómo informo de una vulnerabilidad?",
+        a: "Escribe a privacy@agentcloud.agency con los detalles: leemos cada informe y respondemos. Agradecemos a quien nos ayuda a hacer la plataforma más segura.",
+      },
+    ],
+    ctaTitle: "El resto está en la política",
+    ctaText:
+      "La política de privacidad y los términos contienen los detalles completos: finalidades, conservación, derechos y responsables del tratamiento.",
+    ctaPrimary: "Política de privacidad",
+    ctaSecondary: "Términos del servicio",
   },
 
   integrations: {
@@ -8175,6 +8421,8 @@ export const de: Dictionary = {
     openMenu: "Navigation öffnen",
     closeMenu: "Navigation schließen",
     startNow: "Jetzt starten",
+    pricing: "Preise",
+    security: "Sicherheit",
     dashboardLabel: "Dashboard",
     accountLabel: "Konto",
     cartLabel: "Warenkorb",
@@ -8491,6 +8739,86 @@ howItWorks: {
         desc: "Exportiere oder lösche deine Daten jederzeit in den Einstellungen, gemäß DSGVO.",
       },
     ],
+    metaTitle: "Sicherheit und Datenschutz: so schützen wir deine Daten | AgentCloud",
+    metaDescription:
+      "TLS- und AES-256-Verschlüsselung, getrennte Daten pro Konto, kein Training mit deinen Conversations, Auftragsverarbeiter aufgelistet. Alles erklärt.",
+    lead:
+      "Diese Seite öffnet die Haube: was wir schützen, wie wir es tun und was du tun kannst. Die vollständigen rechtlichen Details stehen in der Datenschutzerklärung — hier erklären wir sie in einfacher Sprache.",
+    deepTitle: "So schützen wir deine Daten",
+    deep: [
+      {
+        title: "Verschlüsselung auf jedem Abschnitt",
+        text: "Alles zwischen deinem Browser und AgentCloud läuft über TLS. Die Tokens, mit denen du Shopify, Google und die anderen Dienste verbindest, werden im Ruhezustand mit AES-256-GCM verschlüsselt, und die Schlüssel bleiben auf dem Server: keine Anmeldedaten liegen jemals unverschlüsselt in der Datenbank.",
+      },
+      {
+        title: "Daten getrennt pro Konto",
+        text: "Die Datenbank erzwingt Row Level Security: jede Zeile ist nur für das besitzende Konto sichtbar. Agenten, Conversations, Abonnements und Verbindungen eines anderen Users sind unerreichbar — durch Konstruktion, nicht als Versprechen.",
+      },
+      {
+        title: "Minimale Rechte, überall",
+        text: "Der Zugriff auf Systeme folgt dem Prinzip der minimalen Rechte, Geheimnisse sind verschlüsselt und werden nur serverseitig verwaltet, und das Rate-Limiting schützt vor Missbrauch. Jeder Agent nutzt nur die Integrationen, die er wirklich braucht.",
+      },
+      {
+        title: "Zugriff auf dein Konto",
+        text: "Du meldest dich per E-Mail oder Google über Supabase Auth an: Passwörter werden nur als gesalzene Hashes gespeichert, nie im Klartext. Sitzungen sind sicher, Integrationen widerufst du mit einem Klick, die Kontrolle bleibt in deinem Konto.",
+      },
+      {
+        title: "Deine Karte bleibt bei Stripe und PayPal",
+        text: "Stripe und PayPal erheben deine Karten- und Zahlungsdaten direkt. Unsere Server erhalten nur ein Token, das Kartennetzwerk und die letzten Ziffern: wir sehen und speichern nie die vollständige Nummer.",
+      },
+      {
+        title: "Deine Conversations trainieren keine Modelle",
+        text: "Weder wir noch der Modellanbieter (Anthropic) nutzen Chat-Inhalte zum Training von KI-Modellen. Conversations werden nicht verkauft und nicht für Werbung verwendet.",
+      },
+      {
+        title: "DSGVO: exportieren, löschen, kontrollieren",
+        text: "In den Einstellungen kannst du deine Daten jederzeit exportieren oder löschen. Zur Ausübung deiner Rechte (Auskunft, Berichtigung, Löschung, Widerspruch) genügt eine E-Mail an privacy@agentcloud.agency: wir antworten, wie das Gesetz es verlangt.",
+      },
+    ],
+    subprocessorsTitle: "Wer deine Daten sieht",
+    subprocessorsText:
+      "Wenige Hände, alle deklariert: das sind die Anbieter, die Daten in unserem Auftrag verarbeiten — jeder auf seine eigene Rolle beschränkt.",
+    subprocessors: [
+      { name: "Supabase", role: "Datenbank und Authentifizierung" },
+      { name: "Stripe", role: "Zahlungen und Abrechnung" },
+      { name: "PayPal", role: "Zahlungen und Abrechnung" },
+      { name: "Resend", role: "transaktionale E-Mails (Willkommen, Quittungen, Hinweise)" },
+      { name: "Anthropic", role: "KI-Modell-Inferenz" },
+      { name: "Google", role: "Google-Anmeldung und verbundene Dienste" },
+      { name: "Vercel", role: "Hosting und aggregierte Web-Statistiken" },
+      { name: "Shopify, Slack, Notion, HubSpot…", role: "die Integrationen, die du verbindest" },
+    ],
+    transfersTitle: "Daten außerhalb Europas",
+    transfersText:
+      "Einige Anbieter befinden sich außerhalb des Europäischen Wirtschaftsraums (Vercel, Supabase, Anthropic und Stripe in den Vereinigten Staaten). Für Übertragungen stützen wir uns auf die Standardvertragsklauseln der Europäischen Kommission und, wo anwendbar, auf die Zertifizierung EU-US Data Privacy Framework, zusammen mit der Verschlüsselung bei der Übertragung und im Ruhezustand.",
+    faqTitle: "Häufige Fragen zur Sicherheit",
+    faq: [
+      {
+        q: "Wer kann meine Conversations lesen?",
+        a: "Nur dein Konto, dank der Row-Level-Security-Regeln der Datenbank. Operatorzugriff ist auf die rein technische Notwendigkeit beschränkt, nach dem Prinzip der minimalen Rechte.",
+      },
+      {
+        q: "Nutzt ihr meine Daten zum Trainieren der KI?",
+        a: "Nein. Weder wir noch Anthropic nutzen Conversations-Inhalte zum Training von Modellen. Daten werden nicht verkauft und nicht für Werbung verwendet.",
+      },
+      {
+        q: "Wo werden meine Daten gespeichert?",
+        a: "Auf Infrastruktur von Supabase und Vercel, mit Verschlüsselung bei der Übertragung und im Ruhezustand. Details zu Anbietern und Übertragungen siehst du weiter oben.",
+      },
+      {
+        q: "Kann ich alles löschen?",
+        a: "Ja: In den Einstellungen exportierst du die Daten als JSON und kannst Konto und zugehörige Daten löschen. Für konkrete Anfragen schreibe an privacy@agentcloud.agency.",
+      },
+      {
+        q: "Wie melde ich eine Schwachstelle?",
+        a: "Schreibe an privacy@agentcloud.agency mit den Details: Wir lesen jede Meldung und antworten. Wir danken allen, die uns helfen, die Plattform sicherer zu machen.",
+      },
+    ],
+    ctaTitle: "Der Rest steht in der Erklärung",
+    ctaText:
+      "Datenschutz und Bedingungen enthalten die vollständigen Details: Zwecke, Speicherfristen, Rechte und Auftragsverarbeiter.",
+    ctaPrimary: "Datenschutzerklärung",
+    ctaSecondary: "Nutzungsbedingungen",
   },
 
   integrations: {
@@ -10825,6 +11153,8 @@ export const fr: Dictionary = {
     openMenu: "Ouvrir la navigation",
     closeMenu: "Fermer la navigation",
     startNow: "Commencer maintenant",
+    pricing: "Tarifs",
+    security: "Sécurité",
     dashboardLabel: "Tableau de bord",
     accountLabel: "Compte",
     cartLabel: "Panier",
@@ -11141,6 +11471,86 @@ howItWorks: {
         desc: "Exportez ou supprimez vos données quand vous le voulez dans les paramètres, conformément au RGPD.",
       },
     ],
+    metaTitle: "Sécurité et confidentialité : comment nous protégeons vos données | AgentCloud",
+    metaDescription:
+      "Chiffrement TLS et AES-256-GCM, données séparées par compte, aucun entraînement sur vos conversations, sous-traitants listés. Tout expliqué.",
+    lead:
+      "Cette page ouvre le capot : ce que nous protégeons, comment nous le faisons et ce que vous pouvez faire vous-même. Les détails juridiques complets figurent dans la politique de confidentialité — ici nous les expliquons en langage clair.",
+    deepTitle: "Comment nous protégeons vos données",
+    deep: [
+      {
+        title: "Chiffrement à chaque étape",
+        text: "Tout ce qui circule entre votre navigateur et AgentCloud passe par TLS. Les jetons avec lesquels vous connectez Shopify, Google et les autres services sont chiffrés au repos avec AES-256-GCM et les clés restent sur le serveur : aucune identifiant ne git jamais en clair dans la base de données.",
+      },
+      {
+        title: "Données séparées par compte",
+        text: "La base de données applique la row level security : chaque ligne n'est visible que par le compte propriétaire. Les agents, conversations, abonnements et connexions d'un autre utilisateur sont inaccessibles — par conception, non par promesse.",
+      },
+      {
+        title: "Principe du moindre partout",
+        text: "L'accès aux systèmes suit le principe du moindre privilège, les secrets sont chiffrés et gérés côté serveur uniquement, et la limitation de débit protège contre les abus. Chaque agent n'utilise que les intégrations dont il a réellement besoin.",
+      },
+      {
+        title: "Accès à votre compte",
+        text: "Vous vous connectez par e-mail ou Google via Supabase Auth : les mots de passe ne sont conservés que sous forme de hachage salé, jamais en clair. Les sessions sont sûres, vous révoquez les intégrations en un clic et le contrôle reste entre vos mains.",
+      },
+      {
+        title: "Votre carte reste chez Stripe et PayPal",
+        text: "Stripe et PayPal collectent directement votre carte et vos identifiants de paiement. Nos serveurs ne reçoivent qu'un jeton, le réseau de la carte et les derniers chiffres : nous ne voyons ni ne stockons le numéro complet.",
+      },
+      {
+        title: "Vos conversations n'entraînent pas de modèles",
+        text: "Ni nous ni le fournisseur du modèle (Anthropic) n'utilisons le contenu des chats pour entraîner des modèles d'IA. Les conversations ne sont jamais vendues ni utilisées à des fins publicitaires.",
+      },
+      {
+        title: "RGPD : exportez, supprimez, contrôlez",
+        text: "Dans les paramètres, vous exportez ou supprimez vos données quand vous le voulez. Pour exercer vos droits (accès, rectification, effacement, opposition) écrivez à privacy@agentcloud.agency : nous répondons comme la loi l'exige.",
+      },
+    ],
+    subprocessorsTitle: "Qui voit vos données",
+    subprocessorsText:
+      "Peu de mains, toutes déclarées : voici les sous-traitants qui traitent des données pour notre compte, chacun limité à son propre rôle.",
+    subprocessors: [
+      { name: "Supabase", role: "base de données et authentification" },
+      { name: "Stripe", role: "paiements et facturation" },
+      { name: "PayPal", role: "paiements et facturation" },
+      { name: "Resend", role: "e-mails transactionnels (bienvenue, reçus, alertes)" },
+      { name: "Anthropic", role: "inférence du modèle d'IA" },
+      { name: "Google", role: "connexion avec Google et services associés" },
+      { name: "Vercel", role: "hébergement et statistiques web agrégées" },
+      { name: "Shopify, Slack, Notion, HubSpot…", role: "les intégrations que vous connectez" },
+    ],
+    transfersTitle: "Données hors d'Europe",
+    transfersText:
+      "Certains sous-traitants se trouvent hors de l'Espace économique européen (Vercel, Supabase, Anthropic et Stripe aux États-Unis). Pour les transferts, nous nous appuyons sur les clauses contractuelles types de la Commission européenne et, le cas échéant, sur la certification EU-US Data Privacy Framework, ainsi que sur le chiffrement en transit et au repos.",
+    faqTitle: "Questions fréquentes sur la sécurité",
+    faq: [
+      {
+        q: "Qui peut lire mes conversations ?",
+        a: "Votre compte seulement, grâce aux règles de row level security de la base de données. L'accès des opérateurs est limité à la stricte nécessité technique, selon le principe du moindre privilège.",
+      },
+      {
+        q: "Utilisez-vous mes données pour entraîner l'IA ?",
+        a: "Non. Ni nous ni Anthropic n'utilisons le contenu des conversations pour entraîner des modèles. Les données ne sont jamais vendues ni utilisées pour de la publicité.",
+      },
+      {
+        q: "Où sont conservées mes données ?",
+        a: "Sur une infrastructure gérée par Supabase et Vercel, avec chiffrement en transit et au repos. Pour le détail des sous-traitants et des transferts, voir plus haut.",
+      },
+      {
+        q: "Puis-je tout supprimer ?",
+        a: "Oui : dans les paramètres, vous exportez les données en JSON et pouvez supprimer le compte et ses données. Pour une demande précise, écrivez à privacy@agentcloud.agency.",
+      },
+      {
+        q: "Comment signaler une vulnérabilité ?",
+        a: "Écrivez à privacy@agentcloud.agency avec les détails : nous lisons chaque signalement et répondons. Nous remercions celles et ceux qui nous aident à sécuriser la plateforme.",
+      },
+    ],
+    ctaTitle: "Le reste est dans la politique",
+    ctaText:
+      "Confidentialité et conditions contiennent les détails complets : finalités, conservation, droits et sous-traitants.",
+    ctaPrimary: "Politique de confidentialité",
+    ctaSecondary: "Conditions d'utilisation",
   },
 
   integrations: {

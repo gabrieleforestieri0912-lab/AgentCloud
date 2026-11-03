@@ -50,6 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      // Pagina sicurezza: contenuto di fiducia linkato dalla navbar.
+      url: `${BASE_URL}/security`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/integrations`,
       lastModified: new Date(),
       changeFrequency: "monthly",

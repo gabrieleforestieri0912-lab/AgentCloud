@@ -542,14 +542,20 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                 </div>
               ))}
 
-              {/* Link rapido fisso: i contenuti (docs, novità, blog,
+              {/* Link rapidi fissi: i contenuti (docs, novità, blog,
                   assistenza, chi siamo) vivono nel dropdown "Risorse". */}
               <div className="flex items-center gap-1 ml-2">
                 <Link
                   href="/pricing"
                   className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
                 >
-                  Prezzi
+                  {dict.navbar.pricing}
+                </Link>
+                <Link
+                  href="/security"
+                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  {dict.navbar.security}
                 </Link>
               </div>
             </nav>

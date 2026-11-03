@@ -55,6 +55,9 @@ export const PUBLIC_PATHS = [
   // pagine marketing complete, indicizzabili come /features, devono essere
   // consultabili senza login (altrimenti il link finiva in /login).
   "/solutions",
+  // Pagina sicurezza: contenuto marketing di fiducia, linkata dalla navbar,
+  // raggiungibile senza sessione come /about.
+  "/security",
   // Centro assistenza e changelog: pagine marketing linkate dal dropdown
   // "Risorse" della navbar. Finivano in /login per un visitatore anonimo.
   "/help",
