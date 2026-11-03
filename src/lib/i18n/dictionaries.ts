@@ -105,24 +105,29 @@ const it = {
     subscriptions: "Abbonamenti",
     requestDemo: "Agente personalizzato",
     menu: "Menu",
-    solutionsItems: [
-      {
-        title: "E-commerce & Shopify",
-        text: "Trova prodotti, crea link al carrello e controlla gli ordini.",
+    resources: {
+      label: "Risorse",
+      docs: {
+        label: "Documentazione",
+        text: "Guide, riferimento API e skill",
       },
-      {
-        title: "Acquisizione lead",
-        text: "Cattura i contatti dai moduli e dal sito in automatico.",
+      changelog: {
+        label: "Novità",
+        text: "Le ultime aggiunte alla piattaforma",
       },
-      {
-        title: "Assistenza prodotti e ordini",
-        text: "Rispondi alle domande su prodotti e ordini 24/7.",
+      blog: {
+        label: "Blog",
+        text: "Articoli e storie dal team",
       },
-      {
-        title: "Qualificazione lead",
-        text: "Arricchisci i contatti e notifica le vendite con il giusto contesto.",
+      help: {
+        label: "Centro assistenza",
+        text: "Domande frequenti e assistenza",
       },
-    ],
+      about: {
+        label: "Chi siamo",
+        text: "Il team dietro AgentCloud",
+      },
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",
@@ -2825,24 +2830,29 @@ export const en: Dictionary = {
     subscriptions: "Subscriptions",
     requestDemo: "Custom agent",
     menu: "Menu",
-    solutionsItems: [
-      {
-        title: "Shopify & E-commerce",
-        text: "Find products, build cart links, and check order status.",
+    resources: {
+      label: "Resources",
+      docs: {
+        label: "Documentation",
+        text: "Guides, API reference and skills",
       },
-      {
-        title: "Lead Capture",
-        text: "Capture contacts from forms and your site automatically.",
+      changelog: {
+        label: "What's new",
+        text: "The latest platform updates",
       },
-      {
-        title: "Product & Order Support",
-        text: "Answer product and order questions 24/7.",
+      blog: {
+        label: "Blog",
+        text: "Articles and stories from the team",
       },
-      {
-        title: "Lead Qualification",
-        text: "Enrich contacts and notify sales with the right context.",
+      help: {
+        label: "Help Center",
+        text: "FAQs and support",
       },
-    ],
+      about: {
+        label: "About us",
+        text: "The team behind AgentCloud",
+      },
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",
@@ -5472,24 +5482,29 @@ export const es: Dictionary = {
     subscriptions: "Suscripciones",
     requestDemo: "Agente personalizado",
     menu: "Menú",
-    solutionsItems: [
-      {
-        title: "Shopify y E-commerce",
-        text: "Busca productos, crea enlaces al carrito y consulta el estado de los pedidos.",
+    resources: {
+      label: "Recursos",
+      docs: {
+        label: "Documentación",
+        text: "Guías, referencia de API y skills",
       },
-      {
-        title: "Captura de leads",
-        text: "Captura contactos de formularios y tu sitio automáticamente.",
+      changelog: {
+        label: "Novedades",
+        text: "Las últimas novedades de la plataforma",
       },
-      {
-        title: "Soporte de productos y pedidos",
-        text: "Responde preguntas sobre productos y pedidos 24/7.",
+      blog: {
+        label: "Blog",
+        text: "Artículos e historias del equipo",
       },
-      {
-        title: "Cualificación de leads",
-        text: "Enriquece los contactos y avisa a ventas con el contexto adecuado.",
+      help: {
+        label: "Centro de ayuda",
+        text: "Preguntas frecuentes y soporte",
       },
-    ],
+      about: {
+        label: "Quiénes somos",
+        text: "El equipo detrás de AgentCloud",
+      },
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",
@@ -8117,24 +8132,29 @@ export const de: Dictionary = {
     subscriptions: "Abonnements",
     requestDemo: "Individueller Agent",
     menu: "Menü",
-    solutionsItems: [
-      {
-        title: "Shopify & E-Commerce",
-        text: "Produkte finden, Warenkorb-Links erstellen und Bestellstatus prüfen.",
+    resources: {
+      label: "Ressourcen",
+      docs: {
+        label: "Dokumentation",
+        text: "Anleitungen, API-Referenz und Skills",
       },
-      {
-        title: "Lead-Erfassung",
-        text: "Kontakte aus Formularen und deiner Website automatisch erfassen.",
+      changelog: {
+        label: "Neuigkeiten",
+        text: "Die neuesten Plattform-Updates",
       },
-      {
-        title: "Produkt- & Bestellsupport",
-        text: "Produkt- und Bestellfragen rund um die Uhr beantworten.",
+      blog: {
+        label: "Blog",
+        text: "Artikel und Geschichten vom Team",
       },
-      {
-        title: "Lead-Qualifizierung",
-        text: "Kontakte anreichern und den Vertrieb mit dem richtigen Kontext informieren.",
+      help: {
+        label: "Hilfe-Center",
+        text: "FAQ und Support",
       },
-    ],
+      about: {
+        label: "Über uns",
+        text: "Das Team hinter AgentCloud",
+      },
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",
@@ -10762,24 +10782,29 @@ export const fr: Dictionary = {
     subscriptions: "Abonnements",
     requestDemo: "Agent personnalisé",
     menu: "Menu",
-    solutionsItems: [
-      {
-        title: "Shopify & E-commerce",
-        text: "Trouvez des produits, créez des liens panier et vérifiez le statut des commandes.",
+    resources: {
+      label: "Ressources",
+      docs: {
+        label: "Documentation",
+        text: "Guides, référence API et skills",
       },
-      {
-        title: "Capture de leads",
-        text: "Capturez automatiquement les contacts depuis les formulaires et votre site.",
+      changelog: {
+        label: "Nouveautés",
+        text: "Les dernières nouveautés de la plateforme",
       },
-      {
-        title: "Support produits & commandes",
-        text: "Répondez aux questions produits et commandes 24/7.",
+      blog: {
+        label: "Blog",
+        text: "Articles et histoires de l'équipe",
       },
-      {
-        title: "Qualification de leads",
-        text: "Enrichissez les contacts et prévenez les ventes avec le bon contexte.",
+      help: {
+        label: "Centre d'aide",
+        text: "FAQ et assistance",
       },
-    ],
+      about: {
+        label: "Qui sommes-nous",
+        text: "L'équipe derrière AgentCloud",
+      },
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",

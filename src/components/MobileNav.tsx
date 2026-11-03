@@ -15,6 +15,7 @@ import { Menu, X, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, Us
 import Image from "next/image";
 import AgentIcon from "./AgentIcon";
 import { AVAILABLE_AGENTS, localizeAgent, type Agent } from "@/lib/agents";
+import { getSolutionNavItems, SOLUTION_PATHS, type SolutionSlug } from "@/lib/i18n/solutions";
 import { useLanguage } from "./LanguageProvider";
 import { useCart } from "./CartProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -103,6 +104,14 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
     };
   }, [isOpen]);
 
+  // Icone agente per i figli "Soluzioni" (chiavi dell'enum AgentIcon).
+  const SOLUTION_ICONS: Record<SolutionSlug, Agent["icon"]> = {
+    ecommerce: "shopping-cart",
+    "lead-capture": "users",
+    "product-support": "headphones",
+    "lead-qualification": "briefcase",
+  };
+
   const menuSections: Array<{
     id: string;
     label: string;
@@ -110,10 +119,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
     footerLabel?: string;
     children?: Array<{
       label: string;
-      href: string;
+      /** Assente solo per le voci "prossimamente" (blog): non navigano. */
+      href?: string;
       icon?: Agent["icon"];
       brand?: Agent["brand"];
       accent?: string;
+      comingSoon?: boolean;
+      badge?: string;
     }>;
   }> = [
     {
@@ -130,24 +142,56 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
       })),
     },
     {
+      // Le soluzioni portano alle pagine dedicate (/solutions/<slug>), non a
+      // sezioni della home.
       id: "solutions",
       label: dict.navbar.solutions,
-      href: "/#solutions",
+      href: SOLUTION_PATHS.ecommerce,
+      children: getSolutionNavItems(locale).map((item) => ({
+        label: item.title,
+        href: SOLUTION_PATHS[item.slug],
+        icon: SOLUTION_ICONS[item.slug],
+        accent: "bg-brand-500/20",
+      })),
+    },
+    {
+      id: "resources",
+      label: dict.navbar.resources.label,
+      href: "/docs",
+      children: [
+        {
+          label: dict.navbar.resources.docs.label,
+          href: "/docs",
+          icon: "file-text",
+        },
+        {
+          label: dict.navbar.resources.changelog.label,
+          href: "/changelog",
+          icon: "megaphone",
+        },
+        {
+          label: dict.navbar.resources.blog.label,
+          // Blog non ancora pubblicato: nessun link, solo badge.
+          icon: "pen-tool",
+          comingSoon: true,
+          badge: dict.chat.comingSoon,
+        },
+        {
+          label: dict.navbar.resources.help.label,
+          href: "/help",
+          icon: "headphones",
+        },
+        {
+          label: dict.navbar.resources.about.label,
+          href: "/about",
+          icon: "users",
+        },
+      ],
     },
     {
       id: "integrations",
       label: dict.navbar.integrations,
       href: "/integrations",
-    },
-    {
-      id: "docs",
-      label: "Documentation",
-      href: "/docs",
-    },
-    {
-      id: "changelog",
-      label: "Changelog",
-      href: "/changelog",
     },
   ];
 
@@ -283,26 +327,51 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
                               className="overflow-hidden"
                             >
                               <div className="ml-4 border-l border-white/10 pl-4 pb-2">
-                                {section.children.map((child) => (
-                                  <Link
-                                    key={child.href}
-                                    href={child.href}
-                                    onClick={() => setIsOpen(false)}
-                                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-neutral-400 hover:bg-white/5 hover:text-white"
-                                  >
-                                    <span
-                                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${child.accent ?? "bg-white/5"}`}
+                                {section.children.map((child) => {
+                                  const inner = (
+                                    <>
+                                      <span
+                                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${child.accent ?? "bg-white/5"}`}
+                                      >
+                                        <AgentIcon
+                                          icon={child.icon ?? "bot"}
+                                          brand={child.brand}
+                                          size={12}
+                                          className="text-white"
+                                        />
+                                      </span>
+                                      <span className="flex-1">{child.label}</span>
+                                      {child.comingSoon && child.badge && (
+                                        <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                          {child.badge}
+                                        </span>
+                                      )}
+                                    </>
+                                  );
+                                  // Voci "prossimamente" (blog): riga non
+                                  // cliccabile, nessuna navigazione.
+                                  if (child.comingSoon || !child.href) {
+                                    return (
+                                      <div
+                                        key={child.label}
+                                        aria-disabled
+                                        className="flex w-full cursor-default items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-neutral-500 opacity-70"
+                                      >
+                                        {inner}
+                                      </div>
+                                    );
+                                  }
+                                  return (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      onClick={() => setIsOpen(false)}
+                                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-neutral-400 hover:bg-white/5 hover:text-white"
                                     >
-                                      <AgentIcon
-                                        icon={child.icon ?? "bot"}
-                                        brand={child.brand}
-                                        size={12}
-                                        className="text-white"
-                                      />
-                                    </span>
-                                    {child.label}
-                                  </Link>
-                                ))}
+                                      {inner}
+                                    </Link>
+                                  );
+                                })}
                                 {section.footerLabel && (
                                   <Link
                                     href={section.href}

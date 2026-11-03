@@ -51,6 +51,14 @@ export const PUBLIC_PATHS = [
   "/desktop",
   // Pagine di dettaglio delle funzionalità (link "Vedi dettagli" in home).
   "/features",
+  // Pagine dedicate delle soluzioni (dropdown "Soluzioni" della navbar):
+  // pagine marketing complete, indicizzabili come /features, devono essere
+  // consultabili senza login (altrimenti il link finiva in /login).
+  "/solutions",
+  // Centro assistenza e changelog: pagine marketing linkate dal dropdown
+  // "Risorse" della navbar. Finivano in /login per un visitatore anonimo.
+  "/help",
+  "/changelog",
   // Guida "Crea la tua competenza in 10 minuti": pubblica come /skills, da cui
   // arriva il template SKILL.md.
   "/docs",

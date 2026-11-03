@@ -3,6 +3,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { AGENTS } from "@/lib/agents";
 import { SKILL_PLUGINS, allCatalogSkills } from "@/lib/skills/catalog";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
+import { SOLUTION_PATHS, SOLUTION_SLUGS } from "@/lib/i18n/solutions";
 import { hasLaunched } from "@/lib/waitlist-constants";
 import { DOC_PAGES } from "@/content/docs";
 
@@ -159,6 +160,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  // Le pagine dedicate delle soluzioni (dropdown navbar) sono URL canoniche.
+  const solutionRoutes: MetadataRoute.Sitemap = SOLUTION_SLUGS.map((slug) => ({
+    url: `${BASE_URL}${SOLUTION_PATHS[slug]}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   // Ogni agente pubblicato ha la propria URL canonica indicizzabile.
   const agentRoutes: MetadataRoute.Sitemap = AGENTS.map((agent) => ({
     url: `${BASE_URL}/agents/${agent.slug}`,
@@ -189,6 +198,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...docsRoutes,
     ...clientRoutes,
     ...featureRoutes,
+    ...solutionRoutes,
     ...agentRoutes,
     ...skillPluginRoutes,
     ...skillRoutes,

@@ -18,8 +18,13 @@ import {
   ArrowRight,
   LogOut,
   User,
+  Users,
   LayoutDashboard,
   CreditCard,
+  BookOpen,
+  Sparkles,
+  Newspaper,
+  LifeBuoy,
 } from "lucide-react";
 import Image from "next/image";
 import AgentIcon from "./AgentIcon";
@@ -33,8 +38,14 @@ import {
 } from "@/lib/agents";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
+import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
 
-type MenuKey = "marketplace" | "solutions" | "integrations" | "pricing";
+type MenuKey =
+  | "marketplace"
+  | "solutions"
+  | "resources"
+  | "integrations"
+  | "pricing";
 
 type NavbarProps = {
   /**
@@ -153,26 +164,61 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
     window.location.replace("/login");
   }
 
-  const menuItems = [
-    { key: "marketplace" as MenuKey, label: dict.navbar.marketplace, href: "/#marketplace" },
-    { key: "solutions" as MenuKey, label: dict.navbar.solutions, href: "/#soluzioni" },
-    { key: "integrations" as MenuKey, label: dict.navbar.integrations, href: "/#integrazioni" },
+  // "Soluzioni" e "Risorse" sono solo trigger del dropdown (href: null): non
+  // navigano da nessuna parte, il pannello compare al passaggio del mouse.
+  const menuItems: Array<{ key: MenuKey; label: string; href: string | null }> = [
+    { key: "marketplace", label: dict.navbar.marketplace, href: "/#marketplace" },
+    { key: "solutions", label: dict.navbar.solutions, href: null },
+    { key: "resources", label: dict.navbar.resources.label, href: null },
+    { key: "integrations", label: dict.navbar.integrations, href: "/#integrazioni" },
   ];
-  // Le soluzioni puntano al proprio agente quando la piattaforma lo offre già;
-  // le altre non sono ancora disponibili e rimandano alla richiesta agente personalizzato.
-  const SOLUTION_LINKS: Record<string, string> = {
-    "E-commerce & Shopify": "/agents/shopify-agent",
-    "Shopify & E-commerce": "/agents/shopify-agent",
-    "Acquisizione lead": "/agents/lead-capture",
-    "Lead Capture": "/agents/lead-capture",
-    "Assistenza prodotti e ordini": "/agents/shopify-agent",
-    "Product & Order Support": "/agents/shopify-agent",
-  };
-  const solutions = dict.navbar.solutionsItems.map((s) => ({
-    title: s.title,
-    text: s.text,
-    href: SOLUTION_LINKS[s.title] ?? "/contact",
+  // Le soluzioni NON puntano più a sezioni della home: ogni voce apre la sua
+  // pagina dedicata e completa (vedi lib/i18n/solutions.ts + /solutions/[slug]).
+  const solutions = getSolutionNavItems(locale).map((item) => ({
+    title: item.title,
+    text: item.text,
+    href: SOLUTION_PATHS[item.slug],
   }));
+
+  // Voci del dropdown "Risorse": documentazione, novità, blog (prossimamente),
+  // centro assistenza e pagina "Chi siamo".
+  const resourceItems = [
+    {
+      key: "docs" as const,
+      label: dict.navbar.resources.docs.label,
+      text: dict.navbar.resources.docs.text,
+      href: "/docs",
+      Icon: BookOpen,
+    },
+    {
+      key: "changelog" as const,
+      label: dict.navbar.resources.changelog.label,
+      text: dict.navbar.resources.changelog.text,
+      href: "/changelog",
+      Icon: Sparkles,
+    },
+    {
+      key: "blog" as const,
+      label: dict.navbar.resources.blog.label,
+      text: dict.navbar.resources.blog.text,
+      href: null, // ancora in costruzione: nessun link, solo badge
+      Icon: Newspaper,
+    },
+    {
+      key: "help" as const,
+      label: dict.navbar.resources.help.label,
+      text: dict.navbar.resources.help.text,
+      href: "/help",
+      Icon: LifeBuoy,
+    },
+    {
+      key: "about" as const,
+      label: dict.navbar.resources.about.label,
+      text: dict.navbar.resources.about.text,
+      href: "/about",
+      Icon: Users,
+    },
+  ];
 
   // Periodo di grazia: il menu resta aperto mentre il mouse viaggia dal link
   // trigger al pannello (sono separati da un piccolo spazio che altrimenti
@@ -189,6 +235,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
   const PANEL_WIDTH: Record<MenuKey, number> = {
     marketplace: 320,
     solutions: 288,
+    resources: 340,
     integrations: 420,
     pricing: 320,
   };
@@ -254,21 +301,48 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                     triggerRefs.current[item.key] = el;
                   }}
                 >
-                  <Link
-                    href={item.href}
-                    onMouseEnter={() => openMenu(item.key)}
-                    className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 ${
-                      activeMenu === item.key
-                        ? "bg-white/10 text-white"
-                        : "text-neutral-400 hover:bg-white/5 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                    <ChevronDown
-                      size={14}
-                      className={`transition-transform ${activeMenu === item.key ? "rotate-180" : ""}`}
-                    />
-                  </Link>
+                  {/* Trigger: le voci con href navigano, quelle senza (come
+                      "Soluzioni" e "Risorse") aprono solo il dropdown. */}
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      onMouseEnter={() => openMenu(item.key)}
+                      className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 ${
+                        activeMenu === item.key
+                          ? "bg-white/10 text-white"
+                          : "text-neutral-400 hover:bg-white/5 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        size={14}
+                        className={`transition-transform ${activeMenu === item.key ? "rotate-180" : ""}`}
+                      />
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={activeMenu === item.key}
+                      onMouseEnter={() => openMenu(item.key)}
+                      onClick={() =>
+                        activeMenu === item.key
+                          ? setActiveMenu(null)
+                          : openMenu(item.key)
+                      }
+                      className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 ${
+                        activeMenu === item.key
+                          ? "bg-white/10 text-white"
+                          : "text-neutral-400 hover:bg-white/5 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        size={14}
+                        className={`transition-transform ${activeMenu === item.key ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  )}
 
                   {activeMenu === item.key &&
                     panelPos &&
@@ -345,6 +419,61 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                               </div>
                             )}
 
+                            {item.key === "resources" && (
+                              <div className="w-[340px]">
+                                <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
+                                  {dict.navbar.resources.label}
+                                </p>
+                                <div className="flex flex-col gap-1">
+                                  {resourceItems.map(
+                                    ({ key, label, text, href, Icon }) => {
+                                      const row = (
+                                        <>
+                                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-neutral-300 group-hover:bg-white/10 group-hover:text-white transition-colors">
+                                            <Icon size={16} />
+                                          </span>
+                                          <span className="min-w-0">
+                                            <span className="flex items-center gap-2">
+                                              <span className="text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+                                                {label}
+                                              </span>
+                                              {!href && (
+                                                <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                                  {dict.chat.comingSoon}
+                                                </span>
+                                              )}
+                                            </span>
+                                            <span className="mt-0.5 block truncate text-xs font-medium text-neutral-500">
+                                              {text}
+                                            </span>
+                                          </span>
+                                        </>
+                                      );
+                                      return href ? (
+                                        <Link
+                                          key={key}
+                                          href={href}
+                                          className="group flex items-center gap-3 rounded-xl border border-transparent p-2.5 transition-all hover:border-white/10 hover:bg-white/5"
+                                        >
+                                          {row}
+                                        </Link>
+                                      ) : (
+                                        // Blog non ancora pubblicato: riga
+                                        // disabilitata con badge, nessun link.
+                                        <div
+                                          key={key}
+                                          aria-disabled
+                                          className="flex cursor-default items-center gap-3 rounded-xl border border-transparent p-2.5 opacity-70"
+                                        >
+                                          {row}
+                                        </div>
+                                      );
+                                    },
+                                  )}
+                                </div>
+                              </div>
+                            )}
+
                             {item.key === "integrations" && (
                               <div className="w-[600px] max-w-[90vw]">
                                 <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
@@ -413,25 +542,14 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                 </div>
               ))}
 
-              {/* Link rapidi fissi: puntano alle sezioni complete */}
+              {/* Link rapido fisso: i contenuti (docs, novità, blog,
+                  assistenza, chi siamo) vivono nel dropdown "Risorse". */}
               <div className="flex items-center gap-1 ml-2">
                 <Link
                   href="/pricing"
                   className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
                 >
                   Prezzi
-                </Link>
-                <Link
-                  href="/docs"
-                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
-                >
-                  Docs
-                </Link>
-                <Link
-                  href="/changelog"
-                  className="hidden xl:flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
-                >
-                  Changelog
                 </Link>
               </div>
             </nav>
