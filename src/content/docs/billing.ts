@@ -59,7 +59,7 @@ export const BILLING_PAGES: DocPage[] = [
         steps: [
           {
             title: "Select Desired Tier",
-            body: "Visit /pricing or open Dashboard > Subscriptions.",
+            body: "Open the Pricing section on the home page, or Dashboard > Subscriptions.",
           },
           {
             title: "Prorated Billing",

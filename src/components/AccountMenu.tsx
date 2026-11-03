@@ -266,7 +266,7 @@ export default function AccountMenu({
                   {credits}
                 </span>
                 <Link
-                  href="/pricing"
+                  href="/#prezzi"
                   onClick={close}
                   className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2870ed] hover:bg-[#3b82f6] text-white font-bold py-2.5 px-4 text-sm shadow-md shadow-blue-500/20 active:scale-[0.99] transition-all cursor-pointer"
                 >

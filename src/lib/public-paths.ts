@@ -22,10 +22,6 @@ export const PUBLIC_PATHS = [
   "/mobile",
   "/integrations",
   "/agents",
-  // Prezzi: pagina marketing come /about e /bundles. Era fuori da questo
-  // elenco, quindi il link "Prezzi" della navbar per un utente anonimo
-  // finiva in un redirect a /login invece di mostrare i piani.
-  "/pricing",
   // Catalogo Competenze: pagine pubbliche e indicizzabili come /agents
   // (singole skill e pacchetti sono due sezioni autonome).
   "/skills",

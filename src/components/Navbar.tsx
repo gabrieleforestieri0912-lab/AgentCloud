@@ -44,8 +44,7 @@ type MenuKey =
   | "marketplace"
   | "solutions"
   | "resources"
-  | "integrations"
-  | "pricing";
+  | "integrations";
 
 type NavbarProps = {
   /**
@@ -237,7 +236,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
     solutions: 288,
     resources: 340,
     integrations: 420,
-    pricing: 320,
   };
 
   function openMenu(key: MenuKey) {
@@ -513,28 +511,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                                 </Link>
                               </div>
                             )}
-
-                            {item.key === "pricing" && (
-                              <div className="grid grid-cols-3 gap-2 w-[420px]">
-                                {dict.navbar.pricingItems.map(({ plan, price, text }) => (
-                                  <Link
-                                    key={plan}
-                                    href="/#prezzi"
-                                    className="rounded-lg p-3 text-center transition-colors hover:bg-white/5"
-                                  >
-                                    <p className="text-sm font-bold text-white">
-                                      {plan}
-                                    </p>
-                                    <p className="mt-2 text-lg font-bold text-white">
-                                      {price}
-                                    </p>
-                                    <p className="mt-0.5 text-xs font-semibold text-neutral-400">
-                                      {text}
-                                    </p>
-                                  </Link>
-                                ))}
-                              </div>
-                            )}
                         </div>
                       </div>,
                       document.body,
@@ -546,7 +522,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                   assistenza, chi siamo) vivono nel dropdown "Risorse". */}
               <div className="flex items-center gap-1 ml-2">
                 <Link
-                  href="/pricing"
+                  href="/#prezzi"
                   className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
                 >
                   {dict.navbar.pricing}

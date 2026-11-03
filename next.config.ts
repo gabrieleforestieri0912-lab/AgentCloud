@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
       // Redirect di cortesia per documentazione
       { source: "/documentation", destination: "/docs", permanent: true },
       { source: "/documentation/:path*", destination: "/docs/:path*", permanent: true },
+      // La pagina /pricing è stata rimossa: i piani vivono solo nella sezione
+      // #prezzi della landing. I vecchi link finiscono su quella sezione.
+      { source: "/pricing", destination: "/#prezzi", permanent: true },
     ];
   },
   async headers() {

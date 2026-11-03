@@ -26,11 +26,7 @@ import {
  * lingue); prezzi, token e limiti restano su PRICING_TIERS così la tabella
  * di confronto non può andare in disallineamento con i piani veri.
  */
-export default function PricingSection({
-  asPage = false,
-}: {
-  asPage?: boolean;
-}) {
+export default function PricingSection() {
   const { locale } = useLanguage();
   const c = getPricingCopy(locale);
   const fmt = new Intl.NumberFormat(DATE_LOCALES[locale]).format;
@@ -101,8 +97,6 @@ export default function PricingSection({
     },
   ];
 
-  const Head = asPage ? "h1" : "h2";
-
   return (
     <section id="prezzi" className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
@@ -112,12 +106,12 @@ export default function PricingSection({
             <Sparkles size={14} />
             {c.badge}
           </div>
-          <Head className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
             {c.titleA}{" "}
             <span className="bg-linear-to-r from-brand-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
               {c.titleB}
             </span>
-          </Head>
+          </h2>
           <p className="mt-5 text-lg leading-8 text-neutral-400">{c.subtitle}</p>
 
           {/* Quick trust pill */}

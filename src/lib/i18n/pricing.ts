@@ -84,11 +84,6 @@ export type PricingCopy = {
     primary: string;
     secondary: string;
   };
-  /** Metadata della pagina /pricing (title/description) */
-  meta: {
-    title: string;
-    description: string;
-  };
 };
 
 const PRICING_COPY: Record<Locale, PricingCopy> = {
@@ -206,11 +201,6 @@ const PRICING_COPY: Record<Locale, PricingCopy> = {
       primary: "Inizia la prova gratuita di 14 giorni",
       secondary: "Parla con un esperto",
     },
-    meta: {
-      title: "Prezzi e Piani · AgentCloud",
-      description:
-        "Piani semplici e trasparenti per il tuo e-commerce. Prova gratuita di 14 giorni senza carta di credito. Starter da €9,99/mese e Pro da €99/mese.",
-    },
   },
   en: {
     badge: "Simple, transparent plans",
@@ -325,11 +315,6 @@ const PRICING_COPY: Record<Locale, PricingCopy> = {
       sub: "Connect your store in 2 minutes and let your AI agents handle customers, tracking and inventory.",
       primary: "Start your free 14-day trial",
       secondary: "Talk to an expert",
-    },
-    meta: {
-      title: "Pricing & Plans · AgentCloud",
-      description:
-        "Simple, transparent plans for your e-commerce. 14-day free trial, no credit card. Starter from €9.99/month and Pro from €99/month.",
     },
   },
   es: {
@@ -446,11 +431,6 @@ const PRICING_COPY: Record<Locale, PricingCopy> = {
       primary: "Empieza tu prueba gratuita de 14 días",
       secondary: "Habla con un experto",
     },
-    meta: {
-      title: "Precios y planes · AgentCloud",
-      description:
-        "Planes simples y transparentes para tu e-commerce. Prueba gratuita de 14 días sin tarjeta de crédito. Starter desde 9,99 €/mes y Pro desde 99 €/mes.",
-    },
   },
   de: {
     badge: "Transparente Pläne & Preise",
@@ -566,11 +546,6 @@ const PRICING_COPY: Record<Locale, PricingCopy> = {
       primary: "Starte deine kostenlose 14-Tage-Testphase",
       secondary: "Sprich mit einem Experten",
     },
-    meta: {
-      title: "Preise & Pläne · AgentCloud",
-      description:
-        "Einfache, transparente Pläne für dein E-Commerce. 14 Tage kostenlos testen, ohne Kreditkarte. Starter ab 9,99 €/Monat und Pro ab 99 €/Monat.",
-    },
   },
   fr: {
     badge: "Des offres et des prix transparents",
@@ -685,11 +660,6 @@ const PRICING_COPY: Record<Locale, PricingCopy> = {
       sub: "Connectez votre boutique en 2 minutes et laissez vos agents IA gérer clients, suivi et stock.",
       primary: "Commencez votre essai gratuit de 14 jours",
       secondary: "Parlez à un expert",
-    },
-    meta: {
-      title: "Tarifs et offres · AgentCloud",
-      description:
-        "Des offres simples et transparentes pour votre e-commerce. Essai gratuit de 14 jours sans carte bancaire. Starter à partir de 9,99 €/mois et Pro à partir de 99 €/mois.",
     },
   },
 };

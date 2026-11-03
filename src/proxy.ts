@@ -276,7 +276,7 @@ export async function proxy(request: NextRequest) {
       }
     } catch {}
 
-    // 4. Qualsiasi altra route (/, /dashboard, /about, /agents, /pricing, ecc.)
+    // 4. Qualsiasi altra route (/, /dashboard, /about, /agents, ecc.)
     // per utenti non-admin reindirizza categoricamente a /waitlist
     const url = request.nextUrl.clone();
     url.pathname = "/waitlist";
