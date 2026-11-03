@@ -9,6 +9,7 @@ import Image from "next/image";
 import BrandIcon from "./BrandIcon";
 import { BRANDS } from "@/lib/brands";
 import { useLanguage } from "./LanguageProvider";
+import LanguageToggle from "./LanguageToggle";
 
 export default function Footer() {
   const { dict } = useLanguage();
@@ -163,7 +164,7 @@ export default function Footer() {
               {dict.footer.refunds}
             </Link>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {socialLinks.map(({ label, href, brand }) => (
               <Link
                 key={label}
@@ -177,6 +178,10 @@ export default function Footer() {
                 <SocialGlyph brand={brand} size={18} />
               </Link>
             ))}
+            {/* Selettore lingua: ultima cosa del footer, in basso a destra.
+                Si apre verso l'alto (direction="up") perché aprendosi verso il
+                basso finirebbe fuori viewport. */}
+            <LanguageToggle direction="up" />
           </div>
         </div>
       </div>

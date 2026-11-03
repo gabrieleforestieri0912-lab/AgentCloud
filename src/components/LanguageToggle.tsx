@@ -14,8 +14,12 @@ import { LOCALES, LOCALE_LABELS, type Locale } from "@/lib/i18n/constants";
 
 export default function LanguageToggle({
   variant = "desktop",
+  direction = "down",
 }: {
   variant?: "desktop" | "mobile";
+  /** Verso in cui apre il menu: `up` serve in fondo al footer, dove aprendosi
+   *  verso il basso finirebbe fuori viewport. */
+  direction?: "down" | "up";
 }) {
   const { locale, setLocale, dict } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -54,7 +58,11 @@ export default function LanguageToggle({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 min-w-36 rounded-xl border border-white/10 bg-neutral-900 p-1 shadow-xl">
+        <div
+          className={`absolute right-0 z-50 min-w-36 rounded-xl border border-white/10 bg-neutral-900 p-1 shadow-xl ${
+            direction === "up" ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
+        >
           {LOCALES.map((code) => {
             const label = LOCALE_LABELS[code as Locale];
             const isActive = locale === code;
