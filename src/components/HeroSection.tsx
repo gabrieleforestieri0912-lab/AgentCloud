@@ -130,7 +130,7 @@ export default function HeroSection() {
     const ta = textareaRef.current;
     if (!ta) return;
     ta.style.height = "auto";
-    const minH = 110; const maxH = 220; ta.style.height = `${Math.max(minH, Math.min(ta.scrollHeight, maxH))}px`;
+    const minH = 80; const maxH = 180; ta.style.height = `${Math.max(minH, Math.min(ta.scrollHeight, maxH))}px`;
   }, [input]);
 
   // Tiene in vista il messaggio più recente. Scorre la COLONNA centrale
@@ -535,7 +535,7 @@ export default function HeroSection() {
               finestra di accesso). Il sottotitolo sta sotto, così la casella
               non finisce mai "in fondo" allo sguardo. */}
           <motion.div
-            className="mx-auto mt-10 max-w-xl"
+            className="mx-auto mt-10 max-w-2xl"
             variants={{
               hidden: { opacity: 0, y: 24 },
               visible: {
@@ -763,7 +763,7 @@ export default function HeroSection() {
                   rows={1}
                   wrapperClassName="w-full"
                   className="leading-[26px] font-medium pt-1 pb-2 text-[15px] sm:text-[16px]"
-                  style={{ minHeight: "110px", maxHeight: "220px" }}
+                  style={{ minHeight: "80px", maxHeight: "180px" }}
                 />
 
                 {/* Invio in basso a destra */}

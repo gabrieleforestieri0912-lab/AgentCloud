@@ -3293,7 +3293,7 @@ export default function ChatInterface({
               rows={1}
               wrapperClassName="w-full"
               className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-white placeholder:text-neutral-400"
-              style={{ fieldSizing: "content", minHeight: "110px", maxHeight: "220px" } as React.CSSProperties}
+              style={{ fieldSizing: "content", minHeight: "80px", maxHeight: "180px" } as React.CSSProperties}
             />
             {/* Invio in basso a destra */}
             <div className="flex justify-end pt-1 pr-0.5">
@@ -4271,10 +4271,10 @@ export default function ChatInterface({
                     <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6 truncate">
                       {project?.name ?? dict.chat.projects}
                     </h2>
-                    <div className="w-full max-w-3xl">
+                    <div className="w-full max-w-4xl">
                       {renderChatInput()}
                     </div>
-                    <div className="mt-8 w-full max-w-3xl">
+                    <div className="mt-8 w-full max-w-4xl">
                       <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-600">
                         {dict.chat.projectRecent}
                       </p>
@@ -4384,13 +4384,13 @@ export default function ChatInterface({
               </div>
 
               {/* Input: direttamente la chat (identico, un solo sorgente). */}
-              <div className="w-full max-w-3xl px-4">
+              <div className="w-full max-w-4xl px-4">
                 {renderChatInput()}
               </div>
 
               {/* Suggerimenti: chip propri della chat, più specifici di quelli
                   dell'hero. Etichetta e frase in src/lib/i18n/chat-chips.ts. */}
-              <div className="mt-8 flex w-full max-w-3xl flex-col items-center gap-3.5 px-4">
+              <div className="mt-8 flex w-full max-w-4xl flex-col items-center gap-3.5 px-4">
                 <div className="flex flex-wrap justify-center gap-3">
                   {chatChips.slice(0, 3).map((chip) => (
                     <button
