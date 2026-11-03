@@ -10,17 +10,12 @@ import AppsSection from "@/components/AppsSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import PricingSection from "@/components/PricingSection";
-import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import LandingBackgroundIcons from "@/components/LandingBackgroundIcons";
-import { getLocale } from "@/lib/i18n/locale";
-import { getDictionary } from "@/lib/i18n/dictionaries";
 
 // Homepage: landing — layer fixed con gradiente (dark-gradient-main, ha l'override
 // per il tema chiaro in globals.css) + radiali + hairline, coerente con palette Ink/Paper.
-export default async function Home() {
-  const dict = getDictionary(await getLocale());
-  const w = dict.waitlist;
+export default function Home() {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950">
       {/* Sfondo landing — fixed: background scuro (base near-black) */}
@@ -52,21 +47,8 @@ export default async function Home() {
         <PricingSection />
         <FAQSection />
         <CTASection />
-        {/* "Chi siamo" — la stessa sezione dei fondatori della waitlist, qui
-            sotto la CTA: è il punto in cui l'utente legge chi ha costruito
-            AgentCloud prima di decidere. Ancorata con id="chi-siamo". */}
-        <AboutSection
-          labels={{
-            badge: w.chiSiamoBadge,
-            title: w.chiSiamoTitle,
-            sub: w.chiSiamoSub,
-            gabRole: w.foundersGabRole,
-            alleRole: w.foundersAlleRole,
-            matteoRole: w.foundersMatteoRole,
-            photosNote: w.teamPhotosNote,
-            photosLink: w.teamPhotosLink,
-          }}
-        />
+        {/* "Chi siamo": la sezione dei fondatori vive ora nella pagina
+            dedicata /about, entrata dal dropdown "Risorse" della navbar. */}
       </main>
       <Footer />
     </div>
