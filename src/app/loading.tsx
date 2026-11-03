@@ -14,7 +14,7 @@ export default function Loading() {
       {/* Sfondo: icone fluttuanti su tutto il viewport, attenuate per lasciare
           il centro libero all'icona del brand */}
       <div className="absolute inset-0 opacity-50">
-        <LandingBackgroundIcons showOnMobile />
+        <LandingBackgroundIcons showOnMobile fullSpread />
       </div>
 
       <div className="relative z-10 flex h-full items-center justify-center">

@@ -460,11 +460,18 @@ const FLOATING_ICONS: FloatingIcon[] = [
 
 export default function LandingBackgroundIcons({
   showOnMobile = false,
+  fullSpread = false,
 }: {
   /** Nella landing resta nascosto su viewport piccoli; a schermo pieno
    *  (pagina di caricamento) viene mostrato su ogni breakpoint. */
   showOnMobile?: boolean;
+  /** Invece delle due fasce laterali, distribuisce le icone su tutta la
+   *  superficie del viewport (usato dalla schermata di caricamento). */
+  fullSpread?: boolean;
 }) {
+  // Posizioni orizzontali della griglia a tutto schermo: 5 colonne che
+  // coprono il viewport senza finire fuori dai bordi anche su schermi piccoli.
+  const FULL_SPREAD_COLUMNS = ["6%", "26%", "46%", "66%", "86%"];
   return (
     <div
       aria-hidden
@@ -473,21 +480,29 @@ export default function LandingBackgroundIcons({
       }`}
     >
       {FLOATING_ICONS.map((item, idx) => {
-        const style: React.CSSProperties = {
-          top: item.top,
-          ...(item.left ? { left: item.left } : {}),
-          ...(item.right ? { right: item.right } : {}),
-          width: item.size,
-          height: item.size,
-          animationDelay: item.delay,
-          // Le icone della fascia interna (dim) hanno un glow molto più
-          // tenue: lo scopo è restare sfondo, non attirare l'occhio.
-          boxShadow: item.glow
-            ? `0 0 25px ${item.glow}, inset 0 0 15px rgba(255, 255, 255, 0.05)`
-            : item.dim
-              ? "0 6px 22px rgba(0, 0, 0, 0.4)"
-              : "0 8px 30px rgba(0, 0, 0, 0.5)",
-        };
+        const col = idx % FULL_SPREAD_COLUMNS.length;
+        const row = Math.floor(idx / FULL_SPREAD_COLUMNS.length);
+        const style: React.CSSProperties = fullSpread
+          ? {
+              top: `${4 + row * 12.5}%`,
+              left: FULL_SPREAD_COLUMNS[col],
+              width: item.size,
+              height: item.size,
+              animationDelay: item.delay,
+            }
+          : {
+              top: item.top,
+              ...(item.left ? { left: item.left } : {}),
+              ...(item.right ? { right: item.right } : {}),
+              width: item.size,
+              height: item.size,
+              animationDelay: item.delay,
+            };
+      (style as React.CSSProperties).boxShadow = item.glow
+        ? `0 0 25px ${item.glow}, inset 0 0 15px rgba(255, 255, 255, 0.05)`
+        : item.dim
+          ? "0 6px 22px rgba(0, 0, 0, 0.4)"
+          : "0 8px 30px rgba(0, 0, 0, 0.5)";
 
         return (
           <div
