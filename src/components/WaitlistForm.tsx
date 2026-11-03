@@ -92,7 +92,7 @@ export default function WaitlistForm({ initialTotal }: { initialTotal: number })
     faqBadge: string; faqTitle: string; faqItems: { q: string; a: string }[]; footerCtaTitle: string; footerCtaSubtitle: string; noSpam: string;
     navJoin: string; navJoinShort: string; heroDateLabel: string; heroDateDetails: string; heroDateNote: string;
     chiSiamoBadge: string; chiSiamoTitle: string; chiSiamoSub: string;
-    foundersGabBio: string; foundersAlleBio: string; foundersMatteoBio: string;
+    foundersGabRole: string; foundersAlleRole: string; foundersMatteoRole: string;
     teamPhotosNote: string; teamPhotosLink: string;
     integrazioniBadge: string; integrazioniTitle: string; integrazioniSub: string; integrazioniCta: string; integrazioniMore: string;
     customBadge: string; customTitle: string; customSub: string;
@@ -1319,9 +1319,9 @@ export default function WaitlistForm({ initialTotal }: { initialTotal: number })
           badge: w.chiSiamoBadge as string,
           title: w.chiSiamoTitle as string,
           sub: w.chiSiamoSub as string,
-          gabBio: w.foundersGabBio as string,
-          alleBio: w.foundersAlleBio as string,
-          matteoBio: w.foundersMatteoBio as string,
+          gabRole: w.foundersGabRole as string,
+          alleRole: w.foundersAlleRole as string,
+          matteoRole: w.foundersMatteoRole as string,
           photosNote: w.teamPhotosNote as string,
           photosLink: w.teamPhotosLink as string,
         }}

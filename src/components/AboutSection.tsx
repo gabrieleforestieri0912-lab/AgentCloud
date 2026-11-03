@@ -7,16 +7,18 @@ import { BRANDS } from "@/lib/brands";
  * Sezione "Chi siamo" — i tre fondatori.
  *
  * Vive in un componente dedicato perché è usata in due posti: la landing
- * (`/#chi-siamo`) e la pagina di waitlist. L'id `chi-siamo` è l'ancora a cui
- * punta la voce "Chi siamo" del menu account.
+ * (`/#chi-siamo`) e la waitlist. I ruoli arrivano dal dizionario (tutte
+ * e cinque le lingue): in pagina restano solo foto, nome e ruolo — niente
+ * descrizioni, la scheda resta essenziale e identica in ogni lingua.
+ * L'id `chi-siamo` è l'ancora a cui punta la voce "Chi siamo" del menu account.
  */
 export type AboutLabels = {
   badge: string;
   title: string;
   sub: string;
-  gabBio: string;
-  alleBio: string;
-  matteoBio: string;
+  gabRole: string;
+  alleRole: string;
+  matteoRole: string;
   photosNote: string;
   photosLink: string;
 };
@@ -24,24 +26,20 @@ export type AboutLabels = {
 const FOUNDERS = [
   {
     name: "Gabriele Forestieri",
-    role: "Developer",
     img: "/founders/gabriele_forestieri.jpg",
-    bioKey: "gabBio" as const,
+    roleKey: "gabRole" as const,
     instagram: "https://www.instagram.com/gabrieleforestieri_/",
   },
   {
     name: "Alle Cerchiari",
-    role: "Social & Marketing",
     img: "/founders/alle_cerchiari.jpeg",
-    bioKey: "alleBio" as const,
+    roleKey: "alleRole" as const,
     instagram: "https://www.instagram.com/_allespy_/",
   },
   {
     name: "Matteo Parubi",
-    role: "Stripe & Pricing",
-    sub: "Paru",
     img: "/founders/matteo_parubi.jpeg",
-    bioKey: "matteoBio" as const,
+    roleKey: "matteoRole" as const,
     instagram: "https://www.instagram.com/matteo.parubi/",
   },
 ];
@@ -72,12 +70,8 @@ export default function AboutSection({ labels }: { labels: AboutLabels }) {
             <div className="relative mx-auto h-24 w-24 overflow-hidden rounded-full border border-white/10 bg-neutral-800">
               <Image src={m.img} alt={m.name} fill sizes="96px" className="object-cover" />
             </div>
-            <h3 className="mt-4 text-base font-bold text-white">
-              {m.name}{" "}
-              {m.sub ? <span className="font-normal text-neutral-400">· {m.sub}</span> : null}
-            </h3>
-            <p className="mt-1 text-xs font-bold uppercase tracking-widest text-brand-300">{m.role}</p>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-400">{labels[m.bioKey]}</p>
+            <h3 className="mt-4 text-base font-bold text-white">{m.name}</h3>
+            <p className="mt-1 text-xs font-bold uppercase tracking-widest text-brand-300">{labels[m.roleKey]}</p>
             <a
               href={m.instagram}
               target="_blank"

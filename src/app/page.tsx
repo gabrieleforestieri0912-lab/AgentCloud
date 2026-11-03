@@ -62,9 +62,9 @@ export default async function Home() {
             badge: w.chiSiamoBadge,
             title: w.chiSiamoTitle,
             sub: w.chiSiamoSub,
-            gabBio: w.foundersGabBio,
-            alleBio: w.foundersAlleBio,
-            matteoBio: w.foundersMatteoBio,
+            gabRole: w.foundersGabRole,
+            alleRole: w.foundersAlleRole,
+            matteoRole: w.foundersMatteoRole,
             photosNote: w.teamPhotosNote,
             photosLink: w.teamPhotosLink,
           }}
