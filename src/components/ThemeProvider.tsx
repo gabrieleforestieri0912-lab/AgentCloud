@@ -15,7 +15,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = "agentcloud_theme";
 
 function getSystemTheme(): "light" | "dark" {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
@@ -35,20 +35,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const s = localStorage.getItem(STORAGE_KEY) as Theme | null;
       if (s === "light" || s === "dark" || s === "system") return s;
     }
-    return "dark";
+    return "light";
   });
   const [resolved, setResolved] = useState<"light" | "dark">(() => {
     if (typeof window !== "undefined") {
-      const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "dark";
+      const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
       if (s === "system") return getSystemTheme();
       if (s === "light" || s === "dark") return s;
     }
-    return "dark";
+    return "light";
   });
 
   useEffect(() => {
-    const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "dark";
-    const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "dark";
+    const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
+    const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "light";
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(valid);
     const r = valid === "system" ? getSystemTheme() : valid;
