@@ -1451,7 +1451,7 @@ html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(
 
 /* Sfondo glassmorphic per chat e dashboard */
 .chat-glass-bg {
-  background: linear-gradient(135deg, #c8dff7 0%, #ddeeff 30%, #eef5ff 60%, #d0e8ff 100%);
+  display: none;
 }
 
 /* -- Account Menu Popup Animation -- */

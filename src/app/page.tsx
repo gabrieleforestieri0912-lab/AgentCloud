@@ -12,6 +12,7 @@ import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
+import LandingBackgroundIcons from "@/components/LandingBackgroundIcons";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -33,6 +34,8 @@ export default async function Home() {
           }}
         />
       </div>
+      {/* Icone fluttuanti di integrazioni e agenti nel background della landing */}
+      <LandingBackgroundIcons />
       <main
         id="main-content"
         className="relative z-10"

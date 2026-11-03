@@ -232,9 +232,9 @@ export default function DashboardSections({
           sezioni, fuori dal flusso dei contenuti. */}
       <div className="mb-4 flex justify-end">
         {customizing ? (
-          <div className="flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-white/80 bg-white/70 backdrop-blur-xl px-4 py-2.5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-white/10 bg-neutral-900 px-3 py-2">
             <div className="mr-1 min-w-0">
-              <p className="truncate text-sm font-bold text-neutral-900">
+              <p className="truncate text-sm font-bold text-white">
                 {labels.title}
               </p>
               <p className="truncate text-xs text-neutral-500">{labels.hint}</p>
@@ -242,7 +242,7 @@ export default function DashboardSections({
             <button
               type="button"
               onClick={restoreDefaults}
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/5 px-3 py-1.5 text-xs font-bold text-neutral-700 transition-colors hover:bg-black/10 hover:text-neutral-900"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <RotateCcw size={13} />
               {labels.restore}
@@ -250,7 +250,7 @@ export default function DashboardSections({
             <button
               type="button"
               onClick={cancelCustomize}
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/5 px-3 py-1.5 text-xs font-bold text-neutral-700 transition-colors hover:bg-black/10 hover:text-neutral-900"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <X size={13} />
               {labels.cancel}
@@ -268,7 +268,7 @@ export default function DashboardSections({
           <button
             type="button"
             onClick={startCustomize}
-            className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 backdrop-blur-xl px-4 py-2 text-xs font-bold text-neutral-700 shadow-sm transition-colors hover:bg-white hover:text-neutral-900"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
           >
             <SlidersHorizontal size={14} />
             {labels.open}

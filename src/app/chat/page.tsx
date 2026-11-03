@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ChatInterface from "@/components/ChatInterface";
 import { GhostModeProvider } from "@/components/GhostModeProvider";
-import GlassBackground from "@/components/GlassBackground";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getSessionUser } from "@/lib/supabase/server";
@@ -83,8 +82,7 @@ export default async function ChatPage(props: {
   }
 
   return (
-    <main className="min-h-dvh relative">
-      <GlassBackground>
+    <main className="min-h-dvh">
       {/*
         Modalità Ghost (chat incognito): il provider tiene lo stato volatile
         della modalità (niente storage, niente URL). Al refresh o alla chiusura
@@ -99,7 +97,6 @@ export default async function ChatPage(props: {
           availableAgents={availableAgents}
         />
       </GhostModeProvider>
-      </GlassBackground>
     </main>
   );
 }

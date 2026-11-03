@@ -3251,7 +3251,7 @@ export default function ChatInterface({
           {/* Casella a pillola grande, stessa forma della hero: tutte le
               altre opzioni in cima, il testo al centro, l'invio in basso a
               destra. Il disclaimer resta sotto la casella. */}
-          <div className="rounded-[32px] border border-black/[0.08] bg-white/80 backdrop-blur-xl px-5 sm:px-6 pb-4 pt-3.5 shadow-lg shadow-black/8 transition-all focus-within:border-brand-500/40 focus-within:shadow-lg focus-within:shadow-brand-500/10">
+          <div className="rounded-[32px] border border-white/10 bg-neutral-800 px-5 sm:px-6 pb-4 pt-3.5 shadow-lg shadow-black/25 transition-all focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5">
             {/* Opzioni sopra l'input */}
             <div className="flex items-center gap-1 pb-1">
               <ChatPlusMenu
@@ -3292,7 +3292,7 @@ export default function ChatInterface({
               placeholder={dict.chat.placeholder}
               rows={1}
               wrapperClassName="w-full"
-              className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-neutral-800 placeholder:text-neutral-400"
+              className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-white placeholder:text-neutral-400"
               style={{ fieldSizing: "content", minHeight: "110px", maxHeight: "220px" } as React.CSSProperties}
             />
             {/* Invio in basso a destra */}
@@ -3538,7 +3538,7 @@ export default function ChatInterface({
       className={`flex h-dvh ${
         isGhostMode
           ? "bg-[#0b0913] shadow-[inset_0_0_140px_rgba(139,92,246,0.12)]"
-          : "bg-transparent"
+          : "bg-neutral-950"
       }`}
       // Tastiera mobile: l'alzata visibile reale (iOS) sostituisce 100dvh;
       // il composer assoluto in fondo resta così sopra la tastiera.
@@ -3569,7 +3569,7 @@ export default function ChatInterface({
           style={sidebarResize.isDesktop && sidebarVisible ? { width: sidebarResize.width } : undefined}
           className={`
             fixed lg:static inset-y-0 left-0 z-30
-            w-64 bg-white/65 backdrop-blur-2xl border-r border-black/[0.06] h-dvh
+            w-64 bg-neutral-950/80 backdrop-blur-2xl border-r border-white/[0.06] h-dvh
               flex flex-col shrink-0 overflow-y-auto
               ${sidebarResize.dragging ? "transition-none" : "transition-all duration-300"}
               ${mobileSidebarVisible ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
@@ -4090,7 +4090,7 @@ export default function ChatInterface({
           <main
             style={chatTextSize === "md" ? undefined : { zoom: chatTextZoom(chatTextSize) }}
             className={`flex-1 flex flex-col min-h-0 relative ${
-              isGhostMode ? "bg-[#12101c]" : "bg-white/60 backdrop-blur-2xl border-l border-white/70 shadow-sm"
+              isGhostMode ? "bg-[#12101c]" : "bg-neutral-900"
             }`}
         onDragEnter={attach.onDragEnter}
         onDragOver={attach.onDragOver}
@@ -4268,7 +4268,7 @@ export default function ChatInterface({
                 >
                   {/* Colonna principale: titolo, input, recenti */}
                   <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-                    <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 mb-6 truncate">
+                    <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6 truncate">
                       {project?.name ?? dict.chat.projects}
                     </h2>
                     <div className="w-full max-w-3xl">
@@ -4396,7 +4396,7 @@ export default function ChatInterface({
                     <button
                       key={chip.label}
                       onClick={() => handleHeroChipClick(chip)}
-                      className="cursor-pointer rounded-full border border-white/80 bg-white/80 backdrop-blur-md px-4.5 py-2 text-sm font-semibold text-neutral-700 shadow-sm transition-all hover:border-brand-500/40 hover:bg-white hover:text-neutral-900 hover:shadow-md"
+                      className="cursor-pointer rounded-full border border-white/10 bg-neutral-900 px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-all hover:border-brand-500/50 hover:bg-neutral-800 hover:text-white"
                     >
                       {chip.label}
                     </button>
@@ -4407,7 +4407,7 @@ export default function ChatInterface({
                     <button
                       key={chip.label}
                       onClick={() => handleHeroChipClick(chip)}
-                      className="cursor-pointer rounded-full border border-white/80 bg-white/80 backdrop-blur-md px-4.5 py-2 text-sm font-semibold text-neutral-700 shadow-sm transition-all hover:border-brand-500/40 hover:bg-white hover:text-neutral-900 hover:shadow-md"
+                      className="cursor-pointer rounded-full border border-white/10 bg-neutral-900 px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-all hover:border-brand-500/50 hover:bg-neutral-800 hover:text-white"
                     >
                       {chip.label}
                     </button>

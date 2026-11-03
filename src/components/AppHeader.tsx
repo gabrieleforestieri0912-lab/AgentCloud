@@ -56,10 +56,10 @@ export default function AppHeader({ subtitle }: AppHeaderProps) {
     // Header trasparente e sovrapposto: i bottoni fluttuanti in alto a destra.
     <header className="pointer-events-none sticky top-0 z-40 -mb-14 flex h-14 items-start justify-end px-4 pt-3 sm:px-6">
       <div className="pointer-events-auto flex items-center gap-2">
-        <div className="flex items-center gap-1.5 rounded-full border border-white/80 bg-white/75 backdrop-blur-xl px-2 py-1 shadow-sm">
-          <CartButton className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/5 hover:text-neutral-900" />
-          <NotificationBell className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/5 hover:text-neutral-900" />
-          <div className="h-4 w-px bg-black/10 mx-0.5" />
+        <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900/80 backdrop-blur-xl px-2 py-1 shadow-lg shadow-black/40">
+          <CartButton className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white" />
+          <NotificationBell className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white" />
+          <div className="h-4 w-px bg-white/10 mx-0.5" />
           <AccountMenu
             email={email}
             avatarUrl={avatarUrl}
