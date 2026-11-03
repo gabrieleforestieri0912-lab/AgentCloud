@@ -45,7 +45,9 @@ export default function Footer() {
   const companyLinks = [
     { label: dict.footer.about, href: "/about" },
     { label: "Documentation", href: "/docs" },
+    { label: "Docs Skills", href: "/docs/skills" },
     { label: "Changelog", href: "/changelog" },
+    { label: "Help", href: "/help" },
     { label: dict.footer.faq, href: "/#faq" },
     { label: dict.footer.contact, href: "/contact" },
   ];
@@ -54,6 +56,9 @@ export default function Footer() {
     { label: dict.navbar.marketplace, href: "/agents" },
     { label: dict.marketplacePage.bundlesAndSave, href: "/bundles" },
     { label: dict.navbar.integrations, href: "/integrations" },
+    { label: "Skills", href: "/skills" },
+    { label: "Plugins", href: "/plugins" },
+    { label: "Pricing", href: "/pricing" },
     { label: dict.chat.aiChat, href: "/chat" },
     { label: dict.navbar.appsLabel, href: "/apps" },
     { label: dict.apps.cliTitle, href: "/cli" },
@@ -74,7 +79,7 @@ export default function Footer() {
       />
 
       <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px] px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 py-12 border-b border-white/10 md:grid-cols-4 lg:grid-cols-6 lg:gap-6">
+        <div className="grid grid-cols-2 gap-8 py-16 sm:py-20 border-b border-white/10 md:grid-cols-4 lg:grid-cols-6 lg:gap-8">
           {/* Colonna brand */}
           <div className="col-span-2 flex flex-col items-start gap-3">
             <Link href="/" className="flex items-center gap-2.5 group">
@@ -86,12 +91,12 @@ export default function Footer() {
             <p className="text-sm font-semibold text-neutral-400 select-none">{dict.footer.tagline}</p>
           </div>
 
-          {/* Colonna prodotto — pagine della piattaforma.
-              I link sono su due colonne: su una sola colonna la lista
-              faceva il footer troppo alto. */}
+          {/* Colonna prodotto — tutte le pagine pubbliche della piattaforma:
+              una colonna singola, più leggibile della versione schiacciata
+              su due colonne (il footer ha spazio per essere più alto). */}
           <div className="col-span-2 md:col-span-1 lg:col-span-2 flex flex-col gap-2">
             <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">{dict.navbar.marketplace}</span>
-            <ul className="grid grid-cols-1 gap-x-4 gap-y-0.5 sm:grid-cols-2">
+            <ul className="flex flex-col gap-0.5">
               {productLinks.map(({ label, href }) => (
                 <li key={label}>
                   <Link href={href} className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors">
@@ -136,15 +141,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div className="py-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-semibold text-neutral-500">
             <span className="select-none">{dict.footer.rights}</span>
-            <Link
-              href="/mobile"
-              className="block py-1.5 text-neutral-400 hover:text-brand-400 transition-colors"
-            >
-              {dict.mobile.badge}
-            </Link>
             <Link
               href="/privacy"
               className="block py-1.5 text-neutral-400 hover:text-brand-400 transition-colors"
