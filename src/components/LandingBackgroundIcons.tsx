@@ -174,11 +174,19 @@ const FLOATING_ICONS: FloatingIcon[] = [
   },
 ];
 
-export default function LandingBackgroundIcons() {
+export default function LandingBackgroundIcons({
+  showOnMobile = false,
+}: {
+  /** Nella landing resta nascosto su viewport piccoli; a schermo pieno
+   *  (pagina di caricamento) viene mostrato su ogni breakpoint. */
+  showOnMobile?: boolean;
+}) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 select-none overflow-hidden hidden md:block"
+      className={`pointer-events-none absolute inset-0 select-none overflow-hidden ${
+        showOnMobile ? "" : "hidden md:block"
+      }`}
     >
       {FLOATING_ICONS.map((item, idx) => {
         const style: React.CSSProperties = {
