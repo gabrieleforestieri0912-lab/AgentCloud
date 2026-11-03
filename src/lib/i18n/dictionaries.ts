@@ -939,6 +939,8 @@ chat: {
     disclaimer:
       "L'AI di AgentCloud può produrre informazioni inaccurate. Verifica i dati critici.",
     closeSidebar: "Chiudi la sidebar",
+    searchChats: "Cerca chat",
+    searchChatsPlaceholder: "Cerca nelle chat recenti...",
     resizeSidebar: "Ridimensiona la sidebar",
     goBottom: "Vai in fondo",
     openSidebar: "Apri la sidebar",
@@ -3673,6 +3675,8 @@ chat: {
     disclaimer:
       "AgentCloud AI may produce inaccurate information. Verify critical data.",
     closeSidebar: "Close sidebar",
+    searchChats: "Search chats",
+    searchChatsPlaceholder: "Search recent chats...",
     resizeSidebar: "Resize sidebar",
     goBottom: "Go to bottom",
     openSidebar: "Open sidebar",
@@ -6402,6 +6406,8 @@ chat: {
     disclaimer:
       "La IA de AgentCloud puede generar información inexacta. Verifica los datos críticos.",
     closeSidebar: "Cerrar barra lateral",
+    searchChats: "Buscar chat",
+    searchChatsPlaceholder: "Buscar en chats recientes...",
     resizeSidebar: "Redimensionar barra lateral",
     goBottom: "Ir al final",
     openSidebar: "Abrir barra lateral",
@@ -9129,6 +9135,8 @@ chat: {
     disclaimer:
       "Die KI von AgentCloud kann ungenaue Informationen liefern. Prüfe kritische Daten.",
     closeSidebar: "Seitenleiste schließen",
+    searchChats: "Chats suchen",
+    searchChatsPlaceholder: "In aktuellen Chats suchen...",
     resizeSidebar: "Seitenleiste anpassen",
     goBottom: "Nach unten",
     openSidebar: "Seitenleiste öffnen",
@@ -11856,6 +11864,8 @@ browseMarketplace: "Parcourir la marketplace",
     disclaimer:
       "L'IA d'AgentCloud peut produire des informations inexactes. Vérifiez les données critiques.",
     closeSidebar: "Fermer la barre latérale",
+    searchChats: "Rechercher des chats",
+    searchChatsPlaceholder: "Rechercher dans les chats recents...",
     resizeSidebar: "Redimensionner la barre latérale",
     goBottom: "Aller en bas",
     openSidebar: "Ouvrir la barre latérale",

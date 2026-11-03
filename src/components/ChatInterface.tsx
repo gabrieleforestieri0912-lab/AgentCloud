@@ -49,6 +49,8 @@ import {
   Settings,
   ThumbsUp,
   ThumbsDown,
+  Search,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
@@ -395,6 +397,9 @@ export default function ChatInterface({
     setStreamingMsgIds((prev) => prev.filter((x) => x !== id));
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [sidebarPeek, setSidebarPeek] = useState(false);
+  const [chatSearchOpen, setChatSearchOpen] = useState(false);
+  const [chatSearchQuery, setChatSearchQuery] = useState("");
   // Visibilità EFFETTIVA della sidebar. In modalità Ghost la sidebar è
   // sempre nascosta, anche se l'utente l'aveva aperta: la sua preferenza
   // (`sidebarOpen`) non viene toccata, quindi al termine della modalità la
@@ -404,6 +409,11 @@ export default function ChatInterface({
   // Larghezza della sidebar: regolabile trascinando il bordo destro (come su
   // Claude), persistita in localStorage. Solo desktop: su mobile è un drawer.
   const sidebarResize = useResizableSidebar(CHAT_SIDEBAR_WIDTH_KEY, 256);
+  // Sidebar chiusa su desktop (fuori da Ghost): riapre in sovrimpressione
+  // quando il mouse passa sul bordo sinistro, senza spostare i contenuti.
+  const sidebarPeekable =
+    !sidebarVisible && !isGhostMode && sidebarResize.isDesktop;
+  const sidebarFloating = sidebarPeekable && sidebarPeek;
 
   // Sync preferenze: ciò che manca nel browser (nuovo device, storage
   // svuotato) arriva dal DB — larghezza sidebar, sidebar aperta, size testo,
@@ -1820,6 +1830,22 @@ export default function ChatInterface({
     saveChatTextSize(size);
   }
 
+  // Il peek flottante si chiude se la sidebar normale viene aperta o se si
+  // entra in modalità Ghost (dove la sidebar è nascosta per definizione).
+  useEffect(() => {
+    if (sidebarOpen || isGhostMode) setSidebarPeek(false);
+  }, [sidebarOpen, isGhostMode]);
+
+  // Popup di ricerca chat: chiusura con Escape.
+  useEffect(() => {
+    if (!chatSearchOpen) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setChatSearchOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [chatSearchOpen]);
+
   // Sidebar: un unico setter per restringere e allargare, con persistenza.
   // Sparso in più posti lasciava la preferenza senza persistenza e senza un
   // modo per riaprire: qui passa tutto da qui.
@@ -1828,6 +1854,8 @@ export default function ChatInterface({
     saveSidebarOpen(open);
     // Sidebar ristretta: il menu account di fianco non ha più senso, si chiude.
     if (!open) setAccountMenuOpen(false);
+    // Se si chiude (o si apre) la sidebar normale, il peek flottante si resetta.
+    setSidebarPeek(false);
   }
 
   // Ctrl/Cmd+B alterna la sidebar. Scorciatoia da solo: si lascia passare
@@ -2075,6 +2103,7 @@ export default function ChatInterface({
     setActiveId(id);
     setSidebarView("chat");
     setMobileSidebarOpen(false);
+    setSidebarPeek(false);
     setConversationMenuId(null);
     const conv = conversations.find((c) => c.id === id);
     if (conv?.agentSlugs) {
@@ -3565,16 +3594,36 @@ export default function ChatInterface({
 
       {/* Sidebar — glassmorphism style matching header */}
       <div className="relative shrink-0 lg:flex">
+        {/* Zona hover sul bordo sinistro: quando la sidebar è chiusa, basta
+            passarci col mouse per riaprirla in formato flottante. */}
+        {sidebarPeekable && (
+          <div
+            aria-hidden
+            className="hidden lg:block fixed inset-y-0 left-0 z-30 w-3"
+            onMouseEnter={() => setSidebarPeek(true)}
+          />
+        )}
         <aside
-          style={sidebarResize.isDesktop && sidebarVisible ? { width: sidebarResize.width } : undefined}
+          style={
+            sidebarResize.isDesktop && (sidebarVisible || sidebarFloating)
+              ? { width: sidebarResize.width }
+              : undefined
+          }
           className={`
-            fixed lg:static inset-y-0 left-0 z-30
+            ${sidebarFloating ? "lg:absolute" : "lg:static"} fixed inset-y-0 left-0 z-30
             w-64 bg-neutral-950/80 backdrop-blur-2xl border-r border-white/[0.06] h-dvh
               flex flex-col shrink-0 overflow-y-auto
               ${sidebarResize.dragging ? "transition-none" : "transition-all duration-300"}
               ${mobileSidebarVisible ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
-              ${sidebarVisible ? "lg:w-64 lg:translate-x-0" : "lg:w-0 lg:overflow-hidden lg:border-0 lg:opacity-0"}
+              ${sidebarVisible
+                ? "lg:w-64 lg:translate-x-0"
+                : sidebarFloating
+                  ? "lg:z-40 lg:w-64 lg:translate-x-0 lg:opacity-100 lg:overflow-y-auto lg:border-r lg:border-white/[0.06]"
+                  : "lg:w-0 lg:overflow-hidden lg:border-0 lg:opacity-0"}
             `}
+          onMouseLeave={() => {
+            if (sidebarPeek) setSidebarPeek(false);
+          }}
         >
         {/* Header: logo + nome piattaforma + chiudi. Logo e nome portano
             alla landing: sono il riferimento del brand, non un'etichetta. */}
@@ -3698,12 +3747,25 @@ export default function ChatInterface({
             <p className="text-[10px] font-bold text-neutral-600 uppercase tracking-widest">
               {showArchived ? dict.chat.archived : dict.chat.conversations}
             </p>
-            <button
-              onClick={() => setShowArchived((v) => !v)}
-              className="text-[10px] font-bold text-neutral-500 hover:text-white transition-all"
-            >
-              {showArchived ? dict.chat.activeTab : dict.chat.archived}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  setChatSearchQuery("");
+                  setChatSearchOpen(true);
+                }}
+                aria-label={dict.chat.searchChats}
+                title={dict.chat.searchChats}
+                className="text-[10px] font-bold text-neutral-500 hover:text-white transition-all"
+              >
+                <Search size={12} />
+              </button>
+              <button
+                onClick={() => setShowArchived((v) => !v)}
+                className="text-[10px] font-bold text-neutral-500 hover:text-white transition-all"
+              >
+                {showArchived ? dict.chat.activeTab : dict.chat.archived}
+              </button>
+            </div>
           </div>
           {visibleConversations.length === 0 ? (
             <p className="text-xs text-neutral-600 px-3 py-6 text-center">
@@ -5163,6 +5225,82 @@ export default function ChatInterface({
           remaining={dailyLimit && !dailyLimit.unlimited ? dailyLimit.remaining : undefined}
           limit={dailyLimit && !dailyLimit.unlimited ? dailyLimit.limit : undefined}
         />
+      )}
+      {chatSearchOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[10vh]"
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setChatSearchOpen(false)}
+            aria-label={dict.chat.close}
+          />
+          <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-2xl">
+            <div className="flex items-center gap-3 border-b border-white/10 px-4">
+              <Search size={16} className="text-neutral-500" />
+              <input
+                autoFocus
+                value={chatSearchQuery}
+                onChange={(e) => setChatSearchQuery(e.target.value)}
+                placeholder={dict.chat.searchChatsPlaceholder}
+                className="h-14 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-neutral-500"
+              />
+              <button
+                onClick={() => setChatSearchOpen(false)}
+                aria-label={dict.chat.close}
+                className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 hover:bg-white/10 hover:text-white"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="max-h-[60vh] overflow-y-auto p-2">
+              {(() => {
+                const q = chatSearchQuery.trim().toLowerCase();
+                const list = conversations.filter((c) => !c.deleted_at);
+                const filtered = q
+                  ? list.filter((c) => c.title.toLowerCase().includes(q))
+                  : list;
+                if (filtered.length === 0) {
+                  return (
+                    <p className="px-3 py-6 text-center text-xs text-neutral-500">
+                      {dict.chat.noSearchResults}
+                    </p>
+                  );
+                }
+                return filtered.map((conv) => (
+                  <button
+                    key={conv.id}
+                    onClick={() => {
+                      switchConversation(conv.id);
+                      setChatSearchOpen(false);
+                      setChatSearchQuery("");
+                    }}
+                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-all ${
+                      conv.id === activeId
+                        ? "bg-white/[0.06] text-white"
+                        : "text-neutral-300 hover:bg-white/[0.03] hover:text-white"
+                    }`}
+                  >
+                    <MessageSquare
+                      size={13}
+                      className={
+                        conv.id === activeId ? "text-brand-400" : "text-neutral-500"
+                      }
+                    />
+                    <span className="min-w-0 flex-1 truncate font-medium">
+                      {conv.title}
+                    </span>
+                    {conv.pinned && (
+                      <Pin size={10} className="text-brand-400" fill="currentColor" />
+                    )}
+                  </button>
+                ));
+              })()}
+            </div>
+          </div>
+        </div>
       )}
       {settingsOpen && (
         <SettingsDialog email={accountEmail} onClose={() => setSettingsOpen(false)} />
