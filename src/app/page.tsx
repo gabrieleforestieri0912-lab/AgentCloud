@@ -7,7 +7,6 @@ import FeaturesSection from "@/components/FeaturesSection";
 import IntegrationsSection from "@/components/IntegrationsSection";
 import UseCasesSection from "@/components/UseCasesSection";
 import AppsSection from "@/components/AppsSection";
-import SecuritySection from "@/components/SecuritySection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import PricingSection from "@/components/PricingSection";
@@ -51,7 +50,6 @@ export default async function Home() {
         <AppsSection />
         <UseCasesSection />
         <PricingSection />
-        <SecuritySection />
         <FAQSection />
         <CTASection />
         {/* "Chi siamo" — la stessa sezione dei fondatori della waitlist, qui
