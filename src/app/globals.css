@@ -4,11 +4,10 @@
   /* Font self-hosted via next/font (layout.tsx): le variabili --ff-* sono
       definite sul <html>. Il vecchio link a fonts.googleapis.com era un
       CSS render-blocking su ogni pagina; qui il fallback resta in coda
-      per la resa prima che il .woff2 locale sia scaricato. */
-  --font-sans: var(--ff-manrope), "Manrope", var(--ff-inter), "Inter",
-    sans-serif;
-  --font-manrope: var(--ff-manrope), "Manrope", var(--ff-inter), "Inter",
-    sans-serif;
+      per la resa prima che il .woff2 locale sia scaricato.
+      Inter è l'unica famiglia di testo (Manrope rimossa da layout.tsx). */
+  --font-sans: var(--ff-inter), "Inter", sans-serif;
+  --font-inter: var(--ff-inter), "Inter", sans-serif;
 
   /* Tema unico monospace: alimenta sia il preflight di <pre>/<code> (blocchi
      e codice inline della chat) sia tutte le utility `font-mono` del sito. */
@@ -106,8 +105,7 @@
     -webkit-tap-highlight-color: rgba(3, 139, 254, 0.18);
   }
   body {
-    font-family: var(--ff-manrope), "Manrope", var(--ff-inter), "Inter",
-      sans-serif;
+    font-family: var(--ff-inter), "Inter", sans-serif;
   }
 
   [id] {
@@ -341,6 +339,21 @@
   background: linear-gradient(135deg, #101014 0%, #12121f 58%, #0f1410 100%);
 }
 
+/* ── Tile delle icone fluttuanti nella landing ──
+   Ombra e bagliore stanno qui (non nello stile inline del componente) così il
+   tema chiaro può ridipingere la tile: il bagliore colorato arriva dalla
+   variabile --tile-glow, passata da LandingBackgroundIcons. */
+.landing-icon-tile {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.landing-icon-tile--dim {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+}
+.landing-icon-tile--glow {
+  box-shadow: 0 0 25px var(--tile-glow, transparent),
+    inset 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    LIGHT THEME — carta + slate
    Superfici avorio-freddo, inchiostro grigio ardesia (non nero), accenti
@@ -406,6 +419,7 @@ html.light .bg-neutral-950\/90 {
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
 }
+html.light .bg-neutral-950\/95,
 html.light .bg-neutral-950\/80,
 html.light .bg-neutral-950\/70,
 html.light .bg-neutral-950\/60 {
@@ -937,6 +951,21 @@ html.light [class*="rounded-full"][class*="shadow-[0"] {
 html.light .bg-black\/40.backdrop-blur-sm {
   background: rgba(255, 255, 255, 0.9) !important;
   color: var(--ac-ink-3) !important;
+}
+
+/* ── Isole delle icone fluttuanti (landing + schermata di caricamento) ──
+   In scuro sono tessere blu-notte con ombra profonda; in chiaro diventano
+   carta bianca con ombra tenue, altrimenti restano buchi scuri sulla pagina
+   chiara. Il bagliore colorato (--tile-glow) resta in entrambi i temi. */
+html.light .landing-icon-tile,
+html.light .landing-icon-tile--dim {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 8px 24px -14px rgba(47, 51, 64, 0.35) !important;
+}
+html.light .landing-icon-tile--glow {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 0 25px var(--tile-glow, transparent),
+    0 8px 24px -14px rgba(47, 51, 64, 0.3) !important;
 }
 
 /* ── Footer chiaro ── */

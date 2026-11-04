@@ -38,19 +38,19 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 48,
     delay: "0s",
     anim: "animate-float-gentle",
-    glow: "rgba(149, 191, 71, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "agent",
     icon: "shopping-cart",
-    accent: "bg-emerald-500",
+    accent: "bg-fuchsia-500",
     label: "E-Commerce",
     top: "15%",
     left: "6%",
     size: 44,
     delay: "0.6s",
     anim: "animate-float-reverse",
-    glow: "rgba(16, 185, 129, 0.25)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "brand",
@@ -60,7 +60,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 46,
     delay: "0.9s",
     anim: "animate-float-reverse",
-    glow: "rgba(37, 211, 102, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "brand",
@@ -70,7 +70,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 44,
     delay: "1.5s",
     anim: "animate-float-gentle",
-    glow: "rgba(234, 67, 53, 0.2)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "brand",
@@ -80,7 +80,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 46,
     delay: "0.4s",
     anim: "animate-float-reverse",
-    glow: "rgba(99, 91, 255, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "brand",
@@ -90,7 +90,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 42,
     delay: "2.2s",
     anim: "animate-float-gentle",
-    glow: "rgba(255, 196, 0, 0.2)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "brand",
@@ -100,7 +100,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 44,
     delay: "1.9s",
     anim: "animate-float-gentle",
-    glow: "rgba(255, 122, 89, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "brand",
@@ -110,7 +110,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 44,
     delay: "1.1s",
     anim: "animate-float-reverse",
-    glow: "rgba(225, 48, 108, 0.2)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "brand",
@@ -120,7 +120,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 44,
     delay: "2.6s",
     anim: "animate-float-gentle",
-    glow: "rgba(10, 102, 194, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
 
   // ── FASCIA INTERNA SINISTRA (dim) ─────────────────────────────────────
@@ -137,7 +137,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "users",
-    accent: "bg-cyan-500",
+    accent: "bg-brand-500",
     label: "CRM",
     top: "21%",
     left: "13%",
@@ -159,7 +159,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "database",
-    accent: "bg-indigo-500",
+    accent: "bg-fuchsia-500",
     label: "Data",
     top: "44%",
     left: "13%",
@@ -181,7 +181,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "palette",
-    accent: "bg-pink-500",
+    accent: "bg-brand-500",
     label: "Creative AI",
     top: "67%",
     left: "13%",
@@ -203,7 +203,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "calendar",
-    accent: "bg-blue-500",
+    accent: "bg-fuchsia-500",
     label: "Scheduler",
     top: "89%",
     left: "13%",
@@ -215,7 +215,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "message-square",
-    accent: "bg-violet-500",
+    accent: "bg-brand-500",
     label: "Support",
     top: "97%",
     left: "15%",
@@ -234,7 +234,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 46,
     delay: "1.2s",
     anim: "animate-float-reverse",
-    glow: "rgba(66, 133, 244, 0.2)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "brand",
@@ -244,43 +244,43 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 46,
     delay: "2.1s",
     anim: "animate-float-gentle",
-    glow: "rgba(16, 163, 127, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "agent",
     icon: "bot",
-    accent: "bg-amber-500",
+    accent: "bg-fuchsia-500",
     label: "Support Bot",
     top: "30%",
     right: "4%",
     size: 44,
     delay: "1.8s",
     anim: "animate-float-gentle",
-    glow: "rgba(245, 158, 11, 0.25)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "agent",
     icon: "bar-chart",
-    accent: "bg-violet-500",
+    accent: "bg-brand-500",
     label: "Analytics",
     top: "41%",
     right: "6%",
     size: 44,
     delay: "2.4s",
     anim: "animate-float-reverse",
-    glow: "rgba(139, 92, 246, 0.25)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "agent",
     icon: "package",
-    accent: "bg-blue-500",
+    accent: "bg-fuchsia-500",
     label: "Inventory",
     top: "53%",
     right: "5%",
     size: 44,
     delay: "1.7s",
     anim: "animate-float-gentle",
-    glow: "rgba(59, 130, 246, 0.25)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "brand",
@@ -290,7 +290,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 42,
     delay: "0.5s",
     anim: "animate-float-reverse",
-    glow: "rgba(24, 119, 242, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "brand",
@@ -300,7 +300,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 44,
     delay: "2.7s",
     anim: "animate-float-gentle",
-    glow: "rgba(255, 0, 0, 0.18)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
   {
     kind: "brand",
@@ -310,7 +310,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 44,
     delay: "1.0s",
     anim: "animate-float-reverse",
-    glow: "rgba(124, 92, 255, 0.2)",
+    glow: "rgba(217, 70, 239, 0.20)",
   },
   {
     kind: "brand",
@@ -320,7 +320,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
     size: 42,
     delay: "2.9s",
     anim: "animate-float-gentle",
-    glow: "rgba(0, 112, 186, 0.2)",
+    glow: "rgba(3, 139, 254, 0.22)",
   },
 
   // ── FASCIA INTERNA DESTRA (dim) ───────────────────────────────────────
@@ -337,7 +337,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "search",
-    accent: "bg-teal-500",
+    accent: "bg-brand-500",
     label: "SEO",
     top: "24%",
     right: "13%",
@@ -369,7 +369,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "megaphone",
-    accent: "bg-orange-500",
+    accent: "bg-fuchsia-500",
     label: "Marketing",
     top: "58%",
     right: "15%",
@@ -391,7 +391,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "headphones",
-    accent: "bg-rose-500",
+    accent: "bg-brand-500",
     label: "Helpdesk",
     top: "81%",
     right: "13%",
@@ -425,7 +425,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "wrench",
-    accent: "bg-slate-400",
+    accent: "bg-fuchsia-500",
     label: "Ops",
     top: "52%",
     left: "0.5%",
@@ -447,7 +447,7 @@ const FLOATING_ICONS: FloatingIcon[] = [
   {
     kind: "agent",
     icon: "pen-tool",
-    accent: "bg-fuchsia-500",
+    accent: "bg-brand-500",
     label: "Design",
     top: "86%",
     right: "0.5%",
@@ -482,7 +482,7 @@ export default function LandingBackgroundIcons({
       {FLOATING_ICONS.map((item, idx) => {
         const col = idx % FULL_SPREAD_COLUMNS.length;
         const row = Math.floor(idx / FULL_SPREAD_COLUMNS.length);
-        const style: React.CSSProperties = fullSpread
+        const base: React.CSSProperties = fullSpread
           ? {
               top: `${4 + row * 12.5}%`,
               left: FULL_SPREAD_COLUMNS[col],
@@ -498,16 +498,23 @@ export default function LandingBackgroundIcons({
               height: item.size,
               animationDelay: item.delay,
             };
-      (style as React.CSSProperties).boxShadow = item.glow
-        ? `0 0 25px ${item.glow}, inset 0 0 15px rgba(255, 255, 255, 0.05)`
-        : item.dim
-          ? "0 6px 22px rgba(0, 0, 0, 0.4)"
-          : "0 8px 30px rgba(0, 0, 0, 0.5)";
+        // Ombra e bagliore non sono inline: vivono in globals.css
+        // (.landing-icon-tile) dove il tema chiaro li ridipinge. Qui passa
+        // solo il bagliore colorato, come variabile CSS.
+        const style = {
+          ...base,
+          "--tile-glow": item.glow ?? "transparent",
+        } as React.CSSProperties;
+        const shadow = item.glow
+          ? "landing-icon-tile--glow"
+          : item.dim
+            ? "landing-icon-tile--dim"
+            : "";
 
         return (
           <div
             key={idx}
-            className={`absolute flex items-center justify-center rounded-2xl border border-white/[0.12] bg-[#0c101a]/70 backdrop-blur-md transition-transform duration-700 hover:scale-110 ${item.anim} ${
+            className={`landing-icon-tile ${shadow} absolute flex items-center justify-center rounded-2xl border border-white/[0.12] bg-[#0c101a]/70 backdrop-blur-md transition-transform duration-700 hover:scale-110 ${item.anim} ${
               item.dim ? "opacity-55" : "opacity-90"
             }`}
             style={style}
@@ -516,6 +523,7 @@ export default function LandingBackgroundIcons({
               <BrandLogo
                 slug={item.brand}
                 size={Math.round(item.size * 0.52)}
+                className="grayscale opacity-70"
               />
             ) : (
               <span

@@ -193,9 +193,9 @@ const it = {
   },
 
   hero: {
-    titleA: "Il tuo e-commerce.",
+    titleA: "Run your business with",
     titleConnector: "",
-    titleB: "Un team di agenti AI.",
+    titleB: "AI execution",
     subtitle:
       "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
     placeholderEmpty: "Dicci cosa vorresti automatizzare...",
@@ -2989,9 +2989,9 @@ export const en: Dictionary = {
   },
 
   hero: {
-    titleA: "Your e-commerce.",
+    titleA: "Run your business with",
     titleConnector: "",
-    titleB: "A team of AI agents.",
+    titleB: "AI execution",
     subtitle:
       "Automate customer care, orders, inventory, and marketing. Your AI agents work for you, while you stay in control.",
     placeholderEmpty: "Tell us what you'd like to automate...",
@@ -5728,9 +5728,9 @@ export const es: Dictionary = {
   },
 
   hero: {
-    titleA: "Tu e-commerce.",
+    titleA: "Run your business with",
     titleConnector: "",
-    titleB: "Un equipo de agentes IA.",
+    titleB: "AI execution",
     subtitle:
       "Automatiza atención al cliente, pedidos, inventario y marketing. Tus agentes IA trabajan para ti, mientras tú mantienes el control.",
     placeholderEmpty: "Dinos qué te gustaría automatizar...",
@@ -8457,9 +8457,9 @@ export const de: Dictionary = {
   },
 
   hero: {
-    titleA: "Dein E-Commerce.",
+    titleA: "Run your business with",
     titleConnector: "",
-    titleB: "Ein Team von KI-Agenten.",
+    titleB: "AI execution",
     subtitle:
       "Automatisiere Kundenservice, Bestellungen, Lager und Marketing. Deine KI-Agenten arbeiten für dich, während du die Kontrolle behältst.",
     placeholderEmpty: "Sag uns, was du automatisieren möchtest...",
@@ -11186,9 +11186,9 @@ export const fr: Dictionary = {
   },
 
   hero: {
-    titleA: "Votre e-commerce.",
+    titleA: "Run your business with",
     titleConnector: "",
-    titleB: "Une équipe d'agents IA.",
+    titleB: "AI execution",
     subtitle:
       "Automatisez le service client, les commandes, le stock et le marketing. Vos agents IA travaillent pour vous, tout en gardant le contrôle.",
     placeholderEmpty: "Dites-nous ce que vous souhaitez automatiser...",

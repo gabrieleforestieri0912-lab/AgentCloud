@@ -509,7 +509,7 @@ export default function HeroSection() {
           >
             {dict.hero.titleA}
             {" "}
-            <span className="relative inline-block px-6 py-2.5 text-white bg-linear-to-r from-orange-500 to-pink-500 rounded-[28px] rounded-bl-sm shadow-lg shadow-orange-500/25 select-none leading-none align-middle mt-2">
+            <span className="relative inline-block px-6 py-2.5 text-fixed-white bg-linear-to-r from-brand-500 to-[#a855f7] rounded-[28px] rounded-bl-sm shadow-[0_14px_34px_rgba(3,139,254,0.32)] select-none leading-none align-middle mt-2">
               {dict.hero.titleB}
             </span>
           </motion.h1>
@@ -711,7 +711,7 @@ export default function HeroSection() {
                   />
                 )}
                 {attach.notice && (
-                  <p className="pb-2 text-xs text-amber-400 text-left">{attach.notice}</p>
+                  <p className="pb-2 text-xs text-brand-400 text-left">{attach.notice}</p>
                 )}
 
                 {/* Pulsante reset chat (solo quando ci sono messaggi) */}
