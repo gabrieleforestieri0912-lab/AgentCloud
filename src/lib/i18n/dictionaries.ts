@@ -230,8 +230,8 @@ const it = {
     badge: "{count} agenti pronti all’uso • {n} integrazioni",
     demoRemaining: "{remaining} / {limit} messaggi gratuiti rimasti oggi",
     demoLimitReached: "Hai usato i messaggi gratuiti di oggi — accedi per continuare",
-    freeTrialNote: "5 messaggi gratuiti al giorno — in totale, demo e agenti",
-    freeTrialCaption: "Senza carta • si ricaricano ogni giorno a mezzanotte • poi illimitati con l'abbonamento",
+    freeTrialNote: "Prova gratuita di 14 giorni — tutto incluso, senza carta",
+    freeTrialCaption: "Nessuna carta richiesta • poi downgrade al piano Free • upgrade quando vuoi",
   },
 
 howItWorks: {
@@ -3026,8 +3026,8 @@ export const en: Dictionary = {
     badge: "{count} ready-to-use agents • {n} integrations",
     demoRemaining: "{remaining} / {limit} free messages left today",
     demoLimitReached: "You've used today's free messages — sign in to continue",
-    freeTrialNote: "5 free messages per day — total, demo and agents",
-    freeTrialCaption: "No card required • refills every day at midnight • then unlimited with a subscription",
+    freeTrialNote: "14-day free trial — everything included, no card required",
+    freeTrialCaption: "No card required • then downgrade to Free • upgrade anytime",
   },
 
 howItWorks: {
@@ -5765,8 +5765,8 @@ export const es: Dictionary = {
     badge: "{count} agentes listos para usar • {n} integraciones",
     demoRemaining: "{remaining} / {limit} mensajes gratis restantes hoy",
     demoLimitReached: "Has usado los mensajes gratis de hoy — inicia sesión para continuar",
-    freeTrialNote: "5 mensajes gratis al día — en total, demo y agentes",
-    freeTrialCaption: "Sin tarjeta • se recargan cada día a medianoche • luego ilimitados con la suscripción",
+    freeTrialNote: "Prueba gratuita de 14 días — todo incluido, sin tarjeta",
+    freeTrialCaption: "Sin tarjeta • luego degradación a Free • upgrade cuando quieras",
   },
 
 howItWorks: {
@@ -8494,8 +8494,8 @@ export const de: Dictionary = {
     badge: "{count} einsatzbereite Agenten • {n} Integrationen",
     demoRemaining: "{remaining} / {limit} Gratis-Nachrichten heute übrig",
     demoLimitReached: "Du hast die Gratis-Nachrichten von heute genutzt — melde dich an, um fortzufahren",
-    freeTrialNote: "5 Gratis-Nachrichten pro Tag — insgesamt, Demo und Agenten",
-    freeTrialCaption: "Keine Karte nötig • jeden Tag um Mitternacht neu • danach unbegrenzt mit Abo",
+    freeTrialNote: "14 Tage kostenlose Testversion — alles inklusive, keine Karte",
+    freeTrialCaption: "Keine Karte nötig • dann Downgrade auf Free • jederzeit upgraden",
   },
 
 howItWorks: {
@@ -11223,8 +11223,8 @@ export const fr: Dictionary = {
     badge: "{count} agents prêts à l'emploi • {n} intégrations",
     demoRemaining: "{remaining} / {limit} messages gratuits restants aujourd'hui",
     demoLimitReached: "Vous avez utilisé les messages gratuits du jour — connectez-vous pour continuer",
-    freeTrialNote: "5 messages gratuits par jour — au total, démo et agents",
-    freeTrialCaption: "Sans carte • rechargés chaque jour à minuit • puis illimités avec l'abonnement",
+    freeTrialNote: "Essai gratuit de 14 jours — tout inclus, sans carte",
+    freeTrialCaption: "Sans carte • puis rétrogradation vers Free • upgrade à tout moment",
   },
 
 howItWorks: {
