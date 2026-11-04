@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
-import { getPlan, DEFAULT_TOKEN_LIMIT } from "@/lib/billing/pricing";
+import { DEFAULT_TOKEN_LIMIT } from "@/lib/billing/pricing";
 import { apiErrorMessage } from "@/lib/i18n/api-errors";
 
 /**
@@ -16,10 +16,10 @@ export async function GET(req: Request) {
     const url = new URL(req.url);
     const agentId = url.searchParams.get("agentId");
     const planId = url.searchParams.get("planId");
-    const vertical = url.searchParams.get("vertical") as
-      | "shopify"
-      | "services"
-      | null;
+    const verticalRaw = (url.searchParams.get("vertical") || "store").toLowerCase();
+    const vertical = (verticalRaw === "resell" ? "resell" : "store") as "store" | "resell";
+    const intervalRaw = (url.searchParams.get("interval") || "month").toLowerCase();
+    const interval = intervalRaw === "year" ? "year" : "month";
     const userId = url.searchParams.get("userId");
     const email = url.searchParams.get("email");
 
@@ -38,25 +38,29 @@ export async function GET(req: Request) {
       source: "agentcloud",
     };
 
-    // Prezzi basati su piano (nuovo sistema)
-    if (planId && vertical) {
-      const plan = getPlan(vertical, planId as "starter" | "growth");
-      if (!plan) {
+    // Prezzi basati su piano (nuovo sistema — D4/D10)
+    if (planId) {
+      const VALID_PLANS = ["starter", "growth", "scale"];
+      // Legacy planId: non addebitare il vecchio prezzo a nuovi clienti.
+      // Reindirizza alla pagina prezzi con avviso (B7).
+      const LEGACY_PLANS = ["starter-legacy", "growth-legacy", "legacy-starter", "legacy-pro"];
+      if (LEGACY_PLANS.includes(planId.toLowerCase())) {
+        const redirectUrl = new URL("/#pricing", req.url);
+        redirectUrl.searchParams.set("notice", "plans-updated");
+        return NextResponse.redirect(redirectUrl.toString());
+      }
+      if (!VALID_PLANS.includes(planId.toLowerCase())) {
         return NextResponse.json(
           { error: await apiErrorMessage("invalidPlan") },
           { status: 400 },
         );
       }
-
-      const envKey = `STRIPE_PAYMENT_LINK_${vertical.toUpperCase()}_${planId.toUpperCase()}`;
+      const envKey = `STRIPE_PAYMENT_LINK_${planId.toUpperCase()}_${interval.toUpperCase()}`;
       paymentLink = process.env[envKey] || null;
 
-      metadata.plan_id = `${vertical}-${planId}`;
+      metadata.plan_id = planId.toLowerCase();
       metadata.vertical = vertical;
-      // Snapshot del budget venduto: è ciò che finisce nel pool di token
-      // dell'utente. Se il catalogo cambia dopo, chi ha già comprato mantiene
-      // l'allowance che aveva comprato.
-      metadata.tokens = String(plan.tokens);
+      metadata.interval = interval;
     }
     // Prezzi basati su agente (legacy, per compatibilità all'indietro)
     else if (agentId) {
