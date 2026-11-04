@@ -369,17 +369,17 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                         <div className="rounded-2xl border border-white/10 bg-neutral-900/95 backdrop-blur-xl shadow-2xl shadow-black/40 animate-fade-in-up p-4">
                           {item.key === "marketplace" && (
                             <div className="w-[480px]">
-                              <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
+                              <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
                                 {dict.chat.featuredAgents}
                               </p>
                               <div className="grid grid-cols-3 gap-2">
-                                {featuredAgents.map((agent) => (
+                                {featuredAgents.map((agent, idx) => (
                                     <Link
                                       key={agent.slug}
                                       href={`/agents/${agent.slug}`}
                                       className="flex items-center gap-3 rounded-xl border border-transparent p-3 transition-all hover:border-white/10 hover:bg-white/5 hover:shadow-sm"
                                     >
-                                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${agent.accent} shadow-sm`}>
+                                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500"} shadow-sm`}>
                                         <AgentIcon icon={agent.icon} brand={agent.brand} size={16} className="text-white" />
                                       </span>
                                       <div className="min-w-0">
@@ -405,7 +405,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
 
                             {item.key === "solutions" && (
                               <div className="w-[480px]">
-                                <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
+                                <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
                                   {dict.chat.solutions}
                                 </p>
                                 <div className="grid grid-cols-2 gap-2">
@@ -429,7 +429,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
 
                             {item.key === "resources" && (
                               <div className="w-[340px]">
-                                <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
+                                <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
                                   {dict.navbar.resources.label}
                                 </p>
                                 <div className="flex flex-col gap-1">
@@ -446,7 +446,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                                                 {label}
                                               </span>
                                               {!href && (
-                                                <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                                <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-300">
                                                   {dict.chat.comingSoon}
                                                 </span>
                                               )}
@@ -484,7 +484,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
 
                             {item.key === "integrations" && (
                               <div className="w-[600px] max-w-[90vw]">
-                                <p className="mb-3 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">
+                                <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
                                   {t(dict.chat.integrationsCount, { count: INTEGRATIONS.filter((i) => i.available).length })}
                                 </p>
                                 <div className="grid max-h-[360px] grid-cols-5 gap-1 overflow-y-auto pr-1 scrollbar-thin">
@@ -504,7 +504,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                                         </span>
                                         <span className="text-xs font-bold leading-tight text-neutral-300 group-hover:text-white">{integration.name}</span>
                                         {!integration.available && (
-                                          <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                          <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-300">
                                             {dict.chat.comingSoon}
                                           </span>
                                         )}
@@ -619,7 +619,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                               setUserMenuOpen(false);
                               handleSignOut();
                             }}
-                            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-red-300 hover:bg-red-500/10"
+                            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-white"
                           >
                             <LogOut size={14} />
                             {dict.navbar.logOut}

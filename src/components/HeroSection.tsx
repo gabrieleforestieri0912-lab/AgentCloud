@@ -509,7 +509,7 @@ export default function HeroSection() {
           >
             {dict.hero.titleA}
             {" "}
-            <span className="relative inline-block px-6 py-2.5 text-fixed-white bg-linear-to-r from-brand-500 to-[#a855f7] rounded-[28px] rounded-bl-sm shadow-[0_14px_34px_rgba(3,139,254,0.32)] select-none leading-none align-middle mt-2">
+            <span className="relative inline-block px-6 py-2.5 text-fixed-white bg-linear-to-r from-brand-500 to-[#d946ef] rounded-[28px] rounded-bl-sm shadow-[0_14px_34px_rgba(3,139,254,0.32)] select-none leading-none align-middle mt-2">
               {dict.hero.titleB}
             </span>
           </motion.h1>

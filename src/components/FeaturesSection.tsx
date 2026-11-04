@@ -11,7 +11,7 @@
  * intero.
  */
 import Link from "next/link";
-import { reveal, enter } from "@/lib/motion";
+import { reveal } from "@/lib/motion";
 import { motion } from "framer-motion";
 import {
   Bot,
@@ -42,21 +42,9 @@ export default function FeaturesSection() {
           className="mx-auto max-w-3xl text-center"
           {...reveal(16, 0.5)}
         >
-          <div className="mb-4 flex items-center justify-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-400">
-              {ft.badge}
-            </span>
-          </div>
           <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {ft.titleA}{" "}
-            <span className="bg-linear-to-r from-brand-500 to-pink-500 bg-clip-text text-transparent">
-              {ft.titleB}
-            </span>
+            {ft.titleA} {ft.titleB}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-neutral-400">
-            {ft.subtitle}
-          </p>
         </motion.div>
 
         <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">

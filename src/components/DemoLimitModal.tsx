@@ -52,7 +52,7 @@ export default function DemoLimitModal({
         <h3 className="text-lg font-bold text-white">{title}</h3>
         <p className="mt-2 text-sm leading-6 text-neutral-400">{desc}</p>
         {typeof remainingMessages === "number" && (
-          <p className="mt-2 text-xs font-semibold text-amber-300">
+          <p className="mt-2 text-xs font-semibold text-brand-400">
             {`${remainingMessages} ${dict.demoLimitModal.messagesLeft}`}
           </p>
         )}

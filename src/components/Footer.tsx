@@ -96,7 +96,7 @@ export default function Footer() {
               una colonna singola, più leggibile della versione schiacciata
               su due colonne (il footer ha spazio per essere più alto). */}
           <div className="col-span-2 md:col-span-1 lg:col-span-2 flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">{dict.navbar.marketplace}</span>
+            <span className="text-xs font-bold text-neutral-400">{dict.navbar.marketplace}</span>
             <ul className="flex flex-col gap-0.5">
               {productLinks.map(({ label, href }) => (
                 <li key={label}>
@@ -110,7 +110,7 @@ export default function Footer() {
 
           {/* Colonna azienda */}
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">{dict.footer.company}</span>
+            <span className="text-xs font-bold text-neutral-400">{dict.footer.company}</span>
             <ul className="flex flex-col gap-0.5">
               {companyLinks.map(({ label, href }) => (
                 <li key={label}>
@@ -126,7 +126,7 @@ export default function Footer() {
               I social stanno nella barra qui sotto: averli anche qui
               duplicava gli stessi tre link. */}
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">{dict.footer.contact}</span>
+            <span className="text-xs font-bold text-neutral-400">{dict.footer.contact}</span>
             <ul className="flex flex-col gap-0.5">
               <li>
                 <a href="tel:+393519863021" className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors">

@@ -8,10 +8,9 @@
  * sezione (titolo, descrizioni dei passi, esempio) fa parte della traduzione,
  * quindi non è scritto a schivo nel componente.
  */
-import Link from "next/link";
-import { reveal, enter } from "@/lib/motion";
+import { reveal } from "@/lib/motion";
 import { motion } from "framer-motion";
-import { Bot, PlugZap, MessageSquare, LayoutDashboard, ArrowRight, Check } from "lucide-react";
+import { Bot, PlugZap, MessageSquare, LayoutDashboard, Check } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
@@ -36,17 +35,9 @@ export default function HowItWorksSection() {
           className="mx-auto max-w-3xl text-center"
           {...reveal(20, 0.6)}
         >
-          <div className="mb-4 flex items-center justify-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-400">{hw.badge}</span>
-          </div>
           <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {hw.titleA}{" "}
-            <span className="bg-linear-to-r from-brand-500 to-pink-500 bg-clip-text text-transparent">{hw.titleB}</span>
+            {hw.titleA} {hw.titleB}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-neutral-400">
-            {hw.subtitle}
-          </p>
         </motion.div>
 
         <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -90,7 +81,7 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-2 border-b border-white/5 pb-3">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="h-2 w-2 rounded-full bg-brand-400" />
             <span className="text-xs font-bold text-neutral-400">{hw.demoTitle}</span>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -99,29 +90,29 @@ export default function HowItWorksSection() {
                 Prima ogni scheda aveva un impianto diverso (una riga con
                 logo, un chip verde, un chip arancione) e non si allineavano. */}
             <div className="flex flex-col rounded-xl border border-white/5 bg-neutral-950 p-3">
-              <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{hw.demoStep1}</p>
+              <p className="text-xs font-bold text-neutral-500">{hw.demoStep1}</p>
               <div className="mt-2 flex min-h-14 flex-1 items-center gap-2 rounded-lg border border-white/5 bg-neutral-900 p-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-green-500/20">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/15">
                   <BrandLogo slug="shopify" size={20} />
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-bold text-white">{hw.demoAgentName}</p>
                   <p className="truncate text-xs text-neutral-500">{hw.demoAgentPrice} • {hw.demoAgentReady}</p>
                 </div>
-                <Check size={12} className="ml-auto shrink-0 text-emerald-400" />
+                <Check size={12} className="ml-auto shrink-0 text-brand-400" />
               </div>
             </div>
             <div className="flex flex-col rounded-xl border border-white/5 bg-neutral-950 p-3">
-              <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{hw.demoStep2}</p>
+              <p className="text-xs font-bold text-neutral-500">{hw.demoStep2}</p>
               <div className="mt-2 flex min-h-14 flex-1 items-center gap-2 rounded-lg border border-white/5 bg-neutral-900 p-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-fuchsia-500/15 text-fuchsia-400">
                   <PlugZap size={15} />
                 </span>
                 <p className="min-w-0 text-xs font-bold text-white">{hw.demoConnected}</p>
               </div>
             </div>
             <div className="flex flex-col rounded-xl border border-white/5 bg-neutral-950 p-3">
-              <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">{hw.demoStep3}</p>
+              <p className="text-xs font-bold text-neutral-500">{hw.demoStep3}</p>
               <div className="mt-2 flex min-h-14 flex-1 items-center gap-2 rounded-lg border border-white/5 bg-neutral-900 p-2.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/20 text-brand-300">
                   <MessageSquare size={15} />
@@ -131,12 +122,6 @@ export default function HowItWorksSection() {
             </div>
           </div>
         </motion.div>
-
-        <div className="mt-8 text-center">
-          <Link href="/agents" className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-white hover:bg-brand-400">
-            {hw.cta} <ArrowRight size={14} />
-          </Link>
-        </div>
       </div>
     </section>
   );

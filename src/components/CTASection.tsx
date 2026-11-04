@@ -6,13 +6,9 @@
  * in ingresso allo scroll.
  */
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Sparkles, ShieldCheck, Clock3, Zap, Puzzle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
-
-// Icone allineate per indice con `dict.cta.points`.
-const POINT_ICONS = [Zap, ShieldCheck, Clock3];
 
 export default function CTASection() {
   const { dict } = useLanguage();
@@ -42,26 +38,6 @@ export default function CTASection() {
           },
         }}
       >
-        <motion.div
-          className="mb-7 inline-flex h-12 w-12 items-center justify-center"
-          variants={{
-            hidden: { opacity: 0, scale: 0.8 },
-            visible: {
-              opacity: 1,
-              scale: 1,
-              transition: { type: "spring", stiffness: 100 },
-            },
-          }}
-        >
-          <Image
-            src="/agentcloud.png"
-            alt="AgentCloud"
-            width={48}
-            height={48}
-            className="rounded-xl"
-          />
-        </motion.div>
-
         <motion.h2
           className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
           variants={{
@@ -71,7 +47,7 @@ export default function CTASection() {
         >
           {dict.cta.titleA}
           <br />
-          <span className="text-brand-400">{dict.cta.titleB}</span>
+          {dict.cta.titleB}
         </motion.h2>
 
         <motion.p
@@ -93,39 +69,9 @@ export default function CTASection() {
             visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
           }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-[13px] sm:text-sm font-bold text-emerald-300 shadow-[0_0_18px_rgba(52,211,153,0.15)]">
-            <span aria-hidden="true">🎁</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-[13px] sm:text-sm font-bold text-brand-400">
             {dict.hero.freeTrialNote}
           </span>
-        </motion.div>
-        <motion.p
-          className="mx-auto mt-2 max-w-xl text-center text-xs sm:text-[13px] font-semibold text-neutral-500"
-          variants={{
-            hidden: { opacity: 0, y: 16 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-          }}
-        >
-          {dict.hero.freeTrialCaption}
-        </motion.p>
-
-        {/* Blocchi concreti (3) */}
-        <motion.div
-          className="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-3 text-left"
-          variants={{
-            hidden: { opacity: 0, y: 12 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.4, staggerChildren: 0.06 } },
-          }}
-        >
-          {dict.cta.points.map((b, idx) => {
-            const Icon = POINT_ICONS[idx] ?? Zap;
-            return (
-              <div key={b.title} className="rounded-2xl border border-white/5 bg-neutral-900/60 p-3.5">
-                <Icon size={14} className="text-brand-400" />
-                <p className="mt-2 text-sm font-bold text-white">{b.title}</p>
-                <p className="mt-1 text-xs font-semibold leading-4 text-neutral-400">{b.desc}</p>
-              </div>
-            );
-          })}
         </motion.div>
 
         <motion.div
@@ -139,10 +85,6 @@ export default function CTASection() {
             href="/agents"
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/20 transition-all hover:bg-brand-400 hover:-translate-y-0.5"
           >
-            <Sparkles
-              size={18}
-              className="transition-transform group-hover:rotate-12"
-            />
             {dict.cta.browseMarketplace}
             <ArrowRight
               size={18}
@@ -154,16 +96,6 @@ export default function CTASection() {
             className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-8 py-4 text-base font-bold text-white shadow-sm transition-all hover:border-white/20 hover:-translate-y-0.5"
           >
             {dict.cta.seeDashboard}
-          </Link>
-          {/* Chi ha un'esigenza non standard trova qui la strada diretta: il
-              form di contatto con l'oggetto "Agente su misura" già selezionato,
-              invece di dover cercare il pulsante dentro il marketplace. */}
-          <Link
-            href="/contact?topic=custom"
-            className="inline-flex items-center justify-center gap-2 text-sm font-bold text-brand-400 transition-colors hover:text-brand-300 sm:col-span-2 sm:mt-1"
-          >
-            <Puzzle size={16} />
-            {dict.cta.customAgent}
           </Link>
         </motion.div>
       </motion.div>

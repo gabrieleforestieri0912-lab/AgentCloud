@@ -133,12 +133,12 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
       label: dict.navbar.marketplace,
       href: "/agents",
       footerLabel: dict.navbar.browseAllAgents,
-      children: agents.map((agent) => ({
+      children: agents.map((agent, idx) => ({
         label: agent.shortName,
         href: `/agents/${agent.slug}`,
         icon: agent.icon,
         brand: agent.brand,
-        accent: agent.accent,
+        accent: idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500",
       })),
     },
     {
@@ -349,7 +349,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
                                       </span>
                                       <span className="flex-1">{child.label}</span>
                                       {child.comingSoon && child.badge && (
-                                        <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                        <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-300">
                                           {child.badge}
                                         </span>
                                       )}
@@ -427,7 +427,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
                         >
                           <Icon size={16} />
                           {badge != null && (
-                            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white shadow-sm">
+                            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white shadow-sm">
                               {badge}
                             </span>
                           )}
@@ -446,7 +446,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
                   <>
                     {/* User info */}
                     <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/20 to-purple-500/20 text-xs font-bold text-brand-300 shrink-0 overflow-hidden ring-2 ring-white/[0.06]">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 text-xs font-bold text-brand-300 shrink-0 overflow-hidden ring-2 ring-white/[0.06]">
                         {avatarUrl ? (
                           <img src={avatarUrl} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")} />
                         ) : userInitials ? (
@@ -466,7 +466,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
                         try { await createClient().auth.signOut(); } catch {}
                         window.location.replace("/login");
                       }}
-                      className="flex w-full items-center justify-center gap-2 rounded-full border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm font-bold text-red-300 hover:bg-red-500/15 transition-all"
+                      className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-neutral-300 hover:bg-white/10 hover:text-white transition-all"
                     >
                       <LogOut size={16} />
                       {dict.navbar.logOut}

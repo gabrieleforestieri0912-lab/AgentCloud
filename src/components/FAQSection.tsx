@@ -7,7 +7,7 @@
  */
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Sparkles, BookOpen } from "lucide-react";
+import { ChevronDown, BookOpen } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 export default function FAQSection() {
@@ -44,17 +44,8 @@ export default function FAQSection() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="mb-6 flex items-center justify-center gap-2">
-            <Sparkles size={13} className="text-brand-400" />
-            <span className="text-xs font-bold uppercase tracking-[0.08em] text-brand-400">
-              {dict.faq.badge}
-            </span>
-          </div>
           <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
-            {dict.faq.titleA}{" "}
-            <span className="bg-linear-to-r from-brand-500 to-pink-500 bg-clip-text text-transparent">
-              {dict.faq.titleB}
-            </span>
+            {dict.faq.titleA} {dict.faq.titleB}
           </h2>
         </div>
 
