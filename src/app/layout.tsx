@@ -58,9 +58,9 @@ const META: Record<Locale, { title: string; description: string }> = {
       "AgentCloud è la piattaforma che distribuisce agenti AI per automatizzare i tuoi workflow, gestire le comunicazioni e far crescere le operazioni — senza codice.",
   },
   en: {
-    title: "AgentCloud | AI Agents for Your Business",
+    title: "AgentCloud | AI Agents for E-commerce & Resale Businesses",
     description:
-      "AgentCloud is the intelligent platform that deploys AI agents to automate your workflows, manage communications, and scale your operations — no code required.",
+      "AI agents for e-commerce and resale businesses: customer care, orders, inventory, listings and pricing on Shopify, WooCommerce, eBay, Amazon and Etsy.",
   },
   es: {
     title: "AgentCloud | Agentes IA para tu empresa",
