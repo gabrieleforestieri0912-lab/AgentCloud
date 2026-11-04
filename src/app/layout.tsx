@@ -6,7 +6,7 @@
  * pagina eredita gli stessi meta e lo stesso sfondo.
  */
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { CartProvider } from "@/components/CartProvider";
@@ -20,35 +20,20 @@ import { getSiteUrl } from "@/lib/site-url";
 import HashRedirect from "@/components/HashRedirect";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
 
-/** next/font: gli stessi tre family e gli stessi pesi che il vecchio link a
- * fonts.googleapis.com effettivamente serviva (Inter 400-900, JetBrains Mono
- * 400/500/700/800, Manrope 400-800; il 900 di Manrope era richiesto ma mai
- * servito). Scaricati in build, file .woff2 self-hosted con `display: swap`:
- * niente CSS esterno blocking e la famiglia di fallback è metricamente
- * modificata (size-adjust), così il testo non si sposta quando il font vero
- * è pronto. Le classi di variabile giungono su `<html>` (in basso). */
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--ff-inter",
-  display: "swap",
-});
-const manrope = Manrope({
-  subsets: ["latin"],
-  // Niente peso 900: il vecchio URL di Google Fonts lo richiedeva ma la
-  // risposta di css2 non conteneva Manrope 900 (range valido 200-800); il
-  // render reale usava il 800. next/font è rigido e rifiuterebbe il peso.
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--ff-manrope",
-  display: "swap",
-});
+/** next/font: la famiglia testo e' il font di sistema richiesto
+ *  (-apple-system / BlinkMacSystemFont / system-ui / sans-serif, vedi globals.css);
+ *  JetBrains Mono resta self-hosted per il codice.
+ *  Scaricati in build, file .woff2 self-hosted con `display: swap`: niente CSS
+ *  esterno blocking e la famiglia di fallback è metricamente modificata
+ *  (size-adjust), così il testo non si sposta quando il font vero è pronto.
+ *  Le classi di variabile giungono su `<html>` (in basso). */
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "700", "800"],
   variable: "--ff-jetbrains-mono",
   display: "swap",
 });
-const FONT_VARIABLES = `${inter.variable} ${manrope.variable} ${jetbrainsMono.variable}`;
+const FONT_VARIABLES = `${jetbrainsMono.variable}`;
 
 const BASE_URL = getSiteUrl();
 
