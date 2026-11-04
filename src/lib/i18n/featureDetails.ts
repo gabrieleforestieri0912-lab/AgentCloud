@@ -27,10 +27,10 @@ export type FeatureSlug =
 /** L'ordine combacia con `dict.features.items` (vedi nota in testa al file). */
 export const FEATURE_SLUGS: readonly FeatureSlug[] = [
   "agents",
-  "agents-autonomous",
   "integrations",
   "chat",
   "dashboard",
+  "agents-autonomous",
 ];
 
 export const FEATURE_PATHS: Record<FeatureSlug, string> = {
