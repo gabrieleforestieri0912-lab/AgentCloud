@@ -156,6 +156,16 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
     return () => document.removeEventListener("mousedown", onClick);
   }, [userMenuOpen]);
 
+  // Chiusura dei dropdown navbar con Esc (accessibilità).
+  useEffect(() => {
+    if (!activeMenu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveMenu(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [activeMenu]);
+
   async function handleSignOut() {
     try { await createClient().auth.signOut(); } catch {}
     cachedSession = null;
