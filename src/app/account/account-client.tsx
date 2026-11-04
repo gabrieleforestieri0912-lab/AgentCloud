@@ -67,7 +67,7 @@ export default function AccountClient({
 
   async function handleSignOut() {
     try { await createClient().auth.signOut(); } catch {}
-    window.location.replace("/waitlist");
+    window.location.replace("/");
   }
 
   async function handleUpdateEmail() {

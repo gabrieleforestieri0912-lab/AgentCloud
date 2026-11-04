@@ -47,10 +47,7 @@ export async function POST() {
     // 3. Elimina abbonamenti/agenti utente
     await admin.from("user_agents").delete().eq("user_id", userId);
 
-    // 4. Elimina dalla waitlist
-    await admin.from("waitlist").delete().eq("email", user.email || "");
-
-    // 4b. Revoca i token API personali (la CLI smette subito di funzionare)
+    // 4. Revoca i token API personali (la CLI smette subito di funzionare)
     await admin.from("api_tokens").delete().eq("user_id", userId);
 
     // 4c. Revoca le API keys (le integrazioni esterne smettono di funzionare)

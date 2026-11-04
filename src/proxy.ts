@@ -2,8 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isPublicPath } from "@/lib/public-paths";
 import { DEFAULT_LOCALE, detectLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/constants";
-import { hasLaunched } from "@/lib/waitlist-constants";
-import { ensureAdminRole, isAdminEmail } from "@/lib/admin-access";
+import { ensureAdminRole } from "@/lib/admin-access";
 import { SUPABASE_USER_HEADER } from "@/lib/supabase/session-header";
 
 // getDictionary NON viene importato a livello di modulo: pullisce l'intero
@@ -115,11 +114,6 @@ export async function proxy(request: NextRequest) {
   const { locale: detectedLocale, needsCookie } = getLocaleForRequest(request);
 
   // ─── Rotte esenti da auth ─
-  // Include anche le sotto-rotte (/waitlist/join, /waitlist/…): chiuse dal
-  // proxy post-lancio e lasciate passare pre-lancio (servono a preservare ?ref).
-  const isWaitlistRoute =
-    pathname === "/waitlist" || pathname.startsWith("/waitlist/");
-  const launched = hasLaunched();
   const isAuthRoute =
     pathname.startsWith("/auth/") ||
     pathname === "/login" ||
@@ -127,188 +121,6 @@ export async function proxy(request: NextRequest) {
     pathname === "/reset-password";
   const isAsset = pathname.startsWith("/_next/") || pathname.includes(".");
   const isApiPublic = pathname.startsWith("/api/") && isPublicPath(pathname);
-
-
-  // ─── Lancio avvenuto vs Pre-lancio ───
-  // Se non siamo ancora al 1 Ottobre 2026: TUTTE le route a cui l'utente tenta di navigare
-  // vengono reindirizzate a /waitlist, eccetto la pagina /waitlist stessa, gli asset statici
-  // e le API di iscrizione/webhooks machine-to-machine.
-  if (!launched) {
-    // 1. La pagina /waitlist è consentita
-    if (isWaitlistRoute) {
-      const res = NextResponse.next();
-      return needsCookie ? withLocaleCookie(res, detectedLocale) : res;
-    }
-
-    // 2. Asset statici necessari per script, fogli di stile e immagini della pagina
-    if (isAsset) {
-      return NextResponse.next();
-    }
-
-    // 2b. Bypass via codice di accesso: valido solo con `waitlist_session`
-    // nel formato emesso dal server (`wl_<32hex>_<base36>` o `wl_admin_…`).
-    // Il cookie in chiaro `ac_wl_bypass=1` non è più accettato: era
-    // falsificabile dal client (nessuna firma) e concedeva il bypass.
-    // Se c'è anche una sessione auth, promuovi eventuali email in ADMIN_EMAILS
-    // (altrimenti il bypass saltava ensureAdminRole e l'admin restava "normale").
-    const waitlistSession = request.cookies.get("waitlist_session")?.value || "";
-    const hasWaitlistBypass =
-      /^wl_[0-9a-f]{32}_[0-9a-z]+$/.test(waitlistSession) ||
-      waitlistSession.startsWith("wl_admin_");
-    // Promozione admin usando il client della resolveSession: un solo client
-    // per richiesta, stessa semantica della versione precedente.
-    if (hasWaitlistBypass) {
-      let res: NextResponse = NextResponse.next();
-      try {
-        const resolved = await resolveSession(request);
-        res = resolved.response;
-        if (resolved.user && isAdminEmail(resolved.user.email)) {
-          try {
-            const { data: profile } = await resolved.supabase
-              .from("profiles")
-              .select("role")
-              .eq("id", resolved.user.id)
-              .maybeSingle();
-            await ensureAdminRole(
-              resolved.user.id,
-              resolved.user.email,
-              (profile as { role?: string | null } | null)?.role,
-            );
-          } catch {}
-        }
-      } catch {
-        res = NextResponse.next();
-      }
-      return needsCookie ? withLocaleCookie(res, detectedLocale) : res;
-    }
-
-    // 3. API necessarie per la waitlist (POST/GET /api/waitlist + subroutes) e webhook/callback esterni
-    const isWaitlistApi = pathname === "/api/waitlist" || pathname.startsWith("/api/waitlist/");
-    // Copilot browser (estensione): la verifica della sessione deve rispondere
-    // JSON anche pre-lancio (l'estensione interpreta 401 come "non autenticato"),
-    // mentre l'esecuzione degli agenti resta riservata agli utenti autenticati
-    // con i cookie del sito: nessun bypass di abbonamento, quota o rate limit.
-    const isExtensionSessionApi = pathname.startsWith("/api/extension/");
-    const isExtensionRuntimeApi = pathname === "/api/agent/run";
-    if (isExtensionSessionApi || isExtensionRuntimeApi) {
-      const runtimeUnauthorized = async () => {
-        const locale = isLocale(detectedLocale) ? detectedLocale : DEFAULT_LOCALE;
-        return NextResponse.json(
-          { error: await unauthorizedMessage(locale) },
-          { status: 401 },
-        );
-      };
-      try {
-        const { user, response } = await resolveSession(request);
-        if (isExtensionRuntimeApi && !user) return await runtimeUnauthorized();
-        return needsCookie ? withLocaleCookie(response, detectedLocale) : response;
-      } catch {
-        if (isExtensionRuntimeApi) return await runtimeUnauthorized();
-        const res = NextResponse.next();
-        return needsCookie ? withLocaleCookie(res, detectedLocale) : res;
-      }
-    }
-    const isChatApi = pathname === "/api/chat";
-    const isWebhookOrCallback =
-      pathname.startsWith("/api/shopify/") ||
-      pathname.startsWith("/api/webhooks/shopify") ||
-      pathname.startsWith("/api/billing/webhook") ||
-      // Cron notifiche scadenza: machine-to-machine, self-authenticato nell'handler.
-      pathname.startsWith("/api/billing/notify-expiring") ||
-      pathname.startsWith("/api/whatsapp/webhook") ||
-      pathname.startsWith("/api/email/webhook") ||
-      pathname.startsWith("/api/integrations/") ||
-      pathname.startsWith("/api/mcp/") ||
-      pathname.startsWith("/api/auth/google") ||
-      pathname.startsWith("/auth/callback");
-    // CLI auth: deve essere raggiungibile anche pre-lancio senza waitlist gate (usa stesso DB Supabase)
-    const isCliAuth = pathname === "/cli/auth" || pathname.startsWith("/cli/") || pathname.startsWith("/api/cli");
-
-    if (isWaitlistApi || isChatApi || isWebhookOrCallback || isCliAuth) {
-      return NextResponse.next();
-    }
-
-    // 3b. Auth routes devono restare raggiungibili pre-lancio per permettere
-    // all'admin di autenticarsi (altrimenti /login verrebbe rimbalzato a /waitlist
-    // e l'admin non avrebbe modo di entrare). Lascia passare con gestione cookie.
-    if (isAuthRoute) {
-      let res: NextResponse = NextResponse.next();
-      try {
-        const resolved = await resolveSession(request);
-        res = resolved.response;
-      } catch {
-        res = NextResponse.next();
-      }
-      return needsCookie ? withLocaleCookie(res, detectedLocale) : res;
-    }
-
-    // 3c. Bypass admin pre-lancio: un utente autenticato che è admin
-    // (via ADMIN_EMAILS o profiles.role = 'admin') può navigare ovunque anche
-    // prima del lancio. Questo preserva la logica di src/lib/admin-access.ts
-    // e permette all'admin di lavorare su dashboard/agents/integrations.
-    try {
-      const { user, response, supabase } = await resolveSession(request);
-      if (user) {
-        if (isAdminEmail(user.email)) {
-          // Promozione best-effort anche pre-lancio (idempotente), con il
-          // client unico della richiesta
-          try {
-            const { data: profile } = await supabase
-              .from("profiles")
-              .select("role")
-              .eq("id", user.id)
-              .maybeSingle();
-            await ensureAdminRole(user.id, user.email, (profile as { role?: string | null } | null)?.role);
-          } catch {}
-          return needsCookie ? withLocaleCookie(response, detectedLocale) : response;
-        }
-        // Fallback: admin già promosso in DB ma non più in ADMIN_EMAILS (role = 'admin')
-        try {
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("role")
-            .eq("id", user.id)
-            .maybeSingle();
-          if (profile && (profile as { role?: string | null }).role === "admin") {
-            return needsCookie ? withLocaleCookie(response, detectedLocale) : response;
-          }
-        } catch {}
-      }
-    } catch {}
-
-    // 4. Qualsiasi altra route (/, /dashboard, /about, /agents, ecc.)
-    // per utenti non-admin reindirizza categoricamente a /waitlist
-    const url = request.nextUrl.clone();
-    url.pathname = "/waitlist";
-    url.search = "";
-    url.hash = "";
-    const redirectRes = NextResponse.redirect(url);
-    return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
-  }
-
-  // ─── Lancio avvenuto (1 Ottobre 2026 e successivi): la waitlist è chiusa ───
-  if (isWaitlistRoute) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/";
-    url.search = "";
-    url.hash = "";
-    const redirectRes = NextResponse.redirect(url);
-    return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
-  }
-
-  // La waitlist è chiusa anche lato API: nessuna iscrizione/lettura di stato
-  // deve sopravvivere al lancio (la pagina è già reindirizzata qui sopra).
-  if (pathname === "/api/waitlist" || pathname.startsWith("/api/waitlist/")) {
-    const closedRes = NextResponse.json(
-      {
-        error:
-          "La waitlist è chiusa: la piattaforma è live, accedi o crea un account.",
-        closed: true,
-      },
-      { status: 410 },
-    );
-    return needsCookie ? withLocaleCookie(closedRes, detectedLocale) : closedRes;
-  }
 
   const isPublicPage = isPublicPath(pathname) && !pathname.startsWith("/api/");
 
@@ -342,7 +154,7 @@ export async function proxy(request: NextRequest) {
       return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
     }
 
-    // ─── Force Full Auth gate: waitlist-only accounts must complete auth ─
+    // ─── Force Full Auth gate: accounts must complete auth ─
     // Check if user has auth_method_completed = false in profiles.
     // If so, redirect to /login?reason=complete_account (unless already on auth pages).
     // Riusa il client della resolveSession (uno per richiesta): prima ricreava

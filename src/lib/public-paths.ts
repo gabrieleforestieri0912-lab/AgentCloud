@@ -74,7 +74,6 @@ export const PUBLIC_PATHS = [
   // dallo stato CSRF (nonce cookie + user_id) verificato dentro l'handler.
   "/api/auth/google",
   "/api/auth/google/callback",
-  "/waitlist",
   "/contact",
   "/bundles",
   "/privacy",
@@ -118,7 +117,6 @@ export const PUBLIC_PATHS = [
   // YouTube (nessun dato privato, solo metadati pubblici). Deve rispondere
   // anche alle chat pubbliche /a/..., che rendono markdown senza sessione.
   "/api/youtube",
-  "/api/waitlist",
   "/api/contact",
   "/api/sitemap",
   // Catalogo Competenze: lettura e download sono pubblici (la pagina

@@ -4,7 +4,7 @@ import { AGENTS } from "@/lib/agents";
 import { SKILL_PLUGINS, allCatalogSkills } from "@/lib/skills/catalog";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
 import { SOLUTION_PATHS, SOLUTION_SLUGS } from "@/lib/i18n/solutions";
-import { hasLaunched } from "@/lib/waitlist-constants";
+
 import { DOC_PAGES } from "@/content/docs";
 
 const BASE_URL = getSiteUrl();
@@ -31,18 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    // La waitlist va indicizzata solo prima del lancio: dopo, /waitlist
-    // reindirizza alla home e non deve più comparire nel sitemap.
-    ...(!hasLaunched()
-      ? [
-          {
-            url: `${BASE_URL}/waitlist`,
-            lastModified: new Date(),
-            changeFrequency: "monthly" as const,
-            priority: 0.6,
-          },
-        ]
-      : []),
+
     {
       url: `${BASE_URL}/about`,
       lastModified: new Date(),
