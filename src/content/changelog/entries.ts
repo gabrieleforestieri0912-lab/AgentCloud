@@ -2,6 +2,38 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-04",
+    date: "November 4, 2026",
+    isoDate: "2026-11-04",
+    version: "v0.6.0",
+    title: "New plans and a sharper focus on e-commerce and resale",
+    summary:
+      "AgentCloud now focuses on e-commerce and resale businesses. New pricing plans (Starter, Growth, Scale), a 14-day free trial, and an Agent Store with coming-soon resell agents.",
+    tags: ["Improved", "New"],
+    docLink: {
+      href: "/docs/billing",
+      label: "Read billing documentation",
+    },
+    changes: [
+      {
+        text: "Introduced three plans: Starter (€19/mo), Growth (€49/mo) and Scale (€149/mo), with annual billing at −20%.",
+        tag: "New",
+      },
+      {
+        text: "Added a 14-day free trial with everything included — no card required.",
+        tag: "New",
+      },
+      {
+        text: "Renamed the catalog to Agent Store with Store/Resell filters and Coming soon badges.",
+        tag: "Improved",
+      },
+      {
+        text: "Replaced token-based quotas in the UI with credits.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-02",
     date: "November 2, 2026",
     isoDate: "2026-11-02",
