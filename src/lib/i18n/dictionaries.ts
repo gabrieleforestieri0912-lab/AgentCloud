@@ -3464,8 +3464,16 @@ stillQuestions: "Still have questions?",
         a: "Yes: from the Integrations page (or by typing “connect Shopify” in chat) you link your store in 2 clicks — just the store URL and the authorization, no keys to copy.",
       },
       {
-        q: "What do the “5 free messages a day” mean?",
-        a: "Every day you get 5 free messages to use as you like, on any agent: the counter is shared across all agents — it's not 5 per agent. It resets every night at midnight, no credit card needed. If you need unlimited conversations, unlock them with a subscription (€4.99–€9.99 per month).",
+        q: "What happens after the free trial?",
+        a: "After 14 days your account downgrades to the Free plan: 1 agent, 5 messages per day, no autonomous agents. No charge is made unless you choose to subscribe. You can upgrade to Starter, Growth or Scale at any time.",
+      },
+      {
+        q: "Do you support resellers?",
+        a: "Resell agents are in Early Access: Buyer Messages, Listing Writer & Cross-Poster, Repricing, Sourcing & Deal Alerts and Profit & Margin Tracker. Request early access via the contact form. Only official APIs (eBay, Amazon, Etsy, Shopify, WooCommerce) are supported.",
+      },
+      {
+        q: "What is a credit?",
+        a: "A credit is the unit of consumption. 1 credit = 1 handled message. Heavier actions (creating a listing = 3, generating a report = 5) cost more. Plans include a monthly credit allowance; extra credits can be purchased as packs.",
       },
       {
         q: "Is my data safe?",
