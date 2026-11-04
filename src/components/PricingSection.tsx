@@ -98,7 +98,7 @@ export default function PricingSection() {
   ];
 
   return (
-    <section id="prezzi" className="py-16 sm:py-24">
+    <section id="pricing" className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">

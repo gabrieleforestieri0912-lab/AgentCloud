@@ -17,6 +17,7 @@ import { themeInitScript } from "@/lib/theme-script";
 import { getLocale, type Locale } from "@/lib/i18n/locale";
 import { LOCALE_LABELS } from "@/lib/i18n/constants";
 import { getSiteUrl } from "@/lib/site-url";
+import HashRedirect from "@/components/HashRedirect";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
 
 /** next/font: gli stessi tre family e gli stessi pesi che il vecchio link a
@@ -307,6 +308,7 @@ export default async function RootLayout({
           </ThemeProvider>
         </LanguageProvider>
         <AppShortcuts />
+        <HashRedirect />
       </body>
     </html>
   );

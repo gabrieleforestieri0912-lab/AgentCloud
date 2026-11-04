@@ -166,10 +166,10 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
   // "Soluzioni" e "Risorse" sono solo trigger del dropdown (href: null): non
   // navigano da nessuna parte, il pannello compare al passaggio del mouse.
   const menuItems: Array<{ key: MenuKey; label: string; href: string | null }> = [
-    { key: "marketplace", label: dict.navbar.marketplace, href: "/#marketplace" },
+    { key: "marketplace", label: dict.navbar.marketplace, href: "/#agent-store" },
     { key: "solutions", label: dict.navbar.solutions, href: null },
     { key: "resources", label: dict.navbar.resources.label, href: null },
-    { key: "integrations", label: dict.navbar.integrations, href: "/#integrazioni" },
+    { key: "integrations", label: dict.navbar.integrations, href: "/#integrations" },
   ];
   // Le soluzioni NON puntano più a sezioni della home: ogni voce apre la sua
   // pagina dedicata e completa (vedi lib/i18n/solutions.ts + /solutions/[slug]).
@@ -522,7 +522,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                   assistenza, chi siamo) vivono nel dropdown "Risorse". */}
               <div className="flex items-center gap-1 ml-2">
                 <Link
-                  href="/#prezzi"
+                  href="/#pricing"
                   className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-all duration-200 hover:bg-white/5 hover:text-white"
                 >
                   {dict.navbar.pricing}

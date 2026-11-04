@@ -37,7 +37,7 @@ export default function ProblemSolutionSection() {
   };
 
   return (
-    <section id="soluzioni" className="py-16 sm:py-20">
+    <section id="solutions" className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
         <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
           <div className="mb-4 flex items-center justify-center gap-2">

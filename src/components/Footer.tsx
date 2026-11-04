@@ -59,7 +59,7 @@ export default function Footer() {
     { label: dict.navbar.integrations, href: "/integrations" },
     { label: "Skills", href: "/skills" },
     { label: "Plugins", href: "/plugins" },
-    { label: "Pricing", href: "/#prezzi" },
+    { label: "Pricing", href: "/#pricing" },
     { label: dict.chat.aiChat, href: "/chat" },
     { label: dict.navbar.appsLabel, href: "/apps" },
     { label: dict.apps.cliTitle, href: "/cli" },

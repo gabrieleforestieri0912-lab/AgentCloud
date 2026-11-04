@@ -152,7 +152,7 @@ export default function IntegrationsSection() {
   }
 
   return (
-    <section id="integrazioni" className="relative py-16 sm:py-20">
+    <section id="integrations" className="relative py-16 sm:py-20">
       {/* Texture di codice in fondo: dettaglio da tema scuro, in chiaro si perde. */}
       <div
         aria-hidden="true"

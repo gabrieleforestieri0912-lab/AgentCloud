@@ -31,7 +31,7 @@ export default function MarketplaceSection() {
   // a mano, che invecchierebbero da soli al primo agente nuovo.
   const categories = new Set(AGENTS.map((a) => a.category)).size;
   return (
-    <section id="marketplace" className="py-24">
+    <section id="agent-store" className="py-24">
       <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
         {/* Header animation */}
         <motion.div
