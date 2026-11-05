@@ -44,70 +44,64 @@ export default function FAQSection() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
             {dict.faq.titleA} {dict.faq.titleB}
           </h2>
         </div>
 
-        {/* FAQs Accordion Grid */}
-        <div className="space-y-3">
-          {allFaqs.map((faq, i) => (
-            <div
-              key={i}
-              className={`bg-neutral-900 border rounded-2xl overflow-hidden ${
-                openIndexes.has(i)
-                  ? "border-brand-500/30 shadow-sm shadow-brand-500/10"
-                  : "border-white/5 hover:border-white/10"
-              }`}
-            >
-              <button
-                className="w-full flex items-center justify-between px-6 py-4.5 text-left focus:outline-none cursor-pointer"
-                onClick={() =>
-                  setOpenIndexes((prev) => {
-                    const next = new Set(prev);
-                    if (next.has(i)) {
-                      next.delete(i);
-                    } else {
-                      next.add(i);
-                    }
-                    return next;
-                  })
-                }
-                aria-expanded={openIndexes.has(i)}
-                aria-controls={`faq-answer-${i}`}
-              >
-                <span
-                  className={`text-base font-bold pr-4 ${
-                    openIndexes.has(i) ? "text-brand-400" : "text-neutral-200"
-                  }`}
+        {/* FAQ: lista editoriale con divideri, niente card-box */}
+        <div className="divide-y divide-white/5">
+          {allFaqs.map((faq, i) => {
+            const open = openIndexes.has(i);
+            return (
+              <div key={i}>
+                <button
+                  type="button"
+                  className="group w-full flex items-center justify-between gap-4 px-2 sm:px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-2xl"
+                  onClick={() =>
+                    setOpenIndexes((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(i)) {
+                        next.delete(i);
+                      } else {
+                        next.add(i);
+                      }
+                      return next;
+                    })
+                  }
+                  aria-expanded={open}
+                  aria-controls={`faq-answer-${i}`}
                 >
-                  {faq.q}
-                </span>
-                <ChevronDown
-                  size={18}
-                  className={`shrink-0 ${
-                    openIndexes.has(i) ? "rotate-180 text-brand-400" : "text-neutral-500"
-                  }`}
-                />
-              </button>
+                  <span
+                    className={`text-base font-semibold pr-4 transition-colors sm:text-lg ${
+                      open ? "text-white" : "text-neutral-200 group-hover:text-white"
+                    }`}
+                  >
+                    {faq.q}
+                  </span>
+                  <ChevronDown
+                    size={18}
+                    className={`shrink-0 text-neutral-400 transition-transform duration-300 ${
+                      open ? "rotate-180 text-brand-500" : "group-hover:text-neutral-200"
+                    }`}
+                  />
+                </button>
 
-              {openIndexes.has(i) && (
-                <div
-                  id={`faq-answer-${i}`}
-                  className="px-6 pb-5"
-                >
-                  <p className="text-sm font-semibold text-neutral-400 leading-relaxed">
-                    {faq.a}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+                {open && (
+                  <div id={`faq-answer-${i}`} className="px-2 pb-5 sm:px-6">
+                    <p className="text-sm font-medium leading-relaxed text-neutral-400">
+                      {faq.a}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Contact info & Docs Link */}
         <div className="text-center mt-10 space-y-2">
-          <p className="text-sm font-semibold text-neutral-400 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <p className="text-sm font-medium text-neutral-400 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             <span>{dict.faq.stillQuestions}</span>
             <Link
               href="/contact"

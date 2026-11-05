@@ -25,15 +25,15 @@ export default function PricingSection() {
           {PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`relative flex flex-col justify-between rounded-3xl p-8 transition-all duration-300 ${
+              className={`relative flex flex-col justify-between rounded-3xl border p-8 backdrop-blur-xl transition-all duration-300 ${
                 plan.highlight
-                  ? "border-2 border-brand-500 bg-neutral-900/90 shadow-2xl shadow-brand-500/20 lg:-translate-y-2"
-                  : "border border-white/10 bg-neutral-900/60 hover:border-white/20 hover:bg-neutral-900/80"
+                  ? "border-brand-500/40 bg-brand-500/[0.08] shadow-2xl shadow-brand-500/30 lg:-translate-y-2 hover:shadow-2xl hover:shadow-brand-500/40"
+                  : "border-white/10 bg-white/[0.04] hover:-translate-y-1 hover:border-brand-500/30 hover:bg-white/[0.06] hover:shadow-2xl hover:shadow-brand-500/20"
               }`}
             >
               {plan.highlight && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                  <span className="rounded-full bg-brand-500 px-3.5 py-1 text-xs font-extrabold tracking-wide text-white shadow-lg shadow-brand-500/40">
+                  <span className="rounded-full bg-brand-500 px-3.5 py-1 text-xs font-bold tracking-wide text-white shadow-lg shadow-brand-500/40">
                     Most popular
                   </span>
                 </div>
@@ -56,8 +56,8 @@ export default function PricingSection() {
                   <p className="text-xs font-bold text-neutral-400">Includes:</p>
                   <ul className="space-y-2.5 text-sm">
                     {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-neutral-300">
-                        <Check size={16} className="mt-0.5 shrink-0 text-brand-400" />
+                      <li key={idx} className="flex items-start gap-2.5 text-sm font-medium text-neutral-300">
+                        <Check size={16} className="mt-0.5 shrink-0 text-emerald-400" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -67,10 +67,10 @@ export default function PricingSection() {
               <div className="mt-8 pt-4">
                 <Link
                   href={`/api/billing/payment-link?planId=${plan.id}&interval=month`}
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold transition-all duration-200 ${
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold transition-all duration-200 ${
                     plan.highlight
                       ? "bg-brand-500 text-white shadow-xl shadow-brand-500/30 hover:bg-brand-400 hover:shadow-brand-500/50 hover:-translate-y-0.5 active:scale-[0.98]"
-                      : "border border-white/10 bg-white/5 text-white hover:bg-white/10 hover:border-white/20"
+                      : "border border-white/10 bg-white/5 text-white hover:bg-white/10 hover:border-brand-500/40 hover:text-white hover:-translate-y-0.5"
                   }`}
                 >
                   Get started
