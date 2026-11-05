@@ -80,6 +80,22 @@ Il contratto TypeScript è in `src/lib/skills/domain.ts` (`SkillScope`,
 runtime a queste colonne; fino ad allora la produzione continua a usare il
 catalogo statico.
 
+### Fase 2–5 — corpo, visibilità, connettori, UI
+
+- **Fase 2**: l'upload persiste `body_md` + `content_hash` e fallisce con 503 se la
+  migration Fase 1 non è applicata (niente skill muta). Il runtime preferisce il
+  corpo persistito a quello del catalogo statico e dichiara esplicitamente quando
+  le istruzioni mancano.
+- **Fase 3**: `src/lib/skills/repository.ts` centralizza le letture applicando
+  `canReadSkill` + `isPublished`; le route `/api/skills` e `/api/skills/[slug]`
+  usano lo schema completo con fallback pre-migration.
+- **Fase 4**: `src/lib/connectors/*` mappa brand ↔ provider (Microsoft = una
+  connessione, quattro brand) e marca `degraded` le skill il cui connettore
+  obbligatorio non è collegato. Le skill non concedono mai permessi.
+- **Fase 5**: `/skills` mostra la sezione "Le tue competenze" per gli utenti
+  autenticati, con badge privato e rischio. Mobile-first (colonna singola fino
+  a `sm`).
+
 ### Formato Skill (obbligatorio)
 
 ```

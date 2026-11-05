@@ -3,10 +3,13 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingBrandBubbles from "@/components/FloatingBrandBubbles";
+import { RiskBadge } from "@/components/skills/PluginsCatalog";
 import SkillsList from "@/components/skills/SkillsList";
 import SkillUploader from "@/components/skills/SkillUploader";
-import { getLocale } from "@/lib/i18n/locale";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { listSkillRows } from "@/lib/skills/repository";
 import { getSessionUser } from "@/lib/supabase/server";
+import { getLocale } from "@/lib/i18n/locale";
 import { pageSeo } from "@/lib/seo";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import {
@@ -48,6 +51,16 @@ export default async function SkillsPage() {
 
   const plugins = await getPlugins(locale);
   const skills = flattenSkills(plugins);
+  const admin = createAdminClient();
+  const ownSkills =
+    userId && admin
+      ? ((await listSkillRows(admin, {
+          owner: "user",
+          riskLevel: null,
+          pluginSlug: null,
+          viewerAccountId: userId,
+        }))?.rows ?? [])
+      : [];
   // I filtri riusano le opzioni dei plugin (le skill ereditano categoria,
   // agenti e integrazioni dal pacchetto padre): i conteggi restano quelli
   // dei pacchetti, non delle skill.
@@ -128,6 +141,37 @@ export default async function SkillsPage() {
             integrations={integrations}
             locale={locale}
           />
+
+          {userId && (
+            <section className="mt-10 rounded-lg border border-white/5 bg-neutral-900 p-5 shadow-sm">
+              <h2 className="text-lg font-bold text-white">{dict.ownSkillsTitle}</h2>
+              {ownSkills.length === 0 ? (
+                <p className="mt-2 text-sm text-neutral-400">{dict.ownSkillsEmpty}</p>
+              ) : (
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {ownSkills.map((s) => (
+                    <li key={String(s.slug)}>
+                      <Link
+                        href={`/skills/${s.slug}`}
+                        className="block rounded-md border border-white/5 bg-neutral-950/40 p-4 transition-colors hover:border-white/10"
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="font-bold text-white">{String(s.name ?? s.slug)}</p>
+                          <RiskBadge risk={String(s.risk_level ?? "low")} dict={dict} />
+                          <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-300">
+                            {dict.ownerUser}
+                          </span>
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-sm text-neutral-500">
+                          {String(s.description ?? "")}
+                        </p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           {/* Carica la tua competenza: sotto il catalogo — è un'azione per
               utenti autenticati, non una card del catalogo. */}

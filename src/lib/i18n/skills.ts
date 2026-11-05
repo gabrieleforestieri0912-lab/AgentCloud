@@ -138,6 +138,8 @@ export type SkillsDictionary = {
   uploadRequiresLogin: string;
   templateDownload: string;
   browseSkills: string;
+  ownSkillsTitle: string;
+  ownSkillsEmpty: string;
   // --- Changelog plugin ---
   changelogTitle: string;
   // --- Politica prezzi ---
@@ -234,6 +236,8 @@ const EN: SkillsDictionary = {
   fitSecondary: "Secondary",
   related: "You may also like",
   browseSkills: "Browse skills",
+  ownSkillsTitle: "Your skills",
+  ownSkillsEmpty: "You haven't uploaded any skills yet.",
   pluginsLabel: "Plugins",
   pluginsHeroTitle: "Ready-made packs for your agents",
   pluginsHeroSubtitle:
@@ -396,6 +400,8 @@ const IT: SkillsDictionary = {
   fitSecondary: "Secondario",
   related: "Potrebbero interessarti",
   browseSkills: "Sfoglia le competenze",
+  ownSkillsTitle: "Le tue competenze",
+  ownSkillsEmpty: "Non hai ancora caricato competenze.",
   pluginsLabel: "Plugin",
   pluginsHeroTitle: "Pacchetti pronti per i tuoi agenti",
   pluginsHeroSubtitle:
@@ -566,6 +572,8 @@ const ES: SkillsDictionary = {
   fitSecondary: "Secundario",
   related: "Tambien te puede interesar",
   browseSkills: "Ver las competencias",
+  ownSkillsTitle: "Tus competencias",
+  ownSkillsEmpty: "Aún no has subido competencias.",
   pluginsLabel: "Plugins",
   pluginsHeroTitle: "Packs listos para tus agentes",
   pluginsHeroSubtitle:
@@ -728,6 +736,8 @@ const DE: SkillsDictionary = {
   fitSecondary: "Sekundär",
   related: "Das könnte dich auch interessieren",
   browseSkills: "Kompetenzen ansehen",
+  ownSkillsTitle: "Deine Kompetenzen",
+  ownSkillsEmpty: "Du hast noch keine Kompetenzen hochgeladen.",
   pluginsLabel: "Plugins",
   pluginsHeroTitle: "Fertige Pakete für deine Agenten",
   pluginsHeroSubtitle:
@@ -890,6 +900,8 @@ const FR: SkillsDictionary = {
   fitSecondary: "Secondaire",
   related: "Vous aimerez aussi",
   browseSkills: "Voir les compétences",
+  ownSkillsTitle: "Vos compétences",
+  ownSkillsEmpty: "Vous n'avez encore chargé aucune compétence.",
   pluginsLabel: "Plugins",
   pluginsHeroTitle: "Des packs prêts pour vos agents",
   pluginsHeroSubtitle:
