@@ -13,7 +13,8 @@ Guida utente: `/docs/skills` ("Crea la tua competenza in 10 minuti").
 | Voce | Stato |
 |---|---|
 | DB (`supabase/schema-skills.sql`) | 7 tabelle, RLS per account |
-| Seed (`supabase/seed-skills.sql`) | generato da `npm run seed:skills`, 13 plugin / 60 skill |
+| Fase 1 (`supabase/schema-skills-separation.sql`) | `scope`, `body_md`, `status`, `created_by`: additiva, da applicare |
+| Seed (`supabase/seed-skills.sql` + `seed-skills-network-marketing.sql`) | 14 plugin / 76 skill (13/65 + 1/11) |
 | Catalogo (`src/lib/skills/catalog.ts`) | fonte dei dati per la UI, con fallback se il DB non è migrato |
 | API lettura | `GET /api/plugins`, `/api/plugins/:slug`, `/api/skills`, `/api/skills/:slug`, `/api/agents/:id/recommended-plugins` |
 | Download | `GET /api/plugins/:slug/download`, `/api/skills/:slug/download` (zip + checksum SHA-256) |
@@ -22,7 +23,7 @@ Guida utente: `/docs/skills` ("Crea la tua competenza in 10 minuti").
 | Tab agente | `/agents/[slug]`, tab Panoramica/Competenze con install/toggle |
 | Dashboard | sezione "Competenze installate" (stato, ultimo uso, attivazioni, successo) |
 | Runtime | progressive disclosure nel system prompt + log `skill_runs` |
-| Test | `npm run test:skills` (62 test), `npm run test:skills-parity` (8 test) |
+| Verifica | `npm run typecheck`, `npm run lint`, `npm run build` (nessuno script di test dedicato in `package.json`) |
 
 ## Architettura
 
@@ -30,9 +31,11 @@ Guida utente: `/docs/skills` ("Crea la tua competenza in 10 minuti").
 
 Il catalogo TypeScript (`src/lib/skills/catalog.ts`) è la fonte dei dati per la
 UI. `src/lib/skills/data.ts` prova prima Supabase e ricade sul catalogo statico
-quando le tabelle non esistono ancora (l'istanza prod remota non le ha: il token
-CLI salvato non aveva i privilegi per il push). Quando il DB è migrato, il merge
-aggiorna i metadati dal DB ma conserva relazioni e contenuti dal catalogo.
+quando le tabelle non esistono ancora. La tabella `skills` esiste già sul DB
+remoto (verificato via REST); la migration della Fase 1
+(`supabase/schema-skills-separation.sql`) aggiunge le colonne che oggi mancano
+(`scope`, `body_md`, `status`). Quando il DB è migrato, il merge aggiorna i
+metadati dal DB ma conserva relazioni e contenuti dal catalogo.
 
 Il seed SQL non si scrive a mano: il file è generato dal catalogo TypeScript e
 va rigenerato a ogni modifica di `src/lib/skills/catalog.ts`. Modificandolo a
@@ -43,9 +46,39 @@ nella stessa istruzione e i vincoli citati devono esistere.
 
 Validazione eseguita: schema + seed sono stati eseguiti davvero su Postgres
 (PGlite, con stub minimi di `auth.uid()`/`auth.users` che su Supabase reale
-esistono già). Risultato: 13 plugin, 60 skill, 60 link plugin-skill, 49 agenti,
+esistono già). Risultato: 14 plugin, 76 skill, 76 link plugin-skill, 49 agenti,
 95 integrazioni; seconda esecuzione senza errori né duplicati; RLS attiva su
 tutte le tabelle; nessuna skill orfana.
+
+### Fase 1 — scope e corpo della skill
+
+La migration `supabase/schema-skills-separation.sql` è **additiva** e va applicata
+dopo `schema-skills.sql`:
+
+```
+psql "$DATABASE_URL" -f supabase/schema-skills.sql -f supabase/schema-skills-separation.sql
+```
+
+Aggiunge a `skills`:
+
+| Colonna | Significato |
+|---|---|
+| `scope` | `official` (catalogo pubblico), `tenant` (condivisa, riservata), `user` (privata dell'account) |
+| `body_md` | Corpo della `SKILL.md` senza frontmatter; `NULL` = usa il catalogo statico |
+| `content_hash` | SHA-256 esadecimale del corpo, per cache e rilevamento modifiche |
+| `status` | `draft` / `published` / `archived` |
+| `created_by` | Account che ha creato la skill (NULL per le ufficiali) |
+| `published_at` | Data di pubblicazione |
+
+Il backfill ricava `scope` da `owner` (`user` → `user`, tutto il resto →
+`official`). Le policy RLS esistenti restano valide: `body_md` sta nella stessa
+riga, quindi eredita la visibilità della riga (ufficiali pubbliche, utente solo
+owner).
+
+Il contratto TypeScript è in `src/lib/skills/domain.ts` (`SkillScope`,
+`SkillStatus`, `canReadSkill`, `canWriteSkill`). La Fase 2 collega upload e
+runtime a queste colonne; fino ad allora la produzione continua a usare il
+catalogo statico.
 
 ### Formato Skill (obbligatorio)
 
@@ -94,7 +127,7 @@ token, link abbreviati, path traversal, estensioni, script pericolosi.
 
 Il prompt di prodotto chiedeva di decidere la politica e proporre 2 alternative.
 Implementato: `price_tier` su ogni plugin (`free | included | addon`), con la
-sezione "Cosa costa" sulla pagina di dettaglio. Oggi tutti i 13 plugin ufficiali
+sezione "Cosa costa" sulla pagina di dettaglio. Oggi tutti i 14 plugin ufficiali
 sono `included`.
 
 ### Alternativa A (implementata, consigliata): ufficiali incluse + premium come add-on
@@ -133,9 +166,10 @@ cambio di codice richiesto.
 
 ## Domande aperte (non bloccanti)
 
-1. **Applicazione della migration**: le tabelle `skills`/`plugins` non esistono
-   ancora sul DB remoto. Chi la applica? (`supabase db push` + `npm run seed:skills`
-   come contenuto, oppure `psql -f supabase/schema-skills.sql -f supabase/seed-skills.sql`).
+1. **Applicazione della migration**: la tabella `skills` esiste sul DB remoto,
+   ma le colonne della Fase 1 (`scope`, `body_md`, `status`) no. Applicare
+   `supabase/schema-skills-separation.sql` prima di collegare upload e runtime
+   (Fase 2). Comando e verifica sono nella sezione "Fase 1 — scope e corpo".
 2. **Prezzo dell'add-on premium**: canone mensile o una tantum? Vedi Alternativa A.
 3. Integrazione "Avvisami" oggi è solo un toggle locale: collegarla a una coda
    notifiche reale quando la prima integrazione "in arrivo" va live?

@@ -10,6 +10,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getEnabledToolsForAgent } from "@/lib/agents/feature-flags";
 import { catalogPluginsForAgent, getCatalogSkill } from "./catalog";
+import { scopeFromOwner } from "./domain";
 import {
   applyPermissionCeiling,
   agentAvailablePermissions,
@@ -75,7 +76,7 @@ export async function getEnabledSkills(
       // Una skill utente caricata via upload non ha una voce nel catalogo
       // statico: la usiamo comunque (è già validata al caricamento).
       if (!s?.slug) continue;
-      const isOfficial = s.owner === "official" || s.owner === "community";
+      const isOfficial = scopeFromOwner(s.owner) === "official";
       skills.push(
         applyPermissionCeiling(
           {
