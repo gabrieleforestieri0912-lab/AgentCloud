@@ -702,6 +702,7 @@ cta: {
     titleB: "frequenti",
 stillQuestions: "Hai ancora domande?",
     contactSupport: "Contatta il supporto",
+    docsSearch: "Cerca nella documentazione",
     extra: [
       {
         q: "Posso collegare il mio negozio Shopify?",
@@ -3460,6 +3461,7 @@ browseMarketplace: "Browse marketplace",
     titleB: "questions",
 stillQuestions: "Still have questions?",
     contactSupport: "Contact support",
+    docsSearch: "Search the documentation",
     extra: [
       {
         q: "Can I connect my Shopify store?",
@@ -6200,6 +6202,7 @@ browseMarketplace: "Ver el marketplace",
     titleB: "frecuentes",
 stillQuestions: "¿Aún tienes preguntas?",
     contactSupport: "Contacta con soporte",
+    docsSearch: "Busca en la documentación",
     extra: [
       {
         q: "¿Puedo conectar mi tienda de Shopify?",
@@ -8930,6 +8933,7 @@ browseMarketplace: "Marktplatz durchsuchen",
     titleB: "Fragen",
     stillQuestions: "Noch Fragen?",
     contactSupport: "Support kontaktieren",
+    docsSearch: "Dokumentation durchsuchen",
     extra: [
       {
         q: "Kann ich meinen Shopify-Shop verbinden?",
@@ -11660,6 +11664,7 @@ browseMarketplace: "Parcourir la marketplace",
     titleB: "fréquentes",
     stillQuestions: "Vous avez encore des questions ?",
     contactSupport: "Contacter le support",
+    docsSearch: "Rechercher dans la documentation",
     extra: [
       {
         q: "Puis-je connecter ma boutique Shopify ?",
