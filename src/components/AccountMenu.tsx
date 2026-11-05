@@ -482,6 +482,10 @@ export default function AccountMenu({
                     try {
                       await createClient().auth.signOut();
                     } catch {}
+                    try {
+                      localStorage.removeItem("agentcloud_theme");
+                      localStorage.removeItem("agentcloud_bg_style");
+                    } catch {}
                     window.location.replace("/login");
                   }}
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[14px] font-semibold text-neutral-300 transition-colors hover:bg-red-500/10 hover:text-red-300 cursor-pointer"

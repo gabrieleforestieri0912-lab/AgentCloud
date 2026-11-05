@@ -67,6 +67,14 @@ let cachedAuthLoaded = false;
 
 export default function Navbar({ marketplaceAgents }: NavbarProps) {
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [session, setSession] = useState<Session | null>(() => (cachedSession !== undefined ? cachedSession : null));
   // Usa il valore cached per evitare il flash vuoto ad ogni navigazione
   // (Navbar viene rimontata per pagina). Senza cache, authLoaded=false
@@ -282,7 +290,13 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
       <header
         className="fixed left-0 right-0 top-0 z-50"
       >
-        <div className="border-b border-white/10 bg-neutral-950/90 backdrop-blur-xl px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10">
+        <div
+          className={
+            scrolled
+              ? "border-b border-white/10 bg-neutral-950/90 backdrop-blur-xl px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
+              : "border-b border-transparent bg-transparent px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
+          }
+        >
           <div className="flex h-16 items-center gap-6 px-3 sm:px-6">
             <Link href="/" className="group flex shrink-0 items-center gap-2.5">
               <div className="relative h-9 w-9">
