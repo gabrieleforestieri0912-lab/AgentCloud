@@ -402,7 +402,7 @@ export default function LoginPage() {
 
       {/* Card centrale in stile dark glassmorphic AgentCloud */}
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-neutral-900/70 p-7 shadow-2xl backdrop-blur-2xl sm:p-9">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
           {a.login.title}
         </h1>
         <p className="text-xs sm:text-sm text-neutral-400 mb-6">

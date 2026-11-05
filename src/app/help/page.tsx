@@ -140,7 +140,7 @@ export default function HelpPage() {
               <LifeBuoy size={14} />
               <span>Centro Assistenza e Documentazione</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
               Come possiamo aiutarti oggi?
             </h1>
             <p className="mt-3 text-base text-neutral-400 max-w-2xl mx-auto">
@@ -264,7 +264,7 @@ export default function HelpPage() {
           {/* Banner di contatto rapido / Assistenza Umana */}
           <div className="rounded-3xl border border-brand-500/20 bg-gradient-to-br from-brand-950/40 via-neutral-900 to-purple-950/30 p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="max-w-xl text-center md:text-left">
-              <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+              <h3 className="text-xl sm:text-2xl font-bold text-white">
                 Non hai trovato quello che cerchi?
               </h3>
               <p className="mt-2 text-sm text-neutral-300 leading-relaxed">

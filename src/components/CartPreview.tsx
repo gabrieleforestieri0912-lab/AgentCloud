@@ -61,7 +61,7 @@ export default function CartPreview({ onNavigate }: { onNavigate?: () => void })
             <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">
               {dict.navbar.cartTotal}
             </span>
-            <span className="text-sm font-extrabold text-white">{totalDisplay}</span>
+            <span className="text-sm font-bold text-white">{totalDisplay}</span>
           </div>
         </>
       )}

@@ -60,7 +60,7 @@ export default function HowItWorksSection() {
                 {...reveal(12, 0.4)}
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-black tracking-widest text-brand-400">{STEP_NUMBERS[idx]}</span>
+                  <span className="text-xs font-bold tracking-widest text-brand-400">{STEP_NUMBERS[idx]}</span>
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/5 text-brand-300">
                     <Icon size={14} />
                   </span>

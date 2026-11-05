@@ -183,7 +183,7 @@ export default function BundleDetailClient({ bundle }: Props) {
                     className="absolute inset-0 flex flex-col items-center"
                   >
                     <div className="flex items-baseline justify-center gap-1">
-                      <span className="text-4xl font-extrabold text-white">{formatPrice(monthlyPrice)}</span>
+                      <span className="text-4xl font-bold text-white">{formatPrice(monthlyPrice)}</span>
                       <span className="text-sm font-semibold text-neutral-500">{periodLabel}</span>
                     </div>
                     <AnimatePresence>

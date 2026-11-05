@@ -497,7 +497,7 @@ export default function HeroSection() {
           }}
         >
           <motion.h1
-            className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-extrabold leading-[1.08] tracking-tight text-white"
+            className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-bold leading-[1.08] tracking-tight text-white"
             variants={{
               hidden: { opacity: 0, y: 24 },
               visible: {

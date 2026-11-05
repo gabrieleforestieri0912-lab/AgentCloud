@@ -11,7 +11,7 @@ export default function PricingSection() {
       <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Simple, transparent pricing
           </h2>
           <p className="mt-5 text-lg leading-8 text-neutral-400">
@@ -47,7 +47,7 @@ export default function PricingSection() {
                     : "All core agents"}
                 </div>
                 <div className="mt-6 flex items-baseline gap-1.5 border-b border-white/5 pb-6">
-                  <span className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                  <span className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
                     {formatPrice(plan.priceMonthly)}
                   </span>
                   <span className="text-sm font-semibold text-neutral-400">/month</span>

@@ -56,7 +56,7 @@ export default function AnimatedSavingsCounter({ savingsCents, percent }: Props)
         </span>
         <span className="text-xs font-bold text-emerald-400">
           {dict.bundleDetail.youSave}{" "}
-          <span className="text-sm font-extrabold">
+          <span className="text-sm font-bold">
             €<AnimatedDigit value={euros} />
           </span>
           {dict.bundleDetail.pricePerMonth}{" "}

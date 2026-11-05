@@ -104,7 +104,7 @@ export default function IntegrationsSection() {
           <Link
             href="/integrations"
             title={t(ig.comingShort, { count: coming.length })}
-            className="flex aspect-square w-full items-center justify-center rounded-xl border border-dashed border-brand-500/40 bg-brand-500/10 text-xs font-black text-brand-400 transition-colors hover:bg-brand-500/20 sm:rounded-2xl sm:text-sm"
+            className="flex aspect-square w-full items-center justify-center rounded-xl border border-dashed border-brand-500/40 bg-brand-500/10 text-xs font-bold text-brand-400 transition-colors hover:bg-brand-500/20 sm:rounded-2xl sm:text-sm"
           >
             +{coming.length}
           </Link>

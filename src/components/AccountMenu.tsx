@@ -262,7 +262,7 @@ export default function AccountMenu({
                 <span className="block text-xs font-medium text-neutral-400">
                   Crediti disponibili
                 </span>
-                <span className="block text-3xl font-extrabold text-white my-1 tracking-tight">
+                <span className="block text-3xl font-bold text-white my-1 tracking-tight">
                   {credits}
                 </span>
                 <Link

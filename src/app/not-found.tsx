@@ -123,7 +123,7 @@ export default function NotFound() {
           </div>
 
           {/* Titolo e descrizione */}
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
             {copy.title}
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-400">

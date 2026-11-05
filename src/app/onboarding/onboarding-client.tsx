@@ -753,8 +753,8 @@ export default function OnboardingClient({
           />
         </div>
         <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <span className="inline-flex items-center gap-2 text-sm font-black tracking-tight">
-            <span className="rounded-lg bg-brand-500 px-2 py-0.5 text-[11px] font-black text-white">AC</span>
+          <span className="inline-flex items-center gap-2 text-sm font-bold tracking-tight">
+            <span className="rounded-lg bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-white">AC</span>
             AgentCloud
           </span>
           <div className="flex items-center gap-3">
@@ -840,7 +840,7 @@ function Heading({
 }) {
   return (
     <div>
-      <h2 className="flex items-center gap-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
+      <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
         {icon}
         {title}
       </h2>

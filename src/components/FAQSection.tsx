@@ -60,7 +60,7 @@ export default function FAQSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Titolo e rimandi: colonna sinistra, appesa durante lo scroll */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="max-w-sm text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h2 className="max-w-sm text-4xl font-bold tracking-tight text-white sm:text-5xl">
               {dict.faq.titleA} {dict.faq.titleB}
             </h2>
             <p className="mt-6 text-sm leading-relaxed text-neutral-400">

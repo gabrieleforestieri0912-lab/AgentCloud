@@ -110,19 +110,19 @@ export default async function BundlesPage() {
           {/* Savings highlight */}
           <div className="mb-10 grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
-              <p className="text-2xl font-extrabold text-emerald-400">-15%</p>
+              <p className="text-2xl font-bold text-emerald-400">-15%</p>
               <p className="mt-1 text-sm font-semibold text-neutral-400">
                 {dict.bundlePage.quarterlyPlan}
               </p>
             </div>
             <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
-              <p className="text-2xl font-extrabold text-emerald-400">-30%</p>
+              <p className="text-2xl font-bold text-emerald-400">-30%</p>
               <p className="mt-1 text-sm font-semibold text-neutral-400">
                 {dict.bundlePage.yearlyPlan}
               </p>
             </div>
             <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
-              <p className="text-2xl font-extrabold text-brand-400">{BUNDLES.length}</p>
+              <p className="text-2xl font-bold text-brand-400">{BUNDLES.length}</p>
               <p className="mt-1 text-sm font-semibold text-neutral-400">
                 {dict.bundlePage.availableBundles}
               </p>

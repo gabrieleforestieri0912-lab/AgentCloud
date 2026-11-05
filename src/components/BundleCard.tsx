@@ -162,7 +162,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
             className="relative"
           >
             <div className="flex items-baseline gap-1">
-              <span className="text-3xl font-extrabold text-white">{formatPrice(monthlyPrice)}</span>
+              <span className="text-3xl font-bold text-white">{formatPrice(monthlyPrice)}</span>
               <span className="text-sm font-semibold text-neutral-500">{periodLabel}</span>
             </div>
 
