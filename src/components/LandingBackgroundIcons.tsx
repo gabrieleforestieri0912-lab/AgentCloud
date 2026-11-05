@@ -523,7 +523,7 @@ export default function LandingBackgroundIcons({
               <BrandLogo
                 slug={item.brand}
                 size={Math.round(item.size * 0.52)}
-                className="grayscale opacity-70"
+                className="opacity-70"
               />
             ) : (
               <span

@@ -84,12 +84,12 @@ export default function IntegrationsSection() {
         >
           <span
             title={int.name}
-            className="group flex aspect-square w-full items-center justify-center rounded-xl border border-white/10 bg-neutral-900 transition-colors hover:border-white/25 sm:rounded-2xl"
+            className="flex aspect-square w-full items-center justify-center rounded-xl border border-white/10 bg-neutral-900 transition-colors hover:border-white/25 sm:rounded-2xl"
           >
             <BrandLogo
               slug={int.brand}
               size={26}
-              className="max-h-[52%] max-w-[52%] grayscale opacity-70 transition-opacity group-hover:opacity-100 group-hover:grayscale-0"
+              className="max-h-[52%] max-w-[52%]"
             />
           </span>
         </li>,

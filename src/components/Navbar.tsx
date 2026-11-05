@@ -282,8 +282,8 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
       <header
         className="fixed left-0 right-0 top-0 z-50"
       >
-        <div className="mt-3 px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10">
-          <div className="flex h-16 items-center gap-6 rounded-full border border-white/10 bg-neutral-950 px-3 sm:px-6 shadow-lg shadow-black/20">
+        <div className="border-b border-white/10 bg-neutral-950/90 backdrop-blur-xl px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10">
+          <div className="flex h-16 items-center gap-6 px-3 sm:px-6">
             <Link href="/" className="group flex shrink-0 items-center gap-2.5">
               <div className="relative h-9 w-9">
                 <Image
@@ -638,12 +638,20 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                   </div>
                 </div>
                   ) : (
-                <Link
-                  href="/login"
-                  className="flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400"
-                >
-                  {dict.navbar.startNow}
-                </Link>
+                <>
+                  <Link
+                    href="/login"
+                    className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-neutral-300 transition-all duration-200 hover:border-white/20 hover:bg-white/10 hover:text-white"
+                  >
+                    {dict.navbar.signIn}
+                  </Link>
+                  <Link
+                    href="/onboarding"
+                    className="inline-flex items-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400"
+                  >
+                    {dict.navbar.startFree}
+                  </Link>
+                </>
                   )
                 ) : (
                   /* Placeholder durante il caricamento iniziale: mantiene lo stesso spazio
