@@ -3,6 +3,7 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readSkillZip } from "@/lib/skills/unzip";
 import { formatIssues } from "@/lib/skills/validate";
+import { saveUserSkill } from "@/lib/skills/save";
 
 /**
  * POST /api/skills/upload
@@ -14,7 +15,9 @@ import { formatIssues } from "@/lib/skills/validate";
  * caricata non può dichiararsi "official" e finire nel catalogo pubblico.
  *
  * Tutta la validazione è server-side (`lib/skills/validate.ts`): la UI fa
- * anteprima, ma è qui che si decide se la skill entra.
+ * anteprima, ma è qui che si decide se la skill entra. La scrittura vera e
+ * propria sta in `lib/skills/save.ts`, dove la regola "mai sovrascrivere una
+ * riga che non è dell'utente" è verificabile in isolamento.
  */
 
 export async function POST(req: Request) {
@@ -56,60 +59,20 @@ export async function POST(req: Request) {
 
   const { skill, files, issues, pluginSlug } = unzipped.result;
 
-  // Lo slug è la chiave: due upload con lo stesso slug non possono coesistere
-  // per lo stesso account (l'utente aggiorna la sua competenza).
-  const { error: upsertError } = await admin.from("skills").upsert(
-    {
-      slug: skill.slug,
-      name: skill.name,
-      description: skill.description,
-      version: skill.version,
-      locale: skill.locale,
-      owner: "user",
-      risk_level: skill.risk,
-      permissions: skill.permissions,
-      downloads: 0,
-      account_id: user.id,
-    },
-    { onConflict: "slug" },
-  );
-
-  if (upsertError) {
-    // Un conflitto su slug significa che la skill è di un altro account: in
-    // quel caso non sovrascriviamo, ma creiamo uno slug scoped all'account.
-    const scoped = `${skill.slug}-${user.id.slice(0, 8)}`;
-    const { error: retryError } = await admin.from("skills").upsert(
-      {
-        slug: scoped,
-        name: skill.name,
-        description: skill.description,
-        version: skill.version,
-        locale: skill.locale,
-        owner: "user",
-        risk_level: skill.risk,
-        permissions: skill.permissions,
-        downloads: 0,
-        account_id: user.id,
-      },
-      { onConflict: "slug" },
-    );
-    if (retryError) {
-      console.error("Error uploading skill:", retryError);
-      return NextResponse.json({ error: "Failed to save skill" }, { status: 500 });
-    }
-    return NextResponse.json(
-      {
-        skill: { ...skill, slug: scoped },
-        files,
-        warnings: formatIssues(issues),
-        renamed: true,
-      },
-      { status: 201 },
-    );
+  const saved = await saveUserSkill(admin, user.id, skill);
+  if (!saved.ok) {
+    console.error("Error uploading skill:", saved.error);
+    return NextResponse.json({ error: "Failed to save skill" }, { status: 500 });
   }
 
   return NextResponse.json(
-    { skill, files, warnings: formatIssues(issues), pluginSlug },
+    {
+      skill: { ...skill, slug: saved.slug, risk_level: skill.risk },
+      files,
+      warnings: formatIssues(issues),
+      pluginSlug,
+      ...(saved.renamed ? { renamed: true } : {}),
+    },
     { status: 201 },
   );
 }
