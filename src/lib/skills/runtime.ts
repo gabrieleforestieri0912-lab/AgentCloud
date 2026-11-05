@@ -26,6 +26,16 @@ export type RuntimeSkill = {
   description: string;
   risk: SkillRisk;
   permissions: string[];
+  /**
+   * Corpo della SKILL.md, quando la skill ne ha uno persistito (skill utente).
+   * `null`/assente = si usa il corpo del catalogo statico, se esiste.
+   */
+  body?: string | null;
+  /**
+   * Connettori richiesti dalla skill ma non collegati all'account. Non toglie
+   * la skill dal prompt: la marca `degraded` e dice al modello cosa manca.
+   */
+  missingConnectors?: string[];
   /** true se il corpo della SKILL.md è stato iniettato in questo turno. */
   loaded: boolean;
   /** true se un permesso richiesto non è disponibile all'agente. */
@@ -64,6 +74,9 @@ export function buildSkillIndex(skills: RuntimeSkill[]): string {
     const flags = [
       `risk=${skill.risk}`,
       skill.degraded ? "degraded" : null,
+      skill.missingConnectors?.length
+        ? `missing connectors: ${skill.missingConnectors.join(", ")}`
+        : null,
       `source=${skill.source}`,
     ]
       .filter(Boolean)
@@ -84,11 +97,24 @@ export function buildLoadedSkillsBlock(skills: RuntimeSkill[]): string {
   const loaded = skills.filter((s) => s.loaded);
   if (loaded.length === 0) return "";
   const parts = loaded.map((skill) => {
-    const body = getCatalogSkill(skill.slug);
-    const text = body ? skillBody(body) : "";
-    return `### Skill: ${skill.name} (\`${skill.slug}\`)\n${text}`;
+    // Il corpo persistito (skill utente) vince sul catalogo statico: è il testo
+    // che l'utente ha caricato e che il validatore ha accettato.
+    const text = skill.body?.trim() ? skill.body.trim() : catalogBody(skill.slug);
+    const missing = skill.missingConnectors?.length
+      ? `Missing connections: ${skill.missingConnectors.join(", ")}. Use what is connected and state plainly what cannot be done.`
+      : null;
+    const content = text
+      ? text
+      : "No instructions are available for this skill. Do not improvise a procedure: tell the user the skill body is missing.";
+    return `### Skill: ${skill.name} (\`${skill.slug}\`)\n${content}${missing ? `\n\n${missing}` : ""}`;
   });
   return `## Loaded skills (follow these instructions)\n\n${parts.join("\n\n")}`;
+}
+
+/** Corpo del catalogo per slug, o stringa vuota se la skill non è ufficiale. */
+function catalogBody(slug: string): string {
+  const entry = getCatalogSkill(slug);
+  return entry ? skillBody(entry) : "";
 }
 
 /** Corpo minimo di una skill: procedure + regole + output. */

@@ -9,20 +9,28 @@
  * Il client usato dalla route è service-role (bypassa la RLS): la difesa non
  * può essere la RLS, deve essere questo codice. Per questo l'update avviene
  * solo se `account_id` e `owner` corrispondono all'utente.
+ *
+ * Fase 2: qui viene salvato anche il CORPO della SKILL.md (`body_md`) e la sua
+ * impronta (`content_hash`). Se le colonne non esistono (migration Fase 1 non
+ * applicata) la scrittura fallisce con `reason: "schema"`: accettare la skill e
+ * perderne le istruzioni produrrebbe un agente che crede di avere una
+ * competenza e non ha nulla da seguire. Meglio dirlo.
  */
 
 import type { createAdminClient } from "@/lib/supabase/admin";
-import type { ValidatedSkill } from "./validate";
+import { isMissingColumnError } from "@/lib/supabase/errors";
+import { hashSkillBody, normalizeSkillBody, skillBodyBytes } from "./content";
+import { LIMITS, type ValidatedSkill } from "./validate";
 
 type AdminClient = NonNullable<ReturnType<typeof createAdminClient>>;
 
 export type SaveOutcome =
   | { ok: true; slug: string; renamed: boolean }
-  | { ok: false; error: string };
+  | { ok: false; error: string; reason: "schema" | "write" };
 
 type AttemptOutcome =
   | { ok: true }
-  | { ok: false; conflict: boolean; error: string };
+  | { ok: false; conflict: boolean; error: string; reason: "schema" | "write" };
 
 /**
  * Salva la skill senza mai sovrascrivere una riga che non è dell'utente.
@@ -39,6 +47,17 @@ export async function saveUserSkill(
   accountId: string,
   skill: ValidatedSkill,
 ): Promise<SaveOutcome> {
+  const body = normalizeSkillBody(skill.body);
+  // Il validatore ha già imposto il limite in byte sul file; il corpo
+  // normalizzato può solo accorciarsi. Il controllo resta perché il DB ha lo
+  // stesso CHECK: meglio un errore chiaro qui che un 400 opaco da Postgres.
+  if (skillBodyBytes(body) > LIMITS.maxSkillMdBytes) {
+    return { ok: false, error: "body too large", reason: "write" };
+  }
+  const contentHash = await hashSkillBody(body);
+
+  // Metadati comuni a insert e update. `downloads` NON sta qui: un re-upload
+  // è una modifica della skill, non un azzeramento del contatore.
   const base = {
     name: skill.name,
     description: skill.description,
@@ -47,9 +66,62 @@ export async function saveUserSkill(
     owner: "user",
     risk_level: skill.risk,
     permissions: skill.permissions,
-    downloads: 0,
     account_id: accountId,
   };
+
+  // Campi della Fase 1: presenti solo se la migration è stata applicata.
+  const phase1 = {
+    body_md: body,
+    content_hash: contentHash,
+    scope: "user",
+    status: "published",
+    created_by: accountId,
+  };
+
+  /** UPDATE di una riga già dell'utente. */
+  async function updateRow(id: string): Promise<AttemptOutcome> {
+    const { error } = await admin.from("skills").update(phase1).eq("id", id);
+    if (!error) return { ok: true };
+    if (!isMissingColumnError(error)) {
+      return { ok: false, conflict: false, error: error.message, reason: "write" };
+    }
+    return {
+      ok: false,
+      conflict: false,
+      error: "skills.body_md non esiste: applica supabase/schema-skills-separation.sql",
+      reason: "schema",
+    };
+  }
+
+  /** INSERT di una skill nuova. */
+  async function insertRow(
+    slug: string,
+  ): Promise<AttemptOutcome> {
+    const insert = {
+      ...base,
+      ...phase1,
+      slug,
+      downloads: 0,
+      published_at: new Date().toISOString(),
+    };
+    const { error } = await admin.from("skills").insert(insert);
+    if (!error) return { ok: true };
+    if (isMissingColumnError(error)) {
+      return {
+        ok: false,
+        conflict: false,
+        error: "skills.body_md non esiste: applica supabase/schema-skills-separation.sql",
+        reason: "schema",
+      };
+    }
+    // 23505 = unique violation: può essere una corsa o lo slug scoped occupato.
+    return {
+      ok: false,
+      conflict: error.code === "23505",
+      error: error.message,
+      reason: "write",
+    };
+  }
 
   /** Prova a salvare su uno slug: aggiorna se è dell'utente, altrimenti segnala conflitto. */
   async function attempt(slug: string): Promise<AttemptOutcome> {
@@ -60,33 +132,35 @@ export async function saveUserSkill(
       .maybeSingle();
 
     if (lookupError) {
-      return { ok: false, conflict: false, error: lookupError.message };
+      return {
+        ok: false,
+        conflict: false,
+        error: lookupError.message,
+        reason: "write",
+      };
     }
 
     if (existing && existing.account_id === accountId && existing.owner === "user") {
-      const { error } = await admin.from("skills").update(base).eq("id", existing.id);
-      return error
-        ? { ok: false, conflict: false, error: error.message }
-        : { ok: true };
+      return updateRow(existing.id);
     }
 
     if (existing) {
       // Slug di un altro account o del catalogo ufficiale: non si tocca.
-      return { ok: false, conflict: true, error: "slug already in use" };
+      return { ok: false, conflict: true, error: "slug already in use", reason: "write" };
     }
 
-    const { error } = await admin.from("skills").insert({ ...base, slug });
-    if (!error) return { ok: true };
-    // 23505 = unique violation: può essere una corsa o lo slug scoped occupato.
-    return { ok: false, conflict: error.code === "23505", error: error.message };
+    return insertRow(slug);
   }
 
   const primary = await attempt(skill.slug);
   if (primary.ok) {
     return { ok: true, slug: skill.slug, renamed: false };
   }
+  if (primary.reason === "schema") {
+    return { ok: false, error: primary.error, reason: "schema" };
+  }
   if (!primary.conflict) {
-    return { ok: false, error: primary.error };
+    return { ok: false, error: primary.error, reason: "write" };
   }
 
   const scoped = `${skill.slug}-${accountId.slice(0, 8)}`;
@@ -94,15 +168,18 @@ export async function saveUserSkill(
   if (fallback.ok) {
     return { ok: true, slug: scoped, renamed: true };
   }
+  if (fallback.reason === "schema") {
+    return { ok: false, error: fallback.error, reason: "schema" };
+  }
   // Collisione rara anche sullo slug scoped: un suffisso casuale evita di
   // bloccare l'upload per un dettaglio che l'utente non può controllare.
   if (!fallback.conflict) {
-    return { ok: false, error: fallback.error };
+    return { ok: false, error: fallback.error, reason: "write" };
   }
 
   const random = `${scoped}-${crypto.randomUUID().slice(0, 8)}`;
   const last = await attempt(random);
   return last.ok
     ? { ok: true, slug: random, renamed: true }
-    : { ok: false, error: last.error };
+    : { ok: false, error: last.error, reason: last.reason };
 }

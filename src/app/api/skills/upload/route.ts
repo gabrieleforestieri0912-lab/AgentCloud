@@ -61,13 +61,25 @@ export async function POST(req: Request) {
 
   const saved = await saveUserSkill(admin, user.id, skill);
   if (!saved.ok) {
+    if (saved.reason === "schema") {
+      // Il corpo non è persistibile: meglio rifiutare che salvare una skill
+      // senza istruzioni (l'agente la caricherebbe a vuoto).
+      console.error("Skills schema not migrated:", saved.error);
+      return NextResponse.json(
+        {
+          error:
+            "Il database non è ancora pronto per le competenze: applica supabase/schema-skills-separation.sql e riprova.",
+        },
+        { status: 503 },
+      );
+    }
     console.error("Error uploading skill:", saved.error);
     return NextResponse.json({ error: "Failed to save skill" }, { status: 500 });
   }
 
   return NextResponse.json(
     {
-      skill: { ...skill, slug: saved.slug, risk_level: skill.risk },
+      skill: { ...skill, slug: saved.slug, risk_level: skill.risk, scope: "user" },
       files,
       warnings: formatIssues(issues),
       pluginSlug,
