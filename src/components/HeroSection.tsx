@@ -551,7 +551,7 @@ export default function HeroSection() {
                 precedente aggiungeva una seconda barra e nascondeva il
                 contesto della risposta. */}
             <div
-              className={`bg-neutral-900 rounded-[32px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 focus-within:shadow-[0_16px_44px_rgba(3,139,254,0.16)]`}
+              className={`bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 focus-within:shadow-[0_16px_44px_rgba(3,139,254,0.16)]`}
               onDragEnter={attach.onDragEnter}
               onDragOver={attach.onDragOver}
               onDragLeave={attach.onDragLeave}
@@ -663,7 +663,7 @@ export default function HeroSection() {
                         height={28}
                         className="w-7 h-7 shrink-0"
                       />
-                      <div className="bg-neutral-800 border border-white/5 rounded-2xl rounded-bl-md px-4 py-3">
+                      <div className="bg-neutral-800/60 backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
                         <div className="flex gap-1 items-center">
                           <span
                             className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
@@ -723,7 +723,7 @@ export default function HeroSection() {
                       onClick={handleReset}
                       aria-label={dict.hero.resetChat}
                       title={dict.hero.resetChat}
-                      className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all"
+                      className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-all"
                     >
                       <svg
                         width="15"
@@ -847,7 +847,7 @@ export default function HeroSection() {
                   <button
                     key={chip}
                     onClick={() => handleChipClick(chip)}
-                    className="px-4.5 py-2 bg-neutral-900 hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-all cursor-pointer animate-fade-in"
+                    className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-all cursor-pointer animate-fade-in"
                   >
                     {chip}
                   </button>
@@ -858,7 +858,7 @@ export default function HeroSection() {
                   <button
                     key={chip}
                     onClick={() => handleChipClick(chip)}
-                    className="px-4.5 py-2 bg-neutral-900 hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-all cursor-pointer animate-fade-in"
+                    className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-all cursor-pointer animate-fade-in"
                   >
                     {chip}
                   </button>

@@ -3,7 +3,7 @@
 // Client della pagina account: gestisce modifica nome, logout, eliminazione
 // profilo e mostra piano/connessioni. Riceve dal server component i dati già
 // verificati (isMock = admin via codice → nessuna scrittura sul DB).
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -45,6 +45,18 @@ export default function AccountClient({
   const [updatingEmail, setUpdatingEmail] = useState(false);
   const [google, setGoogle] = useState<string | null>(googleEmail);
   const [disconnecting, setDisconnecting] = useState(false);
+
+  // Salvataggio automatico del profilo: debounced, parte dal momento del
+  // cambio del nome (l'email è un flusso separato via Supabase). Il pulsante
+  // manuale della sticky bar resta attivo come conferma esplicita.
+  useEffect(() => {
+    if (isMock) return;
+    const timer = window.setTimeout(() => {
+      void handleSaveName();
+    }, 800);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name, isMock]);
 
   async function handleSaveName() {
     if (isMock) {

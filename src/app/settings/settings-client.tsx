@@ -11,8 +11,8 @@ import { NOTIFICATION_CATEGORIES, type NotificationCategory } from "@/lib/notifi
 import { hydrateMissingPreferences, pushPreference } from "@/lib/preferences-sync";
 
 // Client delle impostazioni: preferenze locali di lingua, notifiche e dati.
-// Le preferenze (toggle ecc.) sono per ora simulabili lato client — nessuna
-// scrittura su DB, da qui il pulsante "Salva" fittizio.
+// Le preferenze di notifica sono autosalvate al cambio toggle (localStorage +
+// API), lingua e tema via provider: il pulsante "Salva" resta come conferma.
 export default function SettingsClient({ isMock, email }: { isMock: boolean; email: string }) {
   const { dict, locale, setLocale } = useLanguage();
   const { theme, resolvedTheme, setTheme } = useTheme();
@@ -79,17 +79,21 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
     }
   }
 
-  function handleSave() {
-    setSaving(true);
+  function applyLocalPrefs(next: { emailNotif: boolean; productUpdates: boolean }) {
+    setEmailNotif(next.emailNotif);
+    setProductUpdates(next.productUpdates);
     try {
-      localStorage.setItem("agentcloud_settings", JSON.stringify({ emailNotif, productUpdates }));
+      localStorage.setItem("agentcloud_settings", JSON.stringify(next));
     } catch {}
     // Copia su DB: la scelta sopravvive a un cambio device o a uno svuotamento
     // dello storage.
-    pushPreference("agentcloud_pref_email_notif", emailNotif);
-    pushPreference("agentcloud_pref_product_updates", productUpdates);
-    // lingua e tema sono già persistiti via cookie/localStorage dai loro toggle,
-    // ma il bottone unico conferma tutte le modifiche insieme
+    pushPreference("agentcloud_pref_email_notif", next.emailNotif);
+    pushPreference("agentcloud_pref_product_updates", next.productUpdates);
+  }
+
+  function handleSave() {
+    setSaving(true);
+    applyLocalPrefs({ emailNotif, productUpdates });
     setSaving(false);
     setSaved(true);
     setTimeout(() => setSaved(false), 2200);
@@ -207,7 +211,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
               <p className="text-xs text-neutral-500">{dict.chat.settingsEmailNotifDesc}</p>
             </div>
             <button
-              onClick={() => setEmailNotif((v) => !v)}
+              onClick={() => applyLocalPrefs({ emailNotif: !emailNotif, productUpdates })}
               className={`relative h-6 w-11 rounded-full transition-colors ${emailNotif ? "bg-brand-500" : "bg-neutral-700"}`}
             >
               <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${emailNotif ? "left-5" : "left-0.5"}`} />
@@ -219,7 +223,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
               <p className="text-xs text-neutral-500">{dict.chat.settingsProductUpdatesDesc}</p>
             </div>
             <button
-              onClick={() => setProductUpdates((v) => !v)}
+              onClick={() => applyLocalPrefs({ emailNotif, productUpdates: !productUpdates })}
               className={`relative h-6 w-11 rounded-full transition-colors ${productUpdates ? "bg-brand-500" : "bg-neutral-700"}`}
             >
               <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${productUpdates ? "left-5" : "left-0.5"}`} />
