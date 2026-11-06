@@ -1,8 +1,10 @@
 "use client";
 
 /**
- * Footer globale: colonne link (prodotto, azienda, legale), lingue,
- * contatti e loghi dei brand. Testi dal dizionario i18n attivo.
+ * Footer globale: blocco brand a sinistra (logo, tagline, contatti) e
+ * colonne di link raggruppate per tema — Prodotto, App ed estensioni,
+ * Soluzioni, Azienda, Note legali — con in basso copyright, lingua e social.
+ * Testi dal dizionario i18n attivo; nessun link a pagina inesistente.
  */
 import Link from "next/link";
 import Image from "next/image";
@@ -10,9 +12,10 @@ import BrandIcon from "./BrandIcon";
 import { BRANDS } from "@/lib/brands";
 import { useLanguage } from "./LanguageProvider";
 import LanguageToggle from "./LanguageToggle";
+import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
 
 export default function Footer() {
-  const { dict } = useLanguage();
+  const { dict, locale } = useLanguage();
 
   // Profili social reali, mostrati con i loro marchi ufficiali (X, Instagram,
   // LinkedIn) e link alle URL verificate.
@@ -43,29 +46,60 @@ export default function Footer() {
     );
   };
 
-  const companyLinks = [
-    { label: dict.footer.about, href: "/about" },
-    { label: "Documentation", href: "/docs" },
-    { label: "Docs Skills", href: "/docs/skills" },
-    { label: "Changelog", href: "/changelog" },
-    { label: "Help", href: "/help" },
-    { label: dict.footer.faq, href: "/#faq" },
-    { label: dict.footer.contact, href: "/contact" },
-  ];
+  // Le soluzioni usano le stesse voci corte della navbar: una colonna per
+  // ogni soluzione, verso la sua pagina dedicata.
+  const solutionLinks = getSolutionNavItems(locale).map((item) => ({
+    label: item.title,
+    href: SOLUTION_PATHS[item.slug],
+  }));
 
-  const productLinks = [
-    { label: dict.navbar.marketplace, href: "/agents" },
-    { label: dict.marketplacePage.bundlesAndSave, href: "/bundles" },
-    { label: dict.navbar.integrations, href: "/integrations" },
-    { label: "Skills", href: "/skills" },
-    { label: "Plugins", href: "/plugins" },
-    { label: "Pricing", href: "/#pricing" },
-    { label: dict.chat.aiChat, href: "/chat" },
-    { label: dict.navbar.appsLabel, href: "/apps" },
-    { label: dict.apps.cliTitle, href: "/cli" },
-    { label: dict.apps.extTitle, href: "/extension" },
-    { label: dict.apps.desktopTitle, href: "/desktop" },
-    { label: dict.mobile.badge, href: "/mobile" },
+  const columns: Array<{ title: string; links: Array<{ label: string; href: string }> }> = [
+    {
+      title: dict.footer.product,
+      links: [
+        { label: dict.navbar.marketplace, href: "/agents" },
+        { label: dict.footer.bundles, href: "/bundles" },
+        { label: dict.navbar.integrations, href: "/integrations" },
+        { label: dict.navbar.skills, href: "/skills" },
+        { label: dict.navbar.plugins, href: "/plugins" },
+        { label: dict.navbar.pricing, href: "/#pricing" },
+      ],
+    },
+    {
+      title: dict.navbar.appsLabel,
+      links: [
+        { label: dict.chat.aiChat, href: "/chat" },
+        { label: dict.navbar.appsLabel, href: "/apps" },
+        { label: dict.apps.cliTitle, href: "/cli" },
+        { label: dict.apps.extTitle, href: "/extension" },
+        { label: dict.apps.desktopTitle, href: "/desktop" },
+        { label: dict.mobile.badge, href: "/mobile" },
+      ],
+    },
+    {
+      title: dict.navbar.solutions,
+      links: solutionLinks,
+    },
+    {
+      title: dict.footer.company,
+      links: [
+        { label: dict.footer.about, href: "/about" },
+        { label: dict.navbar.resources.docs.label, href: "/docs" },
+        { label: dict.navbar.resources.help.label, href: "/help" },
+        { label: dict.navbar.resources.changelog.label, href: "/changelog" },
+        { label: dict.footer.faq, href: "/#faq" },
+        { label: dict.footer.contact, href: "/contact" },
+      ],
+    },
+    {
+      title: dict.footer.legal,
+      links: [
+        { label: dict.footer.privacy, href: "/privacy" },
+        { label: dict.footer.terms, href: "/terms" },
+        { label: dict.footer.refunds, href: "/refunds" },
+        { label: dict.navbar.security, href: "/security" },
+      ],
+    },
   ];
 
   return (
@@ -80,9 +114,11 @@ export default function Footer() {
       />
 
       <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px] px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 py-16 sm:py-20 border-b border-white/10 md:grid-cols-4 lg:grid-cols-6 lg:gap-8">
-          {/* Colonna brand */}
-          <div className="col-span-2 flex flex-col items-start gap-3">
+        {/* Blocco brand + colonne di link: il brand prende due colonne su
+            sette, le cinque colonne di link hanno tutte la stessa larghezza. */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-16 sm:py-20 md:grid-cols-3 lg:grid-cols-7">
+          {/* Colonna brand: identità e contatti diretti */}
+          <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-3 lg:col-span-2 lg:pr-6">
             <Link href="/" className="flex items-center gap-2.5 group">
               <div className="relative h-8 w-8">
                 <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="32px" />
@@ -90,81 +126,49 @@ export default function Footer() {
               <span className="text-xl font-bold tracking-tight text-white">AgentCloud</span>
             </Link>
             <p className="text-sm font-semibold text-neutral-400 select-none">{dict.footer.tagline}</p>
+            <div className="flex flex-col gap-1 text-sm font-semibold text-neutral-400">
+              <a href="tel:+393519863021" className="transition-colors hover:text-white">
+                {dict.footer.phone}
+              </a>
+              <a href="mailto:info@agentcloud.agency" className="transition-colors hover:text-white">
+                {dict.footer.email}
+              </a>
+            </div>
           </div>
 
-          {/* Colonna prodotto — tutte le pagine pubbliche della piattaforma:
-              una colonna singola, più leggibile della versione schiacciata
-              su due colonne (il footer ha spazio per essere più alto). */}
-          <div className="col-span-2 md:col-span-1 lg:col-span-2 flex flex-col gap-2">
-            <span className="text-xs font-bold text-neutral-400">{dict.navbar.marketplace}</span>
-            <ul className="flex flex-col gap-0.5">
-              {productLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <Link href={href} className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Colonna azienda */}
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold text-neutral-400">{dict.footer.company}</span>
-            <ul className="flex flex-col gap-0.5">
-              {companyLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <Link href={href} className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Colonna contatti — solo link di contatto.
-              I social stanno nella barra qui sotto: averli anche qui
-              duplicava gli stessi tre link. */}
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold text-neutral-400">{dict.footer.contact}</span>
-            <ul className="flex flex-col gap-0.5">
-              <li>
-                <a href="tel:+393519863021" className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors">
-                  {dict.footer.phone}
-                </a>
-              </li>
-              <li>
-                <a href="mailto:info@agentcloud.agency" className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors">
-                  {dict.footer.email}
-                </a>
-              </li>
-            </ul>
-          </div>
+          {/* Colonne di link raggruppate per tema */}
+          {columns.map(({ title, links }) => (
+            <div key={title} className="flex flex-col gap-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                {title}
+              </span>
+              <ul className="flex flex-col gap-0.5">
+                {links.map(({ label, href }) => (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="py-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-semibold text-neutral-500">
-            <span className="select-none">{dict.footer.rights}</span>
-            <Link
-              href="/privacy"
-              className="block py-1.5 text-neutral-400 hover:text-brand-400 transition-colors"
-            >
-              {dict.footer.privacy}
-            </Link>
-            <Link
-              href="/terms"
-              className="block py-1.5 text-neutral-400 hover:text-brand-400 transition-colors"
-            >
-              {dict.footer.terms}
-            </Link>
-            <Link
-              href="/refunds"
-              className="block py-1.5 text-neutral-400 hover:text-brand-400 transition-colors"
-            >
-              {dict.footer.refunds}
-            </Link>
+        {/* Barra in basso: copyright e lingua a sinistra, social a destra */}
+        <div className="flex flex-col gap-4 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span className="text-sm font-semibold text-neutral-500 select-none">
+              {dict.footer.rights}
+            </span>
+            {/* Si apre verso l'alto (direction="up") perché aprendosi verso
+                il basso finirebbe fuori viewport. */}
+            <LanguageToggle direction="up" />
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1">
             {socialLinks.map(({ label, href, brand }) => (
               <Link
                 key={label}
@@ -178,10 +182,6 @@ export default function Footer() {
                 <SocialGlyph brand={brand} size={18} />
               </Link>
             ))}
-            {/* Selettore lingua: ultima cosa del footer, in basso a destra.
-                Si apre verso l'alto (direction="up") perché aprendosi verso il
-                basso finirebbe fuori viewport. */}
-            <LanguageToggle direction="up" />
           </div>
         </div>
       </div>

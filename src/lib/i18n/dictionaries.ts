@@ -200,6 +200,9 @@ const it = {
     privacy: "Privacy",
     terms: "Termini",
     refunds: "Politica di Rimborso",
+    product: "Prodotto",
+    legal: "Note legali",
+    bundles: "Bundle",
   },
 
   hero: {
@@ -3007,6 +3010,9 @@ export const en: Dictionary = {
     privacy: "Privacy",
     terms: "Terms",
     refunds: "Refund Policy",
+    product: "Product",
+    legal: "Legal",
+    bundles: "Bundles",
   },
 
   hero: {
@@ -5757,6 +5763,9 @@ export const es: Dictionary = {
     privacy: "Privacidad",
     terms: "Términos",
     refunds: "Política de reembolso",
+    product: "Producto",
+    legal: "Aviso legal",
+    bundles: "Bundles",
   },
 
   hero: {
@@ -8497,6 +8506,9 @@ export const de: Dictionary = {
     privacy: "Datenschutz",
     terms: "AGB",
     refunds: "Rückerstattungsrichtlinie",
+    product: "Produkt",
+    legal: "Rechtliches",
+    bundles: "Bundles",
   },
 
   hero: {
@@ -11237,6 +11249,9 @@ export const fr: Dictionary = {
     privacy: "Confidentialité",
     terms: "Conditions",
     refunds: "Politique de remboursement",
+    product: "Produit",
+    legal: "Mentions légales",
+    bundles: "Bundles",
   },
 
   hero: {
