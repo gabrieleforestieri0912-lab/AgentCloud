@@ -480,8 +480,7 @@ export default function HeroSection() {
  }
  `}</style>
 
- {/* Hairline decorativa in alto */}
- <div className="absolute inset-x-0 top-16 h-px bg-linear-to-r from-transparent via-brand-500/20 to-transparent" />
+ {/* (hairline rimossa: decorazione non necessaria) */}
 
  {/* Wrapper flessibile esterno per schermi larghi */}
  <div
@@ -800,7 +799,7 @@ export default function HeroSection() {
  className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
  (!input.trim() && attach.attachments.length === 0) || isTyping
  ? "bg-neutral-800 text-neutral-600 shadow-none"
- : "bg-linear-to-br from-brand-500 to-[#0066cc] text-white hover: active:scale-[0.98]"
+ : "bg-brand-500 text-white hover:bg-brand-600 active:scale-[0.98]"
  }`}
  >
  {isTyping ? (

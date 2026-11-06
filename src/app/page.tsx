@@ -16,10 +16,6 @@ import Footer from "@/components/Footer";
 export default function Home() {
  return (
  <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950">
- {/* Sfondo landing — fixed: background scuro (base near-black) */}
- <div className="pointer-events-none fixed inset-0">
- <div className="absolute inset-0 dark-gradient-main" />
- </div>
  <main
  id="main-content"
  className="relative z-10"

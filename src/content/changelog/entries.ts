@@ -2,6 +2,25 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-06-unslop-landing",
+    date: "November 6, 2026",
+    isoDate: "2026-11-06",
+    title: "Landing Page: Calm, Technical, Precise",
+    summary:
+      "Deep craft pass on the landing: neutral graphite surfaces, one blue accent used rarely, sentence-case copy, and a single fade-in entrance.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "Landing background radial wash removed; surfaces stay neutral graphite.",
+        tag: "Improved",
+      },
+      {
+        text: "Hero hairline gradient and gradient send button replaced with solid brand accent.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-06-unslop",
     date: "November 6, 2026",
     isoDate: "2026-11-06",
