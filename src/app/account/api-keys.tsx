@@ -28,7 +28,7 @@ function codeSnippet(agent: string): string {
  body: JSON.stringify({
  // il modello a cui sei abbonato: la key da sola non basta
  "agent": "${agent}",
- "messages": [{ "role": "user", "content": "Ciao!" }],
+ "messages": [{ "role": "user", "content": "Ciao" }],
  // "stream": true // per risposte lunghe: stesso SSE di /api/agent/run
  }),
 });

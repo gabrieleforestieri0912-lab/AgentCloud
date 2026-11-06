@@ -5,7 +5,7 @@
  *
  * Riproduce fedelmente la struttura del design richiesto:
  * - Intestazione utente con avatar (cerchio arancio / foto), nome, email e freccia
- * - Box "Crediti disponibili" con numero in evidenza e tasto "⚡ Fai l'upgrade"
+ * - Box "Crediti disponibili" con numero in evidenza e tasto "Fai l'upgrade"
  * - Impostazioni (icona ingranaggio)
  * - Lingua (icona globo con lingua attiva e freccia)
  * - Aspetto: toggle [Sole | Luna | Monitor] + anteprime schede [Semplice | Nuvole]
