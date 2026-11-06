@@ -234,7 +234,7 @@ export default async function SolutionPage({
                   </span>
                   <h3 className="mt-4 flex items-center gap-1 text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
                     {agent.name}
-                    <ArrowRight size={13} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                    <ArrowRight size={13} className="opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100" />
                   </h3>
                   <p className="mt-2 text-sm text-neutral-400">
                     {agent.description}

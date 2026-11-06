@@ -841,7 +841,7 @@ export default function DeployAgentClient({
                           setCopiedEmbed(true);
                           setTimeout(() => setCopiedEmbed(false), 2000);
                         }}
-                        className="absolute top-2 right-2 rounded-md bg-white/10 px-2 py-1 text-[10px] font-bold text-white hover:bg-white/20 transition-colors"
+                        className="touch-target absolute top-2 right-2 rounded-md bg-white/10 px-2 py-1 text-[10px] font-bold text-white hover:bg-white/20 transition-colors"
                       >
                         {copiedEmbed ? dict.deploy.copied : dict.deploy.copy}
                       </button>

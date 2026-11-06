@@ -223,3 +223,104 @@ Modifiche:
 - Tabelle admin/generated files → card su mobile (come lo storico).
 - Verifica autenticata header chat (sovrapposizione sospetta, §7).
 - Hero/keyboard: riverifica focus su mobile.
+
+## §9 FASE 3 — header chat, hover, keyboard, touch target (Nov 2026)
+
+### Difetto confermato: due header sovrapposti in chat
+
+L'ipotesi della §7 era **reale** (misurata con CDP, non a occhio): in chat
+`AppHeader` (pill carrello/notifiche/avatar, `sticky z-40`) e l'header
+assoluto della chat (`z-10`) occupavano la stessa riga — a 360px si
+sovrapponevano di 173×40px, il pill "Dashboard" della chat risultava
+coperto e non cliccabile e il carrello appariva due volte. Deciso con
+l'utente: **un solo header in chat**.
+
+Modifiche:
+
+- **`AppHeader` rimossa da `ChatInterface`** (rimane in `DashboardShell`,
+  che la usa già in variante dashboard). La sua riga è stata ricomposta
+  nella riga della chat: ghost, gear, condivisione, carrello, notifiche,
+  dashboard e — nuovo — **avatar account** (`AccountMenu` con
+  `position="top-right" compactAvatar`, stato indipendente da quello della
+  sidebar, entry "Impostazioni" collegata alla modale in-chat).
+- **Pill Dashboard icon-only sotto `sm`**: l'etichetta testuale non starebbe
+  in riga a 360px; restano `aria-label` + `title`. Il pill resta sempre
+  presente ed è l'unico accesso alla dashboard dalla chat (l'avatar menu non
+  ha la voce).
+- **Rotella impostazioni nascosta sotto `sm`**: a 360px con messaggi la riga
+  (menu + 6 controlli da 44px) non può contenere anche il gear; la stessa
+  modale si apre da "Impostazioni" del menu account, quindi nessuna funzione
+  va persa. Osservazione: il ghost **non** è stato nascosto sotto `sm` —
+  è l'unico ingresso/uscita della modalità Fantasma (nient'altro la
+  raggiunge), sarebbe diventata irraggiungibile su tutti i telefoni.
+- **Padding/gap ridotti sotto `sm`**: header `px-4 → px-3`, gap tra sezioni
+  e nel titolo `gap-2 → gap-1` (solo sotto `sm`): la riga a 360px con
+  condivisione entra esattamente nel padding, senza tagliare l'avatar.
+- **Codice morto rimosso**: `AppHeader` ignorava il prop `quickSettings`
+  (variante "chat" più non esistente) — via anche
+  `handleDefaultAgentChange`/`handleChatTextSizeChange` e i loro import
+  (le preferenze si scrivono in `SetupPreferences`/`AgentDefaultPicker`).
+
+### Hover-only, hero, touch target
+
+- **`solutions/[slug]`**: freccia card agente `opacity-100` sotto `lg` e
+  `lg:group-hover` + `lg:group-focus-within` da `lg` su (unico residuo
+  hover-only della ricognizione; `ChangelogTimeline` era già stato sistemato
+  in FASE 2, gli altri hint `#` sono decorativi).
+- **Hero keyboard**: hook `useKeyboardViewport` (stesso della chat) —
+  l'altezza esplicita si applica **solo** in stato chat con tastiera aperta,
+  così a riposo il contenuto centrato non viene tagliato; focus autenticato
+  sulla textarea → `scrollIntoView({block:"center"})` dopo 350ms, così su
+  iOS il campo resta sopra la tastiera.
+- **`touch-target` aggiunta** (44px sotto `lg`): GhostModeButton, share /
+  cart / notifiche / pill Dashboard della chat, copia embed in
+  `deploy-client`, bottone reset della hero.
+
+### Oggetti FASE 0 ormai obsoleti (ricognizione rifatta)
+
+- `h-screen`/`100vh` in `src`: **0 occorrenze** (migrazione a `h-dvh`
+  già completa).
+- Pannello `w-72` di `AppHeader`: inesistente (le preferenze sono in
+  `/settings`); di fatto `AppHeader` renderizza solo carrello/notifiche.
+- `DashboardShell` con doppio header: risolto (un solo `AppHeader`).
+- Admin: esiste solo `/admin/carts` ed è già a card; `WaitlistCodesManager`
+  è sparito.
+- `text-[9px]`: 0 occorrenze; tutte le tabelle scrollano internamente
+  (decisione D5 già verificata: `MarkdownText`, `PreviewPanel`,
+  `GeneratedFilesPanel`, storico abbonamenti).
+- Safe-area: tutti gli elementi fissi in fondo hanno
+  `env(safe-area-inset-bottom)` (composer chat, footer onboarding, footer
+  sito) e `layout.tsx` ha `viewportFit: "cover"`.
+
+### Verifiche (Edge headless + CDP, verifiche reali, non dedotte)
+
+- **Header chat a 360px, stato riposo**: AppHeader assente, sezioni
+  sinistra/destra senza intersezione, 5 bottoni tutti 44×44, hit-test
+  `elementFromPoint` su pill Dashboard e avatar dentro il proprio target,
+  `scrollWidth = 360`, 0 overflow.
+- **Stato `messages>0` (Condividi visibile)**: la chat reale è auth-only
+  (`/chat` → 307 `/login`) e l'anon è gateato da `chatAccountReady`; lo
+  stato è stato raggiunto in due modi: modalità Ghost (non gateata, invio
+  reale con bubble) e **cookie di sessione Supabase forgiato in locale**
+  (token finto mai verificato client-side, solo per la verifica). In
+  entrambi: riga a 360px che finisce **esattamente** a 348px (bordo del
+  padding `px-3`), 0 overflow, 0 sovrapposizione, Condividi presente e
+  abilitata, target 44px.
+- **Desktop 1280px**: 7 controlli (gear etichetta Dashboard visibili),
+  nessuna sovrapposizione, 0 overflow.
+- **Hero**: click reale CDP sulla textarea da ospite → modale "Accedi per
+  continuare" aperta e focus rilasciato (percorso guest intatto).
+- **solutions**: `opacity: 1` della freccia a 360px.
+
+### Limiti noti e non verificabili qui
+
+- **320px + messaggi (non-ghost)**: 7 controlli × 44px + gap non entrano in
+  296px di contenuto — la sezione sinistra collassa e il bottone menu resta
+  parzialmente coperto dal ghost (hit-test al centro del menu: passa al
+  ghost). Sotto la baseline di 360px dell'audit; a 360px tutto entra.
+- **Non esercitati live**: target di `AppHeader` nella dashboard e copia
+  embed in `deploy-client` (aree dietro login), bottone reset della hero
+  (visibile solo con messaggi, raggiungibili solo da autenticato) e la
+  compensazione tastiera iOS dell'hero (stesso hook della chat, verificato
+  solo a livello di codice). La pagina harness temporanea usata per queste
+  verifiche è stata eliminata.

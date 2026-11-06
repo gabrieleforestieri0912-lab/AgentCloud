@@ -29,6 +29,7 @@ import { buildVisionText, composeUserContent, toVisionBlocks } from "@/lib/chat-
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import { expandedHeroChip } from "@/lib/i18n/hero-chips";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
+import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -81,6 +82,10 @@ export default function HeroSection() {
   const [showLimitModal, setShowLimitModal] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  // Compenso tastiera iOS: in stato "chat" l'hero è h-dvh e la tastiera di
+  // Safari non ridimensiona il layout — senza l'altezza reale della viewport
+  // visibile il composer resterebbe coperto (stesso hook della chat).
+  const { keyboardOpen, visualViewportHeight } = useKeyboardViewport();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const heroColumnRef = useRef<HTMLDivElement>(null);
   // Stream in corso, interrotto quando l'utente fa reset a metà risposta.
@@ -455,6 +460,14 @@ export default function HeroSection() {
           // un bordo netto e non raggiungibile con lo scroll.
           : "min-h-dvh pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-20 lg:pb-28"
       }`}
+      // Stato chat + tastiera aperta: altezza esplicita alla parte visibile
+      // reale, così composer e messaggi stanno sopra la tastiera (solo qui:
+      // a riposo forzare un'altezza taglierebbe il contenuto centrato).
+      style={
+        hasMessages && keyboardOpen && visualViewportHeight
+          ? { height: `${visualViewportHeight}px` }
+          : undefined
+      }
     >
       {/* I keyframe di float vivono in globals.css (condivisi con la waitlist). */}
       <style>{`
@@ -723,7 +736,7 @@ export default function HeroSection() {
                       onClick={handleReset}
                       aria-label={dict.hero.resetChat}
                       title={dict.hero.resetChat}
-                      className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-all"
+                      className="touch-target shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-all"
                     >
                       <svg
                         width="15"
@@ -750,7 +763,17 @@ export default function HeroSection() {
                      if (!isAuthed) {
                        setShowAuthModal(true);
                        textareaRef.current?.blur();
+                       return;
                      }
+                     // A riposo la sezione resta alta come il documento e la
+                     // tastiera iOS si apre SOPRA il layout: riportare il
+                     // campo nel terzo centrale della parte visibile lo
+                     // tiene sopra la tastiera finché l'utente scrive.
+                     const el = textareaRef.current;
+                     if (!el) return;
+                     window.setTimeout(() => {
+                       el.scrollIntoView({ block: "center", behavior: "smooth" });
+                     }, 350);
                    }}
                    readOnly={!isAuthed}
                   onKeyDown={handleKeyDown}

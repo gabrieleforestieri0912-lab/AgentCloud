@@ -11,6 +11,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     tags: ["Fixed", "Improved"],
     changes: [
       {
+        text: "The chat header on phones is now a single row: a floating bar used to cover the chat's own buttons, hiding the Dashboard button and showing the cart twice. The account avatar menu now lives in the chat header.",
+        tag: "Fixed",
+      },
+      {
         text: "Chat on mobile no longer fights the keyboard: the composer stays visible above the iOS/Android keyboard and the layout follows the real visible viewport.",
         tag: "Fixed",
       },
@@ -28,6 +32,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       },
       {
         text: "Dialogs scroll instead of being cut off on short screens, cart rows stack their price and actions below the text, and the subscription history shows cards instead of a table on phones.",
+        tag: "Improved",
+      },
+      {
+        text: "Solution card arrows are visible without hovering on touch devices, and focusing the home page input on a phone scrolls it above the keyboard.",
         tag: "Improved",
       },
     ],

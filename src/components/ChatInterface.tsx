@@ -59,7 +59,6 @@ import { t } from "@/lib/i18n/dictionaries";
 import { chatChipsFor, type ChatChip } from "@/lib/i18n/chat-chips";
 import MarkdownText, { type CodeCommentPayload } from "./MarkdownText";
 import VoiceInput from "./VoiceInput";
-import AppHeader from "./AppHeader";
 import InlineConnectCard from "@/components/InlineConnectCard";
 import InlineCartCard from "@/components/InlineCartCard";
 import AccountMenu from "@/components/AccountMenu";
@@ -127,8 +126,6 @@ import {
   readSidebarOpen,
   saveActiveConversation,
   saveChatDrafts,
-  saveChatTextSize,
-  saveDefaultAgent,
   saveSidebarOpen,
   writeChatAccountOwner,
   type ChatTextSize,
@@ -1820,15 +1817,10 @@ export default function ChatInterface({
     setSidebarOpen(readSidebarOpen());
   }, []);
 
-  function handleDefaultAgentChange(slug: string) {
-    setDefaultAgentSlug(slug);
-    saveDefaultAgent(slug);
-  }
-
-  function handleChatTextSizeChange(size: ChatTextSize) {
-    setChatTextSize(size);
-    saveChatTextSize(size);
-  }
+  // La scrittura di queste preferenze (agente predefinito, dimensione testo)
+  // vive in SetupPreferences/AgentDefaultPicker: qui si leggono soltanto.
+  // I vecchi handler handleDefaultAgentChange/handleChatTextSizeChange erano
+  // passati a un AppHeader che il prop quickSettings non consumava più.
 
   // Il peek flottante si chiude se la sidebar normale viene aperta o se si
   // entra in modalità Ghost (dove la sidebar è nascosta per definizione).
@@ -4002,29 +3994,22 @@ export default function ChatInterface({
       </div>
 
       <div className="relative flex flex-1 flex-col min-w-0 overflow-hidden">
-        <AppHeader
-          variant="chat"
-          agentLabel={activeAgentDisplayName}
-          quickSettings={{
-            agents: selectableAgents.map((a) => ({ slug: a.slug, name: a.name })),
-            defaultAgentSlug,
-            onDefaultAgentChange: handleDefaultAgentChange,
-            textSize: chatTextSize,
-            onTextSizeChange: handleChatTextSizeChange,
-          }}
-        />
-        {/* Header trasparente sopra i messaggi: titolo + agente a sinistra,
-            condivisione e dashboard a destra.
+        {/* Header trasparente sopra i messaggi: titolo + agente a sinistra;
+            a destra le azioni della chat (ghost, impostazioni, condivisione,
+            carrello, notifiche, dashboard) e l'avatar account.
+            Un solo header in chat: AppHeader (pill carrello/notifiche/avatar)
+            qui era sovrapposta a questa riga — copriva il pill Dashboard e
+            duplicava il carrello — quindi non viene renderizzata più.
             In modalità Ghost il gradiente di sfondo diventa viola e il
             titolo è accompagnato dall'etichetta "non verrà salvata". */}
         <div
-          className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 bg-gradient-to-b ${
+          className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-1 bg-gradient-to-b ${
             isGhostMode
               ? "from-[#12101c] via-[#12101c]/70 to-transparent"
               : "from-neutral-900 via-neutral-900/70 to-transparent"
-          } px-4 pb-5 pt-2 sm:px-6`}
+          } px-3 pb-5 pt-2 sm:px-6`}
         >
-          <div className={`flex min-w-0 items-center gap-2 ${!sidebarVisible ? "lg:pl-44" : ""}`}>
+          <div className={`flex min-w-0 items-center gap-1 sm:gap-2 ${!sidebarVisible ? "lg:pl-44" : ""}`}>
             {/* Trigger drawer cronologia (solo mobile/tablet senza sidebar): */}
             {!isGhostMode && (
               <button
@@ -4065,13 +4050,16 @@ export default function ChatInterface({
               onToggle={handleGhostToggle}
             />
             {/* Rotella impostazioni: apre la modale in-chat invece di navigare
-                fuori dalla pagina. */}
+                fuori dalla pagina. Sotto sm non c'è spazio in riga (a 360px la
+                riga condivisa con Condividi e l'avatar esce già al limite):
+                da lì in poi la stessa modale si apre da Impostazioni del menu
+                account, quindi nessuna funzione va persa. */}
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
               aria-label={dict.accountMenu.settings}
               title={dict.accountMenu.settings}
-              className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white"
+              className="touch-target hidden h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white sm:flex"
             >
               <Settings size={15} />
             </button>
@@ -4088,24 +4076,38 @@ export default function ChatInterface({
                     ? dict.chat.ghost.shareDisabled
                     : dict.chat.shareConversation
                 }
-                className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white disabled:opacity-40"
+                className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white disabled:opacity-40"
               >
                 <Share2 size={15} />
               </button>
             )}
-            <CartButton className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white" />
-            <NotificationBell className="relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white" />
-            {/* Torna alla dashboard: pillola bianca come "Nuova chat", con
-                l'etichetta invece della sola icona. */}
+            <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white" />
+            <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white" />
+            {/* Torna alla dashboard: pillola bianca come "Nuova chat". Sotto
+                sm resta solo l'icona (aria-label + title la descrivono):
+                l'etichetta testuale non starebbe in riga a 360px. */}
             <Link
               href="/dashboard"
               aria-label="Dashboard"
               title="Dashboard"
-              className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 transition-all hover:bg-neutral-100"
+              className="touch-target flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 transition-all hover:bg-neutral-100"
             >
               <LayoutDashboard size={13} strokeWidth={2.25} />
-              {dict.navbar.dashboardLabel}
+              <span className="hidden sm:inline">{dict.navbar.dashboardLabel}</span>
             </Link>
+            {/* Avatar account: in chat l'Accesso/Impostazioni/Lingua stanno
+                qui (l'AppHeader che li portava non è più renderizzata);
+                posizione top-right, stato non controllato — indipendente dal
+                menu account della sidebar. */}
+            <AccountMenu
+              email={accountEmail}
+              avatarUrl={accountAvatarUrl}
+              labelBase={accountLabelBase}
+              tooltip={accountTooltip}
+              position="top-right"
+              compactAvatar
+              onOpenSettings={() => setSettingsOpen(true)}
+            />
           </div>
         </div>
         <div className="flex flex-1 min-h-0 overflow-hidden relative">
@@ -4415,8 +4417,9 @@ export default function ChatInterface({
             >
               {/* Abbonamento all'agente della chat: in alto al centro, solo
                   se c'è un agente e il piano è ancora freemium. `pt-16` serve
-                  a stare sotto l'AppHeader (sticky h-14 con -mb-14: occupa i
-                  primi 56px senza prendere spazio, come la lista messaggi). */}
+                  a stare sotto l'header assoluto della chat (in-cima, z-10:
+                  occupa i primi ~64px senza prendere spazio, come la lista
+                  messaggi). */}
               {activeAgent && limitSlug && dailyLimit && !dailyLimit.unlimited && (
                 <div className="flex justify-center pt-16">
                   <AgentSubscribeCard

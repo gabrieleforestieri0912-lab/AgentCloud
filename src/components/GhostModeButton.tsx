@@ -37,7 +37,7 @@ export default function GhostModeButton({
       title={label}
       data-ghost-active={active ? "true" : "false"}
       className={[
-        "flex h-8 w-8 items-center justify-center rounded-full transition-all",
+        "touch-target flex h-8 w-8 items-center justify-center rounded-full transition-all",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/70",
         active
           ? "bg-purple-500/15 text-purple-200 ring-1 ring-purple-400/60 hover:bg-purple-500/25"
