@@ -20,7 +20,7 @@ export default function CTASection() {
  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
 
  <motion.div
- className="relative mx-auto max-w-5xl rounded-2xl border border-white/5 dark-gradient-cta p-6 text-center shadow-2xl shadow-brand-500/10 sm:p-10"
+ className="relative mx-auto max-w-5xl rounded-2xl border border-white/5 bg-neutral-900 p-6 text-center sm:p-10"
  initial="hidden"
  whileInView="visible"
  viewport={{ once: true, margin: "-100px" }}

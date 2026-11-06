@@ -100,11 +100,11 @@ export default function MarketplaceSection() {
 
  {/* Box agente personalizzato */}
  <motion.div
- className="mt-14 overflow-hidden rounded-2xl border border-brand-500/20 bg-linear-to-br from-brand-950/50 via-neutral-900 to-fuchsia-950/40 p-6 shadow-sm shadow-brand-500/5 sm:flex sm:items-center sm:justify-between sm:gap-6"
+ className="mt-14 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6"
  {...reveal(30, 0.6)}
  >
  <div className="flex items-start gap-4">
- <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-500 to-fuchsia-500 text-white shadow-md shadow-brand-500/20">
+ <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white">
  <Puzzle size={22} />
  </div>
  <div>
