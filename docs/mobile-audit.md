@@ -178,3 +178,48 @@ Le voci rimaste aperte delle "fondamenta globali" sono state chiuse:
   sono entrambi in cima alla stessa colonna: confermare a occhio se si
   sovrappongono. Anche i target touch di `AppHeader` non esercitabili
   senza login.
+
+## §8 FASE 2 — modali, hover-only e tabelle (Nov 2026)
+
+Modifiche:
+
+- **Modali scrollabili**: `DemoLimitModal` e `SubscribePaywallModal` con
+  `max-h-[90dvh] overflow-y-auto overscroll-contain` — su schermi corti il
+  contenuto scorre invece di essere tagliato fuori viewport.
+- **Copia link changelog visibile su touch**: `ChangelogTimeline` — il
+  pulsante era `opacity-0 group-hover:opacity-100`, quindi irreperibile
+  senza hover; ora è sempre visibile sotto `lg` e torna hover-only da
+  `lg` in su (con `lg:focus-visible` per la tastiera).
+- **Riga carrello impilata sotto `sm`**: `cart-client` — testo a tutta
+  larghezza, prezzo e rimozione su una riga propria sotto; a 320px il
+  contenuto non si comprime più fino a illeggibilità.
+- **Storico abbonamenti a card sotto `sm`**: `dashboard/subscriptions` —
+  card label-valore sotto `sm`, tabella classica `hidden sm:block` da
+  `sm` in su (decisione D5 dell'audit).
+- Lasciati **volontariamente** come sono: hint `#` di `DocBlockRenderer`
+  e freccia di `DocSearchModal` (decorativi, non azioni) e copia codici
+  dei docs (già sempre visibile).
+
+### Verifiche (Edge headless + CDP, 360px)
+
+- `/changelog`: pulsante copia con `opacity: 1` a 360px e click reale
+  (CDP input) → icona di conferma ✓.
+- Riga carrello: `flex-direction: column`, prezzo/azioni sotto il testo,
+  0 overflow ✓ (residenza `localStorage["agentcloud_cart_v1"]` con slug
+  reale).
+- Modali a viewport corta (400px): `max-height: 360px` (= 90dvh),
+  `overflow-y: auto`, `overscroll-behavior-y: contain`, contenuto
+  scrollabile e dentro il viewport, 0 overflow ✓.
+- **Limite**: `/cart` e le pagine dashboard sono dietro il proxy di
+  autenticazione (`src/proxy.ts`): il carrello è stato esercitato con una
+  pagina harness **temporanea** (poi eliminata) che renderizza il
+  `CartClient` reale; lo storico abbonamenti resta verificato solo da
+  typecheck/build — serve una sessione loggata per il controllo live.
+
+### Restano aperti (FASE 3)
+
+- Hover-only residui: `ArrowRight` in `solutions/[slug]` (solo
+  `group-hover`, senza variante focus).
+- Tabelle admin/generated files → card su mobile (come lo storico).
+- Verifica autenticata header chat (sovrapposizione sospetta, §7).
+- Hero/keyboard: riverifica focus su mobile.

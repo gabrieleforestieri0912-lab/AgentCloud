@@ -189,7 +189,11 @@ export default function CartPageClient() {
                         busy ? "opacity-50" : ""
                       }`}
                     >
-                      <div className="flex items-start gap-4 p-4">
+                      {/* Su <sm la riga va in colonna: testo a tutta larghezza,
+                          prezzo e rimozione sotto, altrimenti a 320px il
+                          contenuto centrale si comprime fino a essere illeggibile. */}
+                      <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:gap-4">
+                        <div className="flex min-w-0 flex-1 items-start gap-4">
                         <div
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${
                             isBundle
@@ -260,11 +264,13 @@ export default function CartPageClient() {
                             </div>
                           )}
                         </div>
-
-                        <div className="flex shrink-0 flex-col items-end gap-1">
-                          <p className="text-sm font-bold text-white">{item.price}</p>
-                          <p className="text-[10px] font-semibold text-neutral-500">{billingNote}</p>
                         </div>
+
+                        <div className="flex w-full shrink-0 items-center justify-between gap-4 sm:w-auto sm:justify-start">
+                          <div className="flex flex-col items-start gap-1 sm:items-end">
+                            <p className="text-sm font-bold text-white">{item.price}</p>
+                            <p className="text-[10px] font-semibold text-neutral-500">{billingNote}</p>
+                          </div>
 
                         <button
                           onClick={() => {
@@ -284,6 +290,7 @@ export default function CartPageClient() {
                             <Trash2 size={14} />
                           )}
                         </button>
+                        </div>
                       </div>
                     </li>
                   );

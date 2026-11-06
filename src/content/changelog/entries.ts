@@ -26,6 +26,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         text: "Pages now use dynamic viewport units (dvh), so layouts track the real screen height as the mobile browser chrome collapses.",
         tag: "Improved",
       },
+      {
+        text: "Dialogs scroll instead of being cut off on short screens, cart rows stack their price and actions below the text, and the subscription history shows cards instead of a table on phones.",
+        tag: "Improved",
+      },
     ],
   },
   {

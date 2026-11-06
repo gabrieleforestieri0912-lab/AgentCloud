@@ -113,23 +113,49 @@ export default async function SubscriptionsPage() {
             {history.length === 0 ? (
               <p className="mt-4 text-sm text-neutral-500">{dict.subscriptionsPage.noHistory}</p>
             ) : (
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="text-xs uppercase tracking-widest text-neutral-500">
-                    <tr><th className="py-2">{dict.subscriptionsPage.tableAgent}</th><th className="py-2">{dict.subscriptionsPage.tableStatus}</th><th className="py-2">{dict.subscriptionsPage.tableActivated}</th><th className="py-2">{dict.subscriptionsPage.tableExpires}</th></tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5">
-                    {history.map((h) => (
-                      <tr key={`${h.agent_slug}-${h.activated_at}`} className="text-neutral-300">
-                        <td className="py-2 font-bold text-white">{h.agent_slug}</td>
-                        <td className="py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "bg-white/5 text-neutral-400"}`}>{h.status}</span></td>
-                        <td className="py-2">{formatDate(h.activated_at)}</td>
-                        <td className="py-2">{formatDate(h.current_period_end)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                {/* Su mobile la tabella a 4 colonne costringe a scroll
+                    orizzontale: card label-valore sotto sm, tabella da sm in su. */}
+                <ul className="mt-4 space-y-3 sm:hidden">
+                  {history.map((h) => (
+                    <li
+                      key={`${h.agent_slug}-${h.activated_at}`}
+                      className="rounded-xl border border-white/5 bg-white/[0.03] p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="truncate text-sm font-bold text-white">{h.agent_slug}</p>
+                        <span
+                          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "bg-white/5 text-neutral-400"}`}
+                        >
+                          {h.status}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs text-neutral-400">
+                        {dict.subscriptionsPage.tableActivated}: {formatDate(h.activated_at)}
+                        {" · "}
+                        {dict.subscriptionsPage.tableExpires}: {formatDate(h.current_period_end)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4 hidden overflow-x-auto sm:block">
+                  <table className="w-full text-left text-sm">
+                    <thead className="text-xs uppercase tracking-widest text-neutral-500">
+                      <tr><th className="py-2">{dict.subscriptionsPage.tableAgent}</th><th className="py-2">{dict.subscriptionsPage.tableStatus}</th><th className="py-2">{dict.subscriptionsPage.tableActivated}</th><th className="py-2">{dict.subscriptionsPage.tableExpires}</th></tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                      {history.map((h) => (
+                        <tr key={`${h.agent_slug}-${h.activated_at}`} className="text-neutral-300">
+                          <td className="py-2 font-bold text-white">{h.agent_slug}</td>
+                          <td className="py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "bg-white/5 text-neutral-400"}`}>{h.status}</span></td>
+                          <td className="py-2">{formatDate(h.activated_at)}</td>
+                          <td className="py-2">{formatDate(h.current_period_end)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
             {allSubs.length > 0 && (
               <div className="mt-4">

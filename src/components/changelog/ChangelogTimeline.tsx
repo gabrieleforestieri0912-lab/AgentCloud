@@ -144,10 +144,12 @@ export default function ChangelogTimeline({
                   })}
                 </div>
 
-                {/* Permanent Anchor link button */}
+                {/* Permanent Anchor link button: su touch resta sempre visibile
+                    (sotto lg non esiste l'hover, con opacity-0 era irreperibile);
+                    da desktop torna a comparire solo su hover/focus. */}
                 <button
                   onClick={() => handleCopyAnchor(entry.id)}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-neutral-400 hover:text-white ml-auto"
+                  className="opacity-100 transition-opacity p-1 text-neutral-400 hover:text-white ml-auto lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
                   aria-label={`Copy link to update from ${entry.date}`}
                   title="Copy direct link"
                 >
