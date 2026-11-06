@@ -14,17 +14,21 @@ import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { avatarThumbnail } from "@/lib/avatar";
+import type { ComponentType } from "react";
 import {
   ArrowRight,
   LogOut,
   User,
-  Users,
   LayoutDashboard,
   CreditCard,
   BookOpen,
   Sparkles,
-  Newspaper,
   LifeBuoy,
+  Mail,
+  ShoppingCart,
+  Inbox,
+  Headphones,
+  Target,
 } from "lucide-react";
 import Image from "next/image";
 import AgentIcon from "./AgentIcon";
@@ -61,6 +65,15 @@ import { INTEGRATIONS as ALL_INTEGRATIONS } from "@/lib/integrations";
 // Il menu a tendina della navbar mostra un sottoinsieme compatto di 8 elementi
 // per un accesso rapido
 const INTEGRATIONS = ALL_INTEGRATIONS.slice(0, 8);
+
+// Icona a destra di ogni voce del dropdown "Soluzioni", per slug della
+// soluzione (vedi lib/i18n/solutions.ts).
+const SOLUTION_ICONS: Record<string, ComponentType<{ size?: number; className?: string }>> = {
+  ecommerce: ShoppingCart,
+  "lead-capture": Inbox,
+  "product-support": Headphones,
+  "lead-qualification": Target,
+};
 
 let cachedSession: Session | null | undefined = undefined;
 let cachedAuthLoaded = false;
@@ -195,11 +208,26 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
     title: item.title,
     text: item.text,
     href: SOLUTION_PATHS[item.slug],
+    Icon: SOLUTION_ICONS[item.slug] ?? ArrowRight,
   }));
 
-  // Voci del dropdown "Risorse": documentazione, novità, blog (prossimamente),
-  // centro assistenza e pagina "Chi siamo".
-  const resourceItems = [
+  // Gruppo "Entrare in contatto" del dropdown "Soluzioni": pagine reali
+  // del sito (contatti, assistenza, documentazione, novità).
+  const contactItems = [
+    {
+      key: "contact" as const,
+      label: dict.navbar.contattaciLabel,
+      text: dict.navbar.contattaciText,
+      href: "/contact",
+      Icon: Mail,
+    },
+    {
+      key: "help" as const,
+      label: dict.navbar.resources.help.label,
+      text: dict.navbar.resources.help.text,
+      href: "/help",
+      Icon: LifeBuoy,
+    },
     {
       key: "docs" as const,
       label: dict.navbar.resources.docs.label,
@@ -214,26 +242,62 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
       href: "/changelog",
       Icon: Sparkles,
     },
+  ];
+
+  // Voci del dropdown "Risorse": documentazione, novità, blog (prossimamente)
+  // e centro assistenza. Sotto, i gruppi "Impara" e "Azienda".
+  const resourceItems = [
+    {
+      key: "docs" as const,
+      label: dict.navbar.resources.docs.label,
+      text: dict.navbar.resources.docs.text,
+      href: "/docs",
+    },
+    {
+      key: "changelog" as const,
+      label: dict.navbar.resources.changelog.label,
+      text: dict.navbar.resources.changelog.text,
+      href: "/changelog",
+    },
     {
       key: "blog" as const,
       label: dict.navbar.resources.blog.label,
       text: dict.navbar.resources.blog.text,
       href: null, // ancora in costruzione: nessun link, solo badge
-      Icon: Newspaper,
     },
     {
       key: "help" as const,
       label: dict.navbar.resources.help.label,
       text: dict.navbar.resources.help.text,
       href: "/help",
-      Icon: LifeBuoy,
     },
+  ];
+
+  // Gruppo "Impara": due ancore della home (sezione "come funziona" e FAQ),
+  // così non si duplicano /docs e /help già presenti nel gruppo "Risorse".
+  const learnItems = [
+    {
+      key: "how" as const,
+      label: dict.navbar.howLabel,
+      text: dict.navbar.howText,
+      href: "/#come-funziona",
+    },
+    {
+      key: "faq" as const,
+      label: dict.navbar.faqLabel,
+      text: dict.navbar.faqText,
+      href: "/#faq",
+    },
+  ];
+
+  // Gruppo "Azienda": solo pagine esistenti ("Lavora con noi" e
+  // "Affiliazioni" non esistono ancora: saltate volutamente).
+  const companyItems = [
     {
       key: "about" as const,
       label: dict.navbar.resources.about.label,
       text: dict.navbar.resources.about.text,
       href: "/about",
-      Icon: Users,
     },
   ];
 
@@ -250,10 +314,10 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
   // Larghezza approssimativa del menu per voce (combacia con i pannelli w-80 /
   // w-72) così il pannello centrato può essere limitato dentro il viewport.
   const PANEL_WIDTH: Record<MenuKey, number> = {
-    marketplace: 320,
-    solutions: 288,
-    resources: 340,
-    integrations: 420,
+    marketplace: 480,
+    solutions: 560,
+    resources: 380,
+    integrations: 600,
   };
 
   function openMenu(key: MenuKey) {
@@ -418,43 +482,73 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                             )}
 
                             {item.key === "solutions" && (
-                              <div className="w-[480px]">
-                                <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
-                                  {dict.chat.solutions}
-                                </p>
-                                <div className="grid grid-cols-2 gap-2">
-                                  {solutions.map(({ title, text, href }) => (
-                                    <Link
-                                      key={title}
-                                      href={href}
-                                      className="group rounded-xl border border-transparent p-3 transition-all hover:border-white/10 hover:bg-white/5"
-                                    >
-                                      <p className="text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
-                                        {title}
-                                      </p>
-                                      <p className="mt-1 text-xs font-medium leading-relaxed text-neutral-500">
-                                        {text}
-                                      </p>
-                                    </Link>
-                                  ))}
+                              <div className="grid w-[560px] grid-cols-2 gap-x-5">
+                                <div>
+                                  <p className="mb-2 px-3 text-xs font-medium text-neutral-500">
+                                    {dict.navbar.solutions}
+                                  </p>
+                                  <div className="flex flex-col gap-0.5">
+                                    {solutions.map(({ title, text, href, Icon }) => (
+                                      <Link
+                                        key={title}
+                                        href={href}
+                                        className="group flex items-start gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all hover:border-white/10 hover:bg-white/5"
+                                      >
+                                        <span className="min-w-0 flex-1">
+                                          <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+                                            {title}
+                                          </span>
+                                          <span className="mt-0.5 block text-xs font-medium leading-relaxed text-neutral-500">
+                                            {text}
+                                          </span>
+                                        </span>
+                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-neutral-400 transition-colors group-hover:bg-white/10 group-hover:text-white">
+                                          <Icon size={15} />
+                                        </span>
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                                <div>
+                                  <p className="mb-2 px-3 text-xs font-medium text-neutral-500">
+                                    {dict.navbar.contactLabel}
+                                  </p>
+                                  <div className="flex flex-col gap-0.5">
+                                    {contactItems.map(({ key, label, text, href, Icon }) => (
+                                      <Link
+                                        key={key}
+                                        href={href}
+                                        className="group flex items-start gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all hover:border-white/10 hover:bg-white/5"
+                                      >
+                                        <span className="min-w-0 flex-1">
+                                          <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+                                            {label}
+                                          </span>
+                                          <span className="mt-0.5 block text-xs font-medium leading-relaxed text-neutral-500">
+                                            {text}
+                                          </span>
+                                        </span>
+                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-neutral-400 transition-colors group-hover:bg-white/10 group-hover:text-white">
+                                          <Icon size={15} />
+                                        </span>
+                                      </Link>
+                                    ))}
+                                  </div>
                                 </div>
                               </div>
                             )}
 
                             {item.key === "resources" && (
-                              <div className="w-[340px]">
-                                <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
+                              <div className="w-[380px]">
+                                <p className="mb-2 px-3 text-xs font-medium text-neutral-500">
                                   {dict.navbar.resources.label}
                                 </p>
-                                <div className="flex flex-col gap-1">
+                                <div className="flex flex-col gap-0.5">
                                   {resourceItems.map(
-                                    ({ key, label, text, href, Icon }) => {
+                                    ({ key, label, text, href }) => {
                                       const row = (
                                         <>
-                                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-neutral-300 group-hover:bg-white/10 group-hover:text-white transition-colors">
-                                            <Icon size={16} />
-                                          </span>
-                                          <span className="min-w-0">
+                                          <span className="min-w-0 flex-1">
                                             <span className="flex items-center gap-2">
                                               <span className="text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
                                                 {label}
@@ -471,11 +565,13 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                                           </span>
                                         </>
                                       );
+                                      const rowCls =
+                                        "group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all hover:border-white/10 hover:bg-white/5";
                                       return href ? (
                                         <Link
                                           key={key}
                                           href={href}
-                                          className="group flex items-center gap-3 rounded-xl border border-transparent p-2.5 transition-all hover:border-white/10 hover:bg-white/5"
+                                          className={rowCls}
                                         >
                                           {row}
                                         </Link>
@@ -485,13 +581,57 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
                                         <div
                                           key={key}
                                           aria-disabled
-                                          className="flex cursor-default items-center gap-3 rounded-xl border border-transparent p-2.5 opacity-70"
+                                          className="flex cursor-default items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 opacity-70"
                                         >
                                           {row}
                                         </div>
                                       );
                                     },
                                   )}
+                                </div>
+
+                                <p className="mb-2 mt-4 px-3 text-xs font-medium text-neutral-500">
+                                  {dict.navbar.learnLabel}
+                                </p>
+                                <div className="flex flex-col gap-0.5">
+                                  {learnItems.map(({ key, label, text, href }) => (
+                                    <Link
+                                      key={key}
+                                      href={href}
+                                      className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all hover:border-white/10 hover:bg-white/5"
+                                    >
+                                      <span className="min-w-0 flex-1">
+                                        <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+                                          {label}
+                                        </span>
+                                        <span className="mt-0.5 block truncate text-xs font-medium text-neutral-500">
+                                          {text}
+                                        </span>
+                                      </span>
+                                    </Link>
+                                  ))}
+                                </div>
+
+                                <p className="mb-2 mt-4 px-3 text-xs font-medium text-neutral-500">
+                                  {dict.navbar.companyLabel}
+                                </p>
+                                <div className="flex flex-col gap-0.5">
+                                  {companyItems.map(({ key, label, text, href }) => (
+                                    <Link
+                                      key={key}
+                                      href={href}
+                                      className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all hover:border-white/10 hover:bg-white/5"
+                                    >
+                                      <span className="min-w-0 flex-1">
+                                        <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+                                          {label}
+                                        </span>
+                                        <span className="mt-0.5 block truncate text-xs font-medium text-neutral-500">
+                                          {text}
+                                        </span>
+                                      </span>
+                                    </Link>
+                                  ))}
                                 </div>
                               </div>
                             )}
