@@ -14,21 +14,21 @@
  * caso si cade su Package invece di stampare un carattere a caso.
  */
 import {
-  BarChart3,
-  CalendarDays,
-  FileText,
-  ListChecks,
-  Mail,
-  MessagesSquare,
-  Package,
-  PenLine,
-  Search,
-  ShoppingCart,
-  Smartphone,
-  Target,
-  Users,
-  Wallet,
-  type LucideIcon,
+ BarChart3,
+ CalendarDays,
+ FileText,
+ ListChecks,
+ Mail,
+ MessagesSquare,
+ Package,
+ PenLine,
+ Search,
+ ShoppingCart,
+ Smartphone,
+ Target,
+ Users,
+ Wallet,
+ type LucideIcon,
 } from "lucide-react";
 
 /**
@@ -37,46 +37,46 @@ import {
  * i 13 plugin mostrerebbero la stessa icona.
  */
 const LEGACY_EMOJI: Record<string, string> = {
-  "🛒": "shopping-cart",
-  "🎯": "target",
-  "💬": "messages-square",
-  "📅": "calendar-days",
-  "💰": "wallet",
-  "✍️": "pen-line",
-  "📱": "smartphone",
-  "📧": "mail",
-  "📊": "bar-chart-3",
-  "👥": "users",
-  "📄": "file-text",
-  "🔍": "search",
-  "✅": "list-checks",
+ "🛒": "shopping-cart",
+ "🎯": "target",
+ "💬": "messages-square",
+ "📅": "calendar-days",
+ "💰": "wallet",
+ "✍️": "pen-line",
+ "📱": "smartphone",
+ "📧": "mail",
+ "📊": "bar-chart-3",
+ "👥": "users",
+ "📄": "file-text",
+ "🔍": "search",
+ "✅": "list-checks",
 };
 
 const ICONS: Record<string, LucideIcon> = {
-  "shopping-cart": ShoppingCart,
-  target: Target,
-  "messages-square": MessagesSquare,
-  "calendar-days": CalendarDays,
-  wallet: Wallet,
-  "pen-line": PenLine,
-  smartphone: Smartphone,
-  mail: Mail,
-  "bar-chart-3": BarChart3,
-  users: Users,
-  "file-text": FileText,
-  search: Search,
-  "list-checks": ListChecks,
-  package: Package,
+ "shopping-cart": ShoppingCart,
+ target: Target,
+ "messages-square": MessagesSquare,
+ "calendar-days": CalendarDays,
+ wallet: Wallet,
+ "pen-line": PenLine,
+ smartphone: Smartphone,
+ mail: Mail,
+ "bar-chart-3": BarChart3,
+ users: Users,
+ "file-text": FileText,
+ search: Search,
+ "list-checks": ListChecks,
+ package: Package,
 };
 
 type SkillIconProps = {
-  icon: string;
-  size?: number;
-  className?: string;
+ icon: string;
+ size?: number;
+ className?: string;
 };
 
 export default function SkillIcon({ icon, size = 20, className }: SkillIconProps) {
-  const key = LEGACY_EMOJI[icon] ?? icon;
-  const Icon = ICONS[key] ?? Package;
-  return <Icon size={size} className={className} />;
+ const key = LEGACY_EMOJI[icon] ?? icon;
+ const Icon = ICONS[key] ?? Package;
+ return <Icon size={size} className={className} />;
 }

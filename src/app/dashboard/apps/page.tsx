@@ -18,59 +18,59 @@ import { getSessionUser } from "@/lib/supabase/server";
  * e nessun segreto viene mai serializzato nel payload.
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const copy = getMcpAppsCopy(locale);
-  return {
-    title: copy.metaTitle,
-    description: copy.metaDescription,
-  };
+ const locale = await getLocale();
+ const copy = getMcpAppsCopy(locale);
+ return {
+ title: copy.metaTitle,
+ description: copy.metaDescription,
+ };
 }
 
 export default async function DashboardAppsPage({
-  searchParams,
+ searchParams,
 }: {
-  searchParams: Promise<{ app?: string; status?: string; reason?: string }>;
+ searchParams: Promise<{ app?: string; status?: string; reason?: string }>;
 }) {
-  const locale = await getLocale();
-  const copy = getMcpAppsCopy(locale);
-  const sp = await searchParams;
+ const locale = await getLocale();
+ const copy = getMcpAppsCopy(locale);
+ const sp = await searchParams;
 
-  const user = await getSessionUser();
-  const servers = user ? await describeMcpServers(user.id) : [];
+ const user = await getSessionUser();
+ const servers = user ? await describeMcpServers(user.id) : [];
 
-  return (
-    <DashboardShell email={user?.email ?? ""} account={accountIdentityFromUser(user)}>
-      <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
-          <div className="mb-6">
-            <h1 className="text-3xl font-bold tracking-tight text-white">{copy.title}</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">
-              {copy.subtitle}
-            </p>
-          </div>
+ return (
+ <DashboardShell email={user?.email ?? ""} account={accountIdentityFromUser(user)}>
+ <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+ <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ <div className="mb-6">
+ <h1 className="text-3xl font-bold tracking-tight text-white">{copy.title}</h1>
+ <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">
+ {copy.subtitle}
+ </p>
+ </div>
 
-          {sp.status && (
-            <div
-              className={`mb-6 rounded-lg border px-4 py-3 text-sm ${
-                sp.status === "connected"
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                  : sp.status === "error"
-                    ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                    : "border-white/10 bg-white/5 text-neutral-300"
-              }`}
-            >
-              {sp.app ? `${sp.app}: ` : ""}
-              {sp.status === "connected"
-                ? copy.successConnected
-                : sp.status === "error"
-                  ? `${copy.errorGeneric}${sp.reason ? ` (${sp.reason})` : ""}`
-                  : sp.status}
-            </div>
-          )}
+ {sp.status && (
+ <div
+ className={`mb-6 rounded-lg border px-4 py-3 text-sm ${
+ sp.status === "connected"
+ ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+ : sp.status === "error"
+ ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
+ : "border-white/10 bg-white/5 text-neutral-300"
+ }`}
+ >
+ {sp.app ? `${sp.app}: ` : ""}
+ {sp.status === "connected"
+ ? copy.successConnected
+ : sp.status === "error"
+ ? `${copy.errorGeneric}${sp.reason ? ` (${sp.reason})` : ""}`
+ : sp.status}
+ </div>
+ )}
 
-          <ConnectAppsPanel servers={servers} locale={locale} />
-        </div>
-      </section>
-    </DashboardShell>
-  );
+ <ConnectAppsPanel servers={servers} locale={locale} />
+ </div>
+ </section>
+ </DashboardShell>
+ );
 }

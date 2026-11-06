@@ -11,76 +11,76 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getLegalDocument } from "@/lib/i18n/legal";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  // Il titolo del documento: il template del layout aggiunge " | AgentCloud".
-  const { title } = getLegalDocument(locale, "refunds");
-  return { title };
+ const locale = await getLocale();
+ // Il titolo del documento: il template del layout aggiunge " | AgentCloud".
+ const { title } = getLegalDocument(locale, "refunds");
+ return { title };
 }
 
 export default async function RefundsPage() {
-  const locale = await getLocale();
-  const dict = getDictionary(locale);
-  // Documento localizzato: it/en dal dizionario, es/de/fr tradotti in legal.ts.
-  const legal = getLegalDocument(locale, "refunds");
+ const locale = await getLocale();
+ const dict = getDictionary(locale);
+ // Documento localizzato: it/en dal dizionario, es/de/fr tradotti in legal.ts.
+ const legal = getLegalDocument(locale, "refunds");
 
-  return (
-    <main className="relative min-h-dvh overflow-x-hidden dark-gradient-main">
-      {/* Sfondo decorativo — stesso linguaggio visivo dell'hero */}
-      <div
-        className="absolute inset-0 opacity-[0.35] pointer-events-none select-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%)",
-        }}
-      />
+ return (
+ <main className="relative min-h-dvh overflow-x-hidden dark-gradient-main">
+ {/* Sfondo decorativo — stesso linguaggio visivo dell'hero */}
+ <div
+ className="absolute inset-0 opacity-[0.35] pointer-events-none select-none"
+ style={{
+ backgroundImage:
+ "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%)",
+ }}
+ />
 
-      <Navbar />
-      <section className="relative z-10 px-4 pb-20 pt-28 sm:px-6 lg:px-8">
-        {/* Torna alla home: allineato al bordo sinistro della pagina, non
-            alla colonna del testo. */}
-        <Link
-          href="/"
-          className="mb-8 inline-flex text-sm font-semibold text-neutral-400 hover:text-white"
-        >
-          &larr; {legal.backHome}
-        </Link>
-        <div className="mx-auto max-w-3xl">
-          <h1 className="mb-8 text-4xl font-bold tracking-tight text-white">
-            {legal.title}
-          </h1>
-          <div className="prose prose-invert max-w-none space-y-6 text-neutral-400">
-            <p>{legal.lastUpdated}</p>
+ <Navbar />
+ <section className="relative z-10 px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+ {/* Torna alla home: allineato al bordo sinistro della pagina, non
+ alla colonna del testo. */}
+ <Link
+ href="/"
+ className="mb-8 inline-flex text-sm font-semibold text-neutral-400 hover:text-white"
+ >
+ &larr; {legal.backHome}
+ </Link>
+ <div className="mx-auto max-w-3xl">
+ <h1 className="mb-8 text-4xl font-bold tracking-tight text-white">
+ {legal.title}
+ </h1>
+ <div className="prose prose-invert max-w-none space-y-6 text-neutral-400">
+ <p>{legal.lastUpdated}</p>
 
-            {legal.sections.map((section) => (
-              <div key={section.heading}>
-                <h2 className="text-xl font-bold text-white">
-                  {section.heading}
-                </h2>
-                {section.paragraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-            ))}
+ {legal.sections.map((section) => (
+ <div key={section.heading}>
+ <h2 className="text-xl font-bold text-white">
+ {section.heading}
+ </h2>
+ {section.paragraphs.map((paragraph, i) => (
+ <p key={i}>{paragraph}</p>
+ ))}
+ </div>
+ ))}
 
-            {/* Rimandi incrociati: i tre documenti legali si completano a vicenda. */}
-            <p className="flex flex-wrap gap-x-6 gap-y-2">
-              <Link
-                href="/terms"
-                className="font-semibold text-brand-400 hover:text-brand-300"
-              >
-                {dict.legal.seeTerms}
-              </Link>
-              <Link
-                href="/privacy"
-                className="font-semibold text-brand-400 hover:text-brand-300"
-              >
-                {dict.legal.seePrivacy}
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
-      <Footer />
-    </main>
-  );
+ {/* Rimandi incrociati: i tre documenti legali si completano a vicenda. */}
+ <p className="flex flex-wrap gap-x-6 gap-y-2">
+ <Link
+ href="/terms"
+ className="font-semibold text-brand-400 hover:text-brand-300"
+ >
+ {dict.legal.seeTerms}
+ </Link>
+ <Link
+ href="/privacy"
+ className="font-semibold text-brand-400 hover:text-brand-300"
+ >
+ {dict.legal.seePrivacy}
+ </Link>
+ </p>
+ </div>
+ </div>
+ </section>
+ <Footer />
+ </main>
+ );
 }

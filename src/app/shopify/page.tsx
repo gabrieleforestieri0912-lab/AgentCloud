@@ -23,36 +23,36 @@ import { pageSeo } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const content = getShopifyAppContent(locale);
-  return pageSeo({
-    title: content.metaTitle,
-    description: content.metaDescription,
-    path: "/shopify",
-    locale,
-  });
+ const locale = await getLocale();
+ const content = getShopifyAppContent(locale);
+ return pageSeo({
+ title: content.metaTitle,
+ description: content.metaDescription,
+ path: "/shopify",
+ locale,
+ });
 }
 
 export default async function ShopifyAppPage({
-  searchParams,
+ searchParams,
 }: {
-  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+ searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const locale = await getLocale();
-  const params = (await searchParams) ?? {};
-  const embeddedParam = params.embedded;
-  const shopParam = params.shop;
+ const locale = await getLocale();
+ const params = (await searchParams) ?? {};
+ const embeddedParam = params.embedded;
+ const shopParam = params.shop;
 
-  return (
-    <EmbeddedApp
-      content={getShopifyAppContent(locale)}
-      embedded={
-        embeddedParam === "1" ||
-        embeddedParam === "true" ||
-        (Array.isArray(embeddedParam) &&
-          (embeddedParam[0] === "1" || embeddedParam[0] === "true"))
-      }
-      shopParam={typeof shopParam === "string" ? shopParam : ""}
-    />
-  );
+ return (
+ <EmbeddedApp
+ content={getShopifyAppContent(locale)}
+ embedded={
+ embeddedParam === "1" ||
+ embeddedParam === "true" ||
+ (Array.isArray(embeddedParam) &&
+ (embeddedParam[0] === "1" || embeddedParam[0] === "true"))
+ }
+ shopParam={typeof shopParam === "string" ? shopParam : ""}
+ />
+ );
 }

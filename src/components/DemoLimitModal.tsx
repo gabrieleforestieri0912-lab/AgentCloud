@@ -11,76 +11,76 @@ import { X, Sparkles, Lock } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 export default function DemoLimitModal({
-  open,
-  onClose,
-  remainingMessages,
+ open,
+ onClose,
+ remainingMessages,
 }: {
-  open: boolean;
-  onClose: () => void;
-  remainingMessages?: number;
+ open: boolean;
+ onClose: () => void;
+ remainingMessages?: number;
 }) {
-  const { dict } = useLanguage();
+ const { dict } = useLanguage();
 
-  if (!open) return null;
+ if (!open) return null;
 
-  const title = dict.demoLimitModal.signInToContinue;
-  const desc = dict.demoLimitModal.usedFreeMessages;
+ const title = dict.demoLimitModal.signInToContinue;
+ const desc = dict.demoLimitModal.usedFreeMessages;
 
-  const loginLabel = dict.demoLimitModal.signIn;
-  const signupLabel = dict.demoLimitModal.createAccount;
-  const continueAsGuest = dict.demoLimitModal.continueAsGuest;
+ const loginLabel = dict.demoLimitModal.signIn;
+ const signupLabel = dict.demoLimitModal.createAccount;
+ const continueAsGuest = dict.demoLimitModal.continueAsGuest;
 
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-    >
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-2xl">
-        <button
-          onClick={onClose}
-          aria-label={dict.common.close}
-          className="touch-target absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
-        >
-          <X size={14} />
-        </button>
-        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
-          <Lock size={18} />
-        </div>
-        <h3 className="text-lg font-bold text-white">{title}</h3>
-        <p className="mt-2 text-sm leading-6 text-neutral-400">{desc}</p>
-        {typeof remainingMessages === "number" && (
-          <p className="mt-2 text-xs font-semibold text-brand-400">
-            {`${remainingMessages} ${dict.demoLimitModal.messagesLeft}`}
-          </p>
-        )}
-        <div className="mt-6 flex flex-col gap-3">
-          <Link
-            href="/login?next=/chat"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white hover:bg-brand-400"
-          >
-            <Sparkles size={16} />
-            {loginLabel}
-          </Link>
-          <Link
-            href="/signup?next=/chat"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
-          >
-            {signupLabel}
-          </Link>
-          <button
-            onClick={onClose}
-            className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
-          >
-            {continueAsGuest} — {dict.demoLimitModal.exploreDemo}
-          </button>
-        </div>
-        <p className="mt-4 text-center text-xs text-neutral-600">
-          {dict.demoLimitModal.redirectNote}
-        </p>
-      </div>
-    </div>
-  );
+ return (
+ <div
+ className="fixed inset-0 z-50 flex items-center justify-center p-4"
+ role="dialog"
+ aria-modal="true"
+ aria-label={title}
+ >
+ <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+ <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-2xl">
+ <button
+ onClick={onClose}
+ aria-label={dict.common.close}
+ className="touch-target absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+ >
+ <X size={14} />
+ </button>
+ <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+ <Lock size={18} />
+ </div>
+ <h3 className="text-lg font-bold text-white">{title}</h3>
+ <p className="mt-2 text-sm leading-6 text-neutral-400">{desc}</p>
+ {typeof remainingMessages === "number" && (
+ <p className="mt-2 text-xs font-semibold text-brand-400">
+ {`${remainingMessages} ${dict.demoLimitModal.messagesLeft}`}
+ </p>
+ )}
+ <div className="mt-6 flex flex-col gap-3">
+ <Link
+ href="/login?next=/chat"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white hover:bg-brand-400"
+ >
+ <Sparkles size={16} />
+ {loginLabel}
+ </Link>
+ <Link
+ href="/signup?next=/chat"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+ >
+ {signupLabel}
+ </Link>
+ <button
+ onClick={onClose}
+ className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
+ >
+ {continueAsGuest} — {dict.demoLimitModal.exploreDemo}
+ </button>
+ </div>
+ <p className="mt-4 text-center text-xs text-neutral-600">
+ {dict.demoLimitModal.redirectNote}
+ </p>
+ </div>
+ </div>
+ );
 }

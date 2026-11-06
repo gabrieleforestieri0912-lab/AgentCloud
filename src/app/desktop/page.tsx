@@ -12,19 +12,19 @@ import { pageSeo } from "@/lib/seo";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const content = getClientPage(locale, "desktop");
-  return pageSeo({
-    title: content.metaTitle,
-    description: content.metaDescription,
-    path: "/desktop",
-    locale,
-  });
+ const locale = await getLocale();
+ const content = getClientPage(locale, "desktop");
+ return pageSeo({
+ title: content.metaTitle,
+ description: content.metaDescription,
+ path: "/desktop",
+ locale,
+ });
 }
 
 export default async function DesktopPage() {
-  const locale = await getLocale();
-  return (
-    <AppClientPage slug="desktop" content={getClientPage(locale, "desktop")} />
-  );
+ const locale = await getLocale();
+ return (
+ <AppClientPage slug="desktop" content={getClientPage(locale, "desktop")} />
+ );
 }

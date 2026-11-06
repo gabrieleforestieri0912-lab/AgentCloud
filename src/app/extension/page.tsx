@@ -11,22 +11,22 @@ import { pageSeo } from "@/lib/seo";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const content = getClientPage(locale, "extension");
-  return pageSeo({
-    title: content.metaTitle,
-    description: content.metaDescription,
-    path: "/extension",
-    locale,
-  });
+ const locale = await getLocale();
+ const content = getClientPage(locale, "extension");
+ return pageSeo({
+ title: content.metaTitle,
+ description: content.metaDescription,
+ path: "/extension",
+ locale,
+ });
 }
 
 export default async function ExtensionPage() {
-  const locale = await getLocale();
-  return (
-    <AppClientPage
-      slug="extension"
-      content={getClientPage(locale, "extension")}
-    />
-  );
+ const locale = await getLocale();
+ return (
+ <AppClientPage
+ slug="extension"
+ content={getClientPage(locale, "extension")}
+ />
+ );
 }

@@ -12,11 +12,11 @@ import { getLocale } from "@/lib/i18n/locale";
 import { pageSeo } from "@/lib/seo";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import {
-  agentOptions,
-  flattenSkills,
-  getPlugins,
-  integrationOptions,
-  pluginCategories,
+ agentOptions,
+ flattenSkills,
+ getPlugins,
+ integrationOptions,
+ pluginCategories,
 } from "@/lib/skills/data";
 import { ArrowRight, Sparkles } from "lucide-react";
 
@@ -30,139 +30,139 @@ import { ArrowRight, Sparkles } from "lucide-react";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const dict = getSkillsDictionary(locale);
-  return pageSeo({
-    title: dict.metaTitle,
-    description: dict.metaDescription,
-    path: "/skills",
-    locale,
-  });
+ const locale = await getLocale();
+ const dict = getSkillsDictionary(locale);
+ return pageSeo({
+ title: dict.metaTitle,
+ description: dict.metaDescription,
+ path: "/skills",
+ locale,
+ });
 }
 
 export default async function SkillsPage() {
-  const locale = await getLocale();
-  const dict = getSkillsDictionary(locale);
-  // Serve solo per mostrare o nascondere l'upload: la validazione e la
-  // scrittura restano dietro sessione nella route.
-  const user = await getSessionUser();
-  const userId = user?.id ?? null;
+ const locale = await getLocale();
+ const dict = getSkillsDictionary(locale);
+ // Serve solo per mostrare o nascondere l'upload: la validazione e la
+ // scrittura restano dietro sessione nella route.
+ const user = await getSessionUser();
+ const userId = user?.id ?? null;
 
-  const plugins = await getPlugins(locale);
-  const skills = flattenSkills(plugins);
-  const admin = createAdminClient();
-  const ownSkills =
-    userId && admin
-      ? ((await listSkillRows(admin, {
-          owner: "user",
-          riskLevel: null,
-          pluginSlug: null,
-          viewerAccountId: userId,
-        }))?.rows ?? [])
-      : [];
-  // I filtri riusano le opzioni dei plugin (le skill ereditano categoria,
-  // agenti e integrazioni dal pacchetto padre): i conteggi restano quelli
-  // dei pacchetti, non delle skill.
-  const categories = pluginCategories(plugins);
-  const agents = agentOptions(plugins);
-  const integrations = integrationOptions(plugins);
+ const plugins = await getPlugins(locale);
+ const skills = flattenSkills(plugins);
+ const admin = createAdminClient();
+ const ownSkills =
+ userId && admin
+ ? ((await listSkillRows(admin, {
+ owner: "user",
+ riskLevel: null,
+ pluginSlug: null,
+ viewerAccountId: userId,
+ }))?.rows ?? [])
+ : [];
+ // I filtri riusano le opzioni dei plugin (le skill ereditano categoria,
+ // agenti e integrazioni dal pacchetto padre): i conteggi restano quelli
+ // dei pacchetti, non delle skill.
+ const categories = pluginCategories(plugins);
+ const agents = agentOptions(plugins);
+ const integrations = integrationOptions(plugins);
 
-  return (
-    <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
-      {/* Sfondo: stesso layer fisso di /integrations e /agents (gradiente
-          scuro + radiali + hairline). Le bolle stanno sopra il gradiente e
-          sotto il contenuto. */}
-      <div className="pointer-events-none fixed inset-0">
-        <div className="absolute inset-0 dark-gradient-main" />
-        <div
-          className="absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 10%, rgba(3,139,254,.18), transparent 32%), radial-gradient(circle at 85% 12%, rgba(234,67,53,.14), transparent 28%), radial-gradient(circle at 50% 85%, rgba(168,85,247,.12), transparent 36%)",
-          }}
-        />
-      </div>
+ return (
+ <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ {/* Sfondo: stesso layer fisso di /integrations e /agents (gradiente
+ scuro + radiali + hairline). Le bolle stanno sopra il gradiente e
+ sotto il contenuto. */}
+ <div className="pointer-events-none fixed inset-0">
+ <div className="absolute inset-0 dark-gradient-main" />
+ <div
+ className="absolute inset-0 opacity-[0.35]"
+ style={{
+ backgroundImage:
+ "radial-gradient(circle at 15% 10%, rgba(3,139,254,.18), transparent 32%), radial-gradient(circle at 85% 12%, rgba(234,67,53,.14), transparent 28%), radial-gradient(circle at 50% 85%, rgba(168,85,247,.12), transparent 36%)",
+ }}
+ />
+ </div>
 
-      <Navbar />
-      <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
-          {/* Hero */}
-          <div className="mb-10 text-center">
-            <div className="mb-4 flex items-center justify-center gap-2">
-              <Sparkles size={13} className="text-brand-400" />
-              <span className="text-xs font-bold uppercase tracking-[0.08em] text-brand-400">
-                {dict.label}
-              </span>
-            </div>
-            <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              {dict.heroTitle}
-            </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
-              {dict.heroSubtitle}
-            </p>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-neutral-500">
-              {dict.heroNote}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/plugins"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
-              >
-                {dict.browsePlugins} <ArrowRight size={14} />
-              </Link>
-              <span className="text-sm font-semibold text-neutral-500">
-                {plugins.length} · {skills.length}
-              </span>
-            </div>
-          </div>
+ <Navbar />
+ <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+ <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ {/* Hero */}
+ <div className="mb-10 text-center">
+ <div className="mb-4 flex items-center justify-center gap-2">
+ <Sparkles size={13} className="text-brand-400" />
+ <span className="text-xs font-bold text-brand-400">
+ {dict.label}
+ </span>
+ </div>
+ <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ {dict.heroTitle}
+ </h1>
+ <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
+ {dict.heroSubtitle}
+ </p>
+ <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-neutral-500">
+ {dict.heroNote}
+ </p>
+ <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+ <Link
+ href="/plugins"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ >
+ {dict.browsePlugins} <ArrowRight size={14} />
+ </Link>
+ <span className="text-sm font-semibold text-neutral-500">
+ {plugins.length} · {skills.length}
+ </span>
+ </div>
+ </div>
 
-          <SkillsList
-            skills={skills}
-            categories={categories}
-            agents={agents}
-            integrations={integrations}
-            locale={locale}
-          />
+ <SkillsList
+ skills={skills}
+ categories={categories}
+ agents={agents}
+ integrations={integrations}
+ locale={locale}
+ />
 
-          {userId && (
-            <section className="mt-10 rounded-lg border border-white/5 bg-neutral-900 p-5 shadow-sm">
-              <h2 className="text-lg font-bold text-white">{dict.ownSkillsTitle}</h2>
-              {ownSkills.length === 0 ? (
-                <p className="mt-2 text-sm text-neutral-400">{dict.ownSkillsEmpty}</p>
-              ) : (
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {ownSkills.map((s) => (
-                    <li key={String(s.slug)}>
-                      <Link
-                        href={`/skills/${s.slug}`}
-                        className="block rounded-md border border-white/5 bg-neutral-950/40 p-4 transition-colors hover:border-white/10"
-                      >
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="font-bold text-white">{String(s.name ?? s.slug)}</p>
-                          <RiskBadge risk={String(s.risk_level ?? "low")} dict={dict} />
-                          <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-300">
-                            {dict.ownerUser}
-                          </span>
-                        </div>
-                        <p className="mt-1 line-clamp-2 text-sm text-neutral-500">
-                          {String(s.description ?? "")}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
+ {userId && (
+ <section className="mt-10 rounded-lg border border-white/5 bg-neutral-900 p-5 shadow-sm">
+ <h2 className="text-lg font-bold text-white">{dict.ownSkillsTitle}</h2>
+ {ownSkills.length === 0 ? (
+ <p className="mt-2 text-sm text-neutral-400">{dict.ownSkillsEmpty}</p>
+ ) : (
+ <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+ {ownSkills.map((s) => (
+ <li key={String(s.slug)}>
+ <Link
+ href={`/skills/${s.slug}`}
+ className="block rounded-md border border-white/5 bg-neutral-950/40 p-4 transition-colors hover:border-white/10"
+ >
+ <div className="flex flex-wrap items-center gap-2">
+ <p className="font-bold text-white">{String(s.name ?? s.slug)}</p>
+ <RiskBadge risk={String(s.risk_level ?? "low")} dict={dict} />
+ <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold text-purple-300">
+ {dict.ownerUser}
+ </span>
+ </div>
+ <p className="mt-1 line-clamp-2 text-sm text-neutral-500">
+ {String(s.description ?? "")}
+ </p>
+ </Link>
+ </li>
+ ))}
+ </ul>
+ )}
+ </section>
+ )}
 
-          {/* Carica la tua competenza: sotto il catalogo — è un'azione per
-              utenti autenticati, non una card del catalogo. */}
-          <div className="mt-10">
-            <SkillUploader signedIn={Boolean(userId)} dict={dict} />
-          </div>
-        </div>
-      </section>
-      <Footer />
-    </main>
-  );
+ {/* Carica la tua competenza: sotto il catalogo — è un'azione per
+ utenti autenticati, non una card del catalogo. */}
+ <div className="mt-10">
+ <SkillUploader signedIn={Boolean(userId)} dict={dict} />
+ </div>
+ </div>
+ </section>
+ <Footer />
+ </main>
+ );
 }

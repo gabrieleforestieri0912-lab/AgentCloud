@@ -20,10 +20,10 @@ import DemoLimitModal from "./DemoLimitModal";
 import { useAccountSession, accountTooltipLabel } from "@/lib/use-account-session";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
 import {
-  AttachmentChips,
-  DropHint,
-  chatAttachLabels,
-  useChatAttachments,
+ AttachmentChips,
+ DropHint,
+ chatAttachLabels,
+ useChatAttachments,
 } from "@/components/ChatAttachments";
 import { buildVisionText, composeUserContent, toVisionBlocks } from "@/lib/chat-attachments";
 import type { ChatAttachment } from "@/lib/chat-attachments";
@@ -41,17 +41,17 @@ export const HERO_CONVERSATION_STORAGE_KEY = "agentcloud_hero_conv";
 export const HERO_CONVERSATION_HISTORY_KEY = "agentcloud_hero_conv_history";
 
 type HeroMessage = {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  created_at: string;
-  // Bolla di errore: mostra il testo del fallimento più un link di contatto.
-  error?: boolean;
-  attachments?: Pick<ChatAttachment, "id" | "name" | "kind" | "previewUrl">[];
+ id: string;
+ role: "user" | "assistant";
+ content: string;
+ created_at: string;
+ // Bolla di errore: mostra il testo del fallimento più un link di contatto.
+ error?: boolean;
+ attachments?: Pick<ChatAttachment, "id" | "name" | "kind" | "previewUrl">[];
 };
 
 function heroId() {
-  return Math.random().toString(36).substring(2, 11);
+ return Math.random().toString(36).substring(2, 11);
 }
 
 // ─── Component ────────────────────────────────────────────────────────────
@@ -63,844 +63,844 @@ function heroId() {
 const DEMO_LIMIT = 5;
 
 export default function HeroSection() {
-  const { dict, locale } = useLanguage();
-  const attachLabels = chatAttachLabels(dict);
-  const attach = useChatAttachments();
-  const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<HeroMessage[]>([]);
-  const [isTyping, setIsTyping] = useState(false);
-  // Sessione/avatar dell'account: l'autenticazione applica il limite di 10
-  // messaggi demo solo agli ospiti; l'avatar compare nei messaggi utente.
-  const {
-    avatarUrl: accountAvatarUrl,
-    name: accountName,
-    email: accountEmail,
-    isAuthed,
-  } = useAccountSession();
-  // Tooltip dell'avatar nei messaggi utente: nome e email quando disponibili.
-  const accountTooltip = accountTooltipLabel(accountName, accountEmail);
-  const [showLimitModal, setShowLimitModal] = useState(false);
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  // Compenso tastiera iOS: in stato "chat" l'hero è h-dvh e la tastiera di
-  // Safari non ridimensiona il layout — senza l'altezza reale della viewport
-  // visibile il composer resterebbe coperto (stesso hook della chat).
-  const { keyboardOpen, visualViewportHeight } = useKeyboardViewport();
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const heroColumnRef = useRef<HTMLDivElement>(null);
-  // Stream in corso, interrotto quando l'utente fa reset a metà risposta.
-  const streamAbortRef = useRef<AbortController | null>(null);
-  // True mentre un reset ha scartato lo stream attivo: i chunk tardivi e il
-  // catch handler non devono ripopolare la conversazione azzerata.
-  const discardStreamRef = useRef(false);
-  // Accumulo progressivo del testo della risposta in streaming. Un ref invece
-  // di una `let` locale: il testo viene letto dentro gli updater di
-  // setMessages e react-hooks/immutability vieta di mutare valori catturati
-  // da una closure; la mutazione di un ref è invece consentita.
-  const aiTextRef = useRef("");
-  // Streaming in corso anche come ref: i controlli dentro sendText (async) non
-  // vedono lo stato React aggiornato di questo render.
-  const typingRef = useRef(false);
-  // Messaggi premuti con Enter durante la generazione: bolla già visibile,
-  // invio automatico appena la risposta in corso finisce.
-  const queueRef = useRef<{ text: string; pending: ChatAttachment[] }[]>([]);
+ const { dict, locale } = useLanguage();
+ const attachLabels = chatAttachLabels(dict);
+ const attach = useChatAttachments();
+ const [input, setInput] = useState("");
+ const [messages, setMessages] = useState<HeroMessage[]>([]);
+ const [isTyping, setIsTyping] = useState(false);
+ // Sessione/avatar dell'account: l'autenticazione applica il limite di 10
+ // messaggi demo solo agli ospiti; l'avatar compare nei messaggi utente.
+ const {
+ avatarUrl: accountAvatarUrl,
+ name: accountName,
+ email: accountEmail,
+ isAuthed,
+ } = useAccountSession();
+ // Tooltip dell'avatar nei messaggi utente: nome e email quando disponibili.
+ const accountTooltip = accountTooltipLabel(accountName, accountEmail);
+ const [showLimitModal, setShowLimitModal] = useState(false);
+ const [showAuthModal, setShowAuthModal] = useState(false);
+ const textareaRef = useRef<HTMLTextAreaElement>(null);
+ // Compenso tastiera iOS: in stato "chat" l'hero è h-dvh e la tastiera di
+ // Safari non ridimensiona il layout — senza l'altezza reale della viewport
+ // visibile il composer resterebbe coperto (stesso hook della chat).
+ const { keyboardOpen, visualViewportHeight } = useKeyboardViewport();
+ const messagesEndRef = useRef<HTMLDivElement>(null);
+ const heroColumnRef = useRef<HTMLDivElement>(null);
+ // Stream in corso, interrotto quando l'utente fa reset a metà risposta.
+ const streamAbortRef = useRef<AbortController | null>(null);
+ // True mentre un reset ha scartato lo stream attivo: i chunk tardivi e il
+ // catch handler non devono ripopolare la conversazione azzerata.
+ const discardStreamRef = useRef(false);
+ // Accumulo progressivo del testo della risposta in streaming. Un ref invece
+ // di una `let` locale: il testo viene letto dentro gli updater di
+ // setMessages e react-hooks/immutability vieta di mutare valori catturati
+ // da una closure; la mutazione di un ref è invece consentita.
+ const aiTextRef = useRef("");
+ // Streaming in corso anche come ref: i controlli dentro sendText (async) non
+ // vedono lo stato React aggiornato di questo render.
+ const typingRef = useRef(false);
+ // Messaggi premuti con Enter durante la generazione: bolla già visibile,
+ // invio automatico appena la risposta in corso finisce.
+ const queueRef = useRef<{ text: string; pending: ChatAttachment[] }[]>([]);
 
-  const hasMessages = messages.length > 0 || isTyping;
-  const userCount = messages.filter((m) => m.role === "user").length;
-  // Quota gratuita residua, come la conosce il SERVER (l'unico contatore
-  // valido). Finché non arriva la prima risposta si usa la stima locale.
-  const [demoQuota, setDemoQuota] = useState<{
-    remaining: number;
-    limit: number;
-  } | null>(null);
-  const limit = demoQuota?.limit ?? DEMO_LIMIT;
-  const remaining = demoQuota
-    ? demoQuota.remaining
-    : Math.max(0, DEMO_LIMIT - userCount);
+ const hasMessages = messages.length > 0 || isTyping;
+ const userCount = messages.filter((m) => m.role === "user").length;
+ // Quota gratuita residua, come la conosce il SERVER (l'unico contatore
+ // valido). Finché non arriva la prima risposta si usa la stima locale.
+ const [demoQuota, setDemoQuota] = useState<{
+ remaining: number;
+ limit: number;
+ } | null>(null);
+ const limit = demoQuota?.limit ?? DEMO_LIMIT;
+ const remaining = demoQuota
+ ? demoQuota.remaining
+ : Math.max(0, DEMO_LIMIT - userCount);
 
-  // Frasi estese per i chip di suggerimento: la mappa vive in
-  // src/lib/i18n/hero-chips.ts, condivisa con la chat completa (/chat) che
-  // mostra gli stessi chip con lo stesso comportamento.
-  function getExpandedChip(chip: string): string {
-    return expandedHeroChip(
-      locale,
-      chips,
-      chip,
-      t(dict.hero.askAboutChip, { chip }),
-    );
-  }
+ // Frasi estese per i chip di suggerimento: la mappa vive in
+ // src/lib/i18n/hero-chips.ts, condivisa con la chat completa (/chat) che
+ // mostra gli stessi chip con lo stesso comportamento.
+ function getExpandedChip(chip: string): string {
+ return expandedHeroChip(
+ locale,
+ chips,
+ chip,
+ t(dict.hero.askAboutChip, { chip }),
+ );
+ }
 
-  // Auto-resize della textarea
-  useEffect(() => {
-    const ta = textareaRef.current;
-    if (!ta) return;
-    ta.style.height = "auto";
-    const minH = 80; const maxH = 180; ta.style.height = `${Math.max(minH, Math.min(ta.scrollHeight, maxH))}px`;
-  }, [input]);
+ // Auto-resize della textarea
+ useEffect(() => {
+ const ta = textareaRef.current;
+ if (!ta) return;
+ ta.style.height = "auto";
+ const minH = 80; const maxH = 180; ta.style.height = `${Math.max(minH, Math.min(ta.scrollHeight, maxH))}px`;
+ }, [input]);
 
-  // Tiene in vista il messaggio più recente. Scorre la COLONNA centrale
-  // dell'hero, che è l'unico contenitore scrollabile della sezione: l'area
-  // messaggi cresce con la conversazione e non ha una scrollbar propria,
-  // altrimenti in sezione comparivano due scrollbar.
-  const scrollToBottom = useCallback(() => {
-    const column = heroColumnRef.current;
-    if (column) {
-      column.scrollTop = column.scrollHeight;
-    }
-  }, []);
+ // Tiene in vista il messaggio più recente. Scorre la COLONNA centrale
+ // dell'hero, che è l'unico contenitore scrollabile della sezione: l'area
+ // messaggi cresce con la conversazione e non ha una scrollbar propria,
+ // altrimenti in sezione comparivano due scrollbar.
+ const scrollToBottom = useCallback(() => {
+ const column = heroColumnRef.current;
+ if (column) {
+ column.scrollTop = column.scrollHeight;
+ }
+ }, []);
 
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, isTyping, scrollToBottom]);
+ useEffect(() => {
+ scrollToBottom();
+ }, [messages, isTyping, scrollToBottom]);
 
-  // Salva la conversazione dell'hero in locale così la pagina chat completa
-  // (/chat) la importa in automatico come conversazione salvata.
-  useEffect(() => {
-    if (messages.length === 0) return;
-    try {
-      localStorage.setItem(
-        HERO_CONVERSATION_STORAGE_KEY,
-        JSON.stringify(messages),
-      );
-    } catch {
-      // Storage non disponibile — la chat completa riparte semplicemente da zero.
-    }
-  }, [messages]);
+ // Salva la conversazione dell'hero in locale così la pagina chat completa
+ // (/chat) la importa in automatico come conversazione salvata.
+ useEffect(() => {
+ if (messages.length === 0) return;
+ try {
+ localStorage.setItem(
+ HERO_CONVERSATION_STORAGE_KEY,
+ JSON.stringify(messages),
+ );
+ } catch {
+ // Storage non disponibile — la chat completa riparte semplicemente da zero.
+ }
+ }, [messages]);
 
-  // Quando una conversazione lunga supera un viewport basso la sezione resta
-  // ancorata allo schermo (le decorazioni laterali tengono il posto): a
-  // scorrere è la colonna centrale, fissata in basso così l'input resta
-  // visibile.
+ // Quando una conversazione lunga supera un viewport basso la sezione resta
+ // ancorata allo schermo (le decorazioni laterali tengono il posto): a
+ // scorrere è la colonna centrale, fissata in basso così l'input resta
+ // visibile.
 
-  // Mostra subito la bolla utente della demo (riusata da invio immediato e
-  // coda, così il messaggio premuto durante la generazione è visibile subito).
-  function appendHeroUserMsg(text: string, pending: ChatAttachment[]) {
-    const trimmed = text.trim();
-    const hasImages = toVisionBlocks(pending).length > 0;
-    const userMsg: HeroMessage = {
-      id: heroId(),
-      role: "user",
-      content: trimmed || (hasImages ? dict.common.imageAttached : pending.map((a) => a.name).join(", ") || dict.common.fileAttached),
-      created_at: new Date().toISOString(),
-      attachments: pending.map((a) => ({
-        id: a.id,
-        name: a.name,
-        kind: a.kind,
-        previewUrl: a.previewUrl,
-      })),
-    };
-    setMessages((prev) => [...prev, userMsg]);
-  }
+ // Mostra subito la bolla utente della demo (riusata da invio immediato e
+ // coda, così il messaggio premuto durante la generazione è visibile subito).
+ function appendHeroUserMsg(text: string, pending: ChatAttachment[]) {
+ const trimmed = text.trim();
+ const hasImages = toVisionBlocks(pending).length > 0;
+ const userMsg: HeroMessage = {
+ id: heroId(),
+ role: "user",
+ content: trimmed || (hasImages ? dict.common.imageAttached : pending.map((a) => a.name).join(", ") || dict.common.fileAttached),
+ created_at: new Date().toISOString(),
+ attachments: pending.map((a) => ({
+ id: a.id,
+ name: a.name,
+ kind: a.kind,
+ previewUrl: a.previewUrl,
+ })),
+ };
+ setMessages((prev) => [...prev, userMsg]);
+ }
 
-  async function sendText(text: string, pending: ChatAttachment[] = [], preAdded = false) {
-    const trimmed = text.trim();
-    const hasAttachments = pending.length > 0;
-    if ((!trimmed && !hasAttachments) || typingRef.current) return;
-    // Limite demo: scorciatoia per i visitatori (conta i messaggi di questa
-    // sessione). L'autorità è il SERVER: il contatore dei messaggi gratuiti
-    // al giorno è unico e vale per demo e agenti insieme. Saltato per i
-    // messaggi in coda (già accettati con Enter).
-    if (!preAdded && !isAuthed && userCount >= DEMO_LIMIT) {
-      setShowLimitModal(true);
-      return;
-    }    if (!preAdded) {
-      setInput("");
-      if (textareaRef.current) textareaRef.current.style.height = "auto";
-    }
+ async function sendText(text: string, pending: ChatAttachment[] = [], preAdded = false) {
+ const trimmed = text.trim();
+ const hasAttachments = pending.length > 0;
+ if ((!trimmed && !hasAttachments) || typingRef.current) return;
+ // Limite demo: scorciatoia per i visitatori (conta i messaggi di questa
+ // sessione). L'autorità è il SERVER: il contatore dei messaggi gratuiti
+ // al giorno è unico e vale per demo e agenti insieme. Saltato per i
+ // messaggi in coda (già accettati con Enter).
+ if (!preAdded && !isAuthed && userCount >= DEMO_LIMIT) {
+ setShowLimitModal(true);
+ return;
+ } if (!preAdded) {
+ setInput("");
+ if (textareaRef.current) textareaRef.current.style.height = "auto";
+ }
 
-    const apiText = composeUserContent(trimmed, pending);
-    const visionBlocks = toVisionBlocks(pending);
-    const hasImages = visionBlocks.length > 0;
-    const visionText = buildVisionText(apiText, hasImages);
-    const apiContent: unknown = hasImages ? ([{ type: "text" as const, text: visionText }, ...visionBlocks] as unknown) : apiText;
+ const apiText = composeUserContent(trimmed, pending);
+ const visionBlocks = toVisionBlocks(pending);
+ const hasImages = visionBlocks.length > 0;
+ const visionText = buildVisionText(apiText, hasImages);
+ const apiContent: unknown = hasImages ? ([{ type: "text" as const, text: visionText }, ...visionBlocks] as unknown) : apiText;
 
-    if (!preAdded) appendHeroUserMsg(trimmed, pending);
-    typingRef.current = true;
-    setIsTyping(true);
+ if (!preAdded) appendHeroUserMsg(trimmed, pending);
+ typingRef.current = true;
+ setIsTyping(true);
 
-    const aiMsgId = heroId();
+ const aiMsgId = heroId();
 
-    // Prova prima l'endpoint chat basato su Claude, senza risposte locali di ripiego.
-    discardStreamRef.current = false;
-    try {
-      const controller = new AbortController();
-      streamAbortRef.current = controller;
-      // Guardia generosa: l'endpoint invia subito gli header, ma il primo token
-      // può tardare sui cold start (compilazione route, boot serverless, query
-      // live sui dati piattaforma). 45s copre questi casi senza restare appesi
-      // per sempre a un backend davvero morto.
-      const timeout = setTimeout(() => controller.abort(), 45000);
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          // La demo hero usa SEMPRE la chiave economica xKiro, mai Claude.
-          provider: "xt",
-          // Superficie "demo": il server applica il contatore unico dei
-          // messaggi gratuiti al giorno (lo stesso degli agenti) e non tocca
-          // il pool di token dei piani.
-          surface: "demo",
-          messages: [{ role: "user", content: apiContent as unknown }],
-        }),
-        signal: controller.signal,
-      });
-      clearTimeout(timeout);
+ // Prova prima l'endpoint chat basato su Claude, senza risposte locali di ripiego.
+ discardStreamRef.current = false;
+ try {
+ const controller = new AbortController();
+ streamAbortRef.current = controller;
+ // Guardia generosa: l'endpoint invia subito gli header, ma il primo token
+ // può tardare sui cold start (compilazione route, boot serverless, query
+ // live sui dati piattaforma). 45s copre questi casi senza restare appesi
+ // per sempre a un backend davvero morto.
+ const timeout = setTimeout(() => controller.abort(), 45000);
+ const res = await fetch("/api/chat", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({
+ // La demo hero usa SEMPRE la chiave economica xKiro, mai Claude.
+ provider: "xt",
+ // Superficie "demo": il server applica il contatore unico dei
+ // messaggi gratuiti al giorno (lo stesso degli agenti) e non tocca
+ // il pool di token dei piani.
+ surface: "demo",
+ messages: [{ role: "user", content: apiContent as unknown }],
+ }),
+ signal: controller.signal,
+ });
+ clearTimeout(timeout);
 
-      if (!res.ok) {
-        // Il piano gratuito è finito: lo decide il server (402). Si mostra la
-        // finestra di accesso, che è la risposta giusta per un visitatore.
-        if (res.status === 402) {
-          setDemoQuota({ remaining: 0, limit: DEMO_LIMIT });
-          setShowLimitModal(true);
-          return;
-        }
-        throw new Error("AI backend unavailable");
-      }
-      if (!res.body) throw new Error("AI backend unavailable");
+ if (!res.ok) {
+ // Il piano gratuito è finito: lo decide il server (402). Si mostra la
+ // finestra di accesso, che è la risposta giusta per un visitatore.
+ if (res.status === 402) {
+ setDemoQuota({ remaining: 0, limit: DEMO_LIMIT });
+ setShowLimitModal(true);
+ return;
+ }
+ throw new Error("AI backend unavailable");
+ }
+ if (!res.body) throw new Error("AI backend unavailable");
 
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let assistantAppended = false;
-      aiTextRef.current = "";
+ const reader = res.body.getReader();
+ const decoder = new TextDecoder();
+ let buffer = "";
+ let assistantAppended = false;
+ aiTextRef.current = "";
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+ while (true) {
+ const { done, value } = await reader.read();
+ if (done) break;
 
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() || "";
+ buffer += decoder.decode(value, { stream: true });
+ const lines = buffer.split("\n");
+ buffer = lines.pop() || "";
 
-        for (const line of lines) {
-          if (!line.startsWith("data: ")) continue;
-          let json: {
-            type?: string;
-            content?: string;
-            quota?: { remaining?: number; limit?: number } | null;
-          };
-          try {
-            json = JSON.parse(line.slice(6));
-          } catch {
-            continue;
-          }
+ for (const line of lines) {
+ if (!line.startsWith("data: ")) continue;
+ let json: {
+ type?: string;
+ content?: string;
+ quota?: { remaining?: number; limit?: number } | null;
+ };
+ try {
+ json = JSON.parse(line.slice(6));
+ } catch {
+ continue;
+ }
 
-          if (json.type === "text" && typeof json.content === "string") {
-            aiTextRef.current += json.content;
-            const assistantText = aiTextRef.current;
-            if (!assistantAppended) {
-              assistantAppended = true;
-              setMessages((prev) => [
-                ...prev,
-                {
-                  id: aiMsgId,
-                  role: "assistant",
-                  content: assistantText,
-                  created_at: new Date().toISOString(),
-                },
-              ]);
-            } else {
-              setMessages((prev) =>
-                prev.map((msg) =>
-                  msg.id === aiMsgId
-                    ? { ...msg, content: assistantText }
-                    : msg,
-                ),
-              );
-            }
-          }
+ if (json.type === "text" && typeof json.content === "string") {
+ aiTextRef.current += json.content;
+ const assistantText = aiTextRef.current;
+ if (!assistantAppended) {
+ assistantAppended = true;
+ setMessages((prev) => [
+ ...prev,
+ {
+ id: aiMsgId,
+ role: "assistant",
+ content: assistantText,
+ created_at: new Date().toISOString(),
+ },
+ ]);
+ } else {
+ setMessages((prev) =>
+ prev.map((msg) =>
+ msg.id === aiMsgId
+ ? { ...msg, content: assistantText }
+ : msg,
+ ),
+ );
+ }
+ }
 
-          if (json.type === "done") {
-            // Il server rimanda quanti messaggi gratuiti restano oggi: è
-            // l'unico contatore valido (demo + agenti insieme).
-            const quota = json.quota;
-            if (quota && typeof quota.remaining === "number") {
-              setDemoQuota({
-                remaining: quota.remaining,
-                limit:
-                  typeof quota.limit === "number" ? quota.limit : DEMO_LIMIT,
-              });
-            }
-            break;
-          }
-        }
-      }
+ if (json.type === "done") {
+ // Il server rimanda quanti messaggi gratuiti restano oggi: è
+ // l'unico contatore valido (demo + agenti insieme).
+ const quota = json.quota;
+ if (quota && typeof quota.remaining === "number") {
+ setDemoQuota({
+ remaining: quota.remaining,
+ limit:
+ typeof quota.limit === "number" ? quota.limit : DEMO_LIMIT,
+ });
+ }
+ break;
+ }
+ }
+ }
 
-      // Stream terminato senza contenuto — trattalo come errore del backend.
-      if (!aiTextRef.current.trim()) throw new Error("Empty response");
-    } catch {
-      if (discardStreamRef.current) return;
-      // Niente risposte preimpostate: la chat dell'hero usa il backend AI live.
-      // Quando il backend AI non è raggiungibile (timeout, API key mancante,
-      // errore del provider), mostra un errore onesto invece di una risposta
-      // preconfezionata.
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: aiMsgId,
-          role: "assistant",
-          content: dict.hero.aiError,
-          created_at: new Date().toISOString(),
-          error: true,
-        },
-      ]);
-    } finally {
-      streamAbortRef.current = null;
-    }
+ // Stream terminato senza contenuto — trattalo come errore del backend.
+ if (!aiTextRef.current.trim()) throw new Error("Empty response");
+ } catch {
+ if (discardStreamRef.current) return;
+ // Niente risposte preimpostate: la chat dell'hero usa il backend AI live.
+ // Quando il backend AI non è raggiungibile (timeout, API key mancante,
+ // errore del provider), mostra un errore onesto invece di una risposta
+ // preconfezionata.
+ setMessages((prev) => [
+ ...prev,
+ {
+ id: aiMsgId,
+ role: "assistant",
+ content: dict.hero.aiError,
+ created_at: new Date().toISOString(),
+ error: true,
+ },
+ ]);
+ } finally {
+ streamAbortRef.current = null;
+ }
 
-    if (discardStreamRef.current) return;
-    typingRef.current = false;
-    setIsTyping(false);
-    textareaRef.current?.focus();
+ if (discardStreamRef.current) return;
+ typingRef.current = false;
+ setIsTyping(false);
+ textareaRef.current?.focus();
 
-    // Coda: messaggi premuti con Enter mentre la demo generava. La bolla è già
-    // visibile, ora che la risposta è completa partono davvero.
-    const next = queueRef.current.shift();
-    if (next) await sendText(next.text, next.pending, true);
-  }
+ // Coda: messaggi premuti con Enter mentre la demo generava. La bolla è già
+ // visibile, ora che la risposta è completa partono davvero.
+ const next = queueRef.current.shift();
+ if (next) await sendText(next.text, next.pending, true);
+ }
 
-  async function handleSend() {
-    const text = input;
-    // Guard PRIMA di take(): se l'invio verrà rifiutato (limite demo raggiunto)
-    // gli allegati restano nei chip invece di essere consumati e persi
-    // silenziosamente.
-    if (!text.trim() && attach.attachments.length === 0) return;
-    if (!isAuthed && userCount >= DEMO_LIMIT) {
-      setShowLimitModal(true);
-      return;
-    }
-    const pending = attach.take();
-    // Stream in corso: messaggio in coda, bolla subito visibile.
-    if (typingRef.current) {
-      appendHeroUserMsg(text, pending);
-      setInput("");
-      queueRef.current.push({ text, pending });
-      return;
-    }
-    await sendText(text, pending);
-  }
+ async function handleSend() {
+ const text = input;
+ // Guard PRIMA di take(): se l'invio verrà rifiutato (limite demo raggiunto)
+ // gli allegati restano nei chip invece di essere consumati e persi
+ // silenziosamente.
+ if (!text.trim() && attach.attachments.length === 0) return;
+ if (!isAuthed && userCount >= DEMO_LIMIT) {
+ setShowLimitModal(true);
+ return;
+ }
+ const pending = attach.take();
+ // Stream in corso: messaggio in coda, bolla subito visibile.
+ if (typingRef.current) {
+ appendHeroUserMsg(text, pending);
+ setInput("");
+ queueRef.current.push({ text, pending });
+ return;
+ }
+ await sendText(text, pending);
+ }
 
-  function handleKeyDown(e: React.KeyboardEvent) {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-    }
-  }
+ function handleKeyDown(e: React.KeyboardEvent) {
+ if (e.key === "Enter" && !e.shiftKey) {
+ e.preventDefault();
+ handleSend();
+ }
+ }
 
-  function handleChipClick(text: string) {
-    const expanded = getExpandedChip(text);
-    // Inserisce solo il testo nell'input, senza inviare subito
-    setInput(expanded);
-    // Focus sull'input così l'utente può modificare/inviare
-    setTimeout(() => textareaRef.current?.focus(), 0);
-  }
+ function handleChipClick(text: string) {
+ const expanded = getExpandedChip(text);
+ // Inserisce solo il testo nell'input, senza inviare subito
+ setInput(expanded);
+ // Focus sull'input così l'utente può modificare/inviare
+ setTimeout(() => textareaRef.current?.focus(), 0);
+ }
 
-  // Salva una conversazione demo conclusa nella lista cronologia importata da /chat.
-  function saveToChatHistory(conversation: HeroMessage[]) {
-    if (conversation.length === 0) return;
-    try {
-      const raw = localStorage.getItem(HERO_CONVERSATION_HISTORY_KEY);
-      let list: HeroMessage[][] = [];
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) list = parsed as HeroMessage[][];
-      }
-      list.push(conversation);
-      // Conserva solo le più recenti per evitare una crescita illimitata.
-      if (list.length > 30) list = list.slice(list.length - 30);
-      localStorage.setItem(
-        HERO_CONVERSATION_HISTORY_KEY,
-        JSON.stringify(list),
-      );
-    } catch {
-      // Storage non disponibile — la conversazione semplicemente non viene archiviata.
-    }
-  }
+ // Salva una conversazione demo conclusa nella lista cronologia importata da /chat.
+ function saveToChatHistory(conversation: HeroMessage[]) {
+ if (conversation.length === 0) return;
+ try {
+ const raw = localStorage.getItem(HERO_CONVERSATION_HISTORY_KEY);
+ let list: HeroMessage[][] = [];
+ if (raw) {
+ const parsed = JSON.parse(raw);
+ if (Array.isArray(parsed)) list = parsed as HeroMessage[][];
+ }
+ list.push(conversation);
+ // Conserva solo le più recenti per evitare una crescita illimitata.
+ if (list.length > 30) list = list.slice(list.length - 30);
+ localStorage.setItem(
+ HERO_CONVERSATION_HISTORY_KEY,
+ JSON.stringify(list),
+ );
+ } catch {
+ // Storage non disponibile — la conversazione semplicemente non viene archiviata.
+ }
+ }
 
-  // Reset della chat demo: salva la conversazione corrente nella cronologia
-  // della chat reale, poi svuota la casella così si può fare una nuova domanda.
-  function handleReset() {
-    saveToChatHistory(messages);
-    discardStreamRef.current = true;
-    streamAbortRef.current?.abort();
-    attach.clear();
-    // I messaggi in coda appartengono alla conversazione appena azzerata.
-    queueRef.current = [];
-    typingRef.current = false;
-    setIsTyping(false);
-    setMessages([]);
-    setInput("");
-    try {
-      // La conversazione è ora in cronologia; elimina la bozza live così /chat
-      // non la importa due volte.
-      localStorage.removeItem(HERO_CONVERSATION_STORAGE_KEY);
-    } catch {
-      // ignora
-    }
-    textareaRef.current?.focus();
-  }
+ // Reset della chat demo: salva la conversazione corrente nella cronologia
+ // della chat reale, poi svuota la casella così si può fare una nuova domanda.
+ function handleReset() {
+ saveToChatHistory(messages);
+ discardStreamRef.current = true;
+ streamAbortRef.current?.abort();
+ attach.clear();
+ // I messaggi in coda appartengono alla conversazione appena azzerata.
+ queueRef.current = [];
+ typingRef.current = false;
+ setIsTyping(false);
+ setMessages([]);
+ setInput("");
+ try {
+ // La conversazione è ora in cronologia; elimina la bozza live così /chat
+ // non la importa due volte.
+ localStorage.removeItem(HERO_CONVERSATION_STORAGE_KEY);
+ } catch {
+ // ignora
+ }
+ textareaRef.current?.focus();
+ }
 
-  const chips = dict.hero.chips;
+ const chips = dict.hero.chips;
 
-  const hasStreamedContent = messages.some(
-    (m) => m.role === "assistant" && m.content.length > 0,
-  );
+ const hasStreamedContent = messages.some(
+ (m) => m.role === "assistant" && m.content.length > 0,
+ );
 
-  // L'hero resta ancorato al viewport (`h-dvh`) in entrambi gli stati così le
-  // costellazioni laterali non si spostano quando la chat demo cresce. A
-  // riposo il contenuto è centrato verticalmente; in chat, la colonna centrale
-  // scorre internamente sugli schermi bassi invece di allungare la sezione.
-  return (
-    <section
-      className={`relative overflow-hidden px-4 sm:px-6 flex items-center justify-center ${
-        hasMessages
-          ? "h-dvh py-6 sm:py-10 lg:py-12"
-          // A riposo la sezione può superare il viewport: con un altezza
-          // fissa il contenuto (chips dei suggerimenti) veniva tagliato da
-          // un bordo netto e non raggiungibile con lo scroll.
-          : "min-h-dvh pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-20 lg:pb-28"
-      }`}
-      // Stato chat + tastiera aperta: altezza esplicita alla parte visibile
-      // reale, così composer e messaggi stanno sopra la tastiera (solo qui:
-      // a riposo forzare un'altezza taglierebbe il contenuto centrato).
-      style={
-        hasMessages && keyboardOpen && visualViewportHeight
-          ? { height: `${visualViewportHeight}px` }
-          : undefined
-      }
-    >
-      {/* I keyframe di float vivono in globals.css (condivisi con la waitlist). */}
-      <style>{`
-        @keyframes fade-in-up {
-          from { opacity: 0; transform: translateY(8px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-          animation: fade-in-up 0.5s ease-out both;
-        }
-      `}</style>
+ // L'hero resta ancorato al viewport (`h-dvh`) in entrambi gli stati così le
+ // costellazioni laterali non si spostano quando la chat demo cresce. A
+ // riposo il contenuto è centrato verticalmente; in chat, la colonna centrale
+ // scorre internamente sugli schermi bassi invece di allungare la sezione.
+ return (
+ <section
+ className={`relative overflow-hidden px-4 sm:px-6 flex items-center justify-center ${
+ hasMessages
+ ? "h-dvh py-6 sm:py-10 lg:py-12"
+ // A riposo la sezione può superare il viewport: con un altezza
+ // fissa il contenuto (chips dei suggerimenti) veniva tagliato da
+ // un bordo netto e non raggiungibile con lo scroll.
+ : "min-h-dvh pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-20 lg:pb-28"
+ }`}
+ // Stato chat + tastiera aperta: altezza esplicita alla parte visibile
+ // reale, così composer e messaggi stanno sopra la tastiera (solo qui:
+ // a riposo forzare un'altezza taglierebbe il contenuto centrato).
+ style={
+ hasMessages && keyboardOpen && visualViewportHeight
+ ? { height: `${visualViewportHeight}px` }
+ : undefined
+ }
+ >
+ {/* I keyframe di float vivono in globals.css (condivisi con la waitlist). */}
+ <style>{`
+ @keyframes fade-in-up {
+ from { opacity: 0; transform: translateY(8px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+ .animate-fade-in {
+ animation: fade-in-up 0.5s ease-out both;
+ }
+ `}</style>
 
-      {/* Hairline decorativa in alto */}
-      <div className="absolute inset-x-0 top-16 h-px bg-linear-to-r from-transparent via-brand-500/20 to-transparent" />
+ {/* Hairline decorativa in alto */}
+ <div className="absolute inset-x-0 top-16 h-px bg-linear-to-r from-transparent via-brand-500/20 to-transparent" />
 
-      {/* Wrapper flessibile esterno per schermi larghi */}
-      <div
-        className={`w-full max-w-7xl 3xl:max-w-430 mx-auto flex items-center justify-between relative ${
-          hasMessages ? "h-full min-h-0" : ""
-        }`}
-      >
-        {/* CONTENUTO CENTRALE DELL'HERO */}
-        <motion.div
-          ref={heroColumnRef}
-          className={`no-scrollbar relative z-10 mx-auto max-w-4xl text-center px-4 ${
-            hasMessages
-              ? "max-h-full min-h-0 overflow-y-auto overscroll-contain"
-              : ""
-          }`}
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.1,
-              },
-            },
-          }}
-        >
-          <motion.h1
-            className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-bold leading-[1.08] tracking-tight text-white"
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
-          >
-            {dict.hero.titleA}
-            {" "}
-            <span className="relative inline-block px-6 py-2.5 text-fixed-white bg-linear-to-r from-brand-500 to-[#d946ef] rounded-[28px] rounded-bl-sm shadow-[0_14px_34px_rgba(3,139,254,0.32)] select-none leading-none align-middle mt-2">
-              {dict.hero.titleB}
-            </span>
-          </motion.h1>
+ {/* Wrapper flessibile esterno per schermi larghi */}
+ <div
+ className={`w-full max-w-7xl 3xl:max-w-430 mx-auto flex items-center justify-between relative ${
+ hasMessages ? "h-full min-h-0" : ""
+ }`}
+ >
+ {/* CONTENUTO CENTRALE DELL'HERO */}
+ <motion.div
+ ref={heroColumnRef}
+ className={`no-scrollbar relative z-10 mx-auto max-w-4xl text-center px-4 ${
+ hasMessages
+ ? "max-h-full min-h-0 overflow-y-auto overscroll-contain"
+ : ""
+ }`}
+ initial="hidden"
+ animate="visible"
+ variants={{
+ hidden: { opacity: 0 },
+ visible: {
+ opacity: 1,
+ transition: {
+ staggerChildren: 0.1,
+ },
+ },
+ }}
+ >
+ <motion.h1
+ className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-bold leading-[1.08] tracking-tight text-white"
+ variants={{
+ hidden: { opacity: 0, y: 24 },
+ visible: {
+ opacity: 1,
+ y: 0,
+ transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+ },
+ }}
+ >
+ {dict.hero.titleA}
+ {" "}
+ <span className="relative inline-block px-6 py-2.5 text-fixed-white bg-linear-to-r from-brand-500 to-[#d946ef] rounded-[28px] rounded-bl-sm shadow-[0_14px_34px_rgba(3,139,254,0.32)] select-none leading-none align-middle mt-2">
+ {dict.hero.titleB}
+ </span>
+ </motion.h1>
 
-          {/* Tagline sopra la chat box */}
-          <motion.p
-            className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-neutral-400"
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
-          >
-            {dict.hero.subtitle}
-          </motion.p>
+ {/* Tagline sopra la chat box */}
+ <motion.p
+ className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-neutral-400"
+ variants={{
+ hidden: { opacity: 0, y: 24 },
+ visible: {
+ opacity: 1,
+ y: 0,
+ transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+ },
+ }}
+ >
+ {dict.hero.subtitle}
+ </motion.p>
 
-          {/* ── Inline Mini-Chat Box ──
-              Subito dopo il titolo: è la seconda cosa che si vede nella hero
-              e la prima su cui si clicca (per gli ospiti il focus apre la
-              finestra di accesso). Il sottotitolo sta sotto, così la casella
-              non finisce mai "in fondo" allo sguardo. */}
-          <motion.div
-            className="mx-auto mt-10 max-w-2xl"
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
-          >
-            {/* La casella cresce con il contenuto della conversazione: non ha
-                un'area messaggi scrollabile, così nella sezione c'è una sola
-                scrollbar (la colonna centrale dell'hero). Il tetto maxHeight
-                precedente aggiungeva una seconda barra e nascondeva il
-                contesto della risposta. */}
-            <div
-              className={`bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 focus-within:shadow-[0_16px_44px_rgba(3,139,254,0.16)]`}
-              onDragEnter={attach.onDragEnter}
-              onDragOver={attach.onDragOver}
-              onDragLeave={attach.onDragLeave}
-              onDrop={attach.makeDrop(attachLabels)}
-            >
-              {/* Trascinamento file: copre l'intera casella, messaggi compresi. */}
-              <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
-              {/* ── Messages area ── */}
-              {hasMessages && (
-                <div className="px-5 pt-5 pb-2 space-y-3 text-left">
-                  {messages.map((msg) => (
-                    <div
-                      key={msg.id}
-                      className={`flex items-end gap-2.5 ${
-                        msg.role === "user" ? "justify-end" : "justify-start"
-                      }`}
-                    >
-                      {msg.role === "assistant" && (
-                        <Image
-                          src="/agentcloud.png"
-                          alt="AgentCloud"
-                          width={28}
-                          height={28}
-                          className="w-7 h-7 shrink-0"
-                        />
-                      )}
-                      <div
-                        className={`max-w-[80%] text-sm leading-relaxed ${
-                          msg.role === "user"
-                            ? "text-white font-medium whitespace-pre-wrap"
-                            : "text-neutral-200"
-                        }`}
-                      >
-                        {msg.role === "assistant" ? (
-                          <>
-                            <MarkdownText text={msg.content} />
-                            {msg.error && (
-                              <a
-                                href={`mailto:${PUBLIC_SUPPORT_EMAIL}`}
-                                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-400 underline decoration-brand-400/40 underline-offset-2 hover:text-brand-300 transition-colors"
-                              >
-                                {dict.common.contactSupport}
-                              </a>
-                            )}
-                          </>
-                        ) : (
-                          <>
-                            {msg.content}
-                            {msg.attachments && msg.attachments.length > 0 && (
-                              <span className="mt-1.5 flex flex-wrap gap-1.5">
-                                {msg.attachments.map((file) =>
-                                  file.kind === "image" && file.previewUrl ? (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img
-                                      key={file.id}
-                                      src={file.previewUrl}
-                                      alt={file.name || dict.common.imageAttached}
-                                      className="max-h-20 max-w-30 rounded-lg object-cover border border-white/10"
-                                      loading="lazy"
-                                    />
-                                  ) : (
-                                    <span
-                                      key={file.id}
-                                      className="inline-flex items-center rounded-lg bg-white/10 px-2 py-1 text-[11px] text-white/80"
-                                    >
-                                      {file.name}
-                                    </span>
-                                  ),
-                                )}
-                              </span>
-                            )}
-                          </>
-                        )}
-                      </div>
-                      {msg.role === "user" && (
-                        <div
-                          className="relative w-7 h-7 rounded-full bg-neutral-700 flex items-center justify-center shrink-0 overflow-hidden"
-                          title={accountTooltip ?? undefined}
-                          aria-label={accountTooltip ?? undefined}
-                        >
-                          {/* Fallback iniziale: icona persona, resta visibile se l'avatar non carica. */}
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="text-neutral-300"
-                            aria-hidden="true"
-                          >
-                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
-                          </svg>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+ {/* ── Inline Mini-Chat Box ──
+ Subito dopo il titolo: è la seconda cosa che si vede nella hero
+ e la prima su cui si clicca (per gli ospiti il focus apre la
+ finestra di accesso). Il sottotitolo sta sotto, così la casella
+ non finisce mai "in fondo" allo sguardo. */}
+ <motion.div
+ className="mx-auto mt-10 max-w-2xl"
+ variants={{
+ hidden: { opacity: 0, y: 24 },
+ visible: {
+ opacity: 1,
+ y: 0,
+ transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+ },
+ }}
+ >
+ {/* La casella cresce con il contenuto della conversazione: non ha
+ un'area messaggi scrollabile, così nella sezione c'è una sola
+ scrollbar (la colonna centrale dell'hero). Il tetto maxHeight
+ precedente aggiungeva una seconda barra e nascondeva il
+ contesto della risposta. */}
+ <div
+ className={`bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 focus-within:shadow-[0_16px_44px_rgba(3,139,254,0.16)]`}
+ onDragEnter={attach.onDragEnter}
+ onDragOver={attach.onDragOver}
+ onDragLeave={attach.onDragLeave}
+ onDrop={attach.makeDrop(attachLabels)}
+ >
+ {/* Trascinamento file: copre l'intera casella, messaggi compresi. */}
+ <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
+ {/* ── Messages area ── */}
+ {hasMessages && (
+ <div className="px-5 pt-5 pb-2 space-y-3 text-left">
+ {messages.map((msg) => (
+ <div
+ key={msg.id}
+ className={`flex items-end gap-2.5 ${
+ msg.role === "user" ? "justify-end" : "justify-start"
+ }`}
+ >
+ {msg.role === "assistant" && (
+ <Image
+ src="/agentcloud.png"
+ alt="AgentCloud"
+ width={28}
+ height={28}
+ className="w-7 h-7 shrink-0"
+ />
+ )}
+ <div
+ className={`max-w-[80%] text-sm leading-relaxed ${
+ msg.role === "user"
+ ? "text-white font-medium whitespace-pre-wrap"
+ : "text-neutral-200"
+ }`}
+ >
+ {msg.role === "assistant" ? (
+ <>
+ <MarkdownText text={msg.content} />
+ {msg.error && (
+ <a
+ href={`mailto:${PUBLIC_SUPPORT_EMAIL}`}
+ className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-400 underline decoration-brand-400/40 underline-offset-2 hover:text-brand-300 transition-colors"
+ >
+ {dict.common.contactSupport}
+ </a>
+ )}
+ </>
+ ) : (
+ <>
+ {msg.content}
+ {msg.attachments && msg.attachments.length > 0 && (
+ <span className="mt-1.5 flex flex-wrap gap-1.5">
+ {msg.attachments.map((file) =>
+ file.kind === "image" && file.previewUrl ? (
+ // eslint-disable-next-line @next/next/no-img-element
+ <img
+ key={file.id}
+ src={file.previewUrl}
+ alt={file.name || dict.common.imageAttached}
+ className="max-h-20 max-w-30 rounded-lg object-cover border border-white/10"
+ loading="lazy"
+ />
+ ) : (
+ <span
+ key={file.id}
+ className="inline-flex items-center rounded-lg bg-white/10 px-2 py-1 text-[11px] text-white/80"
+ >
+ {file.name}
+ </span>
+ ),
+ )}
+ </span>
+ )}
+ </>
+ )}
+ </div>
+ {msg.role === "user" && (
+ <div
+ className="relative w-7 h-7 rounded-full bg-neutral-700 flex items-center justify-center shrink-0 overflow-hidden"
+ title={accountTooltip ?? undefined}
+ aria-label={accountTooltip ?? undefined}
+ >
+ {/* Fallback iniziale: icona persona, resta visibile se l'avatar non carica. */}
+ <svg
+ width="14"
+ height="14"
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ className="text-neutral-300"
+ aria-hidden="true"
+ >
+ <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+ <circle cx="12" cy="7" r="4" />
+ </svg>
+ </div>
+ )}
+ </div>
+ ))}
 
-                  {/* Indicatore di digitazione */}
-                  {isTyping && !hasStreamedContent && (
-                    <div className="flex items-end gap-2.5 justify-start">
-                      <Image
-                        src="/agentcloud.png"
-                        alt="AgentCloud"
-                        width={28}
-                        height={28}
-                        className="w-7 h-7 shrink-0"
-                      />
-                      <div className="bg-neutral-800/60 backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
-                        <div className="flex gap-1 items-center">
-                          <span
-                            className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
-                            style={{ animationDelay: "0ms" }}
-                          />
-                          <span
-                            className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
-                            style={{ animationDelay: "150ms" }}
-                          />
-                          <span
-                            className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
-                            style={{ animationDelay: "300ms" }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  <div ref={messagesEndRef} />
-                </div>
-              )}
+ {/* Indicatore di digitazione */}
+ {isTyping && !hasStreamedContent && (
+ <div className="flex items-end gap-2.5 justify-start">
+ <Image
+ src="/agentcloud.png"
+ alt="AgentCloud"
+ width={28}
+ height={28}
+ className="w-7 h-7 shrink-0"
+ />
+ <div className="bg-neutral-800/60 backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
+ <div className="flex gap-1 items-center">
+ <span
+ className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
+ style={{ animationDelay: "0ms" }}
+ />
+ <span
+ className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
+ style={{ animationDelay: "150ms" }}
+ />
+ <span
+ className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
+ style={{ animationDelay: "300ms" }}
+ />
+ </div>
+ </div>
+ </div>
+ )}
+ <div ref={messagesEndRef} />
+ </div>
+ )}
 
-              {/* ── Composer ───────────────────────────────────────────────
-                  Forma a pillola grande: tutte le altre opzioni stanno in
-                  cima, il testo occupa il corpo della casella e l'invio è in
-                  basso a destra (stessa grammatica della chat completa).
-                  Cliccare il box mette a fuoco l'input e, per gli ospiti,
-                  apre la finestra di accesso. */}
-              <div
-                className={`relative px-5 sm:px-6 pb-4 ${hasMessages ? "border-t border-white/10 pt-4" : "pt-4"}`}
-                onClick={(e) => {
-                  // I pulsanti gestiscono il click da soli: senza questa
-                  // guardia il focus ruberebbe il tasto a chi sta cliccando.
-                  if ((e.target as HTMLElement).closest("button")) return;
-                  textareaRef.current?.focus();
-                }}
-              >
-                {attach.attachments.length > 0 && (
-                  <AttachmentChips
-                    items={attach.attachments}
-                    onRemove={attach.remove}
-                    removeLabel={(name) =>
-                      dict.chat.removeAttachment.replace("{name}", name)
-                    }
-                    imageAlt={dict.common.imageAttached}
-                  />
-                )}
-                {attach.notice && (
-                  <p className="pb-2 text-xs text-brand-400 text-left">{attach.notice}</p>
-                )}
+ {/* ── Composer ───────────────────────────────────────────────
+ Forma a pillola grande: tutte le altre opzioni stanno in
+ cima, il testo occupa il corpo della casella e l'invio è in
+ basso a destra (stessa grammatica della chat completa).
+ Cliccare il box mette a fuoco l'input e, per gli ospiti,
+ apre la finestra di accesso. */}
+ <div
+ className={`relative px-5 sm:px-6 pb-4 ${hasMessages ? "border-t border-white/10 pt-4" : "pt-4"}`}
+ onClick={(e) => {
+ // I pulsanti gestiscono il click da soli: senza questa
+ // guardia il focus ruberebbe il tasto a chi sta cliccando.
+ if ((e.target as HTMLElement).closest("button")) return;
+ textareaRef.current?.focus();
+ }}
+ >
+ {attach.attachments.length > 0 && (
+ <AttachmentChips
+ items={attach.attachments}
+ onRemove={attach.remove}
+ removeLabel={(name) =>
+ dict.chat.removeAttachment.replace("{name}", name)
+ }
+ imageAlt={dict.common.imageAttached}
+ />
+ )}
+ {attach.notice && (
+ <p className="pb-2 text-xs text-brand-400 text-left">{attach.notice}</p>
+ )}
 
-                {/* Pulsante reset chat (solo quando ci sono messaggi) */}
-                {hasMessages && (
-                  <div className="flex items-center justify-end pb-1">
-                    <button
-                      id="hero-reset-btn"
-                      type="button"
-                      onClick={handleReset}
-                      aria-label={dict.hero.resetChat}
-                      title={dict.hero.resetChat}
-                      className="touch-target shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-all"
-                    >
-                      <svg
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                        <path d="M3 3v5h5" />
-                      </svg>
-                    </button>
-                  </div>
-                )}
+ {/* Pulsante reset chat (solo quando ci sono messaggi) */}
+ {hasMessages && (
+ <div className="flex items-center justify-end pb-1">
+ <button
+ id="hero-reset-btn"
+ type="button"
+ onClick={handleReset}
+ aria-label={dict.hero.resetChat}
+ title={dict.hero.resetChat}
+ className="touch-target shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
+ >
+ <svg
+ width="15"
+ height="15"
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ >
+ <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+ <path d="M3 3v5h5" />
+ </svg>
+ </button>
+ </div>
+ )}
 
-                <LinkAwareTextarea
-                  inputRef={textareaRef}
-                  value={input}
-                  onChange={setInput}
-                   onFocus={() => {
-                     if (!isAuthed) {
-                       setShowAuthModal(true);
-                       textareaRef.current?.blur();
-                       return;
-                     }
-                     // A riposo la sezione resta alta come il documento e la
-                     // tastiera iOS si apre SOPRA il layout: riportare il
-                     // campo nel terzo centrale della parte visibile lo
-                     // tiene sopra la tastiera finché l'utente scrive.
-                     const el = textareaRef.current;
-                     if (!el) return;
-                     window.setTimeout(() => {
-                       el.scrollIntoView({ block: "center", behavior: "smooth" });
-                     }, 350);
-                   }}
-                   readOnly={!isAuthed}
-                  onKeyDown={handleKeyDown}
-                  onPaste={attach.makePaste(attachLabels)}
-                  placeholder={
-                    hasMessages
-                      ? dict.hero.placeholderContinued
-                      : dict.hero.placeholderEmpty
-                  }
-                  rows={1}
-                  wrapperClassName="w-full"
-                  className="leading-[26px] font-medium pt-1 pb-2 text-[15px] sm:text-[16px]"
-                  style={{ minHeight: "80px", maxHeight: "180px" }}
-                />
+ <LinkAwareTextarea
+ inputRef={textareaRef}
+ value={input}
+ onChange={setInput}
+ onFocus={() => {
+ if (!isAuthed) {
+ setShowAuthModal(true);
+ textareaRef.current?.blur();
+ return;
+ }
+ // A riposo la sezione resta alta come il documento e la
+ // tastiera iOS si apre SOPRA il layout: riportare il
+ // campo nel terzo centrale della parte visibile lo
+ // tiene sopra la tastiera finché l'utente scrive.
+ const el = textareaRef.current;
+ if (!el) return;
+ window.setTimeout(() => {
+ el.scrollIntoView({ block: "center", behavior: "smooth" });
+ }, 350);
+ }}
+ readOnly={!isAuthed}
+ onKeyDown={handleKeyDown}
+ onPaste={attach.makePaste(attachLabels)}
+ placeholder={
+ hasMessages
+ ? dict.hero.placeholderContinued
+ : dict.hero.placeholderEmpty
+ }
+ rows={1}
+ wrapperClassName="w-full"
+ className="leading-[26px] font-medium pt-1 pb-2 text-[15px] sm:text-[16px]"
+ style={{ minHeight: "80px", maxHeight: "180px" }}
+ />
 
-                {/* Invio in basso a destra */}
-                <div className="flex justify-end pt-1 pr-0.5">
-                  <button
-                    id="hero-send-btn"
-                    onClick={handleSend}
-                    disabled={(!input.trim() && attach.attachments.length === 0) || isTyping}
-                    aria-label={dict.hero.sendMessage}
-                    title={dict.hero.sendMessage}
-                    className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
-                      (!input.trim() && attach.attachments.length === 0) || isTyping
-                        ? "bg-neutral-800 text-neutral-600 shadow-none"
-                        : "bg-linear-to-br from-brand-500 to-[#0066cc] text-white shadow-[0_0_16px_rgba(3,139,254,0.45),0_4px_12px_rgba(0,0,0,0.3)] hover:brightness-110 hover:scale-105 hover:shadow-[0_0_22px_rgba(3,139,254,0.6),0_4px_12px_rgba(0,0,0,0.3)] active:scale-95"
-                    }`}
-                  >
-                    {isTyping ? (
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        className="animate-spin"
-                        aria-hidden="true"
-                      >
-                        <path d="M21 12a9 9 0 1 1-6.2-8.56" />
-                      </svg>
-                    ) : (
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 19V5M5 12l7-7 7 7" />
-                      </svg>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </div>
+ {/* Invio in basso a destra */}
+ <div className="flex justify-end pt-1 pr-0.5">
+ <button
+ id="hero-send-btn"
+ onClick={handleSend}
+ disabled={(!input.trim() && attach.attachments.length === 0) || isTyping}
+ aria-label={dict.hero.sendMessage}
+ title={dict.hero.sendMessage}
+ className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
+ (!input.trim() && attach.attachments.length === 0) || isTyping
+ ? "bg-neutral-800 text-neutral-600 shadow-none"
+ : "bg-linear-to-br from-brand-500 to-[#0066cc] text-white hover: active:scale-[0.98]"
+ }`}
+ >
+ {isTyping ? (
+ <svg
+ width="18"
+ height="18"
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2.5"
+ strokeLinecap="round"
+ className="animate-spin"
+ aria-hidden="true"
+ >
+ <path d="M21 12a9 9 0 1 1-6.2-8.56" />
+ </svg>
+ ) : (
+ <svg
+ width="18"
+ height="18"
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2.5"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ aria-hidden="true"
+ >
+ <path d="M12 19V5M5 12l7-7 7 7" />
+ </svg>
+ )}
+ </button>
+ </div>
+ </div>
+ </div>
 
-            {/* ── CTA apri chat completa ── */}
-            {hasMessages && (
-              <div className="mt-3 text-center">
-                <Link
-                  href="/chat"
-                  className="text-xs font-semibold text-neutral-500 hover:text-brand-400 transition-colors inline-flex items-center gap-1.5"
-                >
-                  {dict.hero.openFullChat}
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M7 17 17 7M17 7H7M17 7v10" />
-                  </svg>
-                </Link>
-              </div>
-            )}
-          </motion.div>
+ {/* ── CTA apri chat completa ── */}
+ {hasMessages && (
+ <div className="mt-3 text-center">
+ <Link
+ href="/chat"
+ className="text-xs font-semibold text-neutral-500 hover:text-brand-400 transition-colors inline-flex items-center gap-1.5"
+ >
+ {dict.hero.openFullChat}
+ <svg
+ width="12"
+ height="12"
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ strokeWidth="2.5"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ >
+ <path d="M7 17 17 7M17 7H7M17 7v10" />
+ </svg>
+ </Link>
+ </div>
+ )}
+ </motion.div>
 
-          {/* ── Pulsanti a pillola (suggerimenti) ── */}
-          {!hasMessages && (
-            <div className="mt-8 flex flex-col items-center gap-3.5 pb-10 sm:pb-14">
-              <div className="flex flex-wrap justify-center gap-3">
-                {chips.slice(0, 3).map((chip) => (
-                  <button
-                    key={chip}
-                    onClick={() => handleChipClick(chip)}
-                    className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-all cursor-pointer animate-fade-in"
-                  >
-                    {chip}
-                  </button>
-                ))}
-              </div>
-              <div className="flex flex-wrap justify-center gap-3">
-                {chips.slice(3).map((chip) => (
-                  <button
-                    key={chip}
-                    onClick={() => handleChipClick(chip)}
-                    className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-all cursor-pointer animate-fade-in"
-                  >
-                    {chip}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          {hasMessages && !isAuthed && (
-            <p className="mt-3 text-center text-xs font-semibold text-neutral-500">
-              {remaining > 0
-                ? t(dict.hero.demoRemaining, { remaining, limit })
-                : dict.hero.demoLimitReached}
-            </p>
-          )}
-        </motion.div>
-      </div>
+ {/* ── Pulsanti a pillola (suggerimenti) ── */}
+ {!hasMessages && (
+ <div className="mt-8 flex flex-col items-center gap-3.5 pb-10 sm:pb-14">
+ <div className="flex flex-wrap justify-center gap-3">
+ {chips.slice(0, 3).map((chip) => (
+ <button
+ key={chip}
+ onClick={() => handleChipClick(chip)}
+ className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-colors cursor-pointer animate-fade-in"
+ >
+ {chip}
+ </button>
+ ))}
+ </div>
+ <div className="flex flex-wrap justify-center gap-3">
+ {chips.slice(3).map((chip) => (
+ <button
+ key={chip}
+ onClick={() => handleChipClick(chip)}
+ className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-colors cursor-pointer animate-fade-in"
+ >
+ {chip}
+ </button>
+ ))}
+ </div>
+ </div>
+ )}
+ {hasMessages && !isAuthed && (
+ <p className="mt-3 text-center text-xs font-semibold text-neutral-500">
+ {remaining > 0
+ ? t(dict.hero.demoRemaining, { remaining, limit })
+ : dict.hero.demoLimitReached}
+ </p>
+ )}
+ </motion.div>
+ </div>
 
-      <DemoLimitModal open={showLimitModal} onClose={() => setShowLimitModal(false)} />
-      <DemoLimitModal open={showAuthModal} onClose={() => setShowAuthModal(false)} />
-    </section>
-  );
+ <DemoLimitModal open={showLimitModal} onClose={() => setShowLimitModal(false)} />
+ <DemoLimitModal open={showAuthModal} onClose={() => setShowAuthModal(false)} />
+ </section>
+ );
 }

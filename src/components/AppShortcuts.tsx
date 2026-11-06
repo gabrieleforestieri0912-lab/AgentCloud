@@ -11,21 +11,21 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function AppShortcuts() {
-  const router = useRouter();
+ const router = useRouter();
 
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      // Con Shift premuto il tasto "," viene riferito come "<": uso `code`.
-      if (e.code !== "Comma") return;
-      if (!e.shiftKey) return;
-      if (!e.ctrlKey && !e.metaKey) return;
-      if (e.altKey) return;
-      e.preventDefault();
-      router.push("/settings");
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [router]);
+ useEffect(() => {
+ function onKeyDown(e: KeyboardEvent) {
+ // Con Shift premuto il tasto "," viene riferito come "<": uso `code`.
+ if (e.code !== "Comma") return;
+ if (!e.shiftKey) return;
+ if (!e.ctrlKey && !e.metaKey) return;
+ if (e.altKey) return;
+ e.preventDefault();
+ router.push("/settings");
+ }
+ document.addEventListener("keydown", onKeyDown);
+ return () => document.removeEventListener("keydown", onKeyDown);
+ }, [router]);
 
-  return null;
+ return null;
 }

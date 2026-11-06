@@ -16,84 +16,84 @@ import { BRANDS } from "@/lib/brands";
  * fuori (il glifo monocolore ufficiale è comunque corretto).
  */
 const MULTICOLOR = new Set([
-  "clickup",
-  "airtable",
-  "google",
-  "googledrive",
-  "gmail",
-  "googlecalendar",
-  "googlesheets",
-  "googledocs",
-  "googleforms",
-  "googlemeet",
-  "googleads",
-  "googleanalytics",
-  "whatsapp",
-  "instagram",
-  "tiktok",
-  "slack",
-  "microsoftoutlook",
-  "microsoftword",
-  "microsoftexcel",
-  "microsoftpowerpoint",
-  "microsoftonenote",
+ "clickup",
+ "airtable",
+ "google",
+ "googledrive",
+ "gmail",
+ "googlecalendar",
+ "googlesheets",
+ "googledocs",
+ "googleforms",
+ "googlemeet",
+ "googleads",
+ "googleanalytics",
+ "whatsapp",
+ "instagram",
+ "tiktok",
+ "slack",
+ "microsoftoutlook",
+ "microsoftword",
+ "microsoftexcel",
+ "microsoftpowerpoint",
+ "microsoftonenote",
 ]);
 
 type BrandLogoProps = {
-  slug: string;
-  size?: number;
-  className?: string;
+ slug: string;
+ size?: number;
+ className?: string;
 };
 
 export default function BrandLogo({
-  slug,
-  size = 20,
-  className = "",
+ slug,
+ size = 20,
+ className = "",
 }: BrandLogoProps) {
-  if (MULTICOLOR.has(slug)) {
-    const brand = BRANDS[slug];
-    return (
-      // I loghi autentici multicolore sono SVG statici in /public/brand-logos:
-      // next/image richiederebbe dangerouslyAllowSVG, quindi usiamo <img>.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={`/brand-logos/${slug}.svg`}
-        width={size}
-        height={size}
-        alt={brand?.title ?? slug}
-        className={className}
-        draggable={false}
-        loading="lazy"
-        decoding="async"
-      />
-    );
-  }
+ if (MULTICOLOR.has(slug)) {
+ const brand = BRANDS[slug];
+ return (
+ // I loghi autentici multicolore sono SVG statici in /public/brand-logos:
+ // next/image richiederebbe dangerouslyAllowSVG, quindi usiamo <img>.
+ // eslint-disable-next-line @next/next/no-img-element
+ <img
+ src={`/brand-logos/${slug}.svg`}
+ width={size}
+ height={size}
+ alt={brand?.title ?? slug}
+ className={className}
+ draggable={false}
+ loading="lazy"
+ decoding="async"
+ />
+ );
+ }
 
-  const brand = BRANDS[slug];
-  if (!brand) {
-    // Fallback: alcuni marchi (Adobe, Canva, AWS...) non hanno un glifo
-    // disponibile in simple-icons — non usiamo loghi "fatti a mano" che
-    // sbagliano il marchio ufficiale, ma una tessera con l'iniziale.
-    const initial = (slug[0] ?? "?").toUpperCase();
-    return (
-      <span
-        aria-label={slug}
-        className={`inline-flex items-center justify-center ${className}`}
-        style={{
-          width: size,
-          height: size,
-          borderRadius: 4,
-          background: "rgba(255,255,255,0.07)",
-          color: "#a3a3a3",
-          fontSize: Math.max(size * 0.55, 8),
-          fontWeight: 800,
-          lineHeight: 1,
-          userSelect: "none",
-        }}
-      >
-        {initial}
-      </span>
-    );
-  }
-  return <BrandIcon brand={brand} size={size} className={className} />;
+ const brand = BRANDS[slug];
+ if (!brand) {
+ // Fallback: alcuni marchi (Adobe, Canva, AWS...) non hanno un glifo
+ // disponibile in simple-icons — non usiamo loghi "fatti a mano" che
+ // sbagliano il marchio ufficiale, ma una tessera con l'iniziale.
+ const initial = (slug[0] ?? "?").toUpperCase();
+ return (
+ <span
+ aria-label={slug}
+ className={`inline-flex items-center justify-center ${className}`}
+ style={{
+ width: size,
+ height: size,
+ borderRadius: 4,
+ background: "rgba(255,255,255,0.07)",
+ color: "#a3a3a3",
+ fontSize: Math.max(size * 0.55, 8),
+ fontWeight: 800,
+ lineHeight: 1,
+ userSelect: "none",
+ }}
+ >
+ {initial}
+ </span>
+ );
+ }
+ return <BrandIcon brand={brand} size={size} className={className} />;
 }

@@ -12,17 +12,17 @@ import { pageSeo } from "@/lib/seo";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const content = getClientPage(locale, "cli");
-  return pageSeo({
-    title: content.metaTitle,
-    description: content.metaDescription,
-    path: "/cli",
-    locale,
-  });
+ const locale = await getLocale();
+ const content = getClientPage(locale, "cli");
+ return pageSeo({
+ title: content.metaTitle,
+ description: content.metaDescription,
+ path: "/cli",
+ locale,
+ });
 }
 
 export default async function CliPage() {
-  const locale = await getLocale();
-  return <AppClientPage slug="cli" content={getClientPage(locale, "cli")} />;
+ const locale = await getLocale();
+ return <AppClientPage slug="cli" content={getClientPage(locale, "cli")} />;
 }

@@ -14,12 +14,12 @@ import Link from "next/link";
 import { reveal } from "@/lib/motion";
 import { motion } from "framer-motion";
 import {
-  Bot,
-  Timer,
-  PlugZap,
-  MessagesSquare,
-  LayoutDashboard,
-  ArrowRight,
+ Bot,
+ Timer,
+ PlugZap,
+ MessagesSquare,
+ LayoutDashboard,
+ ArrowRight,
 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
@@ -30,58 +30,58 @@ import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
 const FEATURE_ICONS = [Bot, Timer, PlugZap, MessagesSquare, LayoutDashboard];
 
 export default function FeaturesSection() {
-  const { dict } = useLanguage();
-  const ft = dict.features;
-  // Il primo pilastro cita quante categorie ha il catalogo: si conta qui.
-  const categories = new Set(AGENTS.map((a) => a.category)).size;
+ const { dict } = useLanguage();
+ const ft = dict.features;
+ // Il primo pilastro cita quante categorie ha il catalogo: si conta qui.
+ const categories = new Set(AGENTS.map((a) => a.category)).size;
 
-  return (
-    <section id="funzionalita" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="mx-auto max-w-3xl text-center"
-          {...reveal(16, 0.5)}
-        >
-          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            {ft.titleA} {ft.titleB}
-          </h2>
-        </motion.div>
+ return (
+ <section id="funzionalita" className="py-16 sm:py-20">
+ <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+ <motion.div
+ className="mx-auto max-w-3xl text-center"
+ {...reveal(16, 0.5)}
+ >
+ <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ {ft.titleA} {ft.titleB}
+ </h2>
+ </motion.div>
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
-          {ft.items.map((f, idx) => {
-            const Icon = FEATURE_ICONS[idx] ?? Bot;
-            const slug = FEATURE_SLUGS[idx];
-            const href = slug ? FEATURE_PATHS[slug] : "/agents";
-            // Il primo pilastro cita il numero di agenti del catalogo:
-            // arriva dal catalogo, non dal dizionario, così non invecchia.
-            const desc =
-              idx === 0 ? t(f.desc, { count: AGENTS.length, cats: categories }) : f.desc;
-            return (
-              <motion.div
-                key={f.title}
-                className="flex flex-col rounded-2xl border border-white/5 bg-neutral-900 p-5"
-                {...reveal(10, 0.35)}
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
-                  <Icon size={18} />
-                </div>
-                <p className="mt-3 text-base font-bold text-white">{f.title}</p>
-                <p className="mt-1.5 text-sm font-medium leading-6 text-neutral-400">
-                  {desc}
-                </p>
+ <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
+ {ft.items.map((f, idx) => {
+ const Icon = FEATURE_ICONS[idx] ?? Bot;
+ const slug = FEATURE_SLUGS[idx];
+ const href = slug ? FEATURE_PATHS[slug] : "/agents";
+ // Il primo pilastro cita il numero di agenti del catalogo:
+ // arriva dal catalogo, non dal dizionario, così non invecchia.
+ const desc =
+ idx === 0 ? t(f.desc, { count: AGENTS.length, cats: categories }) : f.desc;
+ return (
+ <motion.div
+ key={f.title}
+ className="flex flex-col rounded-2xl border border-white/5 bg-neutral-900 p-5"
+ {...reveal(10, 0.35)}
+ >
+ <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
+ <Icon size={18} />
+ </div>
+ <p className="mt-3 text-base font-bold text-white">{f.title}</p>
+ <p className="mt-1.5 text-sm font-medium leading-6 text-neutral-400">
+ {desc}
+ </p>
 
-                <Link
-                  href={href}
-                  className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-bold text-brand-400 hover:text-brand-300"
-                >
-                  {ft.showDetails}
-                  <ArrowRight size={14} />
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
+ <Link
+ href={href}
+ className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-bold text-brand-400 hover:text-brand-300"
+ >
+ {ft.showDetails}
+ <ArrowRight size={14} />
+ </Link>
+ </motion.div>
+ );
+ })}
+ </div>
+ </div>
+ </section>
+ );
 }

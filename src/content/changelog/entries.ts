@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-06-unslop",
+    date: "November 6, 2026",
+    isoDate: "2026-11-06",
+    title: "UI Craft Pass: Quieter Chrome, Calmer Surfaces",
+    summary:
+      "A platform-wide cleanup of visual noise: gradients, glows and radial washes are gone from chrome and surfaces, labels are sentence case, and motion is limited to meaningful feedback.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "Removed gradient text, brand-to-purple gradients on buttons and avatars, and colored glows across the platform.",
+        tag: "Improved",
+      },
+      {
+        text: "Radial color washes removed from the landing background; surfaces stay neutral.",
+        tag: "Improved",
+      },
+      {
+        text: "Uppercase tracked labels converted to sentence case; hover-scale and transition-all removed.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-06",
     date: "November 6, 2026",
     isoDate: "2026-11-06",

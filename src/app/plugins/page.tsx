@@ -7,11 +7,11 @@ import { getLocale } from "@/lib/i18n/locale";
 import { pageSeo } from "@/lib/seo";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import {
-  agentOptions,
-  getPlugins,
-  integrationOptions,
-  pluginCategories,
-  totalSkillCount,
+ agentOptions,
+ getPlugins,
+ integrationOptions,
+ pluginCategories,
+ totalSkillCount,
 } from "@/lib/skills/data";
 import { ArrowRight, Sparkles } from "lucide-react";
 
@@ -25,90 +25,90 @@ import { ArrowRight, Sparkles } from "lucide-react";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const dict = getSkillsDictionary(locale);
-  return pageSeo({
-    title: dict.pluginsMetaTitle,
-    description: dict.pluginsMetaDescription,
-    path: "/plugins",
-    locale,
-  });
+ const locale = await getLocale();
+ const dict = getSkillsDictionary(locale);
+ return pageSeo({
+ title: dict.pluginsMetaTitle,
+ description: dict.pluginsMetaDescription,
+ path: "/plugins",
+ locale,
+ });
 }
 
 export default async function PluginsPage() {
-  const locale = await getLocale();
-  const dict = getSkillsDictionary(locale);
+ const locale = await getLocale();
+ const dict = getSkillsDictionary(locale);
 
-  const plugins = await getPlugins(locale);
-  const categories = pluginCategories(plugins);
-  const agents = agentOptions(plugins);
-  const integrations = integrationOptions(plugins);
-  const skillCount = totalSkillCount(plugins);
-  const liveSlugs = plugins
-    .filter((p) => p.resolvedIntegrations.some((i) => i.available))
-    .map((p) => p.slug);
-  const comingSoonRequiredSlugs = plugins
-    .filter((p) => p.resolvedIntegrations.some((i) => i.status === "required" && !i.available))
-    .map((p) => p.slug);
+ const plugins = await getPlugins(locale);
+ const categories = pluginCategories(plugins);
+ const agents = agentOptions(plugins);
+ const integrations = integrationOptions(plugins);
+ const skillCount = totalSkillCount(plugins);
+ const liveSlugs = plugins
+ .filter((p) => p.resolvedIntegrations.some((i) => i.available))
+ .map((p) => p.slug);
+ const comingSoonRequiredSlugs = plugins
+ .filter((p) => p.resolvedIntegrations.some((i) => i.status === "required" && !i.available))
+ .map((p) => p.slug);
 
-  return (
-    <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
-      <div className="pointer-events-none fixed inset-0">
-        <div className="absolute inset-0 dark-gradient-main" />
-        <div
-          className="absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 10%, rgba(3,139,254,.18), transparent 32%), radial-gradient(circle at 85% 12%, rgba(234,67,53,.14), transparent 28%), radial-gradient(circle at 50% 85%, rgba(168,85,247,.12), transparent 36%)",
-          }}
-        />
-      </div>
+ return (
+ <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <div className="pointer-events-none fixed inset-0">
+ <div className="absolute inset-0 dark-gradient-main" />
+ <div
+ className="absolute inset-0 opacity-[0.35]"
+ style={{
+ backgroundImage:
+ "radial-gradient(circle at 15% 10%, rgba(3,139,254,.18), transparent 32%), radial-gradient(circle at 85% 12%, rgba(234,67,53,.14), transparent 28%), radial-gradient(circle at 50% 85%, rgba(168,85,247,.12), transparent 36%)",
+ }}
+ />
+ </div>
 
-      <Navbar />
-      <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
-          {/* Hero */}
-          <div className="mb-10 text-center">
-            <div className="mb-4 flex items-center justify-center gap-2">
-              <Sparkles size={13} className="text-brand-400" />
-              <span className="text-xs font-bold uppercase tracking-[0.08em] text-brand-400">
-                {dict.pluginsLabel}
-              </span>
-            </div>
-            <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              {dict.pluginsHeroTitle}
-            </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
-              {dict.pluginsHeroSubtitle}
-            </p>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-neutral-500">
-              {dict.heroNote}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/skills"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
-              >
-                {dict.browseSkills} <ArrowRight size={14} />
-              </Link>
-              <span className="text-sm font-semibold text-neutral-500">
-                {plugins.length} · {skillCount}
-              </span>
-            </div>
-          </div>
+ <Navbar />
+ <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+ <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ {/* Hero */}
+ <div className="mb-10 text-center">
+ <div className="mb-4 flex items-center justify-center gap-2">
+ <Sparkles size={13} className="text-brand-400" />
+ <span className="text-xs font-bold text-brand-400">
+ {dict.pluginsLabel}
+ </span>
+ </div>
+ <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ {dict.pluginsHeroTitle}
+ </h1>
+ <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
+ {dict.pluginsHeroSubtitle}
+ </p>
+ <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-neutral-500">
+ {dict.heroNote}
+ </p>
+ <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+ <Link
+ href="/skills"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ >
+ {dict.browseSkills} <ArrowRight size={14} />
+ </Link>
+ <span className="text-sm font-semibold text-neutral-500">
+ {plugins.length} · {skillCount}
+ </span>
+ </div>
+ </div>
 
-          <PluginsCatalog
-            plugins={plugins}
-            categories={categories}
-            agents={agents}
-            integrations={integrations}
-            locale={locale}
-            liveSlugs={liveSlugs}
-            comingSoonRequiredSlugs={comingSoonRequiredSlugs}
-          />
-        </div>
-      </section>
-      <Footer />
-    </main>
-  );
+ <PluginsCatalog
+ plugins={plugins}
+ categories={categories}
+ agents={agents}
+ integrations={integrations}
+ locale={locale}
+ liveSlugs={liveSlugs}
+ comingSoonRequiredSlugs={comingSoonRequiredSlugs}
+ />
+ </div>
+ </section>
+ <Footer />
+ </main>
+ );
 }

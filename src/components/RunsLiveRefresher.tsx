@@ -19,46 +19,46 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function RunsLiveRefresher({ runId }: { runId?: string }) {
-  const router = useRouter();
-  // Il router NON cambia ma l'istinto "unsubscribe al mount" niente: qui la
-  // subscription vive per tutta la vita della pagina della component.
-  const busy = useRef(false);
+ const router = useRouter();
+ // Il router NON cambia ma l'istinto "unsubscribe al mount" niente: qui la
+ // subscription vive per tutta la vita della pagina della component.
+ const busy = useRef(false);
 
-  useEffect(() => {
-    const client = createClient();
-    const refreshSoon = () => {
-      if (busy.current) return;
-      busy.current = true;
-      setTimeout(() => {
-        router.refresh();
-        busy.current = false;
-      }, 300);
-    };
-    const channel = client
-      .channel(`mission-control${runId ? `:${runId}` : ""}`)
-      .on(
-        "postgres_changes" as never,
-        { event: "*", schema: "public", table: "agent_runs" },
-        (payload: { new: { id?: string } }) => {
-          // Con runId: solo i cambi del run aperto; nella lista, tutti.
-          if (!runId || payload?.new?.id === runId) refreshSoon();
-        },
-      )
-      .on(
-        "postgres_changes" as never,
-        {
-          event: "*",
-          schema: "public",
-          table: "agent_run_steps",
-          ...(runId ? { filter: `run_id=eq.${runId}` } : {}),
-        },
-        refreshSoon,
-      );
-    channel.subscribe();
-    return () => {
-      void client.removeChannel(channel);
-    };
-  }, [router, runId]);
+ useEffect(() => {
+ const client = createClient();
+ const refreshSoon = () => {
+ if (busy.current) return;
+ busy.current = true;
+ setTimeout(() => {
+ router.refresh();
+ busy.current = false;
+ }, 300);
+ };
+ const channel = client
+ .channel(`mission-control${runId ? `:${runId}` : ""}`)
+ .on(
+ "postgres_changes" as never,
+ { event: "*", schema: "public", table: "agent_runs" },
+ (payload: { new: { id?: string } }) => {
+ // Con runId: solo i cambi del run aperto; nella lista, tutti.
+ if (!runId || payload?.new?.id === runId) refreshSoon();
+ },
+ )
+ .on(
+ "postgres_changes" as never,
+ {
+ event: "*",
+ schema: "public",
+ table: "agent_run_steps",
+ ...(runId ? { filter: `run_id=eq.${runId}` } : {}),
+ },
+ refreshSoon,
+ );
+ channel.subscribe();
+ return () => {
+ void client.removeChannel(channel);
+ };
+ }, [router, runId]);
 
-  return null;
+ return null;
 }

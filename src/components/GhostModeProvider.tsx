@@ -15,64 +15,64 @@
  * Pattern identico a `ThemeProvider`: context + hook `useGhostMode()`.
  */
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-  type ReactNode,
+ createContext,
+ useCallback,
+ useContext,
+ useMemo,
+ useState,
+ type ReactNode,
 } from "react";
 
 export type GhostModeContextValue = {
-  /** True mentre la chat è in modalità fantasma. */
-  isGhostMode: boolean;
-  /** Id della conversazione fantasma attiva (null se non in modalità). */
-  ghostConversationId: string | null;
-  /** Entra in modalità fantasma sulla conversazione indicata. */
-  enterGhostMode: (conversationId: string) => void;
-  /** Esce dalla modalità fantasma (NON distrugge i messaggi: li distrugge la chat). */
-  exitGhostMode: () => void;
+ /** True mentre la chat è in modalità fantasma. */
+ isGhostMode: boolean;
+ /** Id della conversazione fantasma attiva (null se non in modalità). */
+ ghostConversationId: string | null;
+ /** Entra in modalità fantasma sulla conversazione indicata. */
+ enterGhostMode: (conversationId: string) => void;
+ /** Esce dalla modalità fantasma (NON distrugge i messaggi: li distrugge la chat). */
+ exitGhostMode: () => void;
 };
 
 const GhostModeContext = createContext<GhostModeContextValue | null>(null);
 
 export function GhostModeProvider({ children }: { children: ReactNode }) {
-  const [ghostConversationId, setGhostConversationId] = useState<string | null>(
-    null,
-  );
+ const [ghostConversationId, setGhostConversationId] = useState<string | null>(
+ null,
+ );
 
-  const enterGhostMode = useCallback((conversationId: string) => {
-    setGhostConversationId(conversationId);
-  }, []);
+ const enterGhostMode = useCallback((conversationId: string) => {
+ setGhostConversationId(conversationId);
+ }, []);
 
-  const exitGhostMode = useCallback(() => {
-    setGhostConversationId(null);
-  }, []);
+ const exitGhostMode = useCallback(() => {
+ setGhostConversationId(null);
+ }, []);
 
-  const value = useMemo<GhostModeContextValue>(
-    () => ({
-      isGhostMode: ghostConversationId !== null,
-      ghostConversationId,
-      enterGhostMode,
-      exitGhostMode,
-    }),
-    [ghostConversationId, enterGhostMode, exitGhostMode],
-  );
+ const value = useMemo<GhostModeContextValue>(
+ () => ({
+ isGhostMode: ghostConversationId !== null,
+ ghostConversationId,
+ enterGhostMode,
+ exitGhostMode,
+ }),
+ [ghostConversationId, enterGhostMode, exitGhostMode],
+ );
 
-  return (
-    <GhostModeContext.Provider value={value}>
-      {children}
-    </GhostModeContext.Provider>
-  );
+ return (
+ <GhostModeContext.Provider value={value}>
+ {children}
+ </GhostModeContext.Provider>
+ );
 }
 
 /**
  * Accesso allo stato Ghost. Deve essere usato dentro `GhostModeProvider`.
  */
 export function useGhostMode(): GhostModeContextValue {
-  const ctx = useContext(GhostModeContext);
-  if (!ctx) {
-    throw new Error("useGhostMode must be used within GhostModeProvider");
-  }
-  return ctx;
+ const ctx = useContext(GhostModeContext);
+ if (!ctx) {
+ throw new Error("useGhostMode must be used within GhostModeProvider");
+ }
+ return ctx;
 }

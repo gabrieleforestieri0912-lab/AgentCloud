@@ -15,41 +15,41 @@
 export type TokenBudgetLevel = "ok" | "warning" | "critical";
 
 export default function TokenBudgetLine({
-  ratio,
-  level,
-  text,
+ ratio,
+ level,
+ text,
 }: {
-  /** Quota consumata 0..1. */
-  ratio: number;
-  level: TokenBudgetLevel;
-  /** Testo già localizzato (budget usato/rinnovo o budget esaurito). */
-  text: string;
+ /** Quota consumata 0..1. */
+ ratio: number;
+ level: TokenBudgetLevel;
+ /** Testo già localizzato (budget usato/rinnovo o budget esaurito). */
+ text: string;
 }) {
-  const bar =
-    level === "critical"
-      ? "bg-red-400"
-      : level === "warning"
-        ? "bg-amber-400"
-        : "bg-brand-400";
-  const textColor =
-    level === "critical"
-      ? "text-red-300"
-      : level === "warning"
-        ? "text-amber-300"
-        : "text-neutral-500";
+ const bar =
+ level === "critical"
+ ? "bg-red-400"
+ : level === "warning"
+ ? "bg-amber-400"
+ : "bg-brand-400";
+ const textColor =
+ level === "critical"
+ ? "text-red-300"
+ : level === "warning"
+ ? "text-amber-300"
+ : "text-neutral-500";
 
-  return (
-    <div className="mb-2 flex items-center justify-center gap-2 text-[11px] font-semibold">
-      <span
-        className="h-1 w-20 overflow-hidden rounded-full bg-white/10"
-        aria-hidden="true"
-      >
-        <span
-          className={`block h-full rounded-full ${bar}`}
-          style={{ width: `${Math.min(100, Math.round(ratio * 100))}%` }}
-        />
-      </span>
-      <span className={textColor}>{text}</span>
-    </div>
-  );
+ return (
+ <div className="mb-2 flex items-center justify-center gap-2 text-[11px] font-semibold">
+ <span
+ className="h-1 w-20 overflow-hidden rounded-full bg-white/10"
+ aria-hidden="true"
+ >
+ <span
+ className={`block h-full rounded-full ${bar}`}
+ style={{ width: `${Math.min(100, Math.round(ratio * 100))}%` }}
+ />
+ </span>
+ <span className={textColor}>{text}</span>
+ </div>
+ );
 }

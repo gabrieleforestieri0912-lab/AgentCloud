@@ -1,36 +1,36 @@
 "use client";
 
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
+ createContext,
+ useCallback,
+ useContext,
+ useEffect,
+ useMemo,
+ useState,
+ type ReactNode,
 } from "react";
 
 export type OwnedState = {
-  /** Slug degli agenti posseduti (abbonamento attivo). */
-  owned: Set<string>;
-  /** True solo se il set non è ancora stato risolto (nessun seed dal server). */
-  loading: boolean;
-  refresh: () => Promise<void>;
-  isOwned: (slug: string) => boolean;
+ /** Slug degli agenti posseduti (abbonamento attivo). */
+ owned: Set<string>;
+ /** True solo se il set non è ancora stato risolto (nessun seed dal server). */
+ loading: boolean;
+ refresh: () => Promise<void>;
+ isOwned: (slug: string) => boolean;
 };
 
 const OwnedContext = createContext<OwnedState | null>(null);
 
 /** Lettura di /api/user/owned — null se la richiesta fallisce (si tiene il set corrente). */
 async function fetchOwnedSlugs(): Promise<string[] | null> {
-  try {
-    const res = await fetch("/api/user/owned", { cache: "no-store" });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { owned: string[] };
-    return data.owned ?? [];
-  } catch {
-    return null;
-  }
+ try {
+ const res = await fetch("/api/user/owned", { cache: "no-store" });
+ if (!res.ok) return null;
+ const data = (await res.json()) as { owned: string[] };
+ return data.owned ?? [];
+ } catch {
+ return null;
+ }
 }
 
 /**
@@ -46,50 +46,50 @@ async function fetchOwnedSlugs(): Promise<string[] | null> {
  * tiene il set aggiornato dopo un acquisto senza mai svuotarlo.
  */
 export function OwnedProvider({
-  initialOwned = [],
-  children,
+ initialOwned = [],
+ children,
 }: {
-  initialOwned?: string[];
-  children: ReactNode;
+ initialOwned?: string[];
+ children: ReactNode;
 }) {
-  const [owned, setOwned] = useState<Set<string>>(() => new Set(initialOwned));
-  const [loading] = useState(false);
+ const [owned, setOwned] = useState<Set<string>>(() => new Set(initialOwned));
+ const [loading] = useState(false);
 
-  const applyOwned = useCallback((slugs: string[] | null) => {
-    if (slugs) setOwned(new Set(slugs));
-  }, []);
+ const applyOwned = useCallback((slugs: string[] | null) => {
+ if (slugs) setOwned(new Set(slugs));
+ }, []);
 
-  const refresh = useCallback(async () => {
-    applyOwned(await fetchOwnedSlugs());
-  }, [applyOwned]);
+ const refresh = useCallback(async () => {
+ applyOwned(await fetchOwnedSlugs());
+ }, [applyOwned]);
 
-  useEffect(() => {
-    // Ricarica iniziale via .then (non una chiamata diretta): evita il setState
-    // sincrono nel body dell'effect.
-    fetchOwnedSlugs().then(applyOwned, () => {});
-    const onFocus = () => refresh();
-    window.addEventListener("focus", onFocus);
-    window.addEventListener("agentcloud:owned-refresh", refresh as EventListener);
-    return () => {
-      window.removeEventListener("focus", onFocus);
-      window.removeEventListener("agentcloud:owned-refresh", refresh as EventListener);
-    };
-  }, [refresh, applyOwned]);
+ useEffect(() => {
+ // Ricarica iniziale via .then (non una chiamata diretta): evita il setState
+ // sincrono nel body dell'effect.
+ fetchOwnedSlugs().then(applyOwned, () => {});
+ const onFocus = () => refresh();
+ window.addEventListener("focus", onFocus);
+ window.addEventListener("agentcloud:owned-refresh", refresh as EventListener);
+ return () => {
+ window.removeEventListener("focus", onFocus);
+ window.removeEventListener("agentcloud:owned-refresh", refresh as EventListener);
+ };
+ }, [refresh, applyOwned]);
 
-  const value = useMemo<OwnedState>(
-    () => ({
-      owned,
-      loading,
-      refresh,
-      isOwned: (slug: string) => owned.has(slug),
-    }),
-    [owned, loading, refresh],
-  );
+ const value = useMemo<OwnedState>(
+ () => ({
+ owned,
+ loading,
+ refresh,
+ isOwned: (slug: string) => owned.has(slug),
+ }),
+ [owned, loading, refresh],
+ );
 
-  return <OwnedContext.Provider value={value}>{children}</OwnedContext.Provider>;
+ return <OwnedContext.Provider value={value}>{children}</OwnedContext.Provider>;
 }
 
 /** Stato del provider a monte, o null se la pagina non ne ha uno. */
 export function useOwnedState(): OwnedState | null {
-  return useContext(OwnedContext);
+ return useContext(OwnedContext);
 }
