@@ -134,3 +134,27 @@ Prima di dire "fatto" devi avere questa evidenza:
   store reale, click dentro un admin) va detto nell'atto finale: elenca cosa
   hai potuto verificare e cosa resta all'utente. Non presentare come
   verificato ciò che hai solo dedotto.
+
+---
+
+## 4. Le modifiche importanti vanno nel changelog
+
+**Ogni modifica rilevante va riportata nel changelog insieme al codice**, non
+a chiusura della sessione e non "se ci ricordiamo": nello stesso blocco di
+lavoro, prima di committare.
+
+- **Dove**: `src/content/changelog/entries.ts`, inserendo la voce **in cima**
+  all'array `CHANGELOG_ENTRIES` (più recente prima), rispettando il tipo
+  `ChangelogEntry` di `src/lib/changelog.ts`.
+- **Cosa entra**: nuove funzionalità, cambi di sistema o di comportamento che
+  l'utente si accorge, correzioni importanti, sicurezza, rilasci in arrivo.
+  In pratica: tutto ciò che chi usa AgentCloud dovrebbe sapere.
+- **Cosa NON entra**: rifacimenti di stile, spostamenti di bottoni o posizioni,
+  riscritture interne e refactoring senza effetto per chi usa il prodotto.
+- **Formato**: id e `isoDate` = data di oggi, `date` in inglese nel formato
+  `"November 6, 2026"`, `title` e `summary` in inglese (la pagina `/changelog`
+  e il suo RSS sono solo in inglese), `changes` con tag
+  `New`/`Improved`/`Fixed`/`Security`/`Coming soon`.
+- Una voce per rilascio o tema, non una voce per commit. Se la modifica è
+  meramente interna, non forzare una voce: meglio nessuna che una di
+  riempimento.
