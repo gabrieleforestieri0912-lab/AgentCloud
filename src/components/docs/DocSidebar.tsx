@@ -159,7 +159,7 @@ export default function DocSidebar({
       {/* Desktop Sticky Sidebar */}
       <aside
         aria-label="Documentation navigation"
-        className="hidden lg:block w-64 xl:w-72 shrink-0 border-r border-white/10 p-6 self-start sticky top-20 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain"
+        className="hidden lg:block w-64 xl:w-72 shrink-0 border-r border-white/10 p-6 self-start sticky top-20 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
       >
         {navContent}
       </aside>

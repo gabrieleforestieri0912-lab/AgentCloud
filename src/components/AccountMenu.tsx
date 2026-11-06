@@ -153,7 +153,7 @@ export default function AccountMenu({
           aria-expanded={open}
           aria-haspopup="menu"
           title={tooltip ?? displayName}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-white shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-all cursor-pointer"
+          className="touch-target flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-white shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-all cursor-pointer"
         >
           {avatarUrl ? (
             <img

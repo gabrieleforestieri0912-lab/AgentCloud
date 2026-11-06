@@ -4032,7 +4032,7 @@ export default function ChatInterface({
                 data-onboard="mobile-menu"
                 aria-label={dict.chat.openSidebar}
                 title={dict.chat.openSidebar}
-                className="lg:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-all hover:bg-white/10 hover:text-white"
+                className="lg:hidden touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-all hover:bg-white/10 hover:text-white"
               >
                 <Menu size={18} />
               </button>
@@ -4071,7 +4071,7 @@ export default function ChatInterface({
               onClick={() => setSettingsOpen(true)}
               aria-label={dict.accountMenu.settings}
               title={dict.accountMenu.settings}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white"
+              className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-all hover:bg-white/10 hover:text-white"
             >
               <Settings size={15} />
             </button>

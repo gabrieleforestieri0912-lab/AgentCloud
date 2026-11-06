@@ -36,7 +36,7 @@ export default function LanguageToggle({
   const active = LOCALE_LABELS[locale];
   const isNonDefault = locale !== "en";
 
-  const base = `flex items-center justify-center gap-2 rounded-full border text-xs font-bold uppercase tracking-wide transition-colors ${
+  const base = `touch-target flex items-center justify-center gap-2 rounded-full border text-xs font-bold uppercase tracking-wide transition-colors ${
     isNonDefault
       ? "border-brand-500/60 bg-brand-500/15 text-brand-300 hover:bg-brand-500/25"
       : "border-white/10 bg-neutral-900/60 text-neutral-300 hover:border-white/25 hover:text-white"

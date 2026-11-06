@@ -2,6 +2,33 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-06",
+    date: "November 6, 2026",
+    isoDate: "2026-11-06",
+    title: "Mobile Usability Pass: Stable Viewports and Bigger Tap Targets",
+    summary:
+      "A responsive cleanup so the product is comfortable on phones: the chat composer stays usable with the keyboard open, inputs no longer zoom the page, and controls are easier to hit.",
+    tags: ["Fixed", "Improved"],
+    changes: [
+      {
+        text: "Chat on mobile no longer fights the keyboard: the composer stays visible above the iOS/Android keyboard and the layout follows the real visible viewport.",
+        tag: "Fixed",
+      },
+      {
+        text: "Inputs are at least 16px on phones, removing the automatic Safari/Chrome zoom when focusing a field.",
+        tag: "Fixed",
+      },
+      {
+        text: "Tap targets raised to 44px on mobile across dashboard and chat headers, cart controls, modals and the language switcher.",
+        tag: "Improved",
+      },
+      {
+        text: "Pages now use dynamic viewport units (dvh), so layouts track the real screen height as the mobile browser chrome collapses.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-04",
     date: "November 4, 2026",
     isoDate: "2026-11-04",

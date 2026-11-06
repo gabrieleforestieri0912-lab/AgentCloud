@@ -85,7 +85,7 @@ export default function DocTableOfContents({
       {/* Desktop Sticky Aside */}
       <aside
         aria-label="Table of contents"
-        className="hidden lg:block w-56 xl:w-64 shrink-0 p-6 self-start sticky top-20 max-h-[calc(100vh-5rem)] overflow-y-auto"
+        className="hidden lg:block w-56 xl:w-64 shrink-0 p-6 self-start sticky top-20 max-h-[calc(100dvh-5rem)] overflow-y-auto"
       >
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-400 mb-4">
           <List size={13} className="text-brand-400" />

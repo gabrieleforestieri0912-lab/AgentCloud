@@ -138,3 +138,43 @@ Stato dopo l'implementazione, modifiche fatte:
 
 Restano aperti: tabelle → card nelle pagine dashboard/admin, riverifica
 scorciatoie hover su altre schermate non chat.
+
+## §7 FASE 1 — completamento fondamenta (Nov 2026)
+
+Le voci rimaste aperte delle "fondamenta globali" sono state chiuse:
+
+- **dvh**: `help` (`min-h-dvh`), `reset-password` e le barre laterali dei
+  docs (`max-h-[calc(100dvh-…)]`) — gli ultimi residui di `100vh` nelle
+  pagine pubbliche.
+- **Target touch**: utility `.touch-target` ora limitata a `<1024px` (44px
+  sui mobile, inerte su desktop così non ridisegna l'interfaccia grande) e
+  applicata ai controlli primari: carrello/notifiche/avatar in `AppHeader`,
+  gear e trigger menu in chat, rimozione nel popover carrello, chiusura di
+  `DemoLimitModal`/`SubscribePaywallModal`, pill lingua nel footer.
+- **Sicurezza overflow orizzontale**: già presente (`html, body {
+  overflow-x: hidden }` in `@layer base`) — verificata, non duplicata.
+
+### Verifiche (Edge headless + CDP, 360×740, zero dipendenze)
+
+- **0 overflow orizzontale** su 10 route: `/`, `/login`, `/help`,
+  `/reset-password`, `/agents`, `/bundles`, `/contact`, `/privacy`,
+  `/chat` (reindirizza a login), `/docs` — controllati sia `scrollWidth`
+  sia ogni elemento fuori viewport non clippato da ancestor.
+- Pill lingua footer **44px** (`min-height: 44px`), hamburger **44×44**,
+  input login/contact **16px**.
+- Screenshot in `Temp/opencode/mobile-audit/` (home, login, help, footer):
+  layout e colonne footer corretti a 360px.
+
+### Restano aperti (FASE 2+)
+
+- Modali senza `max-h`/`overflow-y` (`DemoLimitModal`,
+  `SubscribePaywallModal`) → `max-h-[90dvh] overflow-y-auto`.
+- Azioni hover-only residue fuori chat: `ChangelogTimeline` (copia link),
+  copia negli `docs` (`DocBlockRenderer`, `DocSearchModal`).
+- Riga carrello a 320px → impilare prezzo/azioni; tabelle dashboard/admin →
+  card su mobile.
+- **Da verificare con sessione autenticata**: header chat — `AppHeader`
+  (pill carrello/notifiche/avatar) e header assoluto (gear/share/cart/bell)
+  sono entrambi in cima alla stessa colonna: confermare a occhio se si
+  sovrappongono. Anche i target touch di `AppHeader` non esercitabili
+  senza login.

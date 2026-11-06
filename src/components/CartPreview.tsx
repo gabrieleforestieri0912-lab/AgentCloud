@@ -49,7 +49,7 @@ export default function CartPreview({ onNavigate }: { onNavigate?: () => void })
                   onClick={() => remove(item.agent_slug)}
                   aria-label={`${dict.navbar.cartRemoveItem}: ${item.name}`}
                   title={dict.navbar.cartRemoveItem}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-300"
+                  className="touch-target flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-300"
                 >
                   <Trash2 size={14} />
                 </button>

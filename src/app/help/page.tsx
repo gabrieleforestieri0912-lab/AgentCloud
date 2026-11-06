@@ -119,7 +119,7 @@ export default function HelpPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
+    <div className="min-h-dvh bg-[#0a0a0f] text-white">
       <Navbar />
 
       <main className="relative pt-28 pb-20 overflow-hidden">
