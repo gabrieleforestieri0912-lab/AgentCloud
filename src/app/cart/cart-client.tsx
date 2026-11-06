@@ -10,25 +10,8 @@ import AgentIcon from "@/components/AgentIcon";
 import { t as interpolate } from "@/lib/i18n/dictionaries";
 import { getBundleBySlug, getBundleAgents } from "@/lib/bundles";
 import { COUPON_CODE, couponIsApplicable, couponDiscountCents, couponRawDiscountCents } from "@/lib/coupon";
-import FloatingBrandBubbles, { type FloatingBubble } from "@/components/FloatingBrandBubbles";
 
 const CLAIMED_KEY = "coupon_agentcloud50_claimed";
-
-/**
- * Icone delle app che si collegano, fluttuanti come sulla landing.
- *
- * Stesse costellazioni del marketplace ma più rade: qui il contenuto è una
- * colonna sola al centro, quindi le icone restano ai lati senza finire sotto
- * le card. Sono puramente decorative.
- */
-const CART_BUBBLES: FloatingBubble[] = [
-  { top: "8%", left: "6%", size: "w-10 h-10", brand: "shopify", delay: "0s", anim: "animate-float-gentle" },
-  { top: "22%", left: "88%", size: "w-11 h-11", brand: "slack", delay: "1.2s", anim: "animate-float-reverse" },
-  { top: "46%", left: "4%", size: "w-9 h-9", brand: "gmail", delay: "0.6s", anim: "animate-float-reverse" },
-  { top: "62%", left: "90%", size: "w-10 h-10", brand: "notion", delay: "1.8s", anim: "animate-float-gentle" },
-  { top: "80%", left: "8%", size: "w-10 h-10", brand: "googlecalendar", delay: "0.9s", anim: "animate-float-gentle" },
-  { top: "88%", left: "86%", size: "w-9 h-9", brand: "woocommerce", delay: "2.1s", anim: "animate-float-reverse" },
-];
 
 /**
  * Sconto reale del bundle rispetto all'acquisto dei singoli agenti.
@@ -145,7 +128,6 @@ export default function CartPageClient() {
           }}
         />
       </div>
-      <FloatingBrandBubbles bubbles={CART_BUBBLES} />
       <section className="relative z-10 px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         {/* Torna alla home: allineato al bordo sinistro della pagina, non
             alla colonna del contenuto. */}

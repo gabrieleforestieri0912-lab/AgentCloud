@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import FloatingBrandBubbles from "@/components/FloatingBrandBubbles";
 import BrandLogo from "@/components/BrandLogo";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -84,25 +83,6 @@ export default async function IntegrationsPage() {
           }}
         />
       </div>
-
-      <FloatingBrandBubbles
-        bubbles={[
-          { top: "8%", left: "3%", size: "w-11 h-11", brand: "google", delay: "0s", anim: "animate-float-gentle" },
-          { top: "12%", left: "91%", size: "w-10 h-10", brand: "shopify", delay: "1.2s", anim: "animate-float-reverse" },
-          { top: "22%", left: "2%", size: "w-10 h-10", brand: "github", delay: "0.6s", anim: "animate-float-gentle" },
-          { top: "25%", left: "92%", size: "w-11 h-11", brand: "gmail", delay: "1.8s", anim: "animate-float-reverse" },
-          { top: "40%", left: "4%", size: "w-10 h-10", brand: "whatsapp", delay: "0.4s", anim: "animate-float-reverse" },
-          { top: "38%", left: "88%", size: "w-11 h-11", brand: "notion", delay: "2.0s", anim: "animate-float-gentle" },
-          { top: "55%", left: "3%", size: "w-12 h-12", brand: "hubspot", delay: "1.0s", anim: "animate-float-reverse" },
-          { top: "53%", left: "92%", size: "w-10 h-10", brand: "facebook", delay: "1.5s", anim: "animate-float-gentle" },
-          { top: "65%", left: "6%", size: "w-11 h-11", brand: "discord", delay: "1.6s", anim: "animate-float-gentle" },
-          { top: "63%", left: "86%", size: "w-12 h-12", brand: "google", delay: "0.9s", anim: "animate-float-reverse" },
-          { top: "78%", left: "5%", size: "w-10 h-10", brand: "github", delay: "1.1s", anim: "animate-float-gentle" },
-          { top: "76%", left: "91%", size: "w-11 h-11", brand: "trello", delay: "2.2s", anim: "animate-float-reverse" },
-          { top: "88%", left: "4%", size: "w-10 h-10", brand: "linkedin", delay: "0.7s", anim: "animate-float-gentle" },
-          { top: "86%", left: "88%", size: "w-11 h-11", brand: "dropbox", delay: "1.9s", anim: "animate-float-reverse" },
-        ]}
-      />
 
       <Navbar />
       <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">

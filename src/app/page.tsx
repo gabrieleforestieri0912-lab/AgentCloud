@@ -8,7 +8,6 @@ import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
-import LandingBackgroundIcons from "@/components/LandingBackgroundIcons";
 
 // Homepage: landing — layer fixed con gradiente (dark-gradient-main, ha l'override
 // per il tema chiaro in globals.css) + radiali azzurro/magenta + hairline.
@@ -28,8 +27,6 @@ export default function Home() {
           }}
         />
       </div>
-      {/* Icone fluttuanti di integrazioni e agenti nel background della landing */}
-      <LandingBackgroundIcons />
       <main
         id="main-content"
         className="relative z-10"

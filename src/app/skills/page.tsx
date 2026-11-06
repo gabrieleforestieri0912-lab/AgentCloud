@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import FloatingBrandBubbles from "@/components/FloatingBrandBubbles";
 import { RiskBadge } from "@/components/skills/PluginsCatalog";
 import SkillsList from "@/components/skills/SkillsList";
 import SkillUploader from "@/components/skills/SkillUploader";
@@ -83,23 +82,6 @@ export default async function SkillsPage() {
           }}
         />
       </div>
-
-      <FloatingBrandBubbles
-        bubbles={[
-          { top: "10%", left: "3%", size: "w-11 h-11", brand: "notion", delay: "0s", anim: "animate-float-gentle" },
-          { top: "14%", left: "92%", size: "w-10 h-10", brand: "slack", delay: "1.2s", anim: "animate-float-reverse" },
-          { top: "26%", left: "2%", size: "w-10 h-10", brand: "googlesheets", delay: "0.6s", anim: "animate-float-gentle" },
-          { top: "30%", left: "93%", size: "w-11 h-11", brand: "gmail", delay: "1.8s", anim: "animate-float-reverse" },
-          { top: "42%", left: "4%", size: "w-10 h-10", brand: "trello", delay: "0.4s", anim: "animate-float-reverse" },
-          { top: "40%", left: "89%", size: "w-11 h-11", brand: "hubspot", delay: "2.0s", anim: "animate-float-gentle" },
-          { top: "56%", left: "3%", size: "w-12 h-12", brand: "asana", delay: "1.0s", anim: "animate-float-reverse" },
-          { top: "54%", left: "92%", size: "w-10 h-10", brand: "airtable", delay: "1.5s", anim: "animate-float-gentle" },
-          { top: "68%", left: "5%", size: "w-11 h-11", brand: "clickup", delay: "1.6s", anim: "animate-float-gentle" },
-          { top: "66%", left: "87%", size: "w-12 h-12", brand: "github", delay: "0.9s", anim: "animate-float-reverse" },
-          { top: "80%", left: "5%", size: "w-10 h-10", brand: "woocommerce", delay: "1.1s", anim: "animate-float-reverse" },
-          { top: "78%", left: "91%", size: "w-11 h-11", brand: "googledrive", delay: "2.2s", anim: "animate-float-reverse" },
-        ]}
-      />
 
       <Navbar />
       <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">

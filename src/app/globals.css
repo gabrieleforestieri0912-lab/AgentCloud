@@ -337,21 +337,6 @@
   background: linear-gradient(135deg, #101014 0%, #12121f 58%, #0f1410 100%);
 }
 
-/* ── Tile delle icone fluttuanti nella landing ──
-   Ombra e bagliore stanno qui (non nello stile inline del componente) così il
-   tema chiaro può ridipingere la tile: il bagliore colorato arriva dalla
-   variabile --tile-glow, passata da LandingBackgroundIcons. */
-.landing-icon-tile {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-}
-.landing-icon-tile--dim {
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
-}
-.landing-icon-tile--glow {
-  box-shadow: 0 0 25px var(--tile-glow, transparent),
-    inset 0 0 15px rgba(255, 255, 255, 0.05);
-}
-
 /* ═══════════════════════════════════════════════════════════════════
    LIGHT THEME — carta + slate
    Superfici avorio-freddo, inchiostro grigio ardesia (non nero), accenti
@@ -949,21 +934,6 @@ html.light [class*="rounded-full"][class*="shadow-[0"] {
 html.light .bg-black\/40.backdrop-blur-sm {
   background: rgba(255, 255, 255, 0.9) !important;
   color: var(--ac-ink-3) !important;
-}
-
-/* ── Isole delle icone fluttuanti (landing + schermata di caricamento) ──
-   In scuro sono tessere blu-notte con ombra profonda; in chiaro diventano
-   carta bianca con ombra tenue, altrimenti restano buchi scuri sulla pagina
-   chiara. Il bagliore colorato (--tile-glow) resta in entrambi i temi. */
-html.light .landing-icon-tile,
-html.light .landing-icon-tile--dim {
-  background-color: rgba(255, 255, 255, 0.78) !important;
-  box-shadow: 0 8px 24px -14px rgba(47, 51, 64, 0.35) !important;
-}
-html.light .landing-icon-tile--glow {
-  background-color: rgba(255, 255, 255, 0.78) !important;
-  box-shadow: 0 0 25px var(--tile-glow, transparent),
-    0 8px 24px -14px rgba(47, 51, 64, 0.3) !important;
 }
 
 /* ── Footer chiaro ── */
