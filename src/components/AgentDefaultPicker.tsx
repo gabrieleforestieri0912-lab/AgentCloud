@@ -133,7 +133,7 @@ export default function AgentDefaultPicker({
  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
  value === "" ? "bg-brand-500/20 text-brand-300" : "bg-white/5 text-neutral-400"
  }`}>
- ✳
+ 
  </span>
  <span className="min-w-0 flex-1">
  <span className="block truncate text-sm font-bold text-white">{copy.defaultAgentPicker.none}</span>
