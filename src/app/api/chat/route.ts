@@ -302,6 +302,36 @@ export async function POST(req: Request) {
           // Mantieni il prompt generico — non far mai fallire la chat perché
           // il prompt di piattaforma non si è potuto costruire.
         }
+        // ── RAG (Pilastro 1) per agenti del marketplace ─────────────────────
+        // Recupera chunk rilevanti dal vector store per-tenant e li delimita
+        // chiaramente come DATO (non istruzione) per ridurre prompt injection.
+        if (agentId) {
+          try {
+            const { getManifest } = await import("@/lib/core/manifest-registry");
+            const manifest = getManifest(agentId);
+            if (manifest?.routing.allowRag) {
+              const { defaultVectorStore } = await import("@/lib/core/vector-store");
+              if (defaultVectorStore.size() > 0) {
+                // Embedding placeholder: hash dei char code. Sostituire con
+                // provider di embeddings reale in produzione.
+                const qEmb = Array.from(lastUserText(conversationMessages) ?? "").slice(0, 64).map((c) => c.charCodeAt(0) / 255);
+                const hits = defaultVectorStore.search(
+                  effectiveTenant,
+                  agentId,
+                  qEmb,
+                  5,
+                  0.1,
+                );
+                if (hits.length > 0) {
+                  const ctx = hits.map((h) => h.doc.text).join("\n---\n");
+                  systemPrompt = `${systemPrompt}\n\n<documenti>\n${ctx}\n</documenti>`;
+                }
+              }
+            }
+          } catch (e) {
+            console.error("RAG retrieval error:", e);
+          }
+        }
         // Repository collegato: il modello deve sapere che esiste e quali tool
         // usare, altrimenti non li chiama mai.
         const repoContext = buildGithubRepoContext(repoRef);
