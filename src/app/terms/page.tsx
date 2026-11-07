@@ -26,13 +26,7 @@ export default async function TermsPage() {
  return (
  <main className="relative min-h-dvh overflow-x-hidden dark-gradient-main">
  {/* Sfondo decorativo — stesso linguaggio visivo dell'hero */}
- <div
- className="absolute inset-0 opacity-[0.35] pointer-events-none select-none"
- style={{
- backgroundImage:
- "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%)",
- }}
- />
+ <div className="absolute inset-0 opacity-[0.35] pointer-events-none select-none page-aurora" />
 
  <Navbar />
  <section className="relative z-10 px-4 pb-20 pt-28 sm:px-6 lg:px-8">

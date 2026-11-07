@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-07-secondary-palette",
+    date: "November 7, 2026",
+    isoDate: "2026-11-07",
+    title: "A Second Color, Taken from the Logo",
+    summary:
+      "The site now has a secondary palette drawn from the AgentCloud logo: four deep navy-to-azure tones that replace the generic blues, sky and indigo that used to sit next to the brand color. The brand blue is unchanged.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "Cards, badges, agent accents, dashboard charts and the CLI sign-in page now use the logo's navy and azure instead of borrowed blue, sky, cyan and indigo tones.",
+        tag: "Improved",
+      },
+      {
+        text: "Page glows are now a single tonal wash from the same palette, replacing the mixed azure, red and violet spots that pulled the eye away from the content.",
+        tag: "Improved",
+      },
+      {
+        text: "The light theme keeps the new tones readable: text and links drop to the darker step, so nothing turns pale on white.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-07-hero-signin",
     date: "November 7, 2026",
     isoDate: "2026-11-07",

@@ -20,7 +20,7 @@ export default function CliAuthPage() {
  fallback={
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
- <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#6366F1]" />
+ <Loader2 className="mx-auto h-8 w-8 animate-spin text-secondary-500" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Caricamento…</p>
  </div>
  </main>
@@ -91,7 +91,7 @@ function CliAuthInner() {
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
- <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#6366F1]" />
+ <Loader2 className="mx-auto h-8 w-8 animate-spin text-secondary-500" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Verifica sessione…</p>
  </div>
  </main>
@@ -102,10 +102,10 @@ function CliAuthInner() {
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
- <ShieldCheck className="mx-auto h-10 w-10 text-[#6366F1]" />
+ <ShieldCheck className="mx-auto h-10 w-10 text-secondary-500" />
  <h1 className="mt-3 text-xl font-bold text-white">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Devi prima accedere sul web. Dopo il login verrai reindirizzato automaticamente alla CLI.</p>
- <Link href={loginHref} className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#6366F1] px-5 py-3 text-sm font-bold text-white hover:bg-[#818CF8]">
+ <Link href={loginHref} className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-secondary-700 px-5 py-3 text-sm font-bold text-white hover:bg-secondary-900">
  Accedi per autorizzare
  </Link>
  <p className="mt-3 text-xs text-[#6B7280]">Porta locale: {port} — State: {state?.slice(0, 8)}…</p>
@@ -122,7 +122,7 @@ function CliAuthInner() {
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]"><Check size={24} strokeWidth={2.5} /></div>
  <h1 className="mt-3 text-xl font-bold text-white">Reindirizzamento alla CLI…</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Stiamo inviando il token al tuo terminale su <code className="rounded bg-white/5 px-1 py-0.5 text-xs">127.0.0.1:{port}</code>.</p>
- <p className="mt-4 text-xs text-[#6B7280]">Se non vieni reindirizzato, <a href={manualUrl} className="text-[#818CF8] underline">clicca qui</a>.</p>
+ <p className="mt-4 text-xs text-[#6B7280]">Se non vieni reindirizzato, <a href={manualUrl} className="text-secondary-500 underline">clicca qui</a>.</p>
  <p className="mt-6 rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-300">Non condividere mai questo token. È il tuo Supabase access token e scade automaticamente.</p>
  </div>
  </main>

@@ -44,7 +44,7 @@ const ACCENTS = [
  { icon: Headset, chip: "bg-emerald-500/15 text-emerald-300" },
  { icon: UserPlus, chip: "bg-amber-500/15 text-amber-300" },
  { icon: PenLine, chip: "bg-violet-500/15 text-violet-300" },
- { icon: Mail, chip: "bg-sky-500/15 text-sky-300" },
+ { icon: Mail, chip: "bg-secondary-500/15 text-secondary-500" },
 ];
 
 function RunsChart({

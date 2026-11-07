@@ -104,6 +104,14 @@
   --breakpoint-4xl: 160rem;
 }
 
+/* Toni del grafico dashboard: stesso token in entrambi i temi, ma sul chiaro
+   scende di gradino perché 500 su bianco non arriva a 3:1 (2.77:1) come
+   oggetto grafico. Il tema chiaro li ridefinisce più sotto. */
+:root {
+  --ac-chart-secondary: var(--color-secondary-500);
+  --ac-chart-secondary-2: var(--color-secondary-700);
+}
+
 @layer base {
   * {
     box-sizing: border-box;
@@ -348,6 +356,18 @@
   background: linear-gradient(135deg, #101014 0%, #12121f 58%, #0f1410 100%);
 }
 
+/* Alone delle pagine: un solo gradiente tonale del secondario, al posto
+   delle vecchie macchie azzurro/rosso/viola che portavano tinte estranee
+   alla palette. Statico — nessuna animazione, quindi niente da fermare
+   con prefers-reduced-motion. Le opacità per pagina restano quelle che
+   c'erano: qui cambiano solo le tinte. */
+.page-aurora {
+  background-image:
+    radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--color-secondary-500) 18%, transparent), transparent 32%),
+    radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--color-secondary-700) 14%, transparent), transparent 28%),
+    radial-gradient(circle at 50% 85%, color-mix(in srgb, var(--color-secondary-900) 12%, transparent), transparent 36%);
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    LIGHT THEME — carta + slate
    Superfici avorio-freddo, inchiostro grigio ardesia (non nero), accenti
@@ -384,6 +404,8 @@ html.light {
   --ac-secondary-ink: var(--color-secondary-950);
   --ac-secondary-soft: color-mix(in srgb, var(--color-secondary-500) 10%, transparent);
   --ac-secondary-line: color-mix(in srgb, var(--color-secondary-700) 28%, transparent);
+  --ac-chart-secondary: var(--color-secondary-700);
+  --ac-chart-secondary-2: var(--color-secondary-900);
   --ac-card-shadow: 0 1px 2px rgba(47, 51, 64, 0.04), 0 12px 28px -18px rgba(47, 51, 64, 0.10);
   --ac-card-shadow-hover: 0 2px 6px rgba(47, 51, 64, 0.05), 0 16px 36px -18px rgba(3, 139, 254, 0.14);
 }
@@ -815,10 +837,10 @@ html.light .shadow-emerald-500\/20 { --tw-shadow-color: rgba(5, 150, 105, 0.18) 
 html.light .shadow-orange-500\/25 { --tw-shadow-color: rgba(194, 65, 12, 0.18) !important; }
 html.light .shadow-white\/5 { --tw-shadow-color: rgba(47, 51, 64, 0.05) !important; }
 
-/* ── Vignette radiali inline (glow decorativi) — alone azzurro tenue ── */
-html.light [style*="radial-gradient"] {
+/* ── Vignette radiali (alone di pagina) — sul chiaro si attenuano ── */
+html.light .page-aurora {
   opacity: 0.32 !important;
-  filter: saturate(0.75) !important;
+  filter: saturate(0.8) !important;
 }
 
 /* ── Titoli a gradiente: tinte del brand, non 600/700 scuriti ── */
@@ -1207,20 +1229,10 @@ html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(
    tornano carta e l'accento vive nell'inchiostro (700, 7.12:1 sul bianco).
    ═══════════════════════════════════════════════════════════════════ */
 
-/* Superfici profonde → pagina e carta */
-html.light .bg-secondary-950 { background-color: var(--ac-page) !important; }
-html.light .bg-secondary-900 {
-  background: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%) !important;
-  border-color: var(--ac-line) !important;
-  box-shadow: var(--ac-card-shadow) !important;
-}
-html.light .bg-secondary-900\/95,
-html.light .bg-secondary-900\/90,
-html.light .bg-secondary-900\/80 {
-  background: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(16px) saturate(1.5);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-}
+/* Superfici profonde → carta. Piatte, senza bordo né ombra: 900 è usato
+   anche per track e pannelli incassati, dove un'ombra leggerebbe come card. */
+html.light .bg-secondary-950 { background-color: var(--ac-surface) !important; }
+html.light .bg-secondary-900 { background-color: var(--ac-surface-2) !important; }
 
 /* Riempimenti pieni: 700 porta testo bianco (7.31:1), 500 porta inchiostro */
 html.light .bg-secondary-700 { background-color: var(--ac-secondary) !important; }
@@ -1251,14 +1263,8 @@ html.light .ring-secondary-500,
 html.light .ring-secondary-500\/40 { --tw-ring-color: var(--ac-secondary-line) !important; }
 html.light .focus\:border-secondary-500:focus { border-color: var(--ac-secondary) !important; }
 
-/* Gradienti: le superfici 900→950 si invertono, l'accento resta com'è */
-html.light .from-secondary-900,
-html.light .from-secondary-950 { --tw-gradient-from: #fbfcfe !important; }
-html.light .to-secondary-900,
-html.light .to-secondary-950 { --tw-gradient-to: #eef0f5 !important; }
-
-/* Hover */
-html.light .hover\:bg-secondary-500:hover { background-color: var(--ac-secondary) !important; }
+/* Hover: si scurisce, non si schiarisce. Sui secondari l'hover più chiaro
+   perderebbe il contrasto del testo bianco (500 su bianco = 2.85:1). */
 html.light .hover\:bg-secondary-700:hover { background-color: var(--color-secondary-900) !important; }
 html.light .hover\:text-secondary-500:hover { color: var(--ac-secondary) !important; }
 html.light .group:hover .group-hover\:text-secondary-500 { color: var(--ac-secondary) !important; }

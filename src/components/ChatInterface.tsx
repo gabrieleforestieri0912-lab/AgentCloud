@@ -3337,7 +3337,7 @@ export default function ChatInterface({
  title={dict.chat.sendMessage}
  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
  canSend
- ? "bg-gradient-to-br from-[#038bfe] to-[#0066cc] text-white active:scale-[0.98]"
+ ? "bg-gradient-to-br from-[#038bfe] to-secondary-700 text-white active:scale-[0.98]"
  : "bg-neutral-700/70 text-neutral-400"
  }`}
  >

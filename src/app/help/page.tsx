@@ -124,14 +124,7 @@ export default function HelpPage() {
 
  <main className="relative pt-28 pb-20 overflow-hidden">
  {/* Sfumature ambientali di sfondo */}
- <div
- aria-hidden
- className="pointer-events-none absolute inset-0 -z-10 opacity-30 select-none"
- style={{
- backgroundImage:
- "radial-gradient(ellipse 60% 40% at 50% 10%, rgba(3,139,254,0.3) 0%, transparent 70%), radial-gradient(ellipse 40% 30% at 80% 40%, rgba(139,92,246,0.2) 0%, transparent 60%)",
- }}
- />
+ <div className="pointer-events-none absolute inset-0 -z-10 opacity-30 select-none page-aurora" />
 
  <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
  {/* Header e Ricerca */}

@@ -166,13 +166,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <main className="min-h-dvh bg-neutral-950">
  <Navbar marketplaceAgents={marketplaceAgents} />
  <section className="relative overflow-hidden px-4 pb-10 pt-28 sm:px-6 lg:px-8">
- <div
- className="pointer-events-none absolute inset-0"
- style={{
- backgroundImage:
- "radial-gradient(circle at 12% 8%, rgba(3,139,254,0.16), transparent 42%), radial-gradient(circle at 88% 18%, rgba(217,70,239,0.10), transparent 46%), radial-gradient(circle at 50% 85%, rgba(3,139,254,0.06), transparent 55%)",
- }}
- />
+ <div className="pointer-events-none absolute inset-0 page-aurora" />
  <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px]">
  <Link
  href="/agents"

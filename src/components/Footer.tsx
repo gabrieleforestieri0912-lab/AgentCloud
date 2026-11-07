@@ -103,13 +103,7 @@ export default function Footer() {
  ];
 
  return (
- <footer className="relative border-t border-white/5 bg-black pb-[env(safe-area-inset-bottom)] text-white"> <div
- className="pointer-events-none absolute inset-0 select-none"
- style={{
- backgroundImage:
- "radial-gradient(circle at 20% 0%, rgba(3,139,254,0.08), transparent 45%), radial-gradient(circle at 85% 100%, rgba(217,70,239,0.05), transparent 50%)",
- }}
- />
+ <footer className="relative border-t border-white/5 bg-black pb-[env(safe-area-inset-bottom)] text-white"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
 
  <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px] px-6 lg:px-8">
  {/* Blocco brand + colonne di link: il brand prende due colonne su

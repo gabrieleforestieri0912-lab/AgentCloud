@@ -219,7 +219,7 @@ export default function AccountMenu({
  ? { left: sidebarWidth + 12 }
  : undefined
  }
- className={`fixed z-50 w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-[#161922] p-4 text-white shadow-2xl shadow-black/80 animate-scaleUp ${
+ className={`fixed z-50 w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-secondary-950 p-4 text-white shadow-2xl shadow-black/80 animate-scaleUp ${
  position === "top-right"
  ? "top-16 right-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto"
  : "left-[268px] bottom-4 max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"
@@ -258,7 +258,7 @@ export default function AccountMenu({
  </Link>
 
  {/* Box Crediti Disponibili */}
- <div className="mt-3.5 mb-2 rounded-2xl border border-white/[0.08] bg-[#1d222e] p-3.5">
+ <div className="mt-3.5 mb-2 rounded-2xl border border-white/[0.08] bg-secondary-900 p-3.5">
  <span className="block text-xs font-medium text-neutral-400">
  Crediti disponibili
  </span>
@@ -268,7 +268,7 @@ export default function AccountMenu({
  <Link
  href="/#pricing"
  onClick={close}
- className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2870ed] hover:bg-[#3b82f6] text-white font-bold py-2.5 px-4 text-sm shadow-md shadow-blue-500/20 active:scale-[0.98] transition-colors cursor-pointer"
+ className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-700 hover:bg-secondary-900 text-white font-bold py-2.5 px-4 text-sm shadow-md shadow-secondary-950/40 active:scale-[0.98] transition-colors cursor-pointer"
  >
  <Zap size={16} className="fill-white" />
  <span>Fai l&apos;upgrade</span>
@@ -359,7 +359,7 @@ export default function AccountMenu({
  </div>
 
  {/* Controlli modalità tema (Sole / Luna / Schermo) */}
- <div className="flex items-center rounded-full bg-[#1e2330] p-1 border border-white/5">
+ <div className="flex items-center rounded-full bg-secondary-900 p-1 border border-white/5">
  <button
  type="button"
  onClick={() => setTheme("light")}
@@ -413,7 +413,7 @@ export default function AccountMenu({
  <div
  className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-[#181a20] transition-colors overflow-hidden ${
  bgStyle === "semplice"
- ? "border-blue-500 ring-2 ring-blue-500/40"
+ ? "border-secondary-500 ring-2 ring-secondary-500/40"
  : "border-white/10 hover:border-white/25"
  }`}
  >
@@ -436,9 +436,9 @@ export default function AccountMenu({
  className="group flex flex-col items-center gap-1.5 cursor-pointer text-left"
  >
  <div
- className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-gradient-to-br from-[#1a2b48] to-[#121c2e] transition-colors overflow-hidden ${
+ className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-gradient-to-br from-secondary-900 to-secondary-950 transition-colors overflow-hidden ${
  bgStyle === "nuvole"
- ? "border-blue-500 ring-2 ring-blue-500/40"
+ ? "border-secondary-500 ring-2 ring-secondary-500/40"
  : "border-white/10 hover:border-white/25"
  }`}
  >

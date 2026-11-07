@@ -55,13 +55,7 @@ export default async function PluginsPage() {
  <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
- <div
- className="absolute inset-0 opacity-[0.35]"
- style={{
- backgroundImage:
- "radial-gradient(circle at 15% 10%, rgba(3,139,254,.18), transparent 32%), radial-gradient(circle at 85% 12%, rgba(234,67,53,.14), transparent 28%), radial-gradient(circle at 50% 85%, rgba(168,85,247,.12), transparent 36%)",
- }}
- />
+ <div className="absolute inset-0 opacity-[0.35] page-aurora" />
  </div>
 
  <Navbar />

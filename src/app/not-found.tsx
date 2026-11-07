@@ -82,13 +82,7 @@ export default function NotFound() {
  <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950 text-white">
  {/* Sfondo sfumato e ambient glow */}
  <div className="pointer-events-none fixed inset-0 z-0">
- <div
- className="absolute inset-0 opacity-70"
- style={{
- backgroundImage:
- "radial-gradient(ellipse 60% 45% at 50% 30%, rgba(3, 139, 254, 0.18) 0%, transparent 70%), radial-gradient(ellipse 50% 35% at 80% 70%, rgba(168, 85, 247, 0.12) 0%, transparent 60%)",
- }}
- />
+ <div className="absolute inset-0 opacity-70 page-aurora" />
  <div
  className="absolute inset-0"
  style={{
@@ -134,7 +128,7 @@ export default function NotFound() {
  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
  <Link
  href="/"
- className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-brand-500 to-[#0066cc] px-6 py-3 text-sm font-bold text-white transition-colors active:scale-[0.98]"
+ className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-brand-500 to-secondary-700 px-6 py-3 text-sm font-bold text-white transition-colors active:scale-[0.98]"
  >
  <Home size={16} />
  {copy.homeBtn}

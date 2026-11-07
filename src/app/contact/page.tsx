@@ -81,13 +81,7 @@ export default function ContactPage() {
  return (
  <main className="relative min-h-dvh overflow-hidden dark-gradient-main">
  {/* Sfondo decorativo — stesso linguaggio visivo dell'hero */}
- <div
- className="absolute inset-0 opacity-[0.35] pointer-events-none select-none"
- style={{
- backgroundImage:
- "radial-gradient(circle at 10% 20%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,.15), transparent 26%), radial-gradient(circle at 50% 95%, rgba(168,85,247,.10), transparent 36%)",
- }}
- />
+ <div className="absolute inset-0 opacity-[0.35] pointer-events-none select-none page-aurora" />
 
  <Navbar />
 

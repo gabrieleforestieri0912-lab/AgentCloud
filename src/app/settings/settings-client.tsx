@@ -319,7 +319,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  {/* Dati */}
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-white">
- <Database size={16} className="text-sky-400" />
+ <Database size={16} className="text-secondary-500" />
  {dict.chat.settingsData}
  </h2>
  <p className="mt-2 text-sm text-neutral-400">

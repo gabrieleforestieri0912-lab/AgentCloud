@@ -52,13 +52,7 @@ export default function FeatureDetailPage({
  <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
- <div
- className="absolute inset-0 opacity-[0.35]"
- style={{
- backgroundImage:
- "radial-gradient(circle at 20% 8%, rgba(3,139,254,.18), transparent 34%), radial-gradient(circle at 85% 12%, rgba(217,70,239,.12), transparent 30%), radial-gradient(circle at 50% 90%, rgba(234,67,53,.10), transparent 36%)",
- }}
- />
+ <div className="absolute inset-0 opacity-[0.35] page-aurora" />
  </div>
 
  <Navbar />

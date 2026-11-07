@@ -95,7 +95,7 @@ export default function SetupPreferences({
  className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6"
  >
  <h3 className="flex items-center gap-2 text-lg font-bold text-white">
- <MessageSquare size={16} className="text-sky-400" />
+ <MessageSquare size={16} className="text-secondary-500" />
  {copy.settings.chat.title}
  </h3>
 

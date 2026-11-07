@@ -13,13 +13,7 @@ export default function DocsLayout({
  {/* Background visual atmosphere */}
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
- <div
- className="absolute inset-0 opacity-[0.35]"
- style={{
- backgroundImage:
- "radial-gradient(circle at 10% 10%, rgba(3,139,254,.15), transparent 30%), radial-gradient(circle at 90% 15%, rgba(168,85,247,.10), transparent 28%), radial-gradient(circle at 50% 85%, rgba(3,139,254,.08), transparent 40%)",
- }}
- />
+ <div className="absolute inset-0 opacity-[0.35] page-aurora" />
  </div>
 
  <Navbar />

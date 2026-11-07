@@ -163,7 +163,7 @@ export default function ApiKeys() {
  return (
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-white">
- <KeyRound size={16} className="text-cyan-400" />
+ <KeyRound size={16} className="text-secondary-500" />
  {t.title}
  </h3>
  <p className="mt-2 text-sm text-neutral-400">{t.desc}</p>
@@ -238,7 +238,7 @@ export default function ApiKeys() {
  <div className="min-w-0">
  <p className="truncate text-sm font-bold text-white">
  {k.name}{" "}
- <span className="ml-1 rounded-full bg-cyan-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-cyan-300">
+ <span className="ml-1 rounded-full bg-secondary-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-secondary-500">
  {k.agent_slug ?? t.scopeAllShort}
  </span>
  </p>

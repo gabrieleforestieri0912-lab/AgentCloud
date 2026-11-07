@@ -67,13 +67,7 @@ export default async function SecurityPage() {
 
  {/* Hero */}
  <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
- <div
- className="pointer-events-none absolute inset-0 select-none"
- style={{
- backgroundImage:
- "radial-gradient(circle at 20% 0%, rgba(5,150,105,0.10), transparent 45%), radial-gradient(circle at 85% 10%, rgba(3,139,254,0.06), transparent 50%)",
- }}
- />
+ <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
  <div className="relative mx-auto max-w-4xl">
  <Link
  href="/"

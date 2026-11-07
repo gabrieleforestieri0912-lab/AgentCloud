@@ -96,7 +96,7 @@ export const BUNDLES: Bundle[] = [
     description: "Supporto clienti, prenotazioni, email e assistente personale: automatizza le operazioni quotidiane.",
     longDescription: "Il bundle per chi vuole liberare tempo dalle attività ripetitive. Support Agent per i ticket, Calendar per gli appuntamenti, Email Manager per la posta e Personal Assistant per la produttività.",
     agentSlugs: OPERATIONS_SLUGS,
-    accent: "from-cyan-500 to-blue-500",
+    accent: "from-secondary-500 to-secondary-700",
     icon: "wrench",
     badge: "Save more",
     pricing: calcPricing(totalMonthlyPrice(OPERATIONS_SLUGS)),

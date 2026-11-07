@@ -61,7 +61,7 @@ type DashboardChartsProps = {
 };
 
 const PIE_COLORS = [
- "#6366f1", // indigo
+ "var(--ac-chart-secondary)", // secondario (blu del logo)
  "#8b5cf6", // violet
  "#ec4899", // pink
  "#f43f5e", // rose
@@ -69,8 +69,8 @@ const PIE_COLORS = [
  "#eab308", // yellow
  "#22c55e", // green
  "#14b8a6", // teal
- "#06b6d4", // cyan
- "#3b82f6", // blue
+ "var(--ac-chart-secondary-2)", // secondario profondo
+ "var(--ac-chart-secondary)", // secondario
 ];
 
 function formatCurrency(cents: number, locale: Locale) {
@@ -277,7 +277,7 @@ export default function DashboardCharts({
  <Bar
  dataKey="runs"
  name={dc.runs}
- fill="#6366f1"
+ fill="var(--ac-chart-secondary)"
  radius={[6, 6, 0, 0]}
  />
  </BarChart>

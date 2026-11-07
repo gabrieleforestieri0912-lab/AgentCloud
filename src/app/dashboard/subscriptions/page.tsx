@@ -99,7 +99,7 @@ export default async function SubscriptionsPage() {
  <div key={s.agent_slug} className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
  <p className="text-sm font-bold text-white">{s.agent_slug}</p>
  <p className="text-xs text-emerald-300 flex items-center gap-1"><Calendar size={12} /> {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)} · {dict.subscriptionsPage.nextRenewal} {formatDate(s.current_period_end)}</p>
- {!!(s.config as Record<string, unknown>)?.paypal && <span className="mt-1 inline-flex rounded-full bg-blue-500/15 px-2 py-0.5 text-xs font-bold text-blue-300">PayPal</span>}
+ {!!(s.config as Record<string, unknown>)?.paypal && <span className="mt-1 inline-flex rounded-full bg-secondary-500/15 px-2 py-0.5 text-xs font-bold text-secondary-500">PayPal</span>}
  {!!(s.config as Record<string, unknown>)?.stripeSubscriptionItemId && <span className="ml-1 inline-flex rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-bold text-violet-300">Stripe</span>}
  </div>
  ))}

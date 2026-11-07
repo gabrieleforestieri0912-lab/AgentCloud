@@ -66,13 +66,7 @@ export default async function AgentsPage() {
  (z-0) restano visibili sopra il gradiente e sotto il contenuto (z-10). */}
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
- <div
- className="absolute inset-0 opacity-[0.35]"
- style={{
- backgroundImage:
- "radial-gradient(circle at 15% 10%, rgba(3,139,254,.18), transparent 32%), radial-gradient(circle at 85% 12%, rgba(234,67,53,.14), transparent 28%), radial-gradient(circle at 50% 85%, rgba(168,85,247,.12), transparent 36%)",
- }}
- />
+ <div className="absolute inset-0 opacity-[0.35] page-aurora" />
  </div>
 
  <Navbar marketplaceAgents={navAgents} />
@@ -149,13 +143,7 @@ export default async function AgentsPage() {
  {/* CTA agente personalizzato — ben visibile per chi non trova ciò
  they need know we'll build it for them. */}
  <div className="relative mt-14 sm:mt-16 overflow-hidden rounded-3xl border border-white/5 bg-neutral-900 p-10 text-center shadow-xl shadow-black/20 sm:p-14">
- <div
- className="pointer-events-none absolute inset-0 select-none"
- style={{
- backgroundImage:
- "radial-gradient(circle at 30% 20%, rgba(3,139,254,0.15), transparent 45%), radial-gradient(circle at 70% 80%, rgba(168,85,247,0.10), transparent 45%)",
- }}
- />
+ <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
  <div className="relative">
  <p className="mb-3 text-sm font-bold text-brand-400">
  {dict.marketplacePage.customTitle}

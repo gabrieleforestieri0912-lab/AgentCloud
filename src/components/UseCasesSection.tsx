@@ -15,7 +15,7 @@ import { AGENTS } from "@/lib/agents";
 
 // Icone e accenti allineati per indice con `dict.useCases.items`.
 const CASE_ICONS = [ShoppingBag, CalendarDays, UserPlus, Star];
-const CASE_ACCENTS = ["bg-green-500", "bg-cyan-500", "bg-orange-500", "bg-amber-500"];
+const CASE_ACCENTS = ["bg-green-500", "bg-secondary-500", "bg-orange-500", "bg-amber-500"];
 const CASE_SLUGS = ["shopify-agent", "calendar-booking", "lead-capture", "reviews-agent"];
 
 export default function UseCasesSection() {
