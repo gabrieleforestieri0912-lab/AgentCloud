@@ -25,6 +25,17 @@
   --color-brand-900: #001c33;
   --color-brand-950: #000e1a;
 
+  /* Palette secondaria, presa dal logo. Quattro gradini soli: il brand
+     azzurro resta il primario e non viene sostituito. Ruoli:
+       950 sfondi profondi · 900 superfici elevate (card, sezioni)
+       700 bordi, hover, bottoni secondari · 500 accenti, link, focus ring.
+     Nel tema scuro il primario resta `brand-*`: i secondari vestono le
+     superfici e gli highlight, non le CTA. */
+  --color-secondary-950: #041b3d;
+  --color-secondary-900: #08305e;
+  --color-secondary-700: #0a5a8f;
+  --color-secondary-500: #12a5d6;
+
   --color-pink-50: #fef2f7;
   --color-pink-100: #fde6f0;
   --color-pink-200: #fbcee1;
@@ -366,6 +377,13 @@ html.light {
   --ac-azure-fill-hover: #027ae0;
   --ac-azure-soft: rgba(3, 139, 254, 0.08);
   --ac-azure-line: rgba(3, 139, 254, 0.22);
+  /* Secondari: sul chiaro la scala si ribalta. Le superfici tornano carta,
+     l'accento vive nell'inchiostro. 500 com'è non è leggibile su bianco
+     (2.77:1), quindi testo, link e bordi usano 700 (7.12:1). */
+  --ac-secondary: var(--color-secondary-700);
+  --ac-secondary-ink: var(--color-secondary-950);
+  --ac-secondary-soft: color-mix(in srgb, var(--color-secondary-500) 10%, transparent);
+  --ac-secondary-line: color-mix(in srgb, var(--color-secondary-700) 28%, transparent);
   --ac-card-shadow: 0 1px 2px rgba(47, 51, 64, 0.04), 0 12px 28px -18px rgba(47, 51, 64, 0.10);
   --ac-card-shadow-hover: 0 2px 6px rgba(47, 51, 64, 0.05), 0 16px 36px -18px rgba(3, 139, 254, 0.14);
 }
@@ -1180,6 +1198,71 @@ html.light .shadow-black\/70 { --tw-shadow-color: rgba(47, 51, 64, 0.13) !import
 html.light .decoration-white { text-decoration-color: rgba(47, 51, 64, 0.35) !important; }
 html.light .decoration-brand-300\/40 { text-decoration-color: rgba(3, 139, 254, 0.45) !important; }
 html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(3, 139, 254, 0.55) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   PALETTE SECONDARIA — mapping del tema chiaro
+   I token secondary-* sono pensati per il fondo scuro: 950/900 superfici,
+   700 bordi e riempimenti, 500 accento. Sul chiaro la scala si ribalta,
+   con la stessa logica già usata per `.bg-neutral-*`: le superfici
+   tornano carta e l'accento vive nell'inchiostro (700, 7.12:1 sul bianco).
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Superfici profonde → pagina e carta */
+html.light .bg-secondary-950 { background-color: var(--ac-page) !important; }
+html.light .bg-secondary-900 {
+  background: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%) !important;
+  border-color: var(--ac-line) !important;
+  box-shadow: var(--ac-card-shadow) !important;
+}
+html.light .bg-secondary-900\/95,
+html.light .bg-secondary-900\/90,
+html.light .bg-secondary-900\/80 {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+}
+
+/* Riempimenti pieni: 700 porta testo bianco (7.31:1), 500 porta inchiostro */
+html.light .bg-secondary-700 { background-color: var(--ac-secondary) !important; }
+html.light .bg-secondary-500 { background-color: var(--color-secondary-500) !important; }
+html.light :is(.bg-secondary-700):is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70),
+html.light :is(.bg-secondary-700) :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70),
+html.light :is(.bg-secondary-700) svg { color: #ffffff !important; }
+html.light :is(.bg-secondary-500) :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70),
+html.light :is(.bg-secondary-500) svg { color: var(--ac-secondary-ink) !important; }
+
+/* Velature: sul chiaro più presenti, come le tinte brand */
+html.light .bg-secondary-500\/10 { background-color: color-mix(in srgb, var(--color-secondary-500) 10%, transparent) !important; }
+html.light .bg-secondary-500\/15 { background-color: color-mix(in srgb, var(--color-secondary-500) 13%, transparent) !important; }
+html.light .bg-secondary-500\/20 { background-color: color-mix(in srgb, var(--color-secondary-500) 16%, transparent) !important; }
+
+/* Testo: 500 e 700 collassano sull'inchiostro leggibile */
+html.light .text-secondary-500,
+html.light .text-secondary-700 { color: var(--ac-secondary) !important; }
+html.light .text-secondary-900 { color: var(--ac-ink) !important; }
+
+/* Bordi e anelli */
+html.light .border-secondary-700,
+html.light .border-secondary-500,
+html.light .border-secondary-500\/50,
+html.light .border-secondary-500\/40,
+html.light .border-secondary-500\/20 { border-color: var(--ac-secondary-line) !important; }
+html.light .ring-secondary-500,
+html.light .ring-secondary-500\/40 { --tw-ring-color: var(--ac-secondary-line) !important; }
+html.light .focus\:border-secondary-500:focus { border-color: var(--ac-secondary) !important; }
+
+/* Gradienti: le superfici 900→950 si invertono, l'accento resta com'è */
+html.light .from-secondary-900,
+html.light .from-secondary-950 { --tw-gradient-from: #fbfcfe !important; }
+html.light .to-secondary-900,
+html.light .to-secondary-950 { --tw-gradient-to: #eef0f5 !important; }
+
+/* Hover */
+html.light .hover\:bg-secondary-500:hover { background-color: var(--ac-secondary) !important; }
+html.light .hover\:bg-secondary-700:hover { background-color: var(--color-secondary-900) !important; }
+html.light .hover\:text-secondary-500:hover { color: var(--ac-secondary) !important; }
+html.light .group:hover .group-hover\:text-secondary-500 { color: var(--ac-secondary) !important; }
+html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: color-mix(in srgb, var(--color-secondary-500) 16%, transparent) !important; }
 
 /* ═══════════════════════════════════════════════════════════════════
    RESPONSIVE OVERRIDES
