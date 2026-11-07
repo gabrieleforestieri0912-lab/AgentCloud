@@ -154,10 +154,27 @@ export async function POST(req: Request) {
     if (agentId && AGENT_RUNTIME[agentId]) {
       resolvedModel = AGENT_RUNTIME[agentId].model;
     }
-    const finalModel =
-      resolvedModel && resolvedModel.startsWith("claude")
-        ? resolvedModel
-        : (process.env.AGENT_LLM_MODEL || "claude-sonnet-5");
+    // ── Guardrail input (Pilastro 3) per agenti del marketplace ─────────────
+    // Blocco preventivo: se l'agente ha un manifest e l'input viola la policy,
+    // rifiuta prima di consumare token o toccare il provider.
+    if (agentId) {
+      const { getManifest } = await import("@/lib/core/manifest-registry");
+      const { checkInput } = await import("@/lib/core/guardrail");
+      const manifest = getManifest(agentId);
+      if (manifest) {
+        const userText = (messages as unknown[])
+          .map((m) => (m as { content?: unknown }).content)
+          .filter((c) => typeof c === "string")
+          .join(" ");
+        const gr = checkInput(userText, manifest.guardrailPolicy);
+        if (!gr.allowed) {
+          return Response.json(
+            { error: "request blocked by guardrail", code: gr.reason },
+            { status: 400 },
+          );
+        }
+      }
+    }
 
     const conversationMessages: LLMMessage[] = (messages as unknown[]).map(
       (m) => {
