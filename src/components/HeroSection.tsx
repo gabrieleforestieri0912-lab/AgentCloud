@@ -27,7 +27,6 @@ import {
 } from "@/components/ChatAttachments";
 import { buildVisionText, composeUserContent, toVisionBlocks } from "@/lib/chat-attachments";
 import type { ChatAttachment } from "@/lib/chat-attachments";
-import { expandedHeroChip } from "@/lib/i18n/hero-chips";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 
@@ -63,7 +62,7 @@ function heroId() {
 const DEMO_LIMIT = 5;
 
 export default function HeroSection() {
- const { dict, locale } = useLanguage();
+ const { dict } = useLanguage();
  const attachLabels = chatAttachLabels(dict);
  const attach = useChatAttachments();
  const [input, setInput] = useState("");
@@ -117,18 +116,6 @@ export default function HeroSection() {
  const remaining = demoQuota
  ? demoQuota.remaining
  : Math.max(0, DEMO_LIMIT - userCount);
-
- // Frasi estese per i chip di suggerimento: la mappa vive in
- // src/lib/i18n/hero-chips.ts, condivisa con la chat completa (/chat) che
- // mostra gli stessi chip con lo stesso comportamento.
- function getExpandedChip(chip: string): string {
- return expandedHeroChip(
- locale,
- chips,
- chip,
- t(dict.hero.askAboutChip, { chip }),
- );
- }
 
  // Auto-resize della textarea
  useEffect(() => {
@@ -393,14 +380,6 @@ export default function HeroSection() {
  }
  }
 
- function handleChipClick(text: string) {
- const expanded = getExpandedChip(text);
- // Inserisce solo il testo nell'input, senza inviare subito
- setInput(expanded);
- // Focus sull'input così l'utente può modificare/inviare
- setTimeout(() => textareaRef.current?.focus(), 0);
- }
-
  // Salva una conversazione demo conclusa nella lista cronologia importata da /chat.
  function saveToChatHistory(conversation: HeroMessage[]) {
  if (conversation.length === 0) return;
@@ -446,8 +425,6 @@ export default function HeroSection() {
  textareaRef.current?.focus();
  }
 
- const chips = dict.hero.chips;
-
  const hasStreamedContent = messages.some(
  (m) => m.role === "assistant" && m.content.length > 0,
  );
@@ -461,9 +438,9 @@ export default function HeroSection() {
  className={`relative overflow-hidden px-4 sm:px-6 flex items-center justify-center ${
  hasMessages
  ? "h-dvh py-6 sm:py-10 lg:py-12"
- // A riposo la sezione può superare il viewport: con un altezza
- // fissa il contenuto (chips dei suggerimenti) veniva tagliato da
- // un bordo netto e non raggiungibile con lo scroll.
+ // A riposo la sezione può superare il viewport: con un'altezza
+ // fissa il contenuto veniva tagliato da un bordo netto e non
+ // raggiungibile con lo scroll.
  : "min-h-dvh pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-20 lg:pb-28"
  }`}
  // Stato chat + tastiera aperta: altezza esplicita alla parte visibile
@@ -861,33 +838,6 @@ export default function HeroSection() {
  )}
  </motion.div>
 
- {/* ── Pulsanti a pillola (suggerimenti) ── */}
- {!hasMessages && (
- <div className="mt-8 flex flex-col items-center gap-3.5 pb-10 sm:pb-14">
- <div className="flex flex-wrap justify-center gap-3">
- {chips.slice(0, 3).map((chip) => (
- <button
- key={chip}
- onClick={() => handleChipClick(chip)}
- className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-colors cursor-pointer animate-fade-in"
- >
- {chip}
- </button>
- ))}
- </div>
- <div className="flex flex-wrap justify-center gap-3">
- {chips.slice(3).map((chip) => (
- <button
- key={chip}
- onClick={() => handleChipClick(chip)}
- className="px-4.5 py-2 bg-neutral-900/60 backdrop-blur-xl hover:bg-neutral-800 border border-white/10 hover:border-brand-500/50 text-sm font-semibold text-neutral-300 hover:text-white rounded-full shadow-sm transition-colors cursor-pointer animate-fade-in"
- >
- {chip}
- </button>
- ))}
- </div>
- </div>
- )}
  {hasMessages && !isAuthed && (
  <p className="mt-3 text-center text-xs font-semibold text-neutral-500">
  {remaining > 0

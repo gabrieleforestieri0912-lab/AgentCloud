@@ -18,6 +18,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         text: "The landing FAQ now shows seven core questions instead of a long list.",
         tag: "Improved",
       },
+      {
+        text: "The hero no longer shows suggestion pills under the input: you just type your own question.",
+        tag: "Improved",
+      },
     ],
   },
   {
