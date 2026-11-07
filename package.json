@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "lint:naming": "node check-naming.mjs",
+    "eval": "vitest run --config vitest.eval.config.mts",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && node scripts/safe-deploy.mjs",
     "deploy:publish": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
