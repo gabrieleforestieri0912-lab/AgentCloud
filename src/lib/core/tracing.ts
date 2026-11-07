@@ -39,15 +39,36 @@ export class Tracer {
   }
 }
 
-const SECRET_KEYS = /token|secret|password|apikey|authorization/i;
-function scrub(obj: Record<string, unknown>): Record<string, unknown> {
+const SECRET_KEYS = /token|secret|password|apikey|authorization|cookie|credential/i;
+export function scrubAttributes(obj: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(obj)) {
     if (SECRET_KEYS.test(k)) out[k] = "[REDACTED]";
-    else if (typeof v === "string" && v.length > 500) out[k] = v.slice(0, 500) + "…";
+    else if (typeof v === "string") out[k] = scrubPii(v).slice(0, 500);
     else out[k] = v;
   }
   return out;
+}
+const scrub = scrubAttributes;
+
+/**
+ * Copia di un trace pronta per la persistenza: nessun attributo segreto,
+ * nessuna PII evidente, stringhe troncate. Il chiamante non può bypassarla.
+ */
+export function sanitizeTrace(trace: Trace): Trace {
+  return {
+    traceId: trace.traceId,
+    tenantId: trace.tenantId,
+    agentId: trace.agentId,
+    startedAt: trace.startedAt,
+    spans: trace.spans.map((s) => ({
+      name: s.name,
+      startMs: s.startMs,
+      endMs: s.endMs,
+      attributes: scrubAttributes(s.attributes ?? {}),
+      error: s.error ? scrubPii(s.error).slice(0, 200) : undefined,
+    })),
+  };
 }
 
 export function scrubPii(text: string): string {
