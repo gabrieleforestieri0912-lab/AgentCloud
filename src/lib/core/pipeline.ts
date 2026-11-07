@@ -28,7 +28,7 @@ export interface PipelineResult {
   traceId: string;
 }
 
-const cache = new ExactCache<string>(300_000);
+export const sharedExactCache = new ExactCache<string>(300_000);
 
 export async function runPipeline(input: PipelineInput): Promise<PipelineResult> {
   const tracer = new Tracer(input.tenantId, input.agentId);
@@ -46,7 +46,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   const model = input.model ?? (complexity === "simple" ? "claude-haiku" : complexity === "medium" ? "claude-sonnet" : "claude-opus");
 
   const cacheKey = buildExactCacheKey({ tenantId: input.tenantId, agentId: input.agentId, model, prompt: input.userText, docVersion: input.docVersion ?? "v0" });
-  const cached = cache.get(cacheKey);
+  const cached = sharedExactCache.get(cacheKey);
   if (cached) {
     tracer.span("cache", { hit: true }).end();
     return { allowed: true, answer: cached, cacheHit: true, model, traceId: tracer.traceId };
@@ -75,7 +75,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     return { allowed: false, reason: outCheck.reason, cacheHit: false, model, traceId: tracer.traceId };
   }
 
-  cache.set(cacheKey, answer);
+  sharedExactCache.set(cacheKey, answer);
   tracer.span("output", { length: answer.length }).end();
   return { allowed: true, answer, citations, cacheHit: false, model, traceId: tracer.traceId };
 }

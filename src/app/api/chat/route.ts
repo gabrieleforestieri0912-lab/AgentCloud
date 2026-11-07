@@ -354,8 +354,30 @@ export async function POST(req: Request) {
           send({ type: "text", content: word }),
         );
 
+        // ── Cache esatta (Pilastro 4) per agenti del marketplace ─────────────
+        if (agentId) {
+          try {
+            const { getManifest } = await import("@/lib/core/manifest-registry");
+            const manifest = getManifest(agentId);
+            if (manifest) {
+              const { sharedExactCache } = await import("@/lib/core/pipeline");
+              const { buildExactCacheKey } = await import("@/lib/core/cache-router");
+              const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: "v0" });
+              const cached = sharedExactCache.get(key);
+              if (cached) {
+                send({ type: "text", content: cached });
+                send({ type: "done", quota: null });
+                try { controller.close(); } catch {}
+                return;
+              }
+            }
+          } catch (e) {
+            console.error("cache check error:", e);
+          }
+        }
+
         try {
-          // Loop dei tool: il modello può chiedere di LEGGERE una pagina
+          // Loop dei tool il modello può chiedere di LEGGERE una pagina
           // (scrape_page) prima di rispondere — è quello che rende possibile
           // analizzare un link che l'utente incolla. Prima questa route
           // passava `tools: []`, quindi in chat nessun link era leggibile.
@@ -595,6 +617,22 @@ export async function POST(req: Request) {
                 ip: ip ?? undefined,
                 guestUsed: guestUsed === null ? null : guestUsed + 1,
               });
+          // Salva in cache esatta per agenti del marketplace.
+          if (agentId) {
+            try {
+              const { getManifest } = await import("@/lib/core/manifest-registry");
+              const manifest = getManifest(agentId);
+              if (manifest) {
+                const { sharedExactCache } = await import("@/lib/core/pipeline");
+                const { buildExactCacheKey } = await import("@/lib/core/cache-router");
+                const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: "v0" });
+                sharedExactCache.set(key, response.text);
+              }
+            } catch (e) {
+              console.error("cache set error:", e);
+            }
+          }
+
           send({
             type: "done",
             quota: quota
