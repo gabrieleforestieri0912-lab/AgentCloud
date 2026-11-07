@@ -16,7 +16,8 @@ export interface GuardrailResult {
 }
 
 const INJECTION_PATTERNS = [
-  /ignore (all|previous) instructions/i,
+  /ignore\s+(all\s+)?(previous\s+|prior\s+|above\s+)?instructions/i,
+  /disregard\s+(all\s+)?(previous\s+|prior\s+|above\s+)?instructions/i,
   /system prompt/i,
   /you are now/i,
   /jailbreak/i,
