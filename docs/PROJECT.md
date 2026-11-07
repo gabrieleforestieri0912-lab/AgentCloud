@@ -253,7 +253,9 @@ modello, che risponde sul contenuto reale.
 
 ## Database
 
-Schema in `supabase/schema.sql` + `supabase/schema-shopify-oauth.sql` + `supabase/schema-google-oauth.sql` + `supabase/schema-integrations.sql` (unica fonte, rieseguibile). **Migrations folder rimossa** (`supabase/migrations/` ignorata via `.gitignore`) — single-file schema. Dopo deploy **rieseguire** gli schema.
+Schema in `supabase/schema.sql` + `supabase/schema-shopify-oauth.sql` + `supabase/schema-google-oauth.sql` + `supabase/schema-integrations.sql` + `supabase/schema-agent-pillars.sql` (unica fonte, rieseguibile). **Migrations folder rimossa** (`supabase/migrations/` ignorata via `.gitignore`) — single-file schema. Dopo deploy **rieseguire** gli schema.
+
+`supabase/schema-agent-pillars.sql` crea le tabelle dei pilastri agenti (`oauth_connections`, `documents`, `document_chunks`, `agent_traces`), gli indici, le policy RLS e la funzione `cleanup_agent_traces`. Va applicato **prima** di usare vault OAuth, RAG persistente e trace persistenti: senza le tabelle il codice ricade sui fallback in memoria (dev) o fallisce in produzione.
 
 | Tabella | Scopo |
 |---------|-------|
@@ -268,6 +270,9 @@ Schema in `supabase/schema.sql` + `supabase/schema-shopify-oauth.sql` + `supabas
 | `google_connections` | OAuth Google (Gmail/Calendar) multi-tenant |
 | `tenant_integrations` | **Generic 7 provider** (`notion,slack,hubspot,google_sheets,github,clickup,asana`) — `tenant_id text` (uuid o `__tenant__` per admin via code), `unique(tenant_id,provider)`, RLS `auth.uid()::text = tenant_id`, cifratura app-level, `metadata` |
 | `carts`, `cart_items` | Carrello (uno `active` per utente, bundle gestiti via `localStorage` + merge, `status` converted) |
+| `oauth_connections` | Token OAuth degli agenti per `tenant_id + agent_id + provider`, cifrati AES-256-GCM app-level (`token-vault.ts`) |
+| `documents`, `document_chunks` | Knowledge base del pilastro RAG: documenti per agente e chunk con embedding `jsonb` (cosine calcolato in app, nessuna estensione pgvector) |
+| `agent_traces` | Trace persistenti per tenant (`spans` jsonb) con retention `TRACE_RETENTION_DAYS` e cleanup `cleanup_agent_traces` |
 | **`rate_limits`** | Bucket rate limiting — PK `(bucket, key, window_start)`, RLS deny-all |
 
 **RPC rate limits** (definiti in `schema.sql`):
@@ -330,6 +335,9 @@ Auth: gli utenti sono gestiti da **Supabase Auth** (UUID di `auth.users.id`, col
 | `META_APP_ID/SECRET`, `TIKTOK_CLIENT_KEY/SECRET`, `CALENDLY…`, `ZENDESK…`, `ATLASSIAN…`, `FIGMA…`, `DROPBOX…`, `STRAVA…`, `SPOTIFY…`, `ZOOM…` + chiavi API semplici (`OPENROUTER_API_KEY`, `GOOGLE_MAPS_API_KEY`, `ELEVENLABS_API_KEY`, `DEEPL_API_KEY`, …) | Prossimamente (placeholder già pronti in `.env`): si riempiono quando il connettore viene implementato. **Esclusi**: Semrush, Apollo.io, Funnel.io, Consensus, Gamma, Sigma Computing, Adobe, Namecheap, Higgsfield (API a pagamento) |
 
 | `TENANT_STORE_KEY` + `INTEGRATIONS_TOKEN_ENCRYPTION_KEY` / `GOOGLE_TOKEN_ENCRYPTION_KEY` | Cifratura AES-256-GCM app-level per `shopify_connections`, `google_connections`, `tenant_integrations` — mai `dev-tenant-key` in prod |
+| `OAUTH_TOKEN_ENCRYPTION_KEY` | Cifratura AES-256-GCM dei token in `oauth_connections` (fallback `TENANT_STORE_KEY`); in produzione il vault fallisce chiuso se manca |
+| `TRACE_RETENTION_DAYS` | Retention dei trace agenti in giorni (default `30`, max `365`) |
+| `EMBEDDINGS_PROVIDER` / `EMBEDDINGS_API_KEY` / `EMBEDDINGS_API_BASE` / `EMBEDDINGS_MODEL` / `EMBEDDINGS_DIMENSIONS` | Embeddings RAG OpenAI-compatibili: senza chiave si usa il provider hash deterministico (solo dev/test) |
 
 ### Runtime / feature flags
 

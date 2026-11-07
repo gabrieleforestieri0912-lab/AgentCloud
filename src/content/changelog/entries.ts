@@ -2,6 +2,37 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-07-agent-pillars",
+    date: "November 7, 2026",
+    isoDate: "2026-11-07",
+    title: "Agent Foundations: Secure Connections, Knowledge and Traces",
+    summary:
+      "The five pillars behind every agent are now real: encrypted OAuth connections with automatic refresh, persistent knowledge bases used in chat, sanitized traces with retention, least-privilege manifests for all 26 agents, and a permanent evaluation suite.",
+    tags: ["New", "Security", "Improved"],
+    changes: [
+      {
+        text: "OAuth connections now perform the full token exchange in the callback, store tokens encrypted with AES-256-GCM, refresh them automatically before expiry, and revoke them on disconnect. Tokens never appear in responses or logs.",
+        tag: "Security",
+      },
+      {
+        text: "Agents can keep a knowledge base: documents are chunked, embedded and retrieved per tenant and agent, and the chat answers with citations from the retrieved context.",
+        tag: "New",
+      },
+      {
+        text: "Agent runs write sanitized traces (secrets, emails and long strings are scrubbed) to Supabase with configurable retention, so a tenant can inspect what happened without exposing credentials.",
+        tag: "New",
+      },
+      {
+        text: "All 26 agent manifests were rewritten with least-privilege scopes and per-agent guardrails, so each agent only asks for the access it actually uses.",
+        tag: "Improved",
+      },
+      {
+        text: "A permanent evaluation suite (npm run eval) covers golden cases, cross-tenant isolation, prompt injection from documents, token leakage and OAuth refresh.",
+        tag: "New",
+      },
+    ],
+  },
+  {
     id: "2026-11-06-unslop-landing",
     date: "November 6, 2026",
     isoDate: "2026-11-06",
