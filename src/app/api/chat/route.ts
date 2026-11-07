@@ -173,6 +173,17 @@ export async function POST(req: Request) {
             { status: 400 },
           );
         }
+        const { rateLimit } = await import("@/lib/rate-limit");
+        const rl = await rateLimit(`agent-${agentId}-tenant`, user.id ?? "anonymous", {
+          limit: manifest.guardrailPolicy.rateLimitPerTenant,
+          windowMs: 60_000,
+        });
+        if (!rl.allowed) {
+          return Response.json(
+            { error: "rate limited", code: "rate_limit_tenant", retryAfter: rl.retryAfterSeconds },
+            { status: 429 },
+          );
+        }
       }
     }
 
