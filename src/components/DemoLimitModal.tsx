@@ -14,17 +14,26 @@ export default function DemoLimitModal({
  open,
  onClose,
  remainingMessages,
+ description,
+ showGuestOption = true,
+ showRedirectNote = true,
 }: {
  open: boolean;
  onClose: () => void;
  remainingMessages?: number;
+ /** Testo alternativo quando la modale serve da invito all'accesso. */
+ description?: string;
+ /** Nasconde "continua come ospite" quando l'accesso è obbligatorio per inviare. */
+ showGuestOption?: boolean;
+ /** Nasconde la nota sul salvataggio quando non c'è ancora una conversazione. */
+ showRedirectNote?: boolean;
 }) {
  const { dict } = useLanguage();
 
  if (!open) return null;
 
  const title = dict.demoLimitModal.signInToContinue;
- const desc = dict.demoLimitModal.usedFreeMessages;
+ const desc = description ?? dict.demoLimitModal.usedFreeMessages;
 
  const loginLabel = dict.demoLimitModal.signIn;
  const signupLabel = dict.demoLimitModal.createAccount;
@@ -70,16 +79,20 @@ export default function DemoLimitModal({
  >
  {signupLabel}
  </Link>
+ {showGuestOption && (
  <button
  onClick={onClose}
  className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
  >
  {continueAsGuest} — {dict.demoLimitModal.exploreDemo}
  </button>
+ )}
  </div>
+ {showRedirectNote && (
  <p className="mt-4 text-center text-xs text-neutral-600">
  {dict.demoLimitModal.redirectNote}
  </p>
+ )}
  </div>
  </div>
  );

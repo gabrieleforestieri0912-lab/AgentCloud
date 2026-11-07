@@ -69,8 +69,8 @@ export default function HeroSection() {
  const [input, setInput] = useState("");
  const [messages, setMessages] = useState<HeroMessage[]>([]);
  const [isTyping, setIsTyping] = useState(false);
- // Sessione/avatar dell'account: l'autenticazione applica il limite di 10
- // messaggi demo solo agli ospiti; l'avatar compare nei messaggi utente.
+ // Sessione/avatar dell'account: gli ospiti possono scrivere nell'input, ma
+ // l'invio apre il popup di accesso; l'avatar compare nei messaggi utente.
  const {
  avatarUrl: accountAvatarUrl,
  name: accountName,
@@ -365,7 +365,13 @@ export default function HeroSection() {
  // gli allegati restano nei chip invece di essere consumati e persi
  // silenziosamente.
  if (!text.trim() && attach.attachments.length === 0) return;
- if (!isAuthed && userCount >= DEMO_LIMIT) {
+ // Gli ospiti possono scrivere, ma l'invio richiede l'accesso: il popup
+ // appare qui (Enter o bottone), non al focus dell'input.
+ if (!isAuthed) {
+ setShowAuthModal(true);
+ return;
+ }
+ if (userCount >= DEMO_LIMIT) {
  setShowLimitModal(true);
  return;
  }
@@ -759,11 +765,6 @@ export default function HeroSection() {
  value={input}
  onChange={setInput}
  onFocus={() => {
- if (!isAuthed) {
- setShowAuthModal(true);
- textareaRef.current?.blur();
- return;
- }
  // A riposo la sezione resta alta come il documento e la
  // tastiera iOS si apre SOPRA il layout: riportare il
  // campo nel terzo centrale della parte visibile lo
@@ -774,7 +775,6 @@ export default function HeroSection() {
  el.scrollIntoView({ block: "center", behavior: "smooth" });
  }, 350);
  }}
- readOnly={!isAuthed}
  onKeyDown={handleKeyDown}
  onPaste={attach.makePaste(attachLabels)}
  placeholder={
@@ -899,7 +899,13 @@ export default function HeroSection() {
  </div>
 
  <DemoLimitModal open={showLimitModal} onClose={() => setShowLimitModal(false)} />
- <DemoLimitModal open={showAuthModal} onClose={() => setShowAuthModal(false)} />
+ <DemoLimitModal
+ open={showAuthModal}
+ onClose={() => setShowAuthModal(false)}
+ description={dict.demoLimitModal.signInToSend}
+ showGuestOption={false}
+ showRedirectNote={false}
+ />
  </section>
  );
 }

@@ -712,27 +712,10 @@ cta: {
     badge: "FAQ",
     titleA: "Domande",
     titleB: "frequenti",
-stillQuestions: "Hai ancora domande?",
+    stillQuestions: "Hai ancora domande?",
     contactSupport: "Contatta il supporto",
     docsSearch: "Cerca nella documentazione",
-    extra: [
-      {
-        q: "Posso collegare il mio negozio Shopify?",
-        a: "Sì: dalla pagina Integrazioni (o scrivendo “collega Shopify” in chat) colleghi il tuo negozio in 2 click — bastano l’URL del negozio e l’autorizzazione, nessuna chiave da copiare.",
-      },
-      {
-        q: "Cosa significano i “5 messaggi gratis al giorno”?",
-        a: "Ogni giorno hai 5 messaggi gratuiti da usare come vuoi, su qualsiasi agente: il contatore è unico e condiviso tra tutti gli agenti — non sono 5 per agente. Si azzera ogni notte a mezzanotte, senza carta di credito. Se ti servono conversazioni illimitate, puoi sbloccarle con l'abbonamento (€4,99–€9,99 al mese).",
-      },
-      {
-        q: "I miei dati sono al sicuro?",
-        a: "Sì: ogni account vede solo i propri dati, le connessioni ai tuoi servizi (Google, Microsoft 365 e gli altri) sono cifrate e revocabili in un click, e puoi esportare o cancellare tutto dalle impostazioni quando vuoi. Dettagli in /privacy e /terms.",
-      },
-      {
-        q: "Quali integrazioni sono disponibili?",
-        a: "Già disponibili: Gmail, Google Calendar, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce e Microsoft 365 (Word, Excel, PowerPoint, OneNote). Shopify, Mailchimp e altre app sono in arrivo — vedi /integrations.",
-      },
-    ],
+    extra: [],
     items: [
       {
         q: "Cos'è AgentCloud?",
@@ -747,24 +730,20 @@ stillQuestions: "Hai ancora domande?",
         a: "AgentCloud può automatizzare l'e-commerce Shopify - ricerca prodotti, link al carrello e stato ordini - e l'acquisizione e qualificazione dei lead, con notifiche automatiche al team vendite.",
       },
       {
-        q: "Sono soluzioni pronte all'uso o personalizzate?",
-        a: "Entrambe. Hai accesso ad agenti preconfigurati che puoi attivare subito, più la possibilità di personalizzarli sui tuoi workflow specifici.",
-      },
-      {
-        q: "Come faccio a sapere quale soluzione è giusta per la mia azienda?",
-        a: "Contatta il nostro team: analizziamo i tuoi processi e ti consigliamo gli agenti migliori per le tue esigenze.",
+        q: "Con quali strumenti si integra AgentCloud?",
+        a: "Con gli strumenti che già usi: Shopify, Stripe, Gmail, Google Calendar, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce e Microsoft 365. L'elenco aggiornato è su /integrations.",
       },
       {
         q: "Quanto tempo richiede la configurazione?",
-        a: "La maggior parte degli agenti può essere attivata in poche ore. Le configurazioni più complesse con più integrazioni possono richiedere 1-3 giorni lavorativi.",
+        a: "La maggior parte degli agenti può essere attivata in poche ore. Le configurazioni più complesse con più integrazioni possono richiedere 1-3 giorni lavorativi. Non servono competenze di programmazione.",
       },
       {
-        q: "Con quali strumenti si integra AgentCloud?",
-        a: "AgentCloud si integra con Shopify, Stripe, Slack, Gmail, HubSpot, Notion, Google Sheets e Google Calendar — 8 live, altre 32 in arrivo con badge \u201cIn arrivo\u201d.",
+        q: "Cosa significano i “5 messaggi gratis al giorno”?",
+        a: "Ogni giorno hai 5 messaggi gratuiti da usare come vuoi, su qualsiasi agente: il contatore è unico e condiviso tra tutti gli agenti — non sono 5 per agente. Si azzera ogni notte a mezzanotte, senza carta di credito. Se ti servono conversazioni illimitate, puoi sbloccarle con l'abbonamento (€4,99–€9,99 al mese).",
       },
       {
-        q: "Servono competenze tecniche per usarlo?",
-        a: "No. AgentCloud è progettato per essere accessibile a tutti: non servono competenze di programmazione per configurare e usare i nostri agenti.",
+        q: "I miei dati sono al sicuro?",
+        a: "Sì: ogni account vede solo i propri dati, le connessioni ai tuoi servizi (Google, Microsoft 365 e gli altri) sono cifrate e revocabili in un click, e puoi esportare o cancellare tutto dalle impostazioni quando vuoi. Dettagli in /privacy e /terms.",
       },
     ],
   },
@@ -2531,6 +2510,7 @@ reasons: [
   },
   demoLimitModal: {
     signInToContinue: "Accedi per continuare",
+    signInToSend: "Accedi per inviare la domanda e continuare nella chat completa con tutti i tuoi agenti.",
     demoLimitDesc: "Hai usato i 5 messaggi gratuiti di oggi. Accedi con il tuo account per continuare nella chat completa - la ritroverai già salvata, e i messaggi si ricaricano ogni giorno a mezzanotte.",
     signIn: "Accedi",
     createAccount: "Crea account",
@@ -3483,35 +3463,10 @@ browseMarketplace: "Browse marketplace",
     badge: "FAQ",
     titleA: "Frequently asked",
     titleB: "questions",
-stillQuestions: "Still have questions?",
+    stillQuestions: "Still have questions?",
     contactSupport: "Contact support",
     docsSearch: "Search the documentation",
-    extra: [
-      {
-        q: "Can I connect my Shopify store?",
-        a: "Yes: from the Integrations page (or by typing “connect Shopify” in chat) you link your store in 2 clicks — just the store URL and the authorization, no keys to copy.",
-      },
-      {
-        q: "What happens after the free trial?",
-        a: "After 14 days your account downgrades to the Free plan: 1 agent, 5 messages per day, no autonomous agents. No charge is made unless you choose to subscribe. You can upgrade to Starter, Growth or Scale at any time.",
-      },
-      {
-        q: "Do you support resellers?",
-        a: "Resell agents are in Early Access: Buyer Messages, Listing Writer & Cross-Poster, Repricing, Sourcing & Deal Alerts and Profit & Margin Tracker. Request early access via the contact form. Only official APIs (eBay, Amazon, Etsy, Shopify, WooCommerce) are supported.",
-      },
-      {
-        q: "What is a credit?",
-        a: "A credit is the unit of consumption. 1 credit = 1 handled message. Heavier actions (creating a listing = 3, generating a report = 5) cost more. Plans include a monthly credit allowance; extra credits can be purchased as packs.",
-      },
-      {
-        q: "Is my data safe?",
-        a: "Yes: every account only sees its own data, connections to your services (Google, Microsoft 365 and the others) are encrypted and revocable in one click, and you can export or delete everything from settings whenever you want. Details in /privacy and /terms.",
-      },
-      {
-        q: "Which integrations are available?",
-        a: "Already available: Gmail, Google Calendar, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce and Microsoft 365 (Word, Excel, PowerPoint, OneNote). Shopify, Mailchimp and other apps are coming soon — see /integrations.",
-      },
-    ],
+    extra: [],
     items: [
       {
         q: "What is AgentCloud?",
@@ -3526,24 +3481,20 @@ stillQuestions: "Still have questions?",
         a: "AgentCloud can automate Shopify e-commerce - product search, cart links, and order status - plus lead capture and qualification, with automatic sales notifications.",
       },
       {
-        q: "Are these ready-to-use or custom solutions?",
-        a: "Both. You get access to pre-configured agents you can activate immediately, plus the ability to customize them to your specific workflows.",
-      },
-      {
-        q: "How do I know which solution is right for my business?",
-        a: "Contact our team: we'll analyze your processes and recommend the best agents for your needs.",
+        q: "What tools does AgentCloud integrate with?",
+        a: "With the tools you already use: Shopify, Stripe, Gmail, Google Calendar, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce and Microsoft 365. See /integrations for the current list.",
       },
       {
         q: "How long does setup take?",
-        a: "Most agents can be activated within hours. More complex configurations with multiple integrations may take 1-3 business days.",
+        a: "Most agents can be activated within hours. More complex configurations with multiple integrations may take 1-3 business days. No coding skills are required.",
       },
       {
-        q: "What tools does AgentCloud integrate with?",
-        a: "AgentCloud integrates with Shopify, Stripe, Slack, Gmail, HubSpot, Notion, Google Sheets and Google Calendar — 8 live, 32 more coming soon with \u201cComing soon\u201d badge.",
+        q: "What do the “5 free messages per day” mean?",
+        a: "Every day you get 5 free messages to use as you like, on any agent: the counter is shared across all agents — it is not 5 per agent. It resets every night at midnight, no credit card needed. For unlimited conversations, unlock them with a subscription (€4.99–€9.99 per month).",
       },
       {
-        q: "Do I need technical skills to use it?",
-        a: "No. AgentCloud is designed to be accessible to everyone. No coding or technical expertise is required to set up and use our agents.",
+        q: "Is my data safe?",
+        a: "Yes: every account only sees its own data, connections to your services (Google, Microsoft 365 and the others) are encrypted and revocable in one click, and you can export or delete everything from settings whenever you want. Details in /privacy and /terms.",
       },
     ],
   },
@@ -5286,6 +5237,7 @@ chat: {
   },
   demoLimitModal: {
     signInToContinue: "Sign in to continue",
+    signInToSend: "Sign in to send your question and continue in the full chat with all your agents.",
     demoLimitDesc: "You've used today's 5 free messages. Sign in to continue in the full chat - your conversation will be waiting there, and the free messages refill every day at midnight.",
     signIn: "Sign in",
     createAccount: "Create account",
@@ -6236,27 +6188,10 @@ browseMarketplace: "Ver el marketplace",
     badge: "FAQ",
     titleA: "Preguntas",
     titleB: "frecuentes",
-stillQuestions: "¿Aún tienes preguntas?",
+    stillQuestions: "¿Aún tienes preguntas?",
     contactSupport: "Contacta con soporte",
     docsSearch: "Busca en la documentación",
-    extra: [
-      {
-        q: "¿Puedo conectar mi tienda de Shopify?",
-        a: "Sí: desde la página de integraciones (o escribiendo «conectar Shopify» en el chat) vinculas tu tienda en 2 clics — solo la URL de la tienda y la autorización, sin claves que copiar.",
-      },
-      {
-        q: "¿Qué significan los «5 mensajes gratis al día»?",
-        a: "Cada día tienes 5 mensajes gratis para usar como quieras, en cualquier agente: el contador es único y compartido entre todos los agentes — no son 5 por agente. Se reinicia cada noche a medianoche, sin tarjeta. Si necesitas conversaciones ilimitadas, desbloquéalas con una suscripción (4,99 €–9,99 € al mes).",
-      },
-      {
-        q: "¿Mis datos están seguros?",
-        a: "Sí: cada cuenta solo ve sus propios datos, las conexiones a tus servicios (Google, Microsoft 365 y los demás) están cifradas y son revocables en un clic, y puedes exportar o borrar todo desde los ajustes cuando quieras. Detalles en /privacy y /terms.",
-      },
-      {
-        q: "¿Qué integraciones están disponibles?",
-        a: "Ya disponibles: Gmail, Google Calendar, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce y Microsoft 365 (Word, Excel, PowerPoint, OneNote). Shopify, Mailchimp y otras apps están próximas — mira /integrations.",
-      },
-    ],
+    extra: [],
     items: [
       {
         q: "¿Qué es AgentCloud?",
@@ -6271,24 +6206,20 @@ stillQuestions: "¿Aún tienes preguntas?",
         a: "AgentCloud puede automatizar el e-commerce de Shopify - búsqueda de productos, enlaces al carrito y estado de pedidos - además de la captura y cualificación de leads, con notificaciones automáticas al equipo de ventas.",
       },
       {
-        q: "¿Son soluciones listas para usar o personalizadas?",
-        a: "Ambas. Tienes acceso a agentes preconfigurados que puedes activar al instante, además de la posibilidad de personalizarlos según tus flujos de trabajo específicos.",
-      },
-      {
-        q: "¿Cómo sé qué solución es la adecuada para mi negocio?",
-        a: "Contacta con nuestro equipo: analizamos tus procesos y te recomendamos los mejores agentes para tus necesidades.",
+        q: "¿Con qué herramientas se integra AgentCloud?",
+        a: "Con las herramientas que ya usas: Shopify, Stripe, Gmail, Google Calendar, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce y Microsoft 365. La lista actualizada está en /integrations.",
       },
       {
         q: "¿Cuánto tiempo requiere la configuración?",
-        a: "La mayoría de los agentes se pueden activar en pocas horas. Las configuraciones más complejas con varias integraciones pueden requerir 1-3 días laborables.",
+        a: "La mayoría de los agentes se pueden activar en pocas horas. Las configuraciones más complejas con varias integraciones pueden requerir 1-3 días laborables. No hacen falta conocimientos de programación.",
       },
       {
-        q: "¿Con qué herramientas se integra AgentCloud?",
-        a: "AgentCloud se integra con Shopify, Stripe, Slack, Gmail, HubSpot, Notion, Google Sheets y Google Calendar — 8 activas y 32 más próximamente con la etiqueta \u201cPróximamente\u201d.",
+        q: "¿Qué significan los «5 mensajes gratis al día»?",
+        a: "Cada día tienes 5 mensajes gratis para usar como quieras, en cualquier agente: el contador es único y compartido entre todos los agentes — no son 5 por agente. Se reinicia cada noche a medianoche, sin tarjeta. Si necesitas conversaciones ilimitadas, desbloquéalas con una suscripción (4,99 €–9,99 € al mes).",
       },
       {
-        q: "¿Hacen falta conocimientos técnicos para usarlo?",
-        a: "No. AgentCloud está diseñado para ser accesible a todo el mundo: no se necesitan conocimientos de programación para configurar y usar nuestros agentes.",
+        q: "¿Mis datos están seguros?",
+        a: "Sí: cada cuenta solo ve sus propios datos, las conexiones a tus servicios (Google, Microsoft 365 y los demás) están cifradas y son revocables en un clic, y puedes exportar o borrar todo desde los ajustes cuando quieras. Detalles en /privacy y /terms.",
       },
     ],
   },
@@ -8029,6 +7960,7 @@ agentsPage: {
   },
   demoLimitModal: {
     signInToContinue: "Inicia sesión para continuar",
+    signInToSend: "Inicia sesión para enviar tu pregunta y continuar en el chat completo con todos tus agentes.",
     demoLimitDesc: "Has usado los 5 mensajes gratuitos de hoy. Inicia sesión para continuar en el chat completo - tu conversación te estará esperando, y los mensajes gratis se recargan cada día a medianoche.",
     signIn: "Iniciar sesión",
     createAccount: "Crear cuenta",
@@ -8982,24 +8914,7 @@ browseMarketplace: "Marktplatz durchsuchen",
     stillQuestions: "Noch Fragen?",
     contactSupport: "Support kontaktieren",
     docsSearch: "Dokumentation durchsuchen",
-    extra: [
-      {
-        q: "Kann ich meinen Shopify-Shop verbinden?",
-        a: "Ja: Über die Seite Integrationen (oder mit „Shopify verbinden“ im Chat) verbindest du deinen Shop in 2 Klicks — nur die Shop-URL und die Freigabe, keine Schlüssel zum Kopieren.",
-      },
-      {
-        q: "Was bedeuten „5 Gratis-Nachrichten pro Tag“?",
-        a: "Jeden Tag hast du 5 kostenlose Nachrichten, die du beliebig auf alle Agenten verteilen kannst: Der Zähler gilt für alle Agenten zusammen — nicht 5 pro Agent. Er wird jede Nacht um Mitternacht zurückgesetzt, keine Kreditkarte nötig. Für unbegrenzte Gespräche gibt es das Abo (4,99 €–9,99 € pro Monat).",
-      },
-      {
-        q: "Sind meine Daten sicher?",
-        a: "Ja: Jedes Konto sieht nur die eigenen Daten, die Verbindungen zu deinen Diensten (Google, Microsoft 365 und andere) sind verschlüsselt und mit einem Klick widerrufbar, und du kannst alles jederzeit in den Einstellungen exportieren oder löschen. Details in /privacy und /terms.",
-      },
-      {
-        q: "Welche Integrationen sind verfügbar?",
-        a: "Bereits verfügbar: Gmail, Google Kalender, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce und Microsoft 365 (Word, Excel, PowerPoint, OneNote). Shopify, Mailchimp und weitere Apps sind demnächst — siehe /integrations.",
-      },
-    ],
+    extra: [],
     items: [
       {
         q: "Was ist AgentCloud?",
@@ -9014,24 +8929,20 @@ browseMarketplace: "Marktplatz durchsuchen",
         a: "AgentCloud automatisiert den Shopify-E-Commerce - Produktsuche, Warenkorb-Links und Bestellstatus - sowie die Erfassung und Qualifizierung von Leads, mit automatischen Benachrichtigungen für den Vertrieb.",
       },
       {
-        q: "Sind das fertige oder individuelle Lösungen?",
-        a: "Beides. Du bekommst vorkonfigurierte Agenten, die du sofort aktivieren kannst, und kannst sie zusätzlich an deine eigenen Workflows anpassen.",
-      },
-      {
-        q: "Woher weiß ich, welche Lösung zu meinem Unternehmen passt?",
-        a: "Kontaktiere unser Team: Wir analysieren deine Prozesse und empfehlen die passenden Agenten für deine Anforderungen.",
+        q: "Mit welchen Tools integriert sich AgentCloud?",
+        a: "Mit den Tools, die du schon nutzt: Shopify, Stripe, Gmail, Google Kalender, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce und Microsoft 365. Die aktuelle Liste findest du unter /integrations.",
       },
       {
         q: "Wie lange dauert die Einrichtung?",
-        a: "Die meisten Agenten lassen sich innerhalb weniger Stunden aktivieren. Komplexere Konfigurationen mit mehreren Integrationen können 1-3 Werktage dauern.",
+        a: "Die meisten Agenten lassen sich innerhalb weniger Stunden aktivieren. Komplexere Konfigurationen mit mehreren Integrationen können 1-3 Werktage dauern. Programmierkenntnisse sind nicht nötig.",
       },
       {
-        q: "Mit welchen Tools integriert sich AgentCloud?",
-        a: "AgentCloud integriert sich mit Shopify, Stripe, Slack, Gmail, HubSpot, Notion, Google Sheets und Google Calendar — 8 live, 32 weitere folgen mit dem Hinweis \u201eDemnächst\u201c.",
+        q: "Was bedeuten „5 Gratis-Nachrichten pro Tag“?",
+        a: "Jeden Tag hast du 5 kostenlose Nachrichten, die du beliebig auf alle Agenten verteilen kannst: Der Zähler gilt für alle Agenten zusammen — nicht 5 pro Agent. Er wird jede Nacht um Mitternacht zurückgesetzt, keine Kreditkarte nötig. Für unbegrenzte Gespräche gibt es das Abo (4,99 €–9,99 € pro Monat).",
       },
       {
-        q: "Brauche ich technische Kenntnisse, um es zu nutzen?",
-        a: "Nein. AgentCloud ist für alle zugänglich: Für die Einrichtung und Nutzung unserer Agenten sind keine Programmierkenntnisse nötig.",
+        q: "Sind meine Daten sicher?",
+        a: "Ja: Jedes Konto sieht nur die eigenen Daten, die Verbindungen zu deinen Diensten (Google, Microsoft 365 und andere) sind verschlüsselt und mit einem Klick widerrufbar, und du kannst alles jederzeit in den Einstellungen exportieren oder löschen. Details in /privacy und /terms.",
       },
     ],
   },
@@ -10772,6 +10683,7 @@ chat: {
   },
   demoLimitModal: {
     signInToContinue: "Anmelden um fortzufahren",
+    signInToSend: "Melde dich an, um deine Frage zu senden und im vollständigen Chat mit allen deinen Agenten weiterzumachen.",
     demoLimitDesc: "Du hast die 5 kostenlosen Nachrichten von heute verwendet. Melde dich an, um im vollständigen Chat fortzufahren - dein Gespräch wird dort auf dich warten, und die Gratis-Nachrichten laden sich jeden Tag um Mitternacht neu.",
     signIn: "Anmelden",
     createAccount: "Konto erstellen",
@@ -11725,24 +11637,7 @@ browseMarketplace: "Parcourir la marketplace",
     stillQuestions: "Vous avez encore des questions ?",
     contactSupport: "Contacter le support",
     docsSearch: "Rechercher dans la documentation",
-    extra: [
-      {
-        q: "Puis-je connecter ma boutique Shopify ?",
-        a: "Oui : depuis la page Intégrations (ou en écrivant « connecter Shopify » dans le chat), vous reliez votre boutique en 2 clics — seulement l’URL de la boutique et l’autorisation, aucune clé à copier.",
-      },
-      {
-        q: "Que signifient les « 5 messages gratuits par jour » ?",
-        a: "Chaque jour, vous avez 5 messages gratuits à utiliser comme vous voulez, sur n'importe quel agent : le compteur est unique et partagé entre tous les agents — ce n'est pas 5 par agent. Il se réinitialise chaque nuit à minuit, sans carte bancaire. Pour des conversations illimitées, débloquez-les avec un abonnement (4,99 €–9,99 € par mois).",
-      },
-      {
-        q: "Mes données sont-elles en sécurité ?",
-        a: "Oui : chaque compte ne voit que ses propres données, les connexions à vos services (Google, Microsoft 365 et les autres) sont chiffrées et révocables en un clic, et vous pouvez exporter ou tout supprimer depuis les paramètres à tout moment. Détails dans /privacy et /terms.",
-      },
-      {
-        q: "Quelles intégrations sont disponibles ?",
-        a: "Déjà disponibles : Gmail, Google Agenda, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce et Microsoft 365 (Word, Excel, PowerPoint, OneNote). Shopify, Mailchimp et d’autres applis arrivent bientôt — voir /integrations.",
-      },
-    ],
+    extra: [],
     items: [
       {
         q: "Qu'est-ce qu'AgentCloud ?",
@@ -11757,24 +11652,20 @@ browseMarketplace: "Parcourir la marketplace",
         a: "AgentCloud peut automatiser l'e-commerce Shopify - recherche de produits, liens panier et statut des commandes - ainsi que la capture et la qualification de leads, avec des notifications automatiques à l'équipe commerciale.",
       },
       {
-        q: "S'agit-il de solutions prêtes à l'emploi ou sur mesure ?",
-        a: "Les deux. Vous accédez à des agents préconfigurés que vous pouvez activer immédiatement, et vous pouvez aussi les personnaliser selon vos workflows.",
-      },
-      {
-        q: "Comment savoir quelle solution convient à mon entreprise ?",
-        a: "Contactez notre équipe : nous analysons vos processus et vous recommandons les meilleurs agents pour vos besoins.",
+        q: "Avec quels outils AgentCloud s'intègre-t-il ?",
+        a: "Avec les outils que vous utilisez déjà : Shopify, Stripe, Gmail, Google Agenda, HubSpot, Notion, Google Sheets, Slack, GitHub, ClickUp, Asana, Google Drive, Airtable, Trello, WooCommerce et Microsoft 365. La liste à jour se trouve sur /integrations.",
       },
       {
         q: "Combien de temps prend la configuration ?",
-        a: "La plupart des agents s'activent en quelques heures. Les configurations plus complexes avec plusieurs intégrations peuvent prendre 1 à 3 jours ouvrés.",
+        a: "La plupart des agents s'activent en quelques heures. Les configurations plus complexes avec plusieurs intégrations peuvent prendre 1 à 3 jours ouvrés. Aucune compétence en programmation n'est nécessaire.",
       },
       {
-        q: "Avec quels outils AgentCloud s'intègre-t-il ?",
-        a: "AgentCloud s'intègre à Shopify, Stripe, Slack, Gmail, HubSpot, Notion, Google Sheets et Google Calendar — 8 actives, 32 autres bientôt disponibles avec le badge \u201cBientôt disponible\u201d.",
+        q: "Que signifient les « 5 messages gratuits par jour » ?",
+        a: "Chaque jour, vous avez 5 messages gratuits à utiliser comme vous voulez, sur n'importe quel agent : le compteur est unique et partagé entre tous les agents — ce n'est pas 5 par agent. Il se réinitialise chaque nuit à minuit, sans carte bancaire. Pour des conversations illimitées, débloquez-les avec un abonnement (4,99 €–9,99 € par mois).",
       },
       {
-        q: "Faut-il des compétences techniques pour l'utiliser ?",
-        a: "Non. AgentCloud est conçu pour être accessible à tous : aucune compétence en programmation n'est nécessaire pour configurer et utiliser nos agents.",
+        q: "Mes données sont-elles en sécurité ?",
+        a: "Oui : chaque compte ne voit que ses propres données, les connexions à vos services (Google, Microsoft 365 et les autres) sont chiffrées et révocables en un clic, et vous pouvez exporter ou tout supprimer depuis les paramètres à tout moment. Détails dans /privacy et /terms.",
       },
     ],
   },
@@ -13515,6 +13406,7 @@ browseMarketplace: "Parcourir la marketplace",
   },
   demoLimitModal: {
     signInToContinue: "Connectez-vous pour continuer",
+    signInToSend: "Connectez-vous pour envoyer votre question et continuer dans le chat complet avec tous vos agents.",
     demoLimitDesc: "Vous avez utilisé les 5 messages gratuits du jour. Connectez-vous pour continuer dans le chat complet - votre conversation vous y attendra, et les messages gratuits se rechargent chaque jour à minuit.",
     signIn: "Se connecter",
     createAccount: "Créer un compte",

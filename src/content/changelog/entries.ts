@@ -2,6 +2,25 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-07-hero-signin",
+    date: "November 7, 2026",
+    isoDate: "2026-11-07",
+    title: "Write First, Sign In to Send",
+    summary:
+      "The hero question box is open to everyone now: you can type your question straight away, and the sign-in prompt appears only when you press Enter or the send button. The landing FAQ is also shorter, with the seven questions that matter most.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "Guests can type in the hero input; pressing Enter or the send button opens the sign-in prompt.",
+        tag: "Improved",
+      },
+      {
+        text: "The landing FAQ now shows seven core questions instead of a long list.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-07-agent-pillars",
     date: "November 7, 2026",
     isoDate: "2026-11-07",
