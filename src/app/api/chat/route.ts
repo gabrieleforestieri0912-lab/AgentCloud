@@ -154,6 +154,13 @@ export async function POST(req: Request) {
     if (agentId && AGENT_RUNTIME[agentId]) {
       resolvedModel = AGENT_RUNTIME[agentId].model;
     }
+    // Il provider richiede sempre un nome modello: se il client non lo manda
+    // e l'agente non ne dichiara uno, si usa il default del backend attivo.
+    const finalModel =
+      resolvedModel ||
+      process.env.XT_MODEL ||
+      process.env.AGENT_LLM_MODEL ||
+      "claude-sonnet-5";
     // ── Guardrail input (Pilastro 3) per agenti del marketplace ─────────────
     // Blocco preventivo: se l'agente ha un manifest e l'input viola la policy,
     // rifiuta prima di consumare token o toccare il provider.
@@ -174,7 +181,7 @@ export async function POST(req: Request) {
           );
         }
         const { rateLimit } = await import("@/lib/rate-limit");
-        const rl = await rateLimit(`agent-${agentId}-tenant`, user.id ?? "anonymous", {
+        const rl = await rateLimit(`agent-${agentId}-tenant`, userId, {
           limit: manifest.guardrailPolicy.rateLimitPerTenant,
           windowMs: 60_000,
         });
@@ -282,6 +289,23 @@ export async function POST(req: Request) {
           }
         };
 
+        // Tracing (Pilastro 5): persistito solo fuori dalla modalità Ghost.
+        // Nessun contenuto della conversazione finisce negli span: solo
+        // lunghezze, conteggi, nomi tool e durate (già sanitizzati a monte).
+        const tracer =
+          agentId && !isEphemeral
+            ? new (await import("@/lib/core/tracing")).Tracer(effectiveTenant, agentId)
+            : null;
+        const finishTrace = async () => {
+          if (!tracer) return;
+          try {
+            const { recordTrace } = await import("@/lib/core/trace-store");
+            await recordTrace(tracer.value);
+          } catch {
+            // Il tracing non deve mai far fallire la risposta.
+          }
+        };
+
         // System prompt: specifico dell'agente quando è indicato un agente,
         // altrimenti costruito dai dati REALI della piattaforma (agenti attivi
         // e conteggi letti dal DB agents_registry — vedi platform-context).
@@ -313,34 +337,41 @@ export async function POST(req: Request) {
           // Mantieni il prompt generico — non far mai fallire la chat perché
           // il prompt di piattaforma non si è potuto costruire.
         }
-        // ── RAG (Pilastro 1) per agenti del marketplace ─────────────────────
-        // Recupera chunk rilevanti dal vector store per-tenant e li delimita
-        // chiaramente come DATO (non istruzione) per ridurre prompt injection.
+        // RAG (Pilastro 1) per agenti del marketplace: embedding reali
+        // (OpenAI-compatibile o hash in dev), store persistente per
+        // tenant+agente, contesto delimitato come DATO per ridurre il prompt
+        // injection. La versione dei documenti entra nella cache key: se il
+        // corpus cambia, la cache esatta non serve più una risposta vecchia.
+        let ragDocVersion = "v0";
         if (agentId) {
           try {
             const { getManifest } = await import("@/lib/core/manifest-registry");
             const manifest = getManifest(agentId);
             if (manifest?.routing.allowRag) {
-              const { defaultVectorStore } = await import("@/lib/core/vector-store");
-              if (defaultVectorStore.size() > 0) {
-                // Embedding placeholder: hash dei char code. Sostituire con
-                // provider di embeddings reale in produzione.
-                const qEmb = Array.from(lastUserText(conversationMessages) ?? "").slice(0, 64).map((c) => c.charCodeAt(0) / 255);
-                const hits = defaultVectorStore.search(
-                  effectiveTenant,
-                  agentId,
-                  qEmb,
-                  5,
-                  0.1,
-                );
-                if (hits.length > 0) {
-                  const ctx = hits.map((h) => h.doc.text).join("\n---\n");
-                  systemPrompt = `${systemPrompt}\n\n<documenti>\n${ctx}\n</documenti>`;
-                }
+              const { getRagStore, retrieveWithStore, formatRagContext, ragCitations } =
+                await import("@/lib/core/rag-store");
+              const hits = await retrieveWithStore(getRagStore(), {
+                tenantId: effectiveTenant,
+                agentId,
+                query: lastUserText(conversationMessages) ?? "",
+                topK: 5,
+                minSimilarity: 0.1,
+              });
+              tracer?.span("rag", { hits: hits.length }).end();
+              if (hits.length > 0) {
+                systemPrompt = `${systemPrompt}\n\n${formatRagContext(hits)}`;
+                systemPrompt +=
+                  "\n\nWhen the answer uses the documents above, cite the source inline as [doc: <docId>, p. <page>].";
+                const citations = ragCitations(hits);
+                ragDocVersion = `rag:${citations
+                  .map((c) => `${c.doc}:${c.chunk}`)
+                  .join(",")}`;
               }
             }
-          } catch (e) {
-            console.error("RAG retrieval error:", e);
+          } catch {
+            // Un retrieval fallito degrada a risposta senza contesto: non
+            // blocca la chat e non logga né query né contenuti.
+            console.error("RAG retrieval error");
           }
         }
         // Repository collegato: il modello deve sapere che esiste e quali tool
@@ -362,14 +393,17 @@ export async function POST(req: Request) {
             if (manifest) {
               const { sharedExactCache } = await import("@/lib/core/pipeline");
               const { buildExactCacheKey } = await import("@/lib/core/cache-router");
-              const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: "v0" });
+              const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: ragDocVersion });
               const cached = sharedExactCache.get(key);
               if (cached) {
+                tracer?.span("cache", { hit: true }).end();
                 send({ type: "text", content: cached });
                 send({ type: "done", quota: null });
+                await finishTrace();
                 try { controller.close(); } catch {}
                 return;
               }
+              tracer?.span("cache", { hit: false }).end();
             }
           } catch (e) {
             console.error("cache check error:", e);
@@ -458,6 +492,7 @@ export async function POST(req: Request) {
                 },
               );
               results.push({ id: use.id, content });
+              tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
               if (!isEphemeral) {
                 logAudit("tool_exec", {
                   tool: use.name,
@@ -541,6 +576,7 @@ export async function POST(req: Request) {
                 },
               );
               results.push({ id: use.id, content });
+              tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
               // Modalità Ghost: nessun log di audit (il log di tool è un
               // metadata della conversazione e non deve essere scritto).
               if (!isEphemeral) {
@@ -592,6 +628,11 @@ export async function POST(req: Request) {
           // pool principale).
           const inputTokens = response.usage.inputTokens;
           const outputTokens = response.usage.outputTokens;
+          tracer?.span("llm", {
+            model: finalModel,
+            inputTokens,
+            outputTokens,
+          }).end();
           await recordUsage({
             user_id: userId,
             agent_slug: isDemoSurface ? DEMO_AGENT_SLUG : GENERIC_AGENT_SLUG,
@@ -625,7 +666,7 @@ export async function POST(req: Request) {
               if (manifest) {
                 const { sharedExactCache } = await import("@/lib/core/pipeline");
                 const { buildExactCacheKey } = await import("@/lib/core/cache-router");
-                const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: "v0" });
+                const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: ragDocVersion });
                 sharedExactCache.set(key, response.text);
               }
             } catch (e) {
@@ -646,6 +687,7 @@ export async function POST(req: Request) {
           emitter.stop();
           send({ type: "error", message: streamErrorMessage });
         } finally {
+          await finishTrace();
           try {
             controller.close();
           } catch {
