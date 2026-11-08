@@ -14,25 +14,13 @@ import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { avatarThumbnail } from "@/lib/avatar";
-import type { ComponentType } from "react";
 import {
- ArrowRight,
  LogOut,
  User,
  LayoutDashboard,
  CreditCard,
- BookOpen,
- Sparkles,
- LifeBuoy,
- Mail,
- ShoppingCart,
- Inbox,
- Headphones,
- Target,
 } from "lucide-react";
 import Image from "next/image";
-import AgentIcon from "./AgentIcon";
-import BrandLogo from "./BrandLogo";
 import MobileNav from "./MobileNav";
 import {
  AVAILABLE_AGENTS,
@@ -66,14 +54,19 @@ import { INTEGRATIONS as ALL_INTEGRATIONS } from "@/lib/integrations";
 // per un accesso rapido
 const INTEGRATIONS = ALL_INTEGRATIONS.slice(0, 8);
 
-// Icona a destra di ogni voce del dropdown "Soluzioni", per slug della
-// soluzione (vedi lib/i18n/solutions.ts).
-const SOLUTION_ICONS: Record<string, ComponentType<{ size?: number; className?: string }>> = {
- ecommerce: ShoppingCart,
- "lead-capture": Inbox,
- "product-support": Headphones,
- "lead-qualification": Target,
-};
+// Riga condivisa da tutte le voci dei dropdown: solo testo, nessuna icona.
+// Il nome in primo piano e una descrizione breve sotto, come in una pagina
+// indice. La riga intera è il bersaglio del link.
+const MENU_ROW =
+ "group block rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.04]";
+const MENU_LABEL =
+ "block text-sm font-semibold leading-5 text-white transition-colors group-hover:text-brand-300";
+const MENU_TEXT = "mt-0.5 block text-xs leading-5 text-neutral-500 line-clamp-2";
+const MENU_GROUP = "mb-2 px-3 text-xs font-semibold text-neutral-500";
+// Voce di chiusura del pannello: un link quieto sotto una hairline, non un
+// bottone colorato che compete con le voci.
+const MENU_FOOTER =
+ "mt-3 block border-t border-white/5 px-3 pt-3 text-sm font-semibold text-neutral-300 transition-colors hover:text-white";
 
 let cachedSession: Session | null | undefined = undefined;
 let cachedAuthLoaded = false;
@@ -208,7 +201,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  title: item.title,
  text: item.text,
  href: SOLUTION_PATHS[item.slug],
- Icon: SOLUTION_ICONS[item.slug] ?? ArrowRight,
  }));
 
  // Gruppo "Entrare in contatto" del dropdown "Soluzioni": pagine reali
@@ -219,28 +211,24 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  label: dict.navbar.contattaciLabel,
  text: dict.navbar.contattaciText,
  href: "/contact",
- Icon: Mail,
  },
  {
  key: "help" as const,
  label: dict.navbar.resources.help.label,
  text: dict.navbar.resources.help.text,
  href: "/help",
- Icon: LifeBuoy,
  },
  {
  key: "docs" as const,
  label: dict.navbar.resources.docs.label,
  text: dict.navbar.resources.docs.text,
  href: "/docs",
- Icon: BookOpen,
  },
  {
  key: "changelog" as const,
  label: dict.navbar.resources.changelog.label,
  text: dict.navbar.resources.changelog.text,
  href: "/changelog",
- Icon: Sparkles,
  },
  ];
 
@@ -311,13 +299,13 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  const [panelPos, setPanelPos] = useState<{ left: number; top: number } | null>(null);
  const triggerRefs = useRef<Partial<Record<MenuKey, HTMLDivElement | null>>>({});
 
- // Larghezza approssimativa del menu per voce (combacia con i pannelli w-80 /
- // w-72) così il pannello centrato può essere limitato dentro il viewport.
+ // Larghezza di ogni pannello: la stessa usata dal markup qui sotto, così il
+ // pannello centrato sul trigger resta dentro il viewport.
  const PANEL_WIDTH: Record<MenuKey, number> = {
- marketplace: 480,
- solutions: 560,
- resources: 380,
- integrations: 600,
+ marketplace: 546,
+ solutions: 586,
+ resources: 386,
+ integrations: 586,
  };
 
  function openMenu(key: MenuKey) {
@@ -444,234 +432,119 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  onMouseLeave={scheduleClose}
  >
- <div className="rounded-2xl border border-white/10 bg-neutral-900/95 backdrop-blur-xl shadow-2xl shadow-black/40 animate-fade-in-up p-4">
+ <div className="rounded-2xl border border-white/10 bg-neutral-950/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
  {item.key === "marketplace" && (
- <div className="w-[480px]">
- <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
- {dict.chat.featuredAgents}
- </p>
- <div className="grid grid-cols-3 gap-2">
- {featuredAgents.map((agent, idx) => (
+ <div className="w-[520px]">
+ <p className={MENU_GROUP}>{dict.chat.featuredAgents}</p>
+ <div className="grid grid-cols-2 gap-x-1">
+ {featuredAgents.map((agent) => (
  <Link
  key={agent.slug}
  href={`/agents/${agent.slug}`}
- className="flex items-center gap-3 rounded-xl border border-transparent p-3 transition-colors hover:border-white/10 hover:bg-white/5 hover:shadow-sm"
+ className={MENU_ROW}
  >
- <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500"} shadow-sm`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={16} className="text-white" />
- </span>
- <div className="min-w-0">
- <p className="text-sm font-bold leading-tight text-white">
- {agent.name}
- </p>
- <p className="truncate text-xs font-medium text-neutral-500">
- {agent.description}
- </p>
- </div>
+ <span className={MENU_LABEL}>{agent.name}</span>
+ <span className={MENU_TEXT}>{agent.description}</span>
  </Link>
  ))}
  </div>
- <Link
- href="/agents"
- className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-white/5 px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
- >
+ <Link href="/agents" className={MENU_FOOTER}>
  {dict.navbar.browseAllAgents}
- <ArrowRight size={14} />
  </Link>
  </div>
  )}
 
  {item.key === "solutions" && (
- <div className="grid w-[560px] grid-cols-2 gap-x-5">
+ <div className="grid w-[560px] grid-cols-2 gap-x-6">
  <div>
- <p className="mb-2 px-3 text-xs font-medium text-neutral-500">
- {dict.navbar.solutions}
- </p>
- <div className="flex flex-col gap-0.5">
- {solutions.map(({ title, text, href, Icon }) => (
- <Link
- key={title}
- href={href}
- className="group flex items-start gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-white/10 hover:bg-white/5"
- >
- <span className="min-w-0 flex-1">
- <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
- {title}
- </span>
- <span className="mt-0.5 block text-xs font-medium leading-relaxed text-neutral-500">
- {text}
- </span>
- </span>
- <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-neutral-400 transition-colors group-hover:bg-white/10 group-hover:text-white">
- <Icon size={15} />
- </span>
+ <p className={MENU_GROUP}>{dict.navbar.solutions}</p>
+ {solutions.map(({ title, text, href }) => (
+ <Link key={title} href={href} className={MENU_ROW}>
+ <span className={MENU_LABEL}>{title}</span>
+ <span className={MENU_TEXT}>{text}</span>
  </Link>
  ))}
  </div>
- </div>
  <div>
- <p className="mb-2 px-3 text-xs font-medium text-neutral-500">
- {dict.navbar.contactLabel}
- </p>
- <div className="flex flex-col gap-0.5">
- {contactItems.map(({ key, label, text, href, Icon }) => (
- <Link
- key={key}
- href={href}
- className="group flex items-start gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-white/10 hover:bg-white/5"
- >
- <span className="min-w-0 flex-1">
- <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
- {label}
- </span>
- <span className="mt-0.5 block text-xs font-medium leading-relaxed text-neutral-500">
- {text}
- </span>
- </span>
- <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-neutral-400 transition-colors group-hover:bg-white/10 group-hover:text-white">
- <Icon size={15} />
- </span>
+ <p className={MENU_GROUP}>{dict.navbar.contactLabel}</p>
+ {contactItems.map(({ key, label, text, href }) => (
+ <Link key={key} href={href} className={MENU_ROW}>
+ <span className={MENU_LABEL}>{label}</span>
+ <span className={MENU_TEXT}>{text}</span>
  </Link>
  ))}
- </div>
  </div>
  </div>
  )}
 
  {item.key === "resources" && (
- <div className="w-[380px]">
- <p className="mb-2 px-3 text-xs font-medium text-neutral-500">
- {dict.navbar.resources.label}
- </p>
- <div className="flex flex-col gap-0.5">
- {resourceItems.map(
- ({ key, label, text, href }) => {
- const row = (
- <>
- <span className="min-w-0 flex-1">
- <span className="flex items-center gap-2">
- <span className="text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
- {label}
- </span>
- {!href && (
- <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-300">
- {dict.chat.comingSoon}
- </span>
- )}
- </span>
- <span className="mt-0.5 block truncate text-xs font-medium text-neutral-500">
- {text}
- </span>
- </span>
- </>
- );
- const rowCls =
- "group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-white/10 hover:bg-white/5";
- return href ? (
- <Link
- key={key}
- href={href}
- className={rowCls}
- >
- {row}
+ <div className="w-[360px]">
+ <p className={MENU_GROUP}>{dict.navbar.resources.label}</p>
+ {resourceItems.map(({ key, label, text, href }) =>
+ href ? (
+ <Link key={key} href={href} className={MENU_ROW}>
+ <span className={MENU_LABEL}>{label}</span>
+ <span className={MENU_TEXT}>{text}</span>
  </Link>
  ) : (
- // Blog non ancora pubblicato: riga
- // disabilitata con badge, nessun link.
- <div
- key={key}
- aria-disabled
- className="flex cursor-default items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 opacity-70"
- >
- {row}
+ <div key={key} aria-disabled className="block cursor-default rounded-lg px-3 py-2 opacity-60">
+ <span className={MENU_LABEL}>
+ {label}
+ <span className="ml-1.5 text-[10px] font-medium text-neutral-500">
+ {dict.chat.comingSoon}
+ </span>
+ </span>
+ <span className={MENU_TEXT}>{text}</span>
  </div>
- );
- },
+ ),
  )}
- </div>
 
- <p className="mb-2 mt-4 px-3 text-xs font-medium text-neutral-500">
- {dict.navbar.learnLabel}
- </p>
- <div className="flex flex-col gap-0.5">
+ <p className={`${MENU_GROUP} mt-4`}>{dict.navbar.learnLabel}</p>
  {learnItems.map(({ key, label, text, href }) => (
- <Link
- key={key}
- href={href}
- className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-white/10 hover:bg-white/5"
- >
- <span className="min-w-0 flex-1">
- <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
- {label}
- </span>
- <span className="mt-0.5 block truncate text-xs font-medium text-neutral-500">
- {text}
- </span>
- </span>
+ <Link key={key} href={href} className={MENU_ROW}>
+ <span className={MENU_LABEL}>{label}</span>
+ <span className={MENU_TEXT}>{text}</span>
  </Link>
  ))}
- </div>
 
- <p className="mb-2 mt-4 px-3 text-xs font-medium text-neutral-500">
- {dict.navbar.companyLabel}
- </p>
- <div className="flex flex-col gap-0.5">
+ <p className={`${MENU_GROUP} mt-4`}>{dict.navbar.companyLabel}</p>
  {companyItems.map(({ key, label, text, href }) => (
- <Link
- key={key}
- href={href}
- className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-white/10 hover:bg-white/5"
- >
- <span className="min-w-0 flex-1">
- <span className="block text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
- {label}
- </span>
- <span className="mt-0.5 block truncate text-xs font-medium text-neutral-500">
- {text}
- </span>
- </span>
+ <Link key={key} href={href} className={MENU_ROW}>
+ <span className={MENU_LABEL}>{label}</span>
+ <span className={MENU_TEXT}>{text}</span>
  </Link>
  ))}
- </div>
  </div>
  )}
 
  {item.key === "integrations" && (
- <div className="w-[600px] max-w-[90vw]">
- <p className="mb-3 px-1 text-xs font-bold text-neutral-400">
+ <div className="w-[560px]">
+ <p className={MENU_GROUP}>
  {t(dict.chat.integrationsCount, { count: INTEGRATIONS.filter((i) => i.available).length })}
  </p>
- <div className="grid max-h-[360px] grid-cols-5 gap-1 overflow-y-auto pr-1 scrollbar-thin">
+ <div className="grid grid-cols-2 gap-x-4">
  {INTEGRATIONS.map((integration) => {
  const href =
  integration.available && integration.agentSlug
  ? `/agents/${integration.agentSlug}`
  : "/integrations";
  return (
- <Link
- key={integration.name}
- href={href}
- className="group flex flex-col items-center gap-1 rounded-xl border border-transparent px-2 py-3 text-center transition-colors hover:border-white/10 hover:bg-white/5"
- >
- <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/5 group-hover:bg-white/10 transition-colors">
- <BrandLogo slug={integration.brand} size={20} />
- </span>
- <span className="text-xs font-bold leading-tight text-neutral-300 group-hover:text-white">{integration.name}</span>
+ <Link key={integration.name} href={href} className={MENU_ROW}>
+ <span className={MENU_LABEL}>
+ {integration.name}
  {!integration.available && (
- <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-300">
+ <span className="ml-1.5 text-[10px] font-medium text-neutral-500">
  {dict.chat.comingSoon}
  </span>
  )}
+ </span>
+ <span className={MENU_TEXT}>{integration.description}</span>
  </Link>
  );
  })}
  </div>
- <Link
- href="/integrations"
- className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-brand-500 px-3 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400"
- >
+ <Link href="/integrations" className={MENU_FOOTER}>
  {dict.chat.viewAllIntegrations}
- <ArrowRight size={14} />
  </Link>
  </div>
  )}

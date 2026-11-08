@@ -13,9 +13,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, User, LogOut } from "lucide-react";
 import Image from "next/image";
-import AgentIcon from "./AgentIcon";
 import { AVAILABLE_AGENTS, localizeAgent, type Agent } from "@/lib/agents";
-import { getSolutionNavItems, SOLUTION_PATHS, type SolutionSlug } from "@/lib/i18n/solutions";
+import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
 import { useLanguage } from "./LanguageProvider";
 import { useCart } from "./CartProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -104,14 +103,9 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  };
  }, [isOpen]);
 
- // Icone agente per i figli "Soluzioni" (chiavi dell'enum AgentIcon).
- const SOLUTION_ICONS: Record<SolutionSlug, Agent["icon"]> = {
- ecommerce: "shopping-cart",
- "lead-capture": "users",
- "product-support": "headphones",
- "lead-qualification": "briefcase",
- };
-
+ // Nessuna icona nei figli degli accordion: nome e una riga di descrizione,
+ // come nel dropdown desktop. `text` è facoltativo (il blog non ha ancora
+ // una descrizione propria).
  const menuSections: Array<{
  id: string;
  label: string;
@@ -119,11 +113,9 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  footerLabel?: string;
  children?: Array<{
  label: string;
+ text?: string;
  /** Assente solo per le voci "prossimamente" (blog): non navigano. */
  href?: string;
- icon?: Agent["icon"];
- brand?: Agent["brand"];
- accent?: string;
  comingSoon?: boolean;
  badge?: string;
  }>;
@@ -133,12 +125,10 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  label: dict.navbar.marketplace,
  href: "/agents",
  footerLabel: dict.navbar.browseAllAgents,
- children: agents.map((agent, idx) => ({
+ children: agents.map((agent) => ({
  label: agent.shortName,
+ text: agent.description,
  href: `/agents/${agent.slug}`,
- icon: agent.icon,
- brand: agent.brand,
- accent: idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500",
  })),
  },
  {
@@ -149,9 +139,8 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  href: SOLUTION_PATHS.ecommerce,
  children: getSolutionNavItems(locale).map((item) => ({
  label: item.title,
+ text: item.text,
  href: SOLUTION_PATHS[item.slug],
- icon: SOLUTION_ICONS[item.slug],
- accent: "bg-brand-500/20",
  })),
  },
  {
@@ -161,30 +150,30 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  children: [
  {
  label: dict.navbar.resources.docs.label,
+ text: dict.navbar.resources.docs.text,
  href: "/docs",
- icon: "file-text",
  },
  {
  label: dict.navbar.resources.changelog.label,
+ text: dict.navbar.resources.changelog.text,
  href: "/changelog",
- icon: "megaphone",
  },
  {
  label: dict.navbar.resources.blog.label,
+ text: dict.navbar.resources.blog.text,
  // Blog non ancora pubblicato: nessun link, solo badge.
- icon: "pen-tool",
  comingSoon: true,
  badge: dict.chat.comingSoon,
  },
  {
  label: dict.navbar.resources.help.label,
+ text: dict.navbar.resources.help.text,
  href: "/help",
- icon: "headphones",
  },
  {
  label: dict.navbar.resources.about.label,
+ text: dict.navbar.resources.about.text,
  href: "/about",
- icon: "users",
  },
  ],
  },
@@ -337,22 +326,21 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {section.children.map((child) => {
  const inner = (
  <>
- <span
- className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${child.accent ?? "bg-white/5"}`}
- >
- <AgentIcon
- icon={child.icon ?? "bot"}
- brand={child.brand}
- size={12}
- className="text-white"
- />
- </span>
- <span className="flex-1">{child.label}</span>
+ <span className="min-w-0 flex-1">
+ <span className="flex items-center gap-2">
+ <span className="text-sm font-semibold">{child.label}</span>
  {child.comingSoon && child.badge && (
- <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-300">
+ <span className="text-[10px] font-medium text-neutral-500">
  {child.badge}
  </span>
  )}
+ </span>
+ {child.text && (
+ <span className="mt-0.5 block text-xs font-normal leading-5 text-neutral-500">
+ {child.text}
+ </span>
+ )}
+ </span>
  </>
  );
  // Voci "prossimamente" (blog): riga non
@@ -362,7 +350,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <div
  key={child.label}
  aria-disabled
- className="flex w-full cursor-default items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-neutral-500 opacity-70"
+ className="flex w-full cursor-default items-start gap-3 rounded-lg px-3 py-2.5 text-neutral-500 opacity-70"
  >
  {inner}
  </div>
@@ -373,7 +361,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  key={child.href}
  href={child.href}
  onClick={() => setIsOpen(false)}
- className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-neutral-400 hover:bg-white/5 hover:text-white"
+ className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-neutral-400 hover:bg-white/5 hover:text-white"
  >
  {inner}
  </Link>
