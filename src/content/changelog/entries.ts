@@ -22,6 +22,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         text: "Field placeholders are darker in the light theme, so they are readable instead of washing out.",
         tag: "Fixed",
       },
+      {
+        text: "The sign-in page no longer mixes languages: every visible string now follows the selected site language, instead of showing Italian labels on the English, Spanish, German and French versions.",
+        tag: "Fixed",
+      },
     ],
   },
   {

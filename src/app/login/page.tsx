@@ -32,11 +32,12 @@ function CallbackErrorNotice() {
 }
 
 function CompleteAccountNotice() {
+ const { dict } = useLanguage();
  const searchParams = useSearchParams();
  if (searchParams.get("reason") !== "complete_account") return null;
  return (
  <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200 font-medium">
- Per accedere alla piattaforma, ricevi un codice di accesso via email oppure imposta una password con &laquo;Password dimenticata?&raquo;.
+ {dict.auth.login.completeAccount}
  </p>
  );
 }
@@ -104,7 +105,7 @@ export default function LoginPage() {
 
  const throttle = checkClientThrottle("login_attempt");
  if (!throttle.allowed) {
- setError(`Troppi tentativi. Riprova tra ${throttle.retryAfterSeconds} secondi.`);
+ setError(t(a.login.throttled, { s: throttle.retryAfterSeconds ?? 0 }));
  return;
  }
 
@@ -154,7 +155,7 @@ export default function LoginPage() {
 
  const throttle = checkClientThrottle("login_attempt");
  if (!throttle.allowed) {
- setError(`Troppi tentativi. Riprova tra ${throttle.retryAfterSeconds} secondi.`);
+ setError(t(a.login.throttled, { s: throttle.retryAfterSeconds ?? 0 }));
  return;
  }
 
@@ -179,7 +180,7 @@ export default function LoginPage() {
  return;
  }
 
- setOtpSent("Codice di accesso inviato alla tua email. Inseriscilo qui sotto.");
+ setOtpSent(a.login.otpCodeSent);
  setShowCode(true);
  } catch {
  setError(a.errors.network);
@@ -208,7 +209,7 @@ export default function LoginPage() {
 
  if (verifyError) {
  recordFailedClientAttempt("login_attempt");
- setError("Codice non valido o scaduto. Riprova.");
+ setError(a.login.otpCodeInvalid);
  return;
  }
 
@@ -436,7 +437,7 @@ export default function LoginPage() {
  className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:bg-white/10 hover:text-white"
  >
  <Home size={13} />
- <span>Home</span>
+ <span>{a.login.home}</span>
  </Link>
  </div>
 
@@ -447,7 +448,7 @@ export default function LoginPage() {
  {a.login.title}
  </h1>
  <p className="mb-6 text-xs text-neutral-400 sm:text-sm">
- Accedi alla tua area riservata per gestire agenti e automazioni.
+ {a.login.subtitle}
  </p>
 
  <Suspense fallback={null}>
@@ -470,14 +471,14 @@ export default function LoginPage() {
  ) : (
  <BrandLogo slug="google" size={17} />
  )}
- <span>Continua con Google</span>
+ <span>{a.login.google}</span>
  </button>
 
  {/* Divisore */}
  <div className="relative my-6 flex items-center justify-center">
  <div className="w-full border-t border-white/10" />
  <span className="absolute bg-secondary-950 px-3 text-xs font-semibold text-neutral-400 rounded-full border border-white/10">
- oppure
+ {a.login.orSeparator}
  </span>
  </div>
 
@@ -539,7 +540,7 @@ export default function LoginPage() {
  autoComplete="email"
  value={email}
  onChange={(e) => setEmail(e.target.value)}
- placeholder="tu@azienda.it"
+ placeholder={a.login.emailPlaceholder}
  className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-white placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
@@ -558,7 +559,7 @@ export default function LoginPage() {
  disabled={resetting}
  className="text-xs font-semibold text-neutral-400 hover:text-brand-300 transition-colors disabled:opacity-50"
  >
- {resetting ? "Invio in corso..." : a.login.forgot}
+ {resetting ? a.login.resetSending : a.login.forgot}
  </button>
  </div>
  <input
@@ -589,14 +590,14 @@ export default function LoginPage() {
  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/30 bg-brand-500/10 px-5 py-2.5 text-xs font-bold text-brand-300 transition-colors hover:bg-brand-500/20 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
  >
  {otpLoading ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />}
- Ricevi codice di accesso via email
+ {a.login.otpCodeButton}
  </button>
 
  {showCode && (
  <div className="space-y-3 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3.5">
  <label className="block">
  <span className="mb-1.5 block text-xs font-semibold text-neutral-300 ">
- Codice a 6 cifre ricevuto
+ {a.login.otpCodeLabel}
  </span>
  <input
  type="text"
@@ -622,7 +623,7 @@ export default function LoginPage() {
  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
  >
  {verifying ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />}
- Verifica codice
+ {a.login.otpVerify}
  </button>
  </div>
  )}
