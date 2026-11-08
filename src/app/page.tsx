@@ -1,32 +1,41 @@
 import Navbar from "@/components/Navbar";
-import LandingHero from "@/components/landing/LandingHero";
-import LogoStrip from "@/components/landing/LogoStrip";
-import HowItWorks from "@/components/landing/HowItWorks";
-import FeaturedAgents from "@/components/landing/FeaturedAgents";
-import PricingHome from "@/components/landing/PricingHome";
-import FaqHome from "@/components/landing/FaqHome";
-import FinalCta from "@/components/landing/FinalCta";
+import HeroSection from "@/components/HeroSection";
+import HowItWorksSection from "@/components/HowItWorksSection";
+import MarketplaceSection from "@/components/MarketplaceSection";
+import FeaturesSection from "@/components/FeaturesSection";
+import IntegrationsSection from "@/components/IntegrationsSection";
+import FAQSection from "@/components/FAQSection";
+import CTASection from "@/components/CTASection";
+import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "Agenti AI che gestiscono ordini, clienti e magazzino del tuo store",
-  description: "Scegli un agente, collega i tuoi strumenti e delega il lavoro in chat.",
-};
-
+// Homepage: landing — layer fixed con gradiente (dark-gradient-main, ha l'override
+// per il tema chiaro in globals.css) + radiali azzurro/magenta + hairline.
+// Due soli colori d'accento in tutta la pagina: azzurro #038bfe e magenta
+// #d946ef; il resto è la scala neutra del tema.
 export default function Home() {
-  return (
-    <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950">
-      <main id="main-content" className="relative z-10">
-        <Navbar />
-        <LandingHero />
-        <LogoStrip />
-        <HowItWorks />
-        <FeaturedAgents />
-        <PricingHome />
-        <FaqHome />
-        <FinalCta />
-      </main>
-      <Footer />
-    </div>
-  );
+ return (
+ <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950">
+ <main
+ id="main-content"
+ className="relative z-10"
+ >
+ <Navbar />
+ <HeroSection />
+ <HowItWorksSection />
+ <MarketplaceSection />
+ <FeaturesSection />
+ <IntegrationsSection />
+ <PricingSection />
+ <FAQSection />
+ <CTASection />
+ {/* "Chi siamo": la sezione dei fondatori vive ora nella pagina
+ dedicata /about, entrata dal dropdown "Risorse" della navbar.
+ ProblemSolution, UseCases e Apps non compongono più la landing:
+ si sovrapponevano a marketplace/features e, per le app, alla
+ pagina dedicata /apps. */}
+ </main>
+ <Footer />
+ </div>
+ );
 }
