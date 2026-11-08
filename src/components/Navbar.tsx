@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import MobileNav from "./MobileNav";
-import ThemeToggle from "./ThemeToggle";
 import {
  AVAILABLE_AGENTS,
  getFeaturedAgents,
@@ -184,6 +183,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
 
  async function handleSignOut() {
  try { await createClient().auth.signOut(); } catch {}
+ try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
  cachedSession = null;
  cachedAuthLoaded = true;
  window.location.replace("/login");
@@ -578,7 +578,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div className="flex shrink-0 items-center gap-2 sm:gap-3">
  {/* Tema: visibile anche da disconnessi, altrimenti chi sceglie
  scuro dal menu account non può più tornare al chiaro. */}
- <ThemeToggle />
  {/* Su mobile resta solo il menu a tre trattini: carrello e azioni
  rapide vivono dentro MobileNav come elenco organizzato. */}
  <div className="flex items-center gap-2 lg:gap-3">
@@ -731,3 +730,7 @@ function ChevronDown({
  </svg>
  );
 }
+
+
+
+

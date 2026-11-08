@@ -457,6 +457,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <button
  onClick={async () => {
  try { await createClient().auth.signOut(); } catch {}
+ try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/login");
  }}
  className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
