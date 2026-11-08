@@ -48,17 +48,21 @@
   --color-pink-900: #75264a;
   --color-pink-950: #45112a;
 
-  --color-neutral-50: #f1f1f4;
-  --color-neutral-100: #e3e3e8;
-  --color-neutral-200: #c6c7d2;
-  --color-neutral-300: #aaabbb;
-  --color-neutral-400: #8e8fa4;
-  --color-neutral-500: #71738e;
-  --color-neutral-600: #5b5c71;
-  --color-neutral-700: #444555;
-  --color-neutral-800: #2d2e39;
-  --color-neutral-900: #17171c;
-  --color-neutral-950: #101014;
+  /* Scala neutra senza tinta: i grigi scuri sono nero neutro, non blu.
+     `neutral-950` è il fondo pagina (nero pieno), `neutral-900` la superficie
+     rialzata (card, pannelli) — la profondità viene dal gradino di luce, non
+     da una velatura colorata. */
+  --color-neutral-50: #f7f7f7;
+  --color-neutral-100: #ebebeb;
+  --color-neutral-200: #d6d6d6;
+  --color-neutral-300: #bdbdbd;
+  --color-neutral-400: #a0a0a0;
+  --color-neutral-500: #7a7a7a;
+  --color-neutral-600: #5c5c5c;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #1f1f1f;
+  --color-neutral-900: #0e0e0e;
+  --color-neutral-950: #000000;
 
   --color-orange-50: #fff7ed;
   --color-orange-100: #ffedd5;
@@ -345,27 +349,29 @@
   color: #ffffff !important;
 }
 
-/* ─── Reusable dark gradient classes ─── */
+/* ─── Reusable dark gradient classes ───
+   Nero neutro: i vecchi stop (#0a0a0f → #12121a) portavano una punta di blu
+   che sui fondali grandi leggeva come “grigio-blu”. Qui resta solo il nero,
+   con un gradino di luce quasi impercettibile a metà pagina. */
 .dark-gradient-main {
-  background: linear-gradient(180deg, #0a0a0f 0%, #12121a 58%, #0a0a0f 100%);
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 58%, #000000 100%);
 }
 .dark-gradient-subtle {
-  background: linear-gradient(180deg, #101014 0%, #0a0a0f 100%);
+  background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
 }
 .dark-gradient-cta {
-  background: linear-gradient(135deg, #101014 0%, #12121f 58%, #0f1410 100%);
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 58%, #000000 100%);
 }
 
-/* Alone delle pagine: un solo gradiente tonale del secondario, al posto
-   delle vecchie macchie azzurro/rosso/viola che portavano tinte estranee
-   alla palette. Statico — nessuna animazione, quindi niente da fermare
-   con prefers-reduced-motion. Le opacità per pagina restano quelle che
-   c'erano: qui cambiano solo le tinte. */
+/* Alone delle pagine: luce bianca neutra, al posto delle vecchie macchie
+   azzurro/rosso/viola che portavano tinte estranee alla palette. Statico —
+   nessuna animazione, quindi niente da fermare con prefers-reduced-motion.
+   Le opacità per pagina restano quelle che c'erano. */
 .page-aurora {
   background-image:
-    radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--color-secondary-500) 18%, transparent), transparent 32%),
-    radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--color-secondary-700) 14%, transparent), transparent 28%),
-    radial-gradient(circle at 50% 85%, color-mix(in srgb, var(--color-secondary-900) 12%, transparent), transparent 36%);
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.045), transparent 32%),
+    radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.03), transparent 28%),
+    radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.022), transparent 36%);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -411,6 +417,19 @@ html.light {
 }
 html.dark {
   color-scheme: dark;
+}
+
+/* Icona del toggle tema: la decide la classe su <html>, già presente prima
+   dell'idratazione. Così l'icona giusta è dipinta subito, senza lampo e senza
+   disallineamento tra markup del server e stato React. */
+.theme-toggle-sun {
+  display: none;
+}
+html.dark .theme-toggle-sun {
+  display: block;
+}
+html.dark .theme-toggle-moon {
+  display: none;
 }
 
 /* ── Body ── */

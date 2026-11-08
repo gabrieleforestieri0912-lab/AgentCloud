@@ -26,7 +26,7 @@ function applyTheme(theme: Theme) {
  root.classList.add(resolved);
  root.setAttribute("data-theme", resolved);
  const meta = document.querySelector('meta[name="theme-color"]');
- if (meta) meta.setAttribute("content", resolved === "light" ? "#eef0f5" : "#0a0a0f");
+ if (meta) meta.setAttribute("content", resolved === "light" ? "#eef0f5" : "#000000");
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

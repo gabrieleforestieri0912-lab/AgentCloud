@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import MobileNav from "./MobileNav";
+import ThemeToggle from "./ThemeToggle";
 import {
  AVAILABLE_AGENTS,
  getFeaturedAgents,
@@ -575,6 +576,9 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  </nav>
 
  <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+ {/* Tema: visibile anche da disconnessi, altrimenti chi sceglie
+ scuro dal menu account non può più tornare al chiaro. */}
+ <ThemeToggle />
  {/* Su mobile resta solo il menu a tre trattini: carrello e azioni
  rapide vivono dentro MobileNav come elenco organizzato. */}
  <div className="flex items-center gap-2 lg:gap-3">

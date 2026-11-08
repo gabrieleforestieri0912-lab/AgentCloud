@@ -2,6 +2,52 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-08-integrations-pinned",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "Integrations, Pinned to the Scroll",
+    summary:
+      "The integrations section now holds its place while you scroll through its three points. Each bar fills as you move through its point, and the panel on the side changes to a different view for each one.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The section stays pinned under the header, with the bar under each point filling as you scroll, so the list reads as a sequence rather than a block of text.",
+        tag: "Improved",
+      },
+      {
+        text: "The panel shows the wall of available services, then a secured connection for each account, then two separate accounts with their own data.",
+        tag: "Improved",
+      },
+      {
+        text: "On phones the panel sits above the points and only the titles and bars stay visible, so the whole sequence fits one screen.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
+    id: "2026-11-08-true-black",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "A True Black Dark Theme, and a Switch You Can Reach",
+    summary:
+      "The dark theme is now neutral black instead of a blue-tinted grey, and the light/dark switch is in the header for everyone — you no longer need an account to change it.",
+    tags: ["Improved", "Fixed"],
+    changes: [
+      {
+        text: "Dark surfaces drop the blue cast: the page sits on black, cards on a single step of neutral grey, and the page glow is white instead of tinted.",
+        tag: "Improved",
+      },
+      {
+        text: "The theme switch now sits in the header on every page, so a visitor without an account can go back to the light theme after choosing dark once.",
+        tag: "Fixed",
+      },
+      {
+        text: "The browser bar colour follows the theme: black in dark, the light page colour in light.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-08-how-it-works-pinned",
     date: "November 8, 2026",
     isoDate: "2026-11-08",
