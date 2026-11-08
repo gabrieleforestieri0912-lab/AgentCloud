@@ -715,7 +715,7 @@ html.light .fill-amber-400 { fill: #d97706 !important; }
 html.light .placeholder-neutral-500::placeholder,
 html.light .placeholder-neutral-400::placeholder,
 html.light .placeholder-neutral-600::placeholder,
-html.light .placeholder-white\/50::placeholder { color: #9aa1b2 !important; }
+html.light .placeholder-white\/50::placeholder { color: #61677a !important; }
 
 /* ── Bordi: niente bianco puro su chiaro, azzurro per gli accenti ── */
 html.light .border-white {

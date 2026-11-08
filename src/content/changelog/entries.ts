@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-08-login-split",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "Sign-In Page, Split in Two",
+    summary:
+      "The sign-in page now uses a two-panel layout: a brand panel with the AgentCloud headline on the left, the sign-in form on the right. The sign-in options themselves are unchanged — Google, email and password, and the access code by email all work as before.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The left panel carries the AgentCloud logo, headline and free-trial note; below large screens it collapses to a compact logo header above the form.",
+        tag: "Improved",
+      },
+      {
+        text: "The form sits directly on the panel instead of a card, and gains a legal footer linking to Terms of Service, Privacy Policy and Refund Policy.",
+        tag: "Improved",
+      },
+      {
+        text: "Field placeholders are darker in the light theme, so they are readable instead of washing out.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-07-secondary-palette",
     date: "November 7, 2026",
     isoDate: "2026-11-07",
