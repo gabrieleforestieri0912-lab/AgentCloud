@@ -206,9 +206,9 @@ const it = {
   },
 
   hero: {
-    titleA: "Run your business with",
+    titleA: "Fai girare il tuo business con",
     titleConnector: "",
-    titleB: "AI execution",
+    titleB: "agenti AI",
     subtitle:
       "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
     placeholderEmpty: "Dicci cosa vorresti automatizzare...",
@@ -5751,9 +5751,9 @@ export const es: Dictionary = {
   },
 
   hero: {
-    titleA: "Run your business with",
+    titleA: "Gestiona tu negocio con",
     titleConnector: "",
-    titleB: "AI execution",
+    titleB: "agentes de IA",
     subtitle:
       "Automatiza atención al cliente, pedidos, inventario y marketing. Tus agentes IA trabajan para ti, mientras tú mantienes el control.",
     placeholderEmpty: "Dinos qué te gustaría automatizar...",
@@ -8489,9 +8489,9 @@ export const de: Dictionary = {
   },
 
   hero: {
-    titleA: "Run your business with",
+    titleA: "Führe dein Unternehmen mit",
     titleConnector: "",
-    titleB: "AI execution",
+    titleB: "KI-Agenten",
     subtitle:
       "Automatisiere Kundenservice, Bestellungen, Lager und Marketing. Deine KI-Agenten arbeiten für dich, während du die Kontrolle behältst.",
     placeholderEmpty: "Sag uns, was du automatisieren möchtest...",
@@ -11227,9 +11227,9 @@ export const fr: Dictionary = {
   },
 
   hero: {
-    titleA: "Run your business with",
+    titleA: "Pilotez votre entreprise avec",
     titleConnector: "",
-    titleB: "AI execution",
+    titleB: "vos agents IA",
     subtitle:
       "Automatisez le service client, les commandes, le stock et le marketing. Vos agents IA travaillent pour vous, tout en gardant le contrôle.",
     placeholderEmpty: "Dites-nous ce que vous souhaitez automatiser...",
