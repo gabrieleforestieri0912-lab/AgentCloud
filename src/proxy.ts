@@ -129,6 +129,21 @@ export async function proxy(request: NextRequest) {
     try {
       const resolved = await resolveSession(request);
       res = resolved.response;
+
+      // ─── Utente autenticato sulla landing: dritto alla dashboard ───
+      // La vetrina resta pubblica per i motori di ricerca e per chi non ha
+      // account (nessun redirect a /login), ma chi è già dentro non ha
+      // motivo di rileggerla: digitando "/" finisce dove lavora davvero.
+      // Solo la home esatta: le altre pagine pubbliche (/pricing, /about…)
+      // restano consultabili anche da autenticati.
+      if (resolved.user && pathname === "/") {
+        const url = request.nextUrl.clone();
+        url.pathname = "/dashboard";
+        url.search = "";
+        url.hash = "";
+        const redirectRes = NextResponse.redirect(url);
+        return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
+      }
     } catch {
       res = NextResponse.next();
     }

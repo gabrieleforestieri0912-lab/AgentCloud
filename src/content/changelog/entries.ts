@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-08-signed-in-home-redirect",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "Signed In? Straight to Work",
+    summary:
+      "Opening the site's home page while signed in now takes you to the dashboard instead of the marketing page. Signed-out visitors and search engines still see the landing page.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "An account that opens the home page lands on the dashboard, where the work happens.",
+        tag: "Improved",
+      },
+      {
+        text: "The landing page stays public for visitors without an account and for search engines.",
+        tag: "Improved",
+      },
+      {
+        text: "Other public pages such as About and Integrations stay readable while signed in.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-08-all-chats-view",
     date: "November 8, 2026",
     isoDate: "2026-11-08",
