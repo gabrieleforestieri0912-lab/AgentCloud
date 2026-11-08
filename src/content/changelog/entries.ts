@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-08-all-chats-view",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "Every Chat, One Page Away",
+    summary:
+      "When the sidebar fills up, a button at the bottom opens the full chats page: search, filters, multi-select and a new chat, all on one screen.",
+    tags: ["New"],
+    changes: [
+      {
+        text: "The sidebar shows the first eight chats; below them a button opens the full list.",
+        tag: "New",
+      },
+      {
+        text: "The chats page searches titles as you type and filters by active, archived, pinned or shared.",
+        tag: "New",
+      },
+      {
+        text: "Select mode picks several chats at once to archive or delete them in one go.",
+        tag: "New",
+      },
+    ],
+  },
+  {
     id: "2026-11-08-integrations-pinned",
     date: "November 8, 2026",
     isoDate: "2026-11-08",

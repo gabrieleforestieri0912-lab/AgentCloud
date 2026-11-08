@@ -50,6 +50,8 @@ import {
  ThumbsUp,
  ThumbsDown,
  Search,
+ List,
+ Filter,
  X,
 } from "lucide-react";
 import Image from "next/image";
@@ -448,9 +450,15 @@ export default function ChatInterface({
  // L'input parte centrato nella pagina; dopo il primo messaggio si sposta in basso
  const [inputCentered, setInputCentered] = useState(true);
  // Pannello attivo nella sidebar: chat, tools o agents
- const [sidebarView, setSidebarView] = useState<"chat" | "projects" | "artifacts" | "personalization">("chat");
+ const [sidebarView, setSidebarView] = useState<"chat" | "projects" | "artifacts" | "personalization" | "chats">("chat");
  const [showOnboarding, setShowOnboarding] = useState(false);
  const [showArchived, setShowArchived] = useState(false);
+  // Vista "Chat e attivita" (tutte le chat): ricerca, filtro e selezione multipla.
+  const [chatsQuery, setChatsQuery] = useState("");
+  const [chatsFilter, setChatsFilter] = useState<"all" | "active" | "archived" | "pinned" | "shared">("all");
+  const [chatsFilterOpen, setChatsFilterOpen] = useState(false);
+  const [chatsSelectMode, setChatsSelectMode] = useState(false);
+  const [chatsSelected, setChatsSelected] = useState<string[]>([]);
  const [renamingId, setRenamingId] = useState<string | null>(null);
  // Menù opzioni per conversazione: un solo bottone "⋯" apre le azioni.
  const [conversationMenuId, setConversationMenuId] = useState<string | null>(null);
@@ -1166,6 +1174,9 @@ export default function ChatInterface({
  );
  }, [agentSearch, selectableAgents]);
 
+ /** Quante chat mostra la sidebar prima del pulsante "Mostra tutte". */
+ const SIDEBAR_CONV_LIMIT = 8;
+
  /** Conversazioni visibili nella sidebar: stesse regole di prima (archivio e
  filtro progetto) ma con le chat fissate sempre per prime, subito sopra
  le altre così restano raggiungibili a un colpo d'occhio. */
@@ -1181,6 +1192,26 @@ export default function ChatInterface({
  .sort((a, b) => Number(!!b.c.pinned) - Number(!!a.c.pinned) || a.i - b.i)
  .map(({ c }) => c);
  }, [conversations, showArchived, selectedProjectId]);
+
+ /** Elenco della vista "Chat e attivita": tutte le chat non eliminate,
+  *  filtrate per stato/filtro attivo e per ricerca sul titolo, con le
+  *  fissate sempre per prime. */
+ const allChatsList = useMemo(() => {
+  const q = chatsQuery.trim().toLowerCase();
+  return conversations
+  .filter((c) => {
+   if (c.deleted_at) return false;
+   if (chatsFilter === "active") return !c.archived_at;
+   if (chatsFilter === "archived") return !!c.archived_at;
+   if (chatsFilter === "pinned") return !!c.pinned;
+   if (chatsFilter === "shared") return !!c.shareToken;
+   return true;
+  })
+  .filter((c) => !q || c.title.toLowerCase().includes(q))
+  .map((c, i) => ({ c, i }))
+  .sort((a, b) => Number(!!b.c.pinned) - Number(!!a.c.pinned) || a.i - b.i)
+  .map(({ c }) => c);
+ }, [conversations, chatsFilter, chatsQuery]);
 
  /** Fissa o sfissa una conversazione in cima all'elenco della sidebar. */
  function toggleConversationPin(convId: string) {
@@ -3765,6 +3796,7 @@ export default function ChatInterface({
  </p>
  ) : (
  visibleConversations
+ .slice(0, SIDEBAR_CONV_LIMIT)
  .map((conv) => (
  <div
  key={conv.id}
@@ -3926,6 +3958,19 @@ export default function ChatInterface({
  {conversationChips(conv)}
  </div>
  ))
+ )}
+
+ {/* Troppe chat in sidebar: in fondo il pulsante che apre la vista
+  *  completa "Chat e attivita" con ricerca, filtro e selezione. */}
+ {visibleConversations.length > SIDEBAR_CONV_LIMIT && (
+ <button
+ type="button"
+ onClick={() => setSidebarView("chats")}
+ className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.06] px-3 py-2 text-xs font-bold text-neutral-400 transition-colors hover:bg-white/[0.05] hover:text-white"
+ >
+ <List size={13} className="shrink-0" />
+ {dict.chat.showAllChats}
+ </button>
  )}
 
  {/* File della conversazione — click apre l'anteprima laterale. */}
@@ -4269,6 +4314,207 @@ export default function ChatInterface({
  <ArrowRight size={14} className="text-neutral-600 shrink-0" />
  </button>
  ))}
+ </div>
+ )}
+ </div>
+ </div>
+ )}
+
+ {/* ── Tutte le chat: ricerca, filtro, selezione ─────────── */}
+ {sidebarView === "chats" && (
+ <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-14 pb-6">
+ <div className="mx-auto max-w-3xl space-y-4">
+ {/* Intestazione: titolo + ricerca + filtro + selezione + nuova chat */}
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <h2 className="text-xl font-bold text-white">{dict.chat.chatsPageTitle}</h2>
+ <div className="flex items-center gap-2">
+ <button
+ type="button"
+ onClick={() => setChatsFilterOpen((v) => !v)}
+ aria-label={dict.chat.filterChats}
+ title={dict.chat.filterChats}
+ className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+ chatsFilter !== "all" || chatsFilterOpen
+ ? "bg-white/10 text-white"
+ : "text-neutral-400 hover:bg-white/10 hover:text-white"
+ }`}
+ >
+ <Filter size={15} />
+ </button>
+ <button
+ type="button"
+ onClick={() => {
+ setChatsSelectMode((v) => !v);
+ setChatsSelected([]);
+ }}
+ className={`h-8 rounded-full px-3 text-xs font-bold transition-colors ${
+ chatsSelectMode
+ ? "bg-white text-neutral-900 hover:bg-neutral-100"
+ : "bg-white/10 text-white hover:bg-white/20"
+ }`}
+ >
+ {dict.chat.selectChats}
+ </button>
+ <button
+ type="button"
+ onClick={() => handleNewChat()}
+ className="h-8 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
+ >
+ {dict.chat.newChat}
+ </button>
+ </div>
+ </div>
+
+ {/* Barra di ricerca: appare con la lente, filtra i titoli in tempo reale */}
+ <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900/60 px-3">
+ <Search size={15} className="shrink-0 text-neutral-500" />
+ <input
+ value={chatsQuery}
+ onChange={(e) => setChatsQuery(e.target.value)}
+ placeholder={dict.chat.searchChatsPlaceholder}
+ className="h-10 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-neutral-500"
+ />
+ {chatsQuery && (
+ <button
+ type="button"
+ onClick={() => setChatsQuery("")}
+ aria-label={dict.chat.close}
+ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-neutral-500 hover:bg-white/10 hover:text-white"
+ >
+ <X size={13} />
+ </button>
+ )}
+ </div>
+
+ {/* Menù filtro: stato delle chat (tutte, attive, archiviate, fissate, condivise) */}
+ {chatsFilterOpen && (
+ <div className="relative">
+ <button
+ type="button"
+ className="fixed inset-0 z-30 cursor-default"
+ aria-label={dict.chat.close}
+ onClick={() => setChatsFilterOpen(false)}
+ />
+ <div
+ role="menu"
+ className="absolute right-0 top-1 z-40 w-48 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ >
+ {(
+ [
+ { id: "all", label: dict.chat.filterChatsAll },
+ { id: "active", label: dict.chat.activeTab },
+ { id: "archived", label: dict.chat.archived },
+ { id: "pinned", label: dict.chat.filterChatsPinned },
+ { id: "shared", label: dict.chat.filterChatsShared },
+ ] as const
+ ).map((opt) => (
+ <button
+ key={opt.id}
+ type="button"
+ role="menuitemradio"
+ aria-checked={chatsFilter === opt.id}
+ onClick={() => {
+ setChatsFilter(opt.id);
+ setChatsFilterOpen(false);
+ }}
+ className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ >
+ {opt.label}
+ {chatsFilter === opt.id && <Check size={12} className="text-brand-400" />}
+ </button>
+ ))}
+ </div>
+ </div>
+ )}
+
+ {/* Barra selezione multipla: archivia o elimina le chat scelte */}
+ {chatsSelectMode && chatsSelected.length > 0 && (
+ <div className="flex items-center justify-between gap-3 rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5">
+ <span className="text-xs font-bold text-brand-300">
+ {chatsSelected.length}
+ </span>
+ <div className="flex items-center gap-2">
+ <button
+ type="button"
+ onClick={() => {
+ chatsSelected.forEach((id) => handleArchive(id));
+ setChatsSelected([]);
+ }}
+ className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20"
+ >
+ {dict.chat.archiveAction}
+ </button>
+ <button
+ type="button"
+ onClick={() => {
+ chatsSelected.forEach((id) => handleDelete(id));
+ setChatsSelected([]);
+ }}
+ className="rounded-full bg-red-500/20 px-3 py-1.5 text-xs font-bold text-red-300 transition-colors hover:bg-red-500/30"
+ >
+ {dict.chat.deleteConversation}
+ </button>
+ </div>
+ </div>
+ )}
+
+ {/* Elenco chat */}
+ {allChatsList.length === 0 ? (
+ <p className="rounded-xl border border-white/5 bg-neutral-800/30 px-4 py-6 text-center text-sm text-neutral-500">
+ {chatsQuery ? dict.chat.noSearchResults : dict.chat.noConversations}
+ </p>
+ ) : (
+ <div className="space-y-0.5">
+ {allChatsList.map((conv) => {
+ const selected = chatsSelected.includes(conv.id);
+ return (
+ <button
+ key={conv.id}
+ type="button"
+ onClick={() => {
+ if (chatsSelectMode) {
+ setChatsSelected((prev) =>
+ prev.includes(conv.id)
+ ? prev.filter((x) => x !== conv.id)
+ : [...prev, conv.id]
+ );
+ } else {
+ switchConversation(conv.id);
+ }
+ }}
+ className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm transition-colors ${
+ selected
+ ? "border border-brand-500/40 bg-brand-500/10 text-white"
+ : "border border-transparent text-neutral-300 hover:bg-white/[0.04] hover:text-white"
+ }`}
+ >
+ {chatsSelectMode ? (
+ <span
+ aria-hidden
+ className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+ selected ? "border-brand-400 bg-brand-500" : "border-neutral-600"
+ }`}
+ >
+ {selected && <Check size={11} className="text-white" />}
+ </span>
+ ) : (
+ <MessageSquare size={14} className="shrink-0 text-neutral-500" />
+ )}
+ <span className="min-w-0 flex-1 truncate font-medium">{conv.title}</span>
+ {conv.pinned && (
+ <Pin size={11} className="shrink-0 text-brand-400" fill="currentColor" />
+ )}
+ {conv.shareToken && (
+ <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-bold text-neutral-400">
+ {dict.chat.sharedBadge}
+ </span>
+ )}
+ <span className="shrink-0 text-xs text-neutral-500">
+ {formatRelativeTime(conv.created_at, locale)}
+ </span>
+ </button>
+ );
+ })}
  </div>
  )}
  </div>
