@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/constants";
 import { INTEGRATIONS, BRAND_TO_PROVIDER } from "@/lib/integrations";
+import { getIntegrationDescription } from "@/lib/i18n/integrations";
 import { getCatalogEntry, INTEGRATION_CATEGORIES } from "@/lib/integrations/catalog";
 import { skillUsageCounts } from "@/lib/skills/catalog";
 import { useLanguage } from "./LanguageProvider";
@@ -103,7 +104,7 @@ export default function IntegrationsGrid({
  const l = q.toLowerCase();
  return (
  app.name.toLowerCase().includes(l) ||
- app.description.toLowerCase().includes(l) ||
+ getIntegrationDescription(app.description, locale).toLowerCase().includes(l) ||
  app.category.toLowerCase().includes(l)
  );
  };
@@ -278,7 +279,7 @@ export default function IntegrationsGrid({
  brand={app.brand}
  name={app.name}
  category={app.category}
- description={app.description}
+ description={getIntegrationDescription(app.description, locale)}
  connected={connected}
  pending={pending}
  error={error}
@@ -312,7 +313,7 @@ export default function IntegrationsGrid({
  <div key={app.brand} className="rounded-xl border border-white/5 bg-neutral-900/40 p-4 opacity-80">
  <p className="text-sm font-bold text-white">{app.name}</p>
  <p className="text-xs text-neutral-500">{app.category}</p>
- <p className="mt-2 text-xs leading-5 text-neutral-500 line-clamp-2">{app.description}</p>
+ <p className="mt-2 text-xs leading-5 text-neutral-500 line-clamp-2">{getIntegrationDescription(app.description, locale)}</p>
  <span className="mt-3 inline-flex rounded-full bg-white/5 px-2 py-1 text-[10px] font-bold text-neutral-500">
  {ig.comingSoon}
  </span>

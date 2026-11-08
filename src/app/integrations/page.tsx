@@ -7,6 +7,7 @@ import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageSeo } from "@/lib/seo";
 import { INTEGRATIONS } from "@/lib/integrations";
+import { getIntegrationDescription } from "@/lib/i18n/integrations";
 import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ArrowRight, Sparkles, Plug, Clock3, CheckCircle2, Link2, Unlink } from "lucide-react";
@@ -154,7 +155,7 @@ export default async function IntegrationsPage() {
  </span>
  )}
  </p>
- <p className="mt-2 text-sm leading-6 text-neutral-400">{app.description}</p>
+ <p className="mt-2 text-sm leading-6 text-neutral-400">{getIntegrationDescription(app.description, locale)}</p>
  {/* Guida integrata nel flusso — 3 passi sempre visibili, non un bottone a parte */}
  <ol className="mt-3 space-y-1.5 rounded-xl border border-white/5 bg-white/[0.02] p-3">
  <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-neutral-900">1</span><span>Scegli {app.name}</span></li>
@@ -188,7 +189,7 @@ export default async function IntegrationsPage() {
  </div>
  <h3 className="font-bold text-white">{app.name}</h3>
  <p className="text-xs font-semibold text-neutral-500">{app.category}</p>
- <p className="mt-2 text-sm leading-6 text-neutral-400">{app.description}</p>
+ <p className="mt-2 text-sm leading-6 text-neutral-400">{getIntegrationDescription(app.description, locale)}</p>
  <span className="mt-3 inline-flex rounded-full bg-amber-500/15 px-2 py-1 text-xs font-bold text-amber-300">
  {dict.integrationsPage.comingSoon}
  </span>

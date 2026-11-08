@@ -49,6 +49,7 @@ type NavbarProps = {
 };
 
 import { INTEGRATIONS as ALL_INTEGRATIONS } from "@/lib/integrations";
+import { getIntegrationDescription } from "@/lib/i18n/integrations";
 
 // Il menu a tendina della navbar mostra un sottoinsieme compatto di 8 elementi
 // per un accesso rapido
@@ -538,7 +539,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  </span>
  )}
  </span>
- <span className={MENU_TEXT}>{integration.description}</span>
+ <span className={MENU_TEXT}>{getIntegrationDescription(integration.description, locale)}</span>
  </Link>
  );
  })}

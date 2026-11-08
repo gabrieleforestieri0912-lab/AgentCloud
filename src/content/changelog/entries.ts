@@ -2,6 +2,21 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-08-integration-i18n",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "Integration Descriptions in Your Language",
+    summary:
+      "Integration descriptions now follow the selected site language instead of always showing Italian. The navigation menus, the integrations page and the integration grid all use the localized text.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "Integration descriptions are translated to English and shown in English on non-Italian versions of the site; Italian remains the source language.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-08-text-menus",
     date: "November 8, 2026",
     isoDate: "2026-11-08",
