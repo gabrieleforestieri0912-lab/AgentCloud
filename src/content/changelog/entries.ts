@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-08-how-it-works-pinned",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "How It Works, Pinned to Your Scroll",
+    summary:
+      "The how-it-works section now holds its place on screen while you scroll through the four steps. Each bar fills as you move through its step, and the panel on the side switches to that step's visual.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The section stays pinned under the header: the bar under each step title fills with the scroll already consumed, so the section shows how far along you are.",
+        tag: "Improved",
+      },
+      {
+        text: "The panel switches to a different view for every step — the agent picker, the connected tools, a chat answer with the store's best sellers, the dashboard — with a short crossfade.",
+        tag: "Improved",
+      },
+      {
+        text: "On phones the visual sits above the steps and only the active step's description shows, so the whole sequence fits one screen.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-08-integration-i18n",
     date: "November 8, 2026",
     isoDate: "2026-11-08",

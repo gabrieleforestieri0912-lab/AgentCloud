@@ -1279,8 +1279,10 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
   html,
   body {
     max-width: 100%;
-    /* Rete di sicurezza: i veri overflow vanno comunque risolti alla radice. */
-    overflow-x: hidden;
+    /* Rete di sicurezza: i veri overflow vanno comunque risolti alla radice.
+       `clip` invece di `hidden`: non crea un contenitore di scroll, quindi
+       non rompe `position: sticky` (le sezioni pinnate della landing). */
+    overflow-x: clip;
   }
   img,
   video,

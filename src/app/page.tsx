@@ -15,7 +15,7 @@ import Footer from "@/components/Footer";
 // #d946ef; il resto è la scala neutra del tema.
 export default function Home() {
  return (
- <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950">
+ <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-neutral-950">
  <main
  id="main-content"
  className="relative z-10"

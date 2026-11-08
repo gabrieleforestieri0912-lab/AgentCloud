@@ -280,7 +280,7 @@ export default async function RootLayout({
  dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
  />
  </head>
- <body className="antialiased bg-black text-neutral-900 overflow-x-hidden">
+ <body className="antialiased bg-black text-neutral-900">
  {/* Niente `key={locale}`: rimontare il provider a ogni cambio lingua
  azzererebbe lo stato client (conversazioni chat, scroll, menu) e
  ri-renderizzerebbe l'intero albero. Il provider cambia sul posto e
