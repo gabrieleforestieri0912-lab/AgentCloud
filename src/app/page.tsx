@@ -9,13 +9,13 @@ import CTASection from "@/components/CTASection";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
 
-// Homepage: landing — layer fixed con gradiente (dark-gradient-main, ha l'override
-// per il tema chiaro in globals.css) + radiali azzurro/magenta + hairline.
-// Due soli colori d'accento in tutta la pagina: azzurro #038bfe e magenta
-// #d946ef; il resto è la scala neutra del tema.
+// Homepage: landing — sfondo sfumato con i 4 colori secondari del logo
+// (blu notte → blu scuro → blu petrolio → ciano luminoso) tramite la classe
+// .landing-gradient, più l'alone .page-aurora (secondari) applicato dal
+// Footer. Gli accenti di interfaccia restano brand-500 (azzurro primario).
 export default function Home() {
  return (
- <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-neutral-950">
+ <div className="relative flex min-h-dvh flex-col overflow-x-clip landing-gradient">
  <main
  id="main-content"
  className="relative z-10"
