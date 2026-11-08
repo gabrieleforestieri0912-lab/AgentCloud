@@ -385,22 +385,22 @@
 /* ── Token del tema chiaro ── */
 html.light {
   color-scheme: light;
-  --ac-ink: #2f3340;             /* titolo/corpo: ardesia, non nero */
-  --ac-ink-2: #414656;
+  --ac-ink: #041B3D;             /* titolo/corpo: ardesia, non nero */
+  --ac-ink-2: #4A6382;
   --ac-ink-3: #5a6070;
-  --ac-muted: #6d7384;
+  --ac-muted: #4A6382;
   --ac-muted-2: #808698;
   --ac-muted-3: #949aab;
-  --ac-surface: #fbfcfe;
-  --ac-surface-2: #f1f3f8;
-  --ac-surface-3: #e7eaf1;
-  --ac-page: #eef0f5;
+  --ac-surface: #F7FAFD;
+  --ac-surface-2: #EEF4FA;
+  --ac-surface-3: #D5E2EE;
+  --ac-page: #FFFFFF;
   --ac-line: rgba(47, 51, 64, 0.08);
   --ac-line-2: rgba(47, 51, 64, 0.12);
-  --ac-azure: #038bfe;
-  --ac-azure-ink: #1570c9;       /* link/etichette: leggibile, non navy */
-  --ac-azure-fill: #038bfe;      /* bottoni: stesso azzurro del brand */
-  --ac-azure-fill-hover: #027ae0;
+  --ac-azure: #1F4FE0;
+  --ac-azure-ink: #1A40B8;       /* link/etichette: leggibile, non navy */
+  --ac-azure-fill: #1F4FE0;      /* bottoni: stesso azzurro del brand */
+  --ac-azure-fill-hover: #1A40B8;
   --ac-azure-soft: rgba(3, 139, 254, 0.08);
   --ac-azure-line: rgba(3, 139, 254, 0.22);
   /* Secondari: sul chiaro la scala si ribalta. Le superfici tornano carta,
