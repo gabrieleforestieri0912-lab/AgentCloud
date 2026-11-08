@@ -19,7 +19,7 @@ function formatPrice(plan: (typeof PLANS)[number], annual: boolean, copy: Return
 }
 
 export default function PricingSection() {
-  const { locale, dict } = useLanguage();
+  const { locale } = useLanguage();
   const copy = pricingCopy(locale);
   const [annual, setAnnual] = useState(false);
 
