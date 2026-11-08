@@ -560,7 +560,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  assistenza, chi siamo) vivono nel dropdown "Risorse". */}
  <div className="flex items-center gap-1 ml-2">
  <Link
- href="/#pricing"
+ href="/pricing"
  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-colors duration-200 hover:bg-white/5 hover:text-white"
  >
  {dict.navbar.pricing}
