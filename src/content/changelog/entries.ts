@@ -2,6 +2,48 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-08-text-menus",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "Menus Made of Words",
+    summary:
+      "The four navigation menus now read as plain lists: each row is a name with one line saying what it opens, with no icon tiles and no second color. The how-it-works example is rebuilt around the same idea, showing the setup next to the chat that produces the result.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "Marketplace, Solutions, Resources and Integrations now open text menus: every entry is a link with a short description underneath, so the menu reads like an index instead of a grid of tiles.",
+        tag: "Improved",
+      },
+      {
+        text: "The mobile menu follows the same pattern: accordions list agent, solution and resource names with their description, without icon squares.",
+        tag: "Improved",
+      },
+      {
+        text: "The how-it-works example now pairs a setup column (agent picked, store connected) with a chat window that answers with the store's best sellers and a cart link.",
+        tag: "Improved",
+      },
+      {
+        text: "Removed the cursor glow, the repeated hover paragraph and the alternating magenta accent from the how-it-works section, leaving one brand accent.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
+    id: "2026-11-08-hero-localized",
+    date: "November 8, 2026",
+    isoDate: "2026-11-08",
+    title: "Hero Title, Now in Your Language",
+    summary:
+      "The hero tagline that headlines the site — and the brand panel on the sign-in page — is now translated into all five supported languages, instead of staying in English on every locale.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The hero title reads naturally in Italian, Spanish, German and French, not just in English.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-08-login-split",
     date: "November 8, 2026",
     isoDate: "2026-11-08",
