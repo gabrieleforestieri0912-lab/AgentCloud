@@ -2,6 +2,25 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-09-hero-badge-depth",
+    date: "November 9, 2026",
+    isoDate: "2026-11-09",
+    title: "The Hero Badge Gains Depth",
+    summary:
+      "The azure badge in the home page title now carries a vertical gradient and a raised 3D edge, so it reads as a solid piece instead of a flat label.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The hero title's badge is now an azure gradient with a light top edge, a solid extruded side and a soft contact shadow.",
+        tag: "Improved",
+      },
+      {
+        text: "The badge keeps white text above the large-text contrast minimum in both themes and at every screen width.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-09-plans-dialog",
     date: "November 9, 2026",
     isoDate: "2026-11-09",
