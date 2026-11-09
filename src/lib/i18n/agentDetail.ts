@@ -7,9 +7,10 @@
  */
 
 import type { Locale } from "./constants";
+import { fillLocales } from "./fallback";
 
 /** Esempi di casi d'uso specifici per slug (i pochi agenti con contenuto ad hoc). */
-const USE_CASE_EXAMPLES: Record<Locale, Record<string, string[]>> = {
+const USE_CASE_EXAMPLES: Partial<Record<Locale, Record<string, string[]>>> = {
   en: {
     "email-manager": [
       "Triage a week of unread email into priorities, folders, and drafts",
@@ -84,19 +85,19 @@ export function getUseCases(
   tasks: string[],
   locale: Locale,
 ): string[] {
-  const examples = USE_CASE_EXAMPLES[locale][slug];
+  const examples = USE_CASE_EXAMPLES[locale]?.[slug];
   if (examples) return examples;
   return tasks.map((task) => useCaseTemplate(locale, task, slug.includes("-")));
 }
 
 /** Keyword per rilevare l'agente "assistente" (setup in giornata) in ogni lingua. */
-const ASSISTANT_HINT: Record<Locale, string> = {
+const ASSISTANT_HINT: Record<Locale, string> = fillLocales<string>({
   it: "Assistente",
   en: "Assistant",
   es: "Asistente",
   de: "Assistent",
   fr: "Assistant",
-};
+});
 
 /** Le quattro FAQ della pagina di dettaglio, per locale, con `name` interpolato. */
 export function getFAQs(

@@ -37,7 +37,7 @@ import {
  type OnboardingPatch,
 } from "@/lib/onboarding/constants";
 import { recommendAgents } from "@/lib/onboarding/recommendation";
-import type { Locale } from "@/lib/i18n/constants";
+import { LOCALE_LABELS, type Locale } from "@/lib/i18n/constants";
 import { getOnboardingCopy, type OnboardingCopy } from "@/lib/i18n/onboarding";
 
 type AgentCandidate = PickerAgent & {
@@ -69,14 +69,6 @@ function detectPreferredLanguage(locale: Locale): Locale {
  return locale;
  }
 }
-
-const LOCALE_LABELS: Record<string, string> = {
- it: "Italiano",
- en: "English",
- es: "Español",
- de: "Deutsch",
- fr: "Français",
-};
 
 /**
  * Primo prompt per la chat: mappa deterministica, come lo scoring —
@@ -619,9 +611,9 @@ export default function OnboardingClient({
  >
  {LANGUAGES.map((lang) => (
  <option key={lang} value={lang}>
- {LOCALE_LABELS[lang]}
+ {(LOCALE_LABELS[lang as keyof typeof LOCALE_LABELS]?.long ?? lang)}
  {lang === language && language !== "it" && answers.language === undefined
- ? ` — ${copy.screen6.languageDefault(LOCALE_LABELS[lang])}`
+ ? ` — ${copy.screen6.languageDefault((LOCALE_LABELS[lang as keyof typeof LOCALE_LABELS]?.long ?? lang))}`
  : ""}
  </option>
  ))}
@@ -894,7 +886,7 @@ function FinalSummary({
  : "",
  },
  { label: copy.screen8.summary.tone, value: answers.tone ? copy.screen6.tones[answers.tone].label : "" },
- { label: copy.screen8.summary.language, value: LOCALE_LABELS[language] ?? language },
+ { label: copy.screen8.summary.language, value: (LOCALE_LABELS[language as keyof typeof LOCALE_LABELS]?.long ?? language) ?? language },
  { label: copy.screen8.summary.defaultAgent, value: agentName },
  ].filter((row) => row.value);
 

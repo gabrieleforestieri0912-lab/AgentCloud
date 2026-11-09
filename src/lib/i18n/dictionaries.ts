@@ -1,4 +1,15 @@
-import type { Locale } from "./constants";
+import type { ExtraLocale, Locale } from "./constants";
+import type { DeepPartial } from "./fallback";
+import zh from "./locales/zh";
+import ja from "./locales/ja";
+import ru from "./locales/ru";
+import fi from "./locales/fi";
+import ro from "./locales/ro";
+import hu from "./locales/hu";
+import ar from "./locales/ar";
+import sk from "./locales/sk";
+import pl from "./locales/pl";
+import el from "./locales/el";
 
 /**
  * AgentCloud UI dictionaries.
@@ -13819,6 +13830,50 @@ askOurAI: "Demandez à notre IA",
   },
 };
 
+/**
+ * Merge profondo: le chiavi presenti in `override` vincono, quelle assenti
+ * restano dal dizionario base. Gli array sono sostituiti in blocco (un array
+ * parziale mescolato a metà sarebbe peggio di un fallback pulito).
+ */
+function mergeDeep<T>(base: T, override: unknown): T {
+  if (override === undefined) return base;
+  if (
+    base === null ||
+    typeof base !== "object" ||
+    Array.isArray(base) ||
+    override === null ||
+    typeof override !== "object" ||
+    Array.isArray(override)
+  ) {
+    return override as T;
+  }
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [key, value] of Object.entries(override as Record<string, unknown>)) {
+    out[key] = mergeDeep((base as Record<string, unknown>)[key], value);
+  }
+  return out as T;
+}
+
+/**
+ * Dizionari delle dieci lingue aggiunte dopo le cinque core: override parziali
+ * fusi sopra l'inglese, così una chiave non tradotta resta in inglese invece
+ * di sparire.
+ */
+const EXTRA_DICTIONARIES: Record<ExtraLocale, DeepPartial<Dictionary>> = {
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
+
+const extraCache = new Map<Locale, Dictionary>();
+
 export function getDictionary(locale: Locale): Dictionary {
   switch (locale) {
     case "it": return it;
@@ -13826,7 +13881,13 @@ export function getDictionary(locale: Locale): Dictionary {
     case "es": return es;
     case "de": return de;
     case "fr": return fr;
-    default: return en;
+    default: {
+      const cached = extraCache.get(locale);
+      if (cached) return cached;
+      const merged = mergeDeep(en, EXTRA_DICTIONARIES[locale]);
+      extraCache.set(locale, merged);
+      return merged;
+    }
   }
 }
 

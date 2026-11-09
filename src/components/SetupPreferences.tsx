@@ -21,6 +21,7 @@ import AgentDefaultPicker, { type PickerAgent } from "./AgentDefaultPicker";
 import { saveDefaultAgent } from "@/lib/chat-settings";
 import { TONES } from "@/lib/onboarding/constants";
 import { getOnboardingCopy } from "@/lib/i18n/onboarding";
+import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import { useLanguage } from "@/components/LanguageProvider";
 
 type Props = {
@@ -140,8 +141,8 @@ export default function SetupPreferences({
  className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-white outline-none focus:border-brand-500/50"
  >
  <option value="">—</option>
- {["it", "en", "es", "de", "fr"].map((l) => (
- <option key={l} value={l}>{l.toUpperCase()}</option>
+ {LOCALES.map((l) => (
+ <option key={l} value={l}>{LOCALE_LABELS[l].long}</option>
  ))}
  </select>
  </label>

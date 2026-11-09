@@ -16,6 +16,7 @@
  */
 
 import type { Locale } from "./constants";
+import { fillLocales } from "./fallback";
 
 export type FeatureSlug =
   | "agents"
@@ -1442,13 +1443,14 @@ const fr: Record<FeatureSlug, FeatureDetailContent> = {
   },
 };
 
-const CONTENT: Record<Locale, Record<FeatureSlug, FeatureDetailContent>> = {
-  it,
-  en,
-  es,
-  de,
-  fr,
-};
+const CONTENT: Record<Locale, Record<FeatureSlug, FeatureDetailContent>> =
+  fillLocales<Record<FeatureSlug, FeatureDetailContent>>({
+    it,
+    en,
+    es,
+    de,
+    fr,
+  });
 
 export function getFeatureDetail(
   locale: Locale,

@@ -6,11 +6,24 @@ import { ArrowLeft, Home, MessageSquare, Store, CreditCard, Compass } from "luci
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageProvider";
+import { fillLocales } from "@/lib/i18n/fallback";
+import type { Locale } from "@/lib/i18n/constants";
+
+type NotFoundCopy = {
+ badge: string;
+ title: string;
+ description: string;
+ homeBtn: string;
+ chatBtn: string;
+ agentsBtn: string;
+ pricingBtn: string;
+ quickLinks: string;
+};
 
 export default function NotFound() {
  const { locale } = useLanguage();
 
- const copy = {
+ const COPY: Record<Locale, NotFoundCopy> = fillLocales<NotFoundCopy>({
  it: {
  badge: "Errore 404",
  title: "Pagina non trovata",
@@ -66,17 +79,8 @@ export default function NotFound() {
  pricingBtn: "Plans & Tarifs",
  quickLinks: "Liens rapides",
  },
- }[locale] ?? {
- badge: "Errore 404",
- title: "Pagina non trovata",
- description:
- "La risorsa che stai cercando non esiste, è stata spostata o l'indirizzo inserito non è corretto.",
- homeBtn: "Torna alla Home",
- chatBtn: "Apri la Chat AI",
- agentsBtn: "Catalogo Agenti",
- pricingBtn: "Piani & Prezzi",
- quickLinks: "Collegamenti rapidi",
- };
+ });
+ const copy = COPY[locale];
 
  return (
  <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950 text-white">

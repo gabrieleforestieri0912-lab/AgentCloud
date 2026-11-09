@@ -10,6 +10,7 @@
  */
 
 import { DEFAULT_LOCALE, type Locale } from "./constants";
+import { fillLocales } from "./fallback";
 
 export type McpAppsCopy = {
   metaTitle: string;
@@ -373,7 +374,13 @@ const fr: McpAppsCopy = {
     "La clé est chiffrée avant d'être stockée et n'est plus jamais affichée.",
 };
 
-const BY_LOCALE: Record<Locale, McpAppsCopy> = { it, en, es, de, fr };
+const BY_LOCALE: Record<Locale, McpAppsCopy> = fillLocales<McpAppsCopy>({
+  it,
+  en,
+  es,
+  de,
+  fr,
+});
 
 /** Testi della pagina "Connetti app" per la lingua richiesta. */
 export function getMcpAppsCopy(locale: Locale): McpAppsCopy {

@@ -8,6 +8,7 @@
  */
 
 import type { Locale } from "./constants";
+import { fillLocales } from "./fallback";
 
 export type ShopifyAppContent = {
   metaTitle: string;
@@ -203,7 +204,8 @@ const fr: ShopifyAppContent = {
     "Les requêtes de l'app portent le session token de Shopify (HS256) et sont vérifiées côté serveur.",
 };
 
-const CONTENT: Record<Locale, ShopifyAppContent> = { it, en, es, de, fr };
+const CONTENT: Record<Locale, ShopifyAppContent> =
+  fillLocales<ShopifyAppContent>({ it, en, es, de, fr });
 
 export function getShopifyAppContent(locale: Locale): ShopifyAppContent {
   return CONTENT[locale];

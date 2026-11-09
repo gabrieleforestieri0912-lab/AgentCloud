@@ -14,6 +14,7 @@
  */
 import type { Agent } from "../agents";
 import type { Locale } from "./constants";
+import { fillLocales } from "./fallback";
 import { AGENT_LOCALIZATIONS_IT } from "./agentCatalog.it";
 import { AGENT_LOCALIZATIONS_ES } from "./agentCatalog.es";
 import { AGENT_LOCALIZATIONS_DE } from "./agentCatalog.de";
@@ -30,9 +31,8 @@ export type AgentLocalization = {
   workflow: string[];
 };
 
-const AGENT_LOCALIZATIONS: Record<
-  Exclude<Locale, "en">,
-  Record<string, AgentLocalization>
+const AGENT_LOCALIZATIONS: Partial<
+  Record<Exclude<Locale, "en">, Record<string, AgentLocalization>>
 > = {
   it: AGENT_LOCALIZATIONS_IT,
   es: AGENT_LOCALIZATIONS_ES,
@@ -46,11 +46,12 @@ export function getAgentLocalization(
   locale: Locale,
 ): AgentLocalization | null {
   if (locale === "en") return null;
-  return AGENT_LOCALIZATIONS[locale][slug] ?? null;
+  return AGENT_LOCALIZATIONS[locale]?.[slug] ?? null;
 }
 
 /** Badge del marketplace localizzato (la chiave resta quella canonica). */
-const AGENT_BADGE_LABELS: Record<Locale, Record<Agent["badge"], string>> = {
+const AGENT_BADGE_LABELS: Record<Locale, Record<Agent["badge"], string>> =
+  fillLocales<Record<Agent["badge"], string>>({
   it: {
     Popular: "Popolare",
     New: "Novità",
@@ -81,7 +82,7 @@ const AGENT_BADGE_LABELS: Record<Locale, Record<Agent["badge"], string>> = {
     Customizable: "Personnalisable",
     "Fast setup": "Configuration rapide",
   },
-};
+});
 
 /** Localized display label for the canonical agent badge (idempotent). */
 export function localizeBadge(badge: Agent["badge"], locale: Locale): string {
@@ -89,9 +90,8 @@ export function localizeBadge(badge: Agent["badge"], locale: Locale): string {
 }
 
 /** Localized display values for the agent `setupTime` field, per locale. */
-const SETUP_TIME_LABELS: Record<
-  Exclude<Locale, "en">,
-  Record<string, string>
+const SETUP_TIME_LABELS: Partial<
+  Record<Exclude<Locale, "en">, Record<string, string>>
 > = {
   it: {
     "Same day": "In giornata",
@@ -121,7 +121,7 @@ export function localizeSetupTime(
   locale: Locale,
 ): string {
   if (locale === "en") return value;
-  return SETUP_TIME_LABELS[locale][value] ?? value;
+  return SETUP_TIME_LABELS[locale]?.[value] ?? value;
 }
 
 /** Localized display name for runtime/registry agents (name + description). */

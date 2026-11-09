@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-09-ten-languages",
+    date: "November 9, 2026",
+    isoDate: "2026-11-09",
+    title: "Ten New Languages Across the Platform",
+    summary:
+      "AgentCloud now works in Chinese, Japanese, Russian, Finnish, Romanian, Hungarian, Arabic, Slovak, Polish and Greek. The language menu, detection, dates and the main interface follow your choice, and Arabic uses right-to-left layout.",
+    tags: ["New", "Improved"],
+    changes: [
+      {
+        text: "The language selector lists 15 languages and switches the interface, with your choice saved across visits.",
+        tag: "New",
+      },
+      {
+        text: "Language detection, localized dates and the main navigation, sign-in and account text are available in the new languages; longer content falls back to English where a translation is not ready yet.",
+        tag: "Improved",
+      },
+      {
+        text: "Arabic pages render right to left, with the page direction set automatically.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-09-footer-language-menu",
     date: "November 9, 2026",
     isoDate: "2026-11-09",

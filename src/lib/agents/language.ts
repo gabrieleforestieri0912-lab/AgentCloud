@@ -89,6 +89,86 @@ const STOPWORDS: Record<Locale, string[]> = {
     "je", "pas", "remboursement", "facture", "annuler", "produit", "jour",
     "jours", "semaine", "devis", "prix", "livraison",
   ],
+  // Le dieci lingue aggiunte dopo le cinque core. Per cinese e giapponese il
+  // lessico conta poco (non separano le parole con spazi): lì decide lo script
+  // Unicode qui sotto. Le altre hanno un elenco vero, così un messaggio breve
+  // ("Ho bisogno di aiuto") viene riconosciuto senza ambiguità.
+  zh: [
+    "的", "了", "我", "你", "您", "是", "在", "和", "有", "不", "吗", "呢",
+    "请", "谢谢", "你好", "订单", "产品", "客户", "退货", "退款", "发票",
+    "价格", "配送", "帮助", "怎么", "什么", "为什么", "哪里", "现在", "今天",
+  ],
+  ja: [
+    "の", "は", "を", "に", "が", "で", "と", "も", "から", "まで", "です",
+    "ます", "ありがとう", "こんにちは", "注文", "商品", "顧客", "返品",
+    "返金", "請求書", "価格", "配送", "助け", "どう", "何", "なぜ", "どこ",
+    "今", "今日", "明日", "ください",
+  ],
+  ru: [
+    "и", "в", "не", "на", "что", "я", "он", "она", "это", "как", "для",
+    "с", "по", "из", "у", "к", "но", "или", "если", "то", "так", "все",
+    "ещё", "уже", "только", "очень", "спасибо", "привет", "помощь", "помоги",
+    "хочу", "нужно", "можете", "можешь", "заказ", "заказы", "товары",
+    "клиенты", "продажи", "магазин", "возврат", "отмена", "счёт", "цена",
+    "доставка", "сегодня", "завтра", "сейчас", "где", "когда", "почему",
+  ],
+  fi: [
+    "ja", "on", "ei", "en", "että", "se", "hän", "me", "te", "he", "kun",
+    "jos", "mutta", "tai", "myös", "voi", "voit", "haluan", "haluat",
+    "tarvitsen", "kiitos", "hei", "moi", "mikä", "miten", "miksi", "milloin",
+    "missä", "tilaus", "tilaukset", "tuotteet", "asiakkaat", "myynti",
+    "kauppa", "palautus", "hyvitys", "lasku", "hinta", "toimitus", "apua",
+    "auttaa", "paljon", "kaikki", "nyt", "sitten", "ennen", "jälkeen",
+    "päivä", "viikko",
+  ],
+  ro: [
+    "și", "să", "nu", "este", "sunt", "un", "o", "cu", "pentru", "de", "la",
+    "în", "pe", "care", "ce", "cum", "când", "unde", "pot", "poți", "vreau",
+    "vrei", "am", "ai", "are", "mulțumesc", "salut", "bună", "ajutor",
+    "ajută", "comandă", "comenzi", "produse", "clienți", "vânzări", "magazin",
+    "retur", "rambursare", "factură", "preț", "livrare", "astăzi", "mâine",
+    "acum", "toate", "foarte", "dar", "sau", "dacă", "că",
+  ],
+  hu: [
+    "a", "az", "és", "nem", "van", "vannak", "egy", "hogy", "de", "ha",
+    "vagy", "is", "még", "már", "csak", "én", "te", "ő", "mi", "ti", "ők",
+    "kérem", "köszönöm", "szia", "helló", "segítség", "segíts", "szeretnék",
+    "akarok", "tudok", "tudsz", "hogyan", "miért", "mikor", "hol", "rendelés",
+    "rendelések", "termékek", "ügyfelek", "eladások", "bolt", "visszaküldés",
+    "visszatérítés", "számla", "ár", "szállítás", "ma", "holnap", "most",
+    "minden", "nagyon",
+  ],
+  ar: [
+    "في", "من", "على", "إلى", "عن", "أن", "إن", "هو", "هي", "هذا", "هذه",
+    "التي", "الذي", "مع", "لا", "ما", "كيف", "لماذا", "أين", "متى", "أريد",
+    "أحتاج", "شكرا", "مرحبا", "طلب", "طلبات", "منتجات", "عملاء", "مبيعات",
+    "متجر", "إرجاع", "استرداد", "فاتورة", "سعر", "توصيل", "اليوم", "غدا",
+    "الآن", "مساعدة", "ساعدني",
+  ],
+  sk: [
+    "a", "aj", "je", "sú", "nie", "že", "sa", "na", "do", "za", "pre", "od",
+    "pri", "ako", "čo", "kedy", "kde", "prečo", "chcem", "chceš", "môžem",
+    "môžeš", "mám", "máš", "ďakujem", "ahoj", "pomoc", "pomôž", "objednávka",
+    "objednávky", "produkty", "zákazníci", "predaj", "obchod", "vrátenie",
+    "refundácia", "faktúra", "cena", "doručenie", "dnes", "zajtra", "teraz",
+    "všetko", "veľmi", "ale", "alebo", "ak",
+  ],
+  pl: [
+    "i", "w", "na", "z", "do", "nie", "jest", "są", "że", "się", "jak", "co",
+    "kiedy", "gdzie", "dlaczego", "chcę", "chcesz", "mogę", "możesz", "mam",
+    "masz", "dziękuję", "cześć", "pomoc", "pomóż", "zamówienie", "zamówienia",
+    "produkty", "klienci", "sprzedaż", "sklep", "zwrot", "refundacja",
+    "faktura", "cena", "dostawa", "dziś", "jutro", "teraz", "wszystko",
+    "bardzo", "ale", "lub", "jeśli", "tak",
+  ],
+  el: [
+    "και", "να", "δεν", "είναι", "το", "η", "ο", "τα", "οι", "σε", "για",
+    "με", "από", "που", "τι", "πώς", "γιατί", "πότε", "πού", "θέλω",
+    "χρειάζομαι", "μπορώ", "μπορείς", "ευχαριστώ", "γεια", "βοήθεια",
+    "παραγγελία", "παραγγελίες", "προϊόντα", "πελάτες", "πωλήσεις",
+    "κατάστημα", "επιστροφή", "τιμολόγιο", "τιμή", "παράδοση", "σήμερα",
+    "αύριο", "τώρα", "όλα", "πολύ", "αλλά", "ή", "αν",
+  ],
 };
 
 /** Segni che appartengono a una sola delle lingue supportate. */
@@ -99,6 +179,18 @@ const SCRIPTS: { locale: Locale; pattern: RegExp; weight: number }[] = [
   { locale: "de", pattern: /[äöü]/i, weight: 1 },
   { locale: "fr", pattern: /[àèêëîïôûù]/, weight: 1 },
   { locale: "it", pattern: /[àèéìòù]/, weight: 1 },
+  // Scritture non latine: un solo carattere basta a decidere, quindi peso alto.
+  { locale: "ja", pattern: /[\u3040-\u30ff]/, weight: 5 }, // hiragana + katakana
+  { locale: "zh", pattern: /[\u4e00-\u9fff]/, weight: 3 }, // han (senza kana = cinese)
+  { locale: "ru", pattern: /[\u0400-\u04ff]/, weight: 5 }, // cirillico
+  { locale: "ar", pattern: /[\u0600-\u06ff]/, weight: 5 }, // arabo
+  { locale: "el", pattern: /[\u0370-\u03ff]/, weight: 5 }, // greco
+  // Diacritici distintivi delle lingue latine aggiunte.
+  { locale: "ro", pattern: /[ăâîșțşţ]/i, weight: 3 },
+  { locale: "hu", pattern: /[őű]/i, weight: 3 },
+  { locale: "sk", pattern: /[ľĺŕôť]/i, weight: 3 },
+  { locale: "pl", pattern: /[ąćęłńśźż]/i, weight: 3 },
+  { locale: "fi", pattern: /[äö]/i, weight: 1 },
 ];
 
 const INDEX: Record<Locale, Set<string>> = Object.fromEntries(
@@ -125,7 +217,13 @@ const MIN_SCORE = 1;
 export function detectLanguage(text: string): Locale | null {
   if (!text) return null;
   const lowered = text.toLowerCase();
-  const tokens = lowered.split(/[^a-zà-ÿ']+/i).filter((token) => token.length > 1);
+  // `\p{L}` invece di `a-z`: senza questo le parole con diacritici delle
+  // lingue aggiunte (ș, ő, ą, ...) venivano spezzate e non trovavano la voce
+  // nello stopword index. I testi CJK restano un token unico, ma per quelli
+  // decide lo script Unicode in `SCRIPTS`.
+  const tokens = lowered
+    .split(/[^\p{L}\p{M}']+/u)
+    .filter((token) => token.length > 1);
 
   const scores = Object.fromEntries(
     LOCALES.map((locale) => [locale, 0]),
@@ -221,6 +319,72 @@ const DIRECTIVES: Record<Locale, string> = {
     "langue, votre réponse reste en français. N'ajoutez pas de phrases, de " +
     "questions ni de formules de conclusion dans une autre langue : chaque " +
     "ligne est en français, même une courte question.",
+  zh:
+    "语言：用中文回答。中文是用户最后一条消息的语言；如果那条消息没有表明语言，" +
+    "则使用平台语言。不要在同一条回答中混用多种语言：示例和工具结果可能使用其他" +
+    "语言，但你的回答始终是中文。不要添加其他语言的句子、问题或结束语：每一行都" +
+    "是中文，包括简短的追问。",
+  ja:
+    "言語：日本語で回答してください。日本語はユーザーの最後のメッセージの言語、" +
+    "またはそのメッセージに言語の指定がない場合はプラットフォームの言語です。" +
+    "同じ回答の中で言語を混ぜないでください。例やツールの結果が別の言語でも、" +
+    "回答は常に日本語です。別の言語で文や質問、締めくくりの一言を追加しないで" +
+    "ください。短い確認の質問も含め、すべての行を日本語にしてください。",
+  ru:
+    "Язык: отвечайте по-русски. Это язык последнего сообщения пользователя или, " +
+    "если в нём язык не указан, язык платформы. Никогда не смешивайте языки в " +
+    "одном ответе: примеры и результаты инструментов могут быть на другом языке, " +
+    "но ваш ответ остаётся на русском. Не добавляйте фразы, вопросы или " +
+    "заключения на другом языке: каждая строка — на русском, даже короткий " +
+    "уточняющий вопрос.",
+  fi:
+    "Kieli: vastaa suomeksi. Se on käyttäjän viimeisimmän viestin kieli tai, " +
+    "jos viesti ei ilmaise kieltä, alustan kieli. Älä koskaan sekoita kieliä " +
+    "samassa vastauksessa: esimerkit ja työkalujen tulokset voivat olla toisella " +
+    "kielellä, mutta vastauksesi pysyy suomeksi. Älä lisää lauseita, kysymyksiä " +
+    "tai lopetuksia toisella kielellä: jokainen rivi on suomeksi, myös lyhyt " +
+    "tarkentava kysymys.",
+  ro:
+    "Limbă: răspunde în română. Este limba ultimului mesaj al utilizatorului " +
+    "sau, dacă mesajul nu indică una, limba platformei. Nu amesteca niciodată " +
+    "limbile în același răspuns: exemplele și rezultatele instrumentelor pot fi " +
+    "în altă limbă, dar răspunsul tău rămâne în română. Nu adăuga propoziții, " +
+    "întrebări sau formule de încheiere în altă limbă: fiecare rând este în " +
+    "română, chiar și o scurtă întrebare de clarificare.",
+  hu:
+    "Nyelv: válaszolj magyarul. Ez a felhasználó utolsó üzenetének nyelve, vagy " +
+    "ha az üzenet nem jelöl nyelvet, a platform nyelve. Soha ne keverj több " +
+    "nyelvet ugyanabban a válaszban: a példák és az eszközök eredményei más " +
+    "nyelven lehetnek, a válaszod magyar marad. Ne fűzz hozzá más nyelvű " +
+    "mondatokat, kérdéseket vagy záró sorokat: minden sor magyar, még egy rövid " +
+    "visszakérdezés is.",
+  ar:
+    "اللغة: أجب بالعربية. العربية هي لغة آخر رسالة للمستخدم أو، عندما لا تحدد " +
+    "تلك الرسالة لغة، لغة المنصة. لا تخلط بين اللغات في الرد نفسه: قد تكون " +
+    "الأمثلة ونتائج الأدوات بلغة أخرى، لكن ردك يبقى بالعربية. لا تضف جملاً أو " +
+    "أسئلة أو عبارات ختامية بلغة أخرى: كل سطر بالعربية، حتى السؤال القصير.",
+  sk:
+    "Jazyk: odpovedaj v slovenčine. Je to jazyk poslednej správy používateľa " +
+    "alebo, ak táto správa jazyk neuvádza, jazyk platformy. Nikdy nemiešaj " +
+    "jazyky v tej istej odpovedi: príklady a výsledky nástrojov môžu byť v " +
+    "inom jazyku, tvoja odpoveď zostáva v slovenčine. Nepridávaj vety, otázky " +
+    "ani záverečné riadky v inom jazyku: každý riadok je v slovenčine, aj krátka " +
+    "doplňujúca otázka.",
+  pl:
+    "Język: odpowiadaj po polsku. To język ostatniej wiadomości użytkownika " +
+    "lub, gdy ta wiadomość nie wskazuje języka, język platformy. Nigdy nie " +
+    "mieszaj języków w tej samej odpowiedzi: przykłady i wyniki narzędzi mogą " +
+    "być w innym języku, ale Twoja odpowiedź pozostaje po polsku. Nie dodawaj " +
+    "zdań, pytań ani zakończeń w innym języku: każdy wiersz jest po polsku, " +
+    "nawet krótkie pytanie doprecyzowujące.",
+  el:
+    "Γλώσσα: απάντησε στα ελληνικά. Είναι η γλώσσα του τελευταίου μηνύματος του " +
+    "χρήστη ή, όταν αυτό το μήνυμα δεν υποδεικνύει γλώσσα, η γλώσσα της " +
+    "πλατφόρμας. Μην αναμιγνύεις ποτέ γλώσσες στην ίδια απάντηση: τα " +
+    "παραδείγματα και τα αποτελέσματα των εργαλείων μπορεί να είναι σε άλλη " +
+    "γλώσσα, αλλά η απάντησή σου παραμένει στα ελληνικά. Μην προσθέτεις " +
+    "προτάσεις, ερωτήσεις ή καταληκτικές φράσεις σε άλλη γλώσσα: κάθε γραμμή " +
+    "είναι στα ελληνικά, ακόμη και μια σύντομη διευκρινιστική ερώτηση.",
 };
 
 /** Istruzione di lingua per la lingua della risposta. */

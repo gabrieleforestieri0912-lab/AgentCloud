@@ -15,7 +15,11 @@ import AppShortcuts from "@/components/AppShortcuts";
 import KeyboardShortcutsProvider from "@/components/KeyboardShortcutsProvider";
 import { themeInitScript } from "@/lib/theme-script";
 import { getLocale, type Locale } from "@/lib/i18n/locale";
-import { LOCALE_LABELS } from "@/lib/i18n/constants";
+import {
+  LOCALE_LABELS,
+  LOCALES,
+  localeDirection,
+} from "@/lib/i18n/constants";
 import { getSiteUrl } from "@/lib/site-url";
 import HashRedirect from "@/components/HashRedirect";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
@@ -62,6 +66,56 @@ const META: Record<Locale, { title: string; description: string }> = {
  title: "AgentCloud | Agents IA pour votre entreprise",
  description:
  "AgentCloud est la plateforme qui déploie des agents IA pour automatiser vos workflows, gérer les communications et scaler les opérations — sans code.",
+ },
+ zh: {
+ title: "AgentCloud | 面向企业的 AI 智能体",
+ description:
+ "AgentCloud 是部署 AI 智能体的平台，用于自动化工作流程、管理沟通并扩展运营 — 无需编写代码。",
+ },
+ ja: {
+ title: "AgentCloud | ビジネスのための AI エージェント",
+ description:
+ "AgentCloud は AI エージェントを展開し、ワークフローの自動化、コミュニケーション管理、業務拡大を可能にするプラットフォームです — コード不要。",
+ },
+ ru: {
+ title: "AgentCloud | AI-агенты для вашего бизнеса",
+ description:
+ "AgentCloud — платформа, которая разворачивает AI-агентов для автоматизации рабочих процессов, управления коммуникациями и масштабирования операций — без кода.",
+ },
+ fi: {
+ title: "AgentCloud | AI-agentit yrityksellesi",
+ description:
+ "AgentCloud on alusta, joka ottaa käyttöön AI-agentteja työnkulkujen automatisoimiseksi, viestinnän hallitsemiseksi ja toiminnan skaalaamiseksi — ilman koodia.",
+ },
+ ro: {
+ title: "AgentCloud | Agenți AI pentru afacerea ta",
+ description:
+ "AgentCloud este platforma care implementează agenți AI pentru a automatiza fluxurile de lucru, a gestiona comunicarea și a scala operațiunile — fără cod.",
+ },
+ hu: {
+ title: "AgentCloud | AI-ügynökök a vállalkozásodnak",
+ description:
+ "Az AgentCloud platform AI-ügynököket telepít a munkafolyamatok automatizálásához, a kommunikáció kezeléséhez és a működés skálázásához — kód nélkül.",
+ },
+ ar: {
+ title: "AgentCloud | وكلاء ذكاء اصطناعي لعملك",
+ description:
+ "AgentCloud منصة تنشر وكلاء الذكاء الاصطناعي لأتمتة سير العمل وإدارة الاتصالات وتوسيع العمليات — دون كتابة كود.",
+ },
+ sk: {
+ title: "AgentCloud | AI agenti pre tvoj biznis",
+ description:
+ "AgentCloud je platforma, ktorá nasadzuje AI agentov na automatizáciu pracovných postupov, správu komunikácie a škálovanie operácií — bez kódu.",
+ },
+ pl: {
+ title: "AgentCloud | Agenci AI dla Twojej firmy",
+ description:
+ "AgentCloud to platforma, która wdraża agentów AI do automatyzacji procesów, zarządzania komunikacją i skalowania operacji — bez kodu.",
+ },
+ el: {
+ title: "AgentCloud | Πράκτορες AI για την επιχείρησή σου",
+ description:
+ "Το AgentCloud είναι η πλατφόρμα που αναπτύσσει πράκτορες AI για αυτοματοποίηση ροών εργασίας, διαχείριση επικοινωνιών και κλιμάκωση λειτουργιών — χωρίς κώδικα.",
  },
 };
 
@@ -168,13 +222,13 @@ const jsonLd = {
  "@type": "PostalAddress",
  addressCountry: "IT",
  },
- availableLanguage: ["it", "en", "es", "de", "fr"],
+ availableLanguage: [...LOCALES],
  contactPoint: {
  "@type": "ContactPoint",
  contactType: "sales",
  email: SUPPORT_EMAIL,
  areaServed: "Worldwide",
- availableLanguage: ["it", "en", "es", "de", "fr"],
+ availableLanguage: [...LOCALES],
  },
  // SameAs ancora l'entità per i motori generativi (ChatGPT, Perplexity,
  // Claude) e i knowledge graph tradizionali. Elencati solo profili reali
@@ -193,7 +247,7 @@ const jsonLd = {
  name: "AgentCloud",
  description:
  "Piattaforma di agenti AI che automatizza workflow aziendali, supporto, vendite e operazioni.",
- inLanguage: ["it", "en", "es", "de", "fr"],
+ inLanguage: [...LOCALES],
  publisher: { "@id": `${BASE_URL}/#organization` },
  potentialAction: {
  "@type": "SearchAction",
@@ -212,7 +266,7 @@ const jsonLd = {
  url: BASE_URL,
  description:
  "Piattaforma no-code di agenti AI per automatizzare workflow, supporto clienti, vendite e operazioni aziendali.",
- availableLanguage: ["it", "en", "es", "de", "fr"],
+ availableLanguage: [...LOCALES],
  offers: {
  "@type": "Offer",
  priceCurrency: "EUR",
@@ -263,6 +317,7 @@ export default async function RootLayout({
  // node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md
  <html
  lang={locale}
+ dir={localeDirection(locale)}
  data-scroll-behavior="smooth"
  suppressHydrationWarning
  className={FONT_VARIABLES}

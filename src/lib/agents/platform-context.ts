@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Locale } from "@/lib/i18n/constants";
+import { fillLocales } from "@/lib/i18n/fallback";
 import { createClient } from "@/lib/supabase/server";
 import { SHOPIFY_PRICING } from "@/lib/billing/pricing";
 import { AGENT_RUNTIME } from "./registry";
@@ -46,7 +47,7 @@ const PLATFORM_CONTACTS = {
   phone: "+39 351 986 3021",
 };
 
-const LABELS: Record<Locale, PromptLabels> = {
+const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
   it: {
     intro:
       "Sei l'assistente AI di AgentCloud, la piattaforma di agenti AI per automatizzare e-commerce, marketing, supporto e operations.",
@@ -167,7 +168,7 @@ const LABELS: Record<Locale, PromptLabels> = {
     countSentence: (count) =>
       `Quand on demande combien d'agents il y a, citez le nombre réel de la plateforme (${count}) et distinguez entre disponibles maintenant et bientôt.`,
   },
-};
+});
 
 const CENTS_TO_DISPLAY = (cents: number): string =>
   `€${(cents / 100).toFixed(0)}/mese`;
@@ -178,19 +179,19 @@ const CENTS_TO_DISPLAY = (cents: number): string =>
  * Prima esisteva un `locale === "it" ? "mese" : "month"` sparso in tre punti:
  * es/de/fr ricevevano il suffisso inglese dentro un prompt già tradotto.
  */
-const PROMPT_WORDS: Record<
-  Locale,
-  {
-    perMonth: string;
-    available: string;
-    comingSoon: string;
-    verticalFull: string;
-    verticalServices: string;
-    verticalShopify: string;
-    verticalConfigPrefix: string;
-    integrations: string[];
-  }
-> = {
+type PromptWords = {
+  perMonth: string;
+  available: string;
+  comingSoon: string;
+  verticalFull: string;
+  verticalServices: string;
+  verticalShopify: string;
+  verticalConfigPrefix: string;
+  integrations: string[];
+};
+
+const PROMPT_WORDS: Record<Locale, PromptWords> =
+  fillLocales<PromptWords>({
   it: {
     perMonth: "mese",
     available: "disponibili",
@@ -263,10 +264,10 @@ const PROMPT_WORDS: Record<
       "- **Shopify** — la boutique du client connectée via OAuth (produits, commandes, clients, remises, analytique)",
       "- **Stripe** — abonnements, paiements et facturation",
       "- **Google Calendar** — réservations et rendez-vous",
-      "- **Web search** — recherche web via Chrome/Tavily",
+      "- **Web search** - recherche web via Chrome/Tavily",
     ],
   },
-};
+});
 
 const CATALOG_SLUGS = [
   "seo-agent",

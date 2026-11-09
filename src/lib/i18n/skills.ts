@@ -8,6 +8,7 @@
  */
 
 import type { Locale } from "./constants";
+import { fillLocales } from "./fallback";
 
 export type SkillsDictionary = {
   label: string;
@@ -1000,13 +1001,14 @@ const FR: SkillsDictionary = {
   docsTemplateTitle: "Le modèle complet",
 };
 
-const BY_LOCALE: Record<Locale, SkillsDictionary> = {
+const BY_LOCALE: Record<Locale, SkillsDictionary> =
+  fillLocales<SkillsDictionary>({
   it: IT,
   en: EN,
   es: ES,
   de: DE,
   fr: FR,
-};
+});
 
 /** Dizionario delle pagine Competenze per la lingua attiva. */
 export function getSkillsDictionary(locale: Locale): SkillsDictionary {

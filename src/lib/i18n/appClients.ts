@@ -20,6 +20,7 @@
  */
 
 import type { Locale } from "./constants";
+import { fillLocales } from "./fallback";
 
 /** I client con una pagina dedicata propria (mobile vive in `dict.mobile`). */
 export type DocumentedClientSlug = "cli" | "extension" | "desktop";
@@ -780,17 +781,14 @@ const desktopFr: ClientPageContent = {
 };
 
 
-const CLIENTS: Record<
-  Locale,
-  Record<DocumentedClientSlug, ClientPageContent>
-> = {
+const CLIENTS: Record<Locale, Record<DocumentedClientSlug, ClientPageContent>> =
+  fillLocales<Record<DocumentedClientSlug, ClientPageContent>>({
   it: { cli: cliIt, extension: extensionIt, desktop: desktopIt },
   en: { cli: cliEn, extension: extensionEn, desktop: desktopEn },
   es: { cli: cliEs, extension: extensionEs, desktop: desktopEs },
   de: { cli: cliDe, extension: extensionDe, desktop: desktopDe },
   fr: { cli: cliFr, extension: extensionFr, desktop: desktopFr },
-};
-
+});
 
 export function getClientPage(
   locale: Locale,

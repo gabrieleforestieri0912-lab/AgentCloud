@@ -17,6 +17,7 @@
  * metriche plausibili e confrontabili.
  */
 import type { Locale } from "@/lib/i18n/constants";
+import { fillLocales } from "@/lib/i18n/fallback";
 import type { Agent } from "@/lib/agents";
 
 export type KPI = { value: string; label: string; sub: string };
@@ -163,7 +164,7 @@ type KpiLabels = {
   perMonth: string;
 };
 
-const KPI_LABELS: Record<Locale, KpiLabels> = {
+const KPI_LABELS: Record<Locale, KpiLabels> = fillLocales<KpiLabels>({
   it: {
     avgResponse: "Risposta media", catalogSearch: "ricerca catalogo",
     assistedSales: "Vendite assistite", chatToCart: "chat → carrello",
@@ -494,7 +495,7 @@ const KPI_LABELS: Record<Locale, KpiLabels> = {
     compliance: "Conformité", socAes: "SOC 2 · AES-256",
     task1: "Tâche 1", task2: "Tâche 2", perMonth: "/mois",
   },
-};
+});
 
 /**
  * KPI per slug. I `value` sono numerici e uguali in ogni lingua; solo
@@ -612,7 +613,8 @@ type GenericTranscript = {
   done: string;
 };
 
-const GENERIC_TRANSCRIPT: Record<Locale, GenericTranscript> = {
+const GENERIC_TRANSCRIPT: Record<Locale, GenericTranscript> =
+  fillLocales<GenericTranscript>({
   it: {
     ask: 'Puoi occuparti di "{t1}" per la mia azienda?',
     handle: 'Certo — gestisco **{t1}** end-to-end. Ho già preparato un piano con i tuoi strumenti collegati. Vuoi che proceda con "{t2}"?',
@@ -643,7 +645,7 @@ const GENERIC_TRANSCRIPT: Record<Locale, GenericTranscript> = {
     proceed: "Oui, allez-y",
     done: 'C’est fait — **{t2}** exécuté et un fichier téléchargeable enregistré. Étape suivante : {workflow} ?',
   },
-};
+});
 
 function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (m, key: string) =>
@@ -653,7 +655,7 @@ function fill(template: string, values: Record<string, string>): string {
 
 const TRANSCRIPTS: Record<
   string,
-  Record<Locale, TranscriptTurn[]>
+  Partial<Record<Locale, TranscriptTurn[]>>
 > = {
   "shopify-agent": {
     it: [
@@ -851,7 +853,7 @@ const TRANSCRIPTS: Record<
 
 function transcriptFor(agent: Agent, locale: Locale): TranscriptTurn[] {
   const bySlug = TRANSCRIPTS[agent.slug];
-  if (bySlug) return bySlug[locale];
+  if (bySlug) return bySlug[locale] ?? bySlug.en ?? [];
   // fallback generico basato su tasks
   const l = KPI_LABELS[locale];
   const g = GENERIC_TRANSCRIPT[locale];
@@ -866,7 +868,7 @@ function transcriptFor(agent: Agent, locale: Locale): TranscriptTurn[] {
   ];
 }
 
-const TESTIMONIALS: Record<string, Record<Locale, Testimonial>> = {
+const TESTIMONIALS: Record<string, Partial<Record<Locale, Testimonial>>> = {
   "shopify-agent": {
     it: { quote: "Abbiamo trasformato chat anonime in carrelli: +22% di ordini senza aggiungere personale.", author: "Giulia R.", role: "E-commerce Manager", company: "Brand D2C, 40 ordini/giorno" },
     en: { quote: "Anonymous chats became carts: +22% orders without extra headcount.", author: "Giulia R.", role: "E-commerce Manager", company: "D2C brand" },
@@ -905,25 +907,28 @@ const TESTIMONIALS: Record<string, Record<Locale, Testimonial>> = {
 };
 
 /** Frase della testimonianza generica, per locale (con placeholder `{task}`). */
-const GENERIC_QUOTE: Record<Locale, string> = {
+const GENERIC_QUOTE: Record<Locale, string> = fillLocales<string>({
   it: 'Con {agent} abbiamo automatizzato "{task}" senza scrivere codice.',
   en: 'With {agent} we automated "{task}" with no code.',
   es: 'Con {agent} automatizamos "{task}" sin escribir código.',
   de: 'Mit {agent} haben wir "{task}" ohne Code automatisiert.',
   fr: 'Avec {agent}, nous avons automatisé « {task} » sans écrire de code.',
-};
+});
 
-const GENERIC_COMPANY: Record<Locale, string> = {
+const GENERIC_COMPANY: Record<Locale, string> = fillLocales<string>({
   it: "PMI italiana",
   en: "SMB",
   es: "Pyme española",
   de: "Deutsches KMU",
   fr: "PME française",
-};
+});
 
 function testimonialFor(agent: Agent, locale: Locale): Testimonial {
   const bySlug = TESTIMONIALS[agent.slug];
-  if (bySlug) return bySlug[locale];
+  if (bySlug) {
+    const t = bySlug[locale] ?? bySlug.en;
+    if (t) return t;
+  }
   return {
     quote: fill(GENERIC_QUOTE[locale], {
       agent: agent.shortName,
@@ -967,7 +972,8 @@ const TOOLS_BY_SLUG: Record<string, (string[] | null)[]> = {
 };
 
 /** Descrizione delle capability per posizione del task, per locale. */
-const CAPABILITY_DESCS: Record<Locale, [string, string, string]> = {
+const CAPABILITY_DESCS: Record<Locale, [string, string, string]> =
+  fillLocales<[string, string, string]>({
   it: [
     "Cerca nel catalogo Shopify con filtri reali e suggerisce i prodotti giusti.",
     "Genera link carrello con checkout rapido, condivisibile ovunque.",
@@ -993,15 +999,16 @@ const CAPABILITY_DESCS: Record<Locale, [string, string, string]> = {
     "Génère des liens de panier avec paiement rapide, partageables partout.",
     "Vérifie le statut de la commande avec numéro + e-mail, répond en quelques secondes.",
   ],
-};
+});
 
-const GENERIC_CAPABILITY: Record<Locale, string> = {
+const GENERIC_CAPABILITY: Record<Locale, string> =
+  fillLocales<string>({
   it: 'Automatizza “{task}” con i tuoi strumenti collegati e output pronti da condividere.',
   en: 'Automates “{task}” with your connected tools and shareable output.',
   es: 'Automatiza “{task}” con tus herramientas conectadas y resultados listos para compartir.',
   de: 'Automatisiert „{task}“ mit deinen verbundenen Tools und teilfertigen Ergebnissen.',
   fr: 'Automatise « {task} » avec vos outils connectés et des résultats prêts à partager.',
-};
+});
 
 function capabilitiesFor(agent: Agent, locale: Locale): Capability[] {
   // Mappa tasks → capability cards con tool e descrizione breve localizzata.
@@ -1018,7 +1025,7 @@ function capabilitiesFor(agent: Agent, locale: Locale): Capability[] {
   });
 }
 
-const SECURITY: Record<Locale, string[]> = {
+const SECURITY: Record<Locale, string[]> = fillLocales<string[]>({
   it: [
     "Token cifrati AES-256-GCM, RLS per tenant, nessuna chiave nel client.",
     "Connessioni OAuth 2.0 con richiesta di consenso; revoca 1-click dal dashboard.",
@@ -1049,7 +1056,7 @@ const SECURITY: Record<Locale, string[]> = {
     "Journaux d’exécution + notifications ; les données ne servent jamais à l’entraînement.",
     "Conformité RGPD : export/suppression sur demande, DPA disponible.",
   ],
-};
+});
 
 function securityFor(locale: Locale): string[] {
   return SECURITY[locale];
@@ -1075,7 +1082,8 @@ type PricingNotes = {
   bundleSave: string;
 };
 
-const PRICING_NOTES: Record<Locale, PricingNotes> = {
+const PRICING_NOTES: Record<Locale, PricingNotes> =
+  fillLocales<PricingNotes>({
   it: {
     perMonth: "/mese",
     billedMonthly: "Fatturazione mensile, disdici quando vuoi.",
@@ -1121,7 +1129,7 @@ const PRICING_NOTES: Record<Locale, PricingNotes> = {
     overage: "Au-delà du quota : 0,30 €/1k tokens jusqu’à 2× le plafond, puis mise en pause.",
     bundleSave: "Économisez avec les packs (12–35 % de remise)",
   },
-};
+});
 
 export function getPricingNotes(locale: Locale): PricingNotes {
   return PRICING_NOTES[locale];

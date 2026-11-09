@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/constants";
+import { fillLocales } from "@/lib/i18n/fallback";
 
 /**
  * Pagine dedicate delle SOLUZIONI (voce dropdown della navbar).
@@ -88,7 +89,8 @@ export type SolutionCopy = {
   ctaSecondary: string;
 };
 
-export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> = {
+export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
+  fillLocales<Record<SolutionSlug, SolutionCopy>>({
   it: {
     ecommerce: {
       navTitle: "E-commerce & Shopify",
@@ -2109,7 +2111,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> = {
       ctaSecondary: "Parlons-en",
     },
   },
-};
+});
 
 /** Copia completa della soluzione per la lingua attiva (null se slug ignoto). */
 export function getSolution(

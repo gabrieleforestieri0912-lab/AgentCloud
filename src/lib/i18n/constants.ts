@@ -9,8 +9,47 @@
 
 export const LOCALE_COOKIE = "agentcloud_locale";
 
-export const LOCALES = ["it", "en", "es", "de", "fr"] as const;
+export const LOCALES = [
+  "it",
+  "en",
+  "es",
+  "de",
+  "fr",
+  "zh",
+  "ja",
+  "ru",
+  "fi",
+  "ro",
+  "hu",
+  "ar",
+  "sk",
+  "pl",
+  "el",
+] as const;
 export type Locale = (typeof LOCALES)[number];
+
+/** Lingue con un dizionario completo scritto a mano in `dictionaries.ts`. */
+export const CORE_LOCALES = ["it", "en", "es", "de", "fr"] as const;
+export type CoreLocale = (typeof CORE_LOCALES)[number];
+
+/**
+ * Lingue aggiunte in un secondo momento: interfaccia principale tradotta in
+ * `locales/<code>.ts`, contenuti lunghi (legali, cataloghi, dettagli) in
+ * inglese come fallback. Vedi `getDictionary`.
+ */
+export const EXTRA_LOCALES = [
+  "zh",
+  "ja",
+  "ru",
+  "fi",
+  "ro",
+  "hu",
+  "ar",
+  "sk",
+  "pl",
+  "el",
+] as const;
+export type ExtraLocale = (typeof EXTRA_LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -27,6 +66,18 @@ export const DATE_LOCALES: Record<Locale, string> = {
   es: "es-ES",
   de: "de-DE",
   fr: "fr-FR",
+  zh: "zh-CN",
+  ja: "ja-JP",
+  ru: "ru-RU",
+  fi: "fi-FI",
+  ro: "ro-RO",
+  hu: "hu-HU",
+  // "ar" (non "ar-SA") perché quest'ultimo formatta le date con il calendario
+  // islamico: qui vogliamo il calendario gregoriano, come nel resto del sito.
+  ar: "ar",
+  sk: "sk-SK",
+  pl: "pl-PL",
+  el: "el-GR",
 };
 
 export const LOCALE_LABELS: Record<Locale, { short: string; long: string; og: string }> = {
@@ -35,7 +86,22 @@ export const LOCALE_LABELS: Record<Locale, { short: string; long: string; og: st
   es: { short: "ES", long: "Español", og: "es_ES" },
   de: { short: "DE", long: "Deutsch", og: "de_DE" },
   fr: { short: "FR", long: "Français", og: "fr_FR" },
+  zh: { short: "ZH", long: "中文", og: "zh_CN" },
+  ja: { short: "JA", long: "日本語", og: "ja_JP" },
+  ru: { short: "RU", long: "Русский", og: "ru_RU" },
+  fi: { short: "FI", long: "Suomi", og: "fi_FI" },
+  ro: { short: "RO", long: "Română", og: "ro_RO" },
+  hu: { short: "HU", long: "Magyar", og: "hu_HU" },
+  ar: { short: "AR", long: "العربية", og: "ar_AR" },
+  sk: { short: "SK", long: "Slovenčina", og: "sk_SK" },
+  pl: { short: "PL", long: "Polski", og: "pl_PL" },
+  el: { short: "EL", long: "Ελληνικά", og: "el_GR" },
 };
+
+/** Direzione di scrittura della lingua attiva. */
+export function localeDirection(locale: Locale): "ltr" | "rtl" {
+  return locale === "ar" ? "rtl" : "ltr";
+}
 
 export function isLocale(value: unknown): value is Locale {
   return LOCALES.includes(value as Locale);
@@ -51,6 +117,10 @@ export function isLocale(value: unknown): value is Locale {
  *  - Spagna, Messico e America Latina -> spagnolo
  *  - Francia e paesi francofoni (Africa inclusa) -> francese
  *  - Italia -> italiano
+ *  - Penisola arabica, Egitto, Levante e Marocco -> arabo
+ *  - Cina, Taiwan, Hong Kong e Macao -> cinese
+ *  - Giappone -> giapponese, Russia/Bielorussia -> russo
+ *  - Finlandia, Romania/Moldavia, Ungheria, Slovacchia, Polonia, Grecia/Cipro
  *  - tutti gli altri paesi -> inglese (DEFAULT_LOCALE)
  *
  * L'elenco è esaustivo: i paesi non presenti non "indovinano" la lingua
@@ -95,9 +165,62 @@ export const COUNTRY_LOCALE_MAP: Record<string, Locale> = {
   LU: "fr",
   MC: "fr",
 
+  // Arabo standard — Penisola arabica, Egitto, Levante, Iraq e Marocco
+  // (il Marocco era mappato sul francese; ora che l'arabo è supportato è la
+  // lingua che i visitatori marocchini si aspettano dal selettore).
+  SA: "ar",
+  AE: "ar",
+  EG: "ar",
+  QA: "ar",
+  KW: "ar",
+  BH: "ar",
+  OM: "ar",
+  JO: "ar",
+  LB: "ar",
+  IQ: "ar",
+  SY: "ar",
+  YE: "ar",
+  LY: "ar",
+  SD: "ar",
+  PS: "ar",
+  MR: "ar",
+  MA: "ar",
+
+  // Cinese — Cina continentale, Taiwan, Hong Kong, Macao
+  CN: "zh",
+  TW: "zh",
+  HK: "zh",
+  MO: "zh",
+
+  // Giapponese
+  JP: "ja",
+
+  // Russo — Russia e Bielorussia
+  RU: "ru",
+  BY: "ru",
+
+  // Finlandese
+  FI: "fi",
+
+  // Rumeno — Romania e Moldavia
+  RO: "ro",
+  MD: "ro",
+
+  // Ungherese
+  HU: "hu",
+
+  // Slovacco
+  SK: "sk",
+
+  // Polacco
+  PL: "pl",
+
+  // Greco — Grecia e Cipro
+  GR: "el",
+  CY: "el",
+
   // Francese — Africa francofona (Maghreb, Ovest, Centro, Oceano Indiano)
   DZ: "fr",
-  MA: "fr",
   TN: "fr",
   SN: "fr",
   CI: "fr",
@@ -130,6 +253,16 @@ const ACCEPT_LANG_TO_LOCALE: Record<string, Locale> = {
   es: "es",
   de: "de",
   fr: "fr",
+  zh: "zh",
+  ja: "ja",
+  ru: "ru",
+  fi: "fi",
+  ro: "ro",
+  hu: "hu",
+  ar: "ar",
+  sk: "sk",
+  pl: "pl",
+  el: "el",
 };
 
 export function localeFromCountry(country: string | null | undefined): Locale | null {

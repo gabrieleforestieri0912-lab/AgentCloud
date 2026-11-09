@@ -14,6 +14,7 @@
  */
 import type { SkillPlugin } from "../skills/catalog";
 import type { Locale } from "./constants";
+import { fillLocales } from "./fallback";
 import { SKILL_LOCALIZATIONS_EN } from "./skillCatalog.en";
 import { SKILL_LOCALIZATIONS_ES } from "./skillCatalog.es";
 import { SKILL_LOCALIZATIONS_DE } from "./skillCatalog.de";
@@ -44,9 +45,8 @@ export type PluginLocalization = {
   skills: Record<string, SkillLocalization>;
 };
 
-const SKILL_LOCALIZATIONS: Record<
-  Exclude<Locale, "it">,
-  Record<string, PluginLocalization>
+const SKILL_LOCALIZATIONS: Partial<
+  Record<Exclude<Locale, "it">, Record<string, PluginLocalization>>
 > = {
   en: SKILL_LOCALIZATIONS_EN,
   es: SKILL_LOCALIZATIONS_ES,
@@ -60,7 +60,7 @@ export function getSkillLocalization(
   locale: Locale,
 ): PluginLocalization | null {
   if (locale === "it") return null;
-  return SKILL_LOCALIZATIONS[locale][pluginSlug] ?? null;
+  return SKILL_LOCALIZATIONS[locale]?.[pluginSlug] ?? null;
 }
 
 /**
@@ -75,7 +75,9 @@ export function localizePlugin(plugin: SkillPlugin, locale: Locale): SkillPlugin
   // (stessa etichetta per tutti i plugin della categoria).
   const categoryLabel =
     overlay.category ||
-    (locale !== "it" ? SKILL_CATEGORY_LABELS[locale][plugin.category] : undefined) ||
+    (locale !== "it"
+      ? SKILL_CATEGORY_LABELS[locale]?.[plugin.category]
+      : undefined) ||
     plugin.category;
   return {
     ...plugin,
@@ -117,7 +119,9 @@ export function localizePlugin(plugin: SkillPlugin, locale: Locale): SkillPlugin
 
 /** Etichetta di visualizzazione di una categoria del catalogo skill. */
 
-const SKILL_CATEGORY_LABELS: Record<Exclude<Locale, "it">, Record<string, string>> = {
+const SKILL_CATEGORY_LABELS: Partial<
+  Record<Exclude<Locale, "it">, Record<string, string>>
+> = {
   en: {
     ecommerce: "E-commerce",
     sales: "Sales",
@@ -260,7 +264,7 @@ const ZIP_STRINGS_IT: ZipStrings = {
   ],
 };
 
-const ZIP_STRINGS: Record<Locale, ZipStrings> = {
+const ZIP_STRINGS: Record<Locale, ZipStrings> = fillLocales<ZipStrings>({
   it: ZIP_STRINGS_IT,
   en: {
     localeTag: "en",
@@ -498,7 +502,7 @@ const ZIP_STRINGS: Record<Locale, ZipStrings> = {
       "Les compétences n'accèdent pas aux données hors de ton compte.",
     ],
   },
-};
+});
 
 /** Stringhe fisse del pacchetto .zip per la lingua attiva. */
 export function getZipStrings(locale: Locale): ZipStrings {
@@ -517,7 +521,8 @@ export function getLocalizedSkillInfo(
   locale: Locale,
 ): { name: string; description: string } | null {
   if (locale === "it") return null;
-  const table = SKILL_LOCALIZATIONS[locale];
+  const table =
+    SKILL_LOCALIZATIONS[locale] ?? SKILL_LOCALIZATIONS.en ?? SKILL_LOCALIZATIONS_EN;
   for (const pluginSlug of Object.keys(table)) {
     const skill = table[pluginSlug]?.skills[skillSlug];
     if (skill) return { name: skill.name, description: skill.description };

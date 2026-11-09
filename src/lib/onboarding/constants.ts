@@ -112,9 +112,11 @@ export function toolLabel(id: string): string {
 export const TONES = ["direct", "stepbystep", "technical", "friendly"] as const;
 export type Tone = (typeof TONES)[number];
 
+import { LOCALES, type Locale } from "@/lib/i18n/constants";
+
 /** Lingua preferita per le risposte: le stesse lingue della piattaforma. */
-export const LANGUAGES = ["it", "en", "es", "de", "fr"] as const;
-export type Language = (typeof LANGUAGES)[number];
+export const LANGUAGES = LOCALES;
+export type Language = Locale;
 
 /** Massimo caratteri per i campi liberi (occupazione "other", ruolo "other",
  *  area di studio, nome). Server e client validano lo stesso tetto. */

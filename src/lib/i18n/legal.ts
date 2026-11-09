@@ -1702,8 +1702,8 @@ export function getLegalDocument(
   // `backHome` è l'unica stringa che resta nel dizionario, già localizzata.
   const { backHome } = getDictionary(locale).legal[key];
   const document =
-    locale === "es" || locale === "de" || locale === "fr"
-      ? TRANSLATIONS[locale][key]
-      : BASE[locale][key];
+    locale === "it" || locale === "en"
+      ? BASE[locale][key]
+      : TRANSLATIONS[locale as "es" | "de" | "fr"]?.[key] ?? BASE.en[key];
   return { backHome, ...document };
 }

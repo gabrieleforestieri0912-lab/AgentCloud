@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n/constants";
+import { fillLocales } from "./i18n/fallback";
 
 /**
  * Testi localizzati e leggibili per i valori `reason` che le route di
@@ -84,13 +85,15 @@ const REASONS_FR: Record<string, string> = {
  * più ricadere silenziosamente sull'inglese, perché il tipo `Record<Locale, …>`
  * lo rende un errore di compilazione.
  */
-const REASONS: Record<Locale, Record<string, string>> = {
+const REASONS: Record<Locale, Record<string, string>> = fillLocales<
+  Record<string, string>
+>({
   it: REASONS_IT,
   en: REASONS_EN,
   es: REASONS_ES,
   de: REASONS_DE,
   fr: REASONS_FR,
-};
+});
 
 export function readableConnectReason(
   reason: string | null,
