@@ -16,7 +16,7 @@
  */
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
  Check,
@@ -31,6 +31,7 @@ import {
  Zap,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import PricingDialog from "./PricingDialog";
 import { useLanguage } from "./LanguageProvider";
 import { useTheme } from "./ThemeProvider";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
@@ -76,6 +77,10 @@ export default function AccountMenu({
 }: AccountMenuProps) {
  const [internalOpen, setInternalOpen] = useState(false);
  const [langOpen, setLangOpen] = useState(false);
+ // Popup prezzi a schermo intero: da qui compra chi è già dentro la
+ // piattaforma, perché la home reindirizza a /dashboard.
+ const [pricingOpen, setPricingOpen] = useState(false);
+ const triggerRef = useRef<HTMLButtonElement>(null);
  const [credits, setCredits] = useState<number>(50);
  const { dict, locale, setLocale } = useLanguage();
  const { theme, setTheme } = useTheme();
@@ -149,6 +154,7 @@ export default function AccountMenu({
  {/* Bottone di attivazione nella sidebar o nell'header */}
  {compactAvatar ? (
  <button
+ ref={triggerRef}
  onClick={toggle}
  aria-expanded={open}
  aria-haspopup="menu"
@@ -169,6 +175,7 @@ export default function AccountMenu({
  </button>
  ) : (
  <button
+ ref={triggerRef}
  onClick={toggle}
  aria-expanded={open}
  aria-haspopup="menu"
@@ -265,14 +272,17 @@ export default function AccountMenu({
  <span className="block text-3xl font-bold text-white my-1 tracking-tight">
  {credits}
  </span>
- <Link
- href="/#pricing"
- onClick={close}
+ <button
+ type="button"
+ onClick={() => {
+ close();
+ setPricingOpen(true);
+ }}
  className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-700 hover:bg-secondary-900 text-white font-bold py-2.5 px-4 text-sm shadow-md shadow-secondary-950/40 active:scale-[0.98] transition-colors cursor-pointer"
  >
  <Zap size={16} className="fill-white" />
  <span>Fai l&apos;upgrade</span>
- </Link>
+ </button>
  </div>
 
  {/* Voci Menu */}
@@ -498,6 +508,17 @@ export default function AccountMenu({
  </>,
  document.body,
  )}
+
+ {/* Popup prezzi: fuori dal menu, così resta aperto quando il menu si chiude */}
+ <PricingDialog
+ open={pricingOpen}
+ onClose={() => {
+ setPricingOpen(false);
+ // Il bottone che ha aperto il popup vive nel menu, che a questo punto
+ // è smontato: il focus torna sul trigger del menu account, non sul body.
+ requestAnimationFrame(() => triggerRef.current?.focus());
+ }}
+ />
  </>
  );
 }

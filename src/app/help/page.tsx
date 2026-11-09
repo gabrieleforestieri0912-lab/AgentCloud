@@ -273,7 +273,7 @@ export default function HelpPage() {
  <span>Contatta il Supporto</span>
  </Link>
  <Link
- href="/#pricing"
+ href="/#prezzi"
  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors active:scale-[0.98]"
  >
  <span>Vedi Piani</span>

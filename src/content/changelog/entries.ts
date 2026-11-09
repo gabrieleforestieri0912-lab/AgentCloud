@@ -2,6 +2,33 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-09-plans-dialog",
+    date: "November 9, 2026",
+    isoDate: "2026-11-09",
+    title: "Plans Without Leaving the App",
+    summary:
+      "The upgrade button in the account menu now opens the full pricing section in a full-screen panel, so signed-in users can compare plans and pick one without going back to the marketing page.",
+    tags: ["New"],
+    changes: [
+      {
+        text: "The account menu's upgrade button opens plans and prices in a full-screen panel, the same section shown on the home page.",
+        tag: "New",
+      },
+      {
+        text: "The monthly and annual switch, the plan features and the sign-up buttons all work inside the panel.",
+        tag: "New",
+      },
+      {
+        text: "The panel closes with Escape, the close button or a click outside, and the page behind stays where it was.",
+        tag: "Improved",
+      },
+      {
+        text: "Pricing links in the footer, the help page and the error page now land on the pricing section instead of a missing anchor.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-08-signed-in-home-redirect",
     date: "November 8, 2026",
     isoDate: "2026-11-08",

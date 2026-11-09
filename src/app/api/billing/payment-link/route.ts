@@ -46,7 +46,7 @@ export async function GET(req: Request) {
       const VALID_PLANS = ["starter", "growth", "scale"];
       const LEGACY_PLANS = ["starter-legacy", "growth-legacy", "legacy-starter", "legacy-pro"];
       if (LEGACY_PLANS.includes(planId.toLowerCase())) {
-        const redirectUrl = new URL("/#pricing", req.url);
+        const redirectUrl = new URL("/#prezzi", req.url);
         redirectUrl.searchParams.set("notice", "plans-updated");
         return NextResponse.redirect(redirectUrl.toString());
       }
@@ -111,7 +111,7 @@ export async function GET(req: Request) {
         ...(resolvedUserId ? { client_reference_id: resolvedUserId } : {}),
         ...(resolvedEmail ? { customer_email: resolvedEmail } : {}),
         success_url: `${baseUrl}/dashboard?checkout=success`,
-        cancel_url: `${baseUrl}/#pricing`,
+        cancel_url: `${baseUrl}/#prezzi`,
       });
 
       if (!session.url) {

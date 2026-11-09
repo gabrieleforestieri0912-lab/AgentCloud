@@ -62,7 +62,7 @@ export default function Footer() {
  { label: dict.navbar.integrations, href: "/integrations" },
  { label: dict.navbar.skills, href: "/skills" },
  { label: dict.navbar.plugins, href: "/plugins" },
- { label: dict.navbar.pricing, href: "/#pricing" },
+ { label: dict.navbar.pricing, href: "/#prezzi" },
  ],
  },
  {
