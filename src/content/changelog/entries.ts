@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-09-footer-language-menu",
+    date: "November 9, 2026",
+    isoDate: "2026-11-09",
+    title: "The Footer Language Menu Says Its Name",
+    summary:
+      "The footer's language control now reads the current language in full, followed by an arrow, and opens the list of languages. The pill-shaped selector is gone.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The footer shows the current language by name — Italiano, English, Español — with an arrow that opens the language list.",
+        tag: "Improved",
+      },
+      {
+        text: "The list gives every language in full, marks the active one, and closes with Escape, a click outside or a choice.",
+        tag: "Improved",
+      },
+      {
+        text: "The bordered pill is gone: the control uses the same plain text style as the footer around it.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-09-hero-badge-depth",
     date: "November 9, 2026",
     isoDate: "2026-11-09",
