@@ -368,7 +368,7 @@
 
 :root {
   /* Spessore della parete estrusa, comune a badge e input. */
-  --o3d-depth: 6px;
+  --o3d-depth: 4px;
 
   /* Materiale azzurro (badge del titolo). Il bianco del testo resta
      sopra 3:1 su tutta la faccia (testo grande: titolo), dal gradino
@@ -400,7 +400,7 @@
     inset 0 1px 0 var(--o3d-azure-edge-top),
     inset 0 5px 9px -7px rgba(255, 255, 255, 0.5),
     inset 0 -1px 0 var(--o3d-azure-edge-bottom),
-    inset 0 -12px 18px -14px var(--o3d-azure-inner),
+    inset 0 -8px 12px -10px var(--o3d-azure-inner),
     0 var(--o3d-depth) 0 0 var(--o3d-azure-wall),
     var(--o3d-azure-contact),
     var(--o3d-azure-ambient);
