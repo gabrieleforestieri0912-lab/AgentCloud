@@ -14,6 +14,7 @@ import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import { AGENTS } from "@/lib/agents";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
+import { Grain } from "@/components/decor";
 
 const FEATURE_ICONS = [Bot, Timer, PlugZap, MessagesSquare, LayoutDashboard];
 
@@ -23,8 +24,13 @@ export default function FeaturesSection() {
  const categories = new Set(AGENTS.map((a) => a.category)).size;
 
  return (
-  <section id="funzionalita" className="py-20 sm:py-24">
-   <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+  <section id="funzionalita" className="relative overflow-hidden py-20 sm:py-24">
+   {/* Sfondo alternato della sezione: due gradienti morbidi sopra una
+       superficie appena piu' chiara. E' l'unico "respiro" del ritmo di
+       pagina tra la hero e la banda scura finale. */}
+   <div aria-hidden="true" className="decor-mesh absolute inset-0" />
+   <Grain />
+   <div className="relative z-10 mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
     <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
      <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
       {ft.titleA} {ft.titleB}
