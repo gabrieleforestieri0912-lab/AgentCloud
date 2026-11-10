@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
 import { AGENTS, localizeAgent } from "@/lib/agents";
 import AgentIcon from "./AgentIcon";
+import { CloudOutline, Spotlight, trackSpotlight } from "@/components/decor";
 
 export default function MarketplaceSection() {
  const { dict, locale } = useLanguage();
@@ -52,13 +53,21 @@ export default function MarketplaceSection() {
  </h3>
  <Link href="/agents" className="text-sm font-bold text-brand-400 hover:text-brand-300">{mp.viewAllLink}</Link>
  </div>
- <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+ <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+ {/* Sagoma della nuvola del logo, dietro la fila di card: si vede
+ negli spazi tra una card e l'altra, mai sopra il testo. */}
+ <CloudOutline className="pointer-events-none left-1/2 top-1/2 h-[420px] w-[1020px] max-w-none -translate-x-1/2 -translate-y-1/2" />
  {previewAgents.map((agent, idx) => (
  <motion.div
  key={agent.slug}
  variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
- className="group flex flex-col rounded-2xl border border-white/5 bg-neutral-900 p-4 hover:border-brand-500/20 hover:bg-neutral-900/80 transition-colors"
+ onPointerMove={trackSpotlight}
+ className="decor-spot-group isolate group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-neutral-900 p-4 hover:border-brand-500/20 hover:bg-neutral-900/80 transition-colors"
  >
+ {/* Bagliore che segue il cursore. `-z-10` dentro un contesto di
+ impilamento (`isolate`) lo mette sopra lo sfondo della card e sotto
+ il testo, quindi non copre mai le scritte. */}
+ <Spotlight className="-z-10" />
  <div className="flex items-start justify-between gap-3">
  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500"} text-white`}>
  <AgentIcon icon={agent.icon} brand={agent.brand} size={16} className="text-white" />
