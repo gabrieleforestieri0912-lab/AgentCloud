@@ -92,7 +92,7 @@ export default function CTASection() {
         >
           <Link
             href="/agents"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/20 transition-colors hover:bg-brand-400 "
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/20 transition-colors hover:bg-brand-400 o3d-button"
           >
             {dict.cta.browseMarketplace}
             <ArrowRight

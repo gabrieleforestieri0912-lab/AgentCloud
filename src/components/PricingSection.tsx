@@ -95,7 +95,7 @@ export function PricingPlans({
           return (
             <div
               key={plan.id}
-              className={`relative flex flex-col rounded-2xl border p-6 transition-transform ${
+              className={`relative flex flex-col rounded-2xl border p-6 transition-transform o3d-card ${
                 decor && highlighted ? "isolate " : ""
               }${
                 highlighted
@@ -150,7 +150,7 @@ export function PricingPlans({
                 href={plan.ctaHref}
                 className={`mt-6 inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${
                   highlighted
-                    ? "bg-brand-500 text-white hover:bg-brand-400"
+                    ? "bg-brand-500 text-white hover:bg-brand-400 o3d-button"
                     : "border border-white/10 bg-white/5 text-white hover:bg-white/10"
                 }`}
               >
@@ -170,7 +170,7 @@ export function PricingPlans({
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/signup"
-            className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
+            className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400 o3d-button"
           >
             {copy.finalCtaPrimary}
           </Link>
