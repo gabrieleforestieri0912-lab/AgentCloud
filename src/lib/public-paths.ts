@@ -161,6 +161,8 @@ export const PUBLIC_PATHS = [
   "/api/shopify/session",
   // Webhook di conformità Shopify (chiamati da Shopify, senza sessione)
   "/api/webhooks/shopify",
+  // Pagina di prova delle decorazioni (solo locale, da togliere).
+  "/decor-preview",
 ];
 
 /**

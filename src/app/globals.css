@@ -1688,3 +1688,160 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
 .animate-fadeIn {
   animation: fade-in-bg 0.4s ease forwards;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   DECORAZIONI DI SFONDO — solo struttura
+   ═══════════════════════════════════════════════════════════════════
+   I colori NON stanno qui: ogni componente decorativo prende il suo
+   colore da una classe Tailwind (`text-brand-500/20`, `text-secondary-500/15`,
+   …) e le regole sotto lo consumano via `currentColor`. Così le
+   decorazioni cambiano pelle con il tema senza codice dedicato.
+
+   Le animazioni toccano solo `transform` e `opacity`: niente width,
+   height, top, left, box-shadow o filter animate (che ripaintano e
+   spostano il layout). `prefers-reduced-motion` le spegne tutte e le
+   decorazioni restano statiche.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Griglia di puntini: il motivo è in background (zero elementi, zero
+   layout), la sfumatura ai bordi è una maschera radiale. */
+.decor-dots {
+  background-image: radial-gradient(
+    circle,
+    currentColor 1px,
+    transparent 1.2px
+  );
+  background-size: var(--decor-dot-size, 22px) var(--decor-dot-size, 22px);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, black 18%, transparent 78%);
+}
+
+/* Alone radiale: gradiente dal colore corrente al transparente. Costa
+   meno di un `blur()` su un elemento grande (niente filtro, niente
+   layer rasterizzato). */
+.decor-glow {
+  background: radial-gradient(
+    circle at center,
+    currentColor 0%,
+    transparent 68%
+  );
+}
+
+/* Fascio di luce obliquo (banda CTA): sfumatura lineare dal colore
+   corrente al transparente. */
+.decor-beam {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    currentColor 38%,
+    currentColor 58%,
+    transparent 100%
+  );
+  filter: blur(28px);
+}
+
+/* Grana: rumore monocromatico come texture SVG inline. Non è un
+   colore di palette (è rumore neutro): l'opacità la decide il
+   componente. */
+.decor-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Anello orbitale: rotazione lentissima delle icone attorno al
+   centro. `transform` puro, niente reflow. */
+@keyframes decor-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.decor-orbit {
+  animation: decor-spin 90s linear infinite;
+}
+
+/* Contro-rotazione dei loghi: stessa durata e stessa fase della
+   rotazione del gruppo, quindi le due si annullano e il logo resta
+   dritto mentre orbita. */
+@keyframes decor-spin-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.decor-orbit-counter {
+  animation: decor-spin-reverse 90s linear infinite;
+}
+
+/* Chip fluttuanti: salita e discesa brevi. */
+@keyframes decor-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.decor-float {
+  animation: decor-float 7s ease-in-out infinite;
+}
+
+/* Nodo che si accende: solo opacità. */
+@keyframes decor-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.decor-pulse {
+  animation: decor-pulse 3.4s ease-in-out infinite;
+}
+
+/* Sospensione fuori viewport: la classe `data-paused` congela
+   l'animazione senza toccare lo stato del componente. */
+[data-decor-paused] .decor-orbit,
+[data-decor-paused] .decor-orbit-counter,
+[data-decor-paused] .decor-float,
+[data-decor-paused] .decor-pulse {
+  animation-play-state: paused;
+}
+
+/* Tema chiaro: la banda CTA resta scura anche in chiaro, quindi i
+   token grezzi (non le utility rimappate dal tema chiaro). */
+.band-cta {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-neutral-950) 0%,
+    var(--color-secondary-950) 100%
+  );
+}
+
+/* Su schermi piccoli (<768px) le orbite restano ma smettono di
+   ruotare: il moto perpetuo su un telefono distrae e consuma
+   batteria, e le icone ruotanti su un display piccolo si leggono
+   male. */
+@media (max-width: 767px) {
+  .decor-orbit,
+  .decor-orbit-counter {
+    animation: none !important;
+  }
+}
+
+/* L'utente ha chiesto meno animazione: la decorazione resta, ma
+   statica. */
+@media (prefers-reduced-motion: reduce) {
+  .decor-orbit,
+  .decor-orbit-counter,
+  .decor-float,
+  .decor-pulse {
+    animation: none !important;
+  }
+}
