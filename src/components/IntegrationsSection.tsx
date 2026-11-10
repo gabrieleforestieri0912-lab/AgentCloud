@@ -30,6 +30,7 @@ import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import { INTEGRATIONS as REGISTRY } from "@/lib/integrations";
+import { OrbitRings, useDecorInView } from "@/components/decor";
 
 /** Griglia 5×5: 25 tile, il centro (indice 12) è AgentCloud. */
 const GRID_TILES = 25;
@@ -159,8 +160,39 @@ export default function IntegrationsSection() {
     setActive((prev) => (prev === next ? prev : next));
   });
 
+  // Le orbite si fermano quando la sezione esce dallo schermo.
+  const { ref: orbitsRef, inView: orbitsInView } =
+    useDecorInView<HTMLDivElement>({ rootMargin: "150px" });
+
   return (
-    <section id="integrations" className="relative py-16 sm:py-20">
+    <section id="integrations" className="relative isolate py-16 sm:py-20">
+      {/* Diagramma orbitale in filigrana: anelli concentrici con i marchi che
+          girano attorno al logo AgentCloud, nell'angolo in alto a destra dove
+          il titolo non arriva. `-z-10` dentro la sezione `isolate` lo tiene
+          sotto ogni contenuto, quindi non copre mai testo né CTA.
+          Da `xl` in su: sotto, lo spazio libero a destra del titolo è minore
+          del diagramma e le chip dei marchi finirebbero sopra le parole. */}
+      <div
+        ref={orbitsRef}
+        className="pointer-events-none absolute -z-10 right-4 top-10 hidden h-[340px] w-[340px] xl:block 2xl:right-6 2xl:h-[460px] 2xl:w-[460px]"
+        data-decor-paused={!orbitsInView}
+      >
+        <OrbitRings
+          animate={orbitsInView}
+          logoSize={26}
+          center={
+            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-brand-500/30 bg-neutral-950/60 backdrop-blur-sm xl:h-16 xl:w-16">
+              <Image
+                src="/agentcloud-transparent.png"
+                alt=""
+                width={40}
+                height={40}
+                className="h-1/2 w-1/2 object-contain"
+              />
+            </span>
+          }
+        />
+      </div>
       <div className="relative z-10 mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
         <motion.div className="max-w-3xl" {...reveal(16, 0.5)}>
           <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
