@@ -144,7 +144,13 @@ export default function HowItWorksSection() {
           <div className="mx-auto w-full max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
               {/* Passi (a sinistra su desktop, sotto il riquadro su mobile). */}
-              <ol className="order-2 space-y-4 sm:space-y-7 lg:order-1 lg:space-y-8">
+              <ol className="order-2 relative space-y-4 sm:space-y-7 lg:order-1 lg:space-y-8">
+ {/* Linea tratteggiata che collega i passi: passa nel gutter a
+                     sinistra, così non tocca né numeri né titoli. */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-6 left-[-10px] top-4 w-0 border-l border-dashed border-brand-500/25"
+                />
                 {hw.steps.map((s, idx) => {
                   const desc =
                     idx === 0
@@ -159,7 +165,18 @@ export default function HowItWorksSection() {
                     <li
                       key={s.title}
                       aria-current={isActive ? "step" : undefined}
+                      className="relative"
                     >
+                      {/* Nodo sulla linea: si accende al ritmo dello
+                          scroll, uno per passo. */}
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute left-[-14px] top-[7px] h-2 w-2 rounded-full transition-all duration-500 motion-reduce:transition-none ${
+                          isActive
+                            ? "bg-brand-400 shadow-[0_0_14px_rgba(3,139,254,0.55)]"
+                            : "bg-neutral-700"
+                        }`}
+                      />
                       <div className="flex items-baseline gap-3">
                         <span
                           className={`text-[11px] font-semibold tabular-nums transition-colors ${

@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
 import { AGENTS, localizeAgent } from "@/lib/agents";
 import AgentIcon from "./AgentIcon";
+import { CardSpotlight, LogoOutline } from "@/components/decor";
 
 export default function MarketplaceSection() {
  const { dict, locale } = useLanguage();
@@ -27,8 +28,15 @@ export default function MarketplaceSection() {
  return a ? localizeAgent(a, locale) : null;
  }).filter((a): a is NonNullable<typeof a> => Boolean(a));
  return (
- <section id="agent-store" className="py-24">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+ <section id="agent-store" className="relative overflow-hidden py-24">
+ {/* Sagoma del logo in filetto, dietro la fila di card: al 4-6% si
+     intravede appena e il motivo ("nuvola + nodi") lega la sezione al
+     marchio senza rubare spazio al testo. */}
+ <LogoOutline
+  toneClassName="text-brand-500/10"
+  className="left-1/2 top-[38%] w-[min(760px,90%)] -translate-x-1/2 -translate-y-1/2"
+ />
+ <div className="relative z-10 mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
  {/* Header */}
  <motion.div className="mb-10" {...reveal(30, 0.6)}>
  <h2 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
@@ -57,8 +65,10 @@ export default function MarketplaceSection() {
  <motion.div
  key={agent.slug}
  variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
- className="group flex flex-col rounded-2xl border border-white/5 bg-neutral-900 p-4 hover:border-brand-500/20 hover:bg-neutral-900/80 transition-colors"
+ className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-neutral-900 p-4 hover:border-brand-500/20 hover:bg-neutral-900/80 transition-colors"
  >
+ {/* Punto luce che segue il cursore: solo hover da mouse. */}
+ <CardSpotlight />
  <div className="flex items-start justify-between gap-3">
  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500"} text-white`}>
  <AgentIcon icon={agent.icon} brand={agent.brand} size={16} className="text-white" />

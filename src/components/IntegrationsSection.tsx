@@ -27,6 +27,7 @@ import {
 import { Lock, ShieldCheck, Users } from "lucide-react";
 import { reveal } from "@/lib/motion";
 import BrandLogo from "./BrandLogo";
+import { OrbitRings } from "@/components/decor";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import { INTEGRATIONS as REGISTRY } from "@/lib/integrations";
@@ -230,6 +231,9 @@ export default function IntegrationsSection() {
               {/* Riquadro: un contenuto per punto, crossfade. */}
               <div className="order-1 lg:order-2">
                 <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl shadow-black/30 sm:aspect-5/4 lg:aspect-4/3">
+                  {/* Anelli concentrici con i loghi dei tool in orbita:
+                      dietro ai pannelli, centrati sul logo centrale. */}
+                  <OrbitRings toneClassName="text-brand-500/25" size="72%" />
                   {points.map((point, idx) => (
                     <div
                       key={point.title}

@@ -23,8 +23,15 @@ export default function FeaturesSection() {
  const categories = new Set(AGENTS.map((a) => a.category)).size;
 
  return (
-  <section id="funzionalita" className="py-20 sm:py-24">
-   <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+  <section id="funzionalita" className="relative overflow-hidden bg-secondary-950 py-20 sm:py-24">
+   {/* Mesh di tre gradienti molto morbidi: spezza il fondo continuo
+       senza aggiungere bordi o ombre. `bg-secondary-950` in tema
+       chiaro diventa carta, in tema scuro blu notte: lo sfondo
+       alterna da solo. */}
+   <div className="decor-glow pointer-events-none absolute left-[12%] top-[10%] h-[46%] w-[42%] text-brand-500/12" />
+   <div className="decor-glow pointer-events-none absolute right-[8%] top-[38%] h-[40%] w-[36%] text-secondary-500/10" />
+   <div className="decor-glow pointer-events-none absolute bottom-[4%] left-[38%] h-[34%] w-[30%] text-brand-400/8" />
+   <div className="relative z-10 mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
     <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
      <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
       {ft.titleA} {ft.titleB}

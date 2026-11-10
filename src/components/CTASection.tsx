@@ -9,14 +9,24 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
+import { NodeConstellation } from "@/components/decor";
 
 export default function CTASection() {
  const { dict } = useLanguage();
  return (
  <section
  id="cta"
- className="relative overflow-hidden px-4 py-16 sm:py-20 sm:px-6 lg:px-8"
+ className="band-cta relative overflow-hidden px-4 py-16 sm:py-20 sm:px-6 lg:px-8"
  >
+ {/* La banda resta scura anche in tema chiaro: qui il testo deve
+     restare bianco, quindi niente rimappature automatiche. */}
+ <div className="pointer-events-none absolute inset-0">
+  {/* Fascio di luce ciano, obliquo. */}
+  <div className="decor-beam absolute inset-y-0 left-0 w-full text-secondary-500/25" />
+  {/* Costellazione di nodi collegati: la rete del logo distesa
+      sulla banda. */}
+  <NodeConstellation toneClassName="text-secondary-500/30" />
+ </div>
  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
 
  <motion.div

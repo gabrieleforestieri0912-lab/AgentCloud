@@ -1824,6 +1824,38 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
   );
 }
 
+/* Card "Più scelto" (prezzi): bordo a gradiente brand e alone dietro.
+   Il bordo è un anello disegnato sopra la card con una maschera a due
+   livelli (content-box + border-box): non tocca lo sfondo della card,
+   quindi funziona anche in tema chiaro, dove il tema stesso rimpiazza
+   lo sfondo delle superfici. */
+.plan-highlight {
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 0 70px -18px color-mix(in srgb, var(--color-brand-500) 55%, transparent);
+}
+.plan-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background-image: linear-gradient(
+    135deg,
+    var(--color-brand-400),
+    var(--color-secondary-500)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 /* Su schermi piccoli (<768px) le orbite restano ma smettono di
    ruotare: il moto perpetuo su un telefono distrae e consuma
    batteria, e le icone ruotanti su un display piccolo si leggono

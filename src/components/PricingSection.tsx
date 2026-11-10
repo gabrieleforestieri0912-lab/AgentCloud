@@ -86,7 +86,7 @@ export function PricingPlans({ className = "" }: { className?: string }) {
               key={plan.id}
               className={`relative flex flex-col rounded-2xl border p-6 transition-transform ${
                 highlighted
-                  ? "border-brand-500/40 bg-neutral-900 shadow-xl shadow-brand-500/10 lg:-translate-y-2"
+                  ? "plan-highlight border-brand-500/40 bg-neutral-900 lg:-translate-y-2"
                   : "border-white/10 bg-neutral-900/60"
               }`}
             >
@@ -175,8 +175,13 @@ export function PricingPlans({ className = "" }: { className?: string }) {
 /** La sezione prezzi della landing: il contenuto dentro `#prezzi`. */
 export default function PricingSection() {
   return (
-    <section id="prezzi" className="py-20 sm:py-24">
-      <PricingPlans />
+    <section id="prezzi" className="relative overflow-hidden py-20 sm:py-24">
+      {/* Sfondo appena percettibile: un alone dietro la griglia dei
+          piani, più chiaro del fondo ma senza bordi né ombre. */}
+      <div className="decor-glow pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 text-brand-500/10" />
+      <div className="relative z-10">
+        <PricingPlans />
+      </div>
     </section>
   );
 }
