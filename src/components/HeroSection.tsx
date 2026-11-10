@@ -29,6 +29,12 @@ import { buildVisionText, composeUserContent, toVisionBlocks } from "@/lib/chat-
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
+import {
+ CircuitLines,
+ DotGrid,
+ FloatingChips,
+ GlowOrb,
+} from "@/components/decor";
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -463,7 +469,15 @@ export default function HeroSection() {
  }
  `}</style>
 
- {/* (hairline rimossa: decorazione non necessaria) */}
+ {/* Decorazioni di sfondo: alone, griglia di puntini, linee a
+     circuito e chip laterali. Sono tutte `pointer-events-none` e
+     stanno sotto il contenuto (che è `relative` e quindi viene
+     disegnato dopo): non rubano il click e non spostano nulla. */}
+ <GlowOrb toneClassName="text-brand-500/20" width="62%" height="52%" top="30%" />
+ <GlowOrb toneClassName="text-secondary-500/16" width="52%" height="42%" top="66%" />
+ <DotGrid toneClassName="text-brand-500/18" />
+ <CircuitLines toneClassName="text-brand-500/22" />
+ <FloatingChips labels={dict.hero.chips} />
 
  {/* Wrapper flessibile esterno per schermi larghi */}
  <div

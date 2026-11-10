@@ -22,10 +22,10 @@ export default function CircuitLines({
   // Percorsi a gomito: partono dai bordi e convergono in basso al
   // centro, dove sta la casella di input.
   const routes = [
-    "M40 60 L40 300 L250 300 L250 520 L520 520 L520 690 L720 742",
-    "M1400 100 L1400 360 L1150 360 L1150 560 L920 560 L920 700 L720 742",
-    "M0 640 L170 640 L170 720 L470 720 L470 760 L720 742",
-    "M1440 600 L1270 600 L1270 700 L960 700 L960 742 L720 742",
+    "M40 60 L40 300 L250 300 L250 470 L520 470 L520 590 L720 648",
+    "M1400 100 L1400 360 L1150 360 L1150 500 L920 500 L920 610 L720 648",
+    "M0 560 L170 560 L170 630 L470 630 L470 662 L720 648",
+    "M1440 520 L1270 520 L1270 620 L960 620 L960 656 L720 648",
   ].slice(0, Math.max(1, paths));
 
   // Nodi: sui gomiti più esterni (i tratti più lunghi, così la densità
@@ -34,15 +34,15 @@ export default function CircuitLines({
     [40, 60],
     [40, 300],
     [250, 300],
-    [250, 520],
+    [250, 470],
     [1400, 100],
     [1400, 360],
     [1150, 360],
-    [1150, 560],
-    [0, 640],
-    [170, 640],
-    [1440, 600],
-    [1270, 600],
+    [1150, 500],
+    [0, 560],
+    [170, 560],
+    [1440, 520],
+    [1270, 520],
   ];
 
   return (
@@ -70,7 +70,7 @@ export default function CircuitLines({
         ))}
       </g>
       {/* Nodo di convergenza: è il punto attorno al quale ruota tutto. */}
-      <circle cx="720" cy="742" r="4" fill="currentColor" opacity="0.9" />
+      <circle cx="720" cy="648" r="4" fill="currentColor" opacity="0.9" />
     </svg>
   );
 }

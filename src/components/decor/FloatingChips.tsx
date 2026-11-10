@@ -26,15 +26,17 @@ export default function FloatingChips({
 }) {
   const { ref, visible } = useDecorVisibility<HTMLDivElement>();
 
-  // Posizioni:percentuale di distanza dal bordo, in ordine sparso per
-  // non formare una griglia.
+  // Posizioni: percentuale di distanza dal bordo, in ordine sparso per
+  // non formare una griglia. Restano nella fascia verticale del titolo
+  // e della casella, e abbastanza ai margini da non toccare il testo
+  // (la colonna centrale è al massimo 56rem larga).
   const slots = [
-    { left: "4%", top: "22%", delay: 0 },
-    { right: "5%", top: "30%", delay: 1.4 },
-    { left: "9%", top: "58%", delay: 2.8 },
-    { right: "8%", top: "64%", delay: 0.7 },
-    { left: "16%", top: "12%", delay: 3.6 },
-    { right: "17%", top: "14%", delay: 2.1 },
+    { left: "3%", top: "20%", delay: 0 },
+    { right: "3%", top: "26%", delay: 1.4 },
+    { left: "5%", top: "55%", delay: 2.8 },
+    { right: "4%", top: "60%", delay: 0.7 },
+    { left: "2%", top: "72%", delay: 3.6 },
+    { right: "2%", top: "76%", delay: 2.1 },
   ];
 
   return (
