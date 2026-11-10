@@ -1,3 +1,4 @@
+export { default as ChipField } from "./ChipField";
 export { default as CircuitLines } from "./CircuitLines";
 export { default as CloudOutline } from "./CloudOutline";
 export { default as DotGrid } from "./DotGrid";

@@ -29,6 +29,13 @@ import { buildVisionText, composeUserContent, toVisionBlocks } from "@/lib/chat-
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
+import {
+ ChipField,
+ CircuitLines,
+ DotGrid,
+ GlowOrb,
+ Grain,
+} from "@/components/decor";
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -463,6 +470,23 @@ export default function HeroSection() {
  }
  `}</style>
 
+ {/* ── Decorazioni di sfondo ──
+ Dietro al contenuto (che è `relative z-10`): alone azzurro dietro il
+ titolo, alone ciano in basso a sinistra, griglia di puntini sfumata e
+ chip di vetro ai lati. Il motivo a circuito parte dalla casella di
+ input (montato più sotto, dentro al suo wrapper) e la grana chiude lo
+ strato. Nessun elemento qui riceve click. */}
+ <GlowOrb
+ className="left-1/2 top-[30%] h-[520px] w-[820px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-80"
+ />
+ <GlowOrb
+ tone="cyan"
+ className="left-[4%] top-[66%] hidden h-[320px] w-[320px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-70 lg:block"
+ />
+ <DotGrid className="inset-0 h-[78%]" gap={26} />
+ <ChipField />
+ <Grain />
+
  {/* (hairline rimossa: decorazione non necessaria) */}
 
  {/* Wrapper flessibile esterno per schermi larghi */}
@@ -530,7 +554,7 @@ export default function HeroSection() {
  finestra di accesso). Il sottotitolo sta sotto, così la casella
  non finisce mai "in fondo" allo sguardo. */}
  <motion.div
- className="mx-auto mt-10 max-w-2xl"
+ className="relative mx-auto mt-10 max-w-2xl"
  variants={{
  hidden: { opacity: 0, y: 24 },
  visible: {
@@ -540,6 +564,16 @@ export default function HeroSection() {
  },
  }}
  >
+ {/* Circuito che converge sulla casella: la punta del disegno cade a
+ metà altezza del riquadro, così le linee "entrano" nell'input. Sopra
+ `md` soltanto; il riquadro resta cliccabile perché lo strato non
+ riceve eventi. */}
+ <div
+ aria-hidden="true"
+ className="pointer-events-none absolute inset-0 hidden md:block"
+ >
+ <CircuitLines className="bottom-1/2 left-1/2 h-[380px] w-[1400px] max-w-none -translate-x-1/2" />
+ </div>
  {/* La casella cresce con il contenuto della conversazione: non ha
  un'area messaggi scrollabile, così nella sezione c'è una sola
  scrollbar (la colonna centrale dell'hero). Il tetto maxHeight
