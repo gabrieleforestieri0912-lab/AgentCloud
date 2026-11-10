@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-10-referral-invites-fixed",
+    date: "November 10, 2026",
+    isoDate: "2026-11-10",
+    title: "Referral Invites Actually Reach Friends",
+    summary:
+      "Two silent production bugs in the referral freemium are fixed: the database trigger that confirms an invite now reads every profile (security definer), so the 3 bonus messages are really credited, and the paywall banner's Copy link button is finally reachable — it stays visible after the subscription modal closes, closes with Escape, and falls back to the classic copy when the clipboard API is refused.",
+    tags: ["Fixed"],
+    changes: [
+      {
+        text: "The referral normalization trigger now runs as security definer with search_path = public, so it finds the referrer's code even though row-level security hides other profiles.",
+        tag: "Fixed",
+      },
+      {
+        text: "The paywall banner shows whenever the free limit is reached, not only while the subscription modal is open: closing the modal no longer makes the invite block disappear.",
+        tag: "Fixed",
+      },
+      {
+        text: "Copy link in the invite banner is reachable again: the modal closes with Escape, the banner survives it, and a fallback copy runs when writeText is refused.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-09-ten-languages",
     date: "November 9, 2026",
     isoDate: "2026-11-09",
