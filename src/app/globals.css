@@ -1621,3 +1621,211 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
 .animate-fadeIn {
   animation: fade-in-bg 0.4s ease forwards;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DECORAZIONI DI BACKGROUND (components/decor)
+
+   Un solo motivo — la rete di nodi e linee del logo — ripetuto con intensità
+   diverse. Nessun colore nuovo: tutti i valori sono derivati dai token già
+   presenti (brand azzurro, secondario ciano, neutri) con varianti di sola
+   opacità. I componenti non contengono colori: leggono queste variabili.
+
+   Il tema scuro è la base; `html.light` sovrascrive i valori. Le variabili
+   della banda CTA restano scure in entrambi i temi: la banda finale è scura
+   anche sul chiaro, per scelta.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root,
+html.dark {
+  /* Alone / accento luminoso */
+  --decor-glow: color-mix(in srgb, var(--color-brand-400) 20%, transparent);
+  --decor-glow-soft: color-mix(in srgb, var(--color-brand-500) 9%, transparent);
+  --decor-glow-cyan: color-mix(in srgb, var(--color-secondary-500) 15%, transparent);
+  /* Rete: puntini, linee, nodi */
+  --decor-dot: color-mix(in srgb, #ffffff 11%, transparent);
+  --decor-link: color-mix(in srgb, #ffffff 8%, transparent);
+  --decor-node: color-mix(in srgb, #ffffff 18%, transparent);
+  --decor-node-lit: var(--color-brand-400);
+  --decor-cloud: color-mix(in srgb, #ffffff 6%, transparent);
+  --decor-spot: color-mix(in srgb, var(--color-brand-400) 16%, transparent);
+  /* Sfondo alternato di sezione: nero che vira al blu notte */
+  --decor-surface-a: color-mix(in srgb, var(--color-secondary-950) 46%, var(--color-neutral-950));
+  --decor-surface-b: color-mix(in srgb, var(--color-secondary-900) 26%, var(--color-neutral-950));
+  /* Banda CTA: nero → blu notte, scura in entrambi i temi */
+  --decor-band-from: var(--color-neutral-950);
+  --decor-band-to: var(--color-secondary-950);
+  --decor-grain-opacity: 0.032;
+}
+
+html.light {
+  --decor-glow: color-mix(in srgb, var(--ac-azure) 9%, transparent);
+  --decor-glow-soft: color-mix(in srgb, var(--ac-azure) 6%, transparent);
+  --decor-glow-cyan: color-mix(in srgb, var(--color-secondary-500) 9%, transparent);
+  --decor-dot: color-mix(in srgb, var(--ac-ink) 13%, transparent);
+  --decor-link: color-mix(in srgb, var(--ac-ink) 10%, transparent);
+  --decor-node: color-mix(in srgb, var(--ac-ink) 20%, transparent);
+  --decor-node-lit: var(--ac-azure-ink);
+  --decor-cloud: color-mix(in srgb, var(--ac-ink) 5%, transparent);
+  --decor-spot: color-mix(in srgb, var(--ac-azure) 8%, transparent);
+  /* Celeste chiaro alternato al bianco */
+  --decor-surface-a: var(--ac-surface);
+  --decor-surface-b: var(--ac-surface-2);
+  --decor-grain-opacity: 0.022;
+}
+
+/* Griglia di puntini. Il passo arriva da `--decor-dots-size` (componente). */
+.decor-dots {
+  background-image: radial-gradient(var(--decor-dot) 1px, transparent 1.3px);
+  background-size: var(--decor-dots-size, 22px) var(--decor-dots-size, 22px);
+  background-position: center;
+}
+
+/* Rete di sicurezza: qualunque strato decorativo è trasparente ai click, anche
+   se chi lo monta dimentica `pointer-events-none`. Una decorazione non deve
+   mai rubare un click a una CTA. */
+.decor-dots,
+.decor-mesh,
+.decor-band,
+.decor-spot,
+.decor-grain {
+  pointer-events: none;
+}
+
+/* Sfuma la griglia ai bordi, così non ha un taglio netto. */
+.decor-mask-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 52% at 50% 42%,
+    #000 8%,
+    rgba(0, 0, 0, 0.5) 46%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 58% 52% at 50% 42%,
+    #000 8%,
+    rgba(0, 0, 0, 0.5) 46%,
+    transparent 76%
+  );
+}
+
+/* Alone radiale: nessun blur, la sfumatura è nel gradiente (costo zero). */
+.decor-orb {
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--decor-glow) 0%,
+    var(--decor-glow-soft) 42%,
+    transparent 72%
+  );
+}
+.decor-orb-cyan {
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--decor-glow-cyan) 0%,
+    transparent 70%
+  );
+}
+
+/* Sfondo alternato di sezione: 2-3 gradienti morbidi sopra la superficie. */
+.decor-mesh {
+  pointer-events: none;
+  background-image:
+    radial-gradient(58% 52% at 16% 6%, var(--decor-glow-soft), transparent 72%),
+    radial-gradient(52% 58% at 84% 22%, var(--decor-glow-cyan), transparent 74%),
+    radial-gradient(78% 46% at 50% 102%, var(--decor-glow-soft), transparent 76%),
+    linear-gradient(180deg, var(--decor-surface-a) 0%, var(--decor-surface-b) 100%);
+}
+
+/* Banda CTA scura: nero → blu notte + fascio di luce ciano dall'alto. */
+.decor-band {
+  pointer-events: none;
+  background-image:
+    radial-gradient(120% 88% at 50% 0%, var(--decor-glow-cyan), transparent 68%),
+    radial-gradient(80% 60% at 50% 100%, var(--decor-glow-soft), transparent 70%),
+    linear-gradient(180deg, var(--decor-band-from) 0%, var(--decor-band-to) 100%);
+}
+
+/* Spotlight che segue il cursore: compare solo con hover su puntatore fine. */
+.decor-spot {
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--decor-spot-x, 50%) var(--decor-spot-y, 0%),
+    var(--decor-spot),
+    transparent 72%
+  );
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .decor-spot-group:hover .decor-spot {
+    opacity: 1;
+  }
+}
+
+/* Grana: rumore SVG in data URI, statico, 2-3% di opacità. */
+.decor-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: var(--decor-grain-opacity);
+}
+
+/* ── Animazioni: solo transform e opacity ───────────────────────────────── */
+@keyframes decor-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes decor-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes decor-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.decor-anim-spin {
+  animation: decor-spin var(--decor-spin-duration, 48s) linear infinite;
+}
+.decor-anim-spin-reverse {
+  animation: decor-spin-reverse var(--decor-spin-duration, 48s) linear infinite;
+}
+.decor-anim-drift {
+  animation: decor-drift var(--decor-drift-duration, 11s) ease-in-out infinite;
+}
+
+/* Fuori viewport le animazioni si fermano (IntersectionObserver). */
+[data-decor-paused="true"] .decor-anim-spin,
+[data-decor-paused="true"] .decor-anim-spin-reverse,
+[data-decor-paused="true"] .decor-anim-drift {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: decorazioni statiche. Il blocco globale sopra forza
+   `animation-duration: 0.001ms` su tutto; qui l'animazione non parte affatto. */
+@media (prefers-reduced-motion: reduce) {
+  .decor-anim-spin,
+  .decor-anim-spin-reverse,
+  .decor-anim-drift {
+    animation: none !important;
+  }
+  .decor-spot {
+    transition: none !important;
+  }
+}
+
+/* ── Banda CTA nel tema chiaro: resta scura, quindi il testo torna chiaro ── */
+html.light .decor-band .text-white { color: #ffffff !important; }
+html.light .decor-band .text-neutral-200 { color: rgba(255, 255, 255, 0.88) !important; }
+html.light .decor-band .text-neutral-300 { color: rgba(255, 255, 255, 0.82) !important; }
+html.light .decor-band .text-neutral-400 { color: rgba(255, 255, 255, 0.72) !important; }
+html.light .decor-band .text-neutral-500 { color: rgba(255, 255, 255, 0.58) !important; }
+html.light .decor-band .text-brand-400 { color: var(--color-brand-300) !important; }
+html.light .decor-band .bg-neutral-900 {
+  background: color-mix(in srgb, var(--color-secondary-950) 62%, transparent) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.light .decor-band .border-white\/5 { border-color: rgba(255, 255, 255, 0.10) !important; }
+html.light .decor-band .border-white\/10 { border-color: rgba(255, 255, 255, 0.14) !important; }
+html.light .decor-band .border-brand-500\/30 { border-color: rgba(92, 184, 255, 0.35) !important; }
+html.light .decor-band .bg-brand-500\/10 { background-color: rgba(3, 139, 254, 0.16) !important; }
+html.light .decor-band .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}

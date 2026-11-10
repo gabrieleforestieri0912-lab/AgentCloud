@@ -61,6 +61,11 @@ export const PUBLIC_PATHS = [
   // Guida "Crea la tua competenza in 10 minuti": pubblica come /skills, da cui
   // arriva il template SKILL.md.
   "/docs",
+  // Banco di prova locale delle decorazioni di background: la pagina risponde
+  // 404 quando `NODE_ENV=production` (vedi src/app/decor-preview/page.tsx),
+  // quindi in produzione non espone nulla. Serve pubblica perché in locale il
+  // proxy altrimenti la manda a /login e non si può guardare.
+  "/decor-preview",
   "/a", // pagine chat pubbliche dell'agente
   "/agent", // pagine chat pubbliche dell'agente (stessa superficie di anteprima di /a)
   "/login",
