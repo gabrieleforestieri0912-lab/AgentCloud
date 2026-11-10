@@ -2,6 +2,41 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-10-background-decor",
+    date: "November 10, 2026",
+    isoDate: "2026-11-10",
+    title: "The Landing Page Gets the Logo Motif in the Background",
+    summary:
+      "Every section of the landing now carries the same node-and-line motif as the logo, as a background layer that never sits on top of text or buttons: a circuit converging on the prompt box in the hero, a dashed path between the four steps, a cloud silhouette behind the agent cards, a concentric orbit diagram in integrations and a dark night-blue band for the final call to action.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The hero has a soft azure glow, a faded dot grid, six glass chips drifting at the sides and circuit lines that converge exactly on the prompt box.",
+        tag: "New",
+      },
+      {
+        text: "How it works links its four steps with a dashed circuit: each node lights up as you scroll past it.",
+        tag: "New",
+      },
+      {
+        text: "Marketplace shows the outline of the logo cloud behind the card row, and every card has a soft light that follows the cursor on hover.",
+        tag: "New",
+      },
+      {
+        text: "Features sits on an alternate surface, integrations show tool logos orbiting the AgentCloud mark, and pricing marks the most-chosen plan with a gradient border and a glow.",
+        tag: "New",
+      },
+      {
+        text: "The final call to action is a dark night-blue band in both themes, with a cyan light beam and a node constellation.",
+        tag: "New",
+      },
+      {
+        text: "Decorations pause when their section is off screen, stay still with reduced motion enabled, and are simplified or hidden on small screens.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-10-referral-invites-fixed",
     date: "November 10, 2026",
     isoDate: "2026-11-10",
