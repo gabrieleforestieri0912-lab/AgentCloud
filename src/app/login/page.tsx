@@ -400,7 +400,7 @@ export default function LoginPage() {
  <div className="relative max-w-xl">
  <p className="text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl xl:text-5xl">
  {dict.hero.titleA}{" "}
- <span className="inline-block rounded-[22px] rounded-bl-sm bg-brand-500 px-3.5 py-1.5 align-middle text-fixed-white">
+ <span className="o3d-badge inline-block rounded-[22px] rounded-bl-sm px-3.5 py-1.5 align-middle text-fixed-white">
  {dict.hero.titleB}
  </span>
  </p>

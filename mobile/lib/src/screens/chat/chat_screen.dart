@@ -9,6 +9,7 @@ import '../../theme/theme.dart';
 import '../../api/agentcloud_client.dart';
 import '../../chat/chat_files.dart';
 import '../../services/conversation_service.dart';
+import '../../widgets/surface_3d.dart';
 import 'file_preview_screen.dart';
 
 /// Messaggio in chat: testo già pulito dai blocchi file + card allegate.
@@ -561,32 +562,39 @@ class _ChatScreenState extends State<ChatScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: TextField(
-                    controller: _controller,
-                    minLines: 1,
-                    maxLines: 6,
-                    textCapitalization: TextCapitalization.sentences,
-                    style: const TextStyle(color: AgentCloudTheme.textPrimary, fontSize: 15),
-                    decoration: InputDecoration(
-                      hintText: 'Scrivi un messaggio...',
-                      hintStyle: const TextStyle(color: AgentCloudTheme.textMuted),
-                      filled: true,
-                      fillColor: AgentCloudTheme.surfaceCard,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AgentCloudTheme.surfaceBorder),
+                  child: Surface3D(
+                    // Stessa costruzione 3D del badge web: la faccia
+                    // resta quella di prima (carta scura), sotto c'è
+                    // la parete estrusa e l'ombra a contatto.
+                    face: AgentCloudTheme.surfaceCard,
+                    faceTop: AgentCloudTheme.faceTop3d,
+                    faceBottom: AgentCloudTheme.faceBottom3d,
+                    wall: AgentCloudTheme.wall3d,
+                    border: AgentCloudTheme.surfaceBorder,
+                    focusedWall: AgentCloudTheme.primary,
+                    focusedBorder: AgentCloudTheme.primaryLight,
+                    depth: AgentCloudTheme.depth3d,
+                    contact: AgentCloudTheme.contact3d,
+                    radius: 14,
+                    child: TextField(
+                      controller: _controller,
+                      minLines: 1,
+                      maxLines: 6,
+                      textCapitalization: TextCapitalization.sentences,
+                      style: const TextStyle(color: AgentCloudTheme.textPrimary, fontSize: 15),
+                      decoration: const InputDecoration(
+                        hintText: 'Scrivi un messaggio...',
+                        hintStyle: TextStyle(color: AgentCloudTheme.textMuted),
+                        // Il materiale 3D lo porta il contenitore: il
+                        // campo dentro resta senza bordo proprio.
+                        filled: false,
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 13),
                       ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AgentCloudTheme.surfaceBorder),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AgentCloudTheme.primary),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      onSubmitted: (_) => _sendMessage(),
                     ),
-                    onSubmitted: (_) => _sendMessage(),
                   ),
                 ),
                 const SizedBox(width: 8),
