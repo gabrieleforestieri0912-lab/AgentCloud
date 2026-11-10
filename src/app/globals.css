@@ -1685,6 +1685,7 @@ html.light {
    mai rubare un click a una CTA. */
 .decor-dots,
 .decor-mesh,
+.decor-wash,
 .decor-band,
 .decor-spot,
 .decor-grain {
@@ -1732,6 +1733,58 @@ html.light {
     radial-gradient(52% 58% at 84% 22%, var(--decor-glow-cyan), transparent 74%),
     radial-gradient(78% 46% at 50% 102%, var(--decor-glow-soft), transparent 76%),
     linear-gradient(180deg, var(--decor-surface-a) 0%, var(--decor-surface-b) 100%);
+}
+
+/* Lavaggio verticale appena percettibile (prezzi): nessun raggio, solo una
+   superficie leggermente tinta che sale dal centro e si spegne ai bordi. */
+.decor-wash {
+  pointer-events: none;
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--decor-surface-a) 58%,
+    transparent 100%
+  );
+}
+
+/* Piano in evidenza: anello sfumato di 1px sul bordo e alone morbido dietro.
+   L'anello si disegna con un gradiente mascherato al solo bordo (`content-box`),
+   così non è un bordo solido ma una luce che gira attorno alla card. */
+.decor-plan-ring {
+  pointer-events: none;
+  position: absolute;
+  /* `-1px`: l'anello copre esattamente il bordo da 1px della card. */
+  inset: -1px;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--color-brand-400) 75%, transparent),
+    transparent 52%,
+    color-mix(in srgb, var(--color-brand-500) 45%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.decor-plan-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: -30px -16px auto -16px;
+  height: 58%;
+  z-index: -10;
+  border-radius: 9999px;
+  background: radial-gradient(
+    58% 100% at 50% 0%,
+    var(--decor-glow),
+    transparent 72%
+  );
 }
 
 /* Banda CTA scura: nero → blu notte + fascio di luce ciano dall'alto. */

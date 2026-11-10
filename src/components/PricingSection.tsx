@@ -27,7 +27,18 @@ function formatPrice(plan: (typeof PLANS)[number], annual: boolean, copy: Return
  * stessi piani, lo stesso toggle e le stesse CTA. Una sola sorgente: se i
  * prezzi cambiano, cambiano in entrambi i posti.
  */
-export function PricingPlans({ className = "" }: { className?: string }) {
+export function PricingPlans({
+  className = "",
+  decor = false,
+}: {
+  className?: string;
+  /**
+   * Monta le decorazioni della landing (anello sfumato e alone sul piano in
+   * evidenza). Il popup dentro la piattaforma riusa questo componente e resta
+   * com'è: le decorazioni sono opt-in, non cambiano l'aspetto del dialog.
+   */
+  decor?: boolean;
+}) {
   const { locale } = useLanguage();
   const copy = pricingCopy(locale);
   const [annual, setAnnual] = useState(false);
@@ -85,11 +96,22 @@ export function PricingPlans({ className = "" }: { className?: string }) {
             <div
               key={plan.id}
               className={`relative flex flex-col rounded-2xl border p-6 transition-transform ${
+                decor && highlighted ? "isolate " : ""
+              }${
                 highlighted
                   ? "border-brand-500/40 bg-neutral-900 shadow-xl shadow-brand-500/10 lg:-translate-y-2"
                   : "border-white/10 bg-neutral-900/60"
               }`}
             >
+              {/* Anello sfumato + alone del piano in evidenza. L'anello è solo
+                  sul bordo (mask a 1px), l'alone sta a `-z-10` dentro la card
+                  `isolate`: sopra lo sfondo, sotto testo e CTA. */}
+              {decor && highlighted && (
+                <>
+                  <span aria-hidden="true" className="decor-plan-glow" />
+                  <span aria-hidden="true" className="decor-plan-ring" />
+                </>
+              )}
               {plan.badge && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white">
                   {plan.badge === "mostChosen" ? "Più scelto" : "Per team"}
@@ -175,8 +197,13 @@ export function PricingPlans({ className = "" }: { className?: string }) {
 /** La sezione prezzi della landing: il contenuto dentro `#prezzi`. */
 export default function PricingSection() {
   return (
-    <section id="prezzi" className="py-20 sm:py-24">
-      <PricingPlans />
+    <section id="prezzi" className="relative isolate overflow-hidden py-20 sm:py-24">
+      {/* Sfumatura appena percepibile: la sezione si stacca dal bianco/nero
+          senza raggi né bordi. Assoluta, quindi non muove nulla. */}
+      <div aria-hidden="true" className="decor-wash absolute inset-0" />
+      <div className="relative z-10">
+        <PricingPlans decor />
+      </div>
     </section>
   );
 }
