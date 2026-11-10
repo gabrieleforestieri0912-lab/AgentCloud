@@ -3303,7 +3303,7 @@ export default function ChatInterface({
  {/* Casella a pillola grande, stessa forma della hero: tutte le
  altre opzioni in cima, il testo al centro, l'invio in basso a
  destra. Il disclaimer resta sotto la casella. */}
- <div className="rounded-[32px] border border-white/10 bg-neutral-800/60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 shadow-lg shadow-black/25 transition-colors focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5">
+ <div className="o3d-input rounded-[32px] border border-white/10 bg-neutral-800/60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50">
  {/* Opzioni sopra l'input */}
  <div className="flex items-center gap-1 pb-1">
  <ChatPlusMenu

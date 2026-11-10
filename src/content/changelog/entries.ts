@@ -2,6 +2,33 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-10-badge-3d-material",
+    date: "November 10, 2026",
+    isoDate: "2026-11-10",
+    title: "One 3D Look for the Badge and the Chat Inputs",
+    summary:
+      "The azure badge in the page titles now has a clean solid edge instead of a stair-stepped one, and the home page and chat inputs are built from the same material, so all three read as the same solid object.",
+    tags: ["Fixed", "Improved"],
+    changes: [
+      {
+        text: "The title badge's bottom edge is one clean solid side instead of six stacked one-pixel steps, which used to look jagged along the rounded corners.",
+        tag: "Fixed",
+      },
+      {
+        text: "The home page input and the chat input now share the badge's construction — a lit top edge, an extruded side and a contact shadow — while keeping their own colour.",
+        tag: "Improved",
+      },
+      {
+        text: "The sign-in page title uses the same three-dimensional badge as the home page.",
+        tag: "Improved",
+      },
+      {
+        text: "On mobile, the chat input field carries the same three-dimensional treatment and lights up when you start typing.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-09-ten-languages",
     date: "November 9, 2026",
     isoDate: "2026-11-09",

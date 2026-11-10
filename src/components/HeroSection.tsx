@@ -546,7 +546,7 @@ export default function HeroSection() {
  precedente aggiungeva una seconda barra e nascondeva il
  contesto della risposta. */}
  <div
- className={`bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.4)] transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40`}
+ className={`o3d-input bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40`}
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
