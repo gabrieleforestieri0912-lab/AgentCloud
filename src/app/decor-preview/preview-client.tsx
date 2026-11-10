@@ -12,8 +12,7 @@ import {
   NodeConstellation,
   OrbitRings,
   Spotlight,
-  StepCircuit,
-  StepNode,
+  StepConnector,
   trackSpotlight,
   useDecorInView,
 } from "@/components/decor";
@@ -149,12 +148,11 @@ export default function DecorPreviewClient() {
         </Panel>
 
         <Panel
-          title="Come funziona — circuito dei 4 passi"
-          note="StepCircuit + StepNode: la rotaia si accende fino al passo attivo"
+          title="Come funziona - circuito dei 4 passi"
+          note="StepConnector: nodo e tratto per passo, accesi fino al passo attivo"
           className="p-6 sm:p-8"
         >
           <ol className="relative ml-6 space-y-6">
-            <StepCircuit count={4} active={1} className="-left-6" />
             {[
               "Scegli l'agente",
               "Collega i tuoi tool",
@@ -162,7 +160,12 @@ export default function DecorPreviewClient() {
               "Guarda i risultati",
             ].map((step, index) => (
               <li key={step} className="relative">
-                <StepNode lit={index <= 1} className="-left-6 top-2" />
+                <StepConnector
+                  lit={index <= 1}
+                  isLast={index === 3}
+                  nodeCenter={10}
+                  className="-left-6"
+                />
                 <p className="text-sm font-semibold text-white">{step}</p>
                 <p className="mt-1 text-xs text-neutral-500">
                   Passo {index + 1} di 4

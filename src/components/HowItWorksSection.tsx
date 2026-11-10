@@ -41,6 +41,7 @@ import {
 } from "@/lib/agents";
 import { formatPrice } from "@/lib/format";
 import AgentIcon from "./AgentIcon";
+import { StepConnector } from "@/components/decor";
 import { demoCopy, type DemoCopy } from "@/lib/i18n/how-it-works-demo";
 
 // Prodotti dell'esempio: nomi e prezzi non si traducono, sono il catalogo di
@@ -159,7 +160,16 @@ export default function HowItWorksSection() {
                     <li
                       key={s.title}
                       aria-current={isActive ? "step" : undefined}
+                      className="relative"
                     >
+                      {/* Circuito dei passi: nodo + tratto a sinistra del
+                          numero, accesi fino al passo raggiunto. Assoluto e
+                          solo da lg, quindi il testo non si sposta. */}
+                      <StepConnector
+                        lit={idx <= active}
+                        isLast={idx === total - 1}
+                        className="-left-4 xl:-left-6"
+                      />
                       <div className="flex items-baseline gap-3">
                         <span
                           className={`text-[11px] font-semibold tabular-nums transition-colors ${

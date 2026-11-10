@@ -1,56 +1,56 @@
 /**
- * Circuito verticale che collega i passi di "Come funziona".
+ * Circuito dei passi di "Come funziona": un nodo e un tratto di linea per ogni
+ * passo, non una rotaia unica.
  *
- * La rotaia è una linea tratteggiata; il tratto acceso cresce con lo scroll
- * tramite `scaleY` (solo transform, niente altezze animate). I nodi sono
- * `StepNode`, uno per passo: si accendono quando il passo diventa attivo.
+ * Perché per passo: i passi hanno altezze diverse (la descrizione c'è solo da
+ * `lg`), quindi una rotaia con i nodi a percentuali fisse finirebbe fuori
+ * allineamento. Ogni `<li>` monta il proprio `StepConnector`: il nodo sta
+ * sempre all'altezza del numero del passo e il tratto scende fino al nodo
+ * successivo, qualunque sia l'altezza.
  *
- * Il componente è assoluto: chi lo monta decide dove sta (`left-*`,
- * `inset-y-*`). Su mobile resta identico: la rotaia non è un elemento
- * interattivo e non ruba spazio.
+ * `nodeCenter` è la distanza in px dall'inizio del passo al centro della prima
+ * riga di testo: la decide chi monta il componente, perché dipende dal corpo
+ * del titolo (qui `sm:text-xl`, quindi 18px). Non è un'altezza animata: il
+ * nodo è assoluto, il layout del passo non si muove.
+ *
+ * Solo da `lg`: sotto, il margine del contenitore lo taglierebbe.
  */
-export default function StepCircuit({
-  count,
-  active,
-  className = "",
-}: {
-  count: number;
-  /** Indice del passo attivo (0-based). */
-  active: number;
-  className?: string;
-}) {
-  const progress = Math.min(1, Math.max(0, (active + 1) / count));
-
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-y-2 w-0 ${className}`}
-    >
-      <span className="absolute inset-0 border-l border-dashed border-white/10" />
-      <span
-        className="absolute inset-0 origin-top border-l border-dashed border-brand-400/70 transition-transform duration-500 ease-out motion-reduce:transition-none"
-        style={{ transform: `scaleY(${progress})` }}
-      />
-    </div>
-  );
-}
-
-/** Nodo del circuito, da posizionare sul passo a cui appartiene. */
-export function StepNode({
+export function StepConnector({
   lit,
+  isLast = false,
+  nodeCenter = 18,
   className = "",
 }: {
+  /** Il passo è già stato raggiunto. */
   lit: boolean;
+  /** Ultimo passo: nessun tratto verso il basso. */
+  isLast?: boolean;
+  /** Centro del nodo, in px dall'inizio del passo. */
+  nodeCenter?: number;
+  /** Spostamento orizzontale (es. `-left-4`). */
   className?: string;
 }) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
-        lit
-          ? "border-brand-400 bg-brand-500"
-          : "border-white/20 bg-neutral-950"
-      } ${className}`}
-    />
+      className={`pointer-events-none absolute inset-y-0 hidden w-0 lg:block ${className}`}
+    >
+      <span
+        className={`absolute left-0 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
+          lit
+            ? "border-brand-400 bg-brand-500"
+            : "border-white/20 bg-neutral-950"
+        }`}
+        style={{ top: nodeCenter }}
+      />
+      {!isLast && (
+        <span
+          className={`absolute left-0 bottom-[-32px] border-l border-dashed transition-colors duration-300 motion-reduce:transition-none ${
+            lit ? "border-brand-400/60" : "border-white/10"
+          }`}
+          style={{ top: nodeCenter + 7 }}
+        />
+      )}
+    </span>
   );
 }
