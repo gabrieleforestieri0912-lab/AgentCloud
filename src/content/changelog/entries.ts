@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-11-try-agent-section",
+    date: "November 11, 2026",
+    isoDate: "2026-11-11",
+    title: "A Second Way to Try the Agent, Just Before the Footer",
+    summary:
+      "The home page ends with a rounded azure panel and a working composer: write a request and the agent answers in streaming, exactly like the box in the hero, with the sign-in prompt when you are not logged in.",
+    tags: ["New"],
+    changes: [
+      {
+        text: "A new panel before the footer holds a second composer that works like the hero one: Enter or the arrow sends the request and the answer arrives in streaming.",
+        tag: "New",
+      },
+      {
+        text: "The panel is the brand sky with the logo's node constellation behind it, and a line of copy above the box says what happens when you write.",
+        tag: "New",
+      },
+      {
+        text: "Guests are asked to sign in when they send, and the daily free message limit still applies.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-11-features-bento",
     date: "November 11, 2026",
     isoDate: "2026-11-11",

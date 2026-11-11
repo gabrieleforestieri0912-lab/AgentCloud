@@ -6,6 +6,7 @@ import FeaturesSection from "@/components/FeaturesSection";
 import IntegrationsSection from "@/components/IntegrationsSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
+import TryAgentSection from "@/components/TryAgentSection";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
 
@@ -29,6 +30,10 @@ export default function Home() {
  <PricingSection />
  <FAQSection />
  <CTASection />
+ {/* Provalo adesso: un secondo accesso alla chat, funzionante come
+     quello della hero, dentro un contenitore azzurro con bordi
+     arrotondati. Sta subito prima del footer. */}
+ <TryAgentSection />
  {/* "Chi siamo": la sezione dei fondatori vive ora nella pagina
  dedicata /about, entrata dal dropdown "Risorse" della navbar.
  ProblemSolution, UseCases e Apps non compongono più la landing:

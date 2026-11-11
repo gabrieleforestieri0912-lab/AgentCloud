@@ -29,6 +29,14 @@ import el from "./locales/el";
  */
 
 const it = {
+  tryAgent: {
+    title: "Provalo adesso.",
+    phrase:
+      "Scrivi una richiesta: l'agente risponde subito, con dati reali.",
+    placeholder: "Chiedi all'agente di creare un'attivita' che...",
+    send: "Invia il messaggio",
+    disclaimer: "5 messaggi gratuiti al giorno. Nessuna carta richiesta.",
+  },
   common: {
     comingSoon: "Prossimamente",
     comingSoonShort: "Presto disponibile",
@@ -2845,6 +2853,13 @@ reasons: [
 export type Dictionary = typeof it;
 
 export const en: Dictionary = {
+  tryAgent: {
+    title: "Try it now.",
+    phrase: "Write your request: the agent answers right away, with real data.",
+    placeholder: "Ask the agent to create a task that...",
+    send: "Send message",
+    disclaimer: "5 free messages a day. No card required.",
+  },
   common: {
     comingSoon: "Coming soon",
     comingSoonShort: "Coming soon",
@@ -5593,6 +5608,14 @@ chat: {
 };
 
 export const es: Dictionary = {
+  tryAgent: {
+    title: "Pruébalo ahora.",
+    phrase:
+      "Escribe tu petición: el agente responde enseguida, con datos reales.",
+    placeholder: "Pide al agente que cree una tarea que...",
+    send: "Enviar mensaje",
+    disclaimer: "5 mensajes gratis al día. Sin tarjeta.",
+  },
   common: {
     comingSoon: "Próximamente",
     comingSoonShort: "Próximamente",
@@ -8339,6 +8362,14 @@ couponDiscount: "Descuento {discount}",
 };
 
 export const de: Dictionary = {
+  tryAgent: {
+    title: "Jetzt ausprobieren.",
+    phrase:
+      "Schreib deine Anfrage: der Agent antwortet sofort, mit echten Daten.",
+    placeholder: "Bitte den Agenten, eine Aufgabe zu erstellen, die...",
+    send: "Nachricht senden",
+    disclaimer: "5 kostenlose Nachrichten pro Tag. Keine Karte nötig.",
+  },
   common: {
     comingSoon: "Demnächst",
     comingSoonShort: "Demnächst",
@@ -11085,6 +11116,14 @@ chat: {
 };
 
 export const fr: Dictionary = {
+  tryAgent: {
+    title: "Essayez maintenant.",
+    phrase:
+      "Écrivez votre demande : l'agent répond tout de suite, avec de vraies données.",
+    placeholder: "Demandez à l'agent de créer une tâche qui...",
+    send: "Envoyer le message",
+    disclaimer: "5 messages gratuits par jour. Sans carte.",
+  },
   common: {
     comingSoon: "Bientôt disponible",
     comingSoonShort: "Bientôt disponible",
