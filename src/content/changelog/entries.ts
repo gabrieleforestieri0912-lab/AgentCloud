@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-11-features-bento",
+    date: "November 11, 2026",
+    isoDate: "2026-11-11",
+    title: "The Features Section Shows the Product, Not Icons",
+    summary:
+      "The features block on the home page is now a bento grid: one large card with the real agent catalogue, then four smaller cards that each show the feature in action - the connected tool logos, a conversation with its actions, a report table and the schedule of an autonomous agent.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The agent catalogue preview lists three real agents with their price, taken from the same data as the marketplace.",
+        tag: "New",
+      },
+      {
+        text: "The integrations preview shows the real logos of the connected tools; the chat preview shows a conversation and the actions it triggers; the dashboard preview shows a report table; the autonomous agents preview shows the scheduled hours.",
+        tag: "New",
+      },
+      {
+        text: "The card layout is now a bento grid: one large card on the left and four smaller cards with a different composition each, instead of five identical cards.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-10-background-decor",
     date: "November 10, 2026",
     isoDate: "2026-11-10",
