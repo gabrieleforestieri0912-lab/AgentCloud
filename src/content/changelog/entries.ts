@@ -2,6 +2,29 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-12-3d-buttons-and-try-box",
+    date: "November 12, 2026",
+    isoDate: "2026-11-12",
+    title: "The 3D Look Reaches the Buttons",
+    summary:
+      "The solid buttons now carry the same construction as the azure badge - lit top edge, extruded side, contact shadow - and the try-agent panel at the bottom of the home page uses the hero's composer, in the same glass box, in both the light and the dark theme.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The header button and the other solid buttons on the landing are now 3D: they step up on hover and press down on click.",
+        tag: "Improved",
+      },
+      {
+        text: "The composer in the try-agent panel is the hero's box, piece by piece: the same glass panel, the same field, the same send button and the same attachments.",
+        tag: "Improved",
+      },
+      {
+        text: "The panel's blue sky deepens in the dark theme and keeps the text above the AA contrast in both themes.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-11-try-agent-section",
     date: "November 11, 2026",
     isoDate: "2026-11-11",

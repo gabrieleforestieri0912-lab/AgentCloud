@@ -412,7 +412,7 @@
    `bg-brand-500` della landing: aggiunge il volume senza cambiare
    dimensioni (il padding extra compensa la parete). */
 .o3d-button {
-  background-image: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 60%, var(--color-brand-600) 100%);
+  background-image: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 60%, var(--color-brand-600) 100%) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 -1px 0 rgba(0, 0, 0, 0.25),
@@ -420,6 +420,16 @@
     0 8px 18px -10px rgba(1, 20, 40, 0.45);
   text-shadow: 0 1px 1px rgba(0, 28, 58, 0.35);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-image 0.12s ease;
+}
+/* In tema chiaro la regola `html.light .bg-brand-500` azzera lo sfondo con
+   la scorciatoia `background`: qui la faccia a gradiente torna, perche' il
+   bottone resta 3D anche sul chiaro. Il doppio classe serve solo a vincere
+   la specificita' di quella regola. */
+html.light .o3d-button.o3d-button {
+  background-image: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 60%, var(--color-brand-600) 100%) !important;
+}
+html.light .o3d-button.o3d-button:hover {
+  background-image: linear-gradient(180deg, var(--color-brand-300) 0%, var(--color-brand-400) 60%, var(--color-brand-500) 100%) !important;
 }
 .o3d-button:hover {
   transform: translateY(-1px);
@@ -1779,6 +1789,20 @@ html.light {
   --decor-surface-a: var(--ac-surface);
   --decor-surface-b: var(--ac-surface-2);
   --decor-grain-opacity: 0.022;
+}
+
+/* Cielo del pannello "provalo adesso": azzurro profondo in entrambi i temi,
+   con il testo bianco pieno (`.try-ink`). Il contrasto resta sopra AA
+   anche sulla parte piu' chiara del gradiente. */
+.try-sky {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-brand-600) 0%,
+    var(--color-brand-800) 100%
+  );
+}
+.try-ink {
+  color: #ffffff !important;
 }
 
 /* Griglia di puntini. Il passo arriva da `--decor-dots-size` (componente). */

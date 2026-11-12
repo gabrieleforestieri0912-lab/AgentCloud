@@ -5,8 +5,12 @@
  * quello della hero, dentro un contenitore azzurro con bordi arrotondati.
  *
  * Sta subito prima del footer ed è il punto in cui il visitatore prova il
- * prodotto senza registrarsi: scrive una richiesta, l'agente risponde in
- * streaming (backend AI reale, come nella hero).
+ * prodotto: scrive una richiesta, l'agente risponde in streaming (backend AI
+ * reale, come nella hero).
+ *
+ * Il composer è lo stesso della hero, pezzo per pezzo: stessa scatola di
+ * vetro 3D (`o3d-input`), stesso campo, stesso bottone di invio, stessi
+ * allegati. Cambia solo il colore del pannello che lo contiene.
  *
  * Lo sfondo è il cielo azzurro del brand con la costellazione di nodi del
  * logo: niente nuvole, solo il motivo del logo.
@@ -17,12 +21,26 @@ import { useLanguage } from "./LanguageProvider";
 import { useAccountSession } from "@/lib/use-account-session";
 import DemoLimitModal from "./DemoLimitModal";
 import MarkdownText from "./MarkdownText";
+import LinkAwareTextarea from "./LinkAwareTextarea";
+import {
+ AttachmentChips,
+ DropHint,
+ chatAttachLabels,
+ useChatAttachments,
+} from "@/components/ChatAttachments";
+import {
+ buildVisionText,
+ composeUserContent,
+ toVisionBlocks,
+} from "@/lib/chat-attachments";
 import { NodeConstellation } from "@/components/decor";
 
 export default function TryAgentSection() {
  const { dict } = useLanguage();
  const ta = dict.tryAgent;
  const { isAuthed } = useAccountSession();
+ const attachLabels = chatAttachLabels(dict);
+ const attach = useChatAttachments();
  const [input, setInput] = useState("");
  const [answer, setAnswer] = useState("");
  const [isBusy, setIsBusy] = useState(false);
@@ -32,27 +50,35 @@ export default function TryAgentSection() {
  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
  async function send() {
-  const text = input.trim();
-  if (!text || isBusy) return;
-  // Gli ospiti possono scrivere, ma l'invio chiede l'accesso: la finestra
-  // si apre qui (invio), non al focus del campo.
+  const text = input;
+  // Come nella hero: si può scrivere anche da ospiti, ma l'invio chiede
+  // l'accesso. La finestra si apre qui (invio), non al focus del campo.
+  if (!text.trim() && attach.attachments.length === 0) return;
   if (!isAuthed) {
    setShowAuth(true);
    return;
   }
+  const pending = attach.take();
   setInput("");
   setAnswer("");
   setFailed(false);
   setIsBusy(true);
   const controller = new AbortController();
   try {
+   const apiText = composeUserContent(text, pending);
+   const visionBlocks = toVisionBlocks(pending);
+   const hasImages = visionBlocks.length > 0;
+   const visionText = buildVisionText(apiText, hasImages);
+   const apiContent: unknown = hasImages
+    ? ([{ type: "text" as const, text: visionText }, ...visionBlocks] as unknown)
+    : apiText;
    const res = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
      provider: "xt",
      surface: "demo",
-     messages: [{ role: "user", content: text }],
+     messages: [{ role: "user", content: apiContent as unknown }],
     }),
     signal: controller.signal,
    });
@@ -85,7 +111,6 @@ export default function TryAgentSection() {
      if (json.type === "done") break;
     }
    }
-   setFailed((prev) => prev);
   } catch {
    // Errore onesto: niente risposte preconfezionate al posto dell'agente.
    setFailed(true);
@@ -107,7 +132,7 @@ export default function TryAgentSection() {
    <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
     {/* Contenitore arrotondato con il cielo del brand: la costellazione di
         nodi sta dietro, sopra il gradiente e sotto il testo. */}
-    <div className="relative isolate overflow-hidden rounded-[32px] border border-white/15 bg-gradient-to-b from-brand-400 via-brand-500 to-brand-700 px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
+    <div className="try-sky relative isolate overflow-hidden rounded-[32px] border border-white/15 px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
      <NodeConstellation className="-z-10 inset-x-0 top-0 h-[240px] w-full opacity-70" />
 
      <motion.div
@@ -117,66 +142,106 @@ export default function TryAgentSection() {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6, ease: "easeOut" }}
      >
-      <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      <h2 className="try-ink text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
        {ta.title}
       </h2>
       {/* La frase sopra l'input: cosa succede se scrivi. */}
-      <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-white/85 sm:text-lg">
+      <p className="try-ink mx-auto mt-3 max-w-xl text-base leading-7 sm:text-lg">
        {ta.phrase}
       </p>
 
-      {/* Campo: stessa forma e stesso comportamento della hero. */}
-      <div className="mt-8 overflow-hidden rounded-[28px] border border-white/60 bg-white shadow-xl shadow-brand-900/20">
-       <textarea
-        ref={textareaRef}
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        onKeyDown={handleKeyDown}
-        rows={1}
-        aria-label={ta.placeholder}
-        placeholder={ta.placeholder}
-        className="block w-full resize-none bg-transparent px-5 pb-2 pt-4 text-left text-[15px] font-medium text-neutral-900 outline-none placeholder:text-neutral-400 sm:px-6 sm:text-base"
-        style={{ minHeight: "72px", maxHeight: "180px" }}
-       />
-       <div className="flex justify-end px-3 pb-3">
-        <button
-         type="button"
-         onClick={send}
-         disabled={!input.trim() || isBusy}
-         aria-label={ta.send}
-         title={ta.send}
-         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition-colors hover:bg-brand-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-500"
-        >
-         {isBusy ? (
-          <svg
-           width="18"
-           height="18"
-           viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           strokeWidth="2.5"
-           strokeLinecap="round"
-           className="animate-spin"
-           aria-hidden="true"
-          >
-           <path d="M21 12a9 9 0 1 1-6.2-8.56" />
-          </svg>
-         ) : (
-          <svg
-           width="18"
-           height="18"
-           viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           strokeWidth="2.5"
-           strokeLinecap="round"
-           strokeLinejoin="round"
-           aria-hidden="true"
-          >
-           <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-         )}
-        </button>
+      {/* Composer: stessa grammatica della hero, pezzo per pezzo. */}
+      <div
+       onDragEnter={attach.onDragEnter}
+       onDragOver={attach.onDragOver}
+       onDragLeave={attach.onDragLeave}
+       onDrop={attach.makeDrop(attachLabels)}
+       className="o3d-input bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-left shadow-lg shadow-black/25"
+      >
+       <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
+       <div
+        className="relative px-5 sm:px-6 pb-4 pt-4"
+        onClick={(e) => {
+         // I pulsanti gestiscono il click da soli: senza questa guardia
+         // il focus ruberebbe il tasto a chi sta cliccando.
+         if ((e.target as HTMLElement).closest("button")) return;
+         textareaRef.current?.focus();
+        }}
+       >
+        {attach.attachments.length > 0 && (
+         <AttachmentChips
+          items={attach.attachments}
+          onRemove={attach.remove}
+          removeLabel={(name) =>
+           dict.chat.removeAttachment.replace("{name}", name)
+          }
+          imageAlt={dict.common.imageAttached}
+         />
+        )}
+        {attach.notice && (
+         <p className="pb-2 text-xs text-brand-400 text-left">{attach.notice}</p>
+        )}
+
+        <LinkAwareTextarea
+         inputRef={textareaRef}
+         value={input}
+         onChange={setInput}
+         onKeyDown={handleKeyDown}
+         onPaste={attach.makePaste(attachLabels)}
+         placeholder={ta.placeholder}
+         rows={1}
+         wrapperClassName="w-full"
+         className="leading-[26px] font-medium pt-1 pb-2 text-[15px] sm:text-[16px]"
+         style={{ minHeight: "80px", maxHeight: "180px" }}
+        />
+
+        {/* Invio in basso a destra */}
+        <div className="flex justify-end pt-1 pr-0.5">
+         <button
+          type="button"
+          onClick={send}
+          disabled={
+           (!input.trim() && attach.attachments.length === 0) || isBusy
+          }
+          aria-label={ta.send}
+          title={ta.send}
+          className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
+           (!input.trim() && attach.attachments.length === 0) || isBusy
+            ? "bg-neutral-800 text-neutral-600 shadow-none"
+            : "bg-brand-500 text-white hover:bg-brand-600 active:scale-[0.98]"
+          }`}
+         >
+          {isBusy ? (
+           <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            className="animate-spin"
+            aria-hidden="true"
+           >
+            <path d="M21 12a9 9 0 1 1-6.2-8.56" />
+           </svg>
+          ) : (
+           <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+           >
+            <path d="M12 19V5M5 12l7-7 7 7" />
+           </svg>
+          )}
+         </button>
+        </div>
        </div>
       </div>
 
@@ -185,16 +250,16 @@ export default function TryAgentSection() {
       {(answer || failed) && (
        <div className="mt-6 rounded-2xl border border-white/25 bg-white/10 p-4 text-left backdrop-blur-sm sm:p-5">
         {failed ? (
-         <p className="text-sm text-white/90">{dict.hero.aiError}</p>
+         <p className="try-ink text-sm">{dict.hero.aiError}</p>
         ) : (
-         <div className="prose-sm text-sm leading-6 text-white [&_a]:text-white [&_code]:text-white [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:text-white">
+         <div className="prose-sm try-ink text-sm leading-6 [&_a]:try-ink [&_code]:try-ink [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:try-ink">
           <MarkdownText text={answer} />
          </div>
         )}
        </div>
       )}
 
-      <p className="mt-4 text-center text-xs font-semibold text-white/70">
+      <p className="try-ink mt-4 text-center text-xs font-semibold">
        {ta.disclaimer}
       </p>
      </motion.div>
