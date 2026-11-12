@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import Navbar from "@/components/Navbar";
-import BrandIcon from "@/components/BrandIcon";
-import { BRANDS } from "@/lib/brands";
 
 // Pagina "Chi siamo": Server Component che genera metadati localizzati e
 // dati strutturati JSON-LD (AboutPage) e compone i contenuti di marketing
@@ -79,56 +76,6 @@ export default async function AboutPage() {
  {about.missionTitle}
  </h2>
  <p className="mt-3 text-neutral-400">{about.missionText}</p>
- </div>
-
- {/* Team — founders reali con foto */}
- <div className="mt-16">
- <p className="text-neutral-400">{about.teamIntro}</p>
- <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
- {[
- {
- name: "Gabriele Forestieri",
- role: "Developer",
- img: "/founders/gabriele_forestieri.jpg",
- bio: "Sviluppa la piattaforma, gli agenti e le integrazioni. Full-stack, ossessionato da velocità, dettagli e DX.",
- instagram: "https://www.instagram.com/gabrieleforestieri_/",
- },
- {
- name: "Alle Cerchiari",
- role: "Social & Marketing",
- img: "/founders/alle_cerchiari.jpeg",
- bio: "Racconta AgentCloud sui social e nel marketing. Traduce la complessità in storie semplici e campagne che funzionano.",
- instagram: "https://www.instagram.com/_allespy_/",
- },
- {
- name: "Matteo Parubi",
- role: "Stripe & Pricing",
- sub: "Paru",
- img: "/founders/matteo_parubi.jpeg",
- bio: "Gestisce pagamenti, piani e prezzi via Stripe. Tiene i conti in ordine e l'esperienza di acquisto fluida.",
- instagram: "https://www.instagram.com/matteo.parubi/",
- },
- ].map((member) => (
- <div
- key={member.name}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 text-center"
- >
- <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border border-white/10 bg-neutral-800">
- <Image src={member.img} alt={member.name} fill sizes="80px" className="object-cover" />
- </div>
- <h3 className="mt-4 text-base font-bold text-white">
- {member.name} {("sub" in member && (member as { sub?: string }).sub) ? <span className="font-normal text-neutral-400">· {(member as { sub?: string }).sub}</span> : null}
- </h3>
- <p className="mt-1 text-sm font-semibold text-brand-300">
- {member.role}
- </p>
- <p className="mt-3 text-sm text-neutral-400">{member.bio}</p>
- <a href={member.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram di ${member.name}`} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-neutral-300 hover:bg-white/10 hover:text-white">
- <BrandIcon brand={BRANDS.instagram} size={16} color="currentColor" /> Instagram
- </a>
- </div>
- ))}
- </div>
  </div>
 
  {/* Valori */}
