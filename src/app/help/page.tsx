@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageTitle from "@/components/ui/PageTitle";
 import { useLanguage } from "@/components/LanguageProvider";
 
 interface FaqItem {
@@ -133,9 +134,7 @@ export default function HelpPage() {
  <LifeBuoy size={14} />
  <span>Centro Assistenza e Documentazione</span>
  </div>
- <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
- Come possiamo aiutarti oggi?
- </h1>
+ <PageTitle title="Come possiamo aiutarti oggi?" />
  <p className="mt-3 text-base text-neutral-400 max-w-2xl mx-auto">
  Trova guide rapide, risposte alle domande più frequenti o contatta direttamente il nostro team di supporto.
  </p>

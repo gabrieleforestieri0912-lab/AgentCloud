@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageTitle from "@/components/ui/PageTitle";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageSeo } from "@/lib/seo";
@@ -81,12 +82,11 @@ export default async function SecurityPage() {
  {sec.badge}
  </span>
  </div>
- <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
- {sec.titleA}{" "}
- <span className="text-emerald-400">
+ <PageTitle title={`${sec.titleA} `}>
+  <span className="text-emerald-400">
  {sec.titleB}
  </span>
- </h1>
+ </PageTitle>
  <p className="mt-5 max-w-2xl text-lg font-semibold text-neutral-300">
  {sec.subtitle}
  </p>

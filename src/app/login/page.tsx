@@ -464,7 +464,7 @@ export default function LoginPage() {
  type="button"
  onClick={handleGoogle}
  disabled={googleLoading}
- className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-750 text-white py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+ className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-700 text-white py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
  >
  {googleLoading ? (
  <Loader2 size={16} className="animate-spin text-neutral-400" />

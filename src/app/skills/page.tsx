@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageTitle from "@/components/ui/PageTitle";
 import { RiskBadge } from "@/components/skills/PluginsCatalog";
 import SkillsList from "@/components/skills/SkillsList";
 import SkillUploader from "@/components/skills/SkillUploader";
@@ -88,9 +89,7 @@ export default async function SkillsPage() {
  {dict.label}
  </span>
  </div>
- <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
- {dict.heroTitle}
- </h1>
+ <PageTitle title={dict.heroTitle} className="mx-auto max-w-4xl" />
  <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
  {dict.heroSubtitle}
  </p>

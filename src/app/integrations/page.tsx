@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageTitle from "@/components/ui/PageTitle";
 import BrandLogo from "@/components/BrandLogo";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -65,8 +66,22 @@ export default async function IntegrationsPage() {
  }
  }
 
- const available = INTEGRATIONS.filter((i) => i.available);
- const comingSoon = INTEGRATIONS.filter((i) => !i.available);
+  // Un marchio puo' comparire in due categorie (Mailchimp, per esempio):
+  // sullo sfoglio ogni tool compare una volta sola, altrimenti React si
+  // ritrova due chiavi uguali e la griglia puo' duplicare o saltare card.
+  const seenBrands = new Set<string>();
+  const available = INTEGRATIONS.filter((i) => {
+    if (!i.available || seenBrands.has(i.brand)) return false;
+    seenBrands.add(i.brand);
+    return true;
+  });
+  // Stessa regola per i tool in arrivo: un marchio una volta sola.
+  const seenComing = new Set<string>();
+  const comingSoon = INTEGRATIONS.filter((i) => {
+    if (i.available || seenComing.has(i.brand)) return false;
+    seenComing.add(i.brand);
+    return true;
+  });
 
  return (
  <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
@@ -89,9 +104,7 @@ export default async function IntegrationsPage() {
  {dict.integrationsPage.integrationsLabel}
  </span>
  </div>
- <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
- {dict.integrationsPage.connectYourTools}
- </h1>
+ <PageTitle title={dict.integrationsPage.connectYourTools} />
  <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
  {dict.integrationsPage.integrationsDesc}
  </p>

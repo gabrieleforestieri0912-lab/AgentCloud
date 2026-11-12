@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageTitle from "@/components/ui/PageTitle";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
 import { BUNDLES } from "@/lib/bundles";
 import BundleCard from "@/components/BundleCard";
@@ -77,9 +78,7 @@ export default async function AgentsPage() {
  <p className="text-sm font-semibold text-brand-400">
  {dict.agentsPage.badge}
  </p>
- <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
- {dict.agentsPage.title}
- </h1>
+ <PageTitle title={dict.agentsPage.title} className="mt-4" />
  <p className="mt-6 text-lg leading-8 text-neutral-400">
  {dict.agentsPage.subtitle}
  </p>

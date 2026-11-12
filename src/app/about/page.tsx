@@ -7,6 +7,9 @@ import Navbar from "@/components/Navbar";
 // dal dizionario i18n della lingua attiva.
 
 import Footer from "@/components/Footer";
+import PageTitle from "@/components/ui/PageTitle";
+import Card from "@/components/ui/Card";
+import Button from "@/components/ui/Button";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getSiteUrl } from "@/lib/site-url";
@@ -60,23 +63,22 @@ export default async function AboutPage() {
  <span className="inline-block rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1 text-xs font-bold text-brand-300">
  {about.badge}
  </span>
- <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
- {about.titleA}{" "}
+ <PageTitle title={`${about.titleA} `} className="mt-5">
  <span className="text-brand-400">
  {about.titleB}
  </span>
- </h1>
+ </PageTitle>
  <p className="mt-5 max-w-2xl text-lg font-semibold text-neutral-300">
  {about.subtitle}
  </p>
 
  {/* Missione */}
- <div className="mt-14 rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
+ <Card className="mt-14 bg-white/[0.02] sm:p-8">
  <h2 className="text-xl font-bold text-white">
  {about.missionTitle}
  </h2>
  <p className="mt-3 text-neutral-400">{about.missionText}</p>
- </div>
+ </Card>
 
  {/* Valori */}
  <div className="mt-16">
@@ -85,15 +87,12 @@ export default async function AboutPage() {
  </h2>
  <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
  {about.values.map((value) => (
- <div
- key={value.title}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-6"
- >
+ <Card key={value.title} className="bg-white/[0.02]">
  <h3 className="text-base font-bold text-white">
  {value.title}
  </h3>
  <p className="mt-2 text-sm text-neutral-400">{value.text}</p>
- </div>
+ </Card>
  ))}
  </div>
  </div>
@@ -105,12 +104,9 @@ export default async function AboutPage() {
  {about.ctaText}
  </p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
- <Link
- href="/contact"
- className="rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-400"
- >
- {about.ctaContact}
- </Link>
+  <Button href="/contact" size="lg">
+   {about.ctaContact}
+  </Button>
  </div>
  </div>
 
