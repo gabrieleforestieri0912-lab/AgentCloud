@@ -2,6 +2,33 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-12-readable-text-and-fixed-surfaces",
+    date: "November 12, 2026",
+    isoDate: "2026-11-12",
+    title: "Text You Can Read, Surfaces That Show Up",
+    summary:
+      "Secondary text now clears the legibility bar on both the light and the dark theme, the file and output previews no longer vanish on a white page, and the Google button finally reacts to the mouse.",
+    tags: ["Improved", "Fixed"],
+    changes: [
+      {
+        text: "Secondary text is legible again: captions and notes now clear the readability bar on both the light and the dark theme.",
+        tag: "Improved",
+      },
+      {
+        text: "The Continue with Google button on sign-in and sign-up now reacts to the mouse: before it stayed still.",
+        tag: "Fixed",
+      },
+      {
+        text: "File and output previews no longer disappear when you open the app in the light theme.",
+        tag: "Fixed",
+      },
+      {
+        text: "Every tool appears once in the integrations list: before Mailchimp, WhatsApp, Facebook and Instagram showed up twice.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-12-session-header-spoofing",
     date: "November 12, 2026",
     isoDate: "2026-11-12",
