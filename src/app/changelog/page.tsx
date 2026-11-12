@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/i18n/locale";
 import { pageSeo } from "@/lib/seo";
 import { CHANGELOG_ENTRIES } from "@/content/changelog/entries";
 import ChangelogTimeline from "@/components/changelog/ChangelogTimeline";
+import { warnChangelogIssues } from "@/lib/changelog";
 
 export const revalidate = 3600;
 
@@ -20,6 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ChangelogPage() {
+ // Controllo leggero delle voci (solo sviluppo): avvisa se una voce supera i
+ // 7 punti o contiene termini tecnici e nomi di file. Non blocca la build.
+ warnChangelogIssues(CHANGELOG_ENTRIES);
  return (
  <div>
  {/* Hero Header */}
