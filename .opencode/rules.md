@@ -137,24 +137,30 @@ Prima di dire "fatto" devi avere questa evidenza:
 
 ---
 
-## 4. Le modifiche importanti vanno nel changelog
+## 4. Il changelog pubblico ha regole sue
 
-**Ogni modifica rilevante va riportata nel changelog insieme al codice**, non
-a chiusura della sessione e non "se ci ricordiamo": nello stesso blocco di
-lavoro, prima di committare.
+**Non aggiornare il changelog senza prima leggere `docs/CHANGELOG_RULES.md`.**
+Lì regole sono definitive: il test (l'utente se ne accorge? può fare
+qualcosa di nuovo? lo citerebbe a un collega?), le esclusioni, il formato, il
+limite di 7 punti per voce e il processo di approvazione.
 
+In breve:
+
+- **Quando**: solo a fine lavoro (chiusura di fase o di PR), mai a ogni commit.
+- **Prima di scrivere**: mostra le modifiche candidate divise in
+  `CANDIDATE CHANGES` (Includere / Escluse, con la risposta al test) e
+  **attendi la conferma esplicita**. Nessuna voce viene scritta senza.
 - **Dove**: `src/content/changelog/entries.ts`, inserendo la voce **in cima**
   all'array `CHANGELOG_ENTRIES` (più recente prima), rispettando il tipo
   `ChangelogEntry` di `src/lib/changelog.ts`.
-- **Cosa entra**: nuove funzionalità, cambi di sistema o di comportamento che
-  l'utente si accorge, correzioni importanti, sicurezza, rilasci in arrivo.
-  In pratica: tutto ciò che chi usa AgentCloud dovrebbe sapere.
-- **Cosa NON entra**: rifacimenti di stile, spostamenti di bottoni o posizioni,
-  riscritture interne e refactoring senza effetto per chi usa il prodotto.
-- **Formato**: id e `isoDate` = data di oggi, `date` in inglese nel formato
-  `"November 6, 2026"`, `title` e `summary` in inglese (la pagina `/changelog`
-  e il suo RSS sono solo in inglese), `changes` con tag
-  `New`/`Improved`/`Fixed`/`Security`/`Coming soon`.
-- Una voce per rilascio o tema, non una voce per commit. Se la modifica è
-  meramente interna, non forzare una voce: meglio nessuna che una di
-  riempimento.
+- **Lingua**: le voci pubbliche sono in inglese, come il resto del sito.
+- **Cosa entra**: nuove funzionalità, integrazioni, piani/prezzi/limiti,
+  miglioramenti percepibili, bug reali risolti, sicurezza e privacy, e
+  funzioni `Coming soon` che diventano disponibili.
+- **Cosa NON entra**: colori, raggi, dimensioni, spaziature, icone, stile dei
+  pulsanti, sfondi e decorazioni; refactor; rinomine; dipendenze senza effetto
+  visibile; test, CI, configurazione, tipi; fix di errori invisibili agli
+  utenti.
+- **Niente tecnicismi**: nessun nome di file, componente, libreria, tabella o
+  comando; nessun dettaglio di sicurezza sfruttabile. Si descrive il
+  beneficio, non l'implementazione.
