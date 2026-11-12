@@ -86,6 +86,10 @@ Solo dopo la conferma esplicita la voce viene scritta.
 **Nessuna voce viene scritta senza conferma.** La stessa regola vale per le
 voci nuove e per le modifiche a voci esistenti.
 
+Una modifica che riguarda **più di una voce** (per esempio un rilascio che
+tocca tre parti del prodotto) si propone come **una sola voce per release**:
+i punti si raggruppano per tag dentro la voce, non si aprono tre voci.
+
 ---
 
 ## 4. Controllo automatico (solo sviluppo)
@@ -93,10 +97,14 @@ voci nuove e per le modifiche a voci esistenti.
 `src/lib/changelog.ts` espone una validazione che, **solo in sviluppo**,
 emette un `console.warn` quando una voce:
 
-- supera i 7 punti;
+- supera i 7 punti (`CHANGELOG_MAX_CHANGES`);
 - contiene termini tecnici (*component, props, refactor, padding, margin,
   border radius, dependency, bump, lint, typescript, hook, state*);
 - contiene nomi di file con estensione (`.ts`, `.tsx`, `.css`, `.json`, …).
+
+Il controllo guarda **titolo, riassunto e ogni punto** della voce. La pagina
+`/changelog` lo chiama a ogni render in sviluppo, quindi l'avviso compare
+nella console del server mentre si scrive.
 
 Il controllo **non blocca la build**: è un segnale, non un gate.
 
