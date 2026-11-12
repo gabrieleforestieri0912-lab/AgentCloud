@@ -2,6 +2,48 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-12-onboarding-steps",
+    date: "November 12, 2026",
+    isoDate: "2026-11-12",
+    title: "The Guided Setup Shows Its Steps",
+    summary:
+      "The first-run setup now tells you where you are: a rail with the eight steps, the current one highlighted and the finished ones ticked, each screen inside a card, and the same background motif and 3D buttons as the rest of AgentCloud.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "A step rail above the questions shows all eight steps: the current one is highlighted, the ones you have already answered are ticked.",
+        tag: "Improved",
+      },
+      {
+        text: "Each question now sits in a card, with the logo's node constellation and the brand glow behind it, so the setup looks like the rest of the product.",
+        tag: "Improved",
+      },
+      {
+        text: "The Next button and the final call to action carry the same 3D construction as the buttons on the home page.",
+        tag: "Improved",
+      },
+      {
+        text: "On small screens the rail keeps only the numbers and the name of the step you are on.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
+    id: "2026-11-12-session-header-spoofing",
+    date: "November 12, 2026",
+    isoDate: "2026-11-12",
+    title: "Internal Session Header Can No Longer Be Forged",
+    summary:
+      "The internal header the proxy uses to hand the signed-in user to pages and API routes is now stripped from every incoming request before the proxy writes its own value, so a hand-crafted request can no longer pass itself off as another user.",
+    tags: ["Security"],
+    changes: [
+      {
+        text: "Requests that arrive with the internal session header set by hand are ignored: the proxy deletes it and writes only the user it resolved from the session cookie.",
+        tag: "Security",
+      },
+    ],
+  },
+  {
     id: "2026-11-12-3d-buttons-and-try-box",
     date: "November 12, 2026",
     isoDate: "2026-11-12",

@@ -21,6 +21,19 @@ const it = {
     stepOf: (step: number, total: number) => `Schermata ${step} di ${total}`,
     saveError: "Non hai perso niente: riproviamo appena torna la connessione.",
   },
+  // Nomi brevi dei passaggi: la scaletta in alto mostra dove siamo.
+  steps: {
+    labels: [
+      "Nome",
+      "Store",
+      "Ruolo",
+      "Obiettivi",
+      "Tool",
+      "Tono",
+      "Agente",
+      "Pronto",
+    ],
+  },
   screen1: {
     title: "Prima ancora di cominciare: come ti chiamiamo?",
     subtitle: "Il tuo nome o il nome del tuo store e-commerce. Un soprannome va benissimo.",
@@ -255,6 +268,18 @@ const en: OnboardingCopy = {
     next: "Next",
     stepOf: (step: number, total: number) => `Screen ${step} of ${total}`,
     saveError: "Nothing was lost: we'll retry once the connection is back.",
+  },
+  steps: {
+    labels: [
+      "Name",
+      "Store",
+      "Role",
+      "Goals",
+      "Tools",
+      "Tone",
+      "Agent",
+      "Ready",
+    ],
   },
   screen1: {
     title: "Before anything else: what should we call you?",

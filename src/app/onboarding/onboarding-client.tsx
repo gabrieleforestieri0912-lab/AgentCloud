@@ -23,6 +23,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Sparkles, AlertCircle, Check, PartyPopper } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import AgentDefaultPicker, { type PickerAgent } from "@/components/AgentDefaultPicker";
+import { GlowOrb, NodeConstellation } from "@/components/decor";
 import { saveDefaultAgent } from "@/lib/chat-settings";
 import {
  GOALS,
@@ -706,7 +707,7 @@ export default function OnboardingClient({
  type="button"
  onClick={openFirstChat}
  disabled={Boolean(leaving)}
- className="w-full rounded-xl bg-brand-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60 sm:w-auto"
+ className="o3d-button w-full rounded-xl bg-brand-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60 sm:w-auto"
  >
  {returnTo ? returnTo : copy.screen8.primaryCta}
  </button>
@@ -727,9 +728,16 @@ export default function OnboardingClient({
 
  return (
  <div
- className="flex min-h-dvh flex-col bg-neutral-950 text-white"
+ className="onboard-surface relative isolate flex min-h-dvh flex-col overflow-hidden bg-neutral-950 text-white"
  onKeyDown={onScreenKeyDown}
  >
+ {/* Motivo del logo dietro a tutto: due alone e la costellazione di nodi,
+     come nella landing. Stanno a `-z-10` dentro il contenitore `isolate`,
+     quindi non coprono né il testo né i pulsanti. */}
+ <GlowOrb className="-z-10 left-1/2 top-[-8%] h-[520px] w-[860px] -translate-x-1/2" tone="brand" />
+ <GlowOrb className="-z-10 bottom-[-10%] right-[-8%] h-[420px] w-[680px]" tone="cyan" />
+ <NodeConstellation className="-z-10 inset-x-0 top-0 h-[220px] w-full opacity-60" />
+
  <a href="#onboard-screen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white">
  Salta al contenuto
  </a>
@@ -764,13 +772,17 @@ export default function OnboardingClient({
  )}
  </div>
  </div>
+ {/* Scaletta dei passaggi: dove siamo, a cosa hai gia' risposto. */}
+ <div className="mx-auto w-full max-w-3xl px-4 pb-3">
+ <StepRail copy={copy} step={step} />
+ </div>
  </div>
 
  {/* Schermata corrente */}
  <main
  id="onboard-screen"
  data-onboard-screen="true"
- className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-44 pt-24"
+ className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-44 pt-36"
  style={{ minHeight: "100dvh" }}
  >
  <AnimatePresence mode="wait" custom={direction}>
@@ -781,12 +793,14 @@ export default function OnboardingClient({
  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: direction * -48 }}
  transition={reducedMotion ? { duration: 0.18 } : { type: "spring", stiffness: 260, damping: 26 }}
  >
+ <div className="rounded-3xl border border-white/10 bg-neutral-900/70 p-6 backdrop-blur-sm sm:p-8">
  {current.content}
+ </div>
  </motion.div>
  </AnimatePresence>
  </main>
 
- {/* Footer: Indietro / Avanti — sticky, rispetta la safe-area mobile */}
+ {/* Footer: indietro / avanti — sticky, rispetta la safe-area mobile */}
  <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/5 bg-neutral-950/90 backdrop-blur">
  <div
  className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3"
@@ -805,7 +819,7 @@ export default function OnboardingClient({
  type="button"
  onClick={goNext}
  disabled={Boolean(leaving)}
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
+ className="o3d-button inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
  >
  {copy.nav.next} <ArrowRight size={15} />
  </button>
@@ -815,6 +829,59 @@ export default function OnboardingClient({
  </div>
  </footer>
  </div>
+ );
+}
+
+/**
+ * Scaletta dei passaggi: otto tappe brevi, una per schermata.
+ *
+ * Non e' clicabile di proposito: avanti/indietro restano gli unici modi per
+ * cambiare schermata, cosi' il numero di passo salvato sul server non
+ * dipende da un click su una tappa.
+ */
+function StepRail({ copy, step }: { copy: OnboardingCopy; step: number }) {
+ return (
+ <ol className="flex items-center gap-1 overflow-x-auto pb-1">
+ {copy.steps.labels.map((label, index) => {
+ const state = index < step ? "done" : index === step ? "current" : "todo";
+ return (
+ <li
+ key={label}
+ aria-current={state === "current" ? "step" : undefined}
+ className="flex shrink-0 items-center gap-1.5"
+ >
+ <span
+ aria-hidden
+ className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
+ state === "done"
+ ? "bg-brand-500/20 text-brand-300"
+ : state === "current"
+ ? "bg-brand-500 text-white"
+ : "bg-white/5 text-neutral-500"
+ }`}
+ >
+ {state === "done" ? <Check size={11} strokeWidth={3} /> : index + 1}
+ </span>
+ <span
+ className={`whitespace-nowrap text-xs font-semibold ${
+ state === "current" ? "inline" : "hidden sm:inline"
+ } ${
+ state === "current"
+ ? "text-white"
+ : state === "done"
+ ? "text-brand-300"
+ : "text-neutral-500"
+ }`}
+ >
+ {label}
+ </span>
+ {index < copy.steps.labels.length - 1 && (
+ <span aria-hidden className="ml-1 hidden h-px w-3 bg-white/10 sm:block" />
+ )}
+ </li>
+ );
+ })}
+ </ol>
  );
 }
 

@@ -99,6 +99,11 @@ async function resolveSession(request: NextRequest) {
   // Auth per richiesta, metà delle chiamate di prima). L'header è interno al
   // worker: viene stabilito qui a ogni richiesta e non è spoofabile dall'esterno.
   const requestHeaders = new Headers(request.headers);
+  // Il valore che arriva dal browser viene scartato: senza questo, chiunque
+  // potrebbe inviare l'header a mano e farsi passare per un altro utente
+  // nelle route che leggono `getSessionUser()` (per esempio /api/user/usage,
+  // che è pubblica e riporta piano e consumo).
+  requestHeaders.delete(SUPABASE_USER_HEADER);
   if (user) requestHeaders.set(SUPABASE_USER_HEADER, JSON.stringify(user));
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   for (const { name, value, options } of cookieWrites) {

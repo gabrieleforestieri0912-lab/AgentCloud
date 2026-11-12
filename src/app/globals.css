@@ -1805,6 +1805,18 @@ html.light {
   color: #ffffff !important;
 }
 
+/* Onboarding: schermo scuro in ogni tema, quindi le decorazioni leggono i
+   token scuri (linee e nodi chiari) e non quelli del tema chiaro. */
+.onboard-surface {
+  --decor-glow: color-mix(in srgb, var(--color-brand-400) 20%, transparent);
+  --decor-glow-soft: color-mix(in srgb, var(--color-brand-500) 9%, transparent);
+  --decor-glow-cyan: color-mix(in srgb, var(--color-secondary-500) 15%, transparent);
+  --decor-dot: color-mix(in srgb, #ffffff 11%, transparent);
+  --decor-link: color-mix(in srgb, #ffffff 8%, transparent);
+  --decor-node: color-mix(in srgb, #ffffff 18%, transparent);
+  --decor-node-lit: var(--color-brand-400);
+}
+
 /* Griglia di puntini. Il passo arriva da `--decor-dots-size` (componente). */
 .decor-dots {
   background-image: radial-gradient(var(--decor-dot) 1px, transparent 1.3px);
