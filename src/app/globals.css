@@ -1805,6 +1805,71 @@ html.light {
   color: #ffffff !important;
 }
 
+/* ── Sezione integrazioni: il pannello si inverte col tema ──────────────────
+   In tema chiaro il pannello è nero quasi scuro (testo bianco); in tema
+   scuro è carta chiara (testo inchiostro). In entrambi i casi il blocco si
+   stacca dalla pagina, che è l'opposto del pannello. Anche i token del
+   motivo del logo (linee e nodi) seguono il pannello, non il tema. */
+.integrations-panel {
+  --integ-bg: #f6f8fb;
+  --integ-ink: #041b3d;
+  --integ-muted: rgba(47, 51, 64, 0.74);
+  --integ-line: rgba(47, 51, 64, 0.16);
+  --integ-surface: rgba(47, 51, 64, 0.045);
+  --integ-surface-strong: rgba(47, 51, 64, 0.08);
+  --integ-wall-bg: #ffffff;
+  --integ-tile-bg: rgba(255, 255, 255, 0.75);
+  --integ-tile-border: rgba(47, 51, 64, 0.12);
+  --integ-logo-dim: 0.32;
+  --decor-link: rgba(47, 51, 64, 0.1);
+  --decor-node: rgba(47, 51, 64, 0.2);
+  --decor-node-lit: var(--color-brand-500);
+  background-color: var(--integ-bg);
+  color: var(--integ-ink);
+}
+html.light .integrations-panel {
+  --integ-bg: #05070d;
+  --integ-ink: #ffffff;
+  --integ-muted: rgba(255, 255, 255, 0.68);
+  --integ-line: rgba(255, 255, 255, 0.16);
+  --integ-surface: rgba(255, 255, 255, 0.05);
+  --integ-surface-strong: rgba(255, 255, 255, 0.09);
+  --integ-wall-bg: #0b0f1a;
+  --integ-tile-bg: rgba(255, 255, 255, 0.055);
+  --integ-tile-border: rgba(255, 255, 255, 0.1);
+  --integ-logo-dim: 0.28;
+  --decor-link: rgba(255, 255, 255, 0.1);
+  --decor-node: rgba(255, 255, 255, 0.2);
+  --decor-node-lit: var(--color-brand-400);
+}
+
+/* Su schermi bassi (telefono in orizzontale, finestra ridotta) il pannello
+   non puo' restare fermo: niente pin, la sezione scorre con la pagina e i
+   passi avanzano mentre il pannello attraversa lo schermo. */
+@media (max-height: 760px) {
+  .integrations-track {
+    height: auto !important;
+  }
+  .integrations-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding-top: 5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* I marchi quasi neri (GitHub, Notion...) e quelli troppo chiari sul bianco
+   (MailChimp) seguono il tema della PAGINA: dentro il pannello il fondo è
+   invertito, quindi il loro riempimento va riportato al colore del pannello,
+   non a quello della pagina. */
+.integrations-panel .brand-mark-themed {
+  fill: #041b3d !important;
+}
+html.light .integrations-panel .brand-mark-themed {
+  fill: #ffffff !important;
+}
+
 /* Onboarding: schermo scuro in ogni tema, quindi le decorazioni leggono i
    token scuri (linee e nodi chiari) e non quelli del tema chiaro. */
 .onboard-surface {
