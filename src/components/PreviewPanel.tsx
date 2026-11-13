@@ -164,7 +164,7 @@ function CsvView({ content }: { content: string }) {
  return (
  <div className="max-h-full overflow-auto rounded-xl border border-white/10">
  <table className="w-full border-collapse text-start text-xs">
- <thead className="sticky top-0 z-content bg-neutral-900">
+ <thead className="sticky top-0 z-content surface-raised">
  <tr>
  {table.headers.map((header, i) => (
  <th
@@ -589,7 +589,7 @@ export default function PreviewPanel({
  aria-label={`${labels.updated} — v${version}`}
  >
  {record.versions.map((v) => (
- <option key={v.version} value={v.version} className="bg-neutral-900">
+ <option key={v.version} value={v.version} className="surface-raised">
  v{v.version}
  </option>
  ))}
@@ -669,7 +669,7 @@ export default function PreviewPanel({
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-content cursor-default"
  />
- <div className="absolute end-0 top-9 z-sticky w-52 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl shadow-black/60">
+ <div className="absolute end-0 top-9 z-sticky w-52 overflow-hidden rounded-xl border border-white/10 surface-raised py-1 shadow-2xl shadow-black/60">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}

@@ -111,7 +111,7 @@ export default function SkillsList({
  suggestions={suggestions}
  placeholder={dict.searchPlaceholder}
  wrapperClassName="flex-1"
- inputClassName="w-full rounded-lg border border-white/10 bg-neutral-900 px-3 py-2 text-[13px] font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ inputClassName="w-full rounded-lg border border-white/10 surface-raised px-3 py-2 text-[13px] font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
 
  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:flex">
@@ -169,7 +169,7 @@ export default function SkillsList({
  type="checkbox"
  checked={onlyLive}
  onChange={(e) => setOnlyLive(e.target.checked)}
- className="h-4 w-4 rounded border-white/20 bg-neutral-900 accent-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="h-4 w-4 rounded border-white/20 surface-raised accent-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  />
  {dict.onlyAvailable}
  </label>
@@ -224,7 +224,7 @@ function SkillCard({
  return (
  <motion.article
  {...reveal(18, 0.35)}
- className="flex flex-col rounded-xl border border-white/5 bg-neutral-900 p-5 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
+ className="flex flex-col rounded-xl border border-white/5 surface-raised p-5 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
  >
  <div className="flex items-start justify-between gap-2">
  <h3 className="font-bold leading-tight text-[var(--ink)]">{skill.name}</h3>

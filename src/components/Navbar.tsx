@@ -608,7 +608,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  )}
  </button>
  {userMenuOpen && (
- <div className="absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-xl"
+ <div className="absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden rounded-xl border border-white/10 surface-raised p-2 shadow-xl"
  >
  <div className="px-3 py-2">
  <p className="truncate text-sm font-bold text-[var(--ink)]">

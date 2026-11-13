@@ -127,7 +127,7 @@ function CsvBlock({ content }: { content: string }) {
  return (
  <div className="max-h-full overflow-auto rounded-xl border border-white/10">
  <table className="w-full border-collapse text-start text-xs">
- <thead className="sticky top-0 z-content bg-neutral-900">
+ <thead className="sticky top-0 z-content surface-raised">
  <tr>
  {table.headers.map((h, i) => (
  <th
@@ -256,7 +256,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-content cursor-default"
  />
- <div className="absolute end-0 top-9 z-sticky w-48 rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl">
+ <div className="absolute end-0 top-9 z-sticky w-48 rounded-xl border border-white/10 surface-raised py-1 shadow-2xl">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}
@@ -379,7 +379,7 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  const selected = useMemo(() => visible.find((r) => r.slug === open) ?? null, [visible, open]);
 
  return (
- <div className={`rounded-lg border border-white/5 bg-neutral-900 p-5 shadow-sm ${className}`}>
+ <div className={`rounded-lg border border-white/5 surface-raised p-5 shadow-sm ${className}`}>
  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <FileText size={18} className="text-brand-300" />

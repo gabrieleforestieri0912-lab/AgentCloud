@@ -98,7 +98,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  <Link
  key={agent.slug}
  href={`/agents/${agent.slug}`}
- className="flex items-center gap-4 rounded-xl border border-white/5 bg-neutral-900 p-4 transition-colors hover:border-brand-500/30 hover:bg-neutral-900/60 group"
+ className="flex items-center gap-4 rounded-xl border border-white/5 surface-raised p-4 transition-colors hover:border-brand-500/30 hover:bg-neutral-900/60 group"
  >
  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-lg transition-transform group- ${agent.accent}`}>
  <AgentIcon icon={agent.icon} brand={agent.brand} size={20} className="text-[var(--ink)]" />
@@ -116,7 +116,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  </div>
 
  {/* Features */}
- <div className="mt-6 rounded-xl border border-white/5 bg-neutral-900 p-5">
+ <div className="mt-6 rounded-xl border border-white/5 surface-raised p-5">
  <h3 className="mb-3 text-sm font-bold text-[var(--ink)]">
  {dict.bundleDetail.bundleIncludesTitle}
  </h3>
@@ -141,7 +141,7 @@ export default function BundleDetailClient({ bundle }: Props) {
 
  {/* Right: pricing card */}
  <div className="lg:col-span-2">
- <div className="sticky top-28 rounded-2xl border border-white/5 bg-neutral-900 p-6 shadow-xl shadow-black/20">
+ <div className="sticky top-28 rounded-2xl border border-white/5 surface-raised p-6 shadow-xl shadow-black/20">
  {/* Period toggle with sliding indicator */}
  <div className="relative mb-6 flex gap-1 rounded-xl border border-white/10 bg-neutral-800/60 p-1">
  <motion.div

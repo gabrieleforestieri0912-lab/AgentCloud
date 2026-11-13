@@ -146,7 +146,7 @@ export default function IntegrationsGrid({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={ig.searchPlaceholder}
  aria-label={ig.searchLabel}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 pe-3 ps-9 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-white/10 surface-raised py-2.5 pe-3 ps-9 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 

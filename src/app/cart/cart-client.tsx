@@ -179,7 +179,7 @@ export default function CartPageClient() {
  return (
  <li
  key={item.agent_slug}
- className={`overflow-hidden rounded-xl border border-white/5 bg-neutral-900 transition-opacity ${
+ className={`overflow-hidden rounded-xl border border-white/5 surface-raised transition-opacity ${
  busy ? "opacity-50" : ""
  }`}
  >
@@ -291,7 +291,7 @@ export default function CartPageClient() {
  })}
  </ul>
 
- <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/5 bg-neutral-900 p-5">
+ <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/5 surface-raised p-5">
  <div className="flex gap-3">
  <button
  onClick={() => clear()}

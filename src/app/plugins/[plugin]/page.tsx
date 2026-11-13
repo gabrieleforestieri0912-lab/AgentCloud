@@ -81,7 +81,7 @@ export default async function PluginDetailPage({
  </Link>
 
  {/* Hero del plugin */}
- <div className="rounded-3xl border border-white/5 bg-neutral-900 p-8 shadow-xl shadow-black/20">
+ <div className="rounded-3xl border border-white/5 surface-raised p-8 shadow-xl shadow-black/20">
  <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
  <span
  aria-hidden
@@ -172,7 +172,7 @@ export default async function PluginDetailPage({
  <div className="mt-8 grid gap-6 lg:grid-cols-3">
  <div className="lg:col-span-2">
  {/* Competenze incluse: rimandano al dettaglio della singola skill */}
- <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Sparkles size={16} className="text-brand-400" />
  {dict.includedSkills} ({plugin.skillCount})
@@ -229,7 +229,7 @@ export default async function PluginDetailPage({
  </section>
 
  {/* Come funziona in chat */}
- <section className="mt-6 rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="mt-6 rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Info size={16} className="text-brand-400" />
  {dict.progressiveDisclosure}
@@ -247,7 +247,7 @@ export default async function PluginDetailPage({
 
  <aside className="space-y-6">
  {/* Agenti consigliati con motivazione */}
- <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.recommendedAgents}</h2>
  <ul className="mt-4 space-y-3">
  {[...primaryAgents, ...secondaryAgents].map((a) => (
@@ -278,7 +278,7 @@ export default async function PluginDetailPage({
  </section>
 
  {/* Integrazioni con motivazione e stato reale */}
- <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.recommendedIntegrations}</h2>
  <ul className="mt-4 space-y-2.5">
  {[...requiredIntegrations, ...optionalIntegrations].map((i) => (
@@ -321,7 +321,7 @@ export default async function PluginDetailPage({
  non in pagina separata perché l'utente la consulta mentre
  guarda cosa sta per installare. */}
  {plugin.changelog.length > 0 && (
- <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.changelogTitle}</h2>
  <ol className="mt-4 space-y-4">
  {plugin.changelog.map((entry) => (
@@ -347,7 +347,7 @@ export default async function PluginDetailPage({
 
  {/* Permessi aggregati */}
  {permissions.length > 0 && (
- <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-base font-bold text-[var(--ink)]">
  <ShieldCheck size={15} className="text-brand-400" />
  {dict.permissions}
@@ -411,7 +411,7 @@ async function RelatedPlugins({
  <Link
  key={plugin.slug}
  href={`/plugins/${plugin.slug}`}
- className="rounded-xl border border-white/5 bg-neutral-900 p-5 transition-colors duration-300 hover:border-brand-500/30"
+ className="rounded-xl border border-white/5 surface-raised p-5 transition-colors duration-300 hover:border-brand-500/30"
  >
  <span className="flex items-center gap-3">
  <span aria-hidden className="text-brand-300">

@@ -123,7 +123,7 @@ export default function ContactPage() {
 
  </div>
 
- <div className="mt-12 rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="mt-12 rounded-2xl border border-white/5 surface-raised p-6">
  <h3 className="text-sm font-bold text-[var(--ink)]">
  {dict.contact.responseTime}
  </h3>
@@ -145,7 +145,7 @@ export default function ContactPage() {
  </div>
 
  {/* Form */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6 sm:p-8 shadow-xl shadow-black/30">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6 sm:p-8 shadow-xl shadow-black/30">
  <div className="mb-6">
  <h2 className="text-xl font-bold text-[var(--ink)]">{dict.contact.sendMessage}</h2>
  <p className="mt-1 text-sm text-[var(--ink-muted)]">
@@ -253,7 +253,7 @@ export default function ContactPage() {
 
  {success && (
  <div className="fixed inset-0 z-modal flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
- <div className="w-full max-w-sm animate-fade-in rounded-2xl border border-white/10 bg-neutral-900 p-8 text-center shadow-2xl shadow-black/40">
+ <div className="w-full max-w-sm animate-fade-in rounded-2xl border border-white/10 surface-raised p-8 text-center shadow-2xl shadow-black/40">
  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20">
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500">
  <Check size={22} className="text-[var(--ink)]" />

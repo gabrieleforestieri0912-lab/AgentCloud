@@ -58,7 +58,7 @@ export default function IntegrationSteps({
  const ig = dict.dict.integrationsGrid;
 
  return (
- <div className="rounded-2xl border border-white/10 bg-neutral-900 p-5 flex flex-col hover:border-white/15 transition-colors">
+ <div className="rounded-2xl border border-white/10 surface-raised p-5 flex flex-col hover:border-white/15 transition-colors">
  {/* Header */}
  <div className="flex items-start justify-between gap-3">
  <div className="flex items-center gap-3 min-w-0">

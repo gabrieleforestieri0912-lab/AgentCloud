@@ -60,7 +60,7 @@ export default function DocSearchModal({
  onClick={onClose}
  >
  <div
- className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-2xl transition-colors"
+ className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl transition-colors"
  onClick={(e) => e.stopPropagation()}
  >
  <div className="flex items-center border-b border-white/10 px-4 py-3">

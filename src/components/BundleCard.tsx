@@ -76,7 +76,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  const periodIndex = PERIODS.indexOf(period);
 
  return (
- <article className="group relative flex flex-col rounded-2xl border border-white/5 bg-neutral-900 p-6 shadow-sm transition-colors duration-300 hover:-translate-y-2 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10 focus-within:border-brand-500/30 focus-within:shadow-2xl focus-within:shadow-brand-500/10 motion-reduce:transform-none motion-reduce:transition-none">
+ <article className="group relative flex flex-col rounded-2xl border border-white/5 surface-raised p-6 shadow-sm transition-colors duration-300 hover:-translate-y-2 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10 focus-within:border-brand-500/30 focus-within:shadow-2xl focus-within:shadow-brand-500/10 motion-reduce:transform-none motion-reduce:transition-none">
  {/* Gradiente d'accento in alto */}
  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
  <div

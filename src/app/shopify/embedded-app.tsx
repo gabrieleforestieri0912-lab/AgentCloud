@@ -228,7 +228,7 @@ export default function EmbeddedApp({
  </Link>
  <Link
  href="/dashboard"
- className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-white/10 surface-raised px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {content.ctaDashboard}
  </Link>

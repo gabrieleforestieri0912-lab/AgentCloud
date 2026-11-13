@@ -173,7 +173,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </div>
 
  {/* Lingua */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Languages size={16} className="text-brand-400" />
  {dict.chat.settingsLanguage}
@@ -199,7 +199,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </div>
 
  {/* Notifiche */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Bell size={16} className="text-purple-400" />
  {dict.chat.settingsNotifications}
@@ -258,7 +258,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </div>
 
  {/* Aspetto */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Palette size={16} className="text-pink-400" />
  {dict.chat.settingsAppearance}
@@ -295,7 +295,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </div>
 
  {/* Privacy e dati */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Shield size={16} className="text-emerald-400" />
  {dict.chat.settingsPrivacy}
@@ -317,7 +317,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </div>
 
  {/* Dati */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Database size={16} className="text-secondary-500" />
  {dict.chat.settingsData}

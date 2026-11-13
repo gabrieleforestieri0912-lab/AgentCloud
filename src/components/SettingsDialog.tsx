@@ -230,7 +230,7 @@ export default function SettingsDialog({
  aria-modal="true"
  aria-label={dict.accountPage.settingsTitle}
  tabIndex={-1}
- className="relative flex h-[70vh] max-h-[560px] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-2xl shadow-black/70 outline-none"
+ className="relative flex h-[70vh] max-h-[560px] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl shadow-black/70 outline-none"
  >
  {/* Header */}
  <div className="flex items-center border-b border-white/[0.08] px-5 py-4">

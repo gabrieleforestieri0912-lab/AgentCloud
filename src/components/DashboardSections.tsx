@@ -232,7 +232,7 @@ export default function DashboardSections({
  sezioni, fuori dal flusso dei contenuti. */}
  <div className="mb-4 flex justify-end">
  {customizing ? (
- <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-white/10 bg-neutral-900 px-3 py-2">
+ <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-white/10 surface-raised px-3 py-2">
  <div className="me-1 min-w-0">
  <p className="truncate text-sm font-bold text-[var(--ink)]">
  {labels.title}
@@ -295,7 +295,7 @@ export default function DashboardSections({
  className={`mb-8 select-none rounded-xl border p-1 transition-opacity ${
  hidden
  ? "border-dashed border-white/10 bg-white/[0.02] opacity-60"
- : "border-white/15 bg-neutral-900"
+ : "border-white/15 surface-raised"
  } ${dragId === item.id ? "opacity-40" : ""}`}
  >
  <div className="flex items-center gap-2 px-3 py-2">

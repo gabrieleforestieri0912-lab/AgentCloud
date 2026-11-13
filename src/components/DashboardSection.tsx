@@ -141,7 +141,7 @@ export default function DashboardSection() {
  </motion.div>
 
  <motion.div
- className="mx-auto w-full max-w-5xl 3xl:max-w-7xl overflow-x-auto rounded-2xl border border-white/5 bg-neutral-900 p-3 shadow-2xl shadow-brand-500/10"
+ className="mx-auto w-full max-w-5xl 3xl:max-w-7xl overflow-x-auto rounded-2xl border border-white/5 surface-raised p-3 shadow-2xl shadow-brand-500/10"
  {...reveal(50, 0.7)}
  >
  {/* Browser chrome */}

@@ -86,7 +86,7 @@ export default function SkillUploader({
 
  if (!signedIn) {
  return (
- <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Upload size={16} className="text-brand-400" />
  {dict.uploadTitle}
@@ -101,7 +101,7 @@ export default function SkillUploader({
  }
 
  return (
- <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <section className="rounded-2xl border border-white/5 surface-raised p-6">
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div>
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">

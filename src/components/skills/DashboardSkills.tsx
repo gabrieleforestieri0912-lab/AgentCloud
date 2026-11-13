@@ -80,7 +80,7 @@ export default function DashboardSkills({
  }
 
  return (
- <section className="rounded-lg border border-white/5 bg-neutral-900 shadow-sm">
+ <section className="rounded-lg border border-white/5 surface-raised shadow-sm">
  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 p-5">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <Sparkles size={18} className="text-brand-400" />

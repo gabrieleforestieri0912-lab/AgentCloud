@@ -352,7 +352,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <p className="mt-1 text-sm font-semibold leading-5 text-neutral-300 line-clamp-2 max-w-xl">{description}</p>
  <div className="mt-1.5 flex flex-wrap gap-1.5">
  {agent.integrations.map((l) => (
- <span key={l} className="rounded-full border border-white/10 bg-neutral-900 px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
+ <span key={l} className="rounded-full border border-white/10 surface-raised px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
  {l}
  </span>
  ))}
@@ -369,7 +369,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {kpis.length > 0 && (
  <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
  {kpis.map((k) => (
- <div key={k.label} className="rounded-xl border border-white/5 bg-neutral-900 px-3 py-2.5">
+ <div key={k.label} className="rounded-xl border border-white/5 surface-raised px-3 py-2.5">
  <p className="text-sm font-bold leading-none text-[var(--ink)]">{k.value}</p>
  <p className="text-xs font-bold text-neutral-300">{k.label}</p>
  <p className="text-[11px] font-semibold text-[var(--ink-faint)]">{k.sub}</p>
@@ -395,7 +395,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  <h2 className="mt-3 text-lg font-bold text-[var(--ink)]">{name}</h2>
  <p className="mt-1 text-sm text-[var(--ink-muted)] max-w-md">{description}</p>
- <div className="mt-3 flex items-center gap-2 px-3 py-1.5 bg-neutral-900 rounded-full border border-white/5">
+ <div className="mt-3 flex items-center gap-2 px-3 py-1.5 surface-raised rounded-full border border-white/5">
  <Sparkles size={12} className="text-brand-400" />
  <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.publicChat.askMe}</span>
  </div>
@@ -412,7 +412,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <button
  key={prompt}
  onClick={() => void sendMessage(prompt)}
- className="text-start rounded-xl border border-white/5 bg-neutral-900 px-4 py-3 text-sm font-semibold text-neutral-200 hover:border-brand-500/30 hover:bg-neutral-800 transition-colors"
+ className="text-start rounded-xl border border-white/5 surface-raised px-4 py-3 text-sm font-semibold text-neutral-200 hover:border-brand-500/30 hover:bg-neutral-800 transition-colors"
  >
  <span className="flex items-center gap-2">
  <MessageSquare size={13} className="text-brand-400 shrink-0" />
@@ -427,7 +427,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {/* Capabilities + integrations side-by-side */}
  {agent && enrichment && (
  <div className="grid gap-4 sm:grid-cols-2">
- <div className="rounded-xl border border-white/5 bg-neutral-900 p-4">
+ <div className="rounded-xl border border-white/5 surface-raised p-4">
  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-faint)]">
  <CheckCircle2 size={12} className="text-brand-400" /> {dict.publicChat.whatItDoes}
  </p>
@@ -443,7 +443,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {dict.publicChat.fullDetails}
  </Link>
  </div>
- <div className="rounded-xl border border-white/5 bg-neutral-900 p-4">
+ <div className="rounded-xl border border-white/5 surface-raised p-4">
  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-faint)]">
  <Plug size={12} className="text-purple-400" /> {dict.publicChat.integrationsLabel}
  </p>
@@ -466,7 +466,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
 
  {/* Mini transcript preview — mostra come lavora */}
  {enrichment?.transcript && enrichment.transcript.length > 0 && (
- <div className="rounded-xl border border-white/5 bg-neutral-900 overflow-hidden">
+ <div className="rounded-xl border border-white/5 surface-raised overflow-hidden">
  <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
  <p className="text-xs font-bold text-[var(--ink-faint)]">{dict.publicChat.conversationPreview}</p>
  <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.publicChat.realExample}</span>
@@ -487,7 +487,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  )}
 
  {/* Security strip */}
- <div className="rounded-xl border border-white/5 bg-neutral-900 px-4 py-3 flex flex-wrap gap-3 text-xs font-semibold text-[var(--ink-muted)]">
+ <div className="rounded-xl border border-white/5 surface-raised px-4 py-3 flex flex-wrap gap-3 text-xs font-semibold text-[var(--ink-muted)]">
  <span className="inline-flex items-center gap-1.5">
  <ShieldCheck size={12} className="text-emerald-400" /> GDPR
  </span>

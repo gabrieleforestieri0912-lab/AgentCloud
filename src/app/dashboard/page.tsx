@@ -601,7 +601,7 @@ export default async function DashboardPage({
  <aside className="space-y-6">
  <GeneratedFilesPanel />
 
- <div className="rounded-lg border border-white/5 bg-neutral-900 p-5 shadow-sm">
+ <div className="rounded-lg border border-white/5 surface-raised p-5 shadow-sm">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.monthlyUsage}
  </h2>

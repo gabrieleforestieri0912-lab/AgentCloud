@@ -106,7 +106,7 @@ export default function YouTubeLink({ url, label }: { url: string; label: string
  onClick={(e) => e.stopPropagation()}
  className="group relative z-content my-1 flex w-full max-w-md items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-start no-underline transition-colors hover:border-brand-500/40 hover:bg-white/[0.06] cursor-pointer"
  >
- <span className="relative block h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-neutral-900">
+ <span className="relative block h-16 w-28 shrink-0 overflow-hidden rounded-lg surface-raised">
  {video.thumbnail ? (
  // L'anteprima arriva da i.ytimg.com: l'host non è tra quelli
  // ottimizzabili da next/image senza config, e la card è piccola con

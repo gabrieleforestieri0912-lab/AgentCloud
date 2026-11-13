@@ -108,7 +108,7 @@ export default function ResetPasswordPage() {
  <p className="mt-2 text-[var(--ink-muted)]">{r.hint}</p>
  </div>
 
- <div className="rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-2xl shadow-black/40">
+ <div className="rounded-2xl border border-white/10 surface-raised p-6 shadow-2xl shadow-black/40">
  {status === "checking" && (
  <div className="flex items-center justify-center gap-2 py-8 text-[var(--ink-muted)]">
  <Loader2 size={18} className="animate-spin" />

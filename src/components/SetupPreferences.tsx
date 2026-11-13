@@ -93,7 +93,7 @@ export default function SetupPreferences({
  return (
  <div
  id="chat"
- className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6"
+ className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6"
  >
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <MessageSquare size={16} className="text-secondary-500" />

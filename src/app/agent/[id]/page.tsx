@@ -274,7 +274,7 @@ export default function AgentChatPage() {
  <p className="text-sm text-[var(--ink-muted)] max-w-md">
  {agent.description}
  </p>
- <div className="mt-6 flex items-center gap-2 px-4 py-2 bg-neutral-900 rounded-full border border-white/5">
+ <div className="mt-6 flex items-center gap-2 px-4 py-2 surface-raised rounded-full border border-white/5">
  <Sparkles size={14} className="text-brand-400" />
  <span className="text-xs text-[var(--ink-faint)]">
  {dict.agentChat.startTyping}

@@ -229,7 +229,7 @@ export default function ConnectAppsPanel({
  return (
  <li
  key={server.id}
- className="rounded-2xl border border-white/10 bg-neutral-900 p-5 transition-colors hover:border-white/15"
+ className="rounded-2xl border border-white/10 surface-raised p-5 transition-colors hover:border-white/15"
  >
  <div className="flex items-start justify-between gap-3">
  <div className="flex items-center gap-3 min-w-0">
@@ -406,7 +406,7 @@ export default function ConnectAppsPanel({
  value={query}
  onChange={(e) => setQuery(e.target.value)}
  placeholder={copy.searchPlaceholder}
- className="w-full rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-sm text-[var(--ink)] outline-none focus:border-emerald-500/60 sm:max-w-xs"
+ className="w-full rounded-full border border-white/10 surface-raised px-4 py-2 text-sm text-[var(--ink)] outline-none focus:border-emerald-500/60 sm:max-w-xs"
  />
  <div className="flex flex-wrap gap-2">
  <button
@@ -457,7 +457,7 @@ export default function ConnectAppsPanel({
  )}
  </section>
 
- <section className="rounded-2xl border border-white/10 bg-neutral-900 p-5">
+ <section className="rounded-2xl border border-white/10 surface-raised p-5">
  <button
  type="button"
  onClick={() => setShowCustom((v) => !v)}

@@ -45,7 +45,7 @@ export default function AgentCard({
 
  return (
  <article
- className={`group relative flex flex-col rounded-2xl border bg-neutral-900 p-6 shadow-sm transition-colors duration-300 motion-reduce:transform-none motion-reduce:transition-none ${
+ className={`group relative flex flex-col rounded-2xl border surface-raised p-6 shadow-sm transition-colors duration-300 motion-reduce:transform-none motion-reduce:transition-none ${
  isAgentAvailable
  ? "border-white/5 hover:-translate-y-2 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10 focus-within:border-brand-500/30 focus-within:shadow-2xl focus-within:shadow-brand-500/10"
  : "border-white/5 opacity-60"

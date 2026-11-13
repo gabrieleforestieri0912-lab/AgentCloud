@@ -9,7 +9,7 @@
      riparzione da aggiornare a mano, ma un cambio di valori.
      Le utility scritte a mano restano valide per il codice esistente. */
   --surface:#000000;
-  --surface-raised:#0e0e0e;
+  --surface-raised: #0e0e0e;
   --surface-sunken: #000000;
   --ink: #ffffff;
   --ink-muted:#a0a0a0;
@@ -503,7 +503,7 @@ html.light {
   color-scheme: light;
   /* Token semantici in versione chiara: stessi nomi, valori diversi. */
   --surface:#ffffff;
-  --surface-raised:#f7fafd;
+  --surface-raised: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%);
   --surface-sunken: #eef4fa;
   --ink: #041b3d;
   --ink-muted:#4a6382;
@@ -617,6 +617,14 @@ html.light .bg-neutral-950\/10 {
 
 /* ── Cards & panels — bianco, ombra azzurrata, bordo tenue ── */
 html.light .bg-neutral-900 {
+  background: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%) !important;
+  border-color: var(--ac-line) !important;
+  box-shadow: var(--ac-card-shadow) !important;
+}
+/* Stessa regola per la superficie tokenizzata: sta qui, nella stessa
+   posizione della regola su bg-neutral-900, cosi' l'ordine di cascata dei
+   bordi resta identico a prima della conversione. */
+html.light .surface-raised {
   background: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%) !important;
   border-color: var(--ac-line) !important;
   box-shadow: var(--ac-card-shadow) !important;
@@ -1820,6 +1828,14 @@ html.light .integrations-panel .brand-mark-themed {
   --decor-node-lit: var(--color-brand-400);
 }
 
+/* Superficie "raised": la card. Il token contiene gia' il valore che il
+   tema chiaro ridipingeva a gradiente, quindi la resa non cambia: cambia
+   il fatto che la superficie sia descritta da un nome e non da una classe
+   che il tema chiaro deve correggere. */
+.surface-raised {
+  background: var(--surface-raised);
+}
+
 /* ── Inchiostro sulle superfici colorate ───────────────────────────────────
    Il token `--ink` è l'inchiostro del tema: scuro sul chiaro, bianco sul
    scuro. Sopra una superficie satura (un bottone azzurro, un badge verde) il
@@ -2071,7 +2087,8 @@ html.light #cta .text-neutral-300 { color: rgba(255, 255, 255, 0.82) !important;
 html.light #cta .text-neutral-400 { color: rgba(255, 255, 255, 0.72) !important; }
 html.light #cta .text-neutral-500 { color: rgba(255, 255, 255, 0.58) !important; }
 html.light #cta .text-brand-400 { color: var(--color-brand-300) !important; }
-html.light #cta .bg-neutral-900 {
+html.light #cta .bg-neutral-900,
+html.light #cta .surface-raised {
   background: color-mix(in srgb, var(--color-secondary-950) 62%, transparent) !important;
   border-color: rgba(255, 255, 255, 0.10) !important;
 }

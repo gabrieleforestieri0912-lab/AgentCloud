@@ -186,7 +186,7 @@ export default function DecorPreviewClient() {
               <div
                 key={name}
                 onPointerMove={trackSpotlight}
-                className="decor-spot-group relative overflow-hidden rounded-xl border border-white/5 bg-neutral-900 p-4 transition-colors hover:border-brand-500/20"
+                className="decor-spot-group relative overflow-hidden rounded-xl border border-white/5 surface-raised p-4 transition-colors hover:border-brand-500/20"
               >
                 <Spotlight />
                 <p className="relative text-sm font-bold text-[var(--ink)]">{name}</p>
@@ -264,7 +264,7 @@ export default function DecorPreviewClient() {
           note="Grain: rumore SVG statico, 2-3% di opacità"
           className="h-40"
         >
-          <div className="absolute inset-0 bg-neutral-900" />
+          <div className="absolute inset-0 surface-raised" />
           <Grain />
           <p className="relative z-content flex h-full items-center justify-center text-xs font-semibold text-[var(--ink-muted)]">
             Grana al 3,2% (scuro) / 2,2% (chiaro)

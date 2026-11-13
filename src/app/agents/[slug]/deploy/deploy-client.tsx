@@ -267,7 +267,7 @@ export default function DeployAgentClient({
  </Link>
 
  {/* Card di intestazione dell'agente */}
- <div className="mb-8 overflow-hidden rounded-2xl border border-white/5 bg-neutral-900 shadow-sm">
+ <div className="mb-8 overflow-hidden rounded-2xl border border-white/5 surface-raised shadow-sm">
  <div className="border-b border-white/5 bg-linear-to-r from-neutral-900 to-neutral-950 px-6 py-5">
  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-center gap-4">
@@ -339,7 +339,7 @@ export default function DeployAgentClient({
  {/* Colonna principale */}
  <div className="space-y-6">
  {/* Impostazioni agente */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6 shadow-sm">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
  <div className="mb-6 flex items-center gap-2.5 border-b border-white/5 pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
  <Settings2 size={18} />
@@ -407,7 +407,7 @@ export default function DeployAgentClient({
  </div>
 
  {/* Connetti strumenti */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6 shadow-sm">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
  <div className="mb-6 flex items-center gap-2.5 border-b border-white/5 pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/15 text-purple-400">
  <Plug size={18} />
@@ -510,7 +510,7 @@ export default function DeployAgentClient({
 
  {/* Form inline del dominio Shopify (aperto al click) */}
  {expanded && kind === "shopify" && !connected && (
- <div className="mt-2 rounded-xl border border-white/5 bg-neutral-900 p-3">
+ <div className="mt-2 rounded-xl border border-white/5 surface-raised p-3">
  <div className="flex gap-2">
  <input
  value={shopDomain}
@@ -556,7 +556,7 @@ export default function DeployAgentClient({
 
  {/* Sidebar */}
  <aside className="lg:sticky lg:top-24 lg:self-start">
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6 shadow-sm">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
  <div className="mb-5 flex items-center gap-2.5 border-b border-white/5 pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
  <Rocket size={18} />
@@ -750,7 +750,7 @@ export default function DeployAgentClient({
  </div>
 
  {/* Opzioni di consegna */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6 shadow-sm">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
  <div className="mb-4 flex items-center gap-2.5 border-b border-white/5 pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/15 text-purple-400">
  <Zap size={18} />
@@ -786,7 +786,7 @@ export default function DeployAgentClient({
  <input
  readOnly
  value={`${origin}/a/${agent.slug}`}
- className="h-9 flex-1 rounded-lg border border-white/10 bg-neutral-900 px-3 text-xs text-neutral-300 outline-none select-all"
+ className="h-9 flex-1 rounded-lg border border-white/10 surface-raised px-3 text-xs text-neutral-300 outline-none select-all"
  onClick={(e) => (e.target as HTMLInputElement).select()}
  />
  <button

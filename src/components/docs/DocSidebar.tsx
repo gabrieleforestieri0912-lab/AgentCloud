@@ -173,7 +173,7 @@ export default function DocSidebar({
  onClick={() => setIsMobileOpen(false)}
  >
  <div
- className="w-4/5 max-w-sm h-full bg-neutral-900 border-e border-white/10 p-6 overflow-y-auto"
+ className="w-4/5 max-w-sm h-full surface-raised border-e border-white/10 p-6 overflow-y-auto"
  onClick={(e) => e.stopPropagation()}
  >
  <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">

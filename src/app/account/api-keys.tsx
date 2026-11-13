@@ -161,7 +161,7 @@ export default function ApiKeys() {
  };
 
  return (
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <KeyRound size={16} className="text-secondary-500" />
  {t.title}

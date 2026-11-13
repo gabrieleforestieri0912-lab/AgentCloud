@@ -234,14 +234,14 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <AddToCartButton slug={agent.slug} />
  <Link
  href={`/chat?agent=${agent.slug}`}
- className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] hover:bg-white/5"
+ className="inline-flex items-center gap-2 rounded-xl border border-white/10 surface-raised px-6 py-3 text-sm font-bold text-[var(--ink)] hover:bg-white/5"
  >
  {dict.agentDetail.tryInChat} <MessagesSquare size={16} />
  </Link>
  </>
  )
  ) : (
- <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-7 py-3 text-sm font-bold text-[var(--ink-faint)]">
+ <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 surface-raised px-7 py-3 text-sm font-bold text-[var(--ink-faint)]">
  {dict.common.comingSoon}
  </span>
  )}
@@ -256,7 +256,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <span>{dict.agentDetail.worksWith}</span>
  <span className="inline-flex flex-wrap gap-1.5">
  {agent.integrations.map((l) => (
- <span key={l} className="rounded-full border border-white/10 bg-neutral-900 px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span key={l} className="rounded-full border border-white/10 surface-raised px-2.5 py-1 text-xs font-bold text-neutral-300">
  {l}
  </span>
  ))}
@@ -265,7 +265,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  <aside className="lg:sticky lg:top-24 lg:self-start">
  <div className="space-y-4">
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6 shadow-xl shadow-black/30">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-xl shadow-black/30">
  <div className="flex items-center justify-between gap-3">
  <div className="flex items-center gap-2.5">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
@@ -321,7 +321,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </p>
  </div>
  {bundleWithAgent && (
- <div className="rounded-2xl border border-brand-500/20 bg-neutral-900 p-4">
+ <div className="rounded-2xl border border-brand-500/20 surface-raised p-4">
  <p className="text-xs font-bold text-brand-300">{dict.agentDetail.saveWithBundle}</p>
  <p className="mt-1 text-sm font-bold text-[var(--ink)]">{bundleWithAgent.name}</p>
  <p className="line-clamp-2 text-xs font-semibold text-[var(--ink-muted)]">{bundleWithAgent.description}</p>
@@ -350,7 +350,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  shopifyConnected={shopifyConnected}
  googleConnected={googleConnected}
  />
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-5">
+ <div className="rounded-2xl border border-white/5 surface-raised p-5">
  <div className="flex items-start gap-3">
  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
  <ShieldCheck size={16} />
@@ -389,7 +389,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  skillsCount={agentPlugins.length}
  overview={
  <div className="space-y-6">
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <div className="flex flex-wrap items-center justify-between gap-3">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
@@ -424,7 +424,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  ))}
  </div>
  </div>
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <div className="flex flex-wrap items-center justify-between gap-3">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
@@ -438,7 +438,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {t(dict.agentDetail.howItWorksDesc, { name: agent.shortName })} — {dict.agentDetail.howItWorksLiveDesc}.
  </p>
  <div className="mt-6 overflow-hidden rounded-2xl border border-white/5 bg-neutral-950">
- <div className="flex items-center justify-between border-b border-white/5 bg-neutral-900 px-4 py-3">
+ <div className="flex items-center justify-between border-b border-white/5 surface-raised px-4 py-3">
  <div className="flex items-center gap-2">
  <span className="h-2 w-2 rounded-full bg-emerald-400" />
  <span className="text-xs font-bold text-[var(--ink)]">{agent.shortName}</span>
@@ -463,7 +463,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  ))}
  </div>
- <div className="flex flex-wrap gap-2 border-t border-white/5 bg-neutral-900 px-4 py-3">
+ <div className="flex flex-wrap gap-2 border-t border-white/5 surface-raised px-4 py-3">
  <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">
  {dict.agentDetail.openChat} <ArrowRight size={12} />
  </Link>
@@ -473,7 +473,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  </div>
  </div>
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/15 text-purple-400">
  <RefreshCw size={16} />
@@ -497,7 +497,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  </div>
  <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-pink-500/15 text-pink-400">
  <Sparkles size={16} />
@@ -532,7 +532,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </p>
  <p className="ms-9 text-xs font-semibold text-[var(--ink-faint)]">{enrichment.testimonial.company}</p>
  </div>
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
  <BarChart3 size={14} className="text-brand-400" />
  {dict.agentDetail.whyThisAgent}
@@ -548,7 +548,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  </div>
  </div>
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
  <Shield size={16} />
@@ -564,7 +564,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  ))}
  </div>
  </div>
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="text-xl font-bold text-[var(--ink)]">{dict.agentDetail.faqTitle}</h2>
  <div className="mt-4 space-y-2">
  {faqs.map(([q, a]) => (
@@ -627,7 +627,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {dict.agentDetail.openInChat} <ArrowRight size={14} />
  </Link>
  ) : null}
- <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900 px-7 py-3 text-sm font-bold text-[var(--ink)]">
+ <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-raised px-7 py-3 text-sm font-bold text-[var(--ink)]">
  {dict.agentDetail.contactUs}
  </Link>
  </div>

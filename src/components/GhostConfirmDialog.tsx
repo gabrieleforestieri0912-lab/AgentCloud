@@ -65,7 +65,7 @@ export default function GhostConfirmDialog({
  className="absolute inset-0 cursor-default bg-black/60"
  onClick={onCancel}
  />
- <div className="relative w-full max-w-md rounded-2xl border border-purple-500/20 bg-neutral-900 p-5 shadow-2xl shadow-black/60">
+ <div className="relative w-full max-w-md rounded-2xl border border-purple-500/20 surface-raised p-5 shadow-2xl shadow-black/60">
  <div className="flex items-center gap-2.5">
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-500/15 text-purple-300">
  <Ghost size={16} />

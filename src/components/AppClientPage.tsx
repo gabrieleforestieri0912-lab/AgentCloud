@@ -152,7 +152,7 @@ export default function AppClientPage({
  </Link>
  <Link
  href="/apps"
- className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-white/10 surface-raised px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {content.backLabel}
  </Link>

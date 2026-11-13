@@ -117,7 +117,7 @@ export default function MarketplaceGrid({
  onChange={setQuery}
  suggestions={suggestions}
  placeholder={dict.marketplaceGrid.searchPlaceholder}
- inputClassName="w-full rounded-xl border border-white/10 bg-neutral-900 py-3 pl-11 pr-10 text-sm font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ inputClassName="w-full rounded-xl border border-white/10 surface-raised py-3 pl-11 pr-10 text-sm font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  {query && (
  <button
@@ -139,7 +139,7 @@ export default function MarketplaceGrid({
  {/* Bottone toggle filtri (mobile) */}
  <button
  onClick={() => setShowFilters(!showFilters)}
- className="mb-3 flex items-center gap-2 rounded-lg border border-white/10 bg-neutral-900 px-4 py-2 text-sm font-semibold text-neutral-300 hover:bg-neutral-800 lg:hidden"
+ className="mb-3 flex items-center gap-2 rounded-lg border border-white/10 surface-raised px-4 py-2 text-sm font-semibold text-neutral-300 hover:bg-neutral-800 lg:hidden"
  >
  <SlidersHorizontal size={16} />
  {dict.marketplaceGrid.filters}
@@ -158,7 +158,7 @@ export default function MarketplaceGrid({
  className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
  !selectedCategory
  ? "bg-brand-500 text-white shadow-lg shadow-brand-500/20"
- : "border border-white/10 bg-neutral-900 text-neutral-400 hover:border-white/20 hover:text-white"
+ : "border border-white/10 surface-raised text-neutral-400 hover:border-white/20 hover:text-white"
  }`}
  >
  {dict.marketplaceGrid.all}
@@ -174,7 +174,7 @@ export default function MarketplaceGrid({
  className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
  selectedCategory === category
  ? "bg-brand-500 text-white shadow-lg shadow-brand-500/20"
- : "border border-white/10 bg-neutral-900 text-neutral-400 hover:border-white/20 hover:text-white"
+ : "border border-white/10 surface-raised text-neutral-400 hover:border-white/20 hover:text-white"
  }`}
  >
  {category}

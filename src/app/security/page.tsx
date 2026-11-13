@@ -104,7 +104,7 @@ export default async function SecurityPage() {
  return (
  <div
  key={point.title}
- className="rounded-2xl border border-white/5 bg-neutral-900 p-4"
+ className="rounded-2xl border border-white/5 surface-raised p-4"
  >
  <Icon size={16} className="text-emerald-400" />
  <p className="mt-2 text-sm font-bold text-[var(--ink)]">

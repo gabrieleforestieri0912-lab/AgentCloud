@@ -15,7 +15,7 @@ import type { ReactNode } from "react";
 
 /** Classe condivisa delle `<option>`: scurisce anche il menù a tendina nativo. */
 export const FILTER_OPTION_CLASS =
- "bg-neutral-900 text-xs font-semibold text-neutral-300";
+ "surface-raised text-xs font-semibold text-neutral-300";
 
 export default function FilterSelect({
  value,
@@ -34,7 +34,7 @@ export default function FilterSelect({
  value={value}
  onChange={(e) => onChange(e.target.value)}
  aria-label={ariaLabel}
- className="w-full cursor-pointer appearance-none rounded-lg border border-white/10 bg-neutral-900 py-2 ps-2.5 pe-8 text-xs font-bold text-neutral-300 outline-none transition-colors [color-scheme:dark] hover:border-white/20 hover:text-[var(--ink)] focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full cursor-pointer appearance-none rounded-lg border border-white/10 surface-raised py-2 ps-2.5 pe-8 text-xs font-bold text-neutral-300 outline-none transition-colors [color-scheme:dark] hover:border-white/20 hover:text-[var(--ink)] focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  >
  {children}
  </select>

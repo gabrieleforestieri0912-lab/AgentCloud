@@ -65,7 +65,7 @@ export default async function AdminCartsPage() {
  </div>
 
  {(carts ?? []).length === 0 ? (
- <div className="rounded-xl border border-white/5 bg-neutral-900 p-10 text-center text-sm text-[var(--ink-faint)]">
+ <div className="rounded-xl border border-white/5 surface-raised p-10 text-center text-sm text-[var(--ink-faint)]">
  Nessun carrello trovato.
  </div>
  ) : (
@@ -78,7 +78,7 @@ export default async function AdminCartsPage() {
  }, 0);
  const email = emailById.get(cart.user_id) ?? cart.user_id;
  return (
- <div key={cart.id} className="rounded-xl border border-white/5 bg-neutral-900 p-5">
+ <div key={cart.id} className="rounded-xl border border-white/5 surface-raised p-5">
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="flex items-center gap-2 text-sm">
  <User size={14} className="text-[var(--ink-faint)]" />

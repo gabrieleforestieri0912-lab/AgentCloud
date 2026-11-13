@@ -87,7 +87,7 @@ export default async function MobileAppPage() {
 
  {/* Mockup dispositivo: cornice + logo, ancora nessuno store link. */}
  <div className="mx-auto sm:mx-0">
- <div className="relative h-[320px] w-[168px] rounded-[2rem] border border-white/10 bg-neutral-900 p-2.5 shadow-2xl shadow-brand-500/10">
+ <div className="relative h-[320px] w-[168px] rounded-[2rem] border border-white/10 surface-raised p-2.5 shadow-2xl shadow-brand-500/10">
  <div className="absolute start-1/2 top-2.5 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/10" />
  <div className="flex h-full w-full flex-col items-center justify-center gap-4 rounded-[1.6rem] bg-gradient-to-br from-brand-500/15 to-purple-500/15">
  <Image
@@ -174,7 +174,7 @@ export default async function MobileAppPage() {
  </Link>
  <Link
  href="/contact"
- className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-white/10 surface-raised px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {mobile.updatesCta}
  </Link>

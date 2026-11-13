@@ -134,7 +134,7 @@ export default async function IntegrationsPage() {
  return (
  <div
  key={app.brand}
- className="relative rounded-xl border border-white/5 bg-neutral-900 p-5 flex flex-col"
+ className="relative rounded-xl border border-white/5 surface-raised p-5 flex flex-col"
  >
  {user && (
  <div className="absolute end-3 top-3">

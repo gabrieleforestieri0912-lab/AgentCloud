@@ -29,7 +29,7 @@ export default function DashboardExportBar({
  const { dict } = useLanguage();
  const eb = dict.dashboardExportBar;
  return (
- <div className="flex items-center justify-between rounded-lg border border-white/5 bg-neutral-900 p-4">
+ <div className="flex items-center justify-between rounded-lg border border-white/5 surface-raised p-4">
  <div>
  <p className="text-sm font-bold text-[var(--ink)]">{eb.title}</p>
  <p className="text-xs text-[var(--ink-faint)]">{eb.desc}</p>

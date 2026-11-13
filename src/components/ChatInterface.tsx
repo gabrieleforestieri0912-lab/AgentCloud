@@ -4199,7 +4199,7 @@ export default function ChatInterface({
  <main
  style={chatTextSize === "md" ? undefined : { zoom: chatTextZoom(chatTextSize) }}
  className={`flex-1 flex flex-col min-h-0 relative ${
- isGhostMode ? "bg-[#12101c]" : "bg-neutral-900"
+ isGhostMode ? "bg-[#12101c]" : "surface-raised"
  }`}
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
@@ -5287,7 +5287,7 @@ export default function ChatInterface({
  className="absolute inset-0 cursor-default bg-black/60"
  onClick={() => setShareConvId(null)}
  />
- <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-neutral-900 p-5 shadow-2xl shadow-black/60">
+ <div className="relative w-full max-w-md rounded-2xl border border-white/10 surface-raised p-5 shadow-2xl shadow-black/60">
  <div className="flex items-center gap-2.5">
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Share2 size={16} />
@@ -5366,7 +5366,7 @@ export default function ChatInterface({
  className="absolute inset-0 cursor-default bg-black/60"
  onClick={() => setProjectModal(null)}
  />
- <div className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900 p-5 shadow-2xl shadow-black/60">
+ <div className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 surface-raised p-5 shadow-2xl shadow-black/60">
  <div className="flex items-center gap-2.5">
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Folder size={16} />
@@ -5486,7 +5486,7 @@ export default function ChatInterface({
  onClick={() => setChatSearchOpen(false)}
  aria-label={dict.chat.close}
  />
- <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-2xl">
+ <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl">
  <div className="flex items-center gap-3 border-b border-white/10 px-4">
  <Search size={16} className="text-[var(--ink-faint)]" />
  <input

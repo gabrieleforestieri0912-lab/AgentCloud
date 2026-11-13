@@ -127,7 +127,7 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  }}
  placeholder="tuo-negozio.myshopify.com"
  aria-invalid={shopifyError}
- className={`w-44 rounded-full border bg-neutral-900 px-3 py-1 text-xs text-[var(--ink)] placeholder-neutral-500 focus:outline-none ${shopifyError ? "border-red-500/60" : "border-white/10 focus:border-brand-500"}`}
+ className={`w-44 rounded-full border surface-raised px-3 py-1 text-xs text-[var(--ink)] placeholder-neutral-500 focus:outline-none ${shopifyError ? "border-red-500/60" : "border-white/10 focus:border-brand-500"}`}
  />
  <button
  type="button"

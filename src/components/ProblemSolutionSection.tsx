@@ -55,7 +55,7 @@ export default function ProblemSolutionSection() {
  {ps.items.map((it, idx) => {
  const Icon = ITEM_ICONS[idx] ?? Clock3;
  return (
- <motion.div key={it.agent} className="rounded-2xl border border-white/5 bg-neutral-900 p-5" {...reveal(12, 0.4)}>
+ <motion.div key={it.agent} className="rounded-2xl border border-white/5 surface-raised p-5" {...reveal(12, 0.4)}>
  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-300"><Icon size={16} /></div>
  <p className="mt-3 text-xs font-bold text-red-300">{ps.problemLabel}</p>
  <p className="mt-1 text-sm font-semibold leading-5 text-neutral-300">{it.problem}</p>

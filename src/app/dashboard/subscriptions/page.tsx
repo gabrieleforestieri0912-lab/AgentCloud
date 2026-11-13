@@ -59,7 +59,7 @@ export default async function SubscriptionsPage() {
  {/* Billing actions — nascoste agli admin: nessun checkout Stripe/PayPal. */}
  {!isAdmin && (
  <div className="mb-6 grid gap-4 sm:grid-cols-2">
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]"><CreditCard size={18} className="text-brand-400" /> {dict.subscriptionsPage.billing}</h2>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.subscriptionsPage.billingDesc}</p>
  <div className="mt-4 flex flex-wrap gap-2">
@@ -72,7 +72,7 @@ export default async function SubscriptionsPage() {
  </div>
  <p className="mt-3 text-xs text-[var(--ink-faint)]">{dict.subscriptionsPage.paypalNote}</p>
  </div>
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]"><Receipt size={18} className="text-emerald-400" /> {dict.subscriptionsPage.invoiceHistory}</h2>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.subscriptionsPage.invoiceHistoryDesc}</p>
  <p className="mt-3 text-xs text-[var(--ink-faint)]">{dict.subscriptionsPage.localHistory}</p>
@@ -89,7 +89,7 @@ export default async function SubscriptionsPage() {
  )}
 
  {/* Attivi */}
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2"><CheckCircle2 size={18} className="text-emerald-400" /> {`${dict.subscriptionsPage.active} (${active.length})`}</h2>
  {active.length === 0 ? (
  <p className="mt-4 text-sm text-[var(--ink-faint)]">{dict.subscriptionsPage.noActiveSubscriptions} <Link href="/agents" className="font-bold text-brand-400 hover:underline">{dict.subscriptionsPage.browseAgents}</Link></p>
@@ -108,7 +108,7 @@ export default async function SubscriptionsPage() {
  </div>
 
  {/* Storico */}
- <div className="mt-6 rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div className="mt-6 rounded-2xl border border-white/5 surface-raised p-6">
  <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2"><Clock size={18} className="text-[var(--ink-muted)]" /> {dict.subscriptionsPage.subscriptionHistory}</h2>
  {history.length === 0 ? (
  <p className="mt-4 text-sm text-[var(--ink-faint)]">{dict.subscriptionsPage.noHistory}</p>

@@ -228,7 +228,7 @@ export default function AgentSkillsTab({
 
  if (items.length === 0) {
  return (
- <div className="rounded-2xl border border-white/5 bg-neutral-900 p-10 text-center">
+ <div className="rounded-2xl border border-white/5 surface-raised p-10 text-center">
  <p className="text-base font-bold text-[var(--ink)]">{dict.noRecommended}</p>
  <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-muted)]">{dict.noRecommendedBody}</p>
  <Link
@@ -282,7 +282,7 @@ export default function AgentSkillsTab({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={dict.agentTabSearch}
  aria-label={dict.agentTabSearchLabel}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 ps-9 pe-3 text-sm font-semibold text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-white/10 surface-raised py-2.5 ps-9 pe-3 text-sm font-semibold text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 
@@ -303,7 +303,7 @@ export default function AgentSkillsTab({
  return (
  <section
  key={plugin.slug}
- className="rounded-2xl border border-white/5 bg-neutral-900 p-5"
+ className="rounded-2xl border border-white/5 surface-raised p-5"
  >
  <div className="flex flex-wrap items-start gap-3">
  <span

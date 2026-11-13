@@ -49,7 +49,7 @@ export default function SubscribePaywallModal({
  return (
  <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-modal flex items-center justify-center p-4">
  <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
- <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-2xl">
+ <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 surface-raised p-6 shadow-2xl">
  <button
  onClick={onClose}
  aria-label={dict.common.close}

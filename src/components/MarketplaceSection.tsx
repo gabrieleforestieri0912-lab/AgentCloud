@@ -60,7 +60,7 @@ export default function MarketplaceSection() {
  key={agent.slug}
  variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
  onPointerMove={trackSpotlight}
- className="decor-spot-group isolate group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-neutral-900 p-4 hover:border-brand-500/20 hover:bg-neutral-900/80 transition-colors"
+ className="decor-spot-group isolate group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 surface-raised p-4 hover:border-brand-500/20 hover:bg-neutral-900/80 transition-colors"
  >
  {/* Bagliore che segue il cursore. `-z-10` dentro un contesto di
  impilamento (`isolate`) lo mette sopra lo sfondo della card e sotto

@@ -71,7 +71,7 @@ export default async function SkillsDocsPage() {
  {/* I 10 minuti, in 5 passi */}
  <ol className="mt-10 space-y-4">
  {steps.map((step, i) => (
- <li key={step.title} className="rounded-2xl border border-white/5 bg-neutral-900 p-5">
+ <li key={step.title} className="rounded-2xl border border-white/5 surface-raised p-5">
  <div className="flex items-start gap-3">
  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-[var(--ink)]">
  {i + 1}
@@ -120,7 +120,7 @@ export default async function SkillsDocsPage() {
  {/* Template completo, così la guida si legge anche senza download */}
  <section className="mt-10">
  <h2 className="text-lg font-bold text-[var(--ink)]">{dict.docsTemplateTitle}</h2>
- <pre className="mt-4 max-h-[520px] overflow-auto rounded-2xl border border-white/5 bg-neutral-900 p-5 font-mono text-xs leading-6 text-neutral-300">
+ <pre className="mt-4 max-h-[520px] overflow-auto rounded-2xl border border-white/5 surface-raised p-5 font-mono text-xs leading-6 text-neutral-300">
  {SKILL_TEMPLATE}
  </pre>
  </section>

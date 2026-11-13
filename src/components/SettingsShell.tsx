@@ -103,7 +103,7 @@ export default function SettingsShell({
  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
  active === id
  ? "border-white/[0.08] bg-white/[0.06] text-white"
- : "border-white/5 bg-neutral-900 text-neutral-400 hover:text-white"
+ : "border-white/5 surface-raised text-neutral-400 hover:text-white"
  }`}
  >
  <Icon size={13} />

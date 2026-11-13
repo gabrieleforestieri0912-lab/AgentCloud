@@ -350,7 +350,7 @@ function CodeBlock({
  {onCodeComment && activeIdx !== null && activeIdx < lines.length && barPos && (
  <div
  onMouseDown={(e) => e.stopPropagation()}
- className="absolute z-sticky flex min-w-[220px] items-center gap-2 rounded-lg border border-white/10 bg-neutral-900 px-2.5 py-1.5 shadow-xl"
+ className="absolute z-sticky flex min-w-[220px] items-center gap-2 rounded-lg border border-white/10 surface-raised px-2.5 py-1.5 shadow-xl"
  style={{
  top: barPos.top,
  left: barPos.left,

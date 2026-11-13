@@ -29,7 +29,7 @@ export default function CTASection() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
 
       <motion.div
-        className="relative mx-auto max-w-5xl rounded-2xl border border-white/5 bg-neutral-900 p-6 text-center sm:p-10"
+        className="relative mx-auto max-w-5xl rounded-2xl border border-white/5 surface-raised p-6 text-center sm:p-10"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
@@ -102,7 +102,7 @@ export default function CTASection() {
           </Link>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-8 py-4 text-base font-bold text-[var(--ink)] shadow-sm transition-colors hover:border-white/20 "
+            className="inline-flex items-center justify-center rounded-full border border-white/10 surface-raised px-8 py-4 text-base font-bold text-[var(--ink)] shadow-sm transition-colors hover:border-white/20 "
           >
             {dict.cta.seeDashboard}
           </Link>

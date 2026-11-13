@@ -99,7 +99,7 @@ export function PricingPlans({
                 decor && highlighted ? "isolate " : ""
               }${
                 highlighted
-                  ? "border-brand-500/40 bg-neutral-900 shadow-xl shadow-brand-500/10 lg:-translate-y-2"
+                  ? "border-brand-500/40 surface-raised shadow-xl shadow-brand-500/10 lg:-translate-y-2"
                   : "border-white/10 bg-neutral-900/60"
               }`}
             >

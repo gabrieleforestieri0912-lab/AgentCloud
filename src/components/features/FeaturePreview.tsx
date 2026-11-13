@@ -110,7 +110,7 @@ function ChatPreview() {
     <div className="ms-auto max-w-[78%] rounded-2xl rounded-bl-md bg-brand-500 px-3 py-2.5">
      <span className="block h-2 w-28 rounded-full bg-white/45" />
     </div>
-    <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-2.5 py-2">
+    <div className="flex items-center gap-2 rounded-xl border border-white/10 surface-raised px-2.5 py-2">
      <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/5">
       <Image
        src="/brand-logos/gmail.svg"

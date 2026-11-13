@@ -68,7 +68,7 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  aria-modal="true"
  aria-label={dict.shortcuts.title}
  tabIndex={-1}
- className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-2xl shadow-black/70 outline-none"
+ className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl shadow-black/70 outline-none"
  >
  <div className="flex items-start gap-3 border-b border-white/[0.08] px-5 py-4">
  <div className="min-w-0 flex-1">

@@ -143,7 +143,7 @@ function OptionGroup({
  className={`rounded-full border px-4 py-2.5 text-sm font-bold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  selected
  ? "border-brand-500/70 bg-brand-500/15 text-brand-200"
- : "border-white/10 bg-neutral-900 text-neutral-200 hover:border-white/25 hover:bg-neutral-800"
+ : "border-white/10 surface-raised text-neutral-200 hover:border-white/25 hover:bg-neutral-800"
  }`}
  >
  {option.label}
@@ -165,7 +165,7 @@ function OptionGroup({
  } ${
  selected
  ? "border-brand-500/60 bg-brand-500/10 shadow-lg shadow-brand-500/10"
- : "border-white/10 bg-neutral-900 hover:border-white/20 hover:bg-neutral-800/60"
+ : "border-white/10 surface-raised hover:border-white/20 hover:bg-neutral-800/60"
  }`}
  >
  <span
@@ -406,7 +406,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ displayName: e.target.value })}
  maxLength={80}
  placeholder={copy.screen1.placeholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-lg text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-lg text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  </div>
@@ -439,7 +439,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ occupationOther: e.target.value })}
  maxLength={200}
  placeholder={copy.screen2.otherField.placeholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  )}
@@ -468,7 +468,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ studyArea: e.target.value })}
  maxLength={200}
  placeholder={copy.screen3.student.areaPlaceholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  </div>
@@ -499,7 +499,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ roleOther: e.target.value })}
  maxLength={200}
  placeholder={copy.screen3.roleOther.placeholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  )}
@@ -564,7 +564,7 @@ export default function OnboardingClient({
  className={`flex flex-col items-center gap-2 rounded-2xl border p-4 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  selected
  ? "border-brand-500/60 bg-brand-500/10"
- : "border-white/10 bg-neutral-900 hover:border-white/20 hover:bg-neutral-800/60"
+ : "border-white/10 surface-raised hover:border-white/20 hover:bg-neutral-800/60"
  }`}
  >
  <BrandLogo slug={tool.brand} size={26} />
@@ -608,7 +608,7 @@ export default function OnboardingClient({
  setLanguage(e.target.value);
  updateAnswers({ language: e.target.value as OnboardingAnswers["language"] });
  }}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  {LANGUAGES.map((lang) => (
  <option key={lang} value={lang}>
@@ -655,7 +655,7 @@ export default function OnboardingClient({
  className={`w-full rounded-xl border px-4 py-3 text-start text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  defaultAgent === ""
  ? "border-brand-500/60 bg-brand-500/10 text-brand-100"
- : "border-white/10 bg-neutral-900 text-neutral-300 hover:border-white/20"
+ : "border-white/10 surface-raised text-neutral-300 hover:border-white/20"
  }`}
  >
  {copy.screen7.none}
@@ -680,7 +680,7 @@ export default function OnboardingClient({
  </motion.div>
  <FinalSummary copy={copy} answers={answers} defaultAgent={defaultAgent ?? ""} agents={agents} language={language} />
  {(answers.tools?.length ?? 0) > 0 && (
- <div className="rounded-2xl border border-white/10 bg-neutral-900 p-4">
+ <div className="rounded-2xl border border-white/10 surface-raised p-4">
  <p className="text-sm font-bold text-[var(--ink)]">{copy.screen8.integrationsTitle}</p>
  <p className="mt-1 text-xs text-[var(--ink-muted)]">{copy.screen8.integrationsHint}</p>
  <a
@@ -958,7 +958,7 @@ function FinalSummary({
  ].filter((row) => row.value);
 
  return (
- <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 bg-neutral-900 p-5 sm:grid-cols-2">
+ <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 surface-raised p-5 sm:grid-cols-2">
  {rows.map((row) => (
  <div key={row.label} className="min-w-0">
  <dt className="text-[11px] font-bold text-[var(--ink-faint)]">{row.label}</dt>

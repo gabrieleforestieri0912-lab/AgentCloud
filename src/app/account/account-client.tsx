@@ -149,7 +149,7 @@ export default function AccountClient({
  return (
  <div className="space-y-6">
  {/* Profilo */}
- <div id="profile" className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div id="profile" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
  <div className="flex items-start gap-4">
  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-500/15 text-brand-300 text-lg font-bold">
  <span>{initials}</span>
@@ -222,7 +222,7 @@ export default function AccountClient({
  </div>
 
  {/* Piano */}
- <div id="plan" className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div id="plan" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <CreditCard size={16} className="text-brand-400" />
  {dict.chat.accountPlanBilling}
@@ -247,7 +247,7 @@ export default function AccountClient({
  </div>
 
  {/* Connessioni */}
- <div id="connections" className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div id="connections" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Plug size={16} className="text-purple-400" />
  {dict.chat.accountConnections}
@@ -279,7 +279,7 @@ export default function AccountClient({
  </div>
 
  {/* Sicurezza */}
- <div id="security" className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6">
+ <div id="security" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Shield size={16} className="text-emerald-400" />
  {dict.chat.accountSecurity}

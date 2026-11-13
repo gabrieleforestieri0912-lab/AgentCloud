@@ -91,7 +91,7 @@ export default async function AgentsPage() {
  </Link>
  <Link
  href="/contact"
- className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center justify-center rounded-full border border-white/10 surface-raised px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.agentsPage.requestDemo}
  </Link>
@@ -127,7 +127,7 @@ export default async function AgentsPage() {
  </div>
  <Link
  href="/bundles"
- className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:border-white/20 hover:text-[var(--ink)]"
+ className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-raised px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:border-white/20 hover:text-[var(--ink)]"
  >
  {dict.marketplacePage.viewAll}
  </Link>
@@ -141,7 +141,7 @@ export default async function AgentsPage() {
 
  {/* CTA agente personalizzato — ben visibile per chi non trova ciò
  they need know we'll build it for them. */}
- <div className="relative mt-14 sm:mt-16 overflow-hidden rounded-3xl border border-white/5 bg-neutral-900 p-10 text-center shadow-xl shadow-black/20 sm:p-14">
+ <div className="relative mt-14 sm:mt-16 overflow-hidden rounded-3xl border border-white/5 surface-raised p-10 text-center shadow-xl shadow-black/20 sm:p-14">
  <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
  <div className="relative">
  <p className="mb-3 text-sm font-bold text-brand-400">
