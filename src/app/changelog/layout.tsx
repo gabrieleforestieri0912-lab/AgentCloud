@@ -16,7 +16,7 @@ export default function ChangelogLayout({
 
  <Navbar />
 
- <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20">
+ <main className="relative z-content mx-auto w-full max-w-4xl flex-1 px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20">
  {children}
  </main>
 

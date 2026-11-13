@@ -246,7 +246,7 @@ export default function DashboardOnboarding({ onComplete }: DashboardOnboardingP
  initial={{ opacity: 0 }}
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
- className="fixed inset-0 z-50"
+ className="fixed inset-0 z-modal"
  >
  {/* Highlight overlay */}
  <div className="absolute inset-0 bg-black/40" onClick={handleClose} />
@@ -272,7 +272,7 @@ export default function DashboardOnboarding({ onComplete }: DashboardOnboardingP
  animate={{ opacity: 1, scale: 1 }}
  exit={{ opacity: 0, scale: 0.95 }}
  transition={{ duration: 0.2 }}
- className="absolute z-10 w-80 max-w-[calc(100vw-2.5rem)] rounded-2xl border border-white/[0.08] bg-neutral-900 p-5 shadow-2xl"
+ className="absolute z-content w-80 max-w-[calc(100vw-2.5rem)] rounded-2xl border border-white/[0.08] bg-neutral-900 p-5 shadow-2xl"
  style={getTooltipPosition()}
  >
  {/* Arrow */}

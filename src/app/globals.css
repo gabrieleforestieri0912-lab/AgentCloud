@@ -1818,6 +1818,20 @@ html.light .integrations-panel .brand-mark-themed {
   --decor-node-lit: var(--color-brand-400);
 }
 
+/* ── Scala di z-index ────────────────────────────────────────────────────────
+   Sette livelli con un nome invece di numeri sparsi (prima: z-10, z-20, z-30,
+   z-40, z-50, z-[60], z-[70], z-[80]). I valori restano gli stessi, quindi
+   l'impilamento non cambia: cambia il nome, che dice COSA sta sopra COSA.
+   Gli strati decorativi restano a -z-10 (sotto al contenuto). */
+.z-content { z-index: 10; }
+.z-sticky { z-index: 20; }
+.z-panel { z-index: 30; }
+.z-header { z-index: 40; }
+.z-modal { z-index: 50; }
+.z-dropdown { z-index: 60; }
+.z-toast { z-index: 70; }
+.z-dialog { z-index: 80; }
+
 /* Griglia di puntini. Il passo arriva da `--decor-dots-size` (componente). */
 .decor-dots {
   background-image: radial-gradient(var(--decor-dot) 1px, transparent 1.3px);

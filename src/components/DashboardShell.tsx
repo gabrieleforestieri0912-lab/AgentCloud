@@ -124,7 +124,7 @@ export default function DashboardShell({
  {/* Mobile overlay */}
  {mobileOpen && (
  <div
- className="fixed inset-0 z-30 bg-black/60 lg:hidden"
+ className="fixed inset-0 z-panel bg-black/60 lg:hidden"
  onClick={() => setMobileOpen(false)}
  />
  )}
@@ -267,7 +267,7 @@ export default function DashboardShell({
  tabIndex={0}
  onPointerDown={sidebarResize.startResize}
  onKeyDown={sidebarResize.onKeyDown}
- className={`absolute inset-y-0 end-0 z-40 w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 hidden lg:block ${
+ className={`absolute inset-y-0 end-0 z-header w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 hidden lg:block ${
  sidebarResize.dragging ? "bg-brand-500/40" : "hover:bg-brand-500/20"
  }`}
  />
@@ -275,7 +275,7 @@ export default function DashboardShell({
 
  <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
  {/* Mobile menu button */}
- <div className="pointer-events-none sticky top-0 z-40 -mb-[60px] flex items-start justify-start px-4 pt-3 lg:hidden">
+ <div className="pointer-events-none sticky top-0 z-header -mb-[60px] flex items-start justify-start px-4 pt-3 lg:hidden">
  <button
  onClick={() => setMobileOpen(true)}
  data-onboard="dashboard-mobile-menu"

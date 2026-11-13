@@ -498,7 +498,7 @@ export default function HeroSection() {
  {/* CONTENUTO CENTRALE DELL'HERO */}
  <motion.div
  ref={heroColumnRef}
- className={`no-scrollbar relative z-10 mx-auto max-w-4xl text-center px-4 ${
+ className={`no-scrollbar relative z-content mx-auto max-w-4xl text-center px-4 ${
  hasMessages
  ? "max-h-full min-h-0 overflow-y-auto overscroll-contain"
  : ""

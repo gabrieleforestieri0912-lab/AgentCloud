@@ -29,7 +29,7 @@ export default async function TermsPage() {
  <div className="absolute inset-0 opacity-[0.35] pointer-events-none select-none page-aurora" />
 
  <Navbar />
- <section className="relative z-10 px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+ <section className="relative z-content px-4 pb-20 pt-28 sm:px-6 lg:px-8">
  {/* Torna alla home: allineato al bordo sinistro della pagina, non
  alla colonna del testo. */}
  <Link

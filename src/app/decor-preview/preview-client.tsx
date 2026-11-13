@@ -134,7 +134,7 @@ export default function DecorPreviewClient() {
             ))}
           </div>
 
-          <div className="relative z-10 flex min-h-[420px] flex-col items-center justify-center px-6 text-center">
+          <div className="relative z-content flex min-h-[420px] flex-col items-center justify-center px-6 text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-400">
               Anteprima
             </p>
@@ -205,7 +205,7 @@ export default function DecorPreviewClient() {
         >
           <div aria-hidden="true" className="decor-mesh absolute inset-0" />
           <Grain />
-          <p className="relative z-10 text-sm font-semibold text-white">
+          <p className="relative z-content text-sm font-semibold text-white">
             Banda alternata: rompe il bianco continuo (o il nero, in scuro).
           </p>
         </Panel>
@@ -246,7 +246,7 @@ export default function DecorPreviewClient() {
           <div aria-hidden="true" className="decor-band absolute inset-0" />
           <NodeConstellation className="inset-0 h-full w-full" />
           <Grain />
-          <div className="relative z-10 flex min-h-[320px] flex-col items-center justify-center px-6 text-center">
+          <div className="relative z-content flex min-h-[320px] flex-col items-center justify-center px-6 text-center">
             <p className="max-w-md text-3xl font-bold leading-tight text-white">
               La banda scura resta scura anche in chiaro
             </p>
@@ -266,7 +266,7 @@ export default function DecorPreviewClient() {
         >
           <div className="absolute inset-0 bg-neutral-900" />
           <Grain />
-          <p className="relative z-10 flex h-full items-center justify-center text-xs font-semibold text-neutral-400">
+          <p className="relative z-content flex h-full items-center justify-center text-xs font-semibold text-neutral-400">
             Grana al 3,2% (scuro) / 2,2% (chiaro)
           </p>
         </Panel>

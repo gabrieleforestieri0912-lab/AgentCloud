@@ -619,7 +619,7 @@ export default function ChatPlusMenu({
  </button>
 
  {open && (
- <div className="absolute bottom-full start-0 z-40 mb-2 max-w-[calc(100vw-2rem)]">
+ <div className="absolute bottom-full start-0 z-header mb-2 max-w-[calc(100vw-2rem)]">
  {repoFormOpen ? (
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).

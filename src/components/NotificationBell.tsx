@@ -435,7 +435,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </button>
 
  {open && (
- <div className="absolute end-0 top-full mt-2 z-50 w-80 rounded-xl border border-white/10 bg-neutral-950 p-3 shadow-xl shadow-black/40 animate-fade-in-up">
+ <div className="absolute end-0 top-full mt-2 z-modal w-80 rounded-xl border border-white/10 bg-neutral-950 p-3 shadow-xl shadow-black/40 animate-fade-in-up">
  <div className="mb-2 flex items-center justify-between px-1">
  <span className="text-sm font-bold text-white">
  {dict.notifications.title}
@@ -553,7 +553,7 @@ export default function NotificationBell({ className }: { className?: string } =
  {/* Toast per gli eventi arrivati mentre la tab è attiva (solo il tab col
  focus li mostra: gli altri aggiornano badge e titolo). */}
  {toasts.length > 0 && (
- <div className="fixed bottom-4 end-4 z-[70] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2" aria-live="polite">
+ <div className="fixed bottom-4 end-4 z-toast flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2" aria-live="polite">
  {toasts.map((n) => (
  <button
  key={n.id}

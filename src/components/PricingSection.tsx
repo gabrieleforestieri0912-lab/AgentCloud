@@ -201,7 +201,7 @@ export default function PricingSection() {
       {/* Sfumatura appena percepibile: la sezione si stacca dal bianco/nero
           senza raggi né bordi. Assoluta, quindi non muove nulla. */}
       <div aria-hidden="true" className="decor-wash absolute inset-0" />
-      <div className="relative z-10">
+      <div className="relative z-content">
         <PricingPlans decor />
       </div>
     </section>

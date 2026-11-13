@@ -129,7 +129,7 @@ export default async function BundleDetailPage({ params }: Props) {
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
  />
- <main id="main-content" className="relative z-10 flex-1">
+ <main id="main-content" className="relative z-content flex-1">
  <Navbar marketplaceAgents={navAgents} />
  <BundleDetailClient bundle={bundle} />
  </main>

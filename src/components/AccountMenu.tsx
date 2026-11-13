@@ -216,7 +216,7 @@ export default function AccountMenu({
  aria-label={dict.chat.close}
  tabIndex={-1}
  onClick={close}
- className="fixed inset-0 z-40 cursor-default bg-black/20 backdrop-blur-[1px]"
+ className="fixed inset-0 z-header cursor-default bg-black/20 backdrop-blur-[1px]"
  />
 
  <div
@@ -226,7 +226,7 @@ export default function AccountMenu({
  ? { insetInlineStart: sidebarWidth + 12 }
  : undefined
  }
- className={`fixed z-50 w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-secondary-950 p-4 text-white shadow-2xl shadow-black/80 animate-scaleUp ${
+ className={`fixed z-modal w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-secondary-950 p-4 text-white shadow-2xl shadow-black/80 animate-scaleUp ${
  position === "top-right"
  ? "top-16 right-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto"
  : "left-[268px] bottom-4 max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"

@@ -164,7 +164,7 @@ function CsvView({ content }: { content: string }) {
  return (
  <div className="max-h-full overflow-auto rounded-xl border border-white/10">
  <table className="w-full border-collapse text-start text-xs">
- <thead className="sticky top-0 z-10 bg-neutral-900">
+ <thead className="sticky top-0 z-content bg-neutral-900">
  <tr>
  {table.headers.map((header, i) => (
  <th
@@ -534,7 +534,7 @@ export default function PreviewPanel({
  // `inset-x-0 z-10` e coprirebbe i pulsanti di questo pannello; inoltre su
  // desktop il pannello scende sotto la barra della chat (lg:mt-14) così
  // l'intestazione non si confonde con i pulsanti in alto.
- className="relative z-20 flex w-full shrink-0 flex-col border-s border-white/10 bg-neutral-950 max-lg:h-full max-lg:w-full max-lg:border-l-0 lg:mt-14"
+ className="relative z-sticky flex w-full shrink-0 flex-col border-s border-white/10 bg-neutral-950 max-lg:h-full max-lg:w-full max-lg:border-l-0 lg:mt-14"
  >
  {/* Maniglia di ridimensionamento (solo desktop). */}
  <div
@@ -667,9 +667,9 @@ export default function PreviewPanel({
  aria-label={labels.close}
  tabIndex={-1}
  onClick={() => setMenuOpen(false)}
- className="fixed inset-0 z-10 cursor-default"
+ className="fixed inset-0 z-content cursor-default"
  />
- <div className="absolute end-0 top-9 z-20 w-52 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl shadow-black/60">
+ <div className="absolute end-0 top-9 z-sticky w-52 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl shadow-black/60">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}

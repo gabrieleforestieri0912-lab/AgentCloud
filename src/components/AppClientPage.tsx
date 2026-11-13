@@ -53,7 +53,7 @@ export default function AppClientPage({
 
  <Navbar />
 
- <section className="relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+ <section className="relative z-content mx-auto max-w-5xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
  <Link
  href="/apps"
  className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-neutral-400 hover:text-white"

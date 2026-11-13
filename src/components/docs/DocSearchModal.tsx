@@ -56,7 +56,7 @@ export default function DocSearchModal({
  role="dialog"
  aria-modal="true"
  aria-label="Search Documentation"
- className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 bg-black/75 backdrop-blur-sm p-4 animate-fadeIn"
+ className="fixed inset-0 z-modal flex items-start justify-center pt-20 sm:pt-28 bg-black/75 backdrop-blur-sm p-4 animate-fadeIn"
  onClick={onClose}
  >
  <div

@@ -738,12 +738,12 @@ export default function OnboardingClient({
  <GlowOrb className="-z-10 bottom-[-10%] end-[-8%] h-[420px] w-[680px]" tone="cyan" />
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[220px] w-full opacity-60" />
 
- <a href="#onboard-screen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white">
+ <a href="#onboard-screen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-modal focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white">
  Salta al contenuto
  </a>
 
  {/* Barra di progresso: si riempie con una molla, non a scatti */}
- <div className="fixed start-0 end-0 top-0 z-40">
+ <div className="fixed start-0 end-0 top-0 z-header">
  <div className="h-1.5 w-full bg-white/5">
  <motion.div
  className="h-full bg-gradient-to-r from-brand-500 to-brand-300"
@@ -782,7 +782,7 @@ export default function OnboardingClient({
  <main
  id="onboard-screen"
  data-onboard-screen="true"
- className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-44 pt-36"
+ className="relative z-content mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-44 pt-36"
  style={{ minHeight: "100dvh" }}
  >
  <AnimatePresence mode="wait" custom={direction}>
@@ -801,7 +801,7 @@ export default function OnboardingClient({
  </main>
 
  {/* Footer: indietro / avanti — sticky, rispetta la safe-area mobile */}
- <footer className="fixed bottom-0 start-0 end-0 z-40 border-t border-white/5 bg-neutral-950/90 backdrop-blur">
+ <footer className="fixed bottom-0 start-0 end-0 z-header border-t border-white/5 bg-neutral-950/90 backdrop-blur">
  <div
  className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3"
  style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}

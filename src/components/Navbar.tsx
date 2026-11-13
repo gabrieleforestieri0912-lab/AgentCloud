@@ -342,7 +342,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  return (
  <>
  <header
- className="fixed start-0 end-0 top-0 z-50"
+ className="fixed start-0 end-0 top-0 z-modal"
  >
  <div
  className={
@@ -425,7 +425,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  typeof document !== "undefined" &&
  createPortal(
  <div
- className="fixed z-[60]"
+ className="fixed z-dropdown"
  style={{
  left: panelPos.left,
  top: panelPos.top,
@@ -608,7 +608,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  )}
  </button>
  {userMenuOpen && (
- <div className="absolute end-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-xl"
+ <div className="absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-xl"
  >
  <div className="px-3 py-2">
  <p className="truncate text-sm font-bold text-white">

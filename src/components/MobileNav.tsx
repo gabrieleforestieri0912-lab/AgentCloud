@@ -262,13 +262,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
  onClick={() => setIsOpen(false)}
- className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
+ className="fixed inset-0 z-modal bg-black/60 backdrop-blur-sm lg:hidden"
  />
 
  {/* Menu panel */}
  <motion.div
  {...panel("100%", 0.3)}
- className="fixed inset-y-0 end-0 z-50 h-dvh w-80 max-w-[85vw] bg-neutral-950 border-s border-white/10 lg:hidden overflow-y-auto"
+ className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[85vw] bg-neutral-950 border-s border-white/10 lg:hidden overflow-y-auto"
  >
  {/* Header */}
  <div className="flex items-center justify-between border-b border-white/10 p-4">

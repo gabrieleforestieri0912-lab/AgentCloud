@@ -56,7 +56,7 @@ export function Inline({ segments }: { segments: InlineSegment[] }) {
  target="_blank"
  rel="noopener noreferrer nofollow"
  onClick={(e) => e.stopPropagation()}
- className="relative z-10 font-semibold text-brand-300 underline decoration-brand-400/40 underline-offset-2 break-all hover:text-brand-200 cursor-pointer"
+ className="relative z-content font-semibold text-brand-300 underline decoration-brand-400/40 underline-offset-2 break-all hover:text-brand-200 cursor-pointer"
  >
  {seg.label}
  </a>
@@ -350,7 +350,7 @@ function CodeBlock({
  {onCodeComment && activeIdx !== null && activeIdx < lines.length && barPos && (
  <div
  onMouseDown={(e) => e.stopPropagation()}
- className="absolute z-20 flex min-w-[220px] items-center gap-2 rounded-lg border border-white/10 bg-neutral-900 px-2.5 py-1.5 shadow-xl"
+ className="absolute z-sticky flex min-w-[220px] items-center gap-2 rounded-lg border border-white/10 bg-neutral-900 px-2.5 py-1.5 shadow-xl"
  style={{
  top: barPos.top,
  left: barPos.left,
@@ -566,7 +566,7 @@ export default function MarkdownText({
  window.getSelection()?.removeAllRanges();
  onReply(t);
  }}
- className="fixed z-30 -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full bg-neutral-800 border border-white/10 px-3 py-1.5 text-xs font-bold text-white shadow-xl hover:bg-neutral-700"
+ className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full bg-neutral-800 border border-white/10 px-3 py-1.5 text-xs font-bold text-white shadow-xl hover:bg-neutral-700"
  style={{ top: sel.top - 8, insetInlineStart: sel.left }}
  >
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

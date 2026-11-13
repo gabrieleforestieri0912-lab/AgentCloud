@@ -3420,12 +3420,12 @@ export default function ChatInterface({
  <button
  type="button"
  aria-label={dict.chat.close}
- className="fixed inset-0 z-40 cursor-default"
+ className="fixed inset-0 z-header cursor-default"
  onClick={() => setShowAgentPicker(false)}
  />
  <div
  ref={agentDropdownRef}
- className={`absolute bottom-full z-50 mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 bg-neutral-800 shadow-2xl shadow-black/60 overflow-x-hidden overflow-y-auto max-h-[min(24rem,calc(100dvh-8rem))] ${
+ className={`absolute bottom-full z-modal mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 bg-neutral-800 shadow-2xl shadow-black/60 overflow-x-hidden overflow-y-auto max-h-[min(24rem,calc(100dvh-8rem))] ${
  align === "right" ? "right-0" : "left-0"
  }`}
  >
@@ -3610,7 +3610,7 @@ export default function ChatInterface({
  {/* Overlay sidebar mobile */}
  {mobileSidebarVisible && (
  <div
- className="fixed inset-0 bg-black/60 z-20 lg:hidden"
+ className="fixed inset-0 bg-black/60 z-sticky lg:hidden"
  onClick={() => setMobileSidebarOpen(false)}
  />
  )}
@@ -3622,7 +3622,7 @@ export default function ChatInterface({
  {sidebarPeekable && (
  <div
  aria-hidden
- className="hidden lg:block fixed inset-y-0 start-0 z-30 w-3"
+ className="hidden lg:block fixed inset-y-0 start-0 z-panel w-3"
  onMouseEnter={() => setSidebarPeek(true)}
  />
  )}
@@ -3867,12 +3867,12 @@ export default function ChatInterface({
  <>
  <button
  aria-label={dict.chat.close}
- className="fixed inset-0 z-40 cursor-default"
+ className="fixed inset-0 z-header cursor-default"
  onClick={(e) => { e.stopPropagation(); setConversationMenuId(null); }}
  />
  <div
  role="menu"
- className="absolute end-0 top-full z-50 mt-1 w-44 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-full z-modal mt-1 w-44 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  <button
  role="menuitem"
@@ -4032,7 +4032,7 @@ export default function ChatInterface({
  tabIndex={0}
  onPointerDown={sidebarResize.startResize}
  onKeyDown={sidebarResize.onKeyDown}
- className={`absolute inset-y-0 end-0 z-40 w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 ${
+ className={`absolute inset-y-0 end-0 z-header w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 ${
  sidebarVisible ? "hidden lg:block" : "hidden"
  } ${sidebarResize.dragging ? "bg-brand-500/40" : "hover:bg-brand-500/20"}`}
  />
@@ -4048,7 +4048,7 @@ export default function ChatInterface({
  In modalità Ghost il gradiente di sfondo diventa viola e il
  titolo è accompagnato dall'etichetta "non verrà salvata". */}
  <div
- className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-1 bg-gradient-to-b ${
+ className={`absolute inset-x-0 top-0 z-content flex items-center justify-between gap-1 bg-gradient-to-b ${
  isGhostMode
  ? "from-[#12101c] via-[#12101c]/70 to-transparent"
  : "from-neutral-900 via-neutral-900/70 to-transparent"
@@ -4167,7 +4167,7 @@ export default function ChatInterface({
  In modalità Ghost il bottone di riapertura non c'è: la sidebar
  resta nascosta finché la modalità è attiva. */}
  {!sidebarVisible && (
- <div className="hidden lg:flex absolute start-3 top-3 z-10 items-center gap-2">
+ <div className="hidden lg:flex absolute start-3 top-3 z-content items-center gap-2">
  <Link
  href="/"
  className="flex items-center gap-2 rounded-lg transition-opacity hover:opacity-80"
@@ -4391,13 +4391,13 @@ export default function ChatInterface({
  <div className="relative">
  <button
  type="button"
- className="fixed inset-0 z-30 cursor-default"
+ className="fixed inset-0 z-panel cursor-default"
  aria-label={dict.chat.close}
  onClick={() => setChatsFilterOpen(false)}
  />
  <div
  role="menu"
- className="absolute end-0 top-1 z-40 w-48 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-1 z-header w-48 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  {(
  [
@@ -5098,7 +5098,7 @@ export default function ChatInterface({
  <div
  data-onboard="chat-input"
  ref={composerRef}
- className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-neutral-900 via-neutral-900/85 to-transparent px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-6"
+ className="absolute inset-x-0 bottom-0 z-content bg-gradient-to-t from-neutral-900 via-neutral-900/85 to-transparent px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-6"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -5220,7 +5220,7 @@ export default function ChatInterface({
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: 8 }}
- className="absolute bottom-full start-1/2 z-20 mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-neutral-800/95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-neutral-800/95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  <ArrowDown size={16} />
  </motion.button>
@@ -5280,7 +5280,7 @@ export default function ChatInterface({
  const conv = conversations.find((c) => c.id === shareConvId);
  if (!conv) return null;
  return (
- <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={dict.chat.shareTitle}>
+ <div className="fixed inset-0 z-modal flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={dict.chat.shareTitle}>
  <button
  type="button"
  aria-label={dict.chat.close}
@@ -5359,7 +5359,7 @@ export default function ChatInterface({
  })()}
  {/* Modale crea/modifica progetto */}
  {projectModal && (
- <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={dict.chat.projects}>
+ <div className="fixed inset-0 z-modal flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={dict.chat.projects}>
  <button
  type="button"
  aria-label={dict.chat.close}
@@ -5477,7 +5477,7 @@ export default function ChatInterface({
  )}
  {chatSearchOpen && (
  <div
- className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[10vh]"
+ className="fixed inset-0 z-modal flex items-start justify-center px-4 pt-[10vh]"
  role="dialog"
  aria-modal="true"
  >

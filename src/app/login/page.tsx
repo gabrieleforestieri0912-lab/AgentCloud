@@ -416,7 +416,7 @@ export default function LoginPage() {
  </aside>
 
  {/* Pannello di accesso */}
- <section className="relative z-10 flex flex-1 flex-col px-6 py-6 sm:px-10 lg:px-12 xl:px-16">
+ <section className="relative z-content flex flex-1 flex-col px-6 py-6 sm:px-10 lg:px-12 xl:px-16">
  {/* In alto: logo compatto sotto lg, link alla home sempre a destra */}
  <div className="flex items-center gap-3">
  <Link href="/" className="group flex items-center gap-2.5 lg:hidden">

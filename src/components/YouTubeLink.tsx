@@ -91,7 +91,7 @@ export default function YouTubeLink({ url, label }: { url: string; label: string
  target="_blank"
  rel="noopener noreferrer nofollow"
  onClick={(e) => e.stopPropagation()}
- className="relative z-10 font-semibold text-brand-300 underline decoration-brand-400/40 underline-offset-2 break-all hover:text-brand-200 cursor-pointer"
+ className="relative z-content font-semibold text-brand-300 underline decoration-brand-400/40 underline-offset-2 break-all hover:text-brand-200 cursor-pointer"
  >
  ▶ {label}
  </a>
@@ -104,7 +104,7 @@ export default function YouTubeLink({ url, label }: { url: string; label: string
  target="_blank"
  rel="noopener noreferrer nofollow"
  onClick={(e) => e.stopPropagation()}
- className="group relative z-10 my-1 flex w-full max-w-md items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-start no-underline transition-colors hover:border-brand-500/40 hover:bg-white/[0.06] cursor-pointer"
+ className="group relative z-content my-1 flex w-full max-w-md items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-start no-underline transition-colors hover:border-brand-500/40 hover:bg-white/[0.06] cursor-pointer"
  >
  <span className="relative block h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-neutral-900">
  {video.thumbnail ? (

@@ -58,12 +58,12 @@ export default function AgentCard({
  )}
 
  {owned && isAgentAvailable ? (
- <div className="absolute end-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-300">
+ <div className="absolute end-4 top-4 z-content flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-300">
  <CheckCircle2 size={12} />
  {dict.agentDetail.alreadyPurchased}
  </div>
  ) : (!isAgentAvailable || comingSoonTag) && (
- <div className="absolute end-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-400">
+ <div className="absolute end-4 top-4 z-content flex items-center gap-1.5 rounded-full bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-400">
  <Clock size={12} />
  {dict.common.comingSoon}
  </div>
@@ -147,7 +147,7 @@ export default function AgentCard({
  </div>
 
  {isAgentAvailable && (
- <div className="relative z-20 mt-4">
+ <div className="relative z-sticky mt-4">
  <AddToCartButton slug={agent.slug} className="w-full justify-center py-2.5 text-sm" />
  </div>
  )}

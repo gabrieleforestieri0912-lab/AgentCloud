@@ -72,7 +72,7 @@ export default async function AgentsPage() {
 
  <Navbar marketplaceAgents={navAgents} />
 
- <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+ <section className="relative z-content px-4 pb-16 pt-28 sm:px-6 lg:px-8">
  <div className="mx-auto w-full max-w-6xl 3xl:max-w-[1400px]">
  <div className="mb-12 max-w-xl">
  <p className="text-sm font-semibold text-brand-400">

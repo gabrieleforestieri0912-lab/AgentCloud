@@ -98,7 +98,7 @@ export default function NotFound() {
 
  <Navbar />
 
- <main className="relative z-10 flex flex-1 items-center justify-center px-4 pt-28 pb-20 sm:px-6">
+ <main className="relative z-content flex flex-1 items-center justify-center px-4 pt-28 pb-20 sm:px-6">
  <div className="mx-auto w-full max-w-xl text-center">
  {/* Logo AgentCloud trasparente con animazione di fluttuazione */}
  <div className="relative mb-6 flex justify-center">

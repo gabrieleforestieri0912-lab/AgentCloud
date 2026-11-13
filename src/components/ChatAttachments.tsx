@@ -254,7 +254,7 @@ export function AttachmentChips({
 export function DropHint({ visible, text }: { visible: boolean; text: string }) {
  if (!visible) return null;
  return (
- <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-brand-400 bg-brand-500/15 backdrop-blur-[1px]">
+ <div className="pointer-events-none absolute inset-0 z-content flex items-center justify-center rounded-2xl border-2 border-dashed border-brand-400 bg-brand-500/15 backdrop-blur-[1px]">
  <p className="text-sm font-semibold text-white px-4 text-center">{text}</p>
  </div>
  );

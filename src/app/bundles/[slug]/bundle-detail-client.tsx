@@ -158,7 +158,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  <button
  key={p}
  onClick={() => setPeriod(p)}
- className={`relative z-10 flex-1 rounded-lg px-3 py-2.5 text-xs font-bold transition-colors duration-200 ${
+ className={`relative z-content flex-1 rounded-lg px-3 py-2.5 text-xs font-bold transition-colors duration-200 ${
  period === p ? "text-white" : "text-neutral-400 hover:text-white"
  }`}
  >

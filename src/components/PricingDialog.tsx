@@ -96,7 +96,7 @@ export default function PricingDialog({
           role="dialog"
           aria-modal="true"
           aria-label={`${copy.badge} — ${copy.titleA} ${copy.titleB}`}
-          className="fixed inset-0 z-[80] flex flex-col"
+          className="fixed inset-0 z-dialog flex flex-col"
         >
           {/* Backdrop: clic fuori chiude. È un bottone solo per il pointer,
               non entra nel tab order (il dialog ha la sua X). */}
@@ -114,7 +114,7 @@ export default function PricingDialog({
             className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-neutral-950 shadow-2xl"
           >
             {/* Barra superiore con la X, fissa sopra il contenuto che scorre */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-end bg-gradient-to-b from-neutral-950 via-neutral-950/80 to-transparent p-3 sm:p-4">
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-content flex justify-end bg-gradient-to-b from-neutral-950 via-neutral-950/80 to-transparent p-3 sm:p-4">
               <button
                 ref={closeRef}
                 type="button"

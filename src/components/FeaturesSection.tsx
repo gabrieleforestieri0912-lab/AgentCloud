@@ -41,7 +41,7 @@ export default function FeaturesSection() {
        pagina tra la hero e la banda scura finale. */}
    <div aria-hidden="true" className="decor-mesh absolute inset-0" />
    <Grain />
-   <div className="relative z-10 mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+   <div className="relative z-content mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
     <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
      <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
       {ft.titleA} {ft.titleB}

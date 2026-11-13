@@ -60,7 +60,7 @@ export default async function BundlesPage() {
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
  />
- <main id="main-content" className="relative z-10 flex-1">
+ <main id="main-content" className="relative z-content flex-1">
  <Navbar marketplaceAgents={navAgents} />
  <section className="px-4 pb-16 pt-28 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">

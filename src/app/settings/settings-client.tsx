@@ -358,7 +358,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </div>
 
  {/* Bottone unico sticky */}
- <div className="sticky bottom-4 z-20 mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-neutral-900/95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
+ <div className="sticky bottom-4 z-sticky mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-neutral-900/95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
  <p className="hidden text-sm font-semibold text-neutral-400 sm:block">
  {dict.chat.settingsAllChangesSaved}
  </p>

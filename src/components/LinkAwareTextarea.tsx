@@ -151,7 +151,7 @@ export default function LinkAwareTextarea({
  <div
  ref={mirrorRef}
  aria-hidden="true"
- className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+ className="pointer-events-none absolute inset-0 z-content overflow-hidden"
  >
  {segments.map((seg, index) => {
  if (seg.type === "code") {

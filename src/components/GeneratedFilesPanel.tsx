@@ -127,7 +127,7 @@ function CsvBlock({ content }: { content: string }) {
  return (
  <div className="max-h-full overflow-auto rounded-xl border border-white/10">
  <table className="w-full border-collapse text-start text-xs">
- <thead className="sticky top-0 z-10 bg-neutral-900">
+ <thead className="sticky top-0 z-content bg-neutral-900">
  <tr>
  {table.headers.map((h, i) => (
  <th
@@ -254,9 +254,9 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  tabIndex={-1}
  aria-label={labels.close}
  onClick={() => setMenuOpen(false)}
- className="fixed inset-0 z-10 cursor-default"
+ className="fixed inset-0 z-content cursor-default"
  />
- <div className="absolute end-0 top-9 z-20 w-48 rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl">
+ <div className="absolute end-0 top-9 z-sticky w-48 rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}

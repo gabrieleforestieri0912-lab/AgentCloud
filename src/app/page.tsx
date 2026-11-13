@@ -19,7 +19,7 @@ export default function Home() {
  <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-neutral-950">
  <main
  id="main-content"
- className="relative z-10"
+ className="relative z-content"
  >
  <Navbar />
  <HeroSection />

@@ -216,7 +216,7 @@ export default function SettingsDialog({
  "absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors";
 
  return createPortal(
- <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+ <div className="fixed inset-0 z-toast flex items-center justify-center p-4">
  <button
  type="button"
  aria-label={dict.chat.close}

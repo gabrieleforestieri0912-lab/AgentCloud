@@ -79,7 +79,7 @@ export default async function SkillsPage() {
  </div>
 
  <Navbar />
- <section className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+ <section className="relative z-content px-4 pb-16 pt-28 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
  {/* Hero */}
  <div className="mb-10 text-center">

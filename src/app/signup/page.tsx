@@ -146,7 +146,7 @@ export default function SignupPage() {
  </div>
 
  {/* Header superiore con logo e link alla home */}
- <div className="relative z-10 mb-6 flex w-full max-w-md items-center justify-between">
+ <div className="relative z-content mb-6 flex w-full max-w-md items-center justify-between">
  <Link href="/" className="flex items-center gap-2.5 group">
  <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/90 p-1.5 shadow-lg shadow-black/40 transition-transform group-">
  <Image
@@ -171,7 +171,7 @@ export default function SignupPage() {
  </div>
 
  {/* Card centrale in stile dark glassmorphic AgentCloud */}
- <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-neutral-900/70 p-7 shadow-2xl backdrop-blur-2xl sm:p-9">
+ <div className="relative z-content w-full max-w-md rounded-2xl border border-white/10 bg-neutral-900/70 p-7 shadow-2xl backdrop-blur-2xl sm:p-9">
  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
  {a.signup.title}
  </h1>
