@@ -2,6 +2,21 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-13-arabic-reads-right-to-left",
+    date: "November 13, 2026",
+    isoDate: "2026-11-13",
+    title: "The Site Now Reads Right to Left in Arabic",
+    summary:
+      "Arabic was announced but never implemented: the page was still drawn from the left, with the menu on the wrong side and the text against the reading direction. Now the whole interface follows the language.",
+    tags: ["Fixed"],
+    changes: [
+      {
+        text: "In Arabic the menu, the headings and the buttons now sit on the right, the way an Arabic reader expects: before the page kept the left-to-right layout.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-12-readable-text-and-fixed-surfaces",
     date: "November 12, 2026",
     isoDate: "2026-11-12",
