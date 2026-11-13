@@ -8,10 +8,10 @@
      utility di colore: cosi' il tema chiaro non e' piu' uno strato di
      riparzione da aggiornare a mano, ma un cambio di valori.
      Le utility scritte a mano restano valide per il codice esistente. */
-  --surface: #0b0b0c;
+  --surface: #0a0a0a;
   --surface-raised: #171717;
   --surface-sunken: #000000;
-  --ink: #f5f5f5;
+  --ink: #ffffff;
   --ink-muted: #a3a3a3;
   --ink-subtle: #8f8f8f;
   --line: rgba(255, 255, 255, 0.1);
