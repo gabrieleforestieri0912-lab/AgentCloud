@@ -235,10 +235,10 @@ export default function AgentChatPage() {
  <div className="min-h-dvh bg-neutral-950 flex items-center justify-center">
  <div className="text-center">
  <Bot size={48} className="mx-auto text-neutral-600 mb-4" />
- <h1 className="text-2xl font-bold text-white mb-2">
+ <h1 className="text-2xl font-bold text-[var(--ink)] mb-2">
  {dict.agentChat.notFoundTitle}
  </h1>
- <p className="text-neutral-400">
+ <p className="text-[var(--ink-muted)]">
  {dict.agentChat.notFoundSubtitle}
  </p>
  </div>
@@ -251,11 +251,11 @@ export default function AgentChatPage() {
  <header className="border-b border-white/5 bg-neutral-900/50 backdrop-blur-sm px-6 py-3 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <div className="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center">
- <Bot size={18} className="text-white" />
+ <Bot size={18} className="text-[var(--ink)]" />
  </div>
  <div>
- <h1 className="text-sm font-bold text-white">{agent.name}</h1>
- <p className="text-xs text-neutral-500">{agent.model}</p>
+ <h1 className="text-sm font-bold text-[var(--ink)]">{agent.name}</h1>
+ <p className="text-xs text-[var(--ink-faint)]">{agent.model}</p>
  </div>
  </div>
  </header>
@@ -268,15 +268,15 @@ export default function AgentChatPage() {
  {messages.length === 0 ? (
  <div className="flex flex-col items-center justify-center h-full text-center py-20">
  <div className="w-16 h-16 bg-brand-500 rounded-2xl flex items-center justify-center shadow-lg shadow-brand-500/20 mb-5">
- <Cloud size={32} className="text-white" />
+ <Cloud size={32} className="text-[var(--ink)]" />
  </div>
- <h2 className="text-xl font-bold text-white mb-2">{agent.name}</h2>
- <p className="text-sm text-neutral-400 max-w-md">
+ <h2 className="text-xl font-bold text-[var(--ink)] mb-2">{agent.name}</h2>
+ <p className="text-sm text-[var(--ink-muted)] max-w-md">
  {agent.description}
  </p>
  <div className="mt-6 flex items-center gap-2 px-4 py-2 bg-neutral-900 rounded-full border border-white/5">
  <Sparkles size={14} className="text-brand-400" />
- <span className="text-xs text-neutral-500">
+ <span className="text-xs text-[var(--ink-faint)]">
  {dict.agentChat.startTyping}
  </span>
  </div>
@@ -289,7 +289,7 @@ export default function AgentChatPage() {
  >
  {msg.role === "assistant" && (
  <div className="w-8 h-8 rounded-xl bg-brand-500 flex items-center justify-center shrink-0 shadow-lg shadow-brand-500/10">
- <Bot size={14} className="text-white" />
+ <Bot size={14} className="text-[var(--ink)]" />
  </div>
  )}
  <div
@@ -314,7 +314,7 @@ export default function AgentChatPage() {
  {msg.toolCalls.map((tool, j) => (
  <div
  key={j}
- className="flex items-center gap-2 text-xs text-neutral-400"
+ className="flex items-center gap-2 text-xs text-[var(--ink-muted)]"
  >
  {tool.status === "running" ? (
  <Loader2
@@ -403,7 +403,7 @@ export default function AgentChatPage() {
  </div>
  {msg.role === "user" && (
  <div className="w-8 h-8 rounded-xl bg-neutral-700 flex items-center justify-center shrink-0">
- <User size={14} className="text-white" />
+ <User size={14} className="text-[var(--ink)]" />
  </div>
  )}
  </div>
@@ -450,7 +450,7 @@ export default function AgentChatPage() {
  onPaste={attach.makePaste(attachLabels)}
  placeholder={t(dict.agentChat.messagePlaceholder, { name: agent.name })}
  rows={1}
- className="flex-1 bg-transparent text-sm text-white placeholder-neutral-500 resize-none outline-none min-h-6 max-h-30 leading-relaxed"
+ className="flex-1 bg-transparent text-sm text-[var(--ink)] placeholder-neutral-500 resize-none outline-none min-h-6 max-h-30 leading-relaxed"
  style={{ fieldSizing: "content" } as React.CSSProperties}
  disabled={isRunning}
  />
@@ -459,7 +459,7 @@ export default function AgentChatPage() {
  disabled={
  (!input.trim() && attach.attachments.length === 0) || isRunning
  }
- className="w-9 h-9 rounded-xl flex items-center justify-center bg-brand-500 text-white hover:bg-brand-400 disabled:bg-neutral-700 disabled:text-neutral-500 transition-colors shrink-0 disabled:cursor-not-allowed"
+ className="w-9 h-9 rounded-xl flex items-center justify-center bg-brand-500 text-[var(--ink)] hover:bg-brand-400 disabled:bg-neutral-700 disabled:text-[var(--ink-faint)] transition-colors shrink-0 disabled:cursor-not-allowed"
  >
  {isRunning ? (
  <Loader2 size={16} className="animate-spin" />

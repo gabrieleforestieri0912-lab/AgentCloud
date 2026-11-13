@@ -147,7 +147,7 @@ export default function PluginsCatalog({
  suggestions={suggestions}
  placeholder={dict.searchPlaceholder}
  wrapperClassName="flex-1"
- inputClassName="w-full rounded-lg border border-white/10 bg-neutral-900 px-3 py-2 text-[13px] font-semibold text-white placeholder-neutral-500 outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ inputClassName="w-full rounded-lg border border-white/10 bg-neutral-900 px-3 py-2 text-[13px] font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
 
  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:flex">
@@ -212,7 +212,7 @@ export default function PluginsCatalog({
  </div>
 
  <div className="mt-2 flex flex-wrap items-center gap-3">
- <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-neutral-400">
+ <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-[var(--ink-muted)]">
  <input
  type="checkbox"
  checked={onlyLive}
@@ -230,7 +230,7 @@ export default function PluginsCatalog({
  {dict.clearFilters}
  </button>
  )}
- <span className="ms-auto text-xs font-semibold text-neutral-500">
+ <span className="ms-auto text-xs font-semibold text-[var(--ink-faint)]">
  {t(dict.resultsCount, { count: filtered.length })}
  </span>
  </div>
@@ -238,12 +238,12 @@ export default function PluginsCatalog({
 
  {filtered.length === 0 ? (
  <div className="py-6 text-center">
- <p className="font-bold text-white">{dict.noResults}</p>
- <p className="mt-2 text-sm text-neutral-500">{dict.noResultsHint}</p>
+ <p className="font-bold text-[var(--ink)]">{dict.noResults}</p>
+ <p className="mt-2 text-sm text-[var(--ink-faint)]">{dict.noResultsHint}</p>
  <button
  type="button"
  onClick={clearAll}
- className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
+ className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.clearFilters}
  </button>
@@ -294,8 +294,8 @@ function PluginCard({
  <SkillIcon icon={plugin.icon} />
  </span>
  <div className="min-w-0 flex-1">
- <h3 className="font-bold leading-tight text-white">{plugin.name}</h3>
- <p className="mt-0.5 text-xs font-semibold text-neutral-500">
+ <h3 className="font-bold leading-tight text-[var(--ink)]">{plugin.name}</h3>
+ <p className="mt-0.5 text-xs font-semibold text-[var(--ink-faint)]">
  {t(dict.skillsCount, { count: plugin.skillCount })}
  </p>
  </div>
@@ -309,7 +309,7 @@ function PluginCard({
  )}
  </div>
 
- <p className="mt-3 text-sm leading-6 text-neutral-400">{plugin.tagline}</p>
+ <p className="mt-3 text-sm leading-6 text-[var(--ink-muted)]">{plugin.tagline}</p>
 
  {/* Agenti consigliati: solo i primary, per non affollare la card */}
  {primaryAgents.length > 0 && (
@@ -353,14 +353,14 @@ function PluginCard({
  <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
  <Link
  href={`/plugins/${plugin.slug}`}
- className="inline-flex flex-1 items-center justify-center rounded-full bg-brand-500 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex flex-1 items-center justify-center rounded-full bg-brand-500 px-3 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.detail}
  </Link>
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={t(dict.downloadAria, { name: plugin.name })}
- className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-white"
+ className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
  >
  <Download size={13} />
  .zip

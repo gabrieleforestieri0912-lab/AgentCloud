@@ -182,7 +182,7 @@ function MenuPanel({
  }}
  className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
  >
- <span className="flex h-4 w-4 shrink-0 items-center justify-center text-neutral-400">
+ <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
  </span>
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
@@ -204,11 +204,11 @@ function MenuPanel({
  onMouseEnter={() => setOpenSubmenu(item.id)}
  className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
  >
- <span className="flex h-4 w-4 shrink-0 items-center justify-center text-neutral-400">
+ <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
  </span>
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
- <ChevronRight size={14} className="shrink-0 text-neutral-500" />
+ <ChevronRight size={14} className="shrink-0 text-[var(--ink-faint)]" />
  </button>
  {open && (
  <div
@@ -238,12 +238,12 @@ function MenuPanel({
  }}
  className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
  >
- <span className="flex h-4 w-4 shrink-0 items-center justify-center text-neutral-400">
+ <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
  </span>
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
  {item.hint && (
- <span className="shrink-0 text-[11px] text-neutral-500">{item.hint}</span>
+ <span className="shrink-0 text-[11px] text-[var(--ink-faint)]">{item.hint}</span>
  )}
  </button>
  );
@@ -613,7 +613,7 @@ export default function ChatPlusMenu({
  title={labels.aria}
  aria-haspopup="menu"
  aria-expanded={open}
- className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-neutral-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98]"
+ className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-neutral-700 hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98]"
  >
  <Plus size={16} strokeWidth={2.25} />
  </button>
@@ -624,7 +624,7 @@ export default function ChatPlusMenu({
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).
  <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-white/10 bg-neutral-900/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
- <label className="mb-2 block text-[12px] font-semibold text-white">
+ <label className="mb-2 block text-[12px] font-semibold text-[var(--ink)]">
  {labels.linkRepoTitle}
  </label>
  <input
@@ -640,7 +640,7 @@ export default function ChatPlusMenu({
  placeholder={labels.linkRepoPlaceholder}
  // 16px: sotto quella soglia Safari iOS zooma il viewport al
  // focus, facendo "scattare" tutta l'app (menu poppers inclusi).
- className="w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-[16px] text-white outline-none placeholder-neutral-600 focus:border-brand-500/60"
+ className="w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-[16px] text-[var(--ink)] outline-none placeholder-neutral-600 focus:border-brand-500/60"
  />
  {repoError && <p className="mt-1.5 text-[11px] text-red-400">{repoError}</p>}
  {!githubConnected && (
@@ -661,7 +661,7 @@ export default function ChatPlusMenu({
  <button
  type="button"
  onClick={submitRepo}
- className="rounded-lg bg-brand-500 px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-brand-400"
+ className="rounded-lg bg-brand-500 px-3 py-1.5 text-[12px] font-semibold text-[var(--ink)] hover:bg-brand-400"
  >
  {labels.linkRepoConfirm}
  </button>

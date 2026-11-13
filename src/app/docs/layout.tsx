@@ -9,7 +9,7 @@ export default function DocsLayout({
  children: React.ReactNode;
 }) {
  return (
- <div className="relative min-h-dvh flex flex-col bg-neutral-950 text-white overflow-x-hidden">
+ <div className="relative min-h-dvh flex flex-col bg-neutral-950 text-[var(--ink)] overflow-x-hidden">
  {/* Background visual atmosphere */}
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />

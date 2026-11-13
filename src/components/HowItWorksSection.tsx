@@ -125,10 +125,10 @@ export default function HowItWorksSection() {
     <section id="come-funziona" className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
         <motion.div className="mx-auto max-w-3xl" {...reveal(16, 0.5)}>
-          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
             {hw.titleA} {hw.titleB}
           </h2>
-          <p className="mt-4 text-base leading-7 text-neutral-400">
+          <p className="mt-4 text-base leading-7 text-[var(--ink-muted)]">
             {hw.subtitle}
           </p>
         </motion.div>
@@ -293,7 +293,7 @@ function StepMock({
     >
       <div className="flex h-10 shrink-0 items-center gap-2 border-b border-white/5 px-4">
         <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-        <p className="truncate text-[11px] font-semibold text-white">{title}</p>
+        <p className="truncate text-[11px] font-semibold text-[var(--ink)]">{title}</p>
       </div>
       <div className="flex min-h-0 flex-1 items-center p-3 sm:p-5">
         {index === 0 && <PickMock agents={agents} />}
@@ -329,10 +329,10 @@ function PickMock({ agents }: { agents: Agent[] }) {
               <AgentIcon icon={agent.icon} brand={agent.brand} size={15} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[11px] font-semibold text-white">
+              <span className="block truncate text-[11px] font-semibold text-[var(--ink)]">
                 {agent.shortName}
               </span>
-              <span className="mt-0.5 block text-[10px] tabular-nums text-neutral-400">
+              <span className="mt-0.5 block text-[10px] tabular-nums text-[var(--ink-muted)]">
                 {formatPrice(agent.priceCents / 100)}
               </span>
             </span>
@@ -363,7 +363,7 @@ function ConnectMock() {
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white/[0.06] text-neutral-300">
             <Icon size={15} />
           </span>
-          <span className="flex-1 truncate text-[11px] font-semibold text-white">
+          <span className="flex-1 truncate text-[11px] font-semibold text-[var(--ink)]">
             {name}
           </span>
           <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-400">
@@ -379,13 +379,13 @@ function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
   return (
     <div className="w-full space-y-3">
       <div className="flex justify-end">
-        <p className="max-w-[88%] rounded-2xl rounded-br-sm bg-brand-500 px-3 py-1.5 text-[11px] leading-5 text-white">
+        <p className="max-w-[88%] rounded-2xl rounded-br-sm bg-brand-500 px-3 py-1.5 text-[11px] leading-5 text-[var(--ink)]">
           {demo.question}
         </p>
       </div>
 
       <div>
-        <p className="text-[10px] font-medium text-neutral-500">
+        <p className="text-[10px] font-medium text-[var(--ink-faint)]">
           {demo.bestSellers}
         </p>
         <ul className="mt-1.5 divide-y divide-white/5 rounded-lg border border-white/[0.06]">
@@ -394,7 +394,7 @@ function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
               key={product.name}
               className="flex items-center gap-2 px-2.5 py-1.5"
             >
-              <span className="flex-1 truncate text-[11px] font-semibold text-white">
+              <span className="flex-1 truncate text-[11px] font-semibold text-[var(--ink)]">
                 {product.name}
               </span>
               <span
@@ -406,7 +406,7 @@ function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
                   style={{ width: `${product.share}%` }}
                 />
               </span>
-              <span className="w-8 text-end text-[11px] tabular-nums text-neutral-400">
+              <span className="w-8 text-end text-[11px] tabular-nums text-[var(--ink-muted)]">
                 {product.price}
               </span>
             </li>
@@ -414,8 +414,8 @@ function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
         </ul>
 
         <div className="mt-2 hidden rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2 sm:block">
-          <p className="text-[10px] leading-4 text-neutral-400">{result}</p>
-          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2.5 py-1 text-[10px] font-semibold text-white">
+          <p className="text-[10px] leading-4 text-[var(--ink-muted)]">{result}</p>
+          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2.5 py-1 text-[10px] font-semibold text-[var(--ink)]">
             {demo.cart}
             <ArrowRight size={10} />
           </span>
@@ -441,7 +441,7 @@ function DashboardMock() {
             className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2.5"
           >
             <Icon size={13} className="text-brand-400" />
-            <p className="mt-2 text-base font-semibold tabular-nums text-white">
+            <p className="mt-2 text-base font-semibold tabular-nums text-[var(--ink)]">
               {value}
             </p>
           </div>

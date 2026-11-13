@@ -88,11 +88,11 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  <div
  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${bundle.accent} shadow-lg transition-transform duration-300 group- motion-reduce:transform-none`}
  >
- <AgentIcon icon={bundle.icon as Agent["icon"]} size={24} className="text-white" />
+ <AgentIcon icon={bundle.icon as Agent["icon"]} size={24} className="text-[var(--ink)]" />
  </div>
  <div className="min-w-0 flex-1">
  <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
- <span className="inline-flex max-w-[150px] shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-neutral-400">
+ <span className="inline-flex max-w-[150px] shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-[var(--ink-muted)]">
  {t(dict.agentsPage.agentsCount, { count: agents.length })}
  </span>
  <motion.span
@@ -104,8 +104,8 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  {bundle.badge}
  </motion.span>
  </div>
- <h3 className="truncate text-[17px] font-bold leading-tight text-white">{bundle.name}</h3>
- <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
+ <h3 className="truncate text-[17px] font-bold leading-tight text-[var(--ink)]">{bundle.name}</h3>
+ <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-faint)]">
  <Clock size={12} className="text-neutral-600" />
  {dict.bundleDetail.setupFast}
  </p>
@@ -113,8 +113,8 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </div>
 
  {/* Descrizione persuasiva */}
- <p className="relative line-clamp-2 text-sm font-bold leading-6 text-white">{bundle.description}</p>
- <p className="relative mt-2 line-clamp-2 text-xs leading-5 text-neutral-400">
+ <p className="relative line-clamp-2 text-sm font-bold leading-6 text-[var(--ink)]">{bundle.description}</p>
+ <p className="relative mt-2 line-clamp-2 text-xs leading-5 text-[var(--ink-muted)]">
  {bundle.longDescription.slice(0, 110)}...
  </p>
 
@@ -162,8 +162,8 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  className="relative"
  >
  <div className="flex items-baseline gap-1">
- <span className="text-3xl font-bold text-white">{formatPrice(monthlyPrice)}</span>
- <span className="text-sm font-semibold text-neutral-500">{periodLabel}</span>
+ <span className="text-3xl font-bold text-[var(--ink)]">{formatPrice(monthlyPrice)}</span>
+ <span className="text-sm font-semibold text-[var(--ink-faint)]">{periodLabel}</span>
  </div>
 
  {/* Savings badge — animated */}
@@ -181,7 +181,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  -{savingsPercent}%
  </span>
  {totalDisplay && (
- <span className="text-xs font-semibold text-neutral-500">
+ <span className="text-xs font-semibold text-[var(--ink-faint)]">
  {dict.bundleDetail.total}: {totalDisplay}
  </span>
  )}
@@ -200,7 +200,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
  transition={{ duration: 0.2 }}
- className="mt-2 text-xs font-semibold text-neutral-500"
+ className="mt-2 text-xs font-semibold text-[var(--ink-faint)]"
  >
  {dict.bundleDetail.priceWithoutBundle}: {formatMonthlyPrice(pricing.monthly)}
  </motion.p>
@@ -212,7 +212,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
 
  {/* Benefici: agenti inclusi */}
  <div className="relative mb-5 flex-1 rounded-xl border border-white/5 bg-neutral-800/40 p-3">
- <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-neutral-500">
+ <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Zap size={11} className="text-brand-400" />
  {dict.bundleDetail.includedAgents}
  </p>
@@ -239,12 +239,12 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  <AddBundleToCartButton bundleSlug={bundle.slug} period={period} className="w-full justify-center py-2.5 text-sm" />
  <Link
  href={`/bundles/${bundle.slug}`}
- className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.common.view}
  </Link>
  </div>
- <p className="mt-3 text-center text-xs font-semibold text-neutral-500">
+ <p className="mt-3 text-center text-xs font-semibold text-[var(--ink-faint)]">
  {dict.bundleDetail.noCommitmentDesc}
  </p>
  </div>

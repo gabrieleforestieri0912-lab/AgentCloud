@@ -53,15 +53,15 @@ export default function SubscribePaywallModal({
  <button
  onClick={onClose}
  aria-label={dict.common.close}
- className="touch-target absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+ className="touch-target absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-[var(--ink-muted)] hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={14} />
  </button>
  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
  <Lock size={18} />
  </div>
- <h3 className="text-lg font-bold text-white">{title}</h3>
- <p className="mt-2 text-sm leading-6 text-neutral-400">{desc}</p>
+ <h3 className="text-lg font-bold text-[var(--ink)]">{title}</h3>
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{desc}</p>
  <p className="mt-3 text-xs font-semibold text-amber-300">
  {dict.paywallModal.limitReached}
  {/* Anche qui il totale non è più sempre 5: con crediti referral
@@ -73,20 +73,20 @@ export default function SubscribePaywallModal({
  <div className="mt-6 flex flex-col gap-3">
  <Link
  href={subscribeHref}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white hover:bg-brand-400"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  <Sparkles size={16} />
  {ctaSubscribe}
  </Link>
  <Link
  href={plansHref}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-white/10"
  >
  {ctaView}
  </Link>
  <button
  onClick={onClose}
- className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
+ className="text-xs font-semibold text-[var(--ink-faint)] hover:text-neutral-300"
  >
  {dict.common.close}
  </button>

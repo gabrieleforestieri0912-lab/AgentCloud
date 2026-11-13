@@ -82,10 +82,10 @@ export default async function DashboardIntegrationsPage({
  <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
  <div className="mb-6">
- <h1 className="text-3xl font-bold tracking-tight text-white">
+ <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)]">
  {dict.dashboardIntegrations.title}
  </h1>
- <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">
+ <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">
  {dict.dashboardIntegrations.desc}
  </p>
  {/* Progress integrato — non un bottone guida a parte, ma il flusso stesso ti guida */}
@@ -119,10 +119,10 @@ export default async function DashboardIntegrationsPage({
  style={{ transform: `scaleX(${Math.min(1, Math.max(0, connectedCount / total))})` }}
  />
  </div>
- <p className="text-sm font-semibold text-white">
+ <p className="text-sm font-semibold text-[var(--ink)]">
  {connectedCount === 0 ? "Inizia dal primo: scegli un'app qui sotto e clicca Connetti — 2 minuti, senza codice." : connectedCount < total ? `${connectedCount} di ${total} connesse · prossimo: clicca Connetti sulla prossima card` : "Tutte connesse — prova gli agenti in chat."}
  </p>
- <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold text-white">{connectedCount}/{total}</span>
+ <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold text-[var(--ink)]">{connectedCount}/{total}</span>
  </div>
  );
  })()}
@@ -162,17 +162,17 @@ export default async function DashboardIntegrationsPage({
  <div>
  <div className="flex items-center gap-2">
  <Puzzle size={18} className="text-brand-400" aria-hidden />
- <h2 id="plugins-title" className="text-2xl font-bold tracking-tight text-white">
+ <h2 id="plugins-title" className="text-2xl font-bold tracking-tight text-[var(--ink)]">
  {skillDict.pluginsHeroTitle}
  </h2>
  </div>
- <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">
+ <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">
  {skillDict.pluginsHeroSubtitle}
  </p>
  </div>
  <Link
  href="/plugins"
- className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
+ className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
  >
  {skillDict.browsePlugins}
  <ArrowRight size={13} aria-hidden />
@@ -197,17 +197,17 @@ export default async function DashboardIntegrationsPage({
  <div>
  <div className="flex items-center gap-2">
  <GraduationCap size={18} className="text-brand-400" aria-hidden />
- <h2 id="skills-title" className="text-2xl font-bold tracking-tight text-white">
+ <h2 id="skills-title" className="text-2xl font-bold tracking-tight text-[var(--ink)]">
  {skillDict.heroTitle}
  </h2>
  </div>
- <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">
+ <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">
  {skillDict.heroSubtitle}
  </p>
  </div>
  <Link
  href="/skills"
- className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
+ className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
  >
  {skillDict.browseSkills}
  <ArrowRight size={13} aria-hidden />

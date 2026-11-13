@@ -57,7 +57,7 @@ function CataloguePreview() {
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
        <AgentIcon icon={agent.icon} brand={agent.brand} size={14} />
       </span>
-      <span className="min-w-0 flex-1 truncate text-xs font-bold text-white">
+      <span className="min-w-0 flex-1 truncate text-xs font-bold text-[var(--ink)]">
        {agent.name}
       </span>
       <span className="shrink-0 rounded-full bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-300">

@@ -57,7 +57,7 @@ export default async function DocsIndexPage() {
  <span>AgentCloud Documentation</span>
  </div>
 
- <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+ <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--ink)]">
  Build and scale with{" "}
  <span className="text-brand-400">
  Autonomous Agents
@@ -82,10 +82,10 @@ export default async function DocsIndexPage() {
  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 group- transition-transform">
  <Icon size={18} />
  </span>
- <h3 className="mt-4 text-sm font-bold text-white group-hover:text-brand-300">
+ <h3 className="mt-4 text-sm font-bold text-[var(--ink)] group-hover:text-brand-300">
  {item.title}
  </h3>
- <p className="mt-1 text-xs text-neutral-400 leading-relaxed">
+ <p className="mt-1 text-xs text-[var(--ink-muted)] leading-relaxed">
  {item.description}
  </p>
  </div>
@@ -100,7 +100,7 @@ export default async function DocsIndexPage() {
 
  {/* Explore by section */}
  <div className="mt-16">
- <h2 className="text-xl font-bold text-white tracking-tight mb-6">
+ <h2 className="text-xl font-bold text-[var(--ink)] tracking-tight mb-6">
  Documentation Sections
  </h2>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -121,18 +121,18 @@ export default async function DocsIndexPage() {
  >
  <div>
  <div className="flex items-center justify-between">
- <h3 className="text-base font-bold text-white group-hover:text-brand-300">
+ <h3 className="text-base font-bold text-[var(--ink)] group-hover:text-brand-300">
  {section.title}
  </h3>
- <span className="text-xs text-neutral-400 font-mono">
+ <span className="text-xs text-[var(--ink-muted)] font-mono">
  {sectionPages.length} {sectionPages.length === 1 ? "page" : "pages"}
  </span>
  </div>
- <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+ <p className="mt-2 text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
  {section.description}
  </p>
  </div>
- <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-neutral-400 group-hover:text-white transition-colors">
+ <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors">
  <span>View section</span>
  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
  </div>
@@ -149,14 +149,14 @@ export default async function DocsIndexPage() {
  <History size={14} />
  <span>Product Updates</span>
  </div>
- <h3 className="text-lg font-bold text-white">Looking for the latest features?</h3>
- <p className="text-xs sm:text-sm text-neutral-400 mt-1">
+ <h3 className="text-lg font-bold text-[var(--ink)]">Looking for the latest features?</h3>
+ <p className="text-xs sm:text-sm text-[var(--ink-muted)] mt-1">
  Check out our timeline of weekly agent releases, model enhancements, and bug fixes.
  </p>
  </div>
  <Link
  href="/changelog"
- className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-brand-400"
+ className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <span>View Changelog</span>
  <ArrowRight size={13} />

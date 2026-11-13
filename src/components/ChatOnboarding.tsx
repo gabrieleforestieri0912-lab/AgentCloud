@@ -281,25 +281,25 @@ export default function ChatOnboarding({ onComplete }: ChatOnboardingProps) {
  <div className="absolute w-3 h-3" style={getArrowStyle()} />
 
  {/* Content */}
- <h3 className="text-sm font-bold text-white mb-1.5">{current.title}</h3>
- <p className="text-xs text-neutral-400 mb-4 leading-relaxed">{current.desc}</p>
+ <h3 className="text-sm font-bold text-[var(--ink)] mb-1.5">{current.title}</h3>
+ <p className="text-xs text-[var(--ink-muted)] mb-4 leading-relaxed">{current.desc}</p>
 
  {/* Navigation */}
  <div className="flex items-center justify-between">
  <button
  onClick={handlePrev}
  disabled={isFirst}
- className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-neutral-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+ className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
  >
  <ChevronLeft size={12} />
  {dict.onboarding.back}
  </button>
- <span className="text-[10px] text-neutral-500">
+ <span className="text-[10px] text-[var(--ink-faint)]">
  {step + 1} / {steps.length}
  </span>
  <button
  onClick={handleNext}
- className="flex items-center gap-1 rounded-lg bg-brand-500 px-4 py-1.5 text-xs font-bold text-white hover:bg-brand-400 transition-colors"
+ className="flex items-center gap-1 rounded-lg bg-brand-500 px-4 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400 transition-colors"
  >
  {isLast ? dict.onboarding.start : dict.onboarding.next}
  {!isLast && <ChevronRight size={12} />}
@@ -309,7 +309,7 @@ export default function ChatOnboarding({ onComplete }: ChatOnboardingProps) {
  {/* Skip */}
  <button
  onClick={handleClose}
- className="absolute top-3 end-3 flex h-6 w-6 items-center justify-center rounded-full text-neutral-500 hover:text-white transition-colors"
+ className="absolute top-3 end-3 flex h-6 w-6 items-center justify-center rounded-full text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
  >
  <X size={12} />
  </button>

@@ -60,22 +60,22 @@ export default function FAQSection() {
  <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
  {/* Titolo e rimandi: colonna sinistra, appesa durante lo scroll */}
  <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
- <h2 className="max-w-sm text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h2 className="max-w-sm text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {dict.faq.titleA} {dict.faq.titleB}
  </h2>
- <p className="mt-6 text-sm leading-relaxed text-neutral-400">
+ <p className="mt-6 text-sm leading-relaxed text-[var(--ink-muted)]">
  {dict.faq.stillQuestions}
  </p>
  <div className="mt-3 flex flex-col items-start gap-2">
  <Link
  href="/contact"
- className="text-sm font-semibold text-neutral-200 underline decoration-white/15 underline-offset-4 transition-colors hover:text-white hover:decoration-brand-400"
+ className="text-sm font-semibold text-neutral-200 underline decoration-white/15 underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-brand-400"
  >
  {dict.faq.contactSupport}
  </Link>
  <Link
  href="/docs"
- className="text-sm font-semibold text-neutral-200 underline decoration-white/15 underline-offset-4 transition-colors hover:text-white hover:decoration-brand-400"
+ className="text-sm font-semibold text-neutral-200 underline decoration-white/15 underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-brand-400"
  >
  {dict.faq.docsSearch}
  </Link>
@@ -95,7 +95,7 @@ export default function FAQSection() {
  aria-controls={`faq-answer-${i}`}
  className="group flex w-full items-center justify-between gap-6 py-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 sm:py-6"
  >
- <span className="text-base font-semibold text-neutral-100 transition-colors group-hover:text-white sm:text-lg">
+ <span className="text-base font-semibold text-neutral-100 transition-colors group-hover:text-[var(--ink)] sm:text-lg">
  {faq.q}
  </span>
  <Plus
@@ -117,7 +117,7 @@ export default function FAQSection() {
  }`}
  >
  <div className="overflow-hidden">
- <p className="max-w-2xl pb-6 pe-8 text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
+ <p className="max-w-2xl pb-6 pe-8 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
  {faq.a}
  </p>
  </div>

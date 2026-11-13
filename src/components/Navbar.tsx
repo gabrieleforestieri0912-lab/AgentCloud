@@ -362,7 +362,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  sizes="36px"
  />
  </div>
- <span className="text-lg font-bold tracking-tight text-white">
+ <span className="text-lg font-bold tracking-tight text-[var(--ink)]">
  AgentCloud
  </span>
  </Link>
@@ -492,7 +492,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div key={key} aria-disabled className="block cursor-default rounded-lg px-3 py-2 opacity-60">
  <span className={MENU_LABEL}>
  {label}
- <span className="ms-1.5 text-[10px] font-medium text-neutral-500">
+ <span className="ms-1.5 text-[10px] font-medium text-[var(--ink-faint)]">
  {dict.chat.comingSoon}
  </span>
  </span>
@@ -535,7 +535,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <span className={MENU_LABEL}>
  {integration.name}
  {!integration.available && (
- <span className="ms-1.5 text-[10px] font-medium text-neutral-500">
+ <span className="ms-1.5 text-[10px] font-medium text-[var(--ink-faint)]">
  {dict.chat.comingSoon}
  </span>
  )}
@@ -562,13 +562,13 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div className="flex items-center gap-1 ms-2">
  <Link
  href="/pricing"
- className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-colors duration-200 hover:bg-white/5 hover:text-white"
+ className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-[var(--ink-muted)] transition-colors duration-200 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  {dict.navbar.pricing}
  </Link>
  <Link
  href="/security"
- className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-colors duration-200 hover:bg-white/5 hover:text-white"
+ className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-[var(--ink-muted)] transition-colors duration-200 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  {dict.navbar.security}
  </Link>
@@ -611,10 +611,10 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div className="absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-xl"
  >
  <div className="px-3 py-2">
- <p className="truncate text-sm font-bold text-white">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">
  {isSignedIn ? session?.user?.email : "admin@agentcloud.agency"}
  </p>
- <p className="truncate text-xs text-neutral-500">
+ <p className="truncate text-xs text-[var(--ink-faint)]">
  {isSignedIn ? "Account" : dict.chat.adminMockLogged}
  </p>
  </div>
@@ -622,7 +622,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/dashboard"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-white"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <LayoutDashboard size={14} />
  {dict.navbar.dashboardLabel}
@@ -630,7 +630,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/account"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-white"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <User size={14} />
  {dict.navbar.accountLabel}
@@ -638,7 +638,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/api/billing/portal"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-white"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <CreditCard size={14} />
  {dict.navbar.subscriptions}
@@ -650,7 +650,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  setUserMenuOpen(false);
  handleSignOut();
  }}
- className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-white"
+ className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <LogOut size={14} />
  {dict.navbar.logOut}
@@ -672,13 +672,13 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <>
  <Link
  href="/login"
- className="text-sm font-semibold text-neutral-300 transition-colors hover:text-white"
+ className="text-sm font-semibold text-neutral-300 transition-colors hover:text-[var(--ink)]"
  >
  {dict.navbar.signIn}
  </Link>
  <Link
  href="/onboarding"
- className="inline-flex items-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 o3d-button"
+ className="inline-flex items-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 o3d-button"
  >
  {dict.navbar.startFree}
  </Link>

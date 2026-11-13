@@ -38,14 +38,14 @@ export default async function RunsPage() {
  <RunsLiveRefresher />
  <div className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
  <header className="pt-10 pb-8 sm:pt-14">
- <h1 className="text-2xl font-bold tracking-tight text-white">{t.title}</h1>
- <p className="mt-1 max-w-xl text-sm text-neutral-400">{t.subtitle}</p>
+ <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t.title}</h1>
+ <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{t.subtitle}</p>
  </header>
 
  {runs.length === 0 ? (
  <div className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] px-6 py-14 text-center">
  <p className="text-sm font-semibold text-neutral-300">{t.empty}</p>
- <p className="mx-auto mt-1 max-w-md text-sm text-neutral-500">{t.emptyHint}</p>
+ <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
  ) : (
  <ul className="space-y-3">
@@ -58,8 +58,8 @@ export default async function RunsPage() {
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-2">
  <RunsStatusBadge status={run.status} label={runStatusLabel(t, run.status)} />
- <span className="text-sm font-semibold text-white">{run.agent_slug}</span>
- <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-neutral-400">
+ <span className="text-sm font-semibold text-[var(--ink)]">{run.agent_slug}</span>
+ <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  {run.trigger === "manual"
  ? t.triggerManual
  : run.trigger === "schedule"
@@ -70,31 +70,31 @@ export default async function RunsPage() {
  </span>
  </div>
  {run.istruzioni && (
- <p className="mt-1.5 max-w-xl truncate text-xs text-neutral-500">
+ <p className="mt-1.5 max-w-xl truncate text-xs text-[var(--ink-faint)]">
  {run.istruzioni}
  </p>
  )}
  {run.errore && (
  <p className="mt-1.5 max-w-xl truncate text-xs text-red-300">{run.errore}</p>
  )}
- <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-neutral-400">
+ <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[var(--ink-muted)]">
  <div className="flex gap-1.5">
- <dt className="text-neutral-500">{t.tokens}:</dt>
+ <dt className="text-[var(--ink-faint)]">{t.tokens}:</dt>
  <dd className="text-neutral-300">
  {run.input_tokens ?? 0} ▲ {run.output_tokens ?? 0} ▼
  </dd>
  </div>
  <div className="flex gap-1.5">
- <dt className="text-neutral-500">{t.credits}:</dt>
+ <dt className="text-[var(--ink-faint)]">{t.credits}:</dt>
  <dd className="text-neutral-300">{run.crediti_usati}</dd>
  </div>
  <div className="flex gap-1.5">
- <dt className="text-neutral-500">{t.toolCalls}:</dt>
+ <dt className="text-[var(--ink-faint)]">{t.toolCalls}:</dt>
  <dd className="text-neutral-300">{run.tool_calls ?? 0}</dd>
  </div>
  {run.started_at && (
  <div className="flex gap-1.5">
- <dt className="text-neutral-500">{t.started}:</dt>
+ <dt className="text-[var(--ink-faint)]">{t.started}:</dt>
  <dd className="text-neutral-300">
  {new Date(run.started_at).toLocaleString(locale)}
  </dd>
@@ -104,7 +104,7 @@ export default async function RunsPage() {
  </div>
  <Link
  href={`/dashboard/runs/${run.id}`}
- className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {t.open}
  </Link>

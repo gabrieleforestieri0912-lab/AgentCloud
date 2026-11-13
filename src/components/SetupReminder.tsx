@@ -49,14 +49,14 @@ export default function SetupReminder({ show }: { show: boolean }) {
  <div className="flex items-start gap-3">
  <Sparkles size={16} aria-hidden className="mt-0.5 text-brand-400" />
  <div>
- <p className="text-sm font-bold text-white">{copy.settings.reminderBanner.title}</p>
- <p className="text-xs text-neutral-400">{copy.settings.reminderBanner.body}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{copy.settings.reminderBanner.title}</p>
+ <p className="text-xs text-[var(--ink-muted)]">{copy.settings.reminderBanner.body}</p>
  </div>
  </div>
  <div className="flex items-center gap-2 self-end sm:self-center">
  <Link
  href="/onboarding?again=1"
- className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-white hover:bg-brand-400"
+ className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {copy.settings.reminderBanner.cta}
  </Link>
@@ -64,7 +64,7 @@ export default function SetupReminder({ show }: { show: boolean }) {
  type="button"
  onClick={dismiss}
  aria-label={copy.settings.reminderBanner.dismiss}
- className="rounded-full border border-white/10 p-2 text-neutral-400 hover:bg-white/5 hover:text-white"
+ className="rounded-full border border-white/10 p-2 text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <X size={12} />
  </button>

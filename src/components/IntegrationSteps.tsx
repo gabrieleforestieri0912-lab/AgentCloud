@@ -66,8 +66,8 @@ export default function IntegrationSteps({
  <BrandLogo slug={brand} size={22} />
  </span>
  <div className="min-w-0">
- <h3 className="text-sm font-bold text-white truncate">{name}</h3>
- <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-neutral-500">
+ <h3 className="text-sm font-bold text-[var(--ink)] truncate">{name}</h3>
+ <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-[var(--ink-faint)]">
  <span>{category} · {guide?.time ?? "2 min"}</span>
  {/* Requisito di Fase 4: rendere visibile che il collegamento è
  gratuito. Solo su quanto connette, non su "Prossimamente":
@@ -104,7 +104,7 @@ export default function IntegrationSteps({
  {/* Usata da N competenze: collega questa card al catalogo Competenze,
  così l'utente vede subito il valore dell'integrazione. */}
  {skillsCount !== undefined && skillsCount > 0 && (
- <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
+ <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-faint)]">
  <Sparkles size={11} className="shrink-0 text-brand-400" />
  {`Usata da ${skillsCount} ${skillsCount === 1 ? "competenza" : "competenze"}`}
  <Link
@@ -137,7 +137,7 @@ export default function IntegrationSteps({
  {connected || isDone ? <CheckCircle2 size={12} /> : stepNum}
  </span>
  <div className="min-w-0">
- <p className="text-xs font-bold text-neutral-400">
+ <p className="text-xs font-bold text-[var(--ink-muted)]">
  Passo {stepNum} · {s.title}
  </p>
  <p className="mt-0.5 text-sm leading-5 text-neutral-200">{s.desc}</p>
@@ -147,7 +147,7 @@ export default function IntegrationSteps({
  })}
  </ol>
  ) : (
- <p className="mt-3 text-sm leading-6 text-neutral-400">{description}</p>
+ <p className="mt-3 text-sm leading-6 text-[var(--ink-muted)]">{description}</p>
  )}
 
  {guide?.needHelp && !connected && (
@@ -157,8 +157,8 @@ export default function IntegrationSteps({
  )}
 
  {workspace && (
- <p className="mt-3 truncate text-xs text-neutral-500">
- <span className="font-semibold text-neutral-400">Account:</span> {workspace}
+ <p className="mt-3 truncate text-xs text-[var(--ink-faint)]">
+ <span className="font-semibold text-[var(--ink-muted)]">Account:</span> {workspace}
  </p>
  )}
 
@@ -171,7 +171,7 @@ export default function IntegrationSteps({
  disabled={busy}
  aria-label={`Disconnetti ${name}`}
  aria-busy={busy}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <Unplug size={14} aria-hidden="true" />}
  Disconnetti
@@ -189,7 +189,7 @@ export default function IntegrationSteps({
  <div key={f.key} className="text-start">
  <label
  htmlFor={`${brand}-${f.key}`}
- className="block text-xs font-bold text-neutral-400"
+ className="block text-xs font-bold text-[var(--ink-muted)]"
  >
  {f.label}
  </label>
@@ -202,10 +202,10 @@ export default function IntegrationSteps({
  spellCheck={false}
  placeholder={f.placeholder}
  aria-describedby={f.hint ? `${brand}-${f.key}-hint` : undefined}
- className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-white placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  {f.hint && (
- <p id={`${brand}-${f.key}-hint`} className="mt-1 text-[11px] leading-4 text-neutral-500">
+ <p id={`${brand}-${f.key}-hint`} className="mt-1 text-[11px] leading-4 text-[var(--ink-faint)]">
  {f.hint}
  </p>
  )}
@@ -213,7 +213,7 @@ export default function IntegrationSteps({
  ))}
  <button
  type="submit"
- className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  <Plug size={14} aria-hidden="true" /> Collega in {guide?.time ?? "2 minuti"} <ArrowRight size={14} aria-hidden="true" />
  </button>
@@ -223,7 +223,7 @@ export default function IntegrationSteps({
  <a
  href={onConnectHref}
  aria-label={`Collega ${name}`}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  <Plug size={14} aria-hidden="true" /> Collega in {guide?.time ?? "2 minuti"} <ArrowRight size={14} aria-hidden="true" />
  </a>
@@ -231,7 +231,7 @@ export default function IntegrationSteps({
  <Link
  href={onConnectHref}
  aria-label={`Collega ${name}`}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  <Plug size={14} aria-hidden="true" /> Collega in {guide?.time ?? "2 minuti"} <ArrowRight size={14} aria-hidden="true" />
  </Link>
@@ -239,7 +239,7 @@ export default function IntegrationSteps({
  ) : (
  <Link
  href="/contact"
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  Richiedi accesso
  </Link>

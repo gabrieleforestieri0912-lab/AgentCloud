@@ -259,8 +259,8 @@ export default function SchedulesManager({
  <CalendarClock size={20} className="text-brand-400" />
  </div>
  <div>
- <h1 className="text-2xl font-bold tracking-tight text-white">{t.title}</h1>
- <p className="mt-1 max-w-xl text-sm text-neutral-400">{t.subtitle}</p>
+ <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t.title}</h1>
+ <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{t.subtitle}</p>
  </div>
  </div>
  {!formOpen && (
@@ -268,7 +268,7 @@ export default function SchedulesManager({
  type="button"
  disabled={agents.length === 0}
  onClick={() => { setDraft(emptyDraft(agents)); setEditingId(null); setFormOpen(true); }}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
  >
  <Plus size={16} /> {t.newSchedule}
  </button>
@@ -292,22 +292,22 @@ export default function SchedulesManager({
  >
  <div className="grid gap-4 sm:grid-cols-2">
  <label className="block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-400">{t.name}</span>
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-muted)]">{t.name}</span>
  <input
  type="text"
  value={draft.name}
  onChange={(e) => setDraft({ ...draft, name: e.target.value })}
  placeholder={t.namePlaceholder}
- className="w-full rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-brand-400/60 focus:outline-none"
+ className="w-full rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
  <label className="block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-400">{t.agent}</span>
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-muted)]">{t.agent}</span>
  <select
  value={draft.agentSlug}
  onChange={(e) => setDraft({ ...draft, agentSlug: e.target.value })}
  disabled={Boolean(editingId)}
- className="w-full appearance-none rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-brand-400/60 focus:outline-none disabled:opacity-60"
+ className="w-full appearance-none rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none disabled:opacity-60"
  >
  {agents.map((a) => (
  <option key={a.slug} value={a.slug}>{a.name}</option>
@@ -317,18 +317,18 @@ export default function SchedulesManager({
  </div>
 
  <label className="mt-4 block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-400">{t.instructions}</span>
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-muted)]">{t.instructions}</span>
  <textarea
  rows={3}
  value={draft.instructions}
  onChange={(e) => setDraft({ ...draft, instructions: e.target.value })}
  placeholder={t.instructionsPlaceholder}
- className="w-full resize-y rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-brand-400/60 focus:outline-none"
+ className="w-full resize-y rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
 
  <fieldset className="mt-5">
- <legend className="mb-2 text-xs font-semibold text-neutral-400">{t.frequency}</legend>
+ <legend className="mb-2 text-xs font-semibold text-[var(--ink-muted)]">{t.frequency}</legend>
  <div className="flex flex-wrap gap-2">
  {([["hourly", t.presetHourly], ["daily", t.presetDaily], ["weekdays", t.presetWeekdays], ["weekly", t.presetWeekly], ["custom", t.presetCustom]] as const).map(
  ([value, label]) => (
@@ -353,21 +353,21 @@ export default function SchedulesManager({
  {draft.preset !== "custom" && draft.preset !== "hourly" && (
  <div className="mt-4 flex flex-wrap items-end gap-4">
  <label className="block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-400">{t.time}</span>
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-muted)]">{t.time}</span>
  <input
  type="time"
  value={draft.time}
  onChange={(e) => setDraft({ ...draft, time: e.target.value })}
- className="rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2.5 text-sm text-white focus:border-brand-400/60 focus:outline-none"
+ className="rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
  {draft.preset === "weekly" && (
  <label className="block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-400">{t.presetWeekly}</span>
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-muted)]">{t.presetWeekly}</span>
  <select
  value={draft.weekday}
  onChange={(e) => setDraft({ ...draft, weekday: Number(e.target.value) })}
- className="appearance-none rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2.5 text-sm text-white focus:border-brand-400/60 focus:outline-none"
+ className="appearance-none rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  >
  {WEEKDAYS.map((day, index) => (
  <option key={day} value={index}>{day}</option>
@@ -380,23 +380,23 @@ export default function SchedulesManager({
 
  {draft.preset === "custom" && (
  <label className="mt-4 block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-400">{t.presetCustom}</span>
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-muted)]">{t.presetCustom}</span>
  <input
  type="text"
  value={draft.cron}
  onChange={(e) => setDraft({ ...draft, cron: e.target.value })}
  placeholder="15 8 * * 1"
- className="w-full rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-white focus:border-brand-400/60 focus:outline-none"
+ className="w-full rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
  )}
 
  <label className="mt-4 block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-400">{t.timezone}</span>
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-muted)]">{t.timezone}</span>
  <select
  value={draft.timezone}
  onChange={(e) => setDraft({ ...draft, timezone: e.target.value })}
- className="appearance-none rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2.5 text-sm text-white focus:border-brand-400/60 focus:outline-none"
+ className="appearance-none rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  >
  {TIMEZONES.map((tz) => (
  <option key={tz} value={tz}>{tz}</option>
@@ -405,7 +405,7 @@ export default function SchedulesManager({
  </label>
 
  <div className="mt-5 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
- <p className="flex items-center gap-2 text-xs font-semibold text-neutral-400">
+ <p className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
  <Clock size={13} /> {t.previewTitle}
  </p>
  {preview.length > 0 ? (
@@ -417,7 +417,7 @@ export default function SchedulesManager({
  ))}
  </ol>
  ) : (
- <p className="mt-2 text-sm text-neutral-500">{t.noPreview}</p>
+ <p className="mt-2 text-sm text-[var(--ink-faint)]">{t.noPreview}</p>
  )}
  </div>
 
@@ -433,7 +433,7 @@ export default function SchedulesManager({
  type="button"
  disabled={busy || !draft.name.trim() || !draft.instructions.trim() || !draft.agentSlug}
  onClick={save}
- className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
+ className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
  >
  {busy ? t.saving : editingId ? t.save : t.create}
  </button>
@@ -445,7 +445,7 @@ export default function SchedulesManager({
  <div className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] px-6 py-14 text-center">
  <CalendarClock size={28} className="mx-auto text-neutral-600" aria-hidden />
  <p className="mt-4 text-sm font-semibold text-neutral-300">{t.empty}</p>
- <p className="mx-auto mt-1 max-w-md text-sm text-neutral-500">{t.emptyHint}</p>
+ <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
  ) : (
  <ul className="space-y-3">
@@ -457,7 +457,7 @@ export default function SchedulesManager({
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="min-w-0">
  <div className="flex items-center gap-2">
- <h2 className="truncate text-base font-semibold text-white">{card.name}</h2>
+ <h2 className="truncate text-base font-semibold text-[var(--ink)]">{card.name}</h2>
  <span
  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
  card.status === "active"
@@ -468,29 +468,29 @@ export default function SchedulesManager({
  ● {card.status === "active" ? t.statusActive : t.statusPaused}
  </span>
  </div>
- <p className="mt-1 text-sm text-neutral-400">
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">
  <span className="font-semibold text-neutral-300">{card.agent_slug}</span>
  <span aria-hidden> · </span>
  <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-neutral-300">{card.cron}</code>
  <span aria-hidden> · </span>
  {card.timezone}
  </p>
- <dl className="mt-3 grid gap-x-6 gap-y-1 text-xs text-neutral-400 sm:grid-cols-2">
+ <dl className="mt-3 grid gap-x-6 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-2">
  <div className="flex gap-1.5">
- <dt className="text-neutral-500">{t.nextRun}:</dt>
+ <dt className="text-[var(--ink-faint)]">{t.nextRun}:</dt>
  <dd className="text-neutral-300">{formatIso(card.next_run_at, locale)}</dd>
  </div>
  <div className="flex gap-1.5">
- <dt className="text-neutral-500">{t.lastRun}:</dt>
+ <dt className="text-[var(--ink-faint)]">{t.lastRun}:</dt>
  <dd className="text-neutral-300">{formatIso(card.last_run_at, locale)}</dd>
  </div>
  </dl>
  {card.upcoming.length > 0 && (
  <details className="mt-3">
- <summary className="cursor-pointer text-xs font-semibold text-neutral-500 hover:text-neutral-300">
+ <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-faint)] hover:text-neutral-300">
  {t.upcoming} ({card.upcoming.length})
  </summary>
- <ol className="mt-1.5 space-y-0.5 text-xs text-neutral-400">
+ <ol className="mt-1.5 space-y-0.5 text-xs text-[var(--ink-muted)]">
  {card.upcoming.map((iso) => (
  <li key={iso}>{formatIso(iso, locale)}</li>
  ))}
@@ -515,7 +515,7 @@ export default function SchedulesManager({
  onClick={() => toggleStatus(card)}
  title={card.status === "active" ? t.pause : t.resume}
  aria-label={card.status === "active" ? t.pause : t.resume}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-400 hover:text-white disabled:opacity-40"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-[var(--ink-muted)] hover:text-[var(--ink)] disabled:opacity-40"
  >
  {card.status === "active" ? <Pause size={15} /> : <Play size={15} />}
  </button>
@@ -525,7 +525,7 @@ export default function SchedulesManager({
  onClick={() => openForEdit(card)}
  title={t.edit}
  aria-label={t.edit}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-400 hover:text-white disabled:opacity-40"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-[var(--ink-muted)] hover:text-[var(--ink)] disabled:opacity-40"
  >
  <Pencil size={15} />
  </button>

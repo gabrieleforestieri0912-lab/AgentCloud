@@ -123,13 +123,13 @@ function CliLoginInner() {
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
  <TerminalSquare className="mx-auto h-10 w-10 text-[#038BFE]" />
- <h1 className="mt-3 text-xl font-bold text-white">Autorizza AgentCloud CLI</h1>
+ <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">
  Devi prima accedere sul web: dopo il login torni automaticamente qui e la CLI riceve l&apos;accesso.
  </p>
  <Link
  href={`/login?next=${encodeURIComponent(`/cli/login?port=${port}&state=${state ?? ""}&code_challenge=${challenge ?? ""}`)}`}
- className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#038BFE] px-5 py-3 text-sm font-bold text-white hover:bg-[#2EA3FF]"
+ className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#038BFE] px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[#2EA3FF]"
  >
  Accedi per autorizzare
  </Link>
@@ -146,7 +146,7 @@ function CliLoginInner() {
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
  <Check size={24} strokeWidth={2.5} />
  </div>
- <h1 className="mt-3 text-xl font-bold text-white">Sto restituendo l&apos;accesso al terminale…</h1>
+ <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Sto restituendo l&apos;accesso al terminale…</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">
  La pagina si chiude da sola. Se il browser la blocca,{" "}
  <a href={manualUrl ?? "#"} className="text-[#038BFE] underline">clicca qui per completare</a>.
@@ -166,7 +166,7 @@ function CliLoginInner() {
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
  <Check size={24} strokeWidth={2.5} />
  </div>
- <h1 className="mt-3 text-xl font-bold text-white">Accesso completato</h1>
+ <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Accesso completato</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Puoi chiudere questa pagina e tornare al terminale.</p>
  </div>
  </main>
@@ -178,14 +178,14 @@ function CliLoginInner() {
  <div className="w-full max-w-md">
  <div className="rounded-2xl border border-red-500/20 bg-[#13131A] p-8 text-center">
  <AlertTriangle className="mx-auto h-10 w-10 text-red-400" />
- <h1 className="mt-3 text-lg font-bold text-white">Errore</h1>
+ <h1 className="mt-3 text-lg font-bold text-[var(--ink)]">Errore</h1>
  <p className="mt-2 text-sm text-red-300">{errorMsg ?? "Parametri non validi."}</p>
  <p className="mt-4 text-xs text-[#6B7280]">Al terminale: [R] riprova browser · [T] incolla token.</p>
  </div>
  {/* Torna alla home: allineato a sinistra (bordo del riquadro), non
  centrato dentro. */}
  <div className="mt-6">
- <Link href="/" className="inline-flex rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white">
+ <Link href="/" className="inline-flex rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[var(--ink)]">
  Torna alla home
  </Link>
  </div>

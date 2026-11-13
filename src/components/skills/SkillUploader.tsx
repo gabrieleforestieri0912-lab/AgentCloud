@@ -87,12 +87,12 @@ export default function SkillUploader({
  if (!signedIn) {
  return (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Upload size={16} className="text-brand-400" />
  {dict.uploadTitle}
  </h2>
- <p className="mt-2 text-sm leading-6 text-neutral-400">{dict.uploadBody}</p>
- <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm text-neutral-400">
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{dict.uploadBody}</p>
+ <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm text-[var(--ink-muted)]">
  <Lock size={14} />
  {dict.uploadRequiresLogin}
  </p>
@@ -104,15 +104,15 @@ export default function SkillUploader({
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div>
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Upload size={16} className="text-brand-400" />
  {dict.uploadTitle}
  </h2>
- <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">{dict.uploadBody}</p>
+ <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">{dict.uploadBody}</p>
  </div>
  <a
  href="/docs/skills"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3.5 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3.5 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
  >
  {dict.templateDownload}
  </a>
@@ -140,7 +140,7 @@ export default function SkillUploader({
  e.target.value = "";
  }}
  />
- <p className="text-sm text-neutral-400">
+ <p className="text-sm text-[var(--ink-muted)]">
  {dict.uploadDropzone}{" "}
  <button
  type="button"
@@ -157,7 +157,7 @@ export default function SkillUploader({
  </div>
 
  {state.status === "uploading" && (
- <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-neutral-400">
+ <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-[var(--ink-muted)]">
  <Loader2 size={14} className="animate-spin" />
  {dict.uploadValidating}
  </p>
@@ -195,7 +195,7 @@ export default function SkillUploader({
  )}
 
  <div className="mt-3">
- <p className="flex items-center gap-1.5 text-[10px] font-bold text-neutral-500">
+ <p className="flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Eye size={11} />
  {dict.uploadPreview}
  </p>
@@ -203,12 +203,12 @@ export default function SkillUploader({
  </div>
 
  <div className="mt-3">
- <p className="text-[10px] font-bold text-neutral-500">
+ <p className="text-[10px] font-bold text-[var(--ink-faint)]">
  {dict.uploadFiles}
  </p>
  <ul className="mt-1 space-y-0.5">
  {state.files.map((f) => (
- <li key={f.path} className="font-mono text-[11px] text-neutral-400">
+ <li key={f.path} className="font-mono text-[11px] text-[var(--ink-muted)]">
  {f.path} <span className="text-neutral-600">({formatBytes(f.bytes)})</span>
  </li>
  ))}
@@ -233,7 +233,7 @@ export default function SkillUploader({
  <button
  type="button"
  onClick={() => setState({ status: "idle" })}
- className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-neutral-400 transition-colors hover:text-white"
+ className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
  >
  <Trash2 size={12} />
  {dict.uploadClear}

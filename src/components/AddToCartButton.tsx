@@ -35,7 +35,7 @@ export default function AddToCartButton({
  return (
  <Link
  href={`/chat?agent=${slug}`}
- className={`inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 ${className} ${compact ? "!px-3 !py-1.5 !text-xs" : ""}`}
+ className={`inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 ${className} ${compact ? "!px-3 !py-1.5 !text-xs" : ""}`}
  >
  <MessageSquare size={15} />
  {dict.agentDetail.openInChat}
@@ -84,12 +84,12 @@ export default function AddToCartButton({
  <button
  onClick={handle}
  disabled={loading}
- className={`group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/25 transition-colors duration-200 hover:shadow-xl hover:shadow-brand-500/30 active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100 ${className} ${compact ? "!px-3 !py-1.5 !text-xs" : ""}`}
+ className={`group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/25 transition-colors duration-200 hover:shadow-xl hover:shadow-brand-500/30 active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100 ${className} ${compact ? "!px-3 !py-1.5 !text-xs" : ""}`}
  >
  {loading ? (
  <Loader2 size={15} className="animate-spin" />
  ) : done ? (
- <Check size={15} className="text-white" />
+ <Check size={15} className="text-[var(--ink)]" />
  ) : (
  <ShoppingCart size={15} className="transition-transform group-" />
  )}

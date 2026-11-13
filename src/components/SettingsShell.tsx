@@ -113,7 +113,7 @@ export default function SettingsShell({
  </div>
  {/* Desktop */}
  <ul className="hidden space-y-0.5 lg:block">
- <li className="px-3 pb-2 pt-1 text-[11px] font-bold text-neutral-500">
+ <li className="px-3 pb-2 pt-1 text-[11px] font-bold text-[var(--ink-faint)]">
  {dict.accountPage.settingsTitle}
  </li>
  {ITEMS.map(({ id, route, icon: Icon, labelKey }) => (

@@ -43,7 +43,7 @@ export default function FeaturesSection() {
    <Grain />
    <div className="relative z-content mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
     <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
-     <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+     <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
       {ft.titleA} {ft.titleB}
      </h2>
     </motion.div>
@@ -65,18 +65,18 @@ export default function FeaturesSection() {
        >
         <div className="absolute -end-8 -top-8 h-24 w-24 rounded-full bg-brand-500/10 blur-2xl transition group-hover:bg-brand-500/20" />
         <div className="relative flex items-start justify-between gap-3">
-         <p className="text-lg font-bold text-white">{f.title}</p>
+         <p className="text-lg font-bold text-[var(--ink)]">{f.title}</p>
          {!large && (
           <Link
            href={href}
            aria-label={`${ft.showDetails}: ${f.title}`}
-           className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-neutral-400 transition hover:border-brand-500/40 hover:text-brand-300"
+           className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[var(--ink-muted)] transition hover:border-brand-500/40 hover:text-brand-300"
           >
            <ArrowRight size={14} />
           </Link>
          )}
         </div>
-        <p className="relative mt-2 text-sm leading-6 text-neutral-400">{desc}</p>
+        <p className="relative mt-2 text-sm leading-6 text-[var(--ink-muted)]">{desc}</p>
 
         {/* Frammento reale del prodotto: cambia a ogni funzionalità. */}
         <div

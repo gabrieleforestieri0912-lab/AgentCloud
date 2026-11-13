@@ -41,8 +41,8 @@ function Panel({
   return (
     <section className="space-y-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="text-sm font-bold text-white">{title}</h2>
-        <p className="text-xs text-neutral-500">{note}</p>
+        <h2 className="text-sm font-bold text-[var(--ink)]">{title}</h2>
+        <p className="text-xs text-[var(--ink-faint)]">{note}</p>
       </div>
       <div
         className={`relative isolate overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 ${className}`}
@@ -72,10 +72,10 @@ export default function DecorPreviewClient() {
       <div className="mx-auto max-w-5xl space-y-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
               Decorazioni di background
             </h1>
-            <p className="mt-1 max-w-xl text-sm leading-6 text-neutral-400">
+            <p className="mt-1 max-w-xl text-sm leading-6 text-[var(--ink-muted)]">
               Banco di prova locale (404 in produzione). Ogni riquadro monta un
               componente di <code>components/decor/</code>; il tema cambia
               dall&apos;interruttore e resta salvato in localStorage.
@@ -138,10 +138,10 @@ export default function DecorPreviewClient() {
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-400">
               Anteprima
             </p>
-            <p className="mt-3 max-w-md text-3xl font-bold leading-tight text-white">
+            <p className="mt-3 max-w-md text-3xl font-bold leading-tight text-[var(--ink)]">
               La rete di nodi e linee, dietro il contenuto
             </p>
-            <div className="mt-8 w-full max-w-md rounded-[28px] border border-white/10 bg-neutral-900/60 px-5 py-4 text-start text-sm text-neutral-400 backdrop-blur-2xl">
+            <div className="mt-8 w-full max-w-md rounded-[28px] border border-white/10 bg-neutral-900/60 px-5 py-4 text-start text-sm text-[var(--ink-muted)] backdrop-blur-2xl">
               Dicci cosa vorresti automatizzare…
             </div>
           </div>
@@ -166,8 +166,8 @@ export default function DecorPreviewClient() {
                   nodeCenter={10}
                   className="-start-6"
                 />
-                <p className="text-sm font-semibold text-white">{step}</p>
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="text-sm font-semibold text-[var(--ink)]">{step}</p>
+                <p className="mt-1 text-xs text-[var(--ink-faint)]">
                   Passo {index + 1} di 4
                 </p>
               </li>
@@ -189,8 +189,8 @@ export default function DecorPreviewClient() {
                 className="decor-spot-group relative overflow-hidden rounded-xl border border-white/5 bg-neutral-900 p-4 transition-colors hover:border-brand-500/20"
               >
                 <Spotlight />
-                <p className="relative text-sm font-bold text-white">{name}</p>
-                <p className="relative mt-1 text-xs leading-5 text-neutral-400">
+                <p className="relative text-sm font-bold text-[var(--ink)]">{name}</p>
+                <p className="relative mt-1 text-xs leading-5 text-[var(--ink-muted)]">
                   Card di esempio: il bagliore compare solo col puntatore.
                 </p>
               </div>
@@ -205,7 +205,7 @@ export default function DecorPreviewClient() {
         >
           <div aria-hidden="true" className="decor-mesh absolute inset-0" />
           <Grain />
-          <p className="relative z-content text-sm font-semibold text-white">
+          <p className="relative z-content text-sm font-semibold text-[var(--ink)]">
             Banda alternata: rompe il bianco continuo (o il nero, in scuro).
           </p>
         </Panel>
@@ -247,10 +247,10 @@ export default function DecorPreviewClient() {
           <NodeConstellation className="inset-0 h-full w-full" />
           <Grain />
           <div className="relative z-content flex min-h-[320px] flex-col items-center justify-center px-6 text-center">
-            <p className="max-w-md text-3xl font-bold leading-tight text-white">
+            <p className="max-w-md text-3xl font-bold leading-tight text-[var(--ink)]">
               La banda scura resta scura anche in chiaro
             </p>
-            <p className="mt-3 max-w-sm text-sm text-neutral-400">
+            <p className="mt-3 max-w-sm text-sm text-[var(--ink-muted)]">
               Testo bianco, fascio ciano dall&apos;alto, nodi collegati.
             </p>
             <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-xs font-bold text-brand-400">
@@ -266,7 +266,7 @@ export default function DecorPreviewClient() {
         >
           <div className="absolute inset-0 bg-neutral-900" />
           <Grain />
-          <p className="relative z-content flex h-full items-center justify-center text-xs font-semibold text-neutral-400">
+          <p className="relative z-content flex h-full items-center justify-center text-xs font-semibold text-[var(--ink-muted)]">
             Grana al 3,2% (scuro) / 2,2% (chiaro)
           </p>
         </Panel>

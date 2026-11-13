@@ -35,7 +35,7 @@ export function Inline({ segments }: { segments: InlineSegment[] }) {
  switch (seg.type) {
  case "bold":
  return (
- <strong key={i} className="font-semibold text-white">
+ <strong key={i} className="font-semibold text-[var(--ink)]">
  {seg.value}
  </strong>
  );
@@ -281,14 +281,14 @@ function CodeBlock({
  return (
  <div className="my-2 overflow-hidden rounded-xl border border-white/10 bg-neutral-950">
  <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-3 py-1.5">
- <span className="text-[11px] font-bold text-neutral-500">
+ <span className="text-[11px] font-bold text-[var(--ink-faint)]">
  {lang || "code"}
  </span>
  <button
  type="button"
  onClick={() => void handleCopy()}
  aria-label={dict.common.copy}
- className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  {copied ? (
  <Check size={11} className="text-emerald-400" />
@@ -310,7 +310,7 @@ function CodeBlock({
  >
  <div
  ref={gutterRef}
- className="shrink-0 select-none border-e border-white/5 py-2.5 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-neutral-500 tabular-nums"
+ className="shrink-0 select-none border-e border-white/5 py-2.5 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-[var(--ink-faint)] tabular-nums"
  >
  {lines.map((_, i) => (
  <div key={i} className={i === hoverIdx || i === activeIdx ? "text-brand-300" : undefined}>
@@ -323,7 +323,7 @@ function CodeBlock({
  onClick={() => openSuggestion(i)}
  aria-label={dict.common.codeSuggestPlaceholder}
  title={dict.common.codeSuggestPlaceholder}
- className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-white/10 bg-neutral-800 text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-white"
+ className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-white/10 bg-neutral-800 text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-[var(--ink)]"
  style={{ insetInlineStart: 3 }}
  >
  <ArrowUp size={9} />
@@ -363,14 +363,14 @@ function CodeBlock({
  onChange={(e) => setNote(e.target.value)}
  onKeyDown={handleNoteKeyDown}
  placeholder={dict.common.codeSuggestPlaceholder}
- className="min-w-0 flex-1 bg-transparent text-sm text-neutral-100 outline-none placeholder:text-neutral-500"
+ className="min-w-0 flex-1 bg-transparent text-sm text-neutral-100 outline-none placeholder:text-[var(--ink-faint)]"
  />
  <button
  type="button"
  onClick={submitSuggestion}
  disabled={!note.trim()}
  aria-label={dict.chat.sendMessage}
- className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-500 text-white transition-opacity hover:bg-brand-400 disabled:opacity-40"
+ className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-500 text-[var(--ink)] transition-opacity hover:bg-brand-400 disabled:opacity-40"
  >
  <ArrowUp size={13} />
  </button>
@@ -381,7 +381,7 @@ function CodeBlock({
  setHoverIdx(null);
  }}
  aria-label={dict.common.close}
- className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-neutral-400 hover:bg-white/10 hover:text-white"
+ className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={13} />
  </button>
@@ -416,7 +416,7 @@ function Block({
  <th
  key={i}
  style={{ textAlign: aligns[i] ?? "left" }}
- className={`border-b border-white/10 px-3 py-2 font-bold text-white ${alignCls(aligns[i] ?? "left")}`}
+ className={`border-b border-white/10 px-3 py-2 font-bold text-[var(--ink)] ${alignCls(aligns[i] ?? "left")}`}
  >
  <Inline segments={cell} />
  </th>
@@ -446,7 +446,7 @@ function Block({
  if (block.type === "heading") {
  const Tag = `h${block.level}` as "h1" | "h2" | "h3";
  return (
- <Tag className="mt-2 mb-1 font-bold text-white first:mt-0">
+ <Tag className="mt-2 mb-1 font-bold text-[var(--ink)] first:mt-0">
  <Inline segments={block.segments} />
  </Tag>
  );
@@ -566,7 +566,7 @@ export default function MarkdownText({
  window.getSelection()?.removeAllRanges();
  onReply(t);
  }}
- className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full bg-neutral-800 border border-white/10 px-3 py-1.5 text-xs font-bold text-white shadow-xl hover:bg-neutral-700"
+ className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full bg-neutral-800 border border-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-xl hover:bg-neutral-700"
  style={{ top: sel.top - 8, insetInlineStart: sel.left }}
  >
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

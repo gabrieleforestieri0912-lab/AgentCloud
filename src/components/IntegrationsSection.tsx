@@ -239,7 +239,7 @@ export default function IntegrationsSection() {
  <div className="mt-5 sm:mt-10">
  <Link
   href="/integrations"
-  className="o3d-button inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-400 sm:px-7 sm:py-3.5"
+  className="o3d-button inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 sm:px-7 sm:py-3.5"
  >
   {ig.cta}
   <ArrowRight size={16} />

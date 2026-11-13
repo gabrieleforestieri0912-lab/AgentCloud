@@ -25,10 +25,10 @@ export default async function AccountDeveloperPage() {
  return (
  <SettingsShell email={user.email ?? ""} account={accountIdentityFromUser(user)}>
  <div className="max-w-3xl">
- <h1 className="text-3xl font-bold text-white">
+ <h1 className="text-3xl font-bold text-[var(--ink)]">
  {dict.accountPage.devPageTitle}
  </h1>
- <p className="mt-2 text-neutral-400">{dict.accountPage.devPageDesc}</p>
+ <p className="mt-2 text-[var(--ink-muted)]">{dict.accountPage.devPageDesc}</p>
  <div className="mt-6 space-y-6">
  <ApiTokens />
  <ApiKeys />

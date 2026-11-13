@@ -93,7 +93,7 @@ export default async function SkillDetailPage({
  <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
  <Link
  href="/skills"
- className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-neutral-400 transition-colors hover:text-white"
+ className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
  >
  <ArrowLeft size={14} /> {dict.backToCatalog}
  </Link>
@@ -110,14 +110,14 @@ export default async function SkillDetailPage({
  </span>
  <RiskBadge risk={skill.risk} dict={dict} />
  </div>
- <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+ <h1 className="mt-3 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
  {skill.name}
  </h1>
- <p className="mt-3 max-w-3xl leading-7 text-neutral-400">{skill.description}</p>
+ <p className="mt-3 max-w-3xl leading-7 text-[var(--ink-muted)]">{skill.description}</p>
 
  <Link
  href={`/plugins/${plugin.slug}`}
- className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-white/10 hover:text-white"
+ className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <Package size={13} />
  {dict.parentPlugin}: {plugin.name}
@@ -126,14 +126,14 @@ export default async function SkillDetailPage({
  <div className="mt-6 flex flex-wrap items-center gap-3">
  <a
  href={`/api/skills/${skill.slug}/download`}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <Download size={15} /> {dict.download}
  </a>
  {primaryAgents[0] && (
  <Link
  href={`/agents/${primaryAgents[0].slug}`}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
  >
  {dict.install} · {agentName(primaryAgents[0].slug)} <ArrowRight size={14} />
  </Link>
@@ -147,7 +147,7 @@ export default async function SkillDetailPage({
  {/* Procedura */}
  {skill.procedure.length > 0 && (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Sparkles size={16} className="text-brand-400" />
  {dict.procedureTitle}
  </h2>
@@ -167,7 +167,7 @@ export default async function SkillDetailPage({
  {/* Regole */}
  {skill.rules.length > 0 && (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-lg font-bold text-white">{dict.rulesTitle}</h2>
+ <h2 className="text-lg font-bold text-[var(--ink)]">{dict.rulesTitle}</h2>
  <ul className="mt-4 space-y-2">
  {skill.rules.map((rule, i) => (
  <li key={i} className="text-sm leading-6 text-neutral-300">
@@ -180,17 +180,17 @@ export default async function SkillDetailPage({
 
  {/* Output atteso */}
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-lg font-bold text-white">{dict.outputTitle}</h2>
+ <h2 className="text-lg font-bold text-[var(--ink)]">{dict.outputTitle}</h2>
  <p className="mt-3 text-sm leading-6 text-neutral-300">{skill.output}</p>
  </section>
 
  {/* Quando non usarla */}
  {skill.whenNot.length > 0 && (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-lg font-bold text-white">{dict.whenNotTitle}</h2>
+ <h2 className="text-lg font-bold text-[var(--ink)]">{dict.whenNotTitle}</h2>
  <ul className="mt-4 space-y-2">
  {skill.whenNot.map((w, i) => (
- <li key={i} className="text-sm leading-6 text-neutral-400">
+ <li key={i} className="text-sm leading-6 text-[var(--ink-muted)]">
  · {w}
  </li>
  ))}
@@ -201,7 +201,7 @@ export default async function SkillDetailPage({
  {/* Esempio */}
  {skill.example && (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-lg font-bold text-white">{dict.chatExamples}</h2>
+ <h2 className="text-lg font-bold text-[var(--ink)]">{dict.chatExamples}</h2>
  <p className="mt-3 text-sm italic leading-6 text-neutral-300">
  «{skill.example}»
  </p>
@@ -212,7 +212,7 @@ export default async function SkillDetailPage({
  <aside className="space-y-6">
  {/* Pacchetto padre */}
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-base font-bold text-white">{dict.parentPlugin}</h2>
+ <h2 className="text-base font-bold text-[var(--ink)]">{dict.parentPlugin}</h2>
  <Link
  href={`/plugins/${plugin.slug}`}
  className="mt-3 block rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-colors hover:border-brand-500/30 hover:bg-white/[0.05]"
@@ -222,8 +222,8 @@ export default async function SkillDetailPage({
  <SkillIcon icon={plugin.icon} size={20} />
  </span>
  <span className="min-w-0">
- <span className="block text-sm font-bold text-white">{plugin.name}</span>
- <span className="mt-0.5 block text-xs leading-5 text-neutral-500">
+ <span className="block text-sm font-bold text-[var(--ink)]">{plugin.name}</span>
+ <span className="mt-0.5 block text-xs leading-5 text-[var(--ink-faint)]">
  {plugin.tagline}
  </span>
  </span>
@@ -237,7 +237,7 @@ export default async function SkillDetailPage({
  {/* Agenti consigliati */}
  {[...primaryAgents, ...secondaryAgents].length > 0 && (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-base font-bold text-white">{dict.recommendedAgents}</h2>
+ <h2 className="text-base font-bold text-[var(--ink)]">{dict.recommendedAgents}</h2>
  <ul className="mt-4 space-y-3">
  {[...primaryAgents, ...secondaryAgents].map((a) => (
  <li key={a.slug}>
@@ -246,7 +246,7 @@ export default async function SkillDetailPage({
  className="block rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-colors hover:border-brand-500/30 hover:bg-white/[0.05]"
  >
  <span className="flex items-center justify-between gap-2">
- <span className="text-sm font-bold text-white">{agentName(a.slug)}</span>
+ <span className="text-sm font-bold text-[var(--ink)]">{agentName(a.slug)}</span>
  <span
  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
  a.fit === "primary"
@@ -257,7 +257,7 @@ export default async function SkillDetailPage({
  {a.fit === "primary" ? dict.fitPrimary : dict.fitSecondary}
  </span>
  </span>
- <span className="mt-1 block text-xs leading-5 text-neutral-500">
+ <span className="mt-1 block text-xs leading-5 text-[var(--ink-faint)]">
  {a.rationale}
  </span>
  </Link>
@@ -270,7 +270,7 @@ export default async function SkillDetailPage({
  {/* Permessi */}
  {skill.permissions.length > 0 && (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-base font-bold text-white">
+ <h2 className="flex items-center gap-2 text-base font-bold text-[var(--ink)]">
  <ShieldCheck size={15} className="text-brand-400" />
  {dict.permissions}
  </h2>
@@ -278,7 +278,7 @@ export default async function SkillDetailPage({
  {skill.permissions.map((p) => (
  <span
  key={p}
- className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-neutral-400"
+ className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]"
  >
  {p}
  </span>
@@ -290,7 +290,7 @@ export default async function SkillDetailPage({
  {/* Integrazioni del pacchetto */}
  {plugin.resolvedIntegrations.length > 0 && (
  <section className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-base font-bold text-white">{dict.recommendedIntegrations}</h2>
+ <h2 className="text-base font-bold text-[var(--ink)]">{dict.recommendedIntegrations}</h2>
  <ul className="mt-4 space-y-2.5">
  {plugin.resolvedIntegrations.map((i) => (
  <li key={i.brand} className="flex items-center gap-3">
@@ -302,8 +302,8 @@ export default async function SkillDetailPage({
  <BrandLogo slug={i.brand} size={16} />
  </span>
  <span className="min-w-0 flex-1">
- <span className="block text-sm font-bold text-white">{i.name}</span>
- <span className="block text-xs leading-5 text-neutral-500">
+ <span className="block text-sm font-bold text-[var(--ink)]">{i.name}</span>
+ <span className="block text-xs leading-5 text-[var(--ink-faint)]">
  {i.rationale}
  </span>
  </span>

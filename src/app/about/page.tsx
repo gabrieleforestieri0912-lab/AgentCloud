@@ -55,7 +55,7 @@ export default async function AboutPage() {
  alla colonna del contenuto. */}
  <Link
  href="/"
- className="mb-8 inline-flex text-sm font-semibold text-neutral-400 hover:text-white"
+ className="mb-8 inline-flex text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  &larr; {about.backHome}
  </Link>
@@ -74,24 +74,24 @@ export default async function AboutPage() {
 
  {/* Missione */}
  <Card className="mt-14 bg-white/[0.02] sm:p-8">
- <h2 className="text-xl font-bold text-white">
+ <h2 className="text-xl font-bold text-[var(--ink)]">
  {about.missionTitle}
  </h2>
- <p className="mt-3 text-neutral-400">{about.missionText}</p>
+ <p className="mt-3 text-[var(--ink-muted)]">{about.missionText}</p>
  </Card>
 
  {/* Valori */}
  <div className="mt-16">
- <h2 className="text-2xl font-bold text-white">
+ <h2 className="text-2xl font-bold text-[var(--ink)]">
  {about.valuesTitle}
  </h2>
  <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
  {about.values.map((value) => (
  <Card key={value.title} className="bg-white/[0.02]">
- <h3 className="text-base font-bold text-white">
+ <h3 className="text-base font-bold text-[var(--ink)]">
  {value.title}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">{value.text}</p>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{value.text}</p>
  </Card>
  ))}
  </div>
@@ -99,8 +99,8 @@ export default async function AboutPage() {
 
  {/* Invito all'azione */}
  <div className="mt-16 rounded-2xl border border-brand-500/20 bg-brand-500/[0.04] p-6 sm:p-8 text-center">
- <h2 className="text-2xl font-bold text-white">{about.ctaTitle}</h2>
- <p className="mx-auto mt-3 max-w-xl text-neutral-400">
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{about.ctaTitle}</h2>
+ <p className="mx-auto mt-3 max-w-xl text-[var(--ink-muted)]">
  {about.ctaText}
  </p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -110,7 +110,7 @@ export default async function AboutPage() {
  </div>
  </div>
 
- <div className="mt-12 flex flex-wrap gap-4 text-sm font-semibold text-neutral-400">
+ <div className="mt-12 flex flex-wrap gap-4 text-sm font-semibold text-[var(--ink-muted)]">
  <Link href="/agents" className="hover:text-brand-300">
  AgentCloud → {dict.navbar.marketplace}
  </Link>

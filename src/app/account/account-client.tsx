@@ -165,12 +165,12 @@ export default function AccountClient({
  )}
  </div>
  <div className="flex-1">
- <h2 className="text-lg font-bold text-white flex items-center gap-2">
+ <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2">
  <User size={16} className="text-brand-400" />
  {dict.chat.accountProfile}
  {isAdmin && <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-bold text-brand-300">Admin</span>}
  </h2>
- <p className="text-sm text-neutral-500">{firstName} · {initialEmail}</p>
+ <p className="text-sm text-[var(--ink-faint)]">{firstName} · {initialEmail}</p>
  {createdAt && <p className="text-xs text-neutral-600">{dict.chat.createdOn} {new Date(createdAt).toLocaleDateString(DATE_LOCALES[locale])}</p>}
  </div>
  <button onClick={handleSignOut} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-neutral-300 hover:bg-white/5">
@@ -181,11 +181,11 @@ export default function AccountClient({
  <div className="mt-6 grid gap-4 sm:grid-cols-2">
  <label className="block">
  <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{dict.chat.accountName}</span>
- <input value={name} onChange={(e) => setName(e.target.value)} placeholder={dict.chat.accountNamePlaceholder} className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-brand-500/50" />
+ <input value={name} onChange={(e) => setName(e.target.value)} placeholder={dict.chat.accountNamePlaceholder} className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50" />
  </label>
  <label className="block">
  <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{dict.auth.login.email}</span>
- <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-neutral-400">
+ <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink-muted)]">
  <Mail size={14} />
  {initialEmail}
  </div>
@@ -201,12 +201,12 @@ export default function AccountClient({
  onKeyDown={(e) => { if (e.key === "Enter") handleUpdateEmail(); }}
  type="email"
  placeholder={initialEmail}
- className="flex-1 rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="flex-1 rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  <button
  onClick={handleUpdateEmail}
  disabled={updatingEmail || isMock || !newEmail.trim()}
- className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 disabled:opacity-50"
+ className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10 disabled:opacity-50"
  >
  {updatingEmail ? <Loader2 size={14} className="animate-spin" /> : <Mail size={14} />}
  {dict.chat.accountUpdateEmail}
@@ -223,24 +223,24 @@ export default function AccountClient({
 
  {/* Piano */}
  <div id="plan" className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <CreditCard size={16} className="text-brand-400" />
  {dict.chat.accountPlanBilling}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {plan ? t(dict.chat.accountCurrentPlan, { plan }) : dict.chat.accountNoPlan}
  </p>
  <div className="mt-4 flex flex-wrap gap-3">
  <Link href="/agents" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100">
  {dict.chat.accountBrowseAgents}
  </Link>
- <Link href="/dashboard" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10">
+ <Link href="/dashboard" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10">
  {dict.dashboard.myAgents}
  </Link>
- <Link href="/dashboard/subscriptions" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10">
+ <Link href="/dashboard/subscriptions" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10">
  {dict.navbar.subscriptions}
  </Link>
- <Link href="/api/billing/portal" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10">
+ <Link href="/api/billing/portal" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10">
  {dict.chat.accountManageBilling}
  </Link>
  </div>
@@ -248,19 +248,19 @@ export default function AccountClient({
 
  {/* Connessioni */}
  <div id="connections" className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Plug size={16} className="text-purple-400" />
  {dict.chat.accountConnections}
  </h3>
  <div className="mt-4 grid gap-3 sm:grid-cols-2">
  <div className="rounded-xl border border-white/5 bg-neutral-800 p-4">
- <p className="text-sm font-bold text-white">Shopify</p>
- <p className="text-xs text-neutral-500">{shopifyShops.length ? shopifyShops.join(", ") : dict.chat.accountNotConnected}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">Shopify</p>
+ <p className="text-xs text-[var(--ink-faint)]">{shopifyShops.length ? shopifyShops.join(", ") : dict.chat.accountNotConnected}</p>
  <Link href="/dashboard/integrations" className="mt-3 inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
  </div>
  <div className="rounded-xl border border-white/5 bg-neutral-800 p-4">
- <p className="text-sm font-bold text-white">Google</p>
- <p className="text-xs text-neutral-500">{google ?? (dict.chat.accountNotConnected)}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">Google</p>
+ <p className="text-xs text-[var(--ink-faint)]">{google ?? (dict.chat.accountNotConnected)}</p>
  <div className="mt-3 flex flex-wrap items-center gap-3">
  <Link href="/dashboard/integrations" className="inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
  {google && (
@@ -280,15 +280,15 @@ export default function AccountClient({
 
  {/* Sicurezza */}
  <div id="security" className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Shield size={16} className="text-emerald-400" />
  {dict.chat.accountSecurity}
  </h3>
  <div className="mt-4 flex flex-wrap gap-3">
- <Link href="/reset-password" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10">
+ <Link href="/reset-password" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10">
  {dict.chat.accountChangePassword}
  </Link>
- <Link href="/privacy" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10">
+ <Link href="/privacy" className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10">
  {dict.footer.privacy}
  </Link>
  </div>
@@ -303,21 +303,21 @@ export default function AccountClient({
  <p className="mt-2 text-sm text-red-200/70">
  {dict.chat.accountDangerDesc}
  </p>
- <button onClick={handleDelete} disabled={deleting || isMock} className="mt-4 rounded-full bg-red-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-400 disabled:opacity-50">
+ <button onClick={handleDelete} disabled={deleting || isMock} className="mt-4 rounded-full bg-red-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-red-400 disabled:opacity-50">
  {deleting ? "..." : dict.chat.accountDelete}
  </button>
  </div>
 
  {/* Bottone unico sticky */}
  <div className="sticky bottom-4 z-sticky mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-neutral-900/95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
- <p className="hidden text-sm font-semibold text-neutral-400 sm:block">
+ <p className="hidden text-sm font-semibold text-[var(--ink-muted)] sm:block">
  {dict.chat.accountSaveAll}
  </p>
- <span className="sm:hidden text-sm font-semibold text-neutral-500">{dict.chat.accountReadyToSave}</span>
+ <span className="sm:hidden text-sm font-semibold text-[var(--ink-faint)]">{dict.chat.accountReadyToSave}</span>
  <button
  onClick={handleSaveName}
  disabled={saving || isMock}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 hover:bg-brand-400 disabled:opacity-50"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 hover:bg-brand-400 disabled:opacity-50"
  >
  <Save size={16} />
  {saving ? "..." : dict.chat.settingsSaveChanges}

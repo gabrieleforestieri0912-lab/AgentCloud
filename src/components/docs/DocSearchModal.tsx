@@ -64,14 +64,14 @@ export default function DocSearchModal({
  onClick={(e) => e.stopPropagation()}
  >
  <div className="flex items-center border-b border-white/10 px-4 py-3">
- <Search size={18} className="text-neutral-400 me-3 shrink-0" />
+ <Search size={18} className="text-[var(--ink-muted)] me-3 shrink-0" />
  <input
  ref={inputRef}
  type="text"
  value={query}
  onChange={handleChange}
  placeholder="Search documentation (guides, agents, tools)..."
- className="w-full bg-transparent text-sm text-white placeholder-neutral-500 outline-none"
+ className="w-full bg-transparent text-sm text-[var(--ink)] placeholder-neutral-500 outline-none"
  />
  {query ? (
  <button
@@ -79,13 +79,13 @@ export default function DocSearchModal({
  setQuery("");
  setResults([]);
  }}
- className="text-neutral-400 hover:text-white p-1"
+ className="text-[var(--ink-muted)] hover:text-[var(--ink)] p-1"
  aria-label="Clear query"
  >
  <X size={16} />
  </button>
  ) : (
- <kbd className="hidden sm:inline-block rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-xs text-neutral-400">
+ <kbd className="hidden sm:inline-block rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-xs text-[var(--ink-muted)]">
  ESC
  </kbd>
  )}
@@ -93,11 +93,11 @@ export default function DocSearchModal({
 
  <div className="max-h-[60vh] overflow-y-auto p-2">
  {query.trim().length === 0 ? (
- <div className="p-8 text-center text-sm text-neutral-500">
+ <div className="p-8 text-center text-sm text-[var(--ink-faint)]">
  Type keywords to search pages, headings, or topics across AgentCloud documentation.
  </div>
  ) : results.length === 0 ? (
- <div className="p-8 text-center text-sm text-neutral-500">
+ <div className="p-8 text-center text-sm text-[var(--ink-faint)]">
  No results found for &ldquo;<span className="text-neutral-300">{query}</span>&rdquo;.
  </div>
  ) : (
@@ -114,17 +114,17 @@ export default function DocSearchModal({
  <FileText size={16} />
  </span>
  <div>
- <h4 className="text-sm font-semibold text-white group-hover:text-brand-300">
+ <h4 className="text-sm font-semibold text-[var(--ink)] group-hover:text-brand-300">
  {page.title}
  </h4>
- <p className="line-clamp-1 text-xs text-neutral-400">
+ <p className="line-clamp-1 text-xs text-[var(--ink-muted)]">
  {page.description}
  </p>
  </div>
  </div>
  <ArrowRight
  size={14}
- className="text-neutral-500 opacity-0 transition-opacity group-hover:opacity-100 mt-1 shrink-0"
+ className="text-[var(--ink-faint)] opacity-0 transition-opacity group-hover:opacity-100 mt-1 shrink-0"
  />
  </Link>
  ))}

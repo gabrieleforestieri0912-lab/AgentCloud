@@ -44,11 +44,11 @@ export default function ProblemSolutionSection() {
  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
  <span className="text-xs font-bold text-amber-300">{ps.badge}</span>
  </div>
- <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {ps.titleA}{" "}
  <span className="text-amber-400">{ps.titleB}</span>
  </h2>
- <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-neutral-400">{ps.subtitle}</p>
+ <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-[var(--ink-muted)]">{ps.subtitle}</p>
  </motion.div>
 
  <div className="mx-auto mt-10 grid max-w-5xl gap-4 lg:grid-cols-3">
@@ -60,8 +60,8 @@ export default function ProblemSolutionSection() {
  <p className="mt-3 text-xs font-bold text-red-300">{ps.problemLabel}</p>
  <p className="mt-1 text-sm font-semibold leading-5 text-neutral-300">{it.problem}</p>
  <p className="mt-4 text-xs font-bold text-emerald-300">{ps.solutionLabel}</p>
- <p className="mt-1 text-sm font-semibold leading-5 text-white">{it.solution}</p>
- <p className="mt-3 rounded-lg bg-white/5 px-2.5 py-1.5 text-xs font-bold text-neutral-400">{it.agent} • {it.workflow}</p>
+ <p className="mt-1 text-sm font-semibold leading-5 text-[var(--ink)]">{it.solution}</p>
+ <p className="mt-3 rounded-lg bg-white/5 px-2.5 py-1.5 text-xs font-bold text-[var(--ink-muted)]">{it.agent} • {it.workflow}</p>
  <Link href={hrefFor(idx, it.agent)} className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-400 hover:text-brand-300">{ps.seeAgent} <ArrowRight size={12} /></Link>
  </motion.div>
  );
@@ -69,7 +69,7 @@ export default function ProblemSolutionSection() {
  </div>
 
  <div className="mt-8 text-center">
- <Link href="/agents" className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-white hover:bg-brand-400">
+ <Link href="/agents" className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-[var(--ink)] hover:bg-brand-400">
  {t(ps.browseAll, { count: AGENTS.length })} <ArrowRight size={14} />
  </Link>
  </div>

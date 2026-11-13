@@ -59,14 +59,14 @@ export default function DocSidebar({
  setIsSearchOpen(true);
  setIsMobileOpen(false);
  }}
- className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-start text-xs font-medium text-neutral-400 transition-colors hover:border-brand-500/40 hover:text-white"
+ className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-start text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-brand-500/40 hover:text-[var(--ink)]"
  aria-label="Search documentation (Ctrl+K)"
  >
  <span className="flex items-center gap-2">
- <Search size={14} className="text-neutral-400" />
+ <Search size={14} className="text-[var(--ink-muted)]" />
  <span>Search docs...</span>
  </span>
- <kbd className="hidden sm:inline-block rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-neutral-400">
+ <kbd className="hidden sm:inline-block rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-[var(--ink-muted)]">
  Ctrl+K
  </kbd>
  </button>
@@ -95,7 +95,7 @@ export default function DocSidebar({
 
  return (
  <div key={section.id} className="space-y-1.5">
- <div className="flex items-center gap-2 px-2 text-xs font-bold text-neutral-400">
+ <div className="flex items-center gap-2 px-2 text-xs font-bold text-[var(--ink-muted)]">
  <Icon size={13} className="text-brand-400/80" />
  <span>{section.title}</span>
  </div>
@@ -149,7 +149,7 @@ export default function DocSidebar({
 
  <button
  onClick={() => setIsSearchOpen(true)}
- className="p-1.5 text-neutral-400 hover:text-white"
+ className="p-1.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
  aria-label="Search docs"
  >
  <Search size={16} />
@@ -177,10 +177,10 @@ export default function DocSidebar({
  onClick={(e) => e.stopPropagation()}
  >
  <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
- <span className="text-sm font-bold text-white">Documentation</span>
+ <span className="text-sm font-bold text-[var(--ink)]">Documentation</span>
  <button
  onClick={() => setIsMobileOpen(false)}
- className="p-1.5 text-neutral-400 hover:text-white"
+ className="p-1.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
  aria-label="Close docs menu"
  >
  <X size={18} />

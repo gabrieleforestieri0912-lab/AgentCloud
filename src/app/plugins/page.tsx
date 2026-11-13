@@ -69,23 +69,23 @@ export default async function PluginsPage() {
  {dict.pluginsLabel}
  </span>
  </div>
- <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {dict.pluginsHeroTitle}
  </h1>
- <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
+ <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-[var(--ink-muted)]">
  {dict.pluginsHeroSubtitle}
  </p>
- <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-neutral-500">
+ <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[var(--ink-faint)]">
  {dict.heroNote}
  </p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
  <Link
  href="/skills"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.browseSkills} <ArrowRight size={14} />
  </Link>
- <span className="text-sm font-semibold text-neutral-500">
+ <span className="text-sm font-semibold text-[var(--ink-faint)]">
  {plugins.length} · {skillCount}
  </span>
  </div>

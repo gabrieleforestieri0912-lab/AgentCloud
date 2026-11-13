@@ -85,12 +85,12 @@ function CodeBlockComponent({
  return (
  <div className="my-6 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/90 shadow-lg">
  <div className="flex items-center justify-between border-b border-white/5 bg-white/5 px-4 py-2">
- <span className="font-mono text-xs text-neutral-400">
+ <span className="font-mono text-xs text-[var(--ink-muted)]">
  {filename || language || "Code"}
  </span>
  <button
  onClick={handleCopy}
- className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  aria-label="Copy code block"
  >
  {copied ? (
@@ -124,11 +124,11 @@ function StepsComponent({ steps }: { steps: DocStepItem[] }) {
  className="rounded-2xl border border-white/5 bg-neutral-900/60 p-5 transition-colors hover:border-white/10"
  >
  <div className="flex items-start gap-3.5">
- <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white shadow-sm shadow-brand-500/50">
+ <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-[var(--ink)] shadow-sm shadow-brand-500/50">
  {i + 1}
  </span>
  <div className="min-w-0 flex-1">
- <h4 className="text-base font-bold text-white">{step.title}</h4>
+ <h4 className="text-base font-bold text-[var(--ink)]">{step.title}</h4>
  <p className="mt-1 text-sm leading-relaxed text-neutral-300">
  {step.body}
  </p>
@@ -201,7 +201,7 @@ export default function DocBlockRenderer({ blocks }: { blocks: DocBlock[] }) {
  className="group inline-flex items-center gap-2 text-inherit hover:text-brand-300"
  >
  <span>{block.title}</span>
- <span className="opacity-0 group-hover:opacity-100 text-neutral-500 text-sm">
+ <span className="opacity-0 group-hover:opacity-100 text-[var(--ink-faint)] text-sm">
  #
  </span>
  </a>
@@ -247,7 +247,7 @@ export default function DocBlockRenderer({ blocks }: { blocks: DocBlock[] }) {
  >
  <div>
  <div className="flex items-center justify-between">
- <h4 className="text-sm font-bold text-white">
+ <h4 className="text-sm font-bold text-[var(--ink)]">
  {item.name}
  </h4>
  <span
@@ -260,7 +260,7 @@ export default function DocBlockRenderer({ blocks }: { blocks: DocBlock[] }) {
  {item.status === "available" ? "Active" : "Coming soon"}
  </span>
  </div>
- <p className="mt-2 text-xs text-neutral-400">
+ <p className="mt-2 text-xs text-[var(--ink-muted)]">
  {item.description}
  </p>
  </div>

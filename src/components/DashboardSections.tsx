@@ -234,15 +234,15 @@ export default function DashboardSections({
  {customizing ? (
  <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-white/10 bg-neutral-900 px-3 py-2">
  <div className="me-1 min-w-0">
- <p className="truncate text-sm font-bold text-white">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">
  {labels.title}
  </p>
- <p className="truncate text-xs text-neutral-500">{labels.hint}</p>
+ <p className="truncate text-xs text-[var(--ink-faint)]">{labels.hint}</p>
  </div>
  <button
  type="button"
  onClick={restoreDefaults}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <RotateCcw size={13} />
  {labels.restore}
@@ -250,7 +250,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={cancelCustomize}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={13} />
  {labels.cancel}
@@ -258,7 +258,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={saveCustomize}
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <Check size={13} />
  {labels.done}
@@ -268,7 +268,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={startCustomize}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <SlidersHorizontal size={14} />
  {labels.open}
@@ -299,7 +299,7 @@ export default function DashboardSections({
  } ${dragId === item.id ? "opacity-40" : ""}`}
  >
  <div className="flex items-center gap-2 px-3 py-2">
- <span className="cursor-grab text-neutral-500">
+ <span className="cursor-grab text-[var(--ink-faint)]">
  <GripVertical size={16} />
  </span>
  <p
@@ -310,7 +310,7 @@ export default function DashboardSections({
  {title}
  </p>
  {hidden && (
- <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-[11px] font-bold uppercase text-neutral-400">
+ <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-[11px] font-bold uppercase text-[var(--ink-muted)]">
  {labels.hiddenTag}
  </span>
  )}
@@ -319,7 +319,7 @@ export default function DashboardSections({
  aria-label={labels.moveUp}
  disabled={index === 0}
  onClick={() => moveItem(index, index - 1)}
- className="rounded p-1 text-neutral-400 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30"
+ className="rounded p-1 text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)] disabled:opacity-30"
  >
  <ChevronUp size={15} />
  </button>
@@ -328,7 +328,7 @@ export default function DashboardSections({
  aria-label={labels.moveDown}
  disabled={index === items.length - 1}
  onClick={() => moveItem(index, index + 1)}
- className="rounded p-1 text-neutral-400 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30"
+ className="rounded p-1 text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)] disabled:opacity-30"
  >
  <ChevronDown size={15} />
  </button>
@@ -336,7 +336,7 @@ export default function DashboardSections({
  type="button"
  aria-label={hidden ? labels.show : labels.hide}
  onClick={() => toggleItem(item.id)}
- className="rounded p-1 text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+ className="rounded p-1 text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  {hidden ? <Eye size={15} /> : <EyeOff size={15} />}
  </button>

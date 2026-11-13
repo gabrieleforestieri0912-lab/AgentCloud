@@ -102,7 +102,7 @@ export default function MarketplaceGrid({
  {/* Sezione agenti disponibili */}
  <div>
  <div className="mb-6 flex items-center gap-3">
- <h2 className="text-2xl font-bold text-white">{availableLabel}</h2>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{availableLabel}</h2>
  <span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-300">
  {t(dict.agentsPage.agentsCount, { count: availableCount })}
  </span>
@@ -110,19 +110,19 @@ export default function MarketplaceGrid({
 
  {/* Barra di ricerca */}
  <div className="relative mb-4">
- <Search size={18} className="absolute start-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+ <Search size={18} className="absolute start-4 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]" />
  <SearchWithSuggestions
  id="agents-search"
  value={query}
  onChange={setQuery}
  suggestions={suggestions}
  placeholder={dict.marketplaceGrid.searchPlaceholder}
- inputClassName="w-full rounded-xl border border-white/10 bg-neutral-900 py-3 pl-11 pr-10 text-sm font-semibold text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ inputClassName="w-full rounded-xl border border-white/10 bg-neutral-900 py-3 pl-11 pr-10 text-sm font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  {query && (
  <button
  onClick={() => setQuery("")}
- className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-neutral-500 hover:bg-neutral-800 hover:text-white"
+ className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--ink-faint)] hover:bg-neutral-800 hover:text-[var(--ink)]"
  >
  <X size={16} />
  </button>
@@ -130,7 +130,7 @@ export default function MarketplaceGrid({
  </div>
 
  {/* Conteggio risultati */}
- <div className="mb-4 text-sm font-semibold text-neutral-500">
+ <div className="mb-4 text-sm font-semibold text-[var(--ink-faint)]">
  {`${filteredAvailable.length} ${dict.marketplaceGrid.agentsFound}`}
  </div>
 
@@ -195,10 +195,10 @@ export default function MarketplaceGrid({
  {/* Messaggio nessun risultato */}
  {filteredAvailable.length === 0 && (
  <div className="py-6 text-center">
- <h3 className="text-lg font-bold text-white">
+ <h3 className="text-lg font-bold text-[var(--ink)]">
  {dict.marketplaceGrid.noAgentsFound}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {dict.marketplaceGrid.tryDifferentCategory}
  </p>
  </div>
@@ -211,14 +211,14 @@ export default function MarketplaceGrid({
  {/* Coming soon agents section — stesso layout/elenco dei disponibili */}
  <div>
  <div className="mb-6 flex items-center gap-3">
- <h2 className="text-2xl font-bold text-white">{comingSoonLabel}</h2>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{comingSoonLabel}</h2>
  <span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-300">
  {t(dict.agentsPage.agentsCount, { count: comingSoonCount })}
  </span>
  </div>
 
  {filteredComingSoon.length === 0 ? (
- <p className="text-sm text-neutral-500">
+ <p className="text-sm text-[var(--ink-faint)]">
  {dict.marketplaceGrid.noUpcomingMatch}
  </p>
  ) : (

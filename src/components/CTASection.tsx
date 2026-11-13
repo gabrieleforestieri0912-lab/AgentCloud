@@ -48,7 +48,7 @@ export default function CTASection() {
         }}
       >
         <motion.h2
-          className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
+          className="text-4xl font-bold leading-tight tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl"
           variants={{
             hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -60,7 +60,7 @@ export default function CTASection() {
         </motion.h2>
 
         <motion.p
-          className="mx-auto mt-4 max-w-xl text-lg leading-7 text-neutral-400"
+          className="mx-auto mt-4 max-w-xl text-lg leading-7 text-[var(--ink-muted)]"
           variants={{
             hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -92,7 +92,7 @@ export default function CTASection() {
         >
           <Link
             href="/agents"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/20 transition-colors hover:bg-brand-400 o3d-button"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-[var(--ink)] shadow-xl shadow-brand-500/20 transition-colors hover:bg-brand-400 o3d-button"
           >
             {dict.cta.browseMarketplace}
             <ArrowRight
@@ -102,7 +102,7 @@ export default function CTASection() {
           </Link>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-8 py-4 text-base font-bold text-white shadow-sm transition-colors hover:border-white/20 "
+            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-8 py-4 text-base font-bold text-[var(--ink)] shadow-sm transition-colors hover:border-white/20 "
           >
             {dict.cta.seeDashboard}
           </Link>

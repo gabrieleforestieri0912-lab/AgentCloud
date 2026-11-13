@@ -97,7 +97,7 @@ function CodeView({ language, content, wrap }: { language?: string; content: str
  return (
  <div className="overflow-hidden rounded-xl border border-white/10 bg-neutral-950">
  <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-3 py-1.5">
- <span className="text-[11px] font-bold text-neutral-500">
+ <span className="text-[11px] font-bold text-[var(--ink-faint)]">
  {language || "code"}
  </span>
  <button
@@ -110,7 +110,7 @@ function CodeView({ language, content, wrap }: { language?: string; content: str
  })
  }
  aria-label={dict.chat.files.copy}
- className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
  {copied ? dict.chat.files.copied : dict.chat.files.copy}
@@ -158,7 +158,7 @@ function CsvView({ content }: { content: string }) {
  }, [table.rows, sort]);
 
  if (table.headers.length === 0) {
- return <p className="p-4 text-sm text-neutral-500">{dict.chat.files.empty}</p>;
+ return <p className="p-4 text-sm text-[var(--ink-faint)]">{dict.chat.files.empty}</p>;
  }
 
  return (
@@ -175,7 +175,7 @@ function CsvView({ content }: { content: string }) {
  <button
  type="button"
  onClick={() => setSort((s) => (s?.col === i ? { col: i, asc: !s.asc } : { col: i, asc: true }))}
- className="flex w-full items-center gap-1 border-b border-white/10 px-3 py-2 font-bold text-neutral-300 transition-colors hover:bg-white/5 hover:text-white"
+ className="flex w-full items-center gap-1 border-b border-white/10 px-3 py-2 font-bold text-neutral-300 transition-colors hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <span className="truncate">{header}</span>
  <ArrowDownUp size={10} className={sort?.col === i ? "text-brand-300" : "text-neutral-600"} />
@@ -265,7 +265,7 @@ function MermaidView({ content, streaming }: { content: string; streaming: boole
  // In streaming il diagramma parziale non è un errore: si mostra l'attesa.
  // A stream finito, testo non valido → messaggio + fallback codice.
  if (streaming || !debounced.trim()) {
- return <p className="p-4 text-sm text-neutral-500">{labels.generating}</p>;
+ return <p className="p-4 text-sm text-[var(--ink-faint)]">{labels.generating}</p>;
  }
  return (
  <div className="space-y-2 p-4">
@@ -286,7 +286,7 @@ function MermaidView({ content, streaming }: { content: string; streaming: boole
 function SvgView({ content }: { content: string }) {
  const safe = useMemo(() => sanitizeSvg(content), [content]);
  if (!safe.trim()) {
- return <p className="p-4 text-sm text-neutral-500">—</p>;
+ return <p className="p-4 text-sm text-[var(--ink-faint)]">—</p>;
  }
  return (
  <div
@@ -484,7 +484,7 @@ export default function PreviewPanel({
 
  const renderBody = (): ReactNode => {
  if (!content.trim()) {
- return <p className="p-4 text-sm text-neutral-500">{labels.empty}</p>;
+ return <p className="p-4 text-sm text-[var(--ink-faint)]">{labels.empty}</p>;
  }
  if (tab === "code") {
  if (record.type === "markdown") return <CodeView language="markdown" content={content} wrap={wrap} />;
@@ -557,15 +557,15 @@ export default function PreviewPanel({
  type="button"
  onClick={onClose}
  aria-label={labels.back}
- className="-ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+ className="-ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)] lg:hidden"
  >
  <ChevronLeft size={15} />
  </button>
  <div className="min-w-0 flex-1">
- <h2 className="truncate text-sm font-bold text-white">
+ <h2 className="truncate text-sm font-bold text-[var(--ink)]">
  {record.title || record.name}
  </h2>
- <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-neutral-500">
+ <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-[var(--ink-faint)]">
  <span className="truncate">{record.name}</span>
  <span aria-hidden="true">·</span>
  <span>{countLines(content)} {labels.lines}</span>
@@ -602,7 +602,7 @@ export default function PreviewPanel({
  onClick={() => void copy()}
  aria-label={labels.copy}
  title={labels.copy}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
  </button>
@@ -633,7 +633,7 @@ export default function PreviewPanel({
  aria-label={labels.edit}
  title={labels.edit}
  aria-pressed={editing}
- className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${editing ? "border-brand-500 bg-brand-500/15 text-white" : "border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white"}`}
+ className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${editing ? "border-brand-500 bg-brand-500/15 text-[var(--ink)]" : "border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)]"}`}
  >
  <Pencil size={14} />
  </button>
@@ -644,7 +644,7 @@ export default function PreviewPanel({
  onClick={() => downloadTextFile(record.name, content, record.type)}
  aria-label={`${labels.download}: ${record.name}`}
  title={labels.download}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <Download size={14} />
  </button>
@@ -656,7 +656,7 @@ export default function PreviewPanel({
  aria-label={labels.downloadAs}
  aria-expanded={menuOpen}
  title={labels.downloadAs}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <MoreHorizontal size={14} />
  </button>
@@ -675,9 +675,9 @@ export default function PreviewPanel({
  key={format}
  type="button"
  onClick={() => downloadAs(format)}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-white"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-[var(--ink)]"
  >
- <Download size={12} className="text-neutral-500" />
+ <Download size={12} className="text-[var(--ink-faint)]" />
  {exportFileName(record, format)}
  </button>
  ))}
@@ -699,9 +699,9 @@ export default function PreviewPanel({
  );
  setMenuOpen(false);
  }}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-white"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-[var(--ink)]"
  >
- <Check size={12} className="text-neutral-500" />
+ <Check size={12} className="text-[var(--ink-faint)]" />
  {provider === "google-drive"
  ? labels.saveDrive
  : provider === "google-docs"
@@ -720,7 +720,7 @@ export default function PreviewPanel({
  onClick={onClose}
  aria-label={labels.close}
  title={labels.close}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={14} />
  </button>
@@ -812,7 +812,7 @@ export default function PreviewPanel({
  setDraft(null);
  }}
  disabled={(draft ?? content) === content}
- className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-white hover:bg-brand-400 disabled:opacity-50"
+ className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-50"
  >
  {labels.save}
  </button>
@@ -837,7 +837,7 @@ export default function PreviewPanel({
  {!streaming && !content.trim() && (
  <AnimatePresence>
  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-4">
- <p className="rounded-full border border-white/10 bg-neutral-900/90 px-3 py-1.5 text-[11px] text-neutral-400">
+ <p className="rounded-full border border-white/10 bg-neutral-900/90 px-3 py-1.5 text-[11px] text-[var(--ink-muted)]">
  {labels.empty}
  </p>
  </div>

@@ -392,24 +392,24 @@ export default function LoginPage() {
  priority
  />
  </div>
- <span className="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-brand-300">
+ <span className="text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-brand-300">
  AgentCloud
  </span>
  </Link>
 
  <div className="relative max-w-xl">
- <p className="text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl xl:text-5xl">
+ <p className="text-3xl font-bold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-4xl xl:text-5xl">
  {dict.hero.titleA}{" "}
  <span className="o3d-badge inline-block rounded-[22px] rounded-bl-sm px-3.5 py-2 pb-2.5 align-middle text-fixed-white">
  {dict.hero.titleB}
  </span>
  </p>
- <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-400">
+ <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-muted)]">
  {dict.hero.subtitle}
  </p>
  </div>
 
- <p className="relative flex items-center gap-2 text-xs font-semibold text-neutral-400">
+ <p className="relative flex items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
  <Sparkles size={14} className="shrink-0 text-brand-500" aria-hidden />
  {dict.hero.freeTrialNote}
  </p>
@@ -428,13 +428,13 @@ export default function LoginPage() {
  className="object-contain p-0.5"
  />
  </div>
- <span className="text-lg font-bold tracking-tight text-white transition-colors group-hover:text-brand-300">
+ <span className="text-lg font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-brand-300">
  AgentCloud
  </span>
  </Link>
  <Link
  href="/"
- className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:bg-white/10 hover:text-white"
+ className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <Home size={13} />
  <span>{a.login.home}</span>
@@ -444,10 +444,10 @@ export default function LoginPage() {
  {/* Colonna del form: senza card, il pannello fa da cornice */}
  <div className="flex flex-1 flex-col items-center justify-center py-10">
  <div className="w-full max-w-md">
- <h1 className="mb-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+ <h1 className="mb-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
  {a.login.title}
  </h1>
- <p className="mb-6 text-xs text-neutral-400 sm:text-sm">
+ <p className="mb-6 text-xs text-[var(--ink-muted)] sm:text-sm">
  {a.login.subtitle}
  </p>
 
@@ -464,10 +464,10 @@ export default function LoginPage() {
  type="button"
  onClick={handleGoogle}
  disabled={googleLoading}
- className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-700 text-white py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+ className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-700 text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
  >
  {googleLoading ? (
- <Loader2 size={16} className="animate-spin text-neutral-400" />
+ <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
  ) : (
  <BrandLogo slug="google" size={17} />
  )}
@@ -477,7 +477,7 @@ export default function LoginPage() {
  {/* Divisore */}
  <div className="relative my-6 flex items-center justify-center">
  <div className="w-full border-t border-white/10" />
- <span className="absolute bg-secondary-950 px-3 text-xs font-semibold text-neutral-400 rounded-full border border-white/10">
+ <span className="absolute bg-secondary-950 px-3 text-xs font-semibold text-[var(--ink-muted)] rounded-full border border-white/10">
  {a.login.orSeparator}
  </span>
  </div>
@@ -541,7 +541,7 @@ export default function LoginPage() {
  value={email}
  onChange={(e) => setEmail(e.target.value)}
  placeholder={a.login.emailPlaceholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-white placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
@@ -557,7 +557,7 @@ export default function LoginPage() {
  type="button"
  onClick={handleForgotPassword}
  disabled={resetting}
- className="text-xs font-semibold text-neutral-400 hover:text-brand-300 transition-colors disabled:opacity-50"
+ className="text-xs font-semibold text-[var(--ink-muted)] hover:text-brand-300 transition-colors disabled:opacity-50"
  >
  {resetting ? a.login.resetSending : a.login.forgot}
  </button>
@@ -570,14 +570,14 @@ export default function LoginPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder="••••••••"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-white placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
  <button
  type="submit"
  disabled={loading || !email || !password}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
  >
  {loading ? <Loader2 size={16} className="animate-spin" /> : <Mail size={16} />}
  {a.login.submit}
@@ -613,14 +613,14 @@ export default function LoginPage() {
  }
  }}
  placeholder="123456"
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-center text-lg tracking-normal text-white placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-center text-lg tracking-normal text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50"
  />
  </label>
  <button
  type="button"
  onClick={() => void handleVerifyEmailCode()}
  disabled={verifying || code.length !== 6}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-xs font-bold text-[var(--ink)] shadow-md shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
  >
  {verifying ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />}
  {a.login.otpVerify}
@@ -629,7 +629,7 @@ export default function LoginPage() {
  )}
  </form>
 
- <p className="mt-6 text-center text-sm text-neutral-400">
+ <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
  {a.login.prompt}{" "}
  <Link
  href="/signup"
@@ -640,7 +640,7 @@ export default function LoginPage() {
  </p>
 
  {/* Nota legale con i link ai documenti */}
- <p className="mt-8 text-center text-[11px] leading-relaxed text-neutral-400 sm:text-xs">
+ <p className="mt-8 text-center text-[11px] leading-relaxed text-[var(--ink-muted)] sm:text-xs">
  {a.login.legalPrefix}{" "}
  <Link
  href="/terms"

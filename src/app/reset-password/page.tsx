@@ -102,15 +102,15 @@ export default function ResetPasswordPage() {
  <section className="flex min-h-[calc(100dvh-5rem)] items-center justify-center px-4">
  <div className="w-full max-w-md">
  <div className="mb-8 text-center">
- <h1 className="text-3xl font-bold tracking-tight text-white">
+ <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)]">
  {r.title}
  </h1>
- <p className="mt-2 text-neutral-400">{r.hint}</p>
+ <p className="mt-2 text-[var(--ink-muted)]">{r.hint}</p>
  </div>
 
  <div className="rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-2xl shadow-black/40">
  {status === "checking" && (
- <div className="flex items-center justify-center gap-2 py-8 text-neutral-400">
+ <div className="flex items-center justify-center gap-2 py-8 text-[var(--ink-muted)]">
  <Loader2 size={18} className="animate-spin" />
  <span className="text-sm">...</span>
  </div>
@@ -121,7 +121,7 @@ export default function ResetPasswordPage() {
  <p className="text-sm leading-relaxed text-red-300">{r.invalidLink}</p>
  <Link
  href="/login"
- className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {r.backToLogin}
  </Link>
@@ -145,7 +145,7 @@ export default function ResetPasswordPage() {
  <div className="relative">
  <KeyRound
  size={15}
- className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-neutral-500"
+ className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]"
  />
  <input
  type="password"
@@ -155,7 +155,7 @@ export default function ResetPasswordPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder={r.newPasswordPlaceholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 py-2.5 ps-10 pe-4 text-base text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800 py-2.5 ps-10 pe-4 text-base text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
  </label>
@@ -169,7 +169,7 @@ export default function ResetPasswordPage() {
  <button
  type="submit"
  disabled={saving || password.length < 8}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
  >
  {saving ? (
  <Loader2 size={16} className="animate-spin" />

@@ -105,26 +105,26 @@ export default async function IntegrationsPage() {
  </span>
  </div>
  <PageTitle title={dict.integrationsPage.connectYourTools} />
- <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
+ <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-[var(--ink-muted)]">
  {dict.integrationsPage.integrationsDesc}
  </p>
  <div className="mt-6 flex justify-center gap-3">
  <Link
  href="/agents"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.integrationsPage.browseAgents} <ArrowRight size={14} />
  </Link>
  <Link href="/contact"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10"
  >
  <Sparkles size={14} /> {dict.integrationsPage.requestDemo}
  </Link>
  </div>
- <p className="mx-auto mt-3 max-w-2xl text-xs text-neutral-500">Scorri sotto: ogni card ti guida in 3 passi — scegli, clicca Connetti, usa l’agente. Nessun bottone guida a parte.</p>
+ <p className="mx-auto mt-3 max-w-2xl text-xs text-[var(--ink-faint)]">Scorri sotto: ogni card ti guida in 3 passi — scegli, clicca Connetti, usa l’agente. Nessun bottone guida a parte.</p>
  </div>
 
- <div className="mb-8 flex items-center gap-2 text-sm font-bold text-white">
+ <div className="mb-8 flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
  <CheckCircle2 size={16} className="text-emerald-400" />
  {`${dict.integrationsPage.availableNow} · ${available.length}`}
  </div>
@@ -144,7 +144,7 @@ export default async function IntegrationsPage() {
  {dict.integrationsGrid.connectedStatus}
  </span>
  ) : (
- <span className="inline-flex items-center gap-1 rounded-full bg-neutral-500/15 px-2 py-0.5 text-[10px] font-bold text-neutral-500">
+ <span className="inline-flex items-center gap-1 rounded-full bg-neutral-500/15 px-2 py-0.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Unlink size={10} />
  {dict.integrationsGrid.notConnected}
  </span>
@@ -154,8 +154,8 @@ export default async function IntegrationsPage() {
  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5">
  <BrandLogo slug={app.brand} size={22} />
  </div>
- <h3 className="mt-3 font-bold text-white">{app.name}</h3>
- <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-neutral-500">
+ <h3 className="mt-3 font-bold text-[var(--ink)]">{app.name}</h3>
+ <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-[var(--ink-faint)]">
  <span>{app.category}</span>
  {/* Requisito di Fase 4: rendere visibile che il collegamento
  è gratuito. Solo se non è già collegato. */}
@@ -168,16 +168,16 @@ export default async function IntegrationsPage() {
  </span>
  )}
  </p>
- <p className="mt-2 text-sm leading-6 text-neutral-400">{getIntegrationDescription(app.description, locale)}</p>
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, locale)}</p>
  {/* Guida integrata nel flusso — 3 passi sempre visibili, non un bottone a parte */}
  <ol className="mt-3 space-y-1.5 rounded-xl border border-white/5 bg-white/[0.02] p-3">
  <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-neutral-900">1</span><span>Scegli {app.name}</span></li>
- <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-white">2</span><span>Clicca sotto e autorizza (2 min)</span></li>
- <li className="flex gap-2 text-xs leading-5 text-neutral-400"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/10 bg-neutral-800 text-[10px] font-bold">3</span><span>Torna qui: usa l’agente</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-[var(--ink)]">2</span><span>Clicca sotto e autorizza (2 min)</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-[var(--ink-muted)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/10 bg-neutral-800 text-[10px] font-bold">3</span><span>Torna qui: usa l’agente</span></li>
  </ol>
  <Link
  href={user ? "/dashboard/integrations" : (app.agentSlug ? `/agents/${app.agentSlug}` : "/agents")}
- className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-white hover:bg-brand-400"
+ className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {isConnected ? "Gestisci" : "Connetti in 2 minuti"} <ArrowRight size={14} />
  </Link>
@@ -186,7 +186,7 @@ export default async function IntegrationsPage() {
  })}
  </div>
 
- <div className="mt-10 flex items-center gap-2 text-sm font-bold text-white">
+ <div className="mt-10 flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
  <Clock3 size={16} className="text-amber-400" />
  {`${dict.integrationsPage.comingSoon} · ${comingSoon.length}`}
  </div>
@@ -200,9 +200,9 @@ export default async function IntegrationsPage() {
  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 opacity-80">
  <BrandLogo slug={app.brand} size={22} />
  </div>
- <h3 className="font-bold text-white">{app.name}</h3>
- <p className="text-xs font-semibold text-neutral-500">{app.category}</p>
- <p className="mt-2 text-sm leading-6 text-neutral-400">{getIntegrationDescription(app.description, locale)}</p>
+ <h3 className="font-bold text-[var(--ink)]">{app.name}</h3>
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">{app.category}</p>
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, locale)}</p>
  <span className="mt-3 inline-flex rounded-full bg-amber-500/15 px-2 py-1 text-xs font-bold text-amber-300">
  {dict.integrationsPage.comingSoon}
  </span>

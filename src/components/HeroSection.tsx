@@ -516,7 +516,7 @@ export default function HeroSection() {
  }}
  >
  <motion.h1
- className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-bold leading-[1.08] tracking-tight text-white"
+ className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
  variants={{
  hidden: { opacity: 0, y: 24 },
  visible: {
@@ -535,7 +535,7 @@ export default function HeroSection() {
 
  {/* Tagline sopra la chat box */}
  <motion.p
- className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-neutral-400"
+ className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-[var(--ink-muted)]"
  variants={{
  hidden: { opacity: 0, y: 24 },
  visible: {
@@ -644,7 +644,7 @@ export default function HeroSection() {
  ) : (
  <span
  key={file.id}
- className="inline-flex items-center rounded-lg bg-white/10 px-2 py-1 text-[11px] text-white/80"
+ className="inline-flex items-center rounded-lg bg-white/10 px-2 py-1 text-[11px] text-[var(--ink)]/80"
  >
  {file.name}
  </span>
@@ -752,7 +752,7 @@ export default function HeroSection() {
  onClick={handleReset}
  aria-label={dict.hero.resetChat}
  title={dict.hero.resetChat}
- className="touch-target shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
+ className="touch-target shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-white/10 transition-colors"
  >
  <svg
  width="15"
@@ -852,7 +852,7 @@ export default function HeroSection() {
  <div className="mt-3 text-center">
  <Link
  href="/chat"
- className="text-xs font-semibold text-neutral-500 hover:text-brand-400 transition-colors inline-flex items-center gap-1.5"
+ className="text-xs font-semibold text-[var(--ink-faint)] hover:text-brand-400 transition-colors inline-flex items-center gap-1.5"
  >
  {dict.hero.openFullChat}
  <svg
@@ -873,7 +873,7 @@ export default function HeroSection() {
  </motion.div>
 
  {hasMessages && !isAuthed && (
- <p className="mt-3 text-center text-xs font-semibold text-neutral-500">
+ <p className="mt-3 text-center text-xs font-semibold text-[var(--ink-faint)]">
  {remaining > 0
  ? t(dict.hero.demoRemaining, { remaining, limit })
  : dict.hero.demoLimitReached}

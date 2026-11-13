@@ -72,7 +72,7 @@ export default function ChangelogTimeline({
  <div className="space-y-8">
  {/* Tag filter pills */}
  <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-6">
- <span className="text-xs font-semibold text-neutral-400 me-1 flex items-center gap-1.5">
+ <span className="text-xs font-semibold text-[var(--ink-muted)] me-1 flex items-center gap-1.5">
  <Tag size={13} />
  <span>Filter:</span>
  </span>
@@ -117,8 +117,8 @@ export default function ChangelogTimeline({
  <div className="absolute -start-[31px] sm:-left-[39px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-neutral-950 bg-brand-500 shadow-sm shadow-brand-500/50" />
 
  {/* Header meta */}
- <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs text-neutral-400">
- <span className="font-semibold text-white flex items-center gap-1.5">
+ <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs text-[var(--ink-muted)]">
+ <span className="font-semibold text-[var(--ink)] flex items-center gap-1.5">
  <Calendar size={13} className="text-brand-400" />
  {entry.date}
  </span>
@@ -149,7 +149,7 @@ export default function ChangelogTimeline({
  da desktop torna a comparire solo su hover/focus. */}
  <button
  onClick={() => handleCopyAnchor(entry.id)}
- className="opacity-100 transition-opacity p-1 text-neutral-400 hover:text-white ms-auto lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
+ className="opacity-100 transition-opacity p-1 text-[var(--ink-muted)] hover:text-[var(--ink)] ms-auto lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
  aria-label={`Copy link to update from ${entry.date}`}
  title="Copy direct link"
  >
@@ -162,7 +162,7 @@ export default function ChangelogTimeline({
  </div>
 
  {/* Title & Summary */}
- <h2 className="mt-2.5 text-xl sm:text-2xl font-bold tracking-tight text-white">
+ <h2 className="mt-2.5 text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)]">
  <a
  href={`#${entry.id}`}
  className="hover:text-brand-300 transition-colors"
@@ -186,7 +186,7 @@ export default function ChangelogTimeline({
  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
  <span className="leading-relaxed">
  {changeTag && (
- <span className="font-semibold text-white me-1.5">
+ <span className="font-semibold text-[var(--ink)] me-1.5">
  [{changeTag}]
  </span>
  )}

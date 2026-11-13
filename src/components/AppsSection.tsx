@@ -33,10 +33,10 @@ export default function AppsSection() {
  {a.badge}
  </span>
  </div>
- <h2 className="text-4xl sm:text-5xl font-bold text-white mb-3 tracking-tight">
+ <h2 className="text-4xl sm:text-5xl font-bold text-[var(--ink)] mb-3 tracking-tight">
  {a.title}
  </h2>
- <p className="text-lg text-neutral-400 max-w-2xl mx-auto">
+ <p className="text-lg text-[var(--ink-muted)] max-w-2xl mx-auto">
  {a.subtitle}
  </p>
  </motion.div>
@@ -56,8 +56,8 @@ export default function AppsSection() {
  </span>
  )}
  </div>
- <p className="mt-3 text-sm font-bold text-white">{title}</p>
- <p className="mt-1 text-xs font-semibold leading-5 text-neutral-400">{desc}</p>
+ <p className="mt-3 text-sm font-bold text-[var(--ink)]">{title}</p>
+ <p className="mt-1 text-xs font-semibold leading-5 text-[var(--ink-muted)]">{desc}</p>
  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-400 transition-transform group-hover:translate-x-0.5">
  <ArrowRight size={13} />
  </span>
@@ -71,7 +71,7 @@ export default function AppsSection() {
  <div className="text-center">
  <Link
  href="/cli"
- className="inline-flex items-center gap-2 bg-brand-500 text-white px-8 py-3.5 rounded-full font-bold hover:bg-brand-400 transition-colors"
+ className="inline-flex items-center gap-2 bg-brand-500 text-[var(--ink)] px-8 py-3.5 rounded-full font-bold hover:bg-brand-400 transition-colors"
  >
  {a.cliCta}
  </Link>

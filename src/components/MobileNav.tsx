@@ -238,7 +238,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {/* Bottone menu mobile — lg:hidden per allinearsi a navbar (lg:flex) */}
  <button
  onClick={() => setIsOpen(true)}
- className="flex h-11 w-11 items-center justify-center text-neutral-400 lg:hidden"
+ className="flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] lg:hidden"
  aria-label={dict.navbar.openMenu}
  >
  <Menu size={20} />
@@ -286,13 +286,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  sizes="32px"
  />
  </div>
- <span className="text-lg font-bold tracking-tight text-white">
+ <span className="text-lg font-bold tracking-tight text-[var(--ink)]">
  AgentCloud
  </span>
  </Link>
  <button
  onClick={() => setIsOpen(false)}
- className="flex h-11 w-11 items-center justify-center text-neutral-400 hover:text-white"
+ className="flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)]"
  aria-label={dict.navbar.closeMenu}
  >
  <X size={20} />
@@ -307,7 +307,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <>
  <button
  onClick={() => toggleSection(section.id)}
- className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-start text-sm font-bold text-white transition-colors hover:bg-white/5"
+ className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-start text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/5"
  >
  {section.label}
  <ChevronRight
@@ -335,13 +335,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <span className="flex items-center gap-2">
  <span className="text-sm font-semibold">{child.label}</span>
  {child.comingSoon && child.badge && (
- <span className="text-[10px] font-medium text-neutral-500">
+ <span className="text-[10px] font-medium text-[var(--ink-faint)]">
  {child.badge}
  </span>
  )}
  </span>
  {child.text && (
- <span className="mt-0.5 block text-xs font-normal leading-5 text-neutral-500">
+ <span className="mt-0.5 block text-xs font-normal leading-5 text-[var(--ink-faint)]">
  {child.text}
  </span>
  )}
@@ -355,7 +355,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <div
  key={child.label}
  aria-disabled
- className="flex w-full cursor-default items-start gap-3 rounded-lg px-3 py-2.5 text-neutral-500 opacity-70"
+ className="flex w-full cursor-default items-start gap-3 rounded-lg px-3 py-2.5 text-[var(--ink-faint)] opacity-70"
  >
  {inner}
  </div>
@@ -366,7 +366,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  key={child.href}
  href={child.href}
  onClick={() => setIsOpen(false)}
- className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-neutral-400 hover:bg-white/5 hover:text-white"
+ className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"
  >
  {inner}
  </Link>
@@ -391,7 +391,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href={section.href}
  onClick={() => setIsOpen(false)}
- className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5"
+ className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/5"
  >
  {section.label}
  <ChevronRight size={16} />
@@ -409,7 +409,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href={href}
  onClick={() => setIsOpen(false)}
- className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5"
+ className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/5"
  >
  <span
  className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
@@ -420,7 +420,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  >
  <Icon size={16} />
  {badge != null && (
- <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white shadow-sm">
+ <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-[var(--ink)] shadow-sm">
  {badge}
  </span>
  )}
@@ -449,8 +449,8 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  )}
  </div>
  <div className="min-w-0 flex-1">
- <p className="truncate text-sm font-bold text-white">{userEmail || "..."}</p>
- <p className="text-[10px] text-neutral-500 font-medium">{dict.navbar.accountLabel}</p>
+ <p className="truncate text-sm font-bold text-[var(--ink)]">{userEmail || "..."}</p>
+ <p className="text-[10px] text-[var(--ink-faint)] font-medium">{dict.navbar.accountLabel}</p>
  </div>
  </div>
  {/* Sign out */}
@@ -460,7 +460,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  >
  <LogOut size={16} />
  {dict.navbar.logOut}
@@ -476,7 +476,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {dict.navbar.startNow}
  </Link>
  )}
- <p className="text-center text-xs text-neutral-500">{dict.chat.everythingOnMobile}</p>
+ <p className="text-center text-xs text-[var(--ink-faint)]">{dict.chat.everythingOnMobile}</p>
  </div>
  </motion.div>
  </>

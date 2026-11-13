@@ -63,7 +63,7 @@ export default async function MobileAppPage() {
  alla colonna del contenuto. */}
  <Link
  href="/"
- className="mb-8 inline-flex text-sm font-semibold text-neutral-400 hover:text-white"
+ className="mb-8 inline-flex text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  &larr; {mobile.backHome}
  </Link>
@@ -74,7 +74,7 @@ export default async function MobileAppPage() {
  <Smartphone size={14} />
  {mobile.badge}
  </span>
- <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="mt-5 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {mobile.titleA}{" "}
  <span className="text-brand-400">
  {mobile.titleB}
@@ -97,7 +97,7 @@ export default async function MobileAppPage() {
  height={72}
  className="rounded-2xl"
  />
- <span className="rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[11px] font-bold text-white/80">
+ <span className="rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[11px] font-bold text-[var(--ink)]/80">
  {mobile.comingSoon}
  </span>
  </div>
@@ -110,20 +110,20 @@ export default async function MobileAppPage() {
  <span className="inline-block rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-[11px] font-bold text-brand-300">
  {mobile.comingSoon}
  </span>
- <h2 className="mt-4 text-2xl font-bold text-white">
+ <h2 className="mt-4 text-2xl font-bold text-[var(--ink)]">
  {mobile.comingSoonTitle}
  </h2>
- <p className="mt-3 max-w-2xl text-neutral-400">{mobile.comingSoonText}</p>
+ <p className="mt-3 max-w-2xl text-[var(--ink-muted)]">{mobile.comingSoonText}</p>
 
  <div className="mt-6">
- <p className="text-xs font-bold text-neutral-500">
+ <p className="text-xs font-bold text-[var(--ink-faint)]">
  {mobile.platformsTitle}
  </p>
  <div className="mt-3 flex flex-wrap gap-3">
  {[mobile.ios, mobile.android].map((platform) => (
  <span
  key={platform}
- className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-bold text-white"
+ className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-bold text-[var(--ink)]"
  >
  <Smartphone size={16} className="text-brand-400" />
  {platform}
@@ -133,13 +133,13 @@ export default async function MobileAppPage() {
  </span>
  ))}
  </div>
- <p className="mt-3 text-sm text-neutral-500">{mobile.storesNote}</p>
+ <p className="mt-3 text-sm text-[var(--ink-faint)]">{mobile.storesNote}</p>
  </div>
  </div>
 
  {/* Cosa potrai fare */}
  <div className="mt-16">
- <h2 className="text-2xl font-bold text-white">{mobile.featuresTitle}</h2>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{mobile.featuresTitle}</h2>
  <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
  {mobile.features.map((feature, i) => {
  const Icon = FEATURE_ICONS[i] ?? Smartphone;
@@ -151,10 +151,10 @@ export default async function MobileAppPage() {
  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400">
  <Icon size={18} />
  </span>
- <h3 className="mt-4 text-base font-bold text-white">
+ <h3 className="mt-4 text-base font-bold text-[var(--ink)]">
  {feature.title}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">{feature.text}</p>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{feature.text}</p>
  </div>
  );
  })}
@@ -163,23 +163,23 @@ export default async function MobileAppPage() {
 
  {/* CTA piattaforma web */}
  <div className="mt-16 rounded-2xl border border-white/5 bg-white/[0.02] p-6 text-center sm:p-8">
- <h2 className="text-2xl font-bold text-white">{mobile.webCtaTitle}</h2>
- <p className="mx-auto mt-3 max-w-xl text-neutral-400">{mobile.webCtaText}</p>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{mobile.webCtaTitle}</h2>
+ <p className="mx-auto mt-3 max-w-xl text-[var(--ink-muted)]">{mobile.webCtaText}</p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
  <Link
  href="/signup"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {mobile.webCta}
  </Link>
  <Link
  href="/contact"
- className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {mobile.updatesCta}
  </Link>
  </div>
- <p className="mt-5 text-sm text-neutral-500">
+ <p className="mt-5 text-sm text-[var(--ink-faint)]">
  {mobile.updatesText}
  </p>
  </div>

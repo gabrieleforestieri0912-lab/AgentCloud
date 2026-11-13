@@ -79,19 +79,19 @@ export default async function AgentsPage() {
  {dict.agentsPage.badge}
  </p>
  <PageTitle title={dict.agentsPage.title} className="mt-4" />
- <p className="mt-6 text-lg leading-8 text-neutral-400">
+ <p className="mt-6 text-lg leading-8 text-[var(--ink-muted)]">
  {dict.agentsPage.subtitle}
  </p>
  <div className="mt-8 flex flex-wrap gap-3">
  <Link
  href="/chat"
- className="inline-flex items-center justify-center rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center justify-center rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.agentsPage.startChat}
  </Link>
  <Link
  href="/contact"
- className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.agentsPage.requestDemo}
  </Link>
@@ -118,16 +118,16 @@ export default async function AgentsPage() {
  <Sparkles size={20} />
  </span>
  <div>
- <h2 className="text-2xl font-bold text-white">
+ <h2 className="text-2xl font-bold text-[var(--ink)]">
  {dict.marketplacePage.bundlesAndSave}
  </h2>
- <p className="text-sm font-semibold text-neutral-400">
+ <p className="text-sm font-semibold text-[var(--ink-muted)]">
  {dict.marketplacePage.bundlesDesc}
  </p>
  </div>
  <Link
  href="/bundles"
- className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:border-white/20 hover:text-white"
+ className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:border-white/20 hover:text-[var(--ink)]"
  >
  {dict.marketplacePage.viewAll}
  </Link>
@@ -147,22 +147,22 @@ export default async function AgentsPage() {
  <p className="mb-3 text-sm font-bold text-brand-400">
  {dict.marketplacePage.customTitle}
  </p>
- <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+ <h2 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
  {dict.marketplacePage.cantFindAgent}
  </h2>
- <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-neutral-400">
+ <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[var(--ink-muted)]">
  {dict.marketplacePage.customDesc}
  </p>
  <div className="mt-8 flex flex-wrap justify-center gap-4">
  <Link
  href="/contact"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-500/25 transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3.5 text-base font-bold text-[var(--ink)] shadow-lg shadow-brand-500/25 transition-colors hover:bg-brand-400"
  >
  {dict.marketplacePage.contactUs}
  </Link>
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-800 px-8 py-3.5 text-base font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-800 px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.marketplacePage.askOurAI}
  </Link>

@@ -354,7 +354,7 @@ export default async function DashboardPage({
  if (tokenPools.length > 0) {
  sectionNodes.budget = (
  <section>
- <h2 className="mb-3 text-xs font-bold text-neutral-500">
+ <h2 className="mb-3 text-xs font-bold text-[var(--ink-faint)]">
  {dict.dashboard.budgetTitle}
  </h2>
  <div className="grid gap-4 md:grid-cols-2">
@@ -373,10 +373,10 @@ export default async function DashboardPage({
  >
  <div className="mb-3 flex items-start justify-between gap-3">
  <div className="min-w-0">
- <p className="truncate text-sm font-bold text-white">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">
  {poolPlanLabel(pool)}
  </p>
- <p className="truncate text-xs text-neutral-500">
+ <p className="truncate text-xs text-[var(--ink-faint)]">
  {pool.agents
  .map(
  (slug) =>
@@ -385,9 +385,9 @@ export default async function DashboardPage({
  .join(" · ")}
  </p>
  </div>
- <p className="shrink-0 text-sm font-bold text-white">
+ <p className="shrink-0 text-sm font-bold text-[var(--ink)]">
  {formatTokens(pool.used)}{" "}
- <span className="text-neutral-500">
+ <span className="text-[var(--ink-faint)]">
  / {formatTokens(pool.tokenLimit)}
  </span>
  </p>
@@ -398,7 +398,7 @@ export default async function DashboardPage({
  style={{ width: `${pct}%` }}
  />
  </div>
- <p className="mt-2 text-[11px] text-neutral-500">
+ <p className="mt-2 text-[11px] text-[var(--ink-faint)]">
  {pool.ratio >= 1
  ? dict.dashboard.budgetExhausted
  : t(dict.dashboard.budgetRenews, {
@@ -425,11 +425,11 @@ export default async function DashboardPage({
  key={label}
  className="rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
  >
- <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500 text-white">
+ <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500 text-[var(--ink)]">
  <Icon size={19} />
  </div>
- <p className="text-3xl font-bold text-white">{value}</p>
- <p className="text-sm text-neutral-400">{label}</p>
+ <p className="text-3xl font-bold text-[var(--ink)]">{value}</p>
+ <p className="text-sm text-[var(--ink-muted)]">{label}</p>
  </div>
  ))}
  </div>
@@ -469,7 +469,7 @@ export default async function DashboardPage({
  <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
  <div className="rounded-lg border border-white/5 bg-neutral-900/60 backdrop-blur-xl shadow-sm">
  <div className="border-b border-white/5 p-5">
- <h2 className="text-xl font-bold text-white">
+ <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.installedAgents}
  </h2>
  </div>
@@ -478,15 +478,15 @@ export default async function DashboardPage({
  <div className="p-10 text-center">
  {dbAvailable ? (
  <>
- <p className="text-base font-bold text-white">
+ <p className="text-base font-bold text-[var(--ink)]">
  {dict.dashboard.noAgentsTitle}
  </p>
- <p className="mx-auto mt-2 max-w-sm text-sm text-neutral-400">
+ <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ink-muted)]">
  {dict.dashboard.noAgentsSubtitle}
  </p>
  <Link
  href="/agents"
- className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <Plus size={16} />
  {dict.dashboard.browseAgents}
@@ -494,10 +494,10 @@ export default async function DashboardPage({
  </>
  ) : (
  <>
- <p className="text-base font-bold text-white">
+ <p className="text-base font-bold text-[var(--ink)]">
  {dict.dashboard.dashboardUnavailable}
  </p>
- <p className="mx-auto mt-2 max-w-sm text-sm text-neutral-400">
+ <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ink-muted)]">
  {dict.dashboard.dashboardUnavailableDesc}
  </p>
  </>
@@ -529,10 +529,10 @@ export default async function DashboardPage({
  icon={agent.icon}
  brand={agent.brand}
  size={21}
- className="text-white"
+ className="text-[var(--ink)]"
  />
  ) : (
- <span className="text-white text-sm font-bold">
+ <span className="text-[var(--ink)] text-sm font-bold">
  {slug.charAt(0).toUpperCase()}
  </span>
  )}
@@ -540,11 +540,11 @@ export default async function DashboardPage({
  <div>
  <Link
  href={`/agents/${slug}`}
- className="font-bold text-white transition-colors hover:text-brand-400"
+ className="font-bold text-[var(--ink)] transition-colors hover:text-brand-400"
  >
  {displayName}
  </Link>
- <p className="text-sm text-neutral-500">
+ <p className="text-sm text-[var(--ink-faint)]">
  {category}
  </p>
  </div>
@@ -565,13 +565,13 @@ export default async function DashboardPage({
  ? dict.dashboard.active
  : status}
  </span>
- <p className="text-sm font-bold text-white">
+ <p className="text-sm font-bold text-[var(--ink)]">
  {t(dict.dashboard.runs, { count: runs })}
  </p>
- <p className="text-sm font-bold text-white">
+ <p className="text-sm font-bold text-[var(--ink)]">
  {t(dict.dashboard.tokens, { count: formatTokens(tokens) })}
  </p>
- <div className="flex items-center gap-2 text-sm text-neutral-400">
+ <div className="flex items-center gap-2 text-sm text-[var(--ink-muted)]">
  <Clock3 size={15} />
  {timeAgo(lastRun, dict)}
  </div>
@@ -579,13 +579,13 @@ export default async function DashboardPage({
  <div className="flex flex-wrap items-center gap-2">
  <Link
  href={`/chat?agent=${slug}`}
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.dashboard.openInChat}
  </Link>
  <Link
  href="/dashboard/subscriptions"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  {dict.dashboard.manage}
  </Link>
@@ -602,11 +602,11 @@ export default async function DashboardPage({
  <GeneratedFilesPanel />
 
  <div className="rounded-lg border border-white/5 bg-neutral-900 p-5 shadow-sm">
- <h2 className="text-xl font-bold text-white">
+ <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.monthlyUsage}
  </h2>
  {installed.length === 0 ? (
- <p className="mt-4 text-sm leading-6 text-neutral-400">
+ <p className="mt-4 text-sm leading-6 text-[var(--ink-muted)]">
  {dbAvailable
  ? dict.dashboard.usageEmpty
  : dict.dashboard.usageEmptyDesc}
@@ -622,7 +622,7 @@ export default async function DashboardPage({
  <div key={slug}>
  <div className="mb-1.5 flex items-center justify-between text-sm">
  <span className="font-semibold text-neutral-300">{displayName}</span>
- <span className="text-neutral-500">{formatTokens(tokens)} tok · {runs} run</span>
+ <span className="text-[var(--ink-faint)]">{formatTokens(tokens)} tok · {runs} run</span>
  </div>
  <div className="h-2 overflow-hidden rounded-full bg-neutral-800">
  <div className="h-full rounded-full bg-brand-500" style={{ width: `${pct}%` }} />
@@ -635,19 +635,19 @@ export default async function DashboardPage({
  )}
  </div>
 
- <div className="rounded-lg border border-white/5 bg-linear-to-br from-neutral-900 to-neutral-950 p-5 text-white shadow-sm">
+ <div className="rounded-lg border border-white/5 bg-linear-to-br from-neutral-900 to-neutral-950 p-5 text-[var(--ink)] shadow-sm">
  <Power size={20} className="mb-4 text-purple-400" />
  <h2 className="text-xl font-bold">{dict.dashboard.controlCenter}</h2>
- <p className="mt-2 text-sm leading-6 text-neutral-400">
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">
  {dict.dashboard.controlCenterDesc}
  </p>
 
- <p className="mt-3 text-sm leading-6 text-neutral-400">
+ <p className="mt-3 text-sm leading-6 text-[var(--ink-muted)]">
  {dict.dashboard.gettingStartedIntro}
  </p>
 
  <div className="mt-5 space-y-3 border-t border-white/5 pt-5">
- <p className="text-xs font-bold text-neutral-500">
+ <p className="text-xs font-bold text-[var(--ink-faint)]">
  {dict.dashboard.gettingStarted}
  </p>
  {dict.dashboard.gettingStartedSteps.map((label, i) => (
@@ -666,7 +666,7 @@ export default async function DashboardPage({
 
  <Link
  href="/api/billing/portal"
- className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-white/5 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
+ className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
  >
  <CreditCard size={15} />
  {dict.dashboard.manageSubscription}
@@ -711,11 +711,11 @@ export default async function DashboardPage({
  {dict.dashboard.myAgents}
  </span>
  </div>
- <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {greeting}
  </h1>
- <p className="mt-2 text-sm text-neutral-500">{email}</p>
- <p className="mt-2 max-w-2xl text-lg leading-8 text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-faint)]">{email}</p>
+ <p className="mt-2 max-w-2xl text-lg leading-8 text-[var(--ink-muted)]">
  {dict.dashboard.tagline}
  </p>
  </div>
@@ -723,7 +723,7 @@ export default async function DashboardPage({
  <div className="flex flex-wrap gap-3">
  <Link
  href="/agents"
- className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <Plus size={16} />
  {dict.dashboard.installAgent}

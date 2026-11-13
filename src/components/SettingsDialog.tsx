@@ -234,14 +234,14 @@ export default function SettingsDialog({
  >
  {/* Header */}
  <div className="flex items-center border-b border-white/[0.08] px-5 py-4">
- <h2 className="min-w-0 flex-1 text-base font-bold text-white">
+ <h2 className="min-w-0 flex-1 text-base font-bold text-[var(--ink)]">
  {dict.accountPage.settingsTitle}
  </h2>
  <button
  type="button"
  onClick={onClose}
  aria-label={dict.chat.close}
- className="shrink-0 rounded-lg p-1.5 text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+ className="shrink-0 rounded-lg p-1.5 text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={16} aria-hidden />
  </button>
@@ -267,7 +267,7 @@ export default function SettingsDialog({
  : "text-neutral-400 hover:bg-white/[0.05] hover:text-white"
  }`}
  >
- <Icon size={15} className="shrink-0 text-neutral-400" aria-hidden />
+ <Icon size={15} className="shrink-0 text-[var(--ink-muted)]" aria-hidden />
  <span className="min-w-0 truncate">{label}</span>
  </button>
  );
@@ -278,7 +278,7 @@ export default function SettingsDialog({
  <div className="min-w-0 flex-1 overflow-y-auto p-5">
  {tab === "appearance" && (
  <section>
- <p className="text-sm text-neutral-400">{dict.chat.settingsAppearanceDesc}</p>
+ <p className="text-sm text-[var(--ink-muted)]">{dict.chat.settingsAppearanceDesc}</p>
  <div className="mt-4 grid gap-2">
  {(
  [
@@ -308,10 +308,10 @@ export default function SettingsDialog({
  <Icon size={16} />
  </span>
  <span className="min-w-0 flex-1">
- <span className={`block text-sm font-bold ${active ? "text-white" : "text-neutral-200"}`}>
+ <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-neutral-200"}`}>
  {label}
  </span>
- <span className="block text-xs text-neutral-500">{desc}</span>
+ <span className="block text-xs text-[var(--ink-faint)]">{desc}</span>
  </span>
  {active && <Check size={15} className="shrink-0 text-brand-300" aria-hidden />}
  </button>
@@ -323,7 +323,7 @@ export default function SettingsDialog({
 
  {tab === "language" && (
  <section>
- <p className="text-sm text-neutral-400">{dict.chat.settingsLanguageDesc}</p>
+ <p className="text-sm text-[var(--ink-muted)]">{dict.chat.settingsLanguageDesc}</p>
  <div className="mt-4 grid gap-2 sm:grid-cols-2">
  {LOCALES.map((code) => {
  const active = locale === code;
@@ -354,8 +354,8 @@ export default function SettingsDialog({
  <section className="space-y-3">
  <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-neutral-800 p-3.5">
  <span className="min-w-0">
- <span className="block text-sm font-bold text-white">{dict.chat.settingsEmailNotif}</span>
- <span className="block text-xs text-neutral-500">{dict.chat.settingsEmailNotifDesc}</span>
+ <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsEmailNotif}</span>
+ <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsEmailNotifDesc}</span>
  </span>
  <button
  type="button"
@@ -369,8 +369,8 @@ export default function SettingsDialog({
  </label>
  <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-neutral-800 p-3.5">
  <span className="min-w-0">
- <span className="block text-sm font-bold text-white">{dict.chat.settingsProductUpdates}</span>
- <span className="block text-xs text-neutral-500">{dict.chat.settingsProductUpdatesDesc}</span>
+ <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsProductUpdates}</span>
+ <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsProductUpdatesDesc}</span>
  </span>
  <button
  type="button"
@@ -386,8 +386,8 @@ export default function SettingsDialog({
  {/* Notifiche per categoria agente: persistite via API */}
  {notifPrefs !== null && (
  <div className="rounded-xl border border-white/5 bg-neutral-800 p-3.5">
- <p className="text-sm font-bold text-white">{dict.notifications.prefsTitle}</p>
- <p className="text-xs text-neutral-500">{dict.notifications.prefsDesc}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.notifications.prefsTitle}</p>
+ <p className="text-xs text-[var(--ink-faint)]">{dict.notifications.prefsDesc}</p>
  <div className="mt-2 space-y-0.5">
  {NOTIFICATION_CATEGORIES.map((cat) => {
  const enabled = notifPrefs[cat] !== false;
@@ -417,14 +417,14 @@ export default function SettingsDialog({
  {tab === "privacy" && (
  <section className="space-y-3">
  <div className="rounded-xl border border-white/5 bg-neutral-800">
- <p className="p-3.5 pb-2 text-sm font-bold text-white">{dict.chat.settingsPrivacy}</p>
- <p className="px-3.5 pb-3 text-xs text-neutral-500">{dict.chat.settingsPrivacyDesc}</p>
+ <p className="p-3.5 pb-2 text-sm font-bold text-[var(--ink)]">{dict.chat.settingsPrivacy}</p>
+ <p className="px-3.5 pb-3 text-xs text-[var(--ink-faint)]">{dict.chat.settingsPrivacyDesc}</p>
  <div className="flex flex-wrap gap-2 px-3.5 pb-3.5">
  <Link
  href="/privacy"
  target="_blank"
  rel="noreferrer"
- className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white hover:bg-white/10"
+ className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
  >
  Privacy
  </Link>
@@ -432,28 +432,28 @@ export default function SettingsDialog({
  href="/terms"
  target="_blank"
  rel="noreferrer"
- className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white hover:bg-white/10"
+ className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
  >
  {dict.chat.settingsTerms}
  </Link>
  <Link
  href="/account"
- className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white hover:bg-white/10"
+ className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
  >
  Account
  </Link>
  </div>
  </div>
  <div className="rounded-xl border border-white/5 bg-neutral-800">
- <p className="p-3.5 pb-2 text-sm font-bold text-white">{dict.chat.settingsData}</p>
- <p className="px-3.5 pb-3 text-xs text-neutral-500">{dict.chat.settingsDataExportDesc}</p>
+ <p className="p-3.5 pb-2 text-sm font-bold text-[var(--ink)]">{dict.chat.settingsData}</p>
+ <p className="px-3.5 pb-3 text-xs text-[var(--ink-faint)]">{dict.chat.settingsDataExportDesc}</p>
  <div className="flex flex-wrap items-center gap-2 px-3.5 pb-3.5">
  <button
  type="button"
  onClick={handleExport}
  disabled={exporting}
  aria-busy={exporting}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
  >
  {exporting ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
  {exporting ? dict.chat.settingsExporting : dict.chat.settingsExportData}
@@ -475,7 +475,7 @@ export default function SettingsDialog({
  </span>
  )}
  </div>
- <p className="flex items-center gap-1.5 px-3.5 pb-3.5 text-[11px] text-neutral-500">
+ <p className="flex items-center gap-1.5 px-3.5 pb-3.5 text-[11px] text-[var(--ink-faint)]">
  <Database size={11} />
  {dict.chat.settingsExportFormat}
  </p>

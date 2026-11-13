@@ -56,7 +56,7 @@ export function StatusDot({ status, size = 14 }: { status: AgentStatus; size?: n
  case "approval":
  return <Lock size={size} className="shrink-0 text-amber-300" aria-hidden />;
  case "paused":
- return <Pause size={size} className="shrink-0 text-neutral-500" aria-hidden />;
+ return <Pause size={size} className="shrink-0 text-[var(--ink-faint)]" aria-hidden />;
  default:
  return <Circle size={size} className="shrink-0 text-neutral-600" aria-hidden />;
  }
@@ -105,7 +105,7 @@ function ToolStepRow({ step }: { step: AgentStep }) {
  {step.brand ? (
  <BrandLogo slug={step.brand} size={14} />
  ) : (
- <Wrench size={13} className="shrink-0 text-neutral-500" aria-hidden />
+ <Wrench size={13} className="shrink-0 text-[var(--ink-faint)]" aria-hidden />
  )}
  <button
  type="button"
@@ -127,14 +127,14 @@ function ToolStepRow({ step }: { step: AgentStep }) {
  </span>
  )}
  {duration && (
- <span className="inline-flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-neutral-500">
+ <span className="inline-flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-[var(--ink-faint)]">
  <Clock3 size={10} aria-hidden />
  {duration}
  </span>
  )}
  </div>
  {open && hasDetail && (
- <div className="mt-1 space-y-1 ps-6 text-xs text-neutral-400">
+ <div className="mt-1 space-y-1 ps-6 text-xs text-[var(--ink-muted)]">
  {step.detail && <p className="break-words">“<Inline segments={parseInline(step.detail)} />”</p>}
  {step.impact === "high" && <p>{dict.chat.activity.modifiesData}</p>}
  </div>
@@ -155,7 +155,7 @@ export function ApprovalCard({ step }: { step: AgentStep }) {
  const provider = step.provider ?? "";
  if (dismissed) {
  return (
- <p className="my-2 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
+ <p className="my-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-faint)]">
  <X size={12} aria-hidden />
  {dict.chat.activity.approvalDismissed}
  </p>
@@ -174,15 +174,15 @@ export function ApprovalCard({ step }: { step: AgentStep }) {
  <p className="mt-1 text-[13px] leading-relaxed text-neutral-300">
  {dict.chat.activity.approvalDesc.replace("{provider}", step.label)}
  </p>
- <div className="mt-2 flex items-center gap-2 text-xs text-neutral-400">
- <Plug size={12} className="shrink-0 text-neutral-500" aria-hidden />
+ <div className="mt-2 flex items-center gap-2 text-xs text-[var(--ink-muted)]">
+ <Plug size={12} className="shrink-0 text-[var(--ink-faint)]" aria-hidden />
  <span>{dict.chat.activity.approvalConsequence}</span>
  </div>
  <InlineConnectCard provider={provider} />
  <button
  type="button"
  onClick={() => setDismissed(true)}
- className="mt-1 min-h-[44px] rounded-full px-4 py-2 text-xs font-bold text-neutral-400 hover:text-white transition-colors"
+ className="mt-1 min-h-[44px] rounded-full px-4 py-2 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
  >
  {dict.chat.activity.cancel}
  </button>
@@ -220,7 +220,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  <ChevronDown
  size={14}
  aria-hidden
- className={`ms-auto shrink-0 text-neutral-500 transition-transform ${open ? "rotate-180" : ""}`}
+ className={`ms-auto shrink-0 text-[var(--ink-faint)] transition-transform ${open ? "rotate-180" : ""}`}
  />
  </button>
  {open && (
@@ -262,7 +262,7 @@ export function AgentErrorCard({ message, supportEmail }: { message: string; sup
  <div className="mt-3 flex flex-wrap gap-2">
  <a
  href={`mailto:${supportEmail}`}
- className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/15 transition-colors"
+ className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/15 transition-colors"
  >
  {dict.chat.activity.contactSupport}
  </a>

@@ -90,20 +90,20 @@ export default async function SkillsPage() {
  </span>
  </div>
  <PageTitle title={dict.heroTitle} className="mx-auto max-w-4xl" />
- <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-neutral-400">
+ <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-[var(--ink-muted)]">
  {dict.heroSubtitle}
  </p>
- <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-neutral-500">
+ <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[var(--ink-faint)]">
  {dict.heroNote}
  </p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
  <Link
  href="/plugins"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.browsePlugins} <ArrowRight size={14} />
  </Link>
- <span className="text-sm font-semibold text-neutral-500">
+ <span className="text-sm font-semibold text-[var(--ink-faint)]">
  {plugins.length} · {skills.length}
  </span>
  </div>
@@ -119,9 +119,9 @@ export default async function SkillsPage() {
 
  {userId && (
  <section className="mt-10 rounded-lg border border-white/5 bg-neutral-900 p-5 shadow-sm">
- <h2 className="text-lg font-bold text-white">{dict.ownSkillsTitle}</h2>
+ <h2 className="text-lg font-bold text-[var(--ink)]">{dict.ownSkillsTitle}</h2>
  {ownSkills.length === 0 ? (
- <p className="mt-2 text-sm text-neutral-400">{dict.ownSkillsEmpty}</p>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.ownSkillsEmpty}</p>
  ) : (
  <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
  {ownSkills.map((s) => (
@@ -131,13 +131,13 @@ export default async function SkillsPage() {
  className="block rounded-md border border-white/5 bg-neutral-950/40 p-4 transition-colors hover:border-white/10"
  >
  <div className="flex flex-wrap items-center gap-2">
- <p className="font-bold text-white">{String(s.name ?? s.slug)}</p>
+ <p className="font-bold text-[var(--ink)]">{String(s.name ?? s.slug)}</p>
  <RiskBadge risk={String(s.risk_level ?? "low")} dict={dict} />
  <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold text-purple-300">
  {dict.ownerUser}
  </span>
  </div>
- <p className="mt-1 line-clamp-2 text-sm text-neutral-500">
+ <p className="mt-1 line-clamp-2 text-sm text-[var(--ink-faint)]">
  {String(s.description ?? "")}
  </p>
  </Link>

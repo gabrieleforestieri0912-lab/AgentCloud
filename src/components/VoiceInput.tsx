@@ -112,7 +112,7 @@ export default function VoiceInput({
  <div className="flex items-center gap-1">
  {/* Interim transcript indicator */}
  {interimTranscript && (
- <span className="max-w-[120px] truncate text-[10px] text-neutral-500 italic">
+ <span className="max-w-[120px] truncate text-[10px] text-[var(--ink-faint)] italic">
  {interimTranscript}
  </span>
  )}

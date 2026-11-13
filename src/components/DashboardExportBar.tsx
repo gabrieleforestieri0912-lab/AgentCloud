@@ -31,8 +31,8 @@ export default function DashboardExportBar({
  return (
  <div className="flex items-center justify-between rounded-lg border border-white/5 bg-neutral-900 p-4">
  <div>
- <p className="text-sm font-bold text-white">{eb.title}</p>
- <p className="text-xs text-neutral-500">{eb.desc}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{eb.title}</p>
+ <p className="text-xs text-[var(--ink-faint)]">{eb.desc}</p>
  </div>
  <ExportReportButton
  type="dashboard"

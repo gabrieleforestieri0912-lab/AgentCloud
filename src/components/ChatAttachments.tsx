@@ -196,7 +196,7 @@ export function AttachPlusButton({
  onClick={() => inputRef.current?.click()}
  aria-label={labels.attachAria}
  title={labels.attachAria}
- className="w-8 h-8 rounded-lg flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+ className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
  >
  <Plus size={16} strokeWidth={2.25} />
  </button>
@@ -241,7 +241,7 @@ export function AttachmentChips({
  type="button"
  onClick={() => onRemove(item.id)}
  aria-label={removeLabel(item.name)}
- className="rounded-md p-0.5 text-neutral-500 hover:text-red-400"
+ className="rounded-md p-0.5 text-[var(--ink-faint)] hover:text-red-400"
  >
  <X size={12} />
  </button>
@@ -255,7 +255,7 @@ export function DropHint({ visible, text }: { visible: boolean; text: string }) 
  if (!visible) return null;
  return (
  <div className="pointer-events-none absolute inset-0 z-content flex items-center justify-center rounded-2xl border-2 border-dashed border-brand-400 bg-brand-500/15 backdrop-blur-[1px]">
- <p className="text-sm font-semibold text-white px-4 text-center">{text}</p>
+ <p className="text-sm font-semibold text-[var(--ink)] px-4 text-center">{text}</p>
  </div>
  );
 }

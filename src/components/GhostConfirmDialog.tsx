@@ -70,9 +70,9 @@ export default function GhostConfirmDialog({
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-500/15 text-purple-300">
  <Ghost size={16} />
  </span>
- <h2 className="truncate text-sm font-bold text-white">{title}</h2>
+ <h2 className="truncate text-sm font-bold text-[var(--ink)]">{title}</h2>
  </div>
- <p className="mt-3 text-xs leading-5 text-neutral-400">{body}</p>
+ <p className="mt-3 text-xs leading-5 text-[var(--ink-muted)]">{body}</p>
  <div className="mt-5 flex gap-2">
  <button
  type="button"

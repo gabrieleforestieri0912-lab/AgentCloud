@@ -34,20 +34,20 @@ export default async function TermsPage() {
  alla colonna del testo. */}
  <Link
  href="/"
- className="mb-8 inline-flex text-sm font-semibold text-neutral-400 hover:text-white"
+ className="mb-8 inline-flex text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  &larr; {legal.backHome}
  </Link>
  <div className="mx-auto max-w-3xl">
- <h1 className="mb-8 text-4xl font-bold tracking-tight text-white">
+ <h1 className="mb-8 text-4xl font-bold tracking-tight text-[var(--ink)]">
  {legal.title}
  </h1>
- <div className="prose prose-invert max-w-none space-y-6 text-neutral-400">
+ <div className="prose prose-invert max-w-none space-y-6 text-[var(--ink-muted)]">
  <p>{legal.lastUpdated}</p>
 
  {legal.sections.map((section) => (
  <div key={section.heading}>
- <h2 className="text-xl font-bold text-white">
+ <h2 className="text-xl font-bold text-[var(--ink)]">
  {section.heading}
  </h2>
  {section.paragraphs.map((paragraph, i) => (

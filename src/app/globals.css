@@ -8,12 +8,13 @@
      utility di colore: cosi' il tema chiaro non e' piu' uno strato di
      riparzione da aggiornare a mano, ma un cambio di valori.
      Le utility scritte a mano restano valide per il codice esistente. */
-  --surface: #0a0a0a;
-  --surface-raised: #171717;
+  --surface:#000000;
+  --surface-raised:#0e0e0e;
   --surface-sunken: #000000;
   --ink: #ffffff;
-  --ink-muted: #a3a3a3;
-  --ink-subtle: #8f8f8f;
+  --ink-muted:#a0a0a0;
+  --ink-faint:#7a7a7a;
+  --ink-subtle:#a3a3a3;
   --line: rgba(255, 255, 255, 0.1);
   --accent: #038bfe;
   --accent-ink: #ffffff;
@@ -501,12 +502,13 @@ html.light .o3d-input {
 html.light {
   color-scheme: light;
   /* Token semantici in versione chiara: stessi nomi, valori diversi. */
-  --surface: #ffffff;
-  --surface-raised: #f7fafd;
+  --surface:#ffffff;
+  --surface-raised:#f7fafd;
   --surface-sunken: #eef4fa;
   --ink: #041b3d;
-  --ink-muted: #4a6382;
-  --ink-subtle: #5f6979;
+  --ink-muted:#4a6382;
+  --ink-faint:#5f6979;
+  --ink-subtle:#69737f;
   --line: rgba(47, 51, 64, 0.12);
   --accent: #1f4fe0;
   --accent-ink: #ffffff;
@@ -1816,6 +1818,42 @@ html.light .integrations-panel .brand-mark-themed {
   --decor-link: color-mix(in srgb, #ffffff 8%, transparent);
   --decor-node: color-mix(in srgb, #ffffff 18%, transparent);
   --decor-node-lit: var(--color-brand-400);
+}
+
+/* ── Inchiostro sulle superfici colorate ───────────────────────────────────
+   Il token `--ink` è l'inchiostro del tema: scuro sul chiaro, bianco sul
+   scuro. Sopra una superficie satura (un bottone azzurro, un badge verde) il
+   testo resta bianco: qui il token viene ricalcolato, così un componente
+   che usa `text-[var(--ink)]` non diventa illeggibile dentro un bottone. */
+.bg-brand-400,
+.bg-brand-500,
+.bg-brand-600,
+.bg-emerald-500,
+.bg-emerald-600,
+.bg-red-500,
+.bg-amber-500,
+.bg-orange-500,
+.bg-sky-500,
+.bg-cyan-500,
+.bg-blue-500,
+.bg-blue-600,
+.bg-indigo-500,
+.bg-violet-500,
+.bg-purple-500,
+.bg-pink-500,
+.bg-rose-500,
+.bg-secondary-900,
+.bg-secondary-950,
+:is(
+  .from-brand-400,
+  .from-brand-500,
+  .from-brand-600,
+  .from-[#038bfe],
+  .from-secondary-700,
+  .from-secondary-900,
+  .from-emerald-500
+) {
+  --ink: #ffffff;
 }
 
 /* ── Scala di z-index ────────────────────────────────────────────────────────

@@ -125,7 +125,7 @@ export default function CartPageClient() {
  <section className="relative z-content px-4 pb-16 pt-8 sm:px-6 lg:px-8">
  {/* Torna alla home: allineato al bordo sinistro della pagina, non
  alla colonna del contenuto. */}
- <Link href="/" className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500 hover:text-white transition-colors">
+ <Link href="/" className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors">
  <ArrowRight size={14} className="rotate-180" />
  {dict.cartPage.backToHome}
  </Link>
@@ -135,8 +135,8 @@ export default function CartPageClient() {
  <ShoppingCart size={20} />
  </div>
  <div>
- <h1 className="text-2xl font-bold text-white">{dict.cartPage.cartTitle}</h1>
- <p className="text-sm text-neutral-500"> {items.length === 0
+ <h1 className="text-2xl font-bold text-[var(--ink)]">{dict.cartPage.cartTitle}</h1>
+ <p className="text-sm text-[var(--ink-faint)]"> {items.length === 0
  ? dict.cartPage.noAgentsInCart
  : `${items.length} ${dict.cartPage.agentsLabel} — ${totalDisplay}`}
  </p>
@@ -146,12 +146,12 @@ export default function CartPageClient() {
  {items.length === 0 ? (
  <div className="text-center">
  <ShoppingCart size={32} className="mx-auto text-neutral-600" />
- <p className="mt-4 text-sm font-semibold text-neutral-400">
+ <p className="mt-4 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.cartPage.emptyCartDesc}
  </p>
  <Link
  href="/agents"
- className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
+ className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.cartPage.browseAgents} <ArrowRight size={14} />
  </Link>
@@ -196,15 +196,15 @@ export default function CartPageClient() {
  }`}
  >
  {isBundle ? (
- <Package size={20} className="text-white" />
+ <Package size={20} className="text-[var(--ink)]" />
  ) : (
- <AgentIcon icon={item.icon} brand={item.brand} size={20} className="text-white" />
+ <AgentIcon icon={item.icon} brand={item.brand} size={20} className="text-[var(--ink)]" />
  )}
  </div>
 
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
- <p className="text-sm font-bold text-white">{item.name}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{item.name}</p>
  {isBundle && (
  <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-300">
  <Users size={10} />
@@ -219,10 +219,10 @@ export default function CartPageClient() {
  )}
  </div>
 
- <p className="mt-1 text-xs leading-relaxed text-neutral-500">
+ <p className="mt-1 text-xs leading-relaxed text-[var(--ink-faint)]">
  {isBundle ? (
  <>
- <span className="font-semibold text-neutral-400">
+ <span className="font-semibold text-[var(--ink-muted)]">
  {dict.cartPage.periodSuffix[
  item.period === "quarterly"
  ? "quarterly"
@@ -262,8 +262,8 @@ export default function CartPageClient() {
 
  <div className="flex w-full shrink-0 items-center justify-between gap-4 sm:w-auto sm:justify-start">
  <div className="flex flex-col items-start gap-1 sm:items-end">
- <p className="text-sm font-bold text-white">{item.price}</p>
- <p className="text-[10px] font-semibold text-neutral-500">{billingNote}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{item.price}</p>
+ <p className="text-[10px] font-semibold text-[var(--ink-faint)]">{billingNote}</p>
  </div>
 
  <button
@@ -276,7 +276,7 @@ export default function CartPageClient() {
  disabled={busy}
  aria-label={interpolate(dict.cartPage.removeItem, { name: item.name })}
  title={interpolate(dict.cartPage.removeItem, { name: item.name })}
- className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-neutral-400 transition-colors hover:bg-red-500/15 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-60"
+ className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-[var(--ink-muted)] transition-colors hover:bg-red-500/15 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-60"
  >
  {busy ? (
  <Loader2 size={14} className="animate-spin" />
@@ -295,20 +295,20 @@ export default function CartPageClient() {
  <div className="flex gap-3">
  <button
  onClick={() => clear()}
- className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-neutral-400 hover:bg-white/5 hover:text-white"
+ className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"
  >
  {dict.cartPage.clearCart}
  </button>
  <Link
  href="/agents"
- className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/5"
+ className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/5"
  >
  {dict.cartPage.continueShopping}
  </Link>
  </div>
  <div className="flex items-center gap-4">
  <div className="text-end">
- <p className="text-xs text-neutral-500">{dict.cartPage.totalLabel}</p>
+ <p className="text-xs text-[var(--ink-faint)]">{dict.cartPage.totalLabel}</p>
  {couponData.discountCents > 0 && couponData.eligibleItems.length > 0 && (
  <div className="mb-1 flex items-center justify-end gap-1.5 text-sm font-bold text-emerald-400">
  <Tag size={12} />
@@ -319,7 +319,7 @@ export default function CartPageClient() {
  </span>
  </div>
  )}
- <p className="text-xl font-bold text-white">
+ <p className="text-xl font-bold text-[var(--ink)]">
  {couponData.discountCents > 0
  ? `€${((totalCents - couponData.discountCents) / 100).toFixed(2).replace(".", ",")}`
  : totalDisplay}
@@ -354,7 +354,7 @@ export default function CartPageClient() {
  </p>
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-400"
+ className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-emerald-500/20 hover:bg-emerald-400"
  >
  {dict.cartPage.adminOpenChat} <ArrowRight size={16} />
  </Link>
@@ -363,7 +363,7 @@ export default function CartPageClient() {
  <button
  onClick={handleCheckout}
  disabled={checkingOut}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 hover:bg-brand-400 disabled:opacity-60"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 hover:bg-brand-400 disabled:opacity-60"
  >
  {checkingOut ? <Loader2 size={16} className="animate-spin" /> : null}
  {dict.cartPage.checkout} <ArrowRight size={16} />

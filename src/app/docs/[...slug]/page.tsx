@@ -116,8 +116,8 @@ export default async function DocDetailPage({
  {/* Central reading column: max width ~72ch for optimal typography */}
  <article className="flex-1 min-w-0 p-6 sm:p-10 lg:p-12 max-w-[76ch]">
  {/* Breadcrumb */}
- <nav aria-label="Breadcrumbs" className="mb-6 flex items-center gap-1.5 text-xs text-neutral-400">
- <Link href="/docs" className="hover:text-white transition-colors">
+ <nav aria-label="Breadcrumbs" className="mb-6 flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+ <Link href="/docs" className="hover:text-[var(--ink)] transition-colors">
  Docs
  </Link>
  {section && (
@@ -134,7 +134,7 @@ export default async function DocDetailPage({
 
  {/* Page Header */}
  <header className="mb-8 border-b border-white/10 pb-8">
- <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+ <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">
  {page.title}
  </h1>
  <p className="mt-3 text-base sm:text-lg text-neutral-300 leading-relaxed">

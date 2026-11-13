@@ -92,9 +92,9 @@ function CustomTooltip({ active, payload, label, locale }: { active?: boolean; p
  if (!active || !payload?.length) return null;
  return (
  <div className="rounded-xl border border-white/[0.08] bg-neutral-900/95 backdrop-blur-xl px-4 py-3 shadow-xl">
- <p className="text-xs font-bold text-white mb-1">{label}</p>
+ <p className="text-xs font-bold text-[var(--ink)] mb-1">{label}</p>
  {payload.map((entry: TooltipPayloadEntry, i: number) => (
- <p key={i} className="text-xs text-neutral-400">
+ <p key={i} className="text-xs text-[var(--ink-muted)]">
  <span style={{ color: entry.color }} className="font-bold">
  {entry.name}:{" "}
  </span>
@@ -152,10 +152,10 @@ export default function DashboardCharts({
  <Activity size={18} className="text-brand-400" />
  </div>
  <div>
- <p className="text-2xl font-bold text-white">
+ <p className="text-2xl font-bold text-[var(--ink)]">
  {formatCompact(totalRuns, locale)}
  </p>
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {dc.runsLabel}
  </p>
  </div>
@@ -177,7 +177,7 @@ export default function DashboardCharts({
  >
  {trend > 0 ? `+${trend}%` : trend < 0 ? `${trend}%` : "—"}
  </span>
- <span className="text-xs text-neutral-500">
+ <span className="text-xs text-[var(--ink-faint)]">
  {dc.vsFirstHalf}
  </span>
  </div>
@@ -190,15 +190,15 @@ export default function DashboardCharts({
  <Coins size={18} className="text-purple-400" />
  </div>
  <div>
- <p className="text-2xl font-bold text-white">
+ <p className="text-2xl font-bold text-[var(--ink)]">
  {formatCompact(totalTokens, locale)}
  </p>
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {dc.tokensUsed}
  </p>
  </div>
  </div>
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {dc.thisMonth}
  </p>
  </div>
@@ -210,15 +210,15 @@ export default function DashboardCharts({
  <Zap size={18} className="text-emerald-400" />
  </div>
  <div>
- <p className="text-2xl font-bold text-white">
+ <p className="text-2xl font-bold text-[var(--ink)]">
  {formatCurrency(estimatedCostCents, locale)}
  </p>
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {dc.estimatedCost}
  </p>
  </div>
  </div>
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {dc.includedInPlan}
  </p>
  </div>
@@ -230,15 +230,15 @@ export default function DashboardCharts({
  <BarChart3 size={18} className="text-orange-400" />
  </div>
  <div>
- <p className="text-2xl font-bold text-white">
+ <p className="text-2xl font-bold text-[var(--ink)]">
  {formatCurrency(overageCents, locale)}
  </p>
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {dc.overage}
  </p>
  </div>
  </div>
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {overageCents === 0 ? dc.noOverage : dc.extraCharges}
  </p>
  </div>
@@ -248,13 +248,13 @@ export default function DashboardCharts({
  <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
  {/* Runs bar chart */}
  <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
- <h3 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+ <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)] mb-4">
  <BarChart3 size={16} className="text-brand-400" />
  {dc.runsLast7}
  </h3>
 
  {daily.every((d) => d.runs === 0) ? (
- <p className="py-16 text-center text-sm text-neutral-500">
+ <p className="py-16 text-center text-sm text-[var(--ink-faint)]">
  {dc.noRuns}
  </p>
  ) : (
@@ -287,13 +287,13 @@ export default function DashboardCharts({
 
  {/* Agent usage pie chart */}
  <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
- <h3 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+ <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)] mb-4">
  <Zap size={16} className="text-purple-400" />
  {dc.usageByAgent}
  </h3>
 
  {pieData.length === 0 ? (
- <p className="py-16 text-center text-sm text-neutral-500">
+ <p className="py-16 text-center text-sm text-[var(--ink-faint)]">
  {dc.noUsage}
  </p>
  ) : (
@@ -331,10 +331,10 @@ export default function DashboardCharts({
  className="h-2.5 w-2.5 rounded-full shrink-0"
  style={{ backgroundColor: PIE_COLORS[i % PIE_COLORS.length] }}
  />
- <span className="truncate text-neutral-400 flex-1">
+ <span className="truncate text-[var(--ink-muted)] flex-1">
  {entry.name}
  </span>
- <span className="font-bold text-white">{entry.value}</span>
+ <span className="font-bold text-[var(--ink)]">{entry.value}</span>
  </div>
  ))}
  </div>
@@ -345,7 +345,7 @@ export default function DashboardCharts({
  {/* Token usage area chart */}
  {daily.some((d) => d.tokens > 0) && (
  <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
- <h3 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+ <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)] mb-4">
  <Coins size={16} className="text-purple-400" />
  {dc.tokensPerDay}
  </h3>

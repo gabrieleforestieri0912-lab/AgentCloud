@@ -43,8 +43,8 @@ export default async function DashboardAppsPage({
  <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
  <div className="mb-6">
- <h1 className="text-3xl font-bold tracking-tight text-white">{copy.title}</h1>
- <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">
+ <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)]">{copy.title}</h1>
+ <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">
  {copy.subtitle}
  </p>
  </div>

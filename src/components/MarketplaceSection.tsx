@@ -30,7 +30,7 @@ export default function MarketplaceSection() {
  <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
  {/* Header */}
  <motion.div className="mb-10" {...reveal(30, 0.6)}>
- <h2 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h2 className="max-w-3xl text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {dict.marketplace.titleA}
  <br />
  {dict.marketplace.titleB}
@@ -46,7 +46,7 @@ export default function MarketplaceSection() {
  variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } }}
  >
  <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
- <h3 className="text-2xl font-bold tracking-tight text-white">
+ <h3 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
  {locale === "it" ? "3 Agenti essenziali per il tuo store" : mp.previewTitle}
  </h3>
  <Link href="/agents" className="text-sm font-bold text-brand-400 hover:text-brand-300">{mp.viewAllLink}</Link>
@@ -67,20 +67,20 @@ export default function MarketplaceSection() {
  il testo, quindi non copre mai le scritte. */}
  <Spotlight className="-z-10" />
  <div className="flex items-start justify-between gap-3">
- <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500"} text-white`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={16} className="text-white" />
+ <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500"} text-[var(--ink)]`}>
+ <AgentIcon icon={agent.icon} brand={agent.brand} size={16} className="text-[var(--ink)]" />
  </span>
  <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-neutral-300">{agent.price}</span>
  </div>
- <p className="mt-3 text-sm font-bold text-white">{agent.name}</p>
- <p className="mt-1 line-clamp-2 text-xs font-semibold leading-5 text-neutral-400">{agent.description}</p>
+ <p className="mt-3 text-sm font-bold text-[var(--ink)]">{agent.name}</p>
+ <p className="mt-1 line-clamp-2 text-xs font-semibold leading-5 text-[var(--ink-muted)]">{agent.description}</p>
  <div className="mt-3 flex flex-wrap gap-1.5">
- <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-1 text-xs font-bold text-neutral-400"><Tag size={10} />{agent.category}</span>
- <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-1 text-xs font-bold text-neutral-400"><Clock3 size={10} />{agent.setupTime}</span>
+ <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-1 text-xs font-bold text-[var(--ink-muted)]"><Tag size={10} />{agent.category}</span>
+ <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-1 text-xs font-bold text-[var(--ink-muted)]"><Clock3 size={10} />{agent.setupTime}</span>
  </div>
  <div className="mt-3 flex flex-wrap gap-1">
  {agent.integrations.slice(0, 3).map((i) => (
- <span key={i} className="rounded-full border border-white/5 bg-neutral-800 px-2 py-1 text-xs font-bold text-neutral-500">{i}</span>
+ <span key={i} className="rounded-full border border-white/5 bg-neutral-800 px-2 py-1 text-xs font-bold text-[var(--ink-faint)]">{i}</span>
  ))}
  </div>
  <Link href={`/agents/${agent.slug}`} className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-400 group-hover:text-brand-300">{mp.viewDetailsLink} <span aria-hidden>→</span></Link>
@@ -99,7 +99,7 @@ export default function MarketplaceSection() {
  >
  <Link
  href="/agents"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3.5 text-sm font-bold text-white shadow-xl shadow-brand-500/20 transition-colors duration-200 hover:bg-brand-400 active:scale-[0.98] o3d-button"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3.5 text-sm font-bold text-[var(--ink)] shadow-xl shadow-brand-500/20 transition-colors duration-200 hover:bg-brand-400 active:scale-[0.98] o3d-button"
  >
  {dict.marketplace.browseAll}
  </Link>
@@ -111,17 +111,17 @@ export default function MarketplaceSection() {
  {...reveal(30, 0.6)}
  >
  <div className="flex items-start gap-4 sm:gap-5">
- <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/30">
+ <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-500 text-[var(--ink)] shadow-lg shadow-brand-500/30">
  <Puzzle size={26} />
  </div>
  <div>
- <h3 className="text-xl font-bold text-white sm:text-2xl">
+ <h3 className="text-xl font-bold text-[var(--ink)] sm:text-2xl">
  {dict.marketplace.customTitle}
  </h3>
  <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-300 sm:text-base">
  {dict.marketplace.customText}
  </p>
- <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-neutral-400 sm:text-sm">
+ <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-[var(--ink-muted)] sm:text-sm">
  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{locale === "it" ? "Integrazione con i tuoi sistemi" : "Integration with your systems"}</li>
  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{locale === "it" ? "Flussi su misura per il tuo team" : "Workflows tailored to your team"}</li>
  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{locale === "it" ? "Supporto dedicato end-to-end" : "Dedicated end-to-end support"}</li>
@@ -131,7 +131,7 @@ export default function MarketplaceSection() {
 
  <Link
  href="/contact?topic=custom"
- className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 hover:shadow-lg hover:shadow-brand-500/30 active:scale-[0.98] sm:mt-0 sm:shrink-0"
+ className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 hover:shadow-lg hover:shadow-brand-500/30 active:scale-[0.98] sm:mt-0 sm:shrink-0"
  >
  <Zap size={16} />
  {dict.marketplace.buildCustom}

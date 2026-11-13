@@ -103,10 +103,10 @@ export default async function AccountPage() {
  return (
  <SettingsShell email={email} account={accountIdentityFromUser(user)}>
  <div>
- <h1 className="text-3xl font-bold text-white">
+ <h1 className="text-3xl font-bold text-[var(--ink)]">
  {dict.accountPage.title}
  </h1>
- <p className="mt-2 text-neutral-400">
+ <p className="mt-2 text-[var(--ink-muted)]">
  {dict.accountPage.subtitle}
  </p>
 

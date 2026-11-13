@@ -165,8 +165,8 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  return (
  <div className="space-y-6">
  <div>
- <h1 className="text-3xl font-bold text-white">{dict.chat.settingsPageTitle}</h1>
- <p className="mt-2 text-neutral-400">
+ <h1 className="text-3xl font-bold text-[var(--ink)]">{dict.chat.settingsPageTitle}</h1>
+ <p className="mt-2 text-[var(--ink-muted)]">
  {t(dict.chat.settingsPageDesc, { email })}
  {isMock && <span className="ms-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300">Mock admin</span>}
  </p>
@@ -174,11 +174,11 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Lingua */}
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Languages size={16} className="text-brand-400" />
  {dict.chat.settingsLanguage}
  </h2>
- <p className="mt-1 text-sm text-neutral-500">
+ <p className="mt-1 text-sm text-[var(--ink-faint)]">
  {dict.chat.settingsLanguageDesc}
  </p>
  <div className="mt-4 flex flex-wrap gap-2">
@@ -189,7 +189,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  <button
  key={code}
  onClick={() => setLocale(code)}
- className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${active ? "bg-brand-500 text-white" : "border border-white/10 bg-neutral-800 text-neutral-300 hover:bg-neutral-700"}`}
+ className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${active ? "bg-brand-500 text-[var(--ink)]" : "border border-white/10 bg-neutral-800 text-neutral-300 hover:bg-neutral-700"}`}
  >
  {label.short} — {label.long} {active && <Check size={12} className="ms-1 inline" />}
  </button>
@@ -200,15 +200,15 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Notifiche */}
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Bell size={16} className="text-purple-400" />
  {dict.chat.settingsNotifications}
  </h2>
  <div className="mt-4 space-y-4">
  <label className="flex items-center justify-between rounded-xl border border-white/5 bg-neutral-800 p-4">
  <div>
- <p className="text-sm font-bold text-white">{dict.chat.settingsEmailNotif}</p>
- <p className="text-xs text-neutral-500">{dict.chat.settingsEmailNotifDesc}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.settingsEmailNotif}</p>
+ <p className="text-xs text-[var(--ink-faint)]">{dict.chat.settingsEmailNotifDesc}</p>
  </div>
  <button
  onClick={() => applyLocalPrefs({ emailNotif: !emailNotif, productUpdates })}
@@ -219,8 +219,8 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </label>
  <label className="flex items-center justify-between rounded-xl border border-white/5 bg-neutral-800 p-4">
  <div>
- <p className="text-sm font-bold text-white">{dict.chat.settingsProductUpdates}</p>
- <p className="text-xs text-neutral-500">{dict.chat.settingsProductUpdatesDesc}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.settingsProductUpdates}</p>
+ <p className="text-xs text-[var(--ink-faint)]">{dict.chat.settingsProductUpdatesDesc}</p>
  </div>
  <button
  onClick={() => applyLocalPrefs({ emailNotif, productUpdates: !productUpdates })}
@@ -231,8 +231,8 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </label>
  {notifPrefs !== null && (
  <div className="rounded-xl border border-white/5 bg-neutral-800 p-4">
- <p className="text-sm font-bold text-white">{dict.notifications.prefsTitle}</p>
- <p className="text-xs text-neutral-500">{dict.notifications.prefsDesc}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.notifications.prefsTitle}</p>
+ <p className="text-xs text-[var(--ink-faint)]">{dict.notifications.prefsDesc}</p>
  <div className="mt-3 space-y-1">
  {NOTIFICATION_CATEGORIES.map((cat) => {
  const enabled = notifPrefs[cat] !== false;
@@ -259,11 +259,11 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Aspetto */}
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Palette size={16} className="text-pink-400" />
  {dict.chat.settingsAppearance}
  </h2>
- <p className="mt-2 text-sm text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {dict.chat.settingsAppearanceDesc}
  </p>
  <div className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -281,12 +281,12 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  onClick={() => setTheme(value)}
  className={`flex items-center gap-3 rounded-xl border p-4 text-start transition-colors ${active ? "border-brand-500 bg-brand-500/10" : "border-white/5 bg-neutral-800 hover:bg-neutral-700/60"}`}
  >
- <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${active ? "bg-brand-500 text-white" : "bg-white/5 text-neutral-400"}`}>
+ <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${active ? "bg-brand-500 text-[var(--ink)]" : "bg-white/5 text-[var(--ink-muted)]"}`}>
  <Icon size={16} />
  </span>
  <span className="min-w-0">
- <span className={`block text-sm font-bold ${active ? "text-white" : "text-neutral-200"}`}>{label} {active && <Check size={12} className="ms-1 inline text-brand-400" />}</span>
- <span className="block text-xs text-neutral-500">{desc}</span>
+ <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-neutral-200"}`}>{label} {active && <Check size={12} className="ms-1 inline text-brand-400" />}</span>
+ <span className="block text-xs text-[var(--ink-faint)]">{desc}</span>
  </span>
  </button>
  );
@@ -296,21 +296,21 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Privacy e dati */}
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Shield size={16} className="text-emerald-400" />
  {dict.chat.settingsPrivacy}
  </h2>
- <p className="mt-2 text-sm text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {dict.chat.settingsPrivacyDesc}
  </p>
  <div className="mt-4 grid gap-3 sm:grid-cols-3">
- <Link href="/privacy" className="rounded-xl border border-white/5 bg-neutral-800 p-4 text-sm font-bold text-white hover:bg-neutral-700">
+ <Link href="/privacy" className="rounded-xl border border-white/5 bg-neutral-800 p-4 text-sm font-bold text-[var(--ink)] hover:bg-neutral-700">
  Privacy
  </Link>
- <Link href="/terms" className="rounded-xl border border-white/5 bg-neutral-800 p-4 text-sm font-bold text-white hover:bg-neutral-700">
+ <Link href="/terms" className="rounded-xl border border-white/5 bg-neutral-800 p-4 text-sm font-bold text-[var(--ink)] hover:bg-neutral-700">
  {dict.chat.settingsTerms}
  </Link>
- <Link href="/account" className="rounded-xl border border-white/5 bg-neutral-800 p-4 text-sm font-bold text-white hover:bg-neutral-700">
+ <Link href="/account" className="rounded-xl border border-white/5 bg-neutral-800 p-4 text-sm font-bold text-[var(--ink)] hover:bg-neutral-700">
  Account
  </Link>
  </div>
@@ -318,21 +318,21 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Dati */}
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Database size={16} className="text-secondary-500" />
  {dict.chat.settingsData}
  </h2>
- <p className="mt-2 text-sm text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {dict.chat.settingsDataDesc}
  </p>
- <p className="mt-1 text-xs text-neutral-500">
+ <p className="mt-1 text-xs text-[var(--ink-faint)]">
  {dict.chat.settingsDataExportDesc}
  </p>
  <div className="mt-4 flex flex-wrap items-center gap-3">
  <button
  onClick={handleExport}
  disabled={exporting}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 disabled:opacity-60 disabled:cursor-not-allowed"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10 disabled:opacity-60 disabled:cursor-not-allowed"
  aria-busy={exporting}
  >
  {exporting ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
@@ -351,7 +351,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  </span>
  )}
  </div>
- <p className="mt-3 flex items-center gap-1.5 text-xs text-neutral-500">
+ <p className="mt-3 flex items-center gap-1.5 text-xs text-[var(--ink-faint)]">
  <Globe size={12} />
  {dict.chat.settingsExportFormat}
  </p>
@@ -359,14 +359,14 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Bottone unico sticky */}
  <div className="sticky bottom-4 z-sticky mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-neutral-900/95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
- <p className="hidden text-sm font-semibold text-neutral-400 sm:block">
+ <p className="hidden text-sm font-semibold text-[var(--ink-muted)] sm:block">
  {dict.chat.settingsAllChangesSaved}
  </p>
- <span className="sm:hidden text-sm font-semibold text-neutral-500">{dict.chat.settingsReadyToSave}</span>
+ <span className="sm:hidden text-sm font-semibold text-[var(--ink-faint)]">{dict.chat.settingsReadyToSave}</span>
  <button
  onClick={handleSave}
  disabled={saving}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
  >
  <Save size={16} />
  {saved ? (dict.chat.settingsSaved) : saving ? "..." : dict.chat.settingsSaveChanges}

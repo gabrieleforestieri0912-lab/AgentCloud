@@ -159,7 +159,7 @@ export default function AccountMenu({
  aria-expanded={open}
  aria-haspopup="menu"
  title={tooltip ?? displayName}
- className="touch-target flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-white shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
+ className="touch-target flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
  >
  {avatarUrl ? (
  <img
@@ -182,7 +182,7 @@ export default function AccountMenu({
  title={tooltip ?? undefined}
  className="w-full flex items-center gap-3 rounded-2xl p-2 hover:bg-white/[0.06] transition-colors cursor-pointer"
  >
- <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-white shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
+ <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
  {avatarUrl ? (
  <img
  src={avatarUrl}
@@ -196,10 +196,10 @@ export default function AccountMenu({
  )}
  </div>
  <div className="min-w-0 flex-1 text-start">
- <p className="truncate text-xs font-bold text-white leading-tight">
+ <p className="truncate text-xs font-bold text-[var(--ink)] leading-tight">
  {displayName}
  </p>
- <p className="truncate text-[11px] text-neutral-400 leading-tight">
+ <p className="truncate text-[11px] text-[var(--ink-muted)] leading-tight">
  {email || "..."}
  </p>
  </div>
@@ -226,7 +226,7 @@ export default function AccountMenu({
  ? { insetInlineStart: sidebarWidth + 12 }
  : undefined
  }
- className={`fixed z-modal w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-secondary-950 p-4 text-white shadow-2xl shadow-black/80 animate-scaleUp ${
+ className={`fixed z-modal w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-secondary-950 p-4 text-[var(--ink)] shadow-2xl shadow-black/80 animate-scaleUp ${
  position === "top-right"
  ? "top-16 right-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto"
  : "left-[268px] bottom-4 max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"
@@ -239,7 +239,7 @@ export default function AccountMenu({
  className="flex items-center justify-between p-1 rounded-xl hover:bg-white/[0.05] transition-colors group cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-white shrink-0 shadow-sm">
+ <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-[var(--ink)] shrink-0 shadow-sm">
  {avatarUrl ? (
  <img
  src={avatarUrl}
@@ -253,23 +253,23 @@ export default function AccountMenu({
  )}
  </div>
  <div className="min-w-0 text-start">
- <p className="truncate text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+ <p className="truncate text-sm font-bold text-[var(--ink)] group-hover:text-brand-300 transition-colors">
  {displayName}
  </p>
- <p className="truncate text-xs text-neutral-400">
+ <p className="truncate text-xs text-[var(--ink-muted)]">
  {email || "..."}
  </p>
  </div>
  </div>
- <ChevronRight size={18} className="text-neutral-500 group-hover:text-white transition-colors shrink-0" />
+ <ChevronRight size={18} className="text-[var(--ink-faint)] group-hover:text-[var(--ink)] transition-colors shrink-0" />
  </Link>
 
  {/* Box Crediti Disponibili */}
  <div className="mt-3.5 mb-2 rounded-2xl border border-white/[0.08] bg-secondary-900 p-3.5">
- <span className="block text-xs font-medium text-neutral-400">
+ <span className="block text-xs font-medium text-[var(--ink-muted)]">
  Crediti disponibili
  </span>
- <span className="block text-3xl font-bold text-white my-1 tracking-tight">
+ <span className="block text-3xl font-bold text-[var(--ink)] my-1 tracking-tight">
  {credits}
  </span>
  <button
@@ -278,7 +278,7 @@ export default function AccountMenu({
  close();
  setPricingOpen(true);
  }}
- className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-700 hover:bg-secondary-900 text-white font-bold py-2.5 px-4 text-sm shadow-md shadow-secondary-950/40 active:scale-[0.98] transition-colors cursor-pointer"
+ className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-700 hover:bg-secondary-900 text-[var(--ink)] font-bold py-2.5 px-4 text-sm shadow-md shadow-secondary-950/40 active:scale-[0.98] transition-colors cursor-pointer"
  >
  <Zap size={16} className="fill-white" />
  <span>Fai l&apos;upgrade</span>
@@ -323,11 +323,11 @@ export default function AccountMenu({
  >
  <Globe size={18} className={iconBase} aria-hidden />
  <span className="flex-1 truncate">Lingua</span>
- <span className="text-xs text-neutral-400 flex items-center gap-1 font-normal">
+ <span className="text-xs text-[var(--ink-muted)] flex items-center gap-1 font-normal">
  {LOCALE_LABELS[locale]?.long || "Italiano"}
  <ChevronRight
  size={15}
- className={`transition-transform ${langOpen ? "rotate-90 text-white" : ""}`}
+ className={`transition-transform ${langOpen ? "rotate-90 text-[var(--ink)]" : ""}`}
  />
  </span>
  </button>
@@ -477,7 +477,7 @@ export default function AccountMenu({
  >
  <CircleHelp size={18} className={iconBase} aria-hidden />
  <span className="flex-1 truncate">Aiuto</span>
- <ChevronRight size={16} className="text-neutral-500" />
+ <ChevronRight size={16} className="text-[var(--ink-faint)]" />
  </Link>
 
  {/* Divisore */}
@@ -500,7 +500,7 @@ export default function AccountMenu({
  }}
  className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-[14px] font-semibold text-neutral-300 transition-colors hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
  >
- <LogOut size={18} className="text-neutral-400 hover:text-red-300" aria-hidden />
+ <LogOut size={18} className="text-[var(--ink-muted)] hover:text-red-300" aria-hidden />
  <span className="flex-1 truncate">Esci</span>
  </button>
  </div>

@@ -16,7 +16,7 @@ export default async function AdminCartsPage() {
  const displayEmail = user?.email ?? "";
 
  const db = createAdminClient();
- if (!db) return <div className="p-8 text-white">DB non configurato</div>;
+ if (!db) return <div className="p-8 text-[var(--ink)]">DB non configurato</div>;
 
  const { data: carts } = await db
  .from("carts")
@@ -55,17 +55,17 @@ export default async function AdminCartsPage() {
  <ShoppingCart size={20} />
  </div>
  <div>
- <h1 className="text-xl font-bold text-white">Carrelli utenti</h1>
- <p className="text-sm text-neutral-500">Vista admin — tutti i carrelli attivi/abbandonati/convertiti</p>
+ <h1 className="text-xl font-bold text-[var(--ink)]">Carrelli utenti</h1>
+ <p className="text-sm text-[var(--ink-faint)]">Vista admin — tutti i carrelli attivi/abbandonati/convertiti</p>
  </div>
  </div>
- <Link href="/dashboard" className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/5">
+ <Link href="/dashboard" className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/5">
  Dashboard
  </Link>
  </div>
 
  {(carts ?? []).length === 0 ? (
- <div className="rounded-xl border border-white/5 bg-neutral-900 p-10 text-center text-sm text-neutral-500">
+ <div className="rounded-xl border border-white/5 bg-neutral-900 p-10 text-center text-sm text-[var(--ink-faint)]">
  Nessun carrello trovato.
  </div>
  ) : (
@@ -81,10 +81,10 @@ export default async function AdminCartsPage() {
  <div key={cart.id} className="rounded-xl border border-white/5 bg-neutral-900 p-5">
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="flex items-center gap-2 text-sm">
- <User size={14} className="text-neutral-500" />
- <span className="font-semibold text-white">{email}</span>
+ <User size={14} className="text-[var(--ink-faint)]" />
+ <span className="font-semibold text-[var(--ink)]">{email}</span>
  <span className="text-neutral-600">·</span>
- <span className="text-xs text-neutral-500">{cart.user_id.slice(0, 8)}...</span>
+ <span className="text-xs text-[var(--ink-faint)]">{cart.user_id.slice(0, 8)}...</span>
  </div>
  <span
  className={`rounded-full px-2.5 py-1 text-xs font-bold ${
@@ -105,9 +105,9 @@ export default async function AdminCartsPage() {
  items.map((it) => {
  const ag = getAgentBySlug(it.agent_slug);
  return (
- <span key={it.agent_slug} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white">
+ <span key={it.agent_slug} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[var(--ink)]">
  {ag?.name ?? it.agent_slug}
- <span className="text-neutral-400">×{it.quantity}</span>
+ <span className="text-[var(--ink-muted)]">×{it.quantity}</span>
  <span className="text-brand-300">{ag?.price ?? ""}</span>
  </span>
  );
@@ -115,10 +115,10 @@ export default async function AdminCartsPage() {
  )}
  </div>
  <div className="mt-3 flex items-center justify-between text-xs">
- <span className="flex items-center gap-1 text-neutral-500">
+ <span className="flex items-center gap-1 text-[var(--ink-faint)]">
  <Clock size={12} /> {new Date(cart.updated_at).toLocaleString("it-IT")}
  </span>
- <span className="font-bold text-white">Totale: €{(totalCents / 100).toFixed(2).replace(".", ",")}</span>
+ <span className="font-bold text-[var(--ink)]">Totale: €{(totalCents / 100).toFixed(2).replace(".", ",")}</span>
  </div>
  </div>
  );

@@ -124,8 +124,8 @@ export default function ApprovalsManager({
  <ShieldCheck size={20} className="text-amber-400" />
  </div>
  <div>
- <h1 className="text-2xl font-bold tracking-tight text-white">{t.title}</h1>
- <p className="mt-1 max-w-xl text-sm text-neutral-400">{t.subtitle}</p>
+ <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t.title}</h1>
+ <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{t.subtitle}</p>
  </div>
  </div>
  </header>
@@ -141,7 +141,7 @@ export default function ApprovalsManager({
  <div className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] px-6 py-12 text-center">
  <Check size={26} className="mx-auto text-emerald-500/70" aria-hidden />
  <p className="mt-3 text-sm font-semibold text-neutral-300">{t.empty}</p>
- <p className="mx-auto mt-1 max-w-md text-sm text-neutral-500">{t.emptyHint}</p>
+ <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
  ) : (
  <ul className="space-y-3">
@@ -152,7 +152,7 @@ export default function ApprovalsManager({
  <p className="text-xs font-semibold text-amber-300">
  {p.agent_slug}
  </p>
- <h2 className="mt-0.5 text-base font-semibold text-white">
+ <h2 className="mt-0.5 text-base font-semibold text-[var(--ink)]">
  {t.proposeTool}: <span className="font-mono text-brand-300">{p.azione.tool}</span>
  </h2>
  </div>
@@ -161,7 +161,7 @@ export default function ApprovalsManager({
  type="button"
  disabled={busy}
  onClick={() => decide(p.id, "approved")}
- className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-40"
+ className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-emerald-500 disabled:opacity-40"
  >
  <Check size={14} /> {t.approve}
  </button>
@@ -199,7 +199,7 @@ export default function ApprovalsManager({
  rows={6}
  value={editValue}
  onChange={(e) => setEditValue(e.target.value)}
- className="w-full resize-y rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2 font-mono text-xs text-white focus:border-brand-400/60 focus:outline-none"
+ className="w-full resize-y rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2 font-mono text-xs text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  aria-label={t.modificarLabel}
  />
  <div className="mt-2 flex items-center gap-3">
@@ -214,11 +214,11 @@ export default function ApprovalsManager({
  setError(t.errorGeneric);
  }
  }}
- className="rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-400 disabled:opacity-40"
+ className="rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-40"
  >
  {t.approveModified}
  </button>
- <p className="text-xs text-neutral-400">{t.disableDecided}</p>
+ <p className="text-xs text-[var(--ink-muted)]">{t.disableDecided}</p>
  </div>
  </div>
  )}
@@ -230,12 +230,12 @@ export default function ApprovalsManager({
 
  {decided.length > 0 && (
  <details className="mt-6">
- <summary className="cursor-pointer text-sm font-semibold text-neutral-400 hover:text-neutral-200">
+ <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-muted)] hover:text-neutral-200">
  {t.decisionApproved} ({decided.length})
  </summary>
  <ul className="mt-3 space-y-1.5">
  {decided.map((d) => (
- <li key={d.id} className="flex items-center gap-2 text-sm text-neutral-400">
+ <li key={d.id} className="flex items-center gap-2 text-sm text-[var(--ink-muted)]">
  <span
  className={`h-2 w-2 shrink-0 rounded-full ${
  d.stato === "approved"
@@ -256,16 +256,16 @@ export default function ApprovalsManager({
  )}
 
  <section className="mt-10">
- <h2 className="text-lg font-bold tracking-tight text-white">{t.autonomyTitle}</h2>
- <p className="mt-1 max-w-2xl text-sm text-neutral-400">{t.autonomySubtitle}</p>
+ <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t.autonomyTitle}</h2>
+ <p className="mt-1 max-w-2xl text-sm text-[var(--ink-muted)]">{t.autonomySubtitle}</p>
  {Object.entries(grouped).length === 0 ? (
- <p className="mt-4 text-sm text-neutral-500">{t.empty}</p>
+ <p className="mt-4 text-sm text-[var(--ink-faint)]">{t.empty}</p>
  ) : (
  <ul className="mt-4 space-y-3">
  {Object.entries(grouped).map(([slug, rows]) => (
  <li key={slug} className="rounded-2xl border border-white/[0.08] bg-neutral-900/50 p-5">
  <div className="flex flex-wrap items-center justify-between gap-2">
- <h3 className="text-sm font-bold text-white">{slug}</h3>
+ <h3 className="text-sm font-bold text-[var(--ink)]">{slug}</h3>
  {(rows.some((r) => r.promozioneSuggerita) ||
  rows.some(
  (r) =>
@@ -279,7 +279,7 @@ export default function ApprovalsManager({
  type="button"
  disabled={busy}
  onClick={() => setLevel(slug, null, "L2")}
- className="rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-white hover:bg-brand-400 disabled:opacity-40"
+ className="rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-40"
  >
  {t.promoteActionButton}
  </button>
@@ -289,9 +289,9 @@ export default function ApprovalsManager({
  <ul className="mt-3 space-y-2">
  {(rows.find((r) => r.azione === null) ? [rows.find((r) => r.azione === null)!] : []).map((row) => (
  <div key={row.id} className="flex flex-wrap items-center gap-2">
- <span className="text-xs text-neutral-500">{t.default}:</span>
+ <span className="text-xs text-[var(--ink-faint)]">{t.default}:</span>
  <span className="text-xs text-neutral-300">{levelLabel(row.livello, t)}</span>
- <span className="text-xs text-neutral-500">
+ <span className="text-xs text-[var(--ink-faint)]">
  ·{" "}{row.approvazioni_consecutive_ok} {t.consecutive}
  </span>
  <span className="ms-auto flex gap-1">
@@ -315,7 +315,7 @@ export default function ApprovalsManager({
  ))}
  {rows.filter((r) => r.azione !== null).map((row) => (
  <div key={row.id} className="flex flex-wrap items-center gap-2">
- <span className="text-xs text-neutral-500">{t.perAction}:</span>
+ <span className="text-xs text-[var(--ink-faint)]">{t.perAction}:</span>
  <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-brand-300">{row.azione}</code>
  <span className="text-xs text-neutral-300">{levelLabel(row.livello, t)}</span>
  <span className="ms-auto flex gap-1">

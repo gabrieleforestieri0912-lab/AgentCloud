@@ -41,7 +41,7 @@ export default function ResetPage() {
  <div className="flex min-h-dvh items-center justify-center bg-neutral-950">
  <div className="text-center">
  <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent mx-auto" />
- <p className="text-sm font-semibold text-neutral-400">
+ <p className="text-sm font-semibold text-[var(--ink-muted)]">
  Pulizia cookie in corso...
  </p>
  </div>

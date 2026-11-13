@@ -53,11 +53,11 @@ export default async function SharedChatPage({
  <main className="relative min-h-dvh bg-neutral-950">
  <Navbar />
  <section className="mx-auto max-w-md px-4 pb-20 pt-32 text-center sm:px-6">
- <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-neutral-500">
+ <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-[var(--ink-faint)]">
  <Link2Off size={20} />
  </span>
- <h1 className="mt-4 text-xl font-bold text-white">{dict.chat.shareSharedTitle}</h1>
- <p className="mt-2 text-sm text-neutral-400">{dict.chat.shareExpired}</p>
+ <h1 className="mt-4 text-xl font-bold text-[var(--ink)]">{dict.chat.shareSharedTitle}</h1>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.chat.shareExpired}</p>
  <Link
  href="/agents"
  className="mt-6 inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
@@ -95,7 +95,7 @@ export default async function SharedChatPage({
  <div className="mb-4 flex h-12 w-12 mx-auto items-center justify-center rounded-2xl bg-brand-500/15 border border-white/5">
  <Image src="/agentcloud.png" alt="AgentCloud" width={28} height={28} />
  </div>
- <h1 className="text-2xl font-bold text-white">{title}</h1>
+ <h1 className="text-2xl font-bold text-[var(--ink)]">{title}</h1>
  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-neutral-300">
  <Eye size={12} />
  {dict.chat.shareReadOnly} · {messages.length} {dict.chat.shareMessageCount}
@@ -119,7 +119,7 @@ export default async function SharedChatPage({
  )}
  <div className={msg.role === "user" ? "order-1 max-w-[85%]" : "max-w-[85%] w-full"}>
  {msg.role === "assistant" && msg.agentName && (
- <p className="mb-1.5 text-[11px] font-bold text-neutral-500">
+ <p className="mb-1.5 text-[11px] font-bold text-[var(--ink-faint)]">
  {msg.agentName}
  </p>
  )}
@@ -143,7 +143,7 @@ export default async function SharedChatPage({
  </div>
 
  <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center">
- <p className="text-sm text-neutral-400">{dict.chat.shareSharedSubtitle}</p>
+ <p className="text-sm text-[var(--ink-muted)]">{dict.chat.shareSharedSubtitle}</p>
  <Link
  href="/agents"
  className="mt-4 inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"

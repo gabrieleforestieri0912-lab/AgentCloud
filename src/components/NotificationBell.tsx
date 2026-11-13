@@ -424,11 +424,11 @@ export default function NotificationBell({ className }: { className?: string } =
  type="button"
  onClick={() => setOpen((v) => !v)}
  aria-label={dict.notifications.title}
- className={className ?? "relative flex h-8 w-8 items-center justify-center text-neutral-400 transition-colors hover:text-white"}
+ className={className ?? "relative flex h-8 w-8 items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"}
  >
  <Bell size={18} strokeWidth={1.75} />
  {unreadCount > 0 && (
- <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+ <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-[var(--ink)]">
  {unreadCount}
  </span>
  )}
@@ -437,7 +437,7 @@ export default function NotificationBell({ className }: { className?: string } =
  {open && (
  <div className="absolute end-0 top-full mt-2 z-modal w-80 rounded-xl border border-white/10 bg-neutral-950 p-3 shadow-xl shadow-black/40 animate-fade-in-up">
  <div className="mb-2 flex items-center justify-between px-1">
- <span className="text-sm font-bold text-white">
+ <span className="text-sm font-bold text-[var(--ink)]">
  {dict.notifications.title}
  </span>
  {unreadCount > 0 && (
@@ -470,7 +470,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </div>
 
  {!hasItems || (filter === "unread" && unreadCount === 0) ? (
- <p className="px-1 py-3 text-sm text-neutral-500">
+ <p className="px-1 py-3 text-sm text-[var(--ink-faint)]">
  {dict.notifications.empty}
  </p>
  ) : (
@@ -497,7 +497,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </span>
  )}
  </span>
- <span className="mt-0.5 block text-[11px] font-semibold text-neutral-500">
+ <span className="mt-0.5 block text-[11px] font-semibold text-[var(--ink-faint)]">
  {timeAgo(n.createdAt, dict)}
  </span>
  </span>
@@ -567,7 +567,7 @@ export default function NotificationBell({ className }: { className?: string } =
  <ActionIcon kind={n.kind} />
  <span className="min-w-0 flex-1 text-sm leading-5 text-neutral-200">
  {actionMessage(n)}
- {n.count > 1 && <span className="ms-1.5 text-xs font-bold text-neutral-400">×{n.count}</span>}
+ {n.count > 1 && <span className="ms-1.5 text-xs font-bold text-[var(--ink-muted)]">×{n.count}</span>}
  </span>
  </button>
  ))}

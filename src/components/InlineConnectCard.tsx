@@ -139,11 +139,11 @@ export default function InlineConnectCard({ provider }: { provider: string }) {
  <BrandLogo slug={meta.brand} size={24} />
  </div>
  <div className="min-w-0 flex-1">
- <p className="text-sm font-bold text-white flex items-center gap-1.5">
+ <p className="text-sm font-bold text-[var(--ink)] flex items-center gap-1.5">
  <Plug size={14} className="text-brand-400" />
  {t(dict.chat.connectTitle, { provider: meta.name })}
  </p>
- <p className="text-xs text-neutral-400 leading-relaxed">
+ <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
  {t(dict.chat[meta.descKey as keyof typeof dict.chat] as string, { provider: meta.name })}
  </p>
  </div>
@@ -164,13 +164,13 @@ export default function InlineConnectCard({ provider }: { provider: string }) {
  onKeyDown={(e) => { if (e.key === "Enter") confirmShop(); }}
  placeholder={dict.deploy.shopifyPlaceholder}
  aria-invalid={shopError}
- className={`flex-1 rounded-full border bg-neutral-800 px-4 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none ${shopError ? "border-red-500/60" : "border-white/10 focus:border-brand-500"}`}
+ className={`flex-1 rounded-full border bg-neutral-800 px-4 py-2 text-sm text-[var(--ink)] placeholder-neutral-500 focus:outline-none ${shopError ? "border-red-500/60" : "border-white/10 focus:border-brand-500"}`}
  autoFocus
  />
  <button
  type="button"
  onClick={confirmShop}
- className="rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-white hover:bg-brand-400"
+ className="rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.chat.connectAuthorize}
  </button>
@@ -186,7 +186,7 @@ export default function InlineConnectCard({ provider }: { provider: string }) {
  <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-2 text-sm font-bold text-amber-300">
  {dict.common.comingSoon}
  </span>
- <span className="text-xs text-neutral-500">
+ <span className="text-xs text-[var(--ink-faint)]">
  {dict.chat.connectSoonNote}
  </span>
  </div>
@@ -196,12 +196,12 @@ export default function InlineConnectCard({ provider }: { provider: string }) {
  type="button"
  onClick={handleConnect}
  disabled={connecting}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-white hover:bg-brand-400 disabled:opacity-50 transition-colors"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-50 transition-colors"
  >
  <ExternalLink size={14} />
  {connecting ? dict.chat.connectOpening : t(dict.chat.connectButton, { provider: meta.name })}
  </button>
- <span className="text-xs text-neutral-500">
+ <span className="text-xs text-[var(--ink-faint)]">
  {dict.chat.connectOAuthNote}
  </span>
  </div>

@@ -25,11 +25,11 @@ export default function DocNavigationFooter({
  href={`/docs/${prev.slug.join("/")}`}
  className="group flex flex-col rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-colors hover:border-brand-500/30 hover:bg-white/[0.04]"
  >
- <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 group-hover:text-brand-300">
+ <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-brand-300">
  <ArrowLeft size={13} />
  <span>Previous Page</span>
  </span>
- <span className="mt-1 text-sm font-bold text-white line-clamp-1">
+ <span className="mt-1 text-sm font-bold text-[var(--ink)] line-clamp-1">
  {prev.title}
  </span>
  </Link>
@@ -42,11 +42,11 @@ export default function DocNavigationFooter({
  href={`/docs/${next.slug.join("/")}`}
  className="group flex flex-col items-end rounded-2xl border border-white/5 bg-white/[0.02] p-4 text-end transition-colors hover:border-brand-500/30 hover:bg-white/[0.04]"
  >
- <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 group-hover:text-brand-300">
+ <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-brand-300">
  <span>Next Page</span>
  <ArrowRight size={13} />
  </span>
- <span className="mt-1 text-sm font-bold text-white line-clamp-1">
+ <span className="mt-1 text-sm font-bold text-[var(--ink)] line-clamp-1">
  {next.title}
  </span>
  </Link>
@@ -56,10 +56,10 @@ export default function DocNavigationFooter({
  </div>
 
  {/* Helpful links bar */}
- <div className="flex flex-wrap items-center justify-between gap-4 py-4 text-xs text-neutral-400 border-t border-white/5">
+ <div className="flex flex-wrap items-center justify-between gap-4 py-4 text-xs text-[var(--ink-muted)] border-t border-white/5">
  <a
  href={mailtoHref}
- className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+ className="inline-flex items-center gap-1.5 hover:text-[var(--ink)] transition-colors"
  >
  <MessageSquare size={13} />
  <span>Report an issue or suggest edit</span>

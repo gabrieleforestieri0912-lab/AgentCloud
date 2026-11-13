@@ -67,7 +67,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  {/* Back */}
  <Link
  href="/bundles"
- className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-sm font-bold text-neutral-400 backdrop-blur transition-colors hover:border-white/20 hover:text-white"
+ className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-sm font-bold text-[var(--ink-muted)] backdrop-blur transition-colors hover:border-white/20 hover:text-[var(--ink)]"
  >
  <ArrowLeft size={14} />
  {dict.bundleDetail.allBundles}
@@ -79,10 +79,10 @@ export default function BundleDetailClient({ bundle }: Props) {
  <Sparkles size={12} />
  {bundle.badge}
  </span>
- <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="mt-4 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {bundle.name}
  </h1>
- <p className="mt-4 text-lg leading-8 text-neutral-400 max-w-2xl">
+ <p className="mt-4 text-lg leading-8 text-[var(--ink-muted)] max-w-2xl">
  {bundle.longDescription}
  </p>
  </div>
@@ -90,7 +90,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  <div className="grid gap-8 lg:grid-cols-5">
  {/* Left: agents list */}
  <div className="lg:col-span-3 space-y-4">
- <h2 className="text-xl font-bold text-white">
+ <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.bundleDetail.includedAgents}
  </h2>
  <div className="space-y-3">
@@ -101,15 +101,15 @@ export default function BundleDetailClient({ bundle }: Props) {
  className="flex items-center gap-4 rounded-xl border border-white/5 bg-neutral-900 p-4 transition-colors hover:border-brand-500/30 hover:bg-neutral-900/60 group"
  >
  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-lg transition-transform group- ${agent.accent}`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={20} className="text-white" />
+ <AgentIcon icon={agent.icon} brand={agent.brand} size={20} className="text-[var(--ink)]" />
  </span>
  <div className="min-w-0 flex-1">
- <h3 className="text-sm font-bold text-white">{agent.name}</h3>
- <p className="text-xs text-neutral-400 line-clamp-1">{agent.description}</p>
+ <h3 className="text-sm font-bold text-[var(--ink)]">{agent.name}</h3>
+ <p className="text-xs text-[var(--ink-muted)] line-clamp-1">{agent.description}</p>
  </div>
  <div className="text-end shrink-0">
  <p className="text-sm font-bold text-neutral-300">{formatMonthlyPrice(agent.priceCents)}</p>
- <p className="text-[10px] text-neutral-500">{dict.bundleDetail.standalone}</p>
+ <p className="text-[10px] text-[var(--ink-faint)]">{dict.bundleDetail.standalone}</p>
  </div>
  </Link>
  ))}
@@ -117,7 +117,7 @@ export default function BundleDetailClient({ bundle }: Props) {
 
  {/* Features */}
  <div className="mt-6 rounded-xl border border-white/5 bg-neutral-900 p-5">
- <h3 className="mb-3 text-sm font-bold text-white">
+ <h3 className="mb-3 text-sm font-bold text-[var(--ink)]">
  {dict.bundleDetail.bundleIncludesTitle}
  </h3>
  <div className="space-y-2.5">
@@ -183,8 +183,8 @@ export default function BundleDetailClient({ bundle }: Props) {
  className="absolute inset-0 flex flex-col items-center"
  >
  <div className="flex items-baseline justify-center gap-1">
- <span className="text-4xl font-bold text-white">{formatPrice(monthlyPrice)}</span>
- <span className="text-sm font-semibold text-neutral-500">{periodLabel}</span>
+ <span className="text-4xl font-bold text-[var(--ink)]">{formatPrice(monthlyPrice)}</span>
+ <span className="text-sm font-semibold text-[var(--ink-faint)]">{periodLabel}</span>
  </div>
  <AnimatePresence>
  {savingsPercent > 0 && (
@@ -200,7 +200,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  -{savingsPercent}% {dict.bundleDetail.savings}
  </span>
  {totalDisplay && (
- <span className="text-sm font-semibold text-neutral-500">
+ <span className="text-sm font-semibold text-[var(--ink-faint)]">
  {dict.bundleDetail.total}: {totalDisplay}
  </span>
  )}
@@ -217,7 +217,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  initial={{ opacity: 0 }}
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
- className="mt-2 text-xs font-semibold text-neutral-500"
+ className="mt-2 text-xs font-semibold text-[var(--ink-faint)]"
  >
  {dict.bundleDetail.priceWithoutBundle}: {formatMonthlyPrice(pricing.monthly * agents.length)}
  </motion.p>
@@ -237,7 +237,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  { icon: Shield, text: dict.bundleDetail.cancelAnytime },
  { icon: Sparkles, text: dict.bundleDetail.freeUpdates },
  ].map(({ icon: Icon, text }) => (
- <div key={text} className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
+ <div key={text} className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-faint)]">
  <Icon size={12} className="text-neutral-600" />
  {text}
  </div>

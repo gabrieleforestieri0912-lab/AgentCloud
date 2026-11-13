@@ -50,20 +50,20 @@ export default async function SkillsDocsPage() {
  <div className="p-6 sm:p-10 lg:p-12 max-w-4xl">
  <Link
  href="/skills"
- className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-neutral-400 transition-colors hover:text-white"
+ className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
  >
  <ArrowLeft size={14} /> {dict.backToCatalog}
  </Link>
 
- <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+ <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
  {dict.docsTitle}
  </h1>
- <p className="mt-3 text-lg leading-8 text-neutral-400">{dict.docsIntro}</p>
+ <p className="mt-3 text-lg leading-8 text-[var(--ink-muted)]">{dict.docsIntro}</p>
 
  {/* Link download template */}
  <Link
  href="/api/skills/template/download"
- className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <Download size={15} /> {dict.templateDownload}
  </Link>
@@ -73,12 +73,12 @@ export default async function SkillsDocsPage() {
  {steps.map((step, i) => (
  <li key={step.title} className="rounded-2xl border border-white/5 bg-neutral-900 p-5">
  <div className="flex items-start gap-3">
- <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">
+ <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-[var(--ink)]">
  {i + 1}
  </span>
  <div>
- <h2 className="font-bold text-white">{step.title}</h2>
- <p className="mt-1.5 text-sm leading-6 text-neutral-400">{step.body}</p>
+ <h2 className="font-bold text-[var(--ink)]">{step.title}</h2>
+ <p className="mt-1.5 text-sm leading-6 text-[var(--ink-muted)]">{step.body}</p>
  </div>
  </div>
  </li>
@@ -87,7 +87,7 @@ export default async function SkillsDocsPage() {
 
  {/* Regole di stile: sintesi visuale con check */}
  <section className="mt-10 rounded-3xl border border-white/10 bg-neutral-900/60 p-6 sm:p-8">
- <h2 className="text-xl font-bold text-white">{dict.docsRulesTitle}</h2>
+ <h2 className="text-xl font-bold text-[var(--ink)]">{dict.docsRulesTitle}</h2>
  <ul className="mt-5 space-y-3">
  {[
  dict.docsRuleFrontmatter,
@@ -103,14 +103,14 @@ export default async function SkillsDocsPage() {
  </li>
  ))}
  </ul>
- <p className="mt-4 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-xs leading-5 text-neutral-500">
+ <p className="mt-4 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-xs leading-5 text-[var(--ink-faint)]">
  {LIMITS.maxLines} righe · {Math.round(LIMITS.maxSkillMdBytes / 1024)} KB per SKILL.md ·{" "}
  {LIMITS.maxZipBytes / (1024 * 1024)} MB per pacchetto
  </p>
  </section>
 
  <section className="mt-6 rounded-2xl border border-amber-500/15 bg-amber-500/5 p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <AlertTriangle size={16} className="text-amber-400" />
  {dict.docsSafetyTitle}
  </h2>
@@ -119,7 +119,7 @@ export default async function SkillsDocsPage() {
 
  {/* Template completo, così la guida si legge anche senza download */}
  <section className="mt-10">
- <h2 className="text-lg font-bold text-white">{dict.docsTemplateTitle}</h2>
+ <h2 className="text-lg font-bold text-[var(--ink)]">{dict.docsTemplateTitle}</h2>
  <pre className="mt-4 max-h-[520px] overflow-auto rounded-2xl border border-white/5 bg-neutral-900 p-5 font-mono text-xs leading-6 text-neutral-300">
  {SKILL_TEMPLATE}
  </pre>

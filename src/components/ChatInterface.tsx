@@ -3344,7 +3344,7 @@ export default function ChatInterface({
  placeholder={dict.chat.placeholder}
  rows={1}
  wrapperClassName="w-full"
- className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-white placeholder:text-neutral-400"
+ className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
  style={{ fieldSizing: "content", minHeight: "80px", maxHeight: "180px" } as React.CSSProperties}
  />
  {/* Invio in basso a destra */}
@@ -3355,7 +3355,7 @@ export default function ChatInterface({
  onClick={() => activeId && stopStreaming(activeId)}
  aria-label={dict.chat.activity.stopGeneration}
  title={dict.chat.activity.stopGeneration}
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-white transition-colors hover:bg-neutral-600"
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-[var(--ink)] transition-colors hover:bg-neutral-600"
  >
  <Square size={15} fill="currentColor" />
  </button>
@@ -3378,7 +3378,7 @@ export default function ChatInterface({
  </div>
  </div>
  <div className="mt-1.5 px-1">
- <p className="text-[12px] leading-[18px] text-neutral-500">{dict.chat.disclaimer}</p>
+ <p className="text-[12px] leading-[18px] text-[var(--ink-faint)]">{dict.chat.disclaimer}</p>
  </div>
  </div>
  </div>
@@ -3396,7 +3396,7 @@ export default function ChatInterface({
  aria-haspopup="listbox"
  title={dict.chat.changeAgent}
  aria-label={dict.chat.changeAgent}
- className="flex h-7 max-w-[12rem] items-center gap-1 rounded-md py-1 ps-0.5 pe-1 text-neutral-400 transition-colors hover:bg-white/[0.06] hover:text-white touch-manipulation"
+ className="flex h-7 max-w-[12rem] items-center gap-1 rounded-md py-1 ps-0.5 pe-1 text-[var(--ink-muted)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink)] touch-manipulation"
  >
  {activeAgent ? (
  <AgentAvatar agent={activeAgent} size="sm" circular className="!h-4 !w-4 !shadow-none" />
@@ -3412,7 +3412,7 @@ export default function ChatInterface({
  <span className="truncate text-[12px] font-semibold text-neutral-300">
  {activeAgent ? activeAgentDisplayName : dict.chat.assistantName}
  </span>
- <ChevronDown size={11} className="shrink-0 text-neutral-500" />
+ <ChevronDown size={11} className="shrink-0 text-[var(--ink-faint)]" />
  </button>
 
  {showAgentPicker && (
@@ -3431,20 +3431,20 @@ export default function ChatInterface({
  >
  {/* Search bar */}
  <div className="flex items-center gap-2 border-b border-white/8 px-3 py-2.5">
- <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-neutral-500"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[var(--ink-faint)]"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
  <input
  ref={agentSearchRef}
  type="text"
  value={agentSearch}
  onChange={(e) => setAgentSearch(e.target.value)}
  placeholder={dict.chat.searchAgents}
- className="flex-1 min-w-0 bg-transparent text-[16px] text-white placeholder-neutral-500 outline-none"
+ className="flex-1 min-w-0 bg-transparent text-[16px] text-[var(--ink)] placeholder-neutral-500 outline-none"
  />
  {agentSearch && (
  <button
  type="button"
  onClick={() => setAgentSearch("")}
- className="text-neutral-500 hover:text-white transition-colors"
+ className="text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
  aria-label={dict.chat.clearSearch}
  >
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -3453,14 +3453,14 @@ export default function ChatInterface({
  </div>
 
  <div className="p-2">
- <p className="px-2 py-1.5 text-[10px] font-bold text-neutral-500">
+ <p className="px-2 py-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  {dict.chat.agentsInChat}
  </p>
- <p className="px-2 pb-1.5 text-[11px] font-semibold leading-4 text-neutral-500">
+ <p className="px-2 pb-1.5 text-[11px] font-semibold leading-4 text-[var(--ink-faint)]">
  {addingAgent ? dict.chat.chooseAgentToAdd : dict.chat.agentSwitchNewChat}
  </p>
  {selectableAgents.length === 0 ? (
- <p className="px-2 py-2 text-xs text-neutral-500">
+ <p className="px-2 py-2 text-xs text-[var(--ink-faint)]">
  {dict.chat.noAgentsAvailable}
  </p>
  ) : (
@@ -3470,7 +3470,7 @@ export default function ChatInterface({
  Tutti gli agenti disponibili si raggiungono scorrendo la
  barra di scorrimento, con ricerca sempre in cima. */}
  {filteredAgents.length === 0 ? (
- <p className="px-2 py-2 text-xs text-neutral-500 text-center">{dict.chat.noSearchResults}</p>
+ <p className="px-2 py-2 text-xs text-[var(--ink-faint)] text-center">{dict.chat.noSearchResults}</p>
  ) : (
  filteredAgents.map((a) => {
  const isSelected = selectedAgentSlugs.includes(a.slug);
@@ -3494,7 +3494,7 @@ export default function ChatInterface({
  }`}
  >
  <AgentAvatar agent={a} size="sm" />
- <span className="min-w-0 flex-1 truncate text-xs font-bold text-white">
+ <span className="min-w-0 flex-1 truncate text-xs font-bold text-[var(--ink)]">
  {a.name}
  </span>
  {isSelected ? (
@@ -3566,12 +3566,12 @@ export default function ChatInterface({
  )}
  {slug && (
  <span
- className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white ${
+ className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-[var(--ink)] ${
  ag?.accent ?? "bg-brand-500/10 text-brand-300"
  }`}
  >
  {ag ? (
- <AgentIcon icon={ag.icon} brand={ag.brand} size={10} className="text-white" />
+ <AgentIcon icon={ag.icon} brand={ag.brand} size={10} className="text-[var(--ink)]" />
  ) : (
  <Bot size={8} />
  )}
@@ -3663,7 +3663,7 @@ export default function ChatInterface({
  height={28}
  className="h-7 w-7"
  />
- <span className="text-sm font-bold tracking-tight text-white">AgentCloud</span>
+ <span className="text-sm font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
  </Link>
  <button
  onClick={() => {
@@ -3675,7 +3675,7 @@ export default function ChatInterface({
  }}
  aria-label={dict.chat.closeSidebar}
  title={dict.chat.closeSidebar}
- className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-white/10 hover:text-white"
+ className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <PanelLeftClose size={16} />
  </button>
@@ -3778,13 +3778,13 @@ export default function ChatInterface({
  }}
  aria-label={dict.chat.searchChats}
  title={dict.chat.searchChats}
- className="text-[10px] font-bold text-neutral-500 hover:text-white transition-colors"
+ className="text-[10px] font-bold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
  >
  <Search size={12} />
  </button>
  <button
  onClick={() => setShowArchived((v) => !v)}
- className="text-[10px] font-bold text-neutral-500 hover:text-white transition-colors"
+ className="text-[10px] font-bold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
  >
  {showArchived ? dict.chat.activeTab : dict.chat.archived}
  </button>
@@ -3821,7 +3821,7 @@ export default function ChatInterface({
  }`}>
  <MessageSquare
  size={12}
- className={`${conv.id === activeId ? "text-brand-400" : "text-neutral-500"}`}
+ className={`${conv.id === activeId ? "text-brand-400" : "text-[var(--ink-faint)]"}`}
  />
  </div>
  {renamingId === conv.id ? (
@@ -3834,7 +3834,7 @@ export default function ChatInterface({
  if (e.key === "Escape") setRenamingId(null);
  }}
  onBlur={() => confirmRename(conv.id)}
- className="flex-1 min-w-0 bg-transparent border-b border-brand-500 text-white text-base outline-none px-0 py-0"
+ className="flex-1 min-w-0 bg-transparent border-b border-brand-500 text-[var(--ink)] text-base outline-none px-0 py-0"
  onClick={(e) => e.stopPropagation()}
  />
  ) : (
@@ -3852,7 +3852,7 @@ export default function ChatInterface({
  aria-haspopup="menu"
  aria-expanded={conversationMenuId === conv.id}
  aria-label={dict.chat.conversationOptions}
- className={`p-1.5 min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 flex items-center justify-center rounded-lg text-neutral-500 hover:text-white hover:bg-white/10 transition-colors ${
+ className={`p-1.5 min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 flex items-center justify-center rounded-lg text-[var(--ink-faint)] hover:text-[var(--ink)] hover:bg-white/10 transition-colors ${
  conversationMenuId === conv.id
  ? "opacity-100 bg-white/10 text-white"
  : conv.id === activeId
@@ -3877,7 +3877,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); toggleConversationPin(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  >
  <Pin size={12} className={conv.pinned ? "text-brand-400" : ""} fill={conv.pinned ? "currentColor" : "none"} />
  {conv.pinned ? dict.chat.unpinFromTop : dict.chat.pinToTop}
@@ -3885,7 +3885,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); startRename(conv.id, conv.title); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  >
  <Pencil size={12} />
  {dict.chat.rename}
@@ -3893,7 +3893,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); handleArchive(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  >
  {conv.archived_at ? <RotateCcw size={12} /> : <Archive size={12} />}
  {conv.archived_at ? dict.chat.restore : dict.chat.archiveAction}
@@ -3904,7 +3904,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); openShare(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  >
  <Share2 size={12} />
  {dict.chat.shareConversation}
@@ -3922,7 +3922,7 @@ export default function ChatInterface({
  key={p.id}
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, conv.projectId === p.id ? undefined : p.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  >
  <Folder size={12} className={conv.projectId === p.id ? "text-brand-400" : ""} />
  <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
@@ -3934,7 +3934,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, undefined); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
  >
  <Folder size={12} />
  {dict.chat.removeFromProject}
@@ -3966,7 +3966,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={() => setSidebarView("chats")}
- className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.06] px-3 py-2 text-xs font-bold text-neutral-400 transition-colors hover:bg-white/[0.05] hover:text-white"
+ className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.06] px-3 py-2 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:bg-white/[0.05] hover:text-[var(--ink)]"
  >
  <List size={13} className="shrink-0" />
  {dict.chat.showAllChats}
@@ -3991,7 +3991,7 @@ export default function ChatInterface({
  : "text-neutral-400 hover:bg-white/[0.03] hover:text-white"
  }`}
  >
- <FileText size={12} className="shrink-0 text-neutral-500" />
+ <FileText size={12} className="shrink-0 text-[var(--ink-faint)]" />
  <span className="min-w-0 flex-1 truncate">{record.title || record.name}</span>
  {record.currentVersion > 1 && (
  <span className="shrink-0 rounded-full bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">
@@ -4062,12 +4062,12 @@ export default function ChatInterface({
  data-onboard="mobile-menu"
  aria-label={dict.chat.openSidebar}
  title={dict.chat.openSidebar}
- className="lg:hidden touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="lg:hidden touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <Menu size={18} />
  </button>
  )}
- <p className="truncate text-sm font-bold text-white">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">
  {activeConv?.title ?? dict.chat.newChat}
  </p>
  {selectedAgents.length > 0 && (
@@ -4104,7 +4104,7 @@ export default function ChatInterface({
  onClick={() => setSettingsOpen(true)}
  aria-label={dict.accountMenu.settings}
  title={dict.accountMenu.settings}
- className="touch-target hidden h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white sm:flex"
+ className="touch-target hidden h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)] sm:flex"
  >
  <Settings size={15} />
  </button>
@@ -4121,13 +4121,13 @@ export default function ChatInterface({
  ? dict.chat.ghost.shareDisabled
  : dict.chat.shareConversation
  }
- className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
+ className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)] disabled:opacity-40"
  >
  <Share2 size={15} />
  </button>
  )}
- <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white" />
- <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white" />
+ <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]" />
+ <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]" />
  {/* Torna alla dashboard: pillola bianca come "Nuova chat". Sotto
  sm resta solo l'icona (aria-label + title la descrivono):
  l'etichetta testuale non starebbe in riga a 360px. */}
@@ -4180,14 +4180,14 @@ export default function ChatInterface({
  height={28}
  className="h-7 w-7"
  />
- <span className="text-sm font-bold tracking-tight text-white">AgentCloud</span>
+ <span className="text-sm font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
  </Link>
  {!isGhostMode && (
  <button
  onClick={() => setSidebar(true)}
  aria-label={dict.chat.openSidebar}
  title={`${dict.chat.openSidebar} (Ctrl+B)`}
- className="flex w-9 h-9 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-white/10 hover:text-white"
+ className="flex w-9 h-9 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <PanelLeftOpen size={16} />
  </button>
@@ -4216,7 +4216,7 @@ export default function ChatInterface({
  <Folder size={18} className="text-brand-300" />
  </span>
  <div className="min-w-0">
- <h2 className="text-xl font-bold text-white mb-1">{dict.chat.projects}</h2>
+ <h2 className="text-xl font-bold text-[var(--ink)] mb-1">{dict.chat.projects}</h2>
  </div>
  </div>
  <button
@@ -4229,7 +4229,7 @@ export default function ChatInterface({
  </button>
  </div>
  {projects.length === 0 ? (
- <p className="rounded-xl border border-white/5 bg-neutral-800/30 backdrop-blur-xl px-4 py-6 text-center text-sm text-neutral-500">
+ <p className="rounded-xl border border-white/5 bg-neutral-800/30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {dict.chat.newProject}
  </p>
  ) : (
@@ -4242,10 +4242,10 @@ export default function ChatInterface({
  key={p.id}
  className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${selected ? "border-brand-500/40 bg-brand-500/5" : "border-white/5 bg-neutral-800/50"}`}
  >
- <Folder size={16} className={`shrink-0 ${selected ? "text-brand-400" : "text-neutral-500"}`} />
+ <Folder size={16} className={`shrink-0 ${selected ? "text-brand-400" : "text-[var(--ink-faint)]"}`} />
  <div className="min-w-0 flex-1">
- <p className="truncate text-sm font-bold text-white">{p.name}</p>
- <p className="truncate text-xs text-neutral-500">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">{p.name}</p>
+ <p className="truncate text-xs text-[var(--ink-faint)]">
  {count} · {p.agentSlugs.length > 0 ? p.agentSlugs.map((s) => agentsBySlug.get(s)?.name ?? s).join(", ") : dict.chat.assistantName}
  </p>
  {p.instructions && (
@@ -4258,7 +4258,7 @@ export default function ChatInterface({
  setSelectedProjectId(selected ? null : p.id);
  setSidebarView("chat");
  }}
- className="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+ className="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-white/20 transition-colors"
  >
  {selected ? dict.chat.close : dict.chat.open}
  </button>
@@ -4266,7 +4266,7 @@ export default function ChatInterface({
  type="button"
  onClick={() => openProjectEdit(p.id)}
  aria-label={`${dict.chat.projectEdit}: ${p.name}`}
- className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-white/10 hover:text-white"
+ className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <Pencil size={13} />
  </button>
@@ -4288,13 +4288,13 @@ export default function ChatInterface({
  <FileText size={18} className="text-brand-300" />
  </span>
  <div className="min-w-0">
- <h2 className="text-xl font-bold text-white mb-1">
- {dict.chat.artifacts} {allFiles.length > 0 && <span className="text-sm text-neutral-500">· {allFiles.length}</span>}
+ <h2 className="text-xl font-bold text-[var(--ink)] mb-1">
+ {dict.chat.artifacts} {allFiles.length > 0 && <span className="text-sm text-[var(--ink-faint)]">· {allFiles.length}</span>}
  </h2>
  </div>
  </div>
  {allFiles.length === 0 ? (
- <p className="rounded-xl border border-white/5 bg-neutral-800/30 backdrop-blur-xl px-4 py-6 text-center text-sm text-neutral-500">
+ <p className="rounded-xl border border-white/5 bg-neutral-800/30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {dict.chat.files.noFiles}
  </p>
  ) : (
@@ -4306,10 +4306,10 @@ export default function ChatInterface({
  onClick={() => openArtifact(f.convId, f.slug)}
  className="flex w-full items-center gap-3 rounded-xl border border-white/5 bg-neutral-800/50 px-4 py-3 text-start transition-colors hover:bg-neutral-800 hover:border-white/10"
  >
- <FileText size={16} className="shrink-0 text-neutral-500" />
+ <FileText size={16} className="shrink-0 text-[var(--ink-faint)]" />
  <div className="min-w-0 flex-1">
- <p className="truncate text-sm font-bold text-white">{f.name}</p>
- <p className="truncate text-xs text-neutral-500">{f.convTitle}</p>
+ <p className="truncate text-sm font-bold text-[var(--ink)]">{f.name}</p>
+ <p className="truncate text-xs text-[var(--ink-faint)]">{f.convTitle}</p>
  </div>
  <ArrowRight size={14} className="text-neutral-600 shrink-0" />
  </button>
@@ -4326,7 +4326,7 @@ export default function ChatInterface({
  <div className="mx-auto max-w-3xl space-y-4">
  {/* Intestazione: titolo + ricerca + filtro + selezione + nuova chat */}
  <div className="flex flex-wrap items-center justify-between gap-3">
- <h2 className="text-xl font-bold text-white">{dict.chat.chatsPageTitle}</h2>
+ <h2 className="text-xl font-bold text-[var(--ink)]">{dict.chat.chatsPageTitle}</h2>
  <div className="flex items-center gap-2">
  <button
  type="button"
@@ -4367,19 +4367,19 @@ export default function ChatInterface({
 
  {/* Barra di ricerca: appare con la lente, filtra i titoli in tempo reale */}
  <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900/60 px-3">
- <Search size={15} className="shrink-0 text-neutral-500" />
+ <Search size={15} className="shrink-0 text-[var(--ink-faint)]" />
  <input
  value={chatsQuery}
  onChange={(e) => setChatsQuery(e.target.value)}
  placeholder={dict.chat.searchChatsPlaceholder}
- className="h-10 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-neutral-500"
+ className="h-10 flex-1 bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-faint)]"
  />
  {chatsQuery && (
  <button
  type="button"
  onClick={() => setChatsQuery("")}
  aria-label={dict.chat.close}
- className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-neutral-500 hover:bg-white/10 hover:text-white"
+ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={13} />
  </button>
@@ -4417,7 +4417,7 @@ export default function ChatInterface({
  setChatsFilter(opt.id);
  setChatsFilterOpen(false);
  }}
- className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  {opt.label}
  {chatsFilter === opt.id && <Check size={12} className="text-brand-400" />}
@@ -4440,7 +4440,7 @@ export default function ChatInterface({
  chatsSelected.forEach((id) => handleArchive(id));
  setChatsSelected([]);
  }}
- className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20"
+ className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/20"
  >
  {dict.chat.archiveAction}
  </button>
@@ -4460,7 +4460,7 @@ export default function ChatInterface({
 
  {/* Elenco chat */}
  {allChatsList.length === 0 ? (
- <p className="rounded-xl border border-white/5 bg-neutral-800/30 px-4 py-6 text-center text-sm text-neutral-500">
+ <p className="rounded-xl border border-white/5 bg-neutral-800/30 px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {chatsQuery ? dict.chat.noSearchResults : dict.chat.noConversations}
  </p>
  ) : (
@@ -4495,21 +4495,21 @@ export default function ChatInterface({
  selected ? "border-brand-400 bg-brand-500" : "border-neutral-600"
  }`}
  >
- {selected && <Check size={11} className="text-white" />}
+ {selected && <Check size={11} className="text-[var(--ink)]" />}
  </span>
  ) : (
- <MessageSquare size={14} className="shrink-0 text-neutral-500" />
+ <MessageSquare size={14} className="shrink-0 text-[var(--ink-faint)]" />
  )}
  <span className="min-w-0 flex-1 truncate font-medium">{conv.title}</span>
  {conv.pinned && (
  <Pin size={11} className="shrink-0 text-brand-400" fill="currentColor" />
  )}
  {conv.shareToken && (
- <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-bold text-neutral-400">
+ <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {dict.chat.sharedBadge}
  </span>
  )}
- <span className="shrink-0 text-xs text-neutral-500">
+ <span className="shrink-0 text-xs text-[var(--ink-faint)]">
  {formatRelativeTime(conv.created_at, locale)}
  </span>
  </button>
@@ -4530,7 +4530,7 @@ export default function ChatInterface({
  <Sparkles size={18} className="text-brand-300" />
  </span>
  <div className="min-w-0">
- <h2 className="text-xl font-bold text-white mb-1">{dict.dashboardShell.navPersonalization}</h2>
+ <h2 className="text-xl font-bold text-[var(--ink)] mb-1">{dict.dashboardShell.navPersonalization}</h2>
  </div>
  </div>
  <div className="space-y-2">
@@ -4544,8 +4544,8 @@ export default function ChatInterface({
  href={href}
  className="flex items-center gap-3 rounded-xl border border-white/5 bg-neutral-800/50 px-4 py-3 transition-colors hover:bg-neutral-800 hover:border-white/10"
  >
- <Icon size={16} className="shrink-0 text-neutral-400" />
- <span className="min-w-0 flex-1 truncate text-sm font-bold text-white">{label}</span>
+ <Icon size={16} className="shrink-0 text-[var(--ink-muted)]" />
+ <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--ink)]">{label}</span>
  <ArrowRight size={14} className="text-neutral-600 shrink-0" />
  </Link>
  ))}
@@ -4578,7 +4578,7 @@ export default function ChatInterface({
  >
  {/* Colonna principale: titolo, input, recenti */}
  <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
- <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6 truncate">
+ <h2 className="text-3xl sm:text-4xl font-bold text-[var(--ink)] mb-6 truncate">
  {project?.name ?? dict.chat.projects}
  </h2>
  <div className="w-full max-w-4xl">
@@ -4593,9 +4593,9 @@ export default function ChatInterface({
  <button
  key={conv.id}
  onClick={() => switchConversation(conv.id)}
- className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] text-neutral-400 transition-colors hover:bg-white/[0.03] hover:text-white"
+ className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] text-[var(--ink-muted)] transition-colors hover:bg-white/[0.03] hover:text-[var(--ink)]"
  >
- <MessageSquare size={12} className="shrink-0 text-neutral-500" />
+ <MessageSquare size={12} className="shrink-0 text-[var(--ink-faint)]" />
  <span className="min-w-0 flex-1 truncate font-medium">{conv.title}</span>
  <span className="shrink-0 text-[11px] text-neutral-600">{formatTime(conv.created_at)}</span>
  </button>
@@ -4609,31 +4609,31 @@ export default function ChatInterface({
  {/* Istruzioni del progetto */}
  <section className="rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
  <div className="flex items-center justify-between gap-2">
- <p className="text-sm font-bold text-white">{dict.chat.projectInstructions}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.projectInstructions}</p>
  <button
  type="button"
  onClick={() => openProjectEdit(selectedProjectId)}
  aria-label={dict.chat.projectEdit}
  title={dict.chat.projectEdit}
- className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <Plus size={14} />
  </button>
  </div>
- <p className="mt-2 text-xs leading-4 text-neutral-500">
+ <p className="mt-2 text-xs leading-4 text-[var(--ink-faint)]">
  {project?.instructions ? project.instructions : dict.chat.projectInstructionsEmpty}
  </p>
  </section>
  {/* Contesto: i file generati nelle chat del progetto */}
  <section className="min-h-0 rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
  <div className="flex items-center gap-2">
- <p className="text-sm font-bold text-white">{dict.chat.projectContext}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.projectContext}</p>
  {projectFiles.length > 0 && (
- <span className="text-sm text-neutral-500">· {projectFiles.length}</span>
+ <span className="text-sm text-[var(--ink-faint)]">· {projectFiles.length}</span>
  )}
  </div>
  {projectFiles.length === 0 ? (
- <p className="mt-2 text-xs leading-4 text-neutral-500">{dict.chat.projectContextEmpty}</p>
+ <p className="mt-2 text-xs leading-4 text-[var(--ink-faint)]">{dict.chat.projectContextEmpty}</p>
  ) : (
  <div className="mt-3 grid grid-cols-2 gap-2">
  {projectFiles.map(({ convId, record }) => (
@@ -4689,7 +4689,7 @@ export default function ChatInterface({
  height={56}
  className="h-14 w-14 shrink-0"
  />
- <h2 className="text-3xl sm:text-4xl font-bold text-white">
+ <h2 className="text-3xl sm:text-4xl font-bold text-[var(--ink)]">
  {dict.chat.emptyTitle}
  </h2>
  </div>
@@ -4707,7 +4707,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-white/10 bg-neutral-900/60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-white"
+ className="cursor-pointer rounded-full border border-white/10 bg-neutral-900/60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4718,7 +4718,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-white/10 bg-neutral-900/60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-white"
+ className="cursor-pointer rounded-full border border-white/10 bg-neutral-900/60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4768,7 +4768,7 @@ export default function ChatInterface({
  ? t(dict.chat.agentJoinedTitle, { name: toName })
  : t(dict.chat.nowChattingWith, { name: toName })}
  </span>
- <span className="block text-[11px] font-medium text-neutral-500">
+ <span className="block text-[11px] font-medium text-[var(--ink-faint)]">
  {msg.addedAgent
  ? dict.chat.collaborationHint
  : dict.chat.agentSwitchHint}
@@ -4818,7 +4818,7 @@ export default function ChatInterface({
  >
  {/* Chi sta parlando: nome dell'agente sopra la bolla */}
  {msg.role === "assistant" && msg.agentName && (
- <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-neutral-500">
+ <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink-faint)]">
  <span className={`h-1.5 w-1.5 rounded-full ${agentForMessage(msg)?.accent ?? "bg-brand-400"}`} />
  {msg.agentName}
  </p>
@@ -4884,8 +4884,8 @@ export default function ChatInterface({
  <InlineCartCard key={slug} slug={slug} />
  ))}
  {disconnected.map((prov) => (
- <p key={prov} className="my-2 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400">
- <Plug size={12} aria-hidden className="text-neutral-500" />
+ <p key={prov} className="my-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)]">
+ <Plug size={12} aria-hidden className="text-[var(--ink-faint)]" />
  {prov} disconnesso — l&apos;agente non vi accede più.
  </p>
  ))}
@@ -4949,13 +4949,13 @@ export default function ChatInterface({
  );
  }
  return (
- <div className="mt-1 flex items-center gap-0.5 text-neutral-500">
+ <div className="mt-1 flex items-center gap-0.5 text-[var(--ink-faint)]">
  <button
  type="button"
  onClick={() => void copyMessageContent(msg)}
  title={copiedMsgId === msg.id ? dict.chat.copied : dict.chat.copyMessage}
  aria-label={dict.chat.copyMessage}
- className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-white"
+ className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  {copiedMsgId === msg.id ? (
  <Check size={14} className="text-emerald-400" />
@@ -4969,7 +4969,7 @@ export default function ChatInterface({
  aria-pressed={feedback === "up"}
  aria-label={dict.chat.goodAnswer}
  title={dict.chat.goodAnswer}
- className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-white ${
+ className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)] ${
  feedback === "up" ? "text-emerald-400" : ""
  }`}
  >
@@ -4981,7 +4981,7 @@ export default function ChatInterface({
  aria-pressed={feedback === "down"}
  aria-label={dict.chat.badAnswer}
  title={dict.chat.badAnswer}
- className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-white ${
+ className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)] ${
  feedback === "down" ? "text-amber-400" : ""
  }`}
  >
@@ -4993,7 +4993,7 @@ export default function ChatInterface({
  onClick={() => regenerateMessage(msg)}
  aria-label={dict.chat.regenerate}
  title={dict.chat.regenerate}
- className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-white"
+ className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <RotateCcw size={14} />
  </button>
@@ -5032,7 +5032,7 @@ export default function ChatInterface({
  strokeWidth="2"
  strokeLinecap="round"
  strokeLinejoin="round"
- className="text-white"
+ className="text-[var(--ink)]"
  aria-hidden="true"
  >
  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
@@ -5107,7 +5107,7 @@ export default function ChatInterface({
  <div ref={composerDockRef} className="relative mx-auto max-w-4xl">
  {/* Budget giornaliero freemium sopra l'input, con ora locale del reset */}
  {dailyLimit && !dailyLimit.unlimited && limitSlug && (
- <p className="mb-2 text-center text-[11px] font-semibold text-neutral-500">
+ <p className="mb-2 text-center text-[11px] font-semibold text-[var(--ink-faint)]">
  {t(dict.chat.dailyLimit, {
  remaining: dailyLimit.remaining,
  limit: dailyLimit.limit,
@@ -5138,7 +5138,7 @@ export default function ChatInterface({
  </p>
  <button
  onClick={() => setPaywallSlug(limitSlug ?? paywallSlug)}
- className="shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white hover:bg-amber-400"
+ className="shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-amber-400"
  >
  {dict.paywallModal.subscribe}
  </button>
@@ -5189,7 +5189,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={approvePending}
- className="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white hover:bg-amber-400"
+ className="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-amber-400"
  >
  {dict.chat.activity.toolApprovalApprove}
  </button>
@@ -5220,7 +5220,7 @@ export default function ChatInterface({
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: 8 }}
- className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-neutral-800/95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-neutral-800/95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  <ArrowDown size={16} />
  </motion.button>
@@ -5293,11 +5293,11 @@ export default function ChatInterface({
  <Share2 size={16} />
  </span>
  <div className="min-w-0">
- <h2 className="truncate text-sm font-bold text-white">{dict.chat.shareTitle}</h2>
- <p className="truncate text-xs text-neutral-500">{conv.title}</p>
+ <h2 className="truncate text-sm font-bold text-[var(--ink)]">{dict.chat.shareTitle}</h2>
+ <p className="truncate text-xs text-[var(--ink-faint)]">{conv.title}</p>
  </div>
  </div>
- <p className="mt-3 text-xs leading-5 text-neutral-400">{dict.chat.shareWarning}</p>
+ <p className="mt-3 text-xs leading-5 text-[var(--ink-muted)]">{dict.chat.shareWarning}</p>
  {shareError && (
  <p role="alert" className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300">
  {shareError}
@@ -5311,7 +5311,7 @@ export default function ChatInterface({
  {conv.shareToken ? (
  <div className="mt-4 space-y-2">
  <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
- <Link2 size={14} className="shrink-0 text-neutral-500" />
+ <Link2 size={14} className="shrink-0 text-[var(--ink-faint)]" />
  <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">
  {shareUrlFor(conv.shareToken)}
  </span>
@@ -5340,7 +5340,7 @@ export default function ChatInterface({
  type="button"
  disabled={shareBusy || conv.messages.length === 0}
  onClick={() => createShareLink(conv.id)}
- className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-500 px-3 py-2.5 text-sm font-bold text-white hover:bg-brand-400 transition-colors disabled:opacity-50"
+ className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-500 px-3 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 transition-colors disabled:opacity-50"
  >
  <Link2 size={14} />
  {dict.chat.shareCreateLink}
@@ -5349,7 +5349,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={() => setShareConvId(null)}
- className="mt-3 w-full rounded-full px-3 py-2 text-xs font-bold text-neutral-400 hover:text-white transition-colors"
+ className="mt-3 w-full rounded-full px-3 py-2 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
  >
  {dict.chat.close}
  </button>
@@ -5371,12 +5371,12 @@ export default function ChatInterface({
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Folder size={16} />
  </span>
- <h2 className="text-sm font-bold text-white">
+ <h2 className="text-sm font-bold text-[var(--ink)]">
  {projectModal.mode === "create" ? dict.chat.newProject : dict.chat.projectEdit}
  </h2>
  </div>
  <label className="mt-4 block">
- <span className="mb-1 block text-[11px] font-bold text-neutral-500">
+ <span className="mb-1 block text-[11px] font-bold text-[var(--ink-faint)]">
  {dict.chat.projectName}
  </span>
  <input
@@ -5384,11 +5384,11 @@ export default function ChatInterface({
  onChange={(e) => setProjectFormName(e.target.value)}
  placeholder={dict.chat.projectName}
  maxLength={80}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-3 py-2 text-base text-white placeholder-neutral-500 outline-none focus:border-brand-500"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800 px-3 py-2 text-base text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
  />
  </label>
  <label className="mt-3 block">
- <span className="mb-1 block text-[11px] font-bold text-neutral-500">
+ <span className="mb-1 block text-[11px] font-bold text-[var(--ink-faint)]">
  {dict.chat.projectInstructions}
  </span>
  <textarea
@@ -5398,12 +5398,12 @@ export default function ChatInterface({
  rows={3}
  maxLength={4000}
  style={{ minHeight: "80px" } as React.CSSProperties}
- className="w-full resize-y rounded-xl border border-white/10 bg-neutral-800 px-3 py-2 text-base leading-relaxed text-white placeholder-neutral-500 outline-none focus:border-brand-500"
+ className="w-full resize-y rounded-xl border border-white/10 bg-neutral-800 px-3 py-2 text-base leading-relaxed text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
  />
  </label>
  {selectableAgents.length > 0 && (
  <div className="mt-3">
- <p className="mb-1 text-[11px] font-bold text-neutral-500">
+ <p className="mb-1 text-[11px] font-bold text-[var(--ink-faint)]">
  {dict.chat.projectAgentsHint}
  </p>
  <div className="max-h-36 space-y-0.5 overflow-y-auto rounded-xl border border-white/10 bg-neutral-800/50 p-1">
@@ -5416,7 +5416,7 @@ export default function ChatInterface({
  type="button"
  aria-pressed={on}
  onClick={() => setProjectFormAgents((prev) => (on ? prev.filter((s) => s !== a.slug) : [...prev, a.slug]))}
- className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs font-bold transition-colors ${on ? "bg-white/10 text-white" : "text-neutral-400 hover:bg-white/5 hover:text-white"}`}
+ className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs font-bold transition-colors ${on ? "bg-white/10 text-[var(--ink)]" : "text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"}`}
  >
  {full ? <AgentAvatar agent={full} size="sm" /> : <Bot size={12} />}
  <span className="min-w-0 flex-1 truncate">{a.name}</span>
@@ -5432,14 +5432,14 @@ export default function ChatInterface({
  type="button"
  disabled={!projectFormName.trim()}
  onClick={saveProjectModal}
- className="flex-1 rounded-full bg-brand-500 px-3 py-2.5 text-sm font-bold text-white hover:bg-brand-400 transition-colors disabled:opacity-50"
+ className="flex-1 rounded-full bg-brand-500 px-3 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 transition-colors disabled:opacity-50"
  >
  {projectModal.mode === "create" ? dict.chat.projectCreate : dict.chat.projectSave}
  </button>
  <button
  type="button"
  onClick={() => setProjectModal(null)}
- className="rounded-full px-3 py-2 text-xs font-bold text-neutral-400 hover:text-white transition-colors"
+ className="rounded-full px-3 py-2 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
  >
  {dict.chat.close}
  </button>
@@ -5454,7 +5454,7 @@ export default function ChatInterface({
  }
  deleteProject(projectModal.id);
  }}
- className={`mt-2 w-full rounded-full px-3 py-2 text-xs font-bold transition-colors ${projectDeleteArmed ? "bg-red-500 text-white hover:bg-red-400" : "text-red-400 hover:bg-red-500/15"}`}
+ className={`mt-2 w-full rounded-full px-3 py-2 text-xs font-bold transition-colors ${projectDeleteArmed ? "bg-red-500 text-[var(--ink)] hover:bg-red-400" : "text-red-400 hover:bg-red-500/15"}`}
  >
  {projectDeleteArmed ? dict.chat.projectConfirmDelete : dict.chat.projectDelete}
  </button>
@@ -5488,18 +5488,18 @@ export default function ChatInterface({
  />
  <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-2xl">
  <div className="flex items-center gap-3 border-b border-white/10 px-4">
- <Search size={16} className="text-neutral-500" />
+ <Search size={16} className="text-[var(--ink-faint)]" />
  <input
  autoFocus
  value={chatSearchQuery}
  onChange={(e) => setChatSearchQuery(e.target.value)}
  placeholder={dict.chat.searchChatsPlaceholder}
- className="h-14 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-neutral-500"
+ className="h-14 flex-1 bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-faint)]"
  />
  <button
  onClick={() => setChatSearchOpen(false)}
  aria-label={dict.chat.close}
- className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 hover:bg-white/10 hover:text-white"
+ className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={16} />
  </button>
@@ -5513,7 +5513,7 @@ export default function ChatInterface({
  : list;
  if (filtered.length === 0) {
  return (
- <p className="px-3 py-6 text-center text-xs text-neutral-500">
+ <p className="px-3 py-6 text-center text-xs text-[var(--ink-faint)]">
  {dict.chat.noSearchResults}
  </p>
  );

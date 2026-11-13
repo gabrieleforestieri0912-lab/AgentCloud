@@ -69,16 +69,16 @@ export default async function BundlesPage() {
  <p className="text-sm font-semibold text-brand-400">
  {dict.bundlePage.bundlesAndSave}
  </p>
- <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="mt-4 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {dict.bundlePage.aiAgentBundles}
  </h1>
- <p className="mt-6 text-lg leading-8 text-neutral-400">
+ <p className="mt-6 text-lg leading-8 text-[var(--ink-muted)]">
  {dict.bundlePage.groupAndSave}
  </p>
  <div className="mt-6 flex flex-wrap gap-3">
  <Link
  href="/agents"
- className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex items-center justify-center rounded-full border border-white/10 bg-neutral-900 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.bundlePage.seeSingleAgents}
  </Link>
@@ -89,19 +89,19 @@ export default async function BundlesPage() {
  <div className="mb-10 grid gap-4 sm:grid-cols-3">
  <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
  <p className="text-2xl font-bold text-emerald-400">-15%</p>
- <p className="mt-1 text-sm font-semibold text-neutral-400">
+ <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.quarterlyPlan}
  </p>
  </div>
  <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
  <p className="text-2xl font-bold text-emerald-400">-30%</p>
- <p className="mt-1 text-sm font-semibold text-neutral-400">
+ <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.yearlyPlan}
  </p>
  </div>
  <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
  <p className="text-2xl font-bold text-brand-400">{BUNDLES.length}</p>
- <p className="mt-1 text-sm font-semibold text-neutral-400">
+ <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.availableBundles}
  </p>
  </div>
@@ -121,22 +121,22 @@ export default async function BundlesPage() {
  <p className="mb-3 text-sm font-bold text-brand-400">
  {dict.bundlePage.custom}
  </p>
- <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+ <h2 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
  {dict.bundlePage.noBundleFits}
  </h2>
- <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-neutral-400">
+ <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[var(--ink-muted)]">
  {dict.bundlePage.customBundleDesc}
  </p>
  <div className="mt-8 flex flex-wrap justify-center gap-4">
  <Link
  href="/contact"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-500/25 transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3.5 text-base font-bold text-[var(--ink)] shadow-lg shadow-brand-500/25 transition-colors hover:bg-brand-400"
  >
  {dict.bundlePage.contactUs}
  </Link>
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-800 px-8 py-3.5 text-base font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-800 px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.bundlePage.askOurAI}
  </Link>

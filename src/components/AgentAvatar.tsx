@@ -48,7 +48,7 @@ export default function AgentAvatar({
  icon={agent.icon}
  brand={agent.brand}
  size={ICON_SIZE[size]}
- className="text-white"
+ className="text-[var(--ink)]"
  />
  </span>
  );

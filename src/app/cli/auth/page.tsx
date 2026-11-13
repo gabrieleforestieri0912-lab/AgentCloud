@@ -103,9 +103,9 @@ function CliAuthInner() {
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
  <ShieldCheck className="mx-auto h-10 w-10 text-secondary-500" />
- <h1 className="mt-3 text-xl font-bold text-white">Autorizza AgentCloud CLI</h1>
+ <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Devi prima accedere sul web. Dopo il login verrai reindirizzato automaticamente alla CLI.</p>
- <Link href={loginHref} className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-secondary-700 px-5 py-3 text-sm font-bold text-white hover:bg-secondary-900">
+ <Link href={loginHref} className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-secondary-700 px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-secondary-900">
  Accedi per autorizzare
  </Link>
  <p className="mt-3 text-xs text-[#6B7280]">Porta locale: {port} — State: {state?.slice(0, 8)}…</p>
@@ -120,7 +120,7 @@ function CliAuthInner() {
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]"><Check size={24} strokeWidth={2.5} /></div>
- <h1 className="mt-3 text-xl font-bold text-white">Reindirizzamento alla CLI…</h1>
+ <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Reindirizzamento alla CLI…</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Stiamo inviando il token al tuo terminale su <code className="rounded bg-white/5 px-1 py-0.5 text-xs">127.0.0.1:{port}</code>.</p>
  <p className="mt-4 text-xs text-[#6B7280]">Se non vieni reindirizzato, <a href={manualUrl} className="text-secondary-500 underline">clicca qui</a>.</p>
  <p className="mt-6 rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-300">Non condividere mai questo token. È il tuo Supabase access token e scade automaticamente.</p>
@@ -134,13 +134,13 @@ function CliAuthInner() {
  <div className="w-full max-w-md">
  <div className="rounded-2xl border border-red-500/20 bg-[#13131A] p-8 text-center">
  <AlertTriangle className="mx-auto h-10 w-10 text-red-400" />
- <h1 className="mt-3 text-lg font-bold text-white">Errore</h1>
+ <h1 className="mt-3 text-lg font-bold text-[var(--ink)]">Errore</h1>
  <p className="mt-2 text-sm text-red-300">{errorMsg ?? "Parametri non validi."}</p>
  </div>
  {/* Torna alla home: allineato a sinistra (bordo del riquadro), non
  centrato dentro. */}
  <div className="mt-6">
- <Link href="/" className="inline-flex rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white">Torna alla home</Link>
+ <Link href="/" className="inline-flex rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[var(--ink)]">Torna alla home</Link>
  </div>
  </div>
  </main>

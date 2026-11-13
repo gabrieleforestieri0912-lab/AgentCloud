@@ -138,7 +138,7 @@ export default function IntegrationsGrid({
  <Search
  size={15}
  aria-hidden="true"
- className="pointer-events-none absolute top-1/2 start-3 -translate-y-1/2 text-neutral-500"
+ className="pointer-events-none absolute top-1/2 start-3 -translate-y-1/2 text-[var(--ink-faint)]"
  />
  <input
  type="search"
@@ -146,7 +146,7 @@ export default function IntegrationsGrid({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={ig.searchPlaceholder}
  aria-label={ig.searchLabel}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 pe-3 ps-9 text-sm text-white placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 pe-3 ps-9 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 
@@ -187,7 +187,7 @@ export default function IntegrationsGrid({
  )}
 
  {filtersActive && (
- <div className="flex items-center gap-3 text-xs font-semibold text-neutral-500">
+ <div className="flex items-center gap-3 text-xs font-semibold text-[var(--ink-faint)]">
  <span aria-live="polite">
  {filteredAvailable.length} {ig.resultsCount} {available.length}
  </span>
@@ -197,7 +197,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-1 font-bold text-neutral-300 hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-1 font-bold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  <X size={12} aria-hidden="true" />
  {ig.clearFilters}
@@ -214,13 +214,13 @@ export default function IntegrationsGrid({
 
  {/* Disponibili con guida 3 passi */}
  <div>
- <h3 className="mb-3 text-xs font-bold text-neutral-500">
+ <h3 className="mb-3 text-xs font-bold text-[var(--ink-faint)]">
  Disponibili ora · {filteredAvailable.length} · 3 passi, 1-2 minuti
  </h3>
 
  {filteredAvailable.length === 0 ? (
  <div className="py-6 text-center">
- <p className="text-sm font-bold text-white">
+ <p className="text-sm font-bold text-[var(--ink)]">
  {category ? ig.noResultsCategory : ig.noResults}
  </p>
  <button
@@ -229,7 +229,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="mt-3 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="mt-3 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  {ig.clearFilters}
  </button>
@@ -298,23 +298,23 @@ export default function IntegrationsGrid({
 
  {/* Coming soon compatti */}
  <details className="group" open={filteredComingSoon.length > 0 && filtersActive}>
- <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-neutral-400 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none">
+ <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none">
  <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-300">
  Prossimamente · {filteredComingSoon.length}
  </span>
- <span className="text-xs font-semibold text-neutral-500 group-open:hidden">mostra</span>
- <span className="hidden text-xs font-semibold text-neutral-500 group-open:inline">nascondi</span>
+ <span className="text-xs font-semibold text-[var(--ink-faint)] group-open:hidden">mostra</span>
+ <span className="hidden text-xs font-semibold text-[var(--ink-faint)] group-open:inline">nascondi</span>
  </summary>
  {filteredComingSoon.length === 0 ? (
- <p className="mt-4 text-sm text-neutral-500">{ig.noResults}</p>
+ <p className="mt-4 text-sm text-[var(--ink-faint)]">{ig.noResults}</p>
  ) : (
  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
  {filteredComingSoon.map((app) => (
  <div key={app.brand} className="rounded-xl border border-white/5 bg-neutral-900/40 p-4 opacity-80">
- <p className="text-sm font-bold text-white">{app.name}</p>
- <p className="text-xs text-neutral-500">{app.category}</p>
- <p className="mt-2 text-xs leading-5 text-neutral-500 line-clamp-2">{getIntegrationDescription(app.description, locale)}</p>
- <span className="mt-3 inline-flex rounded-full bg-white/5 px-2 py-1 text-[10px] font-bold text-neutral-500">
+ <p className="text-sm font-bold text-[var(--ink)]">{app.name}</p>
+ <p className="text-xs text-[var(--ink-faint)]">{app.category}</p>
+ <p className="mt-2 text-xs leading-5 text-[var(--ink-faint)] line-clamp-2">{getIntegrationDescription(app.description, locale)}</p>
+ <span className="mt-3 inline-flex rounded-full bg-white/5 px-2 py-1 text-[10px] font-bold text-[var(--ink-faint)]">
  {ig.comingSoon}
  </span>
  </div>

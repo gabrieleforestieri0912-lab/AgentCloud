@@ -154,7 +154,7 @@ export default function DashboardShell({
  sizes="28px"
  />
  </span>
- <span className="text-sm font-bold tracking-tight text-white">
+ <span className="text-sm font-bold tracking-tight text-[var(--ink)]">
  AgentCloud
  </span>
  </Link>
@@ -162,7 +162,7 @@ export default function DashboardShell({
  onClick={() => setMobileOpen(false)}
  aria-label={dict.chat.closeSidebar}
  title={dict.chat.closeSidebar}
- className="lg:hidden flex h-9 w-11 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-white/10 hover:text-white"
+ className="lg:hidden flex h-9 w-11 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <PanelLeftClose size={16} />
  </button>
@@ -280,7 +280,7 @@ export default function DashboardShell({
  onClick={() => setMobileOpen(true)}
  data-onboard="dashboard-mobile-menu"
  aria-label={dict.navbar.menu}
- className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-neutral-900/80 text-neutral-400 backdrop-blur hover:text-white"
+ className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-neutral-900/80 text-[var(--ink-muted)] backdrop-blur hover:text-[var(--ink)]"
  >
  <Menu size={16} />
  </button>

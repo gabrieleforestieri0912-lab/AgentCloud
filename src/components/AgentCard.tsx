@@ -63,7 +63,7 @@ export default function AgentCard({
  {dict.agentDetail.alreadyPurchased}
  </div>
  ) : (!isAgentAvailable || comingSoonTag) && (
- <div className="absolute end-4 top-4 z-content flex items-center gap-1.5 rounded-full bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-400">
+ <div className="absolute end-4 top-4 z-content flex items-center gap-1.5 rounded-full bg-neutral-800 px-3 py-1.5 text-xs font-bold text-[var(--ink-muted)]">
  <Clock size={12} />
  {dict.common.comingSoon}
  </div>
@@ -74,11 +74,11 @@ export default function AgentCard({
  <div
  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-lg transition-transform duration-300 group- motion-reduce:transform-none ${agent.accent}`}
  >
- <AgentIcon icon={agent.icon} brand={agent.brand} size={24} className="text-white" />
+ <AgentIcon icon={agent.icon} brand={agent.brand} size={24} className="text-[var(--ink)]" />
  </div>
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
- <span className="inline-flex max-w-[150px] truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold text-neutral-400">
+ <span className="inline-flex max-w-[150px] truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {agent.category}
  </span>
  <span
@@ -93,8 +93,8 @@ export default function AgentCard({
  {agent.badgeLabel ?? agent.badge}
  </span>
  </div>
- <h3 className="truncate text-[17px] font-bold leading-tight text-white">{agent.name}</h3>
- <p className="flex items-center gap-1.5 text-xs font-semibold text-neutral-500 mt-0.5">
+ <h3 className="truncate text-[17px] font-bold leading-tight text-[var(--ink)]">{agent.name}</h3>
+ <p className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-faint)] mt-0.5">
  <Users size={12} className="text-neutral-600" />
  {agent.industry}
  </p>
@@ -102,20 +102,20 @@ export default function AgentCard({
  </div>
 
  {/* Tempo di setup */}
- <div className="relative mb-3 flex items-center gap-1.5 text-xs text-neutral-500 font-semibold">
+ <div className="relative mb-3 flex items-center gap-1.5 text-xs text-[var(--ink-faint)] font-semibold">
  <Clock size={12} />
  {agent.setupTime}
  </div>
 
  {/* Descrizione persuasiva */}
- <p className="relative text-sm font-bold leading-6 text-white line-clamp-2">{agent.description}</p>
- <p className="relative mt-2 text-xs leading-5 text-neutral-400 line-clamp-2">
+ <p className="relative text-sm font-bold leading-6 text-[var(--ink)] line-clamp-2">{agent.description}</p>
+ <p className="relative mt-2 text-xs leading-5 text-[var(--ink-muted)] line-clamp-2">
  {persuasiveTagline} — {agent.longDescription.slice(0, 110)}...
  </p>
 
  {/* Benefici */}
  <div className="relative mt-4 rounded-xl border border-white/5 bg-neutral-800/40 p-3">
- <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-neutral-500">
+ <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Zap size={11} className="text-brand-400" />
  {benefitsTitle}
  </p>
@@ -135,12 +135,12 @@ export default function AgentCard({
  <div className="relative mt-5 border-t border-white/5 pt-5">
  <div className="flex items-end justify-between gap-3">
  <div>
- <p className="text-[11px] font-bold text-neutral-500">{setupLabel}</p>
- <p className="text-xl font-bold text-white leading-none mt-0.5">{agent.price}</p>
- <p className="mt-1 text-xs font-semibold text-neutral-500">{agent.setupTime} · {dict.agentCard.noCommitment}</p>
+ <p className="text-[11px] font-bold text-[var(--ink-faint)]">{setupLabel}</p>
+ <p className="text-xl font-bold text-[var(--ink)] leading-none mt-0.5">{agent.price}</p>
+ <p className="mt-1 text-xs font-semibold text-[var(--ink-faint)]">{agent.setupTime} · {dict.agentCard.noCommitment}</p>
  </div>
  {!isAgentAvailable && (
- <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-800 px-4 py-2 text-xs font-semibold text-neutral-500 cursor-not-allowed">
+ <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-800 px-4 py-2 text-xs font-semibold text-[var(--ink-faint)] cursor-not-allowed">
  {dict.common.comingSoon}
  </span>
  )}

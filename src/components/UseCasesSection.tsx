@@ -35,11 +35,11 @@ export default function UseCasesSection() {
  <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
  <span className="text-xs font-bold text-brand-400">{uc.badge}</span>
  </div>
- <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {uc.titleA}{" "}
  <span className="text-brand-400">{uc.titleB}</span>
  </h2>
- <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-neutral-400">{uc.subtitle}</p>
+ <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-[var(--ink-muted)]">{uc.subtitle}</p>
  </motion.div>
 
  <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
@@ -49,12 +49,12 @@ export default function UseCasesSection() {
  return (
  <motion.div key={c.title} className="rounded-2xl border border-white/5 bg-neutral-900 p-5" {...reveal(10, 0.35)}>
  <div className="flex items-center gap-2">
- <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${accent} text-white`}><Icon size={16} /></span>
- <span className="text-xs font-bold text-neutral-500">{c.eyebrow}</span>
+ <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${accent} text-[var(--ink)]`}><Icon size={16} /></span>
+ <span className="text-xs font-bold text-[var(--ink-faint)]">{c.eyebrow}</span>
  </div>
- <p className="mt-3 text-sm font-bold text-white">{c.title}</p>
+ <p className="mt-3 text-sm font-bold text-[var(--ink)]">{c.title}</p>
  <p className="mt-1 text-xs font-semibold leading-5 text-amber-200/80">{uc.problemPrefix} {c.problem}</p>
- <p className="mt-2 text-xs font-bold text-neutral-400">{c.agent}</p>
+ <p className="mt-2 text-xs font-bold text-[var(--ink-muted)]">{c.agent}</p>
  <ul className="mt-2 grid grid-cols-2 gap-1.5">
  {c.tasks.map((task) => (
  <li key={task} className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-neutral-300">{task}</li>

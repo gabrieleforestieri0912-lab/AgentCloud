@@ -137,11 +137,11 @@ export default function ApiTokens() {
 
  return (
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <KeyRound size={16} className="text-amber-400" />
  {t.title}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">{t.desc}</p>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{t.desc}</p>
 
  {/* Token appena creato: visibile una sola volta */}
  {fresh && (
@@ -172,12 +172,12 @@ export default function ApiTokens() {
  }}
  placeholder={t.namePlaceholder}
  maxLength={60}
- className="flex-1 rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="flex-1 rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  <button
  onClick={() => void handleCreate()}
  disabled={creating}
- className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 hover:bg-brand-400 disabled:opacity-50"
+ className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 hover:bg-brand-400 disabled:opacity-50"
  >
  {creating ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
  {t.create}
@@ -187,9 +187,9 @@ export default function ApiTokens() {
  {/* Elenco */}
  <div className="mt-4">
  {tokens === null ? (
- <p className="text-sm text-neutral-500">…</p>
+ <p className="text-sm text-[var(--ink-faint)]">…</p>
  ) : tokens.length === 0 ? (
- <p className="text-sm text-neutral-500">{t.noTokens}</p>
+ <p className="text-sm text-[var(--ink-faint)]">{t.noTokens}</p>
  ) : (
  <ul className="space-y-2">
  {tokens.map((tok) => (
@@ -198,8 +198,8 @@ export default function ApiTokens() {
  className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-neutral-800 px-4 py-3"
  >
  <div className="min-w-0">
- <p className="truncate text-sm font-bold text-white">{tok.name}</p>
- <p className="font-mono text-xs text-neutral-500">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">{tok.name}</p>
+ <p className="font-mono text-xs text-[var(--ink-faint)]">
  {tok.prefix}… · {t.created} {fmtDate(tok.created_at)} ·{" "}
  {tok.last_used_at ? `${t.lastUsed} ${fmtDate(tok.last_used_at)}` : t.neverUsed}
  </p>

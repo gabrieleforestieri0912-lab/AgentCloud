@@ -237,12 +237,12 @@ export default function ConnectAppsPanel({
  {BRANDS[server.icon] ? (
  <BrandLogo slug={server.icon} size={22} />
  ) : (
- <Plug size={20} className="text-neutral-400" />
+ <Plug size={20} className="text-[var(--ink-muted)]" />
  )}
  </span>
  <div className="min-w-0">
- <h3 className="text-sm font-bold text-white truncate">{server.name}</h3>
- <p className="text-xs font-semibold text-neutral-500 truncate">
+ <h3 className="text-sm font-bold text-[var(--ink)] truncate">{server.name}</h3>
+ <p className="text-xs font-semibold text-[var(--ink-faint)] truncate">
  {server.description}
  </p>
  </div>
@@ -267,9 +267,9 @@ export default function ConnectAppsPanel({
  value={apiKeyValue}
  onChange={(e) => setApiKeyValue(e.target.value)}
  placeholder={copy.customApiKeyPlaceholder}
- className="mt-2 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-white outline-none focus:border-emerald-500/60"
+ className="mt-2 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-[var(--ink)] outline-none focus:border-emerald-500/60"
  />
- <p className="mt-2 text-[11px] text-neutral-500">{copy.apiKeyNotice}</p>
+ <p className="mt-2 text-[11px] text-[var(--ink-faint)]">{copy.apiKeyNotice}</p>
  <div className="mt-3 flex gap-2">
  <button
  type="button"
@@ -315,7 +315,7 @@ export default function ConnectAppsPanel({
  <button
  type="button"
  onClick={() => setExpanded(isOpen ? null : server.id)}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs font-bold text-neutral-400"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs font-bold text-[var(--ink-muted)]"
  aria-expanded={isOpen}
  >
  {copy.toolsTitle} ({server.enabledToolCount}/{server.tools.length})
@@ -337,7 +337,7 @@ export default function ConnectAppsPanel({
 
  {isOpen && (
  <div className="mt-4 rounded-xl border border-white/10 bg-black/20 p-3">
- <p className="text-[11px] text-neutral-500">{copy.toolsHint}</p>
+ <p className="text-[11px] text-[var(--ink-faint)]">{copy.toolsHint}</p>
  <ul className="mt-3 space-y-2">
  {server.tools.map((tool) => (
  <li key={tool.name} className="flex items-start justify-between gap-3">
@@ -349,13 +349,13 @@ export default function ConnectAppsPanel({
  {copy.toolWriteBadge}
  </span>
  ) : (
- <span className="ms-2 rounded-full bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-neutral-500">
+ <span className="ms-2 rounded-full bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-[var(--ink-faint)]">
  {copy.toolReadBadge}
  </span>
  )}
  </p>
  {tool.description ? (
- <p className="mt-0.5 text-[11px] text-neutral-500 line-clamp-2">
+ <p className="mt-0.5 text-[11px] text-[var(--ink-faint)] line-clamp-2">
  {tool.description}
  </p>
  ) : null}
@@ -406,7 +406,7 @@ export default function ConnectAppsPanel({
  value={query}
  onChange={(e) => setQuery(e.target.value)}
  placeholder={copy.searchPlaceholder}
- className="w-full rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-sm text-white outline-none focus:border-emerald-500/60 sm:max-w-xs"
+ className="w-full rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-sm text-[var(--ink)] outline-none focus:border-emerald-500/60 sm:max-w-xs"
  />
  <div className="flex flex-wrap gap-2">
  <button
@@ -439,7 +439,7 @@ export default function ConnectAppsPanel({
 
  {connected.length > 0 && (
  <section>
- <h2 className="text-sm font-bold text-neutral-400">
+ <h2 className="text-sm font-bold text-[var(--ink-muted)]">
  {copy.connectedTitle}
  </h2>
  <ul className="mt-3 grid gap-4 sm:grid-cols-2">{connected.map(renderCard)}</ul>
@@ -447,11 +447,11 @@ export default function ConnectAppsPanel({
  )}
 
  <section>
- <h2 className="text-sm font-bold text-neutral-400">
+ <h2 className="text-sm font-bold text-[var(--ink-muted)]">
  {copy.availableTitle}
  </h2>
  {available.length === 0 ? (
- <p className="mt-3 text-sm text-neutral-500">{copy.empty}</p>
+ <p className="mt-3 text-sm text-[var(--ink-faint)]">{copy.empty}</p>
  ) : (
  <ul className="mt-3 grid gap-4 sm:grid-cols-2">{available.map(renderCard)}</ul>
  )}
@@ -461,7 +461,7 @@ export default function ConnectAppsPanel({
  <button
  type="button"
  onClick={() => setShowCustom((v) => !v)}
- className="inline-flex items-center gap-2 text-sm font-bold text-white"
+ className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ink)]"
  >
  <Plus size={16} />
  {copy.customTitle}
@@ -537,7 +537,7 @@ function CustomServerForm({
  value={name}
  onChange={(e) => setName(e.target.value)}
  placeholder={copy.customNamePlaceholder}
- className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-white outline-none focus:border-emerald-500/60"
+ className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-[var(--ink)] outline-none focus:border-emerald-500/60"
  />
  </div>
 
@@ -551,7 +551,7 @@ function CustomServerForm({
  value={url}
  onChange={(e) => setUrl(e.target.value)}
  placeholder={copy.customUrlPlaceholder}
- className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-white outline-none focus:border-emerald-500/60"
+ className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-[var(--ink)] outline-none focus:border-emerald-500/60"
  />
  </div>
 
@@ -564,7 +564,7 @@ function CustomServerForm({
  id="mcp-transport"
  value={transport}
  onChange={(e) => setTransport(e.target.value)}
- className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-white outline-none"
+ className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-[var(--ink)] outline-none"
  >
  <option value="streamable_http">{copy.customTransportHttp}</option>
  <option value="sse">{copy.customTransportSse}</option>
@@ -578,7 +578,7 @@ function CustomServerForm({
  id="mcp-auth"
  value={auth}
  onChange={(e) => setAuth(e.target.value)}
- className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-white outline-none"
+ className="mt-1 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-[var(--ink)] outline-none"
  >
  <option value="none">{copy.customAuthNone}</option>
  <option value="api_key">{copy.customAuthApiKey}</option>
@@ -595,7 +595,7 @@ function CustomServerForm({
  <div className="relative mt-1">
  <KeyRound
  size={14}
- className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-neutral-500"
+ className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]"
  />
  <input
  id="mcp-key"
@@ -605,10 +605,10 @@ function CustomServerForm({
  value={apiKey}
  onChange={(e) => setApiKey(e.target.value)}
  placeholder={copy.customApiKeyPlaceholder}
- className="w-full rounded-lg border border-white/10 bg-neutral-950 py-2 ps-9 pe-3 text-sm text-white outline-none focus:border-emerald-500/60"
+ className="w-full rounded-lg border border-white/10 bg-neutral-950 py-2 ps-9 pe-3 text-sm text-[var(--ink)] outline-none focus:border-emerald-500/60"
  />
  </div>
- <p className="mt-2 text-[11px] text-neutral-500">{copy.apiKeyNotice}</p>
+ <p className="mt-2 text-[11px] text-[var(--ink-faint)]">{copy.apiKeyNotice}</p>
  </div>
  )}
 

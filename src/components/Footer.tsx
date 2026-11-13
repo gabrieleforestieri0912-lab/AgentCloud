@@ -103,7 +103,7 @@ export default function Footer() {
  ];
 
  return (
- <footer className="relative border-t border-white/5 bg-black pb-[env(safe-area-inset-bottom)] text-white"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
+ <footer className="relative border-t border-white/5 bg-black pb-[env(safe-area-inset-bottom)] text-[var(--ink)]"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
 
  <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px] px-6 lg:px-8">
  {/* Blocco brand + colonne di link: il brand prende due colonne su
@@ -115,14 +115,14 @@ export default function Footer() {
  <div className="relative h-8 w-8">
  <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="32px" />
  </div>
- <span className="text-xl font-bold tracking-tight text-white">AgentCloud</span>
+ <span className="text-xl font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
  </Link>
- <p className="text-sm font-semibold text-neutral-400 select-none">{dict.footer.tagline}</p>
- <div className="flex flex-col gap-1 text-sm font-semibold text-neutral-400">
- <a href="tel:+393519863021" className="transition-colors hover:text-white">
+ <p className="text-sm font-semibold text-[var(--ink-muted)] select-none">{dict.footer.tagline}</p>
+ <div className="flex flex-col gap-1 text-sm font-semibold text-[var(--ink-muted)]">
+ <a href="tel:+393519863021" className="transition-colors hover:text-[var(--ink)]">
  {dict.footer.phone}
  </a>
- <a href="mailto:info@agentcloud.agency" className="transition-colors hover:text-white">
+ <a href="mailto:info@agentcloud.agency" className="transition-colors hover:text-[var(--ink)]">
  {dict.footer.email}
  </a>
  </div>
@@ -131,7 +131,7 @@ export default function Footer() {
  {/* Colonne di link raggruppate per tema */}
  {columns.map(({ title, links }) => (
  <div key={title} className="flex flex-col gap-3">
- <span className="text-xs font-bold text-neutral-400">
+ <span className="text-xs font-bold text-[var(--ink-muted)]">
  {title}
  </span>
  <ul className="flex flex-col gap-0.5">
@@ -139,7 +139,7 @@ export default function Footer() {
  <li key={label}>
  <Link
  href={href}
- className="block py-1 text-sm font-bold text-neutral-300 hover:text-white transition-colors"
+ className="block py-1 text-sm font-bold text-neutral-300 hover:text-[var(--ink)] transition-colors"
  >
  {label}
  </Link>
@@ -153,7 +153,7 @@ export default function Footer() {
  {/* Barra in basso: copyright e lingua a sinistra, social a destra */}
  <div className="flex flex-col gap-4 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
- <span className="text-sm font-semibold text-neutral-500 select-none">
+ <span className="text-sm font-semibold text-[var(--ink-faint)] select-none">
  {dict.footer.rights}
  </span>
  {/* Si apre verso l'alto (direction="up") perché aprendosi verso
@@ -167,7 +167,7 @@ export default function Footer() {
  href={href}
  target="_blank"
  rel="noopener noreferrer"
- className="group inline-flex h-10 w-10 items-center justify-center text-neutral-500 hover:text-white transition-colors"
+ className="group inline-flex h-10 w-10 items-center justify-center text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
  aria-label={label}
  >
  <span className="sr-only">{label}</span>

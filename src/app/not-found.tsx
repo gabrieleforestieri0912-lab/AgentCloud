@@ -83,7 +83,7 @@ export default function NotFound() {
  const copy = COPY[locale];
 
  return (
- <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950 text-white">
+ <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950 text-[var(--ink)]">
  {/* Sfondo sfumato e ambient glow */}
  <div className="pointer-events-none fixed inset-0 z-0">
  <div className="absolute inset-0 opacity-70 page-aurora" />
@@ -121,10 +121,10 @@ export default function NotFound() {
  </div>
 
  {/* Titolo e descrizione */}
- <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {copy.title}
  </h1>
- <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-400">
+ <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--ink-muted)]">
  {copy.description}
  </p>
 
@@ -132,7 +132,7 @@ export default function NotFound() {
  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
  <Link
  href="/"
- className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-brand-500 to-secondary-700 px-6 py-3 text-sm font-bold text-white transition-colors active:scale-[0.98]"
+ className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-brand-500 to-secondary-700 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors active:scale-[0.98]"
  >
  <Home size={16} />
  {copy.homeBtn}
@@ -140,7 +140,7 @@ export default function NotFound() {
 
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-colors hover:border-white/20 hover:bg-white/10"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-[var(--ink)] backdrop-blur-md transition-colors hover:border-white/20 hover:bg-white/10"
  >
  <MessageSquare size={16} className="text-brand-400" />
  {copy.chatBtn}
@@ -149,27 +149,27 @@ export default function NotFound() {
 
  {/* Sezione collegamenti secondari */}
  <div className="mt-12 rounded-2xl border border-white/10 bg-neutral-900/60 p-5 backdrop-blur-xl">
- <p className="mb-3 text-xs font-bold text-neutral-500">
+ <p className="mb-3 text-xs font-bold text-[var(--ink-faint)]">
  {copy.quickLinks}
  </p>
  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
  <Link
  href="/agents"
- className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-white"
+ className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <Store size={14} className="text-brand-400" />
  {copy.agentsBtn}
  </Link>
  <Link
  href="/#prezzi"
- className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-white"
+ className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <CreditCard size={14} className="text-emerald-400" />
  {copy.pricingBtn}
  </Link>
  <Link
  href="/dashboard"
- className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-white"
+ className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-[var(--ink)]"
  >
  <ArrowLeft size={14} className="text-purple-400" />
  Dashboard

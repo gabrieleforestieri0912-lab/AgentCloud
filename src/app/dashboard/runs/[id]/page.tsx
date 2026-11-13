@@ -83,14 +83,14 @@ export default async function RunDetailPage({
  <header className="pt-10 pb-6 sm:pt-14">
  <Link
  href="/dashboard/runs"
- className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
+ className="text-xs font-semibold text-[var(--ink-faint)] hover:text-neutral-300"
  >
  ← {t.title}
  </Link>
  <div className="mt-3 flex flex-wrap items-center gap-2">
  <RunsStatusBadge status={runRow.status} label={runStatusLabel(t, runRow.status)} />
- <h1 className="text-xl font-bold tracking-tight text-white">{runRow.agent_slug}</h1>
- <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-neutral-400">
+ <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">{runRow.agent_slug}</h1>
+ <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  {runRow.trigger === "manual"
  ? t.triggerManual
  : runRow.trigger === "schedule"
@@ -102,7 +102,7 @@ export default async function RunDetailPage({
  {/* istruzioni */}
  {runRow.istruzioni && (
  <div className="mt-4 rounded-2xl border border-white/[0.08] bg-neutral-900/60 p-4">
- <p className="text-xs font-semibold text-neutral-500">
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {t.instructions}
  </p>
  <p className="mt-1.5 whitespace-pre-wrap text-sm text-neutral-300">
@@ -123,10 +123,10 @@ export default async function RunDetailPage({
  key={label}
  className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3"
  >
- <dt className="text-[11px] font-semibold text-neutral-500">
+ <dt className="text-[11px] font-semibold text-[var(--ink-faint)]">
  {label}
  </dt>
- <dd className="mt-0.5 text-sm font-bold text-white">{value}</dd>
+ <dd className="mt-0.5 text-sm font-bold text-[var(--ink)]">{value}</dd>
  </div>
  ))}
  </dl>
@@ -140,7 +140,7 @@ export default async function RunDetailPage({
 
  {/* parent */}
  {runRow.parent_run_id && (
- <p className="mt-3 text-xs text-neutral-500">
+ <p className="mt-3 text-xs text-[var(--ink-faint)]">
  {t.parent}:{" "}
  <Link
  href={`/dashboard/runs/${runRow.parent_run_id}`}
@@ -154,7 +154,7 @@ export default async function RunDetailPage({
  {/* figli (catena multi-run, Fase 6 li popolerà) */}
  {childRows.length > 0 && (
  <section className="mt-4">
- <h2 className="text-sm font-bold text-white">{t.children}</h2>
+ <h2 className="text-sm font-bold text-[var(--ink)]">{t.children}</h2>
  <ul className="mt-2 space-y-1.5">
  {childRows.map((child) => (
  <li key={child.id} className="flex flex-wrap items-center gap-2 text-xs">

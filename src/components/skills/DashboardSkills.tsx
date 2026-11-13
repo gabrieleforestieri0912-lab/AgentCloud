@@ -82,22 +82,22 @@ export default function DashboardSkills({
  return (
  <section className="rounded-lg border border-white/5 bg-neutral-900 shadow-sm">
  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 p-5">
- <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+ <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <Sparkles size={18} className="text-brand-400" />
  {dict.dashboardTitle}
  </h2>
  <div className="flex items-center gap-4">
- <span className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-400">
+ <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-muted)]">
  <Activity size={12} />
  {summary.totals.uses} {dict.dashboardUses}
  </span>
- <span className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-400">
+ <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-muted)]">
  <TrendingUp size={12} />
  {summary.totals.successRate}%
  </span>
  <Link
  href="/skills"
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.browseSkills}
  </Link>
@@ -112,13 +112,13 @@ export default function DashboardSkills({
 
  {items.length === 0 ? (
  <div className="p-10 text-center">
- <p className="text-base font-bold text-white">{dict.dashboardEmptyTitle}</p>
- <p className="mx-auto mt-2 max-w-md text-sm text-neutral-400">
+ <p className="text-base font-bold text-[var(--ink)]">{dict.dashboardEmptyTitle}</p>
+ <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-muted)]">
  {dict.dashboardEmptyBody}
  </p>
  <Link
  href="/skills"
- className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.browseSkills}
  </Link>
@@ -132,7 +132,7 @@ export default function DashboardSkills({
  >
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-2">
- <p className="font-bold text-white">{skill.name}</p>
+ <p className="font-bold text-[var(--ink)]">{skill.name}</p>
  <RiskBadge risk={skill.risk} dict={dict} />
  {skill.owner === "user" && (
  <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold text-purple-300">
@@ -140,7 +140,7 @@ export default function DashboardSkills({
  </span>
  )}
  </div>
- <p className="mt-1 line-clamp-2 text-sm text-neutral-500">
+ <p className="mt-1 line-clamp-2 text-sm text-[var(--ink-faint)]">
  {skill.description}
  </p>
  <p className="mt-1 text-xs text-neutral-600">
@@ -149,11 +149,11 @@ export default function DashboardSkills({
  </div>
 
  <div>
- <p className="text-sm font-bold text-white">
+ <p className="text-sm font-bold text-[var(--ink)]">
  {skill.uses} {dict.dashboardUses.toLowerCase()}
  </p>
  {skill.lastUsedAt && (
- <p className="text-xs text-neutral-500">
+ <p className="text-xs text-[var(--ink-faint)]">
  {dict.lastUse} {formatDate(skill.lastUsedAt)}
  </p>
  )}
@@ -171,7 +171,7 @@ export default function DashboardSkills({
  </div>
 
  <div>
- <p className="text-xs font-semibold text-neutral-400">
+ <p className="text-xs font-semibold text-[var(--ink-muted)]">
  {dict.tokens}
  </p>
  <p className="text-sm font-bold text-neutral-300">

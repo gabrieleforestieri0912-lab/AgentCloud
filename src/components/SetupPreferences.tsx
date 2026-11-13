@@ -95,7 +95,7 @@ export default function SetupPreferences({
  id="chat"
  className="scroll-mt-24 rounded-2xl border border-white/5 bg-neutral-900 p-6"
  >
- <h3 className="flex items-center gap-2 text-lg font-bold text-white">
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <MessageSquare size={16} className="text-secondary-500" />
  {copy.settings.chat.title}
  </h3>
@@ -103,8 +103,8 @@ export default function SetupPreferences({
  <div className="mt-5 grid gap-6 lg:grid-cols-2">
  {/* Agente predefinito */}
  <div>
- <p className="text-sm font-bold text-white">{copy.defaultAgentPicker.label}</p>
- <p className="mt-1 text-xs leading-relaxed text-neutral-500">{copy.defaultAgentPicker.help}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{copy.defaultAgentPicker.label}</p>
+ <p className="mt-1 text-xs leading-relaxed text-[var(--ink-faint)]">{copy.defaultAgentPicker.help}</p>
  <div className="mt-3">
  <AgentDefaultPicker
  mode="settings"
@@ -122,7 +122,7 @@ export default function SetupPreferences({
  <select
  value={tone}
  onChange={(e) => handleTone(e.target.value)}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-white outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  <option value="">—</option>
  {TONES.map((t) => (
@@ -132,13 +132,13 @@ export default function SetupPreferences({
  </label>
  <label className="block">
  <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-neutral-300">
- <Languages size={13} className="text-neutral-500" />
+ <Languages size={13} className="text-[var(--ink-faint)]" />
  {copy.settings.chat.language}
  </span>
  <select
  value={language}
  onChange={(e) => handleLanguage(e.target.value)}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-white outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  <option value="">—</option>
  {LOCALES.map((l) => (

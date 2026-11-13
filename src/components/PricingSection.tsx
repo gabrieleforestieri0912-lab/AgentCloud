@@ -49,17 +49,17 @@ export function PricingPlans({
         <p className="text-xs font-semibold uppercase tracking-widest text-brand-400">
           {copy.badge}
         </p>
-        <h2 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        <h2 className="mt-3 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
           {copy.titleA} {copy.titleB}
         </h2>
-        <p className="mt-4 text-base leading-7 text-neutral-400">
+        <p className="mt-4 text-base leading-7 text-[var(--ink-muted)]">
           {copy.subtitle}
         </p>
       </motion.div>
 
       {/* Toggle Mensile / Annuale */}
       <div className="mt-10 flex items-center justify-center gap-3">
-        <span className={`text-sm font-semibold ${!annual ? "text-white" : "text-neutral-500"}`}>
+        <span className={`text-sm font-semibold ${!annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
           {copy.toggleMonthly}
         </span>
         <button
@@ -78,7 +78,7 @@ export function PricingPlans({
             }`}
           />
         </button>
-        <span className={`text-sm font-semibold ${annual ? "text-white" : "text-neutral-500"}`}>
+        <span className={`text-sm font-semibold ${annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
           {copy.toggleAnnual}
         </span>
         {annual && (
@@ -113,28 +113,28 @@ export function PricingPlans({
                 </>
               )}
               {plan.badge && (
-                <span className="absolute -top-3 start-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white">
+                <span className="absolute -top-3 start-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-[var(--ink)]">
                   {plan.badge === "mostChosen" ? "Più scelto" : "Per team"}
                 </span>
               )}
-              <h3 className="text-lg font-bold text-white">
+              <h3 className="text-lg font-bold text-[var(--ink)]">
                 {copy.planNames[plan.id]}
               </h3>
-              <p className="mt-1 text-sm leading-6 text-neutral-400">
+              <p className="mt-1 text-sm leading-6 text-[var(--ink-muted)]">
                 {copy.planDescriptions[plan.id]}
               </p>
               <div className="mt-5 flex items-baseline gap-1">
-                <span className="text-4xl font-bold tracking-tight text-white">
+                <span className="text-4xl font-bold tracking-tight text-[var(--ink)]">
                   {formatPrice(plan, annual, copy)}
                 </span>
                 {plan.priceMonthly !== null && plan.priceMonthly > 0 && (
-                  <span className="text-sm text-neutral-500">
+                  <span className="text-sm text-[var(--ink-faint)]">
                     {annual ? copy.perYear : copy.perMonth}
                   </span>
                 )}
               </div>
               {annual && plan.priceMonthly !== null && plan.priceMonthly > 0 && (
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="mt-1 text-xs text-[var(--ink-faint)]">
                   {copy.billedAnnually}
                 </p>
               )}
@@ -163,25 +163,25 @@ export function PricingPlans({
 
       {/* CTA finale */}
       <div className="mx-auto mt-20 max-w-3xl rounded-2xl border border-white/10 bg-neutral-900/60 p-8 text-center">
-        <h3 className="text-2xl font-bold text-white">{copy.finalCtaTitle}</h3>
-        <p className="mt-3 text-base leading-7 text-neutral-400">
+        <h3 className="text-2xl font-bold text-[var(--ink)]">{copy.finalCtaTitle}</h3>
+        <p className="mt-3 text-base leading-7 text-[var(--ink-muted)]">
           {copy.finalCtaSubtitle}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/signup"
-            className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400 o3d-button"
+            className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 o3d-button"
           >
             {copy.finalCtaPrimary}
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10"
+            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10"
           >
             {copy.finalCtaSecondary}
           </Link>
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-neutral-500">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--ink-faint)]">
           {copy.reassurance.map((r) => (
             <span key={r} className="flex items-center gap-1.5">
               <Check size={12} className="text-brand-400" />

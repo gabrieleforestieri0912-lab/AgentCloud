@@ -72,14 +72,14 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  >
  <div className="flex items-start gap-3 border-b border-white/[0.08] px-5 py-4">
  <div className="min-w-0 flex-1">
- <h2 className="text-base font-bold text-white">{dict.shortcuts.title}</h2>
- <p className="mt-1 text-xs text-neutral-400">{dict.shortcuts.subtitle}</p>
+ <h2 className="text-base font-bold text-[var(--ink)]">{dict.shortcuts.title}</h2>
+ <p className="mt-1 text-xs text-[var(--ink-muted)]">{dict.shortcuts.subtitle}</p>
  </div>
  <button
  type="button"
  onClick={onClose}
  aria-label={dict.chat.close}
- className="shrink-0 rounded-lg p-1.5 text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+ className="shrink-0 rounded-lg p-1.5 text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
  >
  <X size={16} aria-hidden />
  </button>
@@ -88,7 +88,7 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  <div className="max-h-[60vh] overflow-y-auto px-5 py-4">
  {rows.map((section) => (
  <div key={section.group} className="mb-4 last:mb-0">
- <p className="mb-1.5 text-[11px] font-bold text-neutral-500">
+ <p className="mb-1.5 text-[11px] font-bold text-[var(--ink-faint)]">
  {section.group}
  </p>
  {section.items.map((item) => (

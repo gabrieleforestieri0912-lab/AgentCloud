@@ -54,7 +54,7 @@ export default function LanguageToggle({
         aria-haspopup="menu"
         aria-expanded={open}
         title={active.long}
-        className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-500 transition-colors hover:text-white"
+        className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-faint)] transition-colors hover:text-[var(--ink)]"
       >
         <span>{active.long}</span>
         <Chevron size={14} aria-hidden />

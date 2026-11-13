@@ -115,7 +115,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
 
  <span className="min-w-0 flex-1">
  <span className="flex items-center gap-2">
- <span className="truncate text-sm font-semibold text-white">
+ <span className="truncate text-sm font-semibold text-[var(--ink)]">
  {record.title || record.name}
  </span>
  {record.currentVersion > 1 && (
@@ -124,7 +124,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  </span>
  )}
  </span>
- <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-neutral-500">
+ <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-[var(--ink-faint)]">
  <span className="truncate">{record.name}</span>
  {lines > 0 && (
  <>
@@ -188,7 +188,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  onClick={handleDownload}
  disabled={streaming}
  aria-label={`${labels.download}: ${record.name}`}
- className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
+ className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)] disabled:opacity-40"
  >
  {downloaded ? <Check size={14} className="text-emerald-400" /> : <Download size={14} />}
  </button>

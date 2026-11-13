@@ -63,8 +63,8 @@ function RunsChart({
  <div className="rounded-xl border border-white/5 bg-neutral-900/70 p-3">
  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
  <div className="flex items-center gap-2.5">
- <p className="text-sm font-bold text-white">{title}</p>
- <span className="inline-flex items-center gap-1.5 rounded-full border border-white/5 bg-neutral-800 px-2 py-0.5 text-[11px] font-semibold text-neutral-400">
+ <p className="text-sm font-bold text-[var(--ink)]">{title}</p>
+ <span className="inline-flex items-center gap-1.5 rounded-full border border-white/5 bg-neutral-800 px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  <span className="relative flex h-1.5 w-1.5">
  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-60" />
  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400" />
@@ -72,7 +72,7 @@ function RunsChart({
  {weekLabel}
  </span>
  </div>
- <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-neutral-400">
+ <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  <span className="h-2 w-2 rounded-full bg-brand-400" />
  {runsLabel}
  </span>
@@ -85,11 +85,11 @@ function RunsChart({
  className="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-pink-500 transition-colors"
  style={{ height: `${(v / max) * 72}px` }}
  />
- <span className="text-[10px] font-bold text-neutral-500">{days[i]}</span>
+ <span className="text-[10px] font-bold text-[var(--ink-faint)]">{days[i]}</span>
  </div>
  ))}
  </div>
- <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-500">
+ <div className="mt-1.5 flex items-center justify-between text-[11px] text-[var(--ink-faint)]">
  <span>0</span>
  <span>{max} {runsLabel.toLowerCase()}</span>
  </div>
@@ -123,17 +123,17 @@ export default function DashboardSection() {
  <span className="text-xs font-bold text-brand-400">
  {ds.badge}
  </span>
- </div> <h2 className="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+ </div> <h2 className="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight text-[var(--ink)] sm:text-5xl">
  {ds.title}
  </h2>
 
- <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-neutral-400 sm:text-lg">
+ <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[var(--ink-muted)] sm:text-lg">
  {ds.subtitle}
  </p>
 
  <Link
  href="/dashboard"
- className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-white shadow-xl shadow-brand-500/20 transition-colors duration-200 hover:bg-brand-400 "
+ className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-[var(--ink)] shadow-xl shadow-brand-500/20 transition-colors duration-200 hover:bg-brand-400 "
  >
  <Sparkles size={16} />
  {ds.openDashboard}
@@ -149,7 +149,7 @@ export default function DashboardSection() {
  <span className="h-3 w-3 rounded-full bg-red-400" />
  <span className="h-3 w-3 rounded-full bg-yellow-400" />
  <span className="h-3 w-3 rounded-full bg-purple-500" />
- <span className="ms-3 max-w-[45vw] truncate text-xs font-semibold text-neutral-500">
+ <span className="ms-3 max-w-[45vw] truncate text-xs font-semibold text-[var(--ink-faint)]">
  agentcloud.agency/dashboard
  </span>
  </div>
@@ -161,7 +161,7 @@ export default function DashboardSection() {
  <div className="relative h-7 w-7 overflow-hidden rounded-lg">
  <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="28px" />
  </div>
- <span className="text-sm font-bold text-white">AgentCloud</span>
+ <span className="text-sm font-bold text-[var(--ink)]">AgentCloud</span>
  <span className="ms-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">{ds.planBadge}</span>
  </div>
  <nav className="space-y-1">
@@ -185,34 +185,34 @@ export default function DashboardSection() {
  );
  })}
  <div className="mt-3 space-y-1 border-t border-white/5 pt-3">
- <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-500">
+ <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-faint)]">
  <Users size={15} className="shrink-0" /> {ds.sidebarTeam}
  <span className="ms-auto text-xs text-neutral-600">12</span>
  </div>
- <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-500">
+ <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-faint)]">
  <Settings size={15} className="shrink-0" /> {ds.sidebarSettings}
  </div>
- <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-500">
+ <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-faint)]">
  <HelpCircle size={15} className="shrink-0" /> {ds.sidebarHelp}
  </div>
  </div>
  </nav>
  <div className="mt-auto space-y-3 pt-4">
  <div className="rounded-xl border border-white/5 bg-neutral-900/60 p-3">
- <div className="flex items-center justify-between text-[11px] font-bold text-neutral-500">
+ <div className="flex items-center justify-between text-[11px] font-bold text-[var(--ink-faint)]">
  <span>{ds.monthlyUsage}</span>
- <span className="text-white">68%</span>
+ <span className="text-[var(--ink)]">68%</span>
  </div>
  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
  <div className="h-full w-[68%] rounded-full bg-linear-to-r from-brand-500 to-pink-500" />
  </div>
- <p className="mt-1.5 text-[11px] text-neutral-500">{ds.usageNote}</p>
+ <p className="mt-1.5 text-[11px] text-[var(--ink-faint)]">{ds.usageNote}</p>
  </div>
  <div className="flex items-center gap-2.5 rounded-xl border border-white/5 bg-neutral-900/40 p-2.5">
  <div className="h-8 w-8 rounded-full bg-brand-500/20 ring-1 ring-white/10" />
  <div className="min-w-0 flex-1">
- <p className="truncate text-xs font-bold text-white">Admin</p>
- <p className="truncate text-[11px] text-neutral-500">admin@agentcloud.agency</p>
+ <p className="truncate text-xs font-bold text-[var(--ink)]">Admin</p>
+ <p className="truncate text-[11px] text-[var(--ink-faint)]">admin@agentcloud.agency</p>
  </div>
  <span className="h-2 w-2 rounded-full bg-emerald-400" />
  </div>
@@ -229,10 +229,10 @@ export default function DashboardSection() {
  key={label}
  className="rounded-xl border border-white/5 bg-neutral-800/80 p-3"
  >
- <p className="text-[11px] font-bold text-neutral-500">
+ <p className="text-[11px] font-bold text-[var(--ink-faint)]">
  {label}
  </p>
- <p className="mt-1 text-xl font-bold tracking-tight text-white">
+ <p className="mt-1 text-xl font-bold tracking-tight text-[var(--ink)]">
  {value}
  </p>
  </div>
@@ -266,7 +266,7 @@ export default function DashboardSection() {
  {/* Agents table */}
  <div className="overflow-hidden rounded-xl border border-white/5">
  <div className="flex items-center justify-between border-b border-white/5 px-3 py-2.5">
- <p className="text-sm font-bold text-white">{ds.agentsHeading}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{ds.agentsHeading}</p>
  {dashboardAgents.length > 0 && (
  <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
  <span className="relative flex h-1.5 w-1.5">
@@ -302,10 +302,10 @@ export default function DashboardSection() {
  <Icon size={15} />
  </div>
  <div className="min-w-0 flex-1 sm:flex-none">
- <p className="truncate text-sm font-bold text-white">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">
  {name}
  </p>
- <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-neutral-500">
+ <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-[var(--ink-faint)]">
  <Clock size={11} />
  {lastRun}
  </p>
@@ -351,7 +351,7 @@ export default function DashboardSection() {
  ) : (
  <div className="flex flex-col items-center justify-center py-12 text-center">
  <Bot size={32} className="mb-3 text-neutral-700" />
- <p className="text-sm font-semibold text-neutral-500">
+ <p className="text-sm font-semibold text-[var(--ink-faint)]">
  {ds.emptyAgentsTitle}
  </p>
  <p className="mt-1 text-xs text-neutral-600">
@@ -366,7 +366,7 @@ export default function DashboardSection() {
  <aside className="rounded-xl border border-white/5 bg-neutral-800 p-3">
  <div className="mb-3 flex items-center gap-2">
  <Zap size={14} className="text-brand-400" />
- <p className="text-sm font-bold text-white">{ds.recentActivity}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{ds.recentActivity}</p>
  </div>
  {events.length > 0 ? (
  <div className="space-y-1">
@@ -407,7 +407,7 @@ export default function DashboardSection() {
  ) : (
  <div className="flex flex-col items-center justify-center py-8 text-center">
  <History size={24} className="mb-2 text-neutral-700" />
-<p className="text-sm text-neutral-500">
+<p className="text-sm text-[var(--ink-faint)]">
  {ds.noActivity}
  </p>
  </div>

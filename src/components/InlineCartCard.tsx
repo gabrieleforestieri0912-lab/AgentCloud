@@ -24,7 +24,7 @@ export default function InlineCartCard({ slug }: { slug: string }) {
  </p>
  <Link
  href="/cart"
- className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-400"
+ className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-emerald-400"
  >
  <ShoppingCart size={13} aria-hidden />
  Vai al carrello

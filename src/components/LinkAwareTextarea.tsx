@@ -166,7 +166,7 @@ export default function LinkAwareTextarea({
  dangerouslySetInnerHTML={{ __html: html }}
  />
  ) : (
- <span key={index} className="text-white">
+ <span key={index} className="text-[var(--ink)]">
  {seg.value}
  </span>
  );
@@ -186,7 +186,7 @@ export default function LinkAwareTextarea({
  );
  }
  return (
- <span key={index} className="text-white">
+ <span key={index} className="text-[var(--ink)]">
  {seg.value}
  </span>
  );

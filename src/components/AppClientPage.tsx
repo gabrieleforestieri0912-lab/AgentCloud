@@ -56,7 +56,7 @@ export default function AppClientPage({
  <section className="relative z-content mx-auto max-w-5xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
  <Link
  href="/apps"
- className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-neutral-400 hover:text-white"
+ className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  <ArrowLeft size={13} />
  {content.backLabel}
@@ -78,14 +78,14 @@ export default function AppClientPage({
  </span>
  </div>
 
- <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="mt-5 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {content.titleA}{" "}
  <span className="text-brand-400">
  {content.titleB}
  </span>
  </h1>
  <p className="mt-4 max-w-2xl text-lg text-neutral-300">{content.subtitle}</p>
- <p className="mt-3 max-w-2xl text-sm text-neutral-500">{content.statusNote}</p>
+ <p className="mt-3 max-w-2xl text-sm text-[var(--ink-faint)]">{content.statusNote}</p>
 
  {/* Installazione: comandi veri dove esistono, passi descrittivi
  altrove (nessun percorso inventato per i client non pubblicati). */}
@@ -94,9 +94,9 @@ export default function AppClientPage({
  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Icon size={18} />
  </span>
- <h2 className="text-2xl font-bold text-white">{content.installTitle}</h2>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{content.installTitle}</h2>
  </div>
- <p className="mt-3 text-sm text-neutral-400">{content.installNote}</p>
+ <p className="mt-3 text-sm text-[var(--ink-muted)]">{content.installNote}</p>
 
  <ol className="mt-5 space-y-3">
  {content.installSteps.map((step, i) => (
@@ -121,7 +121,7 @@ export default function AppClientPage({
 
  {/* Cosa saprà fare */}
  <div className="mt-14">
- <h2 className="text-2xl font-bold text-white">{content.featuresTitle}</h2>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{content.featuresTitle}</h2>
  <div className="mt-6 grid gap-4 sm:grid-cols-2">
  {content.features.map((f) => (
  <div
@@ -130,9 +130,9 @@ export default function AppClientPage({
  >
  <div className="flex items-center gap-2">
  <Check size={14} className="shrink-0 text-emerald-400" />
- <h3 className="text-base font-bold text-white">{f.title}</h3>
+ <h3 className="text-base font-bold text-[var(--ink)]">{f.title}</h3>
  </div>
- <p className="mt-2 text-sm leading-6 text-neutral-400">{f.text}</p>
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{f.text}</p>
  </div>
  ))}
  </div>
@@ -140,19 +140,19 @@ export default function AppClientPage({
 
  {/* Invito all'azione */}
  <div className="mt-14 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 text-center backdrop-blur-xl sm:p-8">
- <h2 className="text-2xl font-bold text-white">{content.ctaTitle}</h2>
- <p className="mx-auto mt-3 max-w-xl text-neutral-400">{content.ctaText}</p>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{content.ctaTitle}</h2>
+ <p className="mx-auto mt-3 max-w-xl text-[var(--ink-muted)]">{content.ctaText}</p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
  <Link
  href={primaryHref}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {content.ctaLabel}
  <ArrowRight size={14} />
  </Link>
  <Link
  href="/apps"
- className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {content.backLabel}
  </Link>

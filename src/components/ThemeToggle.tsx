@@ -28,7 +28,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       onClick={() => setTheme(next)}
       aria-label={label}
       title={label}
-      className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition-colors hover:border-white/25 hover:text-white lg:h-9 lg:w-9 ${className}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition-colors hover:border-white/25 hover:text-[var(--ink)] lg:h-9 lg:w-9 ${className}`}
     >
       <Moon size={16} className="theme-toggle-moon" />
       <Sun size={16} className="theme-toggle-sun" />

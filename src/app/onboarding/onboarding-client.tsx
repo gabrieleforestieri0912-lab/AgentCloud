@@ -178,11 +178,11 @@ function OptionGroup({
  {option.emoji ? <span aria-hidden>{option.emoji}</span> : null}
  </span>
  <span className="min-w-0 flex-1">
- <span className={`block font-bold ${variant === "tool" ? "text-sm" : "text-[15px]"} text-white`}>
+ <span className={`block font-bold ${variant === "tool" ? "text-sm" : "text-[15px]"} text-[var(--ink)]`}>
  {option.label}
  </span>
  {option.hint && (
- <span className="mt-0.5 block text-xs leading-relaxed text-neutral-400">{option.hint}</span>
+ <span className="mt-0.5 block text-xs leading-relaxed text-[var(--ink-muted)]">{option.hint}</span>
  )}
  </span>
  <span
@@ -406,7 +406,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ displayName: e.target.value })}
  maxLength={80}
  placeholder={copy.screen1.placeholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-lg text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-lg text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  </div>
@@ -439,7 +439,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ occupationOther: e.target.value })}
  maxLength={200}
  placeholder={copy.screen2.otherField.placeholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  )}
@@ -468,7 +468,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ studyArea: e.target.value })}
  maxLength={200}
  placeholder={copy.screen3.student.areaPlaceholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  </div>
@@ -499,7 +499,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ roleOther: e.target.value })}
  maxLength={200}
  placeholder={copy.screen3.roleOther.placeholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  )}
@@ -513,7 +513,7 @@ export default function OnboardingClient({
  <div className="space-y-4">
  <Heading copy={copy} title={copy.screen4.title} subtitle={copy.screen4.subtitle} />
  {(answers.goals?.length ?? 0) >= GOALS_MAX && (
- <p className="text-xs text-neutral-400">{copy.screen4.maxReached}</p>
+ <p className="text-xs text-[var(--ink-muted)]">{copy.screen4.maxReached}</p>
  )}
  <OptionGroup
  options={GOALS.map((id) => ({
@@ -608,7 +608,7 @@ export default function OnboardingClient({
  setLanguage(e.target.value);
  updateAnswers({ language: e.target.value as OnboardingAnswers["language"] });
  }}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-sm text-white outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 px-4 py-3 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  {LANGUAGES.map((lang) => (
  <option key={lang} value={lang}>
@@ -661,7 +661,7 @@ export default function OnboardingClient({
  {copy.screen7.none}
  </button>
  {defaultAgent !== "" && (
- <p className="text-xs text-neutral-400">{copy.screen8.defaultAgentIntro}</p>
+ <p className="text-xs text-[var(--ink-muted)]">{copy.screen8.defaultAgentIntro}</p>
  )}
  </div>
  ),
@@ -681,11 +681,11 @@ export default function OnboardingClient({
  <FinalSummary copy={copy} answers={answers} defaultAgent={defaultAgent ?? ""} agents={agents} language={language} />
  {(answers.tools?.length ?? 0) > 0 && (
  <div className="rounded-2xl border border-white/10 bg-neutral-900 p-4">
- <p className="text-sm font-bold text-white">{copy.screen8.integrationsTitle}</p>
- <p className="mt-1 text-xs text-neutral-400">{copy.screen8.integrationsHint}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{copy.screen8.integrationsTitle}</p>
+ <p className="mt-1 text-xs text-[var(--ink-muted)]">{copy.screen8.integrationsHint}</p>
  <a
  href="/dashboard/integrations"
- className="mt-3 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white hover:bg-white/10"
+ className="mt-3 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
  >
  {copy.screen8.connectCta} →
  </a>
@@ -707,7 +707,7 @@ export default function OnboardingClient({
  type="button"
  onClick={openFirstChat}
  disabled={Boolean(leaving)}
- className="o3d-button w-full rounded-xl bg-brand-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60 sm:w-auto"
+ className="o3d-button w-full rounded-xl bg-brand-500 px-6 py-3.5 text-base font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60 sm:w-auto"
  >
  {returnTo ? returnTo : copy.screen8.primaryCta}
  </button>
@@ -715,7 +715,7 @@ export default function OnboardingClient({
  type="button"
  onClick={goDashboard}
  disabled={Boolean(leaving)}
- className="block w-full text-center text-sm font-semibold text-neutral-400 hover:text-neutral-200 disabled:opacity-60 sm:w-auto"
+ className="block w-full text-center text-sm font-semibold text-[var(--ink-muted)] hover:text-neutral-200 disabled:opacity-60 sm:w-auto"
  >
  {copy.screen8.secondaryCta}
  </button>
@@ -728,7 +728,7 @@ export default function OnboardingClient({
 
  return (
  <div
- className="onboard-surface relative isolate flex min-h-dvh flex-col overflow-hidden bg-neutral-950 text-white"
+ className="onboard-surface relative isolate flex min-h-dvh flex-col overflow-hidden bg-neutral-950 text-[var(--ink)]"
  onKeyDown={onScreenKeyDown}
  >
  {/* Motivo del logo dietro a tutto: due alone e la costellazione di nodi,
@@ -738,7 +738,7 @@ export default function OnboardingClient({
  <GlowOrb className="-z-10 bottom-[-10%] end-[-8%] h-[420px] w-[680px]" tone="cyan" />
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[220px] w-full opacity-60" />
 
- <a href="#onboard-screen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-modal focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white">
+ <a href="#onboard-screen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-modal focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-[var(--ink)]">
  Salta al contenuto
  </a>
 
@@ -754,11 +754,11 @@ export default function OnboardingClient({
  </div>
  <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3">
  <span className="inline-flex items-center gap-2 text-sm font-bold tracking-tight">
- <span className="rounded-lg bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-white">AC</span>
+ <span className="rounded-lg bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-[var(--ink)]">AC</span>
  AgentCloud
  </span>
  <div className="flex items-center gap-3">
- <span className="hidden text-xs text-neutral-500 sm:block" aria-hidden>
+ <span className="hidden text-xs text-[var(--ink-faint)] sm:block" aria-hidden>
  {copy.nav.stepOf(step + 1, TOTAL)}
  </span>
  {step < TOTAL - 1 && (
@@ -819,12 +819,12 @@ export default function OnboardingClient({
  type="button"
  onClick={goNext}
  disabled={Boolean(leaving)}
- className="o3d-button inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
+ className="o3d-button inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
  >
  {copy.nav.next} <ArrowRight size={15} />
  </button>
  ) : (
- <span className="text-xs text-neutral-500">{copy.screen8.returnNote?.("") ?? ""}</span>
+ <span className="text-xs text-[var(--ink-faint)]">{copy.screen8.returnNote?.("") ?? ""}</span>
  )}
  </div>
  </footer>
@@ -899,11 +899,11 @@ function Heading({
 }) {
  return (
  <div>
- <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+ <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
  {icon}
  {title}
  </h2>
- {subtitle && <p className="mt-2 text-sm leading-relaxed text-neutral-400">{subtitle} <span className="sr-only">{copy.meta.privacy}</span></p>}
+ {subtitle && <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{subtitle} <span className="sr-only">{copy.meta.privacy}</span></p>}
  {(subtitle === undefined) && (
  <p className="sr-only">{copy.meta.privacy}</p>
  )}
@@ -961,7 +961,7 @@ function FinalSummary({
  <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 bg-neutral-900 p-5 sm:grid-cols-2">
  {rows.map((row) => (
  <div key={row.label} className="min-w-0">
- <dt className="text-[11px] font-bold text-neutral-500">{row.label}</dt>
+ <dt className="text-[11px] font-bold text-[var(--ink-faint)]">{row.label}</dt>
  <dd className="truncate text-sm font-semibold text-neutral-100">{row.value}</dd>
  </div>
  ))}

@@ -97,11 +97,11 @@ export default function ContactPage() {
  </span>
  </div>
 
- <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+ <h1 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl lg:text-6xl">
  {dict.contact.title}
  </h1>
 
- <p className="mt-4 max-w-xl text-lg leading-8 text-neutral-400">
+ <p className="mt-4 max-w-xl text-lg leading-8 text-[var(--ink-muted)]">
  {dict.contact.subtitle}
  </p>
 
@@ -111,10 +111,10 @@ export default function ContactPage() {
  <Mail size={20} />
  </div>
  <div>
- <h3 className="text-sm font-bold text-white">{dict.contact.emailUs}</h3>
+ <h3 className="text-sm font-bold text-[var(--ink)]">{dict.contact.emailUs}</h3>
  <Link
  href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@agentcloud.agency"}`}
- className="text-sm font-semibold text-neutral-400 hover:text-brand-400 transition-colors"
+ className="text-sm font-semibold text-[var(--ink-muted)] hover:text-brand-400 transition-colors"
  >
  {process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@agentcloud.agency"}
  </Link>
@@ -124,19 +124,19 @@ export default function ContactPage() {
  </div>
 
  <div className="mt-12 rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h3 className="text-sm font-bold text-white">
+ <h3 className="text-sm font-bold text-[var(--ink)]">
  {dict.contact.responseTime}
  </h3>
  <div className="mt-3 space-y-2">
- <div className="flex items-center gap-2.5 text-sm text-neutral-400">
+ <div className="flex items-center gap-2.5 text-sm text-[var(--ink-muted)]">
  <Check size={16} className="text-purple-400 shrink-0" />
  {dict.contact.reply24}
  </div>
- <div className="flex items-center gap-2.5 text-sm text-neutral-400">
+ <div className="flex items-center gap-2.5 text-sm text-[var(--ink-muted)]">
  <Check size={16} className="text-purple-400 shrink-0" />
  {dict.contact.weekdays}
  </div>
- <div className="flex items-center gap-2.5 text-sm text-neutral-400">
+ <div className="flex items-center gap-2.5 text-sm text-[var(--ink-muted)]">
  <Check size={16} className="text-purple-400 shrink-0" />
  {dict.contact.enterprise}
  </div>
@@ -147,8 +147,8 @@ export default function ContactPage() {
  {/* Form */}
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6 sm:p-8 shadow-xl shadow-black/30">
  <div className="mb-6">
- <h2 className="text-xl font-bold text-white">{dict.contact.sendMessage}</h2>
- <p className="mt-1 text-sm text-neutral-400">
+ <h2 className="text-xl font-bold text-[var(--ink)]">{dict.contact.sendMessage}</h2>
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">
  {dict.contact.sendMessageHint}
  </p>
  </div>
@@ -174,7 +174,7 @@ export default function ContactPage() {
  placeholder={dict.contact.namePh}
  required
  disabled={success}
- className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
+ className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
  />
  </div>
 
@@ -189,7 +189,7 @@ export default function ContactPage() {
  placeholder={dict.contact.emailPh}
  required
  disabled={success}
- className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
+ className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
  />
  </div>
 
@@ -236,14 +236,14 @@ export default function ContactPage() {
  required
  disabled={success}
  rows={5}
- className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50 resize-none"
+ className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50 resize-none"
  />
  </div>
 
  <button
  type="submit"
  disabled={loading || success || !subject}
- className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+ className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
  >
  {loading && <Loader2 size={16} className="animate-spin" />}
  <Send size={16} />
@@ -256,18 +256,18 @@ export default function ContactPage() {
  <div className="w-full max-w-sm animate-fade-in rounded-2xl border border-white/10 bg-neutral-900 p-8 text-center shadow-2xl shadow-black/40">
  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20">
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500">
- <Check size={22} className="text-white" />
+ <Check size={22} className="text-[var(--ink)]" />
  </div>
  </div>
- <h3 className="text-lg font-bold text-white">
+ <h3 className="text-lg font-bold text-[var(--ink)]">
  {dict.contact.successTitle}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {t(dict.contact.successText, { name })}
  </p>
  <button
  onClick={() => setSuccess(false)}
- className="mt-6 w-full rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/20"
+ className="mt-6 w-full rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/20"
  >
  {dict.contact.close}
  </button>

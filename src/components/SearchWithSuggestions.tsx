@@ -272,7 +272,7 @@ export default function SearchWithSuggestions({
  >
  <Search
  size={13}
- className={`shrink-0 ${isActive ? "text-brand-300" : "text-neutral-500"}`}
+ className={`shrink-0 ${isActive ? "text-brand-300" : "text-[var(--ink-faint)]"}`}
  />
  <span
  className={`min-w-0 flex-1 truncate font-semibold ${
@@ -282,7 +282,7 @@ export default function SearchWithSuggestions({
  <Highlighted text={s.label} tokens={tokens} />
  </span>
  {s.hint ? (
- <span className="shrink-0 rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold text-neutral-400">
+ <span className="shrink-0 rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {s.hint}
  </span>
  ) : null}

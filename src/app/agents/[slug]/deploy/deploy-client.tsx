@@ -257,7 +257,7 @@ export default function DeployAgentClient({
  <div className="mx-auto max-w-6xl">
  <Link
  href={`/agents/${agent.slug}`}
- className="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-sm font-bold text-neutral-400 backdrop-blur transition-colors hover:border-white/20 hover:text-white"
+ className="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-sm font-bold text-[var(--ink-muted)] backdrop-blur transition-colors hover:border-white/20 hover:text-[var(--ink)]"
  >
  <ArrowLeft
  size={16}
@@ -278,14 +278,14 @@ export default function DeployAgentClient({
  icon={agent.icon}
  brand={agent.brand}
  size={22}
- className="text-white"
+ className="text-[var(--ink)]"
  />
  </div>
  <div>
- <h1 className="text-2xl font-bold tracking-tight text-white">
+ <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
  {t(dict.deploy.configureTitle, { name: agent.shortName })}
  </h1>
- <p className="mt-0.5 text-sm font-semibold text-neutral-400">
+ <p className="mt-0.5 text-sm font-semibold text-[var(--ink-muted)]">
  {agent.description}
  </p>
  </div>
@@ -345,10 +345,10 @@ export default function DeployAgentClient({
  <Settings2 size={18} />
  </div>
  <div>
- <h2 className="text-lg font-bold text-white">
+ <h2 className="text-lg font-bold text-[var(--ink)]">
  {dict.deploy.agentSettings}
  </h2>
- <p className="text-xs font-semibold text-neutral-500">
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {dict.deploy.agentSettingsDesc}
  </p>
  </div>
@@ -362,7 +362,7 @@ export default function DeployAgentClient({
  </span>
  <input
  defaultValue="Acme Studio"
- className="h-11 w-full rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="h-11 w-full rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </label>
  <label className="block">
@@ -372,7 +372,7 @@ export default function DeployAgentClient({
  </span>
  <input
  defaultValue={agent.tasks[0]}
- className="h-11 w-full rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="h-11 w-full rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </label>
  <label className="block">
@@ -382,7 +382,7 @@ export default function DeployAgentClient({
  </span>
  <select
  defaultValue={dict.deploy.toneOptions[0]}
- className="h-11 w-full appearance-none rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-white outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
+ className="h-11 w-full appearance-none rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-[var(--ink)] outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
  >
  {dict.deploy.toneOptions.map((option) => (
  <option key={option}>{option}</option>
@@ -396,7 +396,7 @@ export default function DeployAgentClient({
  </span>
  <select
  defaultValue={dict.deploy.escalationOptions[0]}
- className="h-11 w-full appearance-none rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-white outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
+ className="h-11 w-full appearance-none rounded-xl border border-white/10 bg-neutral-800 px-4 text-sm text-[var(--ink)] outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
  >
  {dict.deploy.escalationOptions.map((option) => (
  <option key={option}>{option}</option>
@@ -413,10 +413,10 @@ export default function DeployAgentClient({
  <Plug size={18} />
  </div>
  <div>
- <h2 className="text-lg font-bold text-white">
+ <h2 className="text-lg font-bold text-[var(--ink)]">
  {dict.deploy.connectTools}
  </h2>
- <p className="text-xs font-semibold text-neutral-500">
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {dict.deploy.connectToolsDesc}
  </p>
  </div>
@@ -465,7 +465,7 @@ export default function DeployAgentClient({
  <Plug size={16} />
  </span>
  <span>
- <span className="block text-sm font-bold text-white">
+ <span className="block text-sm font-bold text-[var(--ink)]">
  {integration}
  </span>
  {connected ? (
@@ -475,7 +475,7 @@ export default function DeployAgentClient({
  {connectedDetail ? ` · ${connectedDetail}` : ""}
  </span>
  ) : (
- <span className={`text-xs font-semibold ${available ? "text-neutral-500" : "text-amber-400/80"}`}>
+ <span className={`text-xs font-semibold ${available ? "text-[var(--ink-faint)]" : "text-amber-400/80"}`}>
  {!available
  ? dict.common.comingSoonShort
  : kind
@@ -525,13 +525,13 @@ export default function DeployAgentClient({
  placeholder={dict.deploy.shopifyPlaceholder}
  autoFocus
  aria-invalid={shopDomainError}
- className={`h-10 flex-1 rounded-xl border bg-neutral-800 px-4 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:ring-1 ${shopDomainError ? "border-red-500/60" : "border-white/10 focus:border-brand-500/50 focus:ring-brand-500/20"}`}
+ className={`h-10 flex-1 rounded-xl border bg-neutral-800 px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:ring-1 ${shopDomainError ? "border-red-500/60" : "border-white/10 focus:border-brand-500/50 focus:ring-brand-500/20"}`}
  />
  <button
  type="button"
  onClick={() => connectShopify(shopDomain)}
  disabled={!shopDomain.trim()}
- className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+ className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-brand-500 px-4 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
  >
  <ExternalLink size={14} />
  {dict.deploy.connect}
@@ -542,7 +542,7 @@ export default function DeployAgentClient({
  Dominio non valido — usa tuo-negozio.myshopify.com
  </p>
  )}
- <p className="mt-2 text-xs text-neutral-500">
+ <p className="mt-2 text-xs text-[var(--ink-faint)]">
  {dict.deploy.shopifyOAuthDesc}
  </p>
  </div>
@@ -562,10 +562,10 @@ export default function DeployAgentClient({
  <Rocket size={18} />
  </div>
  <div>
- <h2 className="text-lg font-bold text-white">
+ <h2 className="text-lg font-bold text-[var(--ink)]">
  {dict.deploy.deploymentSummary}
  </h2>
- <p className="text-xs font-semibold text-neutral-500">
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {dict.deploy.reviewBefore}
  </p>
  </div>
@@ -573,26 +573,26 @@ export default function DeployAgentClient({
 
  <div className="space-y-3">
  <div className="flex items-center justify-between">
- <span className="text-sm text-neutral-500">
+ <span className="text-sm text-[var(--ink-faint)]">
  {dict.deploy.agent}
  </span>
- <span className="text-sm font-bold text-white">
+ <span className="text-sm font-bold text-[var(--ink)]">
  {agent.shortName}
  </span>
  </div>
  <div className="flex items-center justify-between">
- <span className="text-sm text-neutral-500">
+ <span className="text-sm text-[var(--ink-faint)]">
  {dict.deploy.category}
  </span>
- <span className="text-sm font-bold text-white">
+ <span className="text-sm font-bold text-[var(--ink)]">
  {agent.category}
  </span>
  </div>
  <div className="flex items-center justify-between">
- <span className="text-sm text-neutral-500">
+ <span className="text-sm text-[var(--ink-faint)]">
  {dict.deploy.setupTime}
  </span>
- <span className="text-sm font-bold text-white">
+ <span className="text-sm font-bold text-[var(--ink)]">
  {agent.setupTime}
  </span>
  </div>
@@ -602,21 +602,21 @@ export default function DeployAgentClient({
  <div className="rounded-xl border border-white/5 bg-neutral-800/60 p-3.5 transition-colors hover:border-white/10">
  <div className="flex items-center justify-between">
  <div>
- <p className="text-sm font-bold text-white">
+ <p className="text-sm font-bold text-[var(--ink)]">
  {dict.deploy.starter}
  </p>
- <p className="text-xs text-neutral-500">€9,99/mese</p>
+ <p className="text-xs text-[var(--ink-faint)]">€9,99/mese</p>
  </div>
- <span className="text-[10px] font-semibold text-neutral-500">
+ <span className="text-[10px] font-semibold text-[var(--ink-faint)]">
  300 conv/mese
  </span>
  </div>
  <ul className="mt-2 space-y-1">
- <li className="flex items-center gap-1.5 text-[11px] text-neutral-400">
+ <li className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
  <Check size={11} className="text-brand-400" />
  {dict.deploy.toolsBase}
  </li>
- <li className="flex items-center gap-1.5 text-[11px] text-neutral-400">
+ <li className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
  <Check size={11} className="text-brand-400" />
  {dict.deploy.leadCapture}
  </li>
@@ -625,28 +625,28 @@ export default function DeployAgentClient({
  <div className="rounded-xl border border-brand-500/40 bg-brand-500/10 p-3.5 transition-colors hover:border-brand-500/60">
  <div className="flex items-center justify-between">
  <div>
- <p className="text-sm font-bold text-white">
+ <p className="text-sm font-bold text-[var(--ink)]">
  {dict.deploy.growth}
  </p>
- <p className="text-xs text-neutral-400">€14,99/mese</p>
+ <p className="text-xs text-[var(--ink-muted)]">€14,99/mese</p>
  </div>
  <span className="rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-300">
  {dict.deploy.popular}
  </span>
  </div>
- <div className="mt-2 flex items-center gap-1.5 text-[11px] text-neutral-500">
+ <div className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--ink-faint)]">
  <span>1.000 conv/mese</span>
  </div>
  <ul className="mt-1.5 space-y-1">
- <li className="flex items-center gap-1.5 text-[11px] text-neutral-400">
+ <li className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
  <Check size={11} className="text-brand-400" />
  {dict.deploy.fullTools}
  </li>
- <li className="flex items-center gap-1.5 text-[11px] text-neutral-400">
+ <li className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
  <Check size={11} className="text-brand-400" />
  {dict.deploy.leadCapture}
  </li>
- <li className="flex items-center gap-1.5 text-[11px] text-neutral-400">
+ <li className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
  <Check size={11} className="text-brand-400" />
  {dict.deploy.prioritySupport}
  </li>
@@ -661,7 +661,7 @@ export default function DeployAgentClient({
  onChange={(e) => setAcceptedTerms(e.target.checked)}
  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-neutral-500 text-brand-500 accent-brand-500"
  />
- <span className="text-xs leading-relaxed text-neutral-400">
+ <span className="text-xs leading-relaxed text-[var(--ink-muted)]">
  {dict.deploy.consentPrefix}{" "}
  <Link
  href="/terms"
@@ -685,7 +685,7 @@ export default function DeployAgentClient({
  {isAdmin ? (
  <Link
  href={`/chat?agent=${agent?.slug}`}
- className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-400"
+ className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-400"
  >
  <Rocket size={16} />
  {dict.deploy.openChat}
@@ -726,7 +726,7 @@ export default function DeployAgentClient({
  setIsCheckingOut(false);
  }
  }}
- className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+ className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
  >
  <Rocket size={16} />
  {isCheckingOut
@@ -736,7 +736,7 @@ export default function DeployAgentClient({
  )}
  {/* Nota pagamento solo per utenti normali: l'admin non paga. */}
  {!isAdmin && (
- <p className="mt-2 text-center text-xs font-semibold text-neutral-500">
+ <p className="mt-2 text-center text-xs font-semibold text-[var(--ink-faint)]">
  {dict.deploy.stripeSecureDesc}
  </p>
  )}
@@ -756,10 +756,10 @@ export default function DeployAgentClient({
  <Zap size={18} />
  </div>
  <div>
- <h2 className="text-lg font-bold text-white">
+ <h2 className="text-lg font-bold text-[var(--ink)]">
  {dict.deploy.deliveryOptions}
  </h2>
- <p className="text-xs font-semibold text-neutral-500">
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {dict.deploy.deliveryOptionsDesc}
  </p>
  </div>
@@ -769,17 +769,17 @@ export default function DeployAgentClient({
  {/* Opzione B: link diretto */}
  <div className="rounded-xl border border-brand-500/30 bg-brand-500/10 p-4">
  <div className="mb-2 flex items-center gap-2">
- <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">
+ <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-[var(--ink)]">
  B
  </span>
- <span className="text-sm font-bold text-white">
+ <span className="text-sm font-bold text-[var(--ink)]">
  {dict.deploy.directLink}
  </span>
  <span className="ms-auto rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-300">
  {dict.deploy.recommended}
  </span>
  </div>
- <p className="mb-3 text-xs font-semibold text-neutral-400">
+ <p className="mb-3 text-xs font-semibold text-[var(--ink-muted)]">
  {dict.deploy.directLinkDesc}
  </p>
  <div className="flex items-center gap-2">
@@ -797,7 +797,7 @@ export default function DeployAgentClient({
  setCopiedLink(true);
  setTimeout(() => setCopiedLink(false), 2000);
  }}
- className="h-9 shrink-0 rounded-lg bg-brand-500 px-3 text-xs font-bold text-white transition-colors hover:bg-brand-400"
+ className="h-9 shrink-0 rounded-lg bg-brand-500 px-3 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {copiedLink ? dict.deploy.copied : dict.deploy.copy}
  </button>
@@ -807,14 +807,14 @@ export default function DeployAgentClient({
  {/* Opzione A: script di embed */}
  <div className="rounded-xl border border-white/5 bg-neutral-800/60 p-4">
  <div className="mb-2 flex items-center gap-2">
- <span className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500 text-white text-xs font-bold">
+ <span className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500 text-[var(--ink)] text-xs font-bold">
  A
  </span>
- <span className="text-sm font-bold text-white">
+ <span className="text-sm font-bold text-[var(--ink)]">
  {dict.deploy.embedScript}
  </span>
  </div>
- <p className="mb-3 text-xs font-semibold text-neutral-500">
+ <p className="mb-3 text-xs font-semibold text-[var(--ink-faint)]">
  <span dangerouslySetInnerHTML={{ __html: dict.deploy.embedScriptDesc }} />
  </p>
  {/* Shopify: lo snippet manuale non è il percorso conforme.
@@ -841,7 +841,7 @@ export default function DeployAgentClient({
  setCopiedEmbed(true);
  setTimeout(() => setCopiedEmbed(false), 2000);
  }}
- className="touch-target absolute top-2 end-2 rounded-md bg-white/10 px-2 py-1 text-[10px] font-bold text-white hover:bg-white/20 transition-colors"
+ className="touch-target absolute top-2 end-2 rounded-md bg-white/10 px-2 py-1 text-[10px] font-bold text-[var(--ink)] hover:bg-white/20 transition-colors"
  >
  {copiedEmbed ? dict.deploy.copied : dict.deploy.copy}
  </button>

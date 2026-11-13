@@ -120,7 +120,7 @@ export default function HelpPage() {
  });
 
  return (
- <div className="min-h-dvh bg-[#0a0a0f] text-white">
+ <div className="min-h-dvh bg-[#0a0a0f] text-[var(--ink)]">
  <Navbar />
 
  <main className="relative pt-28 pb-20 overflow-hidden">
@@ -135,7 +135,7 @@ export default function HelpPage() {
  <span>Centro Assistenza e Documentazione</span>
  </div>
  <PageTitle title="Come possiamo aiutarti oggi?" />
- <p className="mt-3 text-base text-neutral-400 max-w-2xl mx-auto">
+ <p className="mt-3 text-base text-[var(--ink-muted)] max-w-2xl mx-auto">
  Trova guide rapide, risposte alle domande più frequenti o contatta direttamente il nostro team di supporto.
  </p>
 
@@ -143,19 +143,19 @@ export default function HelpPage() {
  <div className="relative mt-8 max-w-xl mx-auto">
  <Search
  size={18}
- className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-neutral-400"
+ className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]"
  />
  <input
  type="text"
  value={searchQuery}
  onChange={(e) => setSearchQuery(e.target.value)}
  placeholder="Cerca un argomento, integrazione, crediti..."
- className="w-full rounded-2xl border border-white/10 bg-neutral-900/90 py-3.5 ps-11 pe-4 text-sm text-white placeholder-neutral-500 shadow-xl outline-none backdrop-blur-md transition-colors focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20"
+ className="w-full rounded-2xl border border-white/10 bg-neutral-900/90 py-3.5 ps-11 pe-4 text-sm text-[var(--ink)] placeholder-neutral-500 shadow-xl outline-none backdrop-blur-md transition-colors focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20"
  />
  {searchQuery && (
  <button
  onClick={() => setSearchQuery("")}
- className="absolute end-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-neutral-400 hover:text-white"
+ className="absolute end-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  Azzera
  </button>
@@ -182,9 +182,9 @@ export default function HelpPage() {
  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/20 text-brand-400">
  <Icon size={20} />
  </div>
- <h3 className="font-bold text-white text-base">{cat.title}</h3>
+ <h3 className="font-bold text-[var(--ink)] text-base">{cat.title}</h3>
  </div>
- <p className="text-xs text-neutral-400 leading-relaxed">{cat.desc}</p>
+ <p className="text-xs text-[var(--ink-muted)] leading-relaxed">{cat.desc}</p>
  </button>
  );
  })}
@@ -194,10 +194,10 @@ export default function HelpPage() {
  <div className="mb-16">
  <div className="flex items-center justify-between mb-6">
  <div>
- <h2 className="text-2xl font-bold tracking-tight text-white">
+ <h2 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
  Domande Frequenti
  </h2>
- <p className="text-sm text-neutral-400 mt-1">
+ <p className="text-sm text-[var(--ink-muted)] mt-1">
  {selectedCategory
  ? `Filtrato per: ${CATEGORIES.find((c) => c.id === selectedCategory)?.title}`
  : "Le risposte alle domande più comuni poste dalla nostra community"}
@@ -214,9 +214,9 @@ export default function HelpPage() {
  </div>
 
  {filteredFaqs.length === 0 ? (
- <div className="rounded-2xl border border-white/10 bg-neutral-900/50 p-8 text-center text-neutral-400">
- <HelpCircle size={32} className="mx-auto mb-3 text-neutral-500" />
- <p className="font-medium text-white">Nessun risultato trovato</p>
+ <div className="rounded-2xl border border-white/10 bg-neutral-900/50 p-8 text-center text-[var(--ink-muted)]">
+ <HelpCircle size={32} className="mx-auto mb-3 text-[var(--ink-faint)]" />
+ <p className="font-medium text-[var(--ink)]">Nessun risultato trovato</p>
  <p className="text-xs mt-1">Prova a cambiare termine di ricerca o esplora le categorie sopra.</p>
  </div>
  ) : (
@@ -231,12 +231,12 @@ export default function HelpPage() {
  <button
  type="button"
  onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
- className="flex w-full items-center justify-between p-4 sm:p-5 text-start font-semibold text-sm sm:text-base text-white hover:bg-white/[0.03] transition-colors"
+ className="flex w-full items-center justify-between p-4 sm:p-5 text-start font-semibold text-sm sm:text-base text-[var(--ink)] hover:bg-white/[0.03] transition-colors"
  >
  <span className="pe-4">{faq.q}</span>
  <ChevronDown
  size={18}
- className={`shrink-0 text-neutral-400 transition-transform ${
+ className={`shrink-0 text-[var(--ink-muted)] transition-transform ${
  isOpen ? "rotate-180 text-brand-400" : ""
  }`}
  />
@@ -256,7 +256,7 @@ export default function HelpPage() {
  {/* Banner di contatto rapido / Assistenza Umana */}
  <div className="rounded-3xl border border-brand-500/20 bg-gradient-to-br from-brand-950/40 via-neutral-900 to-purple-950/30 p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
  <div className="max-w-xl text-center md:text-left">
- <h3 className="text-xl sm:text-2xl font-bold text-white">
+ <h3 className="text-xl sm:text-2xl font-bold text-[var(--ink)]">
  Non hai trovato quello che cerchi?
  </h3>
  <p className="mt-2 text-sm text-neutral-300 leading-relaxed">
@@ -266,14 +266,14 @@ export default function HelpPage() {
  <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
  <Link
  href="/contact"
- className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-400 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/25 transition-colors active:scale-[0.98]"
+ className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-400 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/25 transition-colors active:scale-[0.98]"
  >
  <MessageSquare size={16} />
  <span>Contatta il Supporto</span>
  </Link>
  <Link
  href="/#prezzi"
- className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors active:scale-[0.98]"
+ className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-5 py-3 text-sm font-semibold text-[var(--ink)] transition-colors active:scale-[0.98]"
  >
  <span>Vedi Piani</span>
  <ArrowRight size={14} />

@@ -157,13 +157,13 @@ export default function SignupPage() {
  priority
  />
  </div>
- <span className="text-lg font-bold tracking-tight text-white group-hover:text-brand-300 transition-colors">
+ <span className="text-lg font-bold tracking-tight text-[var(--ink)] group-hover:text-brand-300 transition-colors">
  AgentCloud
  </span>
  </Link>
  <Link
  href="/"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 hover:bg-white/10 hover:text-white transition-colors shadow-sm"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors shadow-sm"
  >
  <Home size={13} />
  <span>Home</span>
@@ -172,10 +172,10 @@ export default function SignupPage() {
 
  {/* Card centrale in stile dark glassmorphic AgentCloud */}
  <div className="relative z-content w-full max-w-md rounded-2xl border border-white/10 bg-neutral-900/70 p-7 shadow-2xl backdrop-blur-2xl sm:p-9">
- <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+ <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)] mb-2">
  {a.signup.title}
  </h1>
- <p className="text-xs sm:text-sm text-neutral-400 mb-6">
+ <p className="text-xs sm:text-sm text-[var(--ink-muted)] mb-6">
  Inizia in 5 minuti: crea il tuo account gratuito.
  </p>
 
@@ -184,10 +184,10 @@ export default function SignupPage() {
  type="button"
  onClick={handleGoogle}
  disabled={googleLoading}
- className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-700 text-white py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+ className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-700 text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
  >
  {googleLoading ? (
- <Loader2 size={16} className="animate-spin text-neutral-400" />
+ <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
  ) : (
  <BrandLogo slug="google" size={17} />
  )}
@@ -197,7 +197,7 @@ export default function SignupPage() {
  {/* Divisore */}
  <div className="relative my-6 flex items-center justify-center">
  <div className="w-full border-t border-white/10" />
- <span className="absolute bg-secondary-950 px-3 text-xs font-semibold text-neutral-400 rounded-full border border-white/10">
+ <span className="absolute bg-secondary-950 px-3 text-xs font-semibold text-[var(--ink-muted)] rounded-full border border-white/10">
  oppure
  </span>
  </div>
@@ -256,7 +256,7 @@ export default function SignupPage() {
  value={name}
  onChange={(e) => setName(e.target.value)}
  placeholder="Gabriele Forestieri"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
@@ -275,7 +275,7 @@ export default function SignupPage() {
  value={email}
  onChange={(e) => setEmail(e.target.value)}
  placeholder="tu@azienda.it"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
@@ -294,21 +294,21 @@ export default function SignupPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder="Minimo 8 caratteri"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
  <button
  type="submit"
  disabled={loading || !name || !email || !password}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
  >
  {loading ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
  {a.signup.submit}
  </button>
  </form>
 
- <p className="mt-6 text-center text-sm text-neutral-400">
+ <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
  {a.signup.prompt}{" "}
  <Link
  href="/login"

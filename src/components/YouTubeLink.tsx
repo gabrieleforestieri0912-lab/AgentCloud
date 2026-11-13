@@ -114,14 +114,14 @@ export default function YouTubeLink({ url, label }: { url: string; label: string
  // eslint-disable-next-line @next/next/no-img-element
  <img src={video.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover" />
  ) : null}
- <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 text-white opacity-80 transition-opacity group-hover:opacity-100">
+ <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 text-[var(--ink)] opacity-80 transition-opacity group-hover:opacity-100">
  <Play size={16} fill="currentColor" />
  </span>
  </span>
  <span className="min-w-0 flex-1">
- <span className="block truncate text-sm font-semibold text-white">{video.title}</span>
+ <span className="block truncate text-sm font-semibold text-[var(--ink)]">{video.title}</span>
  {video.author ? (
- <span className="mt-0.5 block truncate text-xs text-neutral-400">
+ <span className="mt-0.5 block truncate text-xs text-[var(--ink-muted)]">
  {video.author} · YouTube
  </span>
  ) : null}

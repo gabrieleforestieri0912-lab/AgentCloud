@@ -229,11 +229,11 @@ export default function AgentSkillsTab({
  if (items.length === 0) {
  return (
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-10 text-center">
- <p className="text-base font-bold text-white">{dict.noRecommended}</p>
- <p className="mx-auto mt-2 max-w-md text-sm text-neutral-400">{dict.noRecommendedBody}</p>
+ <p className="text-base font-bold text-[var(--ink)]">{dict.noRecommended}</p>
+ <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-muted)]">{dict.noRecommendedBody}</p>
  <Link
  href="/skills"
- className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <Sparkles size={15} /> {dict.detail}
  </Link>
@@ -245,21 +245,21 @@ export default function AgentSkillsTab({
  <div>
  <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
  <div>
- <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+ <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <Sparkles size={18} className="text-brand-400" />
  {dict.agentTabTitle}
  </h2>
- <p className="mt-1.5 max-w-2xl text-sm leading-6 text-neutral-400">
+ <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">
  {dict.agentTabBody}
  </p>
  </div>
- <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-neutral-400">
+ <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">
  {installedCount} {dict.enabledSkills.toLowerCase()}
  </span>
  </div>
 
  {!signedIn && (
- <p className="mb-4 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm text-neutral-400">
+ <p className="mb-4 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm text-[var(--ink-muted)]">
  {dict.missingIntegrationsBody}
  </p>
  )}
@@ -274,7 +274,7 @@ export default function AgentSkillsTab({
  <Search
  size={15}
  aria-hidden="true"
- className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-neutral-500"
+ className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]"
  />
  <input
  type="search"
@@ -282,12 +282,12 @@ export default function AgentSkillsTab({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={dict.agentTabSearch}
  aria-label={dict.agentTabSearchLabel}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 ps-9 pe-3 text-sm font-semibold text-white placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 ps-9 pe-3 text-sm font-semibold text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 
  {visibleItems.length === 0 ? (
- <p className="py-6 text-center text-sm font-bold text-white">{dict.agentTabNoResults}</p>
+ <p className="py-6 text-center text-sm font-bold text-[var(--ink)]">{dict.agentTabNoResults}</p>
  ) : (
  <div className="space-y-4">
  {visibleItems.map((plugin) => {
@@ -314,7 +314,7 @@ export default function AgentSkillsTab({
  </span>
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-2">
- <h3 className="font-bold text-white">{plugin.name}</h3>
+ <h3 className="font-bold text-[var(--ink)]">{plugin.name}</h3>
  <span
  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
  plugin.fit === "primary"
@@ -324,26 +324,26 @@ export default function AgentSkillsTab({
  >
  {plugin.fit === "primary" ? dict.agentTabPrimary : dict.agentTabSecondary}
  </span>
- <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold text-neutral-400">
+ <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {plugin.skillCount}
  </span>
  </div>
- <p className="mt-1 text-sm text-neutral-400">{plugin.tagline}</p>
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">{plugin.tagline}</p>
  {plugin.rationale && (
- <p className="mt-1 text-xs leading-5 text-neutral-500">{plugin.rationale}</p>
+ <p className="mt-1 text-xs leading-5 text-[var(--ink-faint)]">{plugin.rationale}</p>
  )}
  </div>
  <div className="flex shrink-0 items-center gap-2">
  <Link
  href={`/plugins/${plugin.slug}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
  >
  {dict.detail} <ArrowRight size={12} />
  </Link>
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={`${dict.download} ${plugin.name}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
  >
  <Download size={12} /> .zip
  </a>
@@ -353,11 +353,11 @@ export default function AgentSkillsTab({
  {/* Integrazioni mancanti: il flusso guidato */}
  {(missingRequired.length > 0 || comingSoonRequired.length > 0) && (
  <div className="mt-4 rounded-xl border border-white/5 bg-white/[0.02] p-4">
- <p className="flex items-center gap-1.5 text-xs font-bold text-white">
+ <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink)]">
  <AlertTriangle size={12} className="text-amber-400" />
  {dict.missingIntegrations}
  </p>
- <p className="mt-1 text-xs leading-5 text-neutral-500">
+ <p className="mt-1 text-xs leading-5 text-[var(--ink-faint)]">
  {dict.missingIntegrationsBody}
  </p>
  <div className="mt-3 space-y-2">
@@ -372,14 +372,14 @@ export default function AgentSkillsTab({
  <BrandLogo slug={i.brand} size={16} />
  </span>
  <span className="min-w-0 flex-1">
- <span className="block text-xs font-bold text-white">{i.name}</span>
- <span className="block text-[11px] leading-4 text-neutral-500">
+ <span className="block text-xs font-bold text-[var(--ink)]">{i.name}</span>
+ <span className="block text-[11px] leading-4 text-[var(--ink-faint)]">
  {i.rationale}
  </span>
  </span>
  <Link
  href="/dashboard/integrations"
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-[11px] font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.connectInTwoMinutes}
  </Link>
@@ -395,12 +395,12 @@ export default function AgentSkillsTab({
  </span>
  <span className="min-w-0 flex-1">
  <span className="flex items-center gap-1.5">
- <span className="text-xs font-bold text-white">{i.name}</span>
+ <span className="text-xs font-bold text-[var(--ink)]">{i.name}</span>
  <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
  {dict.arriving}
  </span>
  </span>
- <span className="mt-0.5 block text-[11px] leading-4 text-neutral-500">
+ <span className="mt-0.5 block text-[11px] leading-4 text-[var(--ink-faint)]">
  {dict.degradedModeBody}
  </span>
  </span>
@@ -436,7 +436,7 @@ export default function AgentSkillsTab({
  >
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-2">
- <p className="text-sm font-bold text-white">{skill.name}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{skill.name}</p>
  <RiskBadge risk={skill.risk_level} dict={dict} />
  {skill.installed && (
  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
@@ -444,7 +444,7 @@ export default function AgentSkillsTab({
  </span>
  )}
  </div>
- <p className="mt-1 text-xs leading-5 text-neutral-500">
+ <p className="mt-1 text-xs leading-5 text-[var(--ink-faint)]">
  {skill.description}
  </p>
  </div>
@@ -472,7 +472,7 @@ export default function AgentSkillsTab({
  onClick={() => handleRemove(plugin, skill.slug)}
  disabled={busy === skill.slug}
  title={dict.removeSkill}
- className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-neutral-800 text-neutral-500 transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-neutral-800 text-[var(--ink-faint)] transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
  >
  <Trash2 size={13} />
  </button>
@@ -482,7 +482,7 @@ export default function AgentSkillsTab({
  type="button"
  onClick={() => handleInstall(plugin, skill.slug)}
  disabled={busy === skill.slug}
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-400 disabled:opacity-50"
+ className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 disabled:opacity-50"
  >
  <Plus size={12} /> {dict.installSkill}
  </button>
@@ -497,7 +497,7 @@ export default function AgentSkillsTab({
  type="button"
  onClick={() => handleInstallAll(plugin)}
  disabled={pendingInstall}
- className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10 disabled:opacity-50"
+ className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/10 disabled:opacity-50"
  >
  {pendingInstall ? (
  <>

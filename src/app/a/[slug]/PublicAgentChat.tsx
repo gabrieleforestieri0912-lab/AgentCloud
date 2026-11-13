@@ -304,11 +304,11 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <header className="border-b border-white/5 bg-neutral-900/50 backdrop-blur-sm px-4 sm:px-6 py-3 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <div className="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center">
- <Bot size={18} className="text-white" />
+ <Bot size={18} className="text-[var(--ink)]" />
  </div>
  <div>
- <h1 className="text-sm font-bold text-white">{name}</h1>
- <p className="text-xs text-neutral-500">
+ <h1 className="text-sm font-bold text-[var(--ink)]">{name}</h1>
+ <p className="text-xs text-[var(--ink-faint)]">
  {dict.publicChat.poweredBy} <span className="text-brand-400">AgentCloud</span>
  </p>
  </div>
@@ -324,7 +324,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  )}
  <Link
  href="/chat"
- className="text-xs text-neutral-500 hover:text-brand-400 transition-colors hidden sm:flex items-center gap-1.5"
+ className="text-xs text-[var(--ink-faint)] hover:text-brand-400 transition-colors hidden sm:flex items-center gap-1.5"
  >
  <MessageSquare size={12} />
  AgentCloud
@@ -339,20 +339,20 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <div className="flex flex-wrap items-start justify-between gap-4">
  <div className="flex gap-3 min-w-0">
  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${agent.accent}`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={22} className="text-white" />
+ <AgentIcon icon={agent.icon} brand={agent.brand} size={22} className="text-[var(--ink)]" />
  </div>
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-1.5">
  <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-bold text-brand-300">{agent.category}</span>
- <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs font-semibold text-neutral-400">{agent.badgeLabel ?? agent.badge}</span>
- <span className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-500">
+ <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">{agent.badgeLabel ?? agent.badge}</span>
+ <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-faint)]">
  <Clock3 size={11} /> {agent.setupTime}
  </span>
  </div>
  <p className="mt-1 text-sm font-semibold leading-5 text-neutral-300 line-clamp-2 max-w-xl">{description}</p>
  <div className="mt-1.5 flex flex-wrap gap-1.5">
  {agent.integrations.map((l) => (
- <span key={l} className="rounded-full border border-white/10 bg-neutral-900 px-2 py-0.5 text-xs font-semibold text-neutral-400">
+ <span key={l} className="rounded-full border border-white/10 bg-neutral-900 px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
  {l}
  </span>
  ))}
@@ -360,8 +360,8 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  </div>
  <div className="flex flex-col items-end gap-2 shrink-0">
- <p className="text-lg font-bold leading-none text-white">{agent.price}<span className="text-xs font-semibold text-neutral-500">/mo</span></p>
- <Link href={`/agents/${slug}`} className="rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-400">
+ <p className="text-lg font-bold leading-none text-[var(--ink)]">{agent.price}<span className="text-xs font-semibold text-[var(--ink-faint)]">/mo</span></p>
+ <Link href={`/agents/${slug}`} className="rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">
  {dict.publicChat.seePricing}
  </Link>
  </div>
@@ -370,9 +370,9 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
  {kpis.map((k) => (
  <div key={k.label} className="rounded-xl border border-white/5 bg-neutral-900 px-3 py-2.5">
- <p className="text-sm font-bold leading-none text-white">{k.value}</p>
+ <p className="text-sm font-bold leading-none text-[var(--ink)]">{k.value}</p>
  <p className="text-xs font-bold text-neutral-300">{k.label}</p>
- <p className="text-[11px] font-semibold text-neutral-500">{k.sub}</p>
+ <p className="text-[11px] font-semibold text-[var(--ink-faint)]">{k.sub}</p>
  </div>
  ))}
  </div>
@@ -391,20 +391,20 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {/* Hero vuoto — non solo icona */}
  <div className="flex flex-col items-center text-center">
  <div className="w-14 h-14 bg-brand-500 rounded-2xl flex items-center justify-center shadow-lg shadow-brand-500/20">
- <Bot size={28} className="text-white" />
+ <Bot size={28} className="text-[var(--ink)]" />
  </div>
- <h2 className="mt-3 text-lg font-bold text-white">{name}</h2>
- <p className="mt-1 text-sm text-neutral-400 max-w-md">{description}</p>
+ <h2 className="mt-3 text-lg font-bold text-[var(--ink)]">{name}</h2>
+ <p className="mt-1 text-sm text-[var(--ink-muted)] max-w-md">{description}</p>
  <div className="mt-3 flex items-center gap-2 px-3 py-1.5 bg-neutral-900 rounded-full border border-white/5">
  <Sparkles size={12} className="text-brand-400" />
- <span className="text-xs font-semibold text-neutral-500">{dict.publicChat.askMe}</span>
+ <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.publicChat.askMe}</span>
  </div>
  </div>
 
  {/* Sample prompts — riempie lo spazio, rende marketplace usabile */}
  {samplePrompts.length > 0 && (
  <div>
- <p className="text-xs font-bold text-neutral-500 mb-2">
+ <p className="text-xs font-bold text-[var(--ink-faint)] mb-2">
  {dict.publicChat.tryPrompts}
  </p>
  <div className="grid gap-2 sm:grid-cols-1">
@@ -428,7 +428,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {agent && enrichment && (
  <div className="grid gap-4 sm:grid-cols-2">
  <div className="rounded-xl border border-white/5 bg-neutral-900 p-4">
- <p className="flex items-center gap-1.5 text-xs font-bold text-neutral-500">
+ <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-faint)]">
  <CheckCircle2 size={12} className="text-brand-400" /> {dict.publicChat.whatItDoes}
  </p>
  <ul className="mt-3 space-y-2">
@@ -444,7 +444,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </Link>
  </div>
  <div className="rounded-xl border border-white/5 bg-neutral-900 p-4">
- <p className="flex items-center gap-1.5 text-xs font-bold text-neutral-500">
+ <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-faint)]">
  <Plug size={12} className="text-purple-400" /> {dict.publicChat.integrationsLabel}
  </p>
  <div className="mt-3 flex flex-wrap gap-1.5">
@@ -454,10 +454,10 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </span>
  ))}
  </div>
- <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
+ <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-faint)]">
  <ShieldCheck size={12} className="text-emerald-400" /> {dict.publicChat.secureOauth}
  </p>
- <p className="mt-1 text-xs leading-4 text-neutral-500">
+ <p className="mt-1 text-xs leading-4 text-[var(--ink-faint)]">
  {dict.publicChat.encryptedTokens}
  </p>
  </div>
@@ -468,14 +468,14 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {enrichment?.transcript && enrichment.transcript.length > 0 && (
  <div className="rounded-xl border border-white/5 bg-neutral-900 overflow-hidden">
  <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
- <p className="text-xs font-bold text-neutral-500">{dict.publicChat.conversationPreview}</p>
- <span className="text-xs font-semibold text-neutral-500">{dict.publicChat.realExample}</span>
+ <p className="text-xs font-bold text-[var(--ink-faint)]">{dict.publicChat.conversationPreview}</p>
+ <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.publicChat.realExample}</span>
  </div>
  <div className="p-4 space-y-2 bg-neutral-950/50">
  {enrichment.transcript.slice(0, 2).map((turn, i) => (
  <div key={i} className={`flex gap-2 ${turn.role === "user" ? "justify-end" : ""}`}>
  <div
- className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-white rounded-br-md" : "bg-neutral-800 border border-white/5 text-neutral-200 rounded-bl-md"}`}
+ className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "bg-neutral-800 border border-white/5 text-neutral-200 rounded-bl-md"}`}
  >
  {turn.text}
  {turn.meta && <p className="mt-1 font-mono text-[11px] opacity-60">↳ {turn.meta}</p>}
@@ -487,7 +487,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  )}
 
  {/* Security strip */}
- <div className="rounded-xl border border-white/5 bg-neutral-900 px-4 py-3 flex flex-wrap gap-3 text-xs font-semibold text-neutral-400">
+ <div className="rounded-xl border border-white/5 bg-neutral-900 px-4 py-3 flex flex-wrap gap-3 text-xs font-semibold text-[var(--ink-muted)]">
  <span className="inline-flex items-center gap-1.5">
  <ShieldCheck size={12} className="text-emerald-400" /> GDPR
  </span>
@@ -513,7 +513,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <div key={i} className={`flex items-start gap-3 ${msg.role === "user" ? "justify-end" : ""}`}>
  {msg.role === "assistant" && (
  <div className="w-8 h-8 rounded-xl bg-brand-500 flex items-center justify-center shrink-0 shadow-lg shadow-brand-500/10">
- <Bot size={14} className="text-white" />
+ <Bot size={14} className="text-[var(--ink)]" />
  </div>
  )}
  <div className={`max-w-[80%] sm:max-w-[70%]`}>
@@ -523,7 +523,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  )}
  <div
- className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-white rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "bg-neutral-800 border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"}`}
+ className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "bg-neutral-800 border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"}`}
  >
  {msg.content ? (
  msg.role === "assistant" ? (
@@ -587,7 +587,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  aria-label={accountTooltip ?? undefined}
  >
  {/* Fallback icona: resta visibile se l'avatar non carica. */}
- <User size={14} className="text-white" />
+ <User size={14} className="text-[var(--ink)]" />
  {accountAvatarUrl && (
  // eslint-disable-next-line @next/next/no-img-element
  <img
@@ -626,12 +626,12 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <p className="text-xs font-semibold text-amber-300">
  {t(dict.paywallModal.remaining, { count: String(usedCount) })} — {dict.paywallModal.limitReached}
  </p>
- <button onClick={() => setPaywallOpen(true)} className="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white hover:bg-amber-400">
+ <button onClick={() => setPaywallOpen(true)} className="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-amber-400">
  {dict.paywallModal.subscribe}
  </button>
  </div>
  ) : usedCount > 0 ? (
- <p className="mb-2 text-xs text-neutral-500">{t(dict.paywallModal.remaining, { count: String(usedCount) })}</p>
+ <p className="mb-2 text-xs text-[var(--ink-faint)]">{t(dict.paywallModal.remaining, { count: String(usedCount) })}</p>
  ) : null}
  <div className="flex items-end gap-2 bg-neutral-800 rounded-2xl border border-white/5 px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
  <AttachPlusButton labels={attachLabels} disabled={isRunning || isLimitReached} onPick={handleFileUpload} />
@@ -643,14 +643,14 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  onPaste={attach.makePaste(attachLabels)}
  placeholder={isLimitReached ? dict.paywallModal.limitReached : t(dict.publicChat.messagePlaceholder, { name })}
  rows={1}
- className="flex-1 bg-transparent text-sm text-white placeholder-neutral-500 resize-none outline-none min-h-6 max-h-30 leading-relaxed"
+ className="flex-1 bg-transparent text-sm text-[var(--ink)] placeholder-neutral-500 resize-none outline-none min-h-6 max-h-30 leading-relaxed"
  style={{ fieldSizing: "content" } as React.CSSProperties}
  disabled={isRunning || isLimitReached}
  />
  <button
  onClick={() => void sendMessage()}
  disabled={(!input.trim() && attach.attachments.length === 0) || isRunning || isLimitReached}
- className="w-9 h-9 rounded-xl flex items-center justify-center bg-brand-500 text-white hover:bg-brand-400 disabled:bg-neutral-700 disabled:text-neutral-500 transition-colors shrink-0 disabled:cursor-not-allowed"
+ className="w-9 h-9 rounded-xl flex items-center justify-center bg-brand-500 text-[var(--ink)] hover:bg-brand-400 disabled:bg-neutral-700 disabled:text-[var(--ink-faint)] transition-colors shrink-0 disabled:cursor-not-allowed"
  >
  {isRunning ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
  </button>

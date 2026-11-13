@@ -69,8 +69,8 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  <Plug size={18} />
  </div>
  <div>
- <h2 className="text-sm font-bold text-white">{dict.agentIntegrations.integrations}</h2>
- <p className="text-xs font-semibold text-neutral-500">
+ <h2 className="text-sm font-bold text-[var(--ink)]">{dict.agentIntegrations.integrations}</h2>
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {dict.agentIntegrations.connectToolsDesc}
  </p>
  </div>
@@ -98,10 +98,10 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  return (
  <div key={label} className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${connected ? "border-emerald-500/30 bg-emerald-500/5" : "border-white/5 bg-neutral-800/60"}`}>
  <span className="flex items-center gap-2">
- <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${connected ? "bg-emerald-500/15 text-emerald-400" : "bg-white/5 text-neutral-400"}`}>
+ <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${connected ? "bg-emerald-500/15 text-emerald-400" : "bg-white/5 text-[var(--ink-muted)]"}`}>
  {connected ? <CheckCircle2 size={16} /> : <Plug size={16} />}
  </span>
- <span className="text-sm font-bold text-white">{label}</span>
+ <span className="text-sm font-bold text-[var(--ink)]">{label}</span>
  {connected && <span className="text-xs font-bold text-emerald-400">· {dict.agentIntegrations.connected}</span>}
  </span>
  {connected ? (
@@ -127,12 +127,12 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  }}
  placeholder="tuo-negozio.myshopify.com"
  aria-invalid={shopifyError}
- className={`w-44 rounded-full border bg-neutral-900 px-3 py-1 text-xs text-white placeholder-neutral-500 focus:outline-none ${shopifyError ? "border-red-500/60" : "border-white/10 focus:border-brand-500"}`}
+ className={`w-44 rounded-full border bg-neutral-900 px-3 py-1 text-xs text-[var(--ink)] placeholder-neutral-500 focus:outline-none ${shopifyError ? "border-red-500/60" : "border-white/10 focus:border-brand-500"}`}
  />
  <button
  type="button"
  onClick={connectShopify}
- className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white hover:bg-brand-400"
+ className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.agentIntegrations.connect} <ArrowRight size={12} />
  </button>
@@ -147,13 +147,13 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  <button
  type="button"
  onClick={() => setShopifyOpen(true)}
- className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white hover:bg-brand-400"
+ className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.agentIntegrations.connect} <ArrowRight size={12} />
  </button>
  )
  ) : (
- <Link href={href} className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-white hover:bg-brand-400">
+ <Link href={href} className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">
  {dict.agentIntegrations.connect} <ArrowRight size={12} />
  </Link>
  )}
@@ -161,7 +161,7 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  );
  })}
  </div>
- <p className="mt-3 text-xs leading-5 text-neutral-500">
+ <p className="mt-3 text-xs leading-5 text-[var(--ink-faint)]">
  {dict.agentIntegrations.configureNote}
  </p>
  </div>

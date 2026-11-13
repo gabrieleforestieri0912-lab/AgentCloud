@@ -96,14 +96,14 @@ export default async function SolutionPage({
  <div className="relative mx-auto max-w-4xl">
  <Link
  href="/"
- className="mb-8 inline-flex text-sm font-semibold text-neutral-400 hover:text-white"
+ className="mb-8 inline-flex text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  &larr; {dict.about.backHome}
  </Link>
  <span className="inline-block rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1 text-xs font-bold text-brand-300">
  {content.badge}
  </span>
- <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="mt-5 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {content.title}{" "}
  <span className="text-brand-400">
  {content.titleAccent}
@@ -115,13 +115,13 @@ export default async function SolutionPage({
  <div className="mt-8 flex flex-wrap gap-4">
  <Link
  href="/signup"
- className="rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400"
+ className="rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400"
  >
  {content.ctaPrimary}
  </Link>
  <Link
  href="/contact"
- className="rounded-full border border-white/15 px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-white/30 hover:text-white"
+ className="rounded-full border border-white/15 px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-white/30 hover:text-[var(--ink)]"
  >
  {content.ctaSecondary}
  </Link>
@@ -132,10 +132,10 @@ export default async function SolutionPage({
  <div className="relative mx-auto max-w-4xl px-4 pb-24 sm:px-6 lg:px-8">
  {/* Il problema */}
  <section className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
- <h2 className="text-2xl font-bold text-white">
+ <h2 className="text-2xl font-bold text-[var(--ink)]">
  {content.challengeTitle}
  </h2>
- <p className="mt-3 text-neutral-400">{content.challengeText}</p>
+ <p className="mt-3 text-[var(--ink-muted)]">{content.challengeText}</p>
  <ul className="mt-5 flex flex-col gap-3">
  {content.challengePoints.map((point) => (
  <li key={point} className="flex items-start gap-3 text-sm text-neutral-300">
@@ -150,7 +150,7 @@ export default async function SolutionPage({
 
  {/* Come funziona */}
  <section className="mt-16">
- <h2 className="text-2xl font-bold text-white">{content.stepsTitle}</h2>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{content.stepsTitle}</h2>
  <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
  {content.steps.map((step, index) => (
  <li
@@ -160,10 +160,10 @@ export default async function SolutionPage({
  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-300">
  {index + 1}
  </span>
- <h3 className="mt-4 text-base font-bold text-white">
+ <h3 className="mt-4 text-base font-bold text-[var(--ink)]">
  {step.title}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">{step.text}</p>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{step.text}</p>
  </li>
  ))}
  </ol>
@@ -171,7 +171,7 @@ export default async function SolutionPage({
 
  {/* Funzionalità */}
  <section className="mt-16">
- <h2 className="text-2xl font-bold text-white">
+ <h2 className="text-2xl font-bold text-[var(--ink)]">
  {content.featuresTitle}
  </h2>
  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -180,10 +180,10 @@ export default async function SolutionPage({
  key={feature.title}
  className="rounded-2xl border border-white/5 bg-white/[0.02] p-5"
  >
- <h3 className="text-sm font-bold text-white">
+ <h3 className="text-sm font-bold text-[var(--ink)]">
  {feature.title}
  </h3>
- <p className="mt-2 text-sm text-neutral-400">{feature.text}</p>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{feature.text}</p>
  </div>
  ))}
  </div>
@@ -191,10 +191,10 @@ export default async function SolutionPage({
 
  {/* Integrazioni */}
  <section className="mt-16 rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
- <h2 className="text-xl font-bold text-white">
+ <h2 className="text-xl font-bold text-[var(--ink)]">
  {content.integrationsTitle}
  </h2>
- <p className="mt-3 text-neutral-400">{content.integrationsText}</p>
+ <p className="mt-3 text-[var(--ink-muted)]">{content.integrationsText}</p>
  <div className="mt-5 flex flex-wrap gap-2">
  {content.integrations.map((name) => (
  <span
@@ -210,10 +210,10 @@ export default async function SolutionPage({
  {/* Agenti collegati */}
  {relatedAgents.length > 0 && (
  <section className="mt-16">
- <h2 className="text-2xl font-bold text-white">
+ <h2 className="text-2xl font-bold text-[var(--ink)]">
  {content.agentsTitle}
  </h2>
- <p className="mt-3 text-neutral-400">{content.agentsText}</p>
+ <p className="mt-3 text-[var(--ink-muted)]">{content.agentsText}</p>
  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
  {relatedAgents.map((agent) => (
  <Link
@@ -224,13 +224,13 @@ export default async function SolutionPage({
  <span
  className={`flex h-10 w-10 items-center justify-center rounded-xl ${agent.accent} shadow-sm`}
  >
- <AgentIcon icon={agent.icon} brand={agent.brand} size={18} className="text-white" />
+ <AgentIcon icon={agent.icon} brand={agent.brand} size={18} className="text-[var(--ink)]" />
  </span>
- <h3 className="mt-4 flex items-center gap-1 text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
+ <h3 className="mt-4 flex items-center gap-1 text-sm font-bold text-[var(--ink)] group-hover:text-brand-300 transition-colors">
  {agent.name}
  <ArrowRight size={13} className="opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100" />
  </h3>
- <p className="mt-2 text-sm text-neutral-400">
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {agent.description}
  </p>
  </Link>
@@ -241,21 +241,21 @@ export default async function SolutionPage({
 
  {/* FAQ */}
  <section className="mt-16">
- <h2 className="text-2xl font-bold text-white">{content.faqTitle}</h2>
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{content.faqTitle}</h2>
  <div className="mt-6 flex flex-col gap-3">
  {content.faq.map((item) => (
  <details
  key={item.q}
  className="group rounded-2xl border border-white/5 bg-white/[0.02] p-5 open:border-white/10"
  >
- <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white">
+ <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[var(--ink)]">
  {item.q}
  <ChevronRight
  size={16}
- className="shrink-0 text-neutral-500 transition-transform group-open:rotate-90"
+ className="shrink-0 text-[var(--ink-faint)] transition-transform group-open:rotate-90"
  />
  </summary>
- <p className="mt-3 text-sm leading-relaxed text-neutral-400">
+ <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
  {item.a}
  </p>
  </details>
@@ -265,20 +265,20 @@ export default async function SolutionPage({
 
  {/* CTA finale */}
  <section className="mt-16 rounded-2xl border border-brand-500/20 bg-brand-500/[0.04] p-6 text-center sm:p-8">
- <h2 className="text-2xl font-bold text-white">{content.ctaTitle}</h2>
- <p className="mx-auto mt-3 max-w-xl text-neutral-400">
+ <h2 className="text-2xl font-bold text-[var(--ink)]">{content.ctaTitle}</h2>
+ <p className="mx-auto mt-3 max-w-xl text-[var(--ink-muted)]">
  {content.ctaText}
  </p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
  <Link
  href="/signup"
- className="rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {content.ctaPrimary}
  </Link>
  <Link
  href="/contact"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-white/30 hover:text-white"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-white/30 hover:text-[var(--ink)]"
  >
  <MessagesSquare size={15} />
  {content.ctaSecondary}

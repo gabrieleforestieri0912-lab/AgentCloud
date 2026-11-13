@@ -170,7 +170,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px]">
  <Link
  href="/agents"
- className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-xs font-bold tracking-wide text-neutral-300 backdrop-blur transition-colors hover:border-white/20 hover:text-white"
+ className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-xs font-bold tracking-wide text-neutral-300 backdrop-blur transition-colors hover:border-white/20 hover:text-[var(--ink)]"
  >
  <ArrowLeft size={13} />
  {dict.agentDetail.backToMarketplace}
@@ -179,15 +179,15 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div>
  <div className="flex flex-wrap items-center gap-3">
  <div className={`flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg ${agent.accent}`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={26} className="text-white" />
+ <AgentIcon icon={agent.icon} brand={agent.brand} size={26} className="text-[var(--ink)]" />
  </div>
  <div className="flex flex-wrap items-center gap-2">
  <span className="rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-300">{agent.category}</span>
  <span className="rounded-full border border-white/10 bg-neutral-900/70 px-3 py-1 text-xs font-bold text-neutral-300">
  {agent.badgeLabel ?? agent.badge}
  </span>
- <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-neutral-400">
- <Clock3 size={12} className="text-neutral-500" />
+ <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">
+ <Clock3 size={12} className="text-[var(--ink-faint)]" />
  {agent.setupTime}
  </span>
  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-300">
@@ -195,18 +195,18 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </span>
  </div>
  </div>
- <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+ <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {agent.name}
  <span className="mt-2 block text-brand-400 text-2xl font-semibold tracking-tight sm:text-3xl">
  {agent.description}
  </span>
  </h1>
  <p className="mt-4 max-w-3xl text-base leading-7 text-neutral-300">{agent.longDescription}</p>
- <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-neutral-500">
+ <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--ink-faint)]">
  <Users size={13} className="text-brand-400" />
  {t(dict.agentDetail.forIndustry, { industry: agent.industry })}
  <span className="h-3 w-px bg-white/10" />
- <span className="inline-flex items-center gap-1 text-neutral-400">
+ <span className="inline-flex items-center gap-1 text-[var(--ink-muted)]">
  <Shield size={12} className="text-emerald-400" />
  {dict.agentDetail.gdprNote}
  </span>
@@ -214,9 +214,9 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
  {enrichment.kpis.map((k) => (
  <div key={k.label} className="rounded-xl border border-white/5 bg-neutral-900/70 px-3 py-3 backdrop-blur">
- <p className="text-lg font-bold leading-none text-white">{k.value}</p>
+ <p className="text-lg font-bold leading-none text-[var(--ink)]">{k.value}</p>
  <p className="mt-1 text-xs font-bold text-neutral-200">{k.label}</p>
- <p className="text-[11px] font-semibold leading-tight text-neutral-500">{k.sub}</p>
+ <p className="text-[11px] font-semibold leading-tight text-[var(--ink-faint)]">{k.sub}</p>
  </div>
  ))}
  </div>
@@ -225,7 +225,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  isOwned ? (
  <Link
  href={`/chat?agent=${agent.slug}`}
- className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-400"
+ className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-emerald-500/20 hover:bg-emerald-400"
  >
  {dict.agentDetail.openInChat} <ArrowRight size={16} />
  </Link>
@@ -234,14 +234,14 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <AddToCartButton slug={agent.slug} />
  <Link
  href={`/chat?agent=${agent.slug}`}
- className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-white hover:bg-white/5"
+ className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-6 py-3 text-sm font-bold text-[var(--ink)] hover:bg-white/5"
  >
  {dict.agentDetail.tryInChat} <MessagesSquare size={16} />
  </Link>
  </>
  )
  ) : (
- <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-7 py-3 text-sm font-bold text-neutral-500">
+ <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-7 py-3 text-sm font-bold text-[var(--ink-faint)]">
  {dict.common.comingSoon}
  </span>
  )}
@@ -252,7 +252,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {dict.agentDetail.talkToUs}
  </Link>
  </div>
- <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-neutral-500">
+ <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--ink-faint)]">
  <span>{dict.agentDetail.worksWith}</span>
  <span className="inline-flex flex-wrap gap-1.5">
  {agent.integrations.map((l) => (
@@ -272,22 +272,22 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <Rocket size={16} />
  </span>
  <div>
- <p className="text-sm font-bold text-white">{pricingNotes.includes}</p>
- <p className="text-xs font-semibold text-neutral-500">{pricingNotes.billedMonthly}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{pricingNotes.includes}</p>
+ <p className="text-xs font-semibold text-[var(--ink-faint)]">{pricingNotes.billedMonthly}</p>
  </div>
  </div>
- <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-neutral-400">
+ <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-[var(--ink-muted)]">
  {pricingNotes.setupLabel}: {agent.setupTime}
  </span>
  </div>
  <div className="mt-4 flex items-baseline gap-2">
- <p className="text-4xl font-bold tracking-tight text-white">{agent.price}</p>
- <span className="text-sm font-bold text-neutral-500">{pricingNotes.perMonth}</span>
+ <p className="text-4xl font-bold tracking-tight text-[var(--ink)]">{agent.price}</p>
+ <span className="text-sm font-bold text-[var(--ink-faint)]">{pricingNotes.perMonth}</span>
  <span className="ms-auto inline-flex items-center gap-1 rounded-full bg-neutral-800 px-3 py-1 text-xs font-bold text-neutral-300">
  <Timer size={12} /> {agent.setupTime}
  </span>
  </div>
- <p className="mt-1 text-xs font-semibold text-neutral-500">
+ <p className="mt-1 text-xs font-semibold text-[var(--ink-faint)]">
  {pricingNotes.support} · {pricingNotes.overage}
  </p>
  <div className="mt-4 space-y-2">
@@ -302,7 +302,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  <Link
  href={!available ? "/contact" : isOwned ? `/chat?agent=${agent.slug}` : `/chat?agent=${agent.slug}`}
- className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white ${available ? (isOwned ? "bg-emerald-500 hover:bg-emerald-400" : "bg-brand-500 hover:bg-brand-400") : "bg-neutral-800 text-neutral-500"}`}
+ className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-[var(--ink)] ${available ? (isOwned ? "bg-emerald-500 hover:bg-emerald-400" : "bg-brand-500 hover:bg-brand-400") : "bg-neutral-800 text-[var(--ink-faint)]"}`}
  >
  {available ? (isOwned ? dict.agentDetail.openInChat : dict.agentDetail.openChat) : dict.common.comingSoon} <ArrowRight size={14} />
  </Link>
@@ -312,7 +312,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  )}
  {isOwned && <p className="mt-2 text-center text-xs font-bold text-emerald-400">{dict.agentDetail.alreadyPurchased}</p>}
- <p className="mt-3 text-center text-xs font-semibold text-neutral-500">
+ <p className="mt-3 text-center text-xs font-semibold text-[var(--ink-faint)]">
  <Link href="/bundles" className="text-brand-300 hover:text-brand-200">
  {pricingNotes.bundleSave}
  </Link>{" "}
@@ -323,8 +323,8 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {bundleWithAgent && (
  <div className="rounded-2xl border border-brand-500/20 bg-neutral-900 p-4">
  <p className="text-xs font-bold text-brand-300">{dict.agentDetail.saveWithBundle}</p>
- <p className="mt-1 text-sm font-bold text-white">{bundleWithAgent.name}</p>
- <p className="line-clamp-2 text-xs font-semibold text-neutral-400">{bundleWithAgent.description}</p>
+ <p className="mt-1 text-sm font-bold text-[var(--ink)]">{bundleWithAgent.name}</p>
+ <p className="line-clamp-2 text-xs font-semibold text-[var(--ink-muted)]">{bundleWithAgent.description}</p>
  <div className="mt-3 flex flex-wrap gap-1.5">
  {bundleTeaserAgents.map((a) => (
  <span key={a.slug} className="rounded-full bg-white/5 px-2 py-1 text-xs font-semibold text-neutral-300">
@@ -333,9 +333,9 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  ))}
  </div>
  <div className="mt-3 flex items-center justify-between">
- <span className="text-sm font-bold text-white">
+ <span className="text-sm font-bold text-[var(--ink)]">
  {formatMonthlyPrice(bundleWithAgent.pricing.monthly)}
- <span className="text-xs font-semibold text-neutral-500">/mo</span>
+ <span className="text-xs font-semibold text-[var(--ink-faint)]">/mo</span>
  </span>
  <Link href={`/bundles/${bundleWithAgent.slug}`} className="rounded-full bg-white px-4 py-2 text-xs font-bold text-neutral-900 hover:bg-neutral-100">
  {dict.agentDetail.viewBundle} →
@@ -356,11 +356,11 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <ShieldCheck size={16} />
  </span>
  <div>
- <p className="text-sm font-bold text-white">{dict.agentDetail.gdprNote}</p>
- <p className="mt-1 text-xs font-semibold leading-5 text-neutral-500">{dict.agentDetail.guidedSetupNote}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.agentDetail.gdprNote}</p>
+ <p className="mt-1 text-xs font-semibold leading-5 text-[var(--ink-faint)]">{dict.agentDetail.guidedSetupNote}</p>
  <ul className="mt-2 space-y-1">
  {enrichment.security.slice(0, 3).map((s) => (
- <li key={s} className="flex gap-1.5 text-xs font-semibold leading-5 text-neutral-400">
+ <li key={s} className="flex gap-1.5 text-xs font-semibold leading-5 text-[var(--ink-muted)]">
  <CheckCircle2 size={12} className="mt-0.5 shrink-0 text-emerald-400" />
  {s}
  </li>
@@ -391,13 +391,13 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div className="space-y-6">
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
  <div className="flex flex-wrap items-center justify-between gap-3">
- <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+ <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
  <Wand2 size={16} />
  </span>
  {dict.agentDetail.whatAutomates}
  </h2>
- <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-neutral-400">
+ <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">
  {agent.tasks.length}{" "}
  {agent.tasks.length === 1
  ? dict.agentDetail.capabilitiesLabel
@@ -409,13 +409,13 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {enrichment.capabilities.map((c) => (
  <div key={c.title} className="rounded-xl border border-white/5 bg-neutral-800/60 p-4">
  <div className="flex items-start justify-between gap-3">
- <p className="text-sm font-bold text-white">{c.title}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{c.title}</p>
  <span className="shrink-0 rounded-full bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wide text-brand-300">{c.tools[0]}</span>
  </div>
- <p className="mt-1 text-sm leading-5 text-neutral-400">{c.desc}</p>
+ <p className="mt-1 text-sm leading-5 text-[var(--ink-muted)]">{c.desc}</p>
  <div className="mt-2 flex flex-wrap gap-1">
  {c.tools.slice(0, 3).map((tool) => (
- <span key={tool} className="rounded-full bg-black/30 px-2 py-0.5 font-mono text-[10px] font-semibold text-neutral-400">
+ <span key={tool} className="rounded-full bg-black/30 px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-muted)]">
  {tool}
  </span>
  ))}
@@ -426,7 +426,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
  <div className="flex flex-wrap items-center justify-between gap-3">
- <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+ <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
  <MessagesSquare size={16} />
  </span>
@@ -434,47 +434,47 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </h2>
  <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">{dict.agentDetail.realTranscript}</span>
  </div>
- <p className="mt-2 text-sm font-semibold leading-relaxed text-neutral-400">
+ <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink-muted)]">
  {t(dict.agentDetail.howItWorksDesc, { name: agent.shortName })} — {dict.agentDetail.howItWorksLiveDesc}.
  </p>
  <div className="mt-6 overflow-hidden rounded-2xl border border-white/5 bg-neutral-950">
  <div className="flex items-center justify-between border-b border-white/5 bg-neutral-900 px-4 py-3">
  <div className="flex items-center gap-2">
  <span className="h-2 w-2 rounded-full bg-emerald-400" />
- <span className="text-xs font-bold text-white">{agent.shortName}</span>
- <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs font-semibold text-neutral-400">{agent.category}</span>
+ <span className="text-xs font-bold text-[var(--ink)]">{agent.shortName}</span>
+ <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">{agent.category}</span>
  </div>
- <span className="text-xs font-semibold text-neutral-500">{dict.agentDetail.interactiveDemo}</span>
+ <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.agentDetail.interactiveDemo}</span>
  </div>
  <div className="space-y-3 p-4">
  {enrichment.transcript.map((turn, idx) => (
  <div key={idx} className={`flex gap-3 ${turn.role === "user" ? "justify-end" : ""}`}>
  {turn.role === "agent" && (
- <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${agent.accent} text-white`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={14} className="text-white" />
+ <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${agent.accent} text-[var(--ink)]`}>
+ <AgentIcon icon={agent.icon} brand={agent.brand} size={14} className="text-[var(--ink)]" />
  </span>
  )}
  <div
- className={`max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-white rounded-br-md" : "border border-white/5 bg-neutral-800 text-neutral-100 rounded-bl-md"}`}
+ className={`max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "border border-white/5 bg-neutral-800 text-neutral-100 rounded-bl-md"}`}
  >
  {turn.text}
- {turn.meta && <p className={`mt-2 font-mono text-xs ${turn.role === "user" ? "text-white/70" : "text-neutral-500"}`}>↳ {turn.meta}</p>}
+ {turn.meta && <p className={`mt-2 font-mono text-xs ${turn.role === "user" ? "text-[var(--ink)]/70" : "text-[var(--ink-faint)]"}`}>↳ {turn.meta}</p>}
  </div>
  </div>
  ))}
  </div>
  <div className="flex flex-wrap gap-2 border-t border-white/5 bg-neutral-900 px-4 py-3">
- <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-white hover:bg-brand-400">
+ <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">
  {dict.agentDetail.openChat} <ArrowRight size={12} />
  </Link>
- <span className="text-xs font-semibold leading-6 text-neutral-500">
+ <span className="text-xs font-semibold leading-6 text-[var(--ink-faint)]">
  {dict.agentDetail.tryWithData}
  </span>
  </div>
  </div>
  </div>
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+ <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/15 text-purple-400">
  <RefreshCw size={16} />
  </span>
@@ -483,10 +483,10 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
  {agent.workflow.map((step, index) => (
  <div key={step} className="relative rounded-xl border border-white/5 bg-neutral-800/60 p-4">
- <p className="mb-3 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-purple-500 text-xs font-bold text-white">
+ <p className="mb-3 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-purple-500 text-xs font-bold text-[var(--ink)]">
  {index + 1}
  </p>
- <p className="text-sm font-bold text-white">{step}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{step}</p>
  {index < agent.workflow.length - 1 && (
  <span className="absolute -end-2 top-5 hidden text-neutral-600 lg:block">
  <ArrowRight size={14} />
@@ -498,13 +498,13 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+ <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-pink-500/15 text-pink-400">
  <Sparkles size={16} />
  </span>
  {dict.agentDetail.useCases}
  </h2>
- <p className="mt-2 text-sm font-semibold leading-relaxed text-neutral-400">{t(dict.agentDetail.useCasesDesc, { name: agent.shortName })}</p>
+ <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink-muted)]">{t(dict.agentDetail.useCasesDesc, { name: agent.shortName })}</p>
  <div className="mt-4 space-y-2.5">
  {useCases.map((uc, i) => (
  <div key={i} className="flex gap-3 rounded-xl border border-white/5 bg-neutral-800/60 px-4 py-3">
@@ -523,17 +523,17 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <Star key={i} size={14} className="fill-amber-400" />
  ))}
  </div>
- <blockquote className="mt-3 text-sm font-semibold leading-6 text-white">“{enrichment.testimonial.quote}”</blockquote>
+ <blockquote className="mt-3 text-sm font-semibold leading-6 text-[var(--ink)]">“{enrichment.testimonial.quote}”</blockquote>
  <p className="mt-3 flex items-center gap-2 text-xs font-bold text-neutral-300">
- <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white">
+ <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[var(--ink)]">
  <Quote size={12} />
  </span>
  {enrichment.testimonial.author} — {enrichment.testimonial.role}
  </p>
- <p className="ms-9 text-xs font-semibold text-neutral-500">{enrichment.testimonial.company}</p>
+ <p className="ms-9 text-xs font-semibold text-[var(--ink-faint)]">{enrichment.testimonial.company}</p>
  </div>
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h3 className="flex items-center gap-2 text-sm font-bold text-white">
+ <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
  <BarChart3 size={14} className="text-brand-400" />
  {dict.agentDetail.whyThisAgent}
  </h3>
@@ -549,7 +549,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  </div>
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="flex items-center gap-2 text-xl font-bold text-white">
+ <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
  <Shield size={16} />
  </span>
@@ -565,15 +565,15 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  </div>
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
- <h2 className="text-xl font-bold text-white">{dict.agentDetail.faqTitle}</h2>
+ <h2 className="text-xl font-bold text-[var(--ink)]">{dict.agentDetail.faqTitle}</h2>
  <div className="mt-4 space-y-2">
  {faqs.map(([q, a]) => (
  <details key={q} className="group rounded-xl border border-white/5 bg-neutral-800/60 px-4 py-3">
- <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-white">
+ <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[var(--ink)]">
  {q}
- <span className="text-neutral-500 transition-transform group-open:rotate-45">+</span>
+ <span className="text-[var(--ink-faint)] transition-transform group-open:rotate-45">+</span>
  </summary>
- <p className="mt-2 text-sm leading-relaxed text-neutral-400">{a}</p>
+ <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{a}</p>
  </details>
  ))}
  </div>
@@ -599,9 +599,9 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
  <Layers size={16} />
  </span>
- <h2 className="text-xl font-bold text-white">{t(dict.agentDetail.moreIn, { category: agent.category })}</h2>
+ <h2 className="text-xl font-bold text-[var(--ink)]">{t(dict.agentDetail.moreIn, { category: agent.category })}</h2>
  </div>
- <p className="mt-1 text-sm font-semibold text-neutral-400">{dict.agentDetail.relatedDesc}</p>
+ <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">{dict.agentDetail.relatedDesc}</p>
  <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
  {relatedAgents.map((a) => (
  <AgentCard key={a.slug} agent={a} available={true} />
@@ -612,22 +612,22 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  )}
  <section className="border-t border-white/5 px-4 py-10 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-3xl text-center">
- <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{t(dict.agentDetail.readyToDeploy, { name: agent.shortName })}</h2>
- <p className="mt-3 text-base leading-relaxed text-neutral-400">{t(dict.agentDetail.readyToDeployDesc, { category: agent.category })}</p>
+ <h2 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">{t(dict.agentDetail.readyToDeploy, { name: agent.shortName })}</h2>
+ <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{t(dict.agentDetail.readyToDeployDesc, { category: agent.category })}</p>
  <div className="mt-6 flex flex-wrap justify-center gap-3">
  {available && !isOwned ? (
  <>
- <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-white hover:bg-brand-400">
+ <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-[var(--ink)] hover:bg-brand-400">
  {dict.agentDetail.openChat} <ArrowRight size={14} />
  </Link>
  <AddToCartButton slug={agent.slug} />
  </>
  ) : available && isOwned ? (
- <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3 text-sm font-bold text-white">
+ <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3 text-sm font-bold text-[var(--ink)]">
  {dict.agentDetail.openInChat} <ArrowRight size={14} />
  </Link>
  ) : null}
- <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900 px-7 py-3 text-sm font-bold text-white">
+ <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900 px-7 py-3 text-sm font-bold text-[var(--ink)]">
  {dict.agentDetail.contactUs}
  </Link>
  </div>

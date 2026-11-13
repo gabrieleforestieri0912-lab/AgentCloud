@@ -69,7 +69,7 @@ export default function RunReplay({
 
  if (steps.length === 0) {
  return (
- <p className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] px-6 py-10 text-center text-sm text-neutral-500">
+ <p className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] px-6 py-10 text-center text-sm text-[var(--ink-faint)]">
  {t.stepsCount} 0 — {t.empty}
  </p>
  );
@@ -78,7 +78,7 @@ export default function RunReplay({
 
  return (
  <section aria-label={t.replayTitle} className="mt-8">
- <h2 className="text-lg font-bold tracking-tight text-white">{t.replayTitle}</h2>
+ <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t.replayTitle}</h2>
 
  {/* cursore */}
  <div className="mt-4 flex items-center gap-2">
@@ -129,10 +129,10 @@ export default function RunReplay({
  {step.tool_name}
  </code>
  )}
- <span className="inline-flex items-center gap-1 text-neutral-500">
+ <span className="inline-flex items-center gap-1 text-[var(--ink-faint)]">
  <Clock size={12} /> {formatMs(step.durata_ms)}
  </span>
- <span className="text-neutral-500">
+ <span className="text-[var(--ink-faint)]">
  {new Date(step.created_at).toLocaleString(locale)}
  </span>
  </div>
@@ -176,7 +176,7 @@ export default function RunReplay({
  <p className="mt-2 text-xs text-neutral-600" aria-hidden>
  <ArrowLeft size={10} className="inline" /> / <ArrowRight size={10} className="inline" /> —
  usa le frecce per navigare ·{" "}
- <Link href="/dashboard/runs" className="text-neutral-500 underline hover:text-neutral-300">
+ <Link href="/dashboard/runs" className="text-[var(--ink-faint)] underline hover:text-neutral-300">
  {t.title}
  </Link>
  </p>

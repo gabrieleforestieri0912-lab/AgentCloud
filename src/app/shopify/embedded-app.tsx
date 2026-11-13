@@ -120,7 +120,7 @@ export default function EmbeddedApp({
  }, [embedded]);
 
  return (
- <main className="min-h-dvh bg-neutral-950 px-4 py-10 text-white sm:px-6">
+ <main className="min-h-dvh bg-neutral-950 px-4 py-10 text-[var(--ink)] sm:px-6">
  <div className="mx-auto max-w-2xl">
  <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-1 text-xs font-bold text-brand-300">
  {content.badge}
@@ -128,7 +128,7 @@ export default function EmbeddedApp({
  <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
  {content.title}
  </h1>
- <p className="mt-3 text-sm leading-6 text-neutral-400">
+ <p className="mt-3 text-sm leading-6 text-[var(--ink-muted)]">
  {content.subtitle}
  </p>
 
@@ -146,7 +146,7 @@ export default function EmbeddedApp({
  <Store size={18} className="mt-0.5 shrink-0 text-amber-400" />
  <div>
  <p className="text-sm font-bold">{content.notEmbeddedTitle}</p>
- <p className="mt-1 text-sm text-neutral-400">
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">
  {content.notEmbeddedText}
  </p>
  <Link
@@ -165,7 +165,7 @@ export default function EmbeddedApp({
  <AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-400" />
  <div>
  <p className="text-sm font-bold">{content.errorTitle}</p>
- <p className="mt-1 text-sm text-neutral-400">
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">
  {content.errorText}
  </p>
  </div>
@@ -178,12 +178,12 @@ export default function EmbeddedApp({
  <CheckCircle2 size={17} />
  {content.verifiedTitle}
  </div>
- <p className="mt-1.5 text-sm text-neutral-400">
+ <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
  {content.verifiedText}
  </p>
  <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
  <div className="rounded-xl bg-white/[0.03] px-3 py-2">
- <dt className="text-xs text-neutral-500">
+ <dt className="text-xs text-[var(--ink-faint)]">
  {content.shopLabel}
  </dt>
  <dd className="truncate font-semibold">
@@ -191,7 +191,7 @@ export default function EmbeddedApp({
  </dd>
  </div>
  <div className="rounded-xl bg-white/[0.03] px-3 py-2">
- <dt className="text-xs text-neutral-500">
+ <dt className="text-xs text-[var(--ink-faint)]">
  {content.userLabel}
  </dt>
  <dd className="truncate font-mono text-xs font-semibold">
@@ -221,20 +221,20 @@ export default function EmbeddedApp({
  <div className="mt-6 flex flex-wrap gap-3">
  <Link
  href="/signup"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {content.ctaConnect}
  <ArrowRight size={14} />
  </Link>
  <Link
  href="/dashboard"
- className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-white/10 bg-neutral-900 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {content.ctaDashboard}
  </Link>
  </div>
 
- <p className="mt-6 flex items-start gap-2 text-xs leading-5 text-neutral-500">
+ <p className="mt-6 flex items-start gap-2 text-xs leading-5 text-[var(--ink-faint)]">
  <ShieldCheck size={14} className="mt-0.5 shrink-0 text-emerald-400" />
  {content.securityNote}
  </p>

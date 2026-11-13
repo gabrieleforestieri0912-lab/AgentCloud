@@ -88,7 +88,7 @@ function DeviceInner() {
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
  <Check size={24} strokeWidth={2.5} />
  </div>
- <h1 className="mt-3 text-xl font-bold text-white">Accesso approvato</h1>
+ <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Accesso approvato</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Torna al terminale: il login si completerà da solo.</p>
  </div>
  </main>
@@ -100,7 +100,7 @@ function DeviceInner() {
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8">
  <div className="text-center">
  <KeyRound className="mx-auto h-10 w-10 text-[#038BFE]" />
- <h1 className="mt-3 text-xl font-bold text-white">Autorizza AgentCloud CLI</h1>
+ <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Inserisci il codice mostrato nel terminale.</p>
  </div>
  <form
@@ -115,12 +115,12 @@ function DeviceInner() {
  onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 9))}
  placeholder="XXXX-XXXX"
  aria-label="Codice dispositivo"
- className="w-full rounded-xl border border-white/10 bg-[#17171C] px-4 py-3 text-center text-lg font-mono text-white placeholder-neutral-600 outline-none focus:border-[#038BFE]/50"
+ className="w-full rounded-xl border border-white/10 bg-[#17171C] px-4 py-3 text-center text-lg font-mono text-[var(--ink)] placeholder-neutral-600 outline-none focus:border-[#038BFE]/50"
  />
  <button
  type="submit"
  disabled={phase === "approving" || code.trim().length < 4}
- className="inline-flex items-center justify-center gap-2 rounded-full bg-[#038BFE] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#038BFE]/20 hover:bg-[#2EA3FF] disabled:opacity-50"
+ className="inline-flex items-center justify-center gap-2 rounded-full bg-[#038BFE] px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-[#038BFE]/20 hover:bg-[#2EA3FF] disabled:opacity-50"
  >
  {phase === "approving" ? <Loader2 size={16} className="animate-spin" /> : null}
  Approva il login

@@ -85,14 +85,14 @@ export default async function AppsPage() {
  <section className="relative z-content mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
  <Link
  href="/"
- className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-neutral-400 hover:text-white"
+ className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  <ArrowLeft size={13} />
  AgentCloud
  </Link>
  <p className="text-xs font-bold text-brand-400">{a.badge}</p>
- <h1 className="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">{a.title}</h1>
- <p className="mt-3 max-w-2xl text-lg text-neutral-400">{a.subtitle}</p>
+ <h1 className="mt-2 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">{a.title}</h1>
+ <p className="mt-3 max-w-2xl text-lg text-[var(--ink-muted)]">{a.subtitle}</p>
 
  <div className="mt-10 grid gap-4 md:grid-cols-2">
  {cards.map(({ id, icon: Icon, title, desc, cta, href, live }) => (
@@ -114,9 +114,9 @@ export default async function AppsPage() {
  </span>
  )}
  </div>
- <h2 className="mt-4 text-2xl font-bold text-white">{title}</h2>
- <p className="mt-1 text-sm text-neutral-400">{desc}</p>
- <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors group-hover:bg-brand-400">
+ <h2 className="mt-4 text-2xl font-bold text-[var(--ink)]">{title}</h2>
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">{desc}</p>
+ <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors group-hover:bg-brand-400">
  {cta}
  <ArrowRight size={14} />
  </span>
