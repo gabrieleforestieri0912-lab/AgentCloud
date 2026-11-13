@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
 @theme {
+  /* ── Token semantici ──────────────────────────────────────────────────────
+     Il tema scuro e' la base: qui i valori sono quelli del nero. Il tema
+     chiaro li sovrascrive. I componenti NUOVI usano questi token
+     (`bg-[var(--surface-raised)]`, `text-[var(--ink)]`, …) invece delle
+     utility di colore: cosi' il tema chiaro non e' piu' uno strato di
+     riparzione da aggiornare a mano, ma un cambio di valori.
+     Le utility scritte a mano restano valide per il codice esistente. */
+  --surface: #0b0b0c;
+  --surface-raised: #171717;
+  --surface-sunken: #000000;
+  --ink: #f5f5f5;
+  --ink-muted: #a3a3a3;
+  --ink-subtle: #8f8f8f;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #038bfe;
+  --accent-ink: #ffffff;
+
   /* Scala tipografica: cinque passi condivisi. I titoli non scrivono piu'
      una taglia propria (`text-4xl sm:text-5xl`): prendono `text-display`.
      Le utility sono generate da Tailwind (text-display, text-title,
@@ -215,17 +232,6 @@
   }
 }
 
-@keyframes slide-down {
-  from {
-    opacity: 0;
-    max-height: 0;
-  }
-  to {
-    opacity: 1;
-    max-height: 300px;
-  }
-}
-
 @keyframes typing-pulse {
   0%,
   100% {
@@ -247,33 +253,6 @@
   }
 }
 
-@keyframes float-gentle {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes float-reverse {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(12px);
-  }
-}
-
-.animate-float-gentle {
-  animation: float-gentle 6s ease-in-out infinite;
-}
-.animate-float-reverse {
-  animation: float-reverse 6s ease-in-out infinite;
-}
-
 .animate-fade-in-up {
   animation: fade-in-up 0.6s ease-out forwards;
 }
@@ -285,9 +264,6 @@
 }
 .animate-scale-in {
   animation: scale-in 0.5s ease-out forwards;
-}
-.animate-slide-down {
-  animation: slide-down 0.3s ease-out forwards;
 }
 .animate-typing-pulse {
   animation: typing-pulse 1.2s ease-in-out infinite;
@@ -320,25 +296,6 @@
 }
 .animate-fade-in {
   animation: fade-in 0.2s ease-out forwards;
-}
-
-.animate-stagger-1 {
-  animation-delay: 0.08s;
-}
-.animate-stagger-2 {
-  animation-delay: 0.16s;
-}
-.animate-stagger-3 {
-  animation-delay: 0.24s;
-}
-.animate-stagger-4 {
-  animation-delay: 0.32s;
-}
-.animate-stagger-5 {
-  animation-delay: 0.4s;
-}
-.animate-stagger-6 {
-  animation-delay: 0.48s;
 }
 
 /* Scrollbar interna nascosta: il contenuto scorre (rotella, tastiera,
@@ -517,9 +474,6 @@ html.light .o3d-input {
 .dark-gradient-main {
   background: linear-gradient(180deg, #000000 0%, #0a0a0a 58%, #000000 100%);
 }
-.dark-gradient-subtle {
-  background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
-}
 .dark-gradient-cta {
   background: linear-gradient(135deg, #000000 0%, #0a0a0a 58%, #000000 100%);
 }
@@ -546,6 +500,16 @@ html.light .o3d-input {
 /* ── Token del tema chiaro ── */
 html.light {
   color-scheme: light;
+  /* Token semantici in versione chiara: stessi nomi, valori diversi. */
+  --surface: #ffffff;
+  --surface-raised: #f7fafd;
+  --surface-sunken: #eef4fa;
+  --ink: #041b3d;
+  --ink-muted: #4a6382;
+  --ink-subtle: #5f6979;
+  --line: rgba(47, 51, 64, 0.12);
+  --accent: #1f4fe0;
+  --accent-ink: #ffffff;
   --ac-ink: #041B3D;             /* titolo/corpo: ardesia, non nero */
   --ac-ink-2: #4A6382;
   --ac-ink-3: #5a6070;
@@ -616,9 +580,6 @@ html.light body {
 /* ── Page-level gradient backgrounds — chiaro con riflesso azzurro ── */
 html.light .dark-gradient-main {
   background: linear-gradient(170deg, #f6f7fb 0%, #eef0f5 42%, #f4f5f9 100%) !important;
-}
-html.light .dark-gradient-subtle {
-  background: linear-gradient(170deg, #f1f3f8 0%, #f7f8fb 100%) !important;
 }
 html.light .dark-gradient-cta {
   background: linear-gradient(135deg, #eef0f5 0%, #f7f8fb 52%, #eceef4 100%) !important;
@@ -1512,46 +1473,6 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
   }
 }
 
-/* Safe-area (notch / home indicator): utility applicabili a header, footer,
-   bottom bar e FAB. Vedi anche i breakpoint dei componenti fissi. */
-@supports (padding: env(safe-area-inset-bottom)) {
-  .pt-safe { padding-top: env(safe-area-inset-top); }
-  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
-  .pl-safe { padding-left: env(safe-area-inset-left); }
-  .pr-safe { padding-right: env(safe-area-inset-right); }
-  .px-safe {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-}
-
-/* Container di pagina riusabile, mobile-first (padding cresce con il viewport). */
-.container-page {
-  width: 100%;
-  margin-inline: auto;
-  max-width: 80rem;
-  padding-inline: 1rem;
-}
-@media (min-width: 640px) {
-  .container-page { padding-inline: 1.5rem; }
-}
-@media (min-width: 1024px) {
-  .container-page { padding-inline: 2rem; }
-}
-
-/* Scala tipografica fluida per gli heading: evita titoli enormi su 320px e
-   mantiene la gerarchia su schermi grandi. */
-.heading-fluid-1 {
-  font-size: clamp(1.75rem, 5.5vw + 1rem, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-.heading-fluid-2 {
-  font-size: clamp(1.35rem, 3.5vw + 0.65rem, 2.25rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
 /* Target touch minimo 44x44 per i controlli icona.
    Solo sotto lg: sui controlli desktop (32px) la classe è inerte, così si
    alza il dito senza ridisegnare l'interfaccia grande. */
@@ -1573,11 +1494,6 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .animate-float-gentle,
-  .animate-float-reverse {
-    animation-duration: 6s !important;
-    animation-iteration-count: infinite !important;
-  }
   /* I puntini "sta pensando" restano animati anche con reduced-motion: sono
      feedback di stato (l'agente sta lavorando), non decorazione. Da fermi
      sembrerebbe che la chat si sia bloccata. */
@@ -1595,12 +1511,6 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
 
 /* ── Ultra-wide (3xl ≥ 1920px): extra breathing room ── */
 @media (min-width: 120rem) {
-  /* Section vertical padding — more air on giant displays */
-  .section-xl-pad {
-    padding-top: 8rem;
-    padding-bottom: 8rem;
-  }
-
   /* Slightly larger base type for readability on 27–32 inch screens */
   body {
     font-size: 17px;
@@ -1627,10 +1537,6 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
     max-width: 38rem;
   }
 
-  /* Floating bubbles: su 27" la costellazione appare rada, ingrandisci leggermente */
-  [class*="animate-float"] {
-    transform-origin: center;
-  }
 }
 
 /* ── Super ultra-wide (4xl ≥ 2560px): 4K / ultrawide curvo ── */
@@ -1671,9 +1577,7 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
   }
 
   /* Navbar logo text: hide on the smallest phones if needed */
-  .navbar-brand-text {
-    display: none;
-  }
+  
 }
 
 /* ── Sintassi blocchi codice della chat (highlight.js) ─────────────────
@@ -1748,9 +1652,6 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
 
 
 /* Sfondo glassmorphic per chat e dashboard */
-.chat-glass-bg {
-  display: none;
-}
 
 /* -- Account Menu Popup Animation -- */
 @keyframes scale-up-menu {

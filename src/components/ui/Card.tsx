@@ -5,8 +5,8 @@ import type { ElementType, ReactNode } from "react";
  *
  * Questa era la classe piu' diffusa del prodotto (54 volte letterale
  * `rounded-2xl border border-white/5 bg-neutral-900 p-6`): qui c'e' una
- * volta sola. Il tema chiaro la rimappa da solo (i `bg-neutral-900` del
- * tema chiaro sono gia' rimappati in `globals.css`).
+ * volta sola. Usa i token semantici (`--surface-raised`, `--line`), quindi il
+ * tema chiaro e' un cambio di valori e non una ridipintura.
  */
 export default function Card({
   children,
@@ -21,7 +21,7 @@ export default function Card({
 }) {
   return (
     <Tag
-      className={`rounded-2xl border border-white/5 bg-neutral-900 p-6 ${className}`}
+      className={`rounded-2xl border border-[var(--line)] bg-[var(--surface-raised)] p-6 ${className}`}
     >
       {children}
     </Tag>
