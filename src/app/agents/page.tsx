@@ -127,7 +127,7 @@ export default async function AgentsPage() {
  </div>
  <Link
  href="/bundles"
- className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:border-white/20 hover:text-white"
+ className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900 px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:border-white/20 hover:text-white"
  >
  {dict.marketplacePage.viewAll}
  </Link>

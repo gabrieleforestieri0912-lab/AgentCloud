@@ -137,7 +137,7 @@ export default async function IntegrationsPage() {
  className="relative rounded-xl border border-white/5 bg-neutral-900 p-5 flex flex-col"
  >
  {user && (
- <div className="absolute right-3 top-3">
+ <div className="absolute end-3 top-3">
  {isConnected ? (
  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
  <Link2 size={10} />

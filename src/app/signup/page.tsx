@@ -223,7 +223,7 @@ export default function SignupPage() {
  opacity: 0,
  position: "absolute",
  top: 0,
- left: 0,
+ insetInlineStart: 0,
  height: 0,
  width: 0,
  zIndex: -1,

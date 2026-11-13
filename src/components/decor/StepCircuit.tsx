@@ -36,7 +36,7 @@ export function StepConnector({
       className={`pointer-events-none absolute inset-y-0 hidden w-0 lg:block ${className}`}
     >
       <span
-        className={`absolute left-0 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
+        className={`absolute start-0 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
           lit
             ? "border-brand-400 bg-brand-500"
             : "border-white/20 bg-neutral-950"
@@ -45,7 +45,7 @@ export function StepConnector({
       />
       {!isLast && (
         <span
-          className={`absolute left-0 bottom-[-32px] border-l border-dashed transition-colors duration-300 motion-reduce:transition-none ${
+          className={`absolute start-0 bottom-[-32px] border-s border-dashed transition-colors duration-300 motion-reduce:transition-none ${
             lit ? "border-brand-400/60" : "border-white/10"
           }`}
           style={{ top: nodeCenter + 7 }}

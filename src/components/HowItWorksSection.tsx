@@ -168,7 +168,7 @@ export default function HowItWorksSection() {
                       <StepConnector
                         lit={idx <= active}
                         isLast={idx === total - 1}
-                        className="-left-4 xl:-left-6"
+                        className="-start-4 xl:-left-6"
                       />
                       <div className="flex items-baseline gap-3">
                         <span
@@ -406,7 +406,7 @@ function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
                   style={{ width: `${product.share}%` }}
                 />
               </span>
-              <span className="w-8 text-right text-[11px] tabular-nums text-neutral-400">
+              <span className="w-8 text-end text-[11px] tabular-nums text-neutral-400">
                 {product.price}
               </span>
             </li>

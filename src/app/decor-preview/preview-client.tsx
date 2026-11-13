@@ -105,13 +105,13 @@ export default function DecorPreviewClient() {
           note="GlowOrb + DotGrid + CircuitLines + Grain + chip con drift"
           className="min-h-[420px]"
         >
-          <GlowOrb className="left-1/2 top-1/3 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2" />
+          <GlowOrb className="start-1/2 top-1/3 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2" />
           <GlowOrb
             tone="cyan"
-            className="left-[16%] top-[70%] h-64 w-64 -translate-x-1/2"
+            className="start-[16%] top-[70%] h-64 w-64 -translate-x-1/2"
           />
           <DotGrid gap={22} />
-          <CircuitLines className="-left-[18%] -top-[6%] h-[112%] w-[136%]" />
+          <CircuitLines className="-start-[18%] -top-[6%] h-[112%] w-[136%]" />
           <Grain />
 
           <div
@@ -127,7 +127,7 @@ export default function DecorPreviewClient() {
               <span
                 key={chip.label}
                 className="decor-anim-drift absolute rounded-full border border-white/10 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-semibold text-neutral-300 backdrop-blur-sm"
-                style={{ left: chip.x, top: chip.y, animationDelay: chip.delay }}
+                style={{ insetInlineStart: chip.x, top: chip.y, animationDelay: chip.delay }}
               >
                 {chip.label}
               </span>
@@ -141,7 +141,7 @@ export default function DecorPreviewClient() {
             <p className="mt-3 max-w-md text-3xl font-bold leading-tight text-white">
               La rete di nodi e linee, dietro il contenuto
             </p>
-            <div className="mt-8 w-full max-w-md rounded-[28px] border border-white/10 bg-neutral-900/60 px-5 py-4 text-left text-sm text-neutral-400 backdrop-blur-2xl">
+            <div className="mt-8 w-full max-w-md rounded-[28px] border border-white/10 bg-neutral-900/60 px-5 py-4 text-start text-sm text-neutral-400 backdrop-blur-2xl">
               Dicci cosa vorresti automatizzare…
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function DecorPreviewClient() {
           note="StepConnector: nodo e tratto per passo, accesi fino al passo attivo"
           className="p-6 sm:p-8"
         >
-          <ol className="relative ml-6 space-y-6">
+          <ol className="relative ms-6 space-y-6">
             {[
               "Scegli l'agente",
               "Collega i tuoi tool",
@@ -164,7 +164,7 @@ export default function DecorPreviewClient() {
                   lit={index <= 1}
                   isLast={index === 3}
                   nodeCenter={10}
-                  className="-left-6"
+                  className="-start-6"
                 />
                 <p className="text-sm font-semibold text-white">{step}</p>
                 <p className="mt-1 text-xs text-neutral-500">
@@ -180,7 +180,7 @@ export default function DecorPreviewClient() {
           note="CloudOutline dietro la fila; Spotlight segue il cursore (solo hover)"
           className="p-6 sm:p-8"
         >
-          <CloudOutline className="left-1/2 top-6 h-[220px] w-[520px] -translate-x-1/2" />
+          <CloudOutline className="start-1/2 top-6 h-[220px] w-[520px] -translate-x-1/2" />
           <div className="relative grid gap-4 sm:grid-cols-3">
             {["Supporto", "Ordini", "Recupero carrello"].map((name) => (
               <div
@@ -223,7 +223,7 @@ export default function DecorPreviewClient() {
             <OrbitRings
               animate
               logoSize={38}
-              className="left-1/2 top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2"
+              className="start-1/2 top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2"
               center={
                 <span className="grid h-16 w-16 place-items-center rounded-2xl border border-brand-500/40 bg-brand-500/10">
                   <Image

@@ -251,7 +251,7 @@ export default function SettingsDialog({
  {/* Colonna sezioni */}
  <nav
  aria-label={dict.accountPage.settingsTitle}
- className="w-44 shrink-0 space-y-0.5 overflow-y-auto border-r border-white/[0.06] p-2 max-sm:w-36"
+ className="w-44 shrink-0 space-y-0.5 overflow-y-auto border-e border-white/[0.06] p-2 max-sm:w-36"
  >
  {tabs.map(({ id, label, icon: Icon }) => {
  const active = tab === id;
@@ -261,7 +261,7 @@ export default function SettingsDialog({
  type="button"
  aria-current={active ? "true" : undefined}
  onClick={() => setTab(id)}
- className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-semibold transition-colors ${
+ className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] font-semibold transition-colors ${
  active
  ? "bg-white/[0.08] text-white"
  : "text-neutral-400 hover:bg-white/[0.05] hover:text-white"
@@ -294,7 +294,7 @@ export default function SettingsDialog({
  type="button"
  onClick={() => setTheme(value)}
  aria-pressed={active}
- className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-colors ${
+ className={`flex items-center gap-3 rounded-xl border p-3.5 text-start transition-colors ${
  active
  ? "border-brand-500 bg-brand-500/10"
  : "border-white/5 bg-neutral-800 hover:bg-neutral-700/60"
@@ -333,7 +333,7 @@ export default function SettingsDialog({
  type="button"
  onClick={() => setLocale(code)}
  aria-pressed={active}
- className={`flex items-center justify-between gap-2 rounded-xl border p-3 text-left text-sm font-bold transition-colors ${
+ className={`flex items-center justify-between gap-2 rounded-xl border p-3 text-start text-sm font-bold transition-colors ${
  active
  ? "border-brand-500 bg-brand-500/10 text-white"
  : "border-white/5 bg-neutral-800 text-neutral-300 hover:bg-neutral-700/60"
@@ -364,7 +364,7 @@ export default function SettingsDialog({
  data-on={emailNotif}
  className={toggleBase}
  >
- <span className={`${toggleKnob} ${emailNotif ? "left-5" : "left-0.5"}`} />
+ <span className={`${toggleKnob} ${emailNotif ? "start-5" : "left-0.5"}`} />
  </button>
  </label>
  <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-neutral-800 p-3.5">
@@ -379,7 +379,7 @@ export default function SettingsDialog({
  data-on={productUpdates}
  className={toggleBase}
  >
- <span className={`${toggleKnob} ${productUpdates ? "left-5" : "left-0.5"}`} />
+ <span className={`${toggleKnob} ${productUpdates ? "start-5" : "left-0.5"}`} />
  </button>
  </label>
 
@@ -403,7 +403,7 @@ export default function SettingsDialog({
  data-on={enabled}
  className={toggleBase}
  >
- <span className={`${toggleKnob} ${enabled ? "left-5" : "left-0.5"}`} />
+ <span className={`${toggleKnob} ${enabled ? "start-5" : "left-0.5"}`} />
  </button>
  </div>
  );

@@ -100,7 +100,7 @@ export default async function SubscriptionsPage() {
  <p className="text-sm font-bold text-white">{s.agent_slug}</p>
  <p className="text-xs text-emerald-300 flex items-center gap-1"><Calendar size={12} /> {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)} · {dict.subscriptionsPage.nextRenewal} {formatDate(s.current_period_end)}</p>
  {!!(s.config as Record<string, unknown>)?.paypal && <span className="mt-1 inline-flex rounded-full bg-secondary-500/15 px-2 py-0.5 text-xs font-bold text-secondary-500">PayPal</span>}
- {!!(s.config as Record<string, unknown>)?.stripeSubscriptionItemId && <span className="ml-1 inline-flex rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-bold text-violet-300">Stripe</span>}
+ {!!(s.config as Record<string, unknown>)?.stripeSubscriptionItemId && <span className="ms-1 inline-flex rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-bold text-violet-300">Stripe</span>}
  </div>
  ))}
  </div>
@@ -139,7 +139,7 @@ export default async function SubscriptionsPage() {
  ))}
  </ul>
  <div className="mt-4 hidden overflow-x-auto sm:block">
- <table className="w-full text-left text-sm">
+ <table className="w-full text-start text-sm">
  <thead className="text-xs text-neutral-500">
  <tr><th className="py-2">{dict.subscriptionsPage.tableAgent}</th><th className="py-2">{dict.subscriptionsPage.tableStatus}</th><th className="py-2">{dict.subscriptionsPage.tableActivated}</th><th className="py-2">{dict.subscriptionsPage.tableExpires}</th></tr>
  </thead>

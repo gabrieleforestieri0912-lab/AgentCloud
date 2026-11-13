@@ -44,13 +44,13 @@ export default function CartButton({ className }: { className?: string }) {
  >
  <ShoppingCart size={18} strokeWidth={1.75} />
  {cartCount > 0 && (
- <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-sm">
+ <span className="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-sm">
  {cartCount}
  </span>
  )}
  </button>
  {open && (
- <div className="absolute right-0 top-full z-50 mt-2 w-80 animate-fade-in-up">
+ <div className="absolute end-0 top-full z-50 mt-2 w-80 animate-fade-in-up">
  <CartPreview onNavigate={() => setOpen(false)} />
  </div>
  )}

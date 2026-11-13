@@ -294,7 +294,7 @@ export default function ApprovalsManager({
  <span className="text-xs text-neutral-500">
  ·{" "}{row.approvazioni_consecutive_ok} {t.consecutive}
  </span>
- <span className="ml-auto flex gap-1">
+ <span className="ms-auto flex gap-1">
  {LEVELS.map((level) => (
  <button
  key={level}
@@ -318,7 +318,7 @@ export default function ApprovalsManager({
  <span className="text-xs text-neutral-500">{t.perAction}:</span>
  <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-brand-300">{row.azione}</code>
  <span className="text-xs text-neutral-300">{levelLabel(row.livello, t)}</span>
- <span className="ml-auto flex gap-1">
+ <span className="ms-auto flex gap-1">
  {LEVELS.map((level) => (
  <button
  key={level}

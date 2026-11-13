@@ -251,7 +251,7 @@ export default function SearchWithSuggestions({
  <ul
  id={id ? `${id}-suggestions` : undefined}
  role="listbox"
- className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/95 shadow-2xl shadow-black/40 backdrop-blur"
+ className="absolute start-0 end-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/95 shadow-2xl shadow-black/40 backdrop-blur"
  >
  {ranked.map((s, i) => {
  const isActive = i === activeIndex;
@@ -266,7 +266,7 @@ export default function SearchWithSuggestions({
  // l'input perde il focus prima del click e la lista sparisce.
  onMouseDown={(e) => e.preventDefault()}
  onClick={() => accept(s)}
- className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 text-left text-sm transition-colors ${
+ className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 text-start text-sm transition-colors ${
  isActive ? "bg-brand-500/15" : "hover:bg-white/5"
  }`}
  >

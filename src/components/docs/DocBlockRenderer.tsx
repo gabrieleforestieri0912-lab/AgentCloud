@@ -149,7 +149,7 @@ function TableComponent({ table }: { table: DocTable }) {
  return (
  <div className="my-6 overflow-hidden rounded-2xl border border-white/10">
  <div className="overflow-x-auto">
- <table className="w-full text-left text-sm text-neutral-300">
+ <table className="w-full text-start text-sm text-neutral-300">
  <thead className="border-b border-white/10 bg-white/5 text-xs font-bold text-neutral-200">
  <tr>
  {table.headers.map((h, i) => (
@@ -230,7 +230,7 @@ export default function DocBlockRenderer({ blocks }: { blocks: DocBlock[] }) {
 
  case "list":
  return (
- <ul key={idx} className="my-4 list-disc space-y-2 pl-5 text-sm text-neutral-300">
+ <ul key={idx} className="my-4 list-disc space-y-2 ps-5 text-sm text-neutral-300">
  {block.items.map((item, i) => (
  <li key={i}>{item}</li>
  ))}

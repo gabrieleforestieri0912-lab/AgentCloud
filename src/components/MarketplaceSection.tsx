@@ -54,7 +54,7 @@ export default function MarketplaceSection() {
  <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
  {/* Sagoma della nuvola del logo, dietro la fila di card: si vede
  negli spazi tra una card e l'altra, mai sopra il testo. */}
- <CloudOutline className="pointer-events-none left-1/2 top-1/2 h-[420px] w-[1020px] max-w-none -translate-x-1/2 -translate-y-1/2" />
+ <CloudOutline className="pointer-events-none start-1/2 top-1/2 h-[420px] w-[1020px] max-w-none -translate-x-1/2 -translate-y-1/2" />
  {previewAgents.map((agent, idx) => (
  <motion.div
  key={agent.slug}

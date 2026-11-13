@@ -143,19 +143,19 @@ export default function HelpPage() {
  <div className="relative mt-8 max-w-xl mx-auto">
  <Search
  size={18}
- className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400"
+ className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-neutral-400"
  />
  <input
  type="text"
  value={searchQuery}
  onChange={(e) => setSearchQuery(e.target.value)}
  placeholder="Cerca un argomento, integrazione, crediti..."
- className="w-full rounded-2xl border border-white/10 bg-neutral-900/90 py-3.5 pl-11 pr-4 text-sm text-white placeholder-neutral-500 shadow-xl outline-none backdrop-blur-md transition-colors focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20"
+ className="w-full rounded-2xl border border-white/10 bg-neutral-900/90 py-3.5 ps-11 pe-4 text-sm text-white placeholder-neutral-500 shadow-xl outline-none backdrop-blur-md transition-colors focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20"
  />
  {searchQuery && (
  <button
  onClick={() => setSearchQuery("")}
- className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-neutral-400 hover:text-white"
+ className="absolute end-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-neutral-400 hover:text-white"
  >
  Azzera
  </button>
@@ -172,7 +172,7 @@ export default function HelpPage() {
  <button
  key={cat.id}
  onClick={() => setSelectedCategory(isSelected ? null : cat.id)}
- className={`text-left p-5 rounded-2xl border transition-colors ${
+ className={`text-start p-5 rounded-2xl border transition-colors ${
  isSelected
  ? "border-brand-500 bg-brand-500/10 shadow-lg shadow-brand-500/10 ring-1 ring-brand-500/30"
  : "border-white/10 bg-neutral-900/60 hover:bg-neutral-900/90 hover:border-white/20"
@@ -231,9 +231,9 @@ export default function HelpPage() {
  <button
  type="button"
  onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
- className="flex w-full items-center justify-between p-4 sm:p-5 text-left font-semibold text-sm sm:text-base text-white hover:bg-white/[0.03] transition-colors"
+ className="flex w-full items-center justify-between p-4 sm:p-5 text-start font-semibold text-sm sm:text-base text-white hover:bg-white/[0.03] transition-colors"
  >
- <span className="pr-4">{faq.q}</span>
+ <span className="pe-4">{faq.q}</span>
  <ChevronDown
  size={18}
  className={`shrink-0 text-neutral-400 transition-transform ${

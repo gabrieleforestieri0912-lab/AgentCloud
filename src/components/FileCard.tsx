@@ -99,7 +99,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  onOpen(record.slug);
  }
  }}
- className={`group flex w-full items-center gap-3 rounded-xl border border-white/10 bg-neutral-900/70 p-3 text-left transition-colors ${
+ className={`group flex w-full items-center gap-3 rounded-xl border border-white/10 bg-neutral-900/70 p-3 text-start transition-colors ${
  incomplete ? "border-amber-500/30" : "hover:border-white/20 hover:bg-neutral-800/70"
  } ${onOpen && !incomplete ? "cursor-pointer" : ""} ${
  disabled ? "pointer-events-none opacity-60" : ""

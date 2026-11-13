@@ -428,14 +428,14 @@ export default function NotificationBell({ className }: { className?: string } =
  >
  <Bell size={18} strokeWidth={1.75} />
  {unreadCount > 0 && (
- <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+ <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
  {unreadCount}
  </span>
  )}
  </button>
 
  {open && (
- <div className="absolute right-0 top-full mt-2 z-50 w-80 rounded-xl border border-white/10 bg-neutral-950 p-3 shadow-xl shadow-black/40 animate-fade-in-up">
+ <div className="absolute end-0 top-full mt-2 z-50 w-80 rounded-xl border border-white/10 bg-neutral-950 p-3 shadow-xl shadow-black/40 animate-fade-in-up">
  <div className="mb-2 flex items-center justify-between px-1">
  <span className="text-sm font-bold text-white">
  {dict.notifications.title}
@@ -492,7 +492,7 @@ export default function NotificationBell({ className }: { className?: string } =
  <span className="block text-sm leading-5 text-neutral-300">
  {actionMessage(n)}
  {n.count > 1 && (
- <span className="ml-1.5 rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-200">
+ <span className="ms-1.5 rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-200">
  ×{n.count}
  </span>
  )}
@@ -553,7 +553,7 @@ export default function NotificationBell({ className }: { className?: string } =
  {/* Toast per gli eventi arrivati mentre la tab è attiva (solo il tab col
  focus li mostra: gli altri aggiornano badge e titolo). */}
  {toasts.length > 0 && (
- <div className="fixed bottom-4 right-4 z-[70] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2" aria-live="polite">
+ <div className="fixed bottom-4 end-4 z-[70] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2" aria-live="polite">
  {toasts.map((n) => (
  <button
  key={n.id}
@@ -562,12 +562,12 @@ export default function NotificationBell({ className }: { className?: string } =
  markRead([n.id]);
  setToasts((prev) => prev.filter((t) => t.id !== n.id));
  }}
- className="flex items-start gap-3 rounded-xl border border-white/10 bg-neutral-900/95 p-3 text-left shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
+ className="flex items-start gap-3 rounded-xl border border-white/10 bg-neutral-900/95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
  >
  <ActionIcon kind={n.kind} />
  <span className="min-w-0 flex-1 text-sm leading-5 text-neutral-200">
  {actionMessage(n)}
- {n.count > 1 && <span className="ml-1.5 text-xs font-bold text-neutral-400">×{n.count}</span>}
+ {n.count > 1 && <span className="ms-1.5 text-xs font-bold text-neutral-400">×{n.count}</span>}
  </span>
  </button>
  ))}

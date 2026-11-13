@@ -446,7 +446,7 @@ export default function DeployAgentClient({
  type="button"
  onClick={() => startConnect(integration)}
  disabled={!available}
- className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-colors ${
+ className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-start transition-colors ${
  connected
  ? "border-emerald-500/30 bg-emerald-500/5 hover:border-emerald-500/50"
  : !available
@@ -775,7 +775,7 @@ export default function DeployAgentClient({
  <span className="text-sm font-bold text-white">
  {dict.deploy.directLink}
  </span>
- <span className="ml-auto rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-300">
+ <span className="ms-auto rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-300">
  {dict.deploy.recommended}
  </span>
  </div>
@@ -841,7 +841,7 @@ export default function DeployAgentClient({
  setCopiedEmbed(true);
  setTimeout(() => setCopiedEmbed(false), 2000);
  }}
- className="touch-target absolute top-2 right-2 rounded-md bg-white/10 px-2 py-1 text-[10px] font-bold text-white hover:bg-white/20 transition-colors"
+ className="touch-target absolute top-2 end-2 rounded-md bg-white/10 px-2 py-1 text-[10px] font-bold text-white hover:bg-white/20 transition-colors"
  >
  {copiedEmbed ? dict.deploy.copied : dict.deploy.copy}
  </button>

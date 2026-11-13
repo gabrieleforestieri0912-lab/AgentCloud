@@ -477,11 +477,11 @@ export default function HeroSection() {
  input (montato più sotto, dentro al suo wrapper) e la grana chiude lo
  strato. Nessun elemento qui riceve click. */}
  <GlowOrb
- className="left-1/2 top-[30%] h-[520px] w-[820px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-80"
+ className="start-1/2 top-[30%] h-[520px] w-[820px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-80"
  />
  <GlowOrb
  tone="cyan"
- className="left-[4%] top-[66%] hidden h-[320px] w-[320px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-70 lg:block"
+ className="start-[4%] top-[66%] hidden h-[320px] w-[320px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-70 lg:block"
  />
  <DotGrid className="inset-0 h-[78%]" gap={26} />
  <ChipField />
@@ -572,7 +572,7 @@ export default function HeroSection() {
  aria-hidden="true"
  className="pointer-events-none absolute inset-0 hidden md:block"
  >
- <CircuitLines className="bottom-1/2 left-1/2 h-[380px] w-[1400px] max-w-none -translate-x-1/2" />
+ <CircuitLines className="bottom-1/2 start-1/2 h-[380px] w-[1400px] max-w-none -translate-x-1/2" />
  </div>
  {/* La casella cresce con il contenuto della conversazione: non ha
  un'area messaggi scrollabile, così nella sezione c'è una sola
@@ -590,7 +590,7 @@ export default function HeroSection() {
  <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
  {/* ── Messages area ── */}
  {hasMessages && (
- <div className="px-5 pt-5 pb-2 space-y-3 text-left">
+ <div className="px-5 pt-5 pb-2 space-y-3 text-start">
  {messages.map((msg) => (
  <div
  key={msg.id}
@@ -740,7 +740,7 @@ export default function HeroSection() {
  />
  )}
  {attach.notice && (
- <p className="pb-2 text-xs text-brand-400 text-left">{attach.notice}</p>
+ <p className="pb-2 text-xs text-brand-400 text-start">{attach.notice}</p>
  )}
 
  {/* Pulsante reset chat (solo quando ci sono messaggi) */}
@@ -800,7 +800,7 @@ export default function HeroSection() {
  />
 
  {/* Invio in basso a destra */}
- <div className="flex justify-end pt-1 pr-0.5">
+ <div className="flex justify-end pt-1 pe-0.5">
  <button
  id="hero-send-btn"
  onClick={handleSend}

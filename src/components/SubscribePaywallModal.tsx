@@ -53,7 +53,7 @@ export default function SubscribePaywallModal({
  <button
  onClick={onClose}
  aria-label={dict.common.close}
- className="touch-target absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+ className="touch-target absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
  >
  <X size={14} />
  </button>

@@ -156,7 +156,7 @@ export default function TryAgentSection() {
        onDragOver={attach.onDragOver}
        onDragLeave={attach.onDragLeave}
        onDrop={attach.makeDrop(attachLabels)}
-       className="o3d-input bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-left shadow-lg shadow-black/25"
+       className="o3d-input bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
       >
        <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
        <div
@@ -179,7 +179,7 @@ export default function TryAgentSection() {
          />
         )}
         {attach.notice && (
-         <p className="pb-2 text-xs text-brand-400 text-left">{attach.notice}</p>
+         <p className="pb-2 text-xs text-brand-400 text-start">{attach.notice}</p>
         )}
 
         <LinkAwareTextarea
@@ -196,7 +196,7 @@ export default function TryAgentSection() {
         />
 
         {/* Invio in basso a destra */}
-        <div className="flex justify-end pt-1 pr-0.5">
+        <div className="flex justify-end pt-1 pe-0.5">
          <button
           type="button"
           onClick={send}
@@ -248,7 +248,7 @@ export default function TryAgentSection() {
       {/* Risposta: la bolla appare sotto il campo mentre lo streaming
           arriva, senza spostare niente sopra. */}
       {(answer || failed) && (
-       <div className="mt-6 rounded-2xl border border-white/25 bg-white/10 p-4 text-left backdrop-blur-sm sm:p-5">
+       <div className="mt-6 rounded-2xl border border-white/25 bg-white/10 p-4 text-start backdrop-blur-sm sm:p-5">
         {failed ? (
          <p className="try-ink text-sm">{dict.hero.aiError}</p>
         ) : (

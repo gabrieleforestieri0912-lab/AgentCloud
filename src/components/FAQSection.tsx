@@ -93,7 +93,7 @@ export default function FAQSection() {
  onClick={() => toggle(i)}
  aria-expanded={open}
  aria-controls={`faq-answer-${i}`}
- className="group flex w-full items-center justify-between gap-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 sm:py-6"
+ className="group flex w-full items-center justify-between gap-6 py-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 sm:py-6"
  >
  <span className="text-base font-semibold text-neutral-100 transition-colors group-hover:text-white sm:text-lg">
  {faq.q}
@@ -117,7 +117,7 @@ export default function FAQSection() {
  }`}
  >
  <div className="overflow-hidden">
- <p className="max-w-2xl pb-6 pr-8 text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
+ <p className="max-w-2xl pb-6 pe-8 text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
  {faq.a}
  </p>
  </div>

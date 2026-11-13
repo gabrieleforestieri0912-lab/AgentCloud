@@ -136,7 +136,7 @@ function DeviceInner() {
  Non hai un codice? Esegui <code className="text-[#9CA3AF]">agentcloud login --device</code> nel terminale.
  </p>
  {/* Torna alla home: allineato a sinistra, non centrato. */}
- <p className="mt-2 text-left text-xs">
+ <p className="mt-2 text-start text-xs">
  <Link href="/" className="text-[#038BFE] hover:underline">Torna alla home</Link>
  </p>
  </div>

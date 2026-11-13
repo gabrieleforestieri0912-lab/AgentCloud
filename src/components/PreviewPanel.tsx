@@ -119,14 +119,14 @@ function CodeView({ language, content, wrap }: { language?: string; content: str
  <div className="flex max-h-full overflow-auto">
  <div
  aria-hidden="true"
- className="shrink-0 select-none border-r border-white/5 py-3 pr-2.5 pl-3 text-right font-mono text-xs leading-relaxed text-neutral-600 tabular-nums"
+ className="shrink-0 select-none border-e border-white/5 py-3 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-neutral-600 tabular-nums"
  >
  {lines.map((_, i) => (
  <div key={i}>{i + 1}</div>
  ))}
  </div>
  <pre
- className={`min-w-0 flex-1 py-3 pr-3 text-xs leading-relaxed text-brand-100 ${
+ className={`min-w-0 flex-1 py-3 pe-3 text-xs leading-relaxed text-brand-100 ${
  wrap ? "whitespace-pre-wrap break-words" : "overflow-x-auto"
  }`}
  >
@@ -163,7 +163,7 @@ function CsvView({ content }: { content: string }) {
 
  return (
  <div className="max-h-full overflow-auto rounded-xl border border-white/10">
- <table className="w-full border-collapse text-left text-xs">
+ <table className="w-full border-collapse text-start text-xs">
  <thead className="sticky top-0 z-10 bg-neutral-900">
  <tr>
  {table.headers.map((header, i) => (
@@ -534,7 +534,7 @@ export default function PreviewPanel({
  // `inset-x-0 z-10` e coprirebbe i pulsanti di questo pannello; inoltre su
  // desktop il pannello scende sotto la barra della chat (lg:mt-14) così
  // l'intestazione non si confonde con i pulsanti in alto.
- className="relative z-20 flex w-full shrink-0 flex-col border-l border-white/10 bg-neutral-950 max-lg:h-full max-lg:w-full max-lg:border-l-0 lg:mt-14"
+ className="relative z-20 flex w-full shrink-0 flex-col border-s border-white/10 bg-neutral-950 max-lg:h-full max-lg:w-full max-lg:border-l-0 lg:mt-14"
  >
  {/* Maniglia di ridimensionamento (solo desktop). */}
  <div
@@ -547,7 +547,7 @@ export default function PreviewPanel({
  if (e.key === "ArrowLeft") setWidth((w) => Math.min(Math.round(window.innerWidth * 0.7), (w ?? effectiveWidth) + 32));
  if (e.key === "ArrowRight") setWidth((w) => Math.max(MIN_WIDTH, (w ?? effectiveWidth) - 32));
  }}
- className="absolute -left-1 top-0 hidden h-full w-2 cursor-col-resize hover:bg-brand-500/10 lg:block"
+ className="absolute -start-1 top-0 hidden h-full w-2 cursor-col-resize hover:bg-brand-500/10 lg:block"
  />
 
  <header className="flex shrink-0 flex-col gap-2 border-b border-white/10 px-4 py-3">
@@ -669,13 +669,13 @@ export default function PreviewPanel({
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-10 cursor-default"
  />
- <div className="absolute right-0 top-9 z-20 w-52 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl shadow-black/60">
+ <div className="absolute end-0 top-9 z-20 w-52 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl shadow-black/60">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}
  type="button"
  onClick={() => downloadAs(format)}
- className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-white"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-white"
  >
  <Download size={12} className="text-neutral-500" />
  {exportFileName(record, format)}
@@ -699,7 +699,7 @@ export default function PreviewPanel({
  );
  setMenuOpen(false);
  }}
- className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-white"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:bg-white/5 hover:text-white"
  >
  <Check size={12} className="text-neutral-500" />
  {provider === "google-drive"

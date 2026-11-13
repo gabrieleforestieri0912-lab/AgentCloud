@@ -165,7 +165,7 @@ export default function RunReplay({
  }`}
  >
  {i + 1}
- <span aria-hidden className="ml-1">
+ <span aria-hidden className="ms-1">
  {s.tipo === "tool" ? "⚙" : s.tipo === "llm" ? "◆" : "•"}
  </span>
  </button>

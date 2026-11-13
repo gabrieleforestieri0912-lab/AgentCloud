@@ -107,7 +107,7 @@ function ChatPreview() {
      <span className="block h-2 w-24 rounded-full bg-white/20" />
      <span className="mt-2 block h-2 w-16 rounded-full bg-white/10" />
     </div>
-    <div className="ml-auto max-w-[78%] rounded-2xl rounded-bl-md bg-brand-500 px-3 py-2.5">
+    <div className="ms-auto max-w-[78%] rounded-2xl rounded-bl-md bg-brand-500 px-3 py-2.5">
      <span className="block h-2 w-28 rounded-full bg-white/45" />
     </div>
     <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900 px-2.5 py-2">

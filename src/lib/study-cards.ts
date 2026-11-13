@@ -117,7 +117,7 @@ backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;bo
 border-radius:16px;padding:28px;font-size:19px;font-weight:600}
 .face.back{transform:rotateY(180deg);background:#18181b;color:#fafafa}
 .nav{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
-.count{font-size:13px;color:#71717a;font-weight:700;margin-left:auto}
+.count{font-size:13px;color:#71717a;font-weight:700;margin-inline-start:auto}
 .hint{text-align:center;color:#a1a1aa;font-size:12px;margin-top:10px}`;
 
 function parseQuestions(raw: unknown): { ok: true; questions: QuizQuestion[] } | { ok: false; error: string } {

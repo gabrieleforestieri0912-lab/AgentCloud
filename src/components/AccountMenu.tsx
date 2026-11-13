@@ -195,7 +195,7 @@ export default function AccountMenu({
  initial
  )}
  </div>
- <div className="min-w-0 flex-1 text-left">
+ <div className="min-w-0 flex-1 text-start">
  <p className="truncate text-xs font-bold text-white leading-tight">
  {displayName}
  </p>
@@ -223,7 +223,7 @@ export default function AccountMenu({
  role="menu"
  style={
  position === "bottom-left" && isDesktop && sidebarWidth
- ? { left: sidebarWidth + 12 }
+ ? { insetInlineStart: sidebarWidth + 12 }
  : undefined
  }
  className={`fixed z-50 w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-secondary-950 p-4 text-white shadow-2xl shadow-black/80 animate-scaleUp ${
@@ -252,7 +252,7 @@ export default function AccountMenu({
  initial
  )}
  </div>
- <div className="min-w-0 text-left">
+ <div className="min-w-0 text-start">
  <p className="truncate text-sm font-bold text-white group-hover:text-brand-300 transition-colors">
  {displayName}
  </p>
@@ -333,7 +333,7 @@ export default function AccountMenu({
  </button>
 
  {langOpen && (
- <div className="my-1.5 ml-8 border-l border-white/[0.08] pl-2 space-y-1">
+ <div className="my-1.5 ms-8 border-s border-white/[0.08] ps-2 space-y-1">
  {LOCALES.map((code) => {
  const isActive = locale === code;
  return (
@@ -346,7 +346,7 @@ export default function AccountMenu({
  setLocale(code);
  setLangOpen(false);
  }}
- className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
+ className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-semibold transition-colors ${
  isActive
  ? "bg-brand-500/15 text-brand-300"
  : "text-neutral-400 hover:bg-white/[0.05] hover:text-white"
@@ -418,7 +418,7 @@ export default function AccountMenu({
  <button
  type="button"
  onClick={() => changeBgStyle("semplice")}
- className="group flex flex-col items-center gap-1.5 cursor-pointer text-left"
+ className="group flex flex-col items-center gap-1.5 cursor-pointer text-start"
  >
  <div
  className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-[#181a20] transition-colors overflow-hidden ${
@@ -443,7 +443,7 @@ export default function AccountMenu({
  <button
  type="button"
  onClick={() => changeBgStyle("nuvole")}
- className="group flex flex-col items-center gap-1.5 cursor-pointer text-left"
+ className="group flex flex-col items-center gap-1.5 cursor-pointer text-start"
  >
  <div
  className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-gradient-to-br from-secondary-900 to-secondary-950 transition-colors overflow-hidden ${
@@ -498,7 +498,7 @@ export default function AccountMenu({
  } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[14px] font-semibold text-neutral-300 transition-colors hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
+ className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-[14px] font-semibold text-neutral-300 transition-colors hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
  >
  <LogOut size={18} className="text-neutral-400 hover:text-red-300" aria-hidden />
  <span className="flex-1 truncate">Esci</span>

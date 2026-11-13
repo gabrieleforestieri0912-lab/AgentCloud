@@ -191,7 +191,7 @@ export default function ChatOnboarding({ onComplete }: ChatOnboardingProps) {
  top: `${targetRect.top + targetRect.height / 2 - tooltipTop - 6}px`,
  borderTop: "6px solid transparent",
  borderBottom: "6px solid transparent",
- borderRight: "6px solid rgb(23 23 23)",
+ borderInlineEnd: "6px solid rgb(23 23 23)",
  };
  case "left":
  return {
@@ -199,22 +199,22 @@ export default function ChatOnboarding({ onComplete }: ChatOnboardingProps) {
  top: `${targetRect.top + targetRect.height / 2 - tooltipTop - 6}px`,
  borderTop: "6px solid transparent",
  borderBottom: "6px solid transparent",
- borderLeft: "6px solid rgb(23 23 23)",
+ borderInlineStart: "6px solid rgb(23 23 23)",
  };
  case "top":
  return {
  bottom: "-6px",
  left: `${targetRect.left + targetRect.width / 2 - tooltipLeft - 6}px`,
- borderLeft: "6px solid transparent",
- borderRight: "6px solid transparent",
+ borderInlineStart: "6px solid transparent",
+ borderInlineEnd: "6px solid transparent",
  borderTop: "6px solid rgb(23 23 23)",
  };
  case "bottom":
  return {
  top: "-6px",
  left: `${targetRect.left + targetRect.width / 2 - tooltipLeft - 6}px`,
- borderLeft: "6px solid transparent",
- borderRight: "6px solid transparent",
+ borderInlineStart: "6px solid transparent",
+ borderInlineEnd: "6px solid transparent",
  borderBottom: "6px solid rgb(23 23 23)",
  };
  default:
@@ -309,7 +309,7 @@ export default function ChatOnboarding({ onComplete }: ChatOnboardingProps) {
  {/* Skip */}
  <button
  onClick={handleClose}
- className="absolute top-3 right-3 flex h-6 w-6 items-center justify-center rounded-full text-neutral-500 hover:text-white transition-colors"
+ className="absolute top-3 end-3 flex h-6 w-6 items-center justify-center rounded-full text-neutral-500 hover:text-white transition-colors"
  >
  <X size={12} />
  </button>

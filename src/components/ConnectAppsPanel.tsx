@@ -345,11 +345,11 @@ export default function ConnectAppsPanel({
  <p className="text-xs font-bold text-neutral-200 break-all">
  {tool.name}
  {tool.write ? (
- <span className="ml-2 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+ <span className="ms-2 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
  {copy.toolWriteBadge}
  </span>
  ) : (
- <span className="ml-2 rounded-full bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-neutral-500">
+ <span className="ms-2 rounded-full bg-white/5 px-1.5 py-0.5 text-[10px] font-bold text-neutral-500">
  {copy.toolReadBadge}
  </span>
  )}
@@ -595,7 +595,7 @@ function CustomServerForm({
  <div className="relative mt-1">
  <KeyRound
  size={14}
- className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
+ className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-neutral-500"
  />
  <input
  id="mcp-key"
@@ -605,7 +605,7 @@ function CustomServerForm({
  value={apiKey}
  onChange={(e) => setApiKey(e.target.value)}
  placeholder={copy.customApiKeyPlaceholder}
- className="w-full rounded-lg border border-white/10 bg-neutral-950 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-emerald-500/60"
+ className="w-full rounded-lg border border-white/10 bg-neutral-950 py-2 ps-9 pe-3 text-sm text-white outline-none focus:border-emerald-500/60"
  />
  </div>
  <p className="mt-2 text-[11px] text-neutral-500">{copy.apiKeyNotice}</p>

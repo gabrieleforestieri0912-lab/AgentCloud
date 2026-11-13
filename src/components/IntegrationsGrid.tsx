@@ -138,7 +138,7 @@ export default function IntegrationsGrid({
  <Search
  size={15}
  aria-hidden="true"
- className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-neutral-500"
+ className="pointer-events-none absolute top-1/2 start-3 -translate-y-1/2 text-neutral-500"
  />
  <input
  type="search"
@@ -146,7 +146,7 @@ export default function IntegrationsGrid({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={ig.searchPlaceholder}
  aria-label={ig.searchLabel}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 pr-3 pl-9 text-sm text-white placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 pe-3 ps-9 text-sm text-white placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 

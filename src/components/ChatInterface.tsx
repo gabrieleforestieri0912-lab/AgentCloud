@@ -3324,7 +3324,7 @@ export default function ChatInterface({
  />
  <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
  {/* Selettore agente a destra, sempre in vista sopra il testo. */}
- <div className="ml-auto flex h-8 shrink-0 items-center">
+ <div className="ms-auto flex h-8 shrink-0 items-center">
  {renderAgentPicker("right")}
  </div>
  </div>
@@ -3348,7 +3348,7 @@ export default function ChatInterface({
  style={{ fieldSizing: "content", minHeight: "80px", maxHeight: "180px" } as React.CSSProperties}
  />
  {/* Invio in basso a destra */}
- <div className="flex justify-end pt-1 pr-0.5">
+ <div className="flex justify-end pt-1 pe-0.5">
  {isTyping ? (
  <button
  type="button"
@@ -3396,7 +3396,7 @@ export default function ChatInterface({
  aria-haspopup="listbox"
  title={dict.chat.changeAgent}
  aria-label={dict.chat.changeAgent}
- className="flex h-7 max-w-[12rem] items-center gap-1 rounded-md py-1 pl-0.5 pr-1 text-neutral-400 transition-colors hover:bg-white/[0.06] hover:text-white touch-manipulation"
+ className="flex h-7 max-w-[12rem] items-center gap-1 rounded-md py-1 ps-0.5 pe-1 text-neutral-400 transition-colors hover:bg-white/[0.06] hover:text-white touch-manipulation"
  >
  {activeAgent ? (
  <AgentAvatar agent={activeAgent} size="sm" circular className="!h-4 !w-4 !shadow-none" />
@@ -3485,7 +3485,7 @@ export default function ChatInterface({
  onClick={() =>
  addingAgent ? addAgentToChat(a.slug) : toggleAgent(a.slug)
  }
- className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition-colors ${
+ className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-start transition-colors ${
  isSelected
  ? "bg-white/10"
  : isAddMode
@@ -3518,7 +3518,7 @@ export default function ChatInterface({
  type="button"
  aria-pressed={addingAgent}
  onClick={() => setAddingAgent((v) => !v)}
- className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left text-xs font-bold transition-colors ${
+ className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-start text-xs font-bold transition-colors ${
  addingAgent
  ? "bg-brand-500/15 text-brand-300"
  : "text-neutral-400 hover:bg-white/5 hover:text-white"
@@ -3557,7 +3557,7 @@ export default function ChatInterface({
  if (!proj && !slug) return null;
  const ag = slug ? agentsBySlug.get(slug) : undefined;
  return (
- <div className="ml-7 flex flex-wrap gap-1">
+ <div className="ms-7 flex flex-wrap gap-1">
  {proj && (
  <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-bold text-neutral-300">
  <Folder size={8} />
@@ -3622,7 +3622,7 @@ export default function ChatInterface({
  {sidebarPeekable && (
  <div
  aria-hidden
- className="hidden lg:block fixed inset-y-0 left-0 z-30 w-3"
+ className="hidden lg:block fixed inset-y-0 start-0 z-30 w-3"
  onMouseEnter={() => setSidebarPeek(true)}
  />
  )}
@@ -3754,7 +3754,7 @@ export default function ChatInterface({
  }`}
  >
  <Folder size={12} className="shrink-0" />
- <span className="min-w-0 flex-1 truncate text-left">{p.name}</span>
+ <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
  <span className="shrink-0 text-[10px] text-neutral-600">
  {conversations.filter((c) => c.projectId === p.id && !c.deleted_at).length}
  </span>
@@ -3809,7 +3809,7 @@ export default function ChatInterface({
  switchConversation(conv.id);
  }
  }}
- className={`group flex w-full cursor-pointer flex-col gap-1 px-2.5 py-2 rounded-lg text-[13px] text-left transition-colors ${
+ className={`group flex w-full cursor-pointer flex-col gap-1 px-2.5 py-2 rounded-lg text-[13px] text-start transition-colors ${
  conv.id === activeId
  ? "bg-white/[0.06] text-white border border-white/[0.08]"
  : "text-neutral-400 hover:text-white hover:bg-white/[0.03]"
@@ -3872,7 +3872,7 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute right-0 top-full z-50 mt-1 w-44 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-full z-50 mt-1 w-44 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  <button
  role="menuitem"
@@ -3925,7 +3925,7 @@ export default function ChatInterface({
  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-white transition-colors"
  >
  <Folder size={12} className={conv.projectId === p.id ? "text-brand-400" : ""} />
- <span className="min-w-0 flex-1 truncate text-left">{p.name}</span>
+ <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
  {conv.projectId === p.id && <Check size={12} className="shrink-0 text-emerald-400" />}
  </button>
  ))}
@@ -3985,7 +3985,7 @@ export default function ChatInterface({
  key={record.slug}
  type="button"
  onClick={() => setPreviewSlug(record.slug)}
- className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
+ className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-start text-xs transition-colors ${
  previewSlug === record.slug
  ? "bg-white/[0.06] text-white"
  : "text-neutral-400 hover:bg-white/[0.03] hover:text-white"
@@ -4032,7 +4032,7 @@ export default function ChatInterface({
  tabIndex={0}
  onPointerDown={sidebarResize.startResize}
  onKeyDown={sidebarResize.onKeyDown}
- className={`absolute inset-y-0 right-0 z-40 w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 ${
+ className={`absolute inset-y-0 end-0 z-40 w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 ${
  sidebarVisible ? "hidden lg:block" : "hidden"
  } ${sidebarResize.dragging ? "bg-brand-500/40" : "hover:bg-brand-500/20"}`}
  />
@@ -4167,7 +4167,7 @@ export default function ChatInterface({
  In modalità Ghost il bottone di riapertura non c'è: la sidebar
  resta nascosta finché la modalità è attiva. */}
  {!sidebarVisible && (
- <div className="hidden lg:flex absolute left-3 top-3 z-10 items-center gap-2">
+ <div className="hidden lg:flex absolute start-3 top-3 z-10 items-center gap-2">
  <Link
  href="/"
  className="flex items-center gap-2 rounded-lg transition-opacity hover:opacity-80"
@@ -4304,7 +4304,7 @@ export default function ChatInterface({
  key={`${f.convId}:${f.slug}`}
  type="button"
  onClick={() => openArtifact(f.convId, f.slug)}
- className="flex w-full items-center gap-3 rounded-xl border border-white/5 bg-neutral-800/50 px-4 py-3 text-left transition-colors hover:bg-neutral-800 hover:border-white/10"
+ className="flex w-full items-center gap-3 rounded-xl border border-white/5 bg-neutral-800/50 px-4 py-3 text-start transition-colors hover:bg-neutral-800 hover:border-white/10"
  >
  <FileText size={16} className="shrink-0 text-neutral-500" />
  <div className="min-w-0 flex-1">
@@ -4397,7 +4397,7 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute right-0 top-1 z-40 w-48 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-1 z-40 w-48 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  {(
  [
@@ -4417,7 +4417,7 @@ export default function ChatInterface({
  setChatsFilter(opt.id);
  setChatsFilterOpen(false);
  }}
- className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+ className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
  >
  {opt.label}
  {chatsFilter === opt.id && <Check size={12} className="text-brand-400" />}
@@ -4482,7 +4482,7 @@ export default function ChatInterface({
  switchConversation(conv.id);
  }
  }}
- className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm transition-colors ${
+ className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm transition-colors ${
  selected
  ? "border border-brand-500/40 bg-brand-500/10 text-white"
  : "border border-transparent text-neutral-300 hover:bg-white/[0.04] hover:text-white"
@@ -4593,7 +4593,7 @@ export default function ChatInterface({
  <button
  key={conv.id}
  onClick={() => switchConversation(conv.id)}
- className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] text-neutral-400 transition-colors hover:bg-white/[0.03] hover:text-white"
+ className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] text-neutral-400 transition-colors hover:bg-white/[0.03] hover:text-white"
  >
  <MessageSquare size={12} className="shrink-0 text-neutral-500" />
  <span className="min-w-0 flex-1 truncate font-medium">{conv.title}</span>
@@ -4762,7 +4762,7 @@ export default function ChatInterface({
  className="h-6 w-6 shrink-0"
  />
  )}
- <span className="min-w-0 text-left">
+ <span className="min-w-0 text-start">
  <span className="block truncate font-bold text-neutral-200">
  {msg.addedAgent
  ? t(dict.chat.agentJoinedTitle, { name: toName })
@@ -4943,7 +4943,7 @@ export default function ChatInterface({
  const feedback = msgFeedback[msg.id];
  if (msgIsStreaming) {
  return (
- <p className="mt-1 text-[10px] text-neutral-600 text-left">
+ <p className="mt-1 text-[10px] text-neutral-600 text-start">
  {formatTime(msg.created_at)}
  </p>
  );
@@ -4998,7 +4998,7 @@ export default function ChatInterface({
  <RotateCcw size={14} />
  </button>
  )}
- <span className="ml-1.5 text-[10px] text-neutral-600">
+ <span className="ms-1.5 text-[10px] text-neutral-600">
  {formatRelativeTime(msg.created_at, locale)}
  </span>
  </div>
@@ -5220,7 +5220,7 @@ export default function ChatInterface({
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: 8 }}
- className="absolute bottom-full left-1/2 z-20 mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-neutral-800/95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="absolute bottom-full start-1/2 z-20 mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-neutral-800/95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  <ArrowDown size={16} />
  </motion.button>
@@ -5416,7 +5416,7 @@ export default function ChatInterface({
  type="button"
  aria-pressed={on}
  onClick={() => setProjectFormAgents((prev) => (on ? prev.filter((s) => s !== a.slug) : [...prev, a.slug]))}
- className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-bold transition-colors ${on ? "bg-white/10 text-white" : "text-neutral-400 hover:bg-white/5 hover:text-white"}`}
+ className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs font-bold transition-colors ${on ? "bg-white/10 text-white" : "text-neutral-400 hover:bg-white/5 hover:text-white"}`}
  >
  {full ? <AgentAvatar agent={full} size="sm" /> : <Bot size={12} />}
  <span className="min-w-0 flex-1 truncate">{a.name}</span>
@@ -5526,7 +5526,7 @@ export default function ChatInterface({
  setChatSearchOpen(false);
  setChatSearchQuery("");
  }}
- className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+ className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-start text-sm transition-colors ${
  conv.id === activeId
  ? "bg-white/[0.06] text-white"
  : "text-neutral-300 hover:bg-white/[0.03] hover:text-white"

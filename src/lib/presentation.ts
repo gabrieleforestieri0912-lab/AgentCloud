@@ -492,12 +492,12 @@ h1{font-size:72px;font-weight:800}
 h2{font-size:56px;font-weight:800}
 .sub{font-size:34px;line-height:1.3;margin-top:22px;opacity:.82;font-weight:400}
 .body{font-size:26px;line-height:1.5;margin:28px 0 0;padding:0;list-style:none}
-.body li{margin:14px 0;padding-left:30px;position:relative;max-width:900px}
-.body li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:3px;
+.body li{margin:14px 0;padding-inline-start:30px;position:relative;max-width:900px}
+.body li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:14px;height:3px;
   border-radius:2px;background:var(--c-accent)}
 
 /* Numeri giganti in semitrasparente come elemento grafico */
-.ghost{position:absolute;right:70px;bottom:20px;font-family:var(--font-display);
+.ghost{position:absolute;inset-inline-end:70px;bottom:20px;font-family:var(--font-display);
   font-size:300px;font-weight:900;line-height:1;opacity:.07;pointer-events:none;
   font-variant-numeric:tabular-nums}
 
@@ -530,9 +530,9 @@ h2{font-size:56px;font-weight:800}
 
 /* Timeline */
 .timeline{display:flex;gap:0;margin-top:64px;position:relative}
-.timeline::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;
+.timeline::before{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:19px;height:2px;
   background:currentColor;opacity:.2}
-.step{flex:1;padding-right:28px;position:relative}
+.step{flex:1;padding-inline-end:28px;position:relative}
 .step .dot{width:40px;height:40px;border-radius:50%;background:var(--c-accent);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;
   position:relative;z-index:1;font-family:var(--font-display)}
@@ -546,8 +546,8 @@ h2{font-size:56px;font-weight:800}
 .col.b{background:var(--c-dominant);color:#fff}
 .col h3{font-family:var(--font-display);font-size:30px;margin:0 0 20px;font-weight:800}
 .col ul{margin:0;padding:0;list-style:none}
-.col li{font-size:21px;line-height:1.45;margin:13px 0;padding-left:26px;position:relative}
-.col li::before{content:"";position:absolute;left:0;top:.6em;width:11px;height:11px;
+.col li{font-size:21px;line-height:1.45;margin:13px 0;padding-inline-start:26px;position:relative}
+.col li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:11px;height:11px;
   border-radius:50%;background:currentColor;opacity:.55}
 
 /* Grafico a barre: niente 3D, niente griglie pesanti, un messaggio solo */
@@ -561,7 +561,7 @@ h2{font-size:56px;font-weight:800}
 .bar.hl .v{color:var(--c-accent)}
 .bar .l{font-size:19px;margin-top:14px;opacity:.8;text-align:center}
 .callout{margin-top:32px;font-size:26px;line-height:1.4;max-width:900px;
-  padding-left:26px;border-left:5px solid var(--c-accent);font-weight:600}
+  padding-inline-start:26px;border-inline-start:5px solid var(--c-accent);font-weight:600}
 
 /* Citazione */
 .quote{font-family:var(--font-display);font-size:52px;line-height:1.3;font-weight:700;
@@ -577,16 +577,16 @@ h2{font-size:56px;font-weight:800}
 .contacts{margin-top:32px;font-size:21px;opacity:.75;line-height:1.6}
 
 /* HUD: contatore, note, export */
-#hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;
+#hud{position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:0;display:flex;align-items:center;gap:14px;
   padding:14px 22px;background:rgba(10,10,14,.92);color:#fff;font-size:14px;
   font-family:var(--font-body);z-index:5;backdrop-filter:blur(8px)}
 #hud button{border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;
   cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
 #hud button:hover{background:rgba(255,255,255,.22)}
-#hud .count{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.8}
+#hud .count{margin-inline-start:auto;font-variant-numeric:tabular-nums;opacity:.8}
 #hud .hint{opacity:.5}
 
-#notes{position:fixed;left:0;right:0;bottom:52px;max-height:34vh;overflow:auto;display:none;
+#notes{position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:52px;max-height:34vh;overflow:auto;display:none;
   background:#111117;color:#e7e7ee;padding:18px 24px;font-size:16px;line-height:1.55;
   border-top:1px solid rgba(255,255,255,.1);z-index:5}
 #notes.open{display:block}

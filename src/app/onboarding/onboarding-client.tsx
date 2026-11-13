@@ -160,7 +160,7 @@ function OptionGroup({
  aria-checked={multi ? undefined : selected}
  whileTap={reducedMotion ? undefined : { scale: 0.98 }}
  onClick={() => onToggle(option.id)}
- className={`group relative flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+ className={`group relative flex items-start gap-3 rounded-2xl border p-4 text-start transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  variant === "tool" ? "items-center" : ""
  } ${
  selected
@@ -652,7 +652,7 @@ export default function OnboardingClient({
  setDefaultAgent("");
  updateAnswers({ defaultAgentSlug: "" });
  }}
- className={`w-full rounded-xl border px-4 py-3 text-left text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+ className={`w-full rounded-xl border px-4 py-3 text-start text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  defaultAgent === ""
  ? "border-brand-500/60 bg-brand-500/10 text-brand-100"
  : "border-white/10 bg-neutral-900 text-neutral-300 hover:border-white/20"
@@ -734,8 +734,8 @@ export default function OnboardingClient({
  {/* Motivo del logo dietro a tutto: due alone e la costellazione di nodi,
      come nella landing. Stanno a `-z-10` dentro il contenitore `isolate`,
      quindi non coprono né il testo né i pulsanti. */}
- <GlowOrb className="-z-10 left-1/2 top-[-8%] h-[520px] w-[860px] -translate-x-1/2" tone="brand" />
- <GlowOrb className="-z-10 bottom-[-10%] right-[-8%] h-[420px] w-[680px]" tone="cyan" />
+ <GlowOrb className="-z-10 start-1/2 top-[-8%] h-[520px] w-[860px] -translate-x-1/2" tone="brand" />
+ <GlowOrb className="-z-10 bottom-[-10%] end-[-8%] h-[420px] w-[680px]" tone="cyan" />
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[220px] w-full opacity-60" />
 
  <a href="#onboard-screen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white">
@@ -743,7 +743,7 @@ export default function OnboardingClient({
  </a>
 
  {/* Barra di progresso: si riempie con una molla, non a scatti */}
- <div className="fixed left-0 right-0 top-0 z-40">
+ <div className="fixed start-0 end-0 top-0 z-40">
  <div className="h-1.5 w-full bg-white/5">
  <motion.div
  className="h-full bg-gradient-to-r from-brand-500 to-brand-300"
@@ -801,7 +801,7 @@ export default function OnboardingClient({
  </main>
 
  {/* Footer: indietro / avanti — sticky, rispetta la safe-area mobile */}
- <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/5 bg-neutral-950/90 backdrop-blur">
+ <footer className="fixed bottom-0 start-0 end-0 z-40 border-t border-white/5 bg-neutral-950/90 backdrop-blur">
  <div
  className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3"
  style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
@@ -876,7 +876,7 @@ function StepRail({ copy, step }: { copy: OnboardingCopy; step: number }) {
  {label}
  </span>
  {index < copy.steps.labels.length - 1 && (
- <span aria-hidden className="ml-1 hidden h-px w-3 bg-white/10 sm:block" />
+ <span aria-hidden className="ms-1 hidden h-px w-3 bg-white/10 sm:block" />
  )}
  </li>
  );

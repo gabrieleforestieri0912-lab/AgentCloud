@@ -268,7 +268,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {/* Menu panel */}
  <motion.div
  {...panel("100%", 0.3)}
- className="fixed inset-y-0 right-0 z-50 h-dvh w-80 max-w-[85vw] bg-neutral-950 border-l border-white/10 lg:hidden overflow-y-auto"
+ className="fixed inset-y-0 end-0 z-50 h-dvh w-80 max-w-[85vw] bg-neutral-950 border-s border-white/10 lg:hidden overflow-y-auto"
  >
  {/* Header */}
  <div className="flex items-center justify-between border-b border-white/10 p-4">
@@ -307,7 +307,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <>
  <button
  onClick={() => toggleSection(section.id)}
- className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-sm font-bold text-white transition-colors hover:bg-white/5"
+ className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-start text-sm font-bold text-white transition-colors hover:bg-white/5"
  >
  {section.label}
  <ChevronRight
@@ -327,7 +327,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  transition={{ duration: 0.15 }}
  className="overflow-hidden"
  >
- <div className="ml-4 border-l border-white/10 pl-4 pb-2">
+ <div className="ms-4 border-s border-white/10 ps-4 pb-2">
  {section.children.map((child) => {
  const inner = (
  <>
@@ -420,7 +420,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  >
  <Icon size={16} />
  {badge != null && (
- <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white shadow-sm">
+ <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white shadow-sm">
  {badge}
  </span>
  )}

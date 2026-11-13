@@ -168,7 +168,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  <h1 className="text-3xl font-bold text-white">{dict.chat.settingsPageTitle}</h1>
  <p className="mt-2 text-neutral-400">
  {t(dict.chat.settingsPageDesc, { email })}
- {isMock && <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300">Mock admin</span>}
+ {isMock && <span className="ms-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300">Mock admin</span>}
  </p>
  </div>
 
@@ -191,7 +191,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  onClick={() => setLocale(code)}
  className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${active ? "bg-brand-500 text-white" : "border border-white/10 bg-neutral-800 text-neutral-300 hover:bg-neutral-700"}`}
  >
- {label.short} — {label.long} {active && <Check size={12} className="ml-1 inline" />}
+ {label.short} — {label.long} {active && <Check size={12} className="ms-1 inline" />}
  </button>
  );
  })}
@@ -214,7 +214,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  onClick={() => applyLocalPrefs({ emailNotif: !emailNotif, productUpdates })}
  className={`relative h-6 w-11 rounded-full transition-colors ${emailNotif ? "bg-brand-500" : "bg-neutral-700"}`}
  >
- <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${emailNotif ? "left-5" : "left-0.5"}`} />
+ <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${emailNotif ? "start-5" : "left-0.5"}`} />
  </button>
  </label>
  <label className="flex items-center justify-between rounded-xl border border-white/5 bg-neutral-800 p-4">
@@ -226,7 +226,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  onClick={() => applyLocalPrefs({ emailNotif, productUpdates: !productUpdates })}
  className={`relative h-6 w-11 rounded-full transition-colors ${productUpdates ? "bg-brand-500" : "bg-neutral-700"}`}
  >
- <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${productUpdates ? "left-5" : "left-0.5"}`} />
+ <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${productUpdates ? "start-5" : "left-0.5"}`} />
  </button>
  </label>
  {notifPrefs !== null && (
@@ -246,7 +246,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  aria-pressed={enabled}
  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${enabled ? "bg-brand-500" : "bg-neutral-700"}`}
  >
- <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${enabled ? "left-5" : "left-0.5"}`} />
+ <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${enabled ? "start-5" : "left-0.5"}`} />
  </button>
  </div>
  );
@@ -279,13 +279,13 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  <button
  key={value}
  onClick={() => setTheme(value)}
- className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-colors ${active ? "border-brand-500 bg-brand-500/10" : "border-white/5 bg-neutral-800 hover:bg-neutral-700/60"}`}
+ className={`flex items-center gap-3 rounded-xl border p-4 text-start transition-colors ${active ? "border-brand-500 bg-brand-500/10" : "border-white/5 bg-neutral-800 hover:bg-neutral-700/60"}`}
  >
  <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${active ? "bg-brand-500 text-white" : "bg-white/5 text-neutral-400"}`}>
  <Icon size={16} />
  </span>
  <span className="min-w-0">
- <span className={`block text-sm font-bold ${active ? "text-white" : "text-neutral-200"}`}>{label} {active && <Check size={12} className="ml-1 inline text-brand-400" />}</span>
+ <span className={`block text-sm font-bold ${active ? "text-white" : "text-neutral-200"}`}>{label} {active && <Check size={12} className="ms-1 inline text-brand-400" />}</span>
  <span className="block text-xs text-neutral-500">{desc}</span>
  </span>
  </button>

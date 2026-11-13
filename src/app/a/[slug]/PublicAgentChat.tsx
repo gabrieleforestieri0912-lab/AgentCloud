@@ -412,7 +412,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <button
  key={prompt}
  onClick={() => void sendMessage(prompt)}
- className="text-left rounded-xl border border-white/5 bg-neutral-900 px-4 py-3 text-sm font-semibold text-neutral-200 hover:border-brand-500/30 hover:bg-neutral-800 transition-colors"
+ className="text-start rounded-xl border border-white/5 bg-neutral-900 px-4 py-3 text-sm font-semibold text-neutral-200 hover:border-brand-500/30 hover:bg-neutral-800 transition-colors"
  >
  <span className="flex items-center gap-2">
  <MessageSquare size={13} className="text-brand-400 shrink-0" />
@@ -497,7 +497,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <span className="inline-flex items-center gap-1.5">
  <ShieldCheck size={12} className="text-emerald-400" /> SOC 2
  </span>
- <span className="ml-auto">
+ <span className="ms-auto">
  <Link href="/privacy" className="underline decoration-white/20 underline-offset-2">
  Privacy
  </Link>{" "}

@@ -72,7 +72,7 @@ export default function ChangelogTimeline({
  <div className="space-y-8">
  {/* Tag filter pills */}
  <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-6">
- <span className="text-xs font-semibold text-neutral-400 mr-1 flex items-center gap-1.5">
+ <span className="text-xs font-semibold text-neutral-400 me-1 flex items-center gap-1.5">
  <Tag size={13} />
  <span>Filter:</span>
  </span>
@@ -105,7 +105,7 @@ export default function ChangelogTimeline({
  </div>
 
  {/* Timeline items */}
- <div className="relative pl-6 sm:pl-8 border-l border-white/10 space-y-14">
+ <div className="relative ps-6 sm:pl-8 border-s border-white/10 space-y-14">
  {filteredEntries.map((entry) => {
  return (
  <article
@@ -114,7 +114,7 @@ export default function ChangelogTimeline({
  className="relative scroll-mt-28 group"
  >
  {/* Timeline marker node */}
- <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-neutral-950 bg-brand-500 shadow-sm shadow-brand-500/50" />
+ <div className="absolute -start-[31px] sm:-left-[39px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-neutral-950 bg-brand-500 shadow-sm shadow-brand-500/50" />
 
  {/* Header meta */}
  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs text-neutral-400">
@@ -130,7 +130,7 @@ export default function ChangelogTimeline({
  )}
 
  {/* Tags */}
- <div className="flex flex-wrap items-center gap-1.5 ml-auto sm:ml-0">
+ <div className="flex flex-wrap items-center gap-1.5 ms-auto sm:ml-0">
  {entry.tags.map((t) => {
  const style = TAG_STYLES[t];
  return (
@@ -149,7 +149,7 @@ export default function ChangelogTimeline({
  da desktop torna a comparire solo su hover/focus. */}
  <button
  onClick={() => handleCopyAnchor(entry.id)}
- className="opacity-100 transition-opacity p-1 text-neutral-400 hover:text-white ml-auto lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
+ className="opacity-100 transition-opacity p-1 text-neutral-400 hover:text-white ms-auto lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
  aria-label={`Copy link to update from ${entry.date}`}
  title="Copy direct link"
  >
@@ -186,7 +186,7 @@ export default function ChangelogTimeline({
  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
  <span className="leading-relaxed">
  {changeTag && (
- <span className="font-semibold text-white mr-1.5">
+ <span className="font-semibold text-white me-1.5">
  [{changeTag}]
  </span>
  )}

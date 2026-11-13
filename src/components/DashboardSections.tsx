@@ -233,7 +233,7 @@ export default function DashboardSections({
  <div className="mb-4 flex justify-end">
  {customizing ? (
  <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-white/10 bg-neutral-900 px-3 py-2">
- <div className="mr-1 min-w-0">
+ <div className="me-1 min-w-0">
  <p className="truncate text-sm font-bold text-white">
  {labels.title}
  </p>

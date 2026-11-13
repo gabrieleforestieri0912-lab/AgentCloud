@@ -63,7 +63,7 @@ export default function FeaturesSection() {
         } ${SPANS[idx] ?? ""}`}
         {...reveal(10, 0.35)}
        >
-        <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand-500/10 blur-2xl transition group-hover:bg-brand-500/20" />
+        <div className="absolute -end-8 -top-8 h-24 w-24 rounded-full bg-brand-500/10 blur-2xl transition group-hover:bg-brand-500/20" />
         <div className="relative flex items-start justify-between gap-3">
          <p className="text-lg font-bold text-white">{f.title}</p>
          {!large && (

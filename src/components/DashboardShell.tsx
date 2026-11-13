@@ -190,7 +190,7 @@ export default function DashboardShell({
  <Icon size={13} className="shrink-0" />
  {label}
  {href === "/dashboard/approvals" && pendingApprovals > 0 && (
- <span className="ml-auto inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500/20 px-1.5 text-[10px] font-bold text-amber-300">
+ <span className="ms-auto inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500/20 px-1.5 text-[10px] font-bold text-amber-300">
  {pendingApprovals}
  </span>
  )}
@@ -210,7 +210,7 @@ export default function DashboardShell({
  }`}
  >
  <Sparkles size={13} className="shrink-0" />
- <span className="flex-1 text-left">{ds.navPersonalization}</span>
+ <span className="flex-1 text-start">{ds.navPersonalization}</span>
  <ChevronDown
  size={13}
  className={`shrink-0 transition-transform duration-200 ${
@@ -219,7 +219,7 @@ export default function DashboardShell({
  />
  </button>
  {(personalizationOpen || personalizationActive) && (
- <div className="ml-5 space-y-1 border-l border-white/[0.06] pl-2">
+ <div className="ms-5 space-y-1 border-s border-white/[0.06] ps-2">
  {personalization.map(({ href, label, icon: Icon }) => {
  const active =
  pathname === href || pathname.startsWith(href + "/");
@@ -267,7 +267,7 @@ export default function DashboardShell({
  tabIndex={0}
  onPointerDown={sidebarResize.startResize}
  onKeyDown={sidebarResize.onKeyDown}
- className={`absolute inset-y-0 right-0 z-40 w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 hidden lg:block ${
+ className={`absolute inset-y-0 end-0 z-40 w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 hidden lg:block ${
  sidebarResize.dragging ? "bg-brand-500/40" : "hover:bg-brand-500/20"
  }`}
  />

@@ -44,7 +44,7 @@ export default function DocTableOfContents({
  {headings.map((heading) => (
  <li
  key={heading.id}
- className={`${heading.level === 3 ? "pl-3" : ""}`}
+ className={`${heading.level === 3 ? "ps-3" : ""}`}
  >
  <a
  href={`#${heading.id}`}

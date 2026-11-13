@@ -186,7 +186,7 @@ export default function IntegrationSteps({
  side e i valori finiscono nello state firmato, non nel browser. */
  <form action={onConnectHref} method="get" className="space-y-3">
  {tenantFields.map((f) => (
- <div key={f.key} className="text-left">
+ <div key={f.key} className="text-start">
  <label
  htmlFor={`${brand}-${f.key}`}
  className="block text-xs font-bold text-neutral-400"

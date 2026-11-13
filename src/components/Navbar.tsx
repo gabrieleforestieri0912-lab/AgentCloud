@@ -342,7 +342,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  return (
  <>
  <header
- className="fixed left-0 right-0 top-0 z-50"
+ className="fixed start-0 end-0 top-0 z-50"
  >
  <div
  className={
@@ -492,7 +492,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div key={key} aria-disabled className="block cursor-default rounded-lg px-3 py-2 opacity-60">
  <span className={MENU_LABEL}>
  {label}
- <span className="ml-1.5 text-[10px] font-medium text-neutral-500">
+ <span className="ms-1.5 text-[10px] font-medium text-neutral-500">
  {dict.chat.comingSoon}
  </span>
  </span>
@@ -535,7 +535,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <span className={MENU_LABEL}>
  {integration.name}
  {!integration.available && (
- <span className="ml-1.5 text-[10px] font-medium text-neutral-500">
+ <span className="ms-1.5 text-[10px] font-medium text-neutral-500">
  {dict.chat.comingSoon}
  </span>
  )}
@@ -559,7 +559,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
 
  {/* Link rapidi fissi: i contenuti (docs, novità, blog,
  assistenza, chi siamo) vivono nel dropdown "Risorse". */}
- <div className="flex items-center gap-1 ml-2">
+ <div className="flex items-center gap-1 ms-2">
  <Link
  href="/pricing"
  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-neutral-400 transition-colors duration-200 hover:bg-white/5 hover:text-white"
@@ -608,7 +608,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  )}
  </button>
  {userMenuOpen && (
- <div className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-xl"
+ <div className="absolute end-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-xl"
  >
  <div className="px-3 py-2">
  <p className="truncate text-sm font-bold text-white">

@@ -222,7 +222,7 @@ export function AttachmentChips({
  {items.map((item) => (
  <span
  key={item.id}
- className="inline-flex items-center gap-1.5 max-w-55 rounded-xl border border-white/10 bg-neutral-900/80 pl-1 pr-1.5 py-1 text-xs text-neutral-200"
+ className="inline-flex items-center gap-1.5 max-w-55 rounded-xl border border-white/10 bg-neutral-900/80 ps-1 pe-1.5 py-1 text-xs text-neutral-200"
  >
  {item.kind === "image" && item.previewUrl ? (
  // eslint-disable-next-line @next/next/no-img-element

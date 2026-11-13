@@ -64,7 +64,7 @@ export default function DocSearchModal({
  onClick={(e) => e.stopPropagation()}
  >
  <div className="flex items-center border-b border-white/10 px-4 py-3">
- <Search size={18} className="text-neutral-400 mr-3 shrink-0" />
+ <Search size={18} className="text-neutral-400 me-3 shrink-0" />
  <input
  ref={inputRef}
  type="text"
@@ -107,7 +107,7 @@ export default function DocSearchModal({
  key={page.slug.join("/")}
  href={`/docs/${page.slug.join("/")}`}
  onClick={onClose}
- className="group flex items-start justify-between rounded-xl p-3 text-left transition-colors hover:bg-white/5"
+ className="group flex items-start justify-between rounded-xl p-3 text-start transition-colors hover:bg-white/5"
  >
  <div className="flex items-start gap-3">
  <span className="mt-0.5 rounded-lg bg-brand-500/10 p-1.5 text-brand-400">

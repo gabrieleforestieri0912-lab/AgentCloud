@@ -107,7 +107,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  <h3 className="text-sm font-bold text-white">{agent.name}</h3>
  <p className="text-xs text-neutral-400 line-clamp-1">{agent.description}</p>
  </div>
- <div className="text-right shrink-0">
+ <div className="text-end shrink-0">
  <p className="text-sm font-bold text-neutral-300">{formatMonthlyPrice(agent.priceCents)}</p>
  <p className="text-[10px] text-neutral-500">{dict.bundleDetail.standalone}</p>
  </div>
@@ -151,7 +151,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  transition={{ type: "spring", stiffness: 500, damping: 30 }}
  style={{
  width: `calc((100% - 8px) / 3)`,
- left: `calc(${PERIODS.indexOf(period)} * (100% - 8px) / 3 + 4px)`,
+ insetInlineStart: `calc(${PERIODS.indexOf(period)} * (100% - 8px) / 3 + 4px)`,
  }}
  />
  {PERIODS.map((p) => (

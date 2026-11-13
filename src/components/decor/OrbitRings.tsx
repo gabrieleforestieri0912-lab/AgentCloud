@@ -82,7 +82,7 @@ export default function OrbitRings({
       </svg>
 
       {center && (
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           {center}
         </div>
       )}
@@ -90,7 +90,7 @@ export default function OrbitRings({
       {ORBITS.map((orbit) => (
         <div
           key={orbit.r}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           style={{ width: `${orbit.r * 2}%`, height: `${orbit.r * 2}%` }}
         >
           <div
@@ -118,7 +118,7 @@ export default function OrbitRings({
                   key={brand}
                   className="absolute grid place-items-center rounded-full border border-white/10 bg-neutral-950/70 backdrop-blur-sm"
                   style={{
-                    left: `${left}%`,
+                    insetInlineStart: `${left}%`,
                     top: `${top}%`,
                     width: logoSize,
                     height: logoSize,

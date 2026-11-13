@@ -111,7 +111,7 @@ function ToolStepRow({ step }: { step: AgentStep }) {
  type="button"
  onClick={() => hasDetail && setOpen((v) => !v)}
  aria-expanded={hasDetail ? open : undefined}
- className={`min-w-0 flex-1 truncate text-left text-[13px] font-semibold ${
+ className={`min-w-0 flex-1 truncate text-start text-[13px] font-semibold ${
  step.status === "failed" ? "text-red-300" : "text-neutral-200"
  } ${hasDetail ? "cursor-pointer hover:text-white" : "cursor-default"}`}
  >
@@ -134,7 +134,7 @@ function ToolStepRow({ step }: { step: AgentStep }) {
  )}
  </div>
  {open && hasDetail && (
- <div className="mt-1 space-y-1 pl-6 text-xs text-neutral-400">
+ <div className="mt-1 space-y-1 ps-6 text-xs text-neutral-400">
  {step.detail && <p className="break-words">“<Inline segments={parseInline(step.detail)} />”</p>}
  {step.impact === "high" && <p>{dict.chat.activity.modifiesData}</p>}
  </div>
@@ -211,7 +211,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  type="button"
  onClick={() => setOpen((v) => !v)}
  aria-expanded={open}
- className="flex min-h-[44px] w-full items-center gap-2 px-3 py-2 text-left"
+ className="flex min-h-[44px] w-full items-center gap-2 px-3 py-2 text-start"
  >
  <StatusDot status={status} />
  <span className="text-xs font-bold text-neutral-300">
@@ -220,7 +220,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  <ChevronDown
  size={14}
  aria-hidden
- className={`ml-auto shrink-0 text-neutral-500 transition-transform ${open ? "rotate-180" : ""}`}
+ className={`ms-auto shrink-0 text-neutral-500 transition-transform ${open ? "rotate-180" : ""}`}
  />
  </button>
  {open && (

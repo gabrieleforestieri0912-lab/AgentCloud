@@ -283,7 +283,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div className="mt-4 flex items-baseline gap-2">
  <p className="text-4xl font-bold tracking-tight text-white">{agent.price}</p>
  <span className="text-sm font-bold text-neutral-500">{pricingNotes.perMonth}</span>
- <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-neutral-800 px-3 py-1 text-xs font-bold text-neutral-300">
+ <span className="ms-auto inline-flex items-center gap-1 rounded-full bg-neutral-800 px-3 py-1 text-xs font-bold text-neutral-300">
  <Timer size={12} /> {agent.setupTime}
  </span>
  </div>
@@ -488,7 +488,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </p>
  <p className="text-sm font-bold text-white">{step}</p>
  {index < agent.workflow.length - 1 && (
- <span className="absolute -right-2 top-5 hidden text-neutral-600 lg:block">
+ <span className="absolute -end-2 top-5 hidden text-neutral-600 lg:block">
  <ArrowRight size={14} />
  </span>
  )}
@@ -530,7 +530,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </span>
  {enrichment.testimonial.author} — {enrichment.testimonial.role}
  </p>
- <p className="ml-9 text-xs font-semibold text-neutral-500">{enrichment.testimonial.company}</p>
+ <p className="ms-9 text-xs font-semibold text-neutral-500">{enrichment.testimonial.company}</p>
  </div>
  <div className="rounded-2xl border border-white/5 bg-neutral-900 p-6">
  <h3 className="flex items-center gap-2 text-sm font-bold text-white">

@@ -274,7 +274,7 @@ export default function AgentSkillsTab({
  <Search
  size={15}
  aria-hidden="true"
- className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
+ className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-neutral-500"
  />
  <input
  type="search"
@@ -282,7 +282,7 @@ export default function AgentSkillsTab({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={dict.agentTabSearch}
  aria-label={dict.agentTabSearchLabel}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 pl-9 pr-3 text-sm font-semibold text-white placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 py-2.5 ps-9 pe-3 text-sm font-semibold text-white placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 

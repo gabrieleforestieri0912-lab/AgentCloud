@@ -89,14 +89,14 @@ function CodeBlockView({ language, content, wrap }: { language?: string; content
  <div className="flex overflow-auto">
  <div
  aria-hidden="true"
- className="shrink-0 select-none border-r border-white/5 py-3 pr-2.5 pl-3 text-right font-mono text-xs leading-relaxed text-neutral-600 tabular-nums"
+ className="shrink-0 select-none border-e border-white/5 py-3 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-neutral-600 tabular-nums"
  >
  {lines.map((_, i) => (
  <div key={i}>{i + 1}</div>
  ))}
  </div>
  <pre
- className={`min-w-0 flex-1 py-3 pr-3 text-xs leading-relaxed text-brand-100 ${
+ className={`min-w-0 flex-1 py-3 pe-3 text-xs leading-relaxed text-brand-100 ${
  wrap ? "whitespace-pre-wrap break-words" : "overflow-x-auto"
  }`}
  >
@@ -126,7 +126,7 @@ function CsvBlock({ content }: { content: string }) {
  if (!table.headers.length) return <p className="p-4 text-sm text-neutral-500">—</p>;
  return (
  <div className="max-h-full overflow-auto rounded-xl border border-white/10">
- <table className="w-full border-collapse text-left text-xs">
+ <table className="w-full border-collapse text-start text-xs">
  <thead className="sticky top-0 z-10 bg-neutral-900">
  <tr>
  {table.headers.map((h, i) => (
@@ -256,7 +256,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-10 cursor-default"
  />
- <div className="absolute right-0 top-9 z-20 w-48 rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl">
+ <div className="absolute end-0 top-9 z-20 w-48 rounded-xl border border-white/10 bg-neutral-900 py-1 shadow-2xl">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}
@@ -269,7 +269,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  );
  setMenuOpen(false);
  }}
- className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-neutral-200 hover:bg-white/5"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 hover:bg-white/5"
  >
  <Download size={12} className="text-neutral-500" />
  {exportFileName(row, format)}
@@ -421,7 +421,7 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  <button
  type="button"
  onClick={() => setOpen(row.slug === open ? null : row.slug)}
- className="min-w-0 flex-1 text-left"
+ className="min-w-0 flex-1 text-start"
  >
  <span className="block truncate text-sm font-semibold text-white">
  {row.title || row.name}

@@ -180,7 +180,7 @@ function MenuPanel({
  item.onSelect();
  onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-left text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-neutral-400">
  {item.icon}
@@ -202,7 +202,7 @@ function MenuPanel({
  aria-expanded={open}
  onClick={() => setOpenSubmenu(open ? null : item.id)}
  onMouseEnter={() => setOpenSubmenu(item.id)}
- className="flex w-full items-center gap-3 px-3 py-2 text-left text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-neutral-400">
  {item.icon}
@@ -236,7 +236,7 @@ function MenuPanel({
  item.onSelect();
  if (!item.keepOpen) onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-left text-[13px] text-neutral-200 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-neutral-400">
  {item.icon}
@@ -619,7 +619,7 @@ export default function ChatPlusMenu({
  </button>
 
  {open && (
- <div className="absolute bottom-full left-0 z-40 mb-2 max-w-[calc(100vw-2rem)]">
+ <div className="absolute bottom-full start-0 z-40 mb-2 max-w-[calc(100vw-2rem)]">
  {repoFormOpen ? (
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).

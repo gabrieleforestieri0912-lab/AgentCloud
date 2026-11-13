@@ -59,7 +59,7 @@ export default function DocSidebar({
  setIsSearchOpen(true);
  setIsMobileOpen(false);
  }}
- className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left text-xs font-medium text-neutral-400 transition-colors hover:border-brand-500/40 hover:text-white"
+ className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-start text-xs font-medium text-neutral-400 transition-colors hover:border-brand-500/40 hover:text-white"
  aria-label="Search documentation (Ctrl+K)"
  >
  <span className="flex items-center gap-2">
@@ -100,7 +100,7 @@ export default function DocSidebar({
  <span>{section.title}</span>
  </div>
 
- <ul className="space-y-0.5 pl-2 border-l border-white/5 ml-3">
+ <ul className="space-y-0.5 ps-2 border-s border-white/5 ms-3">
  {sectionPages.map((page) => {
  const href = `/docs/${page.slug.join("/")}`;
  const isActive = pathname === href;
@@ -159,7 +159,7 @@ export default function DocSidebar({
  {/* Desktop Sticky Sidebar */}
  <aside
  aria-label="Documentation navigation"
- className="hidden lg:block w-64 xl:w-72 shrink-0 border-r border-white/10 p-6 self-start sticky top-20 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
+ className="hidden lg:block w-64 xl:w-72 shrink-0 border-e border-white/10 p-6 self-start sticky top-20 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
  >
  {navContent}
  </aside>
@@ -173,7 +173,7 @@ export default function DocSidebar({
  onClick={() => setIsMobileOpen(false)}
  >
  <div
- className="w-4/5 max-w-sm h-full bg-neutral-900 border-r border-white/10 p-6 overflow-y-auto"
+ className="w-4/5 max-w-sm h-full bg-neutral-900 border-e border-white/10 p-6 overflow-y-auto"
  onClick={(e) => e.stopPropagation()}
  >
  <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">

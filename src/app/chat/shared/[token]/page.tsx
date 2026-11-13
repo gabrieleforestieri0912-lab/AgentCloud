@@ -133,7 +133,7 @@ export default async function SharedChatPage({
  {msg.role === "assistant" ? <MarkdownText text={msg.content} /> : msg.content}
  </div>
  {msg.created_at && (
- <p className={`text-[10px] text-neutral-600 mt-1 ${msg.role === "user" ? "text-right" : "text-left"}`}>
+ <p className={`text-[10px] text-neutral-600 mt-1 ${msg.role === "user" ? "text-end" : "text-left"}`}>
  {formatTime(msg.created_at)}
  </p>
  )}

@@ -149,7 +149,7 @@ export default function DashboardSection() {
  <span className="h-3 w-3 rounded-full bg-red-400" />
  <span className="h-3 w-3 rounded-full bg-yellow-400" />
  <span className="h-3 w-3 rounded-full bg-purple-500" />
- <span className="ml-3 max-w-[45vw] truncate text-xs font-semibold text-neutral-500">
+ <span className="ms-3 max-w-[45vw] truncate text-xs font-semibold text-neutral-500">
  agentcloud.agency/dashboard
  </span>
  </div>
@@ -162,7 +162,7 @@ export default function DashboardSection() {
  <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="28px" />
  </div>
  <span className="text-sm font-bold text-white">AgentCloud</span>
- <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">{ds.planBadge}</span>
+ <span className="ms-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">{ds.planBadge}</span>
  </div>
  <nav className="space-y-1">
  {ds.sidebar.map((item, idx) => {
@@ -179,15 +179,15 @@ export default function DashboardSection() {
  >
  <Icon size={15} className="shrink-0" />
  {item}
- {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-400" />}
- {idx === 2 && <span className="ml-auto rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">3</span>}
+ {active && <span className="ms-auto h-1.5 w-1.5 rounded-full bg-brand-400" />}
+ {idx === 2 && <span className="ms-auto rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">3</span>}
  </div>
  );
  })}
  <div className="mt-3 space-y-1 border-t border-white/5 pt-3">
  <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-500">
  <Users size={15} className="shrink-0" /> {ds.sidebarTeam}
- <span className="ml-auto text-xs text-neutral-600">12</span>
+ <span className="ms-auto text-xs text-neutral-600">12</span>
  </div>
  <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-500">
  <Settings size={15} className="shrink-0" /> {ds.sidebarSettings}

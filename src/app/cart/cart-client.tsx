@@ -307,7 +307,7 @@ export default function CartPageClient() {
  </Link>
  </div>
  <div className="flex items-center gap-4">
- <div className="text-right">
+ <div className="text-end">
  <p className="text-xs text-neutral-500">{dict.cartPage.totalLabel}</p>
  {couponData.discountCents > 0 && couponData.eligibleItems.length > 0 && (
  <div className="mb-1 flex items-center justify-end gap-1.5 text-sm font-bold text-emerald-400">
@@ -348,7 +348,7 @@ export default function CartPageClient() {
  </div>
  {isAdmin ? (
  <div className="flex flex-col items-end gap-2">
- <p className="flex max-w-[260px] items-center gap-1.5 text-right text-xs font-semibold text-emerald-300">
+ <p className="flex max-w-[260px] items-center gap-1.5 text-end text-xs font-semibold text-emerald-300">
  <ShieldCheck size={14} className="shrink-0" />
  {dict.cartPage.adminNoCheckout}
  </p>

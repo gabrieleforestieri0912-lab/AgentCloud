@@ -325,7 +325,7 @@ export default async function PluginDetailPage({
  <h2 className="text-base font-bold text-white">{dict.changelogTitle}</h2>
  <ol className="mt-4 space-y-4">
  {plugin.changelog.map((entry) => (
- <li key={entry.version} className="border-l-2 border-white/10 pl-4">
+ <li key={entry.version} className="border-s-2 border-white/10 ps-4">
  <p className="flex items-center gap-2 text-sm font-bold text-white">
  v{entry.version}
  <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-neutral-500">

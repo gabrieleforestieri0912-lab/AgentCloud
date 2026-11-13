@@ -110,7 +110,7 @@ export default function MarketplaceGrid({
 
  {/* Barra di ricerca */}
  <div className="relative mb-4">
- <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+ <Search size={18} className="absolute start-4 top-1/2 -translate-y-1/2 text-neutral-500" />
  <SearchWithSuggestions
  id="agents-search"
  value={query}
@@ -122,7 +122,7 @@ export default function MarketplaceGrid({
  {query && (
  <button
  onClick={() => setQuery("")}
- className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-neutral-500 hover:bg-neutral-800 hover:text-white"
+ className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-neutral-500 hover:bg-neutral-800 hover:text-white"
  >
  <X size={16} />
  </button>

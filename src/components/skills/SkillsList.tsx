@@ -182,7 +182,7 @@ export default function SkillsList({
  {dict.clearFilters}
  </button>
  )}
- <span className="ml-auto text-xs font-semibold text-neutral-500">
+ <span className="ms-auto text-xs font-semibold text-neutral-500">
  {t(dict.skillsCount, { count: filtered.length })}
  </span>
  </div>

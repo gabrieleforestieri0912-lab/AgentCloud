@@ -128,7 +128,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  transition={{ type: "spring", stiffness: 500, damping: 30 }}
  style={{
  width: `calc((100% - 8px) / 3)`,
- left: `calc(${periodIndex} * (100% - 8px) / 3 + 4px)`,
+ insetInlineStart: `calc(${periodIndex} * (100% - 8px) / 3 + 4px)`,
  }}
  />
 
@@ -227,7 +227,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  <AgentIcon icon={agent.icon} brand={agent.brand} size={12} className="text-emerald-400" />
  </span>
  <span className="truncate font-semibold text-neutral-200">{agent.name}</span>
- <CheckCircle2 size={12} className="ml-auto shrink-0 text-emerald-400" />
+ <CheckCircle2 size={12} className="ms-auto shrink-0 text-emerald-400" />
  </motion.div>
  ))}
  </div>

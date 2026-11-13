@@ -310,7 +310,7 @@ function CodeBlock({
  >
  <div
  ref={gutterRef}
- className="shrink-0 select-none border-r border-white/5 py-2.5 pr-2.5 pl-3 text-right font-mono text-xs leading-relaxed text-neutral-500 tabular-nums"
+ className="shrink-0 select-none border-e border-white/5 py-2.5 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-neutral-500 tabular-nums"
  >
  {lines.map((_, i) => (
  <div key={i} className={i === hoverIdx || i === activeIdx ? "text-brand-300" : undefined}>
@@ -324,7 +324,7 @@ function CodeBlock({
  aria-label={dict.common.codeSuggestPlaceholder}
  title={dict.common.codeSuggestPlaceholder}
  className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-white/10 bg-neutral-800 text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-white"
- style={{ left: 3 }}
+ style={{ insetInlineStart: 3 }}
  >
  <ArrowUp size={9} />
  </button>
@@ -547,7 +547,7 @@ export default function MarkdownText({
  return (
  <div
  ref={containerRef}
- className="break-words text-left relative select-text"
+ className="break-words text-start relative select-text"
  onMouseUp={handlePointerUp}
  onTouchEnd={handlePointerUp}
  onMouseDown={clearSel}
@@ -567,7 +567,7 @@ export default function MarkdownText({
  onReply(t);
  }}
  className="fixed z-30 -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full bg-neutral-800 border border-white/10 px-3 py-1.5 text-xs font-bold text-white shadow-xl hover:bg-neutral-700"
- style={{ top: sel.top - 8, left: sel.left }}
+ style={{ top: sel.top - 8, insetInlineStart: sel.left }}
  >
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
  <path d="M9 14 4 9l5-5" />

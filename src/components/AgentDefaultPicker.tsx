@@ -90,7 +90,7 @@ export default function AgentDefaultPicker({
  return (
  <div className="w-full">
  <div className="relative">
- <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+ <Search size={16} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-neutral-500" />
  <input
  type="search"
  value={query}
@@ -98,7 +98,7 @@ export default function AgentDefaultPicker({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={copy.screen7.searchPlaceholder}
  aria-label={copy.screen7.searchPlaceholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-900 py-3 pl-11 pr-4 text-sm text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 bg-neutral-900 py-3 ps-11 pe-4 text-sm text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </div>
 
@@ -124,7 +124,7 @@ export default function AgentDefaultPicker({
  if (e.key === "ArrowDown") { e.preventDefault(); moveFocus(e.currentTarget, 1); }
  if (e.key === "ArrowUp") { e.preventDefault(); moveFocus(e.currentTarget, -1); }
  }}
- className={`mt-2 flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+ className={`mt-2 flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-start transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  value === ""
  ? "border-brand-500/60 bg-brand-500/10"
  : "border-white/5 bg-neutral-900 hover:border-white/15 hover:bg-neutral-800/70"
@@ -146,7 +146,7 @@ export default function AgentDefaultPicker({
  ref={listRef}
  role="listbox"
  aria-label={copy.screen7.title}
- className="mt-3 max-h-[46vh] space-y-2 overflow-y-auto pr-1"
+ className="mt-3 max-h-[46vh] space-y-2 overflow-y-auto pe-1"
  >
  {list.length === 0 && (
  <p className="px-2 py-6 text-sm text-neutral-500" role="status">
@@ -171,7 +171,7 @@ export default function AgentDefaultPicker({
  if (e.key === "ArrowDown") { e.preventDefault(); moveFocus(e.currentTarget, 1); }
  if (e.key === "ArrowUp") { e.preventDefault(); moveFocus(e.currentTarget, -1); }
  }}
- className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+ className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-start transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  selected
  ? "border-brand-500/60 bg-brand-500/10"
  : "border-white/5 bg-neutral-900 hover:border-white/15 hover:bg-neutral-800/70"

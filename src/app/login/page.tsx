@@ -371,7 +371,7 @@ export default function LoginPage() {
  </div>
 
  {/* Pannello di brand: gradiente e alone azzurro al posto delle nuvole */}
- <aside className="relative hidden overflow-hidden border-r border-white/10 lg:flex lg:w-1/2 lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+ <aside className="relative hidden overflow-hidden border-e border-white/10 lg:flex lg:w-1/2 lg:flex-col lg:justify-between lg:p-12 xl:p-16">
  <div className="absolute inset-0 dark-gradient-cta" aria-hidden />
  <div
  className="absolute inset-0"
@@ -434,7 +434,7 @@ export default function LoginPage() {
  </Link>
  <Link
  href="/"
- className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:bg-white/10 hover:text-white"
+ className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:bg-white/10 hover:text-white"
  >
  <Home size={13} />
  <span>{a.login.home}</span>
@@ -508,7 +508,7 @@ export default function LoginPage() {
  opacity: 0,
  position: "absolute",
  top: 0,
- left: 0,
+ insetInlineStart: 0,
  height: 0,
  width: 0,
  zIndex: -1,
