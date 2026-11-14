@@ -9,6 +9,7 @@ import { getCatalogEntry, INTEGRATION_CATEGORIES } from "@/lib/integrations/cata
 import { skillUsageCounts } from "@/lib/skills/catalog";
 import { useLanguage } from "./LanguageProvider";
 import IntegrationSteps from "./IntegrationSteps";
+import BrandLogo from "./BrandLogo";
 
 type Row = {
  provider: string;
@@ -310,9 +311,16 @@ export default function IntegrationsGrid({
  ) : (
  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
  {filteredComingSoon.map((app) => (
- <div key={app.brand} className="rounded-xl border border-white/5 bg-neutral-900/40 p-4 opacity-80">
- <p className="text-sm font-bold text-[var(--ink)]">{app.name}</p>
+ <div key={app.brand} className="rounded-xl border border-white/5 bg-neutral-900/40 p-4">
+ <div className="flex items-center gap-3">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+ <BrandLogo slug={app.brand} size={24} />
+ </span>
+ <div className="min-w-0">
+ <p className="truncate text-sm font-bold text-[var(--ink)]">{app.name}</p>
  <p className="text-xs text-[var(--ink-faint)]">{app.category}</p>
+ </div>
+ </div>
  <p className="mt-2 text-xs leading-5 text-[var(--ink-faint)] line-clamp-2">{getIntegrationDescription(app.description, locale)}</p>
  <span className="mt-3 inline-flex rounded-full bg-white/5 px-2 py-1 text-[10px] font-bold text-[var(--ink-faint)]">
  {ig.comingSoon}

@@ -16,7 +16,9 @@ import { BRANDS } from "@/lib/brands";
  * fuori (il glifo monocolore ufficiale è comunque corretto).
  */
 const MULTICOLOR = new Set([
+ "canva",
  "clickup",
+ "freshdesk",
  "airtable",
  "google",
  "googledrive",
@@ -71,7 +73,7 @@ export default function BrandLogo({
 
  const brand = BRANDS[slug];
  if (!brand) {
- // Fallback: alcuni marchi (Adobe, Canva, AWS...) non hanno un glifo
+ // Fallback: alcuni marchi (Adobe, AWS...) non hanno un glifo
  // disponibile in simple-icons — non usiamo loghi "fatti a mano" che
  // sbagliano il marchio ufficiale, ma una tessera con l'iniziale.
  const initial = (slug[0] ?? "?").toUpperCase();

@@ -488,9 +488,9 @@ export const INTEGRATIONS: Integration[] = [
   },
   // Roadmap integrazioni richieste dagli utenti — sempre "Prossimamente":
   // solo catalogo, nessuna connessione OAuth ancora implementata. I glifi
-  // ufficiali sono in BRANDS (src/lib/brands.ts) dove simple-icons ne
-  // dispone; per Canva/Crypto.com e simili (rimossi dai marchi
-  // simple-icons) la card usa l'iniziale stilizzata di BrandLogo.
+  // disponibili sono in BRANDS (src/lib/brands.ts); per i marchi senza un
+  // asset affidabile, BrandLogo mantiene il fallback tipografico. Canva e
+  // Freshdesk hanno invece un SVG a colori in public/brand-logos.
   //
   // Esclusi di proposito (2026-10): SEMRUSH, APOLLO.IO, FUNNEL.IO, CONSENSUS,
   // GAMMA, SIGMA COMPUTING, ADOBE, NAMECHEAP, HIGGSFIELD — integrarli richiede
@@ -1008,4 +1008,3 @@ export function requestedConnectProviders(text: string): string[] {
   }
   return found;
 }
-
