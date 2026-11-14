@@ -73,6 +73,9 @@ export default function HeroSection() {
  const attachLabels = chatAttachLabels(dict);
  const attach = useChatAttachments();
  const [input, setInput] = useState("");
+ const [animatedPlaceholder, setAnimatedPlaceholder] = useState(
+ dict.hero.placeholderEmpty,
+ );
  const [messages, setMessages] = useState<HeroMessage[]>([]);
  const [isTyping, setIsTyping] = useState(false);
  // Sessione/avatar dell'account: gli ospiti possono scrivere nell'input, ma
@@ -131,6 +134,77 @@ export default function HeroSection() {
  ta.style.height = "auto";
  const minH = 80; const maxH = 180; ta.style.height = `${Math.max(minH, Math.min(ta.scrollHeight, maxH))}px`;
  }, [input]);
+
+ // Alterna esempi di richieste per avviare un business online, simulando la
+ // digitazione e la cancellazione con un cursore in coda al testo.
+ useEffect(() => {
+ if (hasMessages || input) return;
+
+ const prompts = dict.hero.placeholderPrompts;
+ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+ if (reducedMotion.matches) {
+ setAnimatedPlaceholder(prompts[0] ?? dict.hero.placeholderEmpty);
+ return;
+ }
+
+ const characters = (text: string) => Array.from(text);
+ let promptIndex = Math.floor(Math.random() * prompts.length);
+ let characterIndex = 0;
+ let phase: "typing" | "pause" | "deleting" = "typing";
+ let pauseTicks = 0;
+ let cursorVisible = true;
+ let timer: ReturnType<typeof setTimeout>;
+
+ const tick = () => {
+ const prompt = characters(prompts[promptIndex] ?? dict.hero.placeholderEmpty);
+
+ if (phase === "typing") {
+ characterIndex += 1;
+ setAnimatedPlaceholder(`${prompt.slice(0, characterIndex).join("")}▏`);
+ if (characterIndex === prompt.length) {
+ phase = "pause";
+ pauseTicks = 0;
+ }
+ timer = setTimeout(tick, phase === "pause" ? 450 : 65);
+ return;
+ }
+
+ if (phase === "pause") {
+ cursorVisible = !cursorVisible;
+ setAnimatedPlaceholder(
+ `${prompt.join("")}${cursorVisible ? "▏" : ""}`,
+ );
+ pauseTicks += 1;
+ if (pauseTicks >= 5) phase = "deleting";
+ timer = setTimeout(tick, 450);
+ return;
+ }
+
+ if (characterIndex > 0) {
+ characterIndex -= 1;
+ setAnimatedPlaceholder(`${prompt.slice(0, characterIndex).join("")}▏`);
+ timer = setTimeout(tick, 32);
+ return;
+ }
+
+ if (prompts.length > 1) {
+ const nextPromptIndex = Math.floor(Math.random() * (prompts.length - 1));
+ promptIndex =
+ nextPromptIndex >= promptIndex ? nextPromptIndex + 1 : nextPromptIndex;
+ }
+ phase = "typing";
+ timer = setTimeout(tick, 300);
+ };
+
+ setAnimatedPlaceholder("");
+ timer = setTimeout(tick, 300);
+ return () => clearTimeout(timer);
+ }, [
+ dict.hero.placeholderEmpty,
+ dict.hero.placeholderPrompts,
+ hasMessages,
+ input,
+ ]);
 
  // Tiene in vista il messaggio più recente. Scorre la COLONNA centrale
  // dell'hero, che è l'unico contenitore scrollabile della sezione: l'area
@@ -791,7 +865,7 @@ export default function HeroSection() {
  placeholder={
  hasMessages
  ? dict.hero.placeholderContinued
- : dict.hero.placeholderEmpty
+ : animatedPlaceholder
  }
  rows={1}
  wrapperClassName="w-full"

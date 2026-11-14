@@ -231,6 +231,13 @@ const it = {
     subtitle:
       "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
     placeholderEmpty: "Dicci cosa vorresti automatizzare...",
+    placeholderPrompts: [
+      "Come apro un negozio online di prodotti artigianali?",
+      "Quale business online posso avviare con poco budget?",
+      "Come trovo i primi clienti per la mia attività online?",
+      "Aiutami a creare un piano per vendere online",
+      "Come automatizzo ordini e assistenza clienti?",
+    ],
     placeholderContinued: "Continua la conversazione...",
     sendMessage: "Invia messaggio",
     resetChat: "Azzera conversazione (salva nella chat)",
@@ -3051,6 +3058,13 @@ export const en: Dictionary = {
     subtitle:
       "Automate customer care, orders, inventory, and marketing. Your AI agents work for you, while you stay in control.",
     placeholderEmpty: "Tell us what you'd like to automate...",
+    placeholderPrompts: [
+      "How do I start an online store for handmade goods?",
+      "What online business can I start on a small budget?",
+      "How can I find my first online customers?",
+      "Help me plan a business I can run online",
+      "How can I automate orders and customer support?",
+    ],
     placeholderContinued: "Continue the conversation...",
     sendMessage: "Send message",
     resetChat: "Reset conversation (save to chat)",
@@ -5807,6 +5821,13 @@ export const es: Dictionary = {
     subtitle:
       "Automatiza atención al cliente, pedidos, inventario y marketing. Tus agentes IA trabajan para ti, mientras tú mantienes el control.",
     placeholderEmpty: "Dinos qué te gustaría automatizar...",
+    placeholderPrompts: [
+      "¿Cómo empiezo una tienda online de productos artesanales?",
+      "¿Qué negocio online puedo empezar con poco presupuesto?",
+      "¿Cómo consigo mis primeros clientes por internet?",
+      "Ayúdame a planear un negocio que pueda vender online",
+      "¿Cómo automatizo los pedidos y la atención al cliente?",
+    ],
     placeholderContinued: "Continúa la conversación...",
     sendMessage: "Enviar mensaje",
     resetChat: "Reiniciar conversación (guardar en chat)",
@@ -8561,6 +8582,13 @@ export const de: Dictionary = {
     subtitle:
       "Automatisiere Kundenservice, Bestellungen, Lager und Marketing. Deine KI-Agenten arbeiten für dich, während du die Kontrolle behältst.",
     placeholderEmpty: "Sag uns, was du automatisieren möchtest...",
+    placeholderPrompts: [
+      "Wie starte ich einen Onlineshop für handgemachte Produkte?",
+      "Welches Online-Business kann ich mit wenig Budget starten?",
+      "Wie finde ich meine ersten Kunden im Internet?",
+      "Hilf mir, ein Online-Business zu planen",
+      "Wie automatisiere ich Bestellungen und Kundenservice?",
+    ],
     placeholderContinued: "Gespräch fortsetzen...",
     sendMessage: "Nachricht senden",
     resetChat: "Gespräch zurücksetzen (im Chat speichern)",
@@ -11315,6 +11343,13 @@ export const fr: Dictionary = {
     subtitle:
       "Automatisez le service client, les commandes, le stock et le marketing. Vos agents IA travaillent pour vous, tout en gardant le contrôle.",
     placeholderEmpty: "Dites-nous ce que vous souhaitez automatiser...",
+    placeholderPrompts: [
+      "Comment lancer une boutique en ligne de produits artisanaux ?",
+      "Quel business en ligne lancer avec un petit budget ?",
+      "Comment trouver mes premiers clients sur internet ?",
+      "Aidez-moi à planifier une activité à vendre en ligne",
+      "Comment automatiser les commandes et le service client ?",
+    ],
     placeholderContinued: "Continuer la conversation...",
     sendMessage: "Envoyer le message",
     resetChat: "Réinitialiser la conversation (enregistrer dans le chat)",
@@ -13939,6 +13974,5 @@ export function t(
     key in values ? String(values[key]) : match,
   );
 }
-
 
 
