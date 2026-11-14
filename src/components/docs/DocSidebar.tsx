@@ -59,14 +59,14 @@ export default function DocSidebar({
  setIsSearchOpen(true);
  setIsMobileOpen(false);
  }}
- className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-start text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-brand-500/40 hover:text-[var(--ink)]"
+ className="flex w-full items-center justify-between rounded-xl border border-white/10 surface-tint px-3 py-2 text-start text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-brand-500/40 hover:text-[var(--ink)]"
  aria-label="Search documentation (Ctrl+K)"
  >
  <span className="flex items-center gap-2">
  <Search size={14} className="text-[var(--ink-muted)]" />
  <span>Search docs...</span>
  </span>
- <kbd className="hidden sm:inline-block rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-[var(--ink-muted)]">
+ <kbd className="hidden sm:inline-block rounded border border-white/10 surface-tint px-1.5 py-0.5 text-[10px] text-[var(--ink-muted)]">
  Ctrl+K
  </kbd>
  </button>
@@ -113,7 +113,7 @@ export default function DocSidebar({
  className={`block rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
  isActive
  ? "border-l-2 -ml-[9px] border-brand-500 bg-brand-500/10 text-brand-300 font-bold"
- : "text-neutral-400 hover:text-neutral-200 hover:bg-white/5"
+ : "text-neutral-400 hover:text-neutral-200 hover:surface-tint-hover"
  }`}
  aria-current={isActive ? "page" : undefined}
  >
@@ -138,10 +138,10 @@ export default function DocSidebar({
  />
 
  {/* Mobile Drawer Trigger Bar */}
- <div className="lg:hidden sticky top-16 z-panel flex items-center justify-between border-b border-white/10 bg-neutral-950/90 px-4 py-2.5 backdrop-blur-md">
+ <div className="lg:hidden sticky top-16 z-panel flex items-center justify-between border-b border-white/10 surface-veil-90 px-4 py-2.5 backdrop-blur-md">
  <button
  onClick={() => setIsMobileOpen(true)}
- className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-neutral-200"
+ className="inline-flex items-center gap-2 rounded-lg border border-white/10 surface-tint px-3 py-1.5 text-xs font-semibold text-neutral-200"
  >
  <Menu size={15} />
  <span>Menu docs</span>
@@ -169,7 +169,7 @@ export default function DocSidebar({
  <div
  role="dialog"
  aria-modal="true"
- className="fixed inset-0 z-modal flex lg:hidden bg-black/80 backdrop-blur-sm animate-fadeIn"
+ className="fixed inset-0 z-modal flex lg:hidden overlay backdrop-blur-sm animate-fadeIn"
  onClick={() => setIsMobileOpen(false)}
  >
  <div

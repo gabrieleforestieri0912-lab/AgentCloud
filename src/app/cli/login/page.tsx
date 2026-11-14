@@ -185,7 +185,7 @@ function CliLoginInner() {
  {/* Torna alla home: allineato a sinistra (bordo del riquadro), non
  centrato dentro. */}
  <div className="mt-6">
- <Link href="/" className="inline-flex rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[var(--ink)]">
+ <Link href="/" className="inline-flex rounded-xl border border-white/10 surface-tint px-4 py-2 text-sm font-semibold text-[var(--ink)]">
  Torna alla home
  </Link>
  </div>

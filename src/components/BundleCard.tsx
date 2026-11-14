@@ -92,7 +92,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </div>
  <div className="min-w-0 flex-1">
  <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
- <span className="inline-flex max-w-[150px] shrink-0 items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-[var(--ink-muted)]">
+ <span className="inline-flex max-w-[150px] shrink-0 items-center rounded-full border border-white/10 surface-tint px-2.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-[var(--ink-muted)]">
  {t(dict.agentsPage.agentsCount, { count: agents.length })}
  </span>
  <motion.span
@@ -119,7 +119,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </p>
 
  {/* ── Period toggle with sliding indicator ── */}
- <div className="relative mb-5 mt-5 flex gap-1 rounded-xl border border-white/10 bg-neutral-800/60 p-1">
+ <div className="relative mb-5 mt-5 flex gap-1 rounded-xl border border-white/10 surface-sunken-60 p-1">
  {/* Sliding pill background */}
  <motion.div
  className="absolute bottom-1 top-1 rounded-lg bg-brand-500 shadow-lg shadow-brand-500/20"
@@ -211,7 +211,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </div>
 
  {/* Benefici: agenti inclusi */}
- <div className="relative mb-5 flex-1 rounded-xl border border-white/5 bg-neutral-800/40 p-3">
+ <div className="relative mb-5 flex-1 rounded-xl border border-white/5 surface-sunken-40 p-3">
  <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Zap size={11} className="text-brand-400" />
  {dict.bundleDetail.includedAgents}
@@ -239,7 +239,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  <AddBundleToCartButton bundleSlug={bundle.slug} period={period} className="w-full justify-center py-2.5 text-sm" />
  <Link
  href={`/bundles/${bundle.slug}`}
- className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/10 surface-sunken px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.common.view}
  </Link>

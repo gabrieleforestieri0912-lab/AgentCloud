@@ -52,7 +52,7 @@ export default async function PluginsPage() {
  .map((p) => p.slug);
 
  return (
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />

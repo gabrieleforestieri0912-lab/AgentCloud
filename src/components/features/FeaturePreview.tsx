@@ -35,7 +35,7 @@ function Panel({
 }) {
  return (
   <div
-   className={`pointer-events-none select-none overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/70 ${className}`}
+   className={`pointer-events-none select-none overflow-hidden rounded-2xl border border-white/10 surface-veil-70 ${className}`}
   >
    {children}
   </div>
@@ -52,7 +52,7 @@ function CataloguePreview() {
     {rows.map((agent) => (
      <div
       key={agent.slug}
-      className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2.5"
+      className="flex items-center gap-3 rounded-xl border border-white/5 surface-tint-quiet px-3 py-2.5"
      >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
        <AgentIcon icon={agent.icon} brand={agent.brand} size={14} />
@@ -81,7 +81,7 @@ function IntegrationsPreview() {
       className={`flex items-center justify-center rounded-xl border px-2 py-3 ${
        idx === 0
         ? "border-brand-500/40 bg-brand-500/10"
-        : "border-white/5 bg-white/[0.03]"
+        : "border-white/5 surface-tint-quiet"
       }`}
      >
       <Image
@@ -103,15 +103,15 @@ function ChatPreview() {
  return (
   <Panel className="h-full p-3">
    <div className="flex h-full flex-col justify-center gap-2.5">
-    <div className="max-w-[78%] rounded-2xl rounded-br-md border border-white/5 bg-white/[0.04] px-3 py-2.5">
-     <span className="block h-2 w-24 rounded-full bg-white/20" />
-     <span className="mt-2 block h-2 w-16 rounded-full bg-white/10" />
+    <div className="max-w-[78%] rounded-2xl rounded-br-md border border-white/5 surface-tint-hair px-3 py-2.5">
+     <span className="block h-2 w-24 rounded-full surface-tint-bold" />
+     <span className="mt-2 block h-2 w-16 rounded-full surface-tint-soft" />
     </div>
     <div className="ms-auto max-w-[78%] rounded-2xl rounded-bl-md bg-brand-500 px-3 py-2.5">
-     <span className="block h-2 w-28 rounded-full bg-white/45" />
+     <span className="block h-2 w-28 rounded-full surface-white-soft" />
     </div>
     <div className="flex items-center gap-2 rounded-xl border border-white/10 surface-raised px-2.5 py-2">
-     <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/5">
+     <span className="flex h-5 w-5 items-center justify-center rounded-md surface-tint">
       <Image
        src="/brand-logos/gmail.svg"
        alt=""
@@ -120,7 +120,7 @@ function ChatPreview() {
        className="h-3 w-3 object-contain"
       />
      </span>
-     <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/5">
+     <span className="flex h-5 w-5 items-center justify-center rounded-md surface-tint">
       <Image
        src="/brand-logos/googlesheets.svg"
        alt=""
@@ -129,7 +129,7 @@ function ChatPreview() {
        className="h-3 w-3 object-contain"
       />
      </span>
-     <span className="h-2 w-20 rounded-full bg-white/15" />
+     <span className="h-2 w-20 rounded-full surface-tint-strong" />
     </div>
    </div>
   </Panel>
@@ -147,14 +147,14 @@ function DashboardPreview() {
   <Panel className="h-full p-3">
    <div className="flex h-full flex-col">
     <div className="flex items-center justify-between border-b border-white/5 pb-2">
-     <span className="h-2 w-16 rounded-full bg-white/15" />
-     <span className="h-2 w-10 rounded-full bg-white/10" />
+     <span className="h-2 w-16 rounded-full surface-tint-strong" />
+     <span className="h-2 w-10 rounded-full surface-tint-soft" />
     </div>
     <div className="flex flex-1 flex-col justify-around pt-2">
      {rows.map((row) => (
       <div key={row.label} className="flex items-center gap-3">
        <span className="w-7 text-xs font-bold text-neutral-300">{row.label}</span>
-       <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/5">
+       <span className="h-2 flex-1 overflow-hidden rounded-full surface-tint">
         <span
          className="block h-full rounded-full bg-brand-500/70"
          style={{ width: row.width }}
@@ -178,10 +178,10 @@ function AutonomousPreview() {
      <div key={time} className="flex items-center gap-3">
       <span
        className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-        idx === 0 ? "bg-brand-400" : "bg-white/15"
+        idx === 0 ? "bg-brand-400" : "surface-tint-strong"
        }`}
       />
-      <span className="h-px flex-1 bg-white/10" />
+      <span className="h-px flex-1 surface-tint-soft" />
       <span
        className={`text-xs font-bold ${
         idx === 0 ? "text-brand-300" : "text-neutral-500"

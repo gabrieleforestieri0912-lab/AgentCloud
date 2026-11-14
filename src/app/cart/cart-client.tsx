@@ -117,7 +117,7 @@ export default function CartPageClient() {
  // Sfondo in tre strati, lo stesso della landing: gradiente verticale,
  // radiali colorati e hairline in alto. Il contenuto sta su z-10 mentre
  // gradiente e icone restano dietro (z-0, pointer-events-none).
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  <div className="pointer-events-none fixed inset-0" aria-hidden="true">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />
@@ -248,7 +248,7 @@ export default function CartPageClient() {
  {bundleAgents.map((a) => (
  <li
  key={a.slug}
- className="inline-flex items-center gap-1.5 rounded-md bg-white/5 px-2 py-1 text-[11px] font-semibold text-neutral-300"
+ className="inline-flex items-center gap-1.5 rounded-md surface-tint px-2 py-1 text-[11px] font-semibold text-neutral-300"
  >
  <Check size={10} className="text-emerald-400" />
  {a.shortName}
@@ -276,7 +276,7 @@ export default function CartPageClient() {
  disabled={busy}
  aria-label={interpolate(dict.cartPage.removeItem, { name: item.name })}
  title={interpolate(dict.cartPage.removeItem, { name: item.name })}
- className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-[var(--ink-muted)] transition-colors hover:bg-red-500/15 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-60"
+ className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg surface-tint text-[var(--ink-muted)] transition-colors hover:bg-red-500/15 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-60"
  >
  {busy ? (
  <Loader2 size={14} className="animate-spin" />
@@ -295,13 +295,13 @@ export default function CartPageClient() {
  <div className="flex gap-3">
  <button
  onClick={() => clear()}
- className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"
+ className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  {dict.cartPage.clearCart}
  </button>
  <Link
  href="/agents"
- className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/5"
+ className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-hover"
  >
  {dict.cartPage.continueShopping}
  </Link>

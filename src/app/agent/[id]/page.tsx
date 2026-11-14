@@ -232,7 +232,7 @@ export default function AgentChatPage() {
 
  if (!agent) {
  return (
- <div className="min-h-dvh bg-neutral-950 flex items-center justify-center">
+ <div className="min-h-dvh surface-base flex items-center justify-center">
  <div className="text-center">
  <Bot size={48} className="mx-auto text-neutral-600 mb-4" />
  <h1 className="text-2xl font-bold text-[var(--ink)] mb-2">
@@ -247,8 +247,8 @@ export default function AgentChatPage() {
  }
 
  return (
- <div className="min-h-dvh bg-neutral-950 flex flex-col">
- <header className="border-b border-white/5 bg-neutral-900/50 backdrop-blur-sm px-6 py-3 flex items-center justify-between">
+ <div className="min-h-dvh surface-base flex flex-col">
+ <header className="border-b border-white/5 surface-glass-50 backdrop-blur-sm px-6 py-3 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <div className="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center">
  <Bot size={18} className="text-[var(--ink)]" />
@@ -306,7 +306,7 @@ export default function AgentChatPage() {
  className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
  msg.role === "user"
  ? "bg-brand-500 text-white rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20"
- : "bg-neutral-800 border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"
+ : "surface-sunken border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"
  }`}
  >
  {msg.toolCalls && msg.toolCalls.length > 0 && (
@@ -350,7 +350,7 @@ export default function AgentChatPage() {
  ) : (
  <span
  key={file.id}
- className="inline-flex items-center rounded-lg bg-white/15 px-2 py-1 text-[11px]"
+ className="inline-flex items-center rounded-lg surface-tint-strong px-2 py-1 text-[11px]"
  >
  {file.name}
  </span>
@@ -363,15 +363,15 @@ export default function AgentChatPage() {
  ) : (isRunning && i === messages.length - 1 ? (
  <span className="flex gap-1.5 items-center h-5">
  <span
- className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-typing-pulse"
+ className="w-1.5 h-1.5 dot-bright rounded-full animate-typing-pulse"
  style={{ animationDelay: "0ms" }}
  />
  <span
- className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-typing-pulse"
+ className="w-1.5 h-1.5 dot-bright rounded-full animate-typing-pulse"
  style={{ animationDelay: "200ms" }}
  />
  <span
- className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-typing-pulse"
+ className="w-1.5 h-1.5 dot-bright rounded-full animate-typing-pulse"
  style={{ animationDelay: "400ms" }}
  />
  </span>
@@ -402,7 +402,7 @@ export default function AgentChatPage() {
  </div>
  </div>
  {msg.role === "user" && (
- <div className="w-8 h-8 rounded-xl bg-neutral-700 flex items-center justify-center shrink-0">
+ <div className="w-8 h-8 rounded-xl chip flex items-center justify-center shrink-0">
  <User size={14} className="text-[var(--ink)]" />
  </div>
  )}
@@ -413,7 +413,7 @@ export default function AgentChatPage() {
  </div>
 
  <div
- className="border-t border-white/5 bg-neutral-900/80 backdrop-blur-sm px-4 sm:px-6 py-4"
+ className="border-t border-white/5 surface-glass-80 backdrop-blur-sm px-4 sm:px-6 py-4"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -432,7 +432,7 @@ export default function AgentChatPage() {
  {attach.notice && (
  <p className="mb-2 text-xs text-amber-400">{attach.notice}</p>
  )}
- <div className="flex items-end gap-2 bg-neutral-800 rounded-2xl border border-white/5 px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
+ <div className="flex items-end gap-2 surface-sunken rounded-2xl border border-white/5 px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
  <AttachPlusButton
  labels={attachLabels}
  disabled={isRunning}

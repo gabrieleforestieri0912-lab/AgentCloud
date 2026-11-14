@@ -104,7 +104,7 @@ export default function YouTubeLink({ url, label }: { url: string; label: string
  target="_blank"
  rel="noopener noreferrer nofollow"
  onClick={(e) => e.stopPropagation()}
- className="group relative z-content my-1 flex w-full max-w-md items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-start no-underline transition-colors hover:border-brand-500/40 hover:bg-white/[0.06] cursor-pointer"
+ className="group relative z-content my-1 flex w-full max-w-md items-start gap-3 rounded-xl border border-white/10 surface-tint-quiet p-2 text-start no-underline transition-colors hover:border-brand-500/40 hover:surface-tint-muted-hover cursor-pointer"
  >
  <span className="relative block h-16 w-28 shrink-0 overflow-hidden rounded-lg surface-raised">
  {video.thumbnail ? (
@@ -114,7 +114,7 @@ export default function YouTubeLink({ url, label }: { url: string; label: string
  // eslint-disable-next-line @next/next/no-img-element
  <img src={video.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover" />
  ) : null}
- <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35 text-[var(--ink)] opacity-80 transition-opacity group-hover:opacity-100">
+ <span className="pointer-events-none absolute inset-0 flex items-center justify-center overlay-light text-[var(--ink)] opacity-80 transition-opacity group-hover:opacity-100">
  <Play size={16} fill="currentColor" />
  </span>
  </span>

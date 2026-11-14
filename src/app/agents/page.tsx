@@ -61,7 +61,7 @@ export default async function AgentsPage() {
  );
 
  return (
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  {/* Sfondo pagina — stesso linguaggio della landing: gradiente + radiali +
  hairline in un layer fisso e non interattivo, così le bolle dei brand
  (z-0) restano visibili sopra il gradiente e sotto il contenuto (z-10). */}
@@ -162,7 +162,7 @@ export default async function AgentsPage() {
  </Link>
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-800 px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-sunken px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.marketplacePage.askOurAI}
  </Link>

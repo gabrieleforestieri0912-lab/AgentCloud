@@ -51,7 +51,7 @@ export default async function MobileAppPage() {
  };
 
  return (
- <main className="min-h-dvh bg-neutral-950">
+ <main className="min-h-dvh surface-base">
  <script
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(mobileJsonLd) }}
@@ -88,7 +88,7 @@ export default async function MobileAppPage() {
  {/* Mockup dispositivo: cornice + logo, ancora nessuno store link. */}
  <div className="mx-auto sm:mx-0">
  <div className="relative h-[320px] w-[168px] rounded-[2rem] border border-white/10 surface-raised p-2.5 shadow-2xl shadow-brand-500/10">
- <div className="absolute start-1/2 top-2.5 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/10" />
+ <div className="absolute start-1/2 top-2.5 h-1.5 w-12 -translate-x-1/2 rounded-full surface-tint-soft" />
  <div className="flex h-full w-full flex-col items-center justify-center gap-4 rounded-[1.6rem] bg-gradient-to-br from-brand-500/15 to-purple-500/15">
  <Image
  src="/agentcloud.png"
@@ -97,7 +97,7 @@ export default async function MobileAppPage() {
  height={72}
  className="rounded-2xl"
  />
- <span className="rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[11px] font-bold text-[var(--ink)]/80">
+ <span className="rounded-full border border-white/15 overlay-ghost px-3 py-1 text-[11px] font-bold text-[var(--ink)]/80">
  {mobile.comingSoon}
  </span>
  </div>
@@ -123,11 +123,11 @@ export default async function MobileAppPage() {
  {[mobile.ios, mobile.android].map((platform) => (
  <span
  key={platform}
- className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-bold text-[var(--ink)]"
+ className="inline-flex items-center gap-2 rounded-xl border border-white/10 surface-tint-quiet px-4 py-2.5 text-sm font-bold text-[var(--ink)]"
  >
  <Smartphone size={16} className="text-brand-400" />
  {platform}
- <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-neutral-300">
+ <span className="rounded-full surface-tint-soft px-2 py-0.5 text-[10px] font-bold text-neutral-300">
  {mobile.comingSoon}
  </span>
  </span>
@@ -146,7 +146,7 @@ export default async function MobileAppPage() {
  return (
  <div
  key={feature.title}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-6"
+ className="rounded-2xl border border-white/5 surface-tint-faint p-6"
  >
  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400">
  <Icon size={18} />
@@ -162,7 +162,7 @@ export default async function MobileAppPage() {
  </div>
 
  {/* CTA piattaforma web */}
- <div className="mt-16 rounded-2xl border border-white/5 bg-white/[0.02] p-6 text-center sm:p-8">
+ <div className="mt-16 rounded-2xl border border-white/5 surface-tint-faint p-6 text-center sm:p-8">
  <h2 className="text-2xl font-bold text-[var(--ink)]">{mobile.webCtaTitle}</h2>
  <p className="mx-auto mt-3 max-w-xl text-[var(--ink-muted)]">{mobile.webCtaText}</p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">

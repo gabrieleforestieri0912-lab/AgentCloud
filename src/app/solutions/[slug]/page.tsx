@@ -83,7 +83,7 @@ export default async function SolutionPage({
  };
 
  return (
- <main className="min-h-dvh bg-neutral-950">
+ <main className="min-h-dvh surface-base">
  <script
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -131,7 +131,7 @@ export default async function SolutionPage({
 
  <div className="relative mx-auto max-w-4xl px-4 pb-24 sm:px-6 lg:px-8">
  {/* Il problema */}
- <section className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
+ <section className="rounded-2xl border border-white/5 surface-tint-faint p-6 sm:p-8">
  <h2 className="text-2xl font-bold text-[var(--ink)]">
  {content.challengeTitle}
  </h2>
@@ -155,7 +155,7 @@ export default async function SolutionPage({
  {content.steps.map((step, index) => (
  <li
  key={step.title}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-6"
+ className="rounded-2xl border border-white/5 surface-tint-faint p-6"
  >
  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-300">
  {index + 1}
@@ -178,7 +178,7 @@ export default async function SolutionPage({
  {content.features.map((feature) => (
  <div
  key={feature.title}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-5"
+ className="rounded-2xl border border-white/5 surface-tint-faint p-5"
  >
  <h3 className="text-sm font-bold text-[var(--ink)]">
  {feature.title}
@@ -190,7 +190,7 @@ export default async function SolutionPage({
  </section>
 
  {/* Integrazioni */}
- <section className="mt-16 rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
+ <section className="mt-16 rounded-2xl border border-white/5 surface-tint-faint p-6 sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {content.integrationsTitle}
  </h2>
@@ -199,7 +199,7 @@ export default async function SolutionPage({
  {content.integrations.map((name) => (
  <span
  key={name}
- className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300"
+ className="rounded-full border border-white/10 surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300"
  >
  {name}
  </span>
@@ -219,7 +219,7 @@ export default async function SolutionPage({
  <Link
  key={agent.slug}
  href={`/agents/${agent.slug}`}
- className="group rounded-2xl border border-white/5 bg-white/[0.02] p-5 transition-colors hover:border-white/15 hover:bg-white/[0.04]"
+ className="group rounded-2xl border border-white/5 surface-tint-faint p-5 transition-colors hover:border-white/15 hover:surface-tint-hair-hover"
  >
  <span
  className={`flex h-10 w-10 items-center justify-center rounded-xl ${agent.accent} shadow-sm`}
@@ -246,7 +246,7 @@ export default async function SolutionPage({
  {content.faq.map((item) => (
  <details
  key={item.q}
- className="group rounded-2xl border border-white/5 bg-white/[0.02] p-5 open:border-white/10"
+ className="group rounded-2xl border border-white/5 surface-tint-faint p-5 open:border-white/10"
  >
  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[var(--ink)]">
  {item.q}

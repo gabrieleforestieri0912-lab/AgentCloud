@@ -300,8 +300,8 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  const kpis = enrichment?.kpis.slice(0, 4) ?? [];
 
  return (
- <div className="min-h-dvh bg-neutral-950 flex flex-col">
- <header className="border-b border-white/5 bg-neutral-900/50 backdrop-blur-sm px-4 sm:px-6 py-3 flex items-center justify-between">
+ <div className="min-h-dvh surface-base flex flex-col">
+ <header className="border-b border-white/5 surface-glass-50 backdrop-blur-sm px-4 sm:px-6 py-3 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <div className="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center">
  <Bot size={18} className="text-[var(--ink)]" />
@@ -317,7 +317,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {agent && (
  <Link
  href={`/agents/${slug}`}
- className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 hover:bg-white/10"
+ className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 hover:surface-tint-soft-hover"
  >
  {dict.publicChat.fullCard} <ArrowRight size={12} />
  </Link>
@@ -334,7 +334,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
 
  {/* Agent rail — sempre visibile quando abbiamo dati, così la pagina non è mai vuota */}
  {agent && enrichment && (
- <div className="border-b border-white/5 bg-neutral-900/30 px-4 sm:px-6 py-4">
+ <div className="border-b border-white/5 surface-glass-30 px-4 sm:px-6 py-4">
  <div className="mx-auto max-w-4xl">
  <div className="flex flex-wrap items-start justify-between gap-4">
  <div className="flex gap-3 min-w-0">
@@ -344,7 +344,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-1.5">
  <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-bold text-brand-300">{agent.category}</span>
- <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">{agent.badgeLabel ?? agent.badge}</span>
+ <span className="rounded-full surface-tint px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">{agent.badgeLabel ?? agent.badge}</span>
  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-faint)]">
  <Clock3 size={11} /> {agent.setupTime}
  </span>
@@ -449,7 +449,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </p>
  <div className="mt-3 flex flex-wrap gap-1.5">
  {agent.integrations.map((l) => (
- <span key={l} className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span key={l} className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">
  {l}
  </span>
  ))}
@@ -471,11 +471,11 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <p className="text-xs font-bold text-[var(--ink-faint)]">{dict.publicChat.conversationPreview}</p>
  <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.publicChat.realExample}</span>
  </div>
- <div className="p-4 space-y-2 bg-neutral-950/50">
+ <div className="p-4 space-y-2 surface-veil-50">
  {enrichment.transcript.slice(0, 2).map((turn, i) => (
  <div key={i} className={`flex gap-2 ${turn.role === "user" ? "justify-end" : ""}`}>
  <div
- className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "bg-neutral-800 border border-white/5 text-neutral-200 rounded-bl-md"}`}
+ className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "surface-sunken border border-white/5 text-neutral-200 rounded-bl-md"}`}
  >
  {turn.text}
  {turn.meta && <p className="mt-1 font-mono text-[11px] opacity-60">↳ {turn.meta}</p>}
@@ -523,7 +523,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  )}
  <div
- className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "bg-neutral-800 border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"}`}
+ className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "surface-sunken border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"}`}
  >
  {msg.content ? (
  msg.role === "assistant" ? (
@@ -544,7 +544,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  loading="lazy"
  />
  ) : (
- <span key={file.id} className="inline-flex items-center rounded-lg bg-white/15 px-2 py-1 text-[11px]">
+ <span key={file.id} className="inline-flex items-center rounded-lg surface-tint-strong px-2 py-1 text-[11px]">
  {file.name}
  </span>
  ),
@@ -555,9 +555,9 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  )
  ) : isRunning && i === messages.length - 1 ? (
  <span className="flex gap-1.5 items-center h-5">
- <span className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
- <span className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: "200ms" }} />
- <span className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: "400ms" }} />
+ <span className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+ <span className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce" style={{ animationDelay: "200ms" }} />
+ <span className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce" style={{ animationDelay: "400ms" }} />
  </span>
  ) : null}
  {msg.role === "assistant" && msg.error && (
@@ -582,7 +582,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  {msg.role === "user" && (
  <div
- className="relative w-8 h-8 rounded-xl bg-neutral-700 flex items-center justify-center shrink-0 overflow-hidden"
+ className="relative w-8 h-8 rounded-xl chip flex items-center justify-center shrink-0 overflow-hidden"
  title={accountTooltip ?? undefined}
  aria-label={accountTooltip ?? undefined}
  >
@@ -606,7 +606,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
 
  <div
- className="border-t border-white/5 bg-neutral-900/80 backdrop-blur-sm px-4 sm:px-6 py-4"
+ className="border-t border-white/5 surface-glass-80 backdrop-blur-sm px-4 sm:px-6 py-4"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -633,7 +633,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  ) : usedCount > 0 ? (
  <p className="mb-2 text-xs text-[var(--ink-faint)]">{t(dict.paywallModal.remaining, { count: String(usedCount) })}</p>
  ) : null}
- <div className="flex items-end gap-2 bg-neutral-800 rounded-2xl border border-white/5 px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
+ <div className="flex items-end gap-2 surface-sunken rounded-2xl border border-white/5 px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
  <AttachPlusButton labels={attachLabels} disabled={isRunning || isLimitReached} onPick={handleFileUpload} />
  <textarea
  ref={inputRef}

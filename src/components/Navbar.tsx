@@ -347,7 +347,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div
  className={
  scrolled
- ? "surface-veil backdrop-blur-xl px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
+ ? "surface-veil-90 backdrop-blur-xl px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
  : "bg-transparent px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
  }
  >
@@ -434,7 +434,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  onMouseLeave={scheduleClose}
  >
- <div className="rounded-2xl border border-white/10 surface-veil-soft p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
+ <div className="rounded-2xl border border-white/10 surface-veil-95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
  {item.key === "marketplace" && (
  <div className="w-[520px]">
  <p className={MENU_GROUP}>{dict.chat.featuredAgents}</p>

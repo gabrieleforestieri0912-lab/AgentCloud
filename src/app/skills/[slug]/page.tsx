@@ -82,7 +82,7 @@ export default async function SkillDetailPage({
  };
 
  return (
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />
@@ -102,10 +102,10 @@ export default async function SkillDetailPage({
  <div className="rounded-3xl border border-white/5 surface-raised p-8 shadow-xl shadow-black/20">
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-2">
- <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">
  {plugin.category}
  </span>
- <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">
  {dict.version} {plugin.version}
  </span>
  <RiskBadge risk={skill.risk} dict={dict} />
@@ -117,7 +117,7 @@ export default async function SkillDetailPage({
 
  <Link
  href={`/plugins/${plugin.slug}`}
- className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="mt-4 inline-flex items-center gap-1.5 rounded-full surface-tint px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Package size={13} />
  {dict.parentPlugin}: {plugin.name}
@@ -133,7 +133,7 @@ export default async function SkillDetailPage({
  {primaryAgents[0] && (
  <Link
  href={`/agents/${primaryAgents[0].slug}`}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
  >
  {dict.install} · {agentName(primaryAgents[0].slug)} <ArrowRight size={14} />
  </Link>
@@ -215,7 +215,7 @@ export default async function SkillDetailPage({
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.parentPlugin}</h2>
  <Link
  href={`/plugins/${plugin.slug}`}
- className="mt-3 block rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-colors hover:border-brand-500/30 hover:bg-white/[0.05]"
+ className="mt-3 block rounded-xl border border-white/5 surface-tint-faint p-4 transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
  >
  <span className="flex items-center gap-3">
  <span aria-hidden className="text-brand-300">
@@ -243,7 +243,7 @@ export default async function SkillDetailPage({
  <li key={a.slug}>
  <Link
  href={`/agents/${a.slug}`}
- className="block rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-colors hover:border-brand-500/30 hover:bg-white/[0.05]"
+ className="block rounded-xl border border-white/5 surface-tint-faint p-3 transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
  >
  <span className="flex items-center justify-between gap-2">
  <span className="text-sm font-bold text-[var(--ink)]">{agentName(a.slug)}</span>
@@ -251,7 +251,7 @@ export default async function SkillDetailPage({
  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
  a.fit === "primary"
  ? "bg-brand-500/15 text-brand-300"
- : "bg-white/5 text-neutral-500"
+ : "surface-tint text-neutral-500"
  }`}
  >
  {a.fit === "primary" ? dict.fitPrimary : dict.fitSecondary}
@@ -278,7 +278,7 @@ export default async function SkillDetailPage({
  {skill.permissions.map((p) => (
  <span
  key={p}
- className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]"
+ className="rounded-full surface-tint px-2 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]"
  >
  {p}
  </span>
@@ -295,7 +295,7 @@ export default async function SkillDetailPage({
  {plugin.resolvedIntegrations.map((i) => (
  <li key={i.brand} className="flex items-center gap-3">
  <span
- className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/5 ${
+ className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg surface-tint ${
  i.available ? "" : "opacity-40 grayscale"
  }`}
  >

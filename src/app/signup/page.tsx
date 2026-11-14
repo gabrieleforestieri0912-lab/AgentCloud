@@ -148,7 +148,7 @@ export default function SignupPage() {
  }
 
  return (
- <main className="relative flex min-h-dvh flex-col items-center justify-center p-4 sm:p-6 bg-neutral-950 overflow-hidden">
+ <main className="relative flex min-h-dvh flex-col items-center justify-center p-4 sm:p-6 surface-base overflow-hidden">
  {/* Sfondo scuro coerente con lo stile AgentCloud */}
  <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
  <div className="absolute inset-0 dark-gradient-main" />
@@ -158,7 +158,7 @@ export default function SignupPage() {
  {/* Header superiore con logo e link alla home */}
  <div className="relative z-content mb-6 flex w-full max-w-md items-center justify-between">
  <Link href="/" className="flex items-center gap-2.5 group">
- <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/90 p-1.5 shadow-lg shadow-black/40 transition-transform group-">
+ <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-white/10 surface-glass-90 p-1.5 shadow-lg shadow-black/40 transition-transform group-">
  <Image
  src="/agentcloud-transparent.png"
  alt="AgentCloud"
@@ -173,7 +173,7 @@ export default function SignupPage() {
  </Link>
  <Link
  href="/"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors shadow-sm"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3.5 py-1.5 text-xs font-semibold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors shadow-sm"
  >
  <Home size={13} />
  <span>Home</span>
@@ -181,7 +181,7 @@ export default function SignupPage() {
  </div>
 
  {/* Card centrale in stile dark glassmorphic AgentCloud */}
- <div className="relative z-content w-full max-w-md rounded-2xl border border-white/10 bg-neutral-900/70 p-7 shadow-2xl backdrop-blur-2xl sm:p-9">
+ <div className="relative z-content w-full max-w-md rounded-2xl border border-white/10 surface-glass-70 p-7 shadow-2xl backdrop-blur-2xl sm:p-9">
  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)] mb-2">
  {a.signup.title}
  </h1>
@@ -194,7 +194,7 @@ export default function SignupPage() {
  type="button"
  onClick={handleGoogle}
  disabled={googleLoading}
- className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-700 text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+ className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 surface-sunken hover:bg-neutral-700 text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
  >
  {googleLoading ? (
  <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
@@ -266,7 +266,7 @@ export default function SignupPage() {
  value={name}
  onChange={(e) => setName(e.target.value)}
  placeholder="Gabriele Forestieri"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
@@ -285,7 +285,7 @@ export default function SignupPage() {
  value={email}
  onChange={(e) => setEmail(e.target.value)}
  placeholder="tu@azienda.it"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
@@ -304,7 +304,7 @@ export default function SignupPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder="Minimo 8 caratteri"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 

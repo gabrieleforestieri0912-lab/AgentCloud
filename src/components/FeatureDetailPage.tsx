@@ -49,7 +49,7 @@ export default function FeatureDetailPage({
  const Icon = ICONS[slug];
 
  return (
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />
@@ -85,7 +85,7 @@ export default function FeatureDetailPage({
  {/* In sintesi: gli stessi punti che prima si vedevano espandendo la
  card in home, qui nel contesto della pagina completa. */}
  {highlights.length > 0 && (
- <div className="mt-10 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 backdrop-blur-xl sm:p-8">
+ <div className="mt-10 rounded-3xl border border-white/10 surface-glass-70 p-6 backdrop-blur-xl sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">{content.highlightsTitle}</h2>
  <ul className="mt-4 space-y-2.5">
  {highlights.map((h) => (
@@ -105,7 +105,7 @@ export default function FeatureDetailPage({
  {content.benefits.map((b, i) => (
  <div
  key={b.title}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-5"
+ className="rounded-2xl border border-white/5 surface-tint-faint p-5"
  >
  <span className="text-xs font-bold text-brand-400">
  {String(i + 1).padStart(2, "0")}
@@ -124,7 +124,7 @@ export default function FeatureDetailPage({
  {content.steps.map((s, i) => (
  <div
  key={s.title}
- className="rounded-2xl border border-white/10 bg-neutral-900/70 p-5 backdrop-blur-xl"
+ className="rounded-2xl border border-white/10 surface-glass-70 p-5 backdrop-blur-xl"
  >
  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-300">
  {i + 1}
@@ -137,7 +137,7 @@ export default function FeatureDetailPage({
  </div>
 
  {/* Invito all'azione + link alle altre funzionalità. */}
- <div className="mt-14 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 backdrop-blur-xl sm:p-8">
+ <div className="mt-14 rounded-3xl border border-white/10 surface-glass-70 p-6 backdrop-blur-xl sm:p-8">
  <h2 className="text-2xl font-bold text-[var(--ink)]">{content.ctaTitle}</h2>
  <p className="mt-3 max-w-2xl text-[var(--ink-muted)]">{content.ctaText}</p>
  <Link
@@ -157,7 +157,7 @@ export default function FeatureDetailPage({
  <Link
  key={r.href}
  href={r.href}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-neutral-300 transition-colors hover:border-brand-500/30 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint-quiet px-4 py-2 text-sm font-semibold text-neutral-300 transition-colors hover:border-brand-500/30 hover:text-[var(--ink)]"
  >
  {r.label}
  <ArrowRight size={13} />

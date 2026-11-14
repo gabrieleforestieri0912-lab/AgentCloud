@@ -23,7 +23,7 @@ export default function DocNavigationFooter({
  {prev ? (
  <Link
  href={`/docs/${prev.slug.join("/")}`}
- className="group flex flex-col rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-colors hover:border-brand-500/30 hover:bg-white/[0.04]"
+ className="group flex flex-col rounded-2xl border border-white/5 surface-tint-faint p-4 transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
  >
  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-brand-300">
  <ArrowLeft size={13} />
@@ -40,7 +40,7 @@ export default function DocNavigationFooter({
  {next ? (
  <Link
  href={`/docs/${next.slug.join("/")}`}
- className="group flex flex-col items-end rounded-2xl border border-white/5 bg-white/[0.02] p-4 text-end transition-colors hover:border-brand-500/30 hover:bg-white/[0.04]"
+ className="group flex flex-col items-end rounded-2xl border border-white/5 surface-tint-faint p-4 text-end transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
  >
  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-brand-300">
  <span>Next Page</span>

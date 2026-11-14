@@ -294,13 +294,13 @@ export default function AgentSkillsTab({
  {dict.agentTabBody}
  </p>
  </div>
- <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">
+ <span className="rounded-full surface-tint px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">
  {installedCount} {dict.enabledSkills.toLowerCase()}
  </span>
  </div>
 
  {!signedIn && (
- <p className="mb-4 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm text-[var(--ink-muted)]">
+ <p className="mb-4 rounded-xl border border-white/5 surface-tint-faint px-4 py-3 text-sm text-[var(--ink-muted)]">
  {dict.missingIntegrationsBody}
  </p>
  )}
@@ -349,7 +349,7 @@ export default function AgentSkillsTab({
  <div className="flex flex-wrap items-start gap-3">
  <span
  aria-hidden
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/5 bg-white/5 text-brand-300"
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/5 surface-tint text-brand-300"
  >
  <SkillIcon icon={plugin.icon} />
  </span>
@@ -360,12 +360,12 @@ export default function AgentSkillsTab({
  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
  plugin.fit === "primary"
  ? "bg-brand-500/15 text-brand-300"
- : "bg-white/5 text-neutral-500"
+ : "surface-tint text-neutral-500"
  }`}
  >
  {plugin.fit === "primary" ? dict.agentTabPrimary : dict.agentTabSecondary}
  </span>
- <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
+ <span className="rounded-full surface-tint px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {plugin.skillCount}
  </span>
  </div>
@@ -377,14 +377,14 @@ export default function AgentSkillsTab({
  <div className="flex shrink-0 items-center gap-2">
  <Link
  href={`/plugins/${plugin.slug}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
  >
  {dict.detail} <ArrowRight size={12} />
  </Link>
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={`${dict.download} ${plugin.name}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
  >
  <Download size={12} /> .zip
  </a>
@@ -393,7 +393,7 @@ export default function AgentSkillsTab({
 
  {/* Integrazioni mancanti: il flusso guidato */}
  {(missingRequired.length > 0 || comingSoonRequired.length > 0) && (
- <div className="mt-4 rounded-xl border border-white/5 bg-white/[0.02] p-4">
+ <div className="mt-4 rounded-xl border border-white/5 surface-tint-faint p-4">
  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink)]">
  <AlertTriangle size={12} className="text-amber-400" />
  {dict.missingIntegrations}
@@ -407,9 +407,9 @@ export default function AgentSkillsTab({
  .map((i) => (
  <div
  key={i.brand}
- className="flex flex-wrap items-center gap-2.5 rounded-lg border border-white/5 bg-neutral-900/60 px-3 py-2"
+ className="flex flex-wrap items-center gap-2.5 rounded-lg border border-white/5 surface-glass-60 px-3 py-2"
  >
- <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/5">
+ <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg surface-tint">
  <BrandLogo slug={i.brand} size={16} />
  </span>
  <span className="min-w-0 flex-1">
@@ -431,7 +431,7 @@ export default function AgentSkillsTab({
  key={i.brand}
  className="flex flex-wrap items-center gap-2.5 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2"
  >
- <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/5 opacity-50 grayscale">
+ <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg surface-tint opacity-50 grayscale">
  <BrandLogo slug={i.brand} size={16} />
  </span>
  <span className="min-w-0 flex-1">
@@ -452,7 +452,7 @@ export default function AgentSkillsTab({
  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${
  notified[i.brand]
  ? "bg-emerald-500/15 text-emerald-300"
- : "border border-white/10 bg-neutral-800 text-neutral-200 hover:bg-neutral-700 hover:text-white"
+ : "border border-white/10 surface-sunken text-neutral-200 hover:bg-neutral-700 hover:text-white"
  }`}
  >
  {notified[i.brand] ? (
@@ -503,7 +503,7 @@ export default function AgentSkillsTab({
  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors disabled:opacity-50 ${
  skill.enabled
  ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
- : "border-white/10 bg-neutral-800 text-neutral-500 hover:text-white"
+ : "border-white/10 surface-sunken text-neutral-500 hover:text-white"
  }`}
  >
  <Power size={13} />
@@ -513,7 +513,7 @@ export default function AgentSkillsTab({
  onClick={() => handleRemove(plugin, skill.slug)}
  disabled={busy === skill.slug}
  title={dict.removeSkill}
- className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-neutral-800 text-[var(--ink-faint)] transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 surface-sunken text-[var(--ink-faint)] transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
  >
  <Trash2 size={13} />
  </button>
@@ -538,7 +538,7 @@ export default function AgentSkillsTab({
  type="button"
  onClick={() => handleInstallAll(plugin)}
  disabled={pendingInstall}
- className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/10 disabled:opacity-50"
+ className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover disabled:opacity-50"
  >
  {pendingInstall ? (
  <>

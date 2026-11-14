@@ -67,7 +67,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  {/* Back */}
  <Link
  href="/bundles"
- className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-900/60 px-4 py-2 text-sm font-bold text-[var(--ink-muted)] backdrop-blur transition-colors hover:border-white/20 hover:text-[var(--ink)]"
+ className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 surface-glass-60 px-4 py-2 text-sm font-bold text-[var(--ink-muted)] backdrop-blur transition-colors hover:border-white/20 hover:text-[var(--ink)]"
  >
  <ArrowLeft size={14} />
  {dict.bundleDetail.allBundles}
@@ -143,7 +143,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  <div className="lg:col-span-2">
  <div className="sticky top-28 rounded-2xl border border-white/5 surface-raised p-6 shadow-xl shadow-black/20">
  {/* Period toggle with sliding indicator */}
- <div className="relative mb-6 flex gap-1 rounded-xl border border-white/10 bg-neutral-800/60 p-1">
+ <div className="relative mb-6 flex gap-1 rounded-xl border border-white/10 surface-sunken-60 p-1">
  <motion.div
  className="absolute top-1 bottom-1 rounded-lg bg-brand-500 shadow-lg shadow-brand-500/20"
  layout

@@ -105,13 +105,13 @@ export default function PricingDialog({
             aria-label={dict.common.close}
             tabIndex={-1}
             onClick={handleBackdrop}
-            className="absolute inset-0 cursor-default bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default overlay-mid backdrop-blur-sm"
           />
 
           <motion.div
             ref={panelRef}
             {...overlay(1, 0.22)}
-            className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-neutral-950 shadow-2xl"
+            className="relative flex min-h-0 flex-1 flex-col overflow-hidden surface-base shadow-2xl"
           >
             {/* Barra superiore con la X, fissa sopra il contenuto che scorre */}
             <div className="pointer-events-none absolute inset-x-0 top-0 z-content flex justify-end bg-gradient-to-b from-neutral-950 via-neutral-950/80 to-transparent p-3 sm:p-4">
@@ -120,7 +120,7 @@ export default function PricingDialog({
                 type="button"
                 onClick={onClose}
                 aria-label={dict.common.close}
-                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
               >
                 <X size={18} />
               </button>

@@ -83,7 +83,7 @@ export default function NotFound() {
  const copy = COPY[locale];
 
  return (
- <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950 text-[var(--ink)]">
+ <div className="relative flex min-h-dvh flex-col overflow-x-hidden surface-base text-[var(--ink)]">
  {/* Sfondo sfumato e ambient glow */}
  <div className="pointer-events-none fixed inset-0 z-0">
  <div className="absolute inset-0 opacity-70 page-aurora" />
@@ -102,7 +102,7 @@ export default function NotFound() {
  <div className="mx-auto w-full max-w-xl text-center">
  {/* Logo AgentCloud trasparente con animazione di fluttuazione */}
  <div className="relative mb-6 flex justify-center">
- <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-2xl ">
+ <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl border border-white/10 surface-tint-hair p-4 backdrop-blur-2xl ">
  <Image
  src="/agentcloud-transparent.png"
  alt="AgentCloud"
@@ -140,7 +140,7 @@ export default function NotFound() {
 
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-[var(--ink)] backdrop-blur-md transition-colors hover:border-white/20 hover:bg-white/10"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-3 text-sm font-bold text-[var(--ink)] backdrop-blur-md transition-colors hover:border-white/20 hover:surface-tint-soft-hover"
  >
  <MessageSquare size={16} className="text-brand-400" />
  {copy.chatBtn}
@@ -148,28 +148,28 @@ export default function NotFound() {
  </div>
 
  {/* Sezione collegamenti secondari */}
- <div className="mt-12 rounded-2xl border border-white/10 bg-neutral-900/60 p-5 backdrop-blur-xl">
+ <div className="mt-12 rounded-2xl border border-white/10 surface-glass-60 p-5 backdrop-blur-xl">
  <p className="mb-3 text-xs font-bold text-[var(--ink-faint)]">
  {copy.quickLinks}
  </p>
  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
  <Link
  href="/agents"
- className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-center justify-center gap-2 rounded-xl border border-white/5 surface-tint-faint px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <Store size={14} className="text-brand-400" />
  {copy.agentsBtn}
  </Link>
  <Link
  href="/#prezzi"
- className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-center justify-center gap-2 rounded-xl border border-white/5 surface-tint-faint px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <CreditCard size={14} className="text-emerald-400" />
  {copy.pricingBtn}
  </Link>
  <Link
  href="/dashboard"
- className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 rounded-xl border border-white/5 surface-tint-faint px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-white/15 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <ArrowLeft size={14} className="text-purple-400" />
  Dashboard

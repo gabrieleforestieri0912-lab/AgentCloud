@@ -366,7 +366,7 @@ export default function LoginPage() {
  }, [desktop, completeSignInFromDeepLink]);
 
  return (
- <main className="relative flex min-h-dvh flex-col bg-neutral-950 lg:flex-row">
+ <main className="relative flex min-h-dvh flex-col surface-base lg:flex-row">
  {/* Sfondo scuro coerente con lo stile AgentCloud */}
  <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
  <div className="absolute inset-0 dark-gradient-main" />
@@ -386,7 +386,7 @@ export default function LoginPage() {
  />
 
  <Link href="/" className="relative group flex w-fit items-center gap-2.5">
- <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/90 p-1.5 shadow-lg shadow-black/40">
+ <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-white/10 surface-glass-90 p-1.5 shadow-lg shadow-black/40">
  <Image
  src="/agentcloud-transparent.png"
  alt="AgentCloud"
@@ -423,7 +423,7 @@ export default function LoginPage() {
  {/* In alto: logo compatto sotto lg, link alla home sempre a destra */}
  <div className="flex items-center gap-3">
  <Link href="/" className="group flex items-center gap-2.5 lg:hidden">
- <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/90 p-1.5 shadow-lg shadow-black/40">
+ <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-white/10 surface-glass-90 p-1.5 shadow-lg shadow-black/40">
  <Image
  src="/agentcloud-transparent.png"
  alt="AgentCloud"
@@ -437,7 +437,7 @@ export default function LoginPage() {
  </Link>
  <Link
  href="/"
- className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Home size={13} />
  <span>{a.login.home}</span>
@@ -467,7 +467,7 @@ export default function LoginPage() {
  type="button"
  onClick={handleGoogle}
  disabled={googleLoading}
- className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-neutral-800 hover:bg-neutral-700 text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+ className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 surface-sunken hover:bg-neutral-700 text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
  >
  {googleLoading ? (
  <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
@@ -544,7 +544,7 @@ export default function LoginPage() {
  value={email}
  onChange={(e) => setEmail(e.target.value)}
  placeholder={a.login.emailPlaceholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
@@ -573,7 +573,7 @@ export default function LoginPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder="••••••••"
- className="w-full rounded-xl border border-white/10 bg-neutral-800/80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
 
@@ -616,7 +616,7 @@ export default function LoginPage() {
  }
  }}
  placeholder="123456"
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-center text-lg tracking-normal text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-center text-lg tracking-normal text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50"
  />
  </label>
  <button

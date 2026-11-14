@@ -63,7 +63,7 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  };
 
  return (
- <div className="rounded-2xl border border-white/5 bg-neutral-900/80 p-6 shadow-xl shadow-black/20 backdrop-blur">
+ <div className="rounded-2xl border border-white/5 surface-glass-80 p-6 shadow-xl shadow-black/20 backdrop-blur">
  <div className="mb-4 flex items-center gap-2.5 border-b border-white/5 pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/15 text-purple-400">
  <Plug size={18} />
@@ -96,9 +96,9 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  // altrimenti /api/shopify/install rifiuta la richiesta (invalid_shop).
  const needsShopInput = prov === "shopify" && !connected && !soon;
  return (
- <div key={label} className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${connected ? "border-emerald-500/30 bg-emerald-500/5" : "border-white/5 bg-neutral-800/60"}`}>
+ <div key={label} className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${connected ? "border-emerald-500/30 bg-emerald-500/5" : "border-white/5 surface-sunken-60"}`}>
  <span className="flex items-center gap-2">
- <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${connected ? "bg-emerald-500/15 text-emerald-400" : "bg-white/5 text-[var(--ink-muted)]"}`}>
+ <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${connected ? "bg-emerald-500/15 text-emerald-400" : "surface-tint text-[var(--ink-muted)]"}`}>
  {connected ? <CheckCircle2 size={16} /> : <Plug size={16} />}
  </span>
  <span className="text-sm font-bold text-[var(--ink)]">{label}</span>

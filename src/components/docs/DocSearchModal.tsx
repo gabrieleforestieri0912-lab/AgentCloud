@@ -56,7 +56,7 @@ export default function DocSearchModal({
  role="dialog"
  aria-modal="true"
  aria-label="Search Documentation"
- className="fixed inset-0 z-modal flex items-start justify-center pt-20 sm:pt-28 bg-black/75 backdrop-blur-sm p-4 animate-fadeIn"
+ className="fixed inset-0 z-modal flex items-start justify-center pt-20 sm:pt-28 overlay-heavy backdrop-blur-sm p-4 animate-fadeIn"
  onClick={onClose}
  >
  <div
@@ -85,7 +85,7 @@ export default function DocSearchModal({
  <X size={16} />
  </button>
  ) : (
- <kbd className="hidden sm:inline-block rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-xs text-[var(--ink-muted)]">
+ <kbd className="hidden sm:inline-block rounded border border-white/10 surface-tint px-1.5 py-0.5 text-xs text-[var(--ink-muted)]">
  ESC
  </kbd>
  )}
@@ -107,7 +107,7 @@ export default function DocSearchModal({
  key={page.slug.join("/")}
  href={`/docs/${page.slug.join("/")}`}
  onClick={onClose}
- className="group flex items-start justify-between rounded-xl p-3 text-start transition-colors hover:bg-white/5"
+ className="group flex items-start justify-between rounded-xl p-3 text-start transition-colors hover:surface-tint-hover"
  >
  <div className="flex items-start gap-3">
  <span className="mt-0.5 rounded-lg bg-brand-500/10 p-1.5 text-brand-400">

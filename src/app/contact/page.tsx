@@ -174,7 +174,7 @@ export default function ContactPage() {
  placeholder={dict.contact.namePh}
  required
  disabled={success}
- className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
+ className="w-full rounded-xl border border-white/5 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
  />
  </div>
 
@@ -189,7 +189,7 @@ export default function ContactPage() {
  placeholder={dict.contact.emailPh}
  required
  disabled={success}
- className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
+ className="w-full rounded-xl border border-white/5 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
  />
  </div>
 
@@ -209,7 +209,7 @@ export default function ContactPage() {
  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
  selected
  ? "bg-brand-500 text-white"
- : "bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200"
+ : "surface-sunken text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200"
  } disabled:opacity-50`}
  >
  <r.icon size={12} />
@@ -236,7 +236,7 @@ export default function ContactPage() {
  required
  disabled={success}
  rows={5}
- className="w-full rounded-xl border border-white/5 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50 resize-none"
+ className="w-full rounded-xl border border-white/5 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50 resize-none"
  />
  </div>
 
@@ -252,7 +252,7 @@ export default function ContactPage() {
  </form>
 
  {success && (
- <div className="fixed inset-0 z-modal flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+ <div className="fixed inset-0 z-modal flex items-center justify-center overlay-soft backdrop-blur-sm px-4">
  <div className="w-full max-w-sm animate-fade-in rounded-2xl border border-white/10 surface-raised p-8 text-center shadow-2xl shadow-black/40">
  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20">
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500">
@@ -267,7 +267,7 @@ export default function ContactPage() {
  </p>
  <button
  onClick={() => setSuccess(false)}
- className="mt-6 w-full rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/20"
+ className="mt-6 w-full rounded-xl surface-tint-soft px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-bold-hover"
  >
  {dict.contact.close}
  </button>

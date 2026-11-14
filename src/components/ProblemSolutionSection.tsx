@@ -61,7 +61,7 @@ export default function ProblemSolutionSection() {
  <p className="mt-1 text-sm font-semibold leading-5 text-neutral-300">{it.problem}</p>
  <p className="mt-4 text-xs font-bold text-emerald-300">{ps.solutionLabel}</p>
  <p className="mt-1 text-sm font-semibold leading-5 text-[var(--ink)]">{it.solution}</p>
- <p className="mt-3 rounded-lg bg-white/5 px-2.5 py-1.5 text-xs font-bold text-[var(--ink-muted)]">{it.agent} • {it.workflow}</p>
+ <p className="mt-3 rounded-lg surface-tint px-2.5 py-1.5 text-xs font-bold text-[var(--ink-muted)]">{it.agent} • {it.workflow}</p>
  <Link href={hrefFor(idx, it.agent)} className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-400 hover:text-brand-300">{ps.seeAgent} <ArrowRight size={12} /></Link>
  </motion.div>
  );

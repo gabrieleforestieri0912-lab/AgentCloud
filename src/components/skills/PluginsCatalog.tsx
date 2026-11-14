@@ -134,7 +134,7 @@ export default function PluginsCatalog({
  <div>
  {/* Filtri compatti: una riga con ricerca + 3 dropdown, niente chip per
  ogni valore (con tante categorie/agenti/integrazioni diventa illeggibile). */}
- <div className="mb-6 rounded-2xl border border-white/5 bg-neutral-900/60 p-3">
+ <div className="mb-6 rounded-2xl border border-white/5 surface-glass-60 p-3">
  <div className="flex flex-col gap-2 lg:flex-row">
  <label htmlFor="skills-search" className="sr-only">
  {dict.searchLabel}
@@ -289,7 +289,7 @@ function PluginCard({
  <div className="flex items-start gap-3">
  <span
  aria-hidden
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/5 bg-white/5 text-brand-300"
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/5 surface-tint text-brand-300"
  >
  <SkillIcon icon={plugin.icon} />
  </span>
@@ -360,7 +360,7 @@ function PluginCard({
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={t(dict.downloadAria, { name: plugin.name })}
- className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-neutral-800 px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
+ className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 surface-sunken px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
  >
  <Download size={13} />
  .zip

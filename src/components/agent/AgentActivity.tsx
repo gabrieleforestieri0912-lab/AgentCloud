@@ -206,7 +206,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  const toolSteps = steps.filter((s) => s.status !== "approval");
  const approvalSteps = steps.filter((s) => s.status === "approval");
  return (
- <div className="mt-2 rounded-xl border border-white/[0.07] bg-white/[0.02]">
+ <div className="mt-2 rounded-xl border border-white/[0.07] surface-tint-faint">
  <button
  type="button"
  onClick={() => setOpen((v) => !v)}
@@ -262,7 +262,7 @@ export function AgentErrorCard({ message, supportEmail }: { message: string; sup
  <div className="mt-3 flex flex-wrap gap-2">
  <a
  href={`mailto:${supportEmail}`}
- className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/15 transition-colors"
+ className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full surface-tint-soft px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-strong-hover transition-colors"
  >
  {dict.chat.activity.contactSupport}
  </a>

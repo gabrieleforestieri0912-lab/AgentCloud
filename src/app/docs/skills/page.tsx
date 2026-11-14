@@ -86,7 +86,7 @@ export default async function SkillsDocsPage() {
  </ol>
 
  {/* Regole di stile: sintesi visuale con check */}
- <section className="mt-10 rounded-3xl border border-white/10 bg-neutral-900/60 p-6 sm:p-8">
+ <section className="mt-10 rounded-3xl border border-white/10 surface-glass-60 p-6 sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">{dict.docsRulesTitle}</h2>
  <ul className="mt-5 space-y-3">
  {[
@@ -103,7 +103,7 @@ export default async function SkillsDocsPage() {
  </li>
  ))}
  </ul>
- <p className="mt-4 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-xs leading-5 text-[var(--ink-faint)]">
+ <p className="mt-4 rounded-xl border border-white/5 surface-tint-faint px-4 py-3 text-xs leading-5 text-[var(--ink-faint)]">
  {LIMITS.maxLines} righe · {Math.round(LIMITS.maxSkillMdBytes / 1024)} KB per SKILL.md ·{" "}
  {LIMITS.maxZipBytes / (1024 * 1024)} MB per pacchetto
  </p>

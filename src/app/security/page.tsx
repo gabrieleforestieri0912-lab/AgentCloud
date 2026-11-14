@@ -59,7 +59,7 @@ export default async function SecurityPage() {
  };
 
  return (
- <main className="min-h-dvh bg-neutral-950">
+ <main className="min-h-dvh surface-base">
  <script
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -125,7 +125,7 @@ export default async function SecurityPage() {
  {sec.deep.map((item) => (
  <div
  key={item.title}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-6"
+ className="rounded-2xl border border-white/5 surface-tint-faint p-6"
  >
  <h3 className="text-base font-bold text-[var(--ink)]">{item.title}</h3>
  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -137,7 +137,7 @@ export default async function SecurityPage() {
  </section>
 
  {/* Sub-processori */}
- <section className="mt-16 rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
+ <section className="mt-16 rounded-2xl border border-white/5 surface-tint-faint p-6 sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {sec.subprocessorsTitle}
  </h2>
@@ -158,7 +158,7 @@ export default async function SecurityPage() {
  </section>
 
  {/* Trasferimenti extra-UE */}
- <section className="mt-16 rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
+ <section className="mt-16 rounded-2xl border border-white/5 surface-tint-faint p-6 sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">{sec.transfersTitle}</h2>
  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
  {sec.transfersText}
@@ -172,7 +172,7 @@ export default async function SecurityPage() {
  {sec.faq.map((item) => (
  <details
  key={item.q}
- className="group rounded-2xl border border-white/5 bg-white/[0.02] p-5 open:border-white/10"
+ className="group rounded-2xl border border-white/5 surface-tint-faint p-5 open:border-white/10"
  >
  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[var(--ink)]">
  {item.q}

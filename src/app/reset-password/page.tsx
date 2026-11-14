@@ -97,7 +97,7 @@ export default function ResetPasswordPage() {
  }
 
  return (
- <main className="min-h-dvh bg-black">
+ <main className="min-h-dvh surface-base">
  <Navbar />
  <section className="flex min-h-[calc(100dvh-5rem)] items-center justify-center px-4">
  <div className="w-full max-w-md">
@@ -155,7 +155,7 @@ export default function ResetPasswordPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder={r.newPasswordPlaceholder}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 py-2.5 ps-10 pe-4 text-base text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-white/10 surface-sunken py-2.5 ps-10 pe-4 text-base text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
  </label>

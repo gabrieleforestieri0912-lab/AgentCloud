@@ -76,7 +76,7 @@ export default async function SkillsPage() {
  const integrations = integrationOptions(plugins);
 
  return (
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  {/* Sfondo: stesso layer fisso di /integrations e /agents (gradiente
  scuro + radiali + hairline). Le bolle stanno sopra il gradiente e
  sotto il contenuto. */}
@@ -135,7 +135,7 @@ export default async function SkillsPage() {
  <li key={String(s.slug)}>
  <Link
  href={`/skills/${s.slug}`}
- className="block rounded-md border border-white/5 bg-neutral-950/40 p-4 transition-colors hover:border-white/10"
+ className="block rounded-md border border-white/5 surface-veil-40 p-4 transition-colors hover:border-white/10"
  >
  <div className="flex flex-wrap items-center gap-2">
  <p className="font-bold text-[var(--ink)]">{String(s.name ?? s.slug)}</p>

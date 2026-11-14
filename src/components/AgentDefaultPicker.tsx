@@ -131,7 +131,7 @@ export default function AgentDefaultPicker({
  }`}
  >
  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
- value === "" ? "bg-brand-500/20 text-brand-300" : "bg-white/5 text-neutral-400"
+ value === "" ? "bg-brand-500/20 text-brand-300" : "surface-tint text-neutral-400"
  }`}>
  
  </span>
@@ -179,7 +179,7 @@ export default function AgentDefaultPicker({
  >
  <span
  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
- selected ? "bg-brand-500/20 text-brand-300" : "bg-white/5 text-neutral-400"
+ selected ? "bg-brand-500/20 text-brand-300" : "surface-tint text-neutral-400"
  }`}
  >
  <AgentIcon

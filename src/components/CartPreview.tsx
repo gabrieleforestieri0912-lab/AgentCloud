@@ -19,7 +19,7 @@ export default function CartPreview({ onNavigate }: { onNavigate?: () => void })
  <div className="px-4 py-3">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.navbar.cartLabel}</p>
  </div>
- <div className="h-px bg-white/5" />
+ <div className="h-px surface-tint" />
  {items.length === 0 ? (
  <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
  <ShoppingCart size={22} className="text-neutral-600" />
@@ -31,7 +31,7 @@ export default function CartPreview({ onNavigate }: { onNavigate?: () => void })
  {items.map((item) => (
  <li
  key={item.agent_slug}
- className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-white/5"
+ className="flex items-center gap-3 rounded-lg px-2 py-2 hover:surface-tint-hover"
  >
  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${item.accent}`}>
  <AgentIcon icon={item.icon} brand={item.brand} size={16} />
@@ -56,7 +56,7 @@ export default function CartPreview({ onNavigate }: { onNavigate?: () => void })
  </li>
  ))}
  </ul>
- <div className="h-px bg-white/5" />
+ <div className="h-px surface-tint" />
  <div className="flex items-center justify-between px-4 py-2.5">
  <span className="text-xs font-bold text-[var(--ink-faint)]">
  {dict.navbar.cartTotal}

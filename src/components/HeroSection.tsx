@@ -657,7 +657,7 @@ export default function HeroSection() {
  precedente aggiungeva una seconda barra e nascondeva il
  contesto della risposta. */}
  <div
- className="surface-glass backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
+ className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -769,7 +769,7 @@ export default function HeroSection() {
  height={28}
  className="w-7 h-7 shrink-0"
  />
- <div className="surface-sunken-soft backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
+ <div className="surface-sunken-60 backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
  <div className="flex gap-1 items-center">
  <span
  className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce"

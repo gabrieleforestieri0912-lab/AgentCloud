@@ -121,7 +121,7 @@ function CliAuthInner() {
  <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]"><Check size={24} strokeWidth={2.5} /></div>
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Reindirizzamento alla CLI…</h1>
- <p className="mt-2 text-sm text-[#9CA3AF]">Stiamo inviando il token al tuo terminale su <code className="rounded bg-white/5 px-1 py-0.5 text-xs">127.0.0.1:{port}</code>.</p>
+ <p className="mt-2 text-sm text-[#9CA3AF]">Stiamo inviando il token al tuo terminale su <code className="rounded surface-tint px-1 py-0.5 text-xs">127.0.0.1:{port}</code>.</p>
  <p className="mt-4 text-xs text-[#6B7280]">Se non vieni reindirizzato, <a href={manualUrl} className="text-secondary-500 underline">clicca qui</a>.</p>
  <p className="mt-6 rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-300">Non condividere mai questo token. È il tuo Supabase access token e scade automaticamente.</p>
  </div>
@@ -140,7 +140,7 @@ function CliAuthInner() {
  {/* Torna alla home: allineato a sinistra (bordo del riquadro), non
  centrato dentro. */}
  <div className="mt-6">
- <Link href="/" className="inline-flex rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[var(--ink)]">Torna alla home</Link>
+ <Link href="/" className="inline-flex rounded-xl border border-white/10 surface-tint px-4 py-2 text-sm font-semibold text-[var(--ink)]">Torna alla home</Link>
  </div>
  </div>
  </main>

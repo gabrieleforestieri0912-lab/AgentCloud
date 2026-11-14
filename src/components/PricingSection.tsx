@@ -160,7 +160,7 @@ export function PricingPlans({
       </div>
 
       {/* CTA finale */}
-      <div className="mx-auto mt-20 max-w-3xl rounded-2xl border border-white/10 surface-glass p-8 text-center">
+      <div className="mx-auto mt-20 max-w-3xl rounded-2xl border border-white/10 surface-glass-60 p-8 text-center">
         <h3 className="text-2xl font-bold text-[var(--ink)]">{copy.finalCtaTitle}</h3>
         <p className="mt-3 text-base leading-7 text-[var(--ink-muted)]">
           {copy.finalCtaSubtitle}

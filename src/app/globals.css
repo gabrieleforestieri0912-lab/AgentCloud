@@ -12,32 +12,70 @@
   --surface-raised: #0e0e0e;
   --surface-sunken: #1f1f1f;
   /* Superfici translucide: vetro (pannelli), veli (barre incollate), incassi.
-     Qui i valori sono quelli del tema scuro; il tema chiaro li ricalcola
-     sotto, senza più ridipingere le classi una per una. */
-  --surface-glass: rgba(14, 14, 14, 0.82);
-  --surface-glass-strong: rgba(14, 14, 14, 0.92);
-  --surface-veil: rgba(0, 0, 0, 0.90);
-  --surface-veil-soft: rgba(0, 0, 0, 0.80);
-  --surface-haze: rgba(0, 0, 0, 0.40);
-  --surface-sunken-soft: rgba(31, 31, 31, 0.60);
+     Un token per livello di opacita': nel tema scuro l'opacita' e' quella
+     della classe, nel tema chiaro i pannelli tornano bianco traslucido.
+     Qui i valori sono quelli del tema scuro; il chiaro li ricalcola sotto. */
+  --surface-glass-30: rgba(14, 14, 14, 0.30);
+  --surface-glass-40: rgba(14, 14, 14, 0.40);
+  --surface-glass-50: rgba(14, 14, 14, 0.50);
+  --surface-glass-60: rgba(14, 14, 14, 0.60);
+  --surface-glass-70: rgba(14, 14, 14, 0.70);
+  --surface-glass-80: rgba(14, 14, 14, 0.80);
+  --surface-glass-90: rgba(14, 14, 14, 0.90);
+  --surface-glass-95: rgba(14, 14, 14, 0.95);
+  --surface-veil-10: rgba(0, 0, 0, 0.10);
+  --surface-veil-20: rgba(0, 0, 0, 0.20);
+  --surface-veil-30: rgba(0, 0, 0, 0.30);
+  --surface-veil-40: rgba(0, 0, 0, 0.40);
+  --surface-veil-50: rgba(0, 0, 0, 0.50);
+  --surface-veil-60: rgba(0, 0, 0, 0.60);
+  --surface-veil-70: rgba(0, 0, 0, 0.70);
+  --surface-veil-80: rgba(0, 0, 0, 0.80);
+  --surface-veil-90: rgba(0, 0, 0, 0.90);
+  --surface-veil-95: rgba(0, 0, 0, 0.95);
+  --surface-sunken-30: rgba(31, 31, 31, 0.30);
+  --surface-sunken-40: rgba(31, 31, 31, 0.40);
+  --surface-sunken-50: rgba(31, 31, 31, 0.50);
+  --surface-sunken-60: rgba(31, 31, 31, 0.60);
+  --surface-sunken-70: rgba(31, 31, 31, 0.70);
+  --surface-sunken-80: rgba(31, 31, 31, 0.80);
+  --surface-sunken-95: rgba(31, 31, 31, 0.95);
   --surface-footer: #000000;
   --surface-raised-hover: rgba(14, 14, 14, 0.80);
   /* Velature: strati di tinta sopra una superficie (badge, chip, hover). */
   --surface-tint: rgba(255, 255, 255, 0.05);
   --surface-tint-soft: rgba(255, 255, 255, 0.10);
   --surface-tint-strong: rgba(255, 255, 255, 0.15);
+  --surface-tint-bold: rgba(255, 255, 255, 0.20);
   --surface-tint-faint: rgba(255, 255, 255, 0.02);
   --surface-tint-hair: rgba(255, 255, 255, 0.04);
   --surface-tint-muted: rgba(255, 255, 255, 0.06);
   --surface-tint-hover: rgba(255, 255, 255, 0.05);
   --surface-tint-soft-hover: rgba(255, 255, 255, 0.10);
   --surface-tint-strong-hover: rgba(255, 255, 255, 0.15);
+  --surface-tint-bold-hover: rgba(255, 255, 255, 0.20);
   --surface-tint-faint-hover: rgba(255, 255, 255, 0.02);
   --surface-tint-hair-hover: rgba(255, 255, 255, 0.04);
   --surface-tint-muted-hover: rgba(255, 255, 255, 0.06);
+  --surface-tint-quiet: rgba(255, 255, 255, 0.03);
+  --surface-tint-quiet-hover: rgba(255, 255, 255, 0.03);
+  --surface-tint-veil: rgba(255, 255, 255, 0.12);
+  --surface-tint-veil-hover: rgba(255, 255, 255, 0.12);
+  --surface-tint-panel: rgba(255, 255, 255, 0.95);
+  /* Velature bianche: restano bianche in ogni tema (il tema chiaro non
+     le aveva mai rimappate: bianco su bianco). */
+  --surface-white-soft: rgba(255, 255, 255, 0.45);
+  --surface-white-faint: rgba(255, 255, 255, 0.08);
+  --surface-white-strong: rgba(255, 255, 255, 0.80);
   /* Veli: coprono la pagina (modali, drawer). */
   --overlay: rgba(0, 0, 0, 0.80);
+  --overlay-mid: rgba(0, 0, 0, 0.70);
   --overlay-soft: rgba(0, 0, 0, 0.60);
+  --overlay-faint: rgba(0, 0, 0, 0.40);
+  --overlay-light: rgba(0, 0, 0, 0.35);
+  --overlay-thin: rgba(0, 0, 0, 0.30);
+  --overlay-ghost: rgba(0, 0, 0, 0.20);
+  --overlay-heavy: rgba(0, 0, 0, 0.75);
   /* Indicatori: pastiglie e pallini. */
   --chip: #404040;
   --dot: #7a7a7a;
@@ -599,31 +637,68 @@ html.light {
   --surface-sunken: linear-gradient(135deg, #eef4fa 0%, #d5e2ee 100%);
   /* Superfici translucide: nel chiaro il vetro torna bianco e i veli
      diventano carta traslucida. */
-  --surface-glass: rgba(255, 255, 255, 0.82);
-  --surface-glass-strong: rgba(255, 255, 255, 0.92);
-  --surface-veil: rgba(251, 252, 254, 0.78);
-  --surface-veil-soft: rgba(251, 252, 254, 0.86);
-  --surface-haze: rgba(241, 243, 248, 0.70);
-  --surface-sunken-soft: #eef4fa;
+  --surface-glass-30: rgba(255, 255, 255, 0.82);
+  --surface-glass-40: rgba(255, 255, 255, 0.82);
+  --surface-glass-50: rgba(255, 255, 255, 0.82);
+  --surface-glass-60: rgba(255, 255, 255, 0.82);
+  --surface-glass-70: rgba(255, 255, 255, 0.82);
+  --surface-glass-80: rgba(255, 255, 255, 0.92);
+  --surface-glass-90: rgba(255, 255, 255, 0.92);
+  --surface-glass-95: rgba(255, 255, 255, 0.92);
+  --surface-veil-10: rgba(241, 243, 248, 0.70);
+  --surface-veil-20: rgba(241, 243, 248, 0.70);
+  --surface-veil-30: rgba(241, 243, 248, 0.70);
+  --surface-veil-40: rgba(241, 243, 248, 0.70);
+  --surface-veil-50: rgba(241, 243, 248, 0.70);
+  --surface-veil-60: rgba(251, 252, 254, 0.86);
+  --surface-veil-70: rgba(251, 252, 254, 0.86);
+  --surface-veil-80: rgba(251, 252, 254, 0.86);
+  --surface-veil-90: rgba(251, 252, 254, 0.78);
+  --surface-veil-95: rgba(251, 252, 254, 0.86);
+  --surface-sunken-30: #eef4fa;
+  --surface-sunken-40: #eef4fa;
+  --surface-sunken-50: #eef4fa;
+  --surface-sunken-60: #eef4fa;
+  --surface-sunken-70: #eef4fa;
+  --surface-sunken-80: #eef4fa;
+  --surface-sunken-95: #eef4fa;
   --surface-footer: linear-gradient(180deg, #f7f8fb 0%, #eef0f5 100%);
   --surface-raised-hover: #f2f4fa;
   /* Velature: sul chiaro la tinta bianca diventa inchiostro tenue. */
   --surface-tint: rgba(47, 51, 64, 0.035);
   --surface-tint-soft: rgba(47, 51, 64, 0.05);
   --surface-tint-strong: rgba(47, 51, 64, 0.07);
+  --surface-tint-bold: rgba(47, 51, 64, 0.07);
   --surface-tint-faint: rgba(47, 51, 64, 0.025);
   --surface-tint-hair: rgba(47, 51, 64, 0.045);
   --surface-tint-muted: rgba(47, 51, 64, 0.06);
   --surface-tint-hover: rgba(47, 51, 64, 0.045);
   --surface-tint-soft-hover: rgba(47, 51, 64, 0.06);
   --surface-tint-strong-hover: rgba(47, 51, 64, 0.08);
+  --surface-tint-bold-hover: rgba(47, 51, 64, 0.08);
   --surface-tint-faint-hover: rgba(47, 51, 64, 0.03);
   --surface-tint-hair-hover: rgba(47, 51, 64, 0.05);
   --surface-tint-muted-hover: rgba(47, 51, 64, 0.07);
+  --surface-tint-quiet: rgba(47, 51, 64, 0.035);
+  --surface-tint-quiet-hover: rgba(47, 51, 64, 0.04);
+  --surface-tint-veil: rgba(47, 51, 64, 0.09);
+  --surface-tint-veil-hover: rgba(47, 51, 64, 0.09);
+  --surface-tint-panel: rgba(47, 51, 64, 0.04);
+  /* Velature bianche: nel chiaro restano bianche (non erano mai state
+     rimappate: bianco su bianco). */
+  --surface-white-soft: rgba(255, 255, 255, 0.45);
+  --surface-white-faint: rgba(255, 255, 255, 0.08);
+  --surface-white-strong: rgba(255, 255, 255, 0.80);
   /* Veli: sul chiaro il nero diventa un inchiostro che scurisce senza
-     diventare pece. */
+     diventare pece. `overlay-heavy` non era rimappato: resta nero. */
   --overlay: rgba(47, 51, 64, 0.40);
+  --overlay-mid: rgba(47, 51, 64, 0.34);
   --overlay-soft: rgba(47, 51, 64, 0.34);
+  --overlay-faint: rgba(47, 51, 64, 0.22);
+  --overlay-light: rgba(251, 252, 254, 0.50);
+  --overlay-thin: rgba(47, 51, 64, 0.14);
+  --overlay-ghost: rgba(47, 51, 64, 0.14);
+  --overlay-heavy: rgba(0, 0, 0, 0.75);
   /* Indicatori: pastiglie chiare, pallini grigio-blu. */
   --chip: #e3e7f1;
   --dot: #9aa2b6;
@@ -755,6 +830,13 @@ html.light .bg-neutral-900\/80 {
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
   box-shadow: var(--ac-card-shadow) !important;
 }
+/* Superfici tokenizzate: stessa regola, stessa posizione nella cascata,
+   cosi' l'ombra vince esattamente come vinceva prima. */
+html.light .surface-glass-80,
+html.light .surface-glass-90,
+html.light .surface-glass-95 {
+  box-shadow: var(--ac-card-shadow) !important;
+}
 html.light .bg-neutral-900\/70,
 html.light .bg-neutral-900\/60,
 html.light .bg-neutral-900\/50,
@@ -768,6 +850,10 @@ html.light .bg-neutral-900\/30 {
 /* ── Input / select / pannelli incassati ── */
 html.light .bg-neutral-800 {
   background: linear-gradient(135deg, var(--ac-surface-2) 0%, var(--ac-surface-3) 100%) !important;
+  border-color: var(--ac-line) !important;
+}
+/* Incasso tokenizzato: stessa regola, stessa posizione nella cascata. */
+html.light .surface-sunken {
   border-color: var(--ac-line) !important;
 }
 html.light .bg-neutral-800\/80,
@@ -1946,23 +2032,34 @@ html.light .integrations-panel .brand-mark-themed {
 @utility surface-sunken-soft {
   background-color: var(--surface-sunken-soft);
 }
-/* Vetro: pannelli translucidi sopra la pagina. */
-@utility surface-glass {
-  background-color: var(--surface-glass);
-}
-@utility surface-glass-strong {
-  background-color: var(--surface-glass-strong);
-}
+/* Vetro: pannelli translucidi sopra la pagina. Un token per livello. */
+@utility surface-glass-30 { background-color: var(--surface-glass-30); }
+@utility surface-glass-40 { background-color: var(--surface-glass-40); }
+@utility surface-glass-50 { background-color: var(--surface-glass-50); }
+@utility surface-glass-60 { background-color: var(--surface-glass-60); }
+@utility surface-glass-70 { background-color: var(--surface-glass-70); }
+@utility surface-glass-80 { background-color: var(--surface-glass-80); }
+@utility surface-glass-90 { background-color: var(--surface-glass-90); }
+@utility surface-glass-95 { background-color: var(--surface-glass-95); }
 /* Veli: le barre incollate in alto (navbar, drawer). */
-@utility surface-veil {
-  background-color: var(--surface-veil);
-}
-@utility surface-veil-soft {
-  background-color: var(--surface-veil-soft);
-}
-@utility surface-haze {
-  background-color: var(--surface-haze);
-}
+@utility surface-veil-10 { background-color: var(--surface-veil-10); }
+@utility surface-veil-20 { background-color: var(--surface-veil-20); }
+@utility surface-veil-30 { background-color: var(--surface-veil-30); }
+@utility surface-veil-40 { background-color: var(--surface-veil-40); }
+@utility surface-veil-50 { background-color: var(--surface-veil-50); }
+@utility surface-veil-60 { background-color: var(--surface-veil-60); }
+@utility surface-veil-70 { background-color: var(--surface-veil-70); }
+@utility surface-veil-80 { background-color: var(--surface-veil-80); }
+@utility surface-veil-90 { background-color: var(--surface-veil-90); }
+@utility surface-veil-95 { background-color: var(--surface-veil-95); }
+/* Incassi translucidi. */
+@utility surface-sunken-30 { background-color: var(--surface-sunken-30); }
+@utility surface-sunken-40 { background-color: var(--surface-sunken-40); }
+@utility surface-sunken-50 { background-color: var(--surface-sunken-50); }
+@utility surface-sunken-60 { background-color: var(--surface-sunken-60); }
+@utility surface-sunken-70 { background-color: var(--surface-sunken-70); }
+@utility surface-sunken-80 { background-color: var(--surface-sunken-80); }
+@utility surface-sunken-95 { background-color: var(--surface-sunken-95); }
 @utility surface-raised-hover {
   background-color: var(--surface-raised-hover);
 }
@@ -1975,6 +2072,9 @@ html.light .integrations-panel .brand-mark-themed {
 }
 @utility surface-tint-strong {
   background-color: var(--surface-tint-strong);
+}
+@utility surface-tint-bold {
+  background-color: var(--surface-tint-bold);
 }
 @utility surface-tint-faint {
   background-color: var(--surface-tint-faint);
@@ -1994,6 +2094,9 @@ html.light .integrations-panel .brand-mark-themed {
 @utility surface-tint-strong-hover {
   background-color: var(--surface-tint-strong-hover);
 }
+@utility surface-tint-bold-hover {
+  background-color: var(--surface-tint-bold-hover);
+}
 @utility surface-tint-faint-hover {
   background-color: var(--surface-tint-faint-hover);
 }
@@ -2003,12 +2106,55 @@ html.light .integrations-panel .brand-mark-themed {
 @utility surface-tint-muted-hover {
   background-color: var(--surface-tint-muted-hover);
 }
+@utility surface-tint-quiet {
+  background-color: var(--surface-tint-quiet);
+}
+@utility surface-tint-quiet-hover {
+  background-color: var(--surface-tint-quiet-hover);
+}
+@utility surface-tint-veil {
+  background-color: var(--surface-tint-veil);
+}
+@utility surface-tint-veil-hover {
+  background-color: var(--surface-tint-veil-hover);
+}
+@utility surface-tint-panel {
+  background-color: var(--surface-tint-panel);
+}
+/* Velature bianche: restano bianche in ogni tema. */
+@utility surface-white-soft {
+  background-color: var(--surface-white-soft);
+}
+@utility surface-white-faint {
+  background-color: var(--surface-white-faint);
+}
+@utility surface-white-strong {
+  background-color: var(--surface-white-strong);
+}
 /* Veli sopra la pagina: modali e drawer. */
 @utility overlay {
   background-color: var(--overlay);
 }
+@utility overlay-mid {
+  background-color: var(--overlay-mid);
+}
 @utility overlay-soft {
   background-color: var(--overlay-soft);
+}
+@utility overlay-faint {
+  background-color: var(--overlay-faint);
+}
+@utility overlay-light {
+  background-color: var(--overlay-light);
+}
+@utility overlay-thin {
+  background-color: var(--overlay-thin);
+}
+@utility overlay-ghost {
+  background-color: var(--overlay-ghost);
+}
+@utility overlay-heavy {
+  background-color: var(--overlay-heavy);
 }
 /* Indicatori: pastiglie e pallini. */
 @utility chip {
@@ -2024,13 +2170,10 @@ html.light .integrations-panel .brand-mark-themed {
 /* Il tema chiaro porta con se' gli effetti che non stanno in un solo
    valore di sfondo: l'ombra della card, il bordo degli incassi. I valori
    stanno nei token: qui si richiama il token, non si scrive il colore.
-   La sfumatura (backdrop-filter) non si tocca: sta nel markup, dove c'era. */
-html.light .surface-glass-strong {
-  box-shadow: var(--ac-card-shadow) !important;
-}
-html.light .surface-sunken {
-  border-color: var(--ac-line) !important;
-}
+   La sfumatura (backdrop-filter) non si tocca: sta nel markup, dove c'era.
+   Le regole che seguono stanno piu' in basso, dove stavano quelle che
+   sostituiscono: la posizione nella cascata decide chi vince, e deve
+   restare la stessa. */
 
 /* ── Inchiostro sulle superfici colorate ───────────────────────────────────
    Il token `--ink` è l'inchiostro del tema: scuro sul chiaro, bianco sul

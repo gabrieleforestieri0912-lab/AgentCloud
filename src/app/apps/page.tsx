@@ -75,7 +75,7 @@ export default async function AppsPage() {
  },
  ];
  return (
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />
@@ -102,7 +102,7 @@ export default async function AppsPage() {
  key={id}
  id={id}
  href={href}
- className="group scroll-mt-28 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 backdrop-blur-xl transition-colors hover:border-brand-500/30 sm:p-8"
+ className="group scroll-mt-28 rounded-3xl border border-white/10 surface-glass-70 p-6 backdrop-blur-xl transition-colors hover:border-brand-500/30 sm:p-8"
  >
  <div className="flex items-center justify-between gap-3">
  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-500/15 text-brand-300">

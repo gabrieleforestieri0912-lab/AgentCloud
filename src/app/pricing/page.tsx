@@ -23,7 +23,7 @@ export default async function PricingPage() {
   const dict = getDictionary(locale);
   const user = await getSessionUser();
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950">
+    <div className="relative flex min-h-dvh flex-col overflow-x-hidden surface-base">
       <Navbar />
       <main className="flex-1">
         <PricingSection />

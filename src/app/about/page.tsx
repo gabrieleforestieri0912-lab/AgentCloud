@@ -43,7 +43,7 @@ export default async function AboutPage() {
  };
 
  return (
- <main className="min-h-dvh bg-neutral-950">
+ <main className="min-h-dvh surface-base">
  <script
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
@@ -73,7 +73,7 @@ export default async function AboutPage() {
  </p>
 
  {/* Missione */}
- <Card className="mt-14 bg-white/[0.02] sm:p-8">
+ <Card className="mt-14 surface-tint-faint sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {about.missionTitle}
  </h2>
@@ -87,7 +87,7 @@ export default async function AboutPage() {
  </h2>
  <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
  {about.values.map((value) => (
- <Card key={value.title} className="bg-white/[0.02]">
+ <Card key={value.title} className="surface-tint-faint">
  <h3 className="text-base font-bold text-[var(--ink)]">
  {value.title}
  </h3>

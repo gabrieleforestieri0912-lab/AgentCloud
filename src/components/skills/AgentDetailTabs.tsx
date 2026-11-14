@@ -69,7 +69,7 @@ export default function AgentDetailTabs({
  {skillsCount > 0 && (
  <span
  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
- tab === "skills" ? "bg-white/20 text-white" : "bg-white/10 text-neutral-400"
+ tab === "skills" ? "surface-tint-bold text-white" : "surface-tint-soft text-neutral-400"
  }`}
  >
  {skillsCount}

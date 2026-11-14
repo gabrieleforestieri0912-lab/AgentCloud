@@ -63,7 +63,7 @@ export default function AgentCard({
  {dict.agentDetail.alreadyPurchased}
  </div>
  ) : (!isAgentAvailable || comingSoonTag) && (
- <div className="absolute end-4 top-4 z-content flex items-center gap-1.5 rounded-full bg-neutral-800 px-3 py-1.5 text-xs font-bold text-[var(--ink-muted)]">
+ <div className="absolute end-4 top-4 z-content flex items-center gap-1.5 rounded-full surface-sunken px-3 py-1.5 text-xs font-bold text-[var(--ink-muted)]">
  <Clock size={12} />
  {dict.common.comingSoon}
  </div>
@@ -78,7 +78,7 @@ export default function AgentCard({
  </div>
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
- <span className="inline-flex max-w-[150px] truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
+ <span className="inline-flex max-w-[150px] truncate rounded-full border border-white/10 surface-tint px-2.5 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {agent.category}
  </span>
  <span
@@ -114,7 +114,7 @@ export default function AgentCard({
  </p>
 
  {/* Benefici */}
- <div className="relative mt-4 rounded-xl border border-white/5 bg-neutral-800/40 p-3">
+ <div className="relative mt-4 rounded-xl border border-white/5 surface-sunken-40 p-3">
  <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Zap size={11} className="text-brand-400" />
  {benefitsTitle}
@@ -140,7 +140,7 @@ export default function AgentCard({
  <p className="mt-1 text-xs font-semibold text-[var(--ink-faint)]">{agent.setupTime} · {dict.agentCard.noCommitment}</p>
  </div>
  {!isAgentAvailable && (
- <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-800 px-4 py-2 text-xs font-semibold text-[var(--ink-faint)] cursor-not-allowed">
+ <span className="inline-flex shrink-0 items-center gap-2 rounded-full surface-sunken px-4 py-2 text-xs font-semibold text-[var(--ink-faint)] cursor-not-allowed">
  {dict.common.comingSoon}
  </span>
  )}

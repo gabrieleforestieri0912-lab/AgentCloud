@@ -50,7 +50,7 @@ export default async function BundlesPage() {
  };
 
  return (
- <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-neutral-950">
+ <div className="relative flex min-h-dvh flex-col overflow-x-hidden surface-base">
  {/* Background identico alla landing — gradient fisso + radiali + hairline + bolle fluttuanti */}
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
@@ -87,19 +87,19 @@ export default async function BundlesPage() {
 
  {/* Savings highlight */}
  <div className="mb-10 grid gap-4 sm:grid-cols-3">
- <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
+ <div className="rounded-xl border border-white/5 surface-glass-50 p-4 text-center">
  <p className="text-2xl font-bold text-emerald-400">-15%</p>
  <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.quarterlyPlan}
  </p>
  </div>
- <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
+ <div className="rounded-xl border border-white/5 surface-glass-50 p-4 text-center">
  <p className="text-2xl font-bold text-emerald-400">-30%</p>
  <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.yearlyPlan}
  </p>
  </div>
- <div className="rounded-xl border border-white/5 bg-neutral-900/50 p-4 text-center">
+ <div className="rounded-xl border border-white/5 surface-glass-50 p-4 text-center">
  <p className="text-2xl font-bold text-brand-400">{BUNDLES.length}</p>
  <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.availableBundles}
@@ -136,7 +136,7 @@ export default async function BundlesPage() {
  </Link>
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-neutral-800 px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-sunken px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-white/20"
  >
  {dict.bundlePage.askOurAI}
  </Link>

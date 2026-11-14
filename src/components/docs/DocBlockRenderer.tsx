@@ -83,14 +83,14 @@ function CodeBlockComponent({
  };
 
  return (
- <div className="my-6 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/90 shadow-lg">
- <div className="flex items-center justify-between border-b border-white/5 bg-white/5 px-4 py-2">
+ <div className="my-6 overflow-hidden rounded-2xl border border-white/10 surface-glass-90 shadow-lg">
+ <div className="flex items-center justify-between border-b border-white/5 surface-tint px-4 py-2">
  <span className="font-mono text-xs text-[var(--ink-muted)]">
  {filename || language || "Code"}
  </span>
  <button
  onClick={handleCopy}
- className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  aria-label="Copy code block"
  >
  {copied ? (
@@ -121,7 +121,7 @@ function StepsComponent({ steps }: { steps: DocStepItem[] }) {
  {steps.map((step, i) => (
  <li
  key={step.title}
- className="rounded-2xl border border-white/5 bg-neutral-900/60 p-5 transition-colors hover:border-white/10"
+ className="rounded-2xl border border-white/5 surface-glass-60 p-5 transition-colors hover:border-white/10"
  >
  <div className="flex items-start gap-3.5">
  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-[var(--ink)] shadow-sm shadow-brand-500/50">
@@ -150,7 +150,7 @@ function TableComponent({ table }: { table: DocTable }) {
  <div className="my-6 overflow-hidden rounded-2xl border border-white/10">
  <div className="overflow-x-auto">
  <table className="w-full text-start text-sm text-neutral-300">
- <thead className="border-b border-white/10 bg-white/5 text-xs font-bold text-neutral-200">
+ <thead className="border-b border-white/10 surface-tint text-xs font-bold text-neutral-200">
  <tr>
  {table.headers.map((h, i) => (
  <th key={i} className="px-4 py-3">
@@ -159,9 +159,9 @@ function TableComponent({ table }: { table: DocTable }) {
  ))}
  </tr>
  </thead>
- <tbody className="divide-y divide-white/5 bg-neutral-900/40">
+ <tbody className="divide-y divide-white/5 surface-glass-40">
  {table.rows.map((row, rIdx) => (
- <tr key={rIdx} className="hover:bg-white/5 transition-colors">
+ <tr key={rIdx} className="hover:surface-tint-hover transition-colors">
  {row.map((cell, cIdx) => (
  <td key={cIdx} className="px-4 py-3 font-medium">
  {cell}
@@ -243,7 +243,7 @@ export default function DocBlockRenderer({ blocks }: { blocks: DocBlock[] }) {
  {block.items.map((item) => (
  <div
  key={item.slug}
- className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/5 p-4"
+ className="flex flex-col justify-between rounded-xl border border-white/10 surface-tint p-4"
  >
  <div>
  <div className="flex items-center justify-between">

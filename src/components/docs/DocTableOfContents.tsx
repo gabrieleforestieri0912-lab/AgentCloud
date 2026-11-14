@@ -64,7 +64,7 @@ export default function DocTableOfContents({
  return (
  <>
  {/* Mobile Collapsible Details */}
- <div className="lg:hidden my-6 rounded-xl border border-white/10 bg-white/5 p-4">
+ <div className="lg:hidden my-6 rounded-xl border border-white/10 surface-tint p-4">
  <details className="group">
  <summary className="flex cursor-pointer items-center justify-between text-xs font-bold text-neutral-300">
  <span className="flex items-center gap-2">
