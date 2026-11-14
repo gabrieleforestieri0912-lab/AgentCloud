@@ -8,6 +8,7 @@ import { Home, Loader2, UserPlus } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
+import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 import {
  validateAndSanitizeEmail,
  validatePassword,
@@ -23,6 +24,11 @@ function readReferralCode(): string | null {
  return raw && /^[a-z0-9]{1,16}$/i.test(raw) ? raw.toLowerCase() : null;
 }
 
+function getNextPath(): string {
+ const next = new URLSearchParams(window.location.search).get("next");
+ return next && isSafeRedirectPath(next) ? next : "/dashboard";
+}
+
 export default function SignupPage() {
  const { dict } = useLanguage();
  const router = useRouter();
@@ -34,8 +40,10 @@ export default function SignupPage() {
  const [success, setSuccess] = useState("");
  const [loading, setLoading] = useState(false);
  const [googleLoading, setGoogleLoading] = useState(false);
+ const [nextPath, setNextPath] = useState("/dashboard");
 
  useEffect(() => {
+ setNextPath(getNextPath());
  const clean = readReferralCode();
  if (clean) {
  document.cookie = `ac_ref=${encodeURIComponent(clean)}; path=/; max-age=${60 * 60 * 24 * 30}; samesite=lax`;
@@ -82,12 +90,13 @@ export default function SignupPage() {
  setLoading(true);
  try {
  const supabase = createClient();
+ const next = getNextPath();
  const { data, error } = await supabase.auth.signUp({
  email: emailCheck.email,
  password,
  options: {
  data: { full_name: nameCheck.name || undefined },
- emailRedirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+ emailRedirectTo: `${window.location.origin}/auth/callback?${new URLSearchParams({ next })}`,
  },
  });
  if (error) {
@@ -103,7 +112,7 @@ export default function SignupPage() {
  } catch {
  // non-blocking
  }
- router.push("/dashboard");
+ router.push(next);
  router.refresh();
  } else {
  setSuccess(a.signup.checkEmail);
@@ -121,10 +130,11 @@ export default function SignupPage() {
  setGoogleLoading(true);
  try {
  const supabase = createClient();
+ const next = getNextPath();
  const { error } = await supabase.auth.signInWithOAuth({
  provider: "google",
  options: {
- redirectTo: `${window.location.origin}/auth/callback`,
+ redirectTo: `${window.location.origin}/auth/callback?${new URLSearchParams({ next })}`,
  scopes: "email profile",
  queryParams: { access_type: "offline", prompt: "consent" },
  },
@@ -311,7 +321,7 @@ export default function SignupPage() {
  <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
  {a.signup.prompt}{" "}
  <Link
- href="/login"
+ href={`/login?${new URLSearchParams({ next: nextPath }).toString()}`}
  className="font-bold text-brand-400 transition-colors hover:text-brand-300"
  >
  {a.signup.link}

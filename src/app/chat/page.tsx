@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ChatPage(props: {
- searchParams?: Promise<{ q?: string; agent?: string }>;
+ searchParams?: Promise<{ q?: string; agent?: string; start?: string }>;
 }) {
  const locale = await getLocale();
  const dict = getDictionary(locale);
@@ -32,6 +32,8 @@ export default async function ChatPage(props: {
 
  const searchParams = await props.searchParams;
  const initialQuery = searchParams?.q;
+ const landingStart =
+ searchParams?.start === "1" && Boolean(initialQuery?.trim());
  const agentParam =
  typeof searchParams?.agent === "string" ? searchParams.agent : undefined;
 
@@ -92,6 +94,8 @@ export default async function ChatPage(props: {
  <ChatInterface
  account={accountIdentityFromUser(user)}
  initialQuery={initialQuery}
+ landingStart={landingStart}
+ isAuthenticated={Boolean(user)}
  agentId={agentParam}
  agentLabel={agentLabel}
  availableAgents={availableAgents}

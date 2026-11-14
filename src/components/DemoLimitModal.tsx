@@ -15,18 +15,27 @@ export default function DemoLimitModal({
  onClose,
  remainingMessages,
  description,
+ contextText,
  showGuestOption = true,
  showRedirectNote = true,
+ authNextPath = "/chat",
+ dismissible = true,
 }: {
  open: boolean;
  onClose: () => void;
  remainingMessages?: number;
  /** Testo alternativo quando la modale serve da invito all'accesso. */
  description?: string;
+ /** Richiesta che l'utente vuole inviare dopo aver effettuato l'accesso. */
+ contextText?: string;
  /** Nasconde "continua come ospite" quando l'accesso è obbligatorio per inviare. */
  showGuestOption?: boolean;
  /** Nasconde la nota sul salvataggio quando non c'è ancora una conversazione. */
  showRedirectNote?: boolean;
+ /** Destinazione same-origin al termine dell'accesso o della registrazione. */
+ authNextPath?: string;
+ /** Se falso, richiede una scelta di accesso per proseguire. */
+ dismissible?: boolean;
 }) {
  const { dict } = useLanguage();
 
@@ -38,6 +47,7 @@ export default function DemoLimitModal({
  const loginLabel = dict.demoLimitModal.signIn;
  const signupLabel = dict.demoLimitModal.createAccount;
  const continueAsGuest = dict.demoLimitModal.continueAsGuest;
+ const nextQuery = new URLSearchParams({ next: authNextPath });
 
  return (
  <div
@@ -46,8 +56,12 @@ export default function DemoLimitModal({
  aria-modal="true"
  aria-label={title}
  >
- <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+ <div
+ className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+ onClick={dismissible ? onClose : undefined}
+ />
  <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 surface-raised p-6 shadow-2xl">
+ {dismissible && (
  <button
  onClick={onClose}
  aria-label={dict.common.close}
@@ -55,10 +69,16 @@ export default function DemoLimitModal({
  >
  <X size={14} />
  </button>
+ )}
  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
  <Lock size={18} />
  </div>
  <h3 className="text-lg font-bold text-[var(--ink)]">{title}</h3>
+ {contextText && (
+ <blockquote className="mt-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-sm leading-6 text-neutral-200">
+ {contextText}
+ </blockquote>
+ )}
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{desc}</p>
  {typeof remainingMessages === "number" && (
  <p className="mt-2 text-xs font-semibold text-brand-400">
@@ -67,14 +87,14 @@ export default function DemoLimitModal({
  )}
  <div className="mt-6 flex flex-col gap-3">
  <Link
- href="/login?next=/chat"
+ href={`/login?${nextQuery.toString()}`}
  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  <Sparkles size={16} />
  {loginLabel}
  </Link>
  <Link
- href="/signup?next=/chat"
+ href={`/signup?${nextQuery.toString()}`}
  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-white/10"
  >
  {signupLabel}

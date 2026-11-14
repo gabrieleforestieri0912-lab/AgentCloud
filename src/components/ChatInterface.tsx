@@ -108,6 +108,8 @@ import {
  HERO_CONVERSATION_HISTORY_KEY,
 } from "./HeroSection";
 import SubscribePaywallModal from "./SubscribePaywallModal";
+import DemoLimitModal from "./DemoLimitModal";
+import { landingChatUrl } from "@/lib/landing-chat";
 import { ActivityFeed, AgentErrorCard, WorkingIndicator } from "./agent/AgentActivity";
 import {
  completeStep,
@@ -326,6 +328,8 @@ const GO_BOTTOM_OVERFLOW_PX = 72;
 
 type ChatInterfaceProps = {
  initialQuery?: string;
+ landingStart?: boolean;
+ isAuthenticated?: boolean;
  agentId?: string;
  /** Nome localizzato dell'agente mostrato quando la chat è stata aperta per un agente. */
  agentLabel?: string;
@@ -343,6 +347,8 @@ type ChatInterfaceProps = {
  */
 export default function ChatInterface({
  initialQuery,
+ landingStart = false,
+ isAuthenticated = false,
  agentId,
  agentLabel,
  availableAgents = [],
@@ -372,6 +378,9 @@ export default function ChatInterface({
  const [selectedAgentSlugs, setSelectedAgentSlugs] = useState<string[]>(agentId ? [agentId] : []);
  const [activeId, setActiveId] = useState<string | null>(null);
  const [input, setInput] = useState(initialQuery || "");
+ const [showLandingAuthPrompt, setShowLandingAuthPrompt] = useState(
+ landingStart && !isAuthenticated,
+ );
  const [isVoiceMode, setIsVoiceMode] = useState(false);
  // Conversazioni che stanno attualmente generando (una per conv; più conv
  // possono streamare in parallelo dopo uno switch). isTyping / hasPartialReply
@@ -1977,8 +1986,30 @@ export default function ChatInterface({
  // Gate come la hydrate: con l'identità ancora da risolvere la conversazione
  // deep-link potrebbe anticipare la cronologia e impedirne il caricamento
  // (il check `prev.length > 0` non la caricerebbe più).
- if (!chatAccountReady) return;
- if (initialQuery && !initializedRef.current) {
+ if (!initialQuery || initializedRef.current) return;
+ if (!chatAccountReady) {
+ if (!landingStart || isAuthenticated) return;
+ initializedRef.current = true;
+ const createdAt = new Date().toISOString();
+ const userMessage: LocalMessage = {
+ id: generateId(),
+ role: "user",
+ content: initialQuery.trim(),
+ created_at: createdAt,
+ };
+ const conv: LocalConversation = {
+ id: generateId(),
+ title: getConvTitle([userMessage], dict.chat.newChat),
+ messages: [userMessage],
+ created_at: createdAt,
+ };
+ conversationsRef.current = [conv];
+ setConversations([conv]);
+ setActiveId(conv.id);
+ setInput("");
+ setInputCentered(false);
+ return;
+ }
  initializedRef.current = true;
  const conv: LocalConversation = {
  id: generateId(),
@@ -1992,8 +2023,7 @@ export default function ChatInterface({
  // quindi salvarla come bozza) la farebbe ricomparire al reload.
  setInput("");
  setTimeout(() => handleSendWithText(initialQuery, conv.id), 100);
- }
- }, [initialQuery, chatAccountReady]);
+ }, [initialQuery, chatAccountReady, landingStart, isAuthenticated, dict.chat.newChat]);
 
  // Importa come conversazioni ciò che la chat demo dell'hero ha salvato in
  // localStorage: la bozza live (chat hero in corso) più ogni conversazione che
@@ -2067,7 +2097,7 @@ export default function ChatInterface({
 
  if (imported.length > 0) {
  setConversations((prev) => [...imported, ...prev]);
- setActiveId(imported[0].id);
+ if (!initialQuery) setActiveId(imported[0].id);
  return;
  }
 
@@ -3228,6 +3258,7 @@ export default function ChatInterface({
  }
 
  async function handleSend() {
+ if (landingStart && !isAuthenticated) return;
  const text = input.trim();
  if ((!text && attach.attachments.length === 0) || !activeId) return;
  // Il messaggio viene SEMPRE consumato dall'input: se la chat sta già
@@ -3338,6 +3369,7 @@ export default function ChatInterface({
  <LinkAwareTextarea
  inputRef={inputRef}
  value={input}
+ readOnly={landingStart && !isAuthenticated}
  onChange={handleInputChange}
  onKeyDown={handleKeyDown}
  onPaste={attach.makePaste(attachLabels)}
@@ -3602,6 +3634,16 @@ export default function ChatInterface({
  data-streaming={isTyping ? "true" : "false"}
  data-ghost={isGhostMode ? "true" : "false"}
  >
+ <DemoLimitModal
+ open={showLandingAuthPrompt}
+ onClose={() => setShowLandingAuthPrompt(false)}
+ description={dict.demoLimitModal.signInToSend}
+ contextText={initialQuery}
+ showGuestOption={false}
+ showRedirectNote={false}
+ authNextPath={initialQuery ? landingChatUrl(initialQuery) : "/chat"}
+ dismissible={false}
+ />
  {/* Chat onboarding tour */}
  {showOnboarding && (
  <ChatOnboarding onComplete={() => setShowOnboarding(false)} />

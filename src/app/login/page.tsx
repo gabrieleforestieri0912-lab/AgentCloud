@@ -78,6 +78,7 @@ export default function LoginPage() {
  const [otpLoading, setOtpLoading] = useState(false);
  const [verifying, setVerifying] = useState(false);
  const [resetting, setResetting] = useState(false);
+ const [authNextPath, setAuthNextPath] = useState<string | null>(null);
 
  const a = dict.auth;
 
@@ -85,6 +86,8 @@ export default function LoginPage() {
  useEffect(() => {
  // eslint-disable-next-line react-hooks/set-state-in-effect
  setDesktop(window.agentcloud ?? null);
+ // eslint-disable-next-line react-hooks/set-state-in-effect
+ setAuthNextPath(getNextParam());
  }, []);
 
  async function completeSignIn() {
@@ -632,7 +635,11 @@ export default function LoginPage() {
  <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
  {a.login.prompt}{" "}
  <Link
- href="/signup"
+ href={
+ authNextPath
+ ? `/signup?${new URLSearchParams({ next: authNextPath }).toString()}`
+ : "/signup"
+ }
  className="font-bold text-brand-400 transition-colors hover:text-brand-300"
  >
  {a.login.link}

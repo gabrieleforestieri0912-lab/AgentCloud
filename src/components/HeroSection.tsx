@@ -13,6 +13,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import MarkdownText from "./MarkdownText";
@@ -29,6 +30,7 @@ import { buildVisionText, composeUserContent, toVisionBlocks } from "@/lib/chat-
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
+import { landingChatUrl } from "@/lib/landing-chat";
 import {
  ChipField,
  CircuitLines,
@@ -70,6 +72,7 @@ const DEMO_LIMIT = 5;
 
 export default function HeroSection() {
  const { dict } = useLanguage();
+ const router = useRouter();
  const attachLabels = chatAttachLabels(dict);
  const attach = useChatAttachments();
  const [input, setInput] = useState("");
@@ -433,10 +436,10 @@ export default function HeroSection() {
  // gli allegati restano nei chip invece di essere consumati e persi
  // silenziosamente.
  if (!text.trim() && attach.attachments.length === 0) return;
- // Gli ospiti possono scrivere, ma l'invio richiede l'accesso: il popup
- // appare qui (Enter o bottone), non al focus dell'input.
+ // Il prompt accompagna l'utente in chat, dove l'accesso precede l'invio.
  if (!isAuthed) {
- setShowAuthModal(true);
+ if (text.trim()) router.push(landingChatUrl(text.trim()));
+ else setShowAuthModal(true);
  return;
  }
  if (userCount >= DEMO_LIMIT) {

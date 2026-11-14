@@ -115,6 +115,12 @@ async function resolveSession(request: NextRequest) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const landingChatStart =
+    pathname === "/chat" &&
+    request.nextUrl.searchParams.get("start") === "1" &&
+    Boolean(request.nextUrl.searchParams.get("q")?.trim()) &&
+    (request.nextUrl.searchParams.get("q")?.length ?? 0) <= 4000;
+  let landingStartSession: Awaited<ReturnType<typeof resolveSession>> | null = null;
 
   const { locale: detectedLocale, needsCookie } = getLocaleForRequest(request);
 
@@ -128,6 +134,22 @@ export async function proxy(request: NextRequest) {
   const isApiPublic = pathname.startsWith("/api/") && isPublicPath(pathname);
 
   const isPublicPage = isPublicPath(pathname) && !pathname.startsWith("/api/");
+
+  // Un prompt proveniente dalla landing può aprire la chat anonima solo per
+  // mostrare il messaggio e chiedere l'accesso; gli utenti autenticati
+  // proseguono invece nel normale gate (incluso l'onboarding).
+  if (landingChatStart) {
+    try {
+      landingStartSession = await resolveSession(request);
+      if (!landingStartSession.user) {
+        return needsCookie
+          ? withLocaleCookie(landingStartSession.response, detectedLocale)
+          : landingStartSession.response;
+      }
+    } catch {
+      landingStartSession = null;
+    }
+  }
 
   if (isAuthRoute || isApiPublic || isAsset || isPublicPage) {
     let res: NextResponse = NextResponse.next();
@@ -157,7 +179,8 @@ export async function proxy(request: NextRequest) {
 
   // ─── Post-lancio: Rotte protette che richiedono sessione ─
   try {
-    const { response, user, supabase } = await resolveSession(request);
+    const { response, user, supabase } =
+      landingStartSession ?? await resolveSession(request);
     if (!user) {
       if (pathname.startsWith("/api/")) {
         const locale = isLocale(detectedLocale) ? detectedLocale : DEFAULT_LOCALE;
@@ -245,7 +268,7 @@ export async function proxy(request: NextRequest) {
           // Se l'utente stava aprendo una pagina precisa (es. /chat?agent=…),
           // al termine del setup ci torniamo. Lunghezza difensiva.
           const returnTo = pathname + request.nextUrl.search;
-          url.search = returnTo.length <= 300 ? `returnTo=${encodeURIComponent(returnTo)}` : "";
+          url.search = returnTo.length <= 10000 ? `returnTo=${encodeURIComponent(returnTo)}` : "";
           url.hash = "";
           const redirectRes = NextResponse.redirect(url);
           return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
@@ -284,4 +307,3 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|google[a-z0-9]+\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|txt|xml|json|js|css|woff2?|ttf|otf|eot|mp4|webm|mp3|wav|wasm|map|webmanifest|md|docx|xlsx|pptx|zip)$).*)",
   ],
 };
-

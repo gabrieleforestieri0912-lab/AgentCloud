@@ -17,6 +17,7 @@
  */
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { useAccountSession } from "@/lib/use-account-session";
 import DemoLimitModal from "./DemoLimitModal";
@@ -34,9 +35,11 @@ import {
  toVisionBlocks,
 } from "@/lib/chat-attachments";
 import { NodeConstellation } from "@/components/decor";
+import { landingChatUrl } from "@/lib/landing-chat";
 
 export default function TryAgentSection() {
  const { dict } = useLanguage();
+ const router = useRouter();
  const ta = dict.tryAgent;
  const { isAuthed } = useAccountSession();
  const attachLabels = chatAttachLabels(dict);
@@ -51,11 +54,11 @@ export default function TryAgentSection() {
 
  async function send() {
   const text = input;
-  // Come nella hero: si può scrivere anche da ospiti, ma l'invio chiede
-  // l'accesso. La finestra si apre qui (invio), non al focus del campo.
+  // Il prompt accompagna l'utente in chat, dove l'accesso precede l'invio.
   if (!text.trim() && attach.attachments.length === 0) return;
   if (!isAuthed) {
-   setShowAuth(true);
+   if (text.trim()) router.push(landingChatUrl(text.trim()));
+   else setShowAuth(true);
    return;
   }
   const pending = attach.take();
