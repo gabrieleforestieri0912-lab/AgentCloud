@@ -85,6 +85,7 @@ import {
  type GithubRepoLink,
 } from "@/lib/github-repos";
 import { buildVisionText, composeUserContent, toFilesMap, toVisionBlocks } from "@/lib/chat-attachments";
+import { diffLines } from "@/lib/chat-diff";
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { createClient } from "@/lib/supabase/client";
@@ -139,6 +140,7 @@ import { hydrateMissingPreferences } from "@/lib/preferences-sync";
 import { formatTokens } from "@/lib/format-tokens";
 import TokenBudgetLine from "./TokenBudgetLine";
 import FileCard from "./FileCard";
+import ChatFileChanges, { type ChatFileChange } from "./ChatFileChanges";
 import PreviewPanel from "./PreviewPanel";
 import {
  mergeFileRecords,
@@ -951,6 +953,61 @@ export default function ChatInterface({
  }
  return out.reverse();
  }, [messages, isStreamingActive, filesOfMessage]);
+
+ const latestAssistantFileChanges = useMemo<ChatFileChange[]>(() => {
+ let lastUserIndex = -1;
+ for (let index = messages.length - 1; index >= 0; index--) {
+ if (messages[index].role === "user") {
+ lastUserIndex = index;
+ break;
+ }
+ }
+
+ const turnStart = lastUserIndex + 1;
+ const turnFiles = new Map<string, ChatFileRecord>();
+ for (let index = turnStart; index < messages.length; index++) {
+ const message = messages[index];
+ if (message.role !== "assistant") continue;
+
+ const isLive = isStreamingActive && index === messages.length - 1;
+ const records = isLive
+ ? mergeFileRecords(
+ message.files,
+ parseChatFiles(message.content).files,
+ activeConv?.created_at,
+ )
+ : filesOfMessage(message, false);
+ for (const record of records) turnFiles.set(record.slug, record);
+ }
+
+ const previousMessages = messages.slice(0, turnStart).reverse();
+ return Array.from(turnFiles.values()).flatMap((record) => {
+ const currentContent = record.versions[record.versions.length - 1]?.content;
+ if (currentContent === undefined) return [];
+
+ let previousContent = "";
+ for (const message of previousMessages) {
+ if (message.role !== "assistant") continue;
+
+ const previousRecord = message.files?.find((file) => file.slug === record.slug);
+ if (previousRecord?.versions.length) {
+ previousContent = previousRecord.versions[previousRecord.versions.length - 1].content;
+ break;
+ }
+
+ const previousBlock = parseChatFiles(message.content).files.find(
+ (file) => file.id === record.slug,
+ );
+ if (previousBlock) {
+ previousContent = previousBlock.content;
+ break;
+ }
+ }
+
+ const lines = diffLines(previousContent, currentContent);
+ return lines.length > 0 ? [{ slug: record.slug, name: record.name, lines }] : [];
+ });
+ }, [messages, isStreamingActive, filesOfMessage, activeConv?.created_at]);
 
  const activePreviewFile = useMemo(() => {
  if (!previewSlug) return null;
@@ -3330,10 +3387,21 @@ export default function ChatInterface({
  >
  <div className="relative">
  <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
+ <ChatFileChanges
+ files={latestAssistantFileChanges}
+ title={dict.chat.fileChanges.title}
+ addedLabel={dict.chat.fileChanges.added}
+ removedLabel={dict.chat.fileChanges.removed}
+ />
  {/* Casella a pillola grande, stessa forma della hero: tutte le
  altre opzioni in cima, il testo al centro, l'invio in basso a
  destra. Il disclaimer resta sotto la casella. */}
- <div className="o3d-input rounded-[32px] border border-white/10 bg-neutral-800/60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50">
+ <div
+ aria-busy={isTyping}
+ className={`o3d-input rounded-[32px] border border-white/10 bg-neutral-800/60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50 ${
+ isTyping ? "o3d-input-generating" : ""
+ }`}
+ >
  {/* Opzioni sopra l'input */}
  <div className="flex items-center gap-1 pb-1">
  <ChatPlusMenu

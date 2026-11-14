@@ -952,6 +952,7 @@ chat: {
       operations: ["Esamino il flusso di lavoro…", "Verifico le attività da completare…", "Coordino i prossimi passaggi…", "Preparo un aggiornamento…"],
       marketing: ["Analizzo i dati della campagna…", "Esamino le opportunità di lead…", "Pianifico i prossimi contenuti…", "Preparo un riepilogo…"],
     },
+    fileChanges: { title: "Modifiche ai file", added: "aggiunte", removed: "eliminate" },
     online: "Online",
     emptyTitle: "Cosa vorresti automatizzare?",
     emptySubtitle:
@@ -3726,6 +3727,7 @@ chat: {
       operations: ["Reviewing the workflow...", "Checking the pending tasks...", "Coordinating the next steps...", "Preparing an update..."],
       marketing: ["Analyzing campaign data...", "Reviewing lead opportunities...", "Planning the next content...", "Preparing a summary..."],
     },
+    fileChanges: { title: "File changes", added: "added", removed: "removed" },
     online: "Online",
     emptyTitle: "What would you like to automate?",
     emptySubtitle:
@@ -6496,6 +6498,7 @@ chat: {
       operations: ["Revisando el flujo de trabajo...", "Comprobando las tareas pendientes...", "Coordinando los siguientes pasos...", "Preparando una actualización..."],
       marketing: ["Analizando los datos de la campaña...", "Revisando oportunidades de leads...", "Planificando el próximo contenido...", "Preparando un resumen..."],
     },
+    fileChanges: { title: "Cambios en los archivos", added: "añadidas", removed: "eliminadas" },
     online: "En línea",
     emptyTitle: "¿Qué te gustaría automatizar?",
     emptySubtitle:
@@ -9264,6 +9267,7 @@ chat: {
       operations: ["Ich prüfe den Arbeitsablauf...", "Ich prüfe die offenen Aufgaben...", "Ich koordiniere die nächsten Schritte...", "Ich bereite ein Update vor..."],
       marketing: ["Ich analysiere die Kampagnendaten...", "Ich prüfe Lead-Chancen...", "Ich plane die nächsten Inhalte...", "Ich bereite eine Zusammenfassung vor..."],
     },
+    fileChanges: { title: "Dateiänderungen", added: "hinzugefügt", removed: "entfernt" },
     online: "Online",
     emptyTitle: "Was möchtest du automatisieren?",
     emptySubtitle:
@@ -12032,6 +12036,7 @@ browseMarketplace: "Parcourir la marketplace",
       operations: ["J'examine le flux de travail...", "Je vérifie les tâches en attente...", "Je coordonne les prochaines étapes...", "Je prépare une mise à jour..."],
       marketing: ["J'analyse les données de campagne...", "J'examine les opportunités de leads...", "Je planifie les prochains contenus...", "Je prépare un résumé..."],
     },
+    fileChanges: { title: "Modifications des fichiers", added: "ajoutées", removed: "supprimées" },
     online: "En ligne",
     emptyTitle: "Que souhaitez-vous automatiser ?",
     emptySubtitle:
@@ -14009,4 +14014,3 @@ export function t(
     key in values ? String(values[key]) : match,
   );
 }
-

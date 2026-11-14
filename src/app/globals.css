@@ -468,6 +468,58 @@ html.light .o3d-input {
     var(--o3d-input-ambient);
 }
 
+@keyframes chat-input-orbit {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(48deg); }
+  47% { transform: rotate(211deg); }
+  72% { transform: rotate(269deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.o3d-input-generating {
+  position: relative;
+  isolation: isolate;
+}
+
+.o3d-input-generating::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 250deg,
+    rgba(3, 139, 254, 0.18) 275deg,
+    #038bfe 300deg,
+    #a8ddff 315deg,
+    #038bfe 330deg,
+    transparent 350deg 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(3, 139, 254, 0.72));
+  animation: chat-input-orbit 4.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .o3d-input-generating::after {
+    animation: none;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 250deg,
+      rgba(3, 139, 254, 0.18) 275deg,
+      #038bfe 300deg,
+      #a8ddff 315deg,
+      #038bfe 330deg,
+      transparent 350deg 360deg
+    );
+  }
+}
+
 /* ─── Reusable dark gradient classes ───
    Nero neutro: i vecchi stop (#0a0a0f → #12121a) portavano una punta di blu
    che sui fondali grandi leggeva come “grigio-blu”. Qui resta solo il nero,
