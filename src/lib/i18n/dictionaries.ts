@@ -945,6 +945,13 @@ chat: {
     conversations: "Conversazioni",
     noConversations: "Ancora nessuna conversazione. Inizia una nuova chat!",
     thinking: "Sto pensando...",
+    thinkingSteps: {
+      general: ["Analizzo la richiesta…", "Pianifico i prossimi passaggi…", "Sto lavorando alla soluzione…", "Preparo la risposta…"],
+      ecommerce: ["Esamino il catalogo prodotti…", "Verifico i passaggi per l'inventario…", "Preparo il link al carrello…", "Controllo lo stato dell'ordine…"],
+      support: ["Cerco nella base di conoscenza…", "Esamino lo storico della richiesta…", "Preparo una risposta…", "Verifico i prossimi passaggi…"],
+      operations: ["Esamino il flusso di lavoro…", "Verifico le attività da completare…", "Coordino i prossimi passaggi…", "Preparo un aggiornamento…"],
+      marketing: ["Analizzo i dati della campagna…", "Esamino le opportunità di lead…", "Pianifico i prossimi contenuti…", "Preparo un riepilogo…"],
+    },
     online: "Online",
     emptyTitle: "Cosa vorresti automatizzare?",
     emptySubtitle:
@@ -3712,6 +3719,13 @@ chat: {
     conversations: "Conversations",
     noConversations: "No conversations yet. Start a new chat!",
     thinking: "Thinking...",
+    thinkingSteps: {
+      general: ["Analyzing your request...", "Planning the next steps...", "Working through the task...", "Preparing a response..."],
+      ecommerce: ["Scanning the store catalog...", "Checking inventory details...", "Preparing a cart link...", "Reviewing order status..."],
+      support: ["Searching the knowledge base...", "Reviewing the support history...", "Drafting a reply...", "Checking the next steps..."],
+      operations: ["Reviewing the workflow...", "Checking the pending tasks...", "Coordinating the next steps...", "Preparing an update..."],
+      marketing: ["Analyzing campaign data...", "Reviewing lead opportunities...", "Planning the next content...", "Preparing a summary..."],
+    },
     online: "Online",
     emptyTitle: "What would you like to automate?",
     emptySubtitle:
@@ -6475,6 +6489,13 @@ chat: {
     conversations: "Conversaciones",
     noConversations: "Aún no hay conversaciones. ¡Inicia un nuevo chat!",
     thinking: "Pensando...",
+    thinkingSteps: {
+      general: ["Analizando tu solicitud...", "Planificando los siguientes pasos...", "Trabajando en la tarea...", "Preparando una respuesta..."],
+      ecommerce: ["Revisando el catálogo de la tienda...", "Comprobando el inventario...", "Preparando un enlace al carrito...", "Revisando el estado del pedido..."],
+      support: ["Buscando en la base de conocimiento...", "Revisando el historial de soporte...", "Redactando una respuesta...", "Comprobando los siguientes pasos..."],
+      operations: ["Revisando el flujo de trabajo...", "Comprobando las tareas pendientes...", "Coordinando los siguientes pasos...", "Preparando una actualización..."],
+      marketing: ["Analizando los datos de la campaña...", "Revisando oportunidades de leads...", "Planificando el próximo contenido...", "Preparando un resumen..."],
+    },
     online: "En línea",
     emptyTitle: "¿Qué te gustaría automatizar?",
     emptySubtitle:
@@ -9236,6 +9257,13 @@ chat: {
     conversations: "Gespräche",
     noConversations: "Noch keine Gespräche. Starte einen neuen Chat!",
     thinking: "Denke nach...",
+    thinkingSteps: {
+      general: ["Ich analysiere deine Anfrage...", "Ich plane die nächsten Schritte...", "Ich bearbeite die Aufgabe...", "Ich bereite eine Antwort vor..."],
+      ecommerce: ["Ich prüfe den Shop-Katalog...", "Ich prüfe die Lagerbestände...", "Ich erstelle einen Warenkorb-Link...", "Ich prüfe den Bestellstatus..."],
+      support: ["Ich durchsuche die Wissensdatenbank...", "Ich prüfe den Supportverlauf...", "Ich formuliere eine Antwort...", "Ich prüfe die nächsten Schritte..."],
+      operations: ["Ich prüfe den Arbeitsablauf...", "Ich prüfe die offenen Aufgaben...", "Ich koordiniere die nächsten Schritte...", "Ich bereite ein Update vor..."],
+      marketing: ["Ich analysiere die Kampagnendaten...", "Ich prüfe Lead-Chancen...", "Ich plane die nächsten Inhalte...", "Ich bereite eine Zusammenfassung vor..."],
+    },
     online: "Online",
     emptyTitle: "Was möchtest du automatisieren?",
     emptySubtitle:
@@ -11997,6 +12025,13 @@ browseMarketplace: "Parcourir la marketplace",
     conversations: "Conversations",
     noConversations: "Pas encore de conversations. Démarrez un nouveau chat !",
     thinking: "Réflexion...",
+    thinkingSteps: {
+      general: ["J'analyse votre demande...", "Je planifie les prochaines étapes...", "Je traite la tâche...", "Je prépare une réponse..."],
+      ecommerce: ["J'examine le catalogue de la boutique...", "Je vérifie les stocks...", "Je prépare un lien vers le panier...", "Je vérifie l'état de la commande..."],
+      support: ["Je recherche dans la base de connaissances...", "J'examine l'historique du support...", "Je rédige une réponse...", "Je vérifie les prochaines étapes..."],
+      operations: ["J'examine le flux de travail...", "Je vérifie les tâches en attente...", "Je coordonne les prochaines étapes...", "Je prépare une mise à jour..."],
+      marketing: ["J'analyse les données de campagne...", "J'examine les opportunités de leads...", "Je planifie les prochains contenus...", "Je prépare un résumé..."],
+    },
     online: "En ligne",
     emptyTitle: "Que souhaitez-vous automatiser ?",
     emptySubtitle:
@@ -13974,5 +14009,4 @@ export function t(
     key in values ? String(values[key]) : match,
   );
 }
-
 

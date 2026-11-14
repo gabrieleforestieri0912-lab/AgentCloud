@@ -15,6 +15,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import AgentThinkingIndicator from "@/components/AgentThinkingIndicator";
 import {
  LayoutDashboard,
  MessageSquare,
@@ -98,7 +99,6 @@ import type { AccountIdentity } from "@/lib/account-identity";
 import AgentIcon from "./AgentIcon";
 import { AGENTS, localizeAgent, type Agent } from "@/lib/agents";
 import {
- INTEGRATIONS,
  requestedConnectProviders,
  extractConnectMarkers,
  stripConnectMarkers,
@@ -1352,20 +1352,19 @@ export default function ChatInterface({
  setMobileSidebarOpen(false);
  }
 
- const activeWorkingApps = useMemo(() => {
- if (!isTyping || hasPartialReply || selectedAgentSlugs.length === 0) return [];
- const set = new Set<string>();
- for (const slug of selectedAgentSlugs) {
- const ag = AGENTS.find((a) => a.slug === slug);
- if (ag) ag.integrations.forEach((i) => set.add(i));
- }
- return Array.from(set)
- .slice(0, 3)
- .map((name) => {
- const integ = INTEGRATIONS.find((it) => it.name.toLowerCase() === name.toLowerCase());
- return { name, brand: integ?.brand ?? name.toLowerCase().replace(/\s+/g, ""), available: integ?.available ?? true };
- });
- }, [selectedAgentSlugs, isTyping, hasPartialReply]);
+ const activeThinkingCategory =
+ selectedAgents.length !== 1
+ ? "general"
+ : selectedAgents[0].category === "E-commerce & Finance"
+ ? "ecommerce"
+ : selectedAgents[0].category === "Customer Service"
+ ? "support"
+ : selectedAgents[0].category === "Business & Operations"
+ ? "operations"
+ : selectedAgents[0].category === "Marketing & Sales"
+ ? "marketing"
+ : "general";
+ const activeThinkingPhrases = dict.chat.thinkingSteps[activeThinkingCategory];
 
  const [isAtBottom, setIsAtBottom] = useState(true);
  // Il contenitore dei messaggi esiste solo quando c'è una conversazione, e
@@ -5100,35 +5099,13 @@ export default function ChatInterface({
  I tre puntini SOSTITUISCONO l'avatar dell'agente (stesso ingombro,
  così le righe non saltano) e l'avatar torna a comparire quando il
  messaggio è completo: vedi `streamingMsgId` nel render dei
- messaggi. Qui sotto restano solo le etichette di contesto
- ("sta lavorando su", "sta pensando"), senza la bolla con i
- puntini che sarebbe ora un duplicato. */}
+ messaggi. Prima del primo output mostra una descrizione contestuale,
+ poi gli eventi reali degli strumenti appaiono nell'attività del messaggio. */}
  {isTyping && !hasPartialReply && (
  <div className="flex items-start gap-3">
  <TypingDots size="sm" />
  <div className="max-w-[85%] pt-1">
- {activeWorkingApps.length > 0 ? (
- <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1.5 text-xs font-bold text-brand-300">
- <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-500/20">
- <span className="h-2 w-2 rounded-full bg-brand-400 animate-pulse" />
- </span>
- <span className="flex items-center gap-1.5 flex-wrap">
- {dict.chat.workingOn}
- <span className="flex items-center gap-1 flex-wrap">
- {activeWorkingApps.map((a) => (
- <span key={a.name} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-xs">
- <BrandLogo slug={a.brand} size={12} />
- {a.name}
- </span>
- ))}
- </span>
- </span>
- </div>
- ) : (
- <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-2.5 py-1 text-xs font-bold text-brand-300">
- {dict.chat.thinking}
- </div>
- )}
+ <AgentThinkingIndicator phrases={activeThinkingPhrases} />
  </div>
  </div>
  )}
