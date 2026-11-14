@@ -722,19 +722,14 @@ html.light .bg-neutral-950\/90 {
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
 }
-html.light .bg-neutral-950\/95,
 html.light .bg-neutral-950\/80,
-html.light .bg-neutral-950\/70,
-html.light .bg-neutral-950\/60 {
+html.light .bg-neutral-950\/70 {
   background-color: rgba(251, 252, 254, 0.86) !important;
   backdrop-filter: blur(16px) saturate(1.15);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
 }
 html.light .bg-neutral-950\/50,
-html.light .bg-neutral-950\/40,
-html.light .bg-neutral-950\/30,
-html.light .bg-neutral-950\/20,
-html.light .bg-neutral-950\/10 {
+html.light .bg-neutral-950\/40 {
   background-color: rgba(241, 243, 248, 0.7) !important;
 }
 
@@ -823,7 +818,6 @@ html.light .bg-brand-500\/5,  html.light .bg-brand-500\/10 { background-color: r
 html.light .bg-brand-500\/15, html.light .bg-brand-500\/20 { background-color: rgba(3, 139, 254, 0.09) !important; }
 html.light .bg-brand-500\/25, html.light .bg-brand-500\/30 { background-color: rgba(3, 139, 254, 0.12) !important; }
 html.light .bg-brand-500\/\[0\.04\] { background-color: rgba(3, 139, 254, 0.05) !important; }
-html.light .bg-brand-500\/\[0\.08\] { background-color: rgba(3, 139, 254, 0.08) !important; }
 html.light .bg-emerald-500\/5,  html.light .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.10) !important; }
 html.light .bg-emerald-500\/15, html.light .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.14) !important; }
 html.light .bg-red-500\/5,  html.light .bg-red-500\/10    { background-color: rgba(220, 38, 38, 0.09) !important; }
@@ -834,8 +828,8 @@ html.light .bg-violet-500\/15 { background-color: rgba(109, 40, 217, 0.12) !impo
 html.light .bg-pink-500\/15   { background-color: rgba(190, 24, 93, 0.10) !important; }
 html.light .bg-blue-500\/15   { background-color: rgba(2, 101, 200, 0.12) !important; }
 html.light .bg-green-500\/10, html.light .bg-green-500\/20 { background-color: rgba(21, 128, 61, 0.12) !important; }
-html.light .bg-sky-500\/15, html.light .bg-cyan-500\/20, html.light .bg-teal-500\/20 { background-color: rgba(3, 139, 254, 0.12) !important; }
-html.light .bg-orange-500\/15, html.light .bg-orange-500\/20 { background-color: rgba(194, 65, 12, 0.12) !important; }
+html.light .bg-sky-500\/15 { background-color: rgba(3, 139, 254, 0.12) !important; }
+html.light .bg-orange-500\/15 { background-color: rgba(194, 65, 12, 0.12) !important; }
 html.light .bg-neutral-500\/10, html.light .bg-neutral-500\/15 { background-color: rgba(47, 51, 64, 0.06) !important; }
 
 /* ── Riempimenti pieni: tinte del brand, testo chiaro sopra ── */
@@ -872,12 +866,12 @@ html.light :is(.bg-brand-400, .bg-brand-500, .bg-brand-600, .bg-emerald-500, .bg
   .bg-green-500, .bg-red-500, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-purple-500,
   .bg-violet-500, .bg-pink-500, .bg-indigo-500, .bg-blue-500, .bg-blue-600, .bg-cyan-500,
   .bg-teal-500, .bg-rose-500, .bg-emerald-400, .bg-red-400, .bg-purple-400):is(.text-white,
-  .text-white\/90, .text-white\/80, .text-white\/70),
+  .text-white\/80, .text-white\/70),
 html.light :is(.bg-brand-400, .bg-brand-500, .bg-brand-600, .bg-emerald-500, .bg-emerald-600,
   .bg-green-500, .bg-red-500, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-purple-500,
   .bg-violet-500, .bg-pink-500, .bg-indigo-500, .bg-blue-500, .bg-blue-600, .bg-cyan-500,
   .bg-teal-500, .bg-rose-500, .bg-emerald-400, .bg-red-400, .bg-purple-400)
-  :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70) {
+  :is(.text-white, .text-white\/80, .text-white\/70) {
   color: #ffffff !important;
 }
 /* Bottoni/badge con gradiente saturo: il testo resta bianco anche in chiaro
@@ -888,7 +882,7 @@ html.light :is(.bg-linear-to-r, .bg-linear-to-b, .bg-linear-to-br, .bg-linear-to
   .from-brand-400, .from-brand-500, .from-brand-600, .from-purple-400, .from-purple-500,
   .from-fuchsia-500, .from-pink-500, .from-violet-500, .from-indigo-500, .from-blue-500,
   .from-emerald-500, .from-green-500, .from-orange-500, .from-amber-500, .from-cyan-500,
-  .from-teal-500, .from-rose-500, .from-red-500):is(.text-white, .text-white\/90,
+  .from-teal-500, .from-rose-500, .from-red-500):is(.text-white,
   .text-white\/80, .text-white\/70),
 html.light :is(.bg-linear-to-r, .bg-linear-to-b, .bg-linear-to-br, .bg-linear-to-tl,
   .bg-gradient-to-r, .bg-gradient-to-b, .bg-gradient-to-br, .bg-gradient-to-tl):is(
@@ -896,7 +890,7 @@ html.light :is(.bg-linear-to-r, .bg-linear-to-b, .bg-linear-to-br, .bg-linear-to
   .from-fuchsia-500, .from-pink-500, .from-violet-500, .from-indigo-500, .from-blue-500,
   .from-emerald-500, .from-green-500, .from-orange-500, .from-amber-500, .from-cyan-500,
   .from-teal-500, .from-rose-500, .from-red-500)
-  :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70) {
+  :is(.text-white, .text-white\/80, .text-white\/70) {
   color: #ffffff !important;
 }
 html.light :is(.bg-linear-to-r, .bg-linear-to-br, .bg-gradient-to-r, .bg-gradient-to-br):is(
@@ -917,14 +911,8 @@ html.light :is(.bg-brand-400, .bg-brand-500, .bg-brand-600, .bg-emerald-500, .bg
 html.light .text-white {
   color: var(--ac-ink) !important;
 }
-html.light .text-black {
-  color: var(--ac-ink) !important;
-}
-html.light .text-white\/90 { color: rgba(47, 51, 64, 0.86) !important; }
 html.light .text-white\/80 { color: rgba(47, 51, 64, 0.74) !important; }
 html.light .text-white\/70 { color: rgba(47, 51, 64, 0.62) !important; }
-html.light .text-white\/40 { color: rgba(47, 51, 64, 0.42) !important; }
-html.light .text-white\/15 { color: rgba(47, 51, 64, 0.22) !important; }
 html.light .text-transparent { color: transparent !important; }
 html.light .caret-white { caret-color: var(--ac-ink) !important; }
 html.light .text-neutral-50,
@@ -958,7 +946,6 @@ html.light .text-brand-300,
 html.light .text-brand-400,
 html.light .text-brand-500,
 html.light .text-brand-600 { color: var(--ac-azure-ink) !important; }
-html.light .text-brand-400\/40 { color: rgba(2, 101, 200, 0.45) !important; }
 html.light .text-emerald-300,
 html.light .text-emerald-400,
 html.light .text-emerald-500,
@@ -1005,8 +992,7 @@ html.light .fill-amber-400 { fill: #d97706 !important; }
 /* ── Placeholder dei campi ── */
 html.light .placeholder-neutral-500::placeholder,
 html.light .placeholder-neutral-400::placeholder,
-html.light .placeholder-neutral-600::placeholder,
-html.light .placeholder-white\/50::placeholder { color: #61677a !important; }
+html.light .placeholder-neutral-600::placeholder { color: #61677a !important; }
 
 /* ── Bordi: niente bianco puro su chiaro, azzurro per gli accenti ── */
 html.light .border-white {
@@ -1032,8 +1018,7 @@ html.light .border-white\/\[0\.08\] { border-color: rgba(47, 51, 64, 0.10) !impo
 html.light .border-white\/8 { border-color: rgba(47, 51, 64, 0.10) !important; }
 html.light .border-neutral-900,
 html.light .border-neutral-800,
-html.light .border-neutral-700,
-html.light .border-neutral-700\/60 { border-color: var(--ac-line) !important; }
+html.light .border-neutral-700 { border-color: var(--ac-line) !important; }
 html.light .border-neutral-500 { border-color: rgba(47, 51, 64, 0.18) !important; }
 /* Azzurro: bordo più pieno, è la firma del tema chiaro */
 html.light .border-brand-400,
@@ -1042,8 +1027,7 @@ html.light .border-brand-500\/60,
 html.light .border-brand-500\/50 { border-color: var(--ac-azure-line) !important; }
 html.light .border-brand-500\/40,
 html.light .border-brand-500\/30,
-html.light .border-brand-500\/20,
-html.light .border-brand-500\/10 { border-color: rgba(3, 139, 254, 0.28) !important; }
+html.light .border-brand-500\/20 { border-color: rgba(3, 139, 254, 0.28) !important; }
 html.light .border-emerald-500\/10,
 html.light .border-emerald-500\/20 { border-color: rgba(5, 150, 105, 0.25) !important; }
 html.light .border-emerald-500\/30,
@@ -1129,7 +1113,6 @@ html.light .shadow-brand-500\/25 { --tw-shadow-color: rgba(3, 139, 254, 0.12) !i
 html.light .shadow-brand-500\/30 { --tw-shadow-color: rgba(3, 139, 254, 0.16) !important; }
 html.light .shadow-emerald-500\/20 { --tw-shadow-color: rgba(5, 150, 105, 0.18) !important; }
 html.light .shadow-orange-500\/25 { --tw-shadow-color: rgba(194, 65, 12, 0.18) !important; }
-html.light .shadow-white\/5 { --tw-shadow-color: rgba(47, 51, 64, 0.05) !important; }
 
 /* ── Vignette radiali (alone di pagina) — sul chiaro si attenuano ── */
 html.light .page-aurora {
@@ -1150,7 +1133,6 @@ html.light .to-pink-500 { --tw-gradient-to: #f472b6 !important; }
 html.light .to-purple-400,
 html.light .to-purple-500,
 html.light .to-purple-600 { --tw-gradient-to: #a78bfa !important; }
-html.light .to-amber-500\/20 { --tw-gradient-to: rgba(245, 158, 11, 0.18) !important; }
 html.light .from-emerald-500,
 html.light .to-emerald-600 { --tw-gradient-from: #34d399 !important; --tw-gradient-to: #10b981 !important; }
 html.light .from-green-500 { --tw-gradient-from: #4ade80 !important; }
@@ -1258,7 +1240,6 @@ html.light .bg-black\/80 { background-color: rgba(47, 51, 64, 0.4) !important; }
 html.light .bg-black\/70,
 html.light .bg-black\/60 { background-color: rgba(47, 51, 64, 0.34) !important; }
 html.light .bg-black\/40 { background-color: rgba(47, 51, 64, 0.22) !important; }
-html.light .bg-black\/25,
 html.light .bg-black\/20 { background-color: rgba(47, 51, 64, 0.14) !important; }
 
 /* ── Bolle brand fluttuanti (hero) ── */
@@ -1398,10 +1379,10 @@ html.light [class*="to-white/3"] { --tw-gradient-to: rgba(251, 252, 254, 0.6) !i
    bianco (in chiaro .text-white diventa inchiostro e lo vanificherebbe). */
 html.light :is([class*="bg-[#038BFE]"], [class*="bg-[#2EA3FF]"], [class*="bg-[#10B981]"],
   [class*="bg-[#6366F1]"], [class*="bg-[#818CF8]"], [class*="bg-[#25D366]"]):is(.text-white,
-  .text-white\/90, .text-white\/80, .text-white\/70),
+  .text-white\/80, .text-white\/70),
 html.light :is([class*="bg-[#038BFE]"], [class*="bg-[#2EA3FF]"], [class*="bg-[#10B981]"],
   [class*="bg-[#6366F1]"], [class*="bg-[#818CF8]"], [class*="bg-[#25D366]"])
-  :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70) {
+  :is(.text-white, .text-white\/80, .text-white\/70) {
   color: #ffffff !important;
 }
 html.light :is([class*="bg-[#038BFE]"], [class*="bg-[#2EA3FF]"], [class*="bg-[#10B981]"],
@@ -1421,19 +1402,12 @@ html.light [class*="text-[#E2A33D]"] { color: #b45309 !important; }
 
 /* Gradienti con opacità su neutral-900: senza mappatura restano pannelli
    scuri traslucidi su fondo chiaro (composer chat, countdown, card). */
-html.light .from-neutral-900\/70,
 html.light .from-neutral-900\/80,
-html.light .from-neutral-900\/90,
-html.light .from-neutral-900\/95 { --tw-gradient-from: #fbfcfe !important; }
+html.light .from-neutral-900\/90 { --tw-gradient-from: #fbfcfe !important; }
 html.light .via-neutral-900\/70,
-html.light .via-neutral-900\/80,
 html.light .via-neutral-900\/85,
 html.light .via-neutral-900\/90,
 html.light .via-neutral-900\/95 { --tw-gradient-via: rgba(251, 252, 254, 0.88) !important; }
-html.light .to-neutral-900\/70,
-html.light .to-neutral-900\/80,
-html.light .to-neutral-900\/90,
-html.light .to-neutral-950\/90 { --tw-gradient-to: #eef0f5 !important; }
 
 /* Superfici neutre con opacità alta: in chiaro tornano ai toni chiari */
 html.light .bg-neutral-800\/95 { background-color: var(--ac-surface-2) !important; }
@@ -1537,16 +1511,14 @@ html.light .bg-secondary-900 { background-color: var(--ac-surface-2) !important;
 /* Riempimenti pieni: 700 porta testo bianco (7.31:1), 500 porta inchiostro */
 html.light .bg-secondary-700 { background-color: var(--ac-secondary) !important; }
 html.light .bg-secondary-500 { background-color: var(--color-secondary-500) !important; }
-html.light :is(.bg-secondary-700):is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70),
-html.light :is(.bg-secondary-700) :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70),
+html.light :is(.bg-secondary-700):is(.text-white, .text-white\/80, .text-white\/70),
+html.light :is(.bg-secondary-700) :is(.text-white, .text-white\/80, .text-white\/70),
 html.light :is(.bg-secondary-700) svg { color: #ffffff !important; }
-html.light :is(.bg-secondary-500) :is(.text-white, .text-white\/90, .text-white\/80, .text-white\/70),
+html.light :is(.bg-secondary-500) :is(.text-white, .text-white\/80, .text-white\/70),
 html.light :is(.bg-secondary-500) svg { color: var(--ac-secondary-ink) !important; }
 
 /* Velature: sul chiaro più presenti, come le tinte brand */
-html.light .bg-secondary-500\/10 { background-color: color-mix(in srgb, var(--color-secondary-500) 10%, transparent) !important; }
 html.light .bg-secondary-500\/15 { background-color: color-mix(in srgb, var(--color-secondary-500) 13%, transparent) !important; }
-html.light .bg-secondary-500\/20 { background-color: color-mix(in srgb, var(--color-secondary-500) 16%, transparent) !important; }
 
 /* Testo: 500 e 700 collassano sull'inchiostro leggibile */
 html.light .text-secondary-500,
@@ -1555,10 +1527,7 @@ html.light .text-secondary-900 { color: var(--ac-ink) !important; }
 
 /* Bordi e anelli */
 html.light .border-secondary-700,
-html.light .border-secondary-500,
-html.light .border-secondary-500\/50,
-html.light .border-secondary-500\/40,
-html.light .border-secondary-500\/20 { border-color: var(--ac-secondary-line) !important; }
+html.light .border-secondary-500 { border-color: var(--ac-secondary-line) !important; }
 html.light .ring-secondary-500,
 html.light .ring-secondary-500\/40 { --tw-ring-color: var(--ac-secondary-line) !important; }
 html.light .focus\:border-secondary-500:focus { border-color: var(--ac-secondary) !important; }
