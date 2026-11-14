@@ -209,7 +209,7 @@ export default function HowItWorksSection() {
 
               {/* Riquadro: un'immagine per passo, crossfade. */}
               <div className="order-1 lg:order-2">
-                <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl shadow-black/30 sm:aspect-5/4 lg:aspect-4/3">
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/10 surface-base shadow-2xl shadow-black/30 sm:aspect-5/4 lg:aspect-4/3">
                   {hw.steps.map((s, idx) => (
                     <div
                       key={s.title}
@@ -262,7 +262,7 @@ function StepProgress({
   return (
     <div
       aria-hidden
-      className="mt-2.5 h-[3px] w-full overflow-hidden rounded-full bg-white/10"
+      className="mt-2.5 h-[3px] w-full overflow-hidden rounded-full surface-tint-soft"
     >
       <motion.div
         className="h-full w-full origin-left rounded-full bg-brand-500"
@@ -289,7 +289,7 @@ function StepMock({
   return (
     <div
       aria-hidden
-      className="absolute inset-0 flex flex-col bg-neutral-950"
+      className="absolute inset-0 flex flex-col surface-base"
     >
       <div className="flex h-10 shrink-0 items-center gap-2 border-b border-white/5 px-4">
         <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
@@ -316,14 +316,14 @@ function PickMock({ agents }: { agents: Agent[] }) {
             className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2.5 ${
               selected
                 ? "border-brand-500/60 bg-brand-500/10"
-                : "border-white/[0.06] bg-white/[0.02]"
+                : "border-white/[0.06] surface-tint-faint"
             }`}
           >
             <span
               className={`grid h-8 w-8 shrink-0 place-items-center rounded-md ${
                 selected
                   ? "bg-brand-500 text-white"
-                  : "bg-white/[0.06] text-neutral-400"
+                  : "surface-tint-muted text-neutral-400"
               }`}
             >
               <AgentIcon icon={agent.icon} brand={agent.brand} size={15} />
@@ -358,9 +358,9 @@ function ConnectMock() {
       {CONNECT_APPS.map(({ name, Icon }) => (
         <div
           key={name}
-          className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2.5"
+          className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] surface-tint-faint px-3 py-2.5"
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white/[0.06] text-neutral-300">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md surface-tint-muted text-neutral-300">
             <Icon size={15} />
           </span>
           <span className="flex-1 truncate text-[11px] font-semibold text-[var(--ink)]">
@@ -399,7 +399,7 @@ function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
               </span>
               <span
                 aria-hidden
-                className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-white/5 sm:block"
+                className="hidden h-1.5 w-14 overflow-hidden rounded-full surface-tint sm:block"
               >
                 <span
                   className="block h-full rounded-full bg-brand-400/70"
@@ -413,9 +413,9 @@ function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
           ))}
         </ul>
 
-        <div className="mt-2 hidden rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2 sm:block">
+        <div className="mt-2 hidden rounded-lg border border-white/[0.06] surface-tint-faint px-2.5 py-2 sm:block">
           <p className="text-[10px] leading-4 text-[var(--ink-muted)]">{result}</p>
-          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2.5 py-1 text-[10px] font-semibold text-[var(--ink)]">
+          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full surface-tint-muted px-2.5 py-1 text-[10px] font-semibold text-[var(--ink)]">
             {demo.cart}
             <ArrowRight size={10} />
           </span>
@@ -438,7 +438,7 @@ function DashboardMock() {
         {STAT_ICONS.map(({ Icon, value }, i) => (
           <div
             key={i}
-            className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2.5"
+            className="rounded-lg border border-white/[0.06] surface-tint-faint px-2.5 py-2.5"
           >
             <Icon size={13} className="text-brand-400" />
             <p className="mt-2 text-base font-semibold tabular-nums text-[var(--ink)]">
@@ -447,7 +447,7 @@ function DashboardMock() {
           </div>
         ))}
       </div>
-      <div className="flex h-20 items-end gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-3 lg:h-24">
+      <div className="flex h-20 items-end gap-1.5 rounded-lg border border-white/[0.06] surface-tint-faint px-3 py-3 lg:h-24">
         {[38, 62, 48, 74, 58, 88, 70].map((height, i) => (
           <span
             key={i}

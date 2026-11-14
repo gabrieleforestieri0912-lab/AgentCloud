@@ -262,13 +262,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
  onClick={() => setIsOpen(false)}
- className="fixed inset-0 z-modal bg-black/60 backdrop-blur-sm lg:hidden"
+ className="fixed inset-0 z-modal overlay-soft backdrop-blur-sm lg:hidden"
  />
 
  {/* Menu panel */}
  <motion.div
  {...panel("100%", 0.3)}
- className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[85vw] bg-neutral-950 border-s border-white/10 lg:hidden overflow-y-auto"
+ className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[85vw] surface-base border-s border-white/10 lg:hidden overflow-y-auto"
  >
  {/* Header */}
  <div className="flex items-center justify-between border-b border-white/10 p-4">
@@ -307,7 +307,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <>
  <button
  onClick={() => toggleSection(section.id)}
- className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-start text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/5"
+ className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-start text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover"
  >
  {section.label}
  <ChevronRight
@@ -366,7 +366,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  key={child.href}
  href={child.href}
  onClick={() => setIsOpen(false)}
- className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  {inner}
  </Link>
@@ -391,7 +391,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href={section.href}
  onClick={() => setIsOpen(false)}
- className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/5"
+ className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover"
  >
  {section.label}
  <ChevronRight size={16} />
@@ -409,13 +409,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href={href}
  onClick={() => setIsOpen(false)}
- className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/5"
+ className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover"
  >
  <span
  className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
  id === "chat"
  ? "bg-brand-500 text-white shadow-lg shadow-brand-500/20"
- : "bg-white/5 text-neutral-300"
+ : "surface-tint text-neutral-300"
  }`}
  >
  <Icon size={16} />
@@ -438,7 +438,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {isSignedIn ? (
  <>
  {/* User info */}
- <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+ <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] surface-tint-faint p-3">
  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 text-xs font-bold text-brand-300 shrink-0 overflow-hidden ring-2 ring-white/[0.06]">
  {avatarUrl ? (
  <img src={avatarUrl} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")} />
@@ -460,7 +460,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-3 text-sm font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <LogOut size={16} />
  {dict.navbar.logOut}

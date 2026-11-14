@@ -10,7 +10,38 @@
      Le utility scritte a mano restano valide per il codice esistente. */
   --surface:#000000;
   --surface-raised: #0e0e0e;
-  --surface-sunken: #000000;
+  --surface-sunken: #1f1f1f;
+  /* Superfici translucide: vetro (pannelli), veli (barre incollate), incassi.
+     Qui i valori sono quelli del tema scuro; il tema chiaro li ricalcola
+     sotto, senza più ridipingere le classi una per una. */
+  --surface-glass: rgba(14, 14, 14, 0.82);
+  --surface-glass-strong: rgba(14, 14, 14, 0.92);
+  --surface-veil: rgba(0, 0, 0, 0.90);
+  --surface-veil-soft: rgba(0, 0, 0, 0.80);
+  --surface-haze: rgba(0, 0, 0, 0.40);
+  --surface-sunken-soft: rgba(31, 31, 31, 0.60);
+  --surface-footer: #000000;
+  --surface-raised-hover: rgba(14, 14, 14, 0.80);
+  /* Velature: strati di tinta sopra una superficie (badge, chip, hover). */
+  --surface-tint: rgba(255, 255, 255, 0.05);
+  --surface-tint-soft: rgba(255, 255, 255, 0.10);
+  --surface-tint-strong: rgba(255, 255, 255, 0.15);
+  --surface-tint-faint: rgba(255, 255, 255, 0.02);
+  --surface-tint-hair: rgba(255, 255, 255, 0.04);
+  --surface-tint-muted: rgba(255, 255, 255, 0.06);
+  --surface-tint-hover: rgba(255, 255, 255, 0.05);
+  --surface-tint-soft-hover: rgba(255, 255, 255, 0.10);
+  --surface-tint-strong-hover: rgba(255, 255, 255, 0.15);
+  --surface-tint-faint-hover: rgba(255, 255, 255, 0.02);
+  --surface-tint-hair-hover: rgba(255, 255, 255, 0.04);
+  --surface-tint-muted-hover: rgba(255, 255, 255, 0.06);
+  /* Veli: coprono la pagina (modali, drawer). */
+  --overlay: rgba(0, 0, 0, 0.80);
+  --overlay-soft: rgba(0, 0, 0, 0.60);
+  /* Indicatori: pastiglie e pallini. */
+  --chip: #404040;
+  --dot: #7a7a7a;
+  --dot-bright: #bdbdbd;
   --ink: #ffffff;
   --ink-muted:#a0a0a0;
   --ink-faint:#7a7a7a;
@@ -565,7 +596,38 @@ html.light {
   /* Token semantici in versione chiara: stessi nomi, valori diversi. */
   --surface:#ffffff;
   --surface-raised: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%);
-  --surface-sunken: #eef4fa;
+  --surface-sunken: linear-gradient(135deg, #eef4fa 0%, #d5e2ee 100%);
+  /* Superfici translucide: nel chiaro il vetro torna bianco e i veli
+     diventano carta traslucida. */
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --surface-veil: rgba(251, 252, 254, 0.78);
+  --surface-veil-soft: rgba(251, 252, 254, 0.86);
+  --surface-haze: rgba(241, 243, 248, 0.70);
+  --surface-sunken-soft: #eef4fa;
+  --surface-footer: linear-gradient(180deg, #f7f8fb 0%, #eef0f5 100%);
+  --surface-raised-hover: #f2f4fa;
+  /* Velature: sul chiaro la tinta bianca diventa inchiostro tenue. */
+  --surface-tint: rgba(47, 51, 64, 0.035);
+  --surface-tint-soft: rgba(47, 51, 64, 0.05);
+  --surface-tint-strong: rgba(47, 51, 64, 0.07);
+  --surface-tint-faint: rgba(47, 51, 64, 0.025);
+  --surface-tint-hair: rgba(47, 51, 64, 0.045);
+  --surface-tint-muted: rgba(47, 51, 64, 0.06);
+  --surface-tint-hover: rgba(47, 51, 64, 0.045);
+  --surface-tint-soft-hover: rgba(47, 51, 64, 0.06);
+  --surface-tint-strong-hover: rgba(47, 51, 64, 0.08);
+  --surface-tint-faint-hover: rgba(47, 51, 64, 0.03);
+  --surface-tint-hair-hover: rgba(47, 51, 64, 0.05);
+  --surface-tint-muted-hover: rgba(47, 51, 64, 0.07);
+  /* Veli: sul chiaro il nero diventa un inchiostro che scurisce senza
+     diventare pece. */
+  --overlay: rgba(47, 51, 64, 0.40);
+  --overlay-soft: rgba(47, 51, 64, 0.34);
+  /* Indicatori: pastiglie chiare, pallini grigio-blu. */
+  --chip: #e3e7f1;
+  --dot: #9aa2b6;
+  --dot-bright: #9aa2b6;
   --ink: #041b3d;
   --ink-muted:#4a6382;
   --ink-faint:#5f6979;
@@ -1895,6 +1957,110 @@ html.light .integrations-panel .brand-mark-themed {
    che il tema chiaro deve correggere. */
 .surface-raised {
   background: var(--surface-raised);
+}
+
+/* ── Superfici: una sola grammatica per tutta la UI ───────────────────────
+   Ogni superficie ha un nome e un token. Il tema chiaro non ridipinge piu'
+   le classi una per una: cambia i valori dei token. Queste sono le classi
+   che sostituiscono `bg-neutral-*`, `bg-black/*` e le velature `bg-white/*`
+   con opacita' arbitraria. */
+@utility surface-base {
+  background-color: var(--surface);
+}
+@utility surface-footer {
+  background: var(--surface-footer);
+}
+/* Incasso: il campo dentro cui si scrive (input, select, well). */
+@utility surface-sunken {
+  background: var(--surface-sunken);
+}
+@utility surface-sunken-soft {
+  background-color: var(--surface-sunken-soft);
+}
+/* Vetro: pannelli translucidi sopra la pagina. */
+@utility surface-glass {
+  background-color: var(--surface-glass);
+}
+@utility surface-glass-strong {
+  background-color: var(--surface-glass-strong);
+}
+/* Veli: le barre incollate in alto (navbar, drawer). */
+@utility surface-veil {
+  background-color: var(--surface-veil);
+}
+@utility surface-veil-soft {
+  background-color: var(--surface-veil-soft);
+}
+@utility surface-haze {
+  background-color: var(--surface-haze);
+}
+@utility surface-raised-hover {
+  background-color: var(--surface-raised-hover);
+}
+/* Velature: strati di tinta sopra una superficie. */
+@utility surface-tint {
+  background-color: var(--surface-tint);
+}
+@utility surface-tint-soft {
+  background-color: var(--surface-tint-soft);
+}
+@utility surface-tint-strong {
+  background-color: var(--surface-tint-strong);
+}
+@utility surface-tint-faint {
+  background-color: var(--surface-tint-faint);
+}
+@utility surface-tint-hair {
+  background-color: var(--surface-tint-hair);
+}
+@utility surface-tint-muted {
+  background-color: var(--surface-tint-muted);
+}
+@utility surface-tint-hover {
+  background-color: var(--surface-tint-hover);
+}
+@utility surface-tint-soft-hover {
+  background-color: var(--surface-tint-soft-hover);
+}
+@utility surface-tint-strong-hover {
+  background-color: var(--surface-tint-strong-hover);
+}
+@utility surface-tint-faint-hover {
+  background-color: var(--surface-tint-faint-hover);
+}
+@utility surface-tint-hair-hover {
+  background-color: var(--surface-tint-hair-hover);
+}
+@utility surface-tint-muted-hover {
+  background-color: var(--surface-tint-muted-hover);
+}
+/* Veli sopra la pagina: modali e drawer. */
+@utility overlay {
+  background-color: var(--overlay);
+}
+@utility overlay-soft {
+  background-color: var(--overlay-soft);
+}
+/* Indicatori: pastiglie e pallini. */
+@utility chip {
+  background-color: var(--chip);
+}
+@utility dot {
+  background-color: var(--dot);
+}
+@utility dot-bright {
+  background-color: var(--dot-bright);
+}
+
+/* Il tema chiaro porta con se' gli effetti che non stanno in un solo
+   valore di sfondo: l'ombra della card, il bordo degli incassi. I valori
+   stanno nei token: qui si richiama il token, non si scrive il colore.
+   La sfumatura (backdrop-filter) non si tocca: sta nel markup, dove c'era. */
+html.light .surface-glass-strong {
+  box-shadow: var(--ac-card-shadow) !important;
+}
+html.light .surface-sunken {
+  border-color: var(--ac-line) !important;
 }
 
 /* ── Inchiostro sulle superfici colorate ───────────────────────────────────

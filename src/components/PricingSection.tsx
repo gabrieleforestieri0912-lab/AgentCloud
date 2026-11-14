@@ -69,7 +69,7 @@ export function PricingPlans({
           aria-label="Toggle annual billing"
           onClick={() => setAnnual((v) => !v)}
           className={`relative h-7 w-12 rounded-full border transition-colors ${
-            annual ? "border-brand-500 bg-brand-500/30" : "border-white/10 bg-white/5"
+            annual ? "border-brand-500 bg-brand-500/30" : "border-white/10 surface-tint"
           }`}
         >
           <span
@@ -160,7 +160,7 @@ export function PricingPlans({
       </div>
 
       {/* CTA finale */}
-      <div className="mx-auto mt-20 max-w-3xl rounded-2xl border border-white/10 bg-neutral-900/60 p-8 text-center">
+      <div className="mx-auto mt-20 max-w-3xl rounded-2xl border border-white/10 surface-glass p-8 text-center">
         <h3 className="text-2xl font-bold text-[var(--ink)]">{copy.finalCtaTitle}</h3>
         <p className="mt-3 text-base leading-7 text-[var(--ink-muted)]">
           {copy.finalCtaSubtitle}
@@ -174,7 +174,7 @@ export function PricingPlans({
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10"
+            className="inline-flex items-center justify-center rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
           >
             {copy.finalCtaSecondary}
           </Link>

@@ -159,7 +159,7 @@ export default function TryAgentSection() {
        onDragOver={attach.onDragOver}
        onDragLeave={attach.onDragLeave}
        onDrop={attach.makeDrop(attachLabels)}
-       className="bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
+       className="surface-glass backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
       >
        <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
        <div
@@ -210,7 +210,7 @@ export default function TryAgentSection() {
           title={ta.send}
           className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
            (!input.trim() && attach.attachments.length === 0) || isBusy
-            ? "bg-neutral-800 text-neutral-600 shadow-none"
+            ? "surface-sunken text-neutral-600 shadow-none"
             : "bg-brand-500 text-white hover:bg-brand-600 active:scale-[0.98]"
           }`}
          >
@@ -251,7 +251,7 @@ export default function TryAgentSection() {
       {/* Risposta: la bolla appare sotto il campo mentre lo streaming
           arriva, senza spostare niente sopra. */}
       {(answer || failed) && (
-       <div className="mt-6 rounded-2xl border border-white/25 bg-white/10 p-4 text-start backdrop-blur-sm sm:p-5">
+       <div className="mt-6 rounded-2xl border border-white/25 surface-tint-soft p-4 text-start backdrop-blur-sm sm:p-5">
         {failed ? (
          <p className="try-ink text-sm">{dict.hero.aiError}</p>
         ) : (

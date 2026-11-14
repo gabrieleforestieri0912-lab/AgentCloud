@@ -59,7 +59,7 @@ const INTEGRATIONS = ALL_INTEGRATIONS.slice(0, 8);
 // Il nome in primo piano e una descrizione breve sotto, come in una pagina
 // indice. La riga intera è il bersaglio del link.
 const MENU_ROW =
- "group block rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.04]";
+ "group block rounded-lg px-3 py-2 transition-colors hover:surface-tint-hair-hover";
 const MENU_LABEL =
  "block text-sm font-semibold leading-5 text-white transition-colors group-hover:text-brand-300";
 const MENU_TEXT = "mt-0.5 block text-xs leading-5 text-neutral-500 line-clamp-2";
@@ -347,7 +347,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div
  className={
  scrolled
- ? "bg-neutral-950/90 backdrop-blur-xl px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
+ ? "surface-veil backdrop-blur-xl px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
  : "bg-transparent px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10"
  }
  >
@@ -385,8 +385,8 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 ${
  activeMenu === item.key
- ? "bg-white/10 text-white"
- : "text-neutral-400 hover:bg-white/5 hover:text-white"
+ ? "surface-tint-soft text-white"
+ : "text-neutral-400 hover:surface-tint-hover hover:text-white"
  }`}
  >
  {item.label}
@@ -408,8 +408,8 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  }
  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 ${
  activeMenu === item.key
- ? "bg-white/10 text-white"
- : "text-neutral-400 hover:bg-white/5 hover:text-white"
+ ? "surface-tint-soft text-white"
+ : "text-neutral-400 hover:surface-tint-hover hover:text-white"
  }`}
  >
  {item.label}
@@ -434,7 +434,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  onMouseLeave={scheduleClose}
  >
- <div className="rounded-2xl border border-white/10 bg-neutral-950/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
+ <div className="rounded-2xl border border-white/10 surface-veil-soft p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
  {item.key === "marketplace" && (
  <div className="w-[520px]">
  <p className={MENU_GROUP}>{dict.chat.featuredAgents}</p>
@@ -562,13 +562,13 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div className="flex items-center gap-1 ms-2">
  <Link
  href="/pricing"
- className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-[var(--ink-muted)] transition-colors duration-200 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-[var(--ink-muted)] transition-colors duration-200 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  {dict.navbar.pricing}
  </Link>
  <Link
  href="/security"
- className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-[var(--ink-muted)] transition-colors duration-200 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-[var(--ink-muted)] transition-colors duration-200 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  {dict.navbar.security}
  </Link>
@@ -618,11 +618,11 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  {isSignedIn ? "Account" : dict.chat.adminMockLogged}
  </p>
  </div>
- <div className="my-1 h-px bg-white/5" />
+ <div className="my-1 h-px surface-tint" />
  <Link
  href="/dashboard"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <LayoutDashboard size={14} />
  {dict.navbar.dashboardLabel}
@@ -630,7 +630,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/account"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <User size={14} />
  {dict.navbar.accountLabel}
@@ -638,19 +638,19 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/api/billing/portal"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <CreditCard size={14} />
  {dict.navbar.subscriptions}
  </Link>
- <div className="my-1 h-px bg-white/5" />
+ <div className="my-1 h-px surface-tint" />
  {isSignedIn ? (
  <button
  onClick={() => {
  setUserMenuOpen(false);
  handleSignOut();
  }}
- className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <LogOut size={14} />
  {dict.navbar.logOut}
@@ -689,10 +689,10 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  dei bottoni account/notifiche/carrello/chat per evitare lo “scomparire”
  ad ogni navigazione (Navbar viene rimontata per pagina). */
  <div className="flex items-center gap-3 opacity-40" aria-hidden>
- <div className="hidden sm:inline-flex h-8 w-24 rounded-full bg-white/10 animate-pulse" />
- <div className="h-8 w-8 rounded-full bg-white/10 animate-pulse" />
- <div className="h-8 w-8 rounded-full bg-white/10 animate-pulse" />
- <div className="h-9 w-9 rounded-full bg-white/10 animate-pulse" />
+ <div className="hidden sm:inline-flex h-8 w-24 rounded-full surface-tint-soft animate-pulse" />
+ <div className="h-8 w-8 rounded-full surface-tint-soft animate-pulse" />
+ <div className="h-8 w-8 rounded-full surface-tint-soft animate-pulse" />
+ <div className="h-9 w-9 rounded-full surface-tint-soft animate-pulse" />
  </div>
  )}
  </div>

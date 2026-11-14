@@ -657,7 +657,7 @@ export default function HeroSection() {
  precedente aggiungeva una seconda barra e nascondeva il
  contesto della risposta. */}
  <div
- className="bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
+ className="surface-glass backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -721,7 +721,7 @@ export default function HeroSection() {
  ) : (
  <span
  key={file.id}
- className="inline-flex items-center rounded-lg bg-white/10 px-2 py-1 text-[11px] text-[var(--ink)]/80"
+ className="inline-flex items-center rounded-lg surface-tint-soft px-2 py-1 text-[11px] text-[var(--ink)]/80"
  >
  {file.name}
  </span>
@@ -734,7 +734,7 @@ export default function HeroSection() {
  </div>
  {msg.role === "user" && (
  <div
- className="relative w-7 h-7 rounded-full bg-neutral-700 flex items-center justify-center shrink-0 overflow-hidden"
+ className="relative w-7 h-7 rounded-full chip flex items-center justify-center shrink-0 overflow-hidden"
  title={accountTooltip ?? undefined}
  aria-label={accountTooltip ?? undefined}
  >
@@ -769,18 +769,18 @@ export default function HeroSection() {
  height={28}
  className="w-7 h-7 shrink-0"
  />
- <div className="bg-neutral-800/60 backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
+ <div className="surface-sunken-soft backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
  <div className="flex gap-1 items-center">
  <span
- className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
+ className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce"
  style={{ animationDelay: "0ms" }}
  />
  <span
- className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
+ className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce"
  style={{ animationDelay: "150ms" }}
  />
  <span
- className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce"
+ className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce"
  style={{ animationDelay: "300ms" }}
  />
  </div>
@@ -829,7 +829,7 @@ export default function HeroSection() {
  onClick={handleReset}
  aria-label={dict.hero.resetChat}
  title={dict.hero.resetChat}
- className="touch-target shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-white/10 transition-colors"
+ className="touch-target shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)] hover:surface-tint-soft-hover transition-colors"
  >
  <svg
  width="15"
@@ -886,7 +886,7 @@ export default function HeroSection() {
  title={dict.hero.sendMessage}
  className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
  (!input.trim() && attach.attachments.length === 0) || isTyping
- ? "bg-neutral-800 text-neutral-600 shadow-none"
+ ? "surface-sunken text-neutral-600 shadow-none"
  : "bg-brand-500 text-white hover:bg-brand-600 active:scale-[0.98]"
  }`}
  >
