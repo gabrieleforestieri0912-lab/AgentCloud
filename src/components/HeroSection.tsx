@@ -593,7 +593,7 @@ export default function HeroSection() {
  }}
  >
  <motion.h1
- className="text-[1.75rem] xs:text-[2rem] sm:text-5xl md:text-6xl lg:text-[76px] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
+ className="text-[clamp(1.75rem,7.4vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
  variants={{
  hidden: { opacity: 0, y: 24 },
  visible: {
@@ -605,7 +605,7 @@ export default function HeroSection() {
  >
  {dict.hero.titleA}
  {" "}
- <span className="hero-title-badge relative inline-block px-6 py-3 pb-3.5 text-fixed-white rounded-[28px] rounded-bl-sm select-none leading-none align-middle mt-2">
+ <span className="hero-title-badge relative inline-block px-4 py-2.5 text-fixed-white rounded-[22px] rounded-bl-sm select-none leading-none align-middle mt-2 xs:px-5 xs:py-3 sm:px-6 sm:pb-3.5 md:table md:mx-auto md:mt-3 lg:inline-block lg:mx-0">
  {dict.hero.titleB}
  </span>
  </motion.h1>

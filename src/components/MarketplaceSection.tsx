@@ -107,7 +107,7 @@ export default function MarketplaceSection() {
 
  {/* Box agente personalizzato */}
  <motion.div
- className="mt-14 overflow-hidden rounded-2xl border border-brand-500/20 bg-gradient-to-br from-neutral-900 to-neutral-900/60 p-6 sm:p-8 sm:flex sm:items-center sm:justify-between sm:gap-8"
+ className="mt-14 overflow-hidden rounded-2xl border border-brand-500/20 bg-gradient-to-br from-neutral-900 to-neutral-900/60 p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8"
  {...reveal(30, 0.6)}
  >
  <div className="flex items-start gap-4 sm:gap-5">
@@ -131,7 +131,7 @@ export default function MarketplaceSection() {
 
  <Link
  href="/contact?topic=custom"
- className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 hover:shadow-lg hover:shadow-brand-500/30 active:scale-[0.98] sm:mt-0 sm:shrink-0"
+ className="o3d-button mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 active:scale-[0.98] lg:mt-0 lg:w-auto lg:shrink-0"
  >
  <Zap size={16} />
  {dict.marketplace.buildCustom}
