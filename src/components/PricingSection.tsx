@@ -92,15 +92,17 @@ export function PricingPlans({
       <div className="mx-auto mt-12 grid max-w-6xl gap-5 lg:grid-cols-4">
         {PLANS.map((plan) => {
           const highlighted = plan.highlighted;
+          const color =
+            plan.id === "pro" ? "azure" : plan.id === "business" ? "magenta" : "black";
           return (
             <div
               key={plan.id}
-              className={`relative flex flex-col rounded-2xl border p-6 transition-transform o3d-card ${
+              className={`pricing-plan-card pricing-plan-card--${color} relative flex flex-col rounded-2xl border p-6 o3d-card ${
                 decor && highlighted ? "isolate " : ""
               }${
                 highlighted
-                  ? "border-brand-500/40 surface-raised shadow-xl shadow-brand-500/10 lg:-translate-y-2"
-                  : "border-white/10 bg-neutral-900/60"
+                  ? "border-brand-300/50"
+                  : "border-white/15"
               }`}
             >
               {/* Anello sfumato + alone del piano in evidenza. L'anello è solo
@@ -148,11 +150,7 @@ export function PricingPlans({
               </ul>
               <Link
                 href={plan.ctaHref}
-                className={`mt-6 inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${
-                  highlighted
-                    ? "bg-brand-500 text-white hover:bg-brand-400 o3d-button"
-                    : "border border-white/10 bg-white/5 text-white hover:bg-white/10"
-                }`}
+                className={`mt-6 inline-flex items-center justify-center rounded-full border border-white/20 px-4 py-2.5 text-sm font-bold text-white o3d-button o3d-button--${color}`}
               >
                 {copy.cta[plan.ctaKey]}
               </Link>

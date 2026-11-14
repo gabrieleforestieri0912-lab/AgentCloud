@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isMissingColumnError } from "@/lib/supabase/errors";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
 
@@ -112,6 +113,20 @@ export async function POST(
   // If user skill, verify ownership
   if (skill.owner === "user" && skill.account_id !== user.id) {
     return NextResponse.json({ error: "Skill not accessible" }, { status: 403 });
+  }
+  if (skill.owner === "user") {
+    const { data: target, error: targetError } = await admin
+      .from("skills")
+      .select("agent_target, agent_slug")
+      .eq("id", skill.id)
+      .maybeSingle();
+    if (targetError && !isMissingColumnError(targetError)) {
+      console.error("Error checking skill agent target:", targetError);
+      return NextResponse.json({ error: "Failed to verify skill target" }, { status: 500 });
+    }
+    if (target?.agent_target === "agent" && target.agent_slug !== agentInstanceId) {
+      return NextResponse.json({ error: "Skill not available for this agent" }, { status: 403 });
+    }
   }
 
   // Install skill (idempotente sul vincolo unico: reinstallare non duplica)

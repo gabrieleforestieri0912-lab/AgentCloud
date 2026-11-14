@@ -316,8 +316,22 @@
   color: #ffffff !important;
 }
 
+.hero-section {
+  background-color: #000000;
+  --decor-glow: rgba(3, 139, 254, 0.22);
+  --decor-glow-soft: rgba(3, 139, 254, 0.1);
+  --decor-glow-cyan: rgba(0, 204, 255, 0.16);
+  --decor-dot: rgba(3, 139, 254, 0.38);
+  --decor-link: rgba(3, 139, 254, 0.34);
+  --decor-node: rgba(46, 163, 255, 0.72);
+  --decor-node-lit: #2ea3ff;
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.82);
+  --ink-faint: rgba(255, 255, 255, 0.66);
+}
+
 /* ═══════════════════════════════════════════════════════════════════
-   MATERIALE 3D — badge del titolo, input della hero, input della chat
+   MATERIALE 3D — badge del titolo e card dei piani
    ═══════════════════════════════════════════════════════════════════
    Una sola grammatica di profondità per tutto il prodotto: la luce
    arriva dall'alto, il bordo superiore riceve un filo chiaro, il
@@ -329,12 +343,11 @@
    filetto e il fondo risultava seghettato. Un'unica ombra dura segue
    il raggio del bordo e resta pulita.
 
-   Badge e input condividono la COSTRUZIONE, non il colore: il badge
-   è azzurro, gli input restano bianchi (tema chiaro) o vetro scuro
-   (tema scuro). I token qui sotto sono l'unico posto dove si decide. */
+   Badge, pulsanti e card condividono la costruzione; colori e profondità
+   sono definiti dai token qui sotto. */
 
 :root {
-  /* Spessore della parete estrusa, comune a badge e input. */
+  /* Spessore della parete estrusa, comune agli elementi 3D. */
   --o3d-depth: 4px;
 
   /* Materiale azzurro (badge del titolo). Il bianco del testo resta
@@ -379,31 +392,41 @@
    `bg-brand-500` della landing: aggiunge il volume senza cambiare
    dimensioni (il padding extra compensa la parete). */
 .o3d-button {
-  background-image: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 60%, var(--color-brand-600) 100%) !important;
+  --o3d-button-face: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 60%, var(--color-brand-600) 100%);
+  --o3d-button-wall: var(--o3d-azure-wall);
+  background-image: var(--o3d-button-face) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-    0 var(--o3d-depth) 0 0 var(--o3d-azure-wall),
+    0 var(--o3d-depth) 0 0 var(--o3d-button-wall),
     0 8px 18px -10px rgba(1, 20, 40, 0.45);
   text-shadow: 0 1px 1px rgba(0, 28, 58, 0.35);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-image 0.12s ease;
+}
+.o3d-button--black {
+  --o3d-button-face: linear-gradient(180deg, #303541 0%, #171a22 60%, #090b10 100%);
+  --o3d-button-wall: #030407;
+}
+.o3d-button--magenta {
+  --o3d-button-face: linear-gradient(180deg, #f05ab7 0%, #d52d91 60%, #9b1764 100%);
+  --o3d-button-wall: #681044;
 }
 /* In tema chiaro la regola `html.light .bg-brand-500` azzera lo sfondo con
    la scorciatoia `background`: qui la faccia a gradiente torna, perche' il
    bottone resta 3D anche sul chiaro. Il doppio classe serve solo a vincere
    la specificita' di quella regola. */
 html.light .o3d-button.o3d-button {
-  background-image: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 60%, var(--color-brand-600) 100%) !important;
+  background-image: var(--o3d-button-face) !important;
 }
 html.light .o3d-button.o3d-button:hover {
-  background-image: linear-gradient(180deg, var(--color-brand-300) 0%, var(--color-brand-400) 60%, var(--color-brand-500) 100%) !important;
+  background-image: var(--o3d-button-face) !important;
 }
 .o3d-button:hover {
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-    0 calc(var(--o3d-depth) + 1px) 0 0 var(--o3d-azure-wall),
+    0 calc(var(--o3d-depth) + 1px) 0 0 var(--o3d-button-wall),
     0 10px 22px -10px rgba(1, 20, 40, 0.5);
 }
 .o3d-button:active {
@@ -411,61 +434,47 @@ html.light .o3d-button.o3d-button:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    0 0 0 0 var(--o3d-azure-wall),
+    0 0 0 0 var(--o3d-button-wall),
     0 4px 10px -6px rgba(1, 20, 40, 0.4);
 }
 
-/* Card dei piani di pagamento: stessa costruzione, faccia scura con
-   rilievo e parete estrusa sotto, per dare volume a tutte le card. */
+/* Card dei piani: stessa faccia sfumata e parete estrusa dei pulsanti 3D. */
 .o3d-card {
+  --o3d-card-face: linear-gradient(180deg, #303541 0%, #171a22 60%, #090b10 100%);
+  --o3d-card-wall: #030407;
+  background-image: var(--o3d-card-face) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    0 var(--o3d-depth) 0 0 #0a1f3a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 var(--o3d-depth) 0 0 var(--o3d-card-wall),
     0 12px 28px -14px rgba(1, 20, 40, 0.5);
 }
-
-/* Input 3D (hero + chat): stessa COSTRUZIONE del badge, ma la faccia
-   resta bianca (tema chiaro) o vetro scuro (tema scuro): l'input non
-   diventa azzurro. Il rilievo lo danno il filo di luce in alto, la
-   parete estrusa sotto il bordo e l'ombra a contatto.
-
-   Qui vivono solo gli strati 3D: lo sfondo resta quello scelto dal
-   tema (le regole `html.light .bg-neutral-*` non vengono toccate). */
-.o3d-input {
-  --o3d-input-wall: #103a5c;
-  --o3d-input-edge-top: rgba(255, 255, 255, 0.18);
-  --o3d-input-edge-bottom: rgba(0, 0, 0, 0.4);
-  --o3d-input-contact: 0 14px 26px -14px rgba(1, 20, 40, 0.55);
-  --o3d-input-ambient: 0 30px 50px -26px rgba(0, 0, 0, 0.5);
-  box-shadow:
-    inset 0 1px 0 var(--o3d-input-edge-top),
-    inset 0 -1px 0 var(--o3d-input-edge-bottom),
-    0 var(--o3d-depth) 0 0 var(--o3d-input-wall),
-    var(--o3d-input-contact),
-    var(--o3d-input-ambient);
+.pricing-plan-card {
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.78);
+  --ink-faint: rgba(255, 255, 255, 0.62);
+  color: #ffffff;
 }
-
-html.light .o3d-input {
-  --o3d-input-wall: #cfe0f2;
-  --o3d-input-edge-top: rgba(255, 255, 255, 0.95);
-  --o3d-input-edge-bottom: rgba(47, 51, 64, 0.08);
-  --o3d-input-contact: 0 14px 26px -14px rgba(3, 30, 60, 0.22);
-  --o3d-input-ambient: 0 30px 50px -30px rgba(3, 30, 60, 0.16);
+.pricing-plan-card--azure {
+  --o3d-card-face: linear-gradient(180deg, #0f93fb 0%, #0274cf 62%, #025a9e 100%);
+  --o3d-card-wall: #02406f;
 }
-
-/* Focus: la parete si illumina di azzurro e il bordo si accentua. Il
-   vecchio `focus-within:shadow-brand-500/5` azzerava l'ombra della
-   casella (l'input perdeva il rilievo proprio mentre si scriveva). */
-.o3d-input:focus-within {
-  --o3d-input-wall: #0d8fff;
+.pricing-plan-card--magenta {
+  --o3d-card-face: linear-gradient(180deg, #e84cae 0%, #bd247f 62%, #831653 100%);
+  --o3d-card-wall: #570f39;
+}
+.pricing-plan-card--black {
+  --o3d-card-face: linear-gradient(180deg, #222630 0%, #11141b 62%, #05070b 100%);
+  --o3d-card-wall: #020306;
+}
+html.light .pricing-plan-card {
+  background-image: var(--o3d-card-face) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
   box-shadow:
-    inset 0 1px 0 var(--o3d-input-edge-top),
-    inset 0 -1px 0 var(--o3d-input-edge-bottom),
-    0 var(--o3d-depth) 0 0 var(--o3d-input-wall),
-    0 0 0 3px rgba(3, 139, 254, 0.18),
-    var(--o3d-input-contact),
-    var(--o3d-input-ambient);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 var(--o3d-depth) 0 0 var(--o3d-card-wall),
+    0 12px 28px -14px rgba(1, 20, 40, 0.5) !important;
 }
 
 @keyframes chat-input-orbit {

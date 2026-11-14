@@ -633,16 +633,24 @@ howItWorks: {
     comingShort: "altre {count} in arrivo",
     points: [
       {
-        title: "Connessione sicura",
-        desc: "Shopify, Gmail, Calendar e altri si collegano in 2 click",
+        title: "Collega i tuoi account",
+        desc: "Autorizza Shopify, Gmail e gli altri servizi con il loro accesso ufficiale.",
       },
       {
-        title: "Niente password condivise",
-        desc: "Accedi con i tuoi account, senza copiare chiavi",
+        title: "Scegli quali agenti li usano",
+        desc: "Collega gli strumenti al tuo account e usali nei workflow dei tuoi agenti.",
       },
       {
-        title: "I tuoi dati restano tuoi",
-        desc: "Ogni account vede solo i propri dati e collegamenti",
+        title: "Permessi sotto controllo",
+        desc: "Ogni agente può usare solo gli strumenti e le operazioni che ha a disposizione.",
+      },
+      {
+        title: "Conferma le azioni sensibili",
+        desc: "Le operazioni ad alto rischio richiedono la tua approvazione prima di procedere.",
+      },
+      {
+        title: "Revoca l’accesso quando vuoi",
+        desc: "Puoi scollegare un servizio dalle impostazioni delle integrazioni.",
       },
     ],
     categories: {
@@ -3429,16 +3437,24 @@ cta: "Explore AgentCloud Integrations",
     comingShort: "{count} more coming soon",
     points: [
       {
-        title: "Secure connection",
-        desc: "Shopify, Gmail, Calendar and others connect in 2 clicks",
+        title: "Connect your accounts",
+        desc: "Authorize Shopify, Gmail and other services through their official sign-in.",
       },
       {
-        title: "No shared passwords",
-        desc: "Sign in with your own accounts, without copying keys",
+        title: "Choose which agents use them",
+        desc: "Connect tools to your account and use them in your agents’ workflows.",
       },
       {
-        title: "Your data stays yours",
-        desc: "Every account only sees its own data and connections",
+        title: "Permissions stay in control",
+        desc: "Each agent can use only the tools and operations available to it.",
+      },
+      {
+        title: "Approve sensitive actions",
+        desc: "High-risk operations require your approval before they proceed.",
+      },
+      {
+        title: "Revoke access anytime",
+        desc: "You can disconnect a service from your integration settings.",
       },
     ],
     categories: {
@@ -6200,16 +6216,24 @@ howItWorks: {
     comingShort: "{count} más próximamente",
     points: [
       {
-        title: "Conexión segura",
-        desc: "Shopify, Gmail, Calendar y otros se conectan en 2 clics",
+        title: "Conecta tus cuentas",
+        desc: "Autoriza Shopify, Gmail y otros servicios mediante su acceso oficial.",
       },
       {
-        title: "Sin contraseñas compartidas",
-        desc: "Accede con tus propias cuentas, sin copiar claves",
+        title: "Elige qué agentes las usan",
+        desc: "Conecta herramientas a tu cuenta y úsalas en los flujos de tus agentes.",
       },
       {
-        title: "Tus datos siguen siendo tuyos",
-        desc: "Cada cuenta solo ve sus propios datos y conexiones",
+        title: "Permisos bajo control",
+        desc: "Cada agente solo puede usar las herramientas y operaciones que tiene disponibles.",
+      },
+      {
+        title: "Aprueba acciones sensibles",
+        desc: "Las operaciones de alto riesgo requieren tu aprobación antes de continuar.",
+      },
+      {
+        title: "Revoca el acceso cuando quieras",
+        desc: "Puedes desconectar un servicio desde los ajustes de integraciones.",
       },
     ],
     categories: {
@@ -8969,16 +8993,24 @@ howItWorks: {
     comingShort: "{count} weitere in Kürze",
     points: [
       {
-        title: "Sichere Verbindung",
-        desc: "Shopify, Gmail, Calendar und andere verbinden sich in 2 Klicks",
+        title: "Verbinde deine Konten",
+        desc: "Autorisiere Shopify, Gmail und andere Dienste über deren offiziellen Login.",
       },
       {
-        title: "Keine geteilten Passwörter",
-        desc: "Melde dich mit deinen eigenen Konten an, ohne Schlüssel zu kopieren",
+        title: "Wähle die verwendenden Agenten",
+        desc: "Verbinde Tools mit deinem Konto und nutze sie in den Workflows deiner Agenten.",
       },
       {
-        title: "Deine Daten bleiben deine",
-        desc: "Jedes Konto sieht nur die eigenen Daten und Verbindungen",
+        title: "Berechtigungen unter Kontrolle",
+        desc: "Jeder Agent kann nur die verfügbaren Tools und Aktionen verwenden.",
+      },
+      {
+        title: "Bestätige sensible Aktionen",
+        desc: "Aktionen mit hohem Risiko benötigen deine Zustimmung, bevor sie ausgeführt werden.",
+      },
+      {
+        title: "Zugriff jederzeit widerrufen",
+        desc: "Du kannst einen Dienst in den Integrationseinstellungen trennen.",
       },
     ],
     categories: {
@@ -11738,16 +11770,24 @@ howItWorks: {
     comingShort: "{count} autres bientôt disponibles",
     points: [
       {
-        title: "Connexion sécurisée",
-        desc: "Shopify, Gmail, Calendar et autres se connectent en 2 clics",
+        title: "Connectez vos comptes",
+        desc: "Autorisez Shopify, Gmail et les autres services via leur connexion officielle.",
       },
       {
-        title: "Aucun mot de passe partagé",
-        desc: "Connectez-vous avec vos propres comptes, sans copier de clés",
+        title: "Choisissez les agents autorisés",
+        desc: "Connectez des outils à votre compte et utilisez-les dans les workflows de vos agents.",
       },
       {
-        title: "Vos données restent les vôtres",
-        desc: "Chaque compte ne voit que ses propres données et connexions",
+        title: "Gardez le contrôle des permissions",
+        desc: "Chaque agent ne peut utiliser que les outils et actions qui lui sont accessibles.",
+      },
+      {
+        title: "Approuvez les actions sensibles",
+        desc: "Les opérations à haut risque nécessitent votre accord avant de continuer.",
+      },
+      {
+        title: "Révoquez l’accès à tout moment",
+        desc: "Vous pouvez déconnecter un service dans les paramètres des intégrations.",
       },
     ],
     categories: {

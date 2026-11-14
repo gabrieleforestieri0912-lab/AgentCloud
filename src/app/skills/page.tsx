@@ -12,6 +12,8 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n/locale";
 import { pageSeo } from "@/lib/seo";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
+import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
+import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import {
  agentOptions,
  flattenSkills,
@@ -48,6 +50,11 @@ export default async function SkillsPage() {
  // scrittura restano dietro sessione nella route.
  const user = await getSessionUser();
  const userId = user?.id ?? null;
+ const ownedAgentSlugs = userId ? await getOwnedAgentSlugs(userId, user) : [];
+ const ownedAgents = ownedAgentSlugs.map((slug) => ({
+ slug,
+ name: AGENT_RUNTIME[slug]?.name ?? slug,
+ }));
 
  const plugins = await getPlugins(locale);
  const skills = flattenSkills(plugins);
@@ -140,6 +147,14 @@ export default async function SkillsPage() {
  <p className="mt-1 line-clamp-2 text-sm text-[var(--ink-faint)]">
  {String(s.description ?? "")}
  </p>
+ {s.agent_target === "all" && (
+ <p className="mt-2 text-xs font-semibold text-brand-300">{dict.globalSkillBadge}</p>
+ )}
+ {s.agent_target === "agent" && typeof s.agent_slug === "string" && (
+ <p className="mt-2 text-xs font-semibold text-brand-300">
+ {dict.agentSkillBadge} {AGENT_RUNTIME[s.agent_slug]?.name ?? s.agent_slug}
+ </p>
+ )}
  </Link>
  </li>
  ))}
@@ -151,7 +166,12 @@ export default async function SkillsPage() {
  {/* Carica la tua competenza: sotto il catalogo — è un'azione per
  utenti autenticati, non una card del catalogo. */}
  <div className="mt-10">
- <SkillUploader signedIn={Boolean(userId)} dict={dict} />
+ <SkillUploader
+ signedIn={Boolean(userId)}
+ dict={dict}
+ locale={locale}
+ agents={ownedAgents}
+ />
  </div>
  </div>
  </section>

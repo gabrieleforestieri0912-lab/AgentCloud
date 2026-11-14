@@ -31,7 +31,10 @@ import AgentDetailTabs from "@/components/skills/AgentDetailTabs";
 import AgentSkillsTab, { type AgentPlugin } from "@/components/skills/AgentSkillsTab";
 import { OwnedProvider } from "@/components/OwnedProvider";
 import { getRecommendedPlugins } from "@/lib/skills/data";
-import { getInstalledSkillsState } from "@/lib/skills/state";
+import {
+ getAccountSkillsForAgent,
+ getInstalledSkillsState,
+} from "@/lib/skills/state";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -115,6 +118,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  // Google, che non passano da `tenant_integrations`.
  const recommendedPlugins = await getRecommendedPlugins(slug, locale);
  const installedSkills = await getInstalledSkillsState(sessionUser?.id ?? null, slug);
+ const accountSkills = await getAccountSkillsForAgent(sessionUser?.id ?? null, slug);
  const connectedBrands: Record<string, boolean> = {};
  for (const [provider, connected] of Object.entries(genericConnected)) {
  // `tenant_integrations` è per PROVIDER, ma la UI ragiona per BRAND
@@ -586,6 +590,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  plugins={agentPlugins}
  connected={connectedBrands}
  signedIn={Boolean(sessionUser?.id)}
+ accountSkills={accountSkills}
  dict={skillsDict}
  />
  }

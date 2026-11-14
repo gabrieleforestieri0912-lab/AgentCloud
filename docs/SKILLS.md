@@ -13,13 +13,14 @@ Guida utente: `/docs/skills` ("Crea la tua competenza in 10 minuti").
 | Voce | Stato |
 |---|---|
 | DB (`supabase/schema-skills.sql`) | 7 tabelle, RLS per account |
-| Fase 1 (`supabase/schema-skills-separation.sql`) | `scope`, `body_md`, `status`, `created_by`: additiva, da applicare |
+| Fase 1 (`supabase/schema-skills-separation.sql`) | `scope`, `body_md`, `status`, `created_by`: additiva |
+| Target agente (`supabase/schema-skills-agent-target.sql`) | Skills personali globali o limitate a un agente |
 | Seed (`supabase/seed-skills.sql` + `seed-skills-network-marketing.sql`) | 14 plugin / 76 skill (13/65 + 1/11) |
 | Catalogo (`src/lib/skills/catalog.ts`) | fonte dei dati per la UI, con fallback se il DB non è migrato |
 | API lettura | `GET /api/plugins`, `/api/plugins/:slug`, `/api/skills`, `/api/skills/:slug`, `/api/agents/:id/recommended-plugins` |
 | Download | `GET /api/plugins/:slug/download`, `/api/skills/:slug/download` (zip + checksum SHA-256) |
 | Installazione | `POST/PATCH/DELETE /api/agents/:id/skills` (dietro sessione, accetta `skill_id` o `skill_slug`) |
-| Upload | `POST /api/skills/upload` (validazione server-side, skill private) |
+| Creazione e upload | Form Markdown e `POST /api/skills/create`, oppure ZIP e `POST /api/skills/upload` |
 | Tab agente | `/agents/[slug]`, tab Panoramica/Competenze con install/toggle |
 | Dashboard | sezione "Competenze installate" (stato, ultimo uso, attivazioni, successo) |
 | Runtime | progressive disclosure nel system prompt + log `skill_runs` |
@@ -56,7 +57,9 @@ La migration `supabase/schema-skills-separation.sql` è **additiva** e va applic
 dopo `schema-skills.sql`:
 
 ```
-psql "$DATABASE_URL" -f supabase/schema-skills.sql -f supabase/schema-skills-separation.sql
+psql "$DATABASE_URL" -f supabase/schema-skills.sql \
+  -f supabase/schema-skills-separation.sql \
+  -f supabase/schema-skills-agent-target.sql
 ```
 
 Aggiunge a `skills`:
@@ -79,6 +82,21 @@ Il contratto TypeScript è in `src/lib/skills/domain.ts` (`SkillScope`,
 `SkillStatus`, `canReadSkill`, `canWriteSkill`). La Fase 2 collega upload e
 runtime a queste colonne; fino ad allora la produzione continua a usare il
 catalogo statico.
+
+### Target delle skill personali
+
+La migration `supabase/schema-skills-agent-target.sql` aggiunge `agent_target` e
+`agent_slug`. Le skill già presenti restano installabili come prima (`installed`).
+Quando crea o carica una nuova skill, l'utente può scegliere:
+
+- **Tutti i miei agenti** (`all`): la skill privata entra automaticamente nel
+  runtime di tutti gli agenti dell'account, inclusi quelli aggiunti in futuro.
+- **Un agente specifico** (`agent`): la skill privata entra solo nel runtime
+  dello slug scelto; il server verifica che l'utente possieda quell'agente.
+
+La scelta non cambia lo scope `user`: nessuna skill creata da un utente diventa
+pubblica o visibile ad altri account. Anche il modulo guidato e l'upload ZIP
+passano dallo stesso validatore server-side.
 
 ### Fase 2–5 — corpo, visibilità, connettori, UI
 

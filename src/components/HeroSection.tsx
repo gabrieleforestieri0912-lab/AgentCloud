@@ -519,7 +519,7 @@ export default function HeroSection() {
  // scorre internamente sugli schermi bassi invece di allungare la sezione.
  return (
  <section
- className={`relative overflow-hidden px-4 sm:px-6 flex items-center justify-center ${
+ className={`hero-section relative overflow-hidden px-4 sm:px-6 flex items-center justify-center ${
  hasMessages
  ? "h-dvh py-6 sm:py-10 lg:py-12"
  // A riposo la sezione può superare il viewport: con un'altezza
@@ -657,7 +657,7 @@ export default function HeroSection() {
  precedente aggiungeva una seconda barra e nascondeva il
  contesto della risposta. */}
  <div
- className={`o3d-input bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40`}
+ className="bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}

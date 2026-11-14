@@ -9,7 +9,7 @@
  * reale, come nella hero).
  *
  * Il composer è lo stesso della hero, pezzo per pezzo: stessa scatola di
- * vetro 3D (`o3d-input`), stesso campo, stesso bottone di invio, stessi
+ * vetro, stesso campo, stesso bottone di invio, stessi
  * allegati. Cambia solo il colore del pannello che lo contiene.
  *
  * Lo sfondo è il cielo azzurro del brand con la costellazione di nodi del
@@ -159,7 +159,7 @@ export default function TryAgentSection() {
        onDragOver={attach.onDragOver}
        onDragLeave={attach.onDragLeave}
        onDrop={attach.makeDrop(attachLabels)}
-       className="o3d-input bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
+       className="bg-neutral-900/60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
       >
        <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
        <div

@@ -28,6 +28,10 @@ export type SaveOutcome =
   | { ok: true; slug: string; renamed: boolean }
   | { ok: false; error: string; reason: "schema" | "write" };
 
+export type SkillAgentTarget =
+  | { target: "installed" | "all"; agentSlug?: null }
+  | { target: "agent"; agentSlug: string };
+
 type AttemptOutcome =
   | { ok: true }
   | { ok: false; conflict: boolean; error: string; reason: "schema" | "write" };
@@ -46,6 +50,7 @@ export async function saveUserSkill(
   admin: AdminClient,
   accountId: string,
   skill: ValidatedSkill,
+  assignment: SkillAgentTarget = { target: "installed" },
 ): Promise<SaveOutcome> {
   const body = normalizeSkillBody(skill.body);
   // Il validatore ha già imposto il limite in byte sul file; il corpo
@@ -69,18 +74,24 @@ export async function saveUserSkill(
     account_id: accountId,
   };
 
-  // Campi della Fase 1: presenti solo se la migration è stata applicata.
-  const phase1 = {
+  // Campi delle migration Skills: la scrittura deve fallire se il corpo o il
+  // target non sono persistibili, altrimenti l'agente mostrerebbe una skill vuota.
+  const skillFields = {
     body_md: body,
     content_hash: contentHash,
     scope: "user",
     status: "published",
     created_by: accountId,
+    agent_target: assignment.target,
+    agent_slug: assignment.target === "agent" ? assignment.agentSlug : null,
   };
 
   /** UPDATE di una riga già dell'utente. */
   async function updateRow(id: string): Promise<AttemptOutcome> {
-    const { error } = await admin.from("skills").update(phase1).eq("id", id);
+    const { error } = await admin
+      .from("skills")
+      .update({ ...base, ...skillFields })
+      .eq("id", id);
     if (!error) return { ok: true };
     if (!isMissingColumnError(error)) {
       return { ok: false, conflict: false, error: error.message, reason: "write" };
@@ -88,7 +99,8 @@ export async function saveUserSkill(
     return {
       ok: false,
       conflict: false,
-      error: "skills.body_md non esiste: applica supabase/schema-skills-separation.sql",
+      error:
+        "Lo schema Skills non è aggiornato: applica supabase/schema-skills-separation.sql e supabase/schema-skills-agent-target.sql",
       reason: "schema",
     };
   }
@@ -99,7 +111,7 @@ export async function saveUserSkill(
   ): Promise<AttemptOutcome> {
     const insert = {
       ...base,
-      ...phase1,
+      ...skillFields,
       slug,
       downloads: 0,
       published_at: new Date().toISOString(),
@@ -110,7 +122,8 @@ export async function saveUserSkill(
       return {
         ok: false,
         conflict: false,
-        error: "skills.body_md non esiste: applica supabase/schema-skills-separation.sql",
+        error:
+          "Lo schema Skills non è aggiornato: applica supabase/schema-skills-separation.sql e supabase/schema-skills-agent-target.sql",
         reason: "schema",
       };
     }

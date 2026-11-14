@@ -33,6 +33,7 @@ import {
 import BrandLogo from "@/components/BrandLogo";
 import SkillIcon from "./SkillIcon";
 import { RiskBadge, type RiskDict } from "./PluginsCatalog";
+import type { AccountSkillForAgent } from "@/lib/skills/state";
 
 /** Plugin raccomandato, già risolto lato server. */
 export type AgentPlugin = {
@@ -97,6 +98,10 @@ type Dict = RiskDict & {
  arriving: string;
  toggleError: string;
  enabledSkills: string;
+ accountSkillsTitle: string;
+ accountSkillsBody: string;
+ accountSkillGlobal: string;
+ accountSkillThisAgent: string;
 };
 
 export default function AgentSkillsTab({
@@ -104,12 +109,14 @@ export default function AgentSkillsTab({
  plugins,
  connected,
  signedIn,
+ accountSkills,
  dict,
 }: {
  agentSlug: string;
  plugins: AgentPlugin[];
  connected: ConnectedMap;
  signedIn: boolean;
+ accountSkills: AccountSkillForAgent[];
  dict: Dict;
 }) {
  const [items, setItems] = useState(plugins);
@@ -226,7 +233,7 @@ export default function AgentSkillsTab({
  setBusy(null);
  }
 
- if (items.length === 0) {
+ if (items.length === 0 && accountSkills.length === 0) {
  return (
  <div className="rounded-2xl border border-white/5 surface-raised p-10 text-center">
  <p className="text-base font-bold text-[var(--ink)]">{dict.noRecommended}</p>
@@ -243,6 +250,40 @@ export default function AgentSkillsTab({
 
  return (
  <div>
+ {accountSkills.length > 0 && (
+ <section className="mb-5 rounded-2xl border border-white/5 surface-raised p-5">
+ <h3 className="font-bold text-[var(--ink)]">{dict.accountSkillsTitle}</h3>
+ <p className="mt-1 text-sm leading-6 text-[var(--ink-muted)]">{dict.accountSkillsBody}</p>
+ <ul className="mt-3 divide-y divide-white/5">
+ {accountSkills.map((skill) => (
+ <li key={skill.slug} className="py-3 first:pt-0 last:pb-0">
+ <div className="flex flex-wrap items-center gap-2">
+ <p className="text-sm font-bold text-[var(--ink)]">{skill.name}</p>
+ <RiskBadge risk={skill.risk_level} dict={dict} />
+ <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+ {skill.agent_target === "all" ? dict.accountSkillGlobal : dict.accountSkillThisAgent}
+ </span>
+ </div>
+ <p className="mt-1 text-xs leading-5 text-[var(--ink-faint)]">{skill.description}</p>
+ </li>
+ ))}
+ </ul>
+ </section>
+ )}
+
+ {items.length === 0 ? (
+ <div className="rounded-2xl border border-white/5 surface-raised p-6 text-center">
+ <p className="text-sm font-bold text-[var(--ink)]">{dict.noRecommended}</p>
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">{dict.noRecommendedBody}</p>
+ <Link
+ href="/skills"
+ className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ >
+ <Sparkles size={14} /> {dict.detail}
+ </Link>
+ </div>
+ ) : (
+ <>
  <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
  <div>
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
@@ -514,6 +555,8 @@ export default function AgentSkillsTab({
  );
  })}
  </div>
+ )}
+ </>
  )}
  </div>
  );

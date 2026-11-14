@@ -15,6 +15,69 @@ export type InstalledSkillState = {
   enabled: boolean;
 };
 
+export type AccountSkillForAgent = {
+  slug: string;
+  name: string;
+  description: string;
+  risk_level: string;
+  agent_target: "all" | "agent";
+  agent_slug: string | null;
+};
+
+/** Skill personali applicate automaticamente all'agente corrente. */
+export async function getAccountSkillsForAgent(
+  accountId: string | null,
+  agentSlug: string,
+): Promise<AccountSkillForAgent[]> {
+  if (!accountId) return [];
+
+  const admin = createAdminClient();
+  if (!admin) return [];
+
+  const [global, specific] = await Promise.all([
+    admin
+      .from("skills")
+      .select("slug, name, description, risk_level, agent_target, agent_slug")
+      .eq("account_id", accountId)
+      .eq("owner", "user")
+      .eq("status", "published")
+      .eq("agent_target", "all"),
+    admin
+      .from("skills")
+      .select("slug, name, description, risk_level, agent_target, agent_slug")
+      .eq("account_id", accountId)
+      .eq("owner", "user")
+      .eq("status", "published")
+      .eq("agent_target", "agent")
+      .eq("agent_slug", agentSlug),
+  ]);
+  const error = global.error ?? specific.error;
+  if (error) {
+    console.error("Error fetching account skills for agent:", error);
+    return [];
+  }
+
+  const { data: disabledRows, error: disabledError } = await admin
+    .from("installed_skills")
+    .select("skills(slug)")
+    .eq("account_id", accountId)
+    .eq("agent_instance_id", agentSlug)
+    .eq("enabled", false);
+  if (disabledError) {
+    console.error("Error checking disabled account skills:", disabledError);
+    return [];
+  }
+  const disabledSlugs = new Set(
+    ((disabledRows ?? []) as unknown as Array<{ skills: { slug: string } | null }>)
+      .map((row) => row.skills?.slug)
+      .filter((slug): slug is string => Boolean(slug)),
+  );
+  return [
+    ...((global.data ?? []) as AccountSkillForAgent[]),
+    ...((specific.data ?? []) as AccountSkillForAgent[]),
+  ].filter((skill) => !disabledSlugs.has(skill.slug));
+}
+
 export async function getInstalledSkillsState(
   accountId: string | null,
   agentSlug: string,

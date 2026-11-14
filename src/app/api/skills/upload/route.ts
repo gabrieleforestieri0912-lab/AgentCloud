@@ -3,7 +3,9 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readSkillZip } from "@/lib/skills/unzip";
 import { formatIssues } from "@/lib/skills/validate";
-import { saveUserSkill } from "@/lib/skills/save";
+import { saveUserSkill, type SkillAgentTarget } from "@/lib/skills/save";
+import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
+import { AGENT_RUNTIME } from "@/lib/agents/registry";
 
 /**
  * POST /api/skills/upload
@@ -32,6 +34,9 @@ export async function POST(req: Request) {
   }
 
   let buffer: ArrayBuffer;
+  let assignment: SkillAgentTarget = { target: "installed" };
+  let target: FormDataEntryValue | null;
+  let agentSlug: FormDataEntryValue | null;
   try {
     const form = await req.formData();
     const file = form.get("file");
@@ -42,11 +47,31 @@ export async function POST(req: Request) {
       );
     }
     buffer = await file.arrayBuffer();
+    target = form.get("agent_target");
+    agentSlug = form.get("agent_slug");
   } catch {
     return NextResponse.json(
       { error: "Richiesta non valida: il body deve essere multipart con un campo `file`." },
       { status: 400 },
     );
+  }
+
+  if (target === "all") {
+    if (agentSlug && agentSlug !== "") {
+      return NextResponse.json({ error: "Global skills cannot specify an agent" }, { status: 400 });
+    }
+    assignment = { target: "all" };
+  } else if (target === "agent" && typeof agentSlug === "string" && agentSlug) {
+    if (!AGENT_RUNTIME[agentSlug]) {
+      return NextResponse.json({ error: "Agent not found" }, { status: 404 });
+    }
+    const owned = await getOwnedAgentSlugs(user.id, user);
+    if (!owned.includes(agentSlug)) {
+      return NextResponse.json({ error: "Agent not accessible" }, { status: 403 });
+    }
+    assignment = { target: "agent", agentSlug };
+  } else if (target !== null) {
+    return NextResponse.json({ error: "Invalid agent target" }, { status: 400 });
   }
 
   const unzipped = await readSkillZip(buffer);
@@ -59,7 +84,7 @@ export async function POST(req: Request) {
 
   const { skill, files, issues, pluginSlug } = unzipped.result;
 
-  const saved = await saveUserSkill(admin, user.id, skill);
+  const saved = await saveUserSkill(admin, user.id, skill, assignment);
   if (!saved.ok) {
     if (saved.reason === "schema") {
       // Il corpo non è persistibile: meglio rifiutare che salvare una skill
@@ -68,7 +93,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error:
-            "Il database non è ancora pronto per le competenze: applica supabase/schema-skills-separation.sql e riprova.",
+            "Il database non è ancora pronto per le competenze: applica supabase/schema-skills-separation.sql e supabase/schema-skills-agent-target.sql e riprova.",
         },
         { status: 503 },
       );
@@ -79,7 +104,14 @@ export async function POST(req: Request) {
 
   return NextResponse.json(
     {
-      skill: { ...skill, slug: saved.slug, risk_level: skill.risk, scope: "user" },
+      skill: {
+        ...skill,
+        slug: saved.slug,
+        risk_level: skill.risk,
+        scope: "user",
+        agent_target: assignment.target,
+        agent_slug: assignment.target === "agent" ? assignment.agentSlug : null,
+      },
       files,
       warnings: formatIssues(issues),
       pluginSlug,

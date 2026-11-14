@@ -3,8 +3,8 @@
 /**
  * Sezione "integrazioni" — un pannello unico, pinnato mentre si scorre.
  *
- * Il pannello contiene tutto: a sinistra il titolo, la descrizione e i tre
- * punti con la linea che si illumina man mano che il passo cambia; a destra
+ * Il pannello contiene tutto: a sinistra il titolo, la descrizione e i punti
+ * con la linea che si illumina man mano che il passo cambia; a destra
  * il muro delle app, dove i loghi del gruppo del passo attivo sono accesi e
  * gli altri restano in penombra.
  *
@@ -13,8 +13,8 @@
  * `integrations-panel`).
  *
  * La meccanica di scroll è quella di "come funziona": il track è alto
- * `punti × 70vh` e il pannello è `sticky`, così resta fermo mentre i tre
- * punti si susseguono.
+ * `punti × 70vh` e il pannello è `sticky`, così resta fermo mentre i punti
+ * si susseguono.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -162,7 +162,7 @@ export default function IntegrationsSection() {
  return (
  <section id="integrations" className="relative isolate">
  {/* Track: la sua altezza è la corsa dello scroll; il pannello dentro è
-     `sticky`, quindi resta fermo mentre i tre punti si accendono. */}
+     `sticky`, quindi resta fermo mentre i punti si accendono. */}
  <div
   ref={trackRef}
   className="integrations-track relative"
@@ -176,7 +176,7 @@ export default function IntegrationsSection() {
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[260px] w-full opacity-70" />
 
  <div className="relative grid items-center gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
- {/* Colonna di sinistra: il titolo e i tre punti. */}
+ {/* Colonna di sinistra: il titolo e i punti. */}
  <div>
  <motion.div {...reveal(16, 0.5)}>
  <h2 className="text-[26px] font-bold leading-tight tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.1]">
@@ -192,8 +192,8 @@ export default function IntegrationsSection() {
  </p>
  </motion.div>
 
- {/* I tre punti: la linea sotto il titolo si illumina con lo scroll. */}
- <ol className="mt-5 space-y-4 sm:mt-10 sm:space-y-7">
+ {/* I punti si attivano con lo scroll; la descrizione appare solo su quello attivo. */}
+ <ol className="mt-5 space-y-3 sm:mt-8 sm:space-y-4 lg:space-y-5">
  {points.map((point, idx) => {
   const isActive = idx === active;
   return (
@@ -223,14 +223,16 @@ export default function IntegrationsSection() {
   progress={scrollYProgress}
   />
 
+  <div className="mt-1.5 min-h-10 sm:mt-2">
+  {isActive && (
   <p
-  className={`mt-2.5 hidden text-sm leading-6 transition-opacity sm:block ${
-  isActive ? "opacity-100" : "opacity-70"
-  }`}
+  className="line-clamp-2 text-xs leading-5 sm:text-sm sm:leading-5"
   style={{ color: "var(--integ-muted)" }}
   >
   {point.desc}
   </p>
+  )}
+  </div>
   </li>
   );
  })}

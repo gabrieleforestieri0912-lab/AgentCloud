@@ -44,6 +44,8 @@ export type SkillListResult = {
 
 const PHASE1_LIST_COLUMNS =
   "id, slug, name, description, version, locale, owner, scope, status, risk_level, permissions, downloads, created_at, account_id";
+const PHASE2_LIST_COLUMNS =
+  `${PHASE1_LIST_COLUMNS}, agent_target, agent_slug`;
 const LEGACY_LIST_COLUMNS =
   "id, slug, name, description, version, locale, owner, risk_level, permissions, downloads, created_at, account_id";
 
@@ -87,13 +89,19 @@ export async function listSkillRows(
     return builder;
   };
 
-  const full = await run(PHASE1_LIST_COLUMNS);
+  const full = await run(PHASE2_LIST_COLUMNS);
   let data = (full.data ?? []) as unknown as SkillRow[];
   if (full.error) {
     if (!isMissingColumnError(full.error)) return null;
-    const legacy = await run(LEGACY_LIST_COLUMNS);
-    if (legacy.error) return null;
-    data = (legacy.data ?? []) as unknown as SkillRow[];
+    const phase1 = await run(PHASE1_LIST_COLUMNS);
+    if (!phase1.error) {
+      data = (phase1.data ?? []) as unknown as SkillRow[];
+    } else {
+      if (!isMissingColumnError(phase1.error)) return null;
+      const legacy = await run(LEGACY_LIST_COLUMNS);
+      if (legacy.error) return null;
+      data = (legacy.data ?? []) as unknown as SkillRow[];
+    }
   }
 
   // Difesa in profondità: il filtro SQL è per `owner`, la regola di dominio per
