@@ -33,7 +33,7 @@ export default function CommandCopy({
  };
 
  return (
- <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/60 p-3.5">
+ <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 overlay-soft p-3.5">
  <div className="min-w-0 flex-1">
  {label && (
  <div className="text-[11px] font-bold text-[var(--ink-faint)]">
@@ -48,7 +48,7 @@ export default function CommandCopy({
  type="button"
  onClick={copy}
  aria-label={copied ? dict.common.copied : dict.common.copy}
- className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-white/5 px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:bg-white/10"
+ className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg surface-tint px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:surface-tint-soft-hover"
  >
  {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
  <span>{copied ? dict.common.copied : dict.common.copy}</span>

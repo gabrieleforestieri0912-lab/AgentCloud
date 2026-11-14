@@ -110,8 +110,8 @@ export default async function DashboardIntegrationsPage({
  // connettore aggiunto dimenticava di aggiornare.
  const total = availableApps.length;
  return (
- <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
- <div className="hidden h-2 flex-1 overflow-hidden rounded-full bg-white/10 sm:block">
+ <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/10 surface-tint-faint px-4 py-3">
+ <div className="hidden h-2 flex-1 overflow-hidden rounded-full surface-tint-soft sm:block">
  {/* Solo transform: animare `width` su una barra provoca
  layout, quindi non è animabile via GPU. */}
  <div
@@ -122,7 +122,7 @@ export default async function DashboardIntegrationsPage({
  <p className="text-sm font-semibold text-[var(--ink)]">
  {connectedCount === 0 ? "Inizia dal primo: scegli un'app qui sotto e clicca Connetti — 2 minuti, senza codice." : connectedCount < total ? `${connectedCount} di ${total} connesse · prossimo: clicca Connetti sulla prossima card` : "Tutte connesse — prova gli agenti in chat."}
  </p>
- <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold text-[var(--ink)]">{connectedCount}/{total}</span>
+ <span className="shrink-0 rounded-full surface-tint-soft px-2.5 py-1 text-xs font-bold text-[var(--ink)]">{connectedCount}/{total}</span>
  </div>
  );
  })()}
@@ -134,7 +134,7 @@ export default async function DashboardIntegrationsPage({
  sp.status === "connected"
  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
  : sp.status === "disconnected"
- ? "border-white/10 bg-white/5 text-neutral-300"
+ ? "border-white/10 surface-tint text-neutral-300"
  : "border-amber-500/30 bg-amber-500/10 text-amber-300"
  }`}
  >
@@ -172,7 +172,7 @@ export default async function DashboardIntegrationsPage({
  </div>
  <Link
  href="/plugins"
- className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
+ className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
  >
  {skillDict.browsePlugins}
  <ArrowRight size={13} aria-hidden />
@@ -207,7 +207,7 @@ export default async function DashboardIntegrationsPage({
  </div>
  <Link
  href="/skills"
- className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
+ className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
  >
  {skillDict.browseSkills}
  <ArrowRight size={13} aria-hidden />

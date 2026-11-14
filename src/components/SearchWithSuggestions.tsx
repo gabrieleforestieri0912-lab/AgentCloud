@@ -251,7 +251,7 @@ export default function SearchWithSuggestions({
  <ul
  id={id ? `${id}-suggestions` : undefined}
  role="listbox"
- className="absolute start-0 end-0 top-full z-panel mt-2 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/95 shadow-2xl shadow-black/40 backdrop-blur"
+ className="absolute start-0 end-0 top-full z-panel mt-2 overflow-hidden rounded-xl border border-white/10 surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur"
  >
  {ranked.map((s, i) => {
  const isActive = i === activeIndex;
@@ -267,7 +267,7 @@ export default function SearchWithSuggestions({
  onMouseDown={(e) => e.preventDefault()}
  onClick={() => accept(s)}
  className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 text-start text-sm transition-colors ${
- isActive ? "bg-brand-500/15" : "hover:bg-white/5"
+ isActive ? "bg-brand-500/15" : "hover:surface-tint-hover"
  }`}
  >
  <Search
@@ -282,7 +282,7 @@ export default function SearchWithSuggestions({
  <Highlighted text={s.label} tokens={tokens} />
  </span>
  {s.hint ? (
- <span className="shrink-0 rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
+ <span className="shrink-0 rounded-full surface-tint px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {s.hint}
  </span>
  ) : null}

@@ -164,7 +164,7 @@ export default function IntegrationsGrid({
  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 focus-visible:outline-none ${
  category === null
  ? "bg-brand-500 text-white"
- : "bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+ : "surface-tint text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
  }`}
  >
  {ig.allCategories}
@@ -178,7 +178,7 @@ export default function IntegrationsGrid({
  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 focus-visible:outline-none ${
  category === c
  ? "bg-brand-500 text-white"
- : "bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+ : "surface-tint text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
  }`}
  >
  {c}
@@ -198,7 +198,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-1 font-bold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="inline-flex items-center gap-1 rounded-full surface-tint px-2.5 py-1 font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  <X size={12} aria-hidden="true" />
  {ig.clearFilters}
@@ -230,7 +230,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="mt-3 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="mt-3 rounded-full border border-white/10 surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  {ig.clearFilters}
  </button>
@@ -311,9 +311,9 @@ export default function IntegrationsGrid({
  ) : (
  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
  {filteredComingSoon.map((app) => (
- <div key={app.brand} className="rounded-xl border border-white/5 bg-neutral-900/40 p-4">
+ <div key={app.brand} className="rounded-xl border border-white/5 surface-glass-40 p-4">
  <div className="flex items-center gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 surface-tint">
  <BrandLogo slug={app.brand} size={24} />
  </span>
  <div className="min-w-0">
@@ -322,7 +322,7 @@ export default function IntegrationsGrid({
  </div>
  </div>
  <p className="mt-2 text-xs leading-5 text-[var(--ink-faint)] line-clamp-2">{getIntegrationDescription(app.description, locale)}</p>
- <span className="mt-3 inline-flex rounded-full bg-white/5 px-2 py-1 text-[10px] font-bold text-[var(--ink-faint)]">
+ <span className="mt-3 inline-flex rounded-full surface-tint px-2 py-1 text-[10px] font-bold text-[var(--ink-faint)]">
  {ig.comingSoon}
  </span>
  </div>

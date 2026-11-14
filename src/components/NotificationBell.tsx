@@ -435,7 +435,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </button>
 
  {open && (
- <div className="absolute end-0 top-full mt-2 z-modal w-80 rounded-xl border border-white/10 bg-neutral-950 p-3 shadow-xl shadow-black/40 animate-fade-in-up">
+ <div className="absolute end-0 top-full mt-2 z-modal w-80 rounded-xl border border-white/10 surface-base p-3 shadow-xl shadow-black/40 animate-fade-in-up">
  <div className="mb-2 flex items-center justify-between px-1">
  <span className="text-sm font-bold text-[var(--ink)]">
  {dict.notifications.title}
@@ -460,7 +460,7 @@ export default function NotificationBell({ className }: { className?: string } =
  aria-selected={filter === f}
  onClick={() => setFilter(f)}
  className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
- filter === f ? "bg-white text-neutral-900" : "text-neutral-400 hover:text-white hover:bg-white/5"
+ filter === f ? "bg-white text-neutral-900" : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  {f === "all" ? dict.notifications.filterAll : dict.notifications.filterUnread}
@@ -485,14 +485,14 @@ export default function NotificationBell({ className }: { className?: string } =
  if (!n.read) markRead([n.id]);
  setOpen(false);
  }}
- className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-white/5"
+ className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:surface-tint-hover"
  >
  <ActionIcon kind={n.kind} />
  <span className="min-w-0 flex-1">
  <span className="block text-sm leading-5 text-neutral-300">
  {actionMessage(n)}
  {n.count > 1 && (
- <span className="ms-1.5 rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-200">
+ <span className="ms-1.5 rounded-full surface-tint-soft px-1.5 py-0.5 text-[10px] font-bold text-neutral-200">
  ×{n.count}
  </span>
  )}
@@ -521,7 +521,7 @@ export default function NotificationBell({ className }: { className?: string } =
  <Link
  href="/dashboard"
  onClick={() => setOpen(false)}
- className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-white/5"
+ className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:surface-tint-hover"
  >
  <span
  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
@@ -562,7 +562,7 @@ export default function NotificationBell({ className }: { className?: string } =
  markRead([n.id]);
  setToasts((prev) => prev.filter((t) => t.id !== n.id));
  }}
- className="flex items-start gap-3 rounded-xl border border-white/10 bg-neutral-900/95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
+ className="flex items-start gap-3 rounded-xl border border-white/10 surface-glass-95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
  >
  <ActionIcon kind={n.kind} />
  <span className="min-w-0 flex-1 text-sm leading-5 text-neutral-200">

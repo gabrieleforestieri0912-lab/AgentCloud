@@ -43,7 +43,7 @@ export default async function RunsPage() {
  </header>
 
  {runs.length === 0 ? (
- <div className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] px-6 py-14 text-center">
+ <div className="rounded-2xl border border-dashed border-white/[0.12] surface-tint-faint px-6 py-14 text-center">
  <p className="text-sm font-semibold text-neutral-300">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
@@ -52,14 +52,14 @@ export default async function RunsPage() {
  {runs.map((run) => (
  <li
  key={run.id}
- className="rounded-2xl border border-white/[0.08] bg-neutral-900/50 p-5 transition-colors hover:border-white/[0.14]"
+ className="rounded-2xl border border-white/[0.08] surface-glass-50 p-5 transition-colors hover:border-white/[0.14]"
  >
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-2">
  <RunsStatusBadge status={run.status} label={runStatusLabel(t, run.status)} />
  <span className="text-sm font-semibold text-[var(--ink)]">{run.agent_slug}</span>
- <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+ <span className="rounded-full surface-tint-muted px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  {run.trigger === "manual"
  ? t.triggerManual
  : run.trigger === "schedule"

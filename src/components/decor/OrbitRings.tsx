@@ -116,7 +116,7 @@ export default function OrbitRings({
               return (
                 <span
                   key={brand}
-                  className="absolute grid place-items-center rounded-full border border-white/10 bg-neutral-950/70 backdrop-blur-sm"
+                  className="absolute grid place-items-center rounded-full border border-white/10 surface-veil-70 backdrop-blur-sm"
                   style={{
                     insetInlineStart: `${left}%`,
                     top: `${top}%`,

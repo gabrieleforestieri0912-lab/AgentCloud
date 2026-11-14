@@ -211,7 +211,7 @@ export default function SettingsDialog({
  ];
 
  const toggleBase =
- "relative h-6 w-11 shrink-0 rounded-full transition-colors bg-neutral-700 data-[on=true]:bg-brand-500";
+ "relative h-6 w-11 shrink-0 rounded-full transition-colors chip data-[on=true]:bg-brand-500";
  const toggleKnob =
  "absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors";
 
@@ -222,7 +222,7 @@ export default function SettingsDialog({
  aria-label={dict.chat.close}
  tabIndex={-1}
  onClick={onClose}
- className="absolute inset-0 cursor-default bg-black/60 backdrop-blur-sm"
+ className="absolute inset-0 cursor-default overlay-soft backdrop-blur-sm"
  />
  <div
  ref={panelRef}
@@ -241,7 +241,7 @@ export default function SettingsDialog({
  type="button"
  onClick={onClose}
  aria-label={dict.chat.close}
- className="shrink-0 rounded-lg p-1.5 text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="shrink-0 rounded-lg p-1.5 text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={16} aria-hidden />
  </button>
@@ -263,8 +263,8 @@ export default function SettingsDialog({
  onClick={() => setTab(id)}
  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] font-semibold transition-colors ${
  active
- ? "bg-white/[0.08] text-white"
- : "text-neutral-400 hover:bg-white/[0.05] hover:text-white"
+ ? "surface-tint-muted text-white"
+ : "text-neutral-400 hover:surface-tint-hair-hover hover:text-white"
  }`}
  >
  <Icon size={15} className="shrink-0 text-[var(--ink-muted)]" aria-hidden />
@@ -297,12 +297,12 @@ export default function SettingsDialog({
  className={`flex items-center gap-3 rounded-xl border p-3.5 text-start transition-colors ${
  active
  ? "border-brand-500 bg-brand-500/10"
- : "border-white/5 bg-neutral-800 hover:bg-neutral-700/60"
+ : "border-white/5 surface-sunken hover:bg-neutral-700/60"
  }`}
  >
  <span
  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
- active ? "bg-brand-500 text-white" : "bg-white/5 text-neutral-400"
+ active ? "bg-brand-500 text-white" : "surface-tint text-neutral-400"
  }`}
  >
  <Icon size={16} />
@@ -336,7 +336,7 @@ export default function SettingsDialog({
  className={`flex items-center justify-between gap-2 rounded-xl border p-3 text-start text-sm font-bold transition-colors ${
  active
  ? "border-brand-500 bg-brand-500/10 text-white"
- : "border-white/5 bg-neutral-800 text-neutral-300 hover:bg-neutral-700/60"
+ : "border-white/5 surface-sunken text-neutral-300 hover:bg-neutral-700/60"
  }`}
  >
  <span className="min-w-0 truncate">
@@ -352,7 +352,7 @@ export default function SettingsDialog({
 
  {tab === "notifications" && (
  <section className="space-y-3">
- <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-neutral-800 p-3.5">
+ <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 surface-sunken p-3.5">
  <span className="min-w-0">
  <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsEmailNotif}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsEmailNotifDesc}</span>
@@ -367,7 +367,7 @@ export default function SettingsDialog({
  <span className={`${toggleKnob} ${emailNotif ? "start-5" : "left-0.5"}`} />
  </button>
  </label>
- <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-neutral-800 p-3.5">
+ <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 surface-sunken p-3.5">
  <span className="min-w-0">
  <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsProductUpdates}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsProductUpdatesDesc}</span>
@@ -385,7 +385,7 @@ export default function SettingsDialog({
 
  {/* Notifiche per categoria agente: persistite via API */}
  {notifPrefs !== null && (
- <div className="rounded-xl border border-white/5 bg-neutral-800 p-3.5">
+ <div className="rounded-xl border border-white/5 surface-sunken p-3.5">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.notifications.prefsTitle}</p>
  <p className="text-xs text-[var(--ink-faint)]">{dict.notifications.prefsDesc}</p>
  <div className="mt-2 space-y-0.5">
@@ -416,7 +416,7 @@ export default function SettingsDialog({
 
  {tab === "privacy" && (
  <section className="space-y-3">
- <div className="rounded-xl border border-white/5 bg-neutral-800">
+ <div className="rounded-xl border border-white/5 surface-sunken">
  <p className="p-3.5 pb-2 text-sm font-bold text-[var(--ink)]">{dict.chat.settingsPrivacy}</p>
  <p className="px-3.5 pb-3 text-xs text-[var(--ink-faint)]">{dict.chat.settingsPrivacyDesc}</p>
  <div className="flex flex-wrap gap-2 px-3.5 pb-3.5">
@@ -424,7 +424,7 @@ export default function SettingsDialog({
  href="/privacy"
  target="_blank"
  rel="noreferrer"
- className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
+ className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  Privacy
  </Link>
@@ -432,19 +432,19 @@ export default function SettingsDialog({
  href="/terms"
  target="_blank"
  rel="noreferrer"
- className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
+ className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  {dict.chat.settingsTerms}
  </Link>
  <Link
  href="/account"
- className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
+ className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  Account
  </Link>
  </div>
  </div>
- <div className="rounded-xl border border-white/5 bg-neutral-800">
+ <div className="rounded-xl border border-white/5 surface-sunken">
  <p className="p-3.5 pb-2 text-sm font-bold text-[var(--ink)]">{dict.chat.settingsData}</p>
  <p className="px-3.5 pb-3 text-xs text-[var(--ink-faint)]">{dict.chat.settingsDataExportDesc}</p>
  <div className="flex flex-wrap items-center gap-2 px-3.5 pb-3.5">
@@ -453,7 +453,7 @@ export default function SettingsDialog({
  onClick={handleExport}
  disabled={exporting}
  aria-busy={exporting}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+ className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-60"
  >
  {exporting ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
  {exporting ? dict.chat.settingsExporting : dict.chat.settingsExportData}

@@ -56,10 +56,10 @@ export default function AppHeader({ subtitle }: AppHeaderProps) {
  // Header trasparente e sovrapposto: i bottoni fluttuanti in alto a destra.
  <header className="pointer-events-none sticky top-0 z-header -mb-14 flex h-14 items-start justify-end px-4 pt-3 sm:px-6">
  <div className="pointer-events-auto flex items-center gap-2">
- <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900/80 backdrop-blur-xl px-2 py-1 shadow-lg shadow-black/40">
- <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]" />
- <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]" />
- <div className="h-4 w-px bg-white/10 mx-0.5" />
+ <div className="flex items-center gap-1.5 rounded-full border border-white/10 surface-glass-80 backdrop-blur-xl px-2 py-1 shadow-lg shadow-black/40">
+ <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
+ <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
+ <div className="h-4 w-px surface-tint-soft mx-0.5" />
  <AccountMenu
  email={email}
  avatarUrl={avatarUrl}

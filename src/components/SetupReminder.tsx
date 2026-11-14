@@ -64,7 +64,7 @@ export default function SetupReminder({ show }: { show: boolean }) {
  type="button"
  onClick={dismiss}
  aria-label={copy.settings.reminderBanner.dismiss}
- className="rounded-full border border-white/10 p-2 text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"
+ className="rounded-full border border-white/10 p-2 text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <X size={12} />
  </button>

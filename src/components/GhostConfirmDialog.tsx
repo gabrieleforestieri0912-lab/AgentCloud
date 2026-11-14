@@ -10,7 +10,7 @@
  * definitivamente, senza possibilità di recupero.
  *
  * Stile coerente con gli altri modali della chat (overlay scuro, card
- * `bg-neutral-900`, bordi arrotondati). Accessibile: `role="dialog"`,
+ * `surface-raised`, bordi arrotondati). Accessibile: `role="dialog"`,
  * `aria-modal`, focus sul bottone principale, Esc e click sul backdrop chiudono.
  */
 import { useEffect, useRef } from "react";
@@ -62,7 +62,7 @@ export default function GhostConfirmDialog({
  <button
  type="button"
  aria-label={cancelLabel}
- className="absolute inset-0 cursor-default bg-black/60"
+ className="absolute inset-0 cursor-default overlay-soft"
  onClick={onCancel}
  />
  <div className="relative w-full max-w-md rounded-2xl border border-purple-500/20 surface-raised p-5 shadow-2xl shadow-black/60">
@@ -77,7 +77,7 @@ export default function GhostConfirmDialog({
  <button
  type="button"
  onClick={onCancel}
- className="flex-1 rounded-full border border-white/10 bg-white/5 px-3 py-2.5 text-sm font-bold text-neutral-300 hover:bg-white/10 transition-colors"
+ className="flex-1 rounded-full border border-white/10 surface-tint px-3 py-2.5 text-sm font-bold text-neutral-300 hover:surface-tint-soft-hover transition-colors"
  >
  {cancelLabel}
  </button>

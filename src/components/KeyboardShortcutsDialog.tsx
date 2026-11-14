@@ -60,7 +60,7 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  aria-label={dict.shortcuts.title}
  tabIndex={-1}
  onClick={onClose}
- className="absolute inset-0 cursor-default bg-black/60 backdrop-blur-sm"
+ className="absolute inset-0 cursor-default overlay-soft backdrop-blur-sm"
  />
  <div
  ref={panelRef}
@@ -79,7 +79,7 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  type="button"
  onClick={onClose}
  aria-label={dict.chat.close}
- className="shrink-0 rounded-lg p-1.5 text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="shrink-0 rounded-lg p-1.5 text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={16} aria-hidden />
  </button>
@@ -94,7 +94,7 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  {section.items.map((item) => (
  <div
  key={item.label}
- className="flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 hover:bg-white/[0.04]"
+ className="flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 hover:surface-tint-hair-hover"
  >
  <span className="min-w-0 truncate text-[13px] font-semibold text-neutral-200">
  {item.label}
@@ -103,7 +103,7 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  {item.keys.map((k) => (
  <kbd
  key={k}
- className="min-w-6 rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 text-center font-mono text-[11px] font-medium text-neutral-300"
+ className="min-w-6 rounded-md border border-white/10 surface-tint-muted px-1.5 py-0.5 text-center font-mono text-[11px] font-medium text-neutral-300"
  >
  {k}
  </kbd>

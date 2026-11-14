@@ -60,11 +60,11 @@ function RunsChart({
  const values = [6, 9, 4, 12, 7, 15, 11];
  const max = Math.max(...values);
  return (
- <div className="rounded-xl border border-white/5 bg-neutral-900/70 p-3">
+ <div className="rounded-xl border border-white/5 surface-glass-70 p-3">
  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
  <div className="flex items-center gap-2.5">
  <p className="text-sm font-bold text-[var(--ink)]">{title}</p>
- <span className="inline-flex items-center gap-1.5 rounded-full border border-white/5 bg-neutral-800 px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+ <span className="inline-flex items-center gap-1.5 rounded-full border border-white/5 surface-sunken px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  <span className="relative flex h-1.5 w-1.5">
  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-60" />
  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400" />
@@ -78,7 +78,7 @@ function RunsChart({
  </span>
  </div>
 
- <div className="flex h-[110px] items-end gap-1.5 rounded-lg bg-neutral-950/50 p-2.5">
+ <div className="flex h-[110px] items-end gap-1.5 rounded-lg surface-veil-50 p-2.5">
  {values.map((v, i) => (
  <div key={i} className="flex flex-1 flex-col items-center gap-1">
  <div
@@ -156,7 +156,7 @@ export default function DashboardSection() {
 
  <div className="grid gap-3 p-2 pt-4 lg:grid-cols-[200px_minmax(0,1fr)_260px] xl:grid-cols-[220px_minmax(0,1fr)_300px] 3xl:grid-cols-[240px_minmax(0,1fr)_340px]">
  {/* ── Sidebar — ora completamente riempita, visibile anche su mobile come preview fedele ── */}
- <aside className="flex flex-col rounded-xl border border-white/5 bg-neutral-800 p-3">
+ <aside className="flex flex-col rounded-xl border border-white/5 surface-sunken p-3">
  <div className="mb-5 flex items-center gap-2 px-1">
  <div className="relative h-7 w-7 overflow-hidden rounded-lg">
  <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="28px" />
@@ -174,7 +174,7 @@ export default function DashboardSection() {
  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
  active
  ? "border border-brand-500/20 bg-brand-500/10 text-brand-300 shadow-sm"
- : "text-neutral-400 hover:bg-white/[0.03] hover:text-white"
+ : "text-neutral-400 hover:surface-tint-quiet-hover hover:text-white"
  }`}
  >
  <Icon size={15} className="shrink-0" />
@@ -198,17 +198,17 @@ export default function DashboardSection() {
  </div>
  </nav>
  <div className="mt-auto space-y-3 pt-4">
- <div className="rounded-xl border border-white/5 bg-neutral-900/60 p-3">
+ <div className="rounded-xl border border-white/5 surface-glass-60 p-3">
  <div className="flex items-center justify-between text-[11px] font-bold text-[var(--ink-faint)]">
  <span>{ds.monthlyUsage}</span>
  <span className="text-[var(--ink)]">68%</span>
  </div>
- <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+ <div className="mt-2 h-1.5 overflow-hidden rounded-full surface-tint-soft">
  <div className="h-full w-[68%] rounded-full bg-linear-to-r from-brand-500 to-pink-500" />
  </div>
  <p className="mt-1.5 text-[11px] text-[var(--ink-faint)]">{ds.usageNote}</p>
  </div>
- <div className="flex items-center gap-2.5 rounded-xl border border-white/5 bg-neutral-900/40 p-2.5">
+ <div className="flex items-center gap-2.5 rounded-xl border border-white/5 surface-glass-40 p-2.5">
  <div className="h-8 w-8 rounded-full bg-brand-500/20 ring-1 ring-white/10" />
  <div className="min-w-0 flex-1">
  <p className="truncate text-xs font-bold text-[var(--ink)]">Admin</p>
@@ -227,7 +227,7 @@ export default function DashboardSection() {
  {ds.stats.map(([value, label]) => (
  <div
  key={label}
- className="rounded-xl border border-white/5 bg-neutral-800/80 p-3"
+ className="rounded-xl border border-white/5 surface-sunken-80 p-3"
  >
  <p className="text-[11px] font-bold text-[var(--ink-faint)]">
  {label}
@@ -243,7 +243,7 @@ export default function DashboardSection() {
  {ds.emptyStatsLabels.map((label) => (
  <div
  key={label}
- className="rounded-xl border border-dashed border-white/10 bg-neutral-800/40 p-3"
+ className="rounded-xl border border-dashed border-white/10 surface-sunken-40 p-3"
  >
  <p className="text-[11px] font-bold text-neutral-600">
  {label}
@@ -293,7 +293,7 @@ export default function DashboardSection() {
  return (
  <div
  key={name}
- className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-white/5 px-3 py-2.5 transition-colors last:border-b-0 hover:bg-white/[0.02] sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto]"
+ className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-white/5 px-3 py-2.5 transition-colors last:border-b-0 hover:surface-tint-faint-hover sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto]"
  >
  {/* Avatar + name */}
  <div
@@ -315,12 +315,12 @@ export default function DashboardSection() {
  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap ${
  active
  ? "bg-purple-500/15 text-purple-300"
- : "bg-neutral-800 text-neutral-400"
+ : "surface-sunken text-neutral-400"
  }`}
  >
  <span
  className={`h-1.5 w-1.5 rounded-full ${
- active ? "bg-purple-400" : "bg-neutral-500"
+ active ? "bg-purple-400" : "dot"
  }`}
  />
  {status}
@@ -330,7 +330,7 @@ export default function DashboardSection() {
  <p className="text-sm font-semibold text-neutral-300 whitespace-nowrap">
  {runs}
  </p>
- <div className="mt-1 hidden h-1 w-full overflow-hidden rounded-full bg-white/5 sm:block">
+ <div className="mt-1 hidden h-1 w-full overflow-hidden rounded-full surface-tint sm:block">
  <div
  className="h-full rounded-full bg-linear-to-r from-brand-500 to-pink-500"
  style={{ width: `${(runsNum / maxRuns) * 100}%` }}
@@ -363,7 +363,7 @@ export default function DashboardSection() {
  </div>
 
  {/* ── Recent activity feed ── */}
- <aside className="rounded-xl border border-white/5 bg-neutral-800 p-3">
+ <aside className="rounded-xl border border-white/5 surface-sunken p-3">
  <div className="mb-3 flex items-center gap-2">
  <Zap size={14} className="text-brand-400" />
  <p className="text-sm font-bold text-[var(--ink)]">{ds.recentActivity}</p>
@@ -385,7 +385,7 @@ export default function DashboardSection() {
  <Icon size={13} />
  </div>
  {idx < events.length - 1 && (
- <span className="mt-1 w-px flex-1 bg-white/5" />
+ <span className="mt-1 w-px flex-1 surface-tint" />
  )}
  </div>
  <div className="min-w-0 pb-1.5 group-last:pb-0">

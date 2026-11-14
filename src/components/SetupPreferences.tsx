@@ -122,7 +122,7 @@ export default function SetupPreferences({
  <select
  value={tone}
  onChange={(e) => handleTone(e.target.value)}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  <option value="">—</option>
  {TONES.map((t) => (
@@ -138,7 +138,7 @@ export default function SetupPreferences({
  <select
  value={language}
  onChange={(e) => handleLanguage(e.target.value)}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  <option value="">—</option>
  {LOCALES.map((l) => (

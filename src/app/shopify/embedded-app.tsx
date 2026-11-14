@@ -120,7 +120,7 @@ export default function EmbeddedApp({
  }, [embedded]);
 
  return (
- <main className="min-h-dvh bg-neutral-950 px-4 py-10 text-[var(--ink)] sm:px-6">
+ <main className="min-h-dvh surface-base px-4 py-10 text-[var(--ink)] sm:px-6">
  <div className="mx-auto max-w-2xl">
  <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-1 text-xs font-bold text-brand-300">
  {content.badge}
@@ -133,7 +133,7 @@ export default function EmbeddedApp({
  </p>
 
  {/* Stato della verifica */}
- <div className="mt-7 rounded-2xl border border-white/10 bg-neutral-900/70 p-5">
+ <div className="mt-7 rounded-2xl border border-white/10 surface-glass-70 p-5">
  {state.status === "checking" && (
  <div className="flex items-center gap-3 text-sm text-neutral-300">
  <Loader2 size={18} className="animate-spin text-brand-400" />
@@ -182,7 +182,7 @@ export default function EmbeddedApp({
  {content.verifiedText}
  </p>
  <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
- <div className="rounded-xl bg-white/[0.03] px-3 py-2">
+ <div className="rounded-xl surface-tint-quiet px-3 py-2">
  <dt className="text-xs text-[var(--ink-faint)]">
  {content.shopLabel}
  </dt>
@@ -190,7 +190,7 @@ export default function EmbeddedApp({
  {state.shopName || state.shop || shopParam}
  </dd>
  </div>
- <div className="rounded-xl bg-white/[0.03] px-3 py-2">
+ <div className="rounded-xl surface-tint-quiet px-3 py-2">
  <dt className="text-xs text-[var(--ink-faint)]">
  {content.userLabel}
  </dt>
@@ -204,12 +204,12 @@ export default function EmbeddedApp({
  </div>
 
  {/* Attivazione del widget: è l'embed dell'app (theme app extension). */}
- <div className="mt-6 rounded-2xl border border-white/10 bg-neutral-900/70 p-5">
+ <div className="mt-6 rounded-2xl border border-white/10 surface-glass-70 p-5">
  <h2 className="text-sm font-bold">{content.stepsTitle}</h2>
  <ol className="mt-3 space-y-2">
  {content.steps.map((step, i) => (
  <li key={step} className="flex gap-3 text-sm text-neutral-300">
- <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/5 text-[11px] font-bold text-neutral-300">
+ <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full surface-tint text-[11px] font-bold text-neutral-300">
  {i + 1}
  </span>
  <span className="leading-6">{step}</span>

@@ -165,7 +165,7 @@ function MenuPanel({
 
  return (
  <div
- className="min-w-[15rem] max-w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-white/10 bg-neutral-900/95 py-1 shadow-2xl shadow-black/50 backdrop-blur-xl"
+ className="min-w-[15rem] max-w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-white/10 surface-glass-95 py-1 shadow-2xl shadow-black/50 backdrop-blur-xl"
  role="menu"
  >
  {items.map((item) => {
@@ -180,7 +180,7 @@ function MenuPanel({
  item.onSelect();
  onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:surface-tint-soft-hover"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
@@ -202,7 +202,7 @@ function MenuPanel({
  aria-expanded={open}
  onClick={() => setOpenSubmenu(open ? null : item.id)}
  onMouseEnter={() => setOpenSubmenu(item.id)}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:surface-tint-soft-hover"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
@@ -236,7 +236,7 @@ function MenuPanel({
  item.onSelect();
  if (!item.keepOpen) onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-40"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
@@ -623,7 +623,7 @@ export default function ChatPlusMenu({
  {repoFormOpen ? (
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).
- <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-white/10 bg-neutral-900/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
+ <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-white/10 surface-glass-95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
  <label className="mb-2 block text-[12px] font-semibold text-[var(--ink)]">
  {labels.linkRepoTitle}
  </label>
@@ -640,7 +640,7 @@ export default function ChatPlusMenu({
  placeholder={labels.linkRepoPlaceholder}
  // 16px: sotto quella soglia Safari iOS zooma il viewport al
  // focus, facendo "scattare" tutta l'app (menu poppers inclusi).
- className="w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-[16px] text-[var(--ink)] outline-none placeholder-neutral-600 focus:border-brand-500/60"
+ className="w-full rounded-lg border border-white/10 surface-base px-3 py-2 text-[16px] text-[var(--ink)] outline-none placeholder-neutral-600 focus:border-brand-500/60"
  />
  {repoError && <p className="mt-1.5 text-[11px] text-red-400">{repoError}</p>}
  {!githubConnected && (
@@ -654,7 +654,7 @@ export default function ChatPlusMenu({
  setRepoError(null);
  setRepoFormOpen(false);
  }}
- className="rounded-lg px-3 py-1.5 text-[12px] text-neutral-300 hover:bg-white/10"
+ className="rounded-lg px-3 py-1.5 text-[12px] text-neutral-300 hover:surface-tint-soft-hover"
  >
  {labels.cancel}
  </button>

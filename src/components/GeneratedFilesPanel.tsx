@@ -66,8 +66,8 @@ function CodeBlockView({ language, content, wrap }: { language?: string; content
  );
  const lines = useMemo(() => content.replace(/\n$/, "").split("\n"), [content]);
  return (
- <div className="overflow-hidden rounded-xl border border-white/10 bg-neutral-950">
- <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-3 py-1.5">
+ <div className="overflow-hidden rounded-xl border border-white/10 surface-base">
+ <div className="flex items-center justify-between border-b border-white/10 surface-tint px-3 py-1.5">
  <span className="text-[11px] font-bold text-[var(--ink-faint)]">
  {language || "code"}
  </span>
@@ -80,7 +80,7 @@ function CodeBlockView({ language, content, wrap }: { language?: string; content
  setTimeout(() => setCopied(false), 2000);
  })
  }
- className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-bold text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-md border border-white/10 surface-tint px-2 py-1 text-[11px] font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
  {copied ? "Copied" : "Copy"}
@@ -140,7 +140,7 @@ function CsvBlock({ content }: { content: string }) {
  onClick={() =>
  setSort((s) => (s?.col === i ? { col: i, asc: !s.asc } : { col: i, asc: true }))
  }
- className="flex w-full items-center gap-1 border-b border-white/10 px-3 py-2 font-bold text-neutral-300 hover:bg-white/5 hover:text-[var(--ink)]"
+ className="flex w-full items-center gap-1 border-b border-white/10 px-3 py-2 font-bold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <span className="truncate">{h}</span>
  <ArrowDownUp size={10} className={sort?.col === i ? "text-brand-300" : "text-neutral-600"} />
@@ -151,7 +151,7 @@ function CsvBlock({ content }: { content: string }) {
  </thead>
  <tbody>
  {rows.map((row, r) => (
- <tr key={r} className="border-b border-white/5 last:border-0 hover:bg-white/[0.03]">
+ <tr key={r} className="border-b border-white/5 last:border-0 hover:surface-tint-quiet-hover">
  {row.map((cell, c) => (
  <td key={c} className="px-3 py-1.5 align-top text-neutral-300">
  {cell}
@@ -186,20 +186,20 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  row.type === "markdown" ? "markdown" : row.type === "html" ? "xml" : row.language;
 
  return (
- <div className="mt-4 rounded-xl border border-white/10 bg-neutral-950">
+ <div className="mt-4 rounded-xl border border-white/10 surface-base">
  <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2">
  <button
  type="button"
  onClick={onClose}
  aria-label={labels.back}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 hover:text-[var(--ink)]"
  >
  <ChevronLeft size={15} />
  </button>
  <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--ink)]">
  {row.title || row.name}
  </span>
- <div className="flex rounded-full border border-white/10 bg-white/5 p-0.5">
+ <div className="flex rounded-full border border-white/10 surface-tint p-0.5">
  <button
  type="button"
  onClick={() => setTab("preview")}
@@ -225,7 +225,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  type="button"
  onClick={() => void copyToClipboard(content)}
  aria-label={labels.copy}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Copy size={14} />
  </button>
@@ -233,7 +233,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  type="button"
  onClick={() => downloadTextFile(row.name, content, row.type)}
  aria-label={labels.download}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Download size={14} />
  </button>
@@ -243,7 +243,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  onClick={() => setMenuOpen((v) => !v)}
  aria-label={labels.downloadAs}
  aria-expanded={menuOpen}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <MoreHorizontal size={14} />
  </button>
@@ -269,7 +269,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  );
  setMenuOpen(false);
  }}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 hover:bg-white/5"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 hover:surface-tint-hover"
  >
  <Download size={12} className="text-[var(--ink-faint)]" />
  {exportFileName(row, format)}
@@ -283,7 +283,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  type="button"
  onClick={onClose}
  aria-label={labels.close}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={14} />
  </button>
@@ -310,7 +310,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  <CsvBlock content={content} />
  ) : row.type === "svg" ? (
  <div
- className="overflow-auto rounded-xl border border-white/10 bg-white/95 p-4"
+ className="overflow-auto rounded-xl border border-white/10 surface-tint-panel p-4"
  dangerouslySetInnerHTML={{ __html: sanitizeSvg(content) }}
  />
  ) : row.type === "text" ? (
@@ -331,7 +331,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold ${
  wrap
  ? "border-brand-500/40 bg-brand-500/10 text-brand-200"
- : "border-white/10 bg-white/5 text-neutral-400 hover:text-white"
+ : "border-white/10 surface-tint text-neutral-400 hover:text-white"
  }`}
  >
  <WrapText size={11} />
@@ -385,7 +385,7 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  <FileText size={18} className="text-brand-300" />
  {labels.conversationFiles}
  </h2>
- <div className="flex rounded-full border border-white/10 bg-white/5 p-0.5 text-[11px] font-bold">
+ <div className="flex rounded-full border border-white/10 surface-tint p-0.5 text-[11px] font-bold">
  {(["7", "30", "all"] as Range[]).map((r) => (
  <button
  key={r}
@@ -405,7 +405,7 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  {rows === null ? (
  <div className="space-y-2" aria-hidden="true">
  {[0, 1, 2].map((i) => (
- <div key={i} className="h-12 animate-pulse rounded-lg bg-white/5" />
+ <div key={i} className="h-12 animate-pulse rounded-lg surface-tint" />
  ))}
  </div>
  ) : visible.length === 0 ? (
@@ -415,7 +415,7 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  {visible.map((row) => (
  <li
  key={row.slug}
- className="flex items-center gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2"
+ className="flex items-center gap-3 rounded-lg border border-white/5 surface-tint-faint px-3 py-2"
  >
  <FileText size={14} className="shrink-0 text-[var(--ink-faint)]" />
  <button
@@ -441,7 +441,7 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  type="button"
  onClick={() => downloadTextFile(row.name, currentVersion(row).content, row.type)}
  aria-label={`${labels.download}: ${row.name}`}
- className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Download size={14} />
  </button>

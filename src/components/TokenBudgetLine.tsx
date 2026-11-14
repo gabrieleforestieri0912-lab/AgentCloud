@@ -41,7 +41,7 @@ export default function TokenBudgetLine({
  return (
  <div className="mb-2 flex items-center justify-center gap-2 text-[11px] font-semibold">
  <span
- className="h-1 w-20 overflow-hidden rounded-full bg-white/10"
+ className="h-1 w-20 overflow-hidden rounded-full surface-tint-soft"
  aria-hidden="true"
  >
  <span

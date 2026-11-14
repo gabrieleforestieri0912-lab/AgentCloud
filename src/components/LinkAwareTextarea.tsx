@@ -162,7 +162,7 @@ export default function LinkAwareTextarea({
  aria-hidden="true"
  // Stesso font del textarea (copiato nel livello): cambiare
  // famiglia/dimensione disallineerebbe caret e righe.
- className="hljs rounded-lg bg-white/6 text-neutral-200"
+ className="hljs rounded-lg surface-tint-muted text-neutral-200"
  dangerouslySetInnerHTML={{ __html: html }}
  />
  ) : (

@@ -81,7 +81,7 @@ export default function ChangelogTimeline({
  className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
  selectedTag === "All"
  ? "bg-white text-neutral-950 font-bold"
- : "bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+ : "surface-tint text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
  }`}
  >
  All Updates
@@ -95,7 +95,7 @@ export default function ChangelogTimeline({
  className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors border ${
  isSelected
  ? `${TAG_STYLES[tag].bg} ${TAG_STYLES[tag].text} ${TAG_STYLES[tag].border} font-bold`
- : "border-transparent bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white"
+ : "border-transparent surface-tint text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
  }`}
  >
  {tag}
@@ -124,7 +124,7 @@ export default function ChangelogTimeline({
  </span>
 
  {entry.version && (
- <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] font-bold text-neutral-300">
+ <span className="rounded-md border border-white/10 surface-tint px-2 py-0.5 font-mono text-[11px] font-bold text-neutral-300">
  {entry.version}
  </span>
  )}
@@ -175,7 +175,7 @@ export default function ChangelogTimeline({
  </p>
 
  {/* Change items bullet list */}
- <div className="mt-5 rounded-2xl border border-white/5 bg-neutral-900/60 p-5">
+ <div className="mt-5 rounded-2xl border border-white/5 surface-glass-60 p-5">
  <ul className="space-y-3">
  {entry.changes.map((change, i) => {
  const text = typeof change === "string" ? change : change.text;

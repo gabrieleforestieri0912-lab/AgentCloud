@@ -45,7 +45,7 @@ export default function AppClientPage({
  const primaryHref = content.available ? "/signup" : "/contact";
 
  return (
- <main className="relative min-h-dvh overflow-x-hidden bg-neutral-950">
+ <main className="relative min-h-dvh overflow-x-hidden surface-base">
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />
@@ -89,7 +89,7 @@ export default function AppClientPage({
 
  {/* Installazione: comandi veri dove esistono, passi descrittivi
  altrove (nessun percorso inventato per i client non pubblicati). */}
- <div className="mt-10 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 backdrop-blur-xl sm:p-8">
+ <div className="mt-10 rounded-3xl border border-white/10 surface-glass-70 p-6 backdrop-blur-xl sm:p-8">
  <div className="flex items-center gap-3">
  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Icon size={18} />
@@ -101,7 +101,7 @@ export default function AppClientPage({
  <ol className="mt-5 space-y-3">
  {content.installSteps.map((step, i) => (
  <li key={step.label} className="flex gap-3">
- <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/5 text-xs font-bold text-neutral-300">
+ <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full surface-tint text-xs font-bold text-neutral-300">
  {i + 1}
  </span>
  <div className="min-w-0 flex-1">
@@ -126,7 +126,7 @@ export default function AppClientPage({
  {content.features.map((f) => (
  <div
  key={f.title}
- className="rounded-2xl border border-white/5 bg-white/[0.02] p-5"
+ className="rounded-2xl border border-white/5 surface-tint-faint p-5"
  >
  <div className="flex items-center gap-2">
  <Check size={14} className="shrink-0 text-emerald-400" />
@@ -139,7 +139,7 @@ export default function AppClientPage({
  </div>
 
  {/* Invito all'azione */}
- <div className="mt-14 rounded-3xl border border-white/10 bg-neutral-900/70 p-6 text-center backdrop-blur-xl sm:p-8">
+ <div className="mt-14 rounded-3xl border border-white/10 surface-glass-70 p-6 text-center backdrop-blur-xl sm:p-8">
  <h2 className="text-2xl font-bold text-[var(--ink)]">{content.ctaTitle}</h2>
  <p className="mx-auto mt-3 max-w-xl text-[var(--ink-muted)]">{content.ctaText}</p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

@@ -66,7 +66,7 @@ export function Inline({ segments }: { segments: InlineSegment[] }) {
  return (
  <code
  key={i}
- className="rounded bg-white/10 px-1 py-0.5 text-[0.85em] text-brand-200"
+ className="rounded surface-tint-soft px-1 py-0.5 text-[0.85em] text-brand-200"
  >
  {seg.value}
  </code>
@@ -279,8 +279,8 @@ function CodeBlock({
  }, [value]);
 
  return (
- <div className="my-2 overflow-hidden rounded-xl border border-white/10 bg-neutral-950">
- <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-3 py-1.5">
+ <div className="my-2 overflow-hidden rounded-xl border border-white/10 surface-base">
+ <div className="flex items-center justify-between border-b border-white/10 surface-tint px-3 py-1.5">
  <span className="text-[11px] font-bold text-[var(--ink-faint)]">
  {lang || "code"}
  </span>
@@ -288,7 +288,7 @@ function CodeBlock({
  type="button"
  onClick={() => void handleCopy()}
  aria-label={dict.common.copy}
- className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-md border border-white/10 surface-tint px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copied ? (
  <Check size={11} className="text-emerald-400" />
@@ -323,7 +323,7 @@ function CodeBlock({
  onClick={() => openSuggestion(i)}
  aria-label={dict.common.codeSuggestPlaceholder}
  title={dict.common.codeSuggestPlaceholder}
- className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-white/10 bg-neutral-800 text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-[var(--ink)]"
+ className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-white/10 surface-sunken text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-[var(--ink)]"
  style={{ insetInlineStart: 3 }}
  >
  <ArrowUp size={9} />
@@ -381,7 +381,7 @@ function CodeBlock({
  setHoverIdx(null);
  }}
  aria-label={dict.common.close}
- className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--ink-muted)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={13} />
  </button>
@@ -411,7 +411,7 @@ function Block({
  <div className="my-2 -mx-1 overflow-x-auto px-1 pb-1">
  <table className="w-full min-w-[320px] border-collapse overflow-hidden rounded-xl border border-white/10 text-sm">
  <thead>
- <tr className="bg-white/5">
+ <tr className="surface-tint">
  {headers.map((cell, i) => (
  <th
  key={i}
@@ -425,7 +425,7 @@ function Block({
  </thead>
  <tbody>
  {rows.map((row, r) => (
- <tr key={r} className={r % 2 === 1 ? "bg-white/[0.02]" : undefined}>
+ <tr key={r} className={r % 2 === 1 ? "surface-tint-faint" : undefined}>
  {row.map((cell, c) => (
  <td
  key={c}
@@ -566,7 +566,7 @@ export default function MarkdownText({
  window.getSelection()?.removeAllRanges();
  onReply(t);
  }}
- className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full bg-neutral-800 border border-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-xl hover:bg-neutral-700"
+ className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full surface-sunken border border-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-xl hover:bg-neutral-700"
  style={{ top: sel.top - 8, insetInlineStart: sel.left }}
  >
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

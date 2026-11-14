@@ -69,7 +69,7 @@ export default function RunReplay({
 
  if (steps.length === 0) {
  return (
- <p className="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] px-6 py-10 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-2xl border border-dashed border-white/[0.12] surface-tint-faint px-6 py-10 text-center text-sm text-[var(--ink-faint)]">
  {t.stepsCount} 0 — {t.empty}
  </p>
  );
@@ -87,7 +87,7 @@ export default function RunReplay({
  onClick={() => goto(Math.max(0, index - 1))}
  disabled={index === 0}
  aria-label={t.prevStep}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-300 hover:bg-white/[0.06] disabled:opacity-30"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
  >
  <ChevronLeft size={15} />
  </button>
@@ -100,7 +100,7 @@ export default function RunReplay({
  aria-label={`${t.stepOf} ${index + 1} / ${steps.length}`}
  className="h-1.5 flex-1 accent-brand-500"
  />
- <span className="shrink-0 rounded-full bg-white/[0.06] px-3 py-1 text-xs font-semibold text-neutral-300">
+ <span className="shrink-0 rounded-full surface-tint-muted px-3 py-1 text-xs font-semibold text-neutral-300">
  {t.stepOf} {index + 1} / {steps.length}
  </span>
  <button
@@ -111,21 +111,21 @@ export default function RunReplay({
  }}
  disabled={index === last}
  aria-label={t.nextStep}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-300 hover:bg-white/[0.06] disabled:opacity-30"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
  >
  <ArrowRight size={15} />
  </button>
  </div>
 
  {/* passo corrente */}
- <div className="mt-3 rounded-2xl border border-white/[0.08] bg-neutral-900/60 p-5">
+ <div className="mt-3 rounded-2xl border border-white/[0.08] surface-glass-60 p-5">
  <div className="flex flex-wrap items-center gap-2 text-xs">
  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 font-semibold text-brand-300">
  {TIPO_ICON[step.tipo]}
  {step.tipo}
  </span>
  {step.tool_name && (
- <code className="rounded bg-white/[0.06] px-2 py-0.5 font-mono text-neutral-300">
+ <code className="rounded surface-tint-muted px-2 py-0.5 font-mono text-neutral-300">
  {step.tool_name}
  </code>
  )}
@@ -138,12 +138,12 @@ export default function RunReplay({
  </div>
 
  {step.input && Object.keys(step.input).length > 0 && (
- <pre className="mt-3 overflow-x-auto rounded-xl bg-white/[0.04] p-3 text-xs text-neutral-300">
+ <pre className="mt-3 overflow-x-auto rounded-xl surface-tint-hair p-3 text-xs text-neutral-300">
  {JSON.stringify(step.input, null, 2)}
  </pre>
  )}
  {step.output && (
- <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl bg-white/[0.04] p-3 text-xs text-neutral-300">
+ <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl surface-tint-hair p-3 text-xs text-neutral-300">
  {step.output}
  </pre>
  )}

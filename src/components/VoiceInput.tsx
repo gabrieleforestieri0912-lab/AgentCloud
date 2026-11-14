@@ -125,7 +125,7 @@ export default function VoiceInput({
  className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors shrink-0 active:scale-[0.98] ${
  isRecording
  ? "bg-red-500/20 text-red-400 animate-pulse"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  } disabled:opacity-50 disabled:cursor-not-allowed`}
  title={dictationLabel}
  aria-label={dictationLabel}
@@ -143,7 +143,7 @@ export default function VoiceInput({
  className={`max-sm:hidden w-8 h-8 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
  isVoiceMode
  ? "bg-brand-500/20 text-brand-400"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  } disabled:opacity-50 disabled:cursor-not-allowed`}
  title={voiceModeLabel}
  aria-label={voiceModeLabel}

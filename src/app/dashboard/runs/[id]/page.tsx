@@ -90,7 +90,7 @@ export default async function RunDetailPage({
  <div className="mt-3 flex flex-wrap items-center gap-2">
  <RunsStatusBadge status={runRow.status} label={runStatusLabel(t, runRow.status)} />
  <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">{runRow.agent_slug}</h1>
- <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+ <span className="rounded-full surface-tint-muted px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  {runRow.trigger === "manual"
  ? t.triggerManual
  : runRow.trigger === "schedule"
@@ -101,7 +101,7 @@ export default async function RunDetailPage({
 
  {/* istruzioni */}
  {runRow.istruzioni && (
- <div className="mt-4 rounded-2xl border border-white/[0.08] bg-neutral-900/60 p-4">
+ <div className="mt-4 rounded-2xl border border-white/[0.08] surface-glass-60 p-4">
  <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {t.instructions}
  </p>
@@ -121,7 +121,7 @@ export default async function RunDetailPage({
  ].map(([label, value]) => (
  <div
  key={label}
- className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3"
+ className="rounded-xl border border-white/[0.08] surface-tint-quiet px-4 py-3"
  >
  <dt className="text-[11px] font-semibold text-[var(--ink-faint)]">
  {label}

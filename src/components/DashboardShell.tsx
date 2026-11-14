@@ -117,14 +117,14 @@ export default function DashboardShell({
  }, []);
 
  return (
- <div className="flex h-dvh bg-neutral-950">
+ <div className="flex h-dvh surface-base">
  {showOnboarding && (
  <DashboardOnboarding onComplete={() => setShowOnboarding(false)} />
  )}
  {/* Mobile overlay */}
  {mobileOpen && (
  <div
- className="fixed inset-0 z-panel bg-black/60 lg:hidden"
+ className="fixed inset-0 z-panel overlay-soft lg:hidden"
  onClick={() => setMobileOpen(false)}
  />
  )}
@@ -133,7 +133,7 @@ export default function DashboardShell({
  <aside
  style={sidebarResize.isDesktop ? { width: sidebarResize.width } : undefined}
  className={`
- fixed lg:static inset-y-0 left-0 z-40 w-72 bg-neutral-950/80 backdrop-blur-2xl border-r border-white/[0.06]
+ fixed lg:static inset-y-0 left-0 z-40 w-72 surface-veil-80 backdrop-blur-2xl border-r border-white/[0.06]
  flex flex-col h-dvh shrink-0 transition-transform duration-300
  ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
  `}
@@ -162,7 +162,7 @@ export default function DashboardShell({
  onClick={() => setMobileOpen(false)}
  aria-label={dict.chat.closeSidebar}
  title={dict.chat.closeSidebar}
- className="lg:hidden flex h-9 w-11 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="lg:hidden flex h-9 w-11 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <PanelLeftClose size={16} />
  </button>
@@ -184,7 +184,7 @@ export default function DashboardShell({
  className={`flex h-9 items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
  active
  ? "bg-white text-neutral-900 shadow-sm"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  <Icon size={13} className="shrink-0" />
@@ -206,7 +206,7 @@ export default function DashboardShell({
  className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
  personalizationActive
  ? "bg-white text-neutral-900 shadow-sm"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  <Sparkles size={13} className="shrink-0" />
@@ -231,7 +231,7 @@ export default function DashboardShell({
  className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
  active
  ? "text-white"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  <Icon size={12} className="shrink-0" />
@@ -280,13 +280,13 @@ export default function DashboardShell({
  onClick={() => setMobileOpen(true)}
  data-onboard="dashboard-mobile-menu"
  aria-label={dict.navbar.menu}
- className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-neutral-900/80 text-[var(--ink-muted)] backdrop-blur hover:text-[var(--ink)]"
+ className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/10 surface-glass-80 text-[var(--ink-muted)] backdrop-blur hover:text-[var(--ink)]"
  >
  <Menu size={16} />
  </button>
  </div>
  <AppHeader variant="dashboard" subtitle={email} />
- <div className="flex-1 overflow-y-auto bg-neutral-950">
+ <div className="flex-1 overflow-y-auto surface-base">
  {children}
  </div>
  </div>

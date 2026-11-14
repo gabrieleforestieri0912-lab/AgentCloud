@@ -41,7 +41,7 @@ export default function GhostModeButton({
  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/70",
  active
  ? "bg-purple-500/15 text-purple-200 ring-1 ring-purple-400/60 hover:bg-purple-500/25"
- : "text-neutral-400 hover:bg-white/10 hover:text-white",
+ : "text-neutral-400 hover:surface-tint-soft-hover hover:text-white",
  ].join(" ")}
  >
  <Ghost size={15} aria-hidden="true" />

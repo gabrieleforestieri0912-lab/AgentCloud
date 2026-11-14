@@ -45,7 +45,7 @@ export default async function AdminCartsPage() {
  }
 
  return (
- <main className="min-h-dvh bg-neutral-950">
+ <main className="min-h-dvh surface-base">
  <AppHeader variant="dashboard" title="Carrelli — Admin" subtitle={displayEmail} />
  <section className="px-4 py-8 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl">
@@ -59,7 +59,7 @@ export default async function AdminCartsPage() {
  <p className="text-sm text-[var(--ink-faint)]">Vista admin — tutti i carrelli attivi/abbandonati/convertiti</p>
  </div>
  </div>
- <Link href="/dashboard" className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/5">
+ <Link href="/dashboard" className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-hover">
  Dashboard
  </Link>
  </div>
@@ -105,7 +105,7 @@ export default async function AdminCartsPage() {
  items.map((it) => {
  const ag = getAgentBySlug(it.agent_slug);
  return (
- <span key={it.agent_slug} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[var(--ink)]">
+ <span key={it.agent_slug} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1 text-xs font-semibold text-[var(--ink)]">
  {ag?.name ?? it.agent_slug}
  <span className="text-[var(--ink-muted)]">×{it.quantity}</span>
  <span className="text-brand-300">{ag?.price ?? ""}</span>

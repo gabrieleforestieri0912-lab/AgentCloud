@@ -369,7 +369,7 @@ export default async function DashboardPage({
  return (
  <div
  key={pool.poolId}
- className="rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
+ className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
  >
  <div className="mb-3 flex items-start justify-between gap-3">
  <div className="min-w-0">
@@ -392,7 +392,7 @@ export default async function DashboardPage({
  </span>
  </p>
  </div>
- <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+ <div className="h-1.5 w-full overflow-hidden rounded-full surface-tint-soft">
  <div
  className={`h-full rounded-full ${tone}`}
  style={{ width: `${pct}%` }}
@@ -423,7 +423,7 @@ export default async function DashboardPage({
  {statCards.map(([value, label, Icon]) => (
  <div
  key={label}
- className="rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
+ className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
  >
  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500 text-[var(--ink)]">
  <Icon size={19} />
@@ -467,7 +467,7 @@ export default async function DashboardPage({
 
  sectionNodes.agents = (
  <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
- <div className="rounded-lg border border-white/5 bg-neutral-900/60 backdrop-blur-xl shadow-sm">
+ <div className="rounded-lg border border-white/5 surface-glass-60 backdrop-blur-xl shadow-sm">
  <div className="border-b border-white/5 p-5">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.installedAgents}
@@ -510,7 +510,7 @@ export default async function DashboardPage({
  const displayName =
  agent?.shortName ?? runtimeName ?? slug;
  const category = agent?.category ?? "Agent";
- const accent = agent?.accent ?? "bg-neutral-700";
+ const accent = agent?.accent ?? "chip";
  const active = status === "active";
  const cancelsAtPeriodEnd =
  (config as Record<string, unknown> | undefined)
@@ -556,7 +556,7 @@ export default async function DashboardPage({
  ? "bg-amber-500/20 text-amber-300"
  : active
  ? "bg-purple-500/20 text-purple-300"
- : "bg-neutral-800 text-neutral-400"
+ : "surface-sunken text-neutral-400"
  }`}
  >
  {cancelsAtPeriodEnd
@@ -585,7 +585,7 @@ export default async function DashboardPage({
  </Link>
  <Link
  href="/dashboard/subscriptions"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {dict.dashboard.manage}
  </Link>
@@ -624,7 +624,7 @@ export default async function DashboardPage({
  <span className="font-semibold text-neutral-300">{displayName}</span>
  <span className="text-[var(--ink-faint)]">{formatTokens(tokens)} tok · {runs} run</span>
  </div>
- <div className="h-2 overflow-hidden rounded-full bg-neutral-800">
+ <div className="h-2 overflow-hidden rounded-full surface-sunken">
  <div className="h-full rounded-full bg-brand-500" style={{ width: `${pct}%` }} />
  </div>
  </div>
@@ -654,7 +654,7 @@ export default async function DashboardPage({
  <Link
  key={label}
  href={i < 3 ? "/agents" : "/dashboard"}
- className="flex items-center gap-3 rounded-lg bg-white/5 px-3.5 py-3 text-sm transition-colors hover:bg-white/10"
+ className="flex items-center gap-3 rounded-lg surface-tint px-3.5 py-3 text-sm transition-colors hover:surface-tint-soft-hover"
  >
  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-500/20 text-xs font-bold text-purple-400">
  {i + 1}
@@ -666,7 +666,7 @@ export default async function DashboardPage({
 
  <Link
  href="/api/billing/portal"
- className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/10"
+ className="mt-5 flex w-full items-center justify-center gap-2 rounded-full surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
  >
  <CreditCard size={15} />
  {dict.dashboard.manageSubscription}

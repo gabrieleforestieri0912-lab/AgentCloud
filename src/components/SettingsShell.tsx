@@ -102,7 +102,7 @@ export default function SettingsShell({
  href={onDeveloperPage && !route ? `/account#${id}` : route ?? `#${id}`}
  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
  active === id
- ? "border-white/[0.08] bg-white/[0.06] text-white"
+ ? "border-white/[0.08] surface-tint-muted text-white"
  : "border-white/5 surface-raised text-neutral-400 hover:text-white"
  }`}
  >
@@ -122,8 +122,8 @@ export default function SettingsShell({
  href={hrefFor({ id, labelKey, icon: Icon, route })}
  className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
  active === id
- ? "bg-white/[0.06] text-white"
- : "text-neutral-400 hover:bg-white/[0.03] hover:text-white"
+ ? "surface-tint-muted text-white"
+ : "text-neutral-400 hover:surface-tint-quiet-hover hover:text-white"
  }`}
  >
  <Icon size={14} className={active === id ? "text-brand-400" : ""} />

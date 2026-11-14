@@ -66,7 +66,7 @@ export default async function SubscriptionsPage() {
  <Link href="/api/billing/portal" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100">
  {dict.subscriptionsPage.manageOnStripe} <ExternalLink size={14} />
  </Link>
- <Link href="/cart" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-white/10">
+ <Link href="/cart" className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.subscriptionsPage.goToCart}
  </Link>
  </div>
@@ -120,12 +120,12 @@ export default async function SubscriptionsPage() {
  {history.map((h) => (
  <li
  key={`${h.agent_slug}-${h.activated_at}`}
- className="rounded-xl border border-white/5 bg-white/[0.03] p-4"
+ className="rounded-xl border border-white/5 surface-tint-quiet p-4"
  >
  <div className="flex items-center justify-between gap-2">
  <p className="truncate text-sm font-bold text-[var(--ink)]">{h.agent_slug}</p>
  <span
- className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "bg-white/5 text-[var(--ink-muted)]"}`}
+ className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "surface-tint text-[var(--ink-muted)]"}`}
  >
  {h.status}
  </span>
@@ -147,7 +147,7 @@ export default async function SubscriptionsPage() {
  {history.map((h) => (
  <tr key={`${h.agent_slug}-${h.activated_at}`} className="text-neutral-300">
  <td className="py-2 font-bold text-[var(--ink)]">{h.agent_slug}</td>
- <td className="py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "bg-white/5 text-[var(--ink-muted)]"}`}>{h.status}</span></td>
+ <td className="py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "surface-tint text-[var(--ink-muted)]"}`}>{h.status}</span></td>
  <td className="py-2">{formatDate(h.activated_at)}</td>
  <td className="py-2">{formatDate(h.current_period_end)}</td>
  </tr>
@@ -170,7 +170,7 @@ export default async function SubscriptionsPage() {
  </div>
  )}
  <div className="mt-4 flex flex-wrap gap-2">
- <Link href="/api/billing/portal" className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10">{dict.subscriptionsPage.manageBilling}</Link>
+ <Link href="/api/billing/portal" className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover">{dict.subscriptionsPage.manageBilling}</Link>
  <Link href="/agents" className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">{dict.subscriptionsPage.addAgent}</Link>
  </div>
  </div>

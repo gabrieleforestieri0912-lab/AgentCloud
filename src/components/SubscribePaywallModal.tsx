@@ -48,12 +48,12 @@ export default function SubscribePaywallModal({
 
  return (
  <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-modal flex items-center justify-center p-4">
- <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+ <div className="absolute inset-0 overlay-mid backdrop-blur-sm" onClick={onClose} />
  <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 surface-raised p-6 shadow-2xl">
  <button
  onClick={onClose}
  aria-label={dict.common.close}
- className="touch-target absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-[var(--ink-muted)] hover:bg-white/10 hover:text-[var(--ink)]"
+ className="touch-target absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full surface-tint text-[var(--ink-muted)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={14} />
  </button>
@@ -80,7 +80,7 @@ export default function SubscribePaywallModal({
  </Link>
  <Link
  href={plansHref}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-white/10"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-3 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  {ctaView}
  </Link>

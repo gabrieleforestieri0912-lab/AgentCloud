@@ -148,7 +148,7 @@ export default function ApiTokens() {
  <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
  <p className="text-xs font-bold text-amber-300">{t.showOnce}</p>
  <div className="mt-2 flex flex-col gap-2 sm:flex-row">
- <code className="flex-1 break-all rounded-lg border border-white/10 bg-neutral-950 px-3 py-2.5 font-mono text-xs text-emerald-300">
+ <code className="flex-1 break-all rounded-lg border border-white/10 surface-base px-3 py-2.5 font-mono text-xs text-emerald-300">
  {fresh}
  </code>
  <button
@@ -172,7 +172,7 @@ export default function ApiTokens() {
  }}
  placeholder={t.namePlaceholder}
  maxLength={60}
- className="flex-1 rounded-xl border border-white/10 bg-neutral-800 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="flex-1 rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  <button
  onClick={() => void handleCreate()}
@@ -195,7 +195,7 @@ export default function ApiTokens() {
  {tokens.map((tok) => (
  <li
  key={tok.id}
- className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-neutral-800 px-4 py-3"
+ className="flex items-center justify-between gap-3 rounded-xl border border-white/5 surface-sunken px-4 py-3"
  >
  <div className="min-w-0">
  <p className="truncate text-sm font-bold text-[var(--ink)]">{tok.name}</p>

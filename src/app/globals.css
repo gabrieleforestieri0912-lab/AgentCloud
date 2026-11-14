@@ -1328,8 +1328,12 @@ html.light .bg-black\/60 { background-color: rgba(47, 51, 64, 0.34) !important; 
 html.light .bg-black\/40 { background-color: rgba(47, 51, 64, 0.22) !important; }
 html.light .bg-black\/20 { background-color: rgba(47, 51, 64, 0.14) !important; }
 
-/* ── Bolle brand fluttuanti (hero) ── */
-html.light [class*="rounded-full"][class*="bg-neutral-900"] {
+/* ── Bolle brand fluttuanti (hero) ──
+   Il selettore guarda la classe come stringa: dopo la conversione le
+   superfici non si chiamano piu' `bg-neutral-900/xx`, quindi la regola
+   segue il token che le sostituisce (il vetro). */
+html.light [class*="rounded-full"][class*="bg-neutral-900"],
+html.light [class*="rounded-full"][class*="surface-glass-"] {
   background: linear-gradient(135deg, #fbfcfe 0%, #f1f3f8 100%) !important;
   border-color: var(--ac-line) !important;
   box-shadow: 0 6px 18px -10px rgba(47, 51, 64, 0.12), 0 1px 3px rgba(47, 51, 64, 0.04) !important;

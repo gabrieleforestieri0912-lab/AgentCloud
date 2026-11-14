@@ -146,7 +146,7 @@ export default function AccountMenu({
  const initial = displayName ? displayName[0].toUpperCase() : "G";
 
  const itemBase =
- "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold text-neutral-200 transition-colors hover:bg-white/[0.08] hover:text-white cursor-pointer";
+ "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold text-neutral-200 transition-colors hover:surface-white-faint hover:text-white cursor-pointer";
  const iconBase = "shrink-0 text-neutral-400";
 
  return (
@@ -180,7 +180,7 @@ export default function AccountMenu({
  aria-expanded={open}
  aria-haspopup="menu"
  title={tooltip ?? undefined}
- className="w-full flex items-center gap-3 rounded-2xl p-2 hover:bg-white/[0.06] transition-colors cursor-pointer"
+ className="w-full flex items-center gap-3 rounded-2xl p-2 hover:surface-tint-muted-hover transition-colors cursor-pointer"
  >
  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
  {avatarUrl ? (
@@ -216,7 +216,7 @@ export default function AccountMenu({
  aria-label={dict.chat.close}
  tabIndex={-1}
  onClick={close}
- className="fixed inset-0 z-header cursor-default bg-black/20 backdrop-blur-[1px]"
+ className="fixed inset-0 z-header cursor-default overlay-ghost backdrop-blur-[1px]"
  />
 
  <div
@@ -236,7 +236,7 @@ export default function AccountMenu({
  <Link
  href="/account"
  onClick={close}
- className="flex items-center justify-between p-1 rounded-xl hover:bg-white/[0.05] transition-colors group cursor-pointer"
+ className="flex items-center justify-between p-1 rounded-xl hover:surface-tint-hair-hover transition-colors group cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-[var(--ink)] shrink-0 shadow-sm">
@@ -349,7 +349,7 @@ export default function AccountMenu({
  className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-semibold transition-colors ${
  isActive
  ? "bg-brand-500/15 text-brand-300"
- : "text-neutral-400 hover:bg-white/[0.05] hover:text-white"
+ : "text-neutral-400 hover:surface-tint-hair-hover hover:text-white"
  }`}
  >
  <span className="truncate">{LOCALE_LABELS[code].long}</span>
@@ -376,7 +376,7 @@ export default function AccountMenu({
  aria-label="Modalità Chiara"
  className={`p-1.5 rounded-full transition-colors ${
  theme === "light"
- ? "bg-white/20 text-white shadow-sm"
+ ? "surface-tint-bold text-white shadow-sm"
  : "text-neutral-400 hover:text-white"
  }`}
  title="Chiaro"
@@ -389,7 +389,7 @@ export default function AccountMenu({
  aria-label="Modalità Scura"
  className={`p-1.5 rounded-full transition-colors ${
  theme === "dark"
- ? "bg-white/20 text-white shadow-sm"
+ ? "surface-tint-bold text-white shadow-sm"
  : "text-neutral-400 hover:text-white"
  }`}
  title="Scuro"
@@ -402,7 +402,7 @@ export default function AccountMenu({
  aria-label="Modalità Sistema"
  className={`p-1.5 rounded-full transition-colors ${
  theme === "system"
- ? "bg-white/20 text-white shadow-sm"
+ ? "surface-tint-bold text-white shadow-sm"
  : "text-neutral-400 hover:text-white"
  }`}
  title="Sistema"
@@ -454,8 +454,8 @@ export default function AccountMenu({
  >
  {/* Effetto nuvole soffuse in miniatura */}
  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.15),transparent_70%)] pointer-events-none" />
- <div className="w-5 h-11 rounded-md bg-white/15 backdrop-blur-[2px] border border-white/10" />
- <div className="w-12 h-11 rounded-md bg-white/15 backdrop-blur-[2px] border border-white/10" />
+ <div className="w-5 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-white/10" />
+ <div className="w-12 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-white/10" />
  </div>
  <span
  className={`text-xs font-semibold ${
@@ -481,7 +481,7 @@ export default function AccountMenu({
  </Link>
 
  {/* Divisore */}
- <div className="my-1.5 h-px bg-white/[0.08]" />
+ <div className="my-1.5 h-px surface-tint-muted" />
 
  {/* Esci */}
  <button

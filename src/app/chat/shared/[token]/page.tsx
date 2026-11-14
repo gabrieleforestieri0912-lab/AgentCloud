@@ -50,10 +50,10 @@ export default async function SharedChatPage({
  // Link revocato o mai esistito: stessa pagina di cortesia in entrambi i casi
  // (non si rivela quali token sono esistiti).
  const expired = (
- <main className="relative min-h-dvh bg-neutral-950">
+ <main className="relative min-h-dvh surface-base">
  <Navbar />
  <section className="mx-auto max-w-md px-4 pb-20 pt-32 text-center sm:px-6">
- <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-[var(--ink-faint)]">
+ <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl surface-tint text-[var(--ink-faint)]">
  <Link2Off size={20} />
  </span>
  <h1 className="mt-4 text-xl font-bold text-[var(--ink)]">{dict.chat.shareSharedTitle}</h1>
@@ -88,7 +88,7 @@ export default async function SharedChatPage({
  : (data as { title: string }).title;
 
  return (
- <main className="relative min-h-dvh bg-neutral-950">
+ <main className="relative min-h-dvh surface-base">
  <Navbar />
  <section className="mx-auto max-w-3xl px-4 pb-20 pt-28 sm:px-6">
  <div className="mb-6 text-center">
@@ -96,7 +96,7 @@ export default async function SharedChatPage({
  <Image src="/agentcloud.png" alt="AgentCloud" width={28} height={28} />
  </div>
  <h1 className="text-2xl font-bold text-[var(--ink)]">{title}</h1>
- <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-neutral-300">
+ <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1 text-xs font-bold text-neutral-300">
  <Eye size={12} />
  {dict.chat.shareReadOnly} · {messages.length} {dict.chat.shareMessageCount}
  </p>
@@ -126,7 +126,7 @@ export default async function SharedChatPage({
  <div
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
- ? "whitespace-pre-wrap bg-white/5 text-white rounded-2xl rounded-br-md border border-white/5"
+ ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-white/5"
  : "text-neutral-200"
  }`}
  >
@@ -142,7 +142,7 @@ export default async function SharedChatPage({
  ))}
  </div>
 
- <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center">
+ <div className="mt-10 rounded-2xl border border-white/10 surface-tint-faint p-6 text-center">
  <p className="text-sm text-[var(--ink-muted)]">{dict.chat.shareSharedSubtitle}</p>
  <Link
  href="/agents"

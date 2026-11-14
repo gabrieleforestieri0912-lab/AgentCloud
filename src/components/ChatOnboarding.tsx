@@ -251,7 +251,7 @@ export default function ChatOnboarding({ onComplete }: ChatOnboardingProps) {
  className="fixed inset-0 z-modal"
  >
  {/* Highlight overlay */}
- <div className="absolute inset-0 bg-black/40" onClick={handleClose} />
+ <div className="absolute inset-0 overlay-faint" onClick={handleClose} />
 
  {/* Highlight target (solo quando agganciato a un elemento visibile) */}
  {!centered && targetRect && (

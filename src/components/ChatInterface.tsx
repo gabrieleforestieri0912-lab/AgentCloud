@@ -3398,7 +3398,7 @@ export default function ChatInterface({
  destra. Il disclaimer resta sotto la casella. */}
  <div
  aria-busy={isTyping}
- className={`rounded-[32px] border border-white/10 bg-neutral-800/60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50 ${
+ className={`rounded-[32px] border border-white/10 surface-sunken-60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50 ${
  isTyping ? "o3d-input-generating" : ""
  }`}
  >
@@ -3454,7 +3454,7 @@ export default function ChatInterface({
  onClick={() => activeId && stopStreaming(activeId)}
  aria-label={dict.chat.activity.stopGeneration}
  title={dict.chat.activity.stopGeneration}
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-[var(--ink)] transition-colors hover:bg-neutral-600"
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full chip text-[var(--ink)] transition-colors hover:bg-neutral-600"
  >
  <Square size={15} fill="currentColor" />
  </button>
@@ -3495,7 +3495,7 @@ export default function ChatInterface({
  aria-haspopup="listbox"
  title={dict.chat.changeAgent}
  aria-label={dict.chat.changeAgent}
- className="flex h-7 max-w-[12rem] items-center gap-1 rounded-md py-1 ps-0.5 pe-1 text-[var(--ink-muted)] transition-colors hover:bg-white/[0.06] hover:text-[var(--ink)] touch-manipulation"
+ className="flex h-7 max-w-[12rem] items-center gap-1 rounded-md py-1 ps-0.5 pe-1 text-[var(--ink-muted)] transition-colors hover:surface-tint-muted-hover hover:text-[var(--ink)] touch-manipulation"
  >
  {activeAgent ? (
  <AgentAvatar agent={activeAgent} size="sm" circular className="!h-4 !w-4 !shadow-none" />
@@ -3524,7 +3524,7 @@ export default function ChatInterface({
  />
  <div
  ref={agentDropdownRef}
- className={`absolute bottom-full z-modal mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 bg-neutral-800 shadow-2xl shadow-black/60 overflow-x-hidden overflow-y-auto max-h-[min(24rem,calc(100dvh-8rem))] ${
+ className={`absolute bottom-full z-modal mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 surface-sunken shadow-2xl shadow-black/60 overflow-x-hidden overflow-y-auto max-h-[min(24rem,calc(100dvh-8rem))] ${
  align === "right" ? "right-0" : "left-0"
  }`}
  >
@@ -3586,10 +3586,10 @@ export default function ChatInterface({
  }
  className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-start transition-colors ${
  isSelected
- ? "bg-white/10"
+ ? "surface-tint-soft"
  : isAddMode
  ? "hover:bg-brand-500/10"
- : "hover:bg-white/5"
+ : "hover:surface-tint-hover"
  }`}
  >
  <AgentAvatar agent={a} size="sm" />
@@ -3620,14 +3620,14 @@ export default function ChatInterface({
  className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-start text-xs font-bold transition-colors ${
  addingAgent
  ? "bg-brand-500/15 text-brand-300"
- : "text-neutral-400 hover:bg-white/5 hover:text-white"
+ : "text-neutral-400 hover:surface-tint-hover hover:text-white"
  }`}
  >
  <span
  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
  addingAgent
  ? "border-brand-400/40 bg-brand-500/20"
- : "border-white/10 bg-white/[0.04]"
+ : "border-white/10 surface-tint-hair"
  }`}
  >
  {addingAgent ? (
@@ -3658,7 +3658,7 @@ export default function ChatInterface({
  return (
  <div className="ms-7 flex flex-wrap gap-1">
  {proj && (
- <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-bold text-neutral-300">
+ <span className="inline-flex items-center gap-1 rounded-full surface-tint-muted px-2 py-0.5 text-[10px] font-bold text-neutral-300">
  <Folder size={8} />
  {proj.name}
  </span>
@@ -3689,7 +3689,7 @@ export default function ChatInterface({
  className={`flex h-dvh ${
  isGhostMode
  ? "bg-[#0b0913] shadow-[inset_0_0_140px_rgba(139,92,246,0.12)]"
- : "bg-neutral-950"
+ : "surface-base"
  }`}
  // Tastiera mobile: l'alzata visibile reale (iOS) sostituisce 100dvh;
  // il composer assoluto in fondo resta così sopra la tastiera.
@@ -3719,7 +3719,7 @@ export default function ChatInterface({
  {/* Overlay sidebar mobile */}
  {mobileSidebarVisible && (
  <div
- className="fixed inset-0 bg-black/60 z-sticky lg:hidden"
+ className="fixed inset-0 overlay-soft z-sticky lg:hidden"
  onClick={() => setMobileSidebarOpen(false)}
  />
  )}
@@ -3743,7 +3743,7 @@ export default function ChatInterface({
  }
  className={`
  ${sidebarFloating ? "lg:absolute" : "lg:static"} fixed inset-y-0 left-0 z-30
- w-64 bg-neutral-950/80 backdrop-blur-2xl border-r border-white/[0.06] h-dvh
+ w-64 surface-veil-80 backdrop-blur-2xl border-r border-white/[0.06] h-dvh
  flex flex-col shrink-0 overflow-y-auto
  ${sidebarResize.dragging ? "transition-none" : "transition-colors duration-300"}
  ${mobileSidebarVisible ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
@@ -3784,7 +3784,7 @@ export default function ChatInterface({
  }}
  aria-label={dict.chat.closeSidebar}
  title={dict.chat.closeSidebar}
- className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <PanelLeftClose size={16} />
  </button>
@@ -3809,7 +3809,7 @@ export default function ChatInterface({
  className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
  sidebarView === "projects"
  ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  <Folder size={13} className="shrink-0" />
@@ -3820,7 +3820,7 @@ export default function ChatInterface({
  className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
  sidebarView === "artifacts"
  ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  <FileText size={13} className="shrink-0" />
@@ -3831,7 +3831,7 @@ export default function ChatInterface({
  className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
  sidebarView === "personalization"
  ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  <Sparkles size={13} className="shrink-0" />
@@ -3859,7 +3859,7 @@ export default function ChatInterface({
  className={`flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-xs font-medium transition-colors ${
  selectedProjectId === p.id
  ? "bg-brand-500/15 text-brand-300"
- : "text-neutral-400 hover:text-white hover:bg-white/5"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
  <Folder size={12} className="shrink-0" />
@@ -3920,13 +3920,13 @@ export default function ChatInterface({
  }}
  className={`group flex w-full cursor-pointer flex-col gap-1 px-2.5 py-2 rounded-lg text-[13px] text-start transition-colors ${
  conv.id === activeId
- ? "bg-white/[0.06] text-white border border-white/[0.08]"
- : "text-neutral-400 hover:text-white hover:bg-white/[0.03]"
+ ? "surface-tint-muted text-white border border-white/[0.08]"
+ : "text-neutral-400 hover:text-white hover:surface-tint-quiet-hover"
  }`}
  >
  <div className="flex w-full items-center gap-2.5">
  <div className={`flex h-5 w-5 items-center justify-center rounded-md shrink-0 ${
- conv.id === activeId ? "bg-brand-500/15" : "bg-white/5"
+ conv.id === activeId ? "bg-brand-500/15" : "surface-tint"
  }`}>
  <MessageSquare
  size={12}
@@ -3961,9 +3961,9 @@ export default function ChatInterface({
  aria-haspopup="menu"
  aria-expanded={conversationMenuId === conv.id}
  aria-label={dict.chat.conversationOptions}
- className={`p-1.5 min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 flex items-center justify-center rounded-lg text-[var(--ink-faint)] hover:text-[var(--ink)] hover:bg-white/10 transition-colors ${
+ className={`p-1.5 min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 flex items-center justify-center rounded-lg text-[var(--ink-faint)] hover:text-[var(--ink)] hover:surface-tint-soft-hover transition-colors ${
  conversationMenuId === conv.id
- ? "opacity-100 bg-white/10 text-white"
+ ? "opacity-100 surface-tint-soft text-white"
  : conv.id === activeId
  ? "opacity-100"
  : "opacity-40 group-hover:opacity-100"
@@ -3981,12 +3981,12 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute end-0 top-full z-modal mt-1 w-44 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-full z-modal mt-1 w-44 rounded-xl border border-white/10 surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); toggleConversationPin(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Pin size={12} className={conv.pinned ? "text-brand-400" : ""} fill={conv.pinned ? "currentColor" : "none"} />
  {conv.pinned ? dict.chat.unpinFromTop : dict.chat.pinToTop}
@@ -3994,7 +3994,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); startRename(conv.id, conv.title); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Pencil size={12} />
  {dict.chat.rename}
@@ -4002,7 +4002,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); handleArchive(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  {conv.archived_at ? <RotateCcw size={12} /> : <Archive size={12} />}
  {conv.archived_at ? dict.chat.restore : dict.chat.archiveAction}
@@ -4013,7 +4013,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); openShare(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Share2 size={12} />
  {dict.chat.shareConversation}
@@ -4031,7 +4031,7 @@ export default function ChatInterface({
  key={p.id}
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, conv.projectId === p.id ? undefined : p.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Folder size={12} className={conv.projectId === p.id ? "text-brand-400" : ""} />
  <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
@@ -4043,7 +4043,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, undefined); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Folder size={12} />
  {dict.chat.removeFromProject}
@@ -4075,7 +4075,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={() => setSidebarView("chats")}
- className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.06] px-3 py-2 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:bg-white/[0.05] hover:text-[var(--ink)]"
+ className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.06] px-3 py-2 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:surface-tint-hair-hover hover:text-[var(--ink)]"
  >
  <List size={13} className="shrink-0" />
  {dict.chat.showAllChats}
@@ -4096,8 +4096,8 @@ export default function ChatInterface({
  onClick={() => setPreviewSlug(record.slug)}
  className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-start text-xs transition-colors ${
  previewSlug === record.slug
- ? "bg-white/[0.06] text-white"
- : "text-neutral-400 hover:bg-white/[0.03] hover:text-white"
+ ? "surface-tint-muted text-white"
+ : "text-neutral-400 hover:surface-tint-quiet-hover hover:text-white"
  }`}
  >
  <FileText size={12} className="shrink-0 text-[var(--ink-faint)]" />
@@ -4171,7 +4171,7 @@ export default function ChatInterface({
  data-onboard="mobile-menu"
  aria-label={dict.chat.openSidebar}
  title={dict.chat.openSidebar}
- className="lg:hidden touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="lg:hidden touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Menu size={18} />
  </button>
@@ -4213,7 +4213,7 @@ export default function ChatInterface({
  onClick={() => setSettingsOpen(true)}
  aria-label={dict.accountMenu.settings}
  title={dict.accountMenu.settings}
- className="touch-target hidden h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)] sm:flex"
+ className="touch-target hidden h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] sm:flex"
  >
  <Settings size={15} />
  </button>
@@ -4230,13 +4230,13 @@ export default function ChatInterface({
  ? dict.chat.ghost.shareDisabled
  : dict.chat.shareConversation
  }
- className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)] disabled:opacity-40"
+ className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40"
  >
  <Share2 size={15} />
  </button>
  )}
- <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]" />
- <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]" />
+ <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
+ <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
  {/* Torna alla dashboard: pillola bianca come "Nuova chat". Sotto
  sm resta solo l'icona (aria-label + title la descrivono):
  l'etichetta testuale non starebbe in riga a 360px. */}
@@ -4296,7 +4296,7 @@ export default function ChatInterface({
  onClick={() => setSidebar(true)}
  aria-label={dict.chat.openSidebar}
  title={`${dict.chat.openSidebar} (Ctrl+B)`}
- className="flex w-9 h-9 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex w-9 h-9 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <PanelLeftOpen size={16} />
  </button>
@@ -4338,7 +4338,7 @@ export default function ChatInterface({
  </button>
  </div>
  {projects.length === 0 ? (
- <p className="rounded-xl border border-white/5 bg-neutral-800/30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-xl border border-white/5 surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {dict.chat.newProject}
  </p>
  ) : (
@@ -4349,7 +4349,7 @@ export default function ChatInterface({
  return (
  <div
  key={p.id}
- className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${selected ? "border-brand-500/40 bg-brand-500/5" : "border-white/5 bg-neutral-800/50"}`}
+ className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${selected ? "border-brand-500/40 bg-brand-500/5" : "border-white/5 surface-sunken-50"}`}
  >
  <Folder size={16} className={`shrink-0 ${selected ? "text-brand-400" : "text-[var(--ink-faint)]"}`} />
  <div className="min-w-0 flex-1">
@@ -4367,7 +4367,7 @@ export default function ChatInterface({
  setSelectedProjectId(selected ? null : p.id);
  setSidebarView("chat");
  }}
- className="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-white/20 transition-colors"
+ className="shrink-0 rounded-full surface-tint-soft px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:surface-tint-bold-hover transition-colors"
  >
  {selected ? dict.chat.close : dict.chat.open}
  </button>
@@ -4375,7 +4375,7 @@ export default function ChatInterface({
  type="button"
  onClick={() => openProjectEdit(p.id)}
  aria-label={`${dict.chat.projectEdit}: ${p.name}`}
- className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Pencil size={13} />
  </button>
@@ -4403,7 +4403,7 @@ export default function ChatInterface({
  </div>
  </div>
  {allFiles.length === 0 ? (
- <p className="rounded-xl border border-white/5 bg-neutral-800/30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-xl border border-white/5 surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {dict.chat.files.noFiles}
  </p>
  ) : (
@@ -4413,7 +4413,7 @@ export default function ChatInterface({
  key={`${f.convId}:${f.slug}`}
  type="button"
  onClick={() => openArtifact(f.convId, f.slug)}
- className="flex w-full items-center gap-3 rounded-xl border border-white/5 bg-neutral-800/50 px-4 py-3 text-start transition-colors hover:bg-neutral-800 hover:border-white/10"
+ className="flex w-full items-center gap-3 rounded-xl border border-white/5 surface-sunken-50 px-4 py-3 text-start transition-colors hover:bg-neutral-800 hover:border-white/10"
  >
  <FileText size={16} className="shrink-0 text-[var(--ink-faint)]" />
  <div className="min-w-0 flex-1">
@@ -4444,8 +4444,8 @@ export default function ChatInterface({
  title={dict.chat.filterChats}
  className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
  chatsFilter !== "all" || chatsFilterOpen
- ? "bg-white/10 text-white"
- : "text-neutral-400 hover:bg-white/10 hover:text-white"
+ ? "surface-tint-soft text-white"
+ : "text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
  }`}
  >
  <Filter size={15} />
@@ -4459,7 +4459,7 @@ export default function ChatInterface({
  className={`h-8 rounded-full px-3 text-xs font-bold transition-colors ${
  chatsSelectMode
  ? "bg-white text-neutral-900 hover:bg-neutral-100"
- : "bg-white/10 text-white hover:bg-white/20"
+ : "surface-tint-soft text-white hover:surface-tint-bold-hover"
  }`}
  >
  {dict.chat.selectChats}
@@ -4475,7 +4475,7 @@ export default function ChatInterface({
  </div>
 
  {/* Barra di ricerca: appare con la lente, filtra i titoli in tempo reale */}
- <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-neutral-900/60 px-3">
+ <div className="flex items-center gap-2 rounded-xl border border-white/10 surface-glass-60 px-3">
  <Search size={15} className="shrink-0 text-[var(--ink-faint)]" />
  <input
  value={chatsQuery}
@@ -4488,7 +4488,7 @@ export default function ChatInterface({
  type="button"
  onClick={() => setChatsQuery("")}
  aria-label={dict.chat.close}
- className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={13} />
  </button>
@@ -4506,7 +4506,7 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute end-0 top-1 z-header w-48 rounded-xl border border-white/10 bg-neutral-900/95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-1 z-header w-48 rounded-xl border border-white/10 surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  {(
  [
@@ -4526,7 +4526,7 @@ export default function ChatInterface({
  setChatsFilter(opt.id);
  setChatsFilterOpen(false);
  }}
- className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {opt.label}
  {chatsFilter === opt.id && <Check size={12} className="text-brand-400" />}
@@ -4549,7 +4549,7 @@ export default function ChatInterface({
  chatsSelected.forEach((id) => handleArchive(id));
  setChatsSelected([]);
  }}
- className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-white/20"
+ className="rounded-full surface-tint-soft px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-bold-hover"
  >
  {dict.chat.archiveAction}
  </button>
@@ -4569,7 +4569,7 @@ export default function ChatInterface({
 
  {/* Elenco chat */}
  {allChatsList.length === 0 ? (
- <p className="rounded-xl border border-white/5 bg-neutral-800/30 px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-xl border border-white/5 surface-sunken-30 px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {chatsQuery ? dict.chat.noSearchResults : dict.chat.noConversations}
  </p>
  ) : (
@@ -4594,7 +4594,7 @@ export default function ChatInterface({
  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm transition-colors ${
  selected
  ? "border border-brand-500/40 bg-brand-500/10 text-white"
- : "border border-transparent text-neutral-300 hover:bg-white/[0.04] hover:text-white"
+ : "border border-transparent text-neutral-300 hover:surface-tint-hair-hover hover:text-white"
  }`}
  >
  {chatsSelectMode ? (
@@ -4651,7 +4651,7 @@ export default function ChatInterface({
  <Link
  key={href}
  href={href}
- className="flex items-center gap-3 rounded-xl border border-white/5 bg-neutral-800/50 px-4 py-3 transition-colors hover:bg-neutral-800 hover:border-white/10"
+ className="flex items-center gap-3 rounded-xl border border-white/5 surface-sunken-50 px-4 py-3 transition-colors hover:bg-neutral-800 hover:border-white/10"
  >
  <Icon size={16} className="shrink-0 text-[var(--ink-muted)]" />
  <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--ink)]">{label}</span>
@@ -4702,7 +4702,7 @@ export default function ChatInterface({
  <button
  key={conv.id}
  onClick={() => switchConversation(conv.id)}
- className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] text-[var(--ink-muted)] transition-colors hover:bg-white/[0.03] hover:text-[var(--ink)]"
+ className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] text-[var(--ink-muted)] transition-colors hover:surface-tint-quiet-hover hover:text-[var(--ink)]"
  >
  <MessageSquare size={12} className="shrink-0 text-[var(--ink-faint)]" />
  <span className="min-w-0 flex-1 truncate font-medium">{conv.title}</span>
@@ -4716,7 +4716,7 @@ export default function ChatInterface({
  {/* Colonna destra (desktop): istruzioni e contesto */}
  <aside className="hidden w-80 shrink-0 flex-col gap-4 overflow-y-auto lg:flex">
  {/* Istruzioni del progetto */}
- <section className="rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
+ <section className="rounded-2xl border border-white/10 surface-glass-60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
  <div className="flex items-center justify-between gap-2">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.projectInstructions}</p>
  <button
@@ -4724,7 +4724,7 @@ export default function ChatInterface({
  onClick={() => openProjectEdit(selectedProjectId)}
  aria-label={dict.chat.projectEdit}
  title={dict.chat.projectEdit}
- className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Plus size={14} />
  </button>
@@ -4734,7 +4734,7 @@ export default function ChatInterface({
  </p>
  </section>
  {/* Contesto: i file generati nelle chat del progetto */}
- <section className="min-h-0 rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
+ <section className="min-h-0 rounded-2xl border border-white/10 surface-glass-60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
  <div className="flex items-center gap-2">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.projectContext}</p>
  {projectFiles.length > 0 && (
@@ -4816,7 +4816,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-white/10 bg-neutral-900/60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
+ className="cursor-pointer rounded-full border border-white/10 surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4827,7 +4827,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-white/10 bg-neutral-900/60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
+ className="cursor-pointer rounded-full border border-white/10 surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4858,8 +4858,8 @@ export default function ChatInterface({
  const toName = msg.agentName ?? dict.chat.assistantName;
  return (
  <div key={msg.id} className="flex items-center gap-3 py-1" role="separator" aria-label={msg.addedAgent ? t(dict.chat.agentJoinedTitle, { name: toName }) : t(dict.chat.nowChattingWith, { name: toName })}>
- <span className="h-px flex-1 bg-white/10" />
- <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs">
+ <span className="h-px flex-1 surface-tint-soft" />
+ <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 surface-tint-hair px-3 py-1.5 text-xs">
  {target ? (
  <AgentAvatar agent={target} size="sm" />
  ) : (
@@ -4884,7 +4884,7 @@ export default function ChatInterface({
  </span>
  </span>
  </span>
- <span className="h-px flex-1 bg-white/10" />
+ <span className="h-px flex-1 surface-tint-soft" />
  </div>
  );
  }
@@ -4935,7 +4935,7 @@ export default function ChatInterface({
  <div
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
- ? "whitespace-pre-wrap bg-white/5 text-white rounded-2xl rounded-br-md border border-white/10 backdrop-blur-md"
+ ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-white/10 backdrop-blur-md"
  : "text-neutral-200"
  }`}
  >
@@ -5029,7 +5029,7 @@ export default function ChatInterface({
  ) : (
  <span
  key={file.id}
- className="inline-flex items-center rounded-lg bg-white/15 px-2 py-1 text-[11px]"
+ className="inline-flex items-center rounded-lg surface-tint-strong px-2 py-1 text-[11px]"
  >
  {file.name}
  </span>
@@ -5064,7 +5064,7 @@ export default function ChatInterface({
  onClick={() => void copyMessageContent(msg)}
  title={copiedMsgId === msg.id ? dict.chat.copied : dict.chat.copyMessage}
  aria-label={dict.chat.copyMessage}
- className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copiedMsgId === msg.id ? (
  <Check size={14} className="text-emerald-400" />
@@ -5078,7 +5078,7 @@ export default function ChatInterface({
  aria-pressed={feedback === "up"}
  aria-label={dict.chat.goodAnswer}
  title={dict.chat.goodAnswer}
- className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)] ${
+ className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] ${
  feedback === "up" ? "text-emerald-400" : ""
  }`}
  >
@@ -5090,7 +5090,7 @@ export default function ChatInterface({
  aria-pressed={feedback === "down"}
  aria-label={dict.chat.badAnswer}
  title={dict.chat.badAnswer}
- className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)] ${
+ className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] ${
  feedback === "down" ? "text-amber-400" : ""
  }`}
  >
@@ -5102,7 +5102,7 @@ export default function ChatInterface({
  onClick={() => regenerateMessage(msg)}
  aria-label={dict.chat.regenerate}
  title={dict.chat.regenerate}
- className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <RotateCcw size={14} />
  </button>
@@ -5127,7 +5127,7 @@ export default function ChatInterface({
  <div
  // Stessa geometria dell'avatar dell'assistente: centro
  // allineato alla prima riga della bolla (py-2.5 + ~21px).
- className="relative mt-1.5 order-2 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-700"
+ className="relative mt-1.5 order-2 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg chip"
  title={accountTooltip ?? undefined}
  aria-label={accountTooltip ?? undefined}
  >
@@ -5250,7 +5250,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={copyInviteLink}
- className="shrink-0 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-amber-100 transition-colors hover:bg-white/20"
+ className="shrink-0 rounded-full surface-tint-soft px-3 py-1 text-[11px] font-bold text-amber-100 transition-colors hover:surface-tint-bold-hover"
  >
  {inviteCopied
  ? dict.chat.referral.copied
@@ -5283,7 +5283,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={denyPending}
- className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-neutral-200 hover:bg-white/20"
+ className="rounded-full surface-tint-soft px-3 py-1 text-xs font-bold text-neutral-200 hover:surface-tint-bold-hover"
  >
  {dict.chat.activity.toolApprovalDeny}
  </button>
@@ -5307,7 +5307,7 @@ export default function ChatInterface({
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: 8 }}
- className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-neutral-800/95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 surface-sunken-95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  <ArrowDown size={16} />
  </motion.button>
@@ -5371,7 +5371,7 @@ export default function ChatInterface({
  <button
  type="button"
  aria-label={dict.chat.close}
- className="absolute inset-0 cursor-default bg-black/60"
+ className="absolute inset-0 cursor-default overlay-soft"
  onClick={() => setShareConvId(null)}
  />
  <div className="relative w-full max-w-md rounded-2xl border border-white/10 surface-raised p-5 shadow-2xl shadow-black/60">
@@ -5397,7 +5397,7 @@ export default function ChatInterface({
  )}
  {conv.shareToken ? (
  <div className="mt-4 space-y-2">
- <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+ <div className="flex items-center gap-2 rounded-xl border border-white/10 surface-tint px-3 py-2">
  <Link2 size={14} className="shrink-0 text-[var(--ink-faint)]" />
  <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">
  {shareUrlFor(conv.shareToken)}
@@ -5450,7 +5450,7 @@ export default function ChatInterface({
  <button
  type="button"
  aria-label={dict.chat.close}
- className="absolute inset-0 cursor-default bg-black/60"
+ className="absolute inset-0 cursor-default overlay-soft"
  onClick={() => setProjectModal(null)}
  />
  <div className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 surface-raised p-5 shadow-2xl shadow-black/60">
@@ -5471,7 +5471,7 @@ export default function ChatInterface({
  onChange={(e) => setProjectFormName(e.target.value)}
  placeholder={dict.chat.projectName}
  maxLength={80}
- className="w-full rounded-xl border border-white/10 bg-neutral-800 px-3 py-2 text-base text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
+ className="w-full rounded-xl border border-white/10 surface-sunken px-3 py-2 text-base text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
  />
  </label>
  <label className="mt-3 block">
@@ -5485,7 +5485,7 @@ export default function ChatInterface({
  rows={3}
  maxLength={4000}
  style={{ minHeight: "80px" } as React.CSSProperties}
- className="w-full resize-y rounded-xl border border-white/10 bg-neutral-800 px-3 py-2 text-base leading-relaxed text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
+ className="w-full resize-y rounded-xl border border-white/10 surface-sunken px-3 py-2 text-base leading-relaxed text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
  />
  </label>
  {selectableAgents.length > 0 && (
@@ -5493,7 +5493,7 @@ export default function ChatInterface({
  <p className="mb-1 text-[11px] font-bold text-[var(--ink-faint)]">
  {dict.chat.projectAgentsHint}
  </p>
- <div className="max-h-36 space-y-0.5 overflow-y-auto rounded-xl border border-white/10 bg-neutral-800/50 p-1">
+ <div className="max-h-36 space-y-0.5 overflow-y-auto rounded-xl border border-white/10 surface-sunken-50 p-1">
  {selectableAgents.map((a) => {
  const on = projectFormAgents.includes(a.slug);
  const full = agentsBySlug.get(a.slug);
@@ -5503,7 +5503,7 @@ export default function ChatInterface({
  type="button"
  aria-pressed={on}
  onClick={() => setProjectFormAgents((prev) => (on ? prev.filter((s) => s !== a.slug) : [...prev, a.slug]))}
- className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs font-bold transition-colors ${on ? "bg-white/10 text-[var(--ink)]" : "text-[var(--ink-muted)] hover:bg-white/5 hover:text-[var(--ink)]"}`}
+ className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs font-bold transition-colors ${on ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"}`}
  >
  {full ? <AgentAvatar agent={full} size="sm" /> : <Bot size={12} />}
  <span className="min-w-0 flex-1 truncate">{a.name}</span>
@@ -5569,7 +5569,7 @@ export default function ChatInterface({
  aria-modal="true"
  >
  <button
- className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+ className="fixed inset-0 overlay-soft backdrop-blur-sm"
  onClick={() => setChatSearchOpen(false)}
  aria-label={dict.chat.close}
  />
@@ -5586,7 +5586,7 @@ export default function ChatInterface({
  <button
  onClick={() => setChatSearchOpen(false)}
  aria-label={dict.chat.close}
- className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] hover:bg-white/10 hover:text-[var(--ink)]"
+ className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={16} />
  </button>
@@ -5615,8 +5615,8 @@ export default function ChatInterface({
  }}
  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-start text-sm transition-colors ${
  conv.id === activeId
- ? "bg-white/[0.06] text-white"
- : "text-neutral-300 hover:bg-white/[0.03] hover:text-white"
+ ? "surface-tint-muted text-white"
+ : "text-neutral-300 hover:surface-tint-quiet-hover hover:text-white"
  }`}
  >
  <MessageSquare

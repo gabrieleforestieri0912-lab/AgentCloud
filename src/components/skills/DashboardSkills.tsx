@@ -189,7 +189,7 @@ export default function DashboardSkills({
  className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors disabled:opacity-50 ${
  skill.enabled
  ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
- : "border-white/10 bg-neutral-800 text-neutral-500 hover:text-white"
+ : "border-white/10 surface-sunken text-neutral-500 hover:text-white"
  }`}
  >
  <Power size={15} />
