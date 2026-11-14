@@ -123,7 +123,7 @@ export default function HowItWorksSection() {
 
   return (
     <section id="come-funziona" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <motion.div className="mx-auto max-w-3xl" {...reveal(16, 0.5)}>
           <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
             {hw.titleA} {hw.titleB}
@@ -142,7 +142,7 @@ export default function HowItWorksSection() {
         style={{ height: `calc(${total} * 70vh)` }}
       >
         <div className="sticky top-0 flex h-dvh items-center overflow-hidden pt-16 pb-4 sm:pb-6">
-          <div className="mx-auto w-full max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
               {/* Passi (a sinistra su desktop, sotto il riquadro su mobile). */}
               <ol className="order-2 space-y-4 sm:space-y-7 lg:order-1 lg:space-y-8">

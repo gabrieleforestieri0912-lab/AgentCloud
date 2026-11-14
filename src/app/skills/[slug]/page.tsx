@@ -90,7 +90,7 @@ export default async function SkillDetailPage({
 
  <Navbar />
  <section className="relative z-content px-4 pb-16 pt-28 sm:px-6 lg:px-8">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <Link
  href="/skills"
  className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"

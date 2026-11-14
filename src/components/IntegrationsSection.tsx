@@ -169,7 +169,7 @@ export default function IntegrationsSection() {
   style={{ height: `calc(${total} * 70vh)` }}
   >
   <div className="integrations-sticky sticky top-0 flex h-dvh items-center overflow-hidden pb-4 pt-[72px] sm:pb-6 sm:pt-20 lg:py-20">
-  <div className="mx-auto w-full max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+  <div className="mx-auto w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
  {/* Pannello: la superficie si inverte col tema (nera in chiaro, chiara in
      scuro) così il blocco si stacca sempre dalla pagina. */}
  <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border border-black/10 p-4 shadow-[0_24px_60px_-40px_rgba(1,20,40,0.55)] sm:p-9 lg:p-14 dark:border-line">

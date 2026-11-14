@@ -22,7 +22,7 @@ export default function AppsSection() {
  ];
  return (
  <section id="app" className="py-16 sm:py-20">
- <div className="max-w-7xl 3xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+ <div className="max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] mx-auto px-4 sm:px-6 lg:px-8">
  <motion.div
  className="text-center mb-10"
  {...reveal(20, 0.6)}

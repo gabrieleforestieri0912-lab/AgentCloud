@@ -132,7 +132,7 @@ export default function TryAgentSection() {
 
  return (
   <section id="prova" className="relative py-16 sm:py-20">
-   <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+   <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
     {/* Contenitore arrotondato con il cielo del brand: la costellazione di
         nodi sta dietro, sopra il gradiente e sotto il testo. */}
     <div className="try-sky relative isolate overflow-hidden rounded-[32px] border border-line-soft px-5 py-12 sm:px-10 sm:py-16 lg:px-16">

@@ -41,14 +41,14 @@ export default function FeaturesSection() {
        pagina tra la hero e la banda scura finale. */}
    <div aria-hidden="true" className="decor-mesh absolute inset-0" />
    <Grain />
-   <div className="relative z-content mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+   <div className="relative z-content mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
     <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
      <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
       {ft.titleA} {ft.titleB}
      </h2>
     </motion.div>
 
-    <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+    <div className="mx-auto mt-12 grid max-w-[var(--container-narrow)] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
      {ft.items.map((f, idx) => {
       const slug = FEATURE_SLUGS[idx];
       const href = slug ? FEATURE_PATHS[slug] : "/agents";

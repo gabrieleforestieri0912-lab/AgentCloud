@@ -105,7 +105,7 @@ export default function Footer() {
  return (
  <footer className="relative border-t border-line-hair surface-footer pb-[env(safe-area-inset-bottom)] text-[var(--ink)]"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
 
- <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px] px-6 lg:px-8">
+ <div className="relative mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-6 lg:px-8">
  {/* Blocco brand + colonne di link: il brand prende due colonne su
  sette, le cinque colonne di link hanno tutte la stessa larghezza. */}
  <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-16 sm:py-20 md:grid-cols-3 lg:grid-cols-7">

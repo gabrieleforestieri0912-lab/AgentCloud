@@ -48,7 +48,7 @@ export default async function AdminCartsPage() {
  <main className="min-h-dvh surface-base">
  <AppHeader variant="dashboard" title="Carrelli — Admin" subtitle={displayEmail} />
  <section className="px-4 py-8 sm:px-6 lg:px-8">
- <div className="mx-auto max-w-7xl">
+ <div className="mx-auto max-w-[var(--container-page)]">
  <div className="mb-6 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">

@@ -86,7 +86,7 @@ export default function ContactPage() {
  <Navbar />
 
  <section className="relative z-content px-4 pb-10 pt-32 sm:px-6 lg:px-8 sm:pb-14">
- <div className="mx-auto max-w-6xl">
+ <div className="mx-auto max-w-[var(--container-narrow)]">
  <div className="grid gap-16 lg:grid-cols-[1fr_480px] lg:items-start">
  {/* Sinistra: informazioni */}
  <div>

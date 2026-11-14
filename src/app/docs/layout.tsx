@@ -19,7 +19,7 @@ export default function DocsLayout({
  <Navbar />
 
  {/* Main container with left sidebar */}
- <div className="relative z-content mx-auto flex w-full max-w-7xl 3xl:max-w-[1720px] flex-1 pt-16 sm:pt-20">
+ <div className="relative z-content mx-auto flex w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] flex-1 pt-16 sm:pt-20">
  <DocSidebar sections={DOC_SECTIONS} pages={DOC_PAGES} />
  <main id="docs-content" className="flex-1 min-w-0">
  {children}

@@ -41,7 +41,7 @@ export default async function DashboardAppsPage({
  return (
  <DashboardShell email={user?.email ?? ""} account={accountIdentityFromUser(user)}>
  <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <div className="mb-6">
  <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)]">{copy.title}</h1>
  <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">

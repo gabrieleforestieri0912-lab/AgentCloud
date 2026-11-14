@@ -44,7 +44,7 @@ export function PricingPlans({
   const [annual, setAnnual] = useState(false);
 
   return (
-    <div className={`mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8 ${className}`}>
+    <div className={`mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8 ${className}`}>
       <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
         <p className="text-xs font-semibold uppercase tracking-widest text-brand-400">
           {copy.badge}
@@ -89,7 +89,7 @@ export function PricingPlans({
       </div>
 
       {/* Card */}
-      <div className="mx-auto mt-12 grid max-w-6xl gap-5 lg:grid-cols-4">
+      <div className="mx-auto mt-12 grid max-w-[var(--container-narrow)] gap-5 lg:grid-cols-4">
         {PLANS.map((plan) => {
           const highlighted = plan.highlighted;
           const color =

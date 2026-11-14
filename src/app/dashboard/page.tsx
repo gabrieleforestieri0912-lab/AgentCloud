@@ -701,7 +701,7 @@ export default async function DashboardPage({
  return (
  <DashboardShell email={email} account={accountIdentityFromUser(user)}>
  <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <SetupReminder show={showSetupReminder} />
  <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
  <div>

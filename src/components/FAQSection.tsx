@@ -56,7 +56,7 @@ export default function FAQSection() {
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
  />
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
  <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
  {/* Titolo e rimandi: colonna sinistra, appesa durante lo scroll */}
  <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">

@@ -171,7 +171,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <Navbar marketplaceAgents={marketplaceAgents} />
  <section className="relative overflow-hidden px-4 pb-10 pt-28 sm:px-6 lg:px-8">
  <div className="pointer-events-none absolute inset-0 page-aurora" />
- <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ <div className="relative mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <Link
  href="/agents"
  className="mb-6 inline-flex items-center gap-2 rounded-full border border-line surface-glass-60 px-4 py-2 text-xs font-bold tracking-wide text-neutral-300 backdrop-blur transition-colors hover:border-line-strong-hover hover:text-[var(--ink)]"
@@ -379,7 +379,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  </section>
  <section className="px-4 pb-8 sm:px-6 lg:px-8">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] space-y-6">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] space-y-6">
  {/* Due tab sullo stesso contenuto server: "Panoramica" (tutto
  quello che c'era) e "Competenze" (plugin consigliati per questo
  agente, con installazione e toggle). I due pannelli sono
@@ -599,7 +599,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </section>
  {relatedAgents.length > 0 && (
  <section className="border-t border-line-hair px-4 py-8 sm:px-6 lg:px-8">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px]">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <div className="flex items-center gap-2">
  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
  <Layers size={16} />

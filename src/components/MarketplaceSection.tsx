@@ -27,7 +27,7 @@ export default function MarketplaceSection() {
  }).filter((a): a is NonNullable<typeof a> => Boolean(a));
  return (
  <section id="agent-store" className="py-24">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
  {/* Header */}
  <motion.div className="mb-10" {...reveal(30, 0.6)}>
  <h2 className="max-w-3xl text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">

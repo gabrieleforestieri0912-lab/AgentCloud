@@ -44,7 +44,7 @@ export default function SetupReminder({ show }: { show: boolean }) {
  return (
  <div
  role="status"
- className="mx-auto mt-6 flex max-w-7xl flex-col gap-3 rounded-2xl border border-brand-500/20 bg-brand-500/5 p-4 sm:flex-row sm:items-center sm:justify-between"
+ className="mx-auto mt-6 flex max-w-[var(--container-page)] flex-col gap-3 rounded-2xl border border-brand-500/20 bg-brand-500/5 p-4 sm:flex-row sm:items-center sm:justify-between"
  >
  <div className="flex items-start gap-3">
  <Sparkles size={16} aria-hidden className="mt-0.5 text-brand-400" />

@@ -254,7 +254,7 @@ export default function DeployAgentClient({
  <Navbar marketplaceAgents={marketplaceAgents} />
 
  <section className="px-4 pb-20 pt-28 sm:px-6 lg:px-8">
- <div className="mx-auto max-w-6xl">
+ <div className="mx-auto max-w-[var(--container-narrow)]">
  <Link
  href={`/agents/${agent.slug}`}
  className="group mb-8 inline-flex items-center gap-2 rounded-full border border-line surface-glass-60 px-4 py-2 text-sm font-bold text-[var(--ink-muted)] backdrop-blur transition-colors hover:border-line-strong-hover hover:text-[var(--ink)]"

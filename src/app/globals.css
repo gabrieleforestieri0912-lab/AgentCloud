@@ -115,6 +115,13 @@
   --line-bold-hover: rgba(255, 255, 255, 0.30);
   --accent: #038bfe;
   --accent-ink: #ffffff;
+  /* Griglia dei contenitori: tre passi, non tre classi arbitrarie.
+     `page` e' la griglia standard del sito, `wide` quella delle griglie
+     (marketplace, dashboard, skills) e `narrow` quella di lettura, che
+     sugli schermi ultra-larghi si apre (vedi i media query sotto). */
+  --container-page: 1280px;
+  --container-wide: 1720px;
+  --container-narrow: 1152px;
 
   /* Scala tipografica: cinque passi condivisi. I titoli non scrivono piu'
      una taglia propria (`text-4xl sm:text-5xl`): prendono `text-display`.
@@ -845,19 +852,12 @@ html.light .bg-black {
 html.light .bg-neutral-950 {
   background-color: var(--ac-page) !important;
 }
-html.light .bg-neutral-950\/90 {
-  background-color: rgba(251, 252, 254, 0.78) !important;
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-}
-html.light .bg-neutral-950\/80,
-html.light .bg-neutral-950\/70 {
+html.light .bg-neutral-950\/80 {
   background-color: rgba(251, 252, 254, 0.86) !important;
   backdrop-filter: blur(16px) saturate(1.15);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
 }
-html.light .bg-neutral-950\/50,
-html.light .bg-neutral-950\/40 {
+html.light .bg-neutral-950\/50 {
   background-color: rgba(241, 243, 248, 0.7) !important;
 }
 
@@ -1145,8 +1145,7 @@ html.light .border-white\/15 {
   border-color: rgba(47, 51, 64, 0.10) !important;
 }
 html.light .border-white\/20,
-html.light .border-white\/25,
-html.light .border-white\/30 {
+html.light .border-white\/25 {
   border-color: rgba(47, 51, 64, 0.15) !important;
 }
 /* Bordi a opacità arbitraria: un capello chiaro al 6-8% sparisce su fondo
@@ -1181,7 +1180,6 @@ html.light .border-green-500\/30 { border-color: rgba(21, 128, 61, 0.32) !import
 html.light .border-purple-500\/20 { border-color: rgba(109, 40, 217, 0.28) !important; }
 /* Divisori e anelli */
 html.light .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: var(--ac-line) !important; }
-html.light .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(47, 51, 64, 0.10) !important; }
 html.light .ring-white { --tw-ring-color: rgba(47, 51, 64, 0.12) !important; }
 html.light .ring-white\/\[0\.06\] { --tw-ring-color: rgba(47, 51, 64, 0.09) !important; }
 html.light .ring-brand-400 { --tw-ring-color: var(--ac-azure) !important; }
@@ -1583,9 +1581,6 @@ html.light .text-neutral-950 { color: var(--ac-ink) !important; }
 
 /* Bordi sottili bianchi senza mappatura: su fondo chiaro spariscono */
 html.light .border-white\/\[0\.07\] { border-color: var(--ac-line) !important; }
-html.light .border-white\/\[0\.1\] { border-color: rgba(47, 51, 64, 0.12) !important; }
-html.light .border-white\/\[0\.12\] { border-color: rgba(47, 51, 64, 0.14) !important; }
-html.light .border-white\/\[0\.14\],
 html.light .hover\:border-white\/\[0\.14\]:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
 
 /* Bordi d'accento non mappati: stessa scala degli altri override */
@@ -1768,10 +1763,10 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
 
   /* Waitlist ultra-wide: fluid typography scale */
   /* Hero title gains hierarchy without breaking line length */
-  /* Containers with max-w-6xl are visually narrow at 1920+; classes 3xl:max-w-[1680px] in components handle it,
-     but keep a safety net for any forgotten container. */
-  .max-w-6xl {
-    max-width: 1600px;
+  /* La griglia di lettura si apre sugli schermi ultralarghi: e' il token
+     `--container-narrow` che si allarga, non una classe da ricordare. */
+  :root {
+    --container-narrow: 1600px;
   }
   .max-w-3xl {
     max-width: 60rem;
@@ -1789,8 +1784,8 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
   body {
     font-size: 18px;
   }
-  .max-w-6xl {
-    max-width: 1800px;
+  :root {
+    --container-narrow: 1800px;
   }
 }
 

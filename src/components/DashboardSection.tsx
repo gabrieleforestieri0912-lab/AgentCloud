@@ -113,7 +113,7 @@ export default function DashboardSection() {
 
  return (
  <section className="overflow-hidden py-12 sm:py-16">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
  <motion.div
  className="mb-8 text-center"
  {...reveal(30, 0.6)}
@@ -141,7 +141,7 @@ export default function DashboardSection() {
  </motion.div>
 
  <motion.div
- className="mx-auto w-full max-w-5xl 3xl:max-w-7xl overflow-x-auto rounded-2xl border border-line-hair surface-raised p-3 shadow-2xl shadow-brand-500/10"
+ className="mx-auto w-full max-w-5xl 3xl:max-w-[var(--container-page)] overflow-x-auto rounded-2xl border border-line-hair surface-raised p-3 shadow-2xl shadow-brand-500/10"
  {...reveal(50, 0.7)}
  >
  {/* Browser chrome */}

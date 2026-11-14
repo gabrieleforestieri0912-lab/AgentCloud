@@ -568,7 +568,7 @@ export default function HeroSection() {
 
  {/* Wrapper flessibile esterno per schermi larghi */}
  <div
- className={`w-full max-w-7xl 3xl:max-w-430 mx-auto flex items-center justify-between relative ${
+ className={`w-full max-w-[var(--container-page)] 3xl:max-w-430 mx-auto flex items-center justify-between relative ${
  hasMessages ? "h-full min-h-0" : ""
  }`}
  >

@@ -87,7 +87,7 @@ export default function SettingsShell({
  return (
  <DashboardShell email={email} account={account}>
  <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
- <div className="mx-auto flex max-w-6xl flex-col gap-6 lg:flex-row lg:gap-10">
+ <div className="mx-auto flex max-w-[var(--container-narrow)] flex-col gap-6 lg:flex-row lg:gap-10">
  {/* Sidebar categoria — desktop: colonna sticky; mobile: pill orizzontali */}
  <aside className="lg:w-56 lg:shrink-0">
  <nav

@@ -29,7 +29,7 @@ export default function UseCasesSection() {
 
  return (
  <section id="casi" className="py-16 sm:py-20">
- <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
+ <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
  <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
  <div className="mb-4 flex items-center justify-center gap-2">
  <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
