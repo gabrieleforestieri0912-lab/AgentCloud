@@ -46,7 +46,7 @@ export default function AppsSection() {
  <Link
  key={title}
  href={href}
- className="group rounded-2xl border border-white/5 surface-glass-60 p-5 transition-colors hover:border-brand-500/30 hover:bg-neutral-900"
+ className="group rounded-2xl border border-line-hair surface-glass-60 p-5 transition-colors hover:border-brand-500/30 hover:surface-hover-raised"
  >
  <div className="flex items-center justify-between gap-2">
  <Icon size={20} className="text-brand-400" />

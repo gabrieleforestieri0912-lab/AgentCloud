@@ -58,7 +58,7 @@ export default function FeaturesSection() {
       return (
        <motion.div
         key={f.title}
-        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-neutral-900 to-neutral-950 p-5 transition hover:border-brand-500/40 sm:p-6 ${
+        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-neutral-900 to-neutral-950 p-5 transition hover:border-brand-500/40 sm:p-6 ${
          large ? "sm:col-span-2" : ""
         } ${SPANS[idx] ?? ""}`}
         {...reveal(10, 0.35)}
@@ -70,7 +70,7 @@ export default function FeaturesSection() {
           <Link
            href={href}
            aria-label={`${ft.showDetails}: ${f.title}`}
-           className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[var(--ink-muted)] transition hover:border-brand-500/40 hover:text-brand-300"
+           className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-[var(--ink-muted)] transition hover:border-brand-500/40 hover:text-brand-300"
           >
            <ArrowRight size={14} />
           </Link>

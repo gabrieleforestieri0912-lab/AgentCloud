@@ -235,7 +235,7 @@ export default function AgentSkillsTab({
 
  if (items.length === 0 && accountSkills.length === 0) {
  return (
- <div className="rounded-2xl border border-white/5 surface-raised p-10 text-center">
+ <div className="rounded-2xl border border-line-hair surface-raised p-10 text-center">
  <p className="text-base font-bold text-[var(--ink)]">{dict.noRecommended}</p>
  <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-muted)]">{dict.noRecommendedBody}</p>
  <Link
@@ -251,10 +251,10 @@ export default function AgentSkillsTab({
  return (
  <div>
  {accountSkills.length > 0 && (
- <section className="mb-5 rounded-2xl border border-white/5 surface-raised p-5">
+ <section className="mb-5 rounded-2xl border border-line-hair surface-raised p-5">
  <h3 className="font-bold text-[var(--ink)]">{dict.accountSkillsTitle}</h3>
  <p className="mt-1 text-sm leading-6 text-[var(--ink-muted)]">{dict.accountSkillsBody}</p>
- <ul className="mt-3 divide-y divide-white/5">
+ <ul className="mt-3 divide-y divide-line-hair">
  {accountSkills.map((skill) => (
  <li key={skill.slug} className="py-3 first:pt-0 last:pb-0">
  <div className="flex flex-wrap items-center gap-2">
@@ -272,7 +272,7 @@ export default function AgentSkillsTab({
  )}
 
  {items.length === 0 ? (
- <div className="rounded-2xl border border-white/5 surface-raised p-6 text-center">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6 text-center">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.noRecommended}</p>
  <p className="mt-1 text-sm text-[var(--ink-muted)]">{dict.noRecommendedBody}</p>
  <Link
@@ -300,7 +300,7 @@ export default function AgentSkillsTab({
  </div>
 
  {!signedIn && (
- <p className="mb-4 rounded-xl border border-white/5 surface-tint-faint px-4 py-3 text-sm text-[var(--ink-muted)]">
+ <p className="mb-4 rounded-xl border border-line-hair surface-tint-faint px-4 py-3 text-sm text-[var(--ink-muted)]">
  {dict.missingIntegrationsBody}
  </p>
  )}
@@ -323,7 +323,7 @@ export default function AgentSkillsTab({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={dict.agentTabSearch}
  aria-label={dict.agentTabSearchLabel}
- className="w-full rounded-xl border border-white/10 surface-raised py-2.5 ps-9 pe-3 text-sm font-semibold text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-line surface-raised py-2.5 ps-9 pe-3 text-sm font-semibold text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 
@@ -344,12 +344,12 @@ export default function AgentSkillsTab({
  return (
  <section
  key={plugin.slug}
- className="rounded-2xl border border-white/5 surface-raised p-5"
+ className="rounded-2xl border border-line-hair surface-raised p-5"
  >
  <div className="flex flex-wrap items-start gap-3">
  <span
  aria-hidden
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/5 surface-tint text-brand-300"
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line-hair surface-tint text-brand-300"
  >
  <SkillIcon icon={plugin.icon} />
  </span>
@@ -377,14 +377,14 @@ export default function AgentSkillsTab({
  <div className="flex shrink-0 items-center gap-2">
  <Link
  href={`/plugins/${plugin.slug}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
  >
  {dict.detail} <ArrowRight size={12} />
  </Link>
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={`${dict.download} ${plugin.name}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
  >
  <Download size={12} /> .zip
  </a>
@@ -393,7 +393,7 @@ export default function AgentSkillsTab({
 
  {/* Integrazioni mancanti: il flusso guidato */}
  {(missingRequired.length > 0 || comingSoonRequired.length > 0) && (
- <div className="mt-4 rounded-xl border border-white/5 surface-tint-faint p-4">
+ <div className="mt-4 rounded-xl border border-line-hair surface-tint-faint p-4">
  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink)]">
  <AlertTriangle size={12} className="text-amber-400" />
  {dict.missingIntegrations}
@@ -407,7 +407,7 @@ export default function AgentSkillsTab({
  .map((i) => (
  <div
  key={i.brand}
- className="flex flex-wrap items-center gap-2.5 rounded-lg border border-white/5 surface-glass-60 px-3 py-2"
+ className="flex flex-wrap items-center gap-2.5 rounded-lg border border-line-hair surface-glass-60 px-3 py-2"
  >
  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg surface-tint">
  <BrandLogo slug={i.brand} size={16} />
@@ -452,7 +452,7 @@ export default function AgentSkillsTab({
  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${
  notified[i.brand]
  ? "bg-emerald-500/15 text-emerald-300"
- : "border border-white/10 surface-sunken text-neutral-200 hover:bg-neutral-700 hover:text-white"
+ : "border border-line surface-sunken text-neutral-200 hover:surface-hover-chip hover:text-white"
  }`}
  >
  {notified[i.brand] ? (
@@ -469,7 +469,7 @@ export default function AgentSkillsTab({
  )}
 
  {/* Competenze del plugin con toggle */}
- <ul className="mt-4 divide-y divide-white/5">
+ <ul className="mt-4 divide-y divide-line-hair">
  {plugin.skills.map((skill) => (
  <li
  key={skill.slug}
@@ -503,7 +503,7 @@ export default function AgentSkillsTab({
  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors disabled:opacity-50 ${
  skill.enabled
  ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
- : "border-white/10 surface-sunken text-neutral-500 hover:text-white"
+ : "border-line surface-sunken text-neutral-500 hover:text-white"
  }`}
  >
  <Power size={13} />
@@ -513,7 +513,7 @@ export default function AgentSkillsTab({
  onClick={() => handleRemove(plugin, skill.slug)}
  disabled={busy === skill.slug}
  title={dict.removeSkill}
- className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 surface-sunken text-[var(--ink-faint)] transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line surface-sunken text-[var(--ink-faint)] transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
  >
  <Trash2 size={13} />
  </button>
@@ -538,7 +538,7 @@ export default function AgentSkillsTab({
  type="button"
  onClick={() => handleInstallAll(plugin)}
  disabled={pendingInstall}
- className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover disabled:opacity-50"
+ className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover disabled:opacity-50"
  >
  {pendingInstall ? (
  <>

@@ -133,7 +133,7 @@ export default function EmbeddedApp({
  </p>
 
  {/* Stato della verifica */}
- <div className="mt-7 rounded-2xl border border-white/10 surface-glass-70 p-5">
+ <div className="mt-7 rounded-2xl border border-line surface-glass-70 p-5">
  {state.status === "checking" && (
  <div className="flex items-center gap-3 text-sm text-neutral-300">
  <Loader2 size={18} className="animate-spin text-brand-400" />
@@ -204,7 +204,7 @@ export default function EmbeddedApp({
  </div>
 
  {/* Attivazione del widget: è l'embed dell'app (theme app extension). */}
- <div className="mt-6 rounded-2xl border border-white/10 surface-glass-70 p-5">
+ <div className="mt-6 rounded-2xl border border-line surface-glass-70 p-5">
  <h2 className="text-sm font-bold">{content.stepsTitle}</h2>
  <ol className="mt-3 space-y-2">
  {content.steps.map((step, i) => (
@@ -228,7 +228,7 @@ export default function EmbeddedApp({
  </Link>
  <Link
  href="/dashboard"
- className="inline-flex items-center rounded-full border border-white/10 surface-raised px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-line surface-raised px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-line-strong-hover"
  >
  {content.ctaDashboard}
  </Link>

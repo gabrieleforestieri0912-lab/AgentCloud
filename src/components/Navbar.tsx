@@ -67,7 +67,7 @@ const MENU_GROUP = "mb-2 px-3 text-xs font-semibold text-neutral-500";
 // Voce di chiusura del pannello: un link quieto sotto una hairline, non un
 // bottone colorato che compete con le voci.
 const MENU_FOOTER =
- "mt-3 block border-t border-white/5 px-3 pt-3 text-sm font-semibold text-neutral-300 transition-colors hover:text-white";
+ "mt-3 block border-t border-line-hair px-3 pt-3 text-sm font-semibold text-neutral-300 transition-colors hover:text-white";
 
 let cachedSession: Session | null | undefined = undefined;
 let cachedAuthLoaded = false;
@@ -434,7 +434,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  onMouseLeave={scheduleClose}
  >
- <div className="rounded-2xl border border-white/10 surface-veil-95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
+ <div className="rounded-2xl border border-line surface-veil-95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
  {item.key === "marketplace" && (
  <div className="w-[520px]">
  <p className={MENU_GROUP}>{dict.chat.featuredAgents}</p>
@@ -590,7 +590,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <button
  onClick={() => setUserMenuOpen((v) => !v)}
  aria-label={dict.navbar.ariaAccount}
- className="flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-full border border-white/10 bg-brand-500/15 text-sm font-bold text-brand-300 transition-colors hover:border-brand-500/40 hover:bg-brand-500/25 overflow-hidden"
+ className="flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-full border border-line bg-brand-500/15 text-sm font-bold text-brand-300 transition-colors hover:border-brand-500/40 hover:bg-brand-500/25 overflow-hidden"
  >
  {avatarUrl ? (
  // <img> invece di next/image: evita blocco remotePatterns e gestisce referrer Google
@@ -608,7 +608,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  )}
  </button>
  {userMenuOpen && (
- <div className="absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden rounded-xl border border-white/10 surface-raised p-2 shadow-xl"
+ <div className="absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden rounded-xl border border-line surface-raised p-2 shadow-xl"
  >
  <div className="px-3 py-2">
  <p className="truncate text-sm font-bold text-[var(--ink)]">

@@ -161,7 +161,7 @@ export default function ApiKeys() {
  };
 
  return (
- <div className="rounded-2xl border border-white/5 surface-raised p-6">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <KeyRound size={16} className="text-secondary-500" />
  {t.title}
@@ -173,12 +173,12 @@ export default function ApiKeys() {
  <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
  <p className="text-xs font-bold text-amber-300">{t.showOnce}</p>
  <div className="mt-2 flex flex-col gap-2 sm:flex-row">
- <code className="flex-1 break-all rounded-lg border border-white/10 surface-base px-3 py-2.5 font-mono text-xs text-emerald-300">
+ <code className="flex-1 break-all rounded-lg border border-line surface-base px-3 py-2.5 font-mono text-xs text-emerald-300">
  {fresh.key}
  </code>
  <button
  onClick={() => void handleCopy(fresh.key)}
- className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100"
+ className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash"
  >
  {copied ? <Check size={14} /> : <Copy size={14} />}
  {copied ? t.copied : t.copy}
@@ -197,12 +197,12 @@ export default function ApiKeys() {
  }}
  placeholder={t.namePlaceholder}
  maxLength={60}
- className="flex-1 rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="flex-1 rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  <select
  value={scope}
  onChange={(e) => setScope(e.target.value)}
- className="rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+ className="rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  aria-label={t.scopeLabel}
  >
  <option value="">{t.scopeAll}</option>
@@ -233,7 +233,7 @@ export default function ApiKeys() {
  {keys.map((k) => (
  <li
  key={k.id}
- className="flex items-center justify-between gap-3 rounded-xl border border-white/5 surface-sunken px-4 py-3"
+ className="flex items-center justify-between gap-3 rounded-xl border border-line-hair surface-sunken px-4 py-3"
  >
  <div className="min-w-0">
  <p className="truncate text-sm font-bold text-[var(--ink)]">
@@ -271,7 +271,7 @@ export default function ApiKeys() {
  <div className="mt-6">
  <p className="text-sm font-bold text-[var(--ink)]">{t.snippetTitle}</p>
  <p className="mt-1 text-xs text-[var(--ink-faint)]">{t.snippetNote}</p>
- <pre className="mt-2 overflow-x-auto rounded-xl border border-white/10 surface-base p-4 font-mono text-xs leading-relaxed text-brand-100">
+ <pre className="mt-2 overflow-x-auto rounded-xl border border-line surface-base p-4 font-mono text-xs leading-relaxed text-brand-100">
  {codeSnippet(fresh?.agent ?? scope ?? "slug-del-tuo-agente")}
  </pre>
  </div>

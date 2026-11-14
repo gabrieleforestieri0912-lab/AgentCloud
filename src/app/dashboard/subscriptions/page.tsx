@@ -59,20 +59,20 @@ export default async function SubscriptionsPage() {
  {/* Billing actions — nascoste agli admin: nessun checkout Stripe/PayPal. */}
  {!isAdmin && (
  <div className="mb-6 grid gap-4 sm:grid-cols-2">
- <div className="rounded-2xl border border-white/5 surface-raised p-6">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]"><CreditCard size={18} className="text-brand-400" /> {dict.subscriptionsPage.billing}</h2>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.subscriptionsPage.billingDesc}</p>
  <div className="mt-4 flex flex-wrap gap-2">
- <Link href="/api/billing/portal" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100">
+ <Link href="/api/billing/portal" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash">
  {dict.subscriptionsPage.manageOnStripe} <ExternalLink size={14} />
  </Link>
- <Link href="/cart" className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
+ <Link href="/cart" className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.subscriptionsPage.goToCart}
  </Link>
  </div>
  <p className="mt-3 text-xs text-[var(--ink-faint)]">{dict.subscriptionsPage.paypalNote}</p>
  </div>
- <div className="rounded-2xl border border-white/5 surface-raised p-6">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]"><Receipt size={18} className="text-emerald-400" /> {dict.subscriptionsPage.invoiceHistory}</h2>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.subscriptionsPage.invoiceHistoryDesc}</p>
  <p className="mt-3 text-xs text-[var(--ink-faint)]">{dict.subscriptionsPage.localHistory}</p>
@@ -89,7 +89,7 @@ export default async function SubscriptionsPage() {
  )}
 
  {/* Attivi */}
- <div className="rounded-2xl border border-white/5 surface-raised p-6">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2"><CheckCircle2 size={18} className="text-emerald-400" /> {`${dict.subscriptionsPage.active} (${active.length})`}</h2>
  {active.length === 0 ? (
  <p className="mt-4 text-sm text-[var(--ink-faint)]">{dict.subscriptionsPage.noActiveSubscriptions} <Link href="/agents" className="font-bold text-brand-400 hover:underline">{dict.subscriptionsPage.browseAgents}</Link></p>
@@ -108,7 +108,7 @@ export default async function SubscriptionsPage() {
  </div>
 
  {/* Storico */}
- <div className="mt-6 rounded-2xl border border-white/5 surface-raised p-6">
+ <div className="mt-6 rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2"><Clock size={18} className="text-[var(--ink-muted)]" /> {dict.subscriptionsPage.subscriptionHistory}</h2>
  {history.length === 0 ? (
  <p className="mt-4 text-sm text-[var(--ink-faint)]">{dict.subscriptionsPage.noHistory}</p>
@@ -120,7 +120,7 @@ export default async function SubscriptionsPage() {
  {history.map((h) => (
  <li
  key={`${h.agent_slug}-${h.activated_at}`}
- className="rounded-xl border border-white/5 surface-tint-quiet p-4"
+ className="rounded-xl border border-line-hair surface-tint-quiet p-4"
  >
  <div className="flex items-center justify-between gap-2">
  <p className="truncate text-sm font-bold text-[var(--ink)]">{h.agent_slug}</p>
@@ -143,7 +143,7 @@ export default async function SubscriptionsPage() {
  <thead className="text-xs text-[var(--ink-faint)]">
  <tr><th className="py-2">{dict.subscriptionsPage.tableAgent}</th><th className="py-2">{dict.subscriptionsPage.tableStatus}</th><th className="py-2">{dict.subscriptionsPage.tableActivated}</th><th className="py-2">{dict.subscriptionsPage.tableExpires}</th></tr>
  </thead>
- <tbody className="divide-y divide-white/5">
+ <tbody className="divide-y divide-line-hair">
  {history.map((h) => (
  <tr key={`${h.agent_slug}-${h.activated_at}`} className="text-neutral-300">
  <td className="py-2 font-bold text-[var(--ink)]">{h.agent_slug}</td>
@@ -170,7 +170,7 @@ export default async function SubscriptionsPage() {
  </div>
  )}
  <div className="mt-4 flex flex-wrap gap-2">
- <Link href="/api/billing/portal" className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover">{dict.subscriptionsPage.manageBilling}</Link>
+ <Link href="/api/billing/portal" className="rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover">{dict.subscriptionsPage.manageBilling}</Link>
  <Link href="/agents" className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">{dict.subscriptionsPage.addAgent}</Link>
  </div>
  </div>

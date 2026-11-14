@@ -4,7 +4,7 @@ import type { ElementType, ReactNode } from "react";
  * Superficie card: bordo tenue, fondo scuro, padding 6.
  *
  * Questa era la classe piu' diffusa del prodotto (54 volte letterale
- * `rounded-2xl border border-white/5 surface-raised p-6`): qui c'e' una
+ * `rounded-2xl border border-line-hair surface-raised p-6`): qui c'e' una
  * volta sola. Usa i token semantici (`--surface-raised`, `--line`), quindi il
  * tema chiaro e' un cambio di valori e non una ridipintura.
  */

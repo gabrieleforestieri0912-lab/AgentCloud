@@ -123,7 +123,7 @@ export default function ContactPage() {
 
  </div>
 
- <div className="mt-12 rounded-2xl border border-white/5 surface-raised p-6">
+ <div className="mt-12 rounded-2xl border border-line-hair surface-raised p-6">
  <h3 className="text-sm font-bold text-[var(--ink)]">
  {dict.contact.responseTime}
  </h3>
@@ -145,7 +145,7 @@ export default function ContactPage() {
  </div>
 
  {/* Form */}
- <div className="rounded-2xl border border-white/5 surface-raised p-6 sm:p-8 shadow-xl shadow-black/30">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6 sm:p-8 shadow-xl shadow-black/30">
  <div className="mb-6">
  <h2 className="text-xl font-bold text-[var(--ink)]">{dict.contact.sendMessage}</h2>
  <p className="mt-1 text-sm text-[var(--ink-muted)]">
@@ -174,7 +174,7 @@ export default function ContactPage() {
  placeholder={dict.contact.namePh}
  required
  disabled={success}
- className="w-full rounded-xl border border-white/5 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
+ className="w-full rounded-xl border border-line-hair surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
  />
  </div>
 
@@ -189,7 +189,7 @@ export default function ContactPage() {
  placeholder={dict.contact.emailPh}
  required
  disabled={success}
- className="w-full rounded-xl border border-white/5 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
+ className="w-full rounded-xl border border-line-hair surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50"
  />
  </div>
 
@@ -209,7 +209,7 @@ export default function ContactPage() {
  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
  selected
  ? "bg-brand-500 text-white"
- : "surface-sunken text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200"
+ : "surface-sunken text-neutral-400 hover:surface-hover-chip hover:text-neutral-200"
  } disabled:opacity-50`}
  >
  <r.icon size={12} />
@@ -236,7 +236,7 @@ export default function ContactPage() {
  required
  disabled={success}
  rows={5}
- className="w-full rounded-xl border border-white/5 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50 resize-none"
+ className="w-full rounded-xl border border-line-hair surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 disabled:opacity-50 resize-none"
  />
  </div>
 
@@ -253,7 +253,7 @@ export default function ContactPage() {
 
  {success && (
  <div className="fixed inset-0 z-modal flex items-center justify-center overlay-soft backdrop-blur-sm px-4">
- <div className="w-full max-w-sm animate-fade-in rounded-2xl border border-white/10 surface-raised p-8 text-center shadow-2xl shadow-black/40">
+ <div className="w-full max-w-sm animate-fade-in rounded-2xl border border-line surface-raised p-8 text-center shadow-2xl shadow-black/40">
  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20">
  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500">
  <Check size={22} className="text-[var(--ink)]" />

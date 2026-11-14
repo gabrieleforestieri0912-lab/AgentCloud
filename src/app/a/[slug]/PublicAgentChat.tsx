@@ -301,7 +301,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
 
  return (
  <div className="min-h-dvh surface-base flex flex-col">
- <header className="border-b border-white/5 surface-glass-50 backdrop-blur-sm px-4 sm:px-6 py-3 flex items-center justify-between">
+ <header className="border-b border-line-hair surface-glass-50 backdrop-blur-sm px-4 sm:px-6 py-3 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <div className="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center">
  <Bot size={18} className="text-[var(--ink)]" />
@@ -317,7 +317,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {agent && (
  <Link
  href={`/agents/${slug}`}
- className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 hover:surface-tint-soft-hover"
+ className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 hover:surface-tint-soft-hover"
  >
  {dict.publicChat.fullCard} <ArrowRight size={12} />
  </Link>
@@ -334,7 +334,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
 
  {/* Agent rail — sempre visibile quando abbiamo dati, così la pagina non è mai vuota */}
  {agent && enrichment && (
- <div className="border-b border-white/5 surface-glass-30 px-4 sm:px-6 py-4">
+ <div className="border-b border-line-hair surface-glass-30 px-4 sm:px-6 py-4">
  <div className="mx-auto max-w-4xl">
  <div className="flex flex-wrap items-start justify-between gap-4">
  <div className="flex gap-3 min-w-0">
@@ -352,7 +352,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <p className="mt-1 text-sm font-semibold leading-5 text-neutral-300 line-clamp-2 max-w-xl">{description}</p>
  <div className="mt-1.5 flex flex-wrap gap-1.5">
  {agent.integrations.map((l) => (
- <span key={l} className="rounded-full border border-white/10 surface-raised px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
+ <span key={l} className="rounded-full border border-line surface-raised px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
  {l}
  </span>
  ))}
@@ -369,7 +369,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {kpis.length > 0 && (
  <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
  {kpis.map((k) => (
- <div key={k.label} className="rounded-xl border border-white/5 surface-raised px-3 py-2.5">
+ <div key={k.label} className="rounded-xl border border-line-hair surface-raised px-3 py-2.5">
  <p className="text-sm font-bold leading-none text-[var(--ink)]">{k.value}</p>
  <p className="text-xs font-bold text-neutral-300">{k.label}</p>
  <p className="text-[11px] font-semibold text-[var(--ink-faint)]">{k.sub}</p>
@@ -395,7 +395,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  <h2 className="mt-3 text-lg font-bold text-[var(--ink)]">{name}</h2>
  <p className="mt-1 text-sm text-[var(--ink-muted)] max-w-md">{description}</p>
- <div className="mt-3 flex items-center gap-2 px-3 py-1.5 surface-raised rounded-full border border-white/5">
+ <div className="mt-3 flex items-center gap-2 px-3 py-1.5 surface-raised rounded-full border border-line-hair">
  <Sparkles size={12} className="text-brand-400" />
  <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.publicChat.askMe}</span>
  </div>
@@ -412,7 +412,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <button
  key={prompt}
  onClick={() => void sendMessage(prompt)}
- className="text-start rounded-xl border border-white/5 surface-raised px-4 py-3 text-sm font-semibold text-neutral-200 hover:border-brand-500/30 hover:bg-neutral-800 transition-colors"
+ className="text-start rounded-xl border border-line-hair surface-raised px-4 py-3 text-sm font-semibold text-neutral-200 hover:border-brand-500/30 hover:surface-hover-sunken transition-colors"
  >
  <span className="flex items-center gap-2">
  <MessageSquare size={13} className="text-brand-400 shrink-0" />
@@ -427,7 +427,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {/* Capabilities + integrations side-by-side */}
  {agent && enrichment && (
  <div className="grid gap-4 sm:grid-cols-2">
- <div className="rounded-xl border border-white/5 surface-raised p-4">
+ <div className="rounded-xl border border-line-hair surface-raised p-4">
  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-faint)]">
  <CheckCircle2 size={12} className="text-brand-400" /> {dict.publicChat.whatItDoes}
  </p>
@@ -443,7 +443,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {dict.publicChat.fullDetails}
  </Link>
  </div>
- <div className="rounded-xl border border-white/5 surface-raised p-4">
+ <div className="rounded-xl border border-line-hair surface-raised p-4">
  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-faint)]">
  <Plug size={12} className="text-purple-400" /> {dict.publicChat.integrationsLabel}
  </p>
@@ -466,8 +466,8 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
 
  {/* Mini transcript preview — mostra come lavora */}
  {enrichment?.transcript && enrichment.transcript.length > 0 && (
- <div className="rounded-xl border border-white/5 surface-raised overflow-hidden">
- <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
+ <div className="rounded-xl border border-line-hair surface-raised overflow-hidden">
+ <div className="px-4 py-3 border-b border-line-hair flex items-center justify-between">
  <p className="text-xs font-bold text-[var(--ink-faint)]">{dict.publicChat.conversationPreview}</p>
  <span className="text-xs font-semibold text-[var(--ink-faint)]">{dict.publicChat.realExample}</span>
  </div>
@@ -475,7 +475,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {enrichment.transcript.slice(0, 2).map((turn, i) => (
  <div key={i} className={`flex gap-2 ${turn.role === "user" ? "justify-end" : ""}`}>
  <div
- className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "surface-sunken border border-white/5 text-neutral-200 rounded-bl-md"}`}
+ className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "surface-sunken border border-line-hair text-neutral-200 rounded-bl-md"}`}
  >
  {turn.text}
  {turn.meta && <p className="mt-1 font-mono text-[11px] opacity-60">↳ {turn.meta}</p>}
@@ -487,7 +487,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  )}
 
  {/* Security strip */}
- <div className="rounded-xl border border-white/5 surface-raised px-4 py-3 flex flex-wrap gap-3 text-xs font-semibold text-[var(--ink-muted)]">
+ <div className="rounded-xl border border-line-hair surface-raised px-4 py-3 flex flex-wrap gap-3 text-xs font-semibold text-[var(--ink-muted)]">
  <span className="inline-flex items-center gap-1.5">
  <ShieldCheck size={12} className="text-emerald-400" /> GDPR
  </span>
@@ -523,7 +523,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  )}
  <div
- className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "surface-sunken border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"}`}
+ className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "surface-sunken border border-line-hair text-neutral-200 rounded-2xl rounded-bl-md"}`}
  >
  {msg.content ? (
  msg.role === "assistant" ? (
@@ -540,7 +540,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  key={file.id}
  src={file.previewUrl}
  alt={file.name || dict.common.imageAttached}
- className="max-h-28 max-w-[140px] rounded-lg object-cover border border-white/10"
+ className="max-h-28 max-w-[140px] rounded-lg object-cover border border-line"
  loading="lazy"
  />
  ) : (
@@ -569,7 +569,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </a>
  )}
  {msg.files && msg.files.length > 0 && (
- <div className="mt-3 space-y-2 border-t border-white/10 pt-3">
+ <div className="mt-3 space-y-2 border-t border-line pt-3">
  {msg.files.map((file, j) => (
  <div key={j} className="flex items-center gap-2 text-xs">
  <FileText size={12} className="text-brand-400" />
@@ -606,7 +606,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
 
  <div
- className="border-t border-white/5 surface-glass-80 backdrop-blur-sm px-4 sm:px-6 py-4"
+ className="border-t border-line-hair surface-glass-80 backdrop-blur-sm px-4 sm:px-6 py-4"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -633,7 +633,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  ) : usedCount > 0 ? (
  <p className="mb-2 text-xs text-[var(--ink-faint)]">{t(dict.paywallModal.remaining, { count: String(usedCount) })}</p>
  ) : null}
- <div className="flex items-end gap-2 surface-sunken rounded-2xl border border-white/5 px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
+ <div className="flex items-end gap-2 surface-sunken rounded-2xl border border-line-hair px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
  <AttachPlusButton labels={attachLabels} disabled={isRunning || isLimitReached} onPick={handleFileUpload} />
  <textarea
  ref={inputRef}

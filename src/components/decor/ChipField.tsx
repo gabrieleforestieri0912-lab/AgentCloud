@@ -27,7 +27,7 @@ export default function ChipField({ className = "" }: { className?: string }) {
       {CHIPS.map((chip) => (
         <span
           key={`${chip.insetInlineStart}-${chip.top}`}
-          className="decor-anim-drift absolute flex items-center gap-2 rounded-full border border-white/10 surface-glass-50 px-2.5 py-1.5 backdrop-blur-md"
+          className="decor-anim-drift absolute flex items-center gap-2 rounded-full border border-line surface-glass-50 px-2.5 py-1.5 backdrop-blur-md"
           style={{ insetInlineStart: chip.insetInlineStart, top: chip.top, animationDelay: chip.delay }}
         >
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400/60" />

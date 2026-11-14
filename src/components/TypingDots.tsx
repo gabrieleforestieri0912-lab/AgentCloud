@@ -59,7 +59,7 @@ export default function TypingDots({
  if (variant === "inBubble") {
  return (
  <span className={`inline-flex ${className}`}>
- <span className="rounded-2xl rounded-bl-md border border-white/5 surface-sunken px-4 py-3.5">
+ <span className="rounded-2xl rounded-bl-md border border-line-hair surface-sunken px-4 py-3.5">
  {row}
  </span>
  </span>

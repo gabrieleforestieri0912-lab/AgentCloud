@@ -134,13 +134,13 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
 
   if (!signedIn) {
     return (
-      <section className="rounded-2xl border border-white/5 surface-raised p-6">
+      <section className="rounded-2xl border border-line-hair surface-raised p-6">
         <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
           <Plus size={16} className="text-brand-400" />
           {dict.createSkillTitle}
         </h2>
         <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{dict.createSkillBody}</p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/5 surface-tint-faint px-4 py-3 text-sm text-[var(--ink-muted)]">
+        <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-4 py-3 text-sm text-[var(--ink-muted)]">
           <Lock size={14} />
           {dict.uploadRequiresLogin}
         </p>
@@ -149,7 +149,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
   }
 
   return (
-    <section className="rounded-2xl border border-white/5 surface-raised p-6">
+    <section className="rounded-2xl border border-line-hair surface-raised p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
@@ -162,7 +162,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
         </div>
         <a
           href="/docs/skills"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-sunken px-3.5 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3.5 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
         >
           {dict.templateDownload}
         </a>
@@ -181,7 +181,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
             className={`rounded-full px-4 py-2 text-xs font-bold transition-colors ${
               mode === value
                 ? "bg-brand-500 text-[var(--ink)]"
-                : "border border-white/10 surface-sunken text-neutral-300 hover:bg-neutral-700"
+                : "border border-line surface-sunken text-neutral-300 hover:surface-hover-chip"
             }`}
           >
             {value === "create" ? dict.createTab : dict.uploadTab}
@@ -196,7 +196,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
         <select
           value={target}
           onChange={(event) => setTarget(event.target.value)}
-          className="w-full rounded-xl border border-white/10 surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+          className="w-full rounded-xl border border-line surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
         >
           <option value="all">{dict.targetAll}</option>
           {agents.map((agent) => (
@@ -222,7 +222,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
                 maxLength={100}
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className="w-full rounded-xl border border-white/10 surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+                className="w-full rounded-xl border border-line surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
               />
             </label>
             <label>
@@ -235,7 +235,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
                 pattern="[a-z0-9]+(-[a-z0-9]+)*"
                 value={slug}
                 onChange={(event) => setSlug(event.target.value)}
-                className="w-full rounded-xl border border-white/10 surface-raised px-3 py-2.5 font-mono text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+                className="w-full rounded-xl border border-line surface-raised px-3 py-2.5 font-mono text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
               />
             </label>
           </div>
@@ -249,7 +249,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
               maxLength={1000}
               value={description}
               onChange={(event) => setDescription(event.target.value)}
-              className="w-full rounded-xl border border-white/10 surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+              className="w-full rounded-xl border border-line surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
             />
           </label>
           <label className="block">
@@ -262,7 +262,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
               maxLength={256 * 1024}
               value={instructions}
               onChange={(event) => setInstructions(event.target.value)}
-              className="w-full rounded-xl border border-white/10 surface-raised px-3 py-2.5 font-mono text-sm leading-6 text-[var(--ink)] outline-none focus:border-brand-500/50"
+              className="w-full rounded-xl border border-line surface-raised px-3 py-2.5 font-mono text-sm leading-6 text-[var(--ink)] outline-none focus:border-brand-500/50"
             />
           </label>
           <label className="block sm:max-w-xs">
@@ -272,7 +272,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
             <select
               value={risk}
               onChange={(event) => setRisk(event.target.value)}
-              className="w-full rounded-xl border border-white/10 surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+              className="w-full rounded-xl border border-line surface-raised px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
             >
               <option value="low">{dict.riskLow}</option>
               <option value="medium">{dict.riskMedium}</option>
@@ -297,7 +297,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
           className={`mt-5 rounded-xl border-2 border-dashed p-8 text-center transition-colors ${
-            dragging ? "border-brand-500/50 bg-brand-500/5" : "border-white/10 surface-tint-faint"
+            dragging ? "border-brand-500/50 bg-brand-500/5" : "border-line surface-tint-faint"
           }`}
         >
           <input

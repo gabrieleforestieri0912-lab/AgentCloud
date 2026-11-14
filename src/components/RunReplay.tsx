@@ -69,7 +69,7 @@ export default function RunReplay({
 
  if (steps.length === 0) {
  return (
- <p className="rounded-2xl border border-dashed border-white/[0.12] surface-tint-faint px-6 py-10 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-10 text-center text-sm text-[var(--ink-faint)]">
  {t.stepsCount} 0 — {t.empty}
  </p>
  );
@@ -87,7 +87,7 @@ export default function RunReplay({
  onClick={() => goto(Math.max(0, index - 1))}
  disabled={index === 0}
  aria-label={t.prevStep}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
  >
  <ChevronLeft size={15} />
  </button>
@@ -111,14 +111,14 @@ export default function RunReplay({
  }}
  disabled={index === last}
  aria-label={t.nextStep}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
  >
  <ArrowRight size={15} />
  </button>
  </div>
 
  {/* passo corrente */}
- <div className="mt-3 rounded-2xl border border-white/[0.08] surface-glass-60 p-5">
+ <div className="mt-3 rounded-2xl border border-line surface-glass-60 p-5">
  <div className="flex flex-wrap items-center gap-2 text-xs">
  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 font-semibold text-brand-300">
  {TIPO_ICON[step.tipo]}
@@ -161,7 +161,7 @@ export default function RunReplay({
  className={`h-7 rounded-lg border px-2 text-[11px] font-semibold ${
  i === index
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-white/[0.08] text-neutral-500 hover:text-neutral-300"
+ : "border-line text-neutral-500 hover:text-neutral-300"
  }`}
  >
  {i + 1}

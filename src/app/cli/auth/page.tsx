@@ -19,7 +19,7 @@ export default function CliAuthPage() {
  <Suspense
  fallback={
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <Loader2 className="mx-auto h-8 w-8 animate-spin text-secondary-500" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Caricamento…</p>
  </div>
@@ -90,7 +90,7 @@ function CliAuthInner() {
  if (status === "checking") {
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <Loader2 className="mx-auto h-8 w-8 animate-spin text-secondary-500" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Verifica sessione…</p>
  </div>
@@ -101,7 +101,7 @@ function CliAuthInner() {
  if (status === "unauth") {
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <ShieldCheck className="mx-auto h-10 w-10 text-secondary-500" />
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Devi prima accedere sul web. Dopo il login verrai reindirizzato automaticamente alla CLI.</p>
@@ -118,7 +118,7 @@ function CliAuthInner() {
  const manualUrl = `${callbackBase}?token=${encodeURIComponent(accessToken)}&refresh_token=${encodeURIComponent(refreshToken)}&state=${encodeURIComponent(state!)}`;
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]"><Check size={24} strokeWidth={2.5} /></div>
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Reindirizzamento alla CLI…</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Stiamo inviando il token al tuo terminale su <code className="rounded surface-tint px-1 py-0.5 text-xs">127.0.0.1:{port}</code>.</p>
@@ -140,7 +140,7 @@ function CliAuthInner() {
  {/* Torna alla home: allineato a sinistra (bordo del riquadro), non
  centrato dentro. */}
  <div className="mt-6">
- <Link href="/" className="inline-flex rounded-xl border border-white/10 surface-tint px-4 py-2 text-sm font-semibold text-[var(--ink)]">Torna alla home</Link>
+ <Link href="/" className="inline-flex rounded-xl border border-line surface-tint px-4 py-2 text-sm font-semibold text-[var(--ink)]">Torna alla home</Link>
  </div>
  </div>
  </main>

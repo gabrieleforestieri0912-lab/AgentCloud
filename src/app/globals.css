@@ -41,6 +41,19 @@
   --surface-sunken-80: rgba(31, 31, 31, 0.80);
   --surface-sunken-95: rgba(31, 31, 31, 0.95);
   --surface-footer: #000000;
+  /* Superfici in hover: il colore che la superficie prende al passaggio
+     del mouse. */
+  --surface-hover-chip: #404040;
+  --surface-hover-chip-soft: rgba(64, 64, 64, 0.60);
+  --surface-hover-wash: #ebebeb;
+  --surface-hover-sunken: #1f1f1f;
+  --surface-hover-sunken-soft: rgba(31, 31, 31, 0.60);
+  --surface-hover-sunken-glass: rgba(31, 31, 31, 0.70);
+  --surface-hover-raised: #0e0e0e;
+  --surface-hover-glass: rgba(14, 14, 14, 0.60);
+  --surface-hover-glass-strong: rgba(14, 14, 14, 0.80);
+  --surface-hover-glass-soft: rgba(14, 14, 14, 0.90);
+  --surface-hover-dot: #5c5c5c;
   --surface-raised-hover: rgba(14, 14, 14, 0.80);
   /* Velature: strati di tinta sopra una superficie (badge, chip, hover). */
   --surface-tint: rgba(255, 255, 255, 0.05);
@@ -85,6 +98,21 @@
   --ink-faint:#7a7a7a;
   --ink-subtle:#a3a3a3;
   --line: rgba(255, 255, 255, 0.1);
+  /* Bordi: una scala di quattro livelli invece delle opacita' sparse.
+     `hair` e' il capello (separatori), `line` il bordo standard, `fine`
+     un filo appena piu' marcato, `strong` il bordo in evidenza. Gli
+     hover hanno token propri: nel chiaro il bordo si alza un gradino. */
+  --line-hair: rgba(255, 255, 255, 0.05);
+  --line-soft: rgba(255, 255, 255, 0.15);
+  --line-bright: #ffffff;
+  --line-fine: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.20);
+  --line-bold: rgba(255, 255, 255, 0.30);
+  --line-hair-hover: rgba(255, 255, 255, 0.05);
+  --line-hover: rgba(255, 255, 255, 0.10);
+  --line-fine-hover: rgba(255, 255, 255, 0.12);
+  --line-strong-hover: rgba(255, 255, 255, 0.20);
+  --line-bold-hover: rgba(255, 255, 255, 0.30);
   --accent: #038bfe;
   --accent-ink: #ffffff;
 
@@ -663,6 +691,18 @@ html.light {
   --surface-sunken-80: #eef4fa;
   --surface-sunken-95: #eef4fa;
   --surface-footer: linear-gradient(180deg, #f7f8fb 0%, #eef0f5 100%);
+  /* Superfici in hover: nel chiaro il passaggio del mouse alza la tinta. */
+  --surface-hover-chip: #e0e5f2;
+  --surface-hover-chip-soft: #e0e5f2;
+  --surface-hover-wash: #eef1f8;
+  --surface-hover-sunken: linear-gradient(135deg, #eef2fa 0%, #e5eaf6 100%);
+  --surface-hover-sunken-soft: #eaeef8;
+  --surface-hover-sunken-glass: #f2f4fa;
+  --surface-hover-raised: #f7fafd;
+  --surface-hover-glass: #f2f4fa;
+  --surface-hover-glass-strong: #f2f4fa;
+  --surface-hover-glass-soft: rgba(14, 14, 14, 0.90);
+  --surface-hover-dot: #d5dae8;
   --surface-raised-hover: #f2f4fa;
   /* Velature: sul chiaro la tinta bianca diventa inchiostro tenue. */
   --surface-tint: rgba(47, 51, 64, 0.035);
@@ -707,7 +747,20 @@ html.light {
   --ink-muted:#4a6382;
   --ink-faint:#5f6979;
   --ink-subtle:#69737f;
-  --line: rgba(47, 51, 64, 0.12);
+  --line: rgba(47, 51, 64, 0.10);
+  /* Bordi: nel chiaro il capello resta capello, il bordo standard tiene
+     la sua grana e quelli in evidenza si avvicinano all'inchiostro. */
+  --line-hair: rgba(47, 51, 64, 0.08);
+  --line-soft: rgba(47, 51, 64, 0.10);
+  --line-bright: rgba(47, 51, 64, 0.12);
+  --line-fine: rgba(47, 51, 64, 0.14);
+  --line-strong: rgba(47, 51, 64, 0.15);
+  --line-bold: rgba(47, 51, 64, 0.15);
+  --line-hair-hover: rgba(47, 51, 64, 0.10);
+  --line-hover: rgba(47, 51, 64, 0.12);
+  --line-fine-hover: rgba(47, 51, 64, 0.16);
+  --line-strong-hover: rgba(47, 51, 64, 0.16);
+  --line-bold-hover: rgba(255, 255, 255, 0.30);
   --accent: #1f4fe0;
   --accent-ink: #ffffff;
   --ac-ink: #041B3D;             /* titolo/corpo: ardesia, non nero */
@@ -808,10 +861,12 @@ html.light .bg-neutral-950\/40 {
   background-color: rgba(241, 243, 248, 0.7) !important;
 }
 
-/* ── Cards & panels — bianco, ombra azzurrata, bordo tenue ── */
+/* ── Cards & panels — bianco, ombra azzurrata, bordo tenue ──
+   Il bordo non e' qui: lo porta l'elemento (border-line e i suoi livelli).
+   Prima stava in questa regola e, venendo dopo, vinceva sui bordi scelti
+   dai componenti. */
 html.light .bg-neutral-900 {
   background: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%) !important;
-  border-color: var(--ac-line) !important;
   box-shadow: var(--ac-card-shadow) !important;
 }
 /* Stessa regola per la superficie tokenizzata: sta qui, nella stessa
@@ -819,7 +874,6 @@ html.light .bg-neutral-900 {
    bordi resta identico a prima della conversione. */
 html.light .surface-raised {
   background: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%) !important;
-  border-color: var(--ac-line) !important;
   box-shadow: var(--ac-card-shadow) !important;
 }
 html.light .bg-neutral-900\/95,
@@ -850,11 +904,10 @@ html.light .bg-neutral-900\/30 {
 /* ── Input / select / pannelli incassati ── */
 html.light .bg-neutral-800 {
   background: linear-gradient(135deg, var(--ac-surface-2) 0%, var(--ac-surface-3) 100%) !important;
-  border-color: var(--ac-line) !important;
 }
 /* Incasso tokenizzato: stessa regola, stessa posizione nella cascata. */
 html.light .surface-sunken {
-  border-color: var(--ac-line) !important;
+  background: var(--surface-sunken) !important;
 }
 html.light .bg-neutral-800\/80,
 html.light .bg-neutral-800\/70,
@@ -2026,6 +2079,55 @@ html.light .integrations-panel .brand-mark-themed {
 @utility surface-base {
   background-color: var(--surface);
 }
+/* ── Bordi: la scala dei livelli, con le varianti hover ── */
+@utility border-line-hair {
+  border-color: var(--line-hair);
+}
+@utility border-line-soft {
+  border-color: var(--line-soft);
+}
+@utility border-line-bright {
+  border-color: var(--line-bright);
+}
+@utility border-line {
+  border-color: var(--line);
+}
+@utility border-line-fine {
+  border-color: var(--line-fine);
+}
+@utility border-line-strong {
+  border-color: var(--line-strong);
+}
+@utility border-line-bold {
+  border-color: var(--line-bold);
+}
+@utility border-line-hover {
+  border-color: var(--line-hover);
+}
+@utility border-line-hair-hover {
+  border-color: var(--line-hair-hover);
+}
+@utility border-line-fine-hover {
+  border-color: var(--line-fine-hover);
+}
+@utility border-line-strong-hover {
+  border-color: var(--line-strong-hover);
+}
+@utility border-line-bold-hover {
+  border-color: var(--line-bold-hover);
+}
+/* I divisori seguono la struttura di Tailwind v4: tutti i figli tranne
+   l'ultimo, con `:where()` (priorita' zero, come le utility originali). */
+@utility divide-line-hair {
+  :where(& > :not(:last-child)) {
+    border-color: var(--line-hair);
+  }
+}
+@utility divide-line {
+  :where(& > :not(:last-child)) {
+    border-color: var(--line);
+  }
+}
 @utility surface-footer {
   background: var(--surface-footer);
 }
@@ -2067,6 +2169,18 @@ html.light .integrations-panel .brand-mark-themed {
 @utility surface-raised-hover {
   background-color: var(--surface-raised-hover);
 }
+/* Superfici in hover: la classe si usa come `hover:surface-hover-…`. */
+@utility surface-hover-chip { background-color: var(--surface-hover-chip); }
+@utility surface-hover-chip-soft { background-color: var(--surface-hover-chip-soft); }
+@utility surface-hover-wash { background-color: var(--surface-hover-wash); }
+@utility surface-hover-sunken { background-color: var(--surface-hover-sunken); }
+@utility surface-hover-sunken-soft { background-color: var(--surface-hover-sunken-soft); }
+@utility surface-hover-sunken-glass { background-color: var(--surface-hover-sunken-glass); }
+@utility surface-hover-raised { background-color: var(--surface-hover-raised); }
+@utility surface-hover-glass { background-color: var(--surface-hover-glass); }
+@utility surface-hover-glass-strong { background-color: var(--surface-hover-glass-strong); }
+@utility surface-hover-glass-soft { background-color: var(--surface-hover-glass-soft); }
+@utility surface-hover-dot { background-color: var(--surface-hover-dot); }
 /* Velature: strati di tinta sopra una superficie. */
 @utility surface-tint {
   background-color: var(--surface-tint);
@@ -2437,6 +2551,10 @@ html.light #cta .surface-raised {
 }
 html.light #cta .border-white\/5 { border-color: rgba(255, 255, 255, 0.10) !important; }
 html.light #cta .border-white\/10 { border-color: rgba(255, 255, 255, 0.14) !important; }
+/* La banda CTA resta scura anche nel tema chiaro: i bordi tengono il
+   bianco, non l'inchiostro. */
+html.light #cta .border-line-hair { border-color: rgba(255, 255, 255, 0.10) !important; }
+html.light #cta .border-line { border-color: rgba(255, 255, 255, 0.14) !important; }
 html.light #cta .border-brand-500\/30 { border-color: rgba(92, 184, 255, 0.35) !important; }
 html.light #cta .bg-brand-500\/10 { background-color: rgba(3, 139, 254, 0.16) !important; }
 html.light #cta .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {

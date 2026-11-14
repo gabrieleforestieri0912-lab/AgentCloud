@@ -133,7 +133,7 @@ export default async function DocDetailPage({
  </nav>
 
  {/* Page Header */}
- <header className="mb-8 border-b border-white/10 pb-8">
+ <header className="mb-8 border-b border-line pb-8">
  <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">
  {page.title}
  </h1>

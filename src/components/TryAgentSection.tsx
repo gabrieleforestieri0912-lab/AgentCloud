@@ -135,7 +135,7 @@ export default function TryAgentSection() {
    <div className="mx-auto max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
     {/* Contenitore arrotondato con il cielo del brand: la costellazione di
         nodi sta dietro, sopra il gradiente e sotto il testo. */}
-    <div className="try-sky relative isolate overflow-hidden rounded-[32px] border border-white/15 px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
+    <div className="try-sky relative isolate overflow-hidden rounded-[32px] border border-line-soft px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
      <NodeConstellation className="-z-10 inset-x-0 top-0 h-[240px] w-full opacity-70" />
 
      <motion.div
@@ -159,7 +159,7 @@ export default function TryAgentSection() {
        onDragOver={attach.onDragOver}
        onDragLeave={attach.onDragLeave}
        onDrop={attach.makeDrop(attachLabels)}
-       className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
+       className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
       >
        <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
        <div
@@ -251,7 +251,7 @@ export default function TryAgentSection() {
       {/* Risposta: la bolla appare sotto il campo mentre lo streaming
           arriva, senza spostare niente sopra. */}
       {(answer || failed) && (
-       <div className="mt-6 rounded-2xl border border-white/25 surface-tint-soft p-4 text-start backdrop-blur-sm sm:p-5">
+       <div className="mt-6 rounded-2xl border border-line-strong surface-tint-soft p-4 text-start backdrop-blur-sm sm:p-5">
         {failed ? (
          <p className="try-ink text-sm">{dict.hero.aiError}</p>
         ) : (

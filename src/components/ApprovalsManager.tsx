@@ -138,7 +138,7 @@ export default function ApprovalsManager({
 
  <section>
  {pending.length === 0 ? (
- <div className="rounded-2xl border border-dashed border-white/[0.12] surface-tint-faint px-6 py-12 text-center">
+ <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-12 text-center">
  <Check size={26} className="mx-auto text-emerald-500/70" aria-hidden />
  <p className="mt-3 text-sm font-semibold text-neutral-300">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
@@ -183,7 +183,7 @@ export default function ApprovalsManager({
  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold disabled:opacity-40 ${
  activeEditing === p.id
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-white/[0.1] text-neutral-300 hover:surface-tint-muted-hover"
+ : "border-line-fine text-neutral-300 hover:surface-tint-muted-hover"
  }`}
  >
  <Pencil size={14} /> {t.editApprove}
@@ -199,7 +199,7 @@ export default function ApprovalsManager({
  rows={6}
  value={editValue}
  onChange={(e) => setEditValue(e.target.value)}
- className="w-full resize-y rounded-xl border border-white/[0.1] surface-tint-hair px-3 py-2 font-mono text-xs text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
+ className="w-full resize-y rounded-xl border border-line-fine surface-tint-hair px-3 py-2 font-mono text-xs text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  aria-label={t.modificarLabel}
  />
  <div className="mt-2 flex items-center gap-3">
@@ -263,7 +263,7 @@ export default function ApprovalsManager({
  ) : (
  <ul className="mt-4 space-y-3">
  {Object.entries(grouped).map(([slug, rows]) => (
- <li key={slug} className="rounded-2xl border border-white/[0.08] surface-glass-50 p-5">
+ <li key={slug} className="rounded-2xl border border-line surface-glass-50 p-5">
  <div className="flex flex-wrap items-center justify-between gap-2">
  <h3 className="text-sm font-bold text-[var(--ink)]">{slug}</h3>
  {(rows.some((r) => r.promozioneSuggerita) ||
@@ -304,7 +304,7 @@ export default function ApprovalsManager({
  className={`rounded-lg border px-2 py-1 text-xs font-semibold transition-colors ${
  row.livello === level
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-white/[0.1] text-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+ : "border-line-fine text-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
  }`}
  >
  {level}
@@ -328,7 +328,7 @@ export default function ApprovalsManager({
  className={`rounded-lg border px-2 py-1 text-xs font-semibold transition-colors ${
  row.livello === level
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-white/[0.1] text-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+ : "border-line-fine text-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
  }`}
  >
  {level}

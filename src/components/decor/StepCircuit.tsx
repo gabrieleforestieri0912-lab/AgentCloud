@@ -39,14 +39,14 @@ export function StepConnector({
         className={`absolute start-0 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
           lit
             ? "border-brand-400 bg-brand-500"
-            : "border-white/20 surface-base"
+            : "border-line-strong surface-base"
         }`}
         style={{ top: nodeCenter }}
       />
       {!isLast && (
         <span
           className={`absolute start-0 bottom-[-32px] border-s border-dashed transition-colors duration-300 motion-reduce:transition-none ${
-            lit ? "border-brand-400/60" : "border-white/10"
+            lit ? "border-brand-400/60" : "border-line"
           }`}
           style={{ top: nodeCenter + 7 }}
         />

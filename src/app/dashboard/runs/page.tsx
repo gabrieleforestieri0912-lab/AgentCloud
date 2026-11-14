@@ -43,7 +43,7 @@ export default async function RunsPage() {
  </header>
 
  {runs.length === 0 ? (
- <div className="rounded-2xl border border-dashed border-white/[0.12] surface-tint-faint px-6 py-14 text-center">
+ <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
  <p className="text-sm font-semibold text-neutral-300">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
@@ -52,7 +52,7 @@ export default async function RunsPage() {
  {runs.map((run) => (
  <li
  key={run.id}
- className="rounded-2xl border border-white/[0.08] surface-glass-50 p-5 transition-colors hover:border-white/[0.14]"
+ className="rounded-2xl border border-line surface-glass-50 p-5 transition-colors hover:border-line-fine-hover"
  >
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="min-w-0">

@@ -232,7 +232,7 @@ export default function DashboardSections({
  sezioni, fuori dal flusso dei contenuti. */}
  <div className="mb-4 flex justify-end">
  {customizing ? (
- <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-white/10 surface-raised px-3 py-2">
+ <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-line surface-raised px-3 py-2">
  <div className="me-1 min-w-0">
  <p className="truncate text-sm font-bold text-[var(--ink)]">
  {labels.title}
@@ -242,7 +242,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={restoreDefaults}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <RotateCcw size={13} />
  {labels.restore}
@@ -250,7 +250,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={cancelCustomize}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={13} />
  {labels.cancel}
@@ -268,7 +268,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={startCustomize}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <SlidersHorizontal size={14} />
  {labels.open}
@@ -294,8 +294,8 @@ export default function DashboardSections({
  onKeyDown={(event) => onItemKeyDown(event, index)}
  className={`mb-8 select-none rounded-xl border p-1 transition-opacity ${
  hidden
- ? "border-dashed border-white/10 surface-tint-faint opacity-60"
- : "border-white/15 surface-raised"
+ ? "border-dashed border-line surface-tint-faint opacity-60"
+ : "border-line-soft surface-raised"
  } ${dragId === item.id ? "opacity-40" : ""}`}
  >
  <div className="flex items-center gap-2 px-3 py-2">

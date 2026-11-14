@@ -76,7 +76,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  const periodIndex = PERIODS.indexOf(period);
 
  return (
- <article className="group relative flex flex-col rounded-2xl border border-white/5 surface-raised p-6 shadow-sm transition-colors duration-300 hover:-translate-y-2 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10 focus-within:border-brand-500/30 focus-within:shadow-2xl focus-within:shadow-brand-500/10 motion-reduce:transform-none motion-reduce:transition-none">
+ <article className="group relative flex flex-col rounded-2xl border border-line-hair surface-raised p-6 shadow-sm transition-colors duration-300 hover:-translate-y-2 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10 focus-within:border-brand-500/30 focus-within:shadow-2xl focus-within:shadow-brand-500/10 motion-reduce:transform-none motion-reduce:transition-none">
  {/* Gradiente d'accento in alto */}
  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
  <div
@@ -92,7 +92,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </div>
  <div className="min-w-0 flex-1">
  <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
- <span className="inline-flex max-w-[150px] shrink-0 items-center rounded-full border border-white/10 surface-tint px-2.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-[var(--ink-muted)]">
+ <span className="inline-flex max-w-[150px] shrink-0 items-center rounded-full border border-line surface-tint px-2.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-[var(--ink-muted)]">
  {t(dict.agentsPage.agentsCount, { count: agents.length })}
  </span>
  <motion.span
@@ -119,7 +119,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </p>
 
  {/* ── Period toggle with sliding indicator ── */}
- <div className="relative mb-5 mt-5 flex gap-1 rounded-xl border border-white/10 surface-sunken-60 p-1">
+ <div className="relative mb-5 mt-5 flex gap-1 rounded-xl border border-line surface-sunken-60 p-1">
  {/* Sliding pill background */}
  <motion.div
  className="absolute bottom-1 top-1 rounded-lg bg-brand-500 shadow-lg shadow-brand-500/20"
@@ -211,7 +211,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </div>
 
  {/* Benefici: agenti inclusi */}
- <div className="relative mb-5 flex-1 rounded-xl border border-white/5 surface-sunken-40 p-3">
+ <div className="relative mb-5 flex-1 rounded-xl border border-line-hair surface-sunken-40 p-3">
  <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Zap size={11} className="text-brand-400" />
  {dict.bundleDetail.includedAgents}
@@ -234,12 +234,12 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  </div>
 
  {/* Piè di card: CTA */}
- <div className="relative border-t border-white/5 pt-5">
+ <div className="relative border-t border-line-hair pt-5">
  <div className="grid grid-cols-2 gap-2">
  <AddBundleToCartButton bundleSlug={bundle.slug} period={period} className="w-full justify-center py-2.5 text-sm" />
  <Link
  href={`/bundles/${bundle.slug}`}
- className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/10 surface-sunken px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-line surface-sunken px-4 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-line-strong-hover"
  >
  {dict.common.view}
  </Link>

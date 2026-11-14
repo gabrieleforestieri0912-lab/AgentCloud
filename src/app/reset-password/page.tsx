@@ -108,7 +108,7 @@ export default function ResetPasswordPage() {
  <p className="mt-2 text-[var(--ink-muted)]">{r.hint}</p>
  </div>
 
- <div className="rounded-2xl border border-white/10 surface-raised p-6 shadow-2xl shadow-black/40">
+ <div className="rounded-2xl border border-line surface-raised p-6 shadow-2xl shadow-black/40">
  {status === "checking" && (
  <div className="flex items-center justify-center gap-2 py-8 text-[var(--ink-muted)]">
  <Loader2 size={18} className="animate-spin" />
@@ -155,7 +155,7 @@ export default function ResetPasswordPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder={r.newPasswordPlaceholder}
- className="w-full rounded-xl border border-white/10 surface-sunken py-2.5 ps-10 pe-4 text-base text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="w-full rounded-xl border border-line surface-sunken py-2.5 ps-10 pe-4 text-base text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </div>
  </label>

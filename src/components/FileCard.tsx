@@ -99,14 +99,14 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  onOpen(record.slug);
  }
  }}
- className={`group flex w-full items-center gap-3 rounded-xl border border-white/10 surface-glass-70 p-3 text-start transition-colors ${
- incomplete ? "border-amber-500/30" : "hover:border-white/20 hover:bg-neutral-800/70"
+ className={`group flex w-full items-center gap-3 rounded-xl border border-line surface-glass-70 p-3 text-start transition-colors ${
+ incomplete ? "border-amber-500/30" : "hover:border-line-strong-hover hover:surface-hover-sunken-glass"
  } ${onOpen && !incomplete ? "cursor-pointer" : ""} ${
  disabled ? "pointer-events-none opacity-60" : ""
  } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60`}
  >
  <span
- className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 ${
+ className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line ${
  incomplete ? "bg-amber-500/10 text-amber-400" : "bg-brand-500/10 text-brand-300"
  }`}
  >
@@ -176,7 +176,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  e.stopPropagation();
  onRetry(record);
  }}
- className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/10 surface-tint px-2.5 py-1 text-[11px] font-bold text-neutral-200 transition-colors hover:surface-tint-soft-hover"
+ className="shrink-0 inline-flex items-center gap-1 rounded-full border border-line surface-tint px-2.5 py-1 text-[11px] font-bold text-neutral-200 transition-colors hover:surface-tint-soft-hover"
  >
  <RefreshCw size={11} />
  {labels.retry}
@@ -188,7 +188,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  onClick={handleDownload}
  disabled={streaming}
  aria-label={`${labels.download}: ${record.name}`}
- className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40"
+ className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40"
  >
  {downloaded ? <Check size={14} className="text-emerald-400" /> : <Download size={14} />}
  </button>

@@ -98,7 +98,7 @@ export default function AgentDefaultPicker({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={copy.screen7.searchPlaceholder}
  aria-label={copy.screen7.searchPlaceholder}
- className="w-full rounded-xl border border-white/10 surface-raised py-3 ps-11 pe-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-raised py-3 ps-11 pe-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </div>
 
@@ -127,7 +127,7 @@ export default function AgentDefaultPicker({
  className={`mt-2 flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-start transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  value === ""
  ? "border-brand-500/60 bg-brand-500/10"
- : "border-white/5 surface-raised hover:border-white/15 hover:bg-neutral-800/70"
+ : "border-line-hair surface-raised hover:border-line-hover hover:surface-hover-sunken-glass"
  }`}
  >
  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
@@ -174,7 +174,7 @@ export default function AgentDefaultPicker({
  className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-start transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  selected
  ? "border-brand-500/60 bg-brand-500/10"
- : "border-white/5 surface-raised hover:border-white/15 hover:bg-neutral-800/70"
+ : "border-line-hair surface-raised hover:border-line-hover hover:surface-hover-sunken-glass"
  }`}
  >
  <span

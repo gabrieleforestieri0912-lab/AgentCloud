@@ -102,8 +102,8 @@ export default function SettingsShell({
  href={onDeveloperPage && !route ? `/account#${id}` : route ?? `#${id}`}
  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
  active === id
- ? "border-white/[0.08] surface-tint-muted text-white"
- : "border-white/5 surface-raised text-neutral-400 hover:text-white"
+ ? "border-line surface-tint-muted text-white"
+ : "border-line-hair surface-raised text-neutral-400 hover:text-white"
  }`}
  >
  <Icon size={13} />

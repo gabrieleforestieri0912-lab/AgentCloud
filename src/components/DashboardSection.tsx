@@ -60,11 +60,11 @@ function RunsChart({
  const values = [6, 9, 4, 12, 7, 15, 11];
  const max = Math.max(...values);
  return (
- <div className="rounded-xl border border-white/5 surface-glass-70 p-3">
+ <div className="rounded-xl border border-line-hair surface-glass-70 p-3">
  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
  <div className="flex items-center gap-2.5">
  <p className="text-sm font-bold text-[var(--ink)]">{title}</p>
- <span className="inline-flex items-center gap-1.5 rounded-full border border-white/5 surface-sunken px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+ <span className="inline-flex items-center gap-1.5 rounded-full border border-line-hair surface-sunken px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  <span className="relative flex h-1.5 w-1.5">
  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-60" />
  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400" />
@@ -141,11 +141,11 @@ export default function DashboardSection() {
  </motion.div>
 
  <motion.div
- className="mx-auto w-full max-w-5xl 3xl:max-w-7xl overflow-x-auto rounded-2xl border border-white/5 surface-raised p-3 shadow-2xl shadow-brand-500/10"
+ className="mx-auto w-full max-w-5xl 3xl:max-w-7xl overflow-x-auto rounded-2xl border border-line-hair surface-raised p-3 shadow-2xl shadow-brand-500/10"
  {...reveal(50, 0.7)}
  >
  {/* Browser chrome */}
- <div className="flex items-center gap-2 border-b border-white/5 px-2 pb-3">
+ <div className="flex items-center gap-2 border-b border-line-hair px-2 pb-3">
  <span className="h-3 w-3 rounded-full bg-red-400" />
  <span className="h-3 w-3 rounded-full bg-yellow-400" />
  <span className="h-3 w-3 rounded-full bg-purple-500" />
@@ -156,7 +156,7 @@ export default function DashboardSection() {
 
  <div className="grid gap-3 p-2 pt-4 lg:grid-cols-[200px_minmax(0,1fr)_260px] xl:grid-cols-[220px_minmax(0,1fr)_300px] 3xl:grid-cols-[240px_minmax(0,1fr)_340px]">
  {/* ── Sidebar — ora completamente riempita, visibile anche su mobile come preview fedele ── */}
- <aside className="flex flex-col rounded-xl border border-white/5 surface-sunken p-3">
+ <aside className="flex flex-col rounded-xl border border-line-hair surface-sunken p-3">
  <div className="mb-5 flex items-center gap-2 px-1">
  <div className="relative h-7 w-7 overflow-hidden rounded-lg">
  <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="28px" />
@@ -184,7 +184,7 @@ export default function DashboardSection() {
  </div>
  );
  })}
- <div className="mt-3 space-y-1 border-t border-white/5 pt-3">
+ <div className="mt-3 space-y-1 border-t border-line-hair pt-3">
  <div className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-faint)]">
  <Users size={15} className="shrink-0" /> {ds.sidebarTeam}
  <span className="ms-auto text-xs text-neutral-600">12</span>
@@ -198,7 +198,7 @@ export default function DashboardSection() {
  </div>
  </nav>
  <div className="mt-auto space-y-3 pt-4">
- <div className="rounded-xl border border-white/5 surface-glass-60 p-3">
+ <div className="rounded-xl border border-line-hair surface-glass-60 p-3">
  <div className="flex items-center justify-between text-[11px] font-bold text-[var(--ink-faint)]">
  <span>{ds.monthlyUsage}</span>
  <span className="text-[var(--ink)]">68%</span>
@@ -208,7 +208,7 @@ export default function DashboardSection() {
  </div>
  <p className="mt-1.5 text-[11px] text-[var(--ink-faint)]">{ds.usageNote}</p>
  </div>
- <div className="flex items-center gap-2.5 rounded-xl border border-white/5 surface-glass-40 p-2.5">
+ <div className="flex items-center gap-2.5 rounded-xl border border-line-hair surface-glass-40 p-2.5">
  <div className="h-8 w-8 rounded-full bg-brand-500/20 ring-1 ring-white/10" />
  <div className="min-w-0 flex-1">
  <p className="truncate text-xs font-bold text-[var(--ink)]">Admin</p>
@@ -227,7 +227,7 @@ export default function DashboardSection() {
  {ds.stats.map(([value, label]) => (
  <div
  key={label}
- className="rounded-xl border border-white/5 surface-sunken-80 p-3"
+ className="rounded-xl border border-line-hair surface-sunken-80 p-3"
  >
  <p className="text-[11px] font-bold text-[var(--ink-faint)]">
  {label}
@@ -243,7 +243,7 @@ export default function DashboardSection() {
  {ds.emptyStatsLabels.map((label) => (
  <div
  key={label}
- className="rounded-xl border border-dashed border-white/10 surface-sunken-40 p-3"
+ className="rounded-xl border border-dashed border-line surface-sunken-40 p-3"
  >
  <p className="text-[11px] font-bold text-neutral-600">
  {label}
@@ -264,8 +264,8 @@ export default function DashboardSection() {
  />
 
  {/* Agents table */}
- <div className="overflow-hidden rounded-xl border border-white/5">
- <div className="flex items-center justify-between border-b border-white/5 px-3 py-2.5">
+ <div className="overflow-hidden rounded-xl border border-line-hair">
+ <div className="flex items-center justify-between border-b border-line-hair px-3 py-2.5">
  <p className="text-sm font-bold text-[var(--ink)]">{ds.agentsHeading}</p>
  {dashboardAgents.length > 0 && (
  <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
@@ -293,7 +293,7 @@ export default function DashboardSection() {
  return (
  <div
  key={name}
- className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-white/5 px-3 py-2.5 transition-colors last:border-b-0 hover:surface-tint-faint-hover sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto]"
+ className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line-hair px-3 py-2.5 transition-colors last:border-b-0 hover:surface-tint-faint-hover sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto]"
  >
  {/* Avatar + name */}
  <div
@@ -363,7 +363,7 @@ export default function DashboardSection() {
  </div>
 
  {/* ── Recent activity feed ── */}
- <aside className="rounded-xl border border-white/5 surface-sunken p-3">
+ <aside className="rounded-xl border border-line-hair surface-sunken p-3">
  <div className="mb-3 flex items-center gap-2">
  <Zap size={14} className="text-brand-400" />
  <p className="text-sm font-bold text-[var(--ink)]">{ds.recentActivity}</p>
@@ -376,7 +376,7 @@ export default function DashboardSection() {
  return (
  <div
  key={text}
- className="group relative flex gap-2.5 rounded-lg p-1.5 transition-colors hover:bg-neutral-900/60"
+ className="group relative flex gap-2.5 rounded-lg p-1.5 transition-colors hover:surface-hover-glass"
  >
  <div className="flex flex-col items-center">
  <div

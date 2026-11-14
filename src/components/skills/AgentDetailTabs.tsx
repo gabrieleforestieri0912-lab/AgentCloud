@@ -37,7 +37,7 @@ export default function AgentDetailTabs({
  `inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  active
  ? "bg-brand-500 text-white shadow-lg shadow-brand-500/20"
- : "border border-white/10 surface-raised text-neutral-400 hover:border-white/20 hover:text-white"
+ : "border border-line surface-raised text-neutral-400 hover:border-line-strong-hover hover:text-white"
  }`;
 
  return (

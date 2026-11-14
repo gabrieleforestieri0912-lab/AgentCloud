@@ -165,7 +165,7 @@ function MenuPanel({
 
  return (
  <div
- className="min-w-[15rem] max-w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-white/10 surface-glass-95 py-1 shadow-2xl shadow-black/50 backdrop-blur-xl"
+ className="min-w-[15rem] max-w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-line surface-glass-95 py-1 shadow-2xl shadow-black/50 backdrop-blur-xl"
  role="menu"
  >
  {items.map((item) => {
@@ -613,7 +613,7 @@ export default function ChatPlusMenu({
  title={labels.aria}
  aria-haspopup="menu"
  aria-expanded={open}
- className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-neutral-700 hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98]"
+ className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98]"
  >
  <Plus size={16} strokeWidth={2.25} />
  </button>
@@ -623,7 +623,7 @@ export default function ChatPlusMenu({
  {repoFormOpen ? (
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).
- <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-white/10 surface-glass-95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
+ <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-line surface-glass-95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
  <label className="mb-2 block text-[12px] font-semibold text-[var(--ink)]">
  {labels.linkRepoTitle}
  </label>
@@ -640,7 +640,7 @@ export default function ChatPlusMenu({
  placeholder={labels.linkRepoPlaceholder}
  // 16px: sotto quella soglia Safari iOS zooma il viewport al
  // focus, facendo "scattare" tutta l'app (menu poppers inclusi).
- className="w-full rounded-lg border border-white/10 surface-base px-3 py-2 text-[16px] text-[var(--ink)] outline-none placeholder-neutral-600 focus:border-brand-500/60"
+ className="w-full rounded-lg border border-line surface-base px-3 py-2 text-[16px] text-[var(--ink)] outline-none placeholder-neutral-600 focus:border-brand-500/60"
  />
  {repoError && <p className="mt-1.5 text-[11px] text-red-400">{repoError}</p>}
  {!githubConnected && (

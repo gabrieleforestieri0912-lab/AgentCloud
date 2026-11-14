@@ -657,7 +657,7 @@ export default function HeroSection() {
  precedente aggiungeva una seconda barra e nascondeva il
  contesto della risposta. */}
  <div
- className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-white/10 transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
+ className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -715,7 +715,7 @@ export default function HeroSection() {
  key={file.id}
  src={file.previewUrl}
  alt={file.name || dict.common.imageAttached}
- className="max-h-20 max-w-30 rounded-lg object-cover border border-white/10"
+ className="max-h-20 max-w-30 rounded-lg object-cover border border-line"
  loading="lazy"
  />
  ) : (
@@ -769,7 +769,7 @@ export default function HeroSection() {
  height={28}
  className="w-7 h-7 shrink-0"
  />
- <div className="surface-sunken-60 backdrop-blur-xl border border-white/10 rounded-2xl rounded-bl-md px-4 py-3">
+ <div className="surface-sunken-60 backdrop-blur-xl border border-line rounded-2xl rounded-bl-md px-4 py-3">
  <div className="flex gap-1 items-center">
  <span
  className="w-1.5 h-1.5 dot-bright rounded-full animate-bounce"
@@ -798,7 +798,7 @@ export default function HeroSection() {
  Cliccare il box mette a fuoco l'input e, per gli ospiti,
  apre la finestra di accesso. */}
  <div
- className={`relative px-5 sm:px-6 pb-4 ${hasMessages ? "border-t border-white/10 pt-4" : "pt-4"}`}
+ className={`relative px-5 sm:px-6 pb-4 ${hasMessages ? "border-t border-line pt-4" : "pt-4"}`}
  onClick={(e) => {
  // I pulsanti gestiscono il click da soli: senza questa
  // guardia il focus ruberebbe il tasto a chi sta cliccando.

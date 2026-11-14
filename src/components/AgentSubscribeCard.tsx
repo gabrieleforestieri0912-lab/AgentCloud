@@ -38,7 +38,7 @@ export default function AgentSubscribeCard({
  : "—";
 
  return (
- <div className="flex w-full max-w-2xl min-w-0 items-center gap-3 rounded-2xl border border-white/10 surface-glass-80 px-4 py-3 shadow-lg shadow-black/20 backdrop-blur-sm">
+ <div className="flex w-full max-w-2xl min-w-0 items-center gap-3 rounded-2xl border border-line surface-glass-80 px-4 py-3 shadow-lg shadow-black/20 backdrop-blur-sm">
  <AgentAvatar agent={agent} size="md" />
  <div className="min-w-0 flex-1">
  <p className="break-words text-sm font-bold leading-tight text-[var(--ink)]">{agent.name}</p>

@@ -149,7 +149,7 @@ export default function AccountClient({
  return (
  <div className="space-y-6">
  {/* Profilo */}
- <div id="profile" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
+ <div id="profile" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
  <div className="flex items-start gap-4">
  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-500/15 text-brand-300 text-lg font-bold">
  <span>{initials}</span>
@@ -173,7 +173,7 @@ export default function AccountClient({
  <p className="text-sm text-[var(--ink-faint)]">{firstName} · {initialEmail}</p>
  {createdAt && <p className="text-xs text-neutral-600">{dict.chat.createdOn} {new Date(createdAt).toLocaleDateString(DATE_LOCALES[locale])}</p>}
  </div>
- <button onClick={handleSignOut} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-neutral-300 hover:surface-tint-hover">
+ <button onClick={handleSignOut} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-bold text-neutral-300 hover:surface-tint-hover">
  <LogOut size={14} /> {dict.navbar.logOut}
  </button>
  </div>
@@ -181,11 +181,11 @@ export default function AccountClient({
  <div className="mt-6 grid gap-4 sm:grid-cols-2">
  <label className="block">
  <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{dict.chat.accountName}</span>
- <input value={name} onChange={(e) => setName(e.target.value)} placeholder={dict.chat.accountNamePlaceholder} className="w-full rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50" />
+ <input value={name} onChange={(e) => setName(e.target.value)} placeholder={dict.chat.accountNamePlaceholder} className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50" />
  </label>
  <label className="block">
  <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{dict.auth.login.email}</span>
- <div className="flex items-center gap-2 rounded-xl border border-white/5 surface-sunken px-4 py-2.5 text-sm text-[var(--ink-muted)]">
+ <div className="flex items-center gap-2 rounded-xl border border-line-hair surface-sunken px-4 py-2.5 text-sm text-[var(--ink-muted)]">
  <Mail size={14} />
  {initialEmail}
  </div>
@@ -201,12 +201,12 @@ export default function AccountClient({
  onKeyDown={(e) => { if (e.key === "Enter") handleUpdateEmail(); }}
  type="email"
  placeholder={initialEmail}
- className="flex-1 rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="flex-1 rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  <button
  onClick={handleUpdateEmail}
  disabled={updatingEmail || isMock || !newEmail.trim()}
- className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:opacity-50"
+ className="inline-flex items-center justify-center gap-2 rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:opacity-50"
  >
  {updatingEmail ? <Loader2 size={14} className="animate-spin" /> : <Mail size={14} />}
  {dict.chat.accountUpdateEmail}
@@ -222,7 +222,7 @@ export default function AccountClient({
  </div>
 
  {/* Piano */}
- <div id="plan" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
+ <div id="plan" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <CreditCard size={16} className="text-brand-400" />
  {dict.chat.accountPlanBilling}
@@ -231,34 +231,34 @@ export default function AccountClient({
  {plan ? t(dict.chat.accountCurrentPlan, { plan }) : dict.chat.accountNoPlan}
  </p>
  <div className="mt-4 flex flex-wrap gap-3">
- <Link href="/agents" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100">
+ <Link href="/agents" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash">
  {dict.chat.accountBrowseAgents}
  </Link>
- <Link href="/dashboard" className="rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
+ <Link href="/dashboard" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.dashboard.myAgents}
  </Link>
- <Link href="/dashboard/subscriptions" className="rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
+ <Link href="/dashboard/subscriptions" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.navbar.subscriptions}
  </Link>
- <Link href="/api/billing/portal" className="rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
+ <Link href="/api/billing/portal" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.chat.accountManageBilling}
  </Link>
  </div>
  </div>
 
  {/* Connessioni */}
- <div id="connections" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
+ <div id="connections" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Plug size={16} className="text-purple-400" />
  {dict.chat.accountConnections}
  </h3>
  <div className="mt-4 grid gap-3 sm:grid-cols-2">
- <div className="rounded-xl border border-white/5 surface-sunken p-4">
+ <div className="rounded-xl border border-line-hair surface-sunken p-4">
  <p className="text-sm font-bold text-[var(--ink)]">Shopify</p>
  <p className="text-xs text-[var(--ink-faint)]">{shopifyShops.length ? shopifyShops.join(", ") : dict.chat.accountNotConnected}</p>
  <Link href="/dashboard/integrations" className="mt-3 inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
  </div>
- <div className="rounded-xl border border-white/5 surface-sunken p-4">
+ <div className="rounded-xl border border-line-hair surface-sunken p-4">
  <p className="text-sm font-bold text-[var(--ink)]">Google</p>
  <p className="text-xs text-[var(--ink-faint)]">{google ?? (dict.chat.accountNotConnected)}</p>
  <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -279,16 +279,16 @@ export default function AccountClient({
  </div>
 
  {/* Sicurezza */}
- <div id="security" className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6">
+ <div id="security" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Shield size={16} className="text-emerald-400" />
  {dict.chat.accountSecurity}
  </h3>
  <div className="mt-4 flex flex-wrap gap-3">
- <Link href="/reset-password" className="rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
+ <Link href="/reset-password" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.chat.accountChangePassword}
  </Link>
- <Link href="/privacy" className="rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
+ <Link href="/privacy" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.footer.privacy}
  </Link>
  </div>
@@ -309,7 +309,7 @@ export default function AccountClient({
  </div>
 
  {/* Bottone unico sticky */}
- <div className="sticky bottom-4 z-sticky mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/10 surface-glass-95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
+ <div className="sticky bottom-4 z-sticky mt-2 flex items-center justify-between gap-3 rounded-2xl border border-line surface-glass-95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
  <p className="hidden text-sm font-semibold text-[var(--ink-muted)] sm:block">
  {dict.chat.accountSaveAll}
  </p>

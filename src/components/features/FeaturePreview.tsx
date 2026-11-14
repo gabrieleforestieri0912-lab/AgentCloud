@@ -35,7 +35,7 @@ function Panel({
 }) {
  return (
   <div
-   className={`pointer-events-none select-none overflow-hidden rounded-2xl border border-white/10 surface-veil-70 ${className}`}
+   className={`pointer-events-none select-none overflow-hidden rounded-2xl border border-line surface-veil-70 ${className}`}
   >
    {children}
   </div>
@@ -52,7 +52,7 @@ function CataloguePreview() {
     {rows.map((agent) => (
      <div
       key={agent.slug}
-      className="flex items-center gap-3 rounded-xl border border-white/5 surface-tint-quiet px-3 py-2.5"
+      className="flex items-center gap-3 rounded-xl border border-line-hair surface-tint-quiet px-3 py-2.5"
      >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
        <AgentIcon icon={agent.icon} brand={agent.brand} size={14} />
@@ -81,7 +81,7 @@ function IntegrationsPreview() {
       className={`flex items-center justify-center rounded-xl border px-2 py-3 ${
        idx === 0
         ? "border-brand-500/40 bg-brand-500/10"
-        : "border-white/5 surface-tint-quiet"
+        : "border-line-hair surface-tint-quiet"
       }`}
      >
       <Image
@@ -103,14 +103,14 @@ function ChatPreview() {
  return (
   <Panel className="h-full p-3">
    <div className="flex h-full flex-col justify-center gap-2.5">
-    <div className="max-w-[78%] rounded-2xl rounded-br-md border border-white/5 surface-tint-hair px-3 py-2.5">
+    <div className="max-w-[78%] rounded-2xl rounded-br-md border border-line-hair surface-tint-hair px-3 py-2.5">
      <span className="block h-2 w-24 rounded-full surface-tint-bold" />
      <span className="mt-2 block h-2 w-16 rounded-full surface-tint-soft" />
     </div>
     <div className="ms-auto max-w-[78%] rounded-2xl rounded-bl-md bg-brand-500 px-3 py-2.5">
      <span className="block h-2 w-28 rounded-full surface-white-soft" />
     </div>
-    <div className="flex items-center gap-2 rounded-xl border border-white/10 surface-raised px-2.5 py-2">
+    <div className="flex items-center gap-2 rounded-xl border border-line surface-raised px-2.5 py-2">
      <span className="flex h-5 w-5 items-center justify-center rounded-md surface-tint">
       <Image
        src="/brand-logos/gmail.svg"
@@ -146,7 +146,7 @@ function DashboardPreview() {
  return (
   <Panel className="h-full p-3">
    <div className="flex h-full flex-col">
-    <div className="flex items-center justify-between border-b border-white/5 pb-2">
+    <div className="flex items-center justify-between border-b border-line-hair pb-2">
      <span className="h-2 w-16 rounded-full surface-tint-strong" />
      <span className="h-2 w-10 rounded-full surface-tint-soft" />
     </div>

@@ -22,7 +22,7 @@ export default function DevicePage() {
  <Suspense
  fallback={
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#038BFE]" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Caricamento…</p>
  </div>
@@ -97,7 +97,7 @@ function DeviceInner() {
 
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8">
  <div className="text-center">
  <KeyRound className="mx-auto h-10 w-10 text-[#038BFE]" />
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
@@ -115,7 +115,7 @@ function DeviceInner() {
  onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 9))}
  placeholder="XXXX-XXXX"
  aria-label="Codice dispositivo"
- className="w-full rounded-xl border border-white/10 bg-[#17171C] px-4 py-3 text-center text-lg font-mono text-[var(--ink)] placeholder-neutral-600 outline-none focus:border-[#038BFE]/50"
+ className="w-full rounded-xl border border-line bg-[#17171C] px-4 py-3 text-center text-lg font-mono text-[var(--ink)] placeholder-neutral-600 outline-none focus:border-[#038BFE]/50"
  />
  <button
  type="submit"

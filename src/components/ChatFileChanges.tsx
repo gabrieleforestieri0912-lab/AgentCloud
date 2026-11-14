@@ -36,9 +36,9 @@ export default function ChatFileChanges({
     <section
       aria-label={title}
       aria-live="polite"
-      className="mb-2 w-full overflow-hidden rounded-xl border border-white/10 surface-glass-90 text-start shadow-lg backdrop-blur-xl"
+      className="mb-2 w-full overflow-hidden rounded-xl border border-line surface-glass-90 text-start shadow-lg backdrop-blur-xl"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2">
         <span className="truncate text-xs font-bold text-[var(--ink)]">{title}</span>
         <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] font-bold">
           <span className="text-emerald-400">+{addedCount}</span>
@@ -51,7 +51,7 @@ export default function ChatFileChanges({
       <div className="max-h-40 overflow-auto">
         {files.map((file) => (
           <div key={file.slug}>
-            <div className="sticky top-0 z-content border-b border-white/5 surface-glass-95 px-3 py-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+            <div className="sticky top-0 z-content border-b border-line-hair surface-glass-95 px-3 py-1 text-[11px] font-semibold text-[var(--ink-muted)]">
               {file.name}
             </div>
             <div className="min-w-max py-1 font-mono text-[11px] leading-5">

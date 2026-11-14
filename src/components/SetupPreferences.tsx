@@ -93,7 +93,7 @@ export default function SetupPreferences({
  return (
  <div
  id="chat"
- className="scroll-mt-24 rounded-2xl border border-white/5 surface-raised p-6"
+ className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6"
  >
  <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <MessageSquare size={16} className="text-secondary-500" />
@@ -122,7 +122,7 @@ export default function SetupPreferences({
  <select
  value={tone}
  onChange={(e) => handleTone(e.target.value)}
- className="w-full rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  <option value="">—</option>
  {TONES.map((t) => (
@@ -138,7 +138,7 @@ export default function SetupPreferences({
  <select
  value={language}
  onChange={(e) => handleLanguage(e.target.value)}
- className="w-full rounded-xl border border-white/10 surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  <option value="">—</option>
  {LOCALES.map((l) => (

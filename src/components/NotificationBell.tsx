@@ -435,7 +435,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </button>
 
  {open && (
- <div className="absolute end-0 top-full mt-2 z-modal w-80 rounded-xl border border-white/10 surface-base p-3 shadow-xl shadow-black/40 animate-fade-in-up">
+ <div className="absolute end-0 top-full mt-2 z-modal w-80 rounded-xl border border-line surface-base p-3 shadow-xl shadow-black/40 animate-fade-in-up">
  <div className="mb-2 flex items-center justify-between px-1">
  <span className="text-sm font-bold text-[var(--ink)]">
  {dict.notifications.title}
@@ -513,7 +513,7 @@ export default function NotificationBell({ className }: { className?: string } =
  {subItems.length > 0 && (
  <>
  {visibleItems.length > 0 && (
- <div className="my-2 border-t border-white/5" />
+ <div className="my-2 border-t border-line-hair" />
  )}
  <ul className="space-y-1.5">
  {subItems.map((n) => (
@@ -562,7 +562,7 @@ export default function NotificationBell({ className }: { className?: string } =
  markRead([n.id]);
  setToasts((prev) => prev.filter((t) => t.id !== n.id));
  }}
- className="flex items-start gap-3 rounded-xl border border-white/10 surface-glass-95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
+ className="flex items-start gap-3 rounded-xl border border-line surface-glass-95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
  >
  <ActionIcon kind={n.kind} />
  <span className="min-w-0 flex-1 text-sm leading-5 text-neutral-200">

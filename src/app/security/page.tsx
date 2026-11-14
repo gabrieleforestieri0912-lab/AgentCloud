@@ -104,7 +104,7 @@ export default async function SecurityPage() {
  return (
  <div
  key={point.title}
- className="rounded-2xl border border-white/5 surface-raised p-4"
+ className="rounded-2xl border border-line-hair surface-raised p-4"
  >
  <Icon size={16} className="text-emerald-400" />
  <p className="mt-2 text-sm font-bold text-[var(--ink)]">
@@ -125,7 +125,7 @@ export default async function SecurityPage() {
  {sec.deep.map((item) => (
  <div
  key={item.title}
- className="rounded-2xl border border-white/5 surface-tint-faint p-6"
+ className="rounded-2xl border border-line-hair surface-tint-faint p-6"
  >
  <h3 className="text-base font-bold text-[var(--ink)]">{item.title}</h3>
  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -137,12 +137,12 @@ export default async function SecurityPage() {
  </section>
 
  {/* Sub-processori */}
- <section className="mt-16 rounded-2xl border border-white/5 surface-tint-faint p-6 sm:p-8">
+ <section className="mt-16 rounded-2xl border border-line-hair surface-tint-faint p-6 sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {sec.subprocessorsTitle}
  </h2>
  <p className="mt-3 text-sm text-[var(--ink-muted)]">{sec.subprocessorsText}</p>
- <ul className="mt-5 flex flex-col divide-y divide-white/5">
+ <ul className="mt-5 flex flex-col divide-y divide-line-hair">
  {sec.subprocessors.map((item) => (
  <li
  key={item.name}
@@ -158,7 +158,7 @@ export default async function SecurityPage() {
  </section>
 
  {/* Trasferimenti extra-UE */}
- <section className="mt-16 rounded-2xl border border-white/5 surface-tint-faint p-6 sm:p-8">
+ <section className="mt-16 rounded-2xl border border-line-hair surface-tint-faint p-6 sm:p-8">
  <h2 className="text-xl font-bold text-[var(--ink)]">{sec.transfersTitle}</h2>
  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
  {sec.transfersText}
@@ -172,7 +172,7 @@ export default async function SecurityPage() {
  {sec.faq.map((item) => (
  <details
  key={item.q}
- className="group rounded-2xl border border-white/5 surface-tint-faint p-5 open:border-white/10"
+ className="group rounded-2xl border border-line-hair surface-tint-faint p-5 open:border-white/10"
  >
  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[var(--ink)]">
  {item.q}
@@ -204,7 +204,7 @@ export default async function SecurityPage() {
  </Link>
  <Link
  href="/terms"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-white/30 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line-soft px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-line-bold-hover hover:text-[var(--ink)]"
  >
  <ArrowRight size={15} />
  {sec.ctaSecondary}

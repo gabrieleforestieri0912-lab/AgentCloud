@@ -120,7 +120,7 @@ export default function PricingDialog({
                 type="button"
                 onClick={onClose}
                 aria-label={dict.common.close}
-                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/10 surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
               >
                 <X size={18} />
               </button>

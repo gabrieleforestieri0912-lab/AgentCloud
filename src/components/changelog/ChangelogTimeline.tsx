@@ -71,7 +71,7 @@ export default function ChangelogTimeline({
  return (
  <div className="space-y-8">
  {/* Tag filter pills */}
- <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-6">
+ <div className="flex flex-wrap items-center gap-2 border-b border-line pb-6">
  <span className="text-xs font-semibold text-[var(--ink-muted)] me-1 flex items-center gap-1.5">
  <Tag size={13} />
  <span>Filter:</span>
@@ -105,7 +105,7 @@ export default function ChangelogTimeline({
  </div>
 
  {/* Timeline items */}
- <div className="relative ps-6 sm:pl-8 border-s border-white/10 space-y-14">
+ <div className="relative ps-6 sm:pl-8 border-s border-line space-y-14">
  {filteredEntries.map((entry) => {
  return (
  <article
@@ -124,7 +124,7 @@ export default function ChangelogTimeline({
  </span>
 
  {entry.version && (
- <span className="rounded-md border border-white/10 surface-tint px-2 py-0.5 font-mono text-[11px] font-bold text-neutral-300">
+ <span className="rounded-md border border-line surface-tint px-2 py-0.5 font-mono text-[11px] font-bold text-neutral-300">
  {entry.version}
  </span>
  )}
@@ -175,7 +175,7 @@ export default function ChangelogTimeline({
  </p>
 
  {/* Change items bullet list */}
- <div className="mt-5 rounded-2xl border border-white/5 surface-glass-60 p-5">
+ <div className="mt-5 rounded-2xl border border-line-hair surface-glass-60 p-5">
  <ul className="space-y-3">
  {entry.changes.map((change, i) => {
  const text = typeof change === "string" ? change : change.text;

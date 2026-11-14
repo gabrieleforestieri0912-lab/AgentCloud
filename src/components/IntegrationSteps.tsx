@@ -58,11 +58,11 @@ export default function IntegrationSteps({
  const ig = dict.dict.integrationsGrid;
 
  return (
- <div className="rounded-2xl border border-white/10 surface-raised p-5 flex flex-col hover:border-white/15 transition-colors">
+ <div className="rounded-2xl border border-line surface-raised p-5 flex flex-col hover:border-line-hover transition-colors">
  {/* Header */}
  <div className="flex items-start justify-between gap-3">
  <div className="flex items-center gap-3 min-w-0">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl surface-tint border border-white/5">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl surface-tint border border-line-hair">
  <BrandLogo slug={brand} size={22} />
  </span>
  <div className="min-w-0">
@@ -91,7 +91,7 @@ export default function IntegrationSteps({
  ? "bg-red-500/10 text-red-300 border-red-500/20"
  : pending
  ? "bg-amber-500/10 text-amber-300 border-amber-500/20"
- : "surface-tint text-neutral-400 border-white/5"
+ : "surface-tint text-neutral-400 border-line-hair"
  }`}
  >
  {connected ? <CheckCircle2 size={12} /> : error ? <AlertCircle size={12} /> : pending ? <Clock3 size={12} /> : <Plug size={12} />}
@@ -124,14 +124,14 @@ export default function IntegrationSteps({
  const isDone = connected && stepNum <= 2 ? true : connected && stepNum === 3 ? true : stepNum === 1 ? true : stepNum === 2 ? false : connected;
  const isActive = !connected && stepNum === 2;
  return (
- <li key={stepNum} className={`flex gap-3 rounded-xl border px-3 py-3 ${isActive ? "border-brand-500/30 bg-brand-500/5" : "border-white/5 surface-tint-faint"}`}>
+ <li key={stepNum} className={`flex gap-3 rounded-xl border px-3 py-3 ${isActive ? "border-brand-500/30 bg-brand-500/5" : "border-line-hair surface-tint-faint"}`}>
  <span
  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold border ${
  connected || isDone
  ? "bg-emerald-500 text-white border-emerald-500"
  : isActive
  ? "bg-brand-500 text-white border-brand-500"
- : "surface-sunken text-neutral-400 border-white/10"
+ : "surface-sunken text-neutral-400 border-line"
  }`}
  >
  {connected || isDone ? <CheckCircle2 size={12} /> : stepNum}
@@ -171,7 +171,7 @@ export default function IntegrationSteps({
  disabled={busy}
  aria-label={`Disconnetti ${name}`}
  aria-busy={busy}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <Unplug size={14} aria-hidden="true" />}
  Disconnetti
@@ -202,7 +202,7 @@ export default function IntegrationSteps({
  spellCheck={false}
  placeholder={f.placeholder}
  aria-describedby={f.hint ? `${brand}-${f.key}-hint` : undefined}
- className="mt-1 w-full rounded-lg border border-white/10 surface-base px-3 py-2 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="mt-1 w-full rounded-lg border border-line surface-base px-3 py-2 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  {f.hint && (
  <p id={`${brand}-${f.key}-hint`} className="mt-1 text-[11px] leading-4 text-[var(--ink-faint)]">
@@ -239,7 +239,7 @@ export default function IntegrationSteps({
  ) : (
  <Link
  href="/contact"
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  Richiedi accesso
  </Link>

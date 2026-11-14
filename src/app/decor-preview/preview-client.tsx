@@ -45,7 +45,7 @@ function Panel({
         <p className="text-xs text-[var(--ink-faint)]">{note}</p>
       </div>
       <div
-        className={`relative isolate overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 ${className}`}
+        className={`relative isolate overflow-hidden rounded-2xl border border-line surface-base ${className}`}
       >
         {children}
       </div>
@@ -68,7 +68,7 @@ export default function DecorPreviewClient() {
   });
 
   return (
-    <div className="min-h-dvh bg-neutral-950 px-4 py-10 sm:px-6 lg:px-8">
+    <div className="min-h-dvh surface-base px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl space-y-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -91,7 +91,7 @@ export default function DecorPreviewClient() {
                 className={`rounded-full px-4 py-2 text-xs font-bold transition-colors ${
                   activeTheme === theme
                     ? "bg-brand-500 text-white"
-                    : "border border-white/10 bg-white/5 text-white hover:bg-white/10"
+                    : "border border-line surface-tint text-white hover:surface-tint-soft-hover"
                 }`}
               >
                 {theme === "light" ? "Chiaro" : "Scuro"}
@@ -126,7 +126,7 @@ export default function DecorPreviewClient() {
             ].map((chip) => (
               <span
                 key={chip.label}
-                className="decor-anim-drift absolute rounded-full border border-white/10 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-semibold text-neutral-300 backdrop-blur-sm"
+                className="decor-anim-drift absolute rounded-full border border-line surface-glass-80 px-3 py-1.5 text-[11px] font-semibold text-neutral-300 backdrop-blur-sm"
                 style={{ insetInlineStart: chip.x, top: chip.y, animationDelay: chip.delay }}
               >
                 {chip.label}
@@ -141,7 +141,7 @@ export default function DecorPreviewClient() {
             <p className="mt-3 max-w-md text-3xl font-bold leading-tight text-[var(--ink)]">
               La rete di nodi e linee, dietro il contenuto
             </p>
-            <div className="mt-8 w-full max-w-md rounded-[28px] border border-white/10 bg-neutral-900/60 px-5 py-4 text-start text-sm text-[var(--ink-muted)] backdrop-blur-2xl">
+            <div className="mt-8 w-full max-w-md rounded-[28px] border border-line surface-glass-60 px-5 py-4 text-start text-sm text-[var(--ink-muted)] backdrop-blur-2xl">
               Dicci cosa vorresti automatizzare…
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function DecorPreviewClient() {
               <div
                 key={name}
                 onPointerMove={trackSpotlight}
-                className="decor-spot-group relative overflow-hidden rounded-xl border border-white/5 surface-raised p-4 transition-colors hover:border-brand-500/20"
+                className="decor-spot-group relative overflow-hidden rounded-xl border border-line-hair surface-raised p-4 transition-colors hover:border-brand-500/20"
               >
                 <Spotlight />
                 <p className="relative text-sm font-bold text-[var(--ink)]">{name}</p>

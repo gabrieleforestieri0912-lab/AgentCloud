@@ -134,7 +134,7 @@ export default function PluginsCatalog({
  <div>
  {/* Filtri compatti: una riga con ricerca + 3 dropdown, niente chip per
  ogni valore (con tante categorie/agenti/integrazioni diventa illeggibile). */}
- <div className="mb-6 rounded-2xl border border-white/5 surface-glass-60 p-3">
+ <div className="mb-6 rounded-2xl border border-line-hair surface-glass-60 p-3">
  <div className="flex flex-col gap-2 lg:flex-row">
  <label htmlFor="skills-search" className="sr-only">
  {dict.searchLabel}
@@ -147,7 +147,7 @@ export default function PluginsCatalog({
  suggestions={suggestions}
  placeholder={dict.searchPlaceholder}
  wrapperClassName="flex-1"
- inputClassName="w-full rounded-lg border border-white/10 surface-raised px-3 py-2 text-[13px] font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ inputClassName="w-full rounded-lg border border-line surface-raised px-3 py-2 text-[13px] font-semibold text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
 
  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:flex">
@@ -217,7 +217,7 @@ export default function PluginsCatalog({
  type="checkbox"
  checked={onlyLive}
  onChange={(e) => setOnlyLive(e.target.checked)}
- className="h-4 w-4 rounded border-white/20 surface-raised accent-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="h-4 w-4 rounded border-line-strong surface-raised accent-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  />
  {dict.onlyAvailable}
  </label>
@@ -284,12 +284,12 @@ function PluginCard({
  return (
  <motion.article
  {...reveal(18, 0.35)}
- className="flex flex-col rounded-xl border border-white/5 surface-raised p-5 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
+ className="flex flex-col rounded-xl border border-line-hair surface-raised p-5 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
  >
  <div className="flex items-start gap-3">
  <span
  aria-hidden
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/5 surface-tint text-brand-300"
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line-hair surface-tint text-brand-300"
  >
  <SkillIcon icon={plugin.icon} />
  </span>
@@ -360,7 +360,7 @@ function PluginCard({
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={t(dict.downloadAria, { name: plugin.name })}
- className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 surface-sunken px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:bg-neutral-700 hover:text-[var(--ink)]"
+ className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
  >
  <Download size={13} />
  .zip

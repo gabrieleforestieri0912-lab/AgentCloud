@@ -33,7 +33,7 @@ export default function CommandCopy({
  };
 
  return (
- <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 overlay-soft p-3.5">
+ <div className="flex items-center justify-between gap-3 rounded-xl border border-line overlay-soft p-3.5">
  <div className="min-w-0 flex-1">
  {label && (
  <div className="text-[11px] font-bold text-[var(--ink-faint)]">

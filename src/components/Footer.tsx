@@ -103,7 +103,7 @@ export default function Footer() {
  ];
 
  return (
- <footer className="relative border-t border-white/5 surface-footer pb-[env(safe-area-inset-bottom)] text-[var(--ink)]"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
+ <footer className="relative border-t border-line-hair surface-footer pb-[env(safe-area-inset-bottom)] text-[var(--ink)]"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
 
  <div className="relative mx-auto max-w-7xl 3xl:max-w-[1720px] px-6 lg:px-8">
  {/* Blocco brand + colonne di link: il brand prende due colonne su
@@ -151,7 +151,7 @@ export default function Footer() {
  </div>
 
  {/* Barra in basso: copyright e lingua a sinistra, social a destra */}
- <div className="flex flex-col gap-4 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+ <div className="flex flex-col gap-4 border-t border-line py-8 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
  <span className="text-sm font-semibold text-[var(--ink-faint)] select-none">
  {dict.footer.rights}

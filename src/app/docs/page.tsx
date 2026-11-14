@@ -76,7 +76,7 @@ export default async function DocsIndexPage() {
  <Link
  key={item.href}
  href={item.href}
- className="group flex flex-col justify-between rounded-2xl border border-white/10 surface-tint p-5 transition-colors hover:border-brand-500/40 hover:surface-white-faint"
+ className="group flex flex-col justify-between rounded-2xl border border-line surface-tint p-5 transition-colors hover:border-brand-500/40 hover:surface-white-faint"
  >
  <div>
  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 group- transition-transform">
@@ -117,7 +117,7 @@ export default async function DocsIndexPage() {
  <Link
  key={section.id}
  href={targetHref}
- className="group flex flex-col justify-between rounded-2xl border border-white/5 surface-glass-50 p-5 transition-colors hover:border-white/20 hover:bg-neutral-900/80"
+ className="group flex flex-col justify-between rounded-2xl border border-line-hair surface-glass-50 p-5 transition-colors hover:border-line-strong-hover hover:surface-hover-glass-strong"
  >
  <div>
  <div className="flex items-center justify-between">

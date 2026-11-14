@@ -257,7 +257,7 @@ export default function DeployAgentClient({
  <div className="mx-auto max-w-6xl">
  <Link
  href={`/agents/${agent.slug}`}
- className="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 surface-glass-60 px-4 py-2 text-sm font-bold text-[var(--ink-muted)] backdrop-blur transition-colors hover:border-white/20 hover:text-[var(--ink)]"
+ className="group mb-8 inline-flex items-center gap-2 rounded-full border border-line surface-glass-60 px-4 py-2 text-sm font-bold text-[var(--ink-muted)] backdrop-blur transition-colors hover:border-line-strong-hover hover:text-[var(--ink)]"
  >
  <ArrowLeft
  size={16}
@@ -267,8 +267,8 @@ export default function DeployAgentClient({
  </Link>
 
  {/* Card di intestazione dell'agente */}
- <div className="mb-8 overflow-hidden rounded-2xl border border-white/5 surface-raised shadow-sm">
- <div className="border-b border-white/5 bg-linear-to-r from-neutral-900 to-neutral-950 px-6 py-5">
+ <div className="mb-8 overflow-hidden rounded-2xl border border-line-hair surface-raised shadow-sm">
+ <div className="border-b border-line-hair bg-linear-to-r from-neutral-900 to-neutral-950 px-6 py-5">
  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
  <div className="flex items-center gap-4">
  <div
@@ -339,8 +339,8 @@ export default function DeployAgentClient({
  {/* Colonna principale */}
  <div className="space-y-6">
  {/* Impostazioni agente */}
- <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
- <div className="mb-6 flex items-center gap-2.5 border-b border-white/5 pb-4">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6 shadow-sm">
+ <div className="mb-6 flex items-center gap-2.5 border-b border-line-hair pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
  <Settings2 size={18} />
  </div>
@@ -362,7 +362,7 @@ export default function DeployAgentClient({
  </span>
  <input
  defaultValue="Acme Studio"
- className="h-11 w-full rounded-xl border border-white/10 surface-sunken px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="h-11 w-full rounded-xl border border-line surface-sunken px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </label>
  <label className="block">
@@ -372,7 +372,7 @@ export default function DeployAgentClient({
  </span>
  <input
  defaultValue={agent.tasks[0]}
- className="h-11 w-full rounded-xl border border-white/10 surface-sunken px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="h-11 w-full rounded-xl border border-line surface-sunken px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
  />
  </label>
  <label className="block">
@@ -382,7 +382,7 @@ export default function DeployAgentClient({
  </span>
  <select
  defaultValue={dict.deploy.toneOptions[0]}
- className="h-11 w-full appearance-none rounded-xl border border-white/10 surface-sunken px-4 text-sm text-[var(--ink)] outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
+ className="h-11 w-full appearance-none rounded-xl border border-line surface-sunken px-4 text-sm text-[var(--ink)] outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
  >
  {dict.deploy.toneOptions.map((option) => (
  <option key={option}>{option}</option>
@@ -396,7 +396,7 @@ export default function DeployAgentClient({
  </span>
  <select
  defaultValue={dict.deploy.escalationOptions[0]}
- className="h-11 w-full appearance-none rounded-xl border border-white/10 surface-sunken px-4 text-sm text-[var(--ink)] outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
+ className="h-11 w-full appearance-none rounded-xl border border-line surface-sunken px-4 text-sm text-[var(--ink)] outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a3a3a3%22%20strokeWidth%3D%222%22%20strokeLinecap%3D%22round%22%20strokeLinejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-size-[16px] bg-position-[right_14px_center] bg-no-repeat"
  >
  {dict.deploy.escalationOptions.map((option) => (
  <option key={option}>{option}</option>
@@ -407,8 +407,8 @@ export default function DeployAgentClient({
  </div>
 
  {/* Connetti strumenti */}
- <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
- <div className="mb-6 flex items-center gap-2.5 border-b border-white/5 pb-4">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6 shadow-sm">
+ <div className="mb-6 flex items-center gap-2.5 border-b border-line-hair pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/15 text-purple-400">
  <Plug size={18} />
  </div>
@@ -450,8 +450,8 @@ export default function DeployAgentClient({
  connected
  ? "border-emerald-500/30 bg-emerald-500/5 hover:border-emerald-500/50"
  : !available
- ? "cursor-not-allowed border-white/5 surface-sunken-40"
- : "border-white/5 surface-sunken-60 hover:border-brand-500/30 hover:bg-neutral-800"
+ ? "cursor-not-allowed border-line-hair surface-sunken-40"
+ : "border-line-hair surface-sunken-60 hover:border-brand-500/30 hover:surface-hover-sunken"
  }`}
  >
  <span className="flex items-center gap-3">
@@ -510,7 +510,7 @@ export default function DeployAgentClient({
 
  {/* Form inline del dominio Shopify (aperto al click) */}
  {expanded && kind === "shopify" && !connected && (
- <div className="mt-2 rounded-xl border border-white/5 surface-raised p-3">
+ <div className="mt-2 rounded-xl border border-line-hair surface-raised p-3">
  <div className="flex gap-2">
  <input
  value={shopDomain}
@@ -525,7 +525,7 @@ export default function DeployAgentClient({
  placeholder={dict.deploy.shopifyPlaceholder}
  autoFocus
  aria-invalid={shopDomainError}
- className={`h-10 flex-1 rounded-xl border surface-sunken px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:ring-1 ${shopDomainError ? "border-red-500/60" : "border-white/10 focus:border-brand-500/50 focus:ring-brand-500/20"}`}
+ className={`h-10 flex-1 rounded-xl border surface-sunken px-4 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:ring-1 ${shopDomainError ? "border-red-500/60" : "border-line focus:border-brand-500/50 focus:ring-brand-500/20"}`}
  />
  <button
  type="button"
@@ -556,8 +556,8 @@ export default function DeployAgentClient({
 
  {/* Sidebar */}
  <aside className="lg:sticky lg:top-24 lg:self-start">
- <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
- <div className="mb-5 flex items-center gap-2.5 border-b border-white/5 pb-4">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6 shadow-sm">
+ <div className="mb-5 flex items-center gap-2.5 border-b border-line-hair pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
  <Rocket size={18} />
  </div>
@@ -599,7 +599,7 @@ export default function DeployAgentClient({
  </div>
 
  <div className="mt-5 space-y-2.5">
- <div className="rounded-xl border border-white/5 surface-sunken-60 p-3.5 transition-colors hover:border-white/10">
+ <div className="rounded-xl border border-line-hair surface-sunken-60 p-3.5 transition-colors hover:border-line-hover">
  <div className="flex items-center justify-between">
  <div>
  <p className="text-sm font-bold text-[var(--ink)]">
@@ -750,8 +750,8 @@ export default function DeployAgentClient({
  </div>
 
  {/* Opzioni di consegna */}
- <div className="rounded-2xl border border-white/5 surface-raised p-6 shadow-sm">
- <div className="mb-4 flex items-center gap-2.5 border-b border-white/5 pb-4">
+ <div className="rounded-2xl border border-line-hair surface-raised p-6 shadow-sm">
+ <div className="mb-4 flex items-center gap-2.5 border-b border-line-hair pb-4">
  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/15 text-purple-400">
  <Zap size={18} />
  </div>
@@ -786,7 +786,7 @@ export default function DeployAgentClient({
  <input
  readOnly
  value={`${origin}/a/${agent.slug}`}
- className="h-9 flex-1 rounded-lg border border-white/10 surface-raised px-3 text-xs text-neutral-300 outline-none select-all"
+ className="h-9 flex-1 rounded-lg border border-line surface-raised px-3 text-xs text-neutral-300 outline-none select-all"
  onClick={(e) => (e.target as HTMLInputElement).select()}
  />
  <button
@@ -805,7 +805,7 @@ export default function DeployAgentClient({
  </div>
 
  {/* Opzione A: script di embed */}
- <div className="rounded-xl border border-white/5 surface-sunken-60 p-4">
+ <div className="rounded-xl border border-line-hair surface-sunken-60 p-4">
  <div className="mb-2 flex items-center gap-2">
  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500 text-[var(--ink)] text-xs font-bold">
  A

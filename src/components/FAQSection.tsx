@@ -83,7 +83,7 @@ export default function FAQSection() {
  </div>
 
  {/* Domande: lista a hairline, nessuna card */}
- <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-8">
+ <div className="divide-y divide-line border-y border-line lg:col-span-8">
  {allFaqs.map((faq, i) => {
  const open = openIndexes.has(i);
  return (

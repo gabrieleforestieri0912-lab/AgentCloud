@@ -47,8 +47,8 @@ export default function AgentCard({
  <article
  className={`group relative flex flex-col rounded-2xl border surface-raised p-6 shadow-sm transition-colors duration-300 motion-reduce:transform-none motion-reduce:transition-none ${
  isAgentAvailable
- ? "border-white/5 hover:-translate-y-2 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10 focus-within:border-brand-500/30 focus-within:shadow-2xl focus-within:shadow-brand-500/10"
- : "border-white/5 opacity-60"
+ ? "border-line-hair hover:-translate-y-2 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10 focus-within:border-brand-500/30 focus-within:shadow-2xl focus-within:shadow-brand-500/10"
+ : "border-line-hair opacity-60"
  } ${className}`}
  >
  {/* Gradiente d'accento in alto */}
@@ -78,7 +78,7 @@ export default function AgentCard({
  </div>
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
- <span className="inline-flex max-w-[150px] truncate rounded-full border border-white/10 surface-tint px-2.5 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
+ <span className="inline-flex max-w-[150px] truncate rounded-full border border-line surface-tint px-2.5 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {agent.category}
  </span>
  <span
@@ -114,7 +114,7 @@ export default function AgentCard({
  </p>
 
  {/* Benefici */}
- <div className="relative mt-4 rounded-xl border border-white/5 surface-sunken-40 p-3">
+ <div className="relative mt-4 rounded-xl border border-line-hair surface-sunken-40 p-3">
  <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
  <Zap size={11} className="text-brand-400" />
  {benefitsTitle}
@@ -132,7 +132,7 @@ export default function AgentCard({
  </div>
 
  {/* Piè di card: prezzo + CTA */}
- <div className="relative mt-5 border-t border-white/5 pt-5">
+ <div className="relative mt-5 border-t border-line-hair pt-5">
  <div className="flex items-end justify-between gap-3">
  <div>
  <p className="text-[11px] font-bold text-[var(--ink-faint)]">{setupLabel}</p>

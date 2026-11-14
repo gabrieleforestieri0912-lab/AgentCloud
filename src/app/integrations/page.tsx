@@ -116,7 +116,7 @@ export default async function IntegrationsPage() {
  {dict.integrationsPage.browseAgents} <ArrowRight size={14} />
  </Link>
  <Link href="/contact"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  <Sparkles size={14} /> {dict.integrationsPage.requestDemo}
  </Link>
@@ -134,7 +134,7 @@ export default async function IntegrationsPage() {
  return (
  <div
  key={app.brand}
- className="relative rounded-xl border border-white/5 surface-raised p-5 flex flex-col"
+ className="relative rounded-xl border border-line-hair surface-raised p-5 flex flex-col"
  >
  {user && (
  <div className="absolute end-3 top-3">
@@ -170,10 +170,10 @@ export default async function IntegrationsPage() {
  </p>
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, locale)}</p>
  {/* Guida integrata nel flusso — 3 passi sempre visibili, non un bottone a parte */}
- <ol className="mt-3 space-y-1.5 rounded-xl border border-white/5 surface-tint-faint p-3">
+ <ol className="mt-3 space-y-1.5 rounded-xl border border-line-hair surface-tint-faint p-3">
  <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-neutral-900">1</span><span>Scegli {app.name}</span></li>
  <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-[var(--ink)]">2</span><span>Clicca sotto e autorizza (2 min)</span></li>
- <li className="flex gap-2 text-xs leading-5 text-[var(--ink-muted)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/10 surface-sunken text-[10px] font-bold">3</span><span>Torna qui: usa l’agente</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-[var(--ink-muted)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line surface-sunken text-[10px] font-bold">3</span><span>Torna qui: usa l’agente</span></li>
  </ol>
  <Link
  href={user ? "/dashboard/integrations" : (app.agentSlug ? `/agents/${app.agentSlug}` : "/agents")}
@@ -195,7 +195,7 @@ export default async function IntegrationsPage() {
  <Link
  key={app.brand}
  href="/contact"
- className="rounded-xl border border-white/5 surface-glass-60 p-5 hover:border-white/10 hover:bg-neutral-900 transition-colors"
+ className="rounded-xl border border-line-hair surface-glass-60 p-5 hover:border-line-hover hover:surface-hover-raised transition-colors"
  >
  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg surface-tint opacity-80">
  <BrandLogo slug={app.brand} size={22} />

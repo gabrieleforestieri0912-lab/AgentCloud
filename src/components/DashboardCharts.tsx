@@ -91,7 +91,7 @@ type TooltipPayloadEntry = { color?: string; name?: string; value: number };
 function CustomTooltip({ active, payload, label, locale }: { active?: boolean; payload?: TooltipPayloadEntry[]; label?: string; locale?: string }) {
  if (!active || !payload?.length) return null;
  return (
- <div className="rounded-xl border border-white/[0.08] surface-glass-95 backdrop-blur-xl px-4 py-3 shadow-xl">
+ <div className="rounded-xl border border-line surface-glass-95 backdrop-blur-xl px-4 py-3 shadow-xl">
  <p className="text-xs font-bold text-[var(--ink)] mb-1">{label}</p>
  {payload.map((entry: TooltipPayloadEntry, i: number) => (
  <p key={i} className="text-xs text-[var(--ink-muted)]">
@@ -146,7 +146,7 @@ export default function DashboardCharts({
  {/* Stat cards row */}
  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
  {/* Runs */}
- <div className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
+ <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <div className="flex items-center gap-3 mb-3">
  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15">
  <Activity size={18} className="text-brand-400" />
@@ -184,7 +184,7 @@ export default function DashboardCharts({
  </div>
 
  {/* Tokens */}
- <div className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
+ <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <div className="flex items-center gap-3 mb-3">
  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/15">
  <Coins size={18} className="text-purple-400" />
@@ -204,7 +204,7 @@ export default function DashboardCharts({
  </div>
 
  {/* Cost */}
- <div className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
+ <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <div className="flex items-center gap-3 mb-3">
  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15">
  <Zap size={18} className="text-emerald-400" />
@@ -224,7 +224,7 @@ export default function DashboardCharts({
  </div>
 
  {/* Overage */}
- <div className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
+ <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <div className="flex items-center gap-3 mb-3">
  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/15">
  <BarChart3 size={18} className="text-orange-400" />
@@ -247,7 +247,7 @@ export default function DashboardCharts({
  {/* Charts row */}
  <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
  {/* Runs bar chart */}
- <div className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
+ <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)] mb-4">
  <BarChart3 size={16} className="text-brand-400" />
  {dc.runsLast7}
@@ -286,7 +286,7 @@ export default function DashboardCharts({
  </div>
 
  {/* Agent usage pie chart */}
- <div className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
+ <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)] mb-4">
  <Zap size={16} className="text-purple-400" />
  {dc.usageByAgent}
@@ -344,7 +344,7 @@ export default function DashboardCharts({
 
  {/* Token usage area chart */}
  {daily.some((d) => d.tokens > 0) && (
- <div className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
+ <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)] mb-4">
  <Coins size={16} className="text-purple-400" />
  {dc.tokensPerDay}

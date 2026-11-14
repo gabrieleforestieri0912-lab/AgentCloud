@@ -369,7 +369,7 @@ export default async function DashboardPage({
  return (
  <div
  key={pool.poolId}
- className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
+ className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
  >
  <div className="mb-3 flex items-start justify-between gap-3">
  <div className="min-w-0">
@@ -423,7 +423,7 @@ export default async function DashboardPage({
  {statCards.map(([value, label, Icon]) => (
  <div
  key={label}
- className="rounded-2xl border border-white/[0.06] surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
+ className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
  >
  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500 text-[var(--ink)]">
  <Icon size={19} />
@@ -467,8 +467,8 @@ export default async function DashboardPage({
 
  sectionNodes.agents = (
  <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
- <div className="rounded-lg border border-white/5 surface-glass-60 backdrop-blur-xl shadow-sm">
- <div className="border-b border-white/5 p-5">
+ <div className="rounded-lg border border-line-hair surface-glass-60 backdrop-blur-xl shadow-sm">
+ <div className="border-b border-line-hair p-5">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.installedAgents}
  </h2>
@@ -504,7 +504,7 @@ export default async function DashboardPage({
  )}
  </div>
  ) : (
- <div className="divide-y divide-white/5 max-md:space-y-3 max-md:divide-none max-md:p-3">
+ <div className="divide-y divide-line-hair max-md:space-y-3 max-md:divide-none max-md:p-3">
  {installed.map(
  ({ agent, slug, status, runs, tokens, lastRun, runtimeName, config }) => {
  const displayName =
@@ -585,7 +585,7 @@ export default async function DashboardPage({
  </Link>
  <Link
  href="/dashboard/subscriptions"
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {dict.dashboard.manage}
  </Link>
@@ -601,7 +601,7 @@ export default async function DashboardPage({
  <aside className="space-y-6">
  <GeneratedFilesPanel />
 
- <div className="rounded-lg border border-white/5 surface-raised p-5 shadow-sm">
+ <div className="rounded-lg border border-line-hair surface-raised p-5 shadow-sm">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.monthlyUsage}
  </h2>
@@ -635,7 +635,7 @@ export default async function DashboardPage({
  )}
  </div>
 
- <div className="rounded-lg border border-white/5 bg-linear-to-br from-neutral-900 to-neutral-950 p-5 text-[var(--ink)] shadow-sm">
+ <div className="rounded-lg border border-line-hair bg-linear-to-br from-neutral-900 to-neutral-950 p-5 text-[var(--ink)] shadow-sm">
  <Power size={20} className="mb-4 text-purple-400" />
  <h2 className="text-xl font-bold">{dict.dashboard.controlCenter}</h2>
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">
@@ -646,7 +646,7 @@ export default async function DashboardPage({
  {dict.dashboard.gettingStartedIntro}
  </p>
 
- <div className="mt-5 space-y-3 border-t border-white/5 pt-5">
+ <div className="mt-5 space-y-3 border-t border-line-hair pt-5">
  <p className="text-xs font-bold text-[var(--ink-faint)]">
  {dict.dashboard.gettingStarted}
  </p>

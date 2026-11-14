@@ -279,7 +279,7 @@ export default function SchedulesManager({
  {(notice) && (
  <div
  role="status"
- className="mb-4 rounded-xl border border-white/[0.08] surface-tint-hair px-4 py-3 text-sm text-neutral-200"
+ className="mb-4 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-neutral-200"
  >
  {notice}
  </div>
@@ -288,7 +288,7 @@ export default function SchedulesManager({
  {formOpen && (
  <section
  aria-label={editingId ? t.edit : t.newSchedule}
- className="mb-8 rounded-2xl border border-white/[0.08] surface-glass-60 p-5 sm:p-6"
+ className="mb-8 rounded-2xl border border-line surface-glass-60 p-5 sm:p-6"
  >
  <div className="grid gap-4 sm:grid-cols-2">
  <label className="block">
@@ -298,7 +298,7 @@ export default function SchedulesManager({
  value={draft.name}
  onChange={(e) => setDraft({ ...draft, name: e.target.value })}
  placeholder={t.namePlaceholder}
- className="w-full rounded-xl border border-white/[0.1] surface-tint-hair px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-brand-400/60 focus:outline-none"
+ className="w-full rounded-xl border border-line-fine surface-tint-hair px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
  <label className="block">
@@ -307,7 +307,7 @@ export default function SchedulesManager({
  value={draft.agentSlug}
  onChange={(e) => setDraft({ ...draft, agentSlug: e.target.value })}
  disabled={Boolean(editingId)}
- className="w-full appearance-none rounded-xl border border-white/[0.1] surface-tint-hair px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none disabled:opacity-60"
+ className="w-full appearance-none rounded-xl border border-line-fine surface-tint-hair px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none disabled:opacity-60"
  >
  {agents.map((a) => (
  <option key={a.slug} value={a.slug}>{a.name}</option>
@@ -323,7 +323,7 @@ export default function SchedulesManager({
  value={draft.instructions}
  onChange={(e) => setDraft({ ...draft, instructions: e.target.value })}
  placeholder={t.instructionsPlaceholder}
- className="w-full resize-y rounded-xl border border-white/[0.1] surface-tint-hair px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-brand-400/60 focus:outline-none"
+ className="w-full resize-y rounded-xl border border-line-fine surface-tint-hair px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
 
@@ -340,7 +340,7 @@ export default function SchedulesManager({
  className={`rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
  draft.preset === value
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-white/[0.1] surface-tint-quiet text-neutral-400 hover:text-white"
+ : "border-line-fine surface-tint-quiet text-neutral-400 hover:text-white"
  }`}
  >
  {label}
@@ -358,7 +358,7 @@ export default function SchedulesManager({
  type="time"
  value={draft.time}
  onChange={(e) => setDraft({ ...draft, time: e.target.value })}
- className="rounded-xl border border-white/[0.1] surface-tint-hair px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
+ className="rounded-xl border border-line-fine surface-tint-hair px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
  {draft.preset === "weekly" && (
@@ -367,7 +367,7 @@ export default function SchedulesManager({
  <select
  value={draft.weekday}
  onChange={(e) => setDraft({ ...draft, weekday: Number(e.target.value) })}
- className="appearance-none rounded-xl border border-white/[0.1] surface-tint-hair px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
+ className="appearance-none rounded-xl border border-line-fine surface-tint-hair px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  >
  {WEEKDAYS.map((day, index) => (
  <option key={day} value={index}>{day}</option>
@@ -386,7 +386,7 @@ export default function SchedulesManager({
  value={draft.cron}
  onChange={(e) => setDraft({ ...draft, cron: e.target.value })}
  placeholder="15 8 * * 1"
- className="w-full rounded-xl border border-white/[0.1] surface-tint-hair px-3.5 py-2.5 font-mono text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
+ className="w-full rounded-xl border border-line-fine surface-tint-hair px-3.5 py-2.5 font-mono text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  />
  </label>
  )}
@@ -396,7 +396,7 @@ export default function SchedulesManager({
  <select
  value={draft.timezone}
  onChange={(e) => setDraft({ ...draft, timezone: e.target.value })}
- className="appearance-none rounded-xl border border-white/[0.1] surface-tint-hair px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
+ className="appearance-none rounded-xl border border-line-fine surface-tint-hair px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  >
  {TIMEZONES.map((tz) => (
  <option key={tz} value={tz}>{tz}</option>
@@ -404,7 +404,7 @@ export default function SchedulesManager({
  </select>
  </label>
 
- <div className="mt-5 rounded-xl border border-white/[0.06] surface-tint-faint p-4">
+ <div className="mt-5 rounded-xl border border-line-hair surface-tint-faint p-4">
  <p className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
  <Clock size={13} /> {t.previewTitle}
  </p>
@@ -425,7 +425,7 @@ export default function SchedulesManager({
  <button
  type="button"
  onClick={closeForm}
- className="rounded-full border border-white/[0.1] px-4 py-2.5 text-sm font-semibold text-neutral-300 hover:surface-tint-hair-hover"
+ className="rounded-full border border-line-fine px-4 py-2.5 text-sm font-semibold text-neutral-300 hover:surface-tint-hair-hover"
  >
  {t.cancel}
  </button>
@@ -442,7 +442,7 @@ export default function SchedulesManager({
  )}
 
  {schedules.length === 0 && !formOpen ? (
- <div className="rounded-2xl border border-dashed border-white/[0.12] surface-tint-faint px-6 py-14 text-center">
+ <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
  <CalendarClock size={28} className="mx-auto text-neutral-600" aria-hidden />
  <p className="mt-4 text-sm font-semibold text-neutral-300">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
@@ -452,7 +452,7 @@ export default function SchedulesManager({
  {schedules.map((card) => (
  <li
  key={card.id}
- className="rounded-2xl border border-white/[0.08] surface-glass-50 p-5 transition-colors hover:border-white/[0.14]"
+ className="rounded-2xl border border-line surface-glass-50 p-5 transition-colors hover:border-line-fine-hover"
  >
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="min-w-0">
@@ -515,7 +515,7 @@ export default function SchedulesManager({
  onClick={() => toggleStatus(card)}
  title={card.status === "active" ? t.pause : t.resume}
  aria-label={card.status === "active" ? t.pause : t.resume}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-[var(--ink-muted)] hover:text-[var(--ink)] disabled:opacity-40"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-[var(--ink-muted)] hover:text-[var(--ink)] disabled:opacity-40"
  >
  {card.status === "active" ? <Pause size={15} /> : <Play size={15} />}
  </button>
@@ -525,7 +525,7 @@ export default function SchedulesManager({
  onClick={() => openForEdit(card)}
  title={t.edit}
  aria-label={t.edit}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-[var(--ink-muted)] hover:text-[var(--ink)] disabled:opacity-40"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-[var(--ink-muted)] hover:text-[var(--ink)] disabled:opacity-40"
  >
  <Pencil size={15} />
  </button>
@@ -535,7 +535,7 @@ export default function SchedulesManager({
  onClick={() => remove(card)}
  title={t.delete}
  aria-label={t.delete}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-red-300 hover:bg-red-500/10 disabled:opacity-40"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-red-300 hover:bg-red-500/10 disabled:opacity-40"
  >
  <Trash2 size={15} />
  </button>

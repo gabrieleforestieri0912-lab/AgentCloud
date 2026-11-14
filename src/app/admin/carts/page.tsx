@@ -59,13 +59,13 @@ export default async function AdminCartsPage() {
  <p className="text-sm text-[var(--ink-faint)]">Vista admin — tutti i carrelli attivi/abbandonati/convertiti</p>
  </div>
  </div>
- <Link href="/dashboard" className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-hover">
+ <Link href="/dashboard" className="rounded-full border border-line px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-hover">
  Dashboard
  </Link>
  </div>
 
  {(carts ?? []).length === 0 ? (
- <div className="rounded-xl border border-white/5 surface-raised p-10 text-center text-sm text-[var(--ink-faint)]">
+ <div className="rounded-xl border border-line-hair surface-raised p-10 text-center text-sm text-[var(--ink-faint)]">
  Nessun carrello trovato.
  </div>
  ) : (
@@ -78,7 +78,7 @@ export default async function AdminCartsPage() {
  }, 0);
  const email = emailById.get(cart.user_id) ?? cart.user_id;
  return (
- <div key={cart.id} className="rounded-xl border border-white/5 surface-raised p-5">
+ <div key={cart.id} className="rounded-xl border border-line-hair surface-raised p-5">
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="flex items-center gap-2 text-sm">
  <User size={14} className="text-[var(--ink-faint)]" />
@@ -105,7 +105,7 @@ export default async function AdminCartsPage() {
  items.map((it) => {
  const ag = getAgentBySlug(it.agent_slug);
  return (
- <span key={it.agent_slug} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1 text-xs font-semibold text-[var(--ink)]">
+ <span key={it.agent_slug} className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1 text-xs font-semibold text-[var(--ink)]">
  {ag?.name ?? it.agent_slug}
  <span className="text-[var(--ink-muted)]">×{it.quantity}</span>
  <span className="text-brand-300">{ag?.price ?? ""}</span>

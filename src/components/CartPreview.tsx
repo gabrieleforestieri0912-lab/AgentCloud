@@ -15,7 +15,7 @@ export default function CartPreview({ onNavigate }: { onNavigate?: () => void })
  const { dict } = useLanguage();
 
  return (
- <div className="overflow-hidden rounded-xl border border-white/10 surface-raised shadow-xl">
+ <div className="overflow-hidden rounded-xl border border-line surface-raised shadow-xl">
  <div className="px-4 py-3">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.navbar.cartLabel}</p>
  </div>

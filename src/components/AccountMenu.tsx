@@ -226,7 +226,7 @@ export default function AccountMenu({
  ? { insetInlineStart: sidebarWidth + 12 }
  : undefined
  }
- className={`fixed z-modal w-[310px] overflow-hidden rounded-3xl border border-white/10 bg-secondary-950 p-4 text-[var(--ink)] shadow-2xl shadow-black/80 animate-scaleUp ${
+ className={`fixed z-modal w-[310px] overflow-hidden rounded-3xl border border-line bg-secondary-950 p-4 text-[var(--ink)] shadow-2xl shadow-black/80 animate-scaleUp ${
  position === "top-right"
  ? "top-16 right-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto"
  : "left-[268px] bottom-4 max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"
@@ -265,7 +265,7 @@ export default function AccountMenu({
  </Link>
 
  {/* Box Crediti Disponibili */}
- <div className="mt-3.5 mb-2 rounded-2xl border border-white/[0.08] bg-secondary-900 p-3.5">
+ <div className="mt-3.5 mb-2 rounded-2xl border border-line bg-secondary-900 p-3.5">
  <span className="block text-xs font-medium text-[var(--ink-muted)]">
  Crediti disponibili
  </span>
@@ -333,7 +333,7 @@ export default function AccountMenu({
  </button>
 
  {langOpen && (
- <div className="my-1.5 ms-8 border-s border-white/[0.08] ps-2 space-y-1">
+ <div className="my-1.5 ms-8 border-s border-line ps-2 space-y-1">
  {LOCALES.map((code) => {
  const isActive = locale === code;
  return (
@@ -369,7 +369,7 @@ export default function AccountMenu({
  </div>
 
  {/* Controlli modalità tema (Sole / Luna / Schermo) */}
- <div className="flex items-center rounded-full bg-secondary-900 p-1 border border-white/5">
+ <div className="flex items-center rounded-full bg-secondary-900 p-1 border border-line-hair">
  <button
  type="button"
  onClick={() => setTheme("light")}
@@ -424,7 +424,7 @@ export default function AccountMenu({
  className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-[#181a20] transition-colors overflow-hidden ${
  bgStyle === "semplice"
  ? "border-secondary-500 ring-2 ring-secondary-500/40"
- : "border-white/10 hover:border-white/25"
+ : "border-line hover:border-line-strong-hover"
  }`}
  >
  <div className="w-5 h-11 rounded-md bg-[#252834]" />
@@ -449,13 +449,13 @@ export default function AccountMenu({
  className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-gradient-to-br from-secondary-900 to-secondary-950 transition-colors overflow-hidden ${
  bgStyle === "nuvole"
  ? "border-secondary-500 ring-2 ring-secondary-500/40"
- : "border-white/10 hover:border-white/25"
+ : "border-line hover:border-line-strong-hover"
  }`}
  >
  {/* Effetto nuvole soffuse in miniatura */}
  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.15),transparent_70%)] pointer-events-none" />
- <div className="w-5 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-white/10" />
- <div className="w-12 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-white/10" />
+ <div className="w-5 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-line" />
+ <div className="w-12 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-line" />
  </div>
  <span
  className={`text-xs font-semibold ${

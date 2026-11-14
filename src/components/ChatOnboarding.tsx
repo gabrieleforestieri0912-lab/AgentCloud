@@ -274,7 +274,7 @@ export default function ChatOnboarding({ onComplete }: ChatOnboardingProps) {
  animate={{ opacity: 1, scale: 1 }}
  exit={{ opacity: 0, scale: 0.95 }}
  transition={{ duration: 0.2 }}
- className="absolute z-content w-80 max-w-[calc(100vw-2.5rem)] rounded-2xl border border-white/[0.08] surface-raised p-5 shadow-2xl"
+ className="absolute z-content w-80 max-w-[calc(100vw-2.5rem)] rounded-2xl border border-line surface-raised p-5 shadow-2xl"
  style={getTooltipPosition()}
  >
  {/* Arrow */}

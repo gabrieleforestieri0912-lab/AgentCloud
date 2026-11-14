@@ -147,7 +147,7 @@ export default function IntegrationsGrid({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={ig.searchPlaceholder}
  aria-label={ig.searchLabel}
- className="w-full rounded-xl border border-white/10 surface-raised py-2.5 pe-3 ps-9 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-line surface-raised py-2.5 pe-3 ps-9 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 
@@ -230,7 +230,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="mt-3 rounded-full border border-white/10 surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="mt-3 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  {ig.clearFilters}
  </button>
@@ -311,9 +311,9 @@ export default function IntegrationsGrid({
  ) : (
  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
  {filteredComingSoon.map((app) => (
- <div key={app.brand} className="rounded-xl border border-white/5 surface-glass-40 p-4">
+ <div key={app.brand} className="rounded-xl border border-line-hair surface-glass-40 p-4">
  <div className="flex items-center gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 surface-tint">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line surface-tint">
  <BrandLogo slug={app.brand} size={24} />
  </span>
  <div className="min-w-0">

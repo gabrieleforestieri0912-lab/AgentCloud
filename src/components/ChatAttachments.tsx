@@ -196,7 +196,7 @@ export function AttachPlusButton({
  onClick={() => inputRef.current?.click()}
  aria-label={labels.attachAria}
  title={labels.attachAria}
- className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+ className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)] hover:surface-hover-chip disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
  >
  <Plus size={16} strokeWidth={2.25} />
  </button>
@@ -222,14 +222,14 @@ export function AttachmentChips({
  {items.map((item) => (
  <span
  key={item.id}
- className="inline-flex items-center gap-1.5 max-w-55 rounded-xl border border-white/10 surface-glass-80 ps-1 pe-1.5 py-1 text-xs text-neutral-200"
+ className="inline-flex items-center gap-1.5 max-w-55 rounded-xl border border-line surface-glass-80 ps-1 pe-1.5 py-1 text-xs text-neutral-200"
  >
  {item.kind === "image" && item.previewUrl ? (
  // eslint-disable-next-line @next/next/no-img-element
  <img
  src={item.previewUrl}
  alt={item.name || imageAlt}
- className="h-8 w-8 rounded-lg object-cover shrink-0 border border-white/10"
+ className="h-8 w-8 rounded-lg object-cover shrink-0 border border-line"
  />
  ) : (
  <span className="flex h-8 w-8 items-center justify-center rounded-lg surface-sunken text-brand-400 shrink-0">

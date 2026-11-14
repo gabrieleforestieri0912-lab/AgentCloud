@@ -78,7 +78,7 @@ export default async function BundlesPage() {
  <div className="mt-6 flex flex-wrap gap-3">
  <Link
  href="/agents"
- className="inline-flex items-center justify-center rounded-full border border-white/10 surface-raised px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center justify-center rounded-full border border-line surface-raised px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-line-strong-hover"
  >
  {dict.bundlePage.seeSingleAgents}
  </Link>
@@ -87,19 +87,19 @@ export default async function BundlesPage() {
 
  {/* Savings highlight */}
  <div className="mb-10 grid gap-4 sm:grid-cols-3">
- <div className="rounded-xl border border-white/5 surface-glass-50 p-4 text-center">
+ <div className="rounded-xl border border-line-hair surface-glass-50 p-4 text-center">
  <p className="text-2xl font-bold text-emerald-400">-15%</p>
  <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.quarterlyPlan}
  </p>
  </div>
- <div className="rounded-xl border border-white/5 surface-glass-50 p-4 text-center">
+ <div className="rounded-xl border border-line-hair surface-glass-50 p-4 text-center">
  <p className="text-2xl font-bold text-emerald-400">-30%</p>
  <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.yearlyPlan}
  </p>
  </div>
- <div className="rounded-xl border border-white/5 surface-glass-50 p-4 text-center">
+ <div className="rounded-xl border border-line-hair surface-glass-50 p-4 text-center">
  <p className="text-2xl font-bold text-brand-400">{BUNDLES.length}</p>
  <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">
  {dict.bundlePage.availableBundles}
@@ -115,7 +115,7 @@ export default async function BundlesPage() {
  </div>
 
  {/* Custom CTA */}
- <div className="relative mt-14 overflow-hidden rounded-3xl border border-white/5 surface-raised p-10 text-center shadow-xl shadow-black/20 sm:p-14">
+ <div className="relative mt-14 overflow-hidden rounded-3xl border border-line-hair surface-raised p-10 text-center shadow-xl shadow-black/20 sm:p-14">
  <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
  <div className="relative">
  <p className="mb-3 text-sm font-bold text-brand-400">
@@ -136,7 +136,7 @@ export default async function BundlesPage() {
  </Link>
  <Link
  href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-sunken px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-sunken px-8 py-3.5 text-base font-bold text-[var(--ink)] transition-colors hover:border-line-strong-hover"
  >
  {dict.bundlePage.askOurAI}
  </Link>

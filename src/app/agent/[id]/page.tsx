@@ -248,7 +248,7 @@ export default function AgentChatPage() {
 
  return (
  <div className="min-h-dvh surface-base flex flex-col">
- <header className="border-b border-white/5 surface-glass-50 backdrop-blur-sm px-6 py-3 flex items-center justify-between">
+ <header className="border-b border-line-hair surface-glass-50 backdrop-blur-sm px-6 py-3 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <div className="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center">
  <Bot size={18} className="text-[var(--ink)]" />
@@ -274,7 +274,7 @@ export default function AgentChatPage() {
  <p className="text-sm text-[var(--ink-muted)] max-w-md">
  {agent.description}
  </p>
- <div className="mt-6 flex items-center gap-2 px-4 py-2 surface-raised rounded-full border border-white/5">
+ <div className="mt-6 flex items-center gap-2 px-4 py-2 surface-raised rounded-full border border-line-hair">
  <Sparkles size={14} className="text-brand-400" />
  <span className="text-xs text-[var(--ink-faint)]">
  {dict.agentChat.startTyping}
@@ -306,7 +306,7 @@ export default function AgentChatPage() {
  className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
  msg.role === "user"
  ? "bg-brand-500 text-white rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20"
- : "surface-sunken border border-white/5 text-neutral-200 rounded-2xl rounded-bl-md"
+ : "surface-sunken border border-line-hair text-neutral-200 rounded-2xl rounded-bl-md"
  }`}
  >
  {msg.toolCalls && msg.toolCalls.length > 0 && (
@@ -344,7 +344,7 @@ export default function AgentChatPage() {
  key={file.id}
  src={file.previewUrl}
  alt={file.name || dict.common.imageAttached}
- className="max-h-28 max-w-[140px] rounded-lg object-cover border border-white/10"
+ className="max-h-28 max-w-[140px] rounded-lg object-cover border border-line"
  loading="lazy"
  />
  ) : (
@@ -385,7 +385,7 @@ export default function AgentChatPage() {
  </a>
  )}
  {msg.files && msg.files.length > 0 && (
- <div className="mt-3 space-y-2 border-t border-white/10 pt-3">
+ <div className="mt-3 space-y-2 border-t border-line pt-3">
  {msg.files.map((file, j) => (
  <div
  key={j}
@@ -413,7 +413,7 @@ export default function AgentChatPage() {
  </div>
 
  <div
- className="border-t border-white/5 surface-glass-80 backdrop-blur-sm px-4 sm:px-6 py-4"
+ className="border-t border-line-hair surface-glass-80 backdrop-blur-sm px-4 sm:px-6 py-4"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -432,7 +432,7 @@ export default function AgentChatPage() {
  {attach.notice && (
  <p className="mb-2 text-xs text-amber-400">{attach.notice}</p>
  )}
- <div className="flex items-end gap-2 surface-sunken rounded-2xl border border-white/5 px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
+ <div className="flex items-end gap-2 surface-sunken rounded-2xl border border-line-hair px-3 py-3 focus-within:border-brand-500/50 focus-within:shadow-lg focus-within:shadow-brand-500/5 transition-colors">
  <AttachPlusButton
  labels={attachLabels}
  disabled={isRunning}

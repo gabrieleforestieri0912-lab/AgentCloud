@@ -135,7 +135,7 @@ export default function InlineConnectCard({ provider }: { provider: string }) {
  return (
  <div className="my-3 rounded-2xl border border-brand-500/20 surface-glass-80 backdrop-blur p-4 shadow-lg shadow-brand-500/5">
  <div className="flex items-center gap-3">
- <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-white/10 shrink-0">
+ <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-line shrink-0">
  <BrandLogo slug={meta.brand} size={24} />
  </div>
  <div className="min-w-0 flex-1">
@@ -164,7 +164,7 @@ export default function InlineConnectCard({ provider }: { provider: string }) {
  onKeyDown={(e) => { if (e.key === "Enter") confirmShop(); }}
  placeholder={dict.deploy.shopifyPlaceholder}
  aria-invalid={shopError}
- className={`flex-1 rounded-full border surface-sunken px-4 py-2 text-sm text-[var(--ink)] placeholder-neutral-500 focus:outline-none ${shopError ? "border-red-500/60" : "border-white/10 focus:border-brand-500"}`}
+ className={`flex-1 rounded-full border surface-sunken px-4 py-2 text-sm text-[var(--ink)] placeholder-neutral-500 focus:outline-none ${shopError ? "border-red-500/60" : "border-line focus:border-brand-500"}`}
  autoFocus
  />
  <button

@@ -172,7 +172,7 @@ export default function IntegrationsSection() {
   <div className="mx-auto w-full max-w-7xl 3xl:max-w-[1720px] px-4 sm:px-6 lg:px-8">
  {/* Pannello: la superficie si inverte col tema (nera in chiaro, chiara in
      scuro) così il blocco si stacca sempre dalla pagina. */}
- <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border border-black/10 p-4 shadow-[0_24px_60px_-40px_rgba(1,20,40,0.55)] sm:p-9 lg:p-14 dark:border-white/10">
+ <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border border-black/10 p-4 shadow-[0_24px_60px_-40px_rgba(1,20,40,0.55)] sm:p-9 lg:p-14 dark:border-line">
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[260px] w-full opacity-70" />
 
  <div className="relative grid items-center gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">

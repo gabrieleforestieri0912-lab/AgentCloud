@@ -123,7 +123,7 @@ export default async function AccountPage() {
  locale={locale}
  />
 
- <div className="mt-8 border-t border-white/5 pt-8">
+ <div className="mt-8 border-t border-line-hair pt-8">
  {/* Area riservata: la generazione di credenziali non è più inlinea */}
  <div id="developer" className="scroll-mt-24">
  <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-6">

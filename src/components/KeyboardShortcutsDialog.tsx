@@ -68,9 +68,9 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  aria-modal="true"
  aria-label={dict.shortcuts.title}
  tabIndex={-1}
- className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl shadow-black/70 outline-none"
+ className="relative w-full max-w-md overflow-hidden rounded-2xl border border-line surface-raised shadow-2xl shadow-black/70 outline-none"
  >
- <div className="flex items-start gap-3 border-b border-white/[0.08] px-5 py-4">
+ <div className="flex items-start gap-3 border-b border-line px-5 py-4">
  <div className="min-w-0 flex-1">
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.shortcuts.title}</h2>
  <p className="mt-1 text-xs text-[var(--ink-muted)]">{dict.shortcuts.subtitle}</p>
@@ -103,7 +103,7 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  {item.keys.map((k) => (
  <kbd
  key={k}
- className="min-w-6 rounded-md border border-white/10 surface-tint-muted px-1.5 py-0.5 text-center font-mono text-[11px] font-medium text-neutral-300"
+ className="min-w-6 rounded-md border border-line surface-tint-muted px-1.5 py-0.5 text-center font-mono text-[11px] font-medium text-neutral-300"
  >
  {k}
  </kbd>

@@ -60,7 +60,7 @@ export default function DemoLimitModal({
  className="absolute inset-0 overlay-mid backdrop-blur-sm"
  onClick={dismissible ? onClose : undefined}
  />
- <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 surface-raised p-6 shadow-2xl">
+ <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-line surface-raised p-6 shadow-2xl">
  {dismissible && (
  <button
  onClick={onClose}
@@ -75,7 +75,7 @@ export default function DemoLimitModal({
  </div>
  <h3 className="text-lg font-bold text-[var(--ink)]">{title}</h3>
  {contextText && (
- <blockquote className="mt-3 rounded-xl border border-white/10 surface-tint px-3.5 py-3 text-sm leading-6 text-neutral-200">
+ <blockquote className="mt-3 rounded-xl border border-line surface-tint px-3.5 py-3 text-sm leading-6 text-neutral-200">
  {contextText}
  </blockquote>
  )}
@@ -95,7 +95,7 @@ export default function DemoLimitModal({
  </Link>
  <Link
  href={`/signup?${nextQuery.toString()}`}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-3 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
+ className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-5 py-3 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  {signupLabel}
  </Link>

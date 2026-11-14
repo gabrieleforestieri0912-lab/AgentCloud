@@ -206,7 +206,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  const toolSteps = steps.filter((s) => s.status !== "approval");
  const approvalSteps = steps.filter((s) => s.status === "approval");
  return (
- <div className="mt-2 rounded-xl border border-white/[0.07] surface-tint-faint">
+ <div className="mt-2 rounded-xl border border-line-hair surface-tint-faint">
  <button
  type="button"
  onClick={() => setOpen((v) => !v)}
@@ -224,7 +224,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  />
  </button>
  {open && (
- <ul className="border-t border-white/[0.06] px-3 py-1">
+ <ul className="border-t border-line-hair px-3 py-1">
  {toolSteps.map((s) => (
  <ToolStepRow key={s.id} step={s} />
  ))}

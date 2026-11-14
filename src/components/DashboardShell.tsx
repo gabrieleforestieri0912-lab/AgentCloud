@@ -133,13 +133,13 @@ export default function DashboardShell({
  <aside
  style={sidebarResize.isDesktop ? { width: sidebarResize.width } : undefined}
  className={`
- fixed lg:static inset-y-0 left-0 z-40 w-72 surface-veil-80 backdrop-blur-2xl border-r border-white/[0.06]
+ fixed lg:static inset-y-0 left-0 z-40 w-72 surface-veil-80 backdrop-blur-2xl border-r border-line-hair
  flex flex-col h-dvh shrink-0 transition-transform duration-300
  ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
  `}
  >
  {/* Header */}
- <div className="flex items-center justify-between p-4 border-b border-white/[0.06]">
+ <div className="flex items-center justify-between p-4 border-b border-line-hair">
  <Link
  href="/"
  className="flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80"
@@ -219,7 +219,7 @@ export default function DashboardShell({
  />
  </button>
  {(personalizationOpen || personalizationActive) && (
- <div className="ms-5 space-y-1 border-s border-white/[0.06] ps-2">
+ <div className="ms-5 space-y-1 border-s border-line-hair ps-2">
  {personalization.map(({ href, label, icon: Icon }) => {
  const active =
  pathname === href || pathname.startsWith(href + "/");
@@ -246,7 +246,7 @@ export default function DashboardShell({
  {/* Account */}
  <div
  data-onboard="dashboard-account"
- className="p-2 border-t border-white/[0.06]"
+ className="p-2 border-t border-line-hair"
  >
  <SidebarAccount
  account={account}
@@ -280,7 +280,7 @@ export default function DashboardShell({
  onClick={() => setMobileOpen(true)}
  data-onboard="dashboard-mobile-menu"
  aria-label={dict.navbar.menu}
- className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/10 surface-glass-80 text-[var(--ink-muted)] backdrop-blur hover:text-[var(--ink)]"
+ className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-line surface-glass-80 text-[var(--ink-muted)] backdrop-blur hover:text-[var(--ink)]"
  >
  <Menu size={16} />
  </button>

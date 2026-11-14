@@ -56,7 +56,7 @@ export default async function DashboardAppsPage({
  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
  : sp.status === "error"
  ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
- : "border-white/10 surface-tint text-neutral-300"
+ : "border-line surface-tint text-neutral-300"
  }`}
  >
  {sp.app ? `${sp.app}: ` : ""}

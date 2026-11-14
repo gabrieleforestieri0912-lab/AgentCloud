@@ -60,10 +60,10 @@ export default function DocSearchModal({
  onClick={onClose}
  >
  <div
- className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl transition-colors"
+ className="w-full max-w-2xl overflow-hidden rounded-2xl border border-line surface-raised shadow-2xl transition-colors"
  onClick={(e) => e.stopPropagation()}
  >
- <div className="flex items-center border-b border-white/10 px-4 py-3">
+ <div className="flex items-center border-b border-line px-4 py-3">
  <Search size={18} className="text-[var(--ink-muted)] me-3 shrink-0" />
  <input
  ref={inputRef}
@@ -85,7 +85,7 @@ export default function DocSearchModal({
  <X size={16} />
  </button>
  ) : (
- <kbd className="hidden sm:inline-block rounded border border-white/10 surface-tint px-1.5 py-0.5 text-xs text-[var(--ink-muted)]">
+ <kbd className="hidden sm:inline-block rounded border border-line surface-tint px-1.5 py-0.5 text-xs text-[var(--ink-muted)]">
  ESC
  </kbd>
  )}

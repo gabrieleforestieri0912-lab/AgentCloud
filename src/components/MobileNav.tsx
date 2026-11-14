@@ -268,10 +268,10 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {/* Menu panel */}
  <motion.div
  {...panel("100%", 0.3)}
- className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[85vw] surface-base border-s border-white/10 lg:hidden overflow-y-auto"
+ className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[85vw] surface-base border-s border-line lg:hidden overflow-y-auto"
  >
  {/* Header */}
- <div className="flex items-center justify-between border-b border-white/10 p-4">
+ <div className="flex items-center justify-between border-b border-line p-4">
  <Link
  href="/"
  onClick={() => setIsOpen(false)}
@@ -327,7 +327,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  transition={{ duration: 0.15 }}
  className="overflow-hidden"
  >
- <div className="ms-4 border-s border-white/10 ps-4 pb-2">
+ <div className="ms-4 border-s border-line ps-4 pb-2">
  {section.children.map((child) => {
  const inner = (
  <>
@@ -402,7 +402,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </div>
 
  {/* Azioni rapide — elenco organizzato: carrello, chat, dashboard, account */}
- <nav className="border-t border-white/10 p-4">
+ <nav className="border-t border-line p-4">
  <ul className="space-y-1">
  {quickLinks.map(({ id, label, href, Icon, badge }) => (
  <li key={id}>
@@ -434,11 +434,11 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </nav>
 
  {/* Account — elenco: info utente + esci/accedi */}
- <div className="border-t border-white/10 p-4 space-y-3">
+ <div className="border-t border-line p-4 space-y-3">
  {isSignedIn ? (
  <>
  {/* User info */}
- <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] surface-tint-faint p-3">
+ <div className="flex items-center gap-3 rounded-xl border border-line-hair surface-tint-faint p-3">
  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 text-xs font-bold text-brand-300 shrink-0 overflow-hidden ring-2 ring-white/[0.06]">
  {avatarUrl ? (
  <img src={avatarUrl} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")} />
@@ -460,7 +460,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-3 text-sm font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-3 text-sm font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <LogOut size={16} />
  {dict.navbar.logOut}
@@ -470,7 +470,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href="/login"
  onClick={() => setIsOpen(false)}
- className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-neutral-900 hover:bg-neutral-100"
+ className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-neutral-900 hover:surface-hover-wash"
  >
  <LogOut size={16} className="rotate-180" />
  {dict.navbar.startNow}

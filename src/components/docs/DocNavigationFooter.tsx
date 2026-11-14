@@ -17,13 +17,13 @@ export default function DocNavigationFooter({
  const mailtoHref = `mailto:info@agentcloud.agency?subject=${mailtoSubject}`;
 
  return (
- <div className="mt-16 border-t border-white/10 pt-8 space-y-6">
+ <div className="mt-16 border-t border-line pt-8 space-y-6">
  {/* Previous / Next links */}
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  {prev ? (
  <Link
  href={`/docs/${prev.slug.join("/")}`}
- className="group flex flex-col rounded-2xl border border-white/5 surface-tint-faint p-4 transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
+ className="group flex flex-col rounded-2xl border border-line-hair surface-tint-faint p-4 transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
  >
  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-brand-300">
  <ArrowLeft size={13} />
@@ -40,7 +40,7 @@ export default function DocNavigationFooter({
  {next ? (
  <Link
  href={`/docs/${next.slug.join("/")}`}
- className="group flex flex-col items-end rounded-2xl border border-white/5 surface-tint-faint p-4 text-end transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
+ className="group flex flex-col items-end rounded-2xl border border-line-hair surface-tint-faint p-4 text-end transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
  >
  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-brand-300">
  <span>Next Page</span>
@@ -56,7 +56,7 @@ export default function DocNavigationFooter({
  </div>
 
  {/* Helpful links bar */}
- <div className="flex flex-wrap items-center justify-between gap-4 py-4 text-xs text-[var(--ink-muted)] border-t border-white/5">
+ <div className="flex flex-wrap items-center justify-between gap-4 py-4 text-xs text-[var(--ink-muted)] border-t border-line-hair">
  <a
  href={mailtoHref}
  className="inline-flex items-center gap-1.5 hover:text-[var(--ink)] transition-colors"

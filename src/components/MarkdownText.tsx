@@ -279,8 +279,8 @@ function CodeBlock({
  }, [value]);
 
  return (
- <div className="my-2 overflow-hidden rounded-xl border border-white/10 surface-base">
- <div className="flex items-center justify-between border-b border-white/10 surface-tint px-3 py-1.5">
+ <div className="my-2 overflow-hidden rounded-xl border border-line surface-base">
+ <div className="flex items-center justify-between border-b border-line surface-tint px-3 py-1.5">
  <span className="text-[11px] font-bold text-[var(--ink-faint)]">
  {lang || "code"}
  </span>
@@ -288,7 +288,7 @@ function CodeBlock({
  type="button"
  onClick={() => void handleCopy()}
  aria-label={dict.common.copy}
- className="inline-flex items-center gap-1.5 rounded-md border border-white/10 surface-tint px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-md border border-line surface-tint px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copied ? (
  <Check size={11} className="text-emerald-400" />
@@ -310,7 +310,7 @@ function CodeBlock({
  >
  <div
  ref={gutterRef}
- className="shrink-0 select-none border-e border-white/5 py-2.5 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-[var(--ink-faint)] tabular-nums"
+ className="shrink-0 select-none border-e border-line-hair py-2.5 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-[var(--ink-faint)] tabular-nums"
  >
  {lines.map((_, i) => (
  <div key={i} className={i === hoverIdx || i === activeIdx ? "text-brand-300" : undefined}>
@@ -323,7 +323,7 @@ function CodeBlock({
  onClick={() => openSuggestion(i)}
  aria-label={dict.common.codeSuggestPlaceholder}
  title={dict.common.codeSuggestPlaceholder}
- className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-white/10 surface-sunken text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-[var(--ink)]"
+ className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-line surface-sunken text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-[var(--ink)]"
  style={{ insetInlineStart: 3 }}
  >
  <ArrowUp size={9} />
@@ -350,7 +350,7 @@ function CodeBlock({
  {onCodeComment && activeIdx !== null && activeIdx < lines.length && barPos && (
  <div
  onMouseDown={(e) => e.stopPropagation()}
- className="absolute z-sticky flex min-w-[220px] items-center gap-2 rounded-lg border border-white/10 surface-raised px-2.5 py-1.5 shadow-xl"
+ className="absolute z-sticky flex min-w-[220px] items-center gap-2 rounded-lg border border-line surface-raised px-2.5 py-1.5 shadow-xl"
  style={{
  top: barPos.top,
  left: barPos.left,
@@ -409,14 +409,14 @@ function Block({
  a === "center" ? "text-center" : a === "right" ? "text-right" : "text-left";
  return (
  <div className="my-2 -mx-1 overflow-x-auto px-1 pb-1">
- <table className="w-full min-w-[320px] border-collapse overflow-hidden rounded-xl border border-white/10 text-sm">
+ <table className="w-full min-w-[320px] border-collapse overflow-hidden rounded-xl border border-line text-sm">
  <thead>
  <tr className="surface-tint">
  {headers.map((cell, i) => (
  <th
  key={i}
  style={{ textAlign: aligns[i] ?? "left" }}
- className={`border-b border-white/10 px-3 py-2 font-bold text-[var(--ink)] ${alignCls(aligns[i] ?? "left")}`}
+ className={`border-b border-line px-3 py-2 font-bold text-[var(--ink)] ${alignCls(aligns[i] ?? "left")}`}
  >
  <Inline segments={cell} />
  </th>
@@ -430,7 +430,7 @@ function Block({
  <td
  key={c}
  style={{ textAlign: aligns[c] ?? "left" }}
- className={`border-b border-white/5 px-3 py-2 text-neutral-200 last:border-b-0 ${alignCls(aligns[c] ?? "left")}`}
+ className={`border-b border-line-hair px-3 py-2 text-neutral-200 last:border-b-0 ${alignCls(aligns[c] ?? "left")}`}
  >
  <Inline segments={cell} />
  </td>
@@ -566,7 +566,7 @@ export default function MarkdownText({
  window.getSelection()?.removeAllRanges();
  onReply(t);
  }}
- className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full surface-sunken border border-white/10 px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-xl hover:bg-neutral-700"
+ className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full surface-sunken border border-line px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-xl hover:surface-hover-chip"
  style={{ top: sel.top - 8, insetInlineStart: sel.left }}
  >
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

@@ -102,7 +102,7 @@ export default async function AppsPage() {
  key={id}
  id={id}
  href={href}
- className="group scroll-mt-28 rounded-3xl border border-white/10 surface-glass-70 p-6 backdrop-blur-xl transition-colors hover:border-brand-500/30 sm:p-8"
+ className="group scroll-mt-28 rounded-3xl border border-line surface-glass-70 p-6 backdrop-blur-xl transition-colors hover:border-brand-500/30 sm:p-8"
  >
  <div className="flex items-center justify-between gap-3">
  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-500/15 text-brand-300">

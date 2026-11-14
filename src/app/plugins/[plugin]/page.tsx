@@ -81,11 +81,11 @@ export default async function PluginDetailPage({
  </Link>
 
  {/* Hero del plugin */}
- <div className="rounded-3xl border border-white/5 surface-raised p-8 shadow-xl shadow-black/20">
+ <div className="rounded-3xl border border-line-hair surface-raised p-8 shadow-xl shadow-black/20">
  <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
  <span
  aria-hidden
- className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/5 surface-tint text-brand-300"
+ className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-line-hair surface-tint text-brand-300"
  >
  <SkillIcon icon={plugin.icon} size={28} />
  </span>
@@ -119,7 +119,7 @@ export default async function PluginDetailPage({
  {primaryAgents[0] && (
  <Link
  href={`/agents/${primaryAgents[0].slug}`}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
  >
  {dict.install} · {agentName(primaryAgents[0].slug)} <ArrowRight size={14} />
  </Link>
@@ -132,11 +132,11 @@ export default async function PluginDetailPage({
  {/* Cosa costa: la domanda che segue ogni "Installa sul mio agente".
  La risposta dipende dal `price_tier` del plugin: `included`
  (nel prezzo dell'agente) o `addon` (add-on a parte). */}
- <div className="mt-6 grid gap-3 border-t border-white/5 pt-6 sm:grid-cols-2">
+ <div className="mt-6 grid gap-3 border-t border-line-hair pt-6 sm:grid-cols-2">
  <div
  className={`rounded-xl border p-4 ${
  plugin.priceTier === "addon"
- ? "border-white/5 surface-tint-faint"
+ ? "border-line-hair surface-tint-faint"
  : "border-emerald-500/20 bg-emerald-500/5"
  }`}
  >
@@ -152,7 +152,7 @@ export default async function PluginDetailPage({
  className={`rounded-xl border p-4 ${
  plugin.priceTier === "addon"
  ? "border-brand-500/30 bg-brand-500/5"
- : "border-white/5 surface-tint-faint"
+ : "border-line-hair surface-tint-faint"
  }`}
  >
  <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
@@ -172,7 +172,7 @@ export default async function PluginDetailPage({
  <div className="mt-8 grid gap-6 lg:grid-cols-3">
  <div className="lg:col-span-2">
  {/* Competenze incluse: rimandano al dettaglio della singola skill */}
- <section className="rounded-2xl border border-white/5 surface-raised p-6">
+ <section className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Sparkles size={16} className="text-brand-400" />
  {dict.includedSkills} ({plugin.skillCount})
@@ -181,7 +181,7 @@ export default async function PluginDetailPage({
  {plugin.skills.map((skill) => (
  <details
  key={skill.slug}
- className="group rounded-xl border border-white/5 surface-tint-faint"
+ className="group rounded-xl border border-line-hair surface-tint-faint"
  >
  <summary className="flex cursor-pointer items-start gap-3 p-4">
  <div className="min-w-0 flex-1">
@@ -192,7 +192,7 @@ export default async function PluginDetailPage({
  </div>
  <RiskBadge risk={skill.risk} dict={dict} />
  </summary>
- <div className="border-t border-white/5 px-4 pb-4 pt-3">
+ <div className="border-t border-line-hair px-4 pb-4 pt-3">
  <p className="text-[10px] font-bold text-[var(--ink-faint)]">
  {dict.permissions}
  </p>
@@ -229,7 +229,7 @@ export default async function PluginDetailPage({
  </section>
 
  {/* Come funziona in chat */}
- <section className="mt-6 rounded-2xl border border-white/5 surface-raised p-6">
+ <section className="mt-6 rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
  <Info size={16} className="text-brand-400" />
  {dict.progressiveDisclosure}
@@ -247,14 +247,14 @@ export default async function PluginDetailPage({
 
  <aside className="space-y-6">
  {/* Agenti consigliati con motivazione */}
- <section className="rounded-2xl border border-white/5 surface-raised p-6">
+ <section className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.recommendedAgents}</h2>
  <ul className="mt-4 space-y-3">
  {[...primaryAgents, ...secondaryAgents].map((a) => (
  <li key={a.slug}>
  <Link
  href={`/agents/${a.slug}`}
- className="block rounded-xl border border-white/5 surface-tint-faint p-3 transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
+ className="block rounded-xl border border-line-hair surface-tint-faint p-3 transition-colors hover:border-brand-500/30 hover:surface-tint-hair-hover"
  >
  <span className="flex items-center justify-between gap-2">
  <span className="text-sm font-bold text-[var(--ink)]">{agentName(a.slug)}</span>
@@ -278,7 +278,7 @@ export default async function PluginDetailPage({
  </section>
 
  {/* Integrazioni con motivazione e stato reale */}
- <section className="rounded-2xl border border-white/5 surface-raised p-6">
+ <section className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.recommendedIntegrations}</h2>
  <ul className="mt-4 space-y-2.5">
  {[...requiredIntegrations, ...optionalIntegrations].map((i) => (
@@ -321,11 +321,11 @@ export default async function PluginDetailPage({
  non in pagina separata perché l'utente la consulta mentre
  guarda cosa sta per installare. */}
  {plugin.changelog.length > 0 && (
- <section className="rounded-2xl border border-white/5 surface-raised p-6">
+ <section className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="text-base font-bold text-[var(--ink)]">{dict.changelogTitle}</h2>
  <ol className="mt-4 space-y-4">
  {plugin.changelog.map((entry) => (
- <li key={entry.version} className="border-s-2 border-white/10 ps-4">
+ <li key={entry.version} className="border-s-2 border-line ps-4">
  <p className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
  v{entry.version}
  <span className="rounded-full surface-tint px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-faint)]">
@@ -347,7 +347,7 @@ export default async function PluginDetailPage({
 
  {/* Permessi aggregati */}
  {permissions.length > 0 && (
- <section className="rounded-2xl border border-white/5 surface-raised p-6">
+ <section className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="flex items-center gap-2 text-base font-bold text-[var(--ink)]">
  <ShieldCheck size={15} className="text-brand-400" />
  {dict.permissions}
@@ -411,7 +411,7 @@ async function RelatedPlugins({
  <Link
  key={plugin.slug}
  href={`/plugins/${plugin.slug}`}
- className="rounded-xl border border-white/5 surface-raised p-5 transition-colors duration-300 hover:border-brand-500/30"
+ className="rounded-xl border border-line-hair surface-raised p-5 transition-colors duration-300 hover:border-brand-500/30"
  >
  <span className="flex items-center gap-3">
  <span aria-hidden className="text-brand-300">

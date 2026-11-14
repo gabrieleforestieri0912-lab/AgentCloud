@@ -179,7 +179,7 @@ export default function CartPageClient() {
  return (
  <li
  key={item.agent_slug}
- className={`overflow-hidden rounded-xl border border-white/5 surface-raised transition-opacity ${
+ className={`overflow-hidden rounded-xl border border-line-hair surface-raised transition-opacity ${
  busy ? "opacity-50" : ""
  }`}
  >
@@ -240,7 +240,7 @@ export default function CartPageClient() {
  </p>
 
  {isBundle && bundleAgents.length > 0 && (
- <div className="mt-2.5 border-t border-white/5 pt-2.5">
+ <div className="mt-2.5 border-t border-line-hair pt-2.5">
  <p className="mb-1.5 text-[10px] font-bold text-neutral-600">
  {dict.cartPage.bundleIncludes}
  </p>
@@ -291,17 +291,17 @@ export default function CartPageClient() {
  })}
  </ul>
 
- <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/5 surface-raised p-5">
+ <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-line-hair surface-raised p-5">
  <div className="flex gap-3">
  <button
  onClick={() => clear()}
- className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="rounded-full border border-line px-4 py-2 text-xs font-bold text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  {dict.cartPage.clearCart}
  </button>
  <Link
  href="/agents"
- className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-hover"
+ className="rounded-full border border-line px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-hover"
  >
  {dict.cartPage.continueShopping}
  </Link>

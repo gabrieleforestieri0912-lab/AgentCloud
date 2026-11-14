@@ -3398,7 +3398,7 @@ export default function ChatInterface({
  destra. Il disclaimer resta sotto la casella. */}
  <div
  aria-busy={isTyping}
- className={`rounded-[32px] border border-white/10 surface-sunken-60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50 ${
+ className={`rounded-[32px] border border-line surface-sunken-60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50 ${
  isTyping ? "o3d-input-generating" : ""
  }`}
  >
@@ -3454,7 +3454,7 @@ export default function ChatInterface({
  onClick={() => activeId && stopStreaming(activeId)}
  aria-label={dict.chat.activity.stopGeneration}
  title={dict.chat.activity.stopGeneration}
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full chip text-[var(--ink)] transition-colors hover:bg-neutral-600"
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full chip text-[var(--ink)] transition-colors hover:surface-hover-dot"
  >
  <Square size={15} fill="currentColor" />
  </button>
@@ -3524,12 +3524,12 @@ export default function ChatInterface({
  />
  <div
  ref={agentDropdownRef}
- className={`absolute bottom-full z-modal mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 surface-sunken shadow-2xl shadow-black/60 overflow-x-hidden overflow-y-auto max-h-[min(24rem,calc(100dvh-8rem))] ${
+ className={`absolute bottom-full z-modal mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-line-soft surface-sunken shadow-2xl shadow-black/60 overflow-x-hidden overflow-y-auto max-h-[min(24rem,calc(100dvh-8rem))] ${
  align === "right" ? "right-0" : "left-0"
  }`}
  >
  {/* Search bar */}
- <div className="flex items-center gap-2 border-b border-white/8 px-3 py-2.5">
+ <div className="flex items-center gap-2 border-b border-line px-3 py-2.5">
  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[var(--ink-faint)]"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
  <input
  ref={agentSearchRef}
@@ -3612,7 +3612,7 @@ export default function ChatInterface({
  lavoro su quelli già selezionati. In modalità aggiunta la
  lista passa da sostituire a aggiungere (le righe mostrano
  il "+" al posto del segno di spunta). */}
- <div className="mt-2 border-t border-white/8 px-1 pt-2">
+ <div className="mt-2 border-t border-line px-1 pt-2">
  <button
  type="button"
  aria-pressed={addingAgent}
@@ -3627,7 +3627,7 @@ export default function ChatInterface({
  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
  addingAgent
  ? "border-brand-400/40 bg-brand-500/20"
- : "border-white/10 surface-tint-hair"
+ : "border-line surface-tint-hair"
  }`}
  >
  {addingAgent ? (
@@ -3743,7 +3743,7 @@ export default function ChatInterface({
  }
  className={`
  ${sidebarFloating ? "lg:absolute" : "lg:static"} fixed inset-y-0 left-0 z-30
- w-64 surface-veil-80 backdrop-blur-2xl border-r border-white/[0.06] h-dvh
+ w-64 surface-veil-80 backdrop-blur-2xl border-r border-line-hair h-dvh
  flex flex-col shrink-0 overflow-y-auto
  ${sidebarResize.dragging ? "transition-none" : "transition-colors duration-300"}
  ${mobileSidebarVisible ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
@@ -3759,7 +3759,7 @@ export default function ChatInterface({
  >
  {/* Header: logo + nome piattaforma + chiudi. Logo e nome portano
  alla landing: sono il riferimento del brand, non un'etichetta. */}
- <div className="flex items-center justify-between p-4 border-b border-white/[0.06]">
+ <div className="flex items-center justify-between p-4 border-b border-line-hair">
  <Link
  href="/"
  className="flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80"
@@ -3799,7 +3799,7 @@ export default function ChatInterface({
  setSidebarView("chat");
  handleNewChat();
  }}
- className="flex h-9 w-full items-center gap-2 rounded-xl bg-white px-3 text-xs font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
+ className="flex h-9 w-full items-center gap-2 rounded-xl bg-white px-3 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
  >
  <Plus size={13} strokeWidth={2.5} className="shrink-0" />
  {dict.chat.newChat}
@@ -3920,7 +3920,7 @@ export default function ChatInterface({
  }}
  className={`group flex w-full cursor-pointer flex-col gap-1 px-2.5 py-2 rounded-lg text-[13px] text-start transition-colors ${
  conv.id === activeId
- ? "surface-tint-muted text-white border border-white/[0.08]"
+ ? "surface-tint-muted text-white border border-line"
  : "text-neutral-400 hover:text-white hover:surface-tint-quiet-hover"
  }`}
  >
@@ -3981,7 +3981,7 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute end-0 top-full z-modal mt-1 w-44 rounded-xl border border-white/10 surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-full z-modal mt-1 w-44 rounded-xl border border-line surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  <button
  role="menuitem"
@@ -4021,7 +4021,7 @@ export default function ChatInterface({
  )}
  {projects.length > 0 && (
  <>
- <div className="mx-2 my-1 border-t border-white/[0.06]" />
+ <div className="mx-2 my-1 border-t border-line-hair" />
  <p className="px-2.5 pb-1 text-[10px] font-bold text-neutral-600">
  {dict.chat.moveToProject}
  </p>
@@ -4075,7 +4075,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={() => setSidebarView("chats")}
- className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.06] px-3 py-2 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:surface-tint-hair-hover hover:text-[var(--ink)]"
+ className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-line-hair px-3 py-2 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:surface-tint-hair-hover hover:text-[var(--ink)]"
  >
  <List size={13} className="shrink-0" />
  {dict.chat.showAllChats}
@@ -4115,7 +4115,7 @@ export default function ChatInterface({
  </div>
 
  {/* Account: il click apre il menu account di fianco alla sidebar */}
- <div data-onboard="account" className="relative p-2 border-t border-white/[0.06]">
+ <div data-onboard="account" className="relative p-2 border-t border-line-hair">
  <AccountMenu
  email={accountEmail}
  avatarUrl={accountAvatarUrl}
@@ -4244,7 +4244,7 @@ export default function ChatInterface({
  href="/dashboard"
  aria-label="Dashboard"
  title="Dashboard"
- className="touch-target flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 transition-colors hover:bg-neutral-100"
+ className="touch-target flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 transition-colors hover:surface-hover-wash"
  >
  <LayoutDashboard size={13} strokeWidth={2.25} />
  <span className="hidden sm:inline">{dict.navbar.dashboardLabel}</span>
@@ -4321,7 +4321,7 @@ export default function ChatInterface({
  <div className="mx-auto max-w-3xl space-y-4">
  <div className="flex items-start justify-between gap-3">
  <div className="flex items-start gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/5 bg-brand-500/15">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-hair bg-brand-500/15">
  <Folder size={18} className="text-brand-300" />
  </span>
  <div className="min-w-0">
@@ -4331,14 +4331,14 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={openProjectCreate}
- className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
+ className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
  >
  <FolderPlus size={13} />
  {dict.chat.newProject}
  </button>
  </div>
  {projects.length === 0 ? (
- <p className="rounded-xl border border-white/5 surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-xl border border-line-hair surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {dict.chat.newProject}
  </p>
  ) : (
@@ -4349,7 +4349,7 @@ export default function ChatInterface({
  return (
  <div
  key={p.id}
- className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${selected ? "border-brand-500/40 bg-brand-500/5" : "border-white/5 surface-sunken-50"}`}
+ className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${selected ? "border-brand-500/40 bg-brand-500/5" : "border-line-hair surface-sunken-50"}`}
  >
  <Folder size={16} className={`shrink-0 ${selected ? "text-brand-400" : "text-[var(--ink-faint)]"}`} />
  <div className="min-w-0 flex-1">
@@ -4393,7 +4393,7 @@ export default function ChatInterface({
  <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
  <div className="mx-auto max-w-3xl space-y-4">
  <div className="flex items-start gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/5 bg-brand-500/15">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-hair bg-brand-500/15">
  <FileText size={18} className="text-brand-300" />
  </span>
  <div className="min-w-0">
@@ -4403,7 +4403,7 @@ export default function ChatInterface({
  </div>
  </div>
  {allFiles.length === 0 ? (
- <p className="rounded-xl border border-white/5 surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-xl border border-line-hair surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {dict.chat.files.noFiles}
  </p>
  ) : (
@@ -4413,7 +4413,7 @@ export default function ChatInterface({
  key={`${f.convId}:${f.slug}`}
  type="button"
  onClick={() => openArtifact(f.convId, f.slug)}
- className="flex w-full items-center gap-3 rounded-xl border border-white/5 surface-sunken-50 px-4 py-3 text-start transition-colors hover:bg-neutral-800 hover:border-white/10"
+ className="flex w-full items-center gap-3 rounded-xl border border-line-hair surface-sunken-50 px-4 py-3 text-start transition-colors hover:surface-hover-sunken hover:border-line-hover"
  >
  <FileText size={16} className="shrink-0 text-[var(--ink-faint)]" />
  <div className="min-w-0 flex-1">
@@ -4458,7 +4458,7 @@ export default function ChatInterface({
  }}
  className={`h-8 rounded-full px-3 text-xs font-bold transition-colors ${
  chatsSelectMode
- ? "bg-white text-neutral-900 hover:bg-neutral-100"
+ ? "bg-white text-neutral-900 hover:surface-hover-wash"
  : "surface-tint-soft text-white hover:surface-tint-bold-hover"
  }`}
  >
@@ -4467,7 +4467,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={() => handleNewChat()}
- className="h-8 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
+ className="h-8 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
  >
  {dict.chat.newChat}
  </button>
@@ -4475,7 +4475,7 @@ export default function ChatInterface({
  </div>
 
  {/* Barra di ricerca: appare con la lente, filtra i titoli in tempo reale */}
- <div className="flex items-center gap-2 rounded-xl border border-white/10 surface-glass-60 px-3">
+ <div className="flex items-center gap-2 rounded-xl border border-line surface-glass-60 px-3">
  <Search size={15} className="shrink-0 text-[var(--ink-faint)]" />
  <input
  value={chatsQuery}
@@ -4506,7 +4506,7 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute end-0 top-1 z-header w-48 rounded-xl border border-white/10 surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="absolute end-0 top-1 z-header w-48 rounded-xl border border-line surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
  >
  {(
  [
@@ -4569,7 +4569,7 @@ export default function ChatInterface({
 
  {/* Elenco chat */}
  {allChatsList.length === 0 ? (
- <p className="rounded-xl border border-white/5 surface-sunken-30 px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
+ <p className="rounded-xl border border-line-hair surface-sunken-30 px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
  {chatsQuery ? dict.chat.noSearchResults : dict.chat.noConversations}
  </p>
  ) : (
@@ -4614,7 +4614,7 @@ export default function ChatInterface({
  <Pin size={11} className="shrink-0 text-brand-400" fill="currentColor" />
  )}
  {conv.shareToken && (
- <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
+ <span className="shrink-0 rounded-full border border-line-soft px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
  {dict.chat.sharedBadge}
  </span>
  )}
@@ -4635,7 +4635,7 @@ export default function ChatInterface({
  <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
  <div className="mx-auto max-w-3xl space-y-4">
  <div className="flex items-start gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/5 bg-brand-500/15">
+ <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-hair bg-brand-500/15">
  <Sparkles size={18} className="text-brand-300" />
  </span>
  <div className="min-w-0">
@@ -4651,7 +4651,7 @@ export default function ChatInterface({
  <Link
  key={href}
  href={href}
- className="flex items-center gap-3 rounded-xl border border-white/5 surface-sunken-50 px-4 py-3 transition-colors hover:bg-neutral-800 hover:border-white/10"
+ className="flex items-center gap-3 rounded-xl border border-line-hair surface-sunken-50 px-4 py-3 transition-colors hover:surface-hover-sunken hover:border-line-hover"
  >
  <Icon size={16} className="shrink-0 text-[var(--ink-muted)]" />
  <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--ink)]">{label}</span>
@@ -4716,7 +4716,7 @@ export default function ChatInterface({
  {/* Colonna destra (desktop): istruzioni e contesto */}
  <aside className="hidden w-80 shrink-0 flex-col gap-4 overflow-y-auto lg:flex">
  {/* Istruzioni del progetto */}
- <section className="rounded-2xl border border-white/10 surface-glass-60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
+ <section className="rounded-2xl border border-line surface-glass-60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
  <div className="flex items-center justify-between gap-2">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.projectInstructions}</p>
  <button
@@ -4734,7 +4734,7 @@ export default function ChatInterface({
  </p>
  </section>
  {/* Contesto: i file generati nelle chat del progetto */}
- <section className="min-h-0 rounded-2xl border border-white/10 surface-glass-60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
+ <section className="min-h-0 rounded-2xl border border-line surface-glass-60 backdrop-blur-2xl p-4 shadow-xl shadow-black/25">
  <div className="flex items-center gap-2">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.projectContext}</p>
  {projectFiles.length > 0 && (
@@ -4816,7 +4816,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-white/10 surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
+ className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4827,7 +4827,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-white/10 surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:bg-neutral-800 hover:text-[var(--ink)]"
+ className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4859,7 +4859,7 @@ export default function ChatInterface({
  return (
  <div key={msg.id} className="flex items-center gap-3 py-1" role="separator" aria-label={msg.addedAgent ? t(dict.chat.agentJoinedTitle, { name: toName }) : t(dict.chat.nowChattingWith, { name: toName })}>
  <span className="h-px flex-1 surface-tint-soft" />
- <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 surface-tint-hair px-3 py-1.5 text-xs">
+ <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-line surface-tint-hair px-3 py-1.5 text-xs">
  {target ? (
  <AgentAvatar agent={target} size="sm" />
  ) : (
@@ -4935,7 +4935,7 @@ export default function ChatInterface({
  <div
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
- ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-white/10 backdrop-blur-md"
+ ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-line backdrop-blur-md"
  : "text-neutral-200"
  }`}
  >
@@ -5023,7 +5023,7 @@ export default function ChatInterface({
  key={file.id}
  src={file.previewUrl}
  alt={file.name || dict.common.imageAttached}
- className="max-h-36 max-w-[180px] rounded-lg object-cover border border-white/10"
+ className="max-h-36 max-w-[180px] rounded-lg object-cover border border-line"
  loading="lazy"
  />
  ) : (
@@ -5307,7 +5307,7 @@ export default function ChatInterface({
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: 8 }}
- className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 surface-sunken-95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:bg-neutral-700 hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-line surface-sunken-95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:surface-hover-chip hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  <ArrowDown size={16} />
  </motion.button>
@@ -5374,7 +5374,7 @@ export default function ChatInterface({
  className="absolute inset-0 cursor-default overlay-soft"
  onClick={() => setShareConvId(null)}
  />
- <div className="relative w-full max-w-md rounded-2xl border border-white/10 surface-raised p-5 shadow-2xl shadow-black/60">
+ <div className="relative w-full max-w-md rounded-2xl border border-line surface-raised p-5 shadow-2xl shadow-black/60">
  <div className="flex items-center gap-2.5">
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Share2 size={16} />
@@ -5397,7 +5397,7 @@ export default function ChatInterface({
  )}
  {conv.shareToken ? (
  <div className="mt-4 space-y-2">
- <div className="flex items-center gap-2 rounded-xl border border-white/10 surface-tint px-3 py-2">
+ <div className="flex items-center gap-2 rounded-xl border border-line surface-tint px-3 py-2">
  <Link2 size={14} className="shrink-0 text-[var(--ink-faint)]" />
  <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">
  {shareUrlFor(conv.shareToken)}
@@ -5407,7 +5407,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={() => copyShareLink(conv.shareToken!)}
- className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
+ className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
  >
  {shareCopied ? <Check size={13} /> : <Copy size={13} />}
  {shareCopied ? dict.chat.shareCopied : dict.chat.shareCopyLink}
@@ -5453,7 +5453,7 @@ export default function ChatInterface({
  className="absolute inset-0 cursor-default overlay-soft"
  onClick={() => setProjectModal(null)}
  />
- <div className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 surface-raised p-5 shadow-2xl shadow-black/60">
+ <div className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-line surface-raised p-5 shadow-2xl shadow-black/60">
  <div className="flex items-center gap-2.5">
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Folder size={16} />
@@ -5471,7 +5471,7 @@ export default function ChatInterface({
  onChange={(e) => setProjectFormName(e.target.value)}
  placeholder={dict.chat.projectName}
  maxLength={80}
- className="w-full rounded-xl border border-white/10 surface-sunken px-3 py-2 text-base text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
+ className="w-full rounded-xl border border-line surface-sunken px-3 py-2 text-base text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
  />
  </label>
  <label className="mt-3 block">
@@ -5485,7 +5485,7 @@ export default function ChatInterface({
  rows={3}
  maxLength={4000}
  style={{ minHeight: "80px" } as React.CSSProperties}
- className="w-full resize-y rounded-xl border border-white/10 surface-sunken px-3 py-2 text-base leading-relaxed text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
+ className="w-full resize-y rounded-xl border border-line surface-sunken px-3 py-2 text-base leading-relaxed text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
  />
  </label>
  {selectableAgents.length > 0 && (
@@ -5493,7 +5493,7 @@ export default function ChatInterface({
  <p className="mb-1 text-[11px] font-bold text-[var(--ink-faint)]">
  {dict.chat.projectAgentsHint}
  </p>
- <div className="max-h-36 space-y-0.5 overflow-y-auto rounded-xl border border-white/10 surface-sunken-50 p-1">
+ <div className="max-h-36 space-y-0.5 overflow-y-auto rounded-xl border border-line surface-sunken-50 p-1">
  {selectableAgents.map((a) => {
  const on = projectFormAgents.includes(a.slug);
  const full = agentsBySlug.get(a.slug);
@@ -5573,8 +5573,8 @@ export default function ChatInterface({
  onClick={() => setChatSearchOpen(false)}
  aria-label={dict.chat.close}
  />
- <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl">
- <div className="flex items-center gap-3 border-b border-white/10 px-4">
+ <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-line surface-raised shadow-2xl">
+ <div className="flex items-center gap-3 border-b border-line px-4">
  <Search size={16} className="text-[var(--ink-faint)]" />
  <input
  autoFocus

@@ -230,10 +230,10 @@ export default function SettingsDialog({
  aria-modal="true"
  aria-label={dict.accountPage.settingsTitle}
  tabIndex={-1}
- className="relative flex h-[70vh] max-h-[560px] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 surface-raised shadow-2xl shadow-black/70 outline-none"
+ className="relative flex h-[70vh] max-h-[560px] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line surface-raised shadow-2xl shadow-black/70 outline-none"
  >
  {/* Header */}
- <div className="flex items-center border-b border-white/[0.08] px-5 py-4">
+ <div className="flex items-center border-b border-line px-5 py-4">
  <h2 className="min-w-0 flex-1 text-base font-bold text-[var(--ink)]">
  {dict.accountPage.settingsTitle}
  </h2>
@@ -251,7 +251,7 @@ export default function SettingsDialog({
  {/* Colonna sezioni */}
  <nav
  aria-label={dict.accountPage.settingsTitle}
- className="w-44 shrink-0 space-y-0.5 overflow-y-auto border-e border-white/[0.06] p-2 max-sm:w-36"
+ className="w-44 shrink-0 space-y-0.5 overflow-y-auto border-e border-line-hair p-2 max-sm:w-36"
  >
  {tabs.map(({ id, label, icon: Icon }) => {
  const active = tab === id;
@@ -297,7 +297,7 @@ export default function SettingsDialog({
  className={`flex items-center gap-3 rounded-xl border p-3.5 text-start transition-colors ${
  active
  ? "border-brand-500 bg-brand-500/10"
- : "border-white/5 surface-sunken hover:bg-neutral-700/60"
+ : "border-line-hair surface-sunken hover:surface-hover-chip-soft"
  }`}
  >
  <span
@@ -336,7 +336,7 @@ export default function SettingsDialog({
  className={`flex items-center justify-between gap-2 rounded-xl border p-3 text-start text-sm font-bold transition-colors ${
  active
  ? "border-brand-500 bg-brand-500/10 text-white"
- : "border-white/5 surface-sunken text-neutral-300 hover:bg-neutral-700/60"
+ : "border-line-hair surface-sunken text-neutral-300 hover:surface-hover-chip-soft"
  }`}
  >
  <span className="min-w-0 truncate">
@@ -352,7 +352,7 @@ export default function SettingsDialog({
 
  {tab === "notifications" && (
  <section className="space-y-3">
- <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 surface-sunken p-3.5">
+ <label className="flex items-center justify-between gap-3 rounded-xl border border-line-hair surface-sunken p-3.5">
  <span className="min-w-0">
  <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsEmailNotif}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsEmailNotifDesc}</span>
@@ -367,7 +367,7 @@ export default function SettingsDialog({
  <span className={`${toggleKnob} ${emailNotif ? "start-5" : "left-0.5"}`} />
  </button>
  </label>
- <label className="flex items-center justify-between gap-3 rounded-xl border border-white/5 surface-sunken p-3.5">
+ <label className="flex items-center justify-between gap-3 rounded-xl border border-line-hair surface-sunken p-3.5">
  <span className="min-w-0">
  <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsProductUpdates}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsProductUpdatesDesc}</span>
@@ -385,7 +385,7 @@ export default function SettingsDialog({
 
  {/* Notifiche per categoria agente: persistite via API */}
  {notifPrefs !== null && (
- <div className="rounded-xl border border-white/5 surface-sunken p-3.5">
+ <div className="rounded-xl border border-line-hair surface-sunken p-3.5">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.notifications.prefsTitle}</p>
  <p className="text-xs text-[var(--ink-faint)]">{dict.notifications.prefsDesc}</p>
  <div className="mt-2 space-y-0.5">
@@ -416,7 +416,7 @@ export default function SettingsDialog({
 
  {tab === "privacy" && (
  <section className="space-y-3">
- <div className="rounded-xl border border-white/5 surface-sunken">
+ <div className="rounded-xl border border-line-hair surface-sunken">
  <p className="p-3.5 pb-2 text-sm font-bold text-[var(--ink)]">{dict.chat.settingsPrivacy}</p>
  <p className="px-3.5 pb-3 text-xs text-[var(--ink-faint)]">{dict.chat.settingsPrivacyDesc}</p>
  <div className="flex flex-wrap gap-2 px-3.5 pb-3.5">
@@ -424,7 +424,7 @@ export default function SettingsDialog({
  href="/privacy"
  target="_blank"
  rel="noreferrer"
- className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
+ className="rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  Privacy
  </Link>
@@ -432,19 +432,19 @@ export default function SettingsDialog({
  href="/terms"
  target="_blank"
  rel="noreferrer"
- className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
+ className="rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  {dict.chat.settingsTerms}
  </Link>
  <Link
  href="/account"
- className="rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
+ className="rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  Account
  </Link>
  </div>
  </div>
- <div className="rounded-xl border border-white/5 surface-sunken">
+ <div className="rounded-xl border border-line-hair surface-sunken">
  <p className="p-3.5 pb-2 text-sm font-bold text-[var(--ink)]">{dict.chat.settingsData}</p>
  <p className="px-3.5 pb-3 text-xs text-[var(--ink-faint)]">{dict.chat.settingsDataExportDesc}</p>
  <div className="flex flex-wrap items-center gap-2 px-3.5 pb-3.5">
@@ -453,7 +453,7 @@ export default function SettingsDialog({
  onClick={handleExport}
  disabled={exporting}
  aria-busy={exporting}
- className="inline-flex items-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-60"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-60"
  >
  {exporting ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
  {exporting ? dict.chat.settingsExporting : dict.chat.settingsExportData}

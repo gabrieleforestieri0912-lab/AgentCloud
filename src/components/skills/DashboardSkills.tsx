@@ -80,8 +80,8 @@ export default function DashboardSkills({
  }
 
  return (
- <section className="rounded-lg border border-white/5 surface-raised shadow-sm">
- <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 p-5">
+ <section className="rounded-lg border border-line-hair surface-raised shadow-sm">
+ <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-hair p-5">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
  <Sparkles size={18} className="text-brand-400" />
  {dict.dashboardTitle}
@@ -105,7 +105,7 @@ export default function DashboardSkills({
  </div>
 
  {error && (
- <p className="border-b border-white/5 bg-red-500/5 px-5 py-2 text-xs font-semibold text-red-300">
+ <p className="border-b border-line-hair bg-red-500/5 px-5 py-2 text-xs font-semibold text-red-300">
  {error}
  </p>
  )}
@@ -124,7 +124,7 @@ export default function DashboardSkills({
  </Link>
  </div>
  ) : (
- <div className="divide-y divide-white/5">
+ <div className="divide-y divide-line-hair">
  {items.map((skill) => (
  <div
  key={skill.installedId}
@@ -189,7 +189,7 @@ export default function DashboardSkills({
  className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors disabled:opacity-50 ${
  skill.enabled
  ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
- : "border-white/10 surface-sunken text-neutral-500 hover:text-white"
+ : "border-line surface-sunken text-neutral-500 hover:text-white"
  }`}
  >
  <Power size={15} />

@@ -150,7 +150,7 @@ export default function HelpPage() {
  value={searchQuery}
  onChange={(e) => setSearchQuery(e.target.value)}
  placeholder="Cerca un argomento, integrazione, crediti..."
- className="w-full rounded-2xl border border-white/10 surface-glass-90 py-3.5 ps-11 pe-4 text-sm text-[var(--ink)] placeholder-neutral-500 shadow-xl outline-none backdrop-blur-md transition-colors focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20"
+ className="w-full rounded-2xl border border-line surface-glass-90 py-3.5 ps-11 pe-4 text-sm text-[var(--ink)] placeholder-neutral-500 shadow-xl outline-none backdrop-blur-md transition-colors focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20"
  />
  {searchQuery && (
  <button
@@ -175,7 +175,7 @@ export default function HelpPage() {
  className={`text-start p-5 rounded-2xl border transition-colors ${
  isSelected
  ? "border-brand-500 bg-brand-500/10 shadow-lg shadow-brand-500/10 ring-1 ring-brand-500/30"
- : "border-white/10 surface-glass-60 hover:bg-neutral-900/90 hover:border-white/20"
+ : "border-line surface-glass-60 hover:surface-hover-glass-soft hover:border-line-strong-hover"
  }`}
  >
  <div className="flex items-center gap-3 mb-2.5">
@@ -214,7 +214,7 @@ export default function HelpPage() {
  </div>
 
  {filteredFaqs.length === 0 ? (
- <div className="rounded-2xl border border-white/10 surface-glass-50 p-8 text-center text-[var(--ink-muted)]">
+ <div className="rounded-2xl border border-line surface-glass-50 p-8 text-center text-[var(--ink-muted)]">
  <HelpCircle size={32} className="mx-auto mb-3 text-[var(--ink-faint)]" />
  <p className="font-medium text-[var(--ink)]">Nessun risultato trovato</p>
  <p className="text-xs mt-1">Prova a cambiare termine di ricerca o esplora le categorie sopra.</p>
@@ -226,7 +226,7 @@ export default function HelpPage() {
  return (
  <div
  key={idx}
- className="rounded-2xl border border-white/10 surface-glass-70 overflow-hidden transition-colors"
+ className="rounded-2xl border border-line surface-glass-70 overflow-hidden transition-colors"
  >
  <button
  type="button"
@@ -242,7 +242,7 @@ export default function HelpPage() {
  />
  </button>
  {isOpen && (
- <div className="px-4 sm:px-5 pb-5 pt-1 text-sm text-neutral-300 leading-relaxed border-t border-white/5">
+ <div className="px-4 sm:px-5 pb-5 pt-1 text-sm text-neutral-300 leading-relaxed border-t border-line-hair">
  {faq.a}
  </div>
  )}
@@ -273,7 +273,7 @@ export default function HelpPage() {
  </Link>
  <Link
  href="/#prezzi"
- className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 surface-tint hover:surface-tint-soft-hover px-5 py-3 text-sm font-semibold text-[var(--ink)] transition-colors active:scale-[0.98]"
+ className="inline-flex items-center justify-center gap-2 rounded-xl border border-line surface-tint hover:surface-tint-soft-hover px-5 py-3 text-sm font-semibold text-[var(--ink)] transition-colors active:scale-[0.98]"
  >
  <span>Vedi Piani</span>
  <ArrowRight size={14} />

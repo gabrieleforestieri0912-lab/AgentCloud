@@ -32,7 +32,7 @@ export default function Button({
     solid:
       "bg-brand-500 text-white shadow-lg shadow-brand-500/20 hover:bg-brand-400 o3d-button",
     outline:
-      "border border-white/10 surface-tint text-white hover:surface-tint-soft-hover",
+      "border border-line surface-tint text-white hover:surface-tint-soft-hover",
   };
   const classes = `inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-200 active:scale-[0.98] disabled:opacity-60 ${sizes[size]} ${variants[variant]} ${className}`;
 

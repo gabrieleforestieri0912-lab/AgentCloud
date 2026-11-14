@@ -47,7 +47,7 @@ export default function UseCasesSection() {
  const Icon = CASE_ICONS[idx] ?? ShoppingBag;
  const accent = CASE_ACCENTS[idx] ?? "bg-brand-500";
  return (
- <motion.div key={c.title} className="rounded-2xl border border-white/5 surface-raised p-5" {...reveal(10, 0.35)}>
+ <motion.div key={c.title} className="rounded-2xl border border-line-hair surface-raised p-5" {...reveal(10, 0.35)}>
  <div className="flex items-center gap-2">
  <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${accent} text-[var(--ink)]`}><Icon size={16} /></span>
  <span className="text-xs font-bold text-[var(--ink-faint)]">{c.eyebrow}</span>

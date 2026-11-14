@@ -101,7 +101,7 @@ export default async function RunDetailPage({
 
  {/* istruzioni */}
  {runRow.istruzioni && (
- <div className="mt-4 rounded-2xl border border-white/[0.08] surface-glass-60 p-4">
+ <div className="mt-4 rounded-2xl border border-line surface-glass-60 p-4">
  <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {t.instructions}
  </p>
@@ -121,7 +121,7 @@ export default async function RunDetailPage({
  ].map(([label, value]) => (
  <div
  key={label}
- className="rounded-xl border border-white/[0.08] surface-tint-quiet px-4 py-3"
+ className="rounded-xl border border-line surface-tint-quiet px-4 py-3"
  >
  <dt className="text-[11px] font-semibold text-[var(--ink-faint)]">
  {label}

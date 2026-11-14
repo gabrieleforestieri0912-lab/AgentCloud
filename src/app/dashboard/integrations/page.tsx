@@ -110,7 +110,7 @@ export default async function DashboardIntegrationsPage({
  // connettore aggiunto dimenticava di aggiornare.
  const total = availableApps.length;
  return (
- <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/10 surface-tint-faint px-4 py-3">
+ <div className="mt-4 flex items-center gap-3 rounded-xl border border-line surface-tint-faint px-4 py-3">
  <div className="hidden h-2 flex-1 overflow-hidden rounded-full surface-tint-soft sm:block">
  {/* Solo transform: animare `width` su una barra provoca
  layout, quindi non è animabile via GPU. */}
@@ -134,7 +134,7 @@ export default async function DashboardIntegrationsPage({
  sp.status === "connected"
  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
  : sp.status === "disconnected"
- ? "border-white/10 surface-tint text-neutral-300"
+ ? "border-line surface-tint text-neutral-300"
  : "border-amber-500/30 bg-amber-500/10 text-amber-300"
  }`}
  >
@@ -172,7 +172,7 @@ export default async function DashboardIntegrationsPage({
  </div>
  <Link
  href="/plugins"
- className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+ className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
  >
  {skillDict.browsePlugins}
  <ArrowRight size={13} aria-hidden />
@@ -192,7 +192,7 @@ export default async function DashboardIntegrationsPage({
  {/* ── Skills ──────────────────────────────────────────────────────
  Le singole competenze (figlie dei plugin): stessa divisione
  delle pubbliche — plugin = pacchetti, skill = competenze. */}
- <section id="skills" aria-labelledby="skills-title" className="mt-16 border-t border-white/5 pt-12">
+ <section id="skills" aria-labelledby="skills-title" className="mt-16 border-t border-line-hair pt-12">
  <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
  <div>
  <div className="flex items-center gap-2">
@@ -207,7 +207,7 @@ export default async function DashboardIntegrationsPage({
  </div>
  <Link
  href="/skills"
- className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+ className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
  >
  {skillDict.browseSkills}
  <ArrowRight size={13} aria-hidden />

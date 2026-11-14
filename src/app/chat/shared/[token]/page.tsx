@@ -60,7 +60,7 @@ export default async function SharedChatPage({
  <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.chat.shareExpired}</p>
  <Link
  href="/agents"
- className="mt-6 inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
+ className="mt-6 inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
  >
  {dict.chat.shareCta}
  </Link>
@@ -92,11 +92,11 @@ export default async function SharedChatPage({
  <Navbar />
  <section className="mx-auto max-w-3xl px-4 pb-20 pt-28 sm:px-6">
  <div className="mb-6 text-center">
- <div className="mb-4 flex h-12 w-12 mx-auto items-center justify-center rounded-2xl bg-brand-500/15 border border-white/5">
+ <div className="mb-4 flex h-12 w-12 mx-auto items-center justify-center rounded-2xl bg-brand-500/15 border border-line-hair">
  <Image src="/agentcloud.png" alt="AgentCloud" width={28} height={28} />
  </div>
  <h1 className="text-2xl font-bold text-[var(--ink)]">{title}</h1>
- <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 surface-tint px-3 py-1 text-xs font-bold text-neutral-300">
+ <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1 text-xs font-bold text-neutral-300">
  <Eye size={12} />
  {dict.chat.shareReadOnly} · {messages.length} {dict.chat.shareMessageCount}
  </p>
@@ -126,7 +126,7 @@ export default async function SharedChatPage({
  <div
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
- ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-white/5"
+ ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-line-hair"
  : "text-neutral-200"
  }`}
  >
@@ -142,11 +142,11 @@ export default async function SharedChatPage({
  ))}
  </div>
 
- <div className="mt-10 rounded-2xl border border-white/10 surface-tint-faint p-6 text-center">
+ <div className="mt-10 rounded-2xl border border-line surface-tint-faint p-6 text-center">
  <p className="text-sm text-[var(--ink-muted)]">{dict.chat.shareSharedSubtitle}</p>
  <Link
  href="/agents"
- className="mt-4 inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:bg-neutral-100 transition-colors"
+ className="mt-4 inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
  >
  {dict.chat.shareCta}
  </Link>

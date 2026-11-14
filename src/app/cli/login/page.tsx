@@ -24,7 +24,7 @@ export default function CliLoginPage() {
  <Suspense
  fallback={
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#038BFE]" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Caricamento…</p>
  </div>
@@ -110,7 +110,7 @@ function CliLoginInner() {
  const label = phase === "checking" ? "Verifica sessione…" : "Autorizzo la CLI…";
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#038BFE]" />
  <p className="mt-3 text-sm text-[#9CA3AF]">{label}</p>
  </div>
@@ -121,7 +121,7 @@ function CliLoginInner() {
  if (phase === "unauth") {
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
- <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#13131A] p-8 text-center">
+ <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
  <TerminalSquare className="mx-auto h-10 w-10 text-[#038BFE]" />
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">
@@ -185,7 +185,7 @@ function CliLoginInner() {
  {/* Torna alla home: allineato a sinistra (bordo del riquadro), non
  centrato dentro. */}
  <div className="mt-6">
- <Link href="/" className="inline-flex rounded-xl border border-white/10 surface-tint px-4 py-2 text-sm font-semibold text-[var(--ink)]">
+ <Link href="/" className="inline-flex rounded-xl border border-line surface-tint px-4 py-2 text-sm font-semibold text-[var(--ink)]">
  Torna alla home
  </Link>
  </div>

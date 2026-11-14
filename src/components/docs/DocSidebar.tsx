@@ -59,14 +59,14 @@ export default function DocSidebar({
  setIsSearchOpen(true);
  setIsMobileOpen(false);
  }}
- className="flex w-full items-center justify-between rounded-xl border border-white/10 surface-tint px-3 py-2 text-start text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-brand-500/40 hover:text-[var(--ink)]"
+ className="flex w-full items-center justify-between rounded-xl border border-line surface-tint px-3 py-2 text-start text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-brand-500/40 hover:text-[var(--ink)]"
  aria-label="Search documentation (Ctrl+K)"
  >
  <span className="flex items-center gap-2">
  <Search size={14} className="text-[var(--ink-muted)]" />
  <span>Search docs...</span>
  </span>
- <kbd className="hidden sm:inline-block rounded border border-white/10 surface-tint px-1.5 py-0.5 text-[10px] text-[var(--ink-muted)]">
+ <kbd className="hidden sm:inline-block rounded border border-line surface-tint px-1.5 py-0.5 text-[10px] text-[var(--ink-muted)]">
  Ctrl+K
  </kbd>
  </button>
@@ -100,7 +100,7 @@ export default function DocSidebar({
  <span>{section.title}</span>
  </div>
 
- <ul className="space-y-0.5 ps-2 border-s border-white/5 ms-3">
+ <ul className="space-y-0.5 ps-2 border-s border-line-hair ms-3">
  {sectionPages.map((page) => {
  const href = `/docs/${page.slug.join("/")}`;
  const isActive = pathname === href;
@@ -138,10 +138,10 @@ export default function DocSidebar({
  />
 
  {/* Mobile Drawer Trigger Bar */}
- <div className="lg:hidden sticky top-16 z-panel flex items-center justify-between border-b border-white/10 surface-veil-90 px-4 py-2.5 backdrop-blur-md">
+ <div className="lg:hidden sticky top-16 z-panel flex items-center justify-between border-b border-line surface-veil-90 px-4 py-2.5 backdrop-blur-md">
  <button
  onClick={() => setIsMobileOpen(true)}
- className="inline-flex items-center gap-2 rounded-lg border border-white/10 surface-tint px-3 py-1.5 text-xs font-semibold text-neutral-200"
+ className="inline-flex items-center gap-2 rounded-lg border border-line surface-tint px-3 py-1.5 text-xs font-semibold text-neutral-200"
  >
  <Menu size={15} />
  <span>Menu docs</span>
@@ -159,7 +159,7 @@ export default function DocSidebar({
  {/* Desktop Sticky Sidebar */}
  <aside
  aria-label="Documentation navigation"
- className="hidden lg:block w-64 xl:w-72 shrink-0 border-e border-white/10 p-6 self-start sticky top-20 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
+ className="hidden lg:block w-64 xl:w-72 shrink-0 border-e border-line p-6 self-start sticky top-20 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
  >
  {navContent}
  </aside>
@@ -173,10 +173,10 @@ export default function DocSidebar({
  onClick={() => setIsMobileOpen(false)}
  >
  <div
- className="w-4/5 max-w-sm h-full surface-raised border-e border-white/10 p-6 overflow-y-auto"
+ className="w-4/5 max-w-sm h-full surface-raised border-e border-line p-6 overflow-y-auto"
  onClick={(e) => e.stopPropagation()}
  >
- <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+ <div className="flex items-center justify-between pb-4 border-b border-line mb-6">
  <span className="text-sm font-bold text-[var(--ink)]">Documentation</span>
  <button
  onClick={() => setIsMobileOpen(false)}

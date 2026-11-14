@@ -143,7 +143,7 @@ function OptionGroup({
  className={`rounded-full border px-4 py-2.5 text-sm font-bold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  selected
  ? "border-brand-500/70 bg-brand-500/15 text-brand-200"
- : "border-white/10 surface-raised text-neutral-200 hover:border-white/25 hover:bg-neutral-800"
+ : "border-line surface-raised text-neutral-200 hover:border-line-strong-hover hover:surface-hover-sunken"
  }`}
  >
  {option.label}
@@ -165,14 +165,14 @@ function OptionGroup({
  } ${
  selected
  ? "border-brand-500/60 bg-brand-500/10 shadow-lg shadow-brand-500/10"
- : "border-white/10 surface-raised hover:border-white/20 hover:bg-neutral-800/60"
+ : "border-line surface-raised hover:border-line-strong-hover hover:surface-hover-sunken-soft"
  }`}
  >
  <span
  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${
  variant === "tool" && !option.emoji
  ? "" // il logo brand è già colorato dal suo SVG
- : selected ? "bg-brand-500/15" : "bg-white/5"
+ : selected ? "bg-brand-500/15" : "surface-tint"
  }`}
  >
  {option.emoji ? <span aria-hidden>{option.emoji}</span> : null}
@@ -188,7 +188,7 @@ function OptionGroup({
  <span
  aria-hidden
  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
- selected ? "border-brand-400 bg-brand-500 text-white" : "border-white/20"
+ selected ? "border-brand-400 bg-brand-500 text-white" : "border-line-strong"
  }`}
  >
  {selected && <Check size={12} strokeWidth={3} />}
@@ -406,7 +406,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ displayName: e.target.value })}
  maxLength={80}
  placeholder={copy.screen1.placeholder}
- className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-lg text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-raised px-4 py-3 text-lg text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  </div>
@@ -439,7 +439,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ occupationOther: e.target.value })}
  maxLength={200}
  placeholder={copy.screen2.otherField.placeholder}
- className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  )}
@@ -468,7 +468,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ studyArea: e.target.value })}
  maxLength={200}
  placeholder={copy.screen3.student.areaPlaceholder}
- className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  </div>
@@ -499,7 +499,7 @@ export default function OnboardingClient({
  onChange={(e) => updateAnswers({ roleOther: e.target.value })}
  maxLength={200}
  placeholder={copy.screen3.roleOther.placeholder}
- className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-raised px-4 py-3 text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50"
  />
  </label>
  )}
@@ -564,7 +564,7 @@ export default function OnboardingClient({
  className={`flex flex-col items-center gap-2 rounded-2xl border p-4 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  selected
  ? "border-brand-500/60 bg-brand-500/10"
- : "border-white/10 surface-raised hover:border-white/20 hover:bg-neutral-800/60"
+ : "border-line surface-raised hover:border-line-strong-hover hover:surface-hover-sunken-soft"
  }`}
  >
  <BrandLogo slug={tool.brand} size={26} />
@@ -580,7 +580,7 @@ export default function OnboardingClient({
  className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  (answers.tools ?? []).length === 0
  ? "border-brand-500/60 bg-brand-500/10 text-brand-200"
- : "border-white/10 text-neutral-400 hover:text-neutral-200"
+ : "border-line text-neutral-400 hover:text-neutral-200"
  }`}
  >
  {copy.screen5.none}
@@ -608,7 +608,7 @@ export default function OnboardingClient({
  setLanguage(e.target.value);
  updateAnswers({ language: e.target.value as OnboardingAnswers["language"] });
  }}
- className="w-full rounded-xl border border-white/10 surface-raised px-4 py-3 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
+ className="w-full rounded-xl border border-line surface-raised px-4 py-3 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
  >
  {LANGUAGES.map((lang) => (
  <option key={lang} value={lang}>
@@ -655,7 +655,7 @@ export default function OnboardingClient({
  className={`w-full rounded-xl border px-4 py-3 text-start text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  defaultAgent === ""
  ? "border-brand-500/60 bg-brand-500/10 text-brand-100"
- : "border-white/10 surface-raised text-neutral-300 hover:border-white/20"
+ : "border-line surface-raised text-neutral-300 hover:border-line-strong-hover"
  }`}
  >
  {copy.screen7.none}
@@ -680,12 +680,12 @@ export default function OnboardingClient({
  </motion.div>
  <FinalSummary copy={copy} answers={answers} defaultAgent={defaultAgent ?? ""} agents={agents} language={language} />
  {(answers.tools?.length ?? 0) > 0 && (
- <div className="rounded-2xl border border-white/10 surface-raised p-4">
+ <div className="rounded-2xl border border-line surface-raised p-4">
  <p className="text-sm font-bold text-[var(--ink)]">{copy.screen8.integrationsTitle}</p>
  <p className="mt-1 text-xs text-[var(--ink-muted)]">{copy.screen8.integrationsHint}</p>
  <a
  href="/dashboard/integrations"
- className="mt-3 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-white/10"
+ className="mt-3 inline-flex rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  {copy.screen8.connectCta} →
  </a>
@@ -728,7 +728,7 @@ export default function OnboardingClient({
 
  return (
  <div
- className="onboard-surface relative isolate flex min-h-dvh flex-col overflow-hidden bg-neutral-950 text-[var(--ink)]"
+ className="onboard-surface relative isolate flex min-h-dvh flex-col overflow-hidden surface-base text-[var(--ink)]"
  onKeyDown={onScreenKeyDown}
  >
  {/* Motivo del logo dietro a tutto: due alone e la costellazione di nodi,
@@ -744,7 +744,7 @@ export default function OnboardingClient({
 
  {/* Barra di progresso: si riempie con una molla, non a scatti */}
  <div className="fixed start-0 end-0 top-0 z-header">
- <div className="h-1.5 w-full bg-white/5">
+ <div className="h-1.5 w-full surface-tint">
  <motion.div
  className="h-full bg-gradient-to-r from-brand-500 to-brand-300"
  initial={false}
@@ -765,7 +765,7 @@ export default function OnboardingClient({
  <button
  type="button"
  onClick={handleSkip}
- className="rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:bg-white/5"
+ className="rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-hover"
  >
  {copy.nav.skip}
  </button>
@@ -793,7 +793,7 @@ export default function OnboardingClient({
  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: direction * -48 }}
  transition={reducedMotion ? { duration: 0.18 } : { type: "spring", stiffness: 260, damping: 26 }}
  >
- <div className="rounded-3xl border border-white/10 bg-neutral-900/70 p-6 backdrop-blur-sm sm:p-8">
+ <div className="rounded-3xl border border-line surface-glass-70 p-6 backdrop-blur-sm sm:p-8">
  {current.content}
  </div>
  </motion.div>
@@ -801,7 +801,7 @@ export default function OnboardingClient({
  </main>
 
  {/* Footer: indietro / avanti — sticky, rispetta la safe-area mobile */}
- <footer className="fixed bottom-0 start-0 end-0 z-header border-t border-white/5 bg-neutral-950/90 backdrop-blur">
+ <footer className="fixed bottom-0 start-0 end-0 z-header border-t border-line-hair surface-veil-90 backdrop-blur">
  <div
  className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3"
  style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
@@ -810,7 +810,7 @@ export default function OnboardingClient({
  type="button"
  onClick={goBack}
  disabled={step === 0 || Boolean(leaving)}
- className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-2.5 text-sm font-bold text-neutral-200 transition-colors hover:bg-white/5 disabled:opacity-40"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-sm font-bold text-neutral-200 transition-colors hover:surface-tint-hover disabled:opacity-40"
  >
  <ArrowLeft size={15} /> {copy.nav.back}
  </button>
@@ -857,7 +857,7 @@ function StepRail({ copy, step }: { copy: OnboardingCopy; step: number }) {
  ? "bg-brand-500/20 text-brand-300"
  : state === "current"
  ? "bg-brand-500 text-white"
- : "bg-white/5 text-neutral-500"
+ : "surface-tint text-neutral-500"
  }`}
  >
  {state === "done" ? <Check size={11} strokeWidth={3} /> : index + 1}
@@ -876,7 +876,7 @@ function StepRail({ copy, step }: { copy: OnboardingCopy; step: number }) {
  {label}
  </span>
  {index < copy.steps.labels.length - 1 && (
- <span aria-hidden className="ms-1 hidden h-px w-3 bg-white/10 sm:block" />
+ <span aria-hidden className="ms-1 hidden h-px w-3 surface-tint-soft sm:block" />
  )}
  </li>
  );
@@ -958,7 +958,7 @@ function FinalSummary({
  ].filter((row) => row.value);
 
  return (
- <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 surface-raised p-5 sm:grid-cols-2">
+ <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-line surface-raised p-5 sm:grid-cols-2">
  {rows.map((row) => (
  <div key={row.label} className="min-w-0">
  <dt className="text-[11px] font-bold text-[var(--ink-faint)]">{row.label}</dt>

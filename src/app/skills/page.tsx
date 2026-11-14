@@ -125,7 +125,7 @@ export default async function SkillsPage() {
  />
 
  {userId && (
- <section className="mt-10 rounded-lg border border-white/5 surface-raised p-5 shadow-sm">
+ <section className="mt-10 rounded-lg border border-line-hair surface-raised p-5 shadow-sm">
  <h2 className="text-lg font-bold text-[var(--ink)]">{dict.ownSkillsTitle}</h2>
  {ownSkills.length === 0 ? (
  <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.ownSkillsEmpty}</p>
@@ -135,7 +135,7 @@ export default async function SkillsPage() {
  <li key={String(s.slug)}>
  <Link
  href={`/skills/${s.slug}`}
- className="block rounded-md border border-white/5 surface-veil-40 p-4 transition-colors hover:border-white/10"
+ className="block rounded-md border border-line-hair surface-veil-40 p-4 transition-colors hover:border-line-hover"
  >
  <div className="flex flex-wrap items-center gap-2">
  <p className="font-bold text-[var(--ink)]">{String(s.name ?? s.slug)}</p>

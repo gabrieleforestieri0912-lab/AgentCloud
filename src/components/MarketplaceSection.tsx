@@ -60,7 +60,7 @@ export default function MarketplaceSection() {
  key={agent.slug}
  variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
  onPointerMove={trackSpotlight}
- className="decor-spot-group isolate group relative flex flex-col overflow-hidden rounded-2xl border border-white/5 surface-raised p-4 hover:border-brand-500/20 hover:surface-raised-hover transition-colors"
+ className="decor-spot-group isolate group relative flex flex-col overflow-hidden rounded-2xl border border-line-hair surface-raised p-4 hover:border-brand-500/20 hover:surface-raised-hover transition-colors"
  >
  {/* Bagliore che segue il cursore. `-z-10` dentro un contesto di
  impilamento (`isolate`) lo mette sopra lo sfondo della card e sotto
@@ -80,7 +80,7 @@ export default function MarketplaceSection() {
  </div>
  <div className="mt-3 flex flex-wrap gap-1">
  {agent.integrations.slice(0, 3).map((i) => (
- <span key={i} className="rounded-full border border-white/5 surface-sunken px-2 py-1 text-xs font-bold text-[var(--ink-faint)]">{i}</span>
+ <span key={i} className="rounded-full border border-line-hair surface-sunken px-2 py-1 text-xs font-bold text-[var(--ink-faint)]">{i}</span>
  ))}
  </div>
  <Link href={`/agents/${agent.slug}`} className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-400 group-hover:text-brand-300">{mp.viewDetailsLink} <span aria-hidden>→</span></Link>

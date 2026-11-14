@@ -89,7 +89,7 @@ export default function AppClientPage({
 
  {/* Installazione: comandi veri dove esistono, passi descrittivi
  altrove (nessun percorso inventato per i client non pubblicati). */}
- <div className="mt-10 rounded-3xl border border-white/10 surface-glass-70 p-6 backdrop-blur-xl sm:p-8">
+ <div className="mt-10 rounded-3xl border border-line surface-glass-70 p-6 backdrop-blur-xl sm:p-8">
  <div className="flex items-center gap-3">
  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
  <Icon size={18} />
@@ -126,7 +126,7 @@ export default function AppClientPage({
  {content.features.map((f) => (
  <div
  key={f.title}
- className="rounded-2xl border border-white/5 surface-tint-faint p-5"
+ className="rounded-2xl border border-line-hair surface-tint-faint p-5"
  >
  <div className="flex items-center gap-2">
  <Check size={14} className="shrink-0 text-emerald-400" />
@@ -139,7 +139,7 @@ export default function AppClientPage({
  </div>
 
  {/* Invito all'azione */}
- <div className="mt-14 rounded-3xl border border-white/10 surface-glass-70 p-6 text-center backdrop-blur-xl sm:p-8">
+ <div className="mt-14 rounded-3xl border border-line surface-glass-70 p-6 text-center backdrop-blur-xl sm:p-8">
  <h2 className="text-2xl font-bold text-[var(--ink)]">{content.ctaTitle}</h2>
  <p className="mx-auto mt-3 max-w-xl text-[var(--ink-muted)]">{content.ctaText}</p>
  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -152,7 +152,7 @@ export default function AppClientPage({
  </Link>
  <Link
  href="/apps"
- className="inline-flex items-center rounded-full border border-white/10 surface-raised px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-white/20"
+ className="inline-flex items-center rounded-full border border-line surface-raised px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-line-strong-hover"
  >
  {content.backLabel}
  </Link>
