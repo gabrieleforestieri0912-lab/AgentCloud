@@ -26,8 +26,8 @@ const nextConfig: NextConfig = {
       { source: "/documentation", destination: "/docs", permanent: true },
       { source: "/documentation/:path*", destination: "/docs/:path*", permanent: true },
       // La pagina /pricing è stata rimossa: i piani vivono solo nella sezione
-      // #prezzi della landing. I vecchi link finiscono su quella sezione.
-      { source: "/pricing", destination: "/#prezzi", permanent: true },
+      // #pricing della landing. I vecchi link finiscono su quella sezione.
+      { source: "/pricing", destination: "/#pricing", permanent: true },
     ];
   },
   async headers() {

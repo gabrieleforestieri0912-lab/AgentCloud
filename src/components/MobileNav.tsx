@@ -185,7 +185,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {
  id: "pricing",
  label: dict.navbar.pricing,
- href: "/#prezzi",
+ href: "/#pricing",
  },
  {
  // Pagina sicurezza: voce semplice come le integrazioni, nessun

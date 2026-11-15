@@ -3,6 +3,10 @@ import { useEffect } from "react";
 
 const MAP: Record<string, string> = {
  prezzi: "pricing",
+ "come-funziona": "how-it-works",
+ funzionalita: "features",
+ prova: "try-agent",
+ casi: "use-cases",
  soluzioni: "solutions",
  integrazioni: "integrations",
  marketplace: "agent-store",

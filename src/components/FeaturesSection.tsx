@@ -35,7 +35,7 @@ export default function FeaturesSection() {
  ];
 
  return (
-  <section id="funzionalita" className="relative overflow-hidden py-20 sm:py-24">
+  <section id="features" className="relative overflow-hidden py-20 sm:py-24">
    {/* Sfondo alternato della sezione: due gradienti morbidi sopra una
        superficie appena piu' chiara. E' l'unico "respiro" del ritmo di
        pagina tra la hero e la banda scura finale. */}

@@ -161,7 +161,7 @@ export default function NotFound() {
  {copy.agentsBtn}
  </Link>
  <Link
- href="/#prezzi"
+ href="/#pricing"
  className="flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <CreditCard size={14} className="text-emerald-400" />

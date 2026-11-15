@@ -28,7 +28,7 @@ function formatPrice(
  * Il contenuto della sezione prezzi, senza il wrapper `<section>`.
  *
  * Estratto perché la stessa identica sezione serve in due posti: la landing
- * (dove vive in `#prezzi`) e il popup dentro la piattaforma, così chi è
+ * (dove vive in `#pricing`) e il popup dentro la piattaforma, così chi è
  * autenticato — e quindi non passa più dalla landing — vede esattamente gli
  * stessi piani, lo stesso toggle e le stesse CTA. Una sola sorgente: se i
  * prezzi cambiano, cambiano in entrambi i posti.
@@ -350,10 +350,10 @@ export function PricingPlans({
   );
 }
 
-/** La sezione prezzi della landing: il contenuto dentro `#prezzi`. */
+/** La sezione prezzi della landing: il contenuto dentro `#pricing`. */
 export default function PricingSection() {
   return (
-    <section id="prezzi" className="relative isolate overflow-hidden py-20 sm:py-24">
+    <section id="pricing" className="relative isolate overflow-hidden py-20 sm:py-24">
       {/* Sfumatura appena percepibile: la sezione si stacca dal bianco/nero
           senza raggi né bordi. Assoluta, quindi non muove nulla. */}
       <div aria-hidden="true" className="decor-wash absolute inset-0" />
