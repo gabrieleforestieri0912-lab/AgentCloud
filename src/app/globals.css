@@ -874,8 +874,21 @@ html.light body {
 }
 
 /* ── Page-level gradient backgrounds — chiaro con riflesso azzurro ── */
-html.light .dark-gradient-main {
+html.light .dark-gradient-main,
+html.light .hero-section {
   background: linear-gradient(170deg, #f6f7fb 0%, #eef0f5 42%, #f4f5f9 100%) !important;
+}
+html.light .hero-section {
+  --decor-glow: rgba(31, 79, 224, 0.16);
+  --decor-glow-soft: rgba(31, 79, 224, 0.08);
+  --decor-glow-cyan: rgba(0, 164, 201, 0.08);
+  --decor-dot: rgba(31, 79, 224, 0.13);
+  --decor-link: rgba(31, 79, 224, 0.2);
+  --decor-node: rgba(31, 79, 224, 0.46);
+  --decor-node-lit: #1f4fe0;
+  --ink: var(--ac-ink);
+  --ink-muted: var(--ac-muted);
+  --ink-faint: var(--ac-muted-2);
 }
 html.light .dark-gradient-cta {
   background: linear-gradient(135deg, #eef0f5 0%, #f7f8fb 52%, #eceef4 100%) !important;
