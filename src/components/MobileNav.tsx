@@ -238,7 +238,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {/* Bottone menu mobile — lg:hidden per allinearsi a navbar (lg:flex) */}
  <button
  onClick={() => setIsOpen(true)}
- className="flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] lg:hidden"
+ className="ms-auto flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] lg:hidden"
  aria-label={dict.navbar.openMenu}
  >
  <Menu size={20} />
