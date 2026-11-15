@@ -161,8 +161,8 @@ export async function proxy(request: NextRequest) {
       // La vetrina resta pubblica per i motori di ricerca e per chi non ha
       // account (nessun redirect a /login), ma chi è già dentro non ha
       // motivo di rileggerla: digitando "/" finisce dove lavora davvero.
-      // Solo la home esatta: le altre pagine pubbliche (/pricing, /about…)
-      // restano consultabili anche da autenticati.
+      // Solo la home esatta: le altre pagine pubbliche restano consultabili.
+      // Il vecchio /pricing viene reindirizzato alla landing in next.config.
       if (resolved.user && pathname === "/") {
         const url = request.nextUrl.clone();
         url.pathname = "/dashboard";

@@ -1,23 +1,42 @@
 import type { DocPage } from "@/lib/docs";
-import { PRICING_TIERS } from "@/lib/billing/pricing";
+import { FREE_TIER, PLANS as BILLING_PLANS } from "@/lib/plans";
+
+const pricingRows = [
+  [
+    FREE_TIER.name,
+    `€${FREE_TIER.priceMonthly}/month`,
+    String(FREE_TIER.includedAgents),
+    "5 free messages/day total",
+    `${FREE_TIER.stores} store · ${FREE_TIER.channels.join(", ")}`,
+  ],
+  ...BILLING_PLANS.map((plan) => [
+    plan.name,
+    `€${plan.priceMonthly}/month`,
+    typeof plan.includedAgents === "number" ? String(plan.includedAgents) : "All core",
+    `${plan.credits.toLocaleString("en-US")} credits/month`,
+    `${plan.stores === "unlimited" ? "Unlimited stores" : `${plan.stores} store`} · ${plan.channels
+      .filter((channel) => channel !== "Multi-store")
+      .join(", ")}`,
+  ]),
+];
 
 export const BILLING_PAGES: DocPage[] = [
   {
     slug: ["billing", "plans-and-pricing"],
     title: "Plans & Pricing",
-    description: "Compare Starter, Pro, and Trial tiers. Transparent pricing with no hidden commitments.",
+    description: "Compare Free, Basic, Pro, and Max plans with transparent EUR pricing.",
     sectionId: "billing",
     order: 1,
     headings: [
       { id: "tier-comparison", title: "Plan Comparison", level: 2 },
-      { id: "tokens-and-overage", title: "Tokens & Usage Tiers", level: 2 },
+      { id: "credits-and-usage", title: "Credits & Usage", level: 2 },
       { id: "switching-plans", title: "Upgrading or Changing Plans", level: 2 },
       { id: "next-steps", title: "Next Steps", level: 3 },
     ],
     blocks: [
       {
         type: "paragraph",
-        text: "AgentCloud offers predictable subscription plans designed to scale with your transaction volume and operational workload.",
+        text: "AgentCloud offers Free, Basic, Pro, and Max plans. Paid plans are billed in EUR and scale by monthly credits, included agents, channels, and connected stores.",
       },
       {
         type: "heading",
@@ -28,25 +47,19 @@ export const BILLING_PAGES: DocPage[] = [
       {
         type: "table",
         table: {
-          headers: ["Plan", "Price", "Agents Included", "Token Quota", "Target Scale"],
-          rows: PRICING_TIERS.map((tier) => [
-            tier.name,
-            tier.priceDisplay,
-            tier.agentLimitDisplay,
-            tier.tokenDisplay,
-            tier.description,
-          ]),
+          headers: ["Plan", "Price", "Agents", "Monthly usage", "Stores & channels"],
+          rows: pricingRows,
         },
       },
       {
         type: "heading",
         level: 2,
-        title: "Tokens & Usage Tiers",
-        id: "tokens-and-overage",
+        title: "Credits & Usage",
+        id: "credits-and-usage",
       },
       {
         type: "paragraph",
-        text: "Every plan includes a generous monthly token allotment. Once consumed, automations remain active with standard overage protection, or you can top up credits instantly without interrupting live customer queries.",
+        text: "The Free plan includes 5 messages per day total across agents. Basic, Pro, and Max include monthly credits; the available agents, channels, and store limits vary by plan.",
       },
       {
         type: "heading",
@@ -58,16 +71,16 @@ export const BILLING_PAGES: DocPage[] = [
         type: "steps",
         steps: [
           {
-            title: "Select Desired Tier",
+            title: "Select a Plan",
             body: "Open the Pricing section on the home page, or Dashboard > Subscriptions.",
           },
           {
-            title: "Prorated Billing",
-            body: "Upgrades take effect immediately with Stripe prorating your remaining billing period.",
+            title: "Secure Checkout",
+            body: "Complete checkout for a paid plan through Stripe. Choose monthly or annual billing; annual subscriptions receive a 20% discount.",
           },
           {
-            title: "Instant Agent Slots",
-            body: "New agent slots are unlocked right away in your active marketplace inventory.",
+            title: "Plan Limits",
+            body: "Your selected plan determines the included agents, monthly credits, channels, and connected-store limit.",
           },
         ],
       },

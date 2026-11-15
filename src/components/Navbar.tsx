@@ -15,6 +15,7 @@ import type { Session } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { avatarThumbnail } from "@/lib/avatar";
 import {
+ ChevronRight,
  LogOut,
  User,
  LayoutDashboard,
@@ -306,7 +307,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  const PANEL_WIDTH: Record<MenuKey, number> = {
  marketplace: 546,
  solutions: 586,
- resources: 386,
+ resources: 586,
  integrations: 586,
  };
 
@@ -434,7 +435,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  onMouseLeave={scheduleClose}
  >
- <div className="rounded-2xl border border-line surface-veil-95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
+ <div className="overflow-hidden rounded-2xl border border-line surface-veil-95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
  {item.key === "marketplace" && (
  <div className="w-[520px]">
  <p className={MENU_GROUP}>{dict.chat.featuredAgents}</p>
@@ -480,9 +481,11 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  )}
 
  {item.key === "resources" && (
- <div className="w-[360px]">
- <p className={MENU_GROUP}>{dict.navbar.resources.label}</p>
- {resourceItems.map(({ key, label, text, href }) =>
+ <div className="-m-3 w-[586px]">
+ <div className="grid grid-cols-2 gap-x-6 p-5">
+ <div>
+ <p className={MENU_GROUP}>{dict.navbar.learnLabel}</p>
+ {resourceItems.filter(({ key }) => key !== "help").map(({ key, label, text, href }) =>
  href ? (
  <Link key={key} href={href} className={MENU_ROW}>
  <span className={MENU_LABEL}>{label}</span>
@@ -500,22 +503,48 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  </div>
  ),
  )}
-
- <p className={`${MENU_GROUP} mt-4`}>{dict.navbar.learnLabel}</p>
  {learnItems.map(({ key, label, text, href }) => (
  <Link key={key} href={href} className={MENU_ROW}>
  <span className={MENU_LABEL}>{label}</span>
  <span className={MENU_TEXT}>{text}</span>
  </Link>
  ))}
+ </div>
+ <div>
+ <p className={MENU_GROUP}>{dict.navbar.contactLabel}</p>
+ {contactItems.filter(({ key }) => key === "contact" || key === "help").map(({ key, label, text, href }) => (
+ <Link key={key} href={href} className={MENU_ROW}>
+ <span className={MENU_LABEL}>{label}</span>
+ <span className={MENU_TEXT}>{text}</span>
+ </Link>
+ ))}
 
- <p className={`${MENU_GROUP} mt-4`}>{dict.navbar.companyLabel}</p>
+ <p className={`${MENU_GROUP} mt-5`}>{dict.navbar.companyLabel}</p>
  {companyItems.map(({ key, label, text, href }) => (
  <Link key={key} href={href} className={MENU_ROW}>
  <span className={MENU_LABEL}>{label}</span>
  <span className={MENU_TEXT}>{text}</span>
  </Link>
  ))}
+ </div>
+ </div>
+ <Link
+ href="/docs"
+ className="group flex items-center justify-between gap-6 border-t border-line-hair surface-tint px-5 py-4 transition-colors hover:surface-tint-soft-hover"
+ >
+ <span className="min-w-0">
+ <span className="block text-sm font-semibold text-[var(--ink)]">
+ {dict.navbar.resources.docs.label}
+ </span>
+ <span className="mt-0.5 block text-xs leading-5 text-[var(--ink-muted)]">
+ {dict.navbar.resources.docs.text}
+ </span>
+ </span>
+ <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)] transition-colors group-hover:text-white">
+ {dict.accountMenu.learnMore}
+ <ChevronRight size={15} />
+ </span>
+ </Link>
  </div>
  )}
 
@@ -561,7 +590,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  assistenza, chi siamo) vivono nel dropdown "Risorse". */}
  <div className="flex items-center gap-1 ms-2">
  <Link
- href="/pricing"
+ href="/#prezzi"
  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-[var(--ink-muted)] transition-colors duration-200 hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  {dict.navbar.pricing}

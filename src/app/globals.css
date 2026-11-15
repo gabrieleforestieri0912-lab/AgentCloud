@@ -542,7 +542,7 @@ html.light .o3d-button.o3d-button:hover {
     0 4px 10px -6px rgba(1, 20, 40, 0.4);
 }
 
-/* Card dei piani: stessa faccia sfumata e parete estrusa dei pulsanti 3D. */
+/* Card dei piani: superfici neutre e colori pieni per i piani in evidenza. */
 .o3d-card {
   --o3d-card-face: linear-gradient(180deg, #303541 0%, #171a22 60%, #090b10 100%);
   --o3d-card-wall: #030407;
@@ -555,30 +555,66 @@ html.light .o3d-button.o3d-button:hover {
 }
 .pricing-plan-card {
   --ink: #ffffff;
-  --ink-muted: rgba(255, 255, 255, 0.78);
-  --ink-faint: rgba(255, 255, 255, 0.62);
+  --ink-muted: rgba(255, 255, 255, 0.98);
+  --ink-faint: rgba(255, 255, 255, 0.97);
+  --ink-quiet: rgba(255, 255, 255, 0.98);
   color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 40px -28px rgba(0, 0, 0, 0.55) !important;
+}
+.pricing-plan-card--neutral {
+  --o3d-card-face: linear-gradient(180deg, #222b3a 0%, #151d2a 100%);
+  --o3d-card-wall: #0d1420;
 }
 .pricing-plan-card--azure {
-  --o3d-card-face: linear-gradient(180deg, #0f93fb 0%, #0274cf 62%, #025a9e 100%);
-  --o3d-card-wall: #02406f;
+  --o3d-card-face: linear-gradient(180deg, #356be8 0%, #2857c9 100%);
+  --o3d-card-wall: #1d429f;
 }
 .pricing-plan-card--magenta {
-  --o3d-card-face: linear-gradient(180deg, #e84cae 0%, #bd247f 62%, #831653 100%);
-  --o3d-card-wall: #570f39;
+  --o3d-card-face: linear-gradient(180deg, #8052dc 0%, #6139b8 100%);
+  --o3d-card-wall: #48298c;
 }
-.pricing-plan-card--black {
-  --o3d-card-face: linear-gradient(180deg, #222630 0%, #11141b 62%, #05070b 100%);
-  --o3d-card-wall: #020306;
+.pricing-plan-card .o3d-button {
+  --o3d-button-face: linear-gradient(180deg, #026fcb 0%, #025398 60%, #013866 100%);
+  --o3d-button-wall: #012b4d;
+  color: #ffffff !important;
+}
+html.light .pricing-plan-card .o3d-button.text-white {
+  color: #ffffff !important;
+}
+.pricing-plan-card--magenta .o3d-button {
+  --o3d-button-face: linear-gradient(180deg, #7040c1 0%, #59319d 60%, #3d216f 100%);
+  --o3d-button-wall: #2c1852;
 }
 html.light .pricing-plan-card {
   background-image: var(--o3d-card-face) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-    0 var(--o3d-depth) 0 0 var(--o3d-card-wall),
-    0 12px 28px -14px rgba(1, 20, 40, 0.5) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 40px -28px rgba(20, 37, 68, 0.42) !important;
+}
+html.light .pricing-plan-card--neutral {
+  --o3d-card-face: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --o3d-card-wall: #d8e1ec;
+  --ink: #152238;
+  --ink-muted: #526176;
+  --ink-faint: #64748b;
+  --ink-quiet: #344054;
+  color: #152238;
+  border-color: #dbe4ef !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 18px 40px -28px rgba(24, 43, 75, 0.28) !important;
+}
+.pricing-plan-feature-check {
+  color: #038bfe;
+}
+.pricing-plan-card:not(.pricing-plan-card--neutral) .pricing-plan-feature-check {
+  color: #ffffff !important;
+}
+html.light .pricing-plan-card--neutral .pricing-plan-feature-check {
+  color: #026fcb;
 }
 
 @keyframes chat-input-orbit {

@@ -20,7 +20,7 @@ export type Plan = {
 
 export const STARTER: Plan = {
   id: "starter",
-  name: "Starter",
+  name: "Basic",
   priceMonthly: 19,
   priceYearly: 19 * 12 * 0.8,
   includedAgents: 3,
@@ -35,7 +35,7 @@ export const STARTER: Plan = {
 
 export const GROWTH: Plan = {
   id: "growth",
-  name: "Growth",
+  name: "Pro",
   priceMonthly: 49,
   priceYearly: 49 * 12 * 0.8,
   includedAgents: "all-core",
@@ -50,7 +50,7 @@ export const GROWTH: Plan = {
 
 export const SCALE: Plan = {
   id: "scale",
-  name: "Scale",
+  name: "Max",
   priceMonthly: 149,
   priceYearly: 149 * 12 * 0.8,
   includedAgents: "all-core",

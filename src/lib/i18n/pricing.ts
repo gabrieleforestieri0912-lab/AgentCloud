@@ -1,3 +1,5 @@
+import type { PlanId } from "../pricing";
+
 export type PricingCopy = {
   badge: string;
   titleA: string;
@@ -7,15 +9,22 @@ export type PricingCopy = {
   toggleAnnual: string;
   save: string;
   perMonth: string;
-  perYear: string;
   billedAnnually: string;
   contactUs: string;
-  planNames: Record<string, string>;
-  planDescriptions: Record<string, string>;
+  badgeMostChosen: string;
+  planNames: Record<PlanId, string>;
+  planDescriptions: Record<PlanId, string>;
   cta: Record<string, string>;
   features: Record<string, string>;
   comparisonTitle: string;
+  comparisonSubtitle: string;
+  comparisonScrollHint: string;
+  comparisonFeatureColumn: string;
+  comparisonIncluded: string;
+  comparisonNotIncluded: string;
   comparisonLabels: Record<string, string>;
+  comparisonDescriptions: Record<string, string>;
+  comparisonValues: Record<string, string>;
   faqTitle: string;
   faq: { q: string; a: string }[];
   finalCtaTitle: string;
@@ -35,71 +44,95 @@ const IT: PricingCopy = {
   toggleAnnual: "Annuale",
   save: "Risparmi il 20%",
   perMonth: "/mese",
-  perYear: "/anno",
   billedAnnually: "fatturato annualmente",
   contactUs: "Contattaci",
+  badgeMostChosen: "Più scelto",
   planNames: {
     free: "Free",
+    basic: "Basic",
     pro: "Pro",
-    business: "Business",
-    enterprise: "Enterprise",
+    max: "Max",
   },
   planDescriptions: {
-    free: "Per provare AgentCloud con un solo agente e capire se fa per te.",
-    pro: "Per chi gestisce un negozio o un flusso di lavoro reale e vuole automatizzare davvero.",
-    business: "Per team che automatizzano più processi e hanno bisogno di controllo e supporto.",
-    enterprise: "Per organizzazioni con esigenze su misura, sicurezza e SLA.",
+    free: "Per provare AgentCloud con un agente e 5 messaggi gratuiti al giorno in totale.",
+    basic: "Per iniziare a delegare le attività del tuo negozio con tre agenti.",
+    pro: "Per usare tutti gli agenti core e aggiungere i canali WhatsApp e Instagram.",
+    max: "Per gestire più negozi o attività su entrambi i verticali, con SLA dedicato.",
   },
   cta: {
     startFree: "Inizia gratis",
-    tryPro: "Prova Pro",
-    talkToUs: "Parla con noi",
+    choosePlan: "Scegli il piano",
   },
   features: {
-    agents1: "1 agente attivo",
-    agents5: "5 agenti attivi",
-    agentsUnlimited: "Agenti illimitati",
-    messages5PerDay: "5 messaggi al giorno in totale",
-    messages500PerMonth: "500 messaggi al mese",
-    messages5000PerMonth: "5.000 messaggi al mese",
-    messagesUnlimited: "Messaggi illimitati",
-    integrations1: "1 integrazione",
-    allIntegrations: "Tutte le integrazioni",
-    customIntegrations: "Integrazioni custom",
-    cartLinks: "Link al carrello Shopify",
-    cliAccess: "Accesso alla CLI",
-    basicDashboard: "Dashboard base",
+    freeMessages: "5 messaggi gratuiti al giorno in totale",
+    agents1: "1 agente incluso",
+    webChat: "Canale Web Chat",
     communitySupport: "Supporto community",
+    agents3: "3 agenti a scelta del verticale",
+    credits1000: "1.000 crediti al mese",
+    webChatEmail: "Canali Web Chat ed Email",
+    oneStore: "1 negozio",
+    emailSupport: "Supporto via email",
+    allCoreAgents: "Tutti gli agenti core del verticale",
+    credits5000: "5.000 crediti al mese",
+    whatsappInstagram: "Canali WhatsApp e Instagram",
     prioritySupport: "Supporto prioritario",
-    dedicatedSupport: "Supporto dedicato",
-    oneSeat: "1 posto team",
-    teamSeats5: "5 posti team",
-    teamSeatsUnlimited: "Posti team illimitati",
-    sso: "SSO",
-    ssoSaml: "SSO / SAML",
-    sla: "SLA dedicato",
-    dedicatedCsm: "Customer success dedicato",
+    bothVerticals: "Entrambi i verticali",
+    credits20000: "20.000 crediti al mese",
+    multiStore: "Più negozi e canali",
+    allChannels: "Web Chat, Email, WhatsApp e Instagram",
+    dedicatedSla: "Agenti autonomi e SLA dedicato",
   },
-  comparisonTitle: "Confronto dettagliato",
+  comparisonTitle: "Confronta i piani",
+  comparisonSubtitle:
+    "Crediti, agenti, canali e supporto inclusi in ciascun piano.",
+  comparisonScrollHint: "Scorri orizzontalmente per vedere tutti i piani.",
+  comparisonFeatureColumn: "Funzionalità",
+  comparisonIncluded: "Incluso",
+  comparisonNotIncluded: "Non incluso",
   comparisonLabels: {
-    agentsIncluded: "Agenti inclusi",
-    messagesPerMonth: "Messaggi al mese",
-    integrations: "Integrazioni",
-    shopifyCartLinks: "Link carrello Shopify",
-    cliAccess: "Accesso CLI",
-    teamSeats: "Posti team",
-    sso: "SSO",
+    usage: "Messaggi gratuiti / crediti",
+    agents: "Agenti inclusi",
+    webChat: "Web Chat",
+    email: "Email",
+    whatsapp: "WhatsApp",
+    instagram: "Instagram",
+    stores: "Negozi collegabili",
+    bothVerticals: "Entrambi i verticali",
+    autonomousAgents: "Agenti autonomi",
     support: "Supporto",
+  },
+  comparisonDescriptions: {
+    usage: "5 messaggi totali al giorno nel Free; crediti mensili nei piani a pagamento.",
+    agents: "Agenti utilizzabili nel verticale selezionato.",
+    webChat: "Chat AgentCloud integrabile nel tuo sito.",
+    email: "Gestione delle conversazioni via email.",
+    whatsapp: "Canale WhatsApp.",
+    instagram: "Canale Instagram.",
+    stores: "Numero di negozi che puoi collegare.",
+    bothVerticals: "Accesso ai verticali Store e Resell.",
+    autonomousAgents: "Disponibili nel piano Max.",
+    support: "Livello di assistenza incluso.",
+  },
+  comparisonValues: {
+    allCore: "Tutti gli agenti core",
+    unlimited: "Illimitati",
+    community: "Community",
+    email: "Email",
+    priority: "Prioritario",
+    dedicated: "SLA dedicato",
+    daily: "al giorno",
+    monthly: "al mese",
   },
   faqTitle: "Domande frequenti",
   faq: [
     {
       q: "Posso provare AgentCloud senza carta di credito?",
-      a: "Sì. Il piano Free non richiede carta e resta attivo finché vuoi. Puoi passare a Pro o Business in qualsiasi momento.",
+      a: "Sì. Il piano Free non richiede carta e resta attivo finché vuoi. Puoi passare a Basic, Pro o Max in qualsiasi momento.",
     },
     {
       q: "Come funziona il cambio di piano?",
-      a: "Il cambio è immediato: il nuovo piano si attiva subito e la differenza di prezzo viene riproporzionata sul ciclo in corso.",
+      a: "Scegli il piano più adatto alle tue esigenze dalla sezione prezzi e completa il checkout.",
     },
     {
       q: "Posso disdire quando voglio?",
@@ -111,16 +144,16 @@ const IT: PricingCopy = {
     },
     {
       q: "Offrite rimborsi?",
-      a: "Sì: se non sei soddisfatto nei primi 14 giorni del primo abbonamento Pro o Business, rimborsiamo l'intero importo.",
+      a: "Sì: se non sei soddisfatto nei primi 14 giorni del primo abbonamento a pagamento, rimborsiamo l'intero importo.",
     },
     {
-      q: "Cosa succede se supero i messaggi inclusi?",
-      a: "Ti avvisiamo prima di esaurirli. Puoi passare al piano superiore o acquistare un pacchetto di messaggi aggiuntivi.",
+      q: "Cosa succede se esaurisco i crediti?",
+      a: "Puoi passare a un piano con più crediti mensili.",
     },
   ],
   finalCtaTitle: "Inizia a delegare oggi",
   finalCtaSubtitle:
-    "Prova AgentCloud gratis con un agente e 5 messaggi al giorno. Nessuna carta, nessun impegno.",
+    "Prova AgentCloud gratis con un agente e 5 messaggi al giorno in totale. Nessuna carta, nessun impegno.",
   finalCtaPrimary: "Inizia gratis",
   finalCtaSecondary: "Parla con noi",
   reassurance: ["Nessuna carta richiesta", "Disdici quando vuoi", "Supporto in italiano"],
@@ -136,47 +169,95 @@ const EN: PricingCopy = {
   toggleAnnual: "Annual",
   save: "Save 20%",
   perMonth: "/month",
-  perYear: "/year",
   billedAnnually: "billed annually",
   contactUs: "Contact us",
+  badgeMostChosen: "Most chosen",
   planNames: {
     free: "Free",
+    basic: "Basic",
     pro: "Pro",
-    business: "Business",
-    enterprise: "Enterprise",
+    max: "Max",
   },
   planDescriptions: {
-    free: "Try AgentCloud with a single agent and see if it fits.",
-    pro: "For anyone running a real store or workflow who wants to automate for real.",
-    business: "For teams automating several processes who need control and support.",
-    enterprise: "For organizations with custom needs, security and SLAs.",
+    free: "Try AgentCloud with one agent and 5 free messages per day total.",
+    basic: "Start delegating store tasks with three agents.",
+    pro: "Use all core agents and add WhatsApp and Instagram channels.",
+    max: "Manage multiple stores or both verticals, with a dedicated SLA.",
   },
   cta: {
     startFree: "Start free",
-    tryPro: "Try Pro",
-    talkToUs: "Talk to us",
+    choosePlan: "Choose plan",
   },
-  features: IT.features,
-  comparisonTitle: "Detailed comparison",
+  features: {
+    freeMessages: "5 free messages per day total",
+    agents1: "1 included agent",
+    webChat: "Web Chat channel",
+    communitySupport: "Community support",
+    agents3: "3 agents of your choice in one vertical",
+    credits1000: "1,000 credits per month",
+    webChatEmail: "Web Chat and Email channels",
+    oneStore: "1 store",
+    emailSupport: "Email support",
+    allCoreAgents: "All core agents in one vertical",
+    credits5000: "5,000 credits per month",
+    whatsappInstagram: "WhatsApp and Instagram channels",
+    prioritySupport: "Priority support",
+    bothVerticals: "Both verticals",
+    credits20000: "20,000 credits per month",
+    multiStore: "Multiple stores and channels",
+    allChannels: "Web Chat, Email, WhatsApp, and Instagram",
+    dedicatedSla: "Autonomous agents and a dedicated SLA",
+  },
+  comparisonTitle: "Compare plans",
+  comparisonSubtitle:
+    "See the credits, agents, channels, and support included with each plan.",
+  comparisonScrollHint: "Scroll horizontally to see every plan.",
+  comparisonFeatureColumn: "Feature",
+  comparisonIncluded: "Included",
+  comparisonNotIncluded: "Not included",
   comparisonLabels: {
-    agentsIncluded: "Agents included",
-    messagesPerMonth: "Messages per month",
-    integrations: "Integrations",
-    shopifyCartLinks: "Shopify cart links",
-    cliAccess: "CLI access",
-    teamSeats: "Team seats",
-    sso: "SSO",
+    usage: "Free messages / credits",
+    agents: "Included agents",
+    webChat: "Web Chat",
+    email: "Email",
+    whatsapp: "WhatsApp",
+    instagram: "Instagram",
+    stores: "Connected stores",
+    bothVerticals: "Both verticals",
+    autonomousAgents: "Autonomous agents",
     support: "Support",
+  },
+  comparisonDescriptions: {
+    usage: "5 messages per day total on Free; monthly credits on paid plans.",
+    agents: "Agents available in the selected vertical.",
+    webChat: "AgentCloud chat that you can embed on your website.",
+    email: "Manage conversations over email.",
+    whatsapp: "WhatsApp channel.",
+    instagram: "Instagram channel.",
+    stores: "Number of stores you can connect.",
+    bothVerticals: "Access to the Store and Resell verticals.",
+    autonomousAgents: "Available on the Max plan.",
+    support: "Support level included.",
+  },
+  comparisonValues: {
+    allCore: "All core agents",
+    unlimited: "Unlimited",
+    community: "Community",
+    email: "Email",
+    priority: "Priority",
+    dedicated: "Dedicated SLA",
+    daily: "per day",
+    monthly: "per month",
   },
   faqTitle: "Frequently asked questions",
   faq: [
     {
       q: "Can I try AgentCloud without a credit card?",
-      a: "Yes. The Free plan requires no card and stays active as long as you want. You can move to Pro or Business at any time.",
+      a: "Yes. The Free plan requires no card and stays active as long as you want. You can move to Basic, Pro, or Max at any time.",
     },
     {
-      q: "How does upgrading work?",
-      a: "Upgrades are immediate: the new plan activates right away and the price difference is prorated on the current cycle.",
+      q: "How does changing plans work?",
+      a: "Choose the plan that fits your needs from the pricing section and complete checkout.",
     },
     {
       q: "Can I cancel anytime?",
@@ -188,16 +269,16 @@ const EN: PricingCopy = {
     },
     {
       q: "Do you offer refunds?",
-      a: "Yes: if you are not satisfied within the first 14 days of your first Pro or Business subscription, we refund the full amount.",
+      a: "Yes: if you are not satisfied within the first 14 days of your first paid subscription, we refund the full amount.",
     },
     {
-      q: "What happens if I run out of messages?",
-      a: "We warn you before you run out. You can upgrade to a higher plan or buy an extra message pack.",
+      q: "What happens if I run out of credits?",
+      a: "You can move to a plan with more monthly credits.",
     },
   ],
   finalCtaTitle: "Start delegating today",
   finalCtaSubtitle:
-    "Try AgentCloud free with one agent and 5 messages a day. No card, no commitment.",
+    "Try AgentCloud free with one agent and 5 messages per day total. No card, no commitment.",
   finalCtaPrimary: "Start free",
   finalCtaSecondary: "Talk to us",
   reassurance: ["No card required", "Cancel anytime", "Support in English"],
