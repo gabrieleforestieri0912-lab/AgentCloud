@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { usePathname } from "next/navigation";
 
 export type Theme = "light" | "dark" | "system";
 
@@ -30,6 +31,7 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+ const isLanding = usePathname() === "/";
  const [theme, setThemeState] = useState<Theme>(() => {
  if (typeof window !== "undefined") {
  const s = localStorage.getItem(STORAGE_KEY) as Theme | null;
@@ -38,6 +40,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
  return "light";
  });
  const [resolved, setResolved] = useState<"light" | "dark">(() => {
+ if (isLanding) return "light";
  if (typeof window !== "undefined") {
  const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
  if (s === "system") return getSystemTheme();
@@ -51,40 +54,39 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
  const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "light";
  // eslint-disable-next-line react-hooks/set-state-in-effect
  setThemeState(valid);
- const r = valid === "system" ? getSystemTheme() : valid;
- // eslint-disable-next-line react-hooks/set-state-in-effect
+ const r = isLanding ? "light" : valid === "system" ? getSystemTheme() : valid;
  setResolved(r);
- applyTheme(valid);
+ applyTheme(isLanding ? "light" : valid);
  // Listen system changes when in system mode
  const mql = window.matchMedia("(prefers-color-scheme: light)");
  const onChange = () => {
  if (valid === "system" || localStorage.getItem(STORAGE_KEY) === "system") {
  const sys = mql.matches ? "light" : "dark";
- setResolved(sys);
- applyTheme("system");
+ setResolved(isLanding ? "light" : sys);
+ if (!isLanding) applyTheme("system");
  }
  };
  mql.addEventListener("change", onChange);
  return () => mql.removeEventListener("change", onChange);
- }, []);
+ }, [isLanding]);
 
  const setTheme = useCallback((next: Theme) => {
  setThemeState(next);
  localStorage.setItem(STORAGE_KEY, next);
  const r = next === "system" ? getSystemTheme() : next;
- setResolved(r);
- applyTheme(next);
- }, []);
+ setResolved(isLanding ? "light" : r);
+ applyTheme(isLanding ? "light" : next);
+ }, [isLanding]);
 
- // Re-apply on theme state change (for system toggling)
+ // Keep the landing light without changing the saved preference.
  useEffect(() => {
- applyTheme(theme);
+ applyTheme(isLanding ? "light" : theme);
  // eslint-disable-next-line react-hooks/set-state-in-effect
- setResolved(theme === "system" ? getSystemTheme() : theme);
- }, [theme]);
+ setResolved(isLanding ? "light" : theme === "system" ? getSystemTheme() : theme);
+ }, [theme, isLanding]);
 
  return (
- <ThemeContext.Provider value={{ theme, resolvedTheme: resolved, setTheme }}>
+ <ThemeContext.Provider value={{ theme, resolvedTheme: isLanding ? "light" : resolved, setTheme }}>
  {children}
  </ThemeContext.Provider>
  );

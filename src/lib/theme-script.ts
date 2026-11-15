@@ -5,7 +5,8 @@ export function themeInitScript(): string {
   try {
     const t = localStorage.getItem('${THEME_STORAGE_KEY}') || 'light';
     const sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    const r = t === 'system' ? sys : (t === 'light' || t === 'dark' ? t : 'light');
+    const isLanding = window.location.pathname === '/';
+    const r = isLanding ? 'light' : (t === 'system' ? sys : (t === 'light' || t === 'dark' ? t : 'light'));
     document.documentElement.classList.remove('light','dark');
     document.documentElement.classList.add(r);
     document.documentElement.setAttribute('data-theme', r);
