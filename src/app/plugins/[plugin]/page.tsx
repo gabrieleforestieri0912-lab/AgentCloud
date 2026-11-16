@@ -93,14 +93,14 @@ export default async function PluginDetailPage({
  <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
  {plugin.name}
  </h1>
- <p className="mt-2 text-lg text-neutral-300">{plugin.tagline}</p>
+ <p className="mt-2 text-lg text-[var(--ink-quiet)]">{plugin.tagline}</p>
  <p className="mt-3 max-w-3xl leading-7 text-[var(--ink-muted)]">{plugin.description}</p>
 
  <div className="mt-5 flex flex-wrap items-center gap-2">
- <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">
  {plugin.category}
  </span>
- <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">
  {dict.version} {plugin.version}
  </span>
  <RiskBadge
@@ -211,7 +211,7 @@ export default async function PluginDetailPage({
  <p className="mt-3 text-[10px] font-bold text-[var(--ink-faint)]">
  {dict.chatExamples}
  </p>
- <p className="mt-1 text-sm italic text-neutral-300">
+ <p className="mt-1 text-sm italic text-[var(--ink-quiet)]">
  «{skill.example}»
  </p>
  </>

@@ -86,7 +86,7 @@ export default function SubscribePaywallModal({
  </Link>
  <button
  onClick={onClose}
- className="text-xs font-semibold text-[var(--ink-faint)] hover:text-neutral-300"
+ className="text-xs font-semibold text-[var(--ink-faint)] hover:text-[var(--ink-quiet)]"
  >
  {dict.common.close}
  </button>

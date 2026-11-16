@@ -99,7 +99,7 @@ export default function IntegrationSteps({
  </span>
  </div>
 
- <p className="mt-2 text-sm leading-6 text-neutral-300">{guide?.whatItDoes ?? description}</p>
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-quiet)]">{guide?.whatItDoes ?? description}</p>
 
  {/* Usata da N competenze: collega questa card al catalogo Competenze,
  così l'utente vede subito il valore dell'integrazione. */}
@@ -140,7 +140,7 @@ export default function IntegrationSteps({
  <p className="text-xs font-bold text-[var(--ink-muted)]">
  Passo {stepNum} · {s.title}
  </p>
- <p className="mt-0.5 text-sm leading-5 text-neutral-200">{s.desc}</p>
+ <p className="mt-0.5 text-sm leading-5 text-[var(--ink-emphasis)]">{s.desc}</p>
  </div>
  </li>
  );

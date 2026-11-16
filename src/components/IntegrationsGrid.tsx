@@ -198,7 +198,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="inline-flex items-center gap-1 rounded-full surface-tint px-2.5 py-1 font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="inline-flex items-center gap-1 rounded-full surface-tint px-2.5 py-1 font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  <X size={12} aria-hidden="true" />
  {ig.clearFilters}
@@ -230,7 +230,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="mt-3 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="mt-3 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  {ig.clearFilters}
  </button>

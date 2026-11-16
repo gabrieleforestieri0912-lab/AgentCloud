@@ -146,7 +146,7 @@ export default function AccountMenu({
  const initial = displayName ? displayName[0].toUpperCase() : "G";
 
  const itemBase =
- "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold text-neutral-200 transition-colors hover:surface-white-faint hover:text-white cursor-pointer";
+ "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold text-[var(--ink-emphasis)] transition-colors hover:surface-white-faint hover:text-white cursor-pointer";
  const iconBase = "shrink-0 text-neutral-400";
 
  return (
@@ -365,7 +365,7 @@ export default function AccountMenu({
  <div className="flex items-center justify-between px-3 py-1">
  <div className="flex items-center gap-3">
  <Sun size={18} className={iconBase} />
- <span className="text-sm font-semibold text-neutral-200">Aspetto</span>
+ <span className="text-sm font-semibold text-[var(--ink-emphasis)]">Aspetto</span>
  </div>
 
  {/* Controlli modalità tema (Sole / Luna / Schermo) */}
@@ -498,7 +498,7 @@ export default function AccountMenu({
  } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-[14px] font-semibold text-neutral-300 transition-colors hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
+ className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-[14px] font-semibold text-[var(--ink-quiet)] transition-colors hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
  >
  <LogOut size={18} className="text-[var(--ink-muted)] hover:text-red-300" aria-hidden />
  <span className="flex-1 truncate">Esci</span>

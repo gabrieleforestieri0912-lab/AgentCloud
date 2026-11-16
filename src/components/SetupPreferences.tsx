@@ -118,7 +118,7 @@ export default function SetupPreferences({
  {/* Tono + lingua + rifai onboarding */}
  <div className="space-y-5">
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{copy.settings.chat.tone}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{copy.settings.chat.tone}</span>
  <select
  value={tone}
  onChange={(e) => handleTone(e.target.value)}
@@ -131,7 +131,7 @@ export default function SetupPreferences({
  </select>
  </label>
  <label className="block">
- <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-neutral-300">
+ <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)]">
  <Languages size={13} className="text-[var(--ink-faint)]" />
  {copy.settings.chat.language}
  </span>

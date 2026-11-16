@@ -19,7 +19,7 @@ export default function InlineCartCard({ slug }: { slug: string }) {
  <CheckCircle2 size={14} className="shrink-0" aria-hidden />
  {name} nel carrello{price ? ` · ${price}` : ""}
  </p>
- <p className="mt-1 text-[13px] leading-relaxed text-neutral-300">
+ <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-quiet)]">
  L&apos;agente lo ha aggiunto su tua richiesta. Completa l&apos;acquisto quando vuoi.
  </p>
  <Link

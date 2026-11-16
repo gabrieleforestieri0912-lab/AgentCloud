@@ -174,7 +174,7 @@ export default function DashboardSkills({
  <p className="text-xs font-semibold text-[var(--ink-muted)]">
  {dict.tokens}
  </p>
- <p className="text-sm font-bold text-neutral-300">
+ <p className="text-sm font-bold text-[var(--ink-quiet)]">
  {skill.tokens.toLocaleString("it-IT")}
  </p>
  </div>

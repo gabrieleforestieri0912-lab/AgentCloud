@@ -155,21 +155,21 @@ export default function NotFound() {
  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
  <Link
  href="/agents"
- className="flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <Store size={14} className="text-brand-400" />
  {copy.agentsBtn}
  </Link>
  <Link
  href="/#pricing"
- className="flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <CreditCard size={14} className="text-emerald-400" />
  {copy.pricingBtn}
  </Link>
  <Link
  href="/dashboard"
- className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-neutral-300 transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <ArrowLeft size={14} className="text-purple-400" />
  Dashboard

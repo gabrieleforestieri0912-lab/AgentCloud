@@ -327,7 +327,7 @@ export default function DashboardSection() {
  </span>
  {/* Esecuzioni (con mini barra di utilizzo) */}
  <div className="order-last w-full sm:order-none sm:w-auto sm:min-w-[96px]">
- <p className="text-sm font-semibold text-neutral-300 whitespace-nowrap">
+ <p className="text-sm font-semibold text-[var(--ink-quiet)] whitespace-nowrap">
  {runs}
  </p>
  <div className="mt-1 hidden h-1 w-full overflow-hidden rounded-full surface-tint sm:block">
@@ -396,7 +396,7 @@ export default function DashboardSection() {
  >
  {time}
  </p>
- <p className="mt-0.5 text-[13px] font-medium leading-4 text-neutral-300">
+ <p className="mt-0.5 text-[13px] font-medium leading-4 text-[var(--ink-quiet)]">
  {text}
  </p>
  </div>

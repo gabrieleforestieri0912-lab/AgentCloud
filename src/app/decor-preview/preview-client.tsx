@@ -126,7 +126,7 @@ export default function DecorPreviewClient() {
             ].map((chip) => (
               <span
                 key={chip.label}
-                className="decor-anim-drift absolute rounded-full border border-line surface-glass-80 px-3 py-1.5 text-[11px] font-semibold text-neutral-300 backdrop-blur-sm"
+                className="decor-anim-drift absolute rounded-full border border-line surface-glass-80 px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-quiet)] backdrop-blur-sm"
                 style={{ insetInlineStart: chip.x, top: chip.y, animationDelay: chip.delay }}
               >
                 {chip.label}

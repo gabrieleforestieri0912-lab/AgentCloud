@@ -197,7 +197,7 @@ export default function HowItWorksSection() {
                           resto. Da desktop la descrizione accompagna il passo. */}
                       <p
                         className={`mt-2 hidden text-sm leading-6 transition-colors sm:mt-3 lg:block ${
-                          isActive ? "text-neutral-300" : "text-neutral-400"
+                          isActive ? "text-[var(--ink-quiet)]" : "text-neutral-400"
                         }`}
                       >
                         {desc}
@@ -360,7 +360,7 @@ function ConnectMock() {
           key={name}
           className="flex items-center gap-2.5 rounded-lg border border-line-hair surface-tint-faint px-3 py-2.5"
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md surface-tint-muted text-neutral-300">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md surface-tint-muted text-[var(--ink-quiet)]">
             <Icon size={15} />
           </span>
           <span className="flex-1 truncate text-[11px] font-semibold text-[var(--ink)]">

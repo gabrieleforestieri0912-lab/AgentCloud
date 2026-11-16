@@ -139,7 +139,7 @@ export default function ResetPasswordPage() {
  ) : (
  <form onSubmit={handleSubmit} className="space-y-4">
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">
  {r.newPassword}
  </span>
  <div className="relative">

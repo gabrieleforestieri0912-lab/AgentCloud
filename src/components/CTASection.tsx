@@ -18,8 +18,8 @@ export default function CTASection() {
       id="cta"
       className="relative isolate overflow-hidden px-4 py-16 sm:py-20 sm:px-6 lg:px-8"
     >
-      {/* Banda scura in entrambi i temi: nero → blu notte, con il fascio di
-          luce ciano dall'alto, la costellazione di nodi e la grana. Tutto a
+      {/* La banda usa il celeste della landing e mantiene la costellazione
+          di nodi e la grana come dettagli di sfondo. Tutto a
           `-z-10` dentro la sezione `isolate`: sotto ogni testo e pulsante,
           mai sopra, e nessuno strato riceve click. */}
       <div aria-hidden="true" className="decor-band absolute inset-0 -z-10" />

@@ -57,7 +57,7 @@ export default function UseCasesSection() {
  <p className="mt-2 text-xs font-bold text-[var(--ink-muted)]">{c.agent}</p>
  <ul className="mt-2 grid grid-cols-2 gap-1.5">
  {c.tasks.map((task) => (
- <li key={task} className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">{task}</li>
+ <li key={task} className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">{task}</li>
  ))}
  </ul>
  <Link href={hrefFor(idx, c.agent)} className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-400 hover:text-brand-300">{uc.tryAgent} <ArrowRight size={12} /></Link>

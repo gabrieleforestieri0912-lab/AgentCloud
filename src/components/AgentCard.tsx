@@ -125,7 +125,7 @@ export default function AgentCard({
  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15">
  <CheckCircle2 size={12} className="text-emerald-400" />
  </span>
- <span className="font-semibold text-neutral-200">{task}</span>
+ <span className="font-semibold text-[var(--ink-emphasis)]">{task}</span>
  </div>
  ))}
  </div>

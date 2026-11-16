@@ -63,7 +63,7 @@ export default async function DocsIndexPage() {
  Autonomous Agents
  </span>
  </h1>
- <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
+ <p className="mt-4 text-base sm:text-lg text-[var(--ink-quiet)] leading-relaxed max-w-2xl">
  Everything you need to automate your company operations, orchestrate
  human-in-the-loop approvals, and link your business apps without writing code.
  </p>

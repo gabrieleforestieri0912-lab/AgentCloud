@@ -3508,7 +3508,7 @@ export default function ChatInterface({
  className="h-4 w-4 shrink-0"
  />
  )}
- <span className="truncate text-[12px] font-semibold text-neutral-300">
+ <span className="truncate text-[12px] font-semibold text-[var(--ink-quiet)]">
  {activeAgent ? activeAgentDisplayName : dict.chat.assistantName}
  </span>
  <ChevronDown size={11} className="shrink-0 text-[var(--ink-faint)]" />
@@ -3658,7 +3658,7 @@ export default function ChatInterface({
  return (
  <div className="ms-7 flex flex-wrap gap-1">
  {proj && (
- <span className="inline-flex items-center gap-1 rounded-full surface-tint-muted px-2 py-0.5 text-[10px] font-bold text-neutral-300">
+ <span className="inline-flex items-center gap-1 rounded-full surface-tint-muted px-2 py-0.5 text-[10px] font-bold text-[var(--ink-quiet)]">
  <Folder size={8} />
  {proj.name}
  </span>
@@ -3986,7 +3986,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); toggleConversationPin(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Pin size={12} className={conv.pinned ? "text-brand-400" : ""} fill={conv.pinned ? "currentColor" : "none"} />
  {conv.pinned ? dict.chat.unpinFromTop : dict.chat.pinToTop}
@@ -3994,7 +3994,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); startRename(conv.id, conv.title); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Pencil size={12} />
  {dict.chat.rename}
@@ -4002,7 +4002,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); handleArchive(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  {conv.archived_at ? <RotateCcw size={12} /> : <Archive size={12} />}
  {conv.archived_at ? dict.chat.restore : dict.chat.archiveAction}
@@ -4013,7 +4013,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); openShare(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Share2 size={12} />
  {dict.chat.shareConversation}
@@ -4031,7 +4031,7 @@ export default function ChatInterface({
  key={p.id}
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, conv.projectId === p.id ? undefined : p.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Folder size={12} className={conv.projectId === p.id ? "text-brand-400" : ""} />
  <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
@@ -4043,7 +4043,7 @@ export default function ChatInterface({
  <button
  role="menuitem"
  onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, undefined); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <Folder size={12} />
  {dict.chat.removeFromProject}
@@ -4171,7 +4171,7 @@ export default function ChatInterface({
  data-onboard="mobile-menu"
  aria-label={dict.chat.openSidebar}
  title={dict.chat.openSidebar}
- className="lg:hidden touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="lg:hidden touch-target flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Menu size={18} />
  </button>
@@ -4526,7 +4526,7 @@ export default function ChatInterface({
  setChatsFilter(opt.id);
  setChatsFilterOpen(false);
  }}
- className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {opt.label}
  {chatsFilter === opt.id && <Check size={12} className="text-brand-400" />}
@@ -4594,7 +4594,7 @@ export default function ChatInterface({
  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm transition-colors ${
  selected
  ? "border border-brand-500/40 bg-brand-500/10 text-white"
- : "border border-transparent text-neutral-300 hover:surface-tint-hair-hover hover:text-white"
+ : "border border-transparent text-[var(--ink-quiet)] hover:surface-tint-hair-hover hover:text-white"
  }`}
  >
  {chatsSelectMode ? (
@@ -4816,7 +4816,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
+ className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-[var(--ink-quiet)] shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4827,7 +4827,7 @@ export default function ChatInterface({
  <button
  key={chip.label}
  onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-neutral-300 shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
+ className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-[var(--ink-quiet)] shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
  >
  {chip.label}
  </button>
@@ -4872,7 +4872,7 @@ export default function ChatInterface({
  />
  )}
  <span className="min-w-0 text-start">
- <span className="block truncate font-bold text-neutral-200">
+ <span className="block truncate font-bold text-[var(--ink-emphasis)]">
  {msg.addedAgent
  ? t(dict.chat.agentJoinedTitle, { name: toName })
  : t(dict.chat.nowChattingWith, { name: toName })}
@@ -4936,7 +4936,7 @@ export default function ChatInterface({
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
  ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-line backdrop-blur-md"
- : "text-neutral-200"
+ : "text-[var(--ink-emphasis)]"
  }`}
  >
  {msg.role === "assistant" ? (
@@ -5283,7 +5283,7 @@ export default function ChatInterface({
  <button
  type="button"
  onClick={denyPending}
- className="rounded-full surface-tint-soft px-3 py-1 text-xs font-bold text-neutral-200 hover:surface-tint-bold-hover"
+ className="rounded-full surface-tint-soft px-3 py-1 text-xs font-bold text-[var(--ink-emphasis)] hover:surface-tint-bold-hover"
  >
  {dict.chat.activity.toolApprovalDeny}
  </button>
@@ -5307,7 +5307,7 @@ export default function ChatInterface({
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
  exit={{ opacity: 0, y: 8 }}
- className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-line surface-sunken-95 text-neutral-300 shadow-xl shadow-black/40 backdrop-blur transition-colors hover:surface-hover-chip hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="absolute bottom-full start-1/2 z-sticky mb-2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-line surface-sunken-95 text-[var(--ink-quiet)] shadow-xl shadow-black/40 backdrop-blur transition-colors hover:surface-hover-chip hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  <ArrowDown size={16} />
  </motion.button>
@@ -5399,7 +5399,7 @@ export default function ChatInterface({
  <div className="mt-4 space-y-2">
  <div className="flex items-center gap-2 rounded-xl border border-line surface-tint px-3 py-2">
  <Link2 size={14} className="shrink-0 text-[var(--ink-faint)]" />
- <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">
+ <span className="min-w-0 flex-1 truncate text-xs text-[var(--ink-quiet)]">
  {shareUrlFor(conv.shareToken)}
  </span>
  </div>
@@ -5616,7 +5616,7 @@ export default function ChatInterface({
  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-start text-sm transition-colors ${
  conv.id === activeId
  ? "surface-tint-muted text-white"
- : "text-neutral-300 hover:surface-tint-quiet-hover hover:text-white"
+ : "text-[var(--ink-quiet)] hover:surface-tint-quiet-hover hover:text-white"
  }`}
  >
  <MessageSquare

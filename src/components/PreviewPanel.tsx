@@ -110,7 +110,7 @@ function CodeView({ language, content, wrap }: { language?: string; content: str
  })
  }
  aria-label={dict.chat.files.copy}
- className="inline-flex items-center gap-1.5 rounded-md border border-line surface-tint px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-md border border-line surface-tint px-2 py-1 text-[11px] font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
  {copied ? dict.chat.files.copied : dict.chat.files.copy}
@@ -175,7 +175,7 @@ function CsvView({ content }: { content: string }) {
  <button
  type="button"
  onClick={() => setSort((s) => (s?.col === i ? { col: i, asc: !s.asc } : { col: i, asc: true }))}
- className="flex w-full items-center gap-1 border-b border-line px-3 py-2 font-bold text-neutral-300 transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex w-full items-center gap-1 border-b border-line px-3 py-2 font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <span className="truncate">{header}</span>
  <ArrowDownUp size={10} className={sort?.col === i ? "text-brand-300" : "text-neutral-600"} />
@@ -188,7 +188,7 @@ function CsvView({ content }: { content: string }) {
  {rows.map((row, r) => (
  <tr key={r} className="border-b border-line-hair last:border-0 hover:surface-tint-quiet-hover">
  {row.map((cell, c) => (
- <td key={c} className="px-3 py-1.5 align-top text-neutral-300">
+ <td key={c} className="px-3 py-1.5 align-top text-[var(--ink-quiet)]">
  {cell}
  </td>
  ))}
@@ -203,7 +203,7 @@ function CsvView({ content }: { content: string }) {
 /** Markdown → anteprima formattata; il parser di progetto non esegue HTML. */
 function MarkdownView({ content }: { content: string }) {
  return (
- <div className="text-sm leading-relaxed text-neutral-200">
+ <div className="text-sm leading-relaxed text-[var(--ink-emphasis)]">
  <MarkdownText text={content} />
  </div>
  );
@@ -298,7 +298,7 @@ function SvgView({ content }: { content: string }) {
 
 function TextView({ content }: { content: string }) {
  return (
- <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-neutral-200">
+ <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-[var(--ink-emphasis)]">
  {content}
  </pre>
  );
@@ -557,7 +557,7 @@ export default function PreviewPanel({
  type="button"
  onClick={onClose}
  aria-label={labels.back}
- className="-ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] lg:hidden"
+ className="-ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line surface-tint text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] lg:hidden"
  >
  <ChevronLeft size={15} />
  </button>
@@ -576,7 +576,7 @@ export default function PreviewPanel({
 
  <div className="flex shrink-0 items-center gap-1">
  {record.versions.length > 1 && (
- <label className="flex items-center gap-1 rounded-full border border-line surface-tint px-2 py-1 text-[11px] text-neutral-300">
+ <label className="flex items-center gap-1 rounded-full border border-line surface-tint px-2 py-1 text-[11px] text-[var(--ink-quiet)]">
  <span className="sr-only">{labels.updated}</span>
  <select
  value={version}
@@ -602,7 +602,7 @@ export default function PreviewPanel({
  onClick={() => void copy()}
  aria-label={labels.copy}
  title={labels.copy}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
  </button>
@@ -633,7 +633,7 @@ export default function PreviewPanel({
  aria-label={labels.edit}
  title={labels.edit}
  aria-pressed={editing}
- className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${editing ? "border-brand-500 bg-brand-500/15 text-[var(--ink)]" : "border-line surface-tint text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)]"}`}
+ className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${editing ? "border-brand-500 bg-brand-500/15 text-[var(--ink)]" : "border-line surface-tint text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"}`}
  >
  <Pencil size={14} />
  </button>
@@ -644,7 +644,7 @@ export default function PreviewPanel({
  onClick={() => downloadTextFile(record.name, content, record.type)}
  aria-label={`${labels.download}: ${record.name}`}
  title={labels.download}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Download size={14} />
  </button>
@@ -656,7 +656,7 @@ export default function PreviewPanel({
  aria-label={labels.downloadAs}
  aria-expanded={menuOpen}
  title={labels.downloadAs}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <MoreHorizontal size={14} />
  </button>
@@ -675,7 +675,7 @@ export default function PreviewPanel({
  key={format}
  type="button"
  onClick={() => downloadAs(format)}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-[var(--ink-emphasis)] transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <Download size={12} className="text-[var(--ink-faint)]" />
  {exportFileName(record, format)}
@@ -699,7 +699,7 @@ export default function PreviewPanel({
  );
  setMenuOpen(false);
  }}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-neutral-200 transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-[var(--ink-emphasis)] transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <Check size={12} className="text-[var(--ink-faint)]" />
  {provider === "google-drive"
@@ -720,7 +720,7 @@ export default function PreviewPanel({
  onClick={onClose}
  aria-label={labels.close}
  title={labels.close}
- className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={14} />
  </button>
@@ -801,7 +801,7 @@ export default function PreviewPanel({
  onChange={(e) => setDraft(e.target.value)}
  spellCheck={false}
  aria-label={labels.edit}
- className="min-h-64 flex-1 rounded-xl border border-line surface-base p-3 font-mono text-xs leading-relaxed text-neutral-200 outline-none focus:border-brand-500/60"
+ className="min-h-64 flex-1 rounded-xl border border-line surface-base p-3 font-mono text-xs leading-relaxed text-[var(--ink-emphasis)] outline-none focus:border-brand-500/60"
  />
  <div className="flex shrink-0 gap-2">
  <button
@@ -822,7 +822,7 @@ export default function PreviewPanel({
  setEditing(false);
  setDraft(null);
  }}
- className="rounded-full surface-tint-soft px-4 py-2 text-xs font-bold text-neutral-200 hover:surface-tint-bold-hover"
+ className="rounded-full surface-tint-soft px-4 py-2 text-xs font-bold text-[var(--ink-emphasis)] hover:surface-tint-bold-hover"
  >
  {labels.cancel}
  </button>

@@ -122,7 +122,7 @@ export default function ExportReportButton({
  className={
  floating
  ? "inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line surface-tint-hair text-neutral-400 transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50 shadow-lg shadow-black/20 backdrop-blur-sm"
- : "inline-flex items-center gap-1.5 rounded-lg border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50"
+ : "inline-flex items-center gap-1.5 rounded-lg border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50"
  }
  title={dict.dashboardExportBar.exportPdf}
  >
@@ -143,7 +143,7 @@ export default function ExportReportButton({
  className={
  floating
  ? "inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line surface-tint-hair text-neutral-400 transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50 shadow-lg shadow-black/20 backdrop-blur-sm"
- : "inline-flex items-center gap-1.5 rounded-lg border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50"
+ : "inline-flex items-center gap-1.5 rounded-lg border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50"
  }
  title={dict.dashboardExportBar.exportLookerTitle}
  >

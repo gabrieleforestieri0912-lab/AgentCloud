@@ -288,7 +288,7 @@ function CodeBlock({
  type="button"
  onClick={() => void handleCopy()}
  aria-label={dict.common.copy}
- className="inline-flex items-center gap-1.5 rounded-md border border-line surface-tint px-2 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-md border border-line surface-tint px-2 py-1 text-[11px] font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copied ? (
  <Check size={11} className="text-emerald-400" />
@@ -323,7 +323,7 @@ function CodeBlock({
  onClick={() => openSuggestion(i)}
  aria-label={dict.common.codeSuggestPlaceholder}
  title={dict.common.codeSuggestPlaceholder}
- className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-line surface-sunken text-neutral-300 shadow-md transition-colors hover:bg-brand-500 hover:text-[var(--ink)]"
+ className="absolute top-1/2 -translate-y-1/2 flex h-4 w-4 items-center justify-center rounded border border-line surface-sunken text-[var(--ink-quiet)] shadow-md transition-colors hover:bg-brand-500 hover:text-[var(--ink)]"
  style={{ insetInlineStart: 3 }}
  >
  <ArrowUp size={9} />
@@ -430,7 +430,7 @@ function Block({
  <td
  key={c}
  style={{ textAlign: aligns[c] ?? "left" }}
- className={`border-b border-line-hair px-3 py-2 text-neutral-200 last:border-b-0 ${alignCls(aligns[c] ?? "left")}`}
+ className={`border-b border-line-hair px-3 py-2 text-[var(--ink-emphasis)] last:border-b-0 ${alignCls(aligns[c] ?? "left")}`}
  >
  <Inline segments={cell} />
  </td>

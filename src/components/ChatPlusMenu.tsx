@@ -180,7 +180,7 @@ function MenuPanel({
  item.onSelect();
  onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:surface-tint-soft-hover"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
@@ -202,7 +202,7 @@ function MenuPanel({
  aria-expanded={open}
  onClick={() => setOpenSubmenu(open ? null : item.id)}
  onMouseEnter={() => setOpenSubmenu(item.id)}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:surface-tint-soft-hover"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
@@ -236,7 +236,7 @@ function MenuPanel({
  item.onSelect();
  if (!item.keepOpen) onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-neutral-200 transition-colors hover:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-40"
+ className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-40"
  >
  <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
  {item.icon}
@@ -654,7 +654,7 @@ export default function ChatPlusMenu({
  setRepoError(null);
  setRepoFormOpen(false);
  }}
- className="rounded-lg px-3 py-1.5 text-[12px] text-neutral-300 hover:surface-tint-soft-hover"
+ className="rounded-lg px-3 py-1.5 text-[12px] text-[var(--ink-quiet)] hover:surface-tint-soft-hover"
  >
  {labels.cancel}
  </button>

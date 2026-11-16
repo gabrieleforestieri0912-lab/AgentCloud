@@ -127,7 +127,7 @@ export default async function DocDetailPage({
  </>
  )}
  <ChevronRight size={12} className="text-neutral-600" />
- <span className="text-neutral-200 font-medium line-clamp-1">
+ <span className="text-[var(--ink-emphasis)] font-medium line-clamp-1">
  {page.title}
  </span>
  </nav>
@@ -137,7 +137,7 @@ export default async function DocDetailPage({
  <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">
  {page.title}
  </h1>
- <p className="mt-3 text-base sm:text-lg text-neutral-300 leading-relaxed">
+ <p className="mt-3 text-base sm:text-lg text-[var(--ink-quiet)] leading-relaxed">
  {page.description}
  </p>
  </header>

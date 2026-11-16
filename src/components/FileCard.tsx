@@ -176,7 +176,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  e.stopPropagation();
  onRetry(record);
  }}
- className="shrink-0 inline-flex items-center gap-1 rounded-full border border-line surface-tint px-2.5 py-1 text-[11px] font-bold text-neutral-200 transition-colors hover:surface-tint-soft-hover"
+ className="shrink-0 inline-flex items-center gap-1 rounded-full border border-line surface-tint px-2.5 py-1 text-[11px] font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover"
  >
  <RefreshCw size={11} />
  {labels.retry}
@@ -188,7 +188,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  onClick={handleDownload}
  disabled={streaming}
  aria-label={`${labels.download}: ${record.name}`}
- className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40"
+ className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40"
  >
  {downloaded ? <Check size={14} className="text-emerald-400" /> : <Download size={14} />}
  </button>

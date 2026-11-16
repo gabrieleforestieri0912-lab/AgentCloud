@@ -489,10 +489,10 @@ export default function NotificationBell({ className }: { className?: string } =
  >
  <ActionIcon kind={n.kind} />
  <span className="min-w-0 flex-1">
- <span className="block text-sm leading-5 text-neutral-300">
+ <span className="block text-sm leading-5 text-[var(--ink-quiet)]">
  {actionMessage(n)}
  {n.count > 1 && (
- <span className="ms-1.5 rounded-full surface-tint-soft px-1.5 py-0.5 text-[10px] font-bold text-neutral-200">
+ <span className="ms-1.5 rounded-full surface-tint-soft px-1.5 py-0.5 text-[10px] font-bold text-[var(--ink-emphasis)]">
  ×{n.count}
  </span>
  )}
@@ -536,7 +536,7 @@ export default function NotificationBell({ className }: { className?: string } =
  <AlertTriangle size={15} />
  )}
  </span>
- <span className="min-w-0 text-sm leading-5 text-neutral-300">
+ <span className="min-w-0 text-sm leading-5 text-[var(--ink-quiet)]">
  {subscriptionMessage(n)}
  </span>
  </Link>
@@ -565,7 +565,7 @@ export default function NotificationBell({ className }: { className?: string } =
  className="flex items-start gap-3 rounded-xl border border-line surface-glass-95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
  >
  <ActionIcon kind={n.kind} />
- <span className="min-w-0 flex-1 text-sm leading-5 text-neutral-200">
+ <span className="min-w-0 flex-1 text-sm leading-5 text-[var(--ink-emphasis)]">
  {actionMessage(n)}
  {n.count > 1 && <span className="ms-1.5 text-xs font-bold text-[var(--ink-muted)]">×{n.count}</span>}
  </span>

@@ -162,7 +162,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
         </div>
         <a
           href="/docs/skills"
-          className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3.5 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3.5 py-1.5 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
         >
           {dict.templateDownload}
         </a>
@@ -181,7 +181,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
             className={`rounded-full px-4 py-2 text-xs font-bold transition-colors ${
               mode === value
                 ? "bg-brand-500 text-[var(--ink)]"
-                : "border border-line surface-sunken text-neutral-300 hover:surface-hover-chip"
+                : "border border-line surface-sunken text-[var(--ink-quiet)] hover:surface-hover-chip"
             }`}
           >
             {value === "create" ? dict.createTab : dict.uploadTab}
@@ -371,7 +371,7 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
               <Eye size={11} />
               {dict.uploadPreview}
             </p>
-            <p className="mt-1 text-sm leading-6 text-neutral-300">{state.skill.description}</p>
+            <p className="mt-1 text-sm leading-6 text-[var(--ink-quiet)]">{state.skill.description}</p>
           </div>
           {state.files.length > 0 && (
             <div className="mt-3">

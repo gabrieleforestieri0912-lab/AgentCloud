@@ -308,7 +308,7 @@ export default function SettingsDialog({
  <Icon size={16} />
  </span>
  <span className="min-w-0 flex-1">
- <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-neutral-200"}`}>
+ <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-[var(--ink-emphasis)]"}`}>
  {label}
  </span>
  <span className="block text-xs text-[var(--ink-faint)]">{desc}</span>
@@ -336,7 +336,7 @@ export default function SettingsDialog({
  className={`flex items-center justify-between gap-2 rounded-xl border p-3 text-start text-sm font-bold transition-colors ${
  active
  ? "border-brand-500 bg-brand-500/10 text-white"
- : "border-line-hair surface-sunken text-neutral-300 hover:surface-hover-chip-soft"
+ : "border-line-hair surface-sunken text-[var(--ink-quiet)] hover:surface-hover-chip-soft"
  }`}
  >
  <span className="min-w-0 truncate">
@@ -393,7 +393,7 @@ export default function SettingsDialog({
  const enabled = notifPrefs[cat] !== false;
  return (
  <div key={cat} className="flex items-center justify-between gap-2 py-1.5">
- <span className="min-w-0 truncate text-xs font-bold text-neutral-300">
+ <span className="min-w-0 truncate text-xs font-bold text-[var(--ink-quiet)]">
  {dict.notifications.cats[cat] ?? cat}
  </span>
  <button

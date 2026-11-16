@@ -51,7 +51,7 @@ export default function DocTableOfContents({
  className={`block py-1 transition-colors ${
  activeId === heading.id
  ? "text-brand-400 font-semibold"
- : "text-neutral-400 hover:text-neutral-200"
+ : "text-neutral-400 hover:text-[var(--ink-emphasis)]"
  }`}
  >
  {heading.title}
@@ -66,7 +66,7 @@ export default function DocTableOfContents({
  {/* Mobile Collapsible Details */}
  <div className="lg:hidden my-6 rounded-xl border border-line surface-tint p-4">
  <details className="group">
- <summary className="flex cursor-pointer items-center justify-between text-xs font-bold text-neutral-300">
+ <summary className="flex cursor-pointer items-center justify-between text-xs font-bold text-[var(--ink-quiet)]">
  <span className="flex items-center gap-2">
  <List size={14} className="text-brand-400" />
  <span>On this page</span>

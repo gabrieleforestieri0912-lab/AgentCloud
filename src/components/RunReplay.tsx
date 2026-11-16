@@ -87,7 +87,7 @@ export default function RunReplay({
  onClick={() => goto(Math.max(0, index - 1))}
  disabled={index === 0}
  aria-label={t.prevStep}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-[var(--ink-quiet)] hover:surface-tint-muted-hover disabled:opacity-30"
  >
  <ChevronLeft size={15} />
  </button>
@@ -100,7 +100,7 @@ export default function RunReplay({
  aria-label={`${t.stepOf} ${index + 1} / ${steps.length}`}
  className="h-1.5 flex-1 accent-brand-500"
  />
- <span className="shrink-0 rounded-full surface-tint-muted px-3 py-1 text-xs font-semibold text-neutral-300">
+ <span className="shrink-0 rounded-full surface-tint-muted px-3 py-1 text-xs font-semibold text-[var(--ink-quiet)]">
  {t.stepOf} {index + 1} / {steps.length}
  </span>
  <button
@@ -111,7 +111,7 @@ export default function RunReplay({
  }}
  disabled={index === last}
  aria-label={t.nextStep}
- className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-neutral-300 hover:surface-tint-muted-hover disabled:opacity-30"
+ className="flex h-9 w-9 items-center justify-center rounded-full border border-line-fine text-[var(--ink-quiet)] hover:surface-tint-muted-hover disabled:opacity-30"
  >
  <ArrowRight size={15} />
  </button>
@@ -125,7 +125,7 @@ export default function RunReplay({
  {step.tipo}
  </span>
  {step.tool_name && (
- <code className="rounded surface-tint-muted px-2 py-0.5 font-mono text-neutral-300">
+ <code className="rounded surface-tint-muted px-2 py-0.5 font-mono text-[var(--ink-quiet)]">
  {step.tool_name}
  </code>
  )}
@@ -138,12 +138,12 @@ export default function RunReplay({
  </div>
 
  {step.input && Object.keys(step.input).length > 0 && (
- <pre className="mt-3 overflow-x-auto rounded-xl surface-tint-hair p-3 text-xs text-neutral-300">
+ <pre className="mt-3 overflow-x-auto rounded-xl surface-tint-hair p-3 text-xs text-[var(--ink-quiet)]">
  {JSON.stringify(step.input, null, 2)}
  </pre>
  )}
  {step.output && (
- <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl surface-tint-hair p-3 text-xs text-neutral-300">
+ <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl surface-tint-hair p-3 text-xs text-[var(--ink-quiet)]">
  {step.output}
  </pre>
  )}
@@ -161,7 +161,7 @@ export default function RunReplay({
  className={`h-7 rounded-lg border px-2 text-[11px] font-semibold ${
  i === index
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-line text-neutral-500 hover:text-neutral-300"
+ : "border-line text-neutral-500 hover:text-[var(--ink-quiet)]"
  }`}
  >
  {i + 1}
@@ -176,7 +176,7 @@ export default function RunReplay({
  <p className="mt-2 text-xs text-neutral-600" aria-hidden>
  <ArrowLeft size={10} className="inline" /> / <ArrowRight size={10} className="inline" /> —
  usa le frecce per navigare ·{" "}
- <Link href="/dashboard/runs" className="text-[var(--ink-faint)] underline hover:text-neutral-300">
+ <Link href="/dashboard/runs" className="text-[var(--ink-faint)] underline hover:text-[var(--ink-quiet)]">
  {t.title}
  </Link>
  </p>

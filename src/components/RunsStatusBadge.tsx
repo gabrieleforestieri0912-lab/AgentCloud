@@ -6,7 +6,7 @@ import type { AgentRunStatus } from "@/types/agents-db";
  */
 
 const STYLES: Record<AgentRunStatus, string> = {
- queued: "bg-neutral-500/15 text-neutral-300",
+ queued: "bg-neutral-500/15 text-[var(--ink-quiet)]",
  running: "bg-brand-500/15 text-brand-300",
  waiting_approval: "bg-amber-500/15 text-amber-300",
  succeeded: "bg-emerald-500/15 text-emerald-300",

@@ -44,7 +44,7 @@ export default async function RunsPage() {
 
  {runs.length === 0 ? (
  <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
- <p className="text-sm font-semibold text-neutral-300">{t.empty}</p>
+ <p className="text-sm font-semibold text-[var(--ink-quiet)]">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
  ) : (
@@ -80,22 +80,22 @@ export default async function RunsPage() {
  <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[var(--ink-muted)]">
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.tokens}:</dt>
- <dd className="text-neutral-300">
+ <dd className="text-[var(--ink-quiet)]">
  {run.input_tokens ?? 0} ▲ {run.output_tokens ?? 0} ▼
  </dd>
  </div>
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.credits}:</dt>
- <dd className="text-neutral-300">{run.crediti_usati}</dd>
+ <dd className="text-[var(--ink-quiet)]">{run.crediti_usati}</dd>
  </div>
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.toolCalls}:</dt>
- <dd className="text-neutral-300">{run.tool_calls ?? 0}</dd>
+ <dd className="text-[var(--ink-quiet)]">{run.tool_calls ?? 0}</dd>
  </div>
  {run.started_at && (
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.started}:</dt>
- <dd className="text-neutral-300">
+ <dd className="text-[var(--ink-quiet)]">
  {new Date(run.started_at).toLocaleString(locale)}
  </dd>
  </div>

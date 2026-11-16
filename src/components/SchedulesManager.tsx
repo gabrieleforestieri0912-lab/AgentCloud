@@ -279,7 +279,7 @@ export default function SchedulesManager({
  {(notice) && (
  <div
  role="status"
- className="mb-4 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-neutral-200"
+ className="mb-4 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-[var(--ink-emphasis)]"
  >
  {notice}
  </div>
@@ -409,7 +409,7 @@ export default function SchedulesManager({
  <Clock size={13} /> {t.previewTitle}
  </p>
  {preview.length > 0 ? (
- <ol className="mt-2 space-y-1 text-sm text-neutral-300">
+ <ol className="mt-2 space-y-1 text-sm text-[var(--ink-quiet)]">
  {preview.map((iso, index) => (
  <li key={iso} className={index === 0 ? "font-semibold text-brand-300" : ""}>
  {formatIso(iso, locale)}
@@ -425,7 +425,7 @@ export default function SchedulesManager({
  <button
  type="button"
  onClick={closeForm}
- className="rounded-full border border-line-fine px-4 py-2.5 text-sm font-semibold text-neutral-300 hover:surface-tint-hair-hover"
+ className="rounded-full border border-line-fine px-4 py-2.5 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hair-hover"
  >
  {t.cancel}
  </button>
@@ -444,7 +444,7 @@ export default function SchedulesManager({
  {schedules.length === 0 && !formOpen ? (
  <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
  <CalendarClock size={28} className="mx-auto text-neutral-600" aria-hidden />
- <p className="mt-4 text-sm font-semibold text-neutral-300">{t.empty}</p>
+ <p className="mt-4 text-sm font-semibold text-[var(--ink-quiet)]">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
  ) : (
@@ -469,25 +469,25 @@ export default function SchedulesManager({
  </span>
  </div>
  <p className="mt-1 text-sm text-[var(--ink-muted)]">
- <span className="font-semibold text-neutral-300">{card.agent_slug}</span>
+ <span className="font-semibold text-[var(--ink-quiet)]">{card.agent_slug}</span>
  <span aria-hidden> · </span>
- <code className="rounded surface-tint-muted px-1.5 py-0.5 font-mono text-xs text-neutral-300">{card.cron}</code>
+ <code className="rounded surface-tint-muted px-1.5 py-0.5 font-mono text-xs text-[var(--ink-quiet)]">{card.cron}</code>
  <span aria-hidden> · </span>
  {card.timezone}
  </p>
  <dl className="mt-3 grid gap-x-6 gap-y-1 text-xs text-[var(--ink-muted)] sm:grid-cols-2">
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.nextRun}:</dt>
- <dd className="text-neutral-300">{formatIso(card.next_run_at, locale)}</dd>
+ <dd className="text-[var(--ink-quiet)]">{formatIso(card.next_run_at, locale)}</dd>
  </div>
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.lastRun}:</dt>
- <dd className="text-neutral-300">{formatIso(card.last_run_at, locale)}</dd>
+ <dd className="text-[var(--ink-quiet)]">{formatIso(card.last_run_at, locale)}</dd>
  </div>
  </dl>
  {card.upcoming.length > 0 && (
  <details className="mt-3">
- <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-faint)] hover:text-neutral-300">
+ <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-faint)] hover:text-[var(--ink-quiet)]">
  {t.upcoming} ({card.upcoming.length})
  </summary>
  <ol className="mt-1.5 space-y-0.5 text-xs text-[var(--ink-muted)]">

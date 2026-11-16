@@ -7,6 +7,7 @@ export type Plan = {
   id: PlanId;
   billingPlanId?: BillingPlan["id"];
   priceMonthly: number | null;
+  priceYearly: number;
   annualDiscount: number;
   highlighted?: boolean;
   badge?: "mostChosen";
@@ -23,6 +24,7 @@ const checkoutPlan = (
   id,
   billingPlanId: plan.id,
   priceMonthly: plan.priceMonthly,
+  priceYearly: plan.priceYearly,
   annualDiscount: Math.round(
     (1 - plan.priceYearly / (plan.priceMonthly * 12)) * 100,
   ),
@@ -37,6 +39,7 @@ export const PLANS: Plan[] = [
   {
     id: "free",
     priceMonthly: FREE_TIER.priceMonthly,
+    priceYearly: FREE_TIER.priceMonthly,
     annualDiscount: 0,
     ctaKey: "startFree",
     ctaHref: "/signup",

@@ -237,7 +237,7 @@ function SkillCard({
 
  <Link
  href={`/plugins/${skill.pluginSlug}`}
- className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full surface-tint px-2.5 py-1 text-[11px] font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full surface-tint px-2.5 py-1 text-[11px] font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Package size={11} />
  {skill.pluginName}
@@ -253,7 +253,7 @@ function SkillCard({
  <a
  href={`/api/skills/${skill.slug}/download`}
  aria-label={t(dict.downloadSkillAria, { name: skill.name })}
- className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
+ className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-2 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
  >
  <Download size={13} />
  .zip

@@ -77,7 +77,7 @@ export default function FeatureDetailPage({
  {content.titleB}
  </span>
  </h1>
- <p className="mt-4 max-w-2xl text-lg text-neutral-300">{content.subtitle}</p>
+ <p className="mt-4 max-w-2xl text-lg text-[var(--ink-quiet)]">{content.subtitle}</p>
  <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--ink-muted)]">
  {content.intro}
  </p>
@@ -89,7 +89,7 @@ export default function FeatureDetailPage({
  <h2 className="text-xl font-bold text-[var(--ink)]">{content.highlightsTitle}</h2>
  <ul className="mt-4 space-y-2.5">
  {highlights.map((h) => (
- <li key={h} className="flex items-start gap-2.5 text-sm text-neutral-300">
+ <li key={h} className="flex items-start gap-2.5 text-sm text-[var(--ink-quiet)]">
  <Check size={15} className="mt-0.5 shrink-0 text-emerald-400" />
  <span className="leading-6">{h}</span>
  </li>
@@ -157,7 +157,7 @@ export default function FeatureDetailPage({
  <Link
  key={r.href}
  href={r.href}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint-quiet px-4 py-2 text-sm font-semibold text-neutral-300 transition-colors hover:border-brand-500/30 hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint-quiet px-4 py-2 text-sm font-semibold text-[var(--ink-quiet)] transition-colors hover:border-brand-500/30 hover:text-[var(--ink)]"
  >
  {r.label}
  <ArrowRight size={13} />

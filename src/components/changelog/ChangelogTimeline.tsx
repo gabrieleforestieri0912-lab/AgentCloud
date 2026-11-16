@@ -124,7 +124,7 @@ export default function ChangelogTimeline({
  </span>
 
  {entry.version && (
- <span className="rounded-md border border-line surface-tint px-2 py-0.5 font-mono text-[11px] font-bold text-neutral-300">
+ <span className="rounded-md border border-line surface-tint px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--ink-quiet)]">
  {entry.version}
  </span>
  )}
@@ -170,7 +170,7 @@ export default function ChangelogTimeline({
  {entry.title}
  </a>
  </h2>
- <p className="mt-2 text-sm sm:text-base text-neutral-300 leading-relaxed">
+ <p className="mt-2 text-sm sm:text-base text-[var(--ink-quiet)] leading-relaxed">
  {entry.summary}
  </p>
 
@@ -182,7 +182,7 @@ export default function ChangelogTimeline({
  const changeTag = typeof change === "string" ? undefined : change.tag;
 
  return (
- <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300">
+ <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ink-quiet)]">
  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
  <span className="leading-relaxed">
  {changeTag && (

@@ -171,8 +171,8 @@ export default async function IntegrationsPage() {
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, locale)}</p>
  {/* Guida integrata nel flusso — 3 passi sempre visibili, non un bottone a parte */}
  <ol className="mt-3 space-y-1.5 rounded-xl border border-line-hair surface-tint-faint p-3">
- <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-neutral-900">1</span><span>Scegli {app.name}</span></li>
- <li className="flex gap-2 text-xs leading-5 text-neutral-300"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-[var(--ink)]">2</span><span>Clicca sotto e autorizza (2 min)</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-[var(--ink-quiet)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-neutral-900">1</span><span>Scegli {app.name}</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-[var(--ink-quiet)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-[var(--ink)]">2</span><span>Clicca sotto e autorizza (2 min)</span></li>
  <li className="flex gap-2 text-xs leading-5 text-[var(--ink-muted)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line surface-sunken text-[10px] font-bold">3</span><span>Torna qui: usa l’agente</span></li>
  </ol>
  <Link

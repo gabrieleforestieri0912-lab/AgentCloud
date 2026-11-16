@@ -657,7 +657,7 @@ export default function HeroSection() {
  precedente aggiungeva una seconda barra e nascondeva il
  contesto della risposta. */}
  <div
- className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40"
+ className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
@@ -688,7 +688,7 @@ export default function HeroSection() {
  className={`max-w-[80%] text-sm leading-relaxed ${
  msg.role === "user"
  ? "text-white font-medium whitespace-pre-wrap"
- : "text-neutral-200"
+ : "text-[var(--ink-emphasis)]"
  }`}
  >
  {msg.role === "assistant" ? (
@@ -748,7 +748,7 @@ export default function HeroSection() {
  strokeWidth="2"
  strokeLinecap="round"
  strokeLinejoin="round"
- className="text-neutral-300"
+ className="text-[var(--ink-quiet)]"
  aria-hidden="true"
  >
  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />

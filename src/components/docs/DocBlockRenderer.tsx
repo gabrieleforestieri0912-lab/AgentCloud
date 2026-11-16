@@ -52,7 +52,7 @@ function CalloutComponent({ callout }: { callout: DocCallout }) {
  {callout.title}
  </h5>
  )}
- <p className="text-sm leading-relaxed text-neutral-300">
+ <p className="text-sm leading-relaxed text-[var(--ink-quiet)]">
  {callout.content}
  </p>
  </div>
@@ -90,7 +90,7 @@ function CodeBlockComponent({
  </span>
  <button
  onClick={handleCopy}
- className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  aria-label="Copy code block"
  >
  {copied ? (
@@ -107,7 +107,7 @@ function CodeBlockComponent({
  </button>
  </div>
  <div className="overflow-x-auto p-4">
- <pre className="font-mono text-xs leading-relaxed text-neutral-200">
+ <pre className="font-mono text-xs leading-relaxed text-[var(--ink-emphasis)]">
  <code>{code}</code>
  </pre>
  </div>
@@ -129,7 +129,7 @@ function StepsComponent({ steps }: { steps: DocStepItem[] }) {
  </span>
  <div className="min-w-0 flex-1">
  <h4 className="text-base font-bold text-[var(--ink)]">{step.title}</h4>
- <p className="mt-1 text-sm leading-relaxed text-neutral-300">
+ <p className="mt-1 text-sm leading-relaxed text-[var(--ink-quiet)]">
  {step.body}
  </p>
  {step.code && (
@@ -149,8 +149,8 @@ function TableComponent({ table }: { table: DocTable }) {
  return (
  <div className="my-6 overflow-hidden rounded-2xl border border-line">
  <div className="overflow-x-auto">
- <table className="w-full text-start text-sm text-neutral-300">
- <thead className="border-b border-line surface-tint text-xs font-bold text-neutral-200">
+ <table className="w-full text-start text-sm text-[var(--ink-quiet)]">
+ <thead className="border-b border-line surface-tint text-xs font-bold text-[var(--ink-emphasis)]">
  <tr>
  {table.headers.map((h, i) => (
  <th key={i} className="px-4 py-3">
@@ -178,12 +178,12 @@ function TableComponent({ table }: { table: DocTable }) {
 
 export default function DocBlockRenderer({ blocks }: { blocks: DocBlock[] }) {
  return (
- <div className="space-y-4 text-neutral-300">
+ <div className="space-y-4 text-[var(--ink-quiet)]">
  {blocks.map((block, idx) => {
  switch (block.type) {
  case "paragraph":
  return (
- <p key={idx} className="text-base leading-relaxed text-neutral-300">
+ <p key={idx} className="text-base leading-relaxed text-[var(--ink-quiet)]">
  {block.text}
  </p>
  );
@@ -230,7 +230,7 @@ export default function DocBlockRenderer({ blocks }: { blocks: DocBlock[] }) {
 
  case "list":
  return (
- <ul key={idx} className="my-4 list-disc space-y-2 ps-5 text-sm text-neutral-300">
+ <ul key={idx} className="my-4 list-disc space-y-2 ps-5 text-sm text-[var(--ink-quiet)]">
  {block.items.map((item, i) => (
  <li key={i}>{item}</li>
  ))}

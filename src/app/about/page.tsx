@@ -68,7 +68,7 @@ export default async function AboutPage() {
  {about.titleB}
  </span>
  </PageTitle>
- <p className="mt-5 max-w-2xl text-lg font-semibold text-neutral-300">
+ <p className="mt-5 max-w-2xl text-lg font-semibold text-[var(--ink-quiet)]">
  {about.subtitle}
  </p>
 

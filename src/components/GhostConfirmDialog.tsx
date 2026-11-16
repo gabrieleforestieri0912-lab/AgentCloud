@@ -77,7 +77,7 @@ export default function GhostConfirmDialog({
  <button
  type="button"
  onClick={onCancel}
- className="flex-1 rounded-full border border-line surface-tint px-3 py-2.5 text-sm font-bold text-neutral-300 hover:surface-tint-soft-hover transition-colors"
+ className="flex-1 rounded-full border border-line surface-tint px-3 py-2.5 text-sm font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover transition-colors"
  >
  {cancelLabel}
  </button>

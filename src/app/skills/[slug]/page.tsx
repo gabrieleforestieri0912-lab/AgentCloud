@@ -102,10 +102,10 @@ export default async function SkillDetailPage({
  <div className="rounded-3xl border border-line-hair surface-raised p-8 shadow-xl shadow-black/20">
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-2">
- <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">
  {plugin.category}
  </span>
- <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">
  {dict.version} {plugin.version}
  </span>
  <RiskBadge risk={skill.risk} dict={dict} />
@@ -117,7 +117,7 @@ export default async function SkillDetailPage({
 
  <Link
  href={`/plugins/${plugin.slug}`}
- className="mt-4 inline-flex items-center gap-1.5 rounded-full surface-tint px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="mt-4 inline-flex items-center gap-1.5 rounded-full surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Package size={13} />
  {dict.parentPlugin}: {plugin.name}
@@ -153,7 +153,7 @@ export default async function SkillDetailPage({
  </h2>
  <ol className="mt-4 space-y-2.5">
  {skill.procedure.map((step, i) => (
- <li key={i} className="flex gap-3 text-sm leading-6 text-neutral-300">
+ <li key={i} className="flex gap-3 text-sm leading-6 text-[var(--ink-quiet)]">
  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-xs font-bold text-brand-300">
  {i + 1}
  </span>
@@ -170,7 +170,7 @@ export default async function SkillDetailPage({
  <h2 className="text-lg font-bold text-[var(--ink)]">{dict.rulesTitle}</h2>
  <ul className="mt-4 space-y-2">
  {skill.rules.map((rule, i) => (
- <li key={i} className="text-sm leading-6 text-neutral-300">
+ <li key={i} className="text-sm leading-6 text-[var(--ink-quiet)]">
  · {rule}
  </li>
  ))}
@@ -181,7 +181,7 @@ export default async function SkillDetailPage({
  {/* Output atteso */}
  <section className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="text-lg font-bold text-[var(--ink)]">{dict.outputTitle}</h2>
- <p className="mt-3 text-sm leading-6 text-neutral-300">{skill.output}</p>
+ <p className="mt-3 text-sm leading-6 text-[var(--ink-quiet)]">{skill.output}</p>
  </section>
 
  {/* Quando non usarla */}
@@ -202,7 +202,7 @@ export default async function SkillDetailPage({
  {skill.example && (
  <section className="rounded-2xl border border-line-hair surface-raised p-6">
  <h2 className="text-lg font-bold text-[var(--ink)]">{dict.chatExamples}</h2>
- <p className="mt-3 text-sm italic leading-6 text-neutral-300">
+ <p className="mt-3 text-sm italic leading-6 text-[var(--ink-quiet)]">
  «{skill.example}»
  </p>
  </section>

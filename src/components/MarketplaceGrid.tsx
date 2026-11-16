@@ -139,7 +139,7 @@ export default function MarketplaceGrid({
  {/* Bottone toggle filtri (mobile) */}
  <button
  onClick={() => setShowFilters(!showFilters)}
- className="mb-3 flex items-center gap-2 rounded-lg border border-line surface-raised px-4 py-2 text-sm font-semibold text-neutral-300 hover:surface-hover-sunken lg:hidden"
+ className="mb-3 flex items-center gap-2 rounded-lg border border-line surface-raised px-4 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-hover-sunken lg:hidden"
  >
  <SlidersHorizontal size={16} />
  {dict.marketplaceGrid.filters}

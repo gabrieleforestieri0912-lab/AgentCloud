@@ -58,7 +58,7 @@ export default function ProblemSolutionSection() {
  <motion.div key={it.agent} className="rounded-2xl border border-line-hair surface-raised p-5" {...reveal(12, 0.4)}>
  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-300"><Icon size={16} /></div>
  <p className="mt-3 text-xs font-bold text-red-300">{ps.problemLabel}</p>
- <p className="mt-1 text-sm font-semibold leading-5 text-neutral-300">{it.problem}</p>
+ <p className="mt-1 text-sm font-semibold leading-5 text-[var(--ink-quiet)]">{it.problem}</p>
  <p className="mt-4 text-xs font-bold text-emerald-300">{ps.solutionLabel}</p>
  <p className="mt-1 text-sm font-semibold leading-5 text-[var(--ink)]">{it.solution}</p>
  <p className="mt-3 rounded-lg surface-tint px-2.5 py-1.5 text-xs font-bold text-[var(--ink-muted)]">{it.agent} • {it.workflow}</p>

@@ -131,7 +131,7 @@ export default function Footer() {
  {/* Colonne di link raggruppate per tema */}
  {columns.map(({ title, links }) => (
  <div key={title} className="flex flex-col gap-3">
- <span className="text-xs font-bold text-[var(--ink-muted)]">
+ <span className="text-base font-semibold leading-5 text-black">
  {title}
  </span>
  <ul className="flex flex-col gap-0.5">
@@ -139,7 +139,7 @@ export default function Footer() {
  <li key={label}>
  <Link
  href={href}
- className="block py-1 text-sm font-bold text-neutral-300 hover:text-[var(--ink)] transition-colors"
+ className="block py-1 text-sm font-normal text-[var(--ink-quiet)] hover:text-[var(--ink)] transition-colors"
  >
  {label}
  </Link>

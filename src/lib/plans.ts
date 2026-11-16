@@ -7,7 +7,7 @@ export type Plan = {
   id: PlanId;
   name: string;
   priceMonthly: number; // EUR, IVA esclusa
-  priceYearly: number; // EUR, IVA esclusa (mensile * 12 * 0.8)
+  priceYearly: number; // EUR, IVA esclusa
   includedAgents: number | "all-core";
   credits: number; // crediti/mese
   channels: string[];
@@ -21,8 +21,8 @@ export type Plan = {
 export const STARTER: Plan = {
   id: "starter",
   name: "Basic",
-  priceMonthly: 19,
-  priceYearly: 19 * 12 * 0.8,
+  priceMonthly: 19.99,
+  priceYearly: 15.99 * 12,
   includedAgents: 3,
   credits: 1000,
   channels: ["Web Chat", "Email"],
@@ -36,8 +36,8 @@ export const STARTER: Plan = {
 export const GROWTH: Plan = {
   id: "growth",
   name: "Pro",
-  priceMonthly: 49,
-  priceYearly: 49 * 12 * 0.8,
+  priceMonthly: 49.99,
+  priceYearly: 39.99 * 12,
   includedAgents: "all-core",
   credits: 5000,
   channels: ["Web Chat", "Email", "WhatsApp", "Instagram"],
@@ -51,8 +51,8 @@ export const GROWTH: Plan = {
 export const SCALE: Plan = {
   id: "scale",
   name: "Max",
-  priceMonthly: 149,
-  priceYearly: 149 * 12 * 0.8,
+  priceMonthly: 149.99,
+  priceYearly: 119.99 * 12,
   includedAgents: "all-core",
   credits: 20000,
   channels: ["Web Chat", "Email", "WhatsApp", "Instagram", "Multi-store"],

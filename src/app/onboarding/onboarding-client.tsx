@@ -143,7 +143,7 @@ function OptionGroup({
  className={`rounded-full border px-4 py-2.5 text-sm font-bold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  selected
  ? "border-brand-500/70 bg-brand-500/15 text-brand-200"
- : "border-line surface-raised text-neutral-200 hover:border-line-strong-hover hover:surface-hover-sunken"
+ : "border-line surface-raised text-[var(--ink-emphasis)] hover:border-line-strong-hover hover:surface-hover-sunken"
  }`}
  >
  {option.label}
@@ -399,7 +399,7 @@ export default function OnboardingClient({
  <p className="text-xs text-brand-300/80">{copy.screen1.fromGoogle}</p>
  )}
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{copy.screen1.label}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{copy.screen1.label}</span>
  <input
  autoFocus
  value={answers.displayName ?? ""}
@@ -432,7 +432,7 @@ export default function OnboardingClient({
  />
  {answers.occupation === "other" && (
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{copy.screen2.otherField.label}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{copy.screen2.otherField.label}</span>
  <input
  autoFocus
  value={answers.occupationOther ?? ""}
@@ -462,7 +462,7 @@ export default function OnboardingClient({
  onToggle={(id) => updateAnswers({ studyLevel: id as OnboardingAnswers["studyLevel"] })}
  />
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{copy.screen3.student.areaLabel}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{copy.screen3.student.areaLabel}</span>
  <input
  value={answers.studyArea ?? ""}
  onChange={(e) => updateAnswers({ studyArea: e.target.value })}
@@ -492,7 +492,7 @@ export default function OnboardingClient({
  />
  {answers.role === undefined && answers.roleOther !== undefined && (
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{copy.screen3.roleOther.label}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{copy.screen3.roleOther.label}</span>
  <input
  autoFocus
  value={answers.roleOther ?? ""}
@@ -568,7 +568,7 @@ export default function OnboardingClient({
  }`}
  >
  <BrandLogo slug={tool.brand} size={26} />
- <span className="block text-center text-[11px] font-bold text-neutral-200">{tool.label}</span>
+ <span className="block text-center text-[11px] font-bold text-[var(--ink-emphasis)]">{tool.label}</span>
  </motion.button>
  );
  })}
@@ -580,7 +580,7 @@ export default function OnboardingClient({
  className={`rounded-full border px-4 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  (answers.tools ?? []).length === 0
  ? "border-brand-500/60 bg-brand-500/10 text-brand-200"
- : "border-line text-neutral-400 hover:text-neutral-200"
+ : "border-line text-neutral-400 hover:text-[var(--ink-emphasis)]"
  }`}
  >
  {copy.screen5.none}
@@ -601,7 +601,7 @@ export default function OnboardingClient({
  onToggle={(id) => updateAnswers({ tone: id as OnboardingAnswers["tone"] })}
  />
  <label className="block max-w-xs">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{copy.screen6.languageLabel}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{copy.screen6.languageLabel}</span>
  <select
  value={language}
  onChange={(e) => {
@@ -655,7 +655,7 @@ export default function OnboardingClient({
  className={`w-full rounded-xl border px-4 py-3 text-start text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
  defaultAgent === ""
  ? "border-brand-500/60 bg-brand-500/10 text-brand-100"
- : "border-line surface-raised text-neutral-300 hover:border-line-strong-hover"
+ : "border-line surface-raised text-[var(--ink-quiet)] hover:border-line-strong-hover"
  }`}
  >
  {copy.screen7.none}
@@ -715,7 +715,7 @@ export default function OnboardingClient({
  type="button"
  onClick={goDashboard}
  disabled={Boolean(leaving)}
- className="block w-full text-center text-sm font-semibold text-[var(--ink-muted)] hover:text-neutral-200 disabled:opacity-60 sm:w-auto"
+ className="block w-full text-center text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-emphasis)] disabled:opacity-60 sm:w-auto"
  >
  {copy.screen8.secondaryCta}
  </button>
@@ -765,7 +765,7 @@ export default function OnboardingClient({
  <button
  type="button"
  onClick={handleSkip}
- className="rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-hover"
+ className="rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-hover"
  >
  {copy.nav.skip}
  </button>
@@ -810,7 +810,7 @@ export default function OnboardingClient({
  type="button"
  onClick={goBack}
  disabled={step === 0 || Boolean(leaving)}
- className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-sm font-bold text-neutral-200 transition-colors hover:surface-tint-hover disabled:opacity-40"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-sm font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-tint-hover disabled:opacity-40"
  >
  <ArrowLeft size={15} /> {copy.nav.back}
  </button>

@@ -112,7 +112,7 @@ function ToolStepRow({ step }: { step: AgentStep }) {
  onClick={() => hasDetail && setOpen((v) => !v)}
  aria-expanded={hasDetail ? open : undefined}
  className={`min-w-0 flex-1 truncate text-start text-[13px] font-semibold ${
- step.status === "failed" ? "text-red-300" : "text-neutral-200"
+ step.status === "failed" ? "text-red-300" : "text-[var(--ink-emphasis)]"
  } ${hasDetail ? "cursor-pointer hover:text-white" : "cursor-default"}`}
  >
  <Inline segments={parseInline(step.label)} />
@@ -171,7 +171,7 @@ export function ApprovalCard({ step }: { step: AgentStep }) {
  <Lock size={14} className="shrink-0" aria-hidden />
  {dict.chat.activity.approvalTitle}
  </p>
- <p className="mt-1 text-[13px] leading-relaxed text-neutral-300">
+ <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-quiet)]">
  {dict.chat.activity.approvalDesc.replace("{provider}", step.label)}
  </p>
  <div className="mt-2 flex items-center gap-2 text-xs text-[var(--ink-muted)]">
@@ -214,7 +214,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  className="flex min-h-[44px] w-full items-center gap-2 px-3 py-2 text-start"
  >
  <StatusDot status={status} />
- <span className="text-xs font-bold text-neutral-300">
+ <span className="text-xs font-bold text-[var(--ink-quiet)]">
  {dict.chat.activity.title.replace("{count}", String(steps.length))}
  </span>
  <ChevronDown
@@ -256,7 +256,7 @@ export function AgentErrorCard({ message, supportEmail }: { message: string; sup
  </p>
  {/* Il messaggio d'errore arriva dal modello e può contenere markdown
  (**grassetto**, elenchi): non va mai mostrato come testo grezzo. */}
- <div className="mt-1 text-[13px] leading-relaxed text-neutral-300 [&_p:last-child]:mb-0">
+ <div className="mt-1 text-[13px] leading-relaxed text-[var(--ink-quiet)] [&_p:last-child]:mb-0">
  <MarkdownText text={message} />
  </div>
  <div className="mt-3 flex flex-wrap gap-2">

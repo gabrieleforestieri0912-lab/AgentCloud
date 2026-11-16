@@ -108,7 +108,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  <p className="text-xs text-[var(--ink-muted)] line-clamp-1">{agent.description}</p>
  </div>
  <div className="text-end shrink-0">
- <p className="text-sm font-bold text-neutral-300">{formatMonthlyPrice(agent.priceCents)}</p>
+ <p className="text-sm font-bold text-[var(--ink-quiet)]">{formatMonthlyPrice(agent.priceCents)}</p>
  <p className="text-[10px] text-[var(--ink-faint)]">{dict.bundleDetail.standalone}</p>
  </div>
  </Link>
@@ -132,7 +132,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15">
  <Check size={10} className="text-emerald-400" />
  </span>
- <span className="text-sm font-semibold text-neutral-300">{feature}</span>
+ <span className="text-sm font-semibold text-[var(--ink-quiet)]">{feature}</span>
  </div>
  ))}
  </div>

@@ -306,7 +306,7 @@ export default function AgentChatPage() {
  className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
  msg.role === "user"
  ? "bg-brand-500 text-white rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20"
- : "surface-sunken border border-line-hair text-neutral-200 rounded-2xl rounded-bl-md"
+ : "surface-sunken border border-line-hair text-[var(--ink-emphasis)] rounded-2xl rounded-bl-md"
  }`}
  >
  {msg.toolCalls && msg.toolCalls.length > 0 && (
@@ -392,7 +392,7 @@ export default function AgentChatPage() {
  className="flex items-center gap-2 text-xs"
  >
  <FileText size={12} className="text-brand-400" />
- <span className="text-neutral-300">
+ <span className="text-[var(--ink-quiet)]">
  {file.filename}
  </span>
  </div>

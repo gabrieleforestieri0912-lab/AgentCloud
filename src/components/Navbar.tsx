@@ -68,7 +68,7 @@ const MENU_GROUP = "mb-2 px-3 text-xs font-semibold text-neutral-500";
 // Voce di chiusura del pannello: un link quieto sotto una hairline, non un
 // bottone colorato che compete con le voci.
 const MENU_FOOTER =
- "mt-3 block border-t border-line-hair px-3 pt-3 text-sm font-semibold text-neutral-300 transition-colors hover:text-white";
+ "mt-3 block border-t border-line-hair px-3 pt-3 text-sm font-semibold text-[var(--ink-quiet)] transition-colors hover:text-white";
 
 let cachedSession: Session | null | undefined = undefined;
 let cachedAuthLoaded = false;
@@ -651,7 +651,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/dashboard"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <LayoutDashboard size={14} />
  {dict.navbar.dashboardLabel}
@@ -659,7 +659,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/account"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <User size={14} />
  {dict.navbar.accountLabel}
@@ -667,7 +667,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <Link
  href="/api/billing/portal"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <CreditCard size={14} />
  {dict.navbar.subscriptions}
@@ -679,7 +679,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  setUserMenuOpen(false);
  handleSignOut();
  }}
- className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-neutral-300 hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <LogOut size={14} />
  {dict.navbar.logOut}
@@ -701,7 +701,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <>
  <Link
  href="/login"
- className="text-sm font-semibold text-neutral-300 transition-colors hover:text-[var(--ink)]"
+ className="text-sm font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
  {dict.navbar.signIn}
  </Link>

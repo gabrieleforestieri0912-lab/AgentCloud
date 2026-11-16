@@ -75,7 +75,7 @@ export default function DemoLimitModal({
  </div>
  <h3 className="text-lg font-bold text-[var(--ink)]">{title}</h3>
  {contextText && (
- <blockquote className="mt-3 rounded-xl border border-line surface-tint px-3.5 py-3 text-sm leading-6 text-neutral-200">
+ <blockquote className="mt-3 rounded-xl border border-line surface-tint px-3.5 py-3 text-sm leading-6 text-[var(--ink-emphasis)]">
  {contextText}
  </blockquote>
  )}
@@ -102,7 +102,7 @@ export default function DemoLimitModal({
  {showGuestOption && (
  <button
  onClick={onClose}
- className="text-xs font-semibold text-[var(--ink-faint)] hover:text-neutral-300"
+ className="text-xs font-semibold text-[var(--ink-faint)] hover:text-[var(--ink-quiet)]"
  >
  {continueAsGuest} — {dict.demoLimitModal.exploreDemo}
  </button>

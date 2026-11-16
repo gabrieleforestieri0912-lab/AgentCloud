@@ -98,7 +98,7 @@ export default function DocSearchModal({
  </div>
  ) : results.length === 0 ? (
  <div className="p-8 text-center text-sm text-[var(--ink-faint)]">
- No results found for &ldquo;<span className="text-neutral-300">{query}</span>&rdquo;.
+ No results found for &ldquo;<span className="text-[var(--ink-quiet)]">{query}</span>&rdquo;.
  </div>
  ) : (
  <div className="space-y-1">

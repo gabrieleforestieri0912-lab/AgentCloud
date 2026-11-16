@@ -87,7 +87,7 @@ export default async function SecurityPage() {
  {sec.titleB}
  </span>
  </PageTitle>
- <p className="mt-5 max-w-2xl text-lg font-semibold text-neutral-300">
+ <p className="mt-5 max-w-2xl text-lg font-semibold text-[var(--ink-quiet)]">
  {sec.subtitle}
  </p>
  <p className="mt-4 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">
@@ -204,7 +204,7 @@ export default async function SecurityPage() {
  </Link>
  <Link
  href="/terms"
- className="inline-flex items-center gap-1.5 rounded-full border border-line-soft px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-line-bold-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line-soft px-6 py-3 text-sm font-bold text-[var(--ink-emphasis)] transition-colors hover:border-line-bold-hover hover:text-[var(--ink)]"
  >
  <ArrowRight size={15} />
  {sec.ctaSecondary}

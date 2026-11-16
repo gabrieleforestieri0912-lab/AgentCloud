@@ -145,7 +145,7 @@ export default async function SubscriptionsPage() {
  </thead>
  <tbody className="divide-y divide-line-hair">
  {history.map((h) => (
- <tr key={`${h.agent_slug}-${h.activated_at}`} className="text-neutral-300">
+ <tr key={`${h.agent_slug}-${h.activated_at}`} className="text-[var(--ink-quiet)]">
  <td className="py-2 font-bold text-[var(--ink)]">{h.agent_slug}</td>
  <td className="py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "surface-tint text-[var(--ink-muted)]"}`}>{h.status}</span></td>
  <td className="py-2">{formatDate(h.activated_at)}</td>

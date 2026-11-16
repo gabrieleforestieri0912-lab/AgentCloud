@@ -276,7 +276,7 @@ export default function SearchWithSuggestions({
  />
  <span
  className={`min-w-0 flex-1 truncate font-semibold ${
- isActive ? "text-white" : "text-neutral-300"
+ isActive ? "text-white" : "text-[var(--ink-quiet)]"
  }`}
  >
  <Highlighted text={s.label} tokens={tokens} />

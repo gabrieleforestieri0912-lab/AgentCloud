@@ -80,7 +80,7 @@ export default async function MobileAppPage() {
  {mobile.titleB}
  </span>
  </h1>
- <p className="mt-5 max-w-2xl text-lg font-semibold text-neutral-300">
+ <p className="mt-5 max-w-2xl text-lg font-semibold text-[var(--ink-quiet)]">
  {mobile.subtitle}
  </p>
  </div>
@@ -127,7 +127,7 @@ export default async function MobileAppPage() {
  >
  <Smartphone size={16} className="text-brand-400" />
  {platform}
- <span className="rounded-full surface-tint-soft px-2 py-0.5 text-[10px] font-bold text-neutral-300">
+ <span className="rounded-full surface-tint-soft px-2 py-0.5 text-[10px] font-bold text-[var(--ink-quiet)]">
  {mobile.comingSoon}
  </span>
  </span>

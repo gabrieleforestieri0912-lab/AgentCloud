@@ -94,6 +94,8 @@
   --dot: #7a7a7a;
   --dot-bright: #bdbdbd;
   --ink: #ffffff;
+  --ink-emphasis: #d6d6d6;
+  --ink-quiet: #bdbdbd;
   --ink-muted:#a0a0a0;
   --ink-faint:#7a7a7a;
   --ink-subtle:#a3a3a3;
@@ -151,21 +153,16 @@
   --color-brand-400: #2ea3ff;
   --color-brand-500: #038bfe;
   --color-brand-600: #026fcb;
-  --color-brand-700: #025398;
-  --color-brand-800: #013866;
-  --color-brand-900: #001c33;
-  --color-brand-950: #000e1a;
+  --color-brand-700: #1f4fe0;
+  --color-brand-800: #0e0e0e;
+  --color-brand-900: #050505;
+  --color-brand-950: #000000;
 
-  /* Palette secondaria, presa dal logo. Quattro gradini soli: il brand
-     azzurro resta il primario e non viene sostituito. Ruoli:
-       950 sfondi profondi · 900 superfici elevate (card, sezioni)
-       700 bordi, hover, bottoni secondari · 500 accenti, link, focus ring.
-     Nel tema scuro il primario resta `brand-*`: i secondari vestono le
-     superfici e gli highlight, non le CTA. */
-  --color-secondary-950: #041b3d;
-  --color-secondary-900: #08305e;
-  --color-secondary-700: #0a5a8f;
-  --color-secondary-500: #12a5d6;
+  /* Superfici secondarie neutrali; gli accenti restano nella scala azzurra. */
+  --color-secondary-950: #000000;
+  --color-secondary-900: #0e0e0e;
+  --color-secondary-700: #026fcb;
+  --color-secondary-500: #2ea3ff;
 
   --color-pink-50: #fef2f7;
   --color-pink-100: #fde6f0;
@@ -437,22 +434,21 @@
 /* ═══════════════════════════════════════════════════════════════════
    MATERIALE 3D — badge del titolo e card dei piani
    ═══════════════════════════════════════════════════════════════════
-   Una sola grammatica di profondità per tutto il prodotto: la luce
-   arriva dall'alto, il bordo superiore riceve un filo chiaro, il
-   bordo inferiore è più scuro, sotto la faccia c'è una PARETE SOLIDA
-   (l'estrusione) e infine l'ombra a contatto.
-
-   La parete è UNA sola ombra dura. Prima il badge impilava sei ombre
-   da 1px (una per gradino): ai bordi tondi ogni copia sfuggiva di un
-   filetto e il fondo risultava seghettato. Un'unica ombra dura segue
-   il raggio del bordo e resta pulita.
+   Una sola grammatica di profondità per tutto il prodotto: luce diffusa
+   in alto, ombreggiatura morbida sul bordo inferiore e ombra di contatto
+   sfumata. Nessuna parete netta separa la faccia dalla profondità.
 
    Badge, pulsanti e card condividono la costruzione; colori e profondità
    sono definiti dai token qui sotto. */
 
 :root {
-  /* Spessore della parete estrusa, comune agli elementi 3D. */
-  --o3d-depth: 4px;
+  /* Profondità della transizione e dello stato premuto. */
+  --o3d-depth: 2px;
+  --o3d-dome-gloss: radial-gradient(
+    ellipse 85% 115% at 50% -10%,
+    rgba(255, 255, 255, 0.16) 0%,
+    transparent 72%
+  );
 
   /* Materiale azzurro (badge del titolo). Il bianco del testo resta
      sopra 3:1 su tutta la faccia (testo grande: titolo), dal gradino
@@ -460,17 +456,14 @@
   --o3d-azure-face: linear-gradient(
     180deg,
     #0f93fb 0%,
-    #038bfe 32%,
-    #0274cf 68%,
-    #025a9e 100%
+    #038bfe 50%,
+    #0274cf 100%
   );
-  --o3d-azure-wall: #02406f;
-  --o3d-azure-edge-top: rgba(255, 255, 255, 0.55);
-  --o3d-azure-edge-bottom: rgba(0, 26, 54, 0.45);
-  --o3d-azure-inner: rgba(0, 24, 48, 0.5);
-  --o3d-azure-text: 0 1px 1px rgba(0, 28, 58, 0.4);
-  --o3d-azure-contact: 0 13px 22px -10px rgba(1, 20, 40, 0.5);
-  --o3d-azure-ambient: 0 24px 40px -22px rgba(0, 0, 0, 0.5);
+  --o3d-azure-wall: #026fcb;
+  --o3d-azure-edge-top: rgba(255, 255, 255, 0.42);
+  --o3d-azure-text: 0 1px 1px rgba(0, 0, 0, 0.32);
+  --o3d-azure-contact: 0 12px 20px -7px rgba(0, 0, 0, 0.2);
+  --o3d-azure-ambient: 0 24px 38px -14px rgba(0, 0, 0, 0.22);
 }
 
 /* Badge azzurro 3D (titolo hero e titolo della pagina di accesso):
@@ -479,13 +472,11 @@
    filo di luce e la parete, non una velatura chiara sopra le lettere. */
 .o3d-badge,
 .hero-title-badge {
-  background-image: var(--o3d-azure-face);
+  background-image: var(--o3d-dome-gloss), var(--o3d-azure-face);
   box-shadow:
-    inset 0 1px 0 var(--o3d-azure-edge-top),
-    inset 0 5px 9px -7px rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 var(--o3d-azure-edge-bottom),
-    inset 0 -8px 12px -10px var(--o3d-azure-inner),
-    0 var(--o3d-depth) 0 0 var(--o3d-azure-wall),
+    inset 0 2px 8px -2px var(--o3d-azure-edge-top),
+    inset 0 5px 14px -10px rgba(255, 255, 255, 0.3),
+    0 calc(var(--o3d-depth) + 2px) 14px -2px color-mix(in srgb, var(--o3d-azure-wall) 24%, transparent),
     var(--o3d-azure-contact),
     var(--o3d-azure-ambient);
   text-shadow: var(--o3d-azure-text);
@@ -496,23 +487,22 @@
    `bg-brand-500` della landing: aggiunge il volume senza cambiare
    dimensioni (il padding extra compensa la parete). */
 .o3d-button {
-  --o3d-button-face: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 60%, var(--color-brand-600) 100%);
+  --o3d-button-face: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 100%);
   --o3d-button-wall: var(--o3d-azure-wall);
-  background-image: var(--o3d-button-face) !important;
+  background-image: var(--o3d-dome-gloss), var(--o3d-button-face) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-    0 var(--o3d-depth) 0 0 var(--o3d-button-wall),
-    0 8px 18px -10px rgba(1, 20, 40, 0.45);
-  text-shadow: 0 1px 1px rgba(0, 28, 58, 0.35);
+    inset 0 2px 8px -2px rgba(255, 255, 255, 0.34),
+    0 calc(var(--o3d-depth) + 2px) 14px -2px color-mix(in srgb, var(--o3d-button-wall) 24%, transparent),
+    0 12px 20px -8px rgba(0, 0, 0, 0.22);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-image 0.12s ease;
 }
 .o3d-button--black {
-  --o3d-button-face: linear-gradient(180deg, #303541 0%, #171a22 60%, #090b10 100%);
-  --o3d-button-wall: #030407;
+  --o3d-button-face: linear-gradient(180deg, #303030 0%, #171717 100%);
+  --o3d-button-wall: #030303;
 }
 .o3d-button--magenta {
-  --o3d-button-face: linear-gradient(180deg, #f05ab7 0%, #d52d91 60%, #9b1764 100%);
+  --o3d-button-face: linear-gradient(180deg, #f05ab7 0%, #d52d91 100%);
   --o3d-button-wall: #681044;
 }
 /* In tema chiaro la regola `html.light .bg-brand-500` azzera lo sfondo con
@@ -520,38 +510,35 @@
    bottone resta 3D anche sul chiaro. Il doppio classe serve solo a vincere
    la specificita' di quella regola. */
 html.light .o3d-button.o3d-button {
-  background-image: var(--o3d-button-face) !important;
+  background-image: var(--o3d-dome-gloss), var(--o3d-button-face) !important;
 }
 html.light .o3d-button.o3d-button:hover {
-  background-image: var(--o3d-button-face) !important;
+  background-image: var(--o3d-dome-gloss), var(--o3d-button-face) !important;
 }
 .o3d-button:hover {
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-    0 calc(var(--o3d-depth) + 1px) 0 0 var(--o3d-button-wall),
-    0 10px 22px -10px rgba(1, 20, 40, 0.5);
+    inset 0 2px 9px -2px rgba(255, 255, 255, 0.4),
+    0 calc(var(--o3d-depth) + 3px) 16px -2px color-mix(in srgb, var(--o3d-button-wall) 30%, transparent),
+    0 13px 22px -8px rgba(0, 0, 0, 0.24);
 }
 .o3d-button:active {
   transform: translateY(var(--o3d-depth));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    0 0 0 0 var(--o3d-button-wall),
-    0 4px 10px -6px rgba(1, 20, 40, 0.4);
+    inset 0 2px 6px -2px rgba(255, 255, 255, 0.24),
+    0 6px 12px -4px color-mix(in srgb, var(--o3d-button-wall) 20%, transparent),
+    0 7px 12px -5px rgba(0, 0, 0, 0.2);
 }
 
 /* Card dei piani: superfici neutre e colori pieni per i piani in evidenza. */
 .o3d-card {
-  --o3d-card-face: linear-gradient(180deg, #303541 0%, #171a22 60%, #090b10 100%);
-  --o3d-card-wall: #030407;
-  background-image: var(--o3d-card-face) !important;
+  --o3d-card-face: linear-gradient(180deg, #303030 0%, #171717 100%);
+  --o3d-card-wall: #030303;
+  background-image: var(--o3d-dome-gloss), var(--o3d-card-face) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-    0 var(--o3d-depth) 0 0 var(--o3d-card-wall),
-    0 12px 28px -14px rgba(1, 20, 40, 0.5);
+    inset 0 2px 8px -2px rgba(255, 255, 255, 0.28),
+    0 calc(var(--o3d-depth) + 2px) 16px -2px color-mix(in srgb, var(--o3d-card-wall) 24%, transparent),
+    0 16px 28px -10px rgba(0, 0, 0, 0.24);
 }
 .pricing-plan-card {
   --ink: #ffffff;
@@ -560,52 +547,51 @@ html.light .o3d-button.o3d-button:hover {
   --ink-quiet: rgba(255, 255, 255, 0.98);
   color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 18px 40px -28px rgba(0, 0, 0, 0.55) !important;
+    inset 0 1px 5px -1px rgba(255, 255, 255, 0.28),
+    0 22px 40px -18px rgba(0, 0, 0, 0.38) !important;
 }
 .pricing-plan-card--neutral {
-  --o3d-card-face: linear-gradient(180deg, #222b3a 0%, #151d2a 100%);
-  --o3d-card-wall: #0d1420;
+  --o3d-card-face: linear-gradient(180deg, #292929 0%, #171717 100%);
+  --o3d-card-wall: #080808;
 }
 .pricing-plan-card--azure {
-  --o3d-card-face: linear-gradient(180deg, #356be8 0%, #2857c9 100%);
-  --o3d-card-wall: #1d429f;
+  --o3d-card-face: linear-gradient(180deg, #2b65ee 0%, #1f4fe0 100%);
+  --o3d-card-wall: #026fcb;
 }
 .pricing-plan-card--magenta {
   --o3d-card-face: linear-gradient(180deg, #8052dc 0%, #6139b8 100%);
   --o3d-card-wall: #48298c;
 }
 .pricing-plan-card .o3d-button {
-  --o3d-button-face: linear-gradient(180deg, #026fcb 0%, #025398 60%, #013866 100%);
-  --o3d-button-wall: #012b4d;
   color: #ffffff !important;
 }
 html.light .pricing-plan-card .o3d-button.text-white {
   color: #ffffff !important;
 }
+.pricing-plan-card--azure .o3d-button,
 .pricing-plan-card--magenta .o3d-button {
-  --o3d-button-face: linear-gradient(180deg, #7040c1 0%, #59319d 60%, #3d216f 100%);
-  --o3d-button-wall: #2c1852;
+  --o3d-button-face: var(--o3d-card-face);
+  --o3d-button-wall: var(--o3d-card-wall);
 }
 html.light .pricing-plan-card {
-  background-image: var(--o3d-card-face) !important;
+  background-image: var(--o3d-dome-gloss), var(--o3d-card-face) !important;
   border-color: rgba(255, 255, 255, 0.28) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 18px 40px -28px rgba(20, 37, 68, 0.42) !important;
+    inset 0 1px 5px -1px rgba(255, 255, 255, 0.28),
+    0 22px 40px -18px rgba(0, 0, 0, 0.24) !important;
 }
 html.light .pricing-plan-card--neutral {
   --o3d-card-face: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   --o3d-card-wall: #d8e1ec;
-  --ink: #152238;
-  --ink-muted: #526176;
-  --ink-faint: #64748b;
-  --ink-quiet: #344054;
-  color: #152238;
+  --ink: #111111;
+  --ink-muted: #4a4a4a;
+  --ink-faint: #666666;
+  --ink-quiet: #414141;
+  color: #111111;
   border-color: #dbe4ef !important;
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 18px 40px -28px rgba(24, 43, 75, 0.28) !important;
+    inset 0 1px 5px -1px #ffffff,
+    0 22px 40px -18px rgba(0, 0, 0, 0.18) !important;
 }
 .pricing-plan-feature-check {
   color: #038bfe;
@@ -786,10 +772,12 @@ html.light {
   --chip: #e3e7f1;
   --dot: #9aa2b6;
   --dot-bright: #9aa2b6;
-  --ink: #041b3d;
-  --ink-muted:#4a6382;
-  --ink-faint:#5f6979;
-  --ink-subtle:#69737f;
+  --ink: #111111;
+  --ink-emphasis: #1f4fe0;
+  --ink-quiet: #4a4a4a;
+  --ink-muted: #4a4a4a;
+  --ink-faint: #5f5f5f;
+  --ink-subtle: #6b6b6b;
   --line: rgba(47, 51, 64, 0.10);
   /* Bordi: nel chiaro il capello resta capello, il bordo standard tiene
      la sua grana e quelli in evidenza si avvicinano all'inchiostro. */
@@ -806,14 +794,14 @@ html.light {
   --line-bold-hover: rgba(255, 255, 255, 0.30);
   --accent: #1f4fe0;
   --accent-ink: #ffffff;
-  --ac-ink: #041B3D;             /* titolo/corpo: ardesia, non nero */
-  --ac-ink-2: #4A6382;
-  --ac-ink-3: #5a6070;
-  --ac-muted: #4A6382;
+  --ac-ink: #111111;
+  --ac-ink-2: #4a4a4a;
+  --ac-ink-3: #5a5a5a;
+  --ac-muted: #4a4a4a;
   /* I grigi secondari stavano sotto 4.5:1 sul bianco (3.63:1 e 2.81:1):
      qui salgono sopra la soglia AA restando piu' chiari del testo forte. */
-  --ac-muted-2: #5F6979;
-  --ac-muted-3: #69737F;
+  --ac-muted-2: #5f5f5f;
+  --ac-muted-3: #6b6b6b;
   --ac-surface: #F7FAFD;
   --ac-surface-2: #EEF4FA;
   --ac-surface-3: #D5E2EE;
@@ -822,20 +810,18 @@ html.light {
   --ac-line: rgba(47, 51, 64, 0.08);
   --ac-line-2: rgba(47, 51, 64, 0.12);
   --ac-azure: #1F4FE0;
-  --ac-azure-ink: #1A40B8;       /* link/etichette: leggibile, non navy */
+  --ac-azure-ink: #1F4FE0;
   --ac-azure-fill: #1F4FE0;      /* bottoni: stesso azzurro del brand */
-  --ac-azure-fill-hover: #1A40B8;
+  --ac-azure-fill-hover: #2D65F0;
   --ac-azure-soft: rgba(3, 139, 254, 0.08);
   --ac-azure-line: rgba(3, 139, 254, 0.22);
-  /* Secondari: sul chiaro la scala si ribalta. Le superfici tornano carta,
-     l'accento vive nell'inchiostro. 500 com'è non è leggibile su bianco
-     (2.77:1), quindi testo, link e bordi usano 700 (7.12:1). */
-  --ac-secondary: var(--color-secondary-700);
-  --ac-secondary-ink: var(--color-secondary-950);
-  --ac-secondary-soft: color-mix(in srgb, var(--color-secondary-500) 10%, transparent);
-  --ac-secondary-line: color-mix(in srgb, var(--color-secondary-700) 28%, transparent);
-  --ac-chart-secondary: var(--color-secondary-700);
-  --ac-chart-secondary-2: var(--color-secondary-900);
+  /* Le tinte secondarie seguono l'azzurro CTA; i neutri restano neutrali. */
+  --ac-secondary: var(--ac-azure-fill);
+  --ac-secondary-ink: #111111;
+  --ac-secondary-soft: var(--ac-azure-soft);
+  --ac-secondary-line: var(--ac-azure-line);
+  --ac-chart-secondary: var(--ac-azure-fill);
+  --ac-chart-secondary-2: var(--ac-azure-fill-hover);
   --ac-card-shadow: 0 1px 2px rgba(47, 51, 64, 0.04), 0 12px 28px -18px rgba(47, 51, 64, 0.10);
   --ac-card-shadow-hover: 0 2px 6px rgba(47, 51, 64, 0.05), 0 16px 36px -18px rgba(3, 139, 254, 0.14);
 }
@@ -1104,12 +1090,8 @@ html.light .text-white\/70 { color: rgba(47, 51, 64, 0.62) !important; }
 html.light .text-transparent { color: transparent !important; }
 html.light .caret-white { caret-color: var(--ac-ink) !important; }
 html.light .text-neutral-50,
-html.light .text-neutral-100,
-html.light .text-neutral-200 {
+html.light .text-neutral-100 {
   color: var(--ac-ink-2) !important;
-}
-html.light .text-neutral-300 {
-  color: var(--ac-ink-3) !important;
 }
 html.light .text-neutral-400 {
   color: var(--ac-muted) !important;
@@ -1256,8 +1238,6 @@ html.light .hover\:bg-neutral-700\/60:hover,
 html.light .hover\:bg-neutral-700\/50:hover { background-color: #e0e5f2 !important; }
 html.light .hover\:bg-neutral-900:hover { background: var(--ac-surface) !important; }
 html.light .hover\:text-white:hover { color: var(--ac-ink) !important; }
-html.light .hover\:text-neutral-200:hover { color: var(--ac-ink-2) !important; }
-html.light .hover\:text-neutral-300:hover { color: var(--ac-ink-3) !important; }
 html.light .hover\:border-white\/20:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
 html.light .hover\:border-white\/25:hover { border-color: rgba(47, 51, 64, 0.18) !important; }
 html.light .hover\:border-white\/10:hover { border-color: rgba(47, 51, 64, 0.12) !important; }
@@ -1695,9 +1675,15 @@ html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(
 html.light .bg-secondary-950 { background-color: var(--ac-surface) !important; }
 html.light .bg-secondary-900 { background-color: var(--ac-surface-2) !important; }
 
-/* Riempimenti pieni: 700 porta testo bianco (7.31:1), 500 porta inchiostro */
-html.light .bg-secondary-700 { background-color: var(--ac-secondary) !important; }
-html.light .bg-secondary-500 { background-color: var(--color-secondary-500) !important; }
+/* Riempimenti pieni: 700 porta testo bianco, 500 porta inchiostro */
+html.light .bg-secondary-700 {
+  --ink: #ffffff;
+  background-color: var(--ac-secondary) !important;
+}
+html.light .bg-secondary-500 {
+  --ink: var(--ac-secondary-ink);
+  background-color: var(--color-secondary-500) !important;
+}
 html.light :is(.bg-secondary-700):is(.text-white, .text-white\/80, .text-white\/70),
 html.light :is(.bg-secondary-700) :is(.text-white, .text-white\/80, .text-white\/70),
 html.light :is(.bg-secondary-700) svg { color: #ffffff !important; }
@@ -1719,9 +1705,8 @@ html.light .ring-secondary-500,
 html.light .ring-secondary-500\/40 { --tw-ring-color: var(--ac-secondary-line) !important; }
 html.light .focus\:border-secondary-500:focus { border-color: var(--ac-secondary) !important; }
 
-/* Hover: si scurisce, non si schiarisce. Sui secondari l'hover più chiaro
-   perderebbe il contrasto del testo bianco (500 su bianco = 2.85:1). */
-html.light .hover\:bg-secondary-700:hover { background-color: var(--color-secondary-900) !important; }
+/* Hover: una tonalità più luminosa dello stesso azzurro CTA. */
+html.light .hover\:bg-secondary-700:hover { background-color: var(--ac-azure-fill-hover) !important; }
 html.light .hover\:text-secondary-500:hover { color: var(--ac-secondary) !important; }
 html.light .group:hover .group-hover\:text-secondary-500 { color: var(--ac-secondary) !important; }
 html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: color-mix(in srgb, var(--color-secondary-500) 16%, transparent) !important; }
@@ -1973,9 +1958,8 @@ html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: c
    presenti (brand azzurro, secondario ciano, neutri) con varianti di sola
    opacità. I componenti non contengono colori: leggono queste variabili.
 
-   Il tema scuro è la base; `html.light` sovrascrive i valori. Le variabili
-   della banda CTA restano scure in entrambi i temi: la banda finale è scura
-   anche sul chiaro, per scelta.
+   Il tema scuro è la base; `html.light` sovrascrive i valori. La landing
+   chiara può poi applicare superfici chiare alle proprie sezioni CTA.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root,
@@ -1994,7 +1978,7 @@ html.dark {
   /* Sfondo alternato di sezione: nero che vira al blu notte */
   --decor-surface-a: color-mix(in srgb, var(--color-secondary-950) 46%, var(--color-neutral-950));
   --decor-surface-b: color-mix(in srgb, var(--color-secondary-900) 26%, var(--color-neutral-950));
-  /* Banda CTA: nero → blu notte, scura in entrambi i temi */
+  /* Banda CTA: nero → blu notte */
   --decor-band-from: var(--color-neutral-950);
   --decor-band-to: var(--color-secondary-950);
   --decor-grain-opacity: 0.032;
@@ -2016,28 +2000,23 @@ html.light {
   --decor-grain-opacity: 0.022;
 }
 
-/* Cielo del pannello "provalo adesso": azzurro profondo in entrambi i temi,
-   con il testo bianco pieno (`.try-ink`). Il contrasto resta sopra AA
-   anche sulla parte piu' chiara del gradiente. */
+/* Cielo del pannello "provalo adesso" per le superfici scure. */
 .try-sky {
   background-image: linear-gradient(
     180deg,
-    var(--color-brand-600) 0%,
-    var(--color-brand-800) 100%
+    #1f4fe0 0%,
+    #026fcb 100%
   );
 }
 .try-ink {
   color: #ffffff !important;
 }
 
-/* ── Sezione integrazioni: il pannello si inverte col tema ──────────────────
-   In tema chiaro il pannello è nero quasi scuro (testo bianco); in tema
-   scuro è carta chiara (testo inchiostro). In entrambi i casi il blocco si
-   stacca dalla pagina, che è l'opposto del pannello. Anche i token del
-   motivo del logo (linee e nodi) seguono il pannello, non il tema. */
+/* ── Sezione integrazioni ──────────────────────────────────────────────────
+   I token del pannello controllano testo, superfici e motivo del logo. */
 .integrations-panel {
   --integ-bg: #f6f8fb;
-  --integ-ink: #041b3d;
+  --integ-ink: #111111;
   --integ-muted: rgba(47, 51, 64, 0.74);
   --integ-line: rgba(47, 51, 64, 0.16);
   --integ-surface: rgba(47, 51, 64, 0.045);
@@ -2050,16 +2029,18 @@ html.light {
   --decor-node: rgba(47, 51, 64, 0.2);
   --decor-node-lit: var(--color-brand-500);
   background-color: var(--integ-bg);
+  border-color: var(--integ-line);
   color: var(--integ-ink);
 }
-html.light .integrations-panel {
-  --integ-bg: #05070d;
+html.light .landing-page .integrations-panel {
+  --ink: #ffffff;
+  --integ-bg: #000000;
   --integ-ink: #ffffff;
   --integ-muted: rgba(255, 255, 255, 0.68);
   --integ-line: rgba(255, 255, 255, 0.16);
   --integ-surface: rgba(255, 255, 255, 0.05);
   --integ-surface-strong: rgba(255, 255, 255, 0.09);
-  --integ-wall-bg: #0b0f1a;
+  --integ-wall-bg: #080808;
   --integ-tile-bg: rgba(255, 255, 255, 0.055);
   --integ-tile-border: rgba(255, 255, 255, 0.1);
   --integ-logo-dim: 0.28;
@@ -2084,14 +2065,11 @@ html.light .integrations-panel {
   }
 }
 
-/* I marchi quasi neri (GitHub, Notion...) e quelli troppo chiari sul bianco
-   (MailChimp) seguono il tema della PAGINA: dentro il pannello il fondo è
-   invertito, quindi il loro riempimento va riportato al colore del pannello,
-   non a quello della pagina. */
+/* I loghi a tinta singola usano un riempimento leggibile sul pannello. */
 .integrations-panel .brand-mark-themed {
-  fill: #041b3d !important;
+  fill: #111111 !important;
 }
-html.light .integrations-panel .brand-mark-themed {
+html.light .landing-page .integrations-panel .brand-mark-themed {
   fill: #ffffff !important;
 }
 
@@ -2578,29 +2556,71 @@ html.light .integrations-panel .brand-mark-themed {
   }
 }
 
-/* ── Banda CTA nel tema chiaro: resta scura, quindi il testo torna chiaro.
-   Lo scope è la sezione `#cta`, non `.decor-band`: la banda è uno strato
-   decorativo separato (parente di contenuto, non contenitore), e i selettori
-   devono arrivare ai testi. ── */
-html.light #cta .text-white { color: #ffffff !important; }
-html.light #cta .text-neutral-200 { color: rgba(255, 255, 255, 0.88) !important; }
-html.light #cta .text-neutral-300 { color: rgba(255, 255, 255, 0.82) !important; }
-html.light #cta .text-neutral-400 { color: rgba(255, 255, 255, 0.72) !important; }
-html.light #cta .text-neutral-500 { color: rgba(255, 255, 255, 0.58) !important; }
-html.light #cta .text-brand-400 { color: var(--color-brand-300) !important; }
-html.light #cta .bg-neutral-900,
-html.light #cta .surface-raised {
-  background: color-mix(in srgb, var(--color-secondary-950) 62%, transparent) !important;
-  border-color: rgba(255, 255, 255, 0.10) !important;
+/* ── Superfici azzurre chiare della landing ──────────────────────────────── */
+html.light .landing-page #cta {
+  --decor-band-from: #f4faff;
+  --decor-band-to: #e8f4ff;
+  --decor-glow-cyan: color-mix(in srgb, #5cb8ff 18%, transparent);
+  --decor-glow-soft: color-mix(in srgb, #5cb8ff 10%, transparent);
 }
-html.light #cta .border-white\/5 { border-color: rgba(255, 255, 255, 0.10) !important; }
-html.light #cta .border-white\/10 { border-color: rgba(255, 255, 255, 0.14) !important; }
-/* La banda CTA resta scura anche nel tema chiaro: i bordi tengono il
-   bianco, non l'inchiostro. */
-html.light #cta .border-line-hair { border-color: rgba(255, 255, 255, 0.10) !important; }
-html.light #cta .border-line { border-color: rgba(255, 255, 255, 0.14) !important; }
-html.light #cta .border-brand-500\/30 { border-color: rgba(92, 184, 255, 0.35) !important; }
-html.light #cta .bg-brand-500\/10 { background-color: rgba(3, 139, 254, 0.16) !important; }
-html.light #cta .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(255, 255, 255, 0.10) !important;
+html.light .landing-page #cta .text-brand-400 {
+  color: var(--ac-azure-fill) !important;
+}
+html.light .landing-page #cta .border-brand-500\/30 {
+  border-color: rgba(31, 79, 224, 0.24) !important;
+}
+html.light .landing-page #cta .bg-brand-500\/10 {
+  background-color: rgba(92, 184, 255, 0.14) !important;
+}
+
+html.light .landing-page .try-sky {
+  background-image: linear-gradient(180deg, #f3f9ff 0%, #e7f3ff 100%);
+  border-color: rgba(92, 184, 255, 0.28);
+}
+html.light .landing-page .try-ink {
+  color: var(--ink) !important;
+}
+html.light .landing-page #try-agent .surface-glass-60 {
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.18);
+}
+html.light .landing-page :is(input, textarea):focus {
+  border-color: var(--ac-line) !important;
+  box-shadow: none !important;
+}
+
+@keyframes pricing-value-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pricing-value-enter {
+  animation: pricing-value-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-value-enter {
+    animation-name: pricing-value-enter-reduced !important;
+    animation-duration: 120ms !important;
+  }
+}
+
+@keyframes pricing-value-enter-reduced {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 29.9375rem) {
+  .landing-page .pricing-comparison {
+    padding-inline: 0;
+  }
 }

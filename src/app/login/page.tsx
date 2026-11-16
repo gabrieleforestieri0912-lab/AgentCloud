@@ -437,7 +437,7 @@ export default function LoginPage() {
  </Link>
  <Link
  href="/"
- className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-semibold text-neutral-300 shadow-sm transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-quiet)] shadow-sm transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <Home size={13} />
  <span>{a.login.home}</span>
@@ -532,7 +532,7 @@ export default function LoginPage() {
  <div>
  <label
  htmlFor="email"
- className="block text-xs font-semibold text-neutral-300 mb-1.5 "
+ className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
  >
  {a.login.email}
  </label>
@@ -552,7 +552,7 @@ export default function LoginPage() {
  <div className="flex items-center justify-between mb-1.5">
  <label
  htmlFor="password"
- className="block text-xs font-semibold text-neutral-300 "
+ className="block text-xs font-semibold text-[var(--ink-quiet)] "
  >
  {a.login.password}
  </label>
@@ -599,7 +599,7 @@ export default function LoginPage() {
  {showCode && (
  <div className="space-y-3 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3.5">
  <label className="block">
- <span className="mb-1.5 block text-xs font-semibold text-neutral-300 ">
+ <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-quiet)] ">
  {a.login.otpCodeLabel}
  </span>
  <input
@@ -651,21 +651,21 @@ export default function LoginPage() {
  {a.login.legalPrefix}{" "}
  <Link
  href="/terms"
- className="font-semibold text-neutral-300 underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalTerms}
  </Link>{" "}
  {a.login.legalMid1}{" "}
  <Link
  href="/privacy"
- className="font-semibold text-neutral-300 underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalPrivacy}
  </Link>{" "}
  {a.login.legalMid2}{" "}
  <Link
  href="/refunds"
- className="font-semibold text-neutral-300 underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalRefunds}
  </Link>

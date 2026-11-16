@@ -585,7 +585,7 @@ export default async function DashboardPage({
  </Link>
  <Link
  href="/dashboard/subscriptions"
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {dict.dashboard.manage}
  </Link>
@@ -621,7 +621,7 @@ export default async function DashboardPage({
  return (
  <div key={slug}>
  <div className="mb-1.5 flex items-center justify-between text-sm">
- <span className="font-semibold text-neutral-300">{displayName}</span>
+ <span className="font-semibold text-[var(--ink-quiet)]">{displayName}</span>
  <span className="text-[var(--ink-faint)]">{formatTokens(tokens)} tok · {runs} run</span>
  </div>
  <div className="h-2 overflow-hidden rounded-full surface-sunken">
@@ -659,7 +659,7 @@ export default async function DashboardPage({
  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-500/20 text-xs font-bold text-purple-400">
  {i + 1}
  </span>
- <span className="text-neutral-300">{label}</span>
+ <span className="text-[var(--ink-quiet)]">{label}</span>
  </Link>
  ))}
  </div>

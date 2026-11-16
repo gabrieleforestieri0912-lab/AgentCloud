@@ -134,7 +134,7 @@ export default async function DashboardIntegrationsPage({
  sp.status === "connected"
  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
  : sp.status === "disconnected"
- ? "border-line surface-tint text-neutral-300"
+ ? "border-line surface-tint text-[var(--ink-quiet)]"
  : "border-amber-500/30 bg-amber-500/10 text-amber-300"
  }`}
  >

@@ -140,7 +140,7 @@ export default function ApprovalsManager({
  {pending.length === 0 ? (
  <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-12 text-center">
  <Check size={26} className="mx-auto text-emerald-500/70" aria-hidden />
- <p className="mt-3 text-sm font-semibold text-neutral-300">{t.empty}</p>
+ <p className="mt-3 text-sm font-semibold text-[var(--ink-quiet)]">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
  ) : (
@@ -183,14 +183,14 @@ export default function ApprovalsManager({
  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold disabled:opacity-40 ${
  activeEditing === p.id
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-line-fine text-neutral-300 hover:surface-tint-muted-hover"
+ : "border-line-fine text-[var(--ink-quiet)] hover:surface-tint-muted-hover"
  }`}
  >
  <Pencil size={14} /> {t.editApprove}
  </button>
  </div>
  </div>
- <pre className="mt-3 overflow-x-auto rounded-xl surface-tint-hair p-3 text-xs text-neutral-300" aria-label={t.payload}>
+ <pre className="mt-3 overflow-x-auto rounded-xl surface-tint-hair p-3 text-xs text-[var(--ink-quiet)]" aria-label={t.payload}>
  {JSON.stringify(p.azione.input ?? {}, null, 2)}
  </pre>
  {activeEditing === p.id && (
@@ -230,7 +230,7 @@ export default function ApprovalsManager({
 
  {decided.length > 0 && (
  <details className="mt-6">
- <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-muted)] hover:text-neutral-200">
+ <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-emphasis)]">
  {t.decisionApproved} ({decided.length})
  </summary>
  <ul className="mt-3 space-y-1.5">
@@ -246,7 +246,7 @@ export default function ApprovalsManager({
  }`}
  aria-hidden
  />
- <span className="font-semibold text-neutral-300">{d.agent_slug}</span>
+ <span className="font-semibold text-[var(--ink-quiet)]">{d.agent_slug}</span>
  <span aria-hidden>·</span>
  <code className="rounded surface-tint-muted px-1.5 py-0.5 font-mono text-xs">{d.azione.tool}</code>
  </li>
@@ -274,7 +274,7 @@ export default function ApprovalsManager({
  )) && (
  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-brand-400/30 bg-brand-500/10 px-3 py-2">
  <Sparkles size={14} className="text-brand-300" />
- <p className="text-xs text-neutral-300">{t.promotionSuggested}</p>
+ <p className="text-xs text-[var(--ink-quiet)]">{t.promotionSuggested}</p>
  <button
  type="button"
  disabled={busy}
@@ -290,7 +290,7 @@ export default function ApprovalsManager({
  {(rows.find((r) => r.azione === null) ? [rows.find((r) => r.azione === null)!] : []).map((row) => (
  <div key={row.id} className="flex flex-wrap items-center gap-2">
  <span className="text-xs text-[var(--ink-faint)]">{t.default}:</span>
- <span className="text-xs text-neutral-300">{levelLabel(row.livello, t)}</span>
+ <span className="text-xs text-[var(--ink-quiet)]">{levelLabel(row.livello, t)}</span>
  <span className="text-xs text-[var(--ink-faint)]">
  ·{" "}{row.approvazioni_consecutive_ok} {t.consecutive}
  </span>
@@ -317,7 +317,7 @@ export default function ApprovalsManager({
  <div key={row.id} className="flex flex-wrap items-center gap-2">
  <span className="text-xs text-[var(--ink-faint)]">{t.perAction}:</span>
  <code className="rounded surface-tint-muted px-1.5 py-0.5 font-mono text-xs text-brand-300">{row.azione}</code>
- <span className="text-xs text-neutral-300">{levelLabel(row.livello, t)}</span>
+ <span className="text-xs text-[var(--ink-quiet)]">{levelLabel(row.livello, t)}</span>
  <span className="ms-auto flex gap-1">
  {LEVELS.map((level) => (
  <button

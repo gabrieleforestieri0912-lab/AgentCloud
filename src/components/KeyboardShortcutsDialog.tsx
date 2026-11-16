@@ -96,14 +96,14 @@ export default function KeyboardShortcutsDialog({ onClose }: { onClose: () => vo
  key={item.label}
  className="flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 hover:surface-tint-hair-hover"
  >
- <span className="min-w-0 truncate text-[13px] font-semibold text-neutral-200">
+ <span className="min-w-0 truncate text-[13px] font-semibold text-[var(--ink-emphasis)]">
  {item.label}
  </span>
  <span className="flex shrink-0 items-center gap-1">
  {item.keys.map((k) => (
  <kbd
  key={k}
- className="min-w-6 rounded-md border border-line surface-tint-muted px-1.5 py-0.5 text-center font-mono text-[11px] font-medium text-neutral-300"
+ className="min-w-6 rounded-md border border-line surface-tint-muted px-1.5 py-0.5 text-center font-mono text-[11px] font-medium text-[var(--ink-quiet)]"
  >
  {k}
  </kbd>

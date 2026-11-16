@@ -173,7 +173,7 @@ export default function SignupPage() {
  </Link>
  <Link
  href="/"
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-semibold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors shadow-sm"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors shadow-sm"
  >
  <Home size={13} />
  <span>Home</span>
@@ -254,7 +254,7 @@ export default function SignupPage() {
  <div>
  <label
  htmlFor="name"
- className="block text-xs font-semibold text-neutral-300 mb-1.5 "
+ className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
  >
  Nome completo
  </label>
@@ -273,7 +273,7 @@ export default function SignupPage() {
  <div>
  <label
  htmlFor="email"
- className="block text-xs font-semibold text-neutral-300 mb-1.5 "
+ className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
  >
  {a.signup.email}
  </label>
@@ -292,7 +292,7 @@ export default function SignupPage() {
  <div>
  <label
  htmlFor="password"
- className="block text-xs font-semibold text-neutral-300 mb-1.5 "
+ className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
  >
  {a.signup.password}
  </label>

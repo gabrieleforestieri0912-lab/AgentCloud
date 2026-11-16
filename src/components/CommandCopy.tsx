@@ -48,7 +48,7 @@ export default function CommandCopy({
  type="button"
  onClick={copy}
  aria-label={copied ? dict.common.copied : dict.common.copy}
- className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg surface-tint px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:surface-tint-soft-hover"
+ className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg surface-tint px-3 py-2 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover"
  >
  {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
  <span>{copied ? dict.common.copied : dict.common.copy}</span>

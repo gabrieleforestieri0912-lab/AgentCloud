@@ -109,7 +109,7 @@ export default async function SolutionPage({
  {content.titleAccent}
  </span>
  </h1>
- <p className="mt-5 max-w-2xl text-lg font-semibold text-neutral-300">
+ <p className="mt-5 max-w-2xl text-lg font-semibold text-[var(--ink-quiet)]">
  {content.subtitle}
  </p>
  <div className="mt-8 flex flex-wrap gap-4">
@@ -121,7 +121,7 @@ export default async function SolutionPage({
  </Link>
  <Link
  href="/contact"
- className="rounded-full border border-line-soft px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-line-bold-hover hover:text-[var(--ink)]"
+ className="rounded-full border border-line-soft px-6 py-3 text-sm font-bold text-[var(--ink-emphasis)] transition-colors hover:border-line-bold-hover hover:text-[var(--ink)]"
  >
  {content.ctaSecondary}
  </Link>
@@ -138,7 +138,7 @@ export default async function SolutionPage({
  <p className="mt-3 text-[var(--ink-muted)]">{content.challengeText}</p>
  <ul className="mt-5 flex flex-col gap-3">
  {content.challengePoints.map((point) => (
- <li key={point} className="flex items-start gap-3 text-sm text-neutral-300">
+ <li key={point} className="flex items-start gap-3 text-sm text-[var(--ink-quiet)]">
  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-300">
  <Check size={12} className="rotate-180" />
  </span>
@@ -199,7 +199,7 @@ export default async function SolutionPage({
  {content.integrations.map((name) => (
  <span
  key={name}
- className="rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300"
+ className="rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)]"
  >
  {name}
  </span>
@@ -278,7 +278,7 @@ export default async function SolutionPage({
  </Link>
  <Link
  href="/contact"
- className="inline-flex items-center gap-1.5 rounded-full border border-line-soft px-6 py-3 text-sm font-bold text-neutral-200 transition-colors hover:border-line-bold-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line-soft px-6 py-3 text-sm font-bold text-[var(--ink-emphasis)] transition-colors hover:border-line-bold-hover hover:text-[var(--ink)]"
  >
  <MessagesSquare size={15} />
  {content.ctaSecondary}

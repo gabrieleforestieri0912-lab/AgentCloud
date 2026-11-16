@@ -164,7 +164,7 @@ export default function ContactPage() {
  )}
 
  <div>
- <label className="mb-1.5 block text-sm font-semibold text-neutral-300">
+ <label className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">
  {dict.contact.name}
  </label>
  <input
@@ -179,7 +179,7 @@ export default function ContactPage() {
  </div>
 
  <div>
- <label className="mb-1.5 block text-sm font-semibold text-neutral-300">
+ <label className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">
  {dict.contact.email}
  </label>
  <input
@@ -194,7 +194,7 @@ export default function ContactPage() {
  </div>
 
  <div>
- <label className="mb-1.5 block text-sm font-semibold text-neutral-300">
+ <label className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">
  {dict.contact.subject}
  </label>
  <div className="flex flex-wrap gap-2">
@@ -209,7 +209,7 @@ export default function ContactPage() {
  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
  selected
  ? "bg-brand-500 text-white"
- : "surface-sunken text-neutral-400 hover:surface-hover-chip hover:text-neutral-200"
+ : "surface-sunken text-neutral-400 hover:surface-hover-chip hover:text-[var(--ink-emphasis)]"
  } disabled:opacity-50`}
  >
  <r.icon size={12} />
@@ -226,7 +226,7 @@ export default function ContactPage() {
  </div>
 
  <div>
- <label className="mb-1.5 block text-sm font-semibold text-neutral-300">
+ <label className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">
  {dict.contact.message}
  </label>
  <textarea

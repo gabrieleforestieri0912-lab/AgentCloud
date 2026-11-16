@@ -83,7 +83,7 @@ export default async function RunDetailPage({
  <header className="pt-10 pb-6 sm:pt-14">
  <Link
  href="/dashboard/runs"
- className="text-xs font-semibold text-[var(--ink-faint)] hover:text-neutral-300"
+ className="text-xs font-semibold text-[var(--ink-faint)] hover:text-[var(--ink-quiet)]"
  >
  ← {t.title}
  </Link>
@@ -105,7 +105,7 @@ export default async function RunDetailPage({
  <p className="text-xs font-semibold text-[var(--ink-faint)]">
  {t.instructions}
  </p>
- <p className="mt-1.5 whitespace-pre-wrap text-sm text-neutral-300">
+ <p className="mt-1.5 whitespace-pre-wrap text-sm text-[var(--ink-quiet)]">
  {runRow.istruzioni}
  </p>
  </div>
@@ -159,7 +159,7 @@ export default async function RunDetailPage({
  {childRows.map((child) => (
  <li key={child.id} className="flex flex-wrap items-center gap-2 text-xs">
  <RunsStatusBadge status={child.status} label={runStatusLabel(t, child.status)} />
- <span className="font-semibold text-neutral-300">{child.agent_slug}</span>
+ <span className="font-semibold text-[var(--ink-quiet)]">{child.agent_slug}</span>
  <Link
  href={`/dashboard/runs/${child.id}`}
  className="text-brand-300 underline hover:text-brand-200"

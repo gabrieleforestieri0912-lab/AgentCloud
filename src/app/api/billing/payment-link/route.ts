@@ -75,7 +75,8 @@ export async function GET(req: Request) {
       const resolvedEmail = email || user?.email || null;
 
       const baseUrl = getSiteUrl();
-      const unitAmount = Math.round(plan.priceMonthly * (interval === "year" ? 0.8 * 12 : 1) * 100);
+      const intervalPrice = interval === "year" ? plan.priceYearly : plan.priceMonthly;
+      const unitAmount = Math.round(intervalPrice * 100);
       const recurringInterval = interval === "year" ? "year" : "month";
 
       const session = await stripe.checkout.sessions.create({

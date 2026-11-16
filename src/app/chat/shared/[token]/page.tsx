@@ -96,7 +96,7 @@ export default async function SharedChatPage({
  <Image src="/agentcloud.png" alt="AgentCloud" width={28} height={28} />
  </div>
  <h1 className="text-2xl font-bold text-[var(--ink)]">{title}</h1>
- <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1 text-xs font-bold text-neutral-300">
+ <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1 text-xs font-bold text-[var(--ink-quiet)]">
  <Eye size={12} />
  {dict.chat.shareReadOnly} · {messages.length} {dict.chat.shareMessageCount}
  </p>
@@ -127,7 +127,7 @@ export default async function SharedChatPage({
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
  ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-line-hair"
- : "text-neutral-200"
+ : "text-[var(--ink-emphasis)]"
  }`}
  >
  {msg.role === "assistant" ? <MarkdownText text={msg.content} /> : msg.content}

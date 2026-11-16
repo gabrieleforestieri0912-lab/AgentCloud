@@ -38,7 +38,7 @@ export default async function ChangelogPage() {
  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--ink)]">
  Changelog
  </h1>
- <p className="mt-3 text-base sm:text-lg text-neutral-300 max-w-xl leading-relaxed">
+ <p className="mt-3 text-base sm:text-lg text-[var(--ink-quiet)] max-w-xl leading-relaxed">
  New features, workflow automations, and performance improvements
  shipped to AgentCloud every week.
  </p>
@@ -47,7 +47,7 @@ export default async function ChangelogPage() {
  <div className="flex flex-wrap items-center gap-3 shrink-0">
  <Link
  href="/docs"
- className="inline-flex items-center gap-1.5 rounded-xl border border-line surface-tint px-3.5 py-2 text-xs font-semibold text-neutral-200 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="inline-flex items-center gap-1.5 rounded-xl border border-line surface-tint px-3.5 py-2 text-xs font-semibold text-[var(--ink-emphasis)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <BookOpen size={14} />
  <span>Docs</span>

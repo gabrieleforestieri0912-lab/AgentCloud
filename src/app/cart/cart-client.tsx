@@ -248,7 +248,7 @@ export default function CartPageClient() {
  {bundleAgents.map((a) => (
  <li
  key={a.slug}
- className="inline-flex items-center gap-1.5 rounded-md surface-tint px-2 py-1 text-[11px] font-semibold text-neutral-300"
+ className="inline-flex items-center gap-1.5 rounded-md surface-tint px-2 py-1 text-[11px] font-semibold text-[var(--ink-quiet)]"
  >
  <Check size={10} className="text-emerald-400" />
  {a.shortName}

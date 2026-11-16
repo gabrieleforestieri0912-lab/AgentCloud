@@ -78,7 +78,7 @@ export default function DocSidebar({
  className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-semibold transition-colors ${
  pathname === "/docs"
  ? "bg-brand-500/10 text-brand-400 font-bold"
- : "text-neutral-300 hover:text-white"
+ : "text-[var(--ink-quiet)] hover:text-white"
  }`}
  aria-current={pathname === "/docs" ? "page" : undefined}
  >
@@ -113,7 +113,7 @@ export default function DocSidebar({
  className={`block rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
  isActive
  ? "border-l-2 -ml-[9px] border-brand-500 bg-brand-500/10 text-brand-300 font-bold"
- : "text-neutral-400 hover:text-neutral-200 hover:surface-tint-hover"
+ : "text-neutral-400 hover:text-[var(--ink-emphasis)] hover:surface-tint-hover"
  }`}
  aria-current={isActive ? "page" : undefined}
  >
@@ -141,7 +141,7 @@ export default function DocSidebar({
  <div className="lg:hidden sticky top-16 z-panel flex items-center justify-between border-b border-line surface-veil-90 px-4 py-2.5 backdrop-blur-md">
  <button
  onClick={() => setIsMobileOpen(true)}
- className="inline-flex items-center gap-2 rounded-lg border border-line surface-tint px-3 py-1.5 text-xs font-semibold text-neutral-200"
+ className="inline-flex items-center gap-2 rounded-lg border border-line surface-tint px-3 py-1.5 text-xs font-semibold text-[var(--ink-emphasis)]"
  >
  <Menu size={15} />
  <span>Menu docs</span>

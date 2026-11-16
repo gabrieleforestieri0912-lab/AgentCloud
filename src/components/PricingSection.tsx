@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Check, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { reveal } from "@/lib/motion";
-import { COMPARISON, PLANS, type ComparisonValue } from "@/lib/pricing";
-import { pricingCopy } from "@/lib/i18n/pricing";
+import { COMPARISON, PLANS, type ComparisonRow, type PlanId } from "@/lib/pricing";
+import { pricingCopy, type PricingCopy } from "@/lib/i18n/pricing";
 import { useLanguage } from "./LanguageProvider";
 
 function formatPrice(
@@ -16,12 +16,109 @@ function formatPrice(
   copy: ReturnType<typeof pricingCopy>,
 ) {
   if (plan.priceMonthly === null) return copy.contactUs;
-  const monthly = plan.priceMonthly * (annual ? 1 - plan.annualDiscount / 100 : 1);
+  const monthly = annual ? plan.priceYearly / 12 : plan.priceMonthly;
   const formatted = new Intl.NumberFormat(locale === "it" ? "it-IT" : "en-IE", {
     minimumFractionDigits: Number.isInteger(monthly) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(monthly);
   return `€${formatted}`;
+}
+
+function AnimatedPrice({
+  plan,
+  annual,
+  locale,
+  copy,
+  className,
+}: {
+  plan: (typeof PLANS)[number];
+  annual: boolean;
+  locale: string;
+  copy: PricingCopy;
+  className: string;
+}) {
+  const price = formatPrice(plan, annual, locale, copy);
+
+  return (
+    <span className={className} aria-live="polite" aria-atomic="true">
+      <span
+        key={price}
+        className="pricing-value-enter inline-block"
+      >
+        {price}
+      </span>
+    </span>
+  );
+}
+
+function AnimatedBillingNote({
+  annual,
+  copy,
+  className,
+}: {
+  annual: boolean;
+  copy: PricingCopy;
+  className: string;
+}) {
+  if (!annual) return null;
+  return (
+    <span className={`${className} pricing-value-enter`}>
+      {copy.billedAnnually}
+    </span>
+  );
+}
+
+function ComparisonValueDisplay({
+  row,
+  planId,
+  locale,
+  copy,
+}: {
+  row: ComparisonRow;
+  planId: PlanId;
+  locale: string;
+  copy: PricingCopy;
+}) {
+  const value = row.values[planId];
+
+  if (typeof value === "boolean") {
+    return value ? (
+      <span className="inline-flex items-center justify-center">
+        <span className="sr-only">{copy.comparisonIncluded}</span>
+        <Check
+          aria-hidden="true"
+          size={18}
+          strokeWidth={2.5}
+          className={
+            planId === "max"
+              ? "text-purple-500"
+              : planId === "pro"
+                ? "text-brand-500"
+                : "text-[var(--ink)]"
+          }
+        />
+      </span>
+    ) : (
+      <span className="inline-flex items-center justify-center">
+        <span className="sr-only">{copy.comparisonNotIncluded}</span>
+        <X aria-hidden="true" size={16} className="text-[var(--ink-faint)]" />
+      </span>
+    );
+  }
+
+  return (
+    <span className="font-medium tabular-nums">
+      {typeof value === "number"
+        ? `${new Intl.NumberFormat(locale === "it" ? "it-IT" : "en-US").format(value)} ${
+            row.id === "usage"
+              ? planId === "free"
+                ? copy.comparisonValues.daily
+                : copy.comparisonValues.monthly
+              : ""
+          }`
+        : copy.comparisonValues[value] ?? value}
+    </span>
+  );
 }
 
 /**
@@ -50,6 +147,9 @@ export function PricingPlans({
   const { locale } = useLanguage();
   const copy = pricingCopy(locale);
   const [annual, setAnnual] = useState(false);
+  const [comparisonPlanId, setComparisonPlanId] = useState<PlanId>("free");
+  const selectedComparisonPlan =
+    PLANS.find((plan) => plan.id === comparisonPlanId) ?? PLANS[0];
 
   return (
     <div className={`mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8 ${className}`}>
@@ -63,33 +163,39 @@ export function PricingPlans({
       </motion.div>
 
       {/* Toggle Mensile / Annuale */}
-      <div className="mt-10 flex items-center justify-center gap-3">
-        <span className={`text-sm font-semibold ${!annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+        <span className={`whitespace-nowrap text-sm font-semibold transition-colors duration-200 ${!annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
           {copy.toggleMonthly}
         </span>
         <button
           type="button"
           role="switch"
           aria-checked={annual}
-          aria-label="Toggle annual billing"
+          aria-label={copy.toggleAnnual}
           onClick={() => setAnnual((v) => !v)}
-          className={`relative h-7 w-12 rounded-full border transition-colors ${
-            annual ? "border-brand-500 bg-brand-500/30" : "border-line surface-tint"
-          }`}
+          className="relative inline-flex h-11 w-14 shrink-0 items-center justify-center rounded-full bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]"
         >
           <span
-            className={`absolute top-0.5 h-6 w-6 rounded-full bg-white transition-transform ${
-              annual ? "translate-x-5" : "translate-x-0.5"
+            aria-hidden="true"
+            className={`absolute inset-x-0.5 top-1/2 h-7 -translate-y-1/2 rounded-full border transition-colors ${
+              annual ? "border-brand-500 bg-brand-500/30" : "border-line surface-tint"
+            }`}
+          />
+          <span
+            className={`absolute left-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-white shadow-sm transition-transform ${
+              annual ? "translate-x-6" : "translate-x-0"
             }`}
           />
         </button>
-        <span className={`text-sm font-semibold ${annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
+        <span className={`whitespace-nowrap text-sm font-semibold transition-colors duration-200 ${annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
           {copy.toggleAnnual}
         </span>
         {annual && (
-          <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-bold text-brand-300">
-            {copy.save}
-          </span>
+          <div className="pricing-value-enter flex basis-full justify-center sm:basis-auto">
+              <span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-700">
+                {copy.save}
+              </span>
+          </div>
         )}
       </div>
 
@@ -139,20 +245,24 @@ export function PricingPlans({
                 {copy.planDescriptions[plan.id]}
               </p>
               <div className="mt-5 flex items-baseline gap-1">
-                <span className="text-4xl font-bold tracking-tight text-[var(--ink)]">
-                  {formatPrice(plan, annual, locale, copy)}
-                </span>
+                <AnimatedPrice
+                  plan={plan}
+                  annual={annual}
+                  locale={locale}
+                  copy={copy}
+                  className="text-4xl font-bold tracking-tight text-[var(--ink)]"
+                />
                 {plan.priceMonthly !== null && plan.priceMonthly > 0 && (
                   <span className="text-sm text-[var(--ink-faint)]">
                     {copy.perMonth}
                   </span>
                 )}
               </div>
-              {annual && plan.priceMonthly !== null && plan.priceMonthly > 0 && (
-                <p className="mt-1 text-xs text-[var(--ink-faint)]">
-                  {copy.billedAnnually}
-                </p>
-              )}
+              <AnimatedBillingNote
+                annual={annual && plan.priceMonthly !== null && plan.priceMonthly > 0}
+                copy={copy}
+                className="mt-1 block text-xs text-[var(--ink-faint)]"
+              />
               <ul className="mt-6 flex-1 space-y-3">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-[var(--ink-quiet)]">
@@ -167,7 +277,7 @@ export function PricingPlans({
                     ? `${plan.ctaHref}&interval=year`
                     : plan.ctaHref
                 }
-                className={`mt-6 inline-flex items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-bold text-white o3d-button o3d-button--${color}`}
+                className={`mt-6 inline-flex items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-bold o3d-button o3d-button--${color}`}
               >
                 {copy.cta[plan.ctaKey]}
               </Link>
@@ -179,7 +289,7 @@ export function PricingPlans({
       {includeComparison && (
         <section
           aria-labelledby="pricing-comparison-title"
-          className="mx-auto mt-24 max-w-[var(--container-wide)]"
+          className="pricing-comparison mx-auto mt-16 max-w-[var(--container-wide)] md:mt-24"
         >
           <div className="mb-7 max-w-2xl">
             <h3
@@ -191,15 +301,114 @@ export function PricingPlans({
             <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">
               {copy.comparisonSubtitle}
             </p>
-            <p className="mt-2 text-xs font-medium text-[var(--ink-muted)] sm:hidden">
-              {copy.comparisonScrollHint}
-            </p>
           </div>
+
+          <div className="mb-4 md:hidden">
+            <p className="mb-3 text-xs font-semibold text-[var(--ink-muted)]">
+              {copy.comparisonPlanPrompt}
+            </p>
+            <div
+              className="grid grid-cols-2 gap-2"
+              role="group"
+              aria-label={copy.comparisonPlanPrompt}
+            >
+              {PLANS.map((plan) => {
+                const isSelected = comparisonPlanId === plan.id;
+                return (
+                  <button
+                    key={plan.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setComparisonPlanId(plan.id)}
+                    className={`min-h-14 rounded-xl border px-3 py-2.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] ${
+                      isSelected
+                        ? "border-brand-500 bg-brand-500/10"
+                        : "border-line surface-base"
+                    }`}
+                  >
+                    <span className="block text-sm font-bold text-[var(--ink)]">
+                      {copy.planNames[plan.id]}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-[var(--ink-muted)]">
+                      <AnimatedPrice
+                        plan={plan}
+                        annual={annual}
+                        locale={locale}
+                        copy={copy}
+                        className="inline"
+                      />{" "}
+                      {copy.perMonth}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            className="mb-4 overflow-hidden rounded-2xl border border-line surface-base md:hidden"
+            role="region"
+            aria-labelledby={`pricing-comparison-plan-${selectedComparisonPlan.id}`}
+          >
+            <div className="bg-brand-500/5 px-4 py-4">
+              <h4
+                id={`pricing-comparison-plan-${selectedComparisonPlan.id}`}
+                className="font-bold text-[var(--ink)]"
+              >
+                {copy.planNames[selectedComparisonPlan.id]}
+              </h4>
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
+                <AnimatedPrice
+                  plan={selectedComparisonPlan}
+                  annual={annual}
+                  locale={locale}
+                  copy={copy}
+                  className="inline"
+                />{" "}
+                {copy.perMonth}
+                <AnimatedBillingNote
+                  annual={
+                    annual &&
+                    selectedComparisonPlan.priceMonthly !== null &&
+                    selectedComparisonPlan.priceMonthly > 0
+                  }
+                  copy={copy}
+                  className="block text-xs"
+                />
+              </p>
+            </div>
+            <div>
+              {COMPARISON.map((row) => (
+                <div
+                  key={row.id}
+                  className="border-t border-line px-4 py-3.5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--ink)]">
+                      {copy.comparisonLabels[row.labelKey]}
+                    </p>
+                    <div className="w-24 shrink-0 pt-0.5 text-right text-sm text-[var(--ink-quiet)]">
+                      <ComparisonValueDisplay
+                        row={row}
+                        planId={selectedComparisonPlan.id}
+                        locale={locale}
+                        copy={copy}
+                      />
+                    </div>
+                  </div>
+                  <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">
+                    {copy.comparisonDescriptions[row.descriptionKey]}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div
             tabIndex={0}
             role="region"
             aria-label={copy.comparisonTitle}
-            className="-mx-4 overflow-x-auto rounded-2xl border border-line surface-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:mx-0"
+            className="hidden overflow-x-auto rounded-2xl border border-line surface-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:block"
           >
             <table className="w-full min-w-[760px] border-collapse text-sm">
               <caption className="sr-only">{copy.comparisonTitle}</caption>
@@ -227,13 +436,20 @@ export function PricingPlans({
                         {copy.planNames[plan.id]}
                       </span>
                       <span className="mt-1 block text-xs font-medium text-[var(--ink-muted)]">
-                        {formatPrice(plan, annual, locale, copy)} {copy.perMonth}
+                        <AnimatedPrice
+                          plan={plan}
+                          annual={annual}
+                          locale={locale}
+                          copy={copy}
+                          className="inline"
+                        />{" "}
+                        {copy.perMonth}
                       </span>
-                      {annual && plan.priceMonthly !== null && plan.priceMonthly > 0 && (
-                        <span className="mt-1 block text-[11px] text-[var(--ink-faint)]">
-                          {copy.billedAnnually}
-                        </span>
-                      )}
+                      <AnimatedBillingNote
+                        annual={annual && plan.priceMonthly !== null && plan.priceMonthly > 0}
+                        copy={copy}
+                        className="mt-1 block text-[11px] text-[var(--ink-faint)]"
+                      />
                     </th>
                   ))}
                 </tr>
@@ -253,7 +469,6 @@ export function PricingPlans({
                       </span>
                     </th>
                     {PLANS.map((plan) => {
-                      const value: ComparisonValue = row.values[plan.id];
                       const columnTone =
                         plan.id === "pro"
                           ? "bg-brand-500/5"
@@ -266,46 +481,12 @@ export function PricingPlans({
                           key={plan.id}
                           className={`border-b border-line px-4 py-4 text-center align-middle text-[var(--ink-quiet)] ${columnTone}`}
                         >
-                          {typeof value === "boolean" ? (
-                            value ? (
-                              <span className="inline-flex items-center justify-center">
-                                <span className="sr-only">{copy.comparisonIncluded}</span>
-                                <Check
-                                  aria-hidden="true"
-                                  size={18}
-                                  strokeWidth={2.5}
-                                  className={
-                                    plan.id === "max"
-                                      ? "text-purple-500"
-                                      : plan.id === "pro"
-                                        ? "text-brand-500"
-                                        : "text-[var(--ink)]"
-                                  }
-                                />
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center justify-center">
-                                <span className="sr-only">{copy.comparisonNotIncluded}</span>
-                                <X
-                                  aria-hidden="true"
-                                  size={16}
-                                  className="text-[var(--ink-faint)]"
-                                />
-                              </span>
-                            )
-                          ) : (
-                            <span className="font-medium tabular-nums">
-                              {typeof value === "number"
-                                ? `${new Intl.NumberFormat(locale === "it" ? "it-IT" : "en-US").format(value)} ${
-                                    row.id === "usage"
-                                      ? plan.id === "free"
-                                        ? copy.comparisonValues.daily
-                                        : copy.comparisonValues.monthly
-                                      : ""
-                                  }`
-                                : copy.comparisonValues[value] ?? value}
-                            </span>
-                          )}
+                          <ComparisonValueDisplay
+                            row={row}
+                            planId={plan.id}
+                            locale={locale}
+                            copy={copy}
+                          />
                         </td>
                       );
                     })}
@@ -332,7 +513,7 @@ export function PricingPlans({
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
+            className="text-sm font-bold text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
           >
             {copy.finalCtaSecondary}
           </Link>

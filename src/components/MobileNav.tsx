@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Menu di navigazione mobile (schermi < lg): overlay full-screen con link
+ * Menu di navigazione mobile (schermi < lg): drawer laterale con link
  * principali, dropdown agenti e toggle lingua, renderizzato in un portal per
  * stare sopra ogni contenuto. Chiude su click di un link o del backdrop.
  */
@@ -29,6 +29,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  const [isOpen, setIsOpen] = useState(false);
  const [activeSection, setActiveSection] = useState<string | null>(null);
  const [session, setSession] = useState<Session | null>(null);
+ const [authLoaded, setAuthLoaded] = useState(false);
  const pathname = usePathname();
  const { locale, dict } = useLanguage();
  const { count: cartCount } = useCart();
@@ -41,15 +42,25 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
  if (!mounted) return;
  setSession(next);
+ setAuthLoaded(true);
  });
 
  // Fallback if onAuthStateChange doesn't fire within 1s
  const fallback = setTimeout(() => {
  if (!mounted) return;
- supabase.auth.getSession().then(({ data }) => {
+ supabase.auth.getSession().then(({ data, error }) => {
  if (!mounted) return;
+ if (error) {
+ console.error("Unable to load the mobile navigation session.", error);
+ } else {
  setSession(data.session);
- }).catch(() => {});
+ }
+ setAuthLoaded(true);
+ }).catch((error: unknown) => {
+ if (!mounted) return;
+ console.error("Unable to load the mobile navigation session.", error);
+ setAuthLoaded(true);
+ });
  }, 1000);
 
  return () => {
@@ -91,15 +102,34 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  localizeAgent(agent, locale),
  );
 
- // Impedisce lo scroll del body quando il menu è aperto
+ // Blocca lo scroll della pagina e mantiene la posizione durante l'apertura.
  useEffect(() => {
- if (isOpen) {
- document.body.style.overflow = "hidden";
- } else {
- document.body.style.overflow = "";
- }
+ if (!isOpen) return;
+
+ const body = document.body;
+ const root = document.documentElement;
+ const scrollY = window.scrollY;
+ const previousStyles = {
+ bodyOverflow: body.style.overflow,
+ bodyPosition: body.style.position,
+ bodyTop: body.style.top,
+ bodyWidth: body.style.width,
+ rootOverflow: root.style.overflow,
+ };
+
+ root.style.overflow = "hidden";
+ body.style.overflow = "hidden";
+ body.style.position = "fixed";
+ body.style.top = `-${scrollY}px`;
+ body.style.width = "100%";
+
  return () => {
- document.body.style.overflow = "";
+ root.style.overflow = previousStyles.rootOverflow;
+ body.style.overflow = previousStyles.bodyOverflow;
+ body.style.position = previousStyles.bodyPosition;
+ body.style.top = previousStyles.bodyTop;
+ body.style.width = previousStyles.bodyWidth;
+ window.scrollTo(0, scrollY);
  };
  }, [isOpen]);
 
@@ -213,6 +243,8 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  Icon: MessageSquare,
  badge: null,
  },
+ ...(isSignedIn
+ ? [
  {
  id: "dashboard",
  label: dict.navbar.dashboardLabel,
@@ -227,6 +259,8 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  Icon: User,
  badge: null,
  },
+ ]
+ : []),
  ];
 
  const toggleSection = (id: string) => {
@@ -244,13 +278,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Menu size={20} />
  </button>
 
- {/* Overlay menu mobile.
+ {/* Drawer e backdrop mobile.
  Renderizzato di proposito con un portal verso document.body: il
  backdrop-blur della navbar crea un containing block per i discendenti
  fixed, quindi un pannello fixed inline verrebbe dimensionato sulla
  barra della navbar invece che sul viewport (un menu minuscolo e
- "incollato"). Fuori dall'antenato con filtro, inset-0 / h-dvh si
- risolvono sul viewport reale. */}
+ "incollato"). Fuori dall'antenato con filtro, il drawer fixed si
+ risolve sul viewport reale. */}
  {typeof document !== "undefined" &&
  createPortal(
  <AnimatePresence>
@@ -268,22 +302,22 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  {/* Menu panel */}
  <motion.div
  {...panel("100%", 0.3)}
- className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[85vw] surface-base border-s border-line lg:hidden overflow-y-auto"
+ className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[88vw] overflow-y-auto overscroll-contain border-s border-line surface-base shadow-2xl shadow-black/20 lg:hidden"
  >
  {/* Header */}
- <div className="flex items-center justify-between border-b border-line p-4">
+ <div className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-line surface-veil-90 px-4 backdrop-blur-xl">
  <Link
  href="/"
  onClick={() => setIsOpen(false)}
  className="flex items-center gap-2.5"
  >
- <div className="relative h-8 w-8">
+ <div className="relative h-9 w-9">
  <Image
  src="/agentcloud.png"
  alt="AgentCloud"
  fill
  className="object-cover"
- sizes="32px"
+ sizes="36px"
  />
  </div>
  <span className="text-lg font-bold tracking-tight text-[var(--ink)]">
@@ -300,7 +334,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </div>
 
  {/* Menu items */}
- <div className="p-4">
+ <div className="px-4 py-4">
  {menuSections.map((section) => (
  <div key={section.id} className="mb-2">
  {section.children ? (
@@ -415,7 +449,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
  id === "chat"
  ? "bg-brand-500 text-white shadow-lg shadow-brand-500/20"
- : "surface-tint text-neutral-300"
+ : "surface-tint text-[var(--ink-quiet)]"
  }`}
  >
  <Icon size={16} />
@@ -434,7 +468,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </nav>
 
  {/* Account — elenco: info utente + esci/accedi */}
- <div className="border-t border-line p-4 space-y-3">
+ <div className="space-y-3 border-t border-line p-4">
  {isSignedIn ? (
  <>
  {/* User info */}
@@ -460,21 +494,33 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-3 text-sm font-bold text-neutral-300 hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-3 text-sm font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
  >
  <LogOut size={16} />
  {dict.navbar.logOut}
  </button>
  </>
  ) : (
+ authLoaded ? (
+ <div className="flex items-center justify-between gap-4">
  <Link
  href="/login"
  onClick={() => setIsOpen(false)}
- className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-neutral-900 hover:surface-hover-wash"
+ className="text-sm font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
- <LogOut size={16} className="rotate-180" />
- {dict.navbar.startNow}
+ {dict.navbar.signIn}
  </Link>
+ <Link
+ href="/onboarding"
+ onClick={() => setIsOpen(false)}
+ className="o3d-button inline-flex items-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400"
+ >
+ {dict.navbar.startFree}
+ </Link>
+ </div>
+ ) : (
+ <div aria-hidden="true" className="h-11 animate-pulse rounded-full surface-tint" />
+ )
  )}
  <p className="text-center text-xs text-[var(--ink-faint)]">{dict.chat.everythingOnMobile}</p>
  </div>

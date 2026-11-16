@@ -135,7 +135,7 @@ export default function EmbeddedApp({
  {/* Stato della verifica */}
  <div className="mt-7 rounded-2xl border border-line surface-glass-70 p-5">
  {state.status === "checking" && (
- <div className="flex items-center gap-3 text-sm text-neutral-300">
+ <div className="flex items-center gap-3 text-sm text-[var(--ink-quiet)]">
  <Loader2 size={18} className="animate-spin text-brand-400" />
  {content.checking}
  </div>
@@ -208,8 +208,8 @@ export default function EmbeddedApp({
  <h2 className="text-sm font-bold">{content.stepsTitle}</h2>
  <ol className="mt-3 space-y-2">
  {content.steps.map((step, i) => (
- <li key={step} className="flex gap-3 text-sm text-neutral-300">
- <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full surface-tint text-[11px] font-bold text-neutral-300">
+ <li key={step} className="flex gap-3 text-sm text-[var(--ink-quiet)]">
+ <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full surface-tint text-[11px] font-bold text-[var(--ink-quiet)]">
  {i + 1}
  </span>
  <span className="leading-6">{step}</span>

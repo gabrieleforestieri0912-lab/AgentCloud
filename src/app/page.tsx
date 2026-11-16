@@ -10,13 +10,12 @@ import TryAgentSection from "@/components/TryAgentSection";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
 
-// Homepage: landing — layer fixed con gradiente (dark-gradient-main, ha l'override
-// per il tema chiaro in globals.css) + radiali azzurro/magenta + hairline.
+// Homepage: landing — layer fixed con gradiente e radiali azzurro/magenta.
 // Due soli colori d'accento in tutta la pagina: azzurro #038bfe e magenta
 // #d946ef; il resto è la scala neutra del tema.
 export default function Home() {
  return (
- <div className="relative flex min-h-dvh flex-col overflow-x-clip surface-base">
+ <div className="landing-page relative flex min-h-dvh flex-col overflow-x-clip surface-base">
  <main
  id="main-content"
  className="relative z-content"

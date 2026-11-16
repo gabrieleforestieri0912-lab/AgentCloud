@@ -2,7 +2,7 @@
 
 /**
  * Sezione "provalo adesso": un secondo accesso alla chat, funzionante come
- * quello della hero, dentro un contenitore azzurro con bordi arrotondati.
+ * quello della hero, dentro un contenitore azzurro chiaro con bordi arrotondati.
  *
  * Sta subito prima del footer ed è il punto in cui il visitatore prova il
  * prodotto: scrive una richiesta, l'agente risponde in streaming (backend AI
@@ -12,8 +12,7 @@
  * vetro, stesso campo, stesso bottone di invio, stessi
  * allegati. Cambia solo il colore del pannello che lo contiene.
  *
- * Lo sfondo è il cielo azzurro del brand con la costellazione di nodi del
- * logo: niente nuvole, solo il motivo del logo.
+ * Lo sfondo usa il celeste del brand e la costellazione di nodi del logo.
  */
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -159,7 +158,7 @@ export default function TryAgentSection() {
        onDragOver={attach.onDragOver}
        onDragLeave={attach.onDragLeave}
        onDrop={attach.makeDrop(attachLabels)}
-       className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative focus-within:border-brand-500/40 mt-8 text-start shadow-lg shadow-black/25"
+       className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative mt-8 text-start shadow-lg shadow-black/25"
       >
        <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
        <div
@@ -208,7 +207,7 @@ export default function TryAgentSection() {
           }
           aria-label={ta.send}
           title={ta.send}
-          className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
+          className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed ${
            (!input.trim() && attach.attachments.length === 0) || isBusy
             ? "surface-sunken text-neutral-600 shadow-none"
             : "bg-brand-500 text-white hover:bg-brand-600 active:scale-[0.98]"

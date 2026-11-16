@@ -97,7 +97,7 @@ export default async function SkillsDocsPage() {
  dict.docsRulePermissions,
  dict.docsRuleRisk,
  ].map((rule) => (
- <li key={rule} className="flex items-start gap-3 text-sm text-neutral-300">
+ <li key={rule} className="flex items-start gap-3 text-sm text-[var(--ink-quiet)]">
  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-400" />
  {rule}
  </li>
@@ -114,13 +114,13 @@ export default async function SkillsDocsPage() {
  <AlertTriangle size={16} className="text-amber-400" />
  {dict.docsSafetyTitle}
  </h2>
- <p className="mt-3 text-sm leading-6 text-neutral-300">{dict.docsSafetyBody}</p>
+ <p className="mt-3 text-sm leading-6 text-[var(--ink-quiet)]">{dict.docsSafetyBody}</p>
  </section>
 
  {/* Template completo, così la guida si legge anche senza download */}
  <section className="mt-10">
  <h2 className="text-lg font-bold text-[var(--ink)]">{dict.docsTemplateTitle}</h2>
- <pre className="mt-4 max-h-[520px] overflow-auto rounded-2xl border border-line-hair surface-raised p-5 font-mono text-xs leading-6 text-neutral-300">
+ <pre className="mt-4 max-h-[520px] overflow-auto rounded-2xl border border-line-hair surface-raised p-5 font-mono text-xs leading-6 text-[var(--ink-quiet)]">
  {SKILL_TEMPLATE}
  </pre>
  </section>

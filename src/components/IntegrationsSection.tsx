@@ -8,9 +8,8 @@
  * il muro delle app, dove i loghi del gruppo del passo attivo sono accesi e
  * gli altri restano in penombra.
  *
- * Il pannello si inverte col tema: nero quasi scuro in tema chiaro, carta
- * chiara in tema scuro (i token sono in `globals.css`, classe
- * `integrations-panel`).
+ * Il pannello resta nero anche sulla landing chiara; i token sono in
+ * `globals.css`, classe `integrations-panel`.
  *
  * La meccanica di scroll è quella di "come funziona": il track è alto
  * `punti × 70vh` e il pannello è `sticky`, così resta fermo mentre i punti
@@ -170,9 +169,8 @@ export default function IntegrationsSection() {
   >
   <div className="integrations-sticky sticky top-0 flex h-dvh items-center overflow-hidden pb-4 pt-[72px] sm:pb-6 sm:pt-20 lg:py-20">
   <div className="mx-auto w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
- {/* Pannello: la superficie si inverte col tema (nera in chiaro, chiara in
-     scuro) così il blocco si stacca sempre dalla pagina. */}
- <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border border-black/10 p-4 shadow-[0_24px_60px_-40px_rgba(1,20,40,0.55)] sm:p-9 lg:p-14 dark:border-line">
+ {/* Il pannello resta nero anche sulla landing chiara. */}
+ <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border p-4 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.55)] sm:p-9 lg:p-14">
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[260px] w-full opacity-70" />
 
  <div className="relative grid items-center gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">

@@ -242,7 +242,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={restoreDefaults}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <RotateCcw size={13} />
  {labels.restore}
@@ -250,7 +250,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={cancelCustomize}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <X size={13} />
  {labels.cancel}
@@ -268,7 +268,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={startCustomize}
- className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-neutral-300 transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  <SlidersHorizontal size={14} />
  {labels.open}

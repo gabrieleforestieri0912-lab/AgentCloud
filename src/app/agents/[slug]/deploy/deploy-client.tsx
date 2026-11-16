@@ -356,7 +356,7 @@ export default function DeployAgentClient({
 
  <div className="grid gap-5 sm:grid-cols-2">
  <label className="block">
- <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-neutral-300">
+ <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)]">
  <User size={14} className="text-brand-400" />
  {dict.deploy.businessName}
  </span>
@@ -366,7 +366,7 @@ export default function DeployAgentClient({
  />
  </label>
  <label className="block">
- <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-neutral-300">
+ <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)]">
  <Zap size={14} className="text-brand-400" />
  {dict.deploy.mainGoal}
  </span>
@@ -376,7 +376,7 @@ export default function DeployAgentClient({
  />
  </label>
  <label className="block">
- <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-neutral-300">
+ <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)]">
  <Volume2 size={14} className="text-brand-400" />
  {dict.deploy.tone}
  </span>
@@ -390,7 +390,7 @@ export default function DeployAgentClient({
  </select>
  </label>
  <label className="block">
- <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-neutral-300">
+ <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)]">
  <Shield size={14} className="text-brand-400" />
  {dict.deploy.escalation}
  </span>
@@ -786,7 +786,7 @@ export default function DeployAgentClient({
  <input
  readOnly
  value={`${origin}/a/${agent.slug}`}
- className="h-9 flex-1 rounded-lg border border-line surface-raised px-3 text-xs text-neutral-300 outline-none select-all"
+ className="h-9 flex-1 rounded-lg border border-line surface-raised px-3 text-xs text-[var(--ink-quiet)] outline-none select-all"
  onClick={(e) => (e.target as HTMLInputElement).select()}
  />
  <button

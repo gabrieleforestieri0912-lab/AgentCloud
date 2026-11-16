@@ -360,7 +360,7 @@ function PluginCard({
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={t(dict.downloadAria, { name: plugin.name })}
- className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-2 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
+ className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-2 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
  >
  <Download size={13} />
  .zip

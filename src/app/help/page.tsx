@@ -242,7 +242,7 @@ export default function HelpPage() {
  />
  </button>
  {isOpen && (
- <div className="px-4 sm:px-5 pb-5 pt-1 text-sm text-neutral-300 leading-relaxed border-t border-line-hair">
+ <div className="px-4 sm:px-5 pb-5 pt-1 text-sm text-[var(--ink-quiet)] leading-relaxed border-t border-line-hair">
  {faq.a}
  </div>
  )}
@@ -254,12 +254,12 @@ export default function HelpPage() {
  </div>
 
  {/* Banner di contatto rapido / Assistenza Umana */}
- <div className="rounded-3xl border border-brand-500/20 bg-gradient-to-br from-brand-950/40 via-neutral-900 to-purple-950/30 p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+ <div className="rounded-3xl border border-brand-500/20 bg-gradient-to-br from-brand-500/10 via-neutral-900 to-purple-950/30 p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
  <div className="max-w-xl text-center md:text-left">
  <h3 className="text-xl sm:text-2xl font-bold text-[var(--ink)]">
  Non hai trovato quello che cerchi?
  </h3>
- <p className="mt-2 text-sm text-neutral-300 leading-relaxed">
+ <p className="mt-2 text-sm text-[var(--ink-quiet)] leading-relaxed">
  Il nostro team di supporto è disponibile 24/7 per aiutarti con configurazioni personalizzate, problemi tecnici o domande commerciali.
  </p>
  </div>

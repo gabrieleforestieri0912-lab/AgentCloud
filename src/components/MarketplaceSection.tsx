@@ -70,7 +70,7 @@ export default function MarketplaceSection() {
  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${idx % 2 === 0 ? "bg-brand-500" : "bg-fuchsia-500"} text-[var(--ink)]`}>
  <AgentIcon icon={agent.icon} brand={agent.brand} size={16} className="text-[var(--ink)]" />
  </span>
- <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-neutral-300">{agent.price}</span>
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">{agent.price}</span>
  </div>
  <p className="mt-3 text-sm font-bold text-[var(--ink)]">{agent.name}</p>
  <p className="mt-1 line-clamp-2 text-xs font-semibold leading-5 text-[var(--ink-muted)]">{agent.description}</p>
@@ -118,7 +118,7 @@ export default function MarketplaceSection() {
  <h3 className="text-xl font-bold text-[var(--ink)] sm:text-2xl">
  {dict.marketplace.customTitle}
  </h3>
- <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-300 sm:text-base">
+ <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--ink-quiet)] sm:text-base">
  {dict.marketplace.customText}
  </p>
  <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-[var(--ink-muted)] sm:text-sm">

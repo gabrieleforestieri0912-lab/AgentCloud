@@ -189,7 +189,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  <button
  key={code}
  onClick={() => setLocale(code)}
- className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${active ? "bg-brand-500 text-[var(--ink)]" : "border border-line surface-sunken text-neutral-300 hover:surface-hover-chip"}`}
+ className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${active ? "bg-brand-500 text-[var(--ink)]" : "border border-line surface-sunken text-[var(--ink-quiet)] hover:surface-hover-chip"}`}
  >
  {label.short} — {label.long} {active && <Check size={12} className="ms-1 inline" />}
  </button>
@@ -238,7 +238,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  const enabled = notifPrefs[cat] !== false;
  return (
  <div key={cat} className="flex items-center justify-between gap-2 py-1.5">
- <span className="text-xs font-bold text-neutral-300">
+ <span className="text-xs font-bold text-[var(--ink-quiet)]">
  {dict.notifications.cats[cat] ?? cat}
  </span>
  <button
@@ -285,7 +285,7 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  <Icon size={16} />
  </span>
  <span className="min-w-0">
- <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-neutral-200"}`}>{label} {active && <Check size={12} className="ms-1 inline text-brand-400" />}</span>
+ <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-[var(--ink-emphasis)]"}`}>{label} {active && <Check size={12} className="ms-1 inline text-brand-400" />}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{desc}</span>
  </span>
  </button>

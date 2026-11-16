@@ -257,7 +257,7 @@ export default function ConnectAppsPanel({
 
  {apiKeyFor === server.id && (
  <div className="mt-4 rounded-xl border border-line overlay-ghost p-3">
- <label className="block text-xs font-bold text-neutral-300" htmlFor={`key-${server.id}`}>
+ <label className="block text-xs font-bold text-[var(--ink-quiet)]" htmlFor={`key-${server.id}`}>
  {copy.customApiKey}
  </label>
  <input
@@ -282,7 +282,7 @@ export default function ConnectAppsPanel({
  <button
  type="button"
  onClick={() => setApiKeyFor(null)}
- className="rounded-full border border-line-soft px-3 py-1.5 text-xs font-bold text-neutral-300"
+ className="rounded-full border border-line-soft px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)]"
  >
  {copy.disconnect}
  </button>
@@ -297,7 +297,7 @@ export default function ConnectAppsPanel({
  type="button"
  onClick={() => disconnect(server)}
  disabled={isBusy}
- className="inline-flex items-center gap-2 rounded-full border border-line-soft px-4 py-2 text-xs font-bold text-neutral-200 disabled:opacity-40"
+ className="inline-flex items-center gap-2 rounded-full border border-line-soft px-4 py-2 text-xs font-bold text-[var(--ink-emphasis)] disabled:opacity-40"
  >
  {copy.disconnect}
  </button>
@@ -342,7 +342,7 @@ export default function ConnectAppsPanel({
  {server.tools.map((tool) => (
  <li key={tool.name} className="flex items-start justify-between gap-3">
  <div className="min-w-0">
- <p className="text-xs font-bold text-neutral-200 break-all">
+ <p className="text-xs font-bold text-[var(--ink-emphasis)] break-all">
  {tool.name}
  {tool.write ? (
  <span className="ms-2 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
@@ -528,7 +528,7 @@ function CustomServerForm({
  </p>
 
  <div>
- <label className="block text-xs font-bold text-neutral-300" htmlFor="mcp-name">
+ <label className="block text-xs font-bold text-[var(--ink-quiet)]" htmlFor="mcp-name">
  {copy.customName}
  </label>
  <input
@@ -542,7 +542,7 @@ function CustomServerForm({
  </div>
 
  <div>
- <label className="block text-xs font-bold text-neutral-300" htmlFor="mcp-url">
+ <label className="block text-xs font-bold text-[var(--ink-quiet)]" htmlFor="mcp-url">
  {copy.customUrl}
  </label>
  <input
@@ -557,7 +557,7 @@ function CustomServerForm({
 
  <div className="grid gap-4 sm:grid-cols-2">
  <div>
- <label className="block text-xs font-bold text-neutral-300" htmlFor="mcp-transport">
+ <label className="block text-xs font-bold text-[var(--ink-quiet)]" htmlFor="mcp-transport">
  {copy.customTransport}
  </label>
  <select
@@ -571,7 +571,7 @@ function CustomServerForm({
  </select>
  </div>
  <div>
- <label className="block text-xs font-bold text-neutral-300" htmlFor="mcp-auth">
+ <label className="block text-xs font-bold text-[var(--ink-quiet)]" htmlFor="mcp-auth">
  {copy.customAuth}
  </label>
  <select
@@ -589,7 +589,7 @@ function CustomServerForm({
 
  {auth === "api_key" && (
  <div>
- <label className="block text-xs font-bold text-neutral-300" htmlFor="mcp-key">
+ <label className="block text-xs font-bold text-[var(--ink-quiet)]" htmlFor="mcp-key">
  {copy.customApiKey}
  </label>
  <div className="relative mt-1">

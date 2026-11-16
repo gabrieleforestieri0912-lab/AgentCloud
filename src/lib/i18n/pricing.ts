@@ -18,7 +18,7 @@ export type PricingCopy = {
   features: Record<string, string>;
   comparisonTitle: string;
   comparisonSubtitle: string;
-  comparisonScrollHint: string;
+  comparisonPlanPrompt: string;
   comparisonFeatureColumn: string;
   comparisonIncluded: string;
   comparisonNotIncluded: string;
@@ -86,7 +86,7 @@ const IT: PricingCopy = {
   comparisonTitle: "Confronta i piani",
   comparisonSubtitle:
     "Crediti, agenti, canali e supporto inclusi in ciascun piano.",
-  comparisonScrollHint: "Scorri orizzontalmente per vedere tutti i piani.",
+  comparisonPlanPrompt: "Seleziona un piano da confrontare",
   comparisonFeatureColumn: "Funzionalità",
   comparisonIncluded: "Incluso",
   comparisonNotIncluded: "Non incluso",
@@ -211,7 +211,7 @@ const EN: PricingCopy = {
   comparisonTitle: "Compare plans",
   comparisonSubtitle:
     "See the credits, agents, channels, and support included with each plan.",
-  comparisonScrollHint: "Scroll horizontally to see every plan.",
+  comparisonPlanPrompt: "Choose a plan to compare",
   comparisonFeatureColumn: "Feature",
   comparisonIncluded: "Included",
   comparisonNotIncluded: "Not included",

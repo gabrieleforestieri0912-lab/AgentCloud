@@ -377,14 +377,14 @@ export default function AgentSkillsTab({
  <div className="flex shrink-0 items-center gap-2">
  <Link
  href={`/plugins/${plugin.slug}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-1.5 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
  >
  {dict.detail} <ArrowRight size={12} />
  </Link>
  <a
  href={`/api/plugins/${plugin.slug}/download`}
  aria-label={`${dict.download} ${plugin.name}`}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3 py-1.5 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
  >
  <Download size={12} /> .zip
  </a>
@@ -452,7 +452,7 @@ export default function AgentSkillsTab({
  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${
  notified[i.brand]
  ? "bg-emerald-500/15 text-emerald-300"
- : "border border-line surface-sunken text-neutral-200 hover:surface-hover-chip hover:text-white"
+ : "border border-line surface-sunken text-[var(--ink-emphasis)] hover:surface-hover-chip hover:text-white"
  }`}
  >
  {notified[i.brand] ? (

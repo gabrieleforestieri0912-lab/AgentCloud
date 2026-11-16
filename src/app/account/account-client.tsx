@@ -173,18 +173,18 @@ export default function AccountClient({
  <p className="text-sm text-[var(--ink-faint)]">{firstName} · {initialEmail}</p>
  {createdAt && <p className="text-xs text-neutral-600">{dict.chat.createdOn} {new Date(createdAt).toLocaleDateString(DATE_LOCALES[locale])}</p>}
  </div>
- <button onClick={handleSignOut} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-bold text-neutral-300 hover:surface-tint-hover">
+ <button onClick={handleSignOut} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink-quiet)] hover:surface-tint-hover">
  <LogOut size={14} /> {dict.navbar.logOut}
  </button>
  </div>
 
  <div className="mt-6 grid gap-4 sm:grid-cols-2">
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{dict.chat.accountName}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{dict.chat.accountName}</span>
  <input value={name} onChange={(e) => setName(e.target.value)} placeholder={dict.chat.accountNamePlaceholder} className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50" />
  </label>
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{dict.auth.login.email}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{dict.auth.login.email}</span>
  <div className="flex items-center gap-2 rounded-xl border border-line-hair surface-sunken px-4 py-2.5 text-sm text-[var(--ink-muted)]">
  <Mail size={14} />
  {initialEmail}
@@ -193,7 +193,7 @@ export default function AccountClient({
  </div>
  <div className="mt-4">
  <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-neutral-300">{dict.chat.accountNewEmail}</span>
+ <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{dict.chat.accountNewEmail}</span>
  <div className="flex flex-col gap-2 sm:flex-row">
  <input
  value={newEmail}

@@ -226,7 +226,7 @@ export default function BundleCard({ bundle }: BundleCardProps) {
  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15">
  <AgentIcon icon={agent.icon} brand={agent.brand} size={12} className="text-emerald-400" />
  </span>
- <span className="truncate font-semibold text-neutral-200">{agent.name}</span>
+ <span className="truncate font-semibold text-[var(--ink-emphasis)]">{agent.name}</span>
  <CheckCircle2 size={12} className="ms-auto shrink-0 text-emerald-400" />
  </motion.div>
  ))}

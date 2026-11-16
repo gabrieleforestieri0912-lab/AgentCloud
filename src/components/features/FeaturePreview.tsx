@@ -153,7 +153,7 @@ function DashboardPreview() {
     <div className="flex flex-1 flex-col justify-around pt-2">
      {rows.map((row) => (
       <div key={row.label} className="flex items-center gap-3">
-       <span className="w-7 text-xs font-bold text-neutral-300">{row.label}</span>
+       <span className="w-7 text-xs font-bold text-[var(--ink-quiet)]">{row.label}</span>
        <span className="h-2 flex-1 overflow-hidden rounded-full surface-tint">
         <span
          className="block h-full rounded-full bg-brand-500/70"

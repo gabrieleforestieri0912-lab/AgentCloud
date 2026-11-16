@@ -84,7 +84,7 @@ export default function AppClientPage({
  {content.titleB}
  </span>
  </h1>
- <p className="mt-4 max-w-2xl text-lg text-neutral-300">{content.subtitle}</p>
+ <p className="mt-4 max-w-2xl text-lg text-[var(--ink-quiet)]">{content.subtitle}</p>
  <p className="mt-3 max-w-2xl text-sm text-[var(--ink-faint)]">{content.statusNote}</p>
 
  {/* Installazione: comandi veri dove esistono, passi descrittivi
@@ -101,11 +101,11 @@ export default function AppClientPage({
  <ol className="mt-5 space-y-3">
  {content.installSteps.map((step, i) => (
  <li key={step.label} className="flex gap-3">
- <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full surface-tint text-xs font-bold text-neutral-300">
+ <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full surface-tint text-xs font-bold text-[var(--ink-quiet)]">
  {i + 1}
  </span>
  <div className="min-w-0 flex-1">
- <p className="text-sm font-semibold text-neutral-200">
+ <p className="text-sm font-semibold text-[var(--ink-emphasis)]">
  {step.label}
  </p>
  {step.code && (
