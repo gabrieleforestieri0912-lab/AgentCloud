@@ -43,9 +43,11 @@ export default async function ChatPage(props: {
  // hanno la precedenza: chi li ha li vede sempre. Chi non possiede nulla
  // vede comunque gli agenti abilitati in prova gratuita (5 messaggi/giorno).
  let availableAgents: { slug: string; name: string }[] = [];
+ let ownedAgentSlugs: string[] = [];
+ let trialAgentSlugs: string[] = [];
  if (user) {
- const ownedSlugs = await getOwnedAgentSlugs(user.id, user);
- availableAgents = ownedSlugs.map((slug) => ({
+ ownedAgentSlugs = await getOwnedAgentSlugs(user.id, user);
+ availableAgents = ownedAgentSlugs.map((slug) => ({
  slug,
  name: AGENT_RUNTIME[slug]?.name ?? slug,
  }));
@@ -57,9 +59,12 @@ export default async function ChatPage(props: {
  // ristretto degli agenti abilitati dai feature flag — il gateway vero resta
  // il contatore dei 5 messaggi, non l'acquisto.
  if (availableAgents.length === 0) {
- availableAgents = getEnabledAgentSlugs()
- .filter((slug) => Boolean(AGENT_RUNTIME[slug]))
- .map((slug) => ({ slug, name: AGENT_RUNTIME[slug].name }));
+ trialAgentSlugs = getEnabledAgentSlugs()
+	.filter((slug) => Boolean(AGENT_RUNTIME[slug]));
+ availableAgents = trialAgentSlugs.map((slug) => ({
+	slug,
+	name: AGENT_RUNTIME[slug].name,
+ }));
  }
 
  // La chat è sempre usabile con l'assistente generico, anche senza agenti acquistati
@@ -99,6 +104,8 @@ export default async function ChatPage(props: {
  agentId={agentParam}
  agentLabel={agentLabel}
  availableAgents={availableAgents}
+				 ownedAgentSlugs={ownedAgentSlugs}
+				 trialAgentSlugs={trialAgentSlugs}
  />
  </GhostModeProvider>
  </main>

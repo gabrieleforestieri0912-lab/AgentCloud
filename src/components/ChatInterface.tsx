@@ -30,10 +30,8 @@ import {
  Plug,
  Sparkles,
  Blocks,
- ChevronDown,
  FileText,
  Bot,
- CheckCircle2,
  ArrowRight,
  ArrowDown,
  Pencil,
@@ -76,7 +74,7 @@ import {
  useChatAttachments,
 } from "@/components/ChatAttachments";
 import ChatPlusMenu, { chatPlusMenuLabels } from "@/components/ChatPlusMenu";
-import ChatReasoningPicker from "@/components/ChatReasoningPicker";
+import ChatModelPicker from "@/components/ChatModelPicker";
 import type { ReasoningEffort } from "@/lib/llm/reasoning";
 import {
  addGithubRepo,
@@ -89,9 +87,7 @@ import {
 import { buildVisionText, composeUserContent, toFilesMap, toVisionBlocks } from "@/lib/chat-attachments";
 import { diffLines } from "@/lib/chat-diff";
 import type { ChatAttachment } from "@/lib/chat-attachments";
-import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { createClient } from "@/lib/supabase/client";
-import BrandLogo from "./BrandLogo";
 import CartButton from "./CartButton";
 import NotificationBell from "./NotificationBell";
 import AgentAvatar from "./AgentAvatar";
@@ -338,6 +334,8 @@ type ChatInterfaceProps = {
  /** Nome localizzato dell'agente mostrato quando la chat è stata aperta per un agente. */
  agentLabel?: string;
  availableAgents?: { slug: string; name: string }[];
+ ownedAgentSlugs?: string[];
+ trialAgentSlugs?: string[];
  /** Identità risolta lato server (email/nome/avatar) per la sidebar account. */
  account?: AccountIdentity | null;
 };
@@ -356,6 +354,8 @@ export default function ChatInterface({
  agentId,
  agentLabel,
  availableAgents = [],
+ ownedAgentSlugs = [],
+ trialAgentSlugs = [],
  account = null,
 }: ChatInterfaceProps) {
  const { dict, locale } = useLanguage();
@@ -624,12 +624,6 @@ export default function ChatInterface({
  return () => window.removeEventListener("agentcloud:use-skill", onUseSkill);
  }, [plusLabels.useSkill]);
  const [renameValue, setRenameValue] = useState("");
- const [showAgentPicker, setShowAgentPicker] = useState(false);
- const [agentSearch, setAgentSearch] = useState("");
- // Modalità "aggiungi agente": il "+" in basso nel picker la attiva — le
- // row della lista passano da sostituire a AGGIUNGERE, così si lavora con
- // più agenti nella stessa chat (collaborazione multi-agente).
- const [addingAgent, setAddingAgent] = useState(false);
  // Azioni sotto la risposta AI: "copiato" è un feedback temporaneo, il pollice
  // su/giù è una preferenza locale della conversazione (nessuna API di feedback
  // oggi: non inventiamo una chiamata che non esiste).
@@ -645,8 +639,6 @@ export default function ChatInterface({
  // localStorage non disponibile: si parte senza feedback.
  }
  }, []);
- const agentDropdownRef = useRef<HTMLDivElement>(null);
- const agentSearchRef = useRef<HTMLInputElement>(null);
  // Freemium giornaliero: il blocco autoritativo arriva dal server (402) — vedi banner limite sopra l'input
  //
  // Per chi è abbonato il limite non è sui messaggi ma sul POOL DI TOKEN del
@@ -1190,59 +1182,23 @@ export default function ChatInterface({
  ? `${accountLabelBase} · ${accountEmail}`
  : accountLabelBase || accountEmail || null;
 
- /** Agenti che l'utente può mettere nella conversazione (dal suo catalogo). */
- const selectableAgents = useMemo(() => {
- const bySlug = new Map<string, Agent>();
- for (const a of effectiveAvailableAgents) {
- if (!a.slug) continue;
- const ag = agentsBySlug.get(a.slug);
- if (ag) bySlug.set(a.slug, ag);
- }
- // La conversazione può contenere agenti fuori dal catalogo dell'utente — es.
- // arrivando dalla CTA del marketplace su /chat?agent=<slug>: devono comunque
- // comparire nel selettore (e potersi togliere), altrimenti la pill mostra un
- // agente che la lista dichiara inesistente.
- for (const slug of selectedAgentSlugs) {
- if (bySlug.has(slug)) continue;
- const ag = agentsBySlug.get(slug);
- if (ag) bySlug.set(slug, ag);
- }
- return Array.from(bySlug.values());
- }, [effectiveAvailableAgents, agentsBySlug, selectedAgentSlugs]);
-
- // Chiudi dropdown agente se si clicca fuori
- useEffect(() => {
- function handleOutside(e: MouseEvent) {
- if (agentDropdownRef.current && !agentDropdownRef.current.contains(e.target as Node)) {
- setShowAgentPicker(false);
- setAgentSearch("");
- setAddingAgent(false);
- }
- }
- if (showAgentPicker) document.addEventListener("mousedown", handleOutside);
- return () => document.removeEventListener("mousedown", handleOutside);
- }, [showAgentPicker]);
-
- // Focus sulla search quando si apre il dropdown: l'ingresso nel selettore
- // riparte sempre in modalità radio (l'aggiunta è un gesto esplicito del "+").
- useEffect(() => {
- if (showAgentPicker) {
- setAddingAgent(false);
- setTimeout(() => agentSearchRef.current?.focus(), 50);
- }
- }, [showAgentPicker]);
-
- // Agenti filtrati dalla ricerca
- const filteredAgents = useMemo(() => {
- if (!agentSearch.trim()) return selectableAgents;
- const q = agentSearch.toLowerCase();
- return selectableAgents.filter(
- (a) =>
- a.name.toLowerCase().includes(q) ||
- a.shortName.toLowerCase().includes(q) ||
- a.category.toLowerCase().includes(q),
+ const chatAgentCatalog = useMemo(
+  () => AGENTS.map((agent) => localizeAgent(agent, locale)),
+  [locale],
  );
- }, [agentSearch, selectableAgents]);
+ const selectableAgents = useMemo(() => {
+  const bySlug = new Map<string, Agent>();
+  for (const available of effectiveAvailableAgents) {
+   if (!available.slug) continue;
+   const agent = agentsBySlug.get(available.slug);
+   if (agent) bySlug.set(agent.slug, agent);
+  }
+  for (const slug of selectedAgentSlugs) {
+   const agent = agentsBySlug.get(slug);
+   if (agent) bySlug.set(agent.slug, agent);
+  }
+  return [...bySlug.values()];
+ }, [effectiveAvailableAgents, agentsBySlug, selectedAgentSlugs]);
 
  /** Quante chat mostra la sidebar prima del pulsante "Mostra tutte". */
  const SIDEBAR_CONV_LIMIT = 8;
@@ -1300,9 +1256,9 @@ export default function ChatInterface({
  all'assistente generico). */
  function toggleAgent(slug: string) {
  const next =
- selectedAgentSlugs.length === 1 && selectedAgentSlugs[0] === slug ? [] : [slug];
- setShowAgentPicker(false);
- setAgentSearch("");
+ !slug || (selectedAgentSlugs.length === 1 && selectedAgentSlugs[0] === slug)
+  ? []
+  : [slug];
  const resolveName = (s: string) =>
  effectiveAvailableAgents.find((a) => a.slug === s)?.name ??
  agentsBySlug.get(s)?.name ??
@@ -1361,14 +1317,8 @@ export default function ChatInterface({
  function addAgentToChat(slug: string) {
  // Niente duplicati: l'agente potrebbe essere già nella chat.
  if (selectedAgentSlugs.includes(slug)) {
- setAddingAgent(false);
- setShowAgentPicker(false);
- setAgentSearch("");
  return;
  }
- setAddingAgent(false);
- setShowAgentPicker(false);
- setAgentSearch("");
  const resolveName = (s: string) =>
  effectiveAvailableAgents.find((a) => a.slug === s)?.name ??
  agentsBySlug.get(s)?.name ??
@@ -3428,16 +3378,27 @@ export default function ChatInterface({
  onToggleWebSearch={setWebSearchEnabled}
  />
  <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
- <ChatReasoningPicker
-  value={reasoningEffort}
-  onChange={setReasoningEffort}
-  copy={{ ...dict.chat.reasoning, close: dict.chat.close }}
+ <ChatModelPicker
+  agents={chatAgentCatalog}
+  availableAgentSlugs={availableAgents.map((agent) => agent.slug)}
+  ownedAgentSlugs={ownedAgentSlugs}
+  trialAgentSlugs={trialAgentSlugs}
+  selectedAgentSlugs={selectedAgentSlugs}
+  reasoningEffort={reasoningEffort}
+  onReasoningEffortChange={setReasoningEffort}
+  onSelectAgent={toggleAgent}
+  onAddAgent={addAgentToChat}
+    copy={{
+     ...dict.chat.agentPicker,
+     button: dict.chat.changeAgent,
+    multiAgents: dict.chat.multiAgents,
+     close: dict.chat.close,
+     assistantName: dict.chat.assistantName,
+   costNote: dict.chat.reasoning.costNote,
+   levels: dict.chat.reasoning.levels,
+  }}
   disabled={isTyping}
  />
- {/* Selettore agente a destra, sempre in vista sopra il testo. */}
- <div className="ms-auto flex h-8 shrink-0 items-center">
- {renderAgentPicker("right")}
- </div>
  </div>
  <AttachmentChips
  items={attach.attachments}
@@ -3497,167 +3458,6 @@ export default function ChatInterface({
  </div>
  );
  };
-
- const renderAgentPicker = (align: "left" | "right") => (
- <div className="relative shrink-0" data-onboard="agent-picker">
- {/* Nome agente sotto l'input, a destra del disclaimer. */}
- <button
- type="button"
- onClick={() => setShowAgentPicker((v) => !v)}
- aria-expanded={showAgentPicker}
- aria-haspopup="listbox"
- title={dict.chat.changeAgent}
- aria-label={dict.chat.changeAgent}
- className="flex h-7 max-w-[12rem] items-center gap-1 rounded-md py-1 ps-0.5 pe-1 text-[var(--ink-muted)] transition-colors hover:surface-tint-muted-hover hover:text-[var(--ink)] touch-manipulation"
- >
- {activeAgent ? (
- <AgentAvatar agent={activeAgent} size="sm" circular className="!h-4 !w-4 !shadow-none" />
- ) : (
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={16}
- height={16}
- className="h-4 w-4 shrink-0"
- />
- )}
- <span className="truncate text-[12px] font-semibold text-[var(--ink-quiet)]">
- {activeAgent ? activeAgentDisplayName : dict.chat.assistantName}
- </span>
- <ChevronDown size={11} className="shrink-0 text-[var(--ink-faint)]" />
- </button>
-
- {showAgentPicker && (
- <>
- <button
- type="button"
- aria-label={dict.chat.close}
- className="fixed inset-0 z-header cursor-default"
- onClick={() => setShowAgentPicker(false)}
- />
- <div
- ref={agentDropdownRef}
- className={`absolute bottom-full z-modal mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-line-soft surface-sunken shadow-2xl shadow-black/60 overflow-x-hidden overflow-y-auto max-h-[min(24rem,calc(100dvh-8rem))] ${
- align === "right" ? "right-0" : "left-0"
- }`}
- >
- {/* Search bar */}
- <div className="flex items-center gap-2 border-b border-line px-3 py-2.5">
- <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[var(--ink-faint)]"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
- <input
- ref={agentSearchRef}
- type="text"
- value={agentSearch}
- onChange={(e) => setAgentSearch(e.target.value)}
- placeholder={dict.chat.searchAgents}
- className="flex-1 min-w-0 bg-transparent text-[16px] text-[var(--ink)] placeholder-neutral-500 outline-none"
- />
- {agentSearch && (
- <button
- type="button"
- onClick={() => setAgentSearch("")}
- className="text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
- aria-label={dict.chat.clearSearch}
- >
- <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
- </button>
- )}
- </div>
-
- <div className="p-2">
- <p className="px-2 py-1.5 text-[10px] font-bold text-[var(--ink-faint)]">
- {dict.chat.agentsInChat}
- </p>
- <p className="px-2 pb-1.5 text-[11px] font-semibold leading-4 text-[var(--ink-faint)]">
- {addingAgent ? dict.chat.chooseAgentToAdd : dict.chat.agentSwitchNewChat}
- </p>
- {selectableAgents.length === 0 ? (
- <p className="px-2 py-2 text-xs text-[var(--ink-faint)]">
- {dict.chat.noAgentsAvailable}
- </p>
- ) : (
- <div className="max-h-40 overflow-y-auto">
- {/* Solo ~3 agenti a vista per limiti di spazio: l'utente ha un
- budget di 5 messaggi al giorno e non serve un elenco lungo.
- Tutti gli agenti disponibili si raggiungono scorrendo la
- barra di scorrimento, con ricerca sempre in cima. */}
- {filteredAgents.length === 0 ? (
- <p className="px-2 py-2 text-xs text-[var(--ink-faint)] text-center">{dict.chat.noSearchResults}</p>
- ) : (
- filteredAgents.map((a) => {
- const isSelected = selectedAgentSlugs.includes(a.slug);
- const isAddMode = addingAgent && !isSelected;
- return (
- <button
- key={a.slug}
- type="button"
- // Modalità radio: la riga SOSTITUISCE la selezione.
- // Modalità "+" (in basso): la riga AGGIUNGE l'agente
- // a quelli già in chat (collaborazione).
- onClick={() =>
- addingAgent ? addAgentToChat(a.slug) : toggleAgent(a.slug)
- }
- className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-start transition-colors ${
- isSelected
- ? "surface-tint-soft"
- : isAddMode
- ? "hover:bg-brand-500/10"
- : "hover:surface-tint-hover"
- }`}
- >
- <AgentAvatar agent={a} size="sm" />
- <span className="min-w-0 flex-1 truncate text-xs font-bold text-[var(--ink)]">
- {a.name}
- </span>
- {isSelected ? (
- <CheckCircle2 size={14} className="shrink-0 text-emerald-400" />
- ) : isAddMode ? (
- <Plus size={14} className="shrink-0 text-brand-300" />
- ) : null}
- </button>
- );
- })
- )}
- </div>
- )}
-
- {/* Collaborazione: il "+" in basso aggiunge un altro agente al
- lavoro su quelli già selezionati. In modalità aggiunta la
- lista passa da sostituire a aggiungere (le righe mostrano
- il "+" al posto del segno di spunta). */}
- <div className="mt-2 border-t border-line px-1 pt-2">
- <button
- type="button"
- aria-pressed={addingAgent}
- onClick={() => setAddingAgent((v) => !v)}
- className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-start text-xs font-bold transition-colors ${
- addingAgent
- ? "bg-brand-500/15 text-brand-300"
- : "text-neutral-400 hover:surface-tint-hover hover:text-white"
- }`}
- >
- <span
- className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
- addingAgent
- ? "border-brand-400/40 bg-brand-500/20"
- : "border-line surface-tint-hair"
- }`}
- >
- {addingAgent ? (
- <Check size={14} className="text-brand-300" />
- ) : (
- <Plus size={14} />
- )}
- </span>
- {addingAgent ? dict.chat.addAgentCancel : dict.chat.addAgent}
- </button>
- </div>
- </div>
- </div>
- </>
- )}
- </div>
- );
 
  /** Chip sotto il titolo di ogni conversazione in sidebar: il progetto (se la
  * chat ne appartiene a uno) e un solo chip con l'ultimo agente usato. Prima
