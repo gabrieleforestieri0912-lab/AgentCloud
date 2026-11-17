@@ -3,10 +3,9 @@
 /**
  * Sezione "integrazioni" — un pannello unico, pinnato mentre si scorre.
  *
- * Il pannello contiene tutto: a sinistra il titolo, la descrizione e i punti
- * con la linea che si illumina man mano che il passo cambia; a destra
- * il muro delle app, dove i loghi del gruppo del passo attivo sono accesi e
- * gli altri restano in penombra.
+ * Il pannello presenta i benefici a sinistra e il muro delle app a destra.
+ * Lo scroll illumina le barre e mette in evidenza i loghi collegati a ogni
+ * beneficio.
  *
  * Il pannello resta nero anche sulla landing chiara; i token sono in
  * `globals.css`, classe `integrations-panel`.
@@ -16,20 +15,20 @@
  * si susseguono.
  */
 import Image from "next/image";
-import Link from "next/link";
+import { LockKeyhole } from "lucide-react";
 import { useRef, useState } from "react";
 import {
+ AnimatePresence,
  motion,
  useMotionValueEvent,
+ useReducedMotion,
  useScroll,
  useTransform,
  type MotionValue,
 } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { reveal } from "@/lib/motion";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
 import { INTEGRATIONS as REGISTRY, type Integration } from "@/lib/integrations";
 import { NodeConstellation } from "@/components/decor";
 
@@ -45,90 +44,105 @@ const CENTER_INDEX = 12;
 const STEP_BRANDS: string[][] = [
  [
   "shopify",
+  "woocommerce",
+  "prestashop",
+ ],
+ ["paypal", "shopify", "woocommerce"],
+ [
   "gmail",
-  "microsoftoutlook",
-  "googlecalendar",
-  "slack",
-  "hubspot",
   "mailchimp",
+  "microsoftoutlook",
+  "instagram",
+  "facebook",
+  "tiktok",
+  "linkedin",
+  "youtube",
+  "slack",
+ ],
+ [
+  "whatsapp",
+  "telegram",
+  "discord",
  ],
  [
   "notion",
   "googlesheets",
+  "googlecalendar",
   "asana",
   "clickup",
   "googledocs",
   "googleforms",
-  "microsoftword",
-  "microsoftexcel",
- ],
- [
-  "microsoftpowerpoint",
-  "microsoftonenote",
-  "googleanalytics",
+  "hubspot",
   "trello",
   "airtable",
-  "github",
+ ],
+ [
   "googledrive",
+  "github",
+  "googleanalytics",
+  "microsoftword",
+  "microsoftexcel",
+  "microsoftpowerpoint",
+  "microsoftonenote",
  ],
 ];
 
 export default function IntegrationsSection() {
  const { dict } = useLanguage();
  const ig = dict.integrations;
- const points = ig.points;
- const total = points.length;
+ const total = 6;
+ const points = ig.points.slice(0, total);
+ const reduceMotion = useReducedMotion();
+ const stateTransition = {
+  duration: reduceMotion ? 0 : 0.22,
+  ease: [0.16, 1, 0.3, 1] as const,
+ };
 
- // Marchi il cui glifo e' un wordmark: a 26 px non si leggono, quindi non
- // entrano nel muro (restano nel catalogo delle integrazioni).
- const EXCLUDED_BRANDS = new Set(["woocommerce"]);
- const availableCount = REGISTRY.filter((i) => i.available).length;
- const live = REGISTRY.filter((i) => i.available && !EXCLUDED_BRANDS.has(i.brand));
- // Alcuni marchi compaiono in due categorie: sul muro ogni marchio conta
+ const live = REGISTRY.filter((i) => i.available);
+ // Alcuni marchi compaiono in più categorie: sul muro ogni marchio conta
  // una volta sola.
- const uniqueLive: Integration[] = [];
- const seenBrand = new Set<string>();
- for (const integration of live) {
-  if (seenBrand.has(integration.brand)) continue;
-  seenBrand.add(integration.brand);
-  uniqueLive.push(integration);
- }
- const comingCount = REGISTRY.filter((i) => !i.available).length;
 
- // Un solo elenco di loghi, raggruppato per passo: il muro si accende a
- // gruppi mentre lo scroll cambia punto.
+ // Raggruppa i loghi per messaggio. Un'integrazione può partecipare a più
+ // punti, ma nella griglia compare una sola volta.
  const byBrand = new Map(live.map((i) => [i.brand, i]));
  const grouped: Integration[][] = STEP_BRANDS.map((brands) =>
-  brands
-  .map((brand) => byBrand.get(brand))
-  .filter((i): i is Integration => Boolean(i)),
+  brands.map((brand) => byBrand.get(brand)).filter((i): i is Integration => Boolean(i)),
  );
  const usedBrands = new Set(STEP_BRANDS.flat());
  const extra = live.filter((i) => !usedBrands.has(i.brand));
  if (extra.length > 0) {
   grouped[grouped.length - 1] = [...grouped[grouped.length - 1], ...extra];
  }
- // Se ci sono marchi in più del previsto, l'ultimo slot utile mostra "+N":
- // gli altri arrivano dopo, non spariscono.
- const wall = grouped.flat().slice(0, GRID_TILES - 1);
- const extraCount = comingCount;
+ // Tutte le integrazioni disponibili occupano le tessere; quelle non ancora
+ // attive non vengono conteggiate né mostrate come un numero anonimo.
+ const wall = [
+  ...new Map(grouped.flat().map((integration) => [integration.brand, integration])).values(),
+ ].slice(0, GRID_TILES - 1);
 
- const stepOfBrand = new Map<string, number>();
- wall.forEach((integration) => {
-  const idx = grouped.findIndex((group) => group.includes(integration));
-  if (idx >= 0) stepOfBrand.set(integration.brand, idx);
+ const stepOfBrand = new Map<string, Set<number>>();
+ STEP_BRANDS.forEach((brands, step) => {
+  brands.forEach((brand) => {
+   const steps = stepOfBrand.get(brand) ?? new Set<number>();
+   steps.add(step);
+   stepOfBrand.set(brand, steps);
+  });
+ });
+ extra.forEach((integration) => {
+  const steps = stepOfBrand.get(integration.brand) ?? new Set<number>();
+  steps.add(total - 1);
+  stepOfBrand.set(integration.brand, steps);
  });
 
- // Le 25 caselle del muro: il centro è AgentCloud, gli altri slot prendono i
- // loghi e l'ultimo libero mostra quante integrazioni arrivano dopo.
+ // Le 25 caselle del muro: il centro è AgentCloud, le altre mostrano le app
+ // disponibili.
  type WallSlot =
   | { kind: "hub" }
   | { kind: "logo"; integration: Integration }
-  | { kind: "more" }
+  | { kind: "security" }
   | { kind: "empty" };
  const slots: WallSlot[] = [];
  let logoCursor = 0;
- let morePlaced = false;
+ let securityPlaced = false;
  for (let idx = 0; idx < GRID_TILES; idx++) {
   if (idx === CENTER_INDEX) {
    slots.push({ kind: "hub" });
@@ -138,9 +152,9 @@ export default function IntegrationsSection() {
   if (integration) {
    slots.push({ kind: "logo", integration });
    logoCursor++;
-  } else if (!morePlaced && extraCount > 0) {
-   slots.push({ kind: "more" });
-   morePlaced = true;
+  } else if (!securityPlaced) {
+   slots.push({ kind: "security" });
+   securityPlaced = true;
   } else {
    slots.push({ kind: "empty" });
   }
@@ -168,7 +182,7 @@ export default function IntegrationsSection() {
   style={{ height: `calc(${total} * 70vh)` }}
   >
   <div className="integrations-sticky sticky top-0 flex h-dvh items-center overflow-hidden pb-4 pt-[72px] sm:pb-6 sm:pt-20 lg:py-20">
-  <div className="mx-auto w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
+  <div className="mx-auto w-full max-w-[1176px] px-4 sm:px-6 lg:px-8">
  {/* Il pannello resta nero anche sulla landing chiara. */}
  <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border p-4 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.55)] sm:p-9 lg:p-14">
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[260px] w-full opacity-70" />
@@ -182,77 +196,73 @@ export default function IntegrationsSection() {
  <br />
  {ig.titleB}
  </h2>
- <p
-  className="mt-3 max-w-lg text-[13px] leading-6 sm:mt-4 sm:text-base sm:leading-7 max-[380px]:hidden"
-  style={{ color: "var(--integ-muted)" }}
- >
- {ig.subtitle}
- </p>
+ {ig.subtitle && (
+  <p
+   className="mt-3 max-w-lg text-[13px] leading-6 sm:mt-4 sm:text-base sm:leading-7 max-[380px]:hidden"
+   style={{ color: "var(--integ-muted)" }}
+  >
+   {ig.subtitle}
+  </p>
+ )}
  </motion.div>
 
  {/* I punti si attivano con lo scroll; la descrizione appare solo su quello attivo. */}
- <ol className="mt-5 space-y-3 sm:mt-8 sm:space-y-4 lg:space-y-5">
+ <ol className="mt-5 space-y-3 sm:mt-6 sm:space-y-3 lg:mt-6 lg:space-y-3">
  {points.map((point, idx) => {
   const isActive = idx === active;
   return (
-  <li key={point.title} aria-current={isActive ? "step" : undefined}>
-  <div className="flex items-baseline gap-3">
-  <span
-  className={`text-[11px] font-semibold tabular-nums transition-colors ${
-  isActive ? "text-brand-400" : ""
-  }`}
-  style={!isActive ? { color: "var(--integ-muted)", opacity: 0.7 } : undefined}
+  <motion.li
+   key={point.title}
+   layout="position"
+   transition={{ layout: stateTransition }}
+   aria-current={isActive ? "step" : undefined}
   >
-  {String(idx + 1).padStart(2, "0")}
-  </span>
-  <h3
-  className={`text-[15px] font-bold tracking-tight transition-opacity sm:text-lg ${
-  isActive ? "opacity-100" : "opacity-70"
-  }`}
+  <div className="flex items-baseline gap-3">
+  <motion.h3
+  className="text-[15px] font-bold tracking-tight sm:text-lg"
+  animate={{ opacity: isActive ? 1 : 0.7, x: isActive || reduceMotion ? 0 : -2 }}
+  transition={stateTransition}
   style={{ color: "var(--integ-ink)" }}
   >
   {point.title}
-  </h3>
+  </motion.h3>
   </div>
 
-  <StepProgress
-  index={idx}
-  total={total}
-  progress={scrollYProgress}
-  />
-
-  <div className="mt-1.5 min-h-10 sm:mt-2">
-  {isActive && (
-  <p
-  className="line-clamp-2 text-xs leading-5 sm:text-sm sm:leading-5"
-  style={{ color: "var(--integ-muted)" }}
-  >
-  {point.desc}
-  </p>
+  <div className="mt-1.5 sm:mt-2">
+  <AnimatePresence mode="wait" initial={false}>
+  {isActive && point.desc && (
+   <motion.p
+    key={point.title}
+    initial={{ opacity: 0, y: reduceMotion ? 0 : 5 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: reduceMotion ? 0 : -3 }}
+    transition={stateTransition}
+    className="line-clamp-2 text-xs leading-5 sm:text-sm sm:leading-5"
+    style={{ color: "var(--integ-muted)" }}
+   >
+    {point.desc}
+   </motion.p>
   )}
+  </AnimatePresence>
   </div>
-  </li>
+  <StepProgress
+   index={idx}
+   total={total}
+   progress={scrollYProgress}
+  />
+  </motion.li>
   );
  })}
  </ol>
 
- <div className="mt-5 sm:mt-10">
- <Link
-  href="/integrations"
-  className="o3d-button inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 sm:px-7 sm:py-3.5"
- >
-  {ig.cta}
-  <ArrowRight size={16} />
- </Link>
- </div>
  </div>
 
- {/* Colonna di destra: il muro delle app. I loghi del passo attivo sono
-     accesi, gli altri restano in penombra. */}
+ {/* Colonna di destra: le app del punto attivo hanno una superficie chiara
+   e un bordo netto, mentre i loghi mantengono i loro colori originali. */}
  <div>
  <ul
   aria-label={ig.liveHeading}
-  className="mx-auto grid w-full max-w-[236px] grid-cols-5 gap-1.5 rounded-3xl border p-2.5 sm:max-w-[320px] sm:gap-2.5 sm:p-4 md:max-w-[340px] lg:max-w-none"
+    className="mx-auto grid w-full max-w-[236px] grid-cols-5 gap-1.5 rounded-3xl border p-2.5 sm:max-w-[320px] sm:gap-2.5 sm:p-4 md:max-w-[340px] lg:max-w-[500px]"
   style={{
   backgroundColor: "var(--integ-wall-bg)",
   borderColor: "var(--integ-line)",
@@ -264,14 +274,14 @@ export default function IntegrationsSection() {
   <li key="center" className="min-h-0 min-w-0">
   <span
   title="AgentCloud"
-  className="flex aspect-square h-full w-full items-center justify-center rounded-xl border border-brand-500/40 bg-brand-500/15 sm:rounded-2xl"
+  className="flex aspect-square h-full w-full items-center justify-center rounded-xl border border-sky-200/50 bg-gradient-to-br from-sky-300 to-blue-400 shadow-[0_12px_30px_-16px_rgba(80,150,255,0.9)] sm:rounded-2xl"
   >
   <Image
   src="/agentcloud-transparent.png"
   alt=""
   width={34}
   height={34}
-  className="h-[54%] w-[54%] object-contain"
+  className="h-[54%] w-[54%] object-contain brightness-0 invert"
   />
   </span>
   </li>
@@ -280,52 +290,62 @@ export default function IntegrationsSection() {
   if (slot.kind === "empty") {
   return <li key={`empty-${idx}`} aria-hidden="true" />;
   }
-  if (slot.kind === "more") {
-  return (
-  <li key="more" className="min-h-0 min-w-0">
-  <span
-  className="flex aspect-square h-full w-full items-center justify-center rounded-xl border border-dashed text-[11px] font-bold transition-all duration-500 sm:rounded-2xl sm:text-xs"
-  style={{ color: "var(--integ-muted)", opacity: 0.6 }}
-  >
-  +{extraCount}
-  </span>
-  </li>
-  );
+  if (slot.kind === "security") {
+   const lit = active === total - 1;
+   return (
+    <li key="security" className="min-h-0 min-w-0">
+     <span
+      title={points[total - 1]?.title}
+      className={`flex aspect-square h-full w-full items-center justify-center rounded-xl border transition-all duration-500 sm:rounded-2xl ${
+       lit ? "scale-[1.03]" : "opacity-70"
+      }`}
+      style={{
+       backgroundColor: lit ? "rgba(255,255,255,0.16)" : "var(--integ-tile-bg)",
+       borderColor: lit ? "rgba(255,255,255,0.24)" : "var(--integ-tile-border)",
+       boxShadow: lit ? "0 12px 28px -18px rgba(104, 151, 255, 0.75)" : undefined,
+      }}
+     >
+      <LockKeyhole
+       size={26}
+       aria-hidden="true"
+       className="max-h-[54%] max-w-[54%] text-[var(--integ-muted)]"
+      />
+     </span>
+    </li>
+   );
   }
   const integration = slot.integration;
-  const step = stepOfBrand.get(integration.brand) ?? -1;
-  const lit = step === active;
+  const steps = stepOfBrand.get(integration.brand);
+  const lit = steps?.has(active) ?? false;
   return (
   <li key={integration.brand} className="min-h-0 min-w-0">
   <span
   title={integration.name}
-  className={`flex aspect-square h-full w-full items-center justify-center rounded-xl border transition-all duration-500 sm:rounded-2xl ${
-  lit
-  ? "border-brand-500/45 shadow-[0_10px_24px_-14px_rgba(3,139,254,0.85)]"
-  : "opacity-45"
+    className={`flex aspect-square h-full w-full items-center justify-center rounded-xl border p-px transition-all duration-500 sm:rounded-2xl ${
+  lit ? "scale-[1.03]" : "opacity-70"
   }`}
   style={{
-  backgroundColor: "var(--integ-tile-bg)",
-  borderColor: lit ? undefined : "var(--integ-tile-border)",
+    backgroundColor: lit ? "rgba(255,255,255,0.16)" : "var(--integ-tile-bg)",
+    borderColor: lit ? "rgba(255,255,255,0.24)" : "var(--integ-tile-border)",
+    boxShadow: lit ? "0 12px 28px -18px rgba(104, 151, 255, 0.75)" : undefined,
   }}
+  >
+  <span
+  className="flex h-full w-full items-center justify-center rounded-[inherit]"
+    style={{ backgroundColor: lit ? "rgba(255,255,255,0.04)" : "transparent" }}
   >
   <BrandLogo
   slug={integration.brand}
   size={26}
-  className="max-h-[54%] max-w-[54%] transition-opacity duration-500"
+  className="max-h-[54%] max-w-[54%] transition-transform duration-300"
   />
+  </span>
   </span>
   </li>
   );
  })}
  </ul>
 
- <p
-  className="mt-4 hidden text-center text-xs font-semibold sm:block sm:text-sm"
-  style={{ color: "var(--integ-muted)" }}
- >
-  {t(ig.summary, { live: availableCount })}
-  </p>
  </div>
  </div>
  </div>
@@ -352,11 +372,11 @@ function StepProgress({
  return (
  <div
   aria-hidden
-  className="mt-3 h-px w-full overflow-hidden"
+  className="mt-3 h-[2px] w-full overflow-hidden rounded-full"
   style={{ backgroundColor: "var(--integ-line)" }}
  >
   <motion.div
-  className="h-full w-full origin-left bg-brand-500"
+  className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#78b4ff] via-[#a18cff] to-[#e295ff]"
   style={{ scaleX }}
   />
  </div>

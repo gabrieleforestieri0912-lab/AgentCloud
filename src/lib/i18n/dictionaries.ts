@@ -623,34 +623,37 @@ howItWorks: {
 
   integrations: {
     badge: "Integrazioni",
-    titleA: "Funziona con gli strumenti",
-    titleB: "che il tuo team usa già",
-    subtitle:
-      "AgentCloud si collega alle piattaforme su cui gira la tua azienda - dagli strumenti di produttività ai CRM, dalle app di comunicazione ai workflow di automazione.",
+    titleA: "Tutto per la tua",
+    titleB: "attività. Senza pensieri.",
+    subtitle: "",
     cta: "Esplora le integrazioni AgentCloud",
     summary: "{live} già disponibili • si collegano in 2 click, in modo sicuro.",
     liveHeading: "Live — pronte all’uso",
     comingShort: "altre {count} in arrivo",
     points: [
       {
-        title: "Collega i tuoi account",
-        desc: "Autorizza Shopify, Gmail e gli altri servizi con il loro accesso ufficiale.",
+        title: "Il tuo sito, sul tuo dominio",
+        desc: "Crea la presenza online della tua attività e collegala al dominio che già possiedi.",
       },
       {
-        title: "Scegli quali agenti li usano",
-        desc: "Collega gli strumenti al tuo account e usali nei workflow dei tuoi agenti.",
+        title: "Pagamenti, a tuo nome",
+        desc: "Ricevi pagamenti sul tuo account, con un checkout coerente con il nome della tua attività.",
       },
       {
-        title: "Permessi sotto controllo",
-        desc: "Ogni agente può usare solo gli strumenti e le operazioni che ha a disposizione.",
+        title: "Email e post, con il tuo OK",
+        desc: "Ted prepara email e post e ti chiede l’ok prima di inviarli, salvo tua diversa indicazione.",
       },
       {
-        title: "Conferma le azioni sensibili",
-        desc: "Le operazioni ad alto rischio richiedono la tua approvazione prima di procedere.",
+        title: "Un numero di telefono a cui risponde Ted",
+        desc: "Offri ai clienti un numero dedicato: Ted risponde alle chiamate e indirizza ogni richiesta.",
       },
       {
-        title: "Revoca l’accesso quando vuoi",
-        desc: "Puoi scollegare un servizio dalle impostazioni delle integrazioni.",
+        title: "Funziona con le app che usi",
+        desc: "Collega le app che usi ogni giorno e integrale nei flussi di lavoro dei tuoi agenti.",
+      },
+      {
+        title: "I tuoi dati restano tuoi",
+        desc: "Mantieni il controllo dei tuoi account e dei tuoi dati, e revoca gli accessi quando vuoi.",
       },
     ],
     categories: {
@@ -953,6 +956,18 @@ chat: {
     conversations: "Conversazioni",
     noConversations: "Ancora nessuna conversazione. Inizia una nuova chat!",
     thinking: "Sto pensando...",
+    reasoning: {
+      button: "Ragionamento",
+      title: "Quanto approfondire",
+      costNote: "Più approfondimento può richiedere più tempo e token.",
+      levels: {
+        shallow: { label: "Superficiale", description: "Risposta rapida per richieste semplici." },
+        light: { label: "Leggero", description: "Controllo essenziale, risposta sintetica." },
+        medium: { label: "Medio", description: "Equilibrio tra velocità e analisi." },
+        high: { label: "Alto", description: "Esamina alternative e casi limite." },
+        max: { label: "Max", description: "Analisi più approfondita per problemi complessi." },
+      },
+    },
     thinkingSteps: {
       general: ["Analizzo la richiesta…", "Pianifico i prossimi passaggi…", "Sto lavorando alla soluzione…", "Preparo la risposta…"],
       ecommerce: ["Esamino il catalogo prodotti…", "Verifico i passaggi per l'inventario…", "Preparo il link al carrello…", "Controllo lo stato dell'ordine…"],
@@ -3427,34 +3442,37 @@ howItWorks: {
 
   integrations: {
     badge: "Integrations",
-    titleA: "Works with the tools",
-    titleB: "your team already uses",
-    subtitle:
-      "AgentCloud connects with the platforms your business runs on - from productivity tools to CRMs, communication apps to automation workflows.",
+    titleA: "Everything a business",
+    titleB: "needs, handled.",
+    subtitle: "",
 cta: "Explore AgentCloud Integrations",
     summary: "{live} already available • they connect in 2 clicks, securely.",
     liveHeading: "Live — ready to use",
     comingShort: "{count} more coming soon",
     points: [
       {
-        title: "Connect your accounts",
-        desc: "Authorize Shopify, Gmail and other services through their official sign-in.",
+        title: "Your website, on your own domain",
+        desc: "Build your business website and connect it to the domain you already own.",
       },
       {
-        title: "Choose which agents use them",
-        desc: "Connect tools to your account and use them in your agents’ workflows.",
+        title: "Payments, in your name",
+        desc: "Take payments through your own account, with checkout that reflects your business.",
       },
       {
-        title: "Permissions stay in control",
-        desc: "Each agent can use only the tools and operations available to it.",
+        title: "Email and posts, with your OK",
+        desc: "Ted drafts emails and posts, then gets your approval before anything is sent.",
       },
       {
-        title: "Approve sensitive actions",
-        desc: "High-risk operations require your approval before they proceed.",
+        title: "A phone number Ted answers",
+        desc: "Give customers a dedicated number Ted can answer and use to route their requests.",
       },
       {
-        title: "Revoke access anytime",
-        desc: "You can disconnect a service from your integration settings.",
+        title: "Works with the apps you use",
+        desc: "Connect the tools you rely on every day and bring them into your agents’ workflows.",
+      },
+      {
+        title: "Your data stays yours",
+        desc: "Keep control of your accounts and information, and revoke access whenever you choose.",
       },
     ],
     categories: {
@@ -3736,6 +3754,18 @@ chat: {
     conversations: "Conversations",
     noConversations: "No conversations yet. Start a new chat!",
     thinking: "Thinking...",
+    reasoning: {
+      button: "Reasoning",
+      title: "Reasoning depth",
+      costNote: "More depth can take longer and use more tokens.",
+      levels: {
+        shallow: { label: "Shallow", description: "A quick answer for straightforward requests." },
+        light: { label: "Light", description: "A brief check of the essential details." },
+        medium: { label: "Medium", description: "A balance of speed and analysis." },
+        high: { label: "High", description: "Checks alternatives and edge cases." },
+        max: { label: "Max", description: "The deepest analysis for complex problems." },
+      },
+    },
     thinkingSteps: {
       general: ["Analyzing your request...", "Planning the next steps...", "Working through the task...", "Preparing a response..."],
       ecommerce: ["Scanning the store catalog...", "Checking inventory details...", "Preparing a cart link...", "Reviewing order status..."],
@@ -6206,34 +6236,37 @@ howItWorks: {
 
   integrations: {
     badge: "Integraciones",
-    titleA: "Funciona con las herramientas",
-    titleB: "que tu equipo ya usa",
-    subtitle:
-      "AgentCloud se conecta con las plataformas en las que funciona tu empresa - desde herramientas de productividad hasta CRM, pasando por apps de comunicación y flujos de automatización.",
+    titleA: "Todo para tu",
+    titleB: "negocio. Sin complicaciones.",
+    subtitle: "",
     cta: "Explora las integraciones de AgentCloud",
     summary: "{live} ya disponibles • se conectan en 2 clics, de forma segura.",
     liveHeading: "Live — listas para usar",
     comingShort: "{count} más próximamente",
     points: [
       {
-        title: "Conecta tus cuentas",
-        desc: "Autoriza Shopify, Gmail y otros servicios mediante su acceso oficial.",
+        title: "Tu web, en tu propio dominio",
+        desc: "Crea la web de tu negocio y conéctala al dominio que ya tienes.",
       },
       {
-        title: "Elige qué agentes las usan",
-        desc: "Conecta herramientas a tu cuenta y úsalas en los flujos de tus agentes.",
+        title: "Pagos, a tu nombre",
+        desc: "Recibe pagos en tu propia cuenta, con un proceso de compra acorde con tu negocio.",
       },
       {
-        title: "Permisos bajo control",
-        desc: "Cada agente solo puede usar las herramientas y operaciones que tiene disponibles.",
+        title: "Emails y publicaciones, con tu OK",
+        desc: "Ted redacta emails y publicaciones y te pide aprobación antes de enviarlos.",
       },
       {
-        title: "Aprueba acciones sensibles",
-        desc: "Las operaciones de alto riesgo requieren tu aprobación antes de continuar.",
+        title: "Un teléfono al que responde Ted",
+        desc: "Ofrece un número dedicado: Ted responde a las llamadas y orienta cada solicitud.",
       },
       {
-        title: "Revoca el acceso cuando quieras",
-        desc: "Puedes desconectar un servicio desde los ajustes de integraciones.",
+        title: "Funciona con las apps que ya usas",
+        desc: "Conecta las herramientas que usas a diario e intégralas en los flujos de tus agentes.",
+      },
+      {
+        title: "Tus datos siguen siendo tuyos",
+        desc: "Mantén el control de tus cuentas y datos, y revoca el acceso cuando quieras.",
       },
     ],
     categories: {
@@ -6515,6 +6548,18 @@ chat: {
     conversations: "Conversaciones",
     noConversations: "Aún no hay conversaciones. ¡Inicia un nuevo chat!",
     thinking: "Pensando...",
+    reasoning: {
+      button: "Razonamiento",
+      title: "Profundidad del análisis",
+      costNote: "Un análisis más profundo puede tardar más y usar más tokens.",
+      levels: {
+        shallow: { label: "Superficial", description: "Respuesta rápida para solicitudes sencillas." },
+        light: { label: "Ligero", description: "Revisión breve de los detalles esenciales." },
+        medium: { label: "Medio", description: "Equilibrio entre rapidez y análisis." },
+        high: { label: "Alto", description: "Compara alternativas y casos límite." },
+        max: { label: "Máximo", description: "Análisis más profundo para problemas complejos." },
+      },
+    },
     thinkingSteps: {
       general: ["Analizando tu solicitud...", "Planificando los siguientes pasos...", "Trabajando en la tarea...", "Preparando una respuesta..."],
       ecommerce: ["Revisando el catálogo de la tienda...", "Comprobando el inventario...", "Preparando un enlace al carrito...", "Revisando el estado del pedido..."],
@@ -8983,34 +9028,37 @@ howItWorks: {
 
   integrations: {
     badge: "Integrationen",
-    titleA: "Funktioniert mit den Tools",
-    titleB: "die dein Team schon nutzt",
-    subtitle:
-      "AgentCloud verbindet sich mit den Plattformen, auf denen dein Unternehmen läuft - von Produktivitätstools über CRMs bis zu Kommunikations-Apps und Automatisierungs-Workflows.",
+    titleA: "Alles für dein",
+    titleB: "Unternehmen. Erledigt.",
+    subtitle: "",
     cta: "AgentCloud-Integrationen entdecken",
     summary: "{live} bereits verfügbar • sie verbinden sich in 2 Klicks, sicher.",
     liveHeading: "Live — sofort einsatzbereit",
     comingShort: "{count} weitere in Kürze",
     points: [
       {
-        title: "Verbinde deine Konten",
-        desc: "Autorisiere Shopify, Gmail und andere Dienste über deren offiziellen Login.",
+        title: "Deine Website, auf deiner eigenen Domain",
+        desc: "Erstelle deine Unternehmenswebsite und verbinde sie mit deiner eigenen Domain.",
       },
       {
-        title: "Wähle die verwendenden Agenten",
-        desc: "Verbinde Tools mit deinem Konto und nutze sie in den Workflows deiner Agenten.",
+        title: "Zahlungen, auf deinen Namen",
+        desc: "Nimm Zahlungen über dein eigenes Konto an – mit einem Checkout passend zu deinem Unternehmen.",
       },
       {
-        title: "Berechtigungen unter Kontrolle",
-        desc: "Jeder Agent kann nur die verfügbaren Tools und Aktionen verwenden.",
+        title: "E-Mails und Beiträge, mit deinem OK",
+        desc: "Ted entwirft E-Mails und Beiträge und holt vor dem Versand deine Freigabe ein.",
       },
       {
-        title: "Bestätige sensible Aktionen",
-        desc: "Aktionen mit hohem Risiko benötigen deine Zustimmung, bevor sie ausgeführt werden.",
+        title: "Eine Telefonnummer, die Ted beantwortet",
+        desc: "Biete eine eigene Nummer an: Ted nimmt Anrufe entgegen und leitet Anliegen weiter.",
       },
       {
-        title: "Zugriff jederzeit widerrufen",
-        desc: "Du kannst einen Dienst in den Integrationseinstellungen trennen.",
+        title: "Funktioniert mit den Apps, die du nutzt",
+        desc: "Verbinde deine täglichen Tools und integriere sie in die Workflows deiner Agenten.",
+      },
+      {
+        title: "Deine Daten bleiben deine",
+        desc: "Behalte die Kontrolle über Konten und Daten und entziehe Zugriffe jederzeit.",
       },
     ],
     categories: {
@@ -9292,6 +9340,18 @@ chat: {
     conversations: "Gespräche",
     noConversations: "Noch keine Gespräche. Starte einen neuen Chat!",
     thinking: "Denke nach...",
+    reasoning: {
+      button: "Denken",
+      title: "Denktiefe",
+      costNote: "Mehr Tiefe kann länger dauern und mehr Tokens verbrauchen.",
+      levels: {
+        shallow: { label: "Oberflächlich", description: "Schnelle Antwort auf einfache Fragen." },
+        light: { label: "Leicht", description: "Kurze Prüfung der wichtigsten Details." },
+        medium: { label: "Mittel", description: "Ausgewogen zwischen Tempo und Analyse." },
+        high: { label: "Hoch", description: "Prüft Alternativen und Grenzfälle." },
+        max: { label: "Max", description: "Tiefste Analyse für komplexe Aufgaben." },
+      },
+    },
     thinkingSteps: {
       general: ["Ich analysiere deine Anfrage...", "Ich plane die nächsten Schritte...", "Ich bearbeite die Aufgabe...", "Ich bereite eine Antwort vor..."],
       ecommerce: ["Ich prüfe den Shop-Katalog...", "Ich prüfe die Lagerbestände...", "Ich erstelle einen Warenkorb-Link...", "Ich prüfe den Bestellstatus..."],
@@ -11760,34 +11820,37 @@ howItWorks: {
 
   integrations: {
     badge: "Intégrations",
-    titleA: "Fonctionne avec les outils",
-    titleB: "que votre équipe utilise déjà",
-    subtitle:
-      "AgentCloud se connecte aux plateformes qui font tourner votre entreprise - des outils de productivité aux CRM, des applis de communication aux workflows d'automatisation.",
+    titleA: "Tout pour votre",
+    titleB: "entreprise. C’est réglé.",
+    subtitle: "",
     cta: "Explorer les intégrations AgentCloud",
     summary: "{live} déjà disponibles • elles se connectent en 2 clics, en toute sécurité.",
     liveHeading: "Live — prêtes à l’emploi",
     comingShort: "{count} autres bientôt disponibles",
     points: [
       {
-        title: "Connectez vos comptes",
-        desc: "Autorisez Shopify, Gmail et les autres services via leur connexion officielle.",
+        title: "Votre site, sur votre propre domaine",
+        desc: "Créez le site de votre activité et reliez-le au nom de domaine que vous possédez.",
       },
       {
-        title: "Choisissez les agents autorisés",
-        desc: "Connectez des outils à votre compte et utilisez-les dans les workflows de vos agents.",
+        title: "Les paiements, en votre nom",
+        desc: "Recevez les paiements sur votre compte, avec un parcours cohérent avec votre activité.",
       },
       {
-        title: "Gardez le contrôle des permissions",
-        desc: "Chaque agent ne peut utiliser que les outils et actions qui lui sont accessibles.",
+        title: "E-mails et publications, avec votre accord",
+        desc: "Ted prépare e-mails et publications, puis demande votre accord avant l’envoi.",
       },
       {
-        title: "Approuvez les actions sensibles",
-        desc: "Les opérations à haut risque nécessitent votre accord avant de continuer.",
+        title: "Un numéro de téléphone auquel Ted répond",
+        desc: "Proposez un numéro dédié : Ted répond aux appels et oriente chaque demande.",
       },
       {
-        title: "Révoquez l’accès à tout moment",
-        desc: "Vous pouvez déconnecter un service dans les paramètres des intégrations.",
+        title: "Fonctionne avec les applications que vous utilisez",
+        desc: "Connectez vos outils quotidiens et intégrez-les aux workflows de vos agents.",
+      },
+      {
+        title: "Vos données restent les vôtres",
+        desc: "Gardez le contrôle de vos comptes et données, et révoquez les accès à tout moment.",
       },
     ],
     categories: {
@@ -12069,6 +12132,18 @@ browseMarketplace: "Parcourir la marketplace",
     conversations: "Conversations",
     noConversations: "Pas encore de conversations. Démarrez un nouveau chat !",
     thinking: "Réflexion...",
+    reasoning: {
+      button: "Raisonnement",
+      title: "Profondeur du raisonnement",
+      costNote: "Une analyse plus approfondie peut prendre plus de temps et de tokens.",
+      levels: {
+        shallow: { label: "Superficiel", description: "Réponse rapide aux demandes simples." },
+        light: { label: "Léger", description: "Vérification rapide des détails essentiels." },
+        medium: { label: "Moyen", description: "Équilibre entre rapidité et analyse." },
+        high: { label: "Élevé", description: "Examine les alternatives et les cas limites." },
+        max: { label: "Max", description: "Analyse approfondie des problèmes complexes." },
+      },
+    },
     thinkingSteps: {
       general: ["J'analyse votre demande...", "Je planifie les prochaines étapes...", "Je traite la tâche...", "Je prépare une réponse..."],
       ecommerce: ["J'examine le catalogue de la boutique...", "Je vérifie les stocks...", "Je prépare un lien vers le panier...", "Je vérifie l'état de la commande..."],

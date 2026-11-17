@@ -13,6 +13,11 @@ import type {
   LLMResponse,
   LLMTool,
 } from "./types";
+import {
+ anthropicEffortFor,
+ supportsAnthropicAdaptiveThinking,
+ withReasoningGuidance,
+} from "./reasoning";
 
 /**
  * Provider Anthropic — backend LLM Claude via `@anthropic-ai/sdk`.
@@ -255,6 +260,20 @@ export function createAnthropicProvider(options?: {
       const resolvedModel = resolveModel(params.model || model);
       const messages = normalizeMessages(params.messages);
       const tools = normalizeTools(params.tools);
+      const nativeEffort =
+       params.reasoningEffort && supportsAnthropicAdaptiveThinking(resolvedModel)
+        ? anthropicEffortFor(params.reasoningEffort)
+        : undefined;
+      const system =
+       params.reasoningEffort && !nativeEffort
+        ? withReasoningGuidance(params.system, params.reasoningEffort)
+        : params.system;
+      const effortOptions = nativeEffort
+       ? {
+          thinking: { type: "adaptive" as const, display: "omitted" as const },
+          output_config: { effort: nativeEffort },
+         }
+       : {};
 
       // Streaming path: emit text deltas as they are generated and rebuild the
       // raw content blocks (text / thinking / tool_use) for the replay cache.
@@ -262,9 +281,10 @@ export function createAnthropicProvider(options?: {
         const stream = await getClient().messages.create({
           model: resolvedModel,
           max_tokens: params.maxTokens,
-          system: params.system,
+          system,
           messages,
           tools,
+          ...effortOptions,
           stream: true,
         });
 
@@ -379,9 +399,10 @@ export function createAnthropicProvider(options?: {
       const response = await getClient().messages.create({
         model: resolvedModel,
         max_tokens: params.maxTokens,
-        system: params.system,
+        system,
         messages,
         tools,
+        ...effortOptions,
       });
 
       const { text, toolUses } = extractTextAndToolUses(response.content);

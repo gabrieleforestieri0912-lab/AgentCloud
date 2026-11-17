@@ -12,6 +12,7 @@ import {
 import { apiErrorMessageForLocale } from "@/lib/i18n/api-errors";
 import { getLocale } from "@/lib/i18n/locale";
 import { getLLMProvider } from "@/lib/llm";
+import { isReasoningEffort } from "@/lib/llm/reasoning";
 import { lastUserText, replyLanguage } from "@/lib/agents/language";
 import type { LLMMessage, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
@@ -128,6 +129,8 @@ export async function POST(req: Request) {
     githubRepo?: { owner?: string; repo?: string; branch?: string };
     /** Ricerca web accesa dal menu "+": espone il tool `web_search`. */
     webSearch?: boolean;
+    /** Effort selezionato dall'utente nel composer chat. */
+    reasoningEffort?: unknown;
     /**
      * Sessione del widget anonimo (pagina pubblica / embed).
      *
@@ -148,7 +151,10 @@ export async function POST(req: Request) {
     );
   }
 
-  const { agentId, messages, files, approval, ephemeral, githubRepo, webSearch, anonSessionId } = body;
+  const { agentId, messages, files, approval, ephemeral, githubRepo, webSearch, reasoningEffort, anonSessionId } = body;
+  const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
+    ? reasoningEffort
+    : undefined;
   // Modalità Ghost: nessuna persistenza della conversazione.
   const isEphemeral = ephemeral === true;
 
@@ -629,6 +635,7 @@ export async function POST(req: Request) {
               messages: conversationMessages,
               tools: enabledTools,
               maxTokens: MAX_TOKENS,
+              reasoningEffort: selectedReasoningEffort,
             },
             (delta) => emitter.push(delta),
           );

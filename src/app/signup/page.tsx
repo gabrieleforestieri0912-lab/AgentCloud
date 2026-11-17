@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Home, Loader2, UserPlus } from "lucide-react";
+import { Loader2, UserPlus } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -43,6 +43,7 @@ export default function SignupPage() {
  const [nextPath, setNextPath] = useState("/dashboard");
 
  useEffect(() => {
+ // eslint-disable-next-line react-hooks/set-state-in-effect
  setNextPath(getNextPath());
  const clean = readReferralCode();
  if (clean) {
@@ -158,12 +159,12 @@ export default function SignupPage() {
  {/* Header superiore con logo e link alla home */}
  <div className="relative z-content mb-6 flex w-full max-w-md items-center justify-between">
  <Link href="/" className="flex items-center gap-2.5 group">
- <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-line surface-glass-90 p-1.5 shadow-lg shadow-black/40 transition-transform group-">
+ <div className="relative h-9 w-9 shrink-0">
  <Image
  src="/agentcloud-transparent.png"
  alt="AgentCloud"
  fill
- className="object-contain p-0.5"
+ className="object-contain"
  priority
  />
  </div>
@@ -173,9 +174,8 @@ export default function SignupPage() {
  </Link>
  <Link
  href="/"
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors shadow-sm"
+ className="text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
- <Home size={13} />
  <span>Home</span>
  </Link>
  </div>

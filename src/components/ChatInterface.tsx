@@ -76,6 +76,8 @@ import {
  useChatAttachments,
 } from "@/components/ChatAttachments";
 import ChatPlusMenu, { chatPlusMenuLabels } from "@/components/ChatPlusMenu";
+import ChatReasoningPicker from "@/components/ChatReasoningPicker";
+import type { ReasoningEffort } from "@/lib/llm/reasoning";
 import {
  addGithubRepo,
  readActiveGithubRepo,
@@ -500,6 +502,8 @@ export default function ChatInterface({
  const [githubConnected, setGithubConnected] = useState(false);
  // Ricerca web: quando è accesa il modello può usare il tool `web_search`.
  const [webSearchEnabled, setWebSearchEnabled] = useState(false);
+ // Profondità per la prossima richiesta: vive nel composer, non nelle impostazioni.
+ const [reasoningEffort, setReasoningEffort] = useState<ReasoningEffort>("medium");
  // Tutti i file generati nelle conversazioni (non eliminate) per il gruppo Artefatti.
  const allFiles = useMemo(() => {
  const out: { convId: string; convTitle: string; slug: string; name: string }[] = [];
@@ -3189,6 +3193,7 @@ export default function ChatInterface({
  messages: apiMessages,
  githubRepo: githubRepoPayload,
  webSearch: webSearchEnabled,
+ reasoningEffort,
  },
  sendIsEphemeral,
  ),
@@ -3203,6 +3208,7 @@ export default function ChatInterface({
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  webSearch: webSearchEnabled,
+ reasoningEffort,
  },
  sendIsEphemeral,
  ),
@@ -3220,6 +3226,7 @@ export default function ChatInterface({
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  webSearch: webSearchEnabled,
+ reasoningEffort,
  },
  sendIsEphemeral,
  ),
@@ -3421,6 +3428,12 @@ export default function ChatInterface({
  onToggleWebSearch={setWebSearchEnabled}
  />
  <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
+ <ChatReasoningPicker
+  value={reasoningEffort}
+  onChange={setReasoningEffort}
+  copy={{ ...dict.chat.reasoning, close: dict.chat.close }}
+  disabled={isTyping}
+ />
  {/* Selettore agente a destra, sempre in vista sopra il testo. */}
  <div className="ms-auto flex h-8 shrink-0 items-center">
  {renderAgentPicker("right")}

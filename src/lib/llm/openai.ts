@@ -1,4 +1,5 @@
 import type { LLMChatParams, LLMMessage, LLMProvider, LLMResponse, LLMTool } from "./types";
+import { openAIReasoningEffortFor, withReasoningGuidance } from "./reasoning";
 
 /**
  * Provider OpenAI-compatibile — è il backend xKiro (https://api.xkiro.com/v1).
@@ -145,13 +146,21 @@ export function createOpenAIProvider(options?: { apiKey?: string; baseUrl?: stri
       const key = ensureKey();
       const baseUrl = getRuntimeBaseUrl();
       const model = resolveModel(params.model || defaultModel);
-      const messages = llmMessagesToOpenAI(params.system, params.messages);
+      const nativeEffort = params.reasoningEffort
+        ? openAIReasoningEffortFor(model, params.reasoningEffort)
+        : undefined;
+      const system = params.reasoningEffort && !nativeEffort
+        ? withReasoningGuidance(params.system, params.reasoningEffort)
+        : params.system;
+      const messages = llmMessagesToOpenAI(system, params.messages);
       const tools = params.tools.length > 0 ? normalizeTools(params.tools) : undefined;
 
       const body: Record<string, unknown> = {
         model,
         messages,
-        max_tokens: params.maxTokens,
+        ...(nativeEffort
+          ? { max_completion_tokens: params.maxTokens, reasoning_effort: nativeEffort }
+          : { max_tokens: params.maxTokens }),
         stream: Boolean(onText),
       };
       if (tools) {

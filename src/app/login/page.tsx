@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Home, Loader2, Mail, AlertCircle, Sparkles } from "lucide-react";
+import { Loader2, Mail, AlertCircle, Sparkles } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -70,13 +70,8 @@ export default function LoginPage() {
  const [honeypotValue, setHoneypotValue] = useState("");
  const [error, setError] = useState("");
  const [resetSent, setResetSent] = useState("");
- const [otpSent, setOtpSent] = useState("");
- const [showCode, setShowCode] = useState(false);
- const [code, setCode] = useState("");
  const [loading, setLoading] = useState(false);
  const [googleLoading, setGoogleLoading] = useState(false);
- const [otpLoading, setOtpLoading] = useState(false);
- const [verifying, setVerifying] = useState(false);
  const [resetting, setResetting] = useState(false);
  const [authNextPath, setAuthNextPath] = useState<string | null>(null);
 
@@ -86,7 +81,6 @@ export default function LoginPage() {
  useEffect(() => {
  // eslint-disable-next-line react-hooks/set-state-in-effect
  setDesktop(window.agentcloud ?? null);
- // eslint-disable-next-line react-hooks/set-state-in-effect
  setAuthNextPath(getNextParam());
  }, []);
 
@@ -145,82 +139,6 @@ export default function LoginPage() {
  setError(a.errors.network);
  } finally {
  setLoading(false);
- }
- }
-
- async function handleSendEmailCode() {
- if (otpLoading) return;
- const emailCheck = validateAndSanitizeEmail(email);
- if (!emailCheck.valid || !emailCheck.email) {
- setError(emailCheck.error || a.errors.invalidCredentials);
- return;
- }
-
- const throttle = checkClientThrottle("login_attempt");
- if (!throttle.allowed) {
- setError(t(a.login.throttled, { s: throttle.retryAfterSeconds ?? 0 }));
- return;
- }
-
- setError("");
- setResetSent("");
- setOtpLoading(true);
-
- try {
- const supabase = createClient();
- const next = getNextParam();
- const emailRedirectTo = `${window.location.origin}/auth/callback${
- next ? `?next=${encodeURIComponent(next)}` : ""
- }`;
- const { error: otpError } = await supabase.auth.signInWithOtp({
- email: emailCheck.email,
- options: { shouldCreateUser: false, emailRedirectTo },
- });
-
- if (otpError) {
- recordFailedClientAttempt("login_attempt");
- setError(a.errors.invalidCredentials);
- return;
- }
-
- setOtpSent(a.login.otpCodeSent);
- setShowCode(true);
- } catch {
- setError(a.errors.network);
- } finally {
- setOtpLoading(false);
- }
- }
-
- async function handleVerifyEmailCode() {
- if (verifying || !code) return;
- const emailCheck = validateAndSanitizeEmail(email);
- if (!emailCheck.valid || !emailCheck.email) {
- setError(emailCheck.error || a.errors.invalidCredentials);
- return;
- }
- setError("");
- setVerifying(true);
-
- try {
- const supabase = createClient();
- const { error: verifyError } = await supabase.auth.verifyOtp({
- email: emailCheck.email,
- token: code.trim(),
- type: "email",
- });
-
- if (verifyError) {
- recordFailedClientAttempt("login_attempt");
- setError(a.login.otpCodeInvalid);
- return;
- }
-
- await completeSignIn();
- } catch {
- setError(a.errors.network);
- } finally {
- setVerifying(false);
  }
  }
 
@@ -386,12 +304,12 @@ export default function LoginPage() {
  />
 
  <Link href="/" className="relative group flex w-fit items-center gap-2.5">
- <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-line surface-glass-90 p-1.5 shadow-lg shadow-black/40">
+ <div className="relative h-10 w-10 shrink-0">
  <Image
  src="/agentcloud-transparent.png"
  alt="AgentCloud"
  fill
- className="object-contain p-0.5"
+ className="object-contain"
  priority
  />
  </div>
@@ -423,12 +341,12 @@ export default function LoginPage() {
  {/* In alto: logo compatto sotto lg, link alla home sempre a destra */}
  <div className="flex items-center gap-3">
  <Link href="/" className="group flex items-center gap-2.5 lg:hidden">
- <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-line surface-glass-90 p-1.5 shadow-lg shadow-black/40">
+ <div className="relative h-9 w-9 shrink-0">
  <Image
  src="/agentcloud-transparent.png"
  alt="AgentCloud"
  fill
- className="object-contain p-0.5"
+ className="object-contain"
  />
  </div>
  <span className="text-lg font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-brand-300">
@@ -437,9 +355,8 @@ export default function LoginPage() {
  </Link>
  <Link
  href="/"
- className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-quiet)] shadow-sm transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="ms-auto text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
- <Home size={13} />
  <span>{a.login.home}</span>
  </Link>
  </div>
@@ -494,11 +411,6 @@ export default function LoginPage() {
  {resetSent && (
  <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 font-medium">
  {resetSent}
- </div>
- )}
- {otpSent && (
- <div className="mb-4 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3 text-xs text-brand-200 font-medium">
- {otpSent}
  </div>
  )}
 
@@ -586,50 +498,6 @@ export default function LoginPage() {
  {a.login.submit}
  </button>
 
- <button
- type="button"
- onClick={handleSendEmailCode}
- disabled={otpLoading || !email}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/30 bg-brand-500/10 px-5 py-2.5 text-xs font-bold text-brand-300 transition-colors hover:bg-brand-500/20 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
- >
- {otpLoading ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />}
- {a.login.otpCodeButton}
- </button>
-
- {showCode && (
- <div className="space-y-3 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3.5">
- <label className="block">
- <span className="mb-1.5 block text-xs font-semibold text-[var(--ink-quiet)] ">
- {a.login.otpCodeLabel}
- </span>
- <input
- type="text"
- inputMode="numeric"
- autoComplete="one-time-code"
- maxLength={6}
- value={code}
- onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
- onKeyDown={(e) => {
- if (e.key === "Enter") {
- e.preventDefault();
- void handleVerifyEmailCode();
- }
- }}
- placeholder="123456"
- className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-center text-lg tracking-normal text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50"
- />
- </label>
- <button
- type="button"
- onClick={() => void handleVerifyEmailCode()}
- disabled={verifying || code.length !== 6}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-xs font-bold text-[var(--ink)] shadow-md shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
- >
- {verifying ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />}
- {a.login.otpVerify}
- </button>
- </div>
- )}
  </form>
 
  <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">

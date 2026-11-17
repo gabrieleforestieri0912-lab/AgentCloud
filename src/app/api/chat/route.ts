@@ -7,6 +7,7 @@ import {
   withLanguageDirective,
 } from "@/lib/agents/language";
 import { getLLMProvider } from "@/lib/llm";
+import { isReasoningEffort } from "@/lib/llm/reasoning";
 import type { LLMMessage, LLMResponse, LLMTool, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
 import { TOOL_DEFINITIONS, executeTool } from "@/lib/agents/tools";
@@ -53,7 +54,7 @@ import {
  * Endpoint chat indipendente dal provider, usato dalla demo hero e dalla UI
  * chat completa.
  *
- * Body: { messages, model?, agentId?, provider?, ephemeral?, webSearch?,
+ * Body: { messages, model?, agentId?, provider?, ephemeral?, webSearch?, reasoningEffort?,
  *         githubRepo?, approval? }
  *
  * `provider` è un override esplicito ("xt" | "anthropic") usato da UNA sola
@@ -97,6 +98,7 @@ export async function POST(req: Request) {
       ephemeral,
       // Ricerca web e repository GitHub collegato (menu "+" della chat).
       webSearch,
+      reasoningEffort,
       githubRepo,
       approval,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
@@ -105,6 +107,9 @@ export async function POST(req: Request) {
     } = await req.json();
     const isEphemeral = ephemeral === true;
     const isDemoSurface = surface === "demo";
+    const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
+      ? reasoningEffort
+      : undefined;
 
     if (!Array.isArray(messages)) {
       return Response.json(
@@ -393,7 +398,7 @@ export async function POST(req: Request) {
             if (manifest) {
               const { sharedExactCache } = await import("@/lib/core/pipeline");
               const { buildExactCacheKey } = await import("@/lib/core/cache-router");
-              const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: ragDocVersion });
+              const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: selectedReasoningEffort ? `${finalModel}:${selectedReasoningEffort}` : finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: ragDocVersion });
               const cached = sharedExactCache.get(key);
               if (cached) {
                 tracer?.span("cache", { hit: true }).end();
@@ -437,6 +442,7 @@ export async function POST(req: Request) {
                   messages,
                   tools: chatTools,
                   maxTokens: Number(process.env.AGENT_MAX_TOKENS || 2048),
+                  reasoningEffort: selectedReasoningEffort,
                 },
                 (delta) => emitter.push(delta),
               );
@@ -451,6 +457,7 @@ export async function POST(req: Request) {
                   messages,
                   tools: [],
                   maxTokens: Number(process.env.AGENT_MAX_TOKENS || 2048),
+                  reasoningEffort: selectedReasoningEffort,
                 },
                 (delta) => emitter.push(delta),
               );
@@ -666,7 +673,7 @@ export async function POST(req: Request) {
               if (manifest) {
                 const { sharedExactCache } = await import("@/lib/core/pipeline");
                 const { buildExactCacheKey } = await import("@/lib/core/cache-router");
-                const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: ragDocVersion });
+                const key = buildExactCacheKey({ tenantId: effectiveTenant, agentId, model: selectedReasoningEffort ? `${finalModel}:${selectedReasoningEffort}` : finalModel, prompt: lastUserText(conversationMessages) ?? "", docVersion: ragDocVersion });
                 sharedExactCache.set(key, response.text);
               }
             } catch (e) {

@@ -1,3 +1,5 @@
+import type { ReasoningEffort } from "./reasoning";
+
 /**
  * Layer LLM indipendente dal provider per l'esecuzione degli agenti.
  *
@@ -78,6 +80,8 @@ export type LLMChatParams = {
   messages: LLMMessage[];
   tools: LLMTool[];
   maxTokens: number;
+  /** Optional per-request reasoning effort, selected in the chat composer. */
+  reasoningEffort?: ReasoningEffort;
 };
 
 export type LLMProviderName = "anthropic" | "openai" | "xt";
