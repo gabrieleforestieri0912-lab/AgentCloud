@@ -1,14 +1,15 @@
 # AgentCloud
 
-Piattaforma di **agenti AI** per le aziende: marketplace di agenti pronti al lancio, chat, dashboard con monitoraggio token, abbonamenti Stripe con overage billing. **Default inglese** con switch IT/ES/DE/FR dalla navbar.
+Piattaforma di **agenti AI** per le aziende: marketplace di agenti pronti al lancio, chat, dashboard con monitoraggio token, piani Free/Basic/Pro/Max e billing Stripe con overage. **Default inglese** con interfaccia disponibile in 15 lingue.
 
 ## Funzionalità
 
 - 🤖 **Marketplace agenti** — catalogo filtrato dai feature flags (verticale Shopify/Services/full)
 - 💬 **Chat** — chat pubblica per agente (`/a/[slug]`), chat generica e widget embed, con risposte in streaming parola per parola
 - 📊 **Dashboard** — agenti installati, utilizzo mensile token, stato abbonamento
+- 💳 **Piani** — Free, Basic, Pro e Max con crediti mensili e fatturazione mensile o annuale; prezzi e confronto in [docs/PRICING.md](PRICING.md)
 - 💳 **Billing Stripe** — checkout dinamico, attivazione automatica via webhook, customer portal (cancellazione self-service), **overage billing** con tetto di sicurezza a 2x l'allowance
-- 🌐 **i18n** — inglese di default, italiano/spagnolo/tedesco/francese via cookie `agentcloud_locale` (niente URL `/en`)
+- 🌐 **i18n** — inglese di default e 14 altre lingue via cookie `agentcloud_locale` (niente URL localizzati)
 - 🔐 **Auth Supabase** — email + password, Google OAuth e **codice via email** (sessioni `@supabase/ssr`)
 - 🔑 **Accesso con codice** — durante la fase waitlist si entra con un codice di accesso (niente più email admin): elimina il vincolo del login (niente account Supabase) e sblocca **tutte** le pagine e **tutti** gli agenti, anche quelli “in arrivo”
 - 🛡️ **Rate limiting distribuito** — Supabase (`rate_limits` + RPC), fail-open
@@ -94,7 +95,7 @@ Tutta la documentazione del progetto è raccolta in **`docs/`**:
 - **[docs/AGENT_CATALOG.md](docs/AGENT_CATALOG.md)** — catalogo completo degli agenti AI e relative capacità
 - **[docs/integrations-setup.md](docs/integrations-setup.md)** — setup OAuth dei 7 provider generici, tool agente e chiamate dirette alle API (nessun Edge proxy)
 - **[docs/FEATURE_FLAGS.md](docs/FEATURE_FLAGS.md)** — verticali, configurazioni e feature flags di AgentCloud
-- **[docs/PRICING.md](docs/PRICING.md)** — modelli di prezzo, piani di abbonamento e token allowance
+- **[docs/PRICING.md](docs/PRICING.md)** — piani Free/Basic/Pro/Max, prezzi, crediti e distinzione dalle sottoscrizioni dei singoli agenti
 - **[docs/SKILLS.md](docs/SKILLS.md)** — sistema Competenze (Skills & Plugin): architettura, runtime, sicurezza, politica prezzi
 - **[docs/CHAT_FILES.md](docs/CHAT_FILES.md)** — file generati dalla chat: blocco `<agentcloud_file>`, parser stream-safe, card, pannello di anteprima, versioni, sicurezza
 - **[docs/shopify-embedded-app.md](docs/shopify-embedded-app.md)** — app Shopify incapsulata: script App Bridge dalla CDN, session token (HS256, aud, exp/nbf, dest/iss), token exchange e come verificarli

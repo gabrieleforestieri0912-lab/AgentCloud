@@ -2,6 +2,21 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-17-plan-prices-match-checkout",
+    date: "November 17, 2026",
+    isoDate: "2026-11-17",
+    title: "Plan Prices Match Checkout",
+    summary:
+      "The price shown for each plan now matches the amount used at checkout, including annual billing.",
+    tags: ["Fixed"],
+    changes: [
+      {
+        text: "Monthly and annual plan prices now match the exact amount charged at checkout.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-13-arabic-reads-right-to-left",
     date: "November 13, 2026",
     isoDate: "2026-11-13",

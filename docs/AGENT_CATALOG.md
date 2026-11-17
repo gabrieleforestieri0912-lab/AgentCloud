@@ -8,7 +8,7 @@
 
 ### 1. Shopify Commerce Agent
 
-**Prezzo:** €39/mese  
+**Prezzo:** €9,99/mese\
 **Categoria:** E-commerce & Finance  
 **Descrizione:** Agente specializzato per negozi Shopify che ricerca prodotti, controlla lo stato degli ordini e genera link diretti al carrello.
 
@@ -46,7 +46,7 @@
 
 ### 2. Lead Capture Agent
 
-**Prezzo:** €29/mese  
+**Prezzo:** €4,99/mese\
 **Categoria:** Marketing & Sales  
 **Descrizione:** Agente che cattura, arricchisce e notifica il team commerciale sui nuovi lead in tempo reale.
 
@@ -76,7 +76,7 @@
 
 ### 3. Calendar Booking Agent
 
-**Prezzo:** €39/mese  
+**Prezzo:** €4,99/mese\
 **Categoria:** Business & Operations  
 **Descrizione:** Agente che gestisce la prenotazione di appuntamenti, controlla disponibilità e invia conferme automatiche.
 
@@ -103,7 +103,7 @@
 
 ### 4. Email Manager ✅ Disponibile
 
-**Prezzo:** €39/mese  
+**Prezzo:** €9,99/mese\
 **Categoria:** Business & Operations  
 **Descrizione:** Agente che mette in ordine la casella di posta, traccia gli impegni che contano e fornisce un digest giornaliero.
 
@@ -130,7 +130,7 @@
 
 ### 5. Support Agent ✅ Disponibile
 
-**Prezzo:** €49/mese  
+**Prezzo:** €9,99/mese\
 **Categoria:** Customer Service  
 **Descrizione:** Agente che risponde ai ticket 24/7, addestrato sulla knowledge base, ed escalada solo i casi che richiedono un umano.
 
@@ -150,7 +150,7 @@
 
 ### 6. Copywriter ✅ Disponibile
 
-**Prezzo:** €39/mese  
+**Prezzo:** €7,99/mese\
 **Categoria:** Design & Content  
 **Descrizione:** Scrive copy che convertono su landing page, annunci ed email, con più varianti pronte per i test A/B.
 
@@ -170,7 +170,7 @@
 
 ### 7. SEO Content Agent
 
-**Prezzo:** €39/mese  
+**Prezzo:** €9,99/mese\
 **Categoria:** Marketing & Sales  
 **Descrizione:** Scrive contenuti SEO-ottimizzati con keyword research e analisi competitor.
 
@@ -181,7 +181,7 @@
 
 ### 8. Business Manager Agent
 
-**Prezzo:** €59/mese  
+**Prezzo:** €8,99/mese\
 **Categoria:** Business & Operations  
 **Descrizione:** Assistente executive per reporting, scheduling e analisi strategica.
 
@@ -192,7 +192,7 @@
 
 ### 9. Personal AI Assistant
 
-**Prezzo:** €29/mese  
+**Prezzo:** €7,99/mese\
 **Categoria:** Business & Operations  
 **Descrizione:** Assistente personale per task quotidiani, ricerca e organizzazione.
 
@@ -203,7 +203,7 @@
 
 ### 10. Finance Manager Agent
 
-**Prezzo:** €49/mese  
+**Prezzo:** €8,99/mese\
 **Categoria:** E-commerce & Finance  
 **Descrizione:** Concilia entrate e uscite, prepara fatture e solleciti di pagamento e tiene il cash flow sotto controllo.
 
@@ -258,11 +258,16 @@
 
 ## 📊 Confronto Piani
 
-| Piano                 | Prezzo    | Token/Mese | Agenti Inclusi | Tools               |
-| --------------------- | --------- | ---------- | -------------- | ------------------- |
-| **Starter**           | €29/mese  | 300.000    | 1 a scelta     | Solo default        |
-| **Growth**            | €39/mese  | 1.000.000  | 1 a scelta     | Default + opzionali |
-| **Add-on Web Search** | +€15/mese | -          | Qualsiasi      | + web_search        |
+| Piano | Mensile | Annuale (equivalente/mese) | Crediti/mese | Agenti e verticali | Canali | Negozi | Supporto |
+| ----- | ------- | -------------------------- | ------------ | ------------------ | ------ | ------ | -------- |
+| **Free** | €0 | — | 5 messaggi/giorno in totale | 1 agente | Web Chat | 1 | Community |
+| **Basic** | €19,99 | €15,99 (€191,88/anno) | 1.000 | 3 agenti, un verticale | Web Chat, Email | 1 | Email |
+| **Pro** | €49,99 | €39,99 (€479,88/anno) | 5.000 | Tutti gli agenti core di un verticale | Web Chat, Email, WhatsApp, Instagram | 1 | Prioritario |
+| **Max** | €149,99 | €119,99 (€1.439,88/anno) | 20.000 | Entrambi i verticali | Tutti i canali | Più negozi | SLA dedicato |
+
+I prezzi annuali sono equivalenti mensili; il checkout addebita il totale
+annuale indicato tra parentesi. I prezzi escludono l'IVA. La fonte aggiornata è
+[`PRICING.md`](./PRICING.md).
 
 ## 🎯 Verticali
 
@@ -270,15 +275,18 @@
 
 - **Agenti:** Shopify Agent + Lead Capture + Support Agent + Copywriter + Email Manager
 - **Tools:** Product search, order status, cart links, gestione prodotti/discount/inventario, lead capture, email
-- **Prezzo:** €29-49/mese
+- **Prezzo:** incluso nei piani Basic, Pro e Max secondo il confronto sopra
 
 ### Services
 
 - **Agenti:** Calendar Booking + Lead Capture + Support Agent + Copywriter
 - **Tools:** Calendar search, booking, lead capture, supporto, copy
-- **Prezzo:** €29-49/mese
+- **Prezzo:** incluso nei piani Basic, Pro e Max secondo il confronto sopra
 
 ## 💡 Note per Notion
+
+> Le stime di costo e margine qui sotto provengono dal vecchio modello
+> Starter/Growth e non rappresentano l'economia dei piani attuali.
 
 **Costo variabile per conversazione:**
 
@@ -286,12 +294,8 @@
 - Tavily (se attivo): ~€0.01-0.05
 - **Senza web search:** ~€0.05-0.08
 
-**Margine stimato:**
-
-- Starter: €9-19/mese
-- Growth: €9-14/mese
-
-**Founder pricing:** Primi 10-15 clienti a prezzi bloccati a vita
+**Founder pricing:** eventuali offerte speciali vanno confermate prima di
+comunicarle; le cifre storiche non sono prezzi correnti.
 
 ---
 
