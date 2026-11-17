@@ -1,6 +1,6 @@
 # AgentCloud
 
-**v0.5.0** — Piattaforma di agenti AI: marketplace, chat, dashboard, billing **Stripe + PayPal** (Klarna/Amazon Pay) con overage, **79 integrazioni** (22 disponibili + 57 Prossimamente), backend Claude (Anthropic), **Shopify + Google OAuth multi-tenant + generic integrations (Notion/Slack/HubSpot/Google Sheets/GitHub/ClickUp/Asana)**, account unificato e i miei abbonamenti, i18n IT/EN/ES/DE/FR.
+**v0.5.0** — Piattaforma di agenti AI: marketplace, chat, dashboard, billing **Stripe + PayPal** (Klarna/Amazon Pay) con overage, **79 integrazioni** (22 disponibili + 57 Prossimamente), backend Claude (Anthropic), **Shopify + Google OAuth multi-tenant + generic integrations (Notion/Slack/HubSpot/Google Sheets/GitHub/ClickUp/Asana)**, account unificato e i miei abbonamenti, interfaccia disponibile in 15 lingue.
 
 ---
 
@@ -95,18 +95,19 @@ src/
 ## Design System
 
 ### Brand Colors
-- **brand**: `#038bfe` (blu primario) — bottoni, link, gradienti
+- **CTA azzurri**: `#1F4FE0` — bottoni e accenti principali della landing
+- **brand**: `#038bfe` — scala di accento e decorazioni
 - **pink**: `#e879a8` · **purple**: `#c084fc` · **orange**: `#f97316` · **indigo**: `#a78bfa`
 - **neutral**: grigi — testo, bordi, background
 
 ### Layout
 - `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` · sezioni `py-24` · `rounded-xl/2xl/full`
 - **Ultra-wide (≥1920px)**: breakpoint custom `3xl` (`--breakpoint-3xl` in `globals.css`) — contenitori principali fino a `3xl:max-w-[1720px]`, griglie marketplace/features a 4 colonne; sotto i 1920px i layout restano invariati
-- Landing e pagine interne su **dark** (`bg-neutral-950`); deploy su light
+- La landing usa il tema chiaro, con la sezione Integrazioni su fondo nero. Le pagine interne supportano i temi chiaro e scuro.
 
 ### Tema chiaro / scuro
 - Il tema è una classe su `<html>` (`light` | `dark`) scritta da `themeInitScript()` prima dell'idratazione: per questo `<html>` ha `suppressHydrationWarning` (senza, React ri-renderizza l'albero e il tema lampeggia).
-- Il tema **scuro è quello di progetto**: le classi Tailwind nelle pagine non cambiano. Il chiaro è un **layer di override** in `globals.css` sotto `html.light`, con i token `--ac-*` (inchiostro, superfici, azzurro).
+- Entrambi i temi sono supportati. La landing adotta il chiaro, mantenendo nera la sezione Integrazioni; il layer `html.light` in `globals.css` applica i token `--ac-*` (inchiostro, superfici, azzurro).
 - Tre casi da ricordare quando si aggiunge stile:
   1. classi normali (`bg-neutral-900`, `text-white`) → coperte dal layer;
   2. **valori arbitrari** (`bg-white/[0.02]`, `border-white/[0.06]`) → vanno mappati a mano nel layer, altrimenti restano bianchi su bianco;
@@ -123,7 +124,7 @@ src/
 
 ## i18n
 
-- **Cinque lingue**: `it`, `en` (default), `es`, `de`, `fr` — switch nella navbar e in `WaitlistForm` (cookie `agentcloud_locale`, URL invariati; senza cookie si usa paese/Accept-Language, mappa in `constants.ts`).
+- **Quindici lingue**: `en` (default), `it`, `es`, `de`, `fr`, `zh`, `ja`, `ru`, `fi`, `ro`, `hu`, `ar`, `sk`, `pl`, `el` — switch nella navbar e in `WaitlistForm` (cookie `agentcloud_locale`, URL invariati; senza cookie si usa paese/Accept-Language, mappa in `constants.ts`).
 - Dizionari completi in `src/lib/i18n/dictionaries.ts` (`Dictionary = typeof it`).
 - Overlay italiani per tutto il catalogo agenti in `agentCatalog.ts` + `localizeAgent`.
 - Errori delle API localizzati via `src/lib/i18n/api-errors.ts` (legge la stessa cookie).
@@ -132,9 +133,9 @@ src/
 
 ### Non mischiare le lingue
 
-Regola: una stringa in `es`/`de`/`fr` è **solo** nella sua lingua. Ammessi unicamente prestiti e nomi propri che nelle altre lingue si scrivono davvero così (`Dashboard`, `Marketplace`, `Starter`, `Gmail`, i nomi degli agenti demo) e i segnaposto (`{n} min`).
+Regola: una stringa in `es`/`de`/`fr` è **solo** nella sua lingua. Ammessi unicamente prestiti e nomi propri che nelle altre lingue si scrivono davvero così (`Dashboard`, `Marketplace`, `Basic`, `Pro`, `Max`, `Gmail`, i nomi degli agenti demo) e i segnaposto (`{n} min`).
 
-Regola (da verificare in review, nessun test automatico presente): una stringa in `es`/`de`/`fr` è **solo** nella sua lingua. Ammessi unicamente prestiti e nomi propri che nelle altre lingue si scrivono davvero così (`Dashboard`, `Marketplace`, `Starter`, `Gmail`, i nomi degli agenti demo) e i segnaposto (`{n} min`).
+Regola (da verificare in review, nessun test automatico presente): una stringa in `es`/`de`/`fr` è **solo** nella sua lingua. Ammessi unicamente prestiti e nomi propri che nelle altre lingue si scrivono davvero così (`Dashboard`, `Marketplace`, `Basic`, `Pro`, `Max`, `Gmail`, i nomi degli agenti demo) e i segnaposto (`{n} min`).
 
 La regola prevede quattro casi da controllare: chiavi mancanti/in più, stringhe lunghe copiate da `it` o `en`, **parole inglesi isolate** rimaste tali (`Password`, `Tools`, `Custom`), e frasi quasi identiche alla fonte (l'inglese con una parola cambiata, come era `es.dashboard.googleConnectDesc` al 86% di parole in comune). Aggiungendo una stringa tradotta non serve toccare altro; se invece è un prestito legittimo, va aggiunto a `LOANWORDS`.
 
@@ -202,6 +203,7 @@ curl -s -o /dev/null -D - \
 
 ## Billing
 
+- **Piani della landing**: Free, Basic, Pro e Max. Prezzi, crediti e limiti commerciali sono definiti in `src/lib/plans.ts`; copy e confronto localizzati sono in `src/lib/i18n/pricing.ts`. I prezzi annuali in UI sono equivalenti mensili, mentre il checkout usa l'importo annuale completo.
 - **Stripe + PayPal** — Checkout Session dinamico (`priceCents` agente) con **Klarna** e **Amazon Pay** abilitati (`payment_method_types: card,klarna,amazon_pay` in `checkout` e `cart/checkout`), Payment links via `billing/payment-link`, PayPal Billing Subscriptions via `billing/paypal/create` + webhook `billing/paypal/webhook` (mirror Stripe su `subscriptions`/`user_agents`, `config.paypal`).
 - **Attivazione:** webhook `checkout.session.completed` (Stripe) / `BILLING.SUBSCRIPTION.ACTIVATED` (PayPal) → `subscriptions` + `user_agents` (status `active`, `current_period_end`), carrello svuotato, badge *Già acquistato* + bottone *Apri in chat* su marketplace/dettaglio.
 - **Limiti token** mensili per agente (`tokenLimit`).

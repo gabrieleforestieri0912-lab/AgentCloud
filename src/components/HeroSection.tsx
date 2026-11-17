@@ -593,7 +593,7 @@ export default function HeroSection() {
  }}
  >
  <motion.h1
- className="text-[clamp(1.75rem,7.4vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
+ className="relative z-content text-[clamp(1.75rem,7.4vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
  variants={{
  hidden: { opacity: 0, y: 24 },
  visible: {

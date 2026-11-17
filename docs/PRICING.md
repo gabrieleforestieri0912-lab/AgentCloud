@@ -2,12 +2,19 @@
 
 ## Overview
 
-AgentCloud offers simple, transparent pricing for two verticals:
+AgentCloud has four subscription plans shared across its business verticals:
+Free, Basic, Pro, and Max. Paid plans are priced in EUR, excluding VAT.
 
-- **E-commerce (Shopify)**: Shopify Agent + Lead Capture
-- **Services**: Calendar Booking + Lead Capture
+| Plan | Monthly billing | Annual billing (monthly equivalent) | Charged per year |
+| ---- | --------------- | ------------------------------------ | --------------- |
+| **Free** | €0 | — | — |
+| **Basic** | €19.99/month | €15.99/month | €191.88 |
+| **Pro** | €49.99/month | €39.99/month | €479.88 |
+| **Max** | €149.99/month | €119.99/month | €1,439.88 |
 
-Both verticals share the same pricing structure to keep things simple at launch.
+The annual price shown on the plans page is the monthly equivalent; checkout
+charges the full annual amount. Current plan features and the comparison are
+defined in `src/lib/plans.ts` and `src/lib/i18n/pricing.ts`.
 
 ## Agent Pricing (abbonamento singolo)
 
@@ -19,22 +26,19 @@ DB (`supabase/schema.sql`).
 
 | Agente                                  | Prezzo mensile | Categoria            | Compito principale                |
 | --------------------------------------- | -------------- | -------------------- | --------------------------------- |
-| Shopify Agent                           | €39/mese       | E-commerce & Finance | Gestione store e vendite          |
-| Lead Capture Agent                      | €29/mese       | Marketing & Sales    | Cattura e notifica lead           |
-| **Support Agent**                       | **€49/mese**   | Customer Service    | Assistenza clienti 24/7           |
-| **Copywriter**                          | **€39/mese**   | Design & Content    | Copy che converte                 |
-| **Email Manager**                       | **€39/mese**   | Business & Ops       | Smistamento posta, bozze e impegni|
-| Personal Assistant                      | €29/mese       | Business & Ops       | Organizzazione giornata           |
-| SEO Content Agent                       | €39/mese       | Marketing & Sales    | Contenuti e posizionamento        |
-| Calendar Booking Agent                  | €39/mese       | Business & Ops       | Prenotazioni e slot               |
-| Business Manager                        | €59/mese       | Business & Ops       | Report, pianificazione e decisioni|
-| Finance Manager                         | €49/mese       | E-commerce & Finance | Fatture, spese e cash flow        |
+| Shopify Agent                           | €9,99/mese  | E-commerce & Finance | Gestione store e vendite           |
+| Lead Capture Agent                      | €4,99/mese  | Marketing & Sales    | Cattura e notifica lead            |
+| **Support Agent**                       | **€9,99/mese** | Customer Service | Assistenza clienti 24/7            |
+| **Copywriter**                          | **€7,99/mese** | Design & Content  | Copy che converte                  |
+| **Email Manager**                       | **€9,99/mese** | Business & Ops     | Smistamento posta, bozze e impegni |
+| Personal Assistant                     | €7,99/mese  | Business & Ops       | Organizzazione giornata            |
+| SEO Content Agent                       | €9,99/mese  | Marketing & Sales    | Contenuti e posizionamento         |
+| Calendar Booking Agent                  | €4,99/mese  | Business & Ops       | Prenotazioni e slot                |
+| Business Manager                        | €8,99/mese  | Business & Ops       | Report, pianificazione e decisioni |
+| Finance Manager                         | €8,99/mese  | E-commerce & Finance | Fatture, spese e cash flow         |
 
-La tariffa base è **€29/mese** (Lead Capture, Personal Assistant),
-**€39/mese** per gli agenti di contenuto e operazioni (Shopify, SEO Content,
-Email Manager, Calendar Booking, Copywriter), **€49/mese** per gli agenti ad
-alto valore (**Support Agent** 24/7, **Finance Manager**) e **€59/mese** per
-l'agente strategico (**Business Manager**).
+I prezzi dei singoli agenti variano per agente; il catalogo aggiornato in
+`src/lib/agents.ts` è la fonte di verità.
 
 > **Nota:** questi prezzi sono quelli effettivamente addebitati via
 > `/api/checkout` (campo `priceCents` del catalogo). In passato il bootstrap
@@ -43,32 +47,36 @@ l'agente strategico (**Business Manager**).
 
 ## Pricing Plans
 
-### E-commerce Vertical (Shopify)
+| Plan | Agents | Monthly usage | Channels | Stores | Support |
+| ---- | ------ | ------------- | -------- | ------ | ------- |
+| **Free** | 1 agent | 5 messages per day total | Web Chat | 1 | Community |
+| **Basic** | 3 agents from one vertical | 1,000 credits/month | Web Chat, Email | 1 | Email |
+| **Pro** | All core agents in one vertical | 5,000 credits/month | Web Chat, Email, WhatsApp, Instagram | 1 | Priority |
+| **Max** | Both verticals | 20,000 credits/month | Web Chat, Email, WhatsApp, Instagram | Multiple | Dedicated SLA |
 
-| Plan        | Price    | Token/Month   | Features                                                                |
-| ----------- | -------- | ------------- | ----------------------------------------------------------------------- |
-| **Starter** | €29/mese | 300.000       | Ricerca prodotti, link carrello, stato ordini, lead capture             |
-| **Growth**  | €39/mese | 1.000.000     | Tutto del Starter + stato ordini avanzato, priorità supporto, analytics |
+The Free plan does not require a card. Basic and Pro cover one selected
+vertical; Max includes both verticals and autonomous agents.
 
-### Services Vertical (Calendar Booking)
-
-| Plan        | Price    | Token/Month   | Features                                                              |
-| ----------- | -------- | ------------- | --------------------------------------------------------------------- |
-| **Starter** | €29/mese | 300.000       | Prenotazione appuntamenti, controllo disponibilità, lead capture      |
-| **Growth**  | €39/mese | 1.000.000     | Tutto del Starter + reminder automatici, priorità supporto, analytics |
+> The sections below on add-ons, founder pricing, cost estimates, and
+> break-even are launch-era planning notes, not current subscription offers or
+> financial forecasts. Individual agent subscriptions above are a separate
+> pricing model from these four plans.
 
 ## Add-ons
 
-### Web Search (+€15/mese)
+> Historical planning note: Web Search is not a separately priced add-on in
+> the current plan comparison.
 
-Web Search is available as an add-on for both verticals:
+### Web Search (proposta storica: +€15/mese)
+
+La proposta iniziale descriveva Web Search come add-on per entrambi i verticali:
 
 - **Price**: +€15/mese
 - **What it includes**: Ricerche web con Tavily per informazioni in tempo reale
 - **Why it's an add-on**: È l'unico tool con costo a consumo reale (Tavily)
 - **When to offer**: Solo se il cliente lo richiede esplicitamente
 
-**Example:**
+**Esempio storico:**
 
 ```
 Shopify Starter: €29/mese
@@ -77,6 +85,9 @@ Shopify Starter: €29/mese
 ```
 
 ## Founder Pricing
+
+> Historical launch-offer proposal. Do not use these amounts as current plan
+> prices.
 
 Per i primi **10-15 clienti reali**, blocca questi prezzi a vita come incentivo di lancio:
 
@@ -104,6 +115,9 @@ Per i primi **10-15 clienti reali**, blocca questi prezzi a vita come incentivo 
 - Fidelizzazione a lungo termine
 
 ## Cost Structure
+
+> Historical estimates based on the earlier Starter/Growth model; they are not
+> current plan cost or margin forecasts.
 
 ### Costi Variabili (per conversazione)
 
@@ -159,6 +173,9 @@ Growth: €39 - (1000 × €0.05) - €25 = -€36 margine/mese
 
 ## Break-even Analysis
 
+> Historical analysis based on the earlier Starter plan and its conversation
+> allowance; it does not describe the current credit-based plan comparison.
+
 ### Obiettivo: 300 conversazioni × costo-per-conversazione < €29
 
 **Monitorare da subito:**
@@ -177,6 +194,10 @@ Costo medio per conversazione: €0.08
 ```
 
 ## Usage Tracking
+
+> The usage and overage implementation below describes token metering for
+> agent-level subscriptions. It is separate from the monthly credits displayed
+> for Basic, Pro, and Max.
 
 ### Come funziona
 
@@ -240,7 +261,7 @@ bloccato**: i token extra vengono addebitati automaticamente via Stripe.
 | Parametro | Valore |
 | --------- | ------ |
 | Tariffa   | **€0,30 per 1.000 token extra** (arrotondata per eccesso all'unità) |
-| Tetto     | **2x il plafond** (es. Starter 300K → blocca a 600K, Growth 1M → 2M) |
+| Tetto     | **2x il token allowance** configured for that agent subscription |
 
 - Il prezzo reale vive nel **Price metered** di Stripe (env
   `STRIPE_OVERAGE_PRICE_ID`); `OVERAGE_RATE_PER_1000_TOKENS` in
@@ -266,26 +287,26 @@ await recordUsageAndReportOverage({
 
 ## Stripe Configuration
 
-Checkout Stripe è **dinamico** (`price_data` con `unit_amount = priceCents` e `product_data.name` generato al volo in `src/app/api/checkout/route.ts` e `src/app/api/cart/checkout/route.ts`): **non serve creare prodotti/prezzi né Payment Link su Stripe**. L'unico prezzo da creare manualmente è il **Price metered per l'overage** `STRIPE_OVERAGE_PRICE_ID` (vedi sotto); se manca l'overage resta disabilitato.
+Agent-level Stripe checkout is dynamic (`price_data` with `unit_amount =
+priceCents`) in `src/app/api/checkout/route.ts` and
+`src/app/api/cart/checkout/route.ts`; products and recurring prices do not need
+to be created manually. The plan checkout uses the amounts in
+`src/lib/plans.ts`; annual checkout uses the full annual amount with a yearly
+interval. The only manually configured Stripe price is the metered overage
+price identified by `STRIPE_OVERAGE_PRICE_ID`.
 
 ## Environment Variables
 
 ```env
-# Pricing (in cents)
-PRICING_SHOPIFY_STARTER_PRICE=2900
-PRICING_SHOPIFY_GROWTH_PRICE=3900
-PRICING_SERVICES_STARTER_PRICE=2900
-PRICING_SERVICES_GROWTH_PRICE=3900
-
-# Add-ons
-PRICING_WEB_SEARCH_ADDON_PRICE=1500
-
-# Usage limits (token mensili)
-USAGE_LIMIT_STARTER=300000
-USAGE_LIMIT_GROWTH=1000000
+# Stripe metered overage price; subscription plan prices are defined in src/lib/plans.ts
+STRIPE_OVERAGE_PRICE_ID=price_...
 ```
 
 ## Migration from Old Pricing
+
+> Historical migration guidance. For current plan names, prices, and features,
+> use the plan table above and `docs/billing-migration.md` only as an archived
+> planning reference.
 
 Se hai clienti esistenti con prezzi vecchi:
 
@@ -322,10 +343,8 @@ Crea alert se:
 
 ### 3. Aggiusta i limiti se necessario
 
-Se i clienti Starter usano sistematicamente >250 conversazioni:
-
-- Considera di alzare il limite a 400
-- Oppure alza il prezzo a €39/mese
+Review token consumption against the allowance configured for the relevant
+agent-level subscription. Do not infer token limits from plan credits.
 
 ### 4. Testa prima di lanciare
 

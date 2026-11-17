@@ -1,5 +1,9 @@
 # Billing migration — grandfathering (Fase 3)
 
+> Documento di pianificazione storico: le azioni e i prezzi qui sotto non
+> descrivono il flusso attuale. Per piani, prezzi e checkout correnti, vedi
+> [PRICING.md](./PRICING.md) e `src/lib/plans.ts`.
+
 ## Principio
 I clienti esistenti (abbonamenti attivi a `legacy-starter` €9,99 e `legacy-pro` €99)
 restano **grandfathered**: il loro addebito non cambia. I nuovi piani (Starter €19,
