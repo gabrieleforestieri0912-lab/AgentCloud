@@ -4,8 +4,8 @@
  * Sezione FAQ della landing.
  *
  * Impostazione editoriale a due colonne: il titolo apre la sezione a sinistra
- * (resta appeso mentre si scorre la lista), le domande vivono in una colonna
- * a destra divisa da hairline. Nessuna card e nessun badge: il "+" ruota in
+ * in posizione fissa (non segue lo scroll della lista), le domande vivono in
+ * una colonna a destra divisa da hairline. Nessuna card e nessun badge: il "+" ruota in
  * "×" all'apertura e la risposta si apre con un'altezza animata.
  */
 import { useState } from "react";
@@ -58,8 +58,8 @@ export default function FAQSection() {
  />
  <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
  <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
- {/* Titolo e rimandi: colonna sinistra, appesa durante lo scroll */}
- <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+ {/* Titolo e rimandi: colonna sinistra, fissa in alto mentre la lista scorre */}
+ <div className="lg:col-span-4 lg:self-start">
  <h2 className="max-w-sm text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {dict.faq.titleA} {dict.faq.titleB}
  </h2>

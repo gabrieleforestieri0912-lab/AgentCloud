@@ -2013,7 +2013,8 @@ html.light {
 }
 
 /* ── Sezione integrazioni ──────────────────────────────────────────────────
-   I token del pannello controllano testo, superfici e motivo del logo. */
+   I token del pannello controllano testo, superfici e motivo del logo.
+   Il pannello è a tema chiaro su ogni tema della pagina. */
 .integrations-panel {
   --integ-bg: #f6f8fb;
   --integ-ink: #111111;
@@ -2024,6 +2025,12 @@ html.light {
   --integ-wall-bg: #ffffff;
   --integ-tile-bg: rgba(255, 255, 255, 0.75);
   --integ-tile-border: rgba(47, 51, 64, 0.12);
+  /* Tile accesa: bianco pieno, bordo azzurro e ombra morbida, così si
+     stacca dal muro senza aloni. */
+  --integ-tile-lit-bg: #ffffff;
+  --integ-tile-lit-border: color-mix(in srgb, var(--color-brand-500) 45%, transparent);
+  --integ-tile-lit-shadow: 0 10px 26px -16px rgba(3, 139, 254, 0.55);
+  --integ-tile-lit-inner: rgba(3, 139, 254, 0.05);
   --integ-logo-dim: 0.32;
   --decor-link: rgba(47, 51, 64, 0.1);
   --decor-node: rgba(47, 51, 64, 0.2);
@@ -2032,27 +2039,12 @@ html.light {
   border-color: var(--integ-line);
   color: var(--integ-ink);
 }
-html.light .landing-page .integrations-panel {
-  --ink: #ffffff;
-  --integ-bg: #000000;
-  --integ-ink: #ffffff;
-  --integ-muted: rgba(255, 255, 255, 0.68);
-  --integ-line: rgba(255, 255, 255, 0.16);
-  --integ-surface: rgba(255, 255, 255, 0.05);
-  --integ-surface-strong: rgba(255, 255, 255, 0.09);
-  --integ-wall-bg: #080808;
-  --integ-tile-bg: rgba(255, 255, 255, 0.055);
-  --integ-tile-border: rgba(255, 255, 255, 0.1);
-  --integ-logo-dim: 0.28;
-  --decor-link: rgba(255, 255, 255, 0.1);
-  --decor-node: rgba(255, 255, 255, 0.2);
-  --decor-node-lit: var(--color-brand-400);
-}
 
-/* Su schermi bassi (telefono in orizzontale, finestra ridotta) il pannello
-   non puo' restare fermo: niente pin, la sezione scorre con la pagina e i
-   passi avanzano mentre il pannello attraversa lo schermo. */
-@media (max-height: 760px) {
+/* Su schermi molto bassi (telefono in orizzontale) il pannello non puo'
+   restare fermo: niente pin, la sezione scorre con la pagina e i punti
+   avanzano mentre il pannello attraversa lo schermo. Sui laptop il pin
+   resta: il contenuto si compatta con i clamp e rientra nella view. */
+@media (max-height: 560px) {
   .integrations-track {
     height: auto !important;
   }
@@ -2068,9 +2060,6 @@ html.light .landing-page .integrations-panel {
 /* I loghi a tinta singola usano un riempimento leggibile sul pannello. */
 .integrations-panel .brand-mark-themed {
   fill: #111111 !important;
-}
-html.light .landing-page .integrations-panel .brand-mark-themed {
-  fill: #ffffff !important;
 }
 
 /* Onboarding: schermo scuro in ogni tema, quindi le decorazioni leggono i
@@ -2463,20 +2452,6 @@ html.light .landing-page .integrations-panel .brand-mark-themed {
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
-}
-
-.decor-plan-glow {
-  pointer-events: none;
-  position: absolute;
-  inset: -30px -16px auto -16px;
-  height: 58%;
-  z-index: -10;
-  border-radius: 9999px;
-  background: radial-gradient(
-    58% 100% at 50% 0%,
-    var(--decor-glow),
-    transparent 72%
-  );
 }
 
 /* Banda CTA scura: nero → blu notte + fascio di luce ciano dall'alto. */

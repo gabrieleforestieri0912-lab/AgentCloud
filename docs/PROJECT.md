@@ -103,11 +103,11 @@ src/
 ### Layout
 - `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` · sezioni `py-24` · `rounded-xl/2xl/full`
 - **Ultra-wide (≥1920px)**: breakpoint custom `3xl` (`--breakpoint-3xl` in `globals.css`) — contenitori principali fino a `3xl:max-w-[1720px]`, griglie marketplace/features a 4 colonne; sotto i 1920px i layout restano invariati
-- La landing usa il tema chiaro, con la sezione Integrazioni su fondo nero. Le pagine interne supportano i temi chiaro e scuro.
+- La landing usa il tema chiaro, inclusa la sezione Integrazioni (pannello a tema chiaro su ogni tema). Le pagine interne supportano i temi chiaro e scuro.
 
 ### Tema chiaro / scuro
 - Il tema è una classe su `<html>` (`light` | `dark`) scritta da `themeInitScript()` prima dell'idratazione: per questo `<html>` ha `suppressHydrationWarning` (senza, React ri-renderizza l'albero e il tema lampeggia).
-- Entrambi i temi sono supportati. La landing adotta il chiaro, mantenendo nera la sezione Integrazioni; il layer `html.light` in `globals.css` applica i token `--ac-*` (inchiostro, superfici, azzurro).
+- Entrambi i temi sono supportati. La landing adotta il chiaro, compresa la sezione Integrazioni; il layer `html.light` in `globals.css` applica i token `--ac-*` (inchiostro, superfici, azzurro).
 - Tre casi da ricordare quando si aggiunge stile:
   1. classi normali (`bg-neutral-900`, `text-white`) → coperte dal layer;
   2. **valori arbitrari** (`bg-white/[0.02]`, `border-white/[0.06]`) → vanno mappati a mano nel layer, altrimenti restano bianchi su bianco;

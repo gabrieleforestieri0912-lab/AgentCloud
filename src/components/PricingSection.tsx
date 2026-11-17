@@ -213,21 +213,15 @@ export function PricingPlans({
             <div
               key={plan.id}
               className={`pricing-plan-card pricing-plan-card--${color} relative flex flex-col rounded-2xl border p-6 o3d-card ${
-                decor && highlighted ? "isolate " : ""
-              }${
                 highlighted
                   ? "border-brand-300/50"
                   : "border-line-soft"
               }`}
             >
-              {/* Anello sfumato + alone del piano in evidenza. L'anello è solo
-                  sul bordo (mask a 1px), l'alone sta a `-z-10` dentro la card
-                  `isolate`: sopra lo sfondo, sotto testo e CTA. */}
+              {/* Anello sfumato del piano in evidenza: solo sul bordo (mask a
+                  1px), niente alone dietro la card. */}
               {decor && highlighted && (
-                <>
-                  <span aria-hidden="true" className="decor-plan-glow" />
-                  <span aria-hidden="true" className="decor-plan-ring" />
-                </>
+                <span aria-hidden="true" className="decor-plan-ring" />
               )}
               {plan.badge && (
                 <span

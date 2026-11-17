@@ -7,7 +7,7 @@
  * Lo scroll illumina le barre e mette in evidenza i loghi collegati a ogni
  * beneficio.
  *
- * Il pannello resta nero anche sulla landing chiara; i token sono in
+ * Il pannello è a tema chiaro su ogni tema della pagina; i token sono in
  * `globals.css`, classe `integrations-panel`.
  *
  * La meccanica di scroll è quella di "come funziona": il track è alto
@@ -181,17 +181,19 @@ export default function IntegrationsSection() {
   className="integrations-track relative"
   style={{ height: `calc(${total} * 70vh)` }}
   >
-  <div className="integrations-sticky sticky top-0 flex h-dvh items-center overflow-hidden pb-4 pt-[72px] sm:pb-6 sm:pt-20 lg:py-20">
+  <div className="integrations-sticky sticky top-0 flex h-dvh items-center overflow-hidden pb-4 pt-[72px] sm:pb-6 lg:pb-8">
   <div className="mx-auto w-full max-w-[1176px] px-4 sm:px-6 lg:px-8">
- {/* Il pannello resta nero anche sulla landing chiara. */}
- <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border p-4 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.55)] sm:p-9 lg:p-14">
+ {/* Pannello a tema chiaro: padding e titolo si compattano con l'altezza
+     dello schermo (clamp su vh) così il pannello pinnato rientra nella
+     view anche sui laptop. */}
+ <div className="integrations-panel relative isolate overflow-hidden rounded-[32px] border p-4 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.55)] sm:p-9 lg:p-[clamp(1.5rem,3.5vh,3.5rem)]">
  <NodeConstellation className="-z-10 inset-x-0 top-0 h-[260px] w-full opacity-70" />
 
- <div className="relative grid items-center gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
+ <div className="relative grid items-center gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-[clamp(1.5rem,4vh,3.5rem)]">
  {/* Colonna di sinistra: il titolo e i punti. */}
  <div>
  <motion.div {...reveal(16, 0.5)}>
- <h2 className="text-[26px] font-bold leading-tight tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.1]">
+ <h2 className="text-[26px] font-bold leading-tight tracking-tight sm:text-4xl lg:text-[clamp(26px,4.5vh,42px)] lg:leading-[1.1]">
  {ig.titleA}
  <br />
  {ig.titleB}
@@ -262,7 +264,7 @@ export default function IntegrationsSection() {
  <div>
  <ul
   aria-label={ig.liveHeading}
-    className="mx-auto grid w-full max-w-[236px] grid-cols-5 gap-1.5 rounded-3xl border p-2.5 sm:max-w-[320px] sm:gap-2.5 sm:p-4 md:max-w-[340px] lg:max-w-[500px]"
+    className="mx-auto grid w-full max-w-[236px] grid-cols-5 gap-1.5 rounded-3xl border p-2.5 sm:max-w-[320px] sm:gap-2.5 sm:p-4 md:max-w-[340px] lg:max-w-[min(500px,52vh)]"
   style={{
   backgroundColor: "var(--integ-wall-bg)",
   borderColor: "var(--integ-line)",
@@ -300,9 +302,9 @@ export default function IntegrationsSection() {
        lit ? "scale-[1.03]" : "opacity-70"
       }`}
       style={{
-       backgroundColor: lit ? "rgba(255,255,255,0.16)" : "var(--integ-tile-bg)",
-       borderColor: lit ? "rgba(255,255,255,0.24)" : "var(--integ-tile-border)",
-       boxShadow: lit ? "0 12px 28px -18px rgba(104, 151, 255, 0.75)" : undefined,
+       backgroundColor: lit ? "var(--integ-tile-lit-bg)" : "var(--integ-tile-bg)",
+       borderColor: lit ? "var(--integ-tile-lit-border)" : "var(--integ-tile-border)",
+       boxShadow: lit ? "var(--integ-tile-lit-shadow)" : undefined,
       }}
      >
       <LockKeyhole
@@ -325,14 +327,14 @@ export default function IntegrationsSection() {
   lit ? "scale-[1.03]" : "opacity-70"
   }`}
   style={{
-    backgroundColor: lit ? "rgba(255,255,255,0.16)" : "var(--integ-tile-bg)",
-    borderColor: lit ? "rgba(255,255,255,0.24)" : "var(--integ-tile-border)",
-    boxShadow: lit ? "0 12px 28px -18px rgba(104, 151, 255, 0.75)" : undefined,
+    backgroundColor: lit ? "var(--integ-tile-lit-bg)" : "var(--integ-tile-bg)",
+    borderColor: lit ? "var(--integ-tile-lit-border)" : "var(--integ-tile-border)",
+    boxShadow: lit ? "var(--integ-tile-lit-shadow)" : undefined,
   }}
   >
   <span
   className="flex h-full w-full items-center justify-center rounded-[inherit]"
-    style={{ backgroundColor: lit ? "rgba(255,255,255,0.04)" : "transparent" }}
+    style={{ backgroundColor: lit ? "var(--integ-tile-lit-inner)" : "transparent" }}
   >
   <BrandLogo
   slug={integration.brand}
