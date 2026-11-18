@@ -90,8 +90,8 @@ Aggiungere su Vercel: `vercel env add CRON_SECRET production` (o dashboard).
 
 La produzione è su Vercel, ma le configurazioni Cloudflare restano intatte
 per eventuale ritorno: `wrangler.jsonc` (con il suo `crons`),
-`custom-worker.ts` con l'handler `scheduled()`, `scripts/safe-deploy.mjs`,
-`scripts/check-cloudflare.mjs`, `wrangler` in devDependencies e
+`custom-worker.ts` con l'handler `scheduled()`, 
+`wrangler` in devDependencies e
 `docs/DEPLOY.md`. Il cron "usato davvero" oggi è pg_cron + pg_net su
 Supabase, non Cloudflare. Non rimuoverle, non "pulirle".
 

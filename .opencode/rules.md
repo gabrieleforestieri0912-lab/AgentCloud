@@ -49,7 +49,7 @@ Cloudflare Workers. Da qui tre regole permanenti:
    in locale è un deploy che parte ma non funziona — l'environment vero della
    produzione è quello di Vercel, non `.env`.
 2. **Le configurazioni Cloudflare NON si eliminano.** `wrangler.jsonc`,
-   `open-next.config.ts`, `scripts/safe-deploy.mjs`, `scripts/check-cloudflare.mjs`,
+   `open-next.config.ts`,
    `wrangler` tra le devDependencies e i contenuti di `docs/DEPLOY.md` restano
    intatti anche se la produzione è su Vercel: potrebbe tornarci in futuro.
    Non rimuoverle, non "pulirle", non riscriverle come se fossero obsolete.

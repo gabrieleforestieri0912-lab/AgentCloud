@@ -5,8 +5,8 @@
 > anche lì (dashboard Vercel o `vercel env add <nome> production`), perché
 > l'environment di produzione vero è quello di Vercel, non `.env`.
 > **Tutto il contenuto Cloudflare di questa pagina si conserva di proposito**
-> (`wrangler.jsonc`, `open-next.config.ts`, `scripts/safe-deploy.mjs`,
-> `scripts/check-cloudflare.mjs`, gli script `deploy`/`deploy:publish` in
+> (`wrangler.jsonc`, `open-next.config.ts`,
+> gli script `deploy`/`deploy:publish` in
 > `package.json`): su Cloudflare si potrebbe tornare, quindi niente va
 > eliminato né "ripulito" come obsoleto.
 
@@ -30,12 +30,12 @@ Questo spiega perché:
 
 ## Cosa misurare e come
 
-`scripts/check-cloudflare.mjs` è uno **stress test**: in concurrenza alta
+è uno **stress test**: in concurrenza alta
 provoca lui stesso i 1102 (mette in flag gli isolati anche con codice
 sano), quindi:
 
 - per verificare che il sito sia usabile:
-  `node scripts/check-cloudflare.mjs https://www.agentcloud.agency 30 3`;
+  ;
 - per misurare l'utilizzo vero: richieste singole con pause (una
   navigazione umana carica una pagina alla volta, al massimo 3-4 in
   parallelo).
@@ -51,16 +51,15 @@ limite CPU sale a 30 s per richiesta e i 1102 scompaiono alla radice.
 `npm run deploy` è stato riconfigurato così:
 
 ```
-opennextjs-cloudflare build   →   node scripts/safe-deploy.mjs
+opennextjs-cloudflare build
 ```
 
-`scripts/safe-deploy.mjs`:
 1. legge la versione attiva in produzione prima del deploy (via API
    Cloudflare, token OAuth locale in
    `xdg.config/.wrangler/config/default.toml`);
 2. lancia `opennextjs-cloudflare deploy` (la build è già stata fatta);
 3. attende 10 s di propagazione, poi esegue il check salute su rotte
-   vere (`scripts/check-cloudflare.mjs`, 30 richieste, concurrenza 3);
+   vere (30 richieste, concurrenza 3);
 4. se il primo round supera il 25% di errori, si attende 90 s e si
    ripete il round di conferma (i burst concorrenti possono dare 1102
    anche con codice sano: gli isolati si riprendono dopo una pausa);

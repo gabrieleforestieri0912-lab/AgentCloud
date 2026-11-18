@@ -270,7 +270,7 @@ Funzioni centrali (`src/lib/billing/usage-tracking.ts`):
   `open-next.config.ts`, `placement: smart` (isolate vicino a Supabase).
 - **Workers Free: 10 ms di CPU per richiesta**; Paid = 30 s (configurabile
   fino a 5 min) — `docs/DEPLOY.md:5-37`. Le route SSR costano 30-800 ms →
-  errori 1102 cronici; `safe-deploy.mjs` fa health-check con auto-rollback.
+  errori 1102 cronici.
 - Vercel è stato rimosso del tutto (`7e29049 chore(infra):config solo
   Cloudflare - via Vercel e cron nativo`): **Vercel Cron non è un'opzione**.
 - Cron attuali: solo `27 8 * * *` (quotidiano, billing).
