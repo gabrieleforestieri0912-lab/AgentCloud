@@ -136,7 +136,8 @@ export default function ChangelogTimeline({
  return (
  <span
  key={t}
- className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${style.bg} ${style.text} ${style.border}`}
+ data-tag={t}
+ className={`changelog-tag rounded-full border px-2 py-0.5 text-[10px] font-bold ${style.bg} ${style.text} ${style.border}`}
  >
  {t}
  </span>
@@ -149,7 +150,7 @@ export default function ChangelogTimeline({
  da desktop torna a comparire solo su hover/focus. */}
  <button
  onClick={() => handleCopyAnchor(entry.id)}
- className="opacity-100 transition-opacity p-1 text-[var(--ink-muted)] hover:text-[var(--ink)] ms-auto lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
+ className="opacity-100 transition-opacity inline-flex h-6 w-6 items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)] ms-auto lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
  aria-label={`Copy link to update from ${entry.date}`}
  title="Copy direct link"
  >
@@ -203,7 +204,7 @@ export default function ChangelogTimeline({
  <div className="mt-4">
  <Link
  href={entry.docLink.href}
- className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-400 hover:text-brand-300 transition-colors"
+ className="inline-flex items-center gap-1.5 py-1 text-xs font-semibold text-brand-400 hover:text-brand-300 transition-colors"
  >
  <span>{entry.docLink.label}</span>
  <ExternalLink size={13} />

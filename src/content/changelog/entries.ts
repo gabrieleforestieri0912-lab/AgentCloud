@@ -2,16 +2,36 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
-    id: "2026-11-18-docs-in-your-language",
+    id: "2026-11-18-language-faq-and-honest-pages",
     date: "November 18, 2026",
     isoDate: "2026-11-18",
-    title: "The Documentation Now Speaks Your Language",
+    title: "Your Language, a Public FAQ, and Pages That Tell the Truth",
     summary:
-      "The documentation home page stayed English no matter which language you picked: the heading, the quick-start cards and the section list ignored your choice. It now reads in your language, in all 15 languages the site offers — the guides themselves are still written in English.",
-    tags: ["Improved"],
+      "The documentation home now follows the language you picked, a public FAQ answers the questions people ask before signing up, every page points search engines to its own address, and the copy stops promising what the product does not do.",
+    tags: ["New", "Improved", "Fixed"],
     changes: [
       {
         text: "The documentation home page now follows the language you chose, in all 15 languages, with Arabic reading right to left.",
+        tag: "Improved",
+      },
+      {
+        text: "A public FAQ answers the questions people actually ask - pricing, refunds, setup time - without an account, linked from the footer and shown directly in search results.",
+        tag: "New",
+      },
+      {
+        text: "A shared link now opens the page you meant: each page names itself to search engines instead of borrowing the home page's address, and every public page can be listed.",
+        tag: "Improved",
+      },
+      {
+        text: "Agents and plans are described as they really work: no same-day setup promise, no 14-day trial that does not exist, no compliance badge we have not earned, no invented customer reviews. The highlighted plan reads \"Recommended\" instead of \"Most chosen\", which suggested usage numbers we do not publish.",
+        tag: "Fixed",
+      },
+      {
+        text: "Buttons are easier to hit on a phone, and the site is clearer with a screen reader: decorative images are no longer read out twice and each part of the page is named once.",
+        tag: "Improved",
+      },
+      {
+        text: "Colors, spacing and heading sizes now follow one shared system, so pages look and read consistently.",
         tag: "Improved",
       },
     ],
