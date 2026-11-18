@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
+  // Adozione sicura dei default durante gli upgrade guidati di Next.js
+  // (impostato dal flusso `next upgrade --agent=security`).
+  experimental: {
+    agentUpgrade: "security",
+  },
   images: {
     // Su Cloudflare Workers (OpenNext) l'ottimizzazione immagini di Next
     // girerebbe nel Worker: ogni `/_next/image` brucia CPU di ridimensionamento
