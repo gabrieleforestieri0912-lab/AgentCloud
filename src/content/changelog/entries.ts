@@ -2,6 +2,21 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-18-docs-in-your-language",
+    date: "November 18, 2026",
+    isoDate: "2026-11-18",
+    title: "The Documentation Now Speaks Your Language",
+    summary:
+      "The documentation home page stayed English no matter which language you picked: the heading, the quick-start cards and the section list ignored your choice. It now reads in your language, in all 15 languages the site offers — the guides themselves are still written in English.",
+    tags: ["Improved"],
+    changes: [
+      {
+        text: "The documentation home page now follows the language you chose, in all 15 languages, with Arabic reading right to left.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-11-17-plan-prices-match-checkout",
     date: "November 17, 2026",
     isoDate: "2026-11-17",
