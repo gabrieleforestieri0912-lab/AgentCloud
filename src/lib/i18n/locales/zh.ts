@@ -268,6 +268,39 @@ const zh: DeepPartial<Dictionary> = {
     keyboardShortcuts: "键盘快捷键",
     signOut: "退出登录",
   },
+  docsIndex: {
+    metaTitle: "文档 — 指南、架构与 API 参考",
+    metaDescription:
+      "探索 AgentCloud 的完整文档：几分钟即可上手，配置自主 AI 智能体，连接各类工具，让你的工作流持续扩展。",
+    breadcrumb: "AgentCloud 文档",
+    titleLead: "与 AI 智能体一起",
+    titleAccent: "构建并扩展你的业务",
+    intro:
+      "自动化企业运营、编排需要人工确认的审批流程、无需写代码即可连接你的业务应用——你需要的一切都在这里。",
+    quickLinks: [
+      {
+        title: "5 分钟快速上手",
+        description: "部署并配置你的第一个自主 AI 智能体。",
+      },
+      {
+        title: "智能体市场",
+        description: "发现预训练的专家智能体与执行规则。",
+      },
+      {
+        title: "连接集成",
+        description: "关联 Shopify、Gmail、Slack 和 Google Workspace。",
+      },
+    ],
+    explore: "探索",
+    sectionsTitle: "文档分区",
+    pageCountOne: "{count} 页",
+    pageCountOther: "{count} 页",
+    viewSection: "查看分区",
+    updatesBadge: "产品更新",
+    updatesTitle: "想了解最新功能？",
+    updatesText: "查看我们每周的智能体发布、模型改进与问题修复记录。",
+    viewChangelog: "查看更新日志",
+  },
 };
 
 export default zh;

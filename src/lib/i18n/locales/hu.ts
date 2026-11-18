@@ -280,6 +280,40 @@ const hu: DeepPartial<Dictionary> = {
     keyboardShortcuts: "Billentyűparancsok",
     signOut: "Kijelentkezés",
   },
+  docsIndex: {
+    metaTitle: "Dokumentáció — útmutatók, architektúra és API-referencia",
+    metaDescription:
+      "Ismerd meg az AgentCloud teljes dokumentációját: percek alatt elindulhatsz, konfigurálhatsz autonóm AI-ügynököket, csatlakoztathatsz eszközöket és skálázhatod a folyamataidat.",
+    breadcrumb: "AgentCloud dokumentáció",
+    titleLead: "Építsd és skáld",
+    titleAccent: "autonóm AI-ügynökökkel",
+    intro:
+      "Minden, amire az üzleti folyamatok automatizálásához, az emberi jóváhagyások kezeléséhez és az üzleti alkalmazások kódolás nélküli összekapcsolásához szükséged van.",
+    quickLinks: [
+      {
+        title: "Indulás 5 perc alatt",
+        description: "Telepítsd és állítsd be az első autonóm ügynöködet.",
+      },
+      {
+        title: "Ügynökpiac",
+        description: "Fedezz fel előre kiképzett szakértőket és végrehajtási szabályokat.",
+      },
+      {
+        title: "Integrációk csatlakoztatása",
+        description: "Kösd össze a Shopifyt, a Gmailt, a Slacket és a Google Workspace-et.",
+      },
+    ],
+    explore: "Felfedezés",
+    sectionsTitle: "Dokumentáció szakaszai",
+    pageCountOne: "{count} oldal",
+    pageCountOther: "{count} oldal",
+    viewSection: "Szakasz megtekintése",
+    updatesBadge: "Termékfrissítések",
+    updatesTitle: "A legújabb funkciókat keresed?",
+    updatesText:
+      "Nézd meg az ügynökök heti kiadásait, a modellfejlesztéseket és a hibajavításokat.",
+    viewChangelog: "Módosítások megtekintése",
+  },
 };
 
 export default hu;

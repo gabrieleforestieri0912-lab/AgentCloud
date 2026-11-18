@@ -11,6 +11,7 @@ import {
  History,
 } from "lucide-react";
 import { getLocale } from "@/lib/i18n/locale";
+import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { pageSeo } from "@/lib/seo";
 import { DOC_SECTIONS, DOC_PAGES } from "@/content/docs";
 
@@ -18,32 +19,31 @@ export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
+ const { docsIndex } = getDictionary(locale);
  return pageSeo({
- title: "Documentation — Guides, Architecture & API Reference",
- description:
- "Explore comprehensive documentation for AgentCloud: get started in minutes, configure autonomous AI agents, connect tools, and scale your workflows.",
+ title: docsIndex.metaTitle,
+ description: docsIndex.metaDescription,
  path: "/docs",
  locale,
  });
 }
 
 export default async function DocsIndexPage() {
+ const locale = await getLocale();
+ const { docsIndex } = getDictionary(locale);
  const quickLinks = [
  {
- title: "Start in 5 minutes",
- description: "Deploy and configure your first autonomous agent.",
+ ...docsIndex.quickLinks[0],
  href: "/docs/getting-started/first-agent",
  icon: Zap,
  },
  {
- title: "Agent Marketplace",
- description: "Discover pre-trained specialists and execution rules.",
+ ...docsIndex.quickLinks[1],
  href: "/docs/agents/marketplace-overview",
  icon: Bot,
  },
  {
- title: "Connect Integrations",
- description: "Link Shopify, Gmail, Slack, and Google Workspace.",
+ ...docsIndex.quickLinks[2],
  href: "/docs/integrations/overview",
  icon: Plug,
  },
@@ -54,18 +54,17 @@ export default async function DocsIndexPage() {
  {/* Breadcrumb / Category header */}
  <div className="flex items-center gap-2 text-xs font-semibold text-brand-400 mb-3">
  <Sparkles size={13} />
- <span>AgentCloud Documentation</span>
+ <span>{docsIndex.breadcrumb}</span>
  </div>
 
  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--ink)]">
- Build and scale with{" "}
+ {docsIndex.titleLead}{" "}
  <span className="text-brand-400">
- Autonomous Agents
+ {docsIndex.titleAccent}
  </span>
  </h1>
  <p className="mt-4 text-base sm:text-lg text-[var(--ink-quiet)] leading-relaxed max-w-2xl">
- Everything you need to automate your company operations, orchestrate
- human-in-the-loop approvals, and link your business apps without writing code.
+ {docsIndex.intro}
  </p>
 
  {/* Quick Launch Cards */}
@@ -90,7 +89,7 @@ export default async function DocsIndexPage() {
  </p>
  </div>
  <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-brand-400">
- <span>Explore</span>
+ <span>{docsIndex.explore}</span>
  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
  </div>
  </Link>
@@ -101,7 +100,7 @@ export default async function DocsIndexPage() {
  {/* Explore by section */}
  <div className="mt-16">
  <h2 className="text-xl font-bold text-[var(--ink)] tracking-tight mb-6">
- Documentation Sections
+ {docsIndex.sectionsTitle}
  </h2>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  {DOC_SECTIONS.map((section) => {
@@ -125,7 +124,12 @@ export default async function DocsIndexPage() {
  {section.title}
  </h3>
  <span className="text-xs text-[var(--ink-muted)] font-mono">
- {sectionPages.length} {sectionPages.length === 1 ? "page" : "pages"}
+ {t(
+ sectionPages.length === 1
+ ? docsIndex.pageCountOne
+ : docsIndex.pageCountOther,
+ { count: sectionPages.length },
+ )}
  </span>
  </div>
  <p className="mt-2 text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
@@ -133,7 +137,7 @@ export default async function DocsIndexPage() {
  </p>
  </div>
  <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors">
- <span>View section</span>
+ <span>{docsIndex.viewSection}</span>
  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
  </div>
  </Link>
@@ -147,18 +151,18 @@ export default async function DocsIndexPage() {
  <div>
  <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-400 mb-1">
  <History size={14} />
- <span>Product Updates</span>
+ <span>{docsIndex.updatesBadge}</span>
  </div>
- <h3 className="text-lg font-bold text-[var(--ink)]">Looking for the latest features?</h3>
+ <h3 className="text-lg font-bold text-[var(--ink)]">{docsIndex.updatesTitle}</h3>
  <p className="text-xs sm:text-sm text-[var(--ink-muted)] mt-1">
- Check out our timeline of weekly agent releases, model enhancements, and bug fixes.
+ {docsIndex.updatesText}
  </p>
  </div>
  <Link
  href="/changelog"
  className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
- <span>View Changelog</span>
+ <span>{docsIndex.viewChangelog}</span>
  <ArrowRight size={13} />
  </Link>
  </div>

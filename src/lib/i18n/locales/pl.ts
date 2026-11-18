@@ -275,6 +275,40 @@ const pl: DeepPartial<Dictionary> = {
     keyboardShortcuts: "Skróty klawiszowe",
     signOut: "Wyloguj się",
   },
+  docsIndex: {
+    metaTitle: "Dokumentacja — przewodniki, architektura i odniesienie API",
+    metaDescription:
+      "Poznaj pełną dokumentację AgentCloud: zacznij w kilka minut, skonfiguruj autonomicznych agentów AI, podłącz narzędzia i skaluj swoje przepływy pracy.",
+    breadcrumb: "Dokumentacja AgentCloud",
+    titleLead: "Buduj i skaluj z",
+    titleAccent: "autonomicznymi agentami AI",
+    intro:
+      "Wszystko, czego potrzebujesz, aby automatyzować operacje firmy, koordynować akceptacje z udziałem człowieka i podłączać aplikacje biznesowe bez pisania kodu.",
+    quickLinks: [
+      {
+        title: "Start w 5 minut",
+        description: "Wdróż i skonfiguruj swojego pierwszego autonomicznego agenta.",
+      },
+      {
+        title: "Rynek agentów",
+        description: "Odkryj wstępnie wyszkolonych specjalistów i reguły wykonania.",
+      },
+      {
+        title: "Podłącz integracje",
+        description: "Połącz Shopify, Gmail, Slack i Google Workspace.",
+      },
+    ],
+    explore: "Odkryj",
+    sectionsTitle: "Sekcje dokumentacji",
+    pageCountOne: "{count} str.",
+    pageCountOther: "{count} str.",
+    viewSection: "Zobacz sekcję",
+    updatesBadge: "Nowości produktu",
+    updatesTitle: "Szukasz najnowszych funkcji?",
+    updatesText:
+      "Zobacz naszą oś czasu cotygodniowych wydań agentów, ulepszeń modeli i poprawek.",
+    viewChangelog: "Zobacz dziennik zmian",
+  },
 };
 
 export default pl;

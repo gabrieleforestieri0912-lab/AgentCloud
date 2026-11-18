@@ -276,6 +276,40 @@ const ar: DeepPartial<Dictionary> = {
     keyboardShortcuts: "اختصارات لوحة المفاتيح",
     signOut: "تسجيل الخروج",
   },
+  docsIndex: {
+    metaTitle: "التوثيق — أدلة وبنية معموية ومراجع API",
+    metaDescription:
+      "استكشف توثيق AgentCloud الكامل: ابدأ في دقائق، وعِدّ وكلاء الذكاء الاصطناعي الذاتيين، واربط أدواتك، ووسّع مسارات عملك.",
+    breadcrumb: "توثيق AgentCloud",
+    titleLead: "ابنِ ووسّع أعمالك مع",
+    titleAccent: "الوكلاء الذاتيين",
+    intro:
+      "كل ما تحتاجه لأتمتة عمليات شركتك، وإدارة الموافقات التي يشارك فيها الإنسان، وربط تطبيقات أعمالك دون كتابة أي كود.",
+    quickLinks: [
+      {
+        title: "ابدأ في 5 دقائق",
+        description: "انشر واضبط أول وكيل ذاتي لديك.",
+      },
+      {
+        title: "سوق الوكلاء",
+        description: "اكتشف متخصصين مدرَّبين مسبقاً وقواعد التنفيذ.",
+      },
+      {
+        title: "اربط التكاملات",
+        description: "صل Shopify وGmail وSlack وGoogle Workspace.",
+      },
+    ],
+    explore: "استكشف",
+    sectionsTitle: "أقسام التوثيق",
+    pageCountOne: "{count} صفحة",
+    pageCountOther: "{count} صفحات",
+    viewSection: "عرض القسم",
+    updatesBadge: "تحديثات المنتج",
+    updatesTitle: "تبحث عن أحدث الميزات؟",
+    updatesText:
+      "اطّلع على الجدول الزمني لإصدارات الوكلاء الأسبوعية وتحسينات النماذج وإصلاح الأخطاء.",
+    viewChangelog: "عرض سجل التغييرات",
+  },
 };
 
 export default ar;

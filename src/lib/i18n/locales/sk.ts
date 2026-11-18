@@ -275,6 +275,40 @@ const sk: DeepPartial<Dictionary> = {
     keyboardShortcuts: "Klávesové skratky",
     signOut: "Odhlásiť sa",
   },
+  docsIndex: {
+    metaTitle: "Dokumentácia — sprievodcovia, architektúra a referenčná príručka API",
+    metaDescription:
+      "Spoznajte kompletnú dokumentáciu AgentCloud: začnite za pár minút, nakonfigurujte autonómnych agentov AI, pripojte nástroje a škálujte svoje pracovné postupy.",
+    breadcrumb: "Dokumentácia AgentCloud",
+    titleLead: "Vytvárajte a škálujte s",
+    titleAccent: "autonómnymi agentmi AI",
+    intro:
+      "Všetko, čo potrebujete na automatizáciu operácií vašej spoločnosti, riadenie schvaľovaní s ľudským dohľadom a pripojenie firemných aplikácií bez písania kódu.",
+    quickLinks: [
+      {
+        title: "Začnite za 5 minút",
+        description: "Nasaďte a nakonfigurujte svojho prvého autonómneho agenta.",
+      },
+      {
+        title: "Trh s agentmi",
+        description: "Objavte vopred vyškolených špecialistov a pravidlá vykonávania.",
+      },
+      {
+        title: "Pripojte integrácie",
+        description: "Prepojte Shopify, Gmail, Slack a Google Workspace.",
+      },
+    ],
+    explore: "Preskúmať",
+    sectionsTitle: "Sekcie dokumentácie",
+    pageCountOne: "{count} str.",
+    pageCountOther: "{count} str.",
+    viewSection: "Zobraziť sekciu",
+    updatesBadge: "Novinky produktu",
+    updatesTitle: "Hľadáte najnovšie funkcie?",
+    updatesText:
+      "Pozrite si časovú os týždenných vydaní agentov, vylepšení modelov a opráv chýb.",
+    viewChangelog: "Zobraziť zmeny",
+  },
 };
 
 export default sk;

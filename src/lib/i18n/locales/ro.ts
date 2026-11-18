@@ -268,6 +268,40 @@ const ro: DeepPartial<Dictionary> = {
     keyboardShortcuts: "Scurtături de tastatură",
     signOut: "Deconectare",
   },
+  docsIndex: {
+    metaTitle: "Documentație — ghiduri, arhitectură și referință API",
+    metaDescription:
+      "Explorează documentația completă AgentCloud: începe în câteva minute, configurează agenți AI autonomi, conectează instrumente și scalează-ți fluxurile de lucru.",
+    breadcrumb: "Documentație AgentCloud",
+    titleLead: "Construiește și scalează cu",
+    titleAccent: "agenți AI autonomi",
+    intro:
+      "Tot ce ai nevoie pentru a automatiza operațiunile companiei, pentru a coordona aprobările cu implicare umană și pentru a conecta aplicațiile de business fără să scrii cod.",
+    quickLinks: [
+      {
+        title: "Începe în 5 minute",
+        description: "Distribuie și configurează primul tău agent autonom.",
+      },
+      {
+        title: "Piața de agenți",
+        description: "Descoperă specialiști preantrenați și reguli de execuție.",
+      },
+      {
+        title: "Conectează integrările",
+        description: "Leagă Shopify, Gmail, Slack și Google Workspace.",
+      },
+    ],
+    explore: "Explorează",
+    sectionsTitle: "Secțiunile documentației",
+    pageCountOne: "{count} pagină",
+    pageCountOther: "{count} pagini",
+    viewSection: "Vezi secțiunea",
+    updatesBadge: "Noutăți de produs",
+    updatesTitle: "Cauți cele mai recente funcționalități?",
+    updatesText:
+      "Consultă cronologia lansărilor săptămânale de agenți, a îmbunătățirilor de modele și a remedierilor de erori.",
+    viewChangelog: "Vezi noutățile",
+  },
 };
 
 export default ro;

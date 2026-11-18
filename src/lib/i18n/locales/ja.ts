@@ -268,6 +268,40 @@ const ja: DeepPartial<Dictionary> = {
     keyboardShortcuts: "キーボードショートカット",
     signOut: "ログアウト",
   },
+  docsIndex: {
+    metaTitle: "ドキュメント — ガイド、アーキテクチャ、API リファレンス",
+    metaDescription:
+      "AgentCloud の詳細なドキュメント。数分で開始でき、自律型 AI エージェントの設定、ツールの連携、ワークフローのスケールができます。",
+    breadcrumb: "AgentCloud ドキュメント",
+    titleLead: "AI エージェントと",
+    titleAccent: "構築してスケールする",
+    intro:
+      "事業オペレーションの自動化、人間が確認する承認フローのオーケストレーション、コードを書かずに業務アプリを連携するために必要なすべてがここにあります。",
+    quickLinks: [
+      {
+        title: "5 分でスタート",
+        description: "最初の自律型 AI エージェントをデプロイして設定しましょう。",
+      },
+      {
+        title: "エージェントマーケットプレイス",
+        description: "事前学習済みの専門エージェントと実行ルールを見つけましょう。",
+      },
+      {
+        title: "連携を接続",
+        description: "Shopify、Gmail、Slack、Google Workspace を接続しましょう。",
+      },
+    ],
+    explore: "見る",
+    sectionsTitle: "ドキュメントのセクション",
+    pageCountOne: "{count} ページ",
+    pageCountOther: "{count} ページ",
+    viewSection: "セクションを見る",
+    updatesBadge: "製品アップデート",
+    updatesTitle: "最新の機能を探していますか？",
+    updatesText:
+      "毎週のエージェントリリース、モデルの改善、バグ修正のタイムラインをご覧ください。",
+    viewChangelog: "チェンジログを見る",
+  },
 };
 
 export default ja;

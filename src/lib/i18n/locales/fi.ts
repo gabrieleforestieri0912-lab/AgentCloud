@@ -268,6 +268,40 @@ const fi: DeepPartial<Dictionary> = {
     keyboardShortcuts: "Pikanäppäimet",
     signOut: "Kirjaudu ulos",
   },
+  docsIndex: {
+    metaTitle: "Dokumentaatio — oppaat, arkkitehtuuri ja API-ohje",
+    metaDescription:
+      "Tutustu AgentCloudin kattavaan dokumentaatioon: aloita minuutissa, määritä itsenäiset AI-agentit, yhdistä työkalut ja kasvata työnkulkuja.",
+    breadcrumb: "AgentCloudin dokumentaatio",
+    titleLead: "Rakenna ja skaalaa",
+    titleAccent: "autonomien agenttien avulla",
+    intro:
+      "Kaikki tarvittava yritystoiminnon automatisointiin, ihmisen hyväksyntäprosessien ohjaamiseen ja liiketoimintapohjusten yhdistämiseen ilman koodin kirjoittamista.",
+    quickLinks: [
+      {
+        title: "Aloita 5 minuutissa",
+        description: "Asenna ja määritä ensimmäinen autonomisi agenttisi.",
+      },
+      {
+        title: "Agenttien markkinapaikka",
+        description: "Löydä valmiiksi koulutettuja asiantuntijoita ja suoritusääntöjä.",
+      },
+      {
+        title: "Yhdistä integraatiot",
+        description: "Yhdistä Shopify, Gmail, Slack ja Google Workspace.",
+      },
+    ],
+    explore: "Tutustu",
+    sectionsTitle: "Dokumentaation osiot",
+    pageCountOne: "{count} sivu",
+    pageCountOther: "{count} sivua",
+    viewSection: "Näytä osio",
+    updatesBadge: "Tuotepäivitykset",
+    updatesTitle: "Etsitkö uusimpia ominaisuuksia?",
+    updatesText:
+      "Katso aikajana viikoittaisista agenttijulkaisista, malliparannuksista ja virhekorjauksista.",
+    viewChangelog: "Näytä muutosloki",
+  },
 };
 
 export default fi;

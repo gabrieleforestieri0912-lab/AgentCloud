@@ -2901,6 +2901,40 @@ reasons: [
       "L'app mobile di AgentCloud sta arrivando: agenti AI sempre con te, notifiche push e azioni in un tap. Prossimamente su iOS e Android.",
     jsonLdName: "AgentCloud Mobile",
   },
+  docsIndex: {
+    metaTitle: "Documentazione — Guide, architettura e riferimento API",
+    metaDescription:
+      "Esplora la documentazione completa di AgentCloud: inizia in pochi minuti, configura agenti AI autonomi, collega gli strumenti e scala i tuoi flussi di lavoro.",
+    breadcrumb: "Documentazione AgentCloud",
+    titleLead: "Crea e scala con",
+    titleAccent: "agenti autonomi",
+    intro:
+      "Tutto ciò che serve per automatizzare le operazioni della tua azienda, orchestrare approvazioni con intervento umano e collegare le app aziendali senza scrivere codice.",
+    quickLinks: [
+      {
+        title: "Inizia in 5 minuti",
+        description: "Distribuisci e configura il tuo primo agente autonomo.",
+      },
+      {
+        title: "Marketplace di agenti",
+        description: "Scopri specialisti pre-addestrati e regole di esecuzione.",
+      },
+      {
+        title: "Collega le integrazioni",
+        description: "Associa Shopify, Gmail, Slack e Google Workspace.",
+      },
+    ],
+    explore: "Esplora",
+    sectionsTitle: "Sezioni della documentazione",
+    pageCountOne: "{count} pagina",
+    pageCountOther: "{count} pagine",
+    viewSection: "Vedi la sezione",
+    updatesBadge: "Novità di prodotto",
+    updatesTitle: "Cerchi le ultime funzionalità?",
+    updatesText:
+      "Guarda la timeline dei rilasci settimanali degli agenti, dei miglioramenti ai modelli e delle correzioni di bug.",
+    viewChangelog: "Vedi le novità",
+  },
 };
 
 export type Dictionary = typeof it;
@@ -5711,6 +5745,40 @@ chat: {
       "The AgentCloud mobile app is coming soon: AI agents in your pocket, push notifications and one-tap actions. Coming soon to iOS and Android.",
     jsonLdName: "AgentCloud Mobile",
   },
+  docsIndex: {
+    metaTitle: "Documentation — Guides, Architecture & API Reference",
+    metaDescription:
+      "Explore comprehensive documentation for AgentCloud: get started in minutes, configure autonomous AI agents, connect tools, and scale your workflows.",
+    breadcrumb: "AgentCloud Documentation",
+    titleLead: "Build and scale with",
+    titleAccent: "Autonomous Agents",
+    intro:
+      "Everything you need to automate your company operations, orchestrate human-in-the-loop approvals, and link your business apps without writing code.",
+    quickLinks: [
+      {
+        title: "Start in 5 minutes",
+        description: "Deploy and configure your first autonomous agent.",
+      },
+      {
+        title: "Agent Marketplace",
+        description: "Discover pre-trained specialists and execution rules.",
+      },
+      {
+        title: "Connect Integrations",
+        description: "Link Shopify, Gmail, Slack, and Google Workspace.",
+      },
+    ],
+    explore: "Explore",
+    sectionsTitle: "Documentation Sections",
+    pageCountOne: "{count} page",
+    pageCountOther: "{count} pages",
+    viewSection: "View section",
+    updatesBadge: "Product Updates",
+    updatesTitle: "Looking for the latest features?",
+    updatesText:
+      "Check out our timeline of weekly agent releases, model enhancements, and bug fixes.",
+    viewChangelog: "View Changelog",
+  },
 };
 
 export const es: Dictionary = {
@@ -8517,6 +8585,40 @@ couponDiscount: "Descuento {discount}",
     metaDescription:
       "La app móvil de AgentCloud llega pronto: agentes IA en tu bolsillo, notificaciones push y acciones en un toque. Muy pronto en iOS y Android.",
     jsonLdName: "AgentCloud Mobile",
+  },
+  docsIndex: {
+    metaTitle: "Documentación — Guías, arquitectura y referencia de la API",
+    metaDescription:
+      "Explora la documentación completa de AgentCloud: empieza en minutos, configura agentes de IA autónomos, conecta herramientas y escala tus flujos de trabajo.",
+    breadcrumb: "Documentación de AgentCloud",
+    titleLead: "Crea y escala con",
+    titleAccent: "agentes autónomos",
+    intro:
+      "Todo lo que necesitas para automatizar las operaciones de tu empresa, orquestar aprobaciones con supervisión humana y conectar tus aplicaciones de negocio sin escribir código.",
+    quickLinks: [
+      {
+        title: "Empieza en 5 minutos",
+        description: "Despliega y configura tu primer agente autónomo.",
+      },
+      {
+        title: "Mercado de agentes",
+        description: "Descubre especialistas preentrenados y reglas de ejecución.",
+      },
+      {
+        title: "Conecta integraciones",
+        description: "Vincula Shopify, Gmail, Slack y Google Workspace.",
+      },
+    ],
+    explore: "Explorar",
+    sectionsTitle: "Secciones de la documentación",
+    pageCountOne: "{count} página",
+    pageCountOther: "{count} páginas",
+    viewSection: "Ver sección",
+    updatesBadge: "Novedades del producto",
+    updatesTitle: "¿Buscas las últimas funcionalidades?",
+    updatesText:
+      "Consulta nuestra cronología de lanzamientos semanales de agentes, mejoras de modelos y correcciones de errores.",
+    viewChangelog: "Ver novedades",
   },
 };
 
@@ -11325,6 +11427,40 @@ chat: {
       "Die AgentCloud Mobile App kommt bald: KI-Agenten für die Hosentasche, Push-Benachrichtigungen und Aktionen per Tipp. Bald für iOS und Android.",
     jsonLdName: "AgentCloud Mobile",
   },
+  docsIndex: {
+    metaTitle: "Dokumentation — Anleitungen, Architektur und API-Referenz",
+    metaDescription:
+      "Entdecke die umfassende Dokumentation von AgentCloud: starte in Minuten, konfiguriere autonome KI-Agenten, verbinde Tools und skaliere deine Workflows.",
+    breadcrumb: "AgentCloud Dokumentation",
+    titleLead: "Baue und skaliere mit",
+    titleAccent: "autonomen Agenten",
+    intro:
+      "Alles, was du brauchst, um die Abläufe deines Unternehmens zu automatisieren, Freigaben mit menschlicher Beteiligung zu steuern und deine Business-Apps ohne Code zu verbinden.",
+    quickLinks: [
+      {
+        title: "In 5 Minuten starten",
+        description: "Implementiere und konfiguriere deinen ersten autonomen Agenten.",
+      },
+      {
+        title: "Agenten-Marktplatz",
+        description: "Entdecke vortrainierte Spezialisten und Ausführungsregeln.",
+      },
+      {
+        title: "Integrationen verbinden",
+        description: "Verbinde Shopify, Gmail, Slack und Google Workspace.",
+      },
+    ],
+    explore: "Entdecken",
+    sectionsTitle: "Dokumentationsbereiche",
+    pageCountOne: "{count} Seite",
+    pageCountOther: "{count} Seiten",
+    viewSection: "Bereich ansehen",
+    updatesBadge: "Produkt-Updates",
+    updatesTitle: "Auf der Suche nach den neuesten Funktionen?",
+    updatesText:
+      "Sieh dir unsere Zeitlinie mit wöchentlichen Agenten-Releases, Modell-Verbesserungen und Bugfixes an.",
+    viewChangelog: "Änderungen ansehen",
+  },
 };
 
 export const fr: Dictionary = {
@@ -14131,6 +14267,40 @@ askOurAI: "Demandez à notre IA",
     metaDescription:
       "L'app mobile AgentCloud arrive bientôt : agents IA dans ta poche, notifications push et actions en un tap. Bientôt sur iOS et Android.",
     jsonLdName: "AgentCloud Mobile",
+  },
+  docsIndex: {
+    metaTitle: "Documentation — Guides, architecture et référence API",
+    metaDescription:
+      "Explorez la documentation complète d'AgentCloud : démarrez en quelques minutes, configurez des agents IA autonomes, connectez vos outils et dimensionnez vos workflows.",
+    breadcrumb: "Documentation AgentCloud",
+    titleLead: "Construisez et développez avec",
+    titleAccent: "des agents autonomes",
+    intro:
+      "Tout ce qu'il faut pour automatiser les opérations de votre entreprise, orchestrer les validations avec supervision humaine et connecter vos applications métier sans écrire de code.",
+    quickLinks: [
+      {
+        title: "Démarrez en 5 minutes",
+        description: "Déployez et configurez votre premier agent autonome.",
+      },
+      {
+        title: "Marché d'agents",
+        description: "Découvrez des spécialistes préformés et des règles d'exécution.",
+      },
+      {
+        title: "Connectez vos intégrations",
+        description: "Reliez Shopify, Gmail, Slack et Google Workspace.",
+      },
+    ],
+    explore: "Explorer",
+    sectionsTitle: "Sections de la documentation",
+    pageCountOne: "{count} page",
+    pageCountOther: "{count} pages",
+    viewSection: "Voir la section",
+    updatesBadge: "Nouveautés produit",
+    updatesTitle: "Vous cherchez les dernières fonctionnalités ?",
+    updatesText:
+      "Consultez notre calendrier des publications hebdomadaires d'agents, des améliorations de modèles et des correctifs.",
+    viewChangelog: "Voir les nouveautés",
   },
 };
 
