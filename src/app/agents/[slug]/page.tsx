@@ -12,12 +12,10 @@ import {
  RefreshCw,
  Layers,
  Rocket,
- Star,
  Timer,
  Lock,
  MessagesSquare,
  BarChart3,
- Quote,
  Shield,
  Wand2,
 } from "lucide-react";
@@ -320,8 +318,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <Link href="/bundles" className="text-brand-300 hover:text-brand-200">
  {pricingNotes.bundleSave}
  </Link>{" "}
- · <Link href="/privacy" className="underline decoration-white/20 underline-offset-2">GDPR</Link> ·{" "}
- <Link href="/terms" className="underline decoration-white/20 underline-offset-2">SOC 2</Link>
+ · <Link href="/privacy" className="underline decoration-white/20 underline-offset-2">GDPR</Link>
  </p>
  </div>
  {bundleWithAgent && (
@@ -521,21 +518,6 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  </div>
  <div className="space-y-6">
- <div className="rounded-2xl border border-amber-500/15 bg-gradient-to-br from-amber-500/10 to-orange-500/10 p-6">
- <div className="flex gap-1 text-amber-400">
- {Array.from({ length: 5 }).map((_, i) => (
- <Star key={i} size={14} className="fill-amber-400" />
- ))}
- </div>
- <blockquote className="mt-3 text-sm font-semibold leading-6 text-[var(--ink)]">“{enrichment.testimonial.quote}”</blockquote>
- <p className="mt-3 flex items-center gap-2 text-xs font-bold text-[var(--ink-quiet)]">
- <span className="flex h-7 w-7 items-center justify-center rounded-full surface-tint-soft text-[var(--ink)]">
- <Quote size={12} />
- </span>
- {enrichment.testimonial.author} — {enrichment.testimonial.role}
- </p>
- <p className="ms-9 text-xs font-semibold text-[var(--ink-faint)]">{enrichment.testimonial.company}</p>
- </div>
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
  <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
  <BarChart3 size={14} className="text-brand-400" />

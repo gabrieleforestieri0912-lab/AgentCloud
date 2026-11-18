@@ -7,7 +7,6 @@
  */
 
 import type { Locale } from "./constants";
-import { fillLocales } from "./fallback";
 
 /** Esempi di casi d'uso specifici per slug (i pochi agenti con contenuto ad hoc). */
 const USE_CASE_EXAMPLES: Partial<Record<Locale, Record<string, string[]>>> = {
@@ -90,15 +89,6 @@ export function getUseCases(
   return tasks.map((task) => useCaseTemplate(locale, task, slug.includes("-")));
 }
 
-/** Keyword per rilevare l'agente "assistente" (setup in giornata) in ogni lingua. */
-const ASSISTANT_HINT: Record<Locale, string> = fillLocales<string>({
-  it: "Assistente",
-  en: "Assistant",
-  es: "Asistente",
-  de: "Assistent",
-  fr: "Assistant",
-});
-
 /** Le quattro FAQ della pagina di dettaglio, per locale, con `name` interpolato. */
 export function getFAQs(
   slug: string,
@@ -106,7 +96,6 @@ export function getFAQs(
   locale: Locale,
 ): [string, string][] {
   if (slug === "network-marketing") return getNetworkMarketingFAQs(name, locale);
-  const sameDay = name.includes(ASSISTANT_HINT[locale]);
   switch (locale) {
     case "it":
       return [
@@ -120,11 +109,11 @@ export function getFAQs(
         ],
         [
           `Quanto tempo serve perché ${name} sia pienamente operativo?`,
-          `Il setup richiede in genere ${sameDay ? "lo stesso giorno" : "1-2 giorni lavorativi"}, inclusa la configurazione delle integrazioni e il primo test del workflow.`,
+          `Il setup richiede in genere 1-2 giorni lavorativi, inclusa la configurazione delle integrazioni e il primo test del workflow.`,
         ],
         [
           `I miei dati sono al sicuro con ${name}?`,
-          `Tutti i dati sono crittografati in transito e a riposo. L'agente opera in un ambiente conforme al GDPR con controlli SOC 2.`,
+          `Tutti i dati sono crittografati in transito e a riposo. L'agente opera in un ambiente conforme al GDPR.`,
         ],
       ];
     case "es":
@@ -139,11 +128,11 @@ export function getFAQs(
         ],
         [
           `¿Cuánto tiempo tarda ${name} en estar totalmente operativo?`,
-          `La configuración suele tardar ${sameDay ? "el mismo día" : "1-2 días laborables"}, incluida la configuración de las integraciones y la primera prueba del flujo.`,
+          `La configuración suele tardar 1-2 días laborables, incluida la configuración de las integraciones y la primera prueba del flujo.`,
         ],
         [
           `¿Mis datos están seguros con ${name}?`,
-          `Todos los datos se cifran en tránsito y en reposo. El agente opera en un entorno conforme al RGPD con controles SOC 2.`,
+          `Todos los datos se cifran en tránsito y en reposo. El agente opera en un entorno conforme al RGPD.`,
         ],
       ];
     case "de":
@@ -158,7 +147,7 @@ export function getFAQs(
         ],
         [
           `Wie lange dauert es, bis ${name} voll einsatzbereit ist?`,
-          `Die Einrichtung dauert in der Regel ${sameDay ? "am selben Tag" : "1-2 Werktage"}, einschließlich Konfiguration der Integrationen und des ersten Workflow-Tests.`,
+          `Die Einrichtung dauert in der Regel 1-2 Werktage, einschließlich Konfiguration der Integrationen und des ersten Workflow-Tests.`,
         ],
         [
           `Sind meine Daten bei ${name} sicher?`,
@@ -177,11 +166,11 @@ export function getFAQs(
         ],
         [
           `Combien de temps faut-il pour que ${name} soit pleinement opérationnel ?`,
-          `La configuration prend généralement ${sameDay ? "le jour même" : "1 à 2 jours ouvrés"}, y compris la configuration des intégrations et le premier test du flux.`,
+          `La configuration prend généralement 1 à 2 jours ouvrés, y compris la configuration des intégrations et le premier test du flux.`,
         ],
         [
           `Mes données sont-elles en sécurité avec ${name} ?`,
-          `Toutes les données sont chiffrées en transit et au repos. L'agent opère dans un environnement conforme au RGPD avec des contrôles SOC 2.`,
+          `Toutes les données sont chiffrées en transit et au repos. L'agent opère dans un environnement conforme au RGPD.`,
         ],
       ];
     default:
@@ -196,11 +185,11 @@ export function getFAQs(
         ],
         [
           `How long until ${name} is fully operational?`,
-          `Setup typically takes ${sameDay ? "same day" : "1-2 business days"}, including integration configuration and first workflow test.`,
+          `Setup typically takes 1-2 business days, including integration configuration and first workflow test.`,
         ],
         [
           `Is my data secure with ${name}?`,
-          `All data is encrypted in transit and at rest. The agent operates in a GDPR-compliant environment with SOC 2 controls.`,
+          `All data is encrypted in transit and at rest. The agent operates in a GDPR-compliant environment.`,
         ],
       ];
   }
@@ -224,7 +213,7 @@ function getNetworkMarketingFAQs(
         ],
         [
           `Devo collegare WhatsApp, Instagram o TikTok per usarlo?`,
-          `No, non sono obbligatorie. Finché non sono disponibili, ${name} prepara il testo e ti offre "Copia" e link wa.me precompilato per l'invio manuale. Le integrazioni principali (HubSpot, Google Calendar, Gmail, Sheets, Slack, Notion) bastano per partire lo stesso giorno.`,
+          `No, non sono obbligatorie. Finché non sono disponibili, ${name} prepara il testo e ti offre "Copia" e link wa.me precompilato per l'invio manuale. Le integrazioni principali (HubSpot, Google Calendar, Gmail, Sheets, Slack, Notion) bastano per iniziare.`,
         ],
         [
           `I miei contatti e quelli del team sono separati e protetti?`,
@@ -243,7 +232,7 @@ function getNetworkMarketingFAQs(
         ],
         [
           `Do I need WhatsApp, Instagram or TikTok connected?`,
-          `No, they are optional. Until available, ${name} prepares the text with copy and a prefilled wa.me link for manual sending. The core integrations (HubSpot, Google Calendar, Gmail, Sheets, Slack, Notion) are enough to start the same day.`,
+          `No, they are optional. Until available, ${name} prepares the text with copy and a prefilled wa.me link for manual sending. The core integrations (HubSpot, Google Calendar, Gmail, Sheets, Slack, Notion) are enough to get started.`,
         ],
         [
           `Are my contacts and my team's data separated and protected?`,

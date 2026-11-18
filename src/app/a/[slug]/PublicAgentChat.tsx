@@ -494,9 +494,6 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <span className="inline-flex items-center gap-1.5">
  <ShieldCheck size={12} className="text-emerald-400" /> AES-256-GCM
  </span>
- <span className="inline-flex items-center gap-1.5">
- <ShieldCheck size={12} className="text-emerald-400" /> SOC 2
- </span>
  <span className="ms-auto">
  <Link href="/privacy" className="underline decoration-white/20 underline-offset-2">
  Privacy

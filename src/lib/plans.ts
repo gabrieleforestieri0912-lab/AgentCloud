@@ -58,7 +58,7 @@ export const SCALE: Plan = {
   channels: ["Web Chat", "Email", "WhatsApp", "Instagram", "Multi-store"],
   stores: "unlimited",
   support: "SLA dedicato",
-  features: ["Entrambi i verticali", "20.000 crediti/mese", "Più negozi/canali", "Agenti autonomi + SLA"],
+  features: ["20.000 crediti/mese", "Più negozi/canali", "Agenti autonomi + SLA"],
   stripePriceId: "TODO",
   highlight: false,
 };

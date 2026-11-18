@@ -94,21 +94,25 @@ const SETUP_TIME_LABELS: Partial<
   Record<Exclude<Locale, "en">, Record<string, string>>
 > = {
   it: {
+    "1-2 days": "1-2 giorni",
     "Same day": "In giornata",
     "1 day": "1 giorno",
     "2 days": "2 giorni",
   },
   es: {
+    "1-2 days": "1-2 días",
     "Same day": "Mismo día",
     "1 day": "1 día",
     "2 days": "2 días",
   },
   de: {
+    "1-2 days": "1-2 Tage",
     "Same day": "Am selben Tag",
     "1 day": "1 Tag",
     "2 days": "2 Tage",
   },
   fr: {
+    "1-2 days": "1-2 jours",
     "Same day": "Le jour même",
     "1 day": "1 jour",
     "2 days": "2 jours",

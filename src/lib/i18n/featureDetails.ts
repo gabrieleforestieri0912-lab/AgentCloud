@@ -79,7 +79,7 @@ const it: Record<FeatureSlug, FeatureDetailContent> = {
     titleA: "Agenti AI",
     titleB: "pronti all'uso",
     subtitle:
-      "Non modelli generici da addestrare: agenti già configurati per un mestiere, con integrazioni, prezzi chiari e attivazione in giornata.",
+      "Non modelli generici da addestrare: agenti già configurati per un mestiere, con integrazioni, prezzi chiari e configurazione guidata.",
     intro:
       "Il catalogo raccoglie agenti specializzati — e-commerce, acquisizione lead, assistenza, marketing e dati — e per ognuno la scheda dice cosa sa fare, quali strumenti usa e quanto costa al mese. Scegli, attiva e inizia: non c'è nessuna infrastruttura da configurare.",
     homeLink: "Torna alla home",
@@ -90,8 +90,8 @@ const it: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Ogni scheda mostra costo mensile, categoria e casi d'uso reali prima che tu attivi qualsiasi cosa.",
       },
       {
-        title: "Attivazione in giornata",
-        text: "Scegli l'agente, collega gli strumenti e comincia: non c'è una fase di setup da gestire.",
+        title: "Setup guidato",
+        text: "Scegli l'agente, collega gli strumenti e segui la configurazione guidata, senza codice.",
       },
       {
         title: "Prova gratuita ogni giorno",
@@ -354,7 +354,7 @@ const en: Record<FeatureSlug, FeatureDetailContent> = {
     titleA: "AI agents",
     titleB: "ready to use",
     subtitle:
-      "Not generic models you have to train: agents already configured for a job, with integrations, clear pricing and same-day activation.",
+      "Not generic models you have to train: agents already configured for a job, with integrations, clear pricing and guided setup.",
     intro:
       "The catalogue collects specialised agents — e-commerce, lead capture, support, marketing and data — and each page says what it can do, which tools it uses and what it costs per month. Pick one, activate it and start: there is no infrastructure to set up.",
     homeLink: "Back to home",
@@ -365,8 +365,8 @@ const en: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Every page shows the monthly cost, the category and real use cases before you activate anything.",
       },
       {
-        title: "Same-day activation",
-        text: "Pick your agent, connect your tools and start: there is no setup phase to manage.",
+        title: "Guided setup",
+        text: "Pick your agent, connect your tools and follow the guided setup, no code.",
       },
       {
         title: "A free trial every day",
@@ -629,7 +629,7 @@ const es: Record<FeatureSlug, FeatureDetailContent> = {
     titleA: "Agentes de IA",
     titleB: "listos para usar",
     subtitle:
-      "No son modelos genéricos que haya que entrenar: agentes ya configurados para un oficio, con integraciones, precios claros y activación el mismo día.",
+      "No son modelos genéricos que haya que entrenar: agentes ya configurados para un oficio, con integraciones, precios claros y configuración guiada.",
     intro:
       "El catálogo reúne agentes especializados — e-commerce, captación de leads, soporte, marketing y datos — y cada ficha dice qué sabe hacer, qué herramientas usa y cuánto cuesta al mes. Elige, activa y empieza: no hay ninguna infraestructura que configurar.",
     homeLink: "Volver al inicio",
@@ -640,8 +640,8 @@ const es: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Cada ficha muestra el coste mensual, la categoría y casos de uso reales antes de que actives nada.",
       },
       {
-        title: "Activación el mismo día",
-        text: "Elige el agente, conecta tus herramientas y empieza: no hay una fase de configuración que gestionar.",
+        title: "Configuración guiada",
+        text: "Elige el agente, conecta tus herramientas y sigue la configuración guiada, sin código.",
       },
       {
         title: "Prueba gratis cada día",
@@ -904,7 +904,7 @@ const de: Record<FeatureSlug, FeatureDetailContent> = {
     titleA: "KI-Agenten",
     titleB: "sofort einsatzbereit",
     subtitle:
-      "Keine generischen Modelle zum Trainieren: Agenten, die für eine Aufgabe eingerichtet sind – mit Integrationen, klaren Preisen und Freischaltung am selben Tag.",
+      "Keine generischen Modelle zum Trainieren: Agenten, die für eine Aufgabe eingerichtet sind – mit Integrationen, klaren Preisen und geführter Einrichtung.",
     intro:
       "Der Katalog versammelt spezialisierte Agenten – E-Commerce, Leadgewinnung, Support, Marketing und Daten – und jede Seite sagt, was er kann, welche Tools er nutzt und was er pro Monat kostet. Auswählen, aktivieren, loslegen: es gibt keine Infrastruktur einzurichten.",
     homeLink: "Zurück zur Startseite",
@@ -915,8 +915,8 @@ const de: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Jede Seite zeigt monatliche Kosten, Kategorie und echte Anwendungsfälle, bevor du etwas aktivierst.",
       },
       {
-        title: "Freischaltung am selben Tag",
-        text: "Agenten wählen, Tools verbinden und starten: es gibt keine Setup-Phase zu verwalten.",
+        title: "Geführte Einrichtung",
+        text: "Agenten wählen, Tools verbinden und der geführten Einrichtung folgen – ohne Code.",
       },
       {
         title: "Täglich kostenlos testen",
@@ -1179,7 +1179,7 @@ const fr: Record<FeatureSlug, FeatureDetailContent> = {
     titleA: "Des agents IA",
     titleB: "prêts à l'emploi",
     subtitle:
-      "Pas des modèles génériques à entraîner : des agents déjà configurés pour un métier, avec intégrations, prix clairs et activation le jour même.",
+      "Pas des modèles génériques à entraîner : des agents déjà configurés pour un métier, avec intégrations, prix clairs et configuration guidée.",
     intro:
       "Le catalogue réunit des agents spécialisés — e-commerce, acquisition de leads, support, marketing et données — et chaque fiche indique ce qu'il sait faire, quels outils il utilise et son coût mensuel. Choisissez, activez et commencez : il n'y a aucune infrastructure à configurer.",
     homeLink: "Retour à l'accueil",
@@ -1190,8 +1190,8 @@ const fr: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Chaque fiche montre le coût mensuel, la catégorie et des cas d'usage réels avant toute activation.",
       },
       {
-        title: "Activation le jour même",
-        text: "Choisissez l'agent, connectez vos outils et commencez : aucune phase d'installation à gérer.",
+        title: "Configuration guidée",
+        text: "Choisissez l'agent, connectez vos outils et suivez la configuration guidée, sans code.",
       },
       {
         title: "Essai gratuit chaque jour",

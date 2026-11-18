@@ -60,7 +60,6 @@ export const PLANS: Plan[] = [
     "prioritySupport",
   ]),
   checkoutPlan("max", SCALE, [
-    "bothVerticals",
     "credits20000",
     "multiStore",
     "allChannels",
@@ -166,17 +165,6 @@ export const COMPARISON: ComparisonRow[] = [
       basic: STARTER.stores,
       pro: GROWTH.stores,
       max: SCALE.stores,
-    },
-  },
-  {
-    id: "bothVerticals",
-    labelKey: "bothVerticals",
-    descriptionKey: "bothVerticals",
-    values: {
-      free: false,
-      basic: false,
-      pro: false,
-      max: SCALE.features.includes("Entrambi i verticali"),
     },
   },
   {

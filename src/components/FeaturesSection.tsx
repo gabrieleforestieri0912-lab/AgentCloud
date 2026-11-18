@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
-import { AGENTS } from "@/lib/agents";
+import { AVAILABLE_AGENTS } from "@/lib/agents";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
 import { Grain } from "@/components/decor";
 import FeaturePreview from "./features/FeaturePreview";
@@ -22,7 +22,7 @@ import FeaturePreview from "./features/FeaturePreview";
 export default function FeaturesSection() {
  const { dict } = useLanguage();
  const ft = dict.features;
- const categories = new Set(AGENTS.map((a) => a.category)).size;
+ const categories = new Set(AVAILABLE_AGENTS.map((a) => a.category)).size;
 
  // Grandezza di ogni card nella griglia a 12 colonne: la prima occupa due
  // righe, le altre quattro si dispongono a coppie sulla destra e sotto.
@@ -53,7 +53,7 @@ export default function FeaturesSection() {
       const slug = FEATURE_SLUGS[idx];
       const href = slug ? FEATURE_PATHS[slug] : "/agents";
       const desc =
-       idx === 0 ? t(f.desc, { count: AGENTS.length, cats: categories }) : f.desc;
+       idx === 0 ? t(f.desc, { count: AVAILABLE_AGENTS.length, cats: categories }) : f.desc;
       const large = idx === 0;
       return (
        <motion.div
@@ -70,7 +70,7 @@ export default function FeaturesSection() {
           <Link
            href={href}
            aria-label={`${ft.showDetails}: ${f.title}`}
-           className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-[var(--ink-muted)] transition hover:border-brand-500/40 hover:text-brand-300"
+           className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-[var(--ink-muted)] transition hover:border-brand-500/40 hover:text-brand-300"
           >
            <ArrowRight size={14} />
           </Link>
@@ -88,7 +88,7 @@ export default function FeaturesSection() {
         {large && (
          <Link
           href={href}
-          className="relative mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-brand-400 transition hover:gap-2.5 hover:text-brand-300"
+          className="relative mt-4 inline-flex w-fit items-center gap-1.5 py-1 text-sm font-bold text-brand-400 transition hover:gap-2.5 hover:text-brand-300"
          >
           {ft.showDetails}
           <ArrowRight size={14} />

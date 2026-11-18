@@ -7,12 +7,10 @@
  * sotto il titolo si riempie in proporzione allo scroll già consumato, e il
  * riquadro a destra mostra l'immagine di quel passo con un crossfade.
  *
- * Le immagini si aggiungono senza toccare il codice: basta mettere i file in
- * `public/how-it-works/step-1.webp` … `step-4.webp` (uno per passo, nell'ordine
- * dei titoli). Finché il file manca, il riquadro mostra una miniatura di
- * interfaccia costruita qui sotto: la cornice non resta mai vuota.
+ * Il riquadro mostra una miniatura di interfaccia costruita qui sotto: nessuna
+ * richiesta di immagine esterna, la cornice non resta mai vuota.
  */
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useMotionValueEvent,
@@ -35,6 +33,7 @@ import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import {
   AGENTS,
+  AVAILABLE_AGENTS,
   localizeAgent,
   formatAgentPriceRange,
   type Agent,
@@ -61,19 +60,13 @@ const PICK_SLUGS = [
   "support-agent",
 ];
 
-// Immagini dei passi: nomi fissi, così aggiungerle è un drop-in nel repo.
-const STEP_VISUALS = [
-  "/how-it-works/step-1.webp",
-  "/how-it-works/step-2.webp",
-  "/how-it-works/step-3.webp",
-  "/how-it-works/step-4.webp",
-];
-
 export default function HowItWorksSection() {
   const { dict, locale } = useLanguage();
   const hw = dict.howItWorks;
   const demo = demoCopy(locale);
-  const categories = new Set(AGENTS.map((a) => a.category)).size;
+  // Conteggi pubblici: solo gli agenti attivabili oggi. Il catalogo `AGENTS`
+  // contiene anche le voci "in arrivo" e non va usato per i numeri mostrati.
+  const categories = new Set(AVAILABLE_AGENTS.map((a) => a.category)).size;
   const total = hw.steps.length;
   const pickAgents = PICK_SLUGS.map((slug) =>
     AGENTS.find((agent) => agent.slug === slug),
@@ -88,33 +81,6 @@ export default function HowItWorksSection() {
   });
 
   const [active, setActive] = useState(0);
-  // Le immagini dei passi arrivano da `public/how-it-works/`. Finché il file
-  // non esiste (o non ha finito di caricare) mostriamo la miniatura qui sotto:
-  // niente icona di immagine rotta, la cornice non resta mai vuota.
-  const [loadedVisuals, setLoadedVisuals] = useState<Record<number, boolean>>({});
-
-  useEffect(() => {
-    let cancelled = false;
-    const probes: HTMLImageElement[] = [];
-    for (let idx = 0; idx < total; idx += 1) {
-      const probe = new Image();
-      probe.onload = () => {
-        if (!cancelled) {
-          setLoadedVisuals((prev) =>
-            prev[idx] ? prev : { ...prev, [idx]: true },
-          );
-        }
-      };
-      probe.src = STEP_VISUALS[idx % STEP_VISUALS.length];
-      probes.push(probe);
-    }
-    return () => {
-      cancelled = true;
-      probes.forEach((probe) => {
-        probe.onload = null;
-      });
-    };
-  }, [total]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const next = Math.min(total - 1, Math.max(0, Math.floor(value * total)));
@@ -150,7 +116,7 @@ export default function HowItWorksSection() {
                   const desc =
                     idx === 0
                       ? t(s.desc, {
-                          count: AGENTS.length,
+                          count: AVAILABLE_AGENTS.length,
                           cats: categories,
                           price: formatAgentPriceRange(locale),
                         })
@@ -224,16 +190,6 @@ export default function HowItWorksSection() {
                         result={hw.demoResult}
                         agents={pickAgents}
                       />
-                      {loadedVisuals[idx] && (
-                        // eslint-disable-next-line @next/next/no-img-element -- file aggiunti dall'utente in public/, non ottimizzabili a build time
-                        <img
-                          src={STEP_VISUALS[idx % STEP_VISUALS.length]}
-                          alt={s.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="absolute inset-0 h-full w-full object-cover"
-                        />
-                      )}
                     </div>
                   ))}
                 </div>

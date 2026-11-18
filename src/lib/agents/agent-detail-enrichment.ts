@@ -22,13 +22,11 @@ import type { Agent } from "@/lib/agents";
 
 export type KPI = { value: string; label: string; sub: string };
 export type TranscriptTurn = { role: "user" | "agent"; text: string; meta?: string };
-export type Testimonial = { quote: string; author: string; role: string; company: string };
 export type Capability = { title: string; desc: string; tools: string[] };
 
 type Enrichment = {
   kpis: KPI[];
   transcript: TranscriptTurn[];
-  testimonial: Testimonial;
   capabilities: Capability[];
   security: string[];
 };
@@ -228,7 +226,7 @@ const KPI_LABELS: Record<Locale, KpiLabels> = fillLocales<KpiLabels>({
     shipmentTrack: "Tracking spedizioni", deliveryStatus: "stato consegna",
     setup: "Setup", zeroToLive: "da zero a operativo",
     price: "Canone", integrations: "Integrazioni",
-    compliance: "Conformità", socAes: "SOC 2 · AES-256",
+    compliance: "Conformità", socAes: "AES-256",
     task1: "Attività 1", task2: "Attività 2", perMonth: "/mese",
   },
   en: {
@@ -294,7 +292,7 @@ const KPI_LABELS: Record<Locale, KpiLabels> = fillLocales<KpiLabels>({
     shipmentTrack: "Shipment track", deliveryStatus: "delivery status",
     setup: "Setup", zeroToLive: "zero to live",
     price: "Price", integrations: "Integrations",
-    compliance: "Compliance", socAes: "SOC 2 · AES-256",
+    compliance: "Compliance", socAes: "AES-256",
     task1: "Task 1", task2: "Task 2", perMonth: "/mo",
   },
   es: {
@@ -360,7 +358,7 @@ const KPI_LABELS: Record<Locale, KpiLabels> = fillLocales<KpiLabels>({
     shipmentTrack: "Seguimiento de envíos", deliveryStatus: "estado de entrega",
     setup: "Configuración", zeroToLive: "de cero a operativo",
     price: "Precio", integrations: "Integraciones",
-    compliance: "Cumplimiento", socAes: "SOC 2 · AES-256",
+    compliance: "Cumplimiento", socAes: "AES-256",
     task1: "Tarea 1", task2: "Tarea 2", perMonth: "/mes",
   },
   de: {
@@ -426,7 +424,7 @@ const KPI_LABELS: Record<Locale, KpiLabels> = fillLocales<KpiLabels>({
     shipmentTrack: "Sendungsverfolgung", deliveryStatus: "Lieferstatus",
     setup: "Einrichtung", zeroToLive: "vom Nullpunkt einsatzbereit",
     price: "Preis", integrations: "Integrationen",
-    compliance: "Compliance", socAes: "SOC 2 · AES-256",
+    compliance: "Compliance", socAes: "AES-256",
     task1: "Aufgabe 1", task2: "Aufgabe 2", perMonth: "/Mon.",
   },
   fr: {
@@ -492,7 +490,7 @@ const KPI_LABELS: Record<Locale, KpiLabels> = fillLocales<KpiLabels>({
     shipmentTrack: "Suivi des expéditions", deliveryStatus: "statut de livraison",
     setup: "Configuration", zeroToLive: "de zéro à opérationnel",
     price: "Prix", integrations: "Intégrations",
-    compliance: "Conformité", socAes: "SOC 2 · AES-256",
+    compliance: "Conformité", socAes: "AES-256",
     task1: "Tâche 1", task2: "Tâche 2", perMonth: "/mois",
   },
 });
@@ -508,7 +506,6 @@ function kpisFor(agent: Agent, locale: Locale): KPI[] {
       { value: "< 3s", label: l.avgResponse, sub: l.catalogSearch },
       { value: "24/7", label: l.assistedSales, sub: l.chatToCart },
       { value: "+18%", label: l.cartConversion, sub: l.estOnCarts },
-      { value: "99,9%", label: l.uptime, sub: l.edgeInfra },
     ],
     "support-agent": [
       { value: "24/7", label: l.coverage, sub: l.kbEscalation },
@@ -868,86 +865,6 @@ function transcriptFor(agent: Agent, locale: Locale): TranscriptTurn[] {
   ];
 }
 
-const TESTIMONIALS: Record<string, Partial<Record<Locale, Testimonial>>> = {
-  "shopify-agent": {
-    it: { quote: "Abbiamo trasformato chat anonime in carrelli: +22% di ordini senza aggiungere personale.", author: "Giulia R.", role: "E-commerce Manager", company: "Brand D2C, 40 ordini/giorno" },
-    en: { quote: "Anonymous chats became carts: +22% orders without extra headcount.", author: "Giulia R.", role: "E-commerce Manager", company: "D2C brand" },
-    es: { quote: "Convertimos los chats anónimos en carritos: +22% de pedidos sin contratar más personal.", author: "Giulia R.", role: "E-commerce Manager", company: "Marca D2C, 40 pedidos/día" },
-    de: { quote: "Aus anonymen Chats wurden Warenkörbe: +22 % Bestellungen ohne zusätzliches Personal.", author: "Giulia R.", role: "E-Commerce Manager", company: "D2C-Marke, 40 Bestellungen/Tag" },
-    fr: { quote: "Les chats anonymes sont devenus des paniers : +22 % de commandes sans recruter.", author: "Giulia R.", role: "E-commerce Manager", company: "Marque D2C, 40 commandes/jour" },
-  },
-  "support-agent": {
-    it: { quote: "I ticket ripetitivi spariti. Il team interviene solo sui casi davvero complessi.", author: "Marco T.", role: "Head of Support", company: "SaaS B2B, 600 ticket/mese" },
-    en: { quote: "Repetitive tickets gone. Team only handles truly complex cases.", author: "Marco T.", role: "Head of Support", company: "B2B SaaS" },
-    es: { quote: "Se acabaron los tickets repetitivos. El equipo solo atiende los casos realmente complejos.", author: "Marco T.", role: "Head of Support", company: "SaaS B2B, 600 tickets/mes" },
-    de: { quote: "Wiederkehrende Tickets sind Geschichte. Das Team kümmert sich nur um wirklich komplexe Fälle.", author: "Marco T.", role: "Head of Support", company: "B2B SaaS, 600 Tickets/Monat" },
-    fr: { quote: "Fini les tickets répétitifs. L’équipe ne traite que les cas vraiment complexes.", author: "Marco T.", role: "Head of Support", company: "SaaS B2B, 600 tickets/mois" },
-  },
-  "lead-capture": {
-    it: { quote: "Lead non più persi: notifica Slack immediata e pipeline sempre calda.", author: "Sara L.", role: "Sales Lead", company: "Agenzia, 30 lead/settimana" },
-    en: { quote: "No more lost leads: instant Slack alert, pipeline always warm.", author: "Sara L.", role: "Sales Lead", company: "Agency" },
-    es: { quote: "Lead que ya no se pierden: aviso inmediato en Slack y pipeline siempre caliente.", author: "Sara L.", role: "Sales Lead", company: "Agencia, 30 leads/semana" },
-    de: { quote: "Keine verlorenen Leads mehr: sofortige Slack-Benachrichtigung und warme Pipeline.", author: "Sara L.", role: "Sales Lead", company: "Agentur, 30 Leads/Woche" },
-    fr: { quote: "Plus de leads perdus : alerte Slack immédiate et pipeline toujours chaud.", author: "Sara L.", role: "Sales Lead", company: "Agence, 30 leads/semaine" },
-  },
-  "calendar-booking": {
-    it: { quote: "Basta rimbalzi via email per fissare una call. Prenota da solo in 2 minuti.", author: "Davide P.", role: "Consulente", company: "Studio professionale" },
-    en: { quote: "No more email ping-pong to book a call. Books itself in 2 minutes.", author: "Davide P.", role: "Consultant", company: "Practice" },
-    es: { quote: "Se acabaron los idas y venidas por email para agendar una llamada. Reserva solo en 2 minutos.", author: "Davide P.", role: "Consultor", company: "Despacho profesional" },
-    de: { quote: "Kein Ping-Pong per E-Mail mehr, um ein Gespräch zu buchen. Terminiert in 2 Minuten selbst.", author: "Davide P.", role: "Berater", company: "Kanzlei" },
-    fr: { quote: "Fini les allers-retours par e-mail pour planifier un appel. Il réserve en 2 minutes.", author: "Davide P.", role: "Consultant", company: "Cabinet" },
-  },
-  "email-manager": {
-    it: { quote: "Riepilogo mattutino salva-giornata: so subito cosa richiede la mia decisione.", author: "Elena M.", role: "Founder", company: "PMI servizi" },
-    en: { quote: "Morning digest saves my day — I know what needs my decision.", author: "Elena M.", role: "Founder", company: "SMB services" },
-    es: { quote: "El resumen matutino me salva el día: sé al instante qué necesita mi decisión.", author: "Elena M.", role: "Founder", company: "Pymes de servicios" },
-    de: { quote: "Die Morgenübersicht rettet mir den Tag — ich weiß sofort, was meine Entscheidung braucht.", author: "Elena M.", role: "Founder", company: "Dienstleister (KMU)" },
-    fr: { quote: "Le résumé du matin me sauve la journée : je sais tout de suite ce qui attend ma décision.", author: "Elena M.", role: "Fondatrice", company: "PME de services" },
-  },
-};
-
-/** Frase della testimonianza generica, per locale (con placeholder `{task}`). */
-const GENERIC_QUOTE: Record<Locale, string> = fillLocales<string>({
-  it: 'Con {agent} abbiamo automatizzato "{task}" senza scrivere codice.',
-  en: 'With {agent} we automated "{task}" with no code.',
-  es: 'Con {agent} automatizamos "{task}" sin escribir código.',
-  de: 'Mit {agent} haben wir "{task}" ohne Code automatisiert.',
-  fr: 'Avec {agent}, nous avons automatisé « {task} » sans écrire de code.',
-});
-
-const GENERIC_COMPANY: Record<Locale, string> = fillLocales<string>({
-  it: "PMI italiana",
-  en: "SMB",
-  es: "Pyme española",
-  de: "Deutsches KMU",
-  fr: "PME française",
-});
-
-function testimonialFor(agent: Agent, locale: Locale): Testimonial {
-  const bySlug = TESTIMONIALS[agent.slug];
-  if (bySlug) {
-    const t = bySlug[locale] ?? bySlug.en;
-    if (t) return t;
-  }
-  return {
-    quote: fill(GENERIC_QUOTE[locale], {
-      agent: agent.shortName,
-      task: agent.tasks[0]?.toLowerCase() ?? "",
-    }),
-    author:
-      locale === "it"
-        ? "Cliente AgentCloud"
-        : locale === "es"
-          ? "Cliente de AgentCloud"
-          : locale === "de"
-            ? "AgentCloud-Kunde"
-            : locale === "fr"
-              ? "Client AgentCloud"
-              : "AgentCloud customer",
-    role: agent.industry,
-    company: GENERIC_COMPANY[locale],
-  };
-}
 
 /**
  * Tool associati ai task, indicizzati per slug + posizione.
@@ -1066,7 +983,6 @@ export function getDetailEnrichment(agent: Agent, locale: Locale): Enrichment {
   return {
     kpis: kpisFor(agent, locale),
     transcript: transcriptFor(agent, locale),
-    testimonial: testimonialFor(agent, locale),
     capabilities: capabilitiesFor(agent, locale),
     security: securityFor(locale),
   };

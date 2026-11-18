@@ -31,6 +31,7 @@ export type PricingCopy = {
   finalCtaSubtitle: string;
   finalCtaPrimary: string;
   finalCtaSecondary: string;
+  refundLink: string;
   reassurance: string[];
 };
 
@@ -46,7 +47,7 @@ const IT: PricingCopy = {
   perMonth: "/mese",
   billedAnnually: "fatturato annualmente",
   contactUs: "Contattaci",
-  badgeMostChosen: "Più scelto",
+  badgeMostChosen: "Consigliato",
   planNames: {
     free: "Free",
     basic: "Basic",
@@ -57,7 +58,7 @@ const IT: PricingCopy = {
     free: "Per provare AgentCloud con un agente e 5 messaggi gratuiti al giorno in totale.",
     basic: "Per iniziare a delegare le attività del tuo negozio con tre agenti.",
     pro: "Per usare tutti gli agenti core e aggiungere i canali WhatsApp e Instagram.",
-    max: "Per gestire più negozi o attività su entrambi i verticali, con SLA dedicato.",
+    max: "Per gestire più negozi e canali, con SLA dedicato.",
   },
   cta: {
     startFree: "Inizia gratis",
@@ -77,7 +78,7 @@ const IT: PricingCopy = {
     credits5000: "5.000 crediti al mese",
     whatsappInstagram: "Canali WhatsApp e Instagram",
     prioritySupport: "Supporto prioritario",
-    bothVerticals: "Entrambi i verticali",
+    bothVerticals: "Più negozi e canali",
     credits20000: "20.000 crediti al mese",
     multiStore: "Più negozi e canali",
     allChannels: "Web Chat, Email, WhatsApp e Instagram",
@@ -98,7 +99,7 @@ const IT: PricingCopy = {
     whatsapp: "WhatsApp",
     instagram: "Instagram",
     stores: "Negozi collegabili",
-    bothVerticals: "Entrambi i verticali",
+    bothVerticals: "Più negozi e canali",
     autonomousAgents: "Agenti autonomi",
     support: "Supporto",
   },
@@ -110,7 +111,7 @@ const IT: PricingCopy = {
     whatsapp: "Canale WhatsApp.",
     instagram: "Canale Instagram.",
     stores: "Numero di negozi che puoi collegare.",
-    bothVerticals: "Accesso ai verticali Store e Resell.",
+    bothVerticals: "Più negozi e canali nello stesso piano.",
     autonomousAgents: "Disponibili nel piano Max.",
     support: "Livello di assistenza incluso.",
   },
@@ -144,7 +145,7 @@ const IT: PricingCopy = {
     },
     {
       q: "Offrite rimborsi?",
-      a: "Sì: se non sei soddisfatto nei primi 14 giorni del primo abbonamento a pagamento, rimborsiamo l'intero importo.",
+      a: "I rimborsi sono previsti nei casi indicati nella politica di rimborso (addebiti errati, malfunzionamenti o difetti del Servizio). Dopo l'attivazione l'abbonamento non è rimborsabile per semplice cambio di idea.",
     },
     {
       q: "Cosa succede se esaurisco i crediti?",
@@ -156,6 +157,7 @@ const IT: PricingCopy = {
     "Prova AgentCloud gratis con un agente e 5 messaggi al giorno in totale. Nessuna carta, nessun impegno.",
   finalCtaPrimary: "Inizia gratis",
   finalCtaSecondary: "Parla con noi",
+  refundLink: "Leggi la politica di rimborso",
   reassurance: ["Nessuna carta richiesta", "Disdici quando vuoi", "Supporto in italiano"],
 };
 
@@ -171,7 +173,7 @@ const EN: PricingCopy = {
   perMonth: "/month",
   billedAnnually: "billed annually",
   contactUs: "Contact us",
-  badgeMostChosen: "Most chosen",
+  badgeMostChosen: "Recommended",
   planNames: {
     free: "Free",
     basic: "Basic",
@@ -182,7 +184,7 @@ const EN: PricingCopy = {
     free: "Try AgentCloud with one agent and 5 free messages per day total.",
     basic: "Start delegating store tasks with three agents.",
     pro: "Use all core agents and add WhatsApp and Instagram channels.",
-    max: "Manage multiple stores or both verticals, with a dedicated SLA.",
+    max: "Manage multiple stores and channels, with a dedicated SLA.",
   },
   cta: {
     startFree: "Start free",
@@ -202,7 +204,7 @@ const EN: PricingCopy = {
     credits5000: "5,000 credits per month",
     whatsappInstagram: "WhatsApp and Instagram channels",
     prioritySupport: "Priority support",
-    bothVerticals: "Both verticals",
+    bothVerticals: "Multiple stores and channels",
     credits20000: "20,000 credits per month",
     multiStore: "Multiple stores and channels",
     allChannels: "Web Chat, Email, WhatsApp, and Instagram",
@@ -223,7 +225,7 @@ const EN: PricingCopy = {
     whatsapp: "WhatsApp",
     instagram: "Instagram",
     stores: "Connected stores",
-    bothVerticals: "Both verticals",
+    bothVerticals: "Multiple stores and channels",
     autonomousAgents: "Autonomous agents",
     support: "Support",
   },
@@ -235,7 +237,7 @@ const EN: PricingCopy = {
     whatsapp: "WhatsApp channel.",
     instagram: "Instagram channel.",
     stores: "Number of stores you can connect.",
-    bothVerticals: "Access to the Store and Resell verticals.",
+    bothVerticals: "More stores and channels in the same plan.",
     autonomousAgents: "Available on the Max plan.",
     support: "Support level included.",
   },
@@ -269,7 +271,7 @@ const EN: PricingCopy = {
     },
     {
       q: "Do you offer refunds?",
-      a: "Yes: if you are not satisfied within the first 14 days of your first paid subscription, we refund the full amount.",
+      a: "Refunds are available in the cases described in the refund policy (incorrect charges, malfunctions or defects in the Service). Once activated, a subscription is not refundable for a simple change of mind.",
     },
     {
       q: "What happens if I run out of credits?",
@@ -281,6 +283,7 @@ const EN: PricingCopy = {
     "Try AgentCloud free with one agent and 5 messages per day total. No card, no commitment.",
   finalCtaPrimary: "Start free",
   finalCtaSecondary: "Talk to us",
+  refundLink: "Read the refund policy",
   reassurance: ["No card required", "Cancel anytime", "Support in English"],
 };
 

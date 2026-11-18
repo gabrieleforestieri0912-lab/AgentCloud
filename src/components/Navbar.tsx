@@ -357,7 +357,8 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <div className="relative h-9 w-9">
  <Image
  src="/agentcloud.png"
- alt="AgentCloud"
+ alt=""
+ aria-hidden
  fill
  className="object-cover"
  sizes="36px"
@@ -706,7 +707,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  {dict.navbar.signIn}
  </Link>
  <Link
- href="/onboarding"
+ href="/signup"
  className="inline-flex items-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 o3d-button"
  >
  {dict.navbar.startFree}

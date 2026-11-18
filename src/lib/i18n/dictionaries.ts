@@ -245,7 +245,7 @@ const it = {
     aiError:
       "Il servizio AI non è disponibile in questo momento. Riprova tra poco.",
     chips: [
-      "Prova gratis 14 giorni",
+      "Come iniziare gratis",
       "Scopri gli agenti",
       "Shopify",
       "WooCommerce",
@@ -269,8 +269,8 @@ const it = {
     badge: "{count} agenti pronti all’uso • {n} integrazioni",
     demoRemaining: "{remaining} / {limit} messaggi gratuiti rimasti oggi",
     demoLimitReached: "Hai usato i messaggi gratuiti di oggi — accedi per continuare",
-    freeTrialNote: "Prova gratuita di 14 giorni — tutto incluso, senza carta",
-    freeTrialCaption: "Nessuna carta richiesta • poi downgrade al piano Free • upgrade quando vuoi",
+    freeTrialNote: "Piano gratuito: 5 messaggi al giorno, senza carta",
+    freeTrialCaption: "Nessuna carta richiesta • 5 messaggi al giorno • upgrade quando vuoi",
   },
 
 howItWorks: {
@@ -283,7 +283,7 @@ howItWorks: {
     steps: [
       {
         title: "Scegli l’agente",
-        desc: "{count} agenti in {cats} categorie. Prezzi chiari ({price} al mese) e attivazione in giornata.",
+        desc: "{count} agenti in {cats} categorie. Prezzi chiari ({price} al mese) e configurazione guidata, senza codice.",
       },
       {
         title: "Collega i tuoi strumenti",
@@ -319,7 +319,7 @@ howItWorks: {
     items: [
       {
         title: "Agenti AI pronti all'uso",
-        desc: "{count} agenti in {cats} categorie. Attivazione in giornata, prezzi chiari.",
+        desc: "{count} agenti in {cats} categorie. Configurazione guidata, prezzi chiari.",
         details: [
           "Catalogo con prezzi e casi d'uso per ogni agente",
           "Prova gratuita con 5 messaggi al giorno in totale",
@@ -703,7 +703,7 @@ howItWorks: {
     buildCustom: "Crea su misura",
 previewMeta: "{count} agenti • {cats} categorie • da {price}/mese",
     previewTitle: "Anteprima del marketplace",
-    previewSubtitle: "Prezzi chiari, attivazione in giornata e integrazioni incluse. Provali gratis prima di decidere.",
+    previewSubtitle: "Prezzi chiari, configurazione guidata e integrazioni incluse. Provali gratis prima di decidere.",
     viewAllLink: "Vedi tutti →",
     viewDetailsLink: "Vedi dettagli",
     previewStats: "{count} agenti • {cats} categorie • da {price}/mese",
@@ -739,7 +739,7 @@ cta: {
         desc: "connessioni cifrate e account separati",
       },
       {
-        title: "Pronto in giornata",
+        title: "Setup guidato",
         desc: "colleghi tutto in 2 click",
       },
     ],
@@ -752,7 +752,28 @@ cta: {
     stillQuestions: "Hai ancora domande?",
     contactSupport: "Contatta il supporto",
     docsSearch: "Cerca nella documentazione",
-    extra: [],
+    extra: [
+      {
+        q: "Chi approva le azioni dell'agente?",
+        a: "Le operazioni che modificano dati (invio email, creazione ordini, pubblicazione) possono richiedere la tua approvazione. Nelle impostazioni scegli quali azioni devono essere confermate e quali possono partire in autonomia.",
+      },
+      {
+        q: "Cosa succede se l'agente sbaglia?",
+        a: "Ogni esecuzione resta tracciata nel dashboard con input, output e stato. Puoi annullare un'automazione, correggere il risultato e segnalare l'errore al supporto: i log restano consultabili.",
+      },
+      {
+        q: "Come funzionano i crediti?",
+        a: "I piani a pagamento includono un monte crediti mensile; il piano Free ha 5 messaggi al giorno condivisi tra tutti gli agenti. Quando i crediti finiscono puoi passare a un piano superiore o acquistare un pacchetto.",
+      },
+      {
+        q: "Posso disdire e chiedere un rimborso?",
+        a: "Sì, disdici quando vuoi dalla dashboard: il piano resta attivo fino alla fine del periodo già pagato. I rimborsi seguono la politica di rimborso (addebiti errati, malfunzionamenti o difetti del Servizio); dopo l'attivazione non è previsto il rimborso per semplice cambio di idea.",
+      },
+      {
+        q: "Su quali negozi funziona?",
+        a: "Oggi gli agenti e-commerce lavorano con Shopify e WooCommerce. Altre piattaforme sono in arrivo: le trovi nella pagina Integrazioni, con lo stato aggiornato.",
+      },
+    ],
     items: [
       {
         q: "Cos'è AgentCloud?",
@@ -776,7 +797,7 @@ cta: {
       },
       {
         q: "Cosa significano i “5 messaggi gratis al giorno”?",
-        a: "Ogni giorno hai 5 messaggi gratuiti da usare come vuoi, su qualsiasi agente: il contatore è unico e condiviso tra tutti gli agenti — non sono 5 per agente. Si azzera ogni notte a mezzanotte, senza carta di credito. Se ti servono conversazioni illimitate, puoi sbloccarle con l'abbonamento (€4,99–€9,99 al mese).",
+        a: "Ogni giorno hai 5 messaggi gratuiti da usare come vuoi, su qualsiasi agente: il contatore è unico e condiviso tra tutti gli agenti — non sono 5 per agente. Si azzera ogni notte a mezzanotte, senza carta di credito. Se ti servono conversazioni illimitate, puoi sbloccarle con l'abbonamento (€4,99–€14,99 al mese).",
       },
       {
         q: "I miei dati sono al sicuro?",
@@ -847,7 +868,7 @@ sidebar: [
     buy: "Acquista",
       whatYouGet: "Cosa ottieni",
       noCommitment: "senza vincoli",
-      tagline: "Ideale per {industry} — attivazione {setup}",
+      tagline: "Ideale per {industry} — setup {setup}",
   },
 
 chat: {
@@ -1646,7 +1667,7 @@ chat: {
     heroSub:
       "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
     heroTrust: "Niente spam. Una sola email quando tocca a te. Disiscrizione in 1 click.",
-    heroCta: "Prova gratis 14 giorni",
+    heroCta: "Inizia gratis",
     heroCta2: "Scopri gli agenti",
     heroJoined: "Sei in lista",
     demoLiveBadge: "Demo live",
@@ -2314,7 +2335,7 @@ reasons: [
     includedAgents: "Agenti inclusi",
     standalone: "singolo",
     bundleIncludesTitle: "Cosa include ogni bundle",
-    quickSetupDesc: "Setup rapido (stesso giorno o 1 giorno)",
+    quickSetupDesc: "Configurazione guidata, senza codice",
     nativeIntegrationsDesc: "Integrazioni native con i tuoi strumenti",
     prioritySupportDesc: "Supporto prioritario via chat",
     autoUpdatesDesc: "Aggiornamenti automatici degli agenti",
@@ -3176,8 +3197,8 @@ export const en: Dictionary = {
     badge: "{count} ready-to-use agents • {n} integrations",
     demoRemaining: "{remaining} / {limit} free messages left today",
     demoLimitReached: "You've used today's free messages — sign in to continue",
-    freeTrialNote: "14-day free trial — everything included, no card required",
-    freeTrialCaption: "No card required • then downgrade to Free • upgrade anytime",
+    freeTrialNote: "Free plan: 5 messages a day, no card required",
+    freeTrialCaption: "No card required • 5 messages a day • upgrade anytime",
   },
 
 howItWorks: {
@@ -3190,7 +3211,7 @@ howItWorks: {
     steps: [
       {
         title: "Pick an agent",
-        desc: "{count} agents across {cats} categories. Clear pricing ({price} per month) and same-day activation.",
+        desc: "{count} agents across {cats} categories. Clear pricing ({price} per month) and guided setup, no code.",
       },
       {
         title: "Connect your tools",
@@ -3226,7 +3247,7 @@ howItWorks: {
     items: [
       {
         title: "Ready-to-use AI agents",
-        desc: "{count} agents across {cats} categories. Same-day activation, clear pricing.",
+        desc: "{count} agents across {cats} categories. Guided setup, clear pricing.",
         details: [
           "Catalog with pricing and use cases for every agent",
           "Free trial with 5 messages per day in total",
@@ -3571,7 +3592,7 @@ cta: "Explore AgentCloud Integrations",
     buildCustom: "Build custom",
     previewMeta: "{count} agents • {cats} categories • from {price}/mo",
     previewTitle: "Marketplace preview",
-    previewSubtitle: "Clear pricing, same-day activation and included integrations. Try them free before deciding.",
+    previewSubtitle: "Clear pricing, guided setup and included integrations. Try them free before deciding.",
 viewAllLink: "View all →",
     viewDetailsLink: "View details",
     previewStats: "{count} agents • {cats} categories • from {price}/mo",
@@ -3607,7 +3628,7 @@ browseMarketplace: "Browse marketplace",
         desc: "encrypted connections and separate accounts",
       },
       {
-        title: "Ready the same day",
+        title: "Guided setup",
         desc: "you connect everything in 2 clicks",
       },
     ],
@@ -3620,7 +3641,28 @@ browseMarketplace: "Browse marketplace",
     stillQuestions: "Still have questions?",
     contactSupport: "Contact support",
     docsSearch: "Search the documentation",
-    extra: [],
+    extra: [
+      {
+        q: "Who approves the agent's actions?",
+        a: "Operations that change data (sending emails, creating orders, publishing) can require your approval. In settings you choose which actions must be confirmed and which can run on their own.",
+      },
+      {
+        q: "What happens if the agent makes a mistake?",
+        a: "Every run is recorded in the dashboard with its input, output and status. You can stop an automation, correct the result and report the error to support: the logs stay available.",
+      },
+      {
+        q: "How do credits work?",
+        a: "Paid plans include a monthly credit allowance; the Free plan has 5 messages per day shared across all agents. When credits run out you can move to a higher plan or buy a credit pack.",
+      },
+      {
+        q: "Can I cancel and request a refund?",
+        a: "Yes, cancel anytime from the dashboard: your plan stays active until the end of the period you already paid. Refunds follow the refund policy (incorrect charges, malfunctions or defects in the Service); after activation, a simple change of mind is not refundable.",
+      },
+      {
+        q: "Which stores are supported?",
+        a: "Today the e-commerce agents work with Shopify and WooCommerce. More platforms are coming: you can see the current status on the Integrations page.",
+      },
+    ],
     items: [
       {
         q: "What is AgentCloud?",
@@ -3644,7 +3686,7 @@ browseMarketplace: "Browse marketplace",
       },
       {
         q: "What do the “5 free messages per day” mean?",
-        a: "Every day you get 5 free messages to use as you like, on any agent: the counter is shared across all agents — it is not 5 per agent. It resets every night at midnight, no credit card needed. For unlimited conversations, unlock them with a subscription (€4.99–€9.99 per month).",
+        a: "Every day you get 5 free messages to use as you like, on any agent: the counter is shared across all agents — it is not 5 per agent. It resets every night at midnight, no credit card needed. For unlimited conversations, unlock them with a subscription (€4.99–€14.99 per month).",
       },
       {
         q: "Is my data safe?",
@@ -5158,7 +5200,7 @@ chat: {
     includedAgents: "Included agents",
     standalone: "standalone",
     bundleIncludesTitle: "Every bundle includes",
-    quickSetupDesc: "Quick setup (same day or 1 day)",
+    quickSetupDesc: "Guided setup, no code",
     nativeIntegrationsDesc: "Native integrations with your tools",
     prioritySupportDesc: "Priority support via chat",
     autoUpdatesDesc: "Automatic agent updates",
@@ -5995,7 +6037,7 @@ export const es: Dictionary = {
     aiError:
       "El servicio de IA no está disponible ahora. Inténtalo de nuevo pronto.",
     chips: [
-      "Prueba gratis 14 días",
+      "Cómo empezar gratis",
       "Descubre los agentes",
       "Shopify",
       "WooCommerce",
@@ -6019,8 +6061,8 @@ export const es: Dictionary = {
     badge: "{count} agentes listos para usar • {n} integraciones",
     demoRemaining: "{remaining} / {limit} mensajes gratis restantes hoy",
     demoLimitReached: "Has usado los mensajes gratis de hoy — inicia sesión para continuar",
-    freeTrialNote: "Prueba gratuita de 14 días — todo incluido, sin tarjeta",
-    freeTrialCaption: "Sin tarjeta • luego degradación a Free • upgrade cuando quieras",
+    freeTrialNote: "Plan gratuito: 5 mensajes al día, sin tarjeta",
+    freeTrialCaption: "Sin tarjeta • 5 mensajes al día • upgrade cuando quieras",
   },
 
 howItWorks: {
@@ -6033,7 +6075,7 @@ howItWorks: {
     steps: [
       {
         title: "Elige el agente",
-        desc: "{count} agentes en {cats} categorías. Precios claros ({price} al mes) y activación el mismo día.",
+        desc: "{count} agentes en {cats} categorías. Precios claros ({price} al mes) y configuración guiada, sin código.",
       },
       {
         title: "Conecta tus herramientas",
@@ -6069,7 +6111,7 @@ howItWorks: {
     items: [
       {
         title: "Agentes IA listos para usar",
-        desc: "{count} agentes en {cats} categorías. Activación el mismo día, precios claros.",
+        desc: "{count} agentes en {cats} categorías. Configuración guiada, precios claros.",
         details: [
           "Catálogo con precios y casos de uso por agente",
           "Prueba gratuita con 5 mensajes al día en total",
@@ -6414,7 +6456,7 @@ howItWorks: {
     buildCustom: "Crear a medida",
     previewMeta: "{count} agentes • {cats} categorías • desde {price}/mes",
     previewTitle: "Vista previa del marketplace",
-    previewSubtitle: "Precios claros, activación el mismo día e integraciones incluidas. Pruébalos gratis antes de decidir.",
+    previewSubtitle: "Precios claros, configuración guiada e integraciones incluidas. Pruébalos gratis antes de decidir.",
 viewAllLink: "Ver todos →",
     viewDetailsLink: "Ver detalles",
     previewStats: "{count} agentes • {cats} categorías • desde {price}/mes",
@@ -6450,7 +6492,7 @@ browseMarketplace: "Ver el marketplace",
         desc: "conexiones cifradas y cuentas separadas",
       },
       {
-        title: "Listo el mismo día",
+        title: "Configuración guiada",
         desc: "conectas todo en 2 clics",
       },
     ],
@@ -7138,7 +7180,7 @@ agentsPage: {
     buy: "Comprar",
       whatYouGet: "Qué obtienes",
       noCommitment: "sin compromiso",
-      tagline: "Ideal para {industry} — activación {setup}",
+      tagline: "Ideal para {industry} — configuración {setup}",
   },
 
   dashboard: {
@@ -7999,7 +8041,7 @@ agentsPage: {
     includedAgents: "Agentes incluidos",
     standalone: "individual",
     bundleIncludesTitle: "Todo paquete incluye",
-    quickSetupDesc: "Configuración rápida (mismo día o 1 día)",
+    quickSetupDesc: "Configuración guiada, sin código",
     nativeIntegrationsDesc: "Integraciones nativas con tus herramientas",
     prioritySupportDesc: "Soporte prioritario por chat",
     autoUpdatesDesc: "Actualizaciones automáticas de agentes",
@@ -8836,7 +8878,7 @@ export const de: Dictionary = {
     aiError:
       "Der KI-Dienst ist gerade nicht verfügbar. Bitte versuche es gleich erneut.",
     chips: [
-      "14 Tage kostenlos testen",
+      "So startest du kostenlos",
       "Agenten entdecken",
       "Shopify",
       "WooCommerce",
@@ -8860,8 +8902,8 @@ export const de: Dictionary = {
     badge: "{count} einsatzbereite Agenten • {n} Integrationen",
     demoRemaining: "{remaining} / {limit} Gratis-Nachrichten heute übrig",
     demoLimitReached: "Du hast die Gratis-Nachrichten von heute genutzt — melde dich an, um fortzufahren",
-    freeTrialNote: "14 Tage kostenlose Testversion — alles inklusive, keine Karte",
-    freeTrialCaption: "Keine Karte nötig • dann Downgrade auf Free • jederzeit upgraden",
+    freeTrialNote: "Kostenloser Plan: 5 Nachrichten pro Tag, ohne Karte",
+    freeTrialCaption: "Keine Karte nötig • 5 Nachrichten pro Tag • jederzeit upgraden",
   },
 
 howItWorks: {
@@ -8874,7 +8916,7 @@ howItWorks: {
     steps: [
       {
         title: "Agent auswählen",
-        desc: "{count} Agenten in {cats} Kategorien. Klare Preise ({price} pro Monat) und Aktivierung am selben Tag.",
+        desc: "{count} Agenten in {cats} Kategorien. Klare Preise ({price} pro Monat) und geführte Einrichtung, ohne Code.",
       },
       {
         title: "Tools verbinden",
@@ -8910,7 +8952,7 @@ howItWorks: {
     items: [
       {
         title: "Sofort einsetzbare KI-Agenten",
-        desc: "{count} Agenten in {cats} Kategorien. Aktivierung am selben Tag, klare Preise.",
+        desc: "{count} Agenten in {cats} Kategorien. Geführte Einrichtung, klare Preise.",
         details: [
           "Katalog mit Preisen und Use Cases pro Agent",
           "Kostenlos testen mit 5 Nachrichten pro Tag insgesamt",
@@ -9255,7 +9297,7 @@ browseAll: "Alle Agenten ansehen",
     buildCustom: "Individuell erstellen",
     previewMeta: "{count} Agenten • {cats} Kategorien • ab {price}/Monat",
     previewTitle: "Marketplace-Vorschau",
-    previewSubtitle: "Klare Preise, Aktivierung am selben Tag und Integrationen inklusive. Teste sie gratis vor der Entscheidung.",
+    previewSubtitle: "Klare Preise, geführte Einrichtung und Integrationen inklusive. Teste sie gratis vor der Entscheidung.",
 viewAllLink: "Alle ansehen →",
     viewDetailsLink: "Details ansehen",
     previewStats: "{count} Agenten • {cats} Kategorien • ab {price}/Monat",
@@ -9291,7 +9333,7 @@ browseMarketplace: "Marktplatz durchsuchen",
         desc: "verschlüsselte Verbindungen und getrennte Konten",
       },
       {
-        title: "Am selben Tag fertig",
+        title: "Geführte Einrichtung",
         desc: "du verbindest alles in 2 Klicks",
       },
     ],
@@ -9979,7 +10021,7 @@ chat: {
     buy: "Kaufen",
       whatYouGet: "Das bekommst du",
       noCommitment: "ohne Bindung",
-      tagline: "Ideal für {industry} — Aktivierung {setup}",
+      tagline: "Ideal für {industry} — Einrichtung {setup}",
   },
 
   dashboard: {
@@ -10840,7 +10882,7 @@ chat: {
     includedAgents: "Enthaltene Agenten",
     standalone: "einzeln",
     bundleIncludesTitle: "Jedes Paket beinhaltet",
-    quickSetupDesc: "Schnelles Setup (gleicher Tag oder 1 Tag)",
+    quickSetupDesc: "Geführte Einrichtung, ohne Code",
     nativeIntegrationsDesc: "Native Integrationen mit deinen Tools",
     prioritySupportDesc: "Prioritäts-Support per Chat",
     autoUpdatesDesc: "Automatische Agenten-Updates",
@@ -11677,7 +11719,7 @@ export const fr: Dictionary = {
     aiError:
       "Le service IA est momentanément indisponible. Réessayez sous peu.",
     chips: [
-      "Essai gratuit 14 jours",
+      "Comment démarrer gratuitement",
       "Découvrir les agents",
       "Shopify",
       "WooCommerce",
@@ -11701,8 +11743,8 @@ export const fr: Dictionary = {
     badge: "{count} agents prêts à l'emploi • {n} intégrations",
     demoRemaining: "{remaining} / {limit} messages gratuits restants aujourd'hui",
     demoLimitReached: "Vous avez utilisé les messages gratuits du jour — connectez-vous pour continuer",
-    freeTrialNote: "Essai gratuit de 14 jours — tout inclus, sans carte",
-    freeTrialCaption: "Sans carte • puis rétrogradation vers Free • upgrade à tout moment",
+    freeTrialNote: "Forfait gratuit : 5 messages par jour, sans carte",
+    freeTrialCaption: "Sans carte • 5 messages par jour • upgrade à tout moment",
   },
 
 howItWorks: {
@@ -11715,7 +11757,7 @@ howItWorks: {
     steps: [
       {
         title: "Choisissez l’agent",
-        desc: "{count} agents dans {cats} catégories. Tarifs clairs ({price} par mois) et activation le jour même.",
+        desc: "{count} agents dans {cats} catégories. Tarifs clairs ({price} par mois) et configuration guidée, sans code.",
       },
       {
         title: "Connectez vos outils",
@@ -11751,7 +11793,7 @@ howItWorks: {
     items: [
       {
         title: "Agents IA prêts à l'emploi",
-        desc: "{count} agents en {cats} catégories. Activation le jour même, tarifs clairs.",
+        desc: "{count} agents en {cats} catégories. Configuration guidée, tarifs clairs.",
         details: [
           "Catalogue avec tarifs et cas d'usage par agent",
           "Essai gratuit avec 5 messages par jour au total",
@@ -12096,7 +12138,7 @@ howItWorks: {
     buildCustom: "Créer sur mesure",
     previewMeta: "{count} agents • {cats} catégories • dès {price}/mois",
     previewTitle: "Aperçu du marketplace",
-    previewSubtitle: "Tarifs clairs, activation le jour même et intégrations incluses. Testez-les gratuitement avant de décider.",
+    previewSubtitle: "Tarifs clairs, configuration guidée et intégrations incluses. Testez-les gratuitement avant de décider.",
 viewAllLink: "Tout voir →",
     viewDetailsLink: "Voir les détails",
     previewStats: "{count} agents • {cats} catégories • dès {price}/mois",
@@ -12132,7 +12174,7 @@ browseMarketplace: "Parcourir la marketplace",
         desc: "connexions chiffrées et comptes séparés",
       },
       {
-        title: "Prêt le jour même",
+        title: "Configuration guidée",
         desc: "vous connectez tout en 2 clics",
       },
     ],
@@ -12820,7 +12862,7 @@ browseMarketplace: "Parcourir la marketplace",
     buy: "Acheter",
       whatYouGet: "Ce que vous obtenez",
       noCommitment: "sans engagement",
-      tagline: "Idéal pour {industry} — activation {setup}",
+      tagline: "Idéal pour {industry} — configuration {setup}",
   },
 
   dashboard: {
@@ -13681,7 +13723,7 @@ browseMarketplace: "Parcourir la marketplace",
     includedAgents: "Agents inclus",
     standalone: "individuel",
     bundleIncludesTitle: "Chaque bundle comprend",
-    quickSetupDesc: "Configuration rapide (même jour ou 1 jour)",
+    quickSetupDesc: "Configuration guidée, sans code",
     nativeIntegrationsDesc: "Intégrations natives avec vos outils",
     prioritySupportDesc: "Support prioritaire par chat",
     autoUpdatesDesc: "Mises à jour automatiques des agents",
