@@ -355,7 +355,7 @@ export default function LoginPage() {
  </Link>
  <Link
  href="/"
- className="ms-auto text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
+ className="ms-auto inline-block py-0.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
  <span>{a.login.home}</span>
  </Link>
@@ -472,7 +472,7 @@ export default function LoginPage() {
  type="button"
  onClick={handleForgotPassword}
  disabled={resetting}
- className="text-xs font-semibold text-[var(--ink-muted)] hover:text-brand-300 transition-colors disabled:opacity-50"
+ className="inline-block py-1 text-xs font-semibold text-[var(--ink-muted)] hover:text-brand-300 transition-colors disabled:opacity-50"
  >
  {resetting ? a.login.resetSending : a.login.forgot}
  </button>
@@ -519,21 +519,21 @@ export default function LoginPage() {
  {a.login.legalPrefix}{" "}
  <Link
  href="/terms"
- className="font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="inline-block py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalTerms}
  </Link>{" "}
  {a.login.legalMid1}{" "}
  <Link
  href="/privacy"
- className="font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="inline-block py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalPrivacy}
  </Link>{" "}
  {a.login.legalMid2}{" "}
  <Link
  href="/refunds"
- className="font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="inline-block py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalRefunds}
  </Link>

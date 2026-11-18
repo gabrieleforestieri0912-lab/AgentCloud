@@ -60,7 +60,7 @@ export default async function FaqPage() {
             {dict.faq.stillQuestions}{" "}
             <Link
               href="/contact"
-              className="font-semibold text-brand-400 underline-offset-4 hover:text-brand-300 hover:underline"
+              className="inline-block py-0.5 font-semibold text-brand-400 underline-offset-4 hover:text-brand-300 hover:underline"
             >
               {dict.faq.contactSupport}
             </Link>
@@ -87,7 +87,7 @@ export default async function FaqPage() {
           <p className="mt-8 text-sm text-[var(--ink-muted)]">
             <Link
               href="/refunds"
-              className="font-semibold text-brand-400 underline-offset-4 hover:text-brand-300 hover:underline"
+              className="inline-block py-0.5 font-semibold text-brand-400 underline-offset-4 hover:text-brand-300 hover:underline"
             >
               {dict.footer.refunds}
             </Link>
