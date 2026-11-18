@@ -83,7 +83,8 @@ export default function AgentIcon({
  if (brand) {
  return (
  <svg
- role="img"
+ aria-hidden="true"
+ focusable="false"
  viewBox="0 0 24 24"
  width={size}
  height={size}

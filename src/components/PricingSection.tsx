@@ -400,7 +400,7 @@ export function PricingPlans({
 
           <div
             tabIndex={0}
-            role="region"
+            role="group"
             aria-label={copy.comparisonTitle}
             className="hidden overflow-x-auto rounded-2xl border border-line surface-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:block"
           >
@@ -507,7 +507,7 @@ export function PricingPlans({
           </Link>
           <Link
             href="/contact"
-            className="text-sm font-bold text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
+            className="py-1 text-sm font-bold text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
           >
             {copy.finalCtaSecondary}
           </Link>
@@ -520,6 +520,14 @@ export function PricingPlans({
             </span>
           ))}
         </div>
+        <p className="mt-3 text-xs">
+          <Link
+            href="/refunds"
+            className="inline-flex py-1 text-xs font-semibold text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
+          >
+            {copy.refundLink}
+          </Link>
+        </p>
       </div>
     </div>
   );

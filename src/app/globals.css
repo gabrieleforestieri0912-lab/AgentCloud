@@ -489,6 +489,8 @@
 .o3d-button {
   --o3d-button-face: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 100%);
   --o3d-button-wall: var(--o3d-azure-wall);
+  /* Bersaglio minimo di 44px: i CTA restano comodi anche su touch. */
+  min-height: 2.75rem;
   background-image: var(--o3d-dome-gloss), var(--o3d-button-face) !important;
   box-shadow:
     inset 0 2px 8px -2px rgba(255, 255, 255, 0.34),

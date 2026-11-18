@@ -49,7 +49,7 @@ export default function MarketplaceSection() {
  <h3 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
  {locale === "it" ? "3 Agenti essenziali per il tuo store" : mp.previewTitle}
  </h3>
- <Link href="/agents" className="text-sm font-bold text-brand-400 hover:text-brand-300">{mp.viewAllLink}</Link>
+ <Link href="/agents" className="py-1 text-sm font-bold text-brand-400 hover:text-brand-300">{mp.viewAllLink}</Link>
  </div>
  <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
  {/* Sagoma della nuvola del logo, dietro la fila di card: si vede
@@ -83,7 +83,7 @@ export default function MarketplaceSection() {
  <span key={i} className="rounded-full border border-line-hair surface-sunken px-2 py-1 text-xs font-bold text-[var(--ink-faint)]">{i}</span>
  ))}
  </div>
- <Link href={`/agents/${agent.slug}`} className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-400 group-hover:text-brand-300">{mp.viewDetailsLink} <span aria-hidden>→</span></Link>
+ <Link href={`/agents/${agent.slug}`} className="mt-4 inline-flex items-center gap-1 py-1 text-xs font-bold text-brand-400 group-hover:text-brand-300">{mp.viewDetailsLink} <span aria-hidden>→</span></Link>
  </motion.div>
  ))}
  </div>

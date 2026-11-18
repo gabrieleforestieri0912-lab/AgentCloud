@@ -69,13 +69,13 @@ export default function FAQSection() {
  <div className="mt-3 flex flex-col items-start gap-2">
  <Link
  href="/contact"
- className="text-sm font-semibold text-[var(--ink-emphasis)] underline decoration-white/15 underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-brand-400"
+ className="py-1 text-sm font-semibold text-[var(--ink-emphasis)] underline decoration-white/15 underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-brand-400"
  >
  {dict.faq.contactSupport}
  </Link>
  <Link
  href="/docs"
- className="text-sm font-semibold text-[var(--ink-emphasis)] underline decoration-white/15 underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-brand-400"
+ className="py-1 text-sm font-semibold text-[var(--ink-emphasis)] underline decoration-white/15 underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-brand-400"
  >
  {dict.faq.docsSearch}
  </Link>

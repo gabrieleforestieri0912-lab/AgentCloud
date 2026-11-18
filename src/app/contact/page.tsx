@@ -111,10 +111,10 @@ export default function ContactPage() {
  <Mail size={20} />
  </div>
  <div>
- <h3 className="text-sm font-bold text-[var(--ink)]">{dict.contact.emailUs}</h3>
+ <h2 className="text-sm font-bold text-[var(--ink)]">{dict.contact.emailUs}</h2>
  <Link
  href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@agentcloud.agency"}`}
- className="text-sm font-semibold text-[var(--ink-muted)] hover:text-brand-400 transition-colors"
+ className="inline-block py-1 text-sm font-semibold text-[var(--ink-muted)] hover:text-brand-400 transition-colors"
  >
  {process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@agentcloud.agency"}
  </Link>
@@ -124,9 +124,9 @@ export default function ContactPage() {
  </div>
 
  <div className="mt-12 rounded-2xl border border-line-hair surface-raised p-6">
- <h3 className="text-sm font-bold text-[var(--ink)]">
+ <h2 className="text-sm font-bold text-[var(--ink)]">
  {dict.contact.responseTime}
- </h3>
+ </h2>
  <div className="mt-3 space-y-2">
  <div className="flex items-center gap-2.5 text-sm text-[var(--ink-muted)]">
  <Check size={16} className="text-purple-400 shrink-0" />
