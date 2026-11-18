@@ -315,10 +315,10 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  )}
  {isOwned && <p className="mt-2 text-center text-xs font-bold text-emerald-400">{dict.agentDetail.alreadyPurchased}</p>}
  <p className="mt-3 text-center text-xs font-semibold text-[var(--ink-faint)]">
- <Link href="/bundles" className="inline-block py-0.5 text-brand-300 hover:text-brand-200">
+ <Link href="/bundles" className="inline-block min-h-6 py-0.5 text-brand-300 hover:text-brand-200">
  {pricingNotes.bundleSave}
  </Link>{" "}
- · <Link href="/privacy" className="inline-block py-0.5 underline decoration-white/20 underline-offset-2">GDPR</Link>
+ · <Link href="/privacy" className="inline-block min-h-6 py-0.5 underline decoration-white/20 underline-offset-2">GDPR</Link>
  </p>
  </div>
  {bundleWithAgent && (

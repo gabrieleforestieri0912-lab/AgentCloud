@@ -174,7 +174,7 @@ export default function SignupPage() {
  </Link>
  <Link
  href="/"
- className="inline-block py-0.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
+ className="inline-block min-h-6 py-0.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
  <span>Home</span>
  </Link>
@@ -322,7 +322,7 @@ export default function SignupPage() {
  {a.signup.prompt}{" "}
  <Link
  href={`/login?${new URLSearchParams({ next: nextPath }).toString()}`}
- className="inline-block py-0.5 font-bold text-brand-400 transition-colors hover:text-brand-300"
+ className="inline-block min-h-6 py-0.5 font-bold text-brand-400 transition-colors hover:text-brand-300"
  >
  {a.signup.link}
  </Link>
