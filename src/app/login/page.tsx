@@ -355,7 +355,7 @@ export default function LoginPage() {
  </Link>
  <Link
  href="/"
- className="ms-auto inline-block py-0.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
+ className="ms-auto inline-block min-h-6 py-0.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
  <span>{a.login.home}</span>
  </Link>
@@ -508,7 +508,7 @@ export default function LoginPage() {
  ? `/signup?${new URLSearchParams({ next: authNextPath }).toString()}`
  : "/signup"
  }
- className="font-bold text-brand-400 transition-colors hover:text-brand-300"
+ className="inline-block min-h-6 font-bold text-brand-400 transition-colors hover:text-brand-300"
  >
  {a.login.link}
  </Link>
@@ -519,21 +519,21 @@ export default function LoginPage() {
  {a.login.legalPrefix}{" "}
  <Link
  href="/terms"
- className="inline-block py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="inline-block min-h-6 py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalTerms}
  </Link>{" "}
  {a.login.legalMid1}{" "}
  <Link
  href="/privacy"
- className="inline-block py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="inline-block min-h-6 py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalPrivacy}
  </Link>{" "}
  {a.login.legalMid2}{" "}
  <Link
  href="/refunds"
- className="inline-block py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className="inline-block min-h-6 py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
  >
  {a.login.legalRefunds}
  </Link>
