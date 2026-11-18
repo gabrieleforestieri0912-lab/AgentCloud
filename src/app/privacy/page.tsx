@@ -9,20 +9,19 @@ import Footer from "@/components/Footer";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getLegalDocument } from "@/lib/i18n/legal";
-import { getSiteUrl } from "@/lib/site-url";
+import { pageSeo } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
  const dict = getDictionary(locale);
  // Il titolo del documento: il template del layout aggiunge " | AgentCloud".
  const { title } = getLegalDocument(locale, "privacy");
- return {
+ return pageSeo({
  title,
  description: dict.legal.privacyMetaDescription,
- alternates: {
- canonical: `${getSiteUrl()}/privacy`,
- },
- };
+ path: "/privacy",
+ locale,
+ });
 }
 
 export default async function PrivacyPage() {
@@ -42,7 +41,7 @@ export default async function PrivacyPage() {
  alla colonna del testo. */}
  <Link
  href="/"
- className="mb-8 inline-flex text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
+ className="mb-8 inline-flex py-1 text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  &larr; {legal.backHome}
  </Link>

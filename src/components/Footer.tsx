@@ -87,7 +87,7 @@ export default function Footer() {
  { label: dict.navbar.resources.docs.label, href: "/docs" },
  { label: dict.navbar.resources.help.label, href: "/help" },
  { label: dict.navbar.resources.changelog.label, href: "/changelog" },
- { label: dict.footer.faq, href: "/#faq" },
+ { label: dict.footer.faq, href: "/faq" },
  { label: dict.footer.contact, href: "/contact" },
  ],
  },
@@ -113,16 +113,16 @@ export default function Footer() {
  <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-3 lg:col-span-2 lg:pr-6">
  <Link href="/" className="flex items-center gap-2.5 group">
  <div className="relative h-8 w-8">
- <Image src="/agentcloud.png" alt="AgentCloud" fill className="object-cover" sizes="32px" />
+ <Image src="/agentcloud.png" alt="" aria-hidden fill className="object-cover" sizes="32px" />
  </div>
  <span className="text-xl font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
  </Link>
  <p className="text-sm font-semibold text-[var(--ink-muted)] select-none">{dict.footer.tagline}</p>
  <div className="flex flex-col gap-1 text-sm font-semibold text-[var(--ink-muted)]">
- <a href="tel:+393519863021" className="transition-colors hover:text-[var(--ink)]">
+ <a href="tel:+393519863021" className="py-1 transition-colors hover:text-[var(--ink)]">
  {dict.footer.phone}
  </a>
- <a href="mailto:info@agentcloud.agency" className="transition-colors hover:text-[var(--ink)]">
+ <a href="mailto:info@agentcloud.agency" className="py-1 transition-colors hover:text-[var(--ink)]">
  {dict.footer.email}
  </a>
  </div>

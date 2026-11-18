@@ -98,16 +98,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/login`,
+      // FAQ pubblica: contenuto informativo linkato dal footer.
+      url: `${BASE_URL}/faq`,
       lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.2,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
-      url: `${BASE_URL}/signup`,
+      url: `${BASE_URL}/contact`,
       lastModified: new Date(),
       changeFrequency: "yearly",
-      priority: 0.2,
+      priority: 0.4,
+    },
+    {
+      url: `${BASE_URL}/help`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.4,
     },
     {
       url: `${BASE_URL}/privacy`,

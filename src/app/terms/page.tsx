@@ -9,12 +9,19 @@ import Footer from "@/components/Footer";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getLegalDocument } from "@/lib/i18n/legal";
+import { pageSeo } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
  // Il titolo del documento: il template del layout aggiunge " | AgentCloud".
- const { title } = getLegalDocument(locale, "terms");
- return { title };
+ const legal = getLegalDocument(locale, "terms");
+ const description = (legal.sections[0]?.paragraphs[0] ?? legal.title).slice(0, 160);
+ return pageSeo({
+ title: legal.title,
+ description,
+ path: "/terms",
+ locale,
+ });
 }
 
 export default async function TermsPage() {
@@ -34,7 +41,7 @@ export default async function TermsPage() {
  alla colonna del testo. */}
  <Link
  href="/"
- className="mb-8 inline-flex text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
+ className="mb-8 inline-flex py-1 text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
  &larr; {legal.backHome}
  </Link>

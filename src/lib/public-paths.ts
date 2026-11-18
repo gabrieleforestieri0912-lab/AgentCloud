@@ -57,6 +57,9 @@ export const PUBLIC_PATHS = [
   // Centro assistenza e changelog: pagine marketing linkate dal dropdown
   // "Risorse" della navbar. Finivano in /login per un visitatore anonimo.
   "/help",
+  // FAQ pubblica: contenuto informativo linkato dal footer e dal JSON-LD,
+  // deve essere consultabile (e indicizzabile) senza login.
+  "/faq",
   "/changelog",
   // Guida "Crea la tua competenza in 10 minuti": pubblica come /skills, da cui
   // arriva il template SKILL.md.

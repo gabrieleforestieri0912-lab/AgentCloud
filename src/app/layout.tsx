@@ -50,7 +50,7 @@ const META: Record<Locale, { title: string; description: string }> = {
  en: {
  title: "AgentCloud | AI Agents for E-commerce & Resale Businesses",
  description:
- "AI agents for e-commerce and resale businesses: customer care, orders, inventory, listings and pricing on Shopify, WooCommerce, eBay, Amazon and Etsy.",
+ "AI agents for e-commerce and service businesses: customer care, orders, inventory, listings and pricing on Shopify and WooCommerce.",
  },
  es: {
  title: "AgentCloud | Agentes IA para tu empresa",
@@ -200,7 +200,9 @@ export async function generateMetadata(): Promise<Metadata> {
  };
 }
 
-const jsonLd = {
+const jsonLd = (locale: Locale) => {
+ const meta = META[locale];
+ return {
  "@context": "https://schema.org",
  "@graph": [
  {
@@ -210,9 +212,8 @@ const jsonLd = {
  url: BASE_URL,
  logo: `${BASE_URL}/agentcloud.png`,
  image: `${BASE_URL}/opengraph-image`,
- slogan: "Agenti AI che automatizzano la tua azienda",
- description:
- "AgentCloud è la piattaforma che distribuisce agenti AI per automatizzare i tuoi workflow, gestire le comunicazioni e far crescere le operazioni — senza codice.",
+ slogan: meta.title,
+ description: meta.description,
  email: SUPPORT_EMAIL,
  areaServed: [
  { "@type": "Country", name: "Italy" },
@@ -245,8 +246,7 @@ const jsonLd = {
  "@id": `${BASE_URL}/#website`,
  url: BASE_URL,
  name: "AgentCloud",
- description:
- "Piattaforma di agenti AI che automatizza workflow aziendali, supporto, vendite e operazioni.",
+ description: meta.description,
  inLanguage: [...LOCALES],
  publisher: { "@id": `${BASE_URL}/#organization` },
  potentialAction: {
@@ -264,11 +264,11 @@ const jsonLd = {
  applicationCategory: "BusinessApplication",
  operatingSystem: "Web",
  url: BASE_URL,
- description:
- "Piattaforma no-code di agenti AI per automatizzare workflow, supporto clienti, vendite e operazioni aziendali.",
+ description: meta.description,
  availableLanguage: [...LOCALES],
  offers: {
  "@type": "Offer",
+ price: "4.99",
  priceCurrency: "EUR",
  url: `${BASE_URL}/agents`,
  availability: "https://schema.org/InStock",
@@ -300,6 +300,7 @@ const jsonLd = {
  },
  },
  ],
+ };
 };
 
 export default async function RootLayout({
@@ -308,6 +309,7 @@ export default async function RootLayout({
  children: React.ReactNode;
 }>) {
  const locale = await getLocale();
+ const structuredData = jsonLd(locale);
  return (
  // `suppressHydrationWarning` è necessario: `themeInitScript` scrive la
  // classe del tema su <html> prima dell'idratazione, quindi il DOM non
@@ -332,7 +334,7 @@ export default async function RootLayout({
  <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
  <script
  type="application/ld+json"
- dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+ dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
  />
  </head>
  <body className="antialiased surface-base text-neutral-900">
