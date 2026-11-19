@@ -1,11 +1,12 @@
 "use client";
 /**
- * Come funziona — quattro passi, pinnati mentre si scorre.
+ * Come funziona — quattro passi, una barra verticale che si riempie.
  *
  * Il blocco resta fermo al centro dello schermo mentre la pagina scorre
- * (track alto `steps × 70vh`, pannello `sticky`). Per ogni passo la barra
- * sotto il titolo si riempie in proporzione allo scroll già consumato, e il
- * riquadro a destra mostra l'immagine di quel passo con un crossfade.
+ * (track alto `steps × 70vh`, pannello `sticky`). A sinistra un'unica barra
+ * verticale si riempie dall'alto verso il basso con lo scroll, attraversando
+ * un nodo per passo; a destra restano sempre in vista l'immagine del passo
+ * attivo, il suo titolo e il suo testo.
  *
  * Le immagini si aggiungono senza toccare il codice: basta mettere i file in
  * `public/how-it-works/step-1.webp` … `step-4.webp` (uno per passo, nell'ordine
@@ -17,8 +18,6 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  useTransform,
-  type MotionValue,
 } from "framer-motion";
 import {
   Activity,
@@ -42,7 +41,6 @@ import {
 } from "@/lib/agents";
 import { formatPrice } from "@/lib/format";
 import AgentIcon from "./AgentIcon";
-import { StepConnector } from "@/components/decor";
 import { demoCopy, type DemoCopy } from "@/lib/i18n/how-it-works-demo";
 
 // Prodotti dell'esempio: nomi e prezzi non si traducono, sono il catalogo di
@@ -120,7 +118,11 @@ export default function HowItWorksSection() {
   }, [total]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    const next = Math.min(total - 1, Math.max(0, Math.floor(value * total)));
+    // I nodi sono posizionati a `idx / (total - 1)`: il passo cambia nel
+    // momento esatto in cui la barra li raggiunge, così nodo acceso e
+    // contenuto restano in sincrono con il riempimento.
+    const units = value * (total - 1);
+    const next = Math.min(total - 1, Math.max(0, Math.floor(units + 1e-9)));
     setActive((prev) => (prev === next ? prev : next));
   });
 
@@ -138,7 +140,7 @@ export default function HowItWorksSection() {
       </div>
 
       {/* Track: la sua altezza è la corsa dello scroll; il figlio sticky è la
-          vista che resta ferma mentre le barre si riempiono. */}
+          vista che resta ferma mentre la barra verticale si riempie. */}
       <div
         ref={trackRef}
         className="relative mt-10 sm:mt-12"
@@ -146,73 +148,66 @@ export default function HowItWorksSection() {
       >
         <div className="sticky top-0 flex h-dvh items-center overflow-hidden pt-16 pb-4 sm:pb-6">
           <div className="mx-auto w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
-              {/* Passi (a sinistra su desktop, sotto il riquadro su mobile). */}
-              <ol className="order-2 space-y-4 sm:space-y-7 lg:order-1 lg:space-y-8">
-                {hw.steps.map((s, idx) => {
-                  const desc =
-                    idx === 0
-                      ? t(s.desc, {
-                          count: AVAILABLE_AGENTS.length,
-                          cats: categories,
-                          price: formatAgentPriceRange(locale),
-                        })
-                      : s.desc;
-                  const isActive = idx === active;
-                  return (
-                    <li
-                      key={s.title}
-                      aria-current={isActive ? "step" : undefined}
-                      className="relative"
-                    >
-                      {/* Circuito dei passi: nodo + tratto a sinistra del
-                          numero, accesi fino al passo raggiunto. Assoluto e
-                          solo da lg, quindi il testo non si sposta. */}
-                      <StepConnector
-                        lit={idx <= active}
-                        isLast={idx === total - 1}
-                        className="-start-4 xl:-left-6"
-                      />
-                      <div className="flex items-baseline gap-3">
-                        <span
-                          className={`text-[11px] font-semibold tabular-nums transition-colors ${
-                            isActive ? "text-brand-400" : "text-neutral-500"
-                          }`}
-                        >
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <h3
-                          className={`text-base font-semibold tracking-tight transition-colors sm:text-xl ${
-                            isActive ? "text-white" : "text-neutral-500"
-                          }`}
-                        >
-                          {s.title}
-                        </h3>
-                      </div>
-
-                      <StepProgress
-                        index={idx}
-                        total={total}
-                        progress={scrollYProgress}
-                      />
-
-                      {/* Su mobile restano titoli e barre: il riquadro mostra il
-                          resto. Da desktop la descrizione accompagna il passo. */}
-                      <p
-                        className={`mt-2 hidden text-sm leading-6 transition-colors sm:mt-3 lg:block ${
-                          isActive ? "text-[var(--ink-quiet)]" : "text-neutral-400"
-                        }`}
+            <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
+              {/* Barra verticale unica: si riempie dall'alto verso il basso
+                  per tutta la corsa dello scroll, con un nodo per passo. */}
+              <div className="relative h-[clamp(170px,25vh,280px)] w-full sm:h-[clamp(220px,30vh,360px)] lg:h-[min(56vh,460px)]">
+                <div
+                  aria-hidden
+                  className="absolute left-2 top-0 h-full w-[3px] -translate-x-1/2 rounded-full surface-tint-soft"
+                />
+                <motion.div
+                  aria-hidden
+                  className="absolute left-2 top-0 h-full w-[3px] origin-top -translate-x-1/2 rounded-full bg-brand-500"
+                  style={{ scaleY: scrollYProgress }}
+                />
+                <ol className="relative h-full">
+                  {hw.steps.map((s, idx) => {
+                    const isActive = idx === active;
+                    const lit = idx <= active;
+                    return (
+                      <li
+                        key={s.title}
+                        aria-current={isActive ? "step" : undefined}
+                        className="absolute left-0 flex -translate-y-1/2 items-center gap-3"
+                        style={{
+                          top: `${total > 1 ? (idx / (total - 1)) * 100 : 0}%`,
+                        }}
                       >
-                        {desc}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ol>
+                        <span
+                          aria-hidden
+                          className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 transition-colors duration-300 ${
+                            lit
+                              ? "border-brand-400 bg-brand-500"
+                              : "border-line surface-base"
+                          }`}
+                        />
+                        <span className="flex min-w-0 flex-col">
+                          <span
+                            className={`text-[11px] font-semibold tabular-nums transition-colors ${
+                              isActive ? "text-brand-400" : "text-neutral-500"
+                            }`}
+                          >
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <span
+                            className={`hidden truncate text-sm font-semibold tracking-tight transition-colors sm:block ${
+                              isActive ? "text-white" : "text-neutral-500"
+                            }`}
+                          >
+                            {s.title}
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
 
-              {/* Riquadro: un'immagine per passo, crossfade. */}
-              <div className="order-1 lg:order-2">
-                <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line surface-base shadow-2xl shadow-black/30 sm:aspect-5/4 lg:aspect-4/3">
+              {/* Pannello destro: immagine, titolo e testo del passo attivo,
+                  sempre in vista. */}
+              <div>
+                <div className="relative h-[clamp(170px,30vh,400px)] w-full overflow-hidden rounded-2xl border border-line surface-base shadow-2xl shadow-black/30">
                   {hw.steps.map((s, idx) => (
                     <div
                       key={s.title}
@@ -240,38 +235,61 @@ export default function HowItWorksSection() {
                     </div>
                   ))}
                 </div>
+
+                <div className="relative mt-5 min-h-[7.5rem] sm:mt-6 sm:min-h-[6.5rem]">
+                  {hw.steps.map((s, idx) => {
+                    const desc =
+                      idx === 0
+                        ? t(s.desc, {
+                            count: AVAILABLE_AGENTS.length,
+                            cats: categories,
+                            price: formatAgentPriceRange(locale),
+                          })
+                        : s.desc;
+                    const isActive = idx === active;
+                    return (
+                      <div
+                        key={s.title}
+                        aria-hidden={!isActive}
+                        className={`absolute inset-0 transition-all duration-500 ease-out motion-reduce:transition-none ${
+                          isActive
+                            ? "translate-y-0 opacity-100"
+                            : "pointer-events-none translate-y-2 opacity-0"
+                        }`}
+                      >
+                        <div className="flex items-baseline gap-3">
+                          <span
+                            className={`text-[11px] font-semibold tabular-nums transition-colors ${
+                              isActive ? "text-brand-400" : "text-neutral-600"
+                            }`}
+                          >
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <h3
+                            className={`text-lg font-semibold tracking-tight transition-colors sm:text-xl ${
+                              isActive ? "text-white" : "text-neutral-600"
+                            }`}
+                          >
+                            {s.title}
+                          </h3>
+                        </div>
+                        <p
+                          className={`mt-2 text-sm leading-6 transition-colors sm:mt-3 sm:text-base sm:leading-7 ${
+                            isActive ? "text-[var(--ink-quiet)]" : "text-transparent"
+                          }`}
+                        >
+                          {desc}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/** Barra del passo: si riempie da sinistra mentre lo scroll attraversa il passo. */
-function StepProgress({
-  index,
-  total,
-  progress,
-}: {
-  index: number;
-  total: number;
-  progress: MotionValue<number>;
-}) {
-  const scaleX = useTransform(progress, (value) =>
-    Math.min(1, Math.max(0, value * total - index)),
-  );
-  return (
-    <div
-      aria-hidden
-      className="mt-2.5 h-[3px] w-full overflow-hidden rounded-full surface-tint-soft"
-    >
-      <motion.div
-        className="h-full w-full origin-left rounded-full bg-brand-500"
-        style={{ scaleX }}
-      />
-    </div>
   );
 }
 
