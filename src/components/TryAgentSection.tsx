@@ -33,7 +33,6 @@ import {
  composeUserContent,
  toVisionBlocks,
 } from "@/lib/chat-attachments";
-import { NodeConstellation } from "@/components/decor";
 import { landingChatUrl } from "@/lib/landing-chat";
 
 export default function TryAgentSection() {
@@ -132,10 +131,9 @@ export default function TryAgentSection() {
  return (
   <section id="try-agent" className="relative py-16 sm:py-20">
    <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
-    {/* Contenitore arrotondato con il cielo del brand: la costellazione di
-        nodi sta dietro, sopra il gradiente e sotto il testo. */}
+    {/* Contenitore arrotondato con il cielo del brand: sfondo azzurro
+        piatto, senza decori. */}
     <div className="try-sky relative isolate overflow-hidden rounded-[32px] border border-line-soft px-5 py-12 sm:px-10 sm:py-16 lg:px-16">
-     <NodeConstellation className="-z-10 inset-x-0 top-0 h-[240px] w-full opacity-70" />
 
      <motion.div
       className="relative mx-auto max-w-3xl text-center"
