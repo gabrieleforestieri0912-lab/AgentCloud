@@ -2488,6 +2488,40 @@ html.light {
   }
 }
 
+/* Glow azzurro che segue il cursore — solo nella landing.
+   Sopra il contenuto (z 35: sopra le sezioni a 10-30, sotto header 40 e
+   modal 50), così si vede anche sopra le superfici opache delle sezioni;
+   l'alpha resta basso perché non deve coprire i testi. Compare al primo
+   movimento del puntatore e si spegne quando esce dalla finestra. */
+.landing-cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    420px circle at var(--glow-x, -600px) var(--glow-y, -600px),
+    rgba(3, 139, 254, 0.14),
+    rgba(3, 139, 254, 0.06) 45%,
+    transparent 72%
+  );
+}
+.landing-cursor-glow.is-visible {
+  opacity: 1;
+}
+/* Su touch il listener non si monta nemmeno; il layer resta nascosto. */
+@media (hover: none), (pointer: coarse) {
+  .landing-cursor-glow {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-cursor-glow {
+    transition: none;
+  }
+}
+
 /* Grana: rumore SVG in data URI, statico, 2-3% di opacità. */
 .decor-grain {
   pointer-events: none;

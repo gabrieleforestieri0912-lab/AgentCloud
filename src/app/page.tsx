@@ -9,6 +9,7 @@ import CTASection from "@/components/CTASection";
 import TryAgentSection from "@/components/TryAgentSection";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
+import LandingCursorGlow from "@/components/LandingCursorGlow";
 
 // Homepage: landing — layer fixed con gradiente e radiali azzurro/magenta.
 // Due soli colori d'accento in tutta la pagina: azzurro #038bfe e magenta
@@ -16,6 +17,9 @@ import Footer from "@/components/Footer";
 export default function Home() {
  return (
  <div className="landing-page relative flex min-h-dvh flex-col overflow-x-clip surface-base">
+ {/* Glow azzurro che segue il cursore: solo nella landing, sopra le
+     sezioni ma sotto header e modal, mai abbastanza da coprire i testi. */}
+ <LandingCursorGlow />
  <main
  id="main-content"
  className="relative z-content"
