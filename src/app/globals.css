@@ -2504,14 +2504,16 @@ html.light {
 .landing-cursor-glow.is-visible {
   opacity: 1;
 }
-/* Alone principale: segue il cursore sul piano. */
+/* Alone principale: segue il cursore sul piano. Il raggio è piccolo volutamente:
+   deve leggere come un bagliore attorno al puntatore, non come un elemento
+   che il puntatore trascina con sé. */
 .landing-cursor-glow__core {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    420px circle at var(--glow-x, -600px) var(--glow-y, -600px),
-    rgba(3, 139, 254, 0.14),
-    rgba(3, 139, 254, 0.06) 45%,
+    250px circle at var(--glow-x, -600px) var(--glow-y, -600px),
+    rgba(3, 139, 254, 0.13),
+    rgba(3, 139, 254, 0.05) 45%,
     transparent 72%
   );
 }

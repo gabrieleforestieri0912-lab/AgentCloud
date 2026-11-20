@@ -20,19 +20,21 @@ import { useEffect, useRef } from "react";
 
 /**
  * Punti della scia: raggio e alfa decrescono allontanandosi dal cursore,
- * così la coda sfuma invece di spegnersi di colpo.
+ * così la coda sfuma invece di spegnersi di colpo. I numeri stanno volutamente
+ * bassi: con raggi più generosi la coda diventava un'blob che il puntatore
+ * trascinava dietro, invece di una scia sottile.
  */
-const TRAIL_POINTS = Array.from({ length: 14 }, (_, i) => {
-  const t = i / 13;
+const TRAIL_POINTS = Array.from({ length: 12 }, (_, i) => {
+  const t = i / 11;
   return {
-    size: Math.round(190 * (1 - t) + 16),
-    alpha: Number((0.16 * (1 - t) ** 1.4).toFixed(3)),
+    size: Math.round(96 * (1 - t) + 8),
+    alpha: Number((0.12 * (1 - t) ** 1.5).toFixed(3)),
   };
 });
 
 // Ritardo della coda: ogni punto insegue il precedente. Più è alto, più la
 // scia è stretta; più è basso, più è lunga e sfilacciata.
-const TRAIL_EASE = 0.3;
+const TRAIL_EASE = 0.36;
 // Sotto questa distanza un punto si considera arrivato: il loop si ferma.
 const SETTLED = 0.4;
 
