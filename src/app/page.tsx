@@ -10,6 +10,7 @@ import TryAgentSection from "@/components/TryAgentSection";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
 import LandingCursorGlow from "@/components/LandingCursorGlow";
+import { getEnabledAgentSlugs } from "@/lib/agents";
 
 // Homepage: landing — layer fixed con gradiente e radiali azzurro/magenta.
 // Due soli colori d'accento in tutta la pagina: azzurro #038bfe e magenta
@@ -27,7 +28,9 @@ export default function Home() {
  <Navbar />
  <HeroSection />
  <HowItWorksSection />
- <MarketplaceSection />
+ {/* Disponibilità agenti calcolata qui (lato server): i feature flag sono
+     env var solo server, quindi è l'unico posto dove valgono davvero. */}
+ <MarketplaceSection availableSlugs={getEnabledAgentSlugs()} />
  <FeaturesSection />
  <IntegrationsSection />
  <PricingSection />
