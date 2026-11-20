@@ -2488,11 +2488,11 @@ html.light {
   }
 }
 
-/* Glow azzurro che segue il cursore — solo nella landing.
+/* Glow azzurro + scia che seguono il cursore — solo nella landing.
    Sopra il contenuto (z 35: sopra le sezioni a 10-30, sotto header 40 e
    modal 50), così si vede anche sopra le superfici opache delle sezioni;
-   l'alpha resta basso perché non deve coprire i testi. Compare al primo
-   movimento del puntatore e si spegne quando esce dalla finestra. */
+   gli alfa restano bassi perché non devono coprire i testi. Compare al
+   primo movimento del puntatore e si spegne quando esce dalla finestra. */
 .landing-cursor-glow {
   position: fixed;
   inset: 0;
@@ -2500,6 +2500,14 @@ html.light {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.5s ease;
+}
+.landing-cursor-glow.is-visible {
+  opacity: 1;
+}
+/* Alone principale: segue il cursore sul piano. */
+.landing-cursor-glow__core {
+  position: absolute;
+  inset: 0;
   background: radial-gradient(
     420px circle at var(--glow-x, -600px) var(--glow-y, -600px),
     rgba(3, 139, 254, 0.14),
@@ -2507,8 +2515,14 @@ html.light {
     transparent 72%
   );
 }
-.landing-cursor-glow.is-visible {
-  opacity: 1;
+/* Punti della scia: posizionati via transform (compositate), il raggio e
+   l'alfa di ognuno arrivano dall'inline style del componente. */
+.landing-cursor-glow__trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
 }
 /* Su touch il listener non si monta nemmeno; il layer resta nascosto. */
 @media (hover: none), (pointer: coarse) {
@@ -2519,6 +2533,9 @@ html.light {
 @media (prefers-reduced-motion: reduce) {
   .landing-cursor-glow {
     transition: none;
+  }
+  .landing-cursor-glow__trail {
+    will-change: auto;
   }
 }
 
