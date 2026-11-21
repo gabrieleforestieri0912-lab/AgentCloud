@@ -8,6 +8,7 @@
  * feature flag.
  */
 import { useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search, X, SlidersHorizontal } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import AgentCard from "./AgentCard";
@@ -41,6 +42,7 @@ export default function MarketplaceGrid({
  comingSoonAccessible = false,
 }: MarketplaceGridProps) {
  const { locale, dict } = useLanguage();
+ const reduceMotion = useReducedMotion();
  const [query, setQuery] = useState("");
  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
  const [showFilters, setShowFilters] = useState(false);
@@ -187,8 +189,17 @@ export default function MarketplaceGrid({
  per costruzione: il server mette qui solo gli agenti abilitati dai
  flag. Non ricalcolare mai la disponibilità dai flag lato client. */}
  <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
- {filteredAvailable.map((agent) => (
- <AgentCard key={agent.slug} agent={agent} available={true} />
+ {filteredAvailable.map((agent, index) => (
+ <motion.div
+ key={agent.slug}
+ initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+ whileInView={{ opacity: 1, y: 0 }}
+ viewport={{ once: true, margin: "-60px" }}
+ transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
+ className="h-full"
+ >
+ <AgentCard agent={agent} available={true} className="h-full" />
+ </motion.div>
  ))}
  </div>
 
@@ -223,13 +234,22 @@ export default function MarketplaceGrid({
  </p>
  ) : (
  <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
- {filteredComingSoon.map((agent) => (
- <AgentCard
+ {filteredComingSoon.map((agent, index) => (
+ <motion.div
  key={agent.slug}
+ initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+ whileInView={{ opacity: 1, y: 0 }}
+ viewport={{ once: true, margin: "-60px" }}
+ transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
+ className="h-full"
+ >
+ <AgentCard
  agent={agent}
  available={comingSoonAccessible}
  comingSoonTag={comingSoonAccessible}
+ className="h-full"
  />
+ </motion.div>
  ))}
  </div>
  )}

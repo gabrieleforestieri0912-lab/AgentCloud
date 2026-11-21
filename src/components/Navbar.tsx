@@ -192,11 +192,13 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
 
  // "Soluzioni" e "Risorse" sono solo trigger del dropdown (href: null): non
  // navigano da nessuna parte, il pannello compare al passaggio del mouse.
+ // Le voci con href portano sempre alla pagina dedicata, mai a un'ancora
+ // della landing: chi clicca vuole il contenuto completo, non una sezione.
  const menuItems: Array<{ key: MenuKey; label: string; href: string | null }> = [
- { key: "marketplace", label: dict.navbar.marketplace, href: "/#agent-store" },
+ { key: "marketplace", label: dict.navbar.marketplace, href: "/agents" },
  { key: "solutions", label: dict.navbar.solutions, href: null },
  { key: "resources", label: dict.navbar.resources.label, href: null },
- { key: "integrations", label: dict.navbar.integrations, href: "/#integrations" },
+ { key: "integrations", label: dict.navbar.integrations, href: "/integrations" },
  ];
  // Le soluzioni NON puntano più a sezioni della home: ogni voce apre la sua
  // pagina dedicata e completa (vedi lib/i18n/solutions.ts + /solutions/[slug]).
@@ -264,20 +266,22 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  },
  ];
 
- // Gruppo "Impara": due ancore della home (sezione "come funziona" e FAQ),
- // così non si duplicano /docs e /help già presenti nel gruppo "Risorse".
+ // Gruppo "Impara": pagine dedicate, mai ancore della home. "Come funziona"
+ // apre la pagina del prodotto che racconta il flusso; le FAQ hanno la loro
+ // pagina completa, così non si duplicano /docs e /help già nel gruppo
+ // "Risorse".
  const learnItems = [
  {
  key: "how" as const,
  label: dict.navbar.howLabel,
  text: dict.navbar.howText,
- href: "/#how-it-works",
+ href: "/features/agents",
  },
  {
  key: "faq" as const,
  label: dict.navbar.faqLabel,
  text: dict.navbar.faqText,
- href: "/#faq",
+ href: "/faq",
  },
  ];
 

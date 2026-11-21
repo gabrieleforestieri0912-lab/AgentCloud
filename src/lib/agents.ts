@@ -214,7 +214,7 @@ const SEEDS: AgentSeed[] = [
       "Confirm and book the event",
       "Send the invite with a video link",
     ],
-    accent: "bg-secondary-500",
+    accent: "bg-brand-500",
   },
   {
     slug: "quote-agent",
@@ -400,7 +400,7 @@ const SEEDS: AgentSeed[] = [
       "Compile the executive briefing",
       "Propose priority actions",
     ],
-    accent: "bg-secondary-700",
+    accent: "bg-brand-500",
   },
 
   // ─── Finance, assistant, HR, social, inventory ──────────────────────────────
@@ -433,7 +433,7 @@ const SEEDS: AgentSeed[] = [
       "Prepare payment reminders",
       "Generate the monthly cash report",
     ],
-    accent: "bg-brand-600",
+    accent: "bg-brand-500",
   },
   {
     slug: "personal-assistant",
@@ -464,7 +464,7 @@ const SEEDS: AgentSeed[] = [
       "Optimise the day",
       "Send the morning recap",
     ],
-    accent: "bg-brand-400",
+    accent: "bg-brand-500",
   },
   {
     slug: "hr-recruiter",
@@ -495,7 +495,7 @@ const SEEDS: AgentSeed[] = [
       "Score the fit",
       "Schedule the first interview",
     ],
-    accent: "bg-secondary-500",
+    accent: "bg-brand-500",
   },
   {
     slug: "social-media-agent",
@@ -588,7 +588,7 @@ const SEEDS: AgentSeed[] = [
       "Monitor delivery milestones",
       "Send customer notifications and resolve delays",
     ],
-    accent: "bg-secondary-700",
+    accent: "bg-brand-500",
   },
   {
     slug: "cart-recovery-agent",
@@ -685,7 +685,7 @@ const SEEDS: AgentSeed[] = [
       "Edits land on a feature branch, one confirmation at a time",
       "The agent verifies and opens the pull request",
     ],
-    accent: "bg-slate-500",
+    accent: "bg-brand-500",
   },
   {
     slug: "email-agent",
@@ -716,7 +716,7 @@ const SEEDS: AgentSeed[] = [
       "Draft or reply automatically",
       "Escalate what matters",
     ],
-    accent: "bg-secondary-500",
+    accent: "bg-brand-500",
   },
   {
     slug: "whatsapp-agent",

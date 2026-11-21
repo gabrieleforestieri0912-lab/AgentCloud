@@ -91,7 +91,7 @@ export default function AddToCartButton({
  ) : done ? (
  <Check size={15} className="text-[var(--ink)]" />
  ) : (
- <ShoppingCart size={15} className="transition-transform group-" />
+ <ShoppingCart size={15} className="transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0" />
  )}
  {done ? dict.agentDetail.added : dict.agentDetail.addToCart}
  </button>
