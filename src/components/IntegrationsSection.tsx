@@ -11,7 +11,7 @@
  * `globals.css`, classe `integrations-panel`.
  *
  * La meccanica di scroll è quella di "come funziona": il track è alto
- * `punti × 70vh` e il pannello è `sticky`, così resta fermo mentre i punti
+ * `punti × 70svh` e il pannello è `sticky`, così resta fermo mentre i punti
  * si susseguono.
  */
 import Image from "next/image";
@@ -27,6 +27,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { reveal } from "@/lib/motion";
+import DotGrid from "@/components/decor/DotGrid";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 import { INTEGRATIONS as REGISTRY, type Integration } from "@/lib/integrations";
@@ -85,7 +86,7 @@ export default function IntegrationsSection() {
   const points = ig.points.slice(0, total);
   const reduceMotion = useReducedMotion();
   const stateTransition = {
-    duration: reduceMotion ? 0 : 0.22,
+    duration: reduceMotion ? 0 : 0.18,
     ease: [0.16, 1, 0.3, 1] as const,
   };
 
@@ -169,14 +170,15 @@ export default function IntegrationsSection() {
 
   return (
     <section id="integrations" className="relative isolate">
+      <DotGrid className="-z-10 opacity-30" gap={30} />
       {/* Track: la sua altezza è la corsa dello scroll; il pannello dentro è
      `sticky`, quindi resta fermo mentre i punti si accendono. */}
       <div
         ref={trackRef}
         className="integrations-track relative"
-        style={{ height: `calc(${total} * 70vh)` }}
+        style={{ height: `calc(${total} * 70svh)` }}
       >
-        <div className="integrations-sticky sticky top-0 flex h-dvh items-center overflow-hidden pb-4 pt-18 sm:pb-6 lg:pb-8">
+        <div className="integrations-sticky sticky top-0 flex h-svh items-center overflow-hidden pb-4 pt-18 sm:pb-6 lg:pb-8">
           <div className="mx-auto w-full max-w-294 px-4 sm:px-6 lg:px-8">
             {/* Pannello a tema chiaro: padding e titolo si compattano con l'altezza
      dello schermo (clamp su vh) così il pannello pinnato rientra nella
@@ -201,63 +203,54 @@ export default function IntegrationsSection() {
                     )}
                   </motion.div>
 
-                  {/* I punti si attivano con lo scroll; la descrizione appare solo su quello attivo. */}
+                  {/* I titoli restano fermi; solo la descrizione nello slot riservato cambia. */}
                   <ol className="mt-5 space-y-3 sm:mt-6 sm:space-y-3 lg:mt-6 lg:space-y-3">
                     {points.map((point, idx) => {
                       const isActive = idx === active;
                       return (
-                        <motion.li
+                        <li
                           key={point.title}
-                          layout="position"
-                          transition={{ layout: stateTransition }}
                           aria-current={isActive ? "step" : undefined}
                         >
                           <div className="flex items-baseline gap-3">
-                            <motion.h3
-                              className="text-[15px] font-bold tracking-tight sm:text-lg"
-                              animate={{
-                                opacity: isActive ? 1 : 0.7,
-                                x: isActive || reduceMotion ? 0 : -2,
-                              }}
-                              transition={stateTransition}
-                              style={{ color: "var(--integ-ink)" }}
+                            <h3
+                              className={`text-[15px] font-bold tracking-tight transition-colors duration-200 sm:text-lg ${
+                                isActive ? "text-(--integ-ink)" : "text-(--integ-muted)"
+                              }`}
                             >
                               {point.title}
-                            </motion.h3>
-                          </div>
-
-                          <div className="mt-1.5 sm:mt-2">
-                            <AnimatePresence mode="wait" initial={false}>
-                              {isActive && point.desc && (
-                                <motion.p
-                                  key={point.title}
-                                  initial={{
-                                    opacity: 0,
-                                    y: reduceMotion ? 0 : 5,
-                                  }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  exit={{
-                                    opacity: 0,
-                                    y: reduceMotion ? 0 : -3,
-                                  }}
-                                  transition={stateTransition}
-                                  className="line-clamp-2 text-xs leading-5 sm:text-sm sm:leading-5"
-                                  style={{ color: "var(--integ-muted)" }}
-                                >
-                                  {point.desc}
-                                </motion.p>
-                              )}
-                            </AnimatePresence>
+                            </h3>
                           </div>
                           <StepProgress
                             index={idx}
                             total={total}
                             progress={scrollYProgress}
                           />
-                        </motion.li>
+                        </li>
                       );
                     })}
                   </ol>
+                  <div
+                    className="relative mt-3 min-h-10 sm:min-h-11"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  >
+                    <AnimatePresence initial={false}>
+                      {points[active]?.desc && (
+                        <motion.p
+                          key={points[active].title}
+                          initial={{ opacity: 0, y: reduceMotion ? 0 : 3 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: reduceMotion ? 0 : -3 }}
+                          transition={stateTransition}
+                          className="absolute inset-x-0 top-0 line-clamp-2 text-xs leading-5 sm:text-sm sm:leading-5"
+                          style={{ color: "var(--integ-muted)" }}
+                        >
+                          {points[active].desc}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </div>
 
                 {/* Colonna di destra: le app del punto attivo hanno una superficie chiara
@@ -277,7 +270,7 @@ export default function IntegrationsSection() {
                           <li key="center" className="min-h-0 min-w-0">
                             <span
                               title="AgentCloud"
-                              className="flex aspect-square h-full w-full items-center justify-center rounded-xl border border-sky-200/50 bg-linear-to-br from-sky-300 to-blue-400 shadow-[0_12px_30px_-16px_rgba(80,150,255,0.9)] sm:rounded-2xl"
+                              className="flex aspect-square h-full w-full items-center justify-center rounded-xl border border-blue-300 bg-blue-600 sm:rounded-2xl"
                             >
                               <Image
                                 src="/agentcloud-transparent.png"
@@ -299,8 +292,8 @@ export default function IntegrationsSection() {
                           <li key="security" className="min-h-0 min-w-0">
                             <span
                               title={points[total - 1]?.title}
-                              className={`flex aspect-square h-full w-full items-center justify-center rounded-xl border transition-all duration-500 sm:rounded-2xl ${
-                                lit ? "scale-[1.03]" : "opacity-70"
+                              className={`flex aspect-square h-full w-full items-center justify-center rounded-xl border transition-[opacity,background-color,border-color] duration-300 sm:rounded-2xl ${
+                                lit ? "" : "opacity-70"
                               }`}
                               style={{
                                 backgroundColor: lit
@@ -309,9 +302,6 @@ export default function IntegrationsSection() {
                                 borderColor: lit
                                   ? "var(--integ-tile-lit-border)"
                                   : "var(--integ-tile-border)",
-                                boxShadow: lit
-                                  ? "var(--integ-tile-lit-shadow)"
-                                  : undefined,
                               }}
                             >
                               <LockKeyhole
@@ -330,8 +320,8 @@ export default function IntegrationsSection() {
                         <li key={integration.brand} className="min-h-0 min-w-0">
                           <span
                             title={integration.name}
-                            className={`flex aspect-square h-full w-full items-center justify-center rounded-xl border p-px transition-all duration-500 sm:rounded-2xl ${
-                              lit ? "scale-[1.03]" : "opacity-70"
+                            className={`flex aspect-square h-full w-full items-center justify-center rounded-xl border p-px transition-[opacity,background-color,border-color] duration-300 sm:rounded-2xl ${
+                              lit ? "" : "opacity-70"
                             }`}
                             style={{
                               backgroundColor: lit
@@ -340,9 +330,6 @@ export default function IntegrationsSection() {
                               borderColor: lit
                                 ? "var(--integ-tile-lit-border)"
                                 : "var(--integ-tile-border)",
-                              boxShadow: lit
-                                ? "var(--integ-tile-lit-shadow)"
-                                : undefined,
                             }}
                           >
                             <span
@@ -394,7 +381,7 @@ function StepProgress({
       style={{ backgroundColor: "var(--integ-line)" }}
     >
       <motion.div
-        className="h-full w-full origin-left rounded-full bg-linear-to-r from-[#78b4ff] via-[#a18cff] to-[#e295ff]"
+        className="h-full w-full origin-left rounded-full bg-brand-500"
         style={{ scaleX }}
       />
     </div>

@@ -1,6 +1,7 @@
 import { FREE_TIER, GROWTH, SCALE, STARTER, type Plan as BillingPlan } from "./plans";
 
 export type PlanId = "free" | "basic" | "pro" | "max";
+export type PlanBadge = "mostPopular" | "bestValue";
 export type ComparisonValue = boolean | number | string;
 
 export type Plan = {
@@ -10,7 +11,7 @@ export type Plan = {
   priceYearly: number;
   annualDiscount: number;
   highlighted?: boolean;
-  badge?: "mostChosen";
+  badge?: PlanBadge;
   ctaKey: "startFree" | "choosePlan";
   ctaHref: string;
   features: string[];
@@ -20,6 +21,7 @@ const checkoutPlan = (
   id: Exclude<PlanId, "free">,
   plan: BillingPlan,
   features: string[],
+  badge?: Plan["badge"],
 ): Plan => ({
   id,
   billingPlanId: plan.id,
@@ -29,7 +31,7 @@ const checkoutPlan = (
     (1 - plan.priceYearly / (plan.priceMonthly * 12)) * 100,
   ),
   highlighted: plan.highlight,
-  badge: plan.highlight ? "mostChosen" : undefined,
+  badge,
   ctaKey: "choosePlan",
   ctaHref: `/api/billing/payment-link?planId=${plan.id}&vertical=store`,
   features,
@@ -48,23 +50,32 @@ export const PLANS: Plan[] = [
   checkoutPlan("basic", STARTER, [
     "agents3",
     "credits1000",
-    "webChatEmail",
+    "webChat",
+    "emailChannel",
     "oneStore",
     "emailSupport",
   ]),
   checkoutPlan("pro", GROWTH, [
     "allCoreAgents",
     "credits5000",
-    "whatsappInstagram",
+    "webChat",
+    "emailChannel",
+    "whatsapp",
+    "instagram",
     "oneStore",
     "prioritySupport",
-  ]),
+  ], "mostPopular"),
   checkoutPlan("max", SCALE, [
+    "allCoreAgents",
     "credits20000",
     "multiStore",
-    "allChannels",
+    "webChat",
+    "emailChannel",
+    "whatsapp",
+    "instagram",
+    "autonomousAgents",
     "dedicatedSla",
-  ]),
+  ], "bestValue"),
 ];
 
 export type ComparisonRow = {

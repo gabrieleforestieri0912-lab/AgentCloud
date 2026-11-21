@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, X } from "lucide-react";
+import { Check, Cloud, Gem, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { reveal } from "@/lib/motion";
 import { COMPARISON, PLANS, type ComparisonRow, type PlanId } from "@/lib/pricing";
@@ -85,18 +85,9 @@ function ComparisonValueDisplay({
     return value ? (
       <span className="inline-flex items-center justify-center">
         <span className="sr-only">{copy.comparisonIncluded}</span>
-        <Check
-          aria-hidden="true"
-          size={18}
-          strokeWidth={2.5}
-          className={
-            planId === "max"
-              ? "text-purple-500"
-              : planId === "pro"
-                ? "text-brand-500"
-                : "text-[var(--ink)]"
-          }
-        />
+        <span className={`pricing-comparison-check pricing-comparison-check--${planId}`}>
+          <Check aria-hidden="true" size={13} strokeWidth={2.8} />
+        </span>
       </span>
     ) : (
       <span className="inline-flex items-center justify-center">
@@ -132,16 +123,9 @@ function ComparisonValueDisplay({
  */
 export function PricingPlans({
   className = "",
-  decor = false,
   includeComparison = false,
 }: {
   className?: string;
-  /**
-   * Monta le decorazioni della landing (anello sfumato e alone sul piano in
-   * evidenza). Il popup dentro la piattaforma riusa questo componente e resta
-   * com'è: le decorazioni sono opt-in, non cambiano l'aspetto del dialog.
-   */
-  decor?: boolean;
   includeComparison?: boolean;
 }) {
   const { locale } = useLanguage();
@@ -218,19 +202,15 @@ export function PricingPlans({
                   : "border-line-soft"
               }`}
             >
-              {/* Anello sfumato del piano in evidenza: solo sul bordo (mask a
-                  1px), niente alone dietro la card. */}
-              {decor && highlighted && (
-                <span aria-hidden="true" className="decor-plan-ring" />
-              )}
               {plan.badge && (
-                <span
-                  className={`absolute -top-3 start-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-bold text-[var(--ink)] ${
-                    color === "magenta" ? "bg-black/20 ring-1 ring-white/15" : "bg-brand-500"
-                  }`}
-                >
-                  {copy.badgeMostChosen}
-                </span>
+                <div className={`pricing-plan-badge pricing-plan-badge--${color}`}>
+                  {plan.badge === "bestValue" ? (
+                    <Gem aria-hidden="true" size={14} strokeWidth={2.2} />
+                  ) : (
+                    <Cloud aria-hidden="true" size={14} strokeWidth={2.2} />
+                  )}
+                  <span>{copy.planBadges[plan.badge]}</span>
+                </div>
               )}
               <h3 className="text-lg font-bold text-[var(--ink)]">
                 {copy.planNames[plan.id]}
@@ -402,15 +382,15 @@ export function PricingPlans({
             tabIndex={0}
             role="group"
             aria-label={copy.comparisonTitle}
-            className="hidden overflow-x-auto rounded-2xl border border-line surface-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:block"
+            className="hidden overflow-x-visible rounded-2xl border border-line surface-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:block"
           >
-            <table className="w-full min-w-[760px] border-collapse text-sm">
+            <table className="pricing-comparison-table w-full min-w-[700px] text-sm">
               <caption className="sr-only">{copy.comparisonTitle}</caption>
               <thead>
                 <tr>
                   <th
                     scope="col"
-                    className="w-[180px] border-b border-line px-5 py-5 text-start font-semibold text-[var(--ink-muted)] sm:w-[30%]"
+                    className="pricing-comparison-sticky w-[180px] border-b border-line px-5 py-5 text-start font-semibold text-[var(--ink-muted)] sm:w-[30%]"
                   >
                     {copy.comparisonFeatureColumn}
                   </th>
@@ -418,15 +398,9 @@ export function PricingPlans({
                     <th
                       key={plan.id}
                       scope="col"
-                      className={`w-[145px] border-b border-line px-4 py-5 text-center sm:w-[17.5%] ${
-                        plan.id === "pro"
-                          ? "bg-brand-500/10"
-                          : plan.id === "max"
-                            ? "bg-purple-500/10"
-                            : ""
-                      }`}
+                      className={`pricing-comparison-sticky pricing-comparison-column pricing-comparison-column--${plan.id} w-[145px] border-b border-line px-4 py-4 text-center sm:w-[17.5%]`}
                     >
-                      <span className="block font-bold text-[var(--ink)]">
+                      <span className={`pricing-comparison-plan-label pricing-comparison-plan-label--${plan.id}`}>
                         {copy.planNames[plan.id]}
                       </span>
                       <span className="mt-1 block text-xs font-medium text-[var(--ink-muted)]">
@@ -463,17 +437,10 @@ export function PricingPlans({
                       </span>
                     </th>
                     {PLANS.map((plan) => {
-                      const columnTone =
-                        plan.id === "pro"
-                          ? "bg-brand-500/5"
-                          : plan.id === "max"
-                            ? "bg-purple-500/5"
-                            : "";
-
                       return (
                         <td
                           key={plan.id}
-                          className={`border-b border-line px-4 py-4 text-center align-middle text-[var(--ink-quiet)] ${columnTone}`}
+                          className={`pricing-comparison-column pricing-comparison-column--${plan.id} border-b border-line px-4 py-4 text-center align-middle text-[var(--ink-quiet)]`}
                         >
                           <ComparisonValueDisplay
                             row={row}
@@ -537,11 +504,8 @@ export function PricingPlans({
 export default function PricingSection() {
   return (
     <section id="pricing" className="relative isolate overflow-hidden py-20 sm:py-24">
-      {/* Sfumatura appena percepibile: la sezione si stacca dal bianco/nero
-          senza raggi né bordi. Assoluta, quindi non muove nulla. */}
-      <div aria-hidden="true" className="decor-wash absolute inset-0" />
       <div className="relative z-content">
-        <PricingPlans decor includeComparison />
+        <PricingPlans includeComparison />
       </div>
     </section>
   );

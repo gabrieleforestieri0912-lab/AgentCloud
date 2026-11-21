@@ -418,17 +418,14 @@
 }
 
 .hero-section {
-  background-color: #000000;
-  --decor-glow: rgba(3, 139, 254, 0.22);
-  --decor-glow-soft: rgba(3, 139, 254, 0.1);
-  --decor-glow-cyan: rgba(0, 204, 255, 0.16);
-  --decor-dot: rgba(3, 139, 254, 0.38);
-  --decor-link: rgba(3, 139, 254, 0.34);
-  --decor-node: rgba(46, 163, 255, 0.72);
-  --decor-node-lit: #2ea3ff;
-  --ink: #ffffff;
-  --ink-muted: rgba(255, 255, 255, 0.82);
-  --ink-faint: rgba(255, 255, 255, 0.66);
+  background-color: #ffffff;
+  --decor-dot: rgba(31, 41, 55, 0.08);
+  --decor-link: rgba(31, 41, 55, 0.12);
+  --decor-node: rgba(31, 41, 55, 0.2);
+  --decor-node-lit: #1f4fe0;
+  --ink: #1f2937;
+  --ink-muted: #4a4a4a;
+  --ink-faint: #666666;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -563,6 +560,113 @@ html.light .o3d-button.o3d-button:hover {
 .pricing-plan-card--magenta {
   --o3d-card-face: linear-gradient(180deg, #8052dc 0%, #6139b8 100%);
   --o3d-card-wall: #48298c;
+}
+.pricing-plan-badge {
+  position: absolute;
+  z-index: 1;
+  top: -1.75rem;
+  inset-inline: 0;
+  display: flex;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 1rem 1rem 0 0;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.pricing-plan-badge--azure {
+  background: #1f4fe0;
+}
+.pricing-plan-badge--magenta {
+  background: #48298c;
+}
+.pricing-comparison-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.pricing-comparison-sticky {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 20;
+  background-color: var(--surface);
+}
+.pricing-comparison-plan-label {
+  display: inline-flex;
+  min-width: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.3rem 0.8rem;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pricing-comparison-plan-label--free {
+  background: #e8edf4;
+  color: #354052;
+}
+.pricing-comparison-plan-label--basic {
+  background: linear-gradient(135deg, #374151, #111827);
+}
+.pricing-comparison-plan-label--pro {
+  background: linear-gradient(135deg, #4385f5, #2460d5);
+}
+.pricing-comparison-plan-label--max {
+  background: linear-gradient(120deg, #397fe8, #963db2);
+}
+.pricing-comparison-column {
+  background-color: var(--surface);
+}
+.pricing-comparison-column--pro {
+  background-color: color-mix(in srgb, #3677e8 9%, var(--surface));
+  border-inline: 1px solid color-mix(in srgb, #3677e8 20%, transparent);
+}
+.pricing-comparison-column--max {
+  background-color: color-mix(in srgb, #8b5bd4 9%, var(--surface));
+  border-inline: 1px solid color-mix(in srgb, #8b5bd4 20%, transparent);
+}
+thead .pricing-comparison-column--pro,
+thead .pricing-comparison-column--max {
+  border-top: 1px solid;
+  border-start-start-radius: 1rem;
+  border-start-end-radius: 1rem;
+}
+thead .pricing-comparison-column--pro {
+  border-top-color: color-mix(in srgb, #3677e8 30%, transparent);
+}
+thead .pricing-comparison-column--max {
+  border-top-color: color-mix(in srgb, #8b5bd4 30%, transparent);
+}
+tbody tr:last-child .pricing-comparison-column--pro,
+tbody tr:last-child .pricing-comparison-column--max {
+  border-end-start-radius: 1rem;
+  border-end-end-radius: 1rem;
+}
+.pricing-comparison-check {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  border-radius: 9999px;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.24);
+}
+.pricing-comparison-check--free,
+.pricing-comparison-check--basic {
+  background: linear-gradient(145deg, #475569, #1f2937);
+}
+.pricing-comparison-check--pro {
+  background: linear-gradient(145deg, #4a8df8, #1555d8);
+}
+.pricing-comparison-check--max {
+  background: linear-gradient(145deg, #9b65dc, #7d3cb5);
 }
 .pricing-plan-card .o3d-button {
   color: #ffffff !important;
@@ -862,21 +966,8 @@ html.light body {
 }
 
 /* ── Page-level gradient backgrounds — chiaro con riflesso azzurro ── */
-html.light .dark-gradient-main,
-html.light .hero-section {
+html.light .dark-gradient-main {
   background: linear-gradient(170deg, #f6f7fb 0%, #eef0f5 42%, #f4f5f9 100%) !important;
-}
-html.light .hero-section {
-  --decor-glow: rgba(31, 79, 224, 0.16);
-  --decor-glow-soft: rgba(31, 79, 224, 0.08);
-  --decor-glow-cyan: rgba(0, 164, 201, 0.08);
-  --decor-dot: rgba(31, 79, 224, 0.13);
-  --decor-link: rgba(31, 79, 224, 0.2);
-  --decor-node: rgba(31, 79, 224, 0.46);
-  --decor-node-lit: #1f4fe0;
-  --ink: var(--ac-ink);
-  --ink-muted: var(--ac-muted);
-  --ink-faint: var(--ac-muted-2);
 }
 html.light .dark-gradient-cta {
   background: linear-gradient(135deg, #eef0f5 0%, #f7f8fb 52%, #eceef4 100%) !important;
@@ -2022,8 +2113,7 @@ html.light {
 }
 
 /* ── Sezione integrazioni ──────────────────────────────────────────────────
-   I token del pannello controllano testo, superfici e motivo del logo.
-   Il pannello è a tema chiaro su ogni tema della pagina. */
+   I token del pannello controllano testo, superfici e motivo del logo. */
 .integrations-panel {
   --integ-bg: #f6f8fb;
   --integ-ink: #111111;
@@ -2034,11 +2124,9 @@ html.light {
   --integ-wall-bg: #ffffff;
   --integ-tile-bg: rgba(255, 255, 255, 0.75);
   --integ-tile-border: rgba(47, 51, 64, 0.12);
-  /* Tile accesa: bianco pieno, bordo azzurro e ombra morbida, così si
-     stacca dal muro senza aloni. */
+  /* Tile attiva: bianco pieno e bordo brand, senza effetti luminosi. */
   --integ-tile-lit-bg: #ffffff;
   --integ-tile-lit-border: color-mix(in srgb, var(--color-brand-500) 45%, transparent);
-  --integ-tile-lit-shadow: 0 10px 26px -16px rgba(3, 139, 254, 0.55);
   --integ-tile-lit-inner: rgba(3, 139, 254, 0.05);
   --integ-logo-dim: 0.32;
   --decor-link: rgba(47, 51, 64, 0.1);
@@ -2375,7 +2463,6 @@ html.light {
    mai rubare un click a una CTA. */
 .decor-dots,
 .decor-mesh,
-.decor-wash,
 .decor-band,
 .decor-spot,
 .decor-grain {
@@ -2425,44 +2512,6 @@ html.light {
     linear-gradient(180deg, var(--decor-surface-a) 0%, var(--decor-surface-b) 100%);
 }
 
-/* Lavaggio verticale appena percettibile (prezzi): nessun raggio, solo una
-   superficie leggermente tinta che sale dal centro e si spegne ai bordi. */
-.decor-wash {
-  pointer-events: none;
-  background-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--decor-surface-a) 58%,
-    transparent 100%
-  );
-}
-
-/* Piano in evidenza: anello sfumato di 1px sul bordo e alone morbido dietro.
-   L'anello si disegna con un gradiente mascherato al solo bordo (`content-box`),
-   così non è un bordo solido ma una luce che gira attorno alla card. */
-.decor-plan-ring {
-  pointer-events: none;
-  position: absolute;
-  /* `-1px`: l'anello copre esattamente il bordo da 1px della card. */
-  inset: -1px;
-  border-radius: 1rem;
-  padding: 1px;
-  background: linear-gradient(
-    155deg,
-    color-mix(in srgb, var(--color-brand-400) 75%, transparent),
-    transparent 52%,
-    color-mix(in srgb, var(--color-brand-500) 45%, transparent)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
 /* Banda CTA scura: nero → blu notte + fascio di luce ciano dall'alto. */
 .decor-band {
   pointer-events: none;
@@ -2485,59 +2534,6 @@ html.light {
 @media (hover: hover) and (pointer: fine) {
   .decor-spot-group:hover .decor-spot {
     opacity: 1;
-  }
-}
-
-/* Glow azzurro + scia che seguono il cursore — solo nella landing.
-   Sopra il contenuto (z 35: sopra le sezioni a 10-30, sotto header 40 e
-   modal 50), così si vede anche sopra le superfici opache delle sezioni;
-   gli alfa restano bassi perché non devono coprire i testi. Compare al
-   primo movimento del puntatore e si spegne quando esce dalla finestra. */
-.landing-cursor-glow {
-  position: fixed;
-  inset: 0;
-  z-index: 35;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.landing-cursor-glow.is-visible {
-  opacity: 1;
-}
-/* Alone principale: segue il cursore sul piano. Il raggio è piccolo volutamente:
-   deve leggere come un bagliore attorno al puntatore, non come un elemento
-   che il puntatore trascina con sé. */
-.landing-cursor-glow__core {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    250px circle at var(--glow-x, -600px) var(--glow-y, -600px),
-    rgba(3, 139, 254, 0.13),
-    rgba(3, 139, 254, 0.05) 45%,
-    transparent 72%
-  );
-}
-/* Punti della scia: posizionati via transform (compositate), il raggio e
-   l'alfa di ognuno arrivano dall'inline style del componente. */
-.landing-cursor-glow__trail {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  will-change: transform;
-}
-/* Su touch il listener non si monta nemmeno; il layer resta nascosto. */
-@media (hover: none), (pointer: coarse) {
-  .landing-cursor-glow {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .landing-cursor-glow {
-    transition: none;
-  }
-  .landing-cursor-glow__trail {
-    will-change: auto;
   }
 }
 
@@ -2623,6 +2619,10 @@ html.light .landing-page #try-agent .surface-glass-60 {
 html.light .landing-page :is(input, textarea):focus {
   border-color: var(--ac-line) !important;
   box-shadow: none !important;
+}
+.landing-page {
+  background-color: #ffffff;
+  --decor-dot: rgba(31, 41, 55, 0.08);
 }
 
 @keyframes pricing-value-enter {

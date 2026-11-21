@@ -7,7 +7,7 @@ import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import { AVAILABLE_AGENTS } from "@/lib/agents";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
-import { Grain } from "@/components/decor";
+import DotGrid from "@/components/decor/DotGrid";
 import FeaturePreview from "./features/FeaturePreview";
 
 /**
@@ -35,13 +35,9 @@ export default function FeaturesSection() {
  ];
 
  return (
-  <section id="features" className="relative overflow-hidden py-20 sm:py-24">
-   {/* Sfondo alternato della sezione: due gradienti morbidi sopra una
-       superficie appena piu' chiara. E' l'unico "respiro" del ritmo di
-       pagina tra la hero e la banda scura finale. */}
-   <div aria-hidden="true" className="decor-mesh absolute inset-0" />
-   <Grain />
-   <div className="relative z-content mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
+ <section id="features" className="relative overflow-hidden py-20 sm:py-24">
+  <DotGrid className="opacity-35" gap={30} />
+  <div className="relative z-content mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
     <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
      <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
       {ft.titleA} {ft.titleB}
@@ -58,12 +54,11 @@ export default function FeaturesSection() {
       return (
        <motion.div
         key={f.title}
-        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-neutral-900 to-neutral-950 p-5 transition hover:border-brand-500/40 sm:p-6 ${
+        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line surface-base p-5 transition hover:border-brand-500/40 sm:p-6 ${
          large ? "sm:col-span-2" : ""
         } ${SPANS[idx] ?? ""}`}
         {...reveal(10, 0.35)}
        >
-        <div className="absolute -end-8 -top-8 h-24 w-24 rounded-full bg-brand-500/10 blur-2xl transition group-hover:bg-brand-500/20" />
         <div className="relative flex items-start justify-between gap-3">
          <p className="text-lg font-bold text-[var(--ink)]">{f.title}</p>
          {!large && (

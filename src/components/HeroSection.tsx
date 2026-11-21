@@ -31,13 +31,7 @@ import type { ChatAttachment } from "@/lib/chat-attachments";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 import { landingChatUrl } from "@/lib/landing-chat";
-import {
- ChipField,
- CircuitLines,
- DotGrid,
- GlowOrb,
- Grain,
-} from "@/components/decor";
+import { CircuitLines, DotGrid } from "@/components/decor";
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -547,22 +541,8 @@ export default function HeroSection() {
  }
  `}</style>
 
- {/* ── Decorazioni di sfondo ──
- Dietro al contenuto (che è `relative z-10`): alone azzurro dietro il
- titolo, alone ciano in basso a sinistra, griglia di puntini sfumata e
- chip di vetro ai lati. Il motivo a circuito parte dalla casella di
- input (montato più sotto, dentro al suo wrapper) e la grana chiude lo
- strato. Nessun elemento qui riceve click. */}
- <GlowOrb
- className="start-1/2 top-[30%] h-[520px] w-[820px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-80"
- />
- <GlowOrb
- tone="cyan"
- className="start-[4%] top-[66%] hidden h-[320px] w-[320px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-70 lg:block"
- />
- <DotGrid className="inset-0 h-[78%]" gap={26} />
- <ChipField />
- <Grain />
+ {/* Puntini leggeri sul fondo bianco: nessun alone o elemento che segue il cursore. */}
+ <DotGrid className="inset-0 h-[78%] opacity-40" gap={28} />
 
  {/* (hairline rimossa: decorazione non necessaria) */}
 

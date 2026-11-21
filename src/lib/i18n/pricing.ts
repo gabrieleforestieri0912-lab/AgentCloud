@@ -1,4 +1,4 @@
-import type { PlanId } from "../pricing";
+import type { PlanBadge, PlanId } from "../pricing";
 
 export type PricingCopy = {
   badge: string;
@@ -11,7 +11,7 @@ export type PricingCopy = {
   perMonth: string;
   billedAnnually: string;
   contactUs: string;
-  badgeMostChosen: string;
+  planBadges: Record<PlanBadge, string>;
   planNames: Record<PlanId, string>;
   planDescriptions: Record<PlanId, string>;
   cta: Record<string, string>;
@@ -47,7 +47,10 @@ const IT: PricingCopy = {
   perMonth: "/mese",
   billedAnnually: "fatturato annualmente",
   contactUs: "Contattaci",
-  badgeMostChosen: "Consigliato",
+  planBadges: {
+    mostPopular: "Più popolare",
+    bestValue: "Best value",
+  },
   planNames: {
     free: "Free",
     basic: "Basic",
@@ -71,18 +74,19 @@ const IT: PricingCopy = {
     communitySupport: "Supporto community",
     agents3: "3 agenti a scelta del verticale",
     credits1000: "1.000 crediti al mese",
-    webChatEmail: "Canali Web Chat ed Email",
-    oneStore: "1 negozio",
+    emailChannel: "Canale Email",
+    oneStore: "Collega 1 negozio",
     emailSupport: "Supporto via email",
-    allCoreAgents: "Tutti gli agenti core del verticale",
+    allCoreAgents: "Tutti gli agenti core",
     credits5000: "5.000 crediti al mese",
-    whatsappInstagram: "Canali WhatsApp e Instagram",
+    whatsapp: "Canale WhatsApp",
+    instagram: "Canale Instagram",
     prioritySupport: "Supporto prioritario",
     bothVerticals: "Più negozi e canali",
     credits20000: "20.000 crediti al mese",
-    multiStore: "Più negozi e canali",
-    allChannels: "Web Chat, Email, WhatsApp e Instagram",
-    dedicatedSla: "Agenti autonomi e SLA dedicato",
+    multiStore: "Negozi illimitati",
+    autonomousAgents: "Agenti autonomi",
+    dedicatedSla: "SLA dedicato",
   },
   comparisonTitle: "Confronta i piani",
   comparisonSubtitle:
@@ -173,7 +177,10 @@ const EN: PricingCopy = {
   perMonth: "/month",
   billedAnnually: "billed annually",
   contactUs: "Contact us",
-  badgeMostChosen: "Recommended",
+  planBadges: {
+    mostPopular: "Most popular",
+    bestValue: "Best value",
+  },
   planNames: {
     free: "Free",
     basic: "Basic",
@@ -197,18 +204,19 @@ const EN: PricingCopy = {
     communitySupport: "Community support",
     agents3: "3 agents of your choice in one vertical",
     credits1000: "1,000 credits per month",
-    webChatEmail: "Web Chat and Email channels",
-    oneStore: "1 store",
+    emailChannel: "Email channel",
+    oneStore: "Connect 1 store",
     emailSupport: "Email support",
-    allCoreAgents: "All core agents in one vertical",
+    allCoreAgents: "All core agents",
     credits5000: "5,000 credits per month",
-    whatsappInstagram: "WhatsApp and Instagram channels",
+    whatsapp: "WhatsApp channel",
+    instagram: "Instagram channel",
     prioritySupport: "Priority support",
     bothVerticals: "Multiple stores and channels",
     credits20000: "20,000 credits per month",
-    multiStore: "Multiple stores and channels",
-    allChannels: "Web Chat, Email, WhatsApp, and Instagram",
-    dedicatedSla: "Autonomous agents and a dedicated SLA",
+    multiStore: "Unlimited stores",
+    autonomousAgents: "Autonomous agents",
+    dedicatedSla: "Dedicated SLA",
   },
   comparisonTitle: "Compare plans",
   comparisonSubtitle:
