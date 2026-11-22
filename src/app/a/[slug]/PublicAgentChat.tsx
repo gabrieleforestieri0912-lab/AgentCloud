@@ -412,7 +412,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <button
  key={prompt}
  onClick={() => void sendMessage(prompt)}
- className="text-start rounded-xl border border-line-hair surface-raised px-4 py-3 text-sm font-semibold text-[var(--ink-emphasis)] hover:border-brand-500/30 hover:surface-hover-sunken transition-colors"
+ className="text-start rounded-xl border border-line-hair surface-raised px-4 py-3 text-sm font-semibold text-[var(--ink)] hover:border-brand-500/30 hover:surface-hover-sunken transition-colors"
  >
  <span className="flex items-center gap-2">
  <MessageSquare size={13} className="text-brand-400 shrink-0" />
@@ -475,7 +475,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  {enrichment.transcript.slice(0, 2).map((turn, i) => (
  <div key={i} className={`flex gap-2 ${turn.role === "user" ? "justify-end" : ""}`}>
  <div
- className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "surface-sunken border border-line-hair text-[var(--ink-emphasis)] rounded-bl-md"}`}
+ className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${turn.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-br-md" : "surface-sunken border border-line-hair text-[var(--ink)] rounded-bl-md"}`}
  >
  {turn.text}
  {turn.meta && <p className="mt-1 font-mono text-[11px] opacity-60">↳ {turn.meta}</p>}
@@ -520,7 +520,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  )}
  <div
- className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "surface-sunken border border-line-hair text-[var(--ink-emphasis)] rounded-2xl rounded-bl-md"}`}
+ className={`px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "user" ? "bg-brand-500 text-[var(--ink)] rounded-2xl rounded-br-md shadow-lg shadow-brand-500/20" : "surface-sunken border border-line-hair text-[var(--ink)] rounded-2xl rounded-bl-md"}`}
  >
  {msg.content ? (
  msg.role === "assistant" ? (

@@ -127,7 +127,7 @@ export default async function SharedChatPage({
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
  ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-line-hair"
- : "text-[var(--ink-emphasis)]"
+ : "text-[var(--ink)]"
  }`}
  >
  {msg.role === "assistant" ? <MarkdownText text={msg.content} /> : msg.content}

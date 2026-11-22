@@ -668,7 +668,7 @@ export default function HeroSection() {
  className={`max-w-[80%] text-sm leading-relaxed ${
  msg.role === "user"
  ? "text-white font-medium whitespace-pre-wrap"
- : "text-[var(--ink-emphasis)]"
+ : "text-[var(--ink)]"
  }`}
  >
  {msg.role === "assistant" ? (

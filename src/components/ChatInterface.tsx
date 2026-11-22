@@ -4685,7 +4685,7 @@ export default function ChatInterface({
  />
  )}
  <span className="min-w-0 text-start">
- <span className="block truncate font-bold text-[var(--ink-emphasis)]">
+ <span className="block truncate font-bold text-[var(--ink)]">
  {msg.addedAgent
  ? t(dict.chat.agentJoinedTitle, { name: toName })
  : t(dict.chat.nowChattingWith, { name: toName })}
@@ -4749,7 +4749,7 @@ export default function ChatInterface({
  className={`px-3.5 py-2.5 text-sm leading-relaxed ${
  msg.role === "user"
  ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-line backdrop-blur-md"
- : "text-[var(--ink-emphasis)]"
+ : "text-[var(--ink)]"
  }`}
  >
  {msg.role === "assistant" ? (

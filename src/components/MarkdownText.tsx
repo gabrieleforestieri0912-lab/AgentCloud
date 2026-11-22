@@ -66,7 +66,7 @@ export function Inline({ segments }: { segments: InlineSegment[] }) {
  return (
  <code
  key={i}
- className="rounded surface-tint-soft px-1 py-0.5 text-[0.85em] text-brand-200"
+ className="rounded surface-tint-soft px-1 py-0.5 text-[0.85em] text-[var(--ink)]"
  >
  {seg.value}
  </code>
@@ -339,7 +339,7 @@ function CodeBlock({
  </div>
  <pre
  ref={preRef}
- className="min-w-0 flex-1 overflow-x-auto px-3 py-2.5 text-xs leading-relaxed text-brand-100"
+ className="min-w-0 flex-1 overflow-x-auto px-3 py-2.5 text-xs leading-relaxed text-[var(--ink)]"
  >
  {html !== null ? (
  <code className="hljs" dangerouslySetInnerHTML={{ __html: html }} />
@@ -430,7 +430,7 @@ function Block({
  <td
  key={c}
  style={{ textAlign: aligns[c] ?? "left" }}
- className={`border-b border-line-hair px-3 py-2 text-[var(--ink-emphasis)] last:border-b-0 ${alignCls(aligns[c] ?? "left")}`}
+ className={`border-b border-line-hair px-3 py-2 text-[var(--ink)] last:border-b-0 ${alignCls(aligns[c] ?? "left")}`}
  >
  <Inline segments={cell} />
  </td>
@@ -457,7 +457,7 @@ function Block({
  <div className="my-1.5 space-y-1 first:mt-0 last:mb-0">
  {block.items.map((item, i) => (
  <div key={i} className="flex gap-2">
- <span className="shrink-0 font-bold text-brand-400">
+ <span className="shrink-0 font-bold text-[var(--ink)]">
  {item.marker}
  </span>
  <span className="min-w-0 flex-1">

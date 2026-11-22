@@ -112,7 +112,7 @@ function ToolStepRow({ step }: { step: AgentStep }) {
  onClick={() => hasDetail && setOpen((v) => !v)}
  aria-expanded={hasDetail ? open : undefined}
  className={`min-w-0 flex-1 truncate text-start text-[13px] font-semibold ${
- step.status === "failed" ? "text-red-300" : "text-[var(--ink-emphasis)]"
+ step.status === "failed" ? "text-red-300" : "text-[var(--ink)]"
  } ${hasDetail ? "cursor-pointer hover:text-white" : "cursor-default"}`}
  >
  <Inline segments={parseInline(step.label)} />
