@@ -554,12 +554,12 @@ html.light .o3d-button.o3d-button:hover {
   --o3d-card-wall: #080808;
 }
 .pricing-plan-card--azure {
-  --o3d-card-face: linear-gradient(180deg, #2b65ee 0%, #1f4fe0 100%);
+  --o3d-card-face: linear-gradient(180deg, #2ea3ff 0%, #038bfe 100%);
   --o3d-card-wall: #026fcb;
 }
 .pricing-plan-card--magenta {
-  --o3d-card-face: linear-gradient(180deg, #8052dc 0%, #6139b8 100%);
-  --o3d-card-wall: #48298c;
+  --o3d-card-face: linear-gradient(180deg, #f05ab7 0%, #d52d91 100%);
+  --o3d-card-wall: #681044;
 }
 .pricing-plan-badge {
   position: absolute;
@@ -577,10 +577,10 @@ html.light .o3d-button.o3d-button:hover {
   font-weight: 700;
 }
 .pricing-plan-badge--azure {
-  background: #1f4fe0;
+  background: #038bfe;
 }
 .pricing-plan-badge--magenta {
-  background: #48298c;
+  background: #681044;
 }
 .pricing-comparison-table {
   border-collapse: separate;
@@ -612,21 +612,21 @@ html.light .o3d-button.o3d-button:hover {
   background: linear-gradient(135deg, #374151, #111827);
 }
 .pricing-comparison-plan-label--pro {
-  background: linear-gradient(135deg, #4385f5, #2460d5);
+  background: linear-gradient(135deg, #2ea3ff, #038bfe);
 }
 .pricing-comparison-plan-label--max {
-  background: linear-gradient(120deg, #397fe8, #963db2);
+  background: linear-gradient(120deg, #f05ab7, #d52d91);
 }
 .pricing-comparison-column {
   background-color: var(--surface);
 }
 .pricing-comparison-column--pro {
-  background-color: color-mix(in srgb, #3677e8 9%, var(--surface));
-  border-inline: 1px solid color-mix(in srgb, #3677e8 20%, transparent);
+  background-color: color-mix(in srgb, #038bfe 9%, var(--surface));
+  border-inline: 1px solid color-mix(in srgb, #038bfe 20%, transparent);
 }
 .pricing-comparison-column--max {
-  background-color: color-mix(in srgb, #8b5bd4 9%, var(--surface));
-  border-inline: 1px solid color-mix(in srgb, #8b5bd4 20%, transparent);
+  background-color: color-mix(in srgb, #d52d91 9%, var(--surface));
+  border-inline: 1px solid color-mix(in srgb, #d52d91 20%, transparent);
 }
 thead .pricing-comparison-column--pro,
 thead .pricing-comparison-column--max {
@@ -635,10 +635,10 @@ thead .pricing-comparison-column--max {
   border-start-end-radius: 1rem;
 }
 thead .pricing-comparison-column--pro {
-  border-top-color: color-mix(in srgb, #3677e8 30%, transparent);
+  border-top-color: color-mix(in srgb, #038bfe 30%, transparent);
 }
 thead .pricing-comparison-column--max {
-  border-top-color: color-mix(in srgb, #8b5bd4 30%, transparent);
+  border-top-color: color-mix(in srgb, #d52d91 30%, transparent);
 }
 tbody tr:last-child .pricing-comparison-column--pro,
 tbody tr:last-child .pricing-comparison-column--max {
@@ -663,10 +663,10 @@ tbody tr:last-child .pricing-comparison-column--max {
   background: linear-gradient(145deg, #475569, #1f2937);
 }
 .pricing-comparison-check--pro {
-  background: linear-gradient(145deg, #4a8df8, #1555d8);
+  background: linear-gradient(145deg, #2ea3ff, #038bfe);
 }
 .pricing-comparison-check--max {
-  background: linear-gradient(145deg, #9b65dc, #7d3cb5);
+  background: linear-gradient(145deg, #f05ab7, #d52d91);
 }
 .pricing-plan-card .o3d-button {
   color: #ffffff !important;
