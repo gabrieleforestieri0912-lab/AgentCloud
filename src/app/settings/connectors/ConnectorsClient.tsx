@@ -82,6 +82,18 @@ export default function ConnectorsClient() {
                             : `Collegato · ${c?.scopes.length ?? 0} permessi`
                           : "Non collegato"}
                       </p>
+                      {connected && c?.scopes && c.scopes.length > 0 && (
+                        <details className="mt-1">
+                          <summary className="cursor-pointer text-[10px] text-[var(--ink-faint)]">
+                            Vedi permessi
+                          </summary>
+                          <ul className="mt-1 list-disc pl-4 text-[10px] text-[var(--ink-muted)]">
+                            {c.scopes.map((s) => (
+                              <li key={s}>{s}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
