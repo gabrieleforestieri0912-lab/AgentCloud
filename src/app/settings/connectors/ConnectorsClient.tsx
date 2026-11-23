@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Loader2, Link2, Unlink, RefreshCw, CheckCircle2, AlertTriangle } from "lucide-react";
+import { listProviders } from "@/lib/connectors/providers";
+
+type Conn = {
+  provider: string;
+  status: "active" | "needs_reauth" | "revoked";
+  scopes: string[];
+  connected: boolean;
+};
+
+export default function ConnectorsClient() {
+  const [conns, setConns] = useState<Conn[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  async function load() {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/connectors");
+      if (res.ok) {
+        const json = await res.json();
+        setConns(json.connections ?? []);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  async function connect(provider: string) {
+    setBusy(provider);
+    window.location.href = `/api/connectors/${provider}/start`;
+  }
+
+  async function disconnect(provider: string) {
+    setBusy(provider);
+    await fetch(`/api/connectors/${provider}/disconnect`, { method: "POST" });
+    await load();
+    setBusy(null);
+  }
+
+  const providers = listProviders();
+
+  return (
+    <main className="min-h-dvh surface-base px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-2xl font-bold text-[var(--ink)]">Connettori</h1>
+        <p className="mt-2 text-sm text-[var(--ink-muted)]">
+          Collega un servizio una sola volta: resterai connesso finché il provider non invalida la connessione.
+        </p>
+
+        {loading ? (
+          <div className="mt-8 flex items-center gap-2 text-[var(--ink-muted)]">
+            <Loader2 size={16} className="animate-spin" /> Caricamento…
+          </div>
+        ) : (
+          <ul className="mt-8 space-y-3">
+            {providers.map((p) => {
+              const c = conns.find((x) => x.provider === p.id);
+              const connected = !!c?.connected;
+              const needsReauth = c?.status === "needs_reauth";
+              return (
+                <li
+                  key={p.id}
+                  className="flex items-center justify-between gap-4 rounded-2xl border border-line-hair surface-raised p-4"
+                >
+                  <div className="flex items-center gap-3">
+                    <Link2 size={18} className="text-brand-400" />
+                    <div>
+                      <p className="text-sm font-bold text-[var(--ink)]">{p.name}</p>
+                      <p className="text-xs text-[var(--ink-muted)]">
+                        {connected
+                          ? needsReauth
+                            ? "Da ricollegare"
+                            : `Collegato · ${c?.scopes.length ?? 0} permessi`
+                          : "Non collegato"}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {connected && needsReauth && (
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-400">
+                        <AlertTriangle size={12} /> Ricollega
+                      </span>
+                    )}
+                    {connected && !needsReauth && (
+                      <CheckCircle2 size={16} className="text-emerald-400" />
+                    )}
+                    {connected ? (
+                      <button
+                        type="button"
+                        disabled={busy === p.id}
+                        onClick={() => (needsReauth ? connect(p.id) : disconnect(p.id))}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line-soft px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:opacity-50"
+                      >
+                        {busy === p.id ? <Loader2 size={12} className="animate-spin" /> : needsReauth ? <RefreshCw size={12} /> : <Unlink size={12} />}
+                        {needsReauth ? "Ricollega" : "Disconnetti"}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={busy === p.id}
+                        onClick={() => connect(p.id)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-50"
+                      >
+                        {busy === p.id ? <Loader2 size={12} className="animate-spin" /> : <Link2 size={12} />}
+                        Collega
+                      </button>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </main>
+  );
+}
