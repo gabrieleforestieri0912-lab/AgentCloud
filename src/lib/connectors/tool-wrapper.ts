@@ -3,6 +3,10 @@ import { getProvider } from "./providers";
 import { ReauthRequired, RateLimited } from "./types";
 import { writeAuditLog } from "./connections";
 
+export type ToolResult =
+  | { ok: true; accessToken: string; scopes: string[] }
+  | { ok: false; code: "reauth_required" | "rate_limited" | "permission_denied" | "unknown"; message: string; retryAfterSeconds?: number };
+
 const TIMEOUT_MS = 30_000;
 
 export function markUntrusted(content: string): string {
