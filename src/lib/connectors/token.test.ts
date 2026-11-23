@@ -1,0 +1,74 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+vi.mock("./connections", () => ({
+  getConnectorConnection: vi.fn(),
+  updateConnectorTokens: vi.fn(),
+  markNeedsReauth: vi.fn(),
+}));
+
+import { getValidAccessToken } from "./token";
+import * as conn from "./connections";
+
+describe("getValidAccessToken", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("returns cached token when not expired", async () => {
+    (conn.getConnectorConnection as any).mockResolvedValue({
+      userId: "u1",
+      provider: "google",
+      accessToken: "acc",
+      refreshToken: "ref",
+      scopes: ["s"],
+      expiresAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+      status: "active",
+      enabledForChat: true,
+    });
+    const r = await getValidAccessToken("u1", "google", async () => null);
+    expect(r.accessToken).toBe("acc");
+    expect(conn.updateConnectorTokens).not.toHaveBeenCalled();
+  });
+
+  it("refreshes when expired and updates tokens", async () => {
+    (conn.getConnectorConnection as any).mockResolvedValue({
+      userId: "u1",
+      provider: "google",
+      accessToken: "old",
+      refreshToken: "ref",
+      scopes: ["s"],
+      expiresAt: new Date(Date.now() - 1000).toISOString(),
+      status: "active",
+      enabledForChat: true,
+    });
+    const refreshFn = vi.fn(async () => ({
+      accessToken: "new",
+      expiresAt: new Date(Date.now() + 3600 * 1000).toISOString(),
+      refreshToken: "newref",
+    }));
+    const r = await getValidAccessToken("u1", "google", refreshFn);
+    expect(r.accessToken).toBe("new");
+    expect(conn.updateConnectorTokens).toHaveBeenCalled();
+  });
+
+  it("marks needs_reauth when refresh returns null", async () => {
+    (conn.getConnectorConnection as any).mockResolvedValue({
+      userId: "u1",
+      provider: "google",
+      accessToken: "old",
+      refreshToken: "ref",
+      scopes: ["s"],
+      expiresAt: new Date(Date.now() - 1000).toISOString(),
+      status: "active",
+      enabledForChat: true,
+    });
+    const refreshFn = vi.fn(async () => null);
+    await expect(getValidAccessToken("u1", "google", refreshFn)).rejects.toThrow();
+    expect(conn.markNeedsReauth).toHaveBeenCalled();
+  });
+
+  it("throws ReauthRequired when connection missing", async () => {
+    (conn.getConnectorConnection as any).mockResolvedValue(null);
+    const err = await getValidAccessToken("u1", "google", async () => null).catch((e) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(err.name).toBe("ReauthRequired");
+  });
+});
