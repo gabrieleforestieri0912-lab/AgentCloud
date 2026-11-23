@@ -59,6 +59,7 @@ import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import { chatChipsFor, type ChatChip } from "@/lib/i18n/chat-chips";
 import MarkdownText, { type CodeCommentPayload } from "./MarkdownText";
+import ConnectorReauthBanner from "./ConnectorReauthBanner";
 import VoiceInput from "./VoiceInput";
 import InlineConnectCard from "@/components/InlineConnectCard";
 import InlineCartCard from "@/components/InlineCartCard";
@@ -187,6 +188,9 @@ type LocalMessage = {
  systemKind?: "agent-switch";
  // Cambio agente: da dove si proviene (per il testo "da X a Y").
  switchFromSlug?: string;
+  // Connettore che richiede riautenticazione (token OAuth scaduto/revocato):
+  // la UI mostra un banner con pulsante Ricollega.
+  reauthProvider?: string;
  switchFromName?: string;
  // Divisore di ENTRATA in collaborazione ("+" nel selettore): cambia solo
  // la frase di accompagnamento, il layout resta quello del cambio.
@@ -4797,6 +4801,7 @@ export default function ChatInterface({
  return (
  <>
  {isLive && <WorkingIndicator label={runningStep.label} />}
+  {msg.reauthProvider && <ConnectorReauthBanner provider={msg.reauthProvider} />}
  {steps.length > 0 && <ActivityFeed steps={steps} />}
  {parsedFiles.text && <MarkdownText text={parsedFiles.text} onReply={handleReplyToPhrase} onCodeComment={handleCodeComment} />}
  {cardProvider && (
@@ -5457,3 +5462,4 @@ export default function ChatInterface({
  </div>
  );
 }
+
