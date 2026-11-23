@@ -4,6 +4,8 @@ vi.mock("./connections", () => ({
   getConnectorConnection: vi.fn(),
   updateConnectorTokens: vi.fn(),
   markNeedsReauth: vi.fn(),
+  acquireConnectorLock: vi.fn().mockResolvedValue(true),
+  releaseConnectorLock: vi.fn(),
 }));
 
 import { getValidAccessToken } from "./token";
