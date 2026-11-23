@@ -175,6 +175,51 @@ export async function listConnectorConnections(userId: string): Promise<Connecto
     .filter((c): c is ConnectorConnection => c !== null);
 }
 
+export async function acquireConnectorLock(
+  userId: string,
+  provider: string,
+  ttlSeconds = 30,
+): Promise<boolean> {
+  const client = admin();
+  if (!client) return true; // fail-open in dev
+  const now = new Date();
+  const expires = new Date(now.getTime() + ttlSeconds * 1000).toISOString();
+  // Prova a inserire; se esiste ed è scaduto, aggiorna; altrimenti conflitto.
+  const { error } = await client.from("connector_locks").insert({
+    user_id: userId,
+    provider,
+    locked_at: now.toISOString(),
+    expires_at: expires,
+  });
+  if (!error) return true;
+  // conflitto: prova a prendere il lock se scaduto
+  const { data } = await client
+    .from("connector_locks")
+    .select("expires_at")
+    .eq("user_id", userId)
+    .eq("provider", provider)
+    .maybeSingle();
+  if (data && new Date(data.expires_at).getTime() < now.getTime()) {
+    const { error: upErr } = await client
+      .from("connector_locks")
+      .update({ locked_at: now.toISOString(), expires_at: expires })
+      .eq("user_id", userId)
+      .eq("provider", provider)
+      .lt("expires_at", now.toISOString());
+    return !upErr;
+  }
+  return false;
+}
+
+export async function releaseConnectorLock(userId: string, provider: string): Promise<void> {
+  const client = admin();
+  if (!client) return;
+  await client
+    .from("connector_locks")
+    .delete()
+    .eq("user_id", userId)
+    .eq("provider", provider);
+}
 export async function writeAuditLog(opts: {
   userId: string;
   tenantId?: string | null;

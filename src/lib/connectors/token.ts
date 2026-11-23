@@ -48,8 +48,28 @@ export async function getValidAccessToken(
   let accessToken = conn.accessToken;
 
   if (shouldRefresh(conn.expiresAt) && conn.refreshToken) {
-    const refreshed = await refreshWithRetry(conn.refreshToken, refreshFn);
+    // Acquisisci lock per evitare refresh paralleli (rotazione refresh token).
+    const { acquireConnectorLock, releaseConnectorLock } = await import("./connections");
+    const gotLock = await acquireConnectorLock(userId, provider);
+    if (!gotLock) {
+      // Un'altra richiesta sta rinnovando: attendi brevemente e rileggi.
+      await new Promise((r) => setTimeout(r, 500));
+      const fresh = await getConnectorConnection(userId, provider);
+      if (fresh && !shouldRefresh(fresh.expiresAt)) {
+        return { accessToken: fresh.accessToken, provider, scopes: fresh.scopes };
+      }
+    }
+    // Rileggi dopo il lock: potrebbe essere già rinnovato.
+    const afterLock = await getConnectorConnection(userId, provider);
+    if (afterLock && !shouldRefresh(afterLock.expiresAt)) {
+      await releaseConnectorLock(userId, provider);
+      return { accessToken: afterLock.accessToken, provider, scopes: afterLock.scopes };
+    }
+    const current = afterLock ?? conn;
+
+    const refreshed = await refreshWithRetry(current.refreshToken!, refreshFn);
     if (!refreshed) {
+      await releaseConnectorLock(userId, provider);
       await markNeedsReauth(userId, provider, "invalid_grant or refresh failed");
       throw new ReauthRequired(provider);
     }
@@ -59,8 +79,9 @@ export async function getValidAccessToken(
       provider,
       accessToken: refreshed.accessToken,
       expiresAt: refreshed.expiresAt,
-      refreshToken: refreshed.refreshToken ?? conn.refreshToken,
+      refreshToken: refreshed.refreshToken ?? current.refreshToken,
     });
+    await releaseConnectorLock(userId, provider);
   }
 
   return { accessToken, provider, scopes: conn.scopes };
