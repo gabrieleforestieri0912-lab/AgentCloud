@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getProvider } from "@/lib/connectors/providers";
 import { getConnectorConnection, deleteConnectorConnection } from "@/lib/connectors/connections";
 import { writeAuditLog } from "@/lib/connectors/connections";
+import { checkCsrf } from "@/lib/connectors/csrf";
 
 export const runtime = "nodejs";
 
@@ -10,6 +11,9 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ provider: string }> },
 ) {
+  if (!checkCsrf(req)) {
+    return NextResponse.json({ error: "csrf" }, { status: 403 });
+  }
   const { provider: providerId } = await params;
   const provider = getProvider(providerId);
   if (!provider) return NextResponse.json({ error: "unknown provider" }, { status: 404 });
