@@ -3,9 +3,11 @@ import { getProvider } from "./providers";
 import { ReauthRequired, RateLimited } from "./types";
 import { writeAuditLog } from "./connections";
 
-export type ToolResult =
-  | { ok: true; accessToken: string; scopes: string[] }
-  | { ok: false; code: "reauth_required" | "rate_limited" | "permission_denied" | "unknown"; message: string; retryAfterSeconds?: number };
+const TIMEOUT_MS = 30_000;
+
+export function markUntrusted(content: string): string {
+  return `<untrusted_content source="connector">\n${content}\n</untrusted_content>`;
+}
 
 // Rate limit in-memory per utente+provider (best-effort; in prod usare Redis).
 const buckets = new Map<string, { count: number; resetAt: number }>();
@@ -37,6 +39,10 @@ export async function runWithConnector<T>(
   refreshFn: (refreshToken: string) => Promise<{ accessToken: string; expiresAt: string; refreshToken?: string | null } | null>,
   fn: (accessToken: string) => Promise<T>,
 ): Promise<T | ToolResult> {
+  const conn = await (await import("./connections")).getConnectorConnection(userId, providerId);
+  if (conn && !conn.enabledForChat) {
+    return { ok: false, code: "permission_denied", message: "Connettore disattivato per questa chat." };
+  }
   const rl = checkRateLimit(userId, providerId);
   if (rl) {
     await writeAuditLog({ userId, provider: providerId, action: toolName, toolName, status: "rate_limited" });
@@ -57,7 +63,12 @@ export async function runWithConnector<T>(
   }
 
   try {
-    const result = await fn(token);
+    const result = await Promise.race([
+      fn(token),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("timeout")), TIMEOUT_MS),
+      ),
+    ]);
     await writeAuditLog({ userId, provider: providerId, action: toolName, toolName, status: "success" });
     return result;
   } catch (e) {

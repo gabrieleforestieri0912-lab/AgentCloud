@@ -9,6 +9,7 @@ type Conn = {
   status: "active" | "needs_reauth" | "revoked";
   scopes: string[];
   connected: boolean;
+  enabledForChat: boolean;
 };
 
 export default function ConnectorsClient() {
@@ -84,6 +85,26 @@ export default function ConnectorsClient() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
+                    {connected && !needsReauth && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const cur = c?.enabledForChat ?? true;
+                          await fetch(`/api/connectors/${p.id}`, {
+                            method: "PATCH",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ enabled: !cur }),
+                          });
+                          await load();
+                        }}
+                        className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${c?.enabledForChat ? "bg-emerald-500" : "bg-neutral-600"}`}
+                        aria-label="Attiva/disattiva per questa chat"
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${c?.enabledForChat ? "translate-x-4" : "translate-x-0.5"}`}
+                        />
+                      </button>
+                    )}
                     {connected && needsReauth && (
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-400">
                         <AlertTriangle size={12} /> Ricollega
