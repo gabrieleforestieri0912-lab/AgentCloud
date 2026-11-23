@@ -75,6 +75,7 @@ import {
  useChatAttachments,
 } from "@/components/ChatAttachments";
 import ChatPlusMenu, { chatPlusMenuLabels } from "@/components/ChatPlusMenu";
+import { chatAttachPopupLabels, type RecentAttachFile } from "@/components/ChatAttachPopup";
 import ChatModelPicker from "@/components/ChatModelPicker";
 import type { ReasoningEffort } from "@/lib/llm/reasoning";
 import {
@@ -365,6 +366,7 @@ export default function ChatInterface({
  const { dict, locale } = useLanguage();
  const attachLabels = chatAttachLabels(dict);
  const plusLabels = useMemo(() => chatPlusMenuLabels(dict), [dict]);
+ const attachPopupLbl = useMemo(() => chatAttachPopupLabels(dict), [dict]);
  const attach = useChatAttachments();
  // ── Modalità Ghost (chat incognito) ──────────────────────────────────────
  // `isGhostMode` è lo stato globale (volatile) della modalità; la conversazione
@@ -518,6 +520,30 @@ export default function ChatInterface({
  for (const f of m.files) {
  if (!f.versions || f.versions.length === 0) continue;
  out.push({ convId: c.id, convTitle: c.title, slug: f.slug, name: f.title || f.name });
+ }
+ }
+ }
+ return out;
+ }, [conversations]);
+
+ // Allegati recenti per il popup "Carica o aggiungi file": ultime versioni
+ // degli artefatti generati, uno per slug (i più recenti vengono prima).
+ const attachRecentFiles = useMemo(() => {
+ const seen = new Set<string>();
+ const out: RecentAttachFile[] = [];
+ for (const c of conversations) {
+ if (c.deleted_at) continue;
+ for (const m of c.messages) {
+ if (m.role !== "assistant" || !m.files) continue;
+ for (const f of m.files) {
+ if (!f.versions || f.versions.length === 0 || seen.has(f.slug)) continue;
+ seen.add(f.slug);
+ out.push({
+ slug: f.slug,
+ name: f.title || f.name || "file",
+ content: f.versions[f.versions.length - 1].content,
+ });
+ if (out.length >= 5) return out;
  }
  }
  }
@@ -3367,6 +3393,8 @@ export default function ChatInterface({
  <div className="flex items-center gap-1 pb-1">
  <ChatPlusMenu
  labels={plusLabels}
+ attachLabels={attachPopupLbl}
+ recentFiles={attachRecentFiles}
  disabled={isTyping}
  onFiles={(files) => attach.addFiles(files, attachLabels)}
  onScreenshot={(file) => attach.addFiles([file], attachLabels)}

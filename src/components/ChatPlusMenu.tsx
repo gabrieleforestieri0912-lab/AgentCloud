@@ -33,6 +33,7 @@ import {
 import type { GithubRepoLink } from "@/lib/github-repos";
 import { parseGithubRepoInput } from "@/lib/github-repos";
 import { CHAT_ATTACH_ACCEPT } from "@/lib/chat-attachments";
+import ChatAttachPopup, { type AttachPopupLabels, type RecentAttachFile } from "./ChatAttachPopup";
 
 export type PlusMenuLabels = {
  aria: string;
@@ -97,9 +98,13 @@ type ConnectorSummary = { provider: string; label: string };
 
 type ChatPlusMenuProps = {
  labels: PlusMenuLabels;
+ /** Etichette del popup "Carica o aggiungi file". */
+ attachLabels: AttachPopupLabels;
+ /** Artefatti recenti mostrati nel popup allegati. */
+ recentFiles: RecentAttachFile[];
  disabled?: boolean;
- /** File scelti dall'utente (dal selettore file o da Ctrl+U). */
- onFiles: (files: FileList | null) => void;
+ /** File scelti dall'utente (picker, popup allegati o Ctrl+U). */
+ onFiles: (files: FileList | File[] | null) => void;
  /** Aggiunge uno screenshot catturato come allegato. */
  onScreenshot: (file: File) => void;
  projects: { id: string; name: string }[];
@@ -254,6 +259,8 @@ function MenuPanel({
 
 export default function ChatPlusMenu({
  labels,
+ attachLabels,
+ recentFiles,
  disabled,
  onFiles,
  onScreenshot,
@@ -269,6 +276,8 @@ export default function ChatPlusMenu({
  onToggleWebSearch,
 }: ChatPlusMenuProps) {
  const [open, setOpen] = useState(false);
+ // Il popup allegati sostituisce il menu dentro lo stesso contenitore.
+ const [attachOpen, setAttachOpen] = useState(false);
  const [notice, setNotice] = useState<string | null>(null);
  const [skills, setSkills] = useState<SkillSummary[] | null>(null);
  const [plugins, setPlugins] = useState<PluginSummary[] | null>(null);
@@ -283,14 +292,20 @@ export default function ChatPlusMenu({
  fileInputRef.current?.click();
  }, []);
 
+ // Chiude menu E popup (stesso gestore per Esc, click-fuori e varie uscite).
+ const close = useCallback(() => {
+ setOpen(false);
+ setAttachOpen(false);
+ }, []);
+
  // Chiude il menu cliccando fuori o premendo Esc.
  useEffect(() => {
  if (!open) return;
  const onDown = (e: MouseEvent) => {
- if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+ if (rootRef.current && !rootRef.current.contains(e.target as Node)) close();
  };
  const onKey = (e: KeyboardEvent) => {
- if (e.key === "Escape") setOpen(false);
+ if (e.key === "Escape") close();
  };
  document.addEventListener("mousedown", onDown);
  document.addEventListener("keydown", onKey);
@@ -298,9 +313,9 @@ export default function ChatPlusMenu({
  document.removeEventListener("mousedown", onDown);
  document.removeEventListener("keydown", onKey);
  };
- }, [open]);
+ }, [open, close]);
 
- // Ctrl+U (Ctrl+Shift+U su mac) apre il selettore file da qualunque punto.
+ // Ctrl+U (Ctrl+Shift+U su mac) apre il popup allegati da qualunque punto.
  useEffect(() => {
  const onKey = (e: KeyboardEvent) => {
  if (!(e.ctrlKey || e.metaKey)) return;
@@ -309,11 +324,12 @@ export default function ChatPlusMenu({
  const target = e.target as HTMLElement | null;
  if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
  e.preventDefault();
- openFilePicker();
+ setOpen(true);
+ setAttachOpen(true);
  };
  document.addEventListener("keydown", onKey);
  return () => document.removeEventListener("keydown", onKey);
- }, [openFilePicker]);
+ }, []);
 
  // Dati caricati pigramente: solo quando il ramo del menu viene aperto.
  useEffect(() => {
@@ -385,7 +401,8 @@ export default function ChatPlusMenu({
  label: labels.attach,
  icon: <Paperclip size={15} />,
  hint: labels.attachShortcut,
- onSelect: openFilePicker,
+ keepOpen: true,
+ onSelect: () => setAttachOpen(true),
  },
  {
  type: "action",
@@ -608,7 +625,7 @@ export default function ChatPlusMenu({
  <button
  type="button"
  disabled={disabled}
- onClick={() => setOpen((v) => !v)}
+ onClick={() => (open ? close() : setOpen(true))}
  aria-label={labels.aria}
  title={labels.aria}
  aria-haspopup="menu"
@@ -620,7 +637,20 @@ export default function ChatPlusMenu({
 
  {open && (
  <div className="absolute bottom-full start-0 z-header mb-2 max-w-[calc(100vw-2rem)]">
- {repoFormOpen ? (
+ {attachOpen ? (
+ <ChatAttachPopup
+ labels={attachLabels}
+ recentFiles={recentFiles}
+ onPickComputer={() => {
+ openFilePicker();
+ close();
+ }}
+ onAttach={(files) => {
+ onFiles(files);
+ close();
+ }}
+ />
+ ) : repoFormOpen ? (
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).
  <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-line surface-glass-95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
@@ -668,7 +698,7 @@ export default function ChatPlusMenu({
  </div>
  </div>
  ) : (
- <MenuPanel items={items} onClose={() => setOpen(false)} />
+ <MenuPanel items={items} onClose={close} />
  )}
  {notice && <p className="mt-2 w-[min(20rem,calc(100vw-2rem))] text-[11px] text-amber-400">{notice}</p>}
  </div>
