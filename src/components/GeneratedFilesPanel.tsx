@@ -372,7 +372,10 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  }, [agentSlug]);
 
  useEffect(() => {
+ // Init in microtask: niente setState sincrono dentro l'effetto.
+ queueMicrotask(() => {
  void load();
+ });
  }, [load]);
 
  const visible = useMemo(() => (rows ?? []).filter((r) => withinRange(r.created_at, range)), [rows, range]);

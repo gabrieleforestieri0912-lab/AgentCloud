@@ -31,12 +31,15 @@ export default function ConnectorsClient() {
   }
 
   useEffect(() => {
-    load();
+    // Init in microtask: niente setState sincrono dentro l'effetto.
+    queueMicrotask(() => {
+      void load();
+    });
   }, []);
 
   async function connect(provider: string) {
     setBusy(provider);
-    window.location.href = `/api/connectors/${provider}/start`;
+    window.location.assign(`/api/connectors/${provider}/start`);
   }
 
   async function disconnect(provider: string) {

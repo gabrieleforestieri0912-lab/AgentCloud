@@ -21,8 +21,11 @@ export default function DocSearchModal({
  if (isOpen) {
  setTimeout(() => inputRef.current?.focus(), 50);
  } else {
+ // Reset in microtask: niente setState sincrono dentro l'effetto.
+ queueMicrotask(() => {
  setQuery("");
  setResults([]);
+ });
  }
  }, [isOpen]);
 

@@ -22,12 +22,16 @@ export default function SetupReminder({ show }: { show: boolean }) {
  const [seen, setSeen] = useState(false);
 
  useEffect(() => {
+ // Init in microtask: niente setState sincrono dentro l'effetto. L'init
+ // resta post-idratazione: sessionStorage sul server non esiste.
+ queueMicrotask(() => {
  setMounted(true);
  try {
  setSeen(sessionStorage.getItem(REMINDER_SEEN_KEY) === "1");
  } catch {
  // Storage non disponibile: resta visibile finché non lo chiudi qui.
  }
+ });
  }, []);
 
  function dismiss() {

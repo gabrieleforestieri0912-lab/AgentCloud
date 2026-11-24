@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
   FileCheck2,
@@ -160,12 +161,12 @@ export default function SkillUploader({ signedIn, dict, locale, agents }: Props)
             {dict.createSkillBody}
           </p>
         </div>
-        <a
+        <Link
           href="/docs/skills"
           className="inline-flex items-center gap-1.5 rounded-full border border-line surface-sunken px-3.5 py-1.5 text-xs font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
         >
           {dict.templateDownload}
-        </a>
+        </Link>
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={dict.createSkillTitle}>

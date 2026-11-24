@@ -140,7 +140,10 @@ export default function HeroSection() {
  const prompts = dict.hero.placeholderPrompts;
  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
  if (reducedMotion.matches) {
+ // Init in microtask: niente setState sincrono dentro l'effetto.
+ queueMicrotask(() => {
  setAnimatedPlaceholder(prompts[0] ?? dict.hero.placeholderEmpty);
+ });
  return;
  }
 
@@ -193,7 +196,10 @@ export default function HeroSection() {
  timer = setTimeout(tick, 300);
  };
 
+ // Init in microtask: niente setState sincrono dentro l'effetto.
+ queueMicrotask(() => {
  setAnimatedPlaceholder("");
+ });
  timer = setTimeout(tick, 300);
  return () => clearTimeout(timer);
  }, [
