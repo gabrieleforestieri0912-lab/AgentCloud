@@ -191,7 +191,7 @@ export default function TryAgentSection() {
          placeholder={ta.placeholder}
          rows={1}
          wrapperClassName="w-full"
-         className="leading-[26px] font-medium pt-1 pb-2 text-[15px] sm:text-[16px]"
+         className="no-focus-ring leading-[26px] font-medium pt-1 pb-2 text-[15px] sm:text-[16px]"
          style={{ minHeight: "80px", maxHeight: "180px" }}
         />
 

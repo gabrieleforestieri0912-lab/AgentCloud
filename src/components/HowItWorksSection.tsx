@@ -1,12 +1,12 @@
 "use client";
 /**
- * Come funziona — quattro passi, una barra verticale che si riempie.
+ * Come funziona — quattro passi, una barra orizzontale che si riempie.
  *
  * Il blocco resta fermo al centro dello schermo mentre la pagina scorre
- * (track alto `steps × 70vh`, pannello `sticky`). A sinistra un'unica barra
- * verticale si riempie dall'alto verso il basso con lo scroll, attraversando
- * un nodo per passo; a destra restano sempre in vista l'immagine del passo
- * attivo, il suo titolo e il suo testo.
+ * (track alto `steps × 70vh`, pannello `sticky`). In alto una barra orizzontale
+ * si riempie da sinistra a destra con lo scroll, attraversando un nodo per
+ * passo; sotto restano sempre in vista l'immagine del passo attivo, il suo
+ * titolo e il suo testo.
  *
  * Le immagini si aggiungono senza toccare il codice: basta mettere i file in
  * `public/how-it-works/step-1.webp` … `step-4.webp` (uno per passo, nell'ordine
@@ -126,21 +126,29 @@ export default function HowItWorksSection() {
     setActive((prev) => (prev === next ? prev : next));
   });
 
+  const scrollToStep = (idx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const range = track.offsetHeight - window.innerHeight;
+    const top = track.offsetTop + (idx / Math.max(1, total - 1)) * range;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
   return (
     <section id="how-it-works" className="py-16 sm:py-20">
       <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <motion.div className="mx-auto max-w-3xl" {...reveal(16, 0.5)}>
-          <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
+          <h2 className="text-balance text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
             {hw.titleA} {hw.titleB}
           </h2>
-          <p className="mt-4 text-base leading-7 text-[var(--ink-muted)]">
+          <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-[var(--ink-muted)]">
             {hw.subtitle}
           </p>
         </motion.div>
       </div>
 
       {/* Track: la sua altezza è la corsa dello scroll; il figlio sticky è la
-          vista che resta ferma mentre la barra verticale si riempie. */}
+          vista che resta ferma mentre la barra orizzontale si riempie. */}
       <div
         ref={trackRef}
         className="relative mt-10 sm:mt-12"
@@ -148,142 +156,141 @@ export default function HowItWorksSection() {
       >
         <div className="sticky top-0 flex h-dvh items-center overflow-hidden pt-16 pb-4 sm:pb-6">
           <div className="mx-auto w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
-              {/* Barra verticale unica: si riempie dall'alto verso il basso
-                  per tutta la corsa dello scroll, con un nodo per passo. */}
-              <div className="relative h-[clamp(170px,25vh,280px)] w-full sm:h-[clamp(220px,30vh,360px)] lg:h-[min(56vh,460px)]">
-                <div
-                  aria-hidden
-                  className="absolute left-2 top-0 h-full w-[3px] -translate-x-1/2 rounded-full surface-tint-soft"
-                />
-                <motion.div
-                  aria-hidden
-                  className="absolute left-2 top-0 h-full w-[3px] origin-top -translate-x-1/2 rounded-full bg-brand-500"
-                  style={{ scaleY: scrollYProgress }}
-                />
-                <ol className="relative h-full">
-                  {hw.steps.map((s, idx) => {
-                    const isActive = idx === active;
-                    const lit = idx <= active;
-                    return (
-                      <li
-                        key={s.title}
-                        aria-current={isActive ? "step" : undefined}
-                        className="absolute left-0 flex -translate-y-1/2 items-center gap-3"
-                        style={{
-                          top: `${total > 1 ? (idx / (total - 1)) * 100 : 0}%`,
-                        }}
+            {/* Barra orizzontale: si riempie da sinistra a destra con lo scroll. */}
+            <div className="relative mx-auto mb-8 w-full max-w-4xl px-4 sm:mb-10 sm:px-0">
+              <div
+                aria-hidden
+                className="absolute left-4 right-4 top-2 h-[3px] -translate-y-1/2 rounded-full surface-tint-soft sm:left-0 sm:right-0"
+              />
+              <motion.div
+                aria-hidden
+                className="absolute left-4 right-4 top-2 h-[3px] origin-left -translate-y-1/2 rounded-full bg-brand-500 sm:left-0 sm:right-0"
+                style={{ scaleX: scrollYProgress }}
+              />
+              <ol className="relative h-14 sm:h-16">
+                {hw.steps.map((s, idx) => {
+                  const isActive = idx === active;
+                  const lit = idx <= active;
+                  const left = total > 1 ? (idx / (total - 1)) * 100 : 0;
+                  return (
+                    <li
+                      key={s.title}
+                      aria-current={isActive ? "step" : undefined}
+                      className="absolute top-0 -translate-x-1/2"
+                      style={{ left: `${left}%` }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => scrollToStep(idx)}
+                        className="flex flex-col items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70"
                       >
                         <span
                           aria-hidden
-                          className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 transition-colors duration-300 ${
+                          className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 transition-all duration-300 ${
                             lit
                               ? "border-brand-400 bg-brand-500"
                               : "border-line surface-base"
-                          }`}
+                          } ${isActive ? "shadow-[0_0_0_4px_rgba(3,139,254,0.18)]" : ""}`}
                         />
-                        <span className="flex min-w-0 flex-col">
-                          <span
-                            className={`text-[11px] font-semibold tabular-nums transition-colors ${
-                              isActive ? "text-brand-400" : "text-neutral-500"
-                            }`}
-                          >
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <span
-                            className={`hidden truncate text-sm font-semibold tracking-tight transition-colors sm:block ${
-                              isActive ? "text-white" : "text-neutral-500"
-                            }`}
-                          >
-                            {s.title}
-                          </span>
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-
-              {/* Pannello destro: immagine, titolo e testo del passo attivo,
-                  sempre in vista. */}
-              <div>
-                <div className="relative h-[clamp(170px,30vh,400px)] w-full overflow-hidden rounded-2xl border border-line surface-base shadow-2xl shadow-black/30">
-                  {hw.steps.map((s, idx) => (
-                    <div
-                      key={s.title}
-                      className={`absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-                        idx === active ? "opacity-100" : "opacity-0"
-                      }`}
-                    >
-                      <StepMock
-                        index={idx}
-                        title={s.title}
-                        demo={demo}
-                        result={hw.demoResult}
-                        agents={pickAgents}
-                      />
-                      {loadedVisuals[idx] && (
-                        // eslint-disable-next-line @next/next/no-img-element -- file aggiunti dall'utente in public/, non ottimizzabili a build time
-                        <img
-                          src={STEP_VISUALS[idx % STEP_VISUALS.length]}
-                          alt={s.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="absolute inset-0 h-full w-full object-cover"
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="relative mt-5 min-h-[7.5rem] sm:mt-6 sm:min-h-[6.5rem]">
-                  {hw.steps.map((s, idx) => {
-                    const desc =
-                      idx === 0
-                        ? t(s.desc, {
-                            count: AVAILABLE_AGENTS.length,
-                            cats: categories,
-                            price: formatAgentPriceRange(locale),
-                          })
-                        : s.desc;
-                    const isActive = idx === active;
-                    return (
-                      <div
-                        key={s.title}
-                        aria-hidden={!isActive}
-                        className={`absolute inset-0 transition-all duration-500 ease-out motion-reduce:transition-none ${
-                          isActive
-                            ? "translate-y-0 opacity-100"
-                            : "pointer-events-none translate-y-2 opacity-0"
-                        }`}
-                      >
-                        <div className="flex items-baseline gap-3">
-                          <span
-                            className={`text-[11px] font-semibold tabular-nums transition-colors ${
-                              isActive ? "text-brand-400" : "text-neutral-600"
-                            }`}
-                          >
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <h3
-                            className={`text-lg font-semibold tracking-tight transition-colors sm:text-xl ${
-                              isActive ? "text-white" : "text-neutral-600"
-                            }`}
-                          >
-                            {s.title}
-                          </h3>
-                        </div>
-                        <p
-                          className={`mt-2 text-sm leading-6 transition-colors sm:mt-3 sm:text-base sm:leading-7 ${
-                            isActive ? "text-[var(--ink-quiet)]" : "text-transparent"
+                        <span
+                          className={`mt-2 text-[11px] font-semibold tabular-nums transition-colors ${
+                            isActive ? "text-brand-400" : "text-neutral-500"
                           }`}
                         >
-                          {desc}
-                        </p>
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                          className={`hidden max-w-[7rem] truncate text-center text-xs font-semibold tracking-tight transition-colors sm:block lg:max-w-[10rem] lg:text-sm ${
+                            isActive ? "text-white" : "text-neutral-500"
+                          }`}
+                        >
+                          {s.title}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            {/* Pannello: immagine, titolo e testo del passo attivo. */}
+            <div className="mx-auto max-w-4xl">
+              <div className="relative h-[clamp(170px,30vh,400px)] w-full overflow-hidden rounded-2xl border border-line bg-[var(--surface-raised)] shadow-xl shadow-black/20">
+                {hw.steps.map((s, idx) => (
+                  <div
+                    key={s.title}
+                    className={`absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+                      idx === active ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <StepMock
+                      index={idx}
+                      title={s.title}
+                      demo={demo}
+                      result={hw.demoResult}
+                      agents={pickAgents}
+                    />
+                    {loadedVisuals[idx] && (
+                      // eslint-disable-next-line @next/next/no-img-element -- file aggiunti dall'utente in public/, non ottimizzabili a build time
+                      <img
+                        src={STEP_VISUALS[idx % STEP_VISUALS.length]}
+                        alt={s.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="relative mt-5 min-h-[7.5rem] sm:mt-6 sm:min-h-[6.5rem]">
+                {hw.steps.map((s, idx) => {
+                  const desc =
+                    idx === 0
+                      ? t(s.desc, {
+                          count: AVAILABLE_AGENTS.length,
+                          cats: categories,
+                          price: formatAgentPriceRange(locale),
+                        })
+                      : s.desc;
+                  const isActive = idx === active;
+                  return (
+                    <div
+                      key={s.title}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 transition-all duration-500 ease-out motion-reduce:transition-none ${
+                        isActive
+                          ? "translate-y-0 opacity-100"
+                          : "pointer-events-none translate-y-2 opacity-0"
+                      }`}
+                    >
+                      <div className="flex items-baseline gap-3">
+                        <span
+                          className={`text-[11px] font-semibold tabular-nums transition-colors ${
+                            isActive ? "text-brand-400" : "text-neutral-600"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <h3
+                          className={`text-lg font-semibold tracking-tight transition-colors sm:text-xl ${
+                            isActive ? "text-white" : "text-neutral-600"
+                          }`}
+                        >
+                          {s.title}
+                        </h3>
                       </div>
-                    );
-                  })}
-                </div>
+                      <p
+                        className={`mt-2 text-sm leading-6 transition-colors sm:mt-3 sm:text-base sm:leading-7 ${
+                          isActive ? "text-[var(--ink-quiet)]" : "text-transparent"
+                        }`}
+                      >
+                        {desc}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -178,6 +178,16 @@ export async function proxy(request: NextRequest) {
   }
 
   // ─── Post-lancio: Rotte protette che richiedono sessione ─
+  const isProtectedPage = [
+    "/account",
+    "/admin",
+    "/cart",
+    "/chat",
+    "/dashboard",
+    "/onboarding",
+    "/settings",
+    "/cli/auth",
+  ].some((p) => pathname === p || pathname.startsWith(p + "/"));
   try {
     const { response, user, supabase } =
       landingStartSession ?? await resolveSession(request);
@@ -189,12 +199,16 @@ export async function proxy(request: NextRequest) {
           { status: 401 },
         );
       }
-      const url = request.nextUrl.clone();
-      url.pathname = "/login";
-      url.search = "";
-      url.hash = "";
-      const redirectRes = NextResponse.redirect(url);
-      return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
+      // Percorsi sconosciuti: passa a Next.js per la 404 invece del login.
+      if (isProtectedPage) {
+        const url = request.nextUrl.clone();
+        url.pathname = "/login";
+        url.search = "";
+        url.hash = "";
+        const redirectRes = NextResponse.redirect(url);
+        return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
+      }
+      return needsCookie ? withLocaleCookie(response, detectedLocale) : response;
     }
 
     // ─── Force Full Auth gate: accounts must complete auth ─
@@ -288,12 +302,16 @@ export async function proxy(request: NextRequest) {
         { status: 401 },
       );
     }
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.search = "";
-    url.hash = "";
-    const redirectRes = NextResponse.redirect(url);
-    return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
+    if (isProtectedPage) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = "";
+      url.hash = "";
+      const redirectRes = NextResponse.redirect(url);
+      return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
+    }
+    const res = NextResponse.next();
+    return needsCookie ? withLocaleCookie(res, detectedLocale) : res;
   }
 }
 

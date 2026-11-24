@@ -1547,6 +1547,13 @@ html.light textarea:focus {
   border-color: var(--ac-azure-line) !important;
   box-shadow: 0 0 0 3px var(--ac-azure-soft) !important;
 }
+/* Composer hero/landing: il riquadro azzurro di focus non deve comparire. */
+html.light .no-focus-ring:focus,
+html.light .no-focus-ring:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
 html.light ::selection {
   background: rgba(3, 139, 254, 0.18);
   color: var(--ac-ink);
