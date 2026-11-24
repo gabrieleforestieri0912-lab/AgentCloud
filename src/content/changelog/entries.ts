@@ -2,6 +2,21 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-24-attach-files-and-drive-documents",
+    date: "November 24, 2026",
+    isoDate: "2026-11-24",
+    title: "Your Recent Files and Google Drive, One Click From the Chat",
+    summary:
+      "The attach button now opens a panel with the files and artifacts you created recently and the documents in your connected Google Drive, so you rarely need to browse your computer.",
+    tags: ["New"],
+    changes: [
+      {
+        text: "The attach button in the chat opens a panel where you can pick your recent files and artifacts or a document from a connected Google Drive, besides uploading from your computer.",
+        tag: "New",
+      },
+    ],
+  },
+  {
     id: "2026-11-18-language-faq-and-honest-pages",
     date: "November 18, 2026",
     isoDate: "2026-11-18",
