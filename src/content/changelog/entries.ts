@@ -2,17 +2,36 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-11-25-setup-on-your-schedule",
+    date: "November 25, 2026",
+    isoDate: "2026-11-25",
+    title: "Set Up on Your Schedule",
+    summary:
+      "The first-run setup no longer holds up the app: leave it whenever you want and pick it up later, with every answer you already gave kept.",
+    tags: ["New"],
+    changes: [
+      {
+        text: "Close the setup and get straight to work. It comes back the next time you open the app, right where you left off, with your answers saved.",
+        tag: "New",
+      },
+    ],
+  },
+  {
     id: "2026-11-24-attach-files-and-drive-documents",
     date: "November 24, 2026",
     isoDate: "2026-11-24",
     title: "Your Recent Files and Google Drive, One Click From the Chat",
     summary:
       "The attach button now opens a panel with the files and artifacts you created recently and the documents in your connected Google Drive, so you rarely need to browse your computer.",
-    tags: ["New"],
+    tags: ["New", "Fixed"],
     changes: [
       {
         text: "The attach button in the chat opens a panel where you can pick your recent files and artifacts or a document from a connected Google Drive, besides uploading from your computer.",
         tag: "New",
+      },
+      {
+        text: "A wrong address now shows a proper \"page not found\" instead of sending you to the login screen.",
+        tag: "Fixed",
       },
     ],
   },
