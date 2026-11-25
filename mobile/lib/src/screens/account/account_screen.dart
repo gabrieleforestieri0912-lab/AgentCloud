@@ -49,7 +49,7 @@ class AccountScreen extends StatelessWidget {
               // una route generata. Apertura diretta della schermata login.
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
               style: ElevatedButton.styleFrom(backgroundColor: AgentCloudTheme.primary, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-              child: const Text('Accedi / Registrati'),
+              child: const Text('Accedi'),
             ),
           const SizedBox(height: 12),
           const Center(child: Text('AgentCloud Mobile v1.0.0 • Flutter', style: TextStyle(color: AgentCloudTheme.textMuted, fontSize: 11))),

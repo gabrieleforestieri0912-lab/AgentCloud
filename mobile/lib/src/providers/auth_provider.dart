@@ -26,18 +26,6 @@ class AuthProvider extends ChangeNotifier {
     });
   }
 
-  Future<void> signIn(String email, String password) async {
-    final res = await _service.signIn(email: email, password: password);
-    _session = res.session;
-    notifyListeners();
-  }
-
-  Future<void> signUp(String email, String password, {String? name}) async {
-    final res = await _service.signUp(email: email, password: password, fullName: name);
-    _session = res.session;
-    notifyListeners();
-  }
-
   Future<void> signOut() async {
     await _service.signOut();
     _session = null;
