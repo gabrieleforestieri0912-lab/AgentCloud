@@ -25,6 +25,7 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { writePreference } from "@/lib/user-preferences";
 import { normalizePatch } from "@/lib/onboarding/schema";
+import { ONBOARDING_DEFER_COOKIE } from "@/lib/onboarding/constants";
 import { PREFERENCE_CHAT_DEFAULT_AGENT } from "@/lib/preference-keys";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
 
@@ -62,6 +63,14 @@ async function upsertProfile(userId: string, email: string | null, fields: Recor
     );
   if (error) console.error("[user/setup] upsert profiles:", error.message);
   return !error;
+}
+
+/** Skip/complete/reset annullano il rimando: senza questa cancellazione il
+ *  cookie resterebbe vivo e, dopo un "Rifai l'onboarding", il guard
+ *  non forzerebbe più nulla. */
+function clearDeferCookie(res: NextResponse): NextResponse {
+  res.cookies.set(ONBOARDING_DEFER_COOKIE, "", { path: "/", maxAge: 0 });
+  return res;
 }
 
 export async function GET() {
@@ -153,7 +162,8 @@ export async function POST(req: Request) {
 
   const saved = await upsertProfile(user.id, user.email ?? null, fields);
   if (!saved) return NextResponse.json({ error: "store_failed" }, { status: 500 });
-  return NextResponse.json({ ok: true });
+  const res = NextResponse.json({ ok: true });
+  return action === "skip" || action === "complete" ? clearDeferCookie(res) : res;
 }
 
 export async function DELETE() {
@@ -168,5 +178,5 @@ export async function DELETE() {
   });
   if (!ok) return NextResponse.json({ error: "store_failed" }, { status: 500 });
   await writePreference(user.id, PREFERENCE_CHAT_DEFAULT_AGENT, "");
-  return NextResponse.json({ ok: true });
+  return clearDeferCookie(NextResponse.json({ ok: true }));
 }

@@ -30,6 +30,7 @@ import {
  GOALS_MAX,
  LANGUAGES,
  OCCUPATIONS,
+ ONBOARDING_DEFER_COOKIE,
  ROLES,
  STUDY_LEVELS,
  TOOLS,
@@ -302,6 +303,26 @@ export default function OnboardingClient({
  // Skip = nessuna risposta, nessun default: server pulisce anche la KV.
  await persist(TOTAL - 1, {}, "skip");
  router.push("/dashboard");
+ }
+
+ /**
+ * "Più tardi": esce senza decidere. Il cookie di sessione dice al proxy di
+ * non forzare il redirect per ora; alla chiusura del browser sparisce e
+ * l'onboarding viene riproposto, riprendendo dal passo salvato.
+ */
+ async function handleDefer() {
+ if (leaving) return;
+ setLeaving("chat");
+ // Salva anche la schermata corrente: il POST ha keepalive e sopravvive
+ // alla navigazione, così nessuna risposta data va persa.
+ void persist(step);
+ try {
+ document.cookie = `${ONBOARDING_DEFER_COOKIE}=1; path=/; samesite=lax`;
+ } catch {
+ // Cookie non scritto: il guard riporta comunque a /onboarding, che è
+ // il comportamento di default — niente di peggio che rivederlo.
+ }
+ router.push(returnTo || "/chat");
  }
 
  function updateAnswers(patch: OnboardingAnswers) {
@@ -757,11 +778,19 @@ export default function OnboardingClient({
  <span className="rounded-lg bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-[var(--ink)]">AC</span>
  AgentCloud
  </span>
- <div className="flex items-center gap-3">
+ <div className="flex flex-wrap items-center justify-end gap-2">
  <span className="hidden text-xs text-[var(--ink-faint)] sm:block" aria-hidden>
  {copy.nav.stepOf(step + 1, TOTAL)}
  </span>
  {step < TOTAL - 1 && (
+ <>
+ <button
+ type="button"
+ onClick={handleDefer}
+ className="rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-hover"
+ >
+ {copy.nav.defer}
+ </button>
  <button
  type="button"
  onClick={handleSkip}
@@ -769,6 +798,7 @@ export default function OnboardingClient({
  >
  {copy.nav.skip}
  </button>
+ </>
  )}
  </div>
  </div>

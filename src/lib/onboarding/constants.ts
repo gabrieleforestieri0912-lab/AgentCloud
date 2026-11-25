@@ -12,6 +12,11 @@
  * già legge; il JSONB `profiles.onboarding` ne tiene una copia per l'export.
  */
 
+/** Cookie di sessione del "rimando": l'utente esce dall'onboarding senza
+ *  decidere e il proxy non lo forza più finché il browser resta aperto. Alla
+ *  chiusura sparisce e l'onboarding viene riproposto al prossimo accesso. */
+export const ONBOARDING_DEFER_COOKIE = "onboarding_deferred";
+
 /** Occupazione (schermata 2, scelta singola). */
 export const OCCUPATIONS = [
   "employee",

@@ -16,6 +16,7 @@ const it = {
   },
   nav: {
     skip: "Preferisco scoprire da solo",
+    defer: "Più tardi",
     back: "Indietro",
     next: "Avanti",
     stepOf: (step: number, total: number) => `Schermata ${step} di ${total}`,
@@ -264,6 +265,7 @@ const en: OnboardingCopy = {
   },
   nav: {
     skip: "I'd rather explore on my own",
+    defer: "Later",
     back: "Back",
     next: "Next",
     stepOf: (step: number, total: number) => `Screen ${step} of ${total}`,

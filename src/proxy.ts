@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isPublicPath } from "@/lib/public-paths";
 import { DEFAULT_LOCALE, detectLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/constants";
 import { ensureAdminRole } from "@/lib/admin-access";
+import { ONBOARDING_DEFER_COOKIE } from "@/lib/onboarding/constants";
 import { SUPABASE_USER_HEADER } from "@/lib/supabase/session-header";
 
 // getDictionary NON viene importato a livello di modulo: pullisce l'intero
@@ -265,6 +266,8 @@ export async function proxy(request: NextRequest) {
         // a /onboarding (i profili esistenti al deploy sono marcati true dalla
         // migrazione: nessuno già attivo viene bloccato). Fail-open su errore
         // di query: niente guardomania che manda in loop la piattaforma.
+        // Il cookie di defer ("Più tardi") tiene il guard spento per la
+        // sessione corrente: è un rimando, non una decisione presa.
         const onboarding = profile as {
           onboarding_decided?: boolean | null;
           onboarding_completed_at?: string | null;
@@ -275,7 +278,8 @@ export async function proxy(request: NextRequest) {
           Boolean(profile) &&
           onboarding?.onboarding_decided === false &&
           !onboarding?.onboarding_completed_at &&
-          !onboarding?.onboarding_skipped;
+          !onboarding?.onboarding_skipped &&
+          !request.cookies.get(ONBOARDING_DEFER_COOKIE);
         if (needsSetup) {
           const url = request.nextUrl.clone();
           url.pathname = "/onboarding";
