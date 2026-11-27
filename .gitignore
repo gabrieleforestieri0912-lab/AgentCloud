@@ -90,3 +90,6 @@ cli/dist/
 # extension build artifacts (unica sorgente = /extension)
 agentcloud-extension/
 extension/dist/
+
+# clone esterno (github.com/lemomo-ai/lemo-opuscar): repo anidata, non entra nel repository
+lemo-opuscar/
