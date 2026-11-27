@@ -17,10 +17,10 @@ function formatPrice(
 ) {
   if (plan.priceMonthly === null) return copy.contactUs;
   const monthly = annual ? plan.priceYearly / 12 : plan.priceMonthly;
-  const formatted = new Intl.NumberFormat(locale === "it" ? "it-IT" : "en-IE", {
-    minimumFractionDigits: Number.isInteger(monthly) ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(monthly);
+  // Formato unificato col punto decimale (€9.99) per coerenza con agents.ts.
+  const formatted = Number.isInteger(monthly)
+    ? monthly.toString()
+    : monthly.toFixed(2);
   return `€${formatted}`;
 }
 
@@ -144,6 +144,9 @@ export function PricingPlans({
         <p className="mt-4 text-base leading-7 text-[var(--ink-muted)]">
           {copy.subtitle}
         </p>
+        <p className="mt-2 text-sm font-medium text-[var(--ink-quiet)]">
+          {copy.creditsExplanation}
+        </p>
       </motion.div>
 
       {/* Toggle Mensile / Annuale */}
@@ -174,13 +177,15 @@ export function PricingPlans({
         <span className={`whitespace-nowrap text-sm font-semibold transition-colors duration-200 ${annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
           {copy.toggleAnnual}
         </span>
-        {annual && (
-          <div className="pricing-value-enter flex basis-full justify-center sm:basis-auto">
-              <span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-700">
-                {copy.save}
-              </span>
-          </div>
-        )}
+        <span
+          className={`rounded-full px-2.5 py-0.5 text-xs font-bold transition-colors ${
+            annual
+              ? "bg-brand-500/15 text-brand-700"
+              : "surface-tint text-[var(--ink-muted)]"
+          }`}
+        >
+          {copy.save}
+        </span>
       </div>
 
       {/* Card */}
@@ -258,6 +263,20 @@ export function PricingPlans({
             </div>
           );
         })}
+      </div>
+
+      {/* Link rimborsi + disdetta in 1 click sotto le card */}
+      <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[var(--ink-muted)]">
+        <Link
+          href="/refunds"
+          className="font-semibold underline underline-offset-4 transition-colors hover:text-[var(--ink)]"
+        >
+          {copy.refundLink}
+        </Link>
+        <span aria-hidden="true" className="text-[var(--ink-faint)]">
+          ·
+        </span>
+        <span className="font-medium">{copy.cancelAnytimeOneClick}</span>
       </div>
 
       {includeComparison && (

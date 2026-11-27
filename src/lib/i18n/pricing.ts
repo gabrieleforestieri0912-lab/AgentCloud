@@ -5,6 +5,7 @@ export type PricingCopy = {
   titleA: string;
   titleB: string;
   subtitle: string;
+  creditsExplanation: string;
   toggleMonthly: string;
   toggleAnnual: string;
   save: string;
@@ -32,6 +33,7 @@ export type PricingCopy = {
   finalCtaPrimary: string;
   finalCtaSecondary: string;
   refundLink: string;
+  cancelAnytimeOneClick: string;
   reassurance: string[];
 };
 
@@ -40,10 +42,12 @@ const IT: PricingCopy = {
   titleA: "Un piano per ogni",
   titleB: "fase del tuo business",
   subtitle:
-    "Inizia gratis, cresci quando serve. Nessuna carta richiesta per il piano Free, disdici quando vuoi.",
+    "Inizia gratis con 14 giorni di prova completa, cresci quando serve. Nessuna carta richiesta, disdici quando vuoi.",
+  creditsExplanation:
+    "1 credito = 1 messaggio dell'agente (esempio: 1.000 crediti ≈ 1.000 risposte ai clienti).",
   toggleMonthly: "Mensile",
   toggleAnnual: "Annuale",
-  save: "Risparmi il 20%",
+  save: "-20%",
   perMonth: "/mese",
   billedAnnually: "fatturato annualmente",
   contactUs: "Contattaci",
@@ -58,7 +62,7 @@ const IT: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Per provare AgentCloud con un agente e 5 messaggi gratuiti al giorno in totale.",
+    free: "Prova completa di 14 giorni con tutte le funzionalità incluse, senza carta.",
     basic: "Per iniziare a delegare le attività del tuo negozio con tre agenti.",
     pro: "Per usare tutti gli agenti core e aggiungere i canali WhatsApp e Instagram.",
     max: "Per gestire più negozi e canali, con SLA dedicato.",
@@ -68,6 +72,10 @@ const IT: PricingCopy = {
     choosePlan: "Scegli il piano",
   },
   features: {
+    trial14Days: "Prova gratuita di 14 giorni",
+    allFeaturesIncluded: "Tutte le funzionalità incluse",
+    noCardRequired: "Nessuna carta di credito richiesta",
+    cancelAnytime: "Disdici quando vuoi in 1 click",
     freeMessages: "5 messaggi gratuiti al giorno in totale",
     agents1: "1 agente incluso",
     webChat: "Canale Web Chat",
@@ -96,7 +104,7 @@ const IT: PricingCopy = {
   comparisonIncluded: "Incluso",
   comparisonNotIncluded: "Non incluso",
   comparisonLabels: {
-    usage: "Messaggi gratuiti / crediti",
+    usage: "Prova / crediti mensili",
     agents: "Agenti inclusi",
     webChat: "Web Chat",
     email: "Email",
@@ -108,7 +116,7 @@ const IT: PricingCopy = {
     support: "Supporto",
   },
   comparisonDescriptions: {
-    usage: "5 messaggi totali al giorno nel Free; crediti mensili nei piani a pagamento.",
+    usage: "14 giorni di prova completa nel Free; crediti mensili nei piani a pagamento.",
     agents: "Agenti utilizzabili nel verticale selezionato.",
     webChat: "Chat AgentCloud integrabile nel tuo sito.",
     email: "Gestione delle conversazioni via email.",
@@ -120,6 +128,7 @@ const IT: PricingCopy = {
     support: "Livello di assistenza incluso.",
   },
   comparisonValues: {
+    trial14Days: "14 giorni (tutto incluso)",
     allCore: "Tutti gli agenti core",
     unlimited: "Illimitati",
     community: "Community",
@@ -133,7 +142,7 @@ const IT: PricingCopy = {
   faq: [
     {
       q: "Posso provare AgentCloud senza carta di credito?",
-      a: "Sì. Il piano Free non richiede carta e resta attivo finché vuoi. Puoi passare a Basic, Pro o Max in qualsiasi momento.",
+      a: "Sì. Il piano Free offre 14 giorni di prova completa senza carta di credito. Puoi passare a Basic, Pro o Max in qualsiasi momento.",
     },
     {
       q: "Come funziona il cambio di piano?",
@@ -158,10 +167,11 @@ const IT: PricingCopy = {
   ],
   finalCtaTitle: "Inizia a delegare oggi",
   finalCtaSubtitle:
-    "Prova AgentCloud gratis con un agente e 5 messaggi al giorno in totale. Nessuna carta, nessun impegno.",
+    "Prova AgentCloud gratis per 14 giorni con tutte le funzionalità incluse. Nessuna carta, nessun impegno.",
   finalCtaPrimary: "Inizia gratis",
   finalCtaSecondary: "Parla con noi",
   refundLink: "Leggi la politica di rimborso",
+  cancelAnytimeOneClick: "Disdici quando vuoi in 1 click",
   reassurance: ["Nessuna carta richiesta", "Disdici quando vuoi", "Supporto in italiano"],
 };
 
@@ -170,10 +180,12 @@ const EN: PricingCopy = {
   titleA: "A plan for every",
   titleB: "stage of your business",
   subtitle:
-    "Start free, upgrade when you need to. No card required for the Free plan, cancel anytime.",
+    "Start free with a 14-day full trial, upgrade when you need to. No card required, cancel anytime.",
+  creditsExplanation:
+    "1 credit = 1 agent message (example: 1,000 credits ≈ 1,000 customer replies).",
   toggleMonthly: "Monthly",
   toggleAnnual: "Annual",
-  save: "Save 20%",
+  save: "-20%",
   perMonth: "/month",
   billedAnnually: "billed annually",
   contactUs: "Contact us",
@@ -188,7 +200,7 @@ const EN: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Try AgentCloud with one agent and 5 free messages per day total.",
+    free: "14-day free trial with all features included, no card required.",
     basic: "Start delegating store tasks with three agents.",
     pro: "Use all core agents and add WhatsApp and Instagram channels.",
     max: "Manage multiple stores and channels, with a dedicated SLA.",
@@ -198,6 +210,10 @@ const EN: PricingCopy = {
     choosePlan: "Choose plan",
   },
   features: {
+    trial14Days: "14-day free trial",
+    allFeaturesIncluded: "All features included",
+    noCardRequired: "No credit card required",
+    cancelAnytime: "Cancel anytime in 1 click",
     freeMessages: "5 free messages per day total",
     agents1: "1 included agent",
     webChat: "Web Chat channel",
@@ -226,7 +242,7 @@ const EN: PricingCopy = {
   comparisonIncluded: "Included",
   comparisonNotIncluded: "Not included",
   comparisonLabels: {
-    usage: "Free messages / credits",
+    usage: "Trial / monthly credits",
     agents: "Included agents",
     webChat: "Web Chat",
     email: "Email",
@@ -238,7 +254,7 @@ const EN: PricingCopy = {
     support: "Support",
   },
   comparisonDescriptions: {
-    usage: "5 messages per day total on Free; monthly credits on paid plans.",
+    usage: "14-day full trial on Free; monthly credits on paid plans.",
     agents: "Agents available in the selected vertical.",
     webChat: "AgentCloud chat that you can embed on your website.",
     email: "Manage conversations over email.",
@@ -250,6 +266,7 @@ const EN: PricingCopy = {
     support: "Support level included.",
   },
   comparisonValues: {
+    trial14Days: "14 days (all features)",
     allCore: "All core agents",
     unlimited: "Unlimited",
     community: "Community",
@@ -263,7 +280,7 @@ const EN: PricingCopy = {
   faq: [
     {
       q: "Can I try AgentCloud without a credit card?",
-      a: "Yes. The Free plan requires no card and stays active as long as you want. You can move to Basic, Pro, or Max at any time.",
+      a: "Yes. The Free plan gives you a 14-day full trial with no credit card required. You can upgrade to Basic, Pro, or Max anytime.",
     },
     {
       q: "How does changing plans work?",
@@ -288,10 +305,11 @@ const EN: PricingCopy = {
   ],
   finalCtaTitle: "Start delegating today",
   finalCtaSubtitle:
-    "Try AgentCloud free with one agent and 5 messages per day total. No card, no commitment.",
+    "Try AgentCloud free for 14 days with all features included. No card, no commitment.",
   finalCtaPrimary: "Start free",
   finalCtaSecondary: "Talk to us",
-  refundLink: "Read the refund policy",
+  refundLink: "Refund policy",
+  cancelAnytimeOneClick: "Cancel anytime in 1 click",
   reassurance: ["No card required", "Cancel anytime", "Support in English"],
 };
 

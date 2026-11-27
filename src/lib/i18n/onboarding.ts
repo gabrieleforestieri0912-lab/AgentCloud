@@ -49,7 +49,7 @@ const it = {
       business: { label: "Ho un mio store / brand DTC", hint: "Shopify, WooCommerce, ordini, spedizioni e magazzino" },
       student: { label: "Sto lanciando il mio primo e-commerce", hint: "Creazione catalogo, prime vendite e ricerca fornitori" },
       exploring: { label: "Agenzia o consulente per e-commerce", hint: "Gestisco store e automazioni per più clienti" },
-      other: { label: "Altra attività o marketplace…", hint: "Amazon, eBay, negozio fisico con catalogo online" },
+      other: { label: "Altra attività o store…", hint: "Negozio fisico con catalogo online o altro canale" },
     },
     otherField: {
       label: "In due parole",
@@ -297,7 +297,7 @@ const en: OnboardingCopy = {
       business: { label: "I own an e-commerce / DTC brand", hint: "Shopify, WooCommerce, orders, shipping, and inventory" },
       student: { label: "Launching my first e-commerce store", hint: "Catalog setup, first sales, and finding suppliers" },
       exploring: { label: "Agency or e-commerce consultant", hint: "Managing stores and automation for multiple clients" },
-      other: { label: "Other business / marketplace…", hint: "Amazon, eBay, physical store with online catalog" },
+      other: { label: "Other business / store…", hint: "Physical store with online catalog or other channel" },
     },
     otherField: {
       label: "In two words",

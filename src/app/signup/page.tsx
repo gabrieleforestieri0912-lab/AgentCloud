@@ -10,6 +10,11 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 import {
+  getLastAuthMethod,
+  setLastAuthMethod,
+  type AuthMethod,
+} from "@/lib/auth-last-used";
+import {
   validateAndSanitizeEmail,
   validatePassword,
   validateFullName,
@@ -39,12 +44,14 @@ export default function SignupPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState<"google" | "apple" | null>(null);
+  const [lastAuthMethod, setLastAuthMethodState] = useState<AuthMethod | null>(null);
   const [nextPath, setNextPath] = useState("/dashboard");
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNextPath(getNextPath());
+    setLastAuthMethodState(getLastAuthMethod());
     const clean = readReferralCode();
     if (clean) {
       document.cookie = `ac_ref=${encodeURIComponent(clean)}; path=/; max-age=${60 * 60 * 24 * 30}; samesite=lax`;
@@ -106,6 +113,8 @@ export default function SignupPage() {
         return;
       }
       resetClientAttemptThrottle("signup_attempt");
+      setLastAuthMethod("email");
+      setLastAuthMethodState("email");
 
       if (data.session) {
         try {
@@ -125,26 +134,35 @@ export default function SignupPage() {
     }
   }
 
-  async function handleGoogle() {
-    if (googleLoading) return;
+  async function handleOAuth(provider: "google" | "apple") {
+    if (oauthLoading !== null) return;
+    const providerError =
+      provider === "apple" ? a.errors.appleFailed : a.errors.googleFailed;
     setError("");
-    setGoogleLoading(true);
+    setOauthLoading(provider);
     try {
       const supabase = createClient();
       const next = getNextPath();
+      const callbackParams = new URLSearchParams({ next, provider });
+      const oauthOptions =
+        provider === "google"
+          ? {
+              scopes: "email profile",
+              queryParams: { access_type: "offline", prompt: "consent" },
+            }
+          : {};
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
+        provider,
         options: {
-          redirectTo: `${window.location.origin}/auth/callback?${new URLSearchParams({ next })}`,
-          scopes: "email profile",
-          queryParams: { access_type: "offline", prompt: "consent" },
+          redirectTo: `${window.location.origin}/auth/callback?${callbackParams.toString()}`,
+          ...oauthOptions,
         },
       });
-      if (error) setError(a.errors.googleFailed);
+      if (error) setError(providerError);
     } catch {
       setError(a.errors.network);
     } finally {
-      setGoogleLoading(false);
+      setOauthLoading(null);
     }
   }
 
@@ -232,19 +250,49 @@ export default function SignupPage() {
               Inizia in 5 minuti: crea il tuo account gratuito.
             </p>
 
-            <button
-              type="button"
-              onClick={handleGoogle}
-              disabled={googleLoading}
-              className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
-            >
-              {googleLoading ? (
-                <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
-              ) : (
-                <BrandLogo slug="google" size={17} />
-              )}
-              <span>Continua con Google</span>
-            </button>
+            <div className="space-y-3">
+              <div className="relative">
+                {lastAuthMethod === "google" && (
+                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                    {a.login.lastUsed}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleOAuth("google")}
+                  disabled={oauthLoading !== null}
+                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+                >
+                  {oauthLoading === "google" ? (
+                    <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                  ) : (
+                    <BrandLogo slug="google" size={17} />
+                  )}
+                  <span>{a.signup.google}</span>
+                </button>
+              </div>
+
+              <div className="relative">
+                {lastAuthMethod === "apple" && (
+                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                    {a.login.lastUsed}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleOAuth("apple")}
+                  disabled={oauthLoading !== null}
+                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+                >
+                  {oauthLoading === "apple" ? (
+                    <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                  ) : (
+                    <BrandLogo slug="apple" size={17} />
+                  )}
+                  <span>{a.signup.apple}</span>
+                </button>
+              </div>
+            </div>
 
             <div className="relative my-6 flex items-center justify-center">
               <div className="w-full border-t border-line" />
@@ -346,14 +394,21 @@ export default function SignupPage() {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={loading || !name || !email || !password}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {loading ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
-                {a.signup.submit}
-              </button>
+              <div className="relative">
+                {lastAuthMethod === "email" && (
+                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-400/50 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                    {a.login.lastUsed}
+                  </span>
+                )}
+                <button
+                  type="submit"
+                  disabled={loading || !name || !email || !password}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {loading ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
+                  {a.signup.submit}
+                </button>
+              </div>
             </form>
 
             <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">

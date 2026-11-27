@@ -35,12 +35,14 @@ export const AGENTS: Agent[] = [
   { slug: "calendar-booking", name: "Calendar Booking Agent", category: "Operations", vertical: "store", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Prenotazioni calendario.", isCore: false },
   { slug: "hr-recruiter", name: "HR & Recruiter Agent", category: "HR", vertical: "store", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Recruiting e HR.", isCore: false },
   { slug: "network-marketing", name: "Network Marketing Agent", category: "Marketing", vertical: "store", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Network marketing.", isCore: false },
-  // Resell — coming soon (D12)
-  { slug: "resell-buyer-messages", name: "Buyer Messages", category: "Resell", vertical: "resell", status: "coming_soon", integrations: ["eBay", "Amazon", "Etsy"], pricePerAgent: 9.99, tagline: "Risponde ai messaggi dei compratori sui marketplace.", isCore: false },
-  { slug: "resell-listing-writer", name: "Listing Writer & Cross-Poster", category: "Resell", vertical: "resell", status: "coming_soon", integrations: ["eBay", "Amazon", "Etsy"], pricePerAgent: 9.99, tagline: "Crea e pubblica inserzioni su più canali.", isCore: false },
-  { slug: "resell-repricing", name: "Repricing", category: "Resell", vertical: "resell", status: "coming_soon", integrations: ["eBay", "Amazon"], pricePerAgent: 9.99, tagline: "Aggiorna i prezzi rispetto al mercato.", isCore: false },
-  { slug: "resell-sourcing", name: "Sourcing & Deal Alerts", category: "Resell", vertical: "resell", status: "coming_soon", integrations: ["eBay", "Amazon"], pricePerAgent: 9.99, tagline: "Alert su opportunità di acquisto.", isCore: false },
-  { slug: "resell-profit-tracker", name: "Profit & Margin Tracker", category: "Resell", vertical: "resell", status: "coming_soon", integrations: ["eBay", "Amazon", "Etsy"], pricePerAgent: 9.99, tagline: "Margine reale per articolo.", isCore: false },
+  // Resell — hidden until marketplace integrations launch.
+  // No third-party marketplace references (eBay, Amazon, Etsy): these agents
+  // will target resale workflows once dedicated integrations are built.
+  { slug: "resell-buyer-messages", name: "Buyer Messages", category: "Resell", vertical: "resell", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Manage buyer conversations across your sales channels.", isCore: false },
+  { slug: "resell-listing-writer", name: "Listing Writer & Cross-Poster", category: "Resell", vertical: "resell", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Create and cross-post product listings.", isCore: false },
+  { slug: "resell-repricing", name: "Repricing", category: "Resell", vertical: "resell", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Adjust prices based on market conditions.", isCore: false },
+  { slug: "resell-sourcing", name: "Sourcing & Deal Alerts", category: "Resell", vertical: "resell", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Get alerts on sourcing opportunities.", isCore: false },
+  { slug: "resell-profit-tracker", name: "Profit & Margin Tracker", category: "Resell", vertical: "resell", status: "hidden", integrations: [], pricePerAgent: 9.99, tagline: "Track real margins per item.", isCore: false },
 ];
 
 export const liveAgents = () => AGENTS.filter((a) => a.status === "live");

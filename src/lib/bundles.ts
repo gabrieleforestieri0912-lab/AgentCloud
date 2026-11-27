@@ -137,12 +137,12 @@ export function getBundleAgents(bundle: Bundle): Agent[] {
  * Format prezzo in EUR da centesimi.
  */
 export function formatPrice(cents: number): string {
-  return `€${(cents / 100).toFixed(2).replace(".", ",")}`;
+  return `€${(cents / 100).toFixed(2)}`;
 }
 
 /**
  * Format prezzo al mese da centesimi.
  */
 export function formatMonthlyPrice(cents: number): string {
-  return `€${(cents / 100).toFixed(2).replace(".", ",")}/mo`;
+  return `€${(cents / 100).toFixed(2)}/mo`;
 }

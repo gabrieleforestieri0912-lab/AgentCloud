@@ -11,6 +11,7 @@
  */
 import { useMemo } from "react";
 import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";
+import { formatPrice } from "@/lib/format";
 import {
  BarChart,
  Bar,
@@ -73,11 +74,9 @@ const PIE_COLORS = [
  "var(--ac-chart-secondary)", // secondario
 ];
 
-function formatCurrency(cents: number, locale: Locale) {
- return (cents / 100).toLocaleString(DATE_LOCALES[locale], {
- style: "currency",
- currency: "EUR",
- });
+function formatCurrency(cents: number) {
+ // Formato prezzi unico col punto (€9.99), come su pricing e bundle.
+ return formatPrice(cents / 100);
 }
 
 function formatCompact(n: number, locale: Locale) {
@@ -211,7 +210,7 @@ export default function DashboardCharts({
  </div>
  <div>
  <p className="text-2xl font-bold text-[var(--ink)]">
- {formatCurrency(estimatedCostCents, locale)}
+ {formatCurrency(estimatedCostCents)}
  </p>
  <p className="text-xs text-[var(--ink-faint)]">
  {dc.estimatedCost}
@@ -231,7 +230,7 @@ export default function DashboardCharts({
  </div>
  <div>
  <p className="text-2xl font-bold text-[var(--ink)]">
- {formatCurrency(overageCents, locale)}
+ {formatCurrency(overageCents)}
  </p>
  <p className="text-xs text-[var(--ink-faint)]">
  {dc.overage}

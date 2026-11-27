@@ -129,7 +129,6 @@ const el: DeepPartial<Dictionary> = {
     about: "Σχετικά με εμάς",
     faq: "Συχνές ερωτήσεις",
     contact: "Επικοινωνία",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. Με την επιφύλαξη παντός δικαιώματος.",
     privacy: "Απόρρητο",

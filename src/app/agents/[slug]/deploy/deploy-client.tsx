@@ -605,7 +605,7 @@ export default function DeployAgentClient({
  <p className="text-sm font-bold text-[var(--ink)]">
  {dict.deploy.starter}
  </p>
- <p className="text-xs text-[var(--ink-faint)]">€9,99/mese</p>
+ <p className="text-xs text-[var(--ink-faint)]">€9.99/mese</p>
  </div>
  <span className="text-[10px] font-semibold text-[var(--ink-faint)]">
  300 conv/mese
@@ -628,7 +628,7 @@ export default function DeployAgentClient({
  <p className="text-sm font-bold text-[var(--ink)]">
  {dict.deploy.growth}
  </p>
- <p className="text-xs text-[var(--ink-muted)]">€14,99/mese</p>
+ <p className="text-xs text-[var(--ink-muted)]">€14.99/mese</p>
  </div>
  <span className="rounded-full bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-300">
  {dict.deploy.popular}

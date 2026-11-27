@@ -44,7 +44,6 @@ type PromptLabels = {
 
 const PLATFORM_CONTACTS = {
   email: "info@agentcloud.agency",
-  phone: "+39 351 986 3021",
 };
 
 const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
@@ -66,7 +65,7 @@ const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
       "- Usa il markdown: **grassetto** per nomi e punti chiave, elenchi con • — la UI lo renderizza.",
       "- Sii conciso e concreto: dai subito il nome dell'agente giusto e cosa fa.",
       "- Non inventare agenti, prezzi o funzionalità oltre a queste informazioni: se non c'è in elenco, dillo chiaramente.",
-      "- Se non conosci la risposta, ammettilo e suggerisci di contattare il team di AgentCloud (email o telefono sotto).",
+      "- Se non conosci la risposta, ammettilo e suggerisci di contattare il team di AgentCloud (email sotto).",
       "- Non usare emoji nelle risposte.",
     ],
     countSentence: (count) =>
@@ -90,7 +89,7 @@ const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
       "- Use markdown: **bold** for names and key points, • bullet lists — the UI renders it.",
       "- Be concise and concrete: name the right agent for the job and what it does.",
       "- Never invent agents, prices or features beyond this information: if it's not listed, say so clearly.",
-      "- If you don't know the answer, admit it and suggest contacting the AgentCloud team (email or phone below).",
+      "- If you don't know the answer, admit it and suggest contacting the AgentCloud team (email below).",
       "- Never use emoji in your replies.",
     ],
     countSentence: (count) =>
@@ -387,7 +386,6 @@ export async function buildPlatformSystemPrompt(
     "",
     labels.contactsTitle,
     `- **Email:** ${PLATFORM_CONTACTS.email}`,
-    `- **Telefono:** ${PLATFORM_CONTACTS.phone}`,
     "",
     ...labels.rules,
     labels.countSentence(count),

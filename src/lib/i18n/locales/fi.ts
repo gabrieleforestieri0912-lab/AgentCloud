@@ -127,7 +127,6 @@ const fi: DeepPartial<Dictionary> = {
     about: "Meistä",
     faq: "UKK",
     contact: "Yhteystiedot",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. Kaikki oikeudet pidätetään.",
     privacy: "Tietosuoja",

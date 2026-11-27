@@ -11,6 +11,12 @@ import { createClient } from "@/lib/supabase/client";
 import { t } from "@/lib/i18n/dictionaries";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 import {
+  getLastAuthMethod,
+  isAuthMethod,
+  setLastAuthMethod,
+  type AuthMethod,
+} from "@/lib/auth-last-used";
+import {
  validateAndSanitizeEmail,
  validatePassword,
  checkClientThrottle,
@@ -70,19 +76,21 @@ export default function LoginPage() {
  const [honeypotValue, setHoneypotValue] = useState("");
  const [error, setError] = useState("");
  const [resetSent, setResetSent] = useState("");
- const [loading, setLoading] = useState(false);
- const [googleLoading, setGoogleLoading] = useState(false);
- const [resetting, setResetting] = useState(false);
- const [authNextPath, setAuthNextPath] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState<"google" | "apple" | null>(null);
+  const [lastAuthMethod, setLastAuthMethodState] = useState<AuthMethod | null>(null);
+  const [resetting, setResetting] = useState(false);
+  const [authNextPath, setAuthNextPath] = useState<string | null>(null);
 
- const a = dict.auth;
+  const a = dict.auth;
 
- const [desktop, setDesktop] = useState<DesktopBridge | null>(null);
- useEffect(() => {
- // eslint-disable-next-line react-hooks/set-state-in-effect
- setDesktop(window.agentcloud ?? null);
- setAuthNextPath(getNextParam());
- }, []);
+  const [desktop, setDesktop] = useState<DesktopBridge | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDesktop(window.agentcloud ?? null);
+    setAuthNextPath(getNextParam());
+    setLastAuthMethodState(getLastAuthMethod());
+  }, []);
 
  async function completeSignIn() {
  resetClientAttemptThrottle("login_attempt");
@@ -128,13 +136,15 @@ export default function LoginPage() {
  password,
  });
 
- if (err) {
- recordFailedClientAttempt("login_attempt");
- setError(a.errors.invalidCredentials);
- return;
- }
+      if (err) {
+        recordFailedClientAttempt("login_attempt");
+        setError(a.errors.invalidCredentials);
+        return;
+      }
 
- await completeSignIn();
+      setLastAuthMethod("email");
+      setLastAuthMethodState("email");
+      await completeSignIn();
  } catch {
  setError(a.errors.network);
  } finally {
@@ -173,107 +183,124 @@ export default function LoginPage() {
  }
  }
 
- async function handleGoogle() {
- if (googleLoading) return;
- setError("");
- setGoogleLoading(true);
- try {
- const supabase = createClient();
- const next = getNextParam();
+  async function handleOAuth(provider: "google" | "apple") {
+    if (oauthLoading !== null) return;
+    const providerError =
+      provider === "apple" ? a.errors.appleFailed : a.errors.googleFailed;
+    setError("");
+    setOauthLoading(provider);
+    try {
+      const supabase = createClient();
+      const next = getNextParam();
+      const oauthOptions =
+        provider === "google"
+          ? {
+              scopes: "email profile",
+              queryParams: { access_type: "offline", prompt: "consent" },
+            }
+          : {};
 
- if (desktop) {
- const redirectTo = `agentcloud://auth${next ? `?next=${encodeURIComponent(next)}` : ""}`;
- const { data, error: oauthError } = await supabase.auth.signInWithOAuth({
- provider: "google",
- options: {
- redirectTo,
- skipBrowserRedirect: true,
- scopes: "email profile",
- queryParams: { access_type: "offline", prompt: "consent" },
- },
- });
- if (oauthError || !data?.url) {
- setError(a.errors.googleFailed);
- return;
- }
- await desktop.openExternal(data.url);
- return;
- }
+      if (desktop) {
+        const redirectTo = `agentcloud://auth${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+        const { data, error: oauthError } = await supabase.auth.signInWithOAuth({
+          provider,
+          options: {
+            redirectTo,
+            skipBrowserRedirect: true,
+            ...oauthOptions,
+          },
+        });
+        if (oauthError || !data?.url) {
+          setError(providerError);
+          return;
+        }
+        await desktop.openExternal(data.url);
+        return;
+      }
 
- const redirectTo = `${window.location.origin}/auth/callback${
- next ? `?next=${encodeURIComponent(next)}` : ""
- }`;
- const { error: err } = await supabase.auth.signInWithOAuth({
- provider: "google",
- options: {
- redirectTo,
- scopes: "email profile",
- queryParams: { access_type: "offline", prompt: "consent" },
- },
- });
- if (err) setError(a.errors.googleFailed);
- } catch {
- setError(a.errors.network);
- } finally {
- setGoogleLoading(false);
- }
- }
+      const callbackParams = new URLSearchParams({ provider });
+      if (next) callbackParams.set("next", next);
+      const redirectTo = `${window.location.origin}/auth/callback?${callbackParams.toString()}`;
+      const { error: err } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo,
+          ...oauthOptions,
+        },
+      });
+      if (err) setError(providerError);
+    } catch {
+      setError(a.errors.network);
+    } finally {
+      setOauthLoading(null);
+    }
+  }
 
- const completeSignInFromDeepLink = useCallback(
- async (deepLinkUrl: string) => {
- const supabase = createClient();
- const hash = deepLinkUrl.split("#")[1] ?? "";
- const hashParams = new URLSearchParams(hash.replace(/&/g, "&"));
- let queryParams: URLSearchParams;
- try {
- queryParams = new URL(deepLinkUrl).searchParams;
- } catch {
- queryParams = new URLSearchParams();
- }
+  const completeSignInFromDeepLink = useCallback(
+    async (deepLinkUrl: string) => {
+      const supabase = createClient();
+      const hash = deepLinkUrl.split("#")[1] ?? "";
+      const hashParams = new URLSearchParams(hash.replace(/&/g, "&"));
+      let queryParams: URLSearchParams;
+      try {
+        queryParams = new URL(deepLinkUrl).searchParams;
+      } catch {
+        queryParams = new URLSearchParams();
+      }
 
- const accessToken = hashParams.get("access_token") ?? "";
- const refreshToken = hashParams.get("refresh_token") ?? "";
- if (!accessToken) {
- const authCode = queryParams.get("code");
- if (!authCode) return;
- setGoogleLoading(true);
- setError("");
- try {
- const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(authCode);
- if (exchangeError) {
- setError(a.errors.googleFailed);
- return;
- }
- await completeSignIn();
- } catch {
- setError(a.errors.network);
- } finally {
- setGoogleLoading(false);
- }
- return;
- }
+      const accessToken = hashParams.get("access_token") ?? "";
+      const refreshToken = hashParams.get("refresh_token") ?? "";
+      if (!accessToken) {
+        const authCode = queryParams.get("code");
+        if (!authCode) return;
+        setOauthLoading("google");
+        setError("");
+        try {
+          const { data, error: exchangeError } = await supabase.auth.exchangeCodeForSession(authCode);
+          if (exchangeError) {
+            setError(a.errors.googleFailed);
+            return;
+          }
+          const provider = data.user?.app_metadata?.provider;
+          if (isAuthMethod(provider)) {
+            setLastAuthMethod(provider);
+            setLastAuthMethodState(provider);
+          }
+          await completeSignIn();
+        } catch {
+          setError(a.errors.network);
+        } finally {
+          setOauthLoading(null);
+        }
+        return;
+      }
 
- setGoogleLoading(true);
- setError("");
- try {
- const { error: sessionError } = await supabase.auth.setSession({
- access_token: accessToken,
- refresh_token: refreshToken,
- });
- if (sessionError) {
- setError(a.errors.googleFailed);
- return;
- }
- await completeSignIn();
- } catch {
- setError(a.errors.network);
- } finally {
- setGoogleLoading(false);
- }
- },
- // eslint-disable-next-line react-hooks/exhaustive-deps
- [a.errors.googleFailed, a.errors.network],
- );
+      setOauthLoading("google");
+      setError("");
+      try {
+        const { data, error: sessionError } = await supabase.auth.setSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+        });
+        if (sessionError) {
+          setError(a.errors.googleFailed);
+          return;
+        }
+        const provider = data.user?.app_metadata?.provider;
+        if (isAuthMethod(provider)) {
+          setLastAuthMethod(provider);
+          setLastAuthMethodState(provider);
+        }
+        await completeSignIn();
+      } catch {
+        setError(a.errors.network);
+      } finally {
+        setOauthLoading(null);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [a.errors.googleFailed, a.errors.network],
+  );
 
  useEffect(() => {
  if (!desktop) return;
@@ -379,20 +406,50 @@ export default function LoginPage() {
  </div>
  </Suspense>
 
- {/* Social login: solo Google */}
- <button
- type="button"
- onClick={handleGoogle}
- disabled={googleLoading}
- className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
- >
- {googleLoading ? (
- <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
- ) : (
- <BrandLogo slug="google" size={17} />
- )}
- <span>{a.login.google}</span>
- </button>
+              {/* Social login: Google e Apple */}
+              <div className="space-y-3">
+                <div className="relative">
+                  {lastAuthMethod === "google" && (
+                    <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                      {a.login.lastUsed}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleOAuth("google")}
+                    disabled={oauthLoading !== null}
+                    className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+                  >
+                    {oauthLoading === "google" ? (
+                      <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                    ) : (
+                      <BrandLogo slug="google" size={17} />
+                    )}
+                    <span>{a.login.google}</span>
+                  </button>
+                </div>
+
+                <div className="relative">
+                  {lastAuthMethod === "apple" && (
+                    <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                      {a.login.lastUsed}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleOAuth("apple")}
+                    disabled={oauthLoading !== null}
+                    className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+                  >
+                    {oauthLoading === "apple" ? (
+                      <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                    ) : (
+                      <BrandLogo slug="apple" size={17} />
+                    )}
+                    <span>{a.login.apple}</span>
+                  </button>
+                </div>
+              </div>
 
  {/* Divisore */}
  <div className="relative my-6 flex items-center justify-center">
@@ -489,14 +546,21 @@ export default function LoginPage() {
  />
  </div>
 
- <button
- type="submit"
- disabled={loading || !email || !password}
- className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
- >
- {loading ? <Loader2 size={16} className="animate-spin" /> : <Mail size={16} />}
- {a.login.submit}
- </button>
+                <div className="relative">
+                  {lastAuthMethod === "email" && (
+                    <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-400/50 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                      {a.login.lastUsed}
+                    </span>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={loading || !email || !password}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {loading ? <Loader2 size={16} className="animate-spin" /> : <Mail size={16} />}
+                    {a.login.submit}
+                  </button>
+                </div>
 
  </form>
 

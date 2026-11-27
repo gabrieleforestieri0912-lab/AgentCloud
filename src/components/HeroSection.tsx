@@ -14,7 +14,9 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowRight, Play } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
+import IntegrationLogoStrip from "./IntegrationLogoStrip";
 import { t } from "@/lib/i18n/dictionaries";
 import MarkdownText from "./MarkdownText";
 import DemoLimitModal from "./DemoLimitModal";
@@ -31,7 +33,6 @@ import type { ChatAttachment } from "@/lib/chat-attachments";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 import { landingChatUrl } from "@/lib/landing-chat";
-import { CircuitLines, DotGrid } from "@/components/decor";
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -239,9 +240,8 @@ export default function HeroSection() {
  }, [messages]);
 
  // Quando una conversazione lunga supera un viewport basso la sezione resta
- // ancorata allo schermo (le decorazioni laterali tengono il posto): a
- // scorrere è la colonna centrale, fissata in basso così l'input resta
- // visibile.
+ // ancorata allo schermo: a scorrere è la colonna centrale, fissata in
+ // basso così l'input resta visibile.
 
  // Mostra subito la bolla utente della demo (riusata da invio immediato e
  // coda, così il messaggio premuto durante la generazione è visibile subito).
@@ -513,8 +513,8 @@ export default function HeroSection() {
  (m) => m.role === "assistant" && m.content.length > 0,
  );
 
- // L'hero resta ancorato al viewport (`h-dvh`) in entrambi gli stati così le
- // costellazioni laterali non si spostano quando la chat demo cresce. A
+ // L'hero resta ancorato al viewport (`h-dvh`) in entrambi gli stati così la
+ // colonna centrale non si sposta quando la chat demo cresce. A
  // riposo il contenuto è centrato verticalmente; in chat, la colonna centrale
  // scorre internamente sugli schermi bassi invece di allungare la sezione.
  return (
@@ -547,23 +547,18 @@ export default function HeroSection() {
  }
  `}</style>
 
- {/* Puntini leggeri sul fondo bianco: nessun alone o elemento che segue il cursore. */}
- <DotGrid className="inset-0 h-[78%] opacity-40" gap={28} />
-
- {/* (hairline rimossa: decorazione non necessaria) */}
-
  {/* Wrapper flessibile esterno per schermi larghi */}
  <div
- className={`w-full max-w-[var(--container-page)] 3xl:max-w-430 mx-auto flex items-center justify-between relative ${
- hasMessages ? "h-full min-h-0" : ""
+ className={`w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] mx-auto relative ${
+ hasMessages ? "h-full min-h-0 flex items-center justify-center" : ""
  }`}
  >
- {/* CONTENUTO CENTRALE DELL'HERO */}
+ {/* CONTENUTO HERO */}
  <motion.div
  ref={heroColumnRef}
- className={`no-scrollbar relative z-content mx-auto max-w-4xl text-center px-4 ${
+ className={`no-scrollbar relative z-content w-full px-2 sm:px-4 ${
  hasMessages
- ? "max-h-full min-h-0 overflow-y-auto overscroll-contain"
+ ? "mx-auto max-w-3xl text-center max-h-full min-h-0 overflow-y-auto overscroll-contain"
  : ""
  }`}
  initial="hidden"
@@ -573,51 +568,95 @@ export default function HeroSection() {
  visible: {
  opacity: 1,
  transition: {
- staggerChildren: 0.1,
+ staggerChildren: 0.08,
  },
  },
  }}
  >
+ <div
+ className={
+ hasMessages
+ ? "w-full"
+ : "grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
+ }
+ >
+ {!hasMessages && (
+ <div className="text-center lg:col-span-6 lg:text-start">
  <motion.h1
- className="relative z-content text-[clamp(1.75rem,7.4vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
+ className="relative z-content text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--ink)]"
  variants={{
- hidden: { opacity: 0, y: 24 },
+ hidden: { opacity: 0, y: 20 },
  visible: {
  opacity: 1,
  y: 0,
- transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+ transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
  },
  }}
  >
- {dict.hero.titleA}
- {" "}
- <span className="hero-title-badge relative inline-block px-4 py-2.5 text-fixed-white rounded-[22px] rounded-bl-sm select-none leading-none align-middle mt-2 xs:px-5 xs:py-3 sm:px-6 sm:pb-3.5 md:table md:mx-auto md:mt-3 lg:inline-block lg:mx-0">
- {dict.hero.titleB}
- </span>
+ {dict.hero.shopifyH1}
  </motion.h1>
 
- {/* Tagline sopra la chat box */}
  <motion.p
- className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-[var(--ink-muted)]"
+ className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-[var(--ink-muted)] lg:mx-0"
  variants={{
- hidden: { opacity: 0, y: 24 },
+ hidden: { opacity: 0, y: 20 },
  visible: {
  opacity: 1,
  y: 0,
- transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+ transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
  },
  }}
  >
- {dict.hero.subtitle}
+ {dict.hero.shopifySubtitle}
  </motion.p>
 
- {/* ── Inline Mini-Chat Box ──
- Subito dopo il titolo: è la seconda cosa che si vede nella hero
- e la prima su cui si clicca (per gli ospiti il focus apre la
- finestra di accesso). Il sottotitolo sta sotto, così la casella
- non finisce mai "in fondo" allo sguardo. */}
  <motion.div
- className="relative mx-auto mt-10 max-w-2xl"
+ className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+ variants={{
+ hidden: { opacity: 0, y: 20 },
+ visible: {
+ opacity: 1,
+ y: 0,
+ transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+ },
+ }}
+ >
+ <Link
+ href="/signup"
+ className="o3d-button inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-500/25 transition-colors hover:bg-brand-600 active:scale-[0.98]"
+ >
+ {dict.hero.ctaStartFree}
+ <ArrowRight size={16} />
+ </Link>
+ <a
+ href="#how-it-works"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-base px-6 py-3.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-brand-500/40"
+ >
+ <Play size={14} className="text-brand-400" />
+ {dict.hero.ctaWatchDemo}
+ </a>
+ </motion.div>
+
+ <motion.p
+ className="mt-4 text-xs font-medium text-[var(--ink-faint)]"
+ variants={{
+ hidden: { opacity: 0 },
+ visible: {
+ opacity: 1,
+ transition: { duration: 0.6, delay: 0.15 },
+ },
+ }}
+ >
+ {dict.hero.noCardNote}
+ </motion.p>
+ </div>
+ )}
+
+ {/* ── Browser Frame con Live Chat Demo ── */}
+ <motion.div
+ className={`relative ${
+ hasMessages ? "mx-auto max-w-2xl" : "lg:col-span-6"
+ }`}
  variants={{
  hidden: { opacity: 0, y: 24 },
  visible: {
@@ -627,28 +666,28 @@ export default function HeroSection() {
  },
  }}
  >
- {/* Circuito che converge sulla casella: la punta del disegno cade a
- metà altezza del riquadro, così le linee "entrano" nell'input. Sopra
- `md` soltanto; il riquadro resta cliccabile perché lo strato non
- riceve eventi. */}
  <div
- aria-hidden="true"
- className="pointer-events-none absolute inset-0 hidden md:block"
- >
- <CircuitLines className="bottom-1/2 start-1/2 h-[380px] w-[1400px] max-w-none -translate-x-1/2" />
- </div>
- {/* La casella cresce con il contenuto della conversazione: non ha
- un'area messaggi scrollabile, così nella sezione c'è una sola
- scrollbar (la colonna centrale dell'hero). Il tetto maxHeight
- precedente aggiungeva una seconda barra e nascondeva il
- contesto della risposta. */}
- <div
- className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative"
+ className="o3d-panel rounded-2xl border border-line flex flex-col relative overflow-hidden"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
  onDrop={attach.makeDrop(attachLabels)}
  >
+ {/* Browser Frame Header */}
+ <div className="flex items-center justify-between border-b border-line/70 px-4 py-2.5 surface-sunken/50">
+ <div className="flex items-center gap-1.5" aria-hidden="true">
+ <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+ <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+ <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+ </div>
+ <div className="rounded-md border border-line/60 surface-base/80 px-3 py-0.5 text-[11px] font-medium text-[var(--ink-faint)]">
+ app.agentcloud.agency/chat
+ </div>
+ <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-400">
+ <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+ Live
+ </span>
+ </div>
  {/* Trascinamento file: copre l'intera casella, messaggi compresi. */}
  <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
  {/* ── Messages area ── */}
@@ -839,6 +878,10 @@ export default function HeroSection() {
  value={input}
  onChange={setInput}
  onFocus={() => {
+ // Solo su puntatore touch: l'offset serve a tener il campo sopra la
+ // tastiera iOS/Safari. Su desktop non c'è tastiera e lo scroll
+ // sposterebbe la pagina a ogni click sull'input.
+ if (!window.matchMedia("(pointer: coarse)").matches) return;
  // A riposo la sezione resta alta come il documento e la
  // tastiera iOS si apre SOPRA il layout: riportare il
  // campo nel terzo centrale della parte visibile lo
@@ -942,6 +985,8 @@ export default function HeroSection() {
  : dict.hero.demoLimitReached}
  </p>
  )}
+ </div>
+ {!hasMessages && <IntegrationLogoStrip />}
  </motion.div>
  </div>
 

@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 // quindi senza asset statici da mantenere: basta modificare questo JSX.
 export const runtime = "nodejs";
 
-export const alt = "AgentCloud — Agenti AI per la tua azienda";
+export const alt = "AgentCloud — AI Agents for your Shopify & e-commerce store";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

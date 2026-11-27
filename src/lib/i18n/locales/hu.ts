@@ -129,7 +129,6 @@ const hu: DeepPartial<Dictionary> = {
     about: "Rólunk",
     faq: "GYIK",
     contact: "Kapcsolat",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. Minden jog fenntartva.",
     privacy: "Adatvédelem",

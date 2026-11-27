@@ -127,7 +127,6 @@ const ro: DeepPartial<Dictionary> = {
     about: "Despre noi",
     faq: "Întrebări frecvente",
     contact: "Contact",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. Toate drepturile rezervate.",
     privacy: "Confidențialitate",

@@ -9,6 +9,11 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     summary:
       "The first-run setup no longer holds up the app: leave it whenever you want and pick it up later, with every answer you already gave kept.",
     tags: ["New"],
+    showPopup: false,
+    highlights: [
+      "Close the first-run setup anytime and jump straight into your workspace.",
+      "Your answers are saved automatically so you can resume right where you left off.",
+    ],
     changes: [
       {
         text: "Close the setup and get straight to work. It comes back the next time you open the app, right where you left off, with your answers saved.",
@@ -24,6 +29,12 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     summary:
       "The attach button now opens a panel with the files and artifacts you created recently and the documents in your connected Google Drive, so you rarely need to browse your computer.",
     tags: ["New", "Fixed"],
+    showPopup: true,
+    highlights: [
+      "Pick recent files and artifacts directly from the chat attach button.",
+      "Browse and attach documents from your connected Google Drive in one click.",
+      "Wrong URLs now show a proper not-found page instead of redirecting to sign-in.",
+    ],
     changes: [
       {
         text: "The attach button in the chat opens a panel where you can pick your recent files and artifacts or a document from a connected Google Drive, besides uploading from your computer.",

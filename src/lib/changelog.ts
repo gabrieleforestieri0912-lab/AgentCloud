@@ -18,6 +18,10 @@ export interface ChangelogEntry {
   summary: string;
   tags: ChangelogTag[];
   changes: (string | ChangelogChangeItem)[];
+  /** 2-4 short highlight strings shown in the release popup. */
+  highlights?: string[];
+  /** True only for major releases that should trigger a one-time popup. Defaults to false. */
+  showPopup?: boolean;
   docLink?: {
     href: string;
     label: string;
@@ -103,4 +107,59 @@ export function warnChangelogIssues(entries: ChangelogEntry[]): void {
     }
   }
 }
+
+/**
+ * Returns 2-4 short highlight strings for a changelog entry,
+ * falling back to its change items if `highlights` is not explicitly set.
+ */
+export function getEntryHighlights(entry: ChangelogEntry): string[] {
+  if (entry.highlights && entry.highlights.length > 0) {
+    return entry.highlights.slice(0, 4);
+  }
+  return entry.changes
+    .map((c) => (typeof c === "string" ? c : c.text))
+    .slice(0, 4);
+}
+
+/**
+ * Extracts a comparable YYYY-MM-DD prefix from an entry ID when possible.
+ */
+function extractIsoPrefix(id: string): string | null {
+  const match = /^(\d{4}-\d{2}-\d{2})/.exec(id);
+  return match ? match[1] : null;
+}
+
+/**
+ * Returns entries that are newer than `seenId`, assuming `entries` is ordered newest-first.
+ */
+export function getUnseenEntries(
+  seenId: string | null,
+  entries: ChangelogEntry[],
+): ChangelogEntry[] {
+  if (entries.length === 0) return [];
+  if (!seenId) return [];
+
+  const idx = entries.findIndex((e) => e.id === seenId);
+  if (idx !== -1) {
+    return entries.slice(0, idx);
+  }
+
+  // Fallback if seenId is not in the current list: compare YYYY-MM-DD prefix
+  const seenDate = extractIsoPrefix(seenId);
+  if (!seenDate) return [];
+  return entries.filter((e) => e.isoDate > seenDate);
+}
+
+/**
+ * Returns unseen entries that have `showPopup: true`, ordered newest-first.
+ */
+export function getUnseenPopupEntries(
+  lastPopupSeenId: string | null,
+  entries: ChangelogEntry[],
+): ChangelogEntry[] {
+  return getUnseenEntries(lastPopupSeenId, entries).filter(
+    (entry) => entry.showPopup === true,
+  );
+}
+
 

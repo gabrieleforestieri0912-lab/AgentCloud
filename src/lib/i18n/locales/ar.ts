@@ -130,7 +130,6 @@ const ar: DeepPartial<Dictionary> = {
     about: "من نحن",
     faq: "الأسئلة الشائعة",
     contact: "اتصل بنا",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. جميع الحقوق محفوظة.",
     privacy: "الخصوصية",

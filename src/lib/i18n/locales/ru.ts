@@ -127,7 +127,6 @@ const ru: DeepPartial<Dictionary> = {
     about: "О нас",
     faq: "Вопросы и ответы",
     contact: "Контакты",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. Все права защищены.",
     privacy: "Конфиденциальность",

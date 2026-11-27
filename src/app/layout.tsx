@@ -3,7 +3,6 @@
  * dati strutturati JSON-LD e i provider globali (LanguageProvider + ThemeProvider).
  * L'html/lang segue la locale rilevata per richiesta, così ogni pagina eredita
  * gli stessi meta e lo stesso sfondo.
- * pagina eredita gli stessi meta e lo stesso sfondo.
  */
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
@@ -48,9 +47,9 @@ const META: Record<Locale, { title: string; description: string }> = {
  "AgentCloud è la piattaforma che distribuisce agenti AI per automatizzare i tuoi workflow, gestire le comunicazioni e far crescere le operazioni — senza codice.",
  },
  en: {
- title: "AgentCloud | AI Agents for E-commerce & Resale Businesses",
+ title: "AgentCloud | AI Agents for E-commerce Businesses",
  description:
- "AI agents for e-commerce and service businesses: customer care, orders, inventory, listings and pricing on Shopify and WooCommerce.",
+ "AI agents for e-commerce businesses: customer care, orders, inventory and marketing on Shopify and WooCommerce.",
  },
  es: {
  title: "AgentCloud | Agentes IA para tu empresa",
@@ -238,7 +237,7 @@ const jsonLd = (locale: Locale) => {
  "https://github.com/gabrieleforestieri0912-lab/AgentCloud",
  "https://x.com/AgentCloud2k",
  "https://www.instagram.com/_agentcloud/",
- "https://www.linkedin.com/in/agent-cloud-323218431/",
+ "https://www.linkedin.com/company/agentcloud-agency/",
  ],
  },
  {
@@ -268,7 +267,7 @@ const jsonLd = (locale: Locale) => {
  availableLanguage: [...LOCALES],
  offers: {
  "@type": "Offer",
- price: "4.99",
+ price: "19.99",
  priceCurrency: "EUR",
  url: `${BASE_URL}/agents`,
  availability: "https://schema.org/InStock",
@@ -277,17 +276,17 @@ const jsonLd = (locale: Locale) => {
  },
  {
  "@type": "Service",
- name: "Agenti AI per le aziende",
+ name: "AI agents for businesses",
  serviceType: "AI agent automation",
  areaServed: [
  { "@type": "Country", name: "Italy" },
  "Worldwide",
  ],
- availableLanguage: ["it", "en"],
+ availableLanguage: [...LOCALES],
  provider: { "@id": `${BASE_URL}/#organization` },
  hasOfferCatalog: {
  "@type": "OfferCatalog",
- name: "Agenti AI AgentCloud",
+ name: "AgentCloud AI Agents",
  itemListElement: {
  "@type": "Offer",
  itemOffered: {

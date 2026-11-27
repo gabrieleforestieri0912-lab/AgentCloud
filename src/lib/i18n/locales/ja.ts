@@ -127,7 +127,6 @@ const ja: DeepPartial<Dictionary> = {
     about: "会社情報",
     faq: "FAQ",
     contact: "お問い合わせ",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. All rights reserved.",
     privacy: "プライバシー",

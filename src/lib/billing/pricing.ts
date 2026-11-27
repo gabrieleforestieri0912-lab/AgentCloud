@@ -46,7 +46,7 @@ export const SHOPIFY_PRICING: VerticalPricing = {
       id: "shopify-starter",
       name: "Starter",
       price: 999, // €9,99/mese (999 centesimi)
-      priceDisplay: "€9,99/mese",
+      priceDisplay: "€9.99/mese",
       tokens: 300_000,
       features: [
         "Fino a 300.000 token/mese",
@@ -59,7 +59,7 @@ export const SHOPIFY_PRICING: VerticalPricing = {
       addons: {
         webSearch: {
           price: 499, // €4,99/mese
-          priceDisplay: "+€4,99/mese",
+          priceDisplay: "+€4.99/mese",
           description: "Web search via Chrome/Tavily",
         },
       },
@@ -71,7 +71,7 @@ export const SHOPIFY_PRICING: VerticalPricing = {
       // (non quella degli agenti), e un piano "superiore" non può costare meno
       // di quello sotto. Quindi 9,99, che è anche il tetto di prezzo deciso.
       price: 999, // €9,99/mese (999 centesimi)
-      priceDisplay: "€9,99/mese",
+      priceDisplay: "€9.99/mese",
       tokens: 1_000_000,
       features: [
         "Fino a 1.000.000 token/mese",
@@ -83,7 +83,7 @@ export const SHOPIFY_PRICING: VerticalPricing = {
       addons: {
         webSearch: {
           price: 499,
-          priceDisplay: "+€4,99/mese",
+          priceDisplay: "+€4.99/mese",
           description: "Web search via Chrome/Tavily",
         },
       },
@@ -102,7 +102,7 @@ export const SERVICES_PRICING: VerticalPricing = {
       id: "services-starter",
       name: "Starter",
       price: 999, // €9,99/mese (999 centesimi)
-      priceDisplay: "€9,99/mese",
+      priceDisplay: "€9.99/mese",
       tokens: 300_000,
       features: [
         "Fino a 300.000 token/mese",
@@ -114,7 +114,7 @@ export const SERVICES_PRICING: VerticalPricing = {
       addons: {
         webSearch: {
           price: 499,
-          priceDisplay: "+€4,99/mese",
+          priceDisplay: "+€4.99/mese",
           description: "Web search via Chrome/Tavily",
         },
       },
@@ -124,7 +124,7 @@ export const SERVICES_PRICING: VerticalPricing = {
       name: "Growth",
       // Stesso criterio del Growth Shopify: sopra lo Starter, dentro il tetto.
       price: 999, // €9,99/mese (999 centesimi)
-      priceDisplay: "€9,99/mese",
+      priceDisplay: "€9.99/mese",
       tokens: 1_000_000,
       features: [
         "Fino a 1.000.000 token/mese",
@@ -136,7 +136,7 @@ export const SERVICES_PRICING: VerticalPricing = {
       addons: {
         webSearch: {
           price: 499,
-          priceDisplay: "+€4,99/mese",
+          priceDisplay: "+€4.99/mese",
           description: "Web search via Chrome/Tavily",
         },
       },
@@ -227,7 +227,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Starter",
     badge: "Più popolare",
     price: 999, // €9,99 in centesimi
-    priceDisplay: "€9,99",
+    priceDisplay: "€9.99",
     billingPeriod: "/mese",
     agentCount: 3,
     agentLimitDisplay: "Fino a 3 agenti attivi",

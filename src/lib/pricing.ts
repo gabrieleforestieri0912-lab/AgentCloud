@@ -45,7 +45,12 @@ export const PLANS: Plan[] = [
     annualDiscount: 0,
     ctaKey: "startFree",
     ctaHref: "/signup",
-    features: ["freeMessages", "agents1", "webChat", "communitySupport"],
+    features: [
+      "trial14Days",
+      "allFeaturesIncluded",
+      "noCardRequired",
+      "cancelAnytime",
+    ],
   },
   checkoutPlan("basic", STARTER, [
     "agents3",
@@ -106,7 +111,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "usage",
     descriptionKey: "usage",
     values: {
-      free: 5,
+      free: "trial14Days",
       basic: STARTER.credits,
       pro: GROWTH.credits,
       max: SCALE.credits,
@@ -117,7 +122,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "agents",
     descriptionKey: "agents",
     values: {
-      free: FREE_TIER.includedAgents,
+      free: "allCore",
       basic: STARTER.includedAgents,
       pro: "allCore",
       max: "allCore",
@@ -128,7 +133,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "webChat",
     descriptionKey: "webChat",
     values: {
-      free: FREE_TIER.channels.includes("Web Chat"),
+      free: true,
       basic: STARTER.channels.includes("Web Chat"),
       pro: GROWTH.channels.includes("Web Chat"),
       max: SCALE.channels.includes("Web Chat"),
@@ -139,7 +144,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "email",
     descriptionKey: "email",
     values: {
-      free: FREE_TIER.channels.includes("Email"),
+      free: true,
       basic: STARTER.channels.includes("Email"),
       pro: GROWTH.channels.includes("Email"),
       max: SCALE.channels.includes("Email"),
@@ -150,7 +155,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "whatsapp",
     descriptionKey: "whatsapp",
     values: {
-      free: FREE_TIER.channels.includes("WhatsApp"),
+      free: true,
       basic: STARTER.channels.includes("WhatsApp"),
       pro: GROWTH.channels.includes("WhatsApp"),
       max: SCALE.channels.includes("WhatsApp"),
@@ -161,7 +166,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "instagram",
     descriptionKey: "instagram",
     values: {
-      free: FREE_TIER.channels.includes("Instagram"),
+      free: true,
       basic: STARTER.channels.includes("Instagram"),
       pro: GROWTH.channels.includes("Instagram"),
       max: SCALE.channels.includes("Instagram"),

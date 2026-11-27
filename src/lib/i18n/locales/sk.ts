@@ -128,7 +128,6 @@ const sk: DeepPartial<Dictionary> = {
     about: "O nás",
     faq: "Časté otázky",
     contact: "Kontakt",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. Všetky práva vyhradené.",
     privacy: "Súkromie",

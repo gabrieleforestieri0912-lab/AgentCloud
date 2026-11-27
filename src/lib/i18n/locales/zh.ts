@@ -127,7 +127,6 @@ const zh: DeepPartial<Dictionary> = {
     about: "关于我们",
     faq: "常见问题",
     contact: "联系我们",
-    phone: "+39 351 986 3021",
     email: "info@agentcloud.agency",
     rights: "© 2026 AgentCloud. 保留所有权利。",
     privacy: "隐私",

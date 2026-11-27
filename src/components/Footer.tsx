@@ -28,7 +28,7 @@ export default function Footer() {
  },
  {
  label: "LinkedIn",
- href: "https://www.linkedin.com/in/agent-cloud-323218431/",
+ href: "https://www.linkedin.com/company/agentcloud-agency/",
  brand: "linkedin",
  },
  ];
@@ -70,10 +70,10 @@ export default function Footer() {
  links: [
  { label: dict.chat.aiChat, href: "/chat" },
  { label: dict.navbar.appsLabel, href: "/apps" },
- { label: dict.apps.cliTitle, href: "/cli" },
- { label: dict.apps.extTitle, href: "/extension" },
- { label: dict.apps.desktopTitle, href: "/desktop" },
- { label: dict.mobile.badge, href: "/mobile" },
+ { label: `${dict.apps.cliTitle} (${dict.apps.soon})`, href: "/cli" },
+ { label: `${dict.apps.extTitle} (${dict.apps.soon})`, href: "/extension" },
+ { label: `${dict.apps.desktopTitle} (${dict.apps.soon})`, href: "/desktop" },
+ { label: `${dict.mobile.badge} (${dict.apps.soon})`, href: "/mobile" },
  ],
  },
  {
@@ -119,10 +119,7 @@ export default function Footer() {
  </Link>
  <p className="text-sm font-semibold text-[var(--ink-muted)] select-none">{dict.footer.tagline}</p>
  <div className="flex flex-col gap-1 text-sm font-semibold text-[var(--ink-muted)]">
- <a href="tel:+393519863021" className="py-1 transition-colors hover:text-[var(--ink)]">
- {dict.footer.phone}
- </a>
- <a href="mailto:info@agentcloud.agency" className="py-1 transition-colors hover:text-[var(--ink)]">
+ <a href={`mailto:${dict.footer.email}`} className="py-1 transition-colors hover:text-[var(--ink)]">
  {dict.footer.email}
  </a>
  </div>
@@ -148,6 +145,11 @@ export default function Footer() {
  </ul>
  </div>
  ))}
+ </div>
+
+ {/* Ragione sociale: P.IVA e indirizzo da aggiungere con dati reali. *}
+ <div className="border-t border-line-hair py-4 text-center text-xs text-[var(--ink-faint)]">
+ <p>AgentCloud di Gabriele Forestieri &middot; info@agentcloud.agency</p>
  </div>
 
  {/* Barra in basso: copyright e lingua a sinistra, social a destra */}

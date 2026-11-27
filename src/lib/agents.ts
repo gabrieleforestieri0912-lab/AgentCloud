@@ -99,7 +99,7 @@ const SEEDS: AgentSeed[] = [
     industry: "E-commerce stores and D2C brands",
     icon: "shopping-cart",
     brand: "shopify",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_shopify_agent",
     setupTime: "1-2 days",
@@ -130,7 +130,7 @@ const SEEDS: AgentSeed[] = [
     category: "Marketing & Sales",
     industry: "Sales teams, consultants and agencies",
     icon: "mail",
-    price: "€4,99/mo",
+    price: "€4.99/mo",
     priceCents: 499,
     stripePriceId: "price_lead_capture",
     setupTime: "1-2 days",
@@ -161,7 +161,7 @@ const SEEDS: AgentSeed[] = [
     category: "Customer Service",
     industry: "Service companies, SaaS and online stores",
     icon: "headphones",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_support_agent",
     setupTime: "1-2 days",
@@ -192,7 +192,7 @@ const SEEDS: AgentSeed[] = [
     category: "Business & Operations",
     industry: "Professional practices, clinics, consultants and salons",
     icon: "calendar",
-    price: "€4,99/mo",
+    price: "€4.99/mo",
     priceCents: 499,
     stripePriceId: "price_calendar_booking",
     setupTime: "1-2 days",
@@ -223,7 +223,7 @@ const SEEDS: AgentSeed[] = [
     category: "E-commerce & Finance",
     industry: "SMBs, tradespeople, workshops and agencies",
     icon: "file-text",
-    price: "€7,99/mo",
+    price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_quote_agent",
     setupTime: "1-2 days",
@@ -254,7 +254,7 @@ const SEEDS: AgentSeed[] = [
     category: "Customer Service",
     industry: "Restaurants, hotels, shops and local businesses",
     icon: "message-square",
-    price: "€4,99/mo",
+    price: "€4.99/mo",
     priceCents: 499,
     stripePriceId: "price_reviews_agent",
     setupTime: "1-2 days",
@@ -285,7 +285,7 @@ const SEEDS: AgentSeed[] = [
     category: "Marketing & Sales",
     industry: "Marketing teams and content creators",
     icon: "search",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_seo_agent",
     setupTime: "1-2 days",
@@ -316,7 +316,7 @@ const SEEDS: AgentSeed[] = [
     category: "Business & Operations",
     industry: "Executives, professionals and business owners",
     icon: "mail",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_email_manager",
     setupTime: "1-2 days",
@@ -347,7 +347,7 @@ const SEEDS: AgentSeed[] = [
     category: "Design & Content",
     industry: "Marketing teams, communication agencies and startups",
     icon: "pen-tool",
-    price: "€7,99/mo",
+    price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_copywriter",
     setupTime: "1-2 days",
@@ -378,7 +378,7 @@ const SEEDS: AgentSeed[] = [
     category: "Business & Operations",
     industry: "Entrepreneurs, SMB owners and startup founders",
     icon: "bar-chart",
-    price: "\u20ac8,99/mo",
+    price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_business_manager",
     setupTime: "1-2 days",
@@ -411,7 +411,7 @@ const SEEDS: AgentSeed[] = [
     category: "E-commerce & Finance",
     industry: "SMBs, freelancers and store managers",
     icon: "file-text-dollar",
-    price: "\u20ac8,99/mo",
+    price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_finance_manager",
     setupTime: "1-2 days",
@@ -442,7 +442,7 @@ const SEEDS: AgentSeed[] = [
     category: "Business & Operations",
     industry: "Professionals, consultants and entrepreneurs",
     icon: "calendar",
-    price: "€7,99/mo",
+    price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_personal_assistant",
     setupTime: "1-2 days",
@@ -473,7 +473,7 @@ const SEEDS: AgentSeed[] = [
     category: "Business & Operations",
     industry: "Growing SMBs, agencies and HR teams",
     icon: "users",
-    price: "\u20ac8,99/mo",
+    price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_hr_recruiter",
     setupTime: "1-2 days",
@@ -504,7 +504,7 @@ const SEEDS: AgentSeed[] = [
     category: "Design & Content",
     industry: "Brands, shops, agencies and content creators",
     icon: "palette",
-    price: "€7,99/mo",
+    price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_social_media_agent",
     setupTime: "1-2 days",
@@ -535,7 +535,7 @@ const SEEDS: AgentSeed[] = [
     category: "E-commerce & Finance",
     industry: "E-commerce, retailers and physical warehouses",
     icon: "package",
-    price: "\u20ac8,99/mo",
+    price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_inventory_logistics",
     setupTime: "1-2 days",
@@ -566,7 +566,7 @@ const SEEDS: AgentSeed[] = [
     category: "E-commerce & Finance",
     industry: "Online stores, e-commerce brands and marketplaces",
     icon: "package",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_order_shipping_manager",
     setupTime: "1-2 days",
@@ -597,7 +597,7 @@ const SEEDS: AgentSeed[] = [
     category: "Marketing & Sales",
     industry: "E-commerce brands, DTC stores and online retailers",
     icon: "shopping-cart",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_cart_recovery_agent",
     setupTime: "1-2 days",
@@ -628,7 +628,7 @@ const SEEDS: AgentSeed[] = [
     category: "Marketing & Sales",
     industry: "Direct sellers, network marketers and team leaders",
     icon: "users",
-    price: "€14,99/mo",
+    price: "€14.99/mo",
     priceCents: 1499,
     stripePriceId: "price_network_marketing",
     setupTime: "1-2 days",
@@ -663,7 +663,7 @@ const SEEDS: AgentSeed[] = [
     category: "Development",
     industry: "Solo founders, indie makers and small teams without dedicated developers",
     icon: "code",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_webdev_agent",
     setupTime: "1-2 days",
@@ -694,7 +694,7 @@ const SEEDS: AgentSeed[] = [
     category: "Business & Operations",
     industry: "Any company drowning in email",
     icon: "mail",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_email_agent",
     setupTime: "1-2 days",
@@ -725,7 +725,7 @@ const SEEDS: AgentSeed[] = [
     category: "Customer Service",
     industry: "Local businesses, clinics, retailers and services",
     icon: "message-square",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_whatsapp_agent",
     setupTime: "1-2 days",
@@ -756,7 +756,7 @@ const SEEDS: AgentSeed[] = [
     category: "E-commerce & Finance",
     industry: "Freelancers, SMBs and agencies",
     icon: "file-text-dollar",
-    price: "€7,99/mo",
+    price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_invoice_agent",
     setupTime: "1-2 days",
@@ -787,7 +787,7 @@ const SEEDS: AgentSeed[] = [
     category: "AI & Data",
     industry: "E-commerce, marketing teams and founders",
     icon: "bar-chart",
-    price: "\u20ac8,99/mo",
+    price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_analytics_agent",
     setupTime: "1-2 days",
@@ -818,7 +818,7 @@ const SEEDS: AgentSeed[] = [
     category: "Marketing & Sales",
     industry: "Sales teams and agencies",
     icon: "users",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_crm_agent",
     setupTime: "1-2 days",
@@ -849,7 +849,7 @@ const SEEDS: AgentSeed[] = [
     category: "AI & Data",
     industry: "Agencies, studios, SMBs working with contracts",
     icon: "file-text",
-    price: "€7,99/mo",
+    price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_document_agent",
     setupTime: "1-2 days",
@@ -880,7 +880,7 @@ const SEEDS: AgentSeed[] = [
     category: "AI & Data",
     industry: "Founders, marketers and analysts",
     icon: "search",
-    price: "€9,99/mo",
+    price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_research_agent",
     setupTime: "1-2 days",
@@ -928,22 +928,22 @@ export function agentPriceCents(agent: Agent): number {
 export const AGENTS_MIN_PRICE_CENTS = Math.min(...AGENTS.map(agentPriceCents));
 export const AGENTS_MAX_PRICE_CENTS = Math.max(...AGENTS.map(agentPriceCents));
 
-/** Prezzo minimo del catalogo come stringa, es. "€4,99" ("€4.99" in inglese). */
-export function formatAgentMinPrice(locale: import("./i18n/constants").Locale): string {
-  return formatAgentPriceCents(AGENTS_MIN_PRICE_CENTS, locale);
+/** Prezzo minimo del catalogo come stringa, es. "€4.99". */
+export function formatAgentMinPrice(_locale?: import("./i18n/constants").Locale): string {
+  return formatAgentPriceCents(AGENTS_MIN_PRICE_CENTS);
 }
 
-/** Fasce del catalogo come stringa, es. "€4,99–€14,99". */
-export function formatAgentPriceRange(locale: import("./i18n/constants").Locale): string {
-  return `${formatAgentMinPrice(locale)}–${formatAgentPriceCents(AGENTS_MAX_PRICE_CENTS, locale)}`;
+/** Fasce del catalogo come stringa, es. "€4.99–€14.99". */
+export function formatAgentPriceRange(_locale?: import("./i18n/constants").Locale): string {
+  return `${formatAgentMinPrice()}–${formatAgentPriceCents(AGENTS_MAX_PRICE_CENTS)}`;
 }
 
+/** Formato unificato col punto decimale (€9.99) per tutte le lingue. */
 function formatAgentPriceCents(
   cents: number,
-  locale: import("./i18n/constants").Locale,
+  _locale?: import("./i18n/constants").Locale,
 ): string {
-  const decimal = locale === "en" ? "." : ",";
-  return `€${(cents / 100).toFixed(2).replace(".", decimal)}`;
+  return `€${(cents / 100).toFixed(2)}`;
 }
 
 export function getAgentBySlug(slug: string) {
