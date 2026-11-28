@@ -11,6 +11,7 @@ import Image from "next/image";
 import BrandIcon from "./BrandIcon";
 import { BRANDS } from "@/lib/brands";
 import { useLanguage } from "./LanguageProvider";
+import { CONSENT_MANAGE_EVENT } from "@/lib/consent/config";
 import LanguageToggle from "./LanguageToggle";
 import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
 
@@ -53,7 +54,10 @@ export default function Footer() {
  href: SOLUTION_PATHS[item.slug],
  }));
 
- const columns: Array<{ title: string; links: Array<{ label: string; href: string }> }> = [
+ const columns: Array<{
+ title: string;
+ links: Array<{ label: string; href: string; onClick?: () => void }>;
+ }> = [
  {
  title: dict.footer.product,
  links: [
@@ -98,6 +102,15 @@ export default function Footer() {
  { label: dict.footer.terms, href: "/terms" },
  { label: dict.footer.refunds, href: "/refunds" },
  { label: dict.navbar.security, href: "/security" },
+ { label: dict.footer.cookiePolicy, href: "/cookie-policy" },
+ {
+ label: dict.footer.manageCookies,
+ href: "/cookie-policy",
+ // Riapre il pannello del consenso senza navigare: il banner è
+ // montato nel layout e ascolta l'evento.
+ onClick: () =>
+ window.dispatchEvent(new CustomEvent(CONSENT_MANAGE_EVENT)),
+ },
  ],
  },
  ];
@@ -132,14 +145,25 @@ export default function Footer() {
  {title}
  </span>
  <ul className="flex flex-col gap-0.5">
- {links.map(({ label, href }) => (
+ {links.map(({ label, href, onClick }) => (
  <li key={label}>
+ {onClick ? (
+ // Voce azione (es. "Gestisci cookie"): non naviga, apre il pannello.
+ <button
+ type="button"
+ onClick={onClick}
+ className="block w-full py-1 text-left text-sm font-normal text-[var(--ink-quiet)] hover:text-[var(--ink)] transition-colors"
+ >
+ {label}
+ </button>
+ ) : (
  <Link
  href={href}
  className="block py-1 text-sm font-normal text-[var(--ink-quiet)] hover:text-[var(--ink)] transition-colors"
  >
  {label}
  </Link>
+ )}
  </li>
  ))}
  </ul>

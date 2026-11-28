@@ -4,21 +4,21 @@
  * Store del consenso (Context: nel progetto non c'è Zustand e non
  * introduciamo una dipendenza per uno stato di una decina di righe).
  *
- * Ogni azione persiste il cookie (`storage.ts`) ed emette
- * `consentchange` su `window`, così `gate.tsx` può caricare/rimuovere
- * gli script di terze parti senza dipendere dal React tree.
+ * Lo stato è derivato con `useSyncExternalStore` dal cookie (record
+ * autoritativo) e dall'evento `consentchange`: nessun `setState` dentro
+ * un effect, nessun hydration mismatch (lo snapshot lato server è `null`
+ * e React lo usa durante l'idratazione).
  */
 
 import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { CONSENT_CHANGE_EVENT, CONSENT_VERSION } from "./config";
+import { CONSENT_CHANGE_EVENT, CONSENT_COOKIE_NAME, CONSENT_VERSION } from "./config";
 import { clearConsent, readConsent, writeConsent } from "./storage";
 import type { ConsentCategories, ConsentState } from "./types";
 
@@ -27,6 +27,11 @@ interface ConsentContextValue {
   consent: ConsentState | null;
   /** `true` se esiste un consenso valido (accettato o rifiutato). */
   hasDecision: boolean;
+  /**
+   * `true` dopo l'idratazione: prima di questo il popup non deve
+   * mostrarsi (altrimenti comparirebbe anche nel HTML del server).
+   */
+  hydrated: boolean;
   acceptAll: () => void;
   rejectAll: () => void;
   savePreferences: (categories: Partial<ConsentCategories>) => void;
@@ -52,17 +57,52 @@ function buildState(categories: ConsentCategories): ConsentState {
   };
 }
 
-export function ConsentProvider({ children }: { children: ReactNode }) {
-  // `null` anche lato client al primo render: il cookie si legge in un
-  // effect, così server e client coincidono (niente hydration mismatch).
-  const [consent, setConsent] = useState<ConsentState | null>(null);
+/** Valore grezzo del solo cookie `ac_consent` (chiave di cache). */
+function consentRaw(): string | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${CONSENT_COOKIE_NAME}=`));
+  return match ? match.slice(CONSENT_COOKIE_NAME.length + 1) : null;
+}
 
-  useEffect(() => {
-    setConsent(readConsent());
-  }, []);
+// Cache: `getSnapshot` deve restituire lo stesso riferimento finché il
+// cookie non cambia, altrimenti React entra in loop di render.
+let lastRaw: string | null | undefined;
+let lastState: ConsentState | null = null;
+
+function getSnapshot(): ConsentState | null {
+  const raw = consentRaw();
+  if (raw !== lastRaw) {
+    lastRaw = raw;
+    lastState = readConsent();
+  }
+  return lastState;
+}
+
+function getServerSnapshot(): ConsentState | null {
+  return null;
+}
+
+function subscribe(onStoreChange: () => void): () => void {
+  window.addEventListener(CONSENT_CHANGE_EVENT, onStoreChange);
+  return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onStoreChange);
+}
+
+/** `true` sul client, `false` sul server e durante l'idratazione. */
+const subscribeNothing = () => () => {};
+const getClientFlag = () => true;
+const getServerFlag = () => false;
+
+export function ConsentProvider({ children }: { children: ReactNode }) {
+  const consent = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const hydrated = useSyncExternalStore(
+    subscribeNothing,
+    getClientFlag,
+    getServerFlag,
+  );
 
   const commit = useCallback((next: ConsentState | null) => {
-    setConsent(next);
     if (next) writeConsent(next);
     else clearConsent();
     if (typeof window !== "undefined") {
@@ -114,13 +154,14 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     () => ({
       consent,
       hasDecision: consent !== null,
+      hydrated,
       acceptAll,
       rejectAll,
       savePreferences,
       reset,
       hasConsent,
     }),
-    [consent, acceptAll, rejectAll, savePreferences, reset, hasConsent],
+    [consent, hydrated, acceptAll, rejectAll, savePreferences, reset, hasConsent],
   );
 
   return (
