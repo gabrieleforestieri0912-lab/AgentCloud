@@ -577,11 +577,11 @@ export default function HeroSection() {
  className={
  hasMessages
  ? "w-full"
- : "grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
+ : "flex flex-col items-center gap-10"
  }
  >
  {!hasMessages && (
- <div className="text-center lg:col-span-6 lg:text-start">
+ <div className="text-center max-w-3xl">
  <motion.h1
  className="relative z-content text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--ink)]"
  variants={{
@@ -655,7 +655,7 @@ export default function HeroSection() {
  {/* ── Browser Frame con Live Chat Demo ── */}
  <motion.div
  className={`relative ${
- hasMessages ? "mx-auto max-w-2xl" : "lg:col-span-6"
+ hasMessages ? "mx-auto max-w-2xl" : "w-full max-w-2xl"
  }`}
  variants={{
  hidden: { opacity: 0, y: 24 },
@@ -667,20 +667,20 @@ export default function HeroSection() {
  }}
  >
  <div
- className="o3d-panel rounded-2xl border border-line flex flex-col relative overflow-hidden"
+ className="o3d-panel rounded-2xl border border-line/30 flex flex-col relative overflow-hidden"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
  onDrop={attach.makeDrop(attachLabels)}
  >
  {/* Browser Frame Header */}
- <div className="flex items-center justify-between border-b border-line/70 px-4 py-2.5 surface-sunken/50">
+ <div className="flex items-center justify-between border-b border-line/30 px-4 py-2.5 surface-sunken/50">
  <div className="flex items-center gap-1.5" aria-hidden="true">
  <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
  </div>
- <div className="rounded-md border border-line/60 surface-base/80 px-3 py-0.5 text-[11px] font-medium text-[var(--ink-faint)]">
+ <div className="rounded-md border border-line/30 surface-base/80 px-3 py-0.5 text-[11px] font-medium text-[var(--ink-faint)]">
  app.agentcloud.agency/chat
  </div>
  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-400">
@@ -823,7 +823,7 @@ export default function HeroSection() {
  Cliccare il box mette a fuoco l'input e, per gli ospiti,
  apre la finestra di accesso. */}
  <div
- className={`relative px-5 sm:px-6 pb-4 ${hasMessages ? "border-t border-line pt-4" : "pt-4"}`}
+ className={`relative px-5 sm:px-6 pb-4 ${hasMessages ? "border-t border-line/30 pt-4" : "pt-4"}`}
  onClick={(e) => {
  // I pulsanti gestiscono il click da soli: senza questa
  // guardia il focus ruberebbe il tasto a chi sta cliccando.
