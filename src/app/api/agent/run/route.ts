@@ -394,6 +394,25 @@ export async function POST(req: Request) {
         ? createScope("anonymous", agentId, anonSubject)
         : null;
   const userText = lastUserText(initialMessages) ?? "";
+  // Guardia prompt-injection sui messaggi utente (FASE 5).
+  try {
+    const { detectPromptInjection } = await import("@/lib/security");
+    const injection = detectPromptInjection(userText);
+    if (injection.detected) {
+      try {
+        logAudit("prompt_injection_attempt", {
+          surface: "agent-run",
+          userId,
+          agentId,
+          reason: injection.reason || "unknown",
+        });
+      } catch {}
+      return Response.json(
+        { error: "request blocked", code: "prompt_injection" },
+        { status: 400 },
+      );
+    }
+  } catch {}
   const [microsoftConnected, outlookConnected, skillsRun, memoryRuntime] =
     await Promise.all([
       isMicrosoftConnected(effectiveTenant),

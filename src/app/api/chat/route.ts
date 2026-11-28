@@ -199,6 +199,31 @@ export async function POST(req: Request) {
       }
     }
 
+    // Guardia prompt-injection sui messaggi utente (FASE 5): l'euristico
+    // blocca i pattern più comuni prima che raggiungano il modello.
+    try {
+      const { detectPromptInjection } = await import("@/lib/security");
+      const userText = (messages as unknown[])
+        .map((m) => (m as { content?: unknown }).content)
+        .filter((c) => typeof c === "string")
+        .join("\\n");
+      const injection = detectPromptInjection(userText);
+      if (injection.detected) {
+        try {
+          const { logAudit } = await import("@/lib/audit");
+          logAudit("prompt_injection_attempt", {
+            surface: "chat",
+            userId,
+            reason: injection.reason || "unknown",
+          });
+        } catch {}
+        return Response.json(
+          { error: "request blocked", code: "prompt_injection" },
+          { status: 400 },
+        );
+      }
+    } catch {}
+
     const conversationMessages: LLMMessage[] = (messages as unknown[]).map(
       (m) => {
         const msg = m as { role?: string; content?: unknown };
