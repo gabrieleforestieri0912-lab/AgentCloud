@@ -87,6 +87,9 @@ export const PUBLIC_PATHS = [
   "/privacy",
   "/terms",
   "/refunds",
+  // Cookie Policy: il banner la linka prima ancora che l'utente abbia
+  // una sessione, quindi deve essere consultabile senza login.
+  "/cookie-policy",
   // Immagini social dinamiche di Next (og:image / twitter:image): i crawler
   // (Facebook, LinkedIn, Slack…) le chiedono SENZA sessione — con un redirect
   // a /login le anteprime dei link restano senza immagine. Le varianti sotto
@@ -126,6 +129,10 @@ export const PUBLIC_PATHS = [
   // anche alle chat pubbliche /a/..., che rendono markdown senza sessione.
   "/api/youtube",
   "/api/contact",
+  // Log del consenso cookie: lo scelgono anche gli ospiti anonimi
+  // (il rifiuto va registrato senza sessione). Validato + rate-limited
+  // dentro la route.
+  "/api/consent-log",
   "/api/sitemap",
   // Catalogo Competenze: lettura e download sono pubblici (la pagina
   // /skills è pubblica e i link "Scarica .zip" devono funzionare senza

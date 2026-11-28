@@ -81,6 +81,12 @@ export default async function PrivacyPage() {
  >
  {dict.legal.seeRefunds}
  </Link>
+ <Link
+ href="/cookie-policy"
+ className="font-semibold text-brand-400 hover:text-brand-300"
+ >
+ {dict.legal.seeCookiePolicy}
+ </Link>
  </p>
  </div>
  </div>

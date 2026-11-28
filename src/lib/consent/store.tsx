@@ -20,7 +20,7 @@ import {
 } from "react";
 import { CONSENT_CHANGE_EVENT, CONSENT_COOKIE_NAME, CONSENT_VERSION } from "./config";
 import { clearConsent, readConsent, writeConsent } from "./storage";
-import type { ConsentCategories, ConsentState } from "./types";
+import type { ConsentAction, ConsentCategories, ConsentState } from "./types";
 
 interface ConsentContextValue {
   /** Stato corrente; `null` finché non c'è un consenso valido registrato. */
@@ -94,6 +94,27 @@ const subscribeNothing = () => () => {};
 const getClientFlag = () => true;
 const getServerFlag = () => false;
 
+/**
+ * Log best-effort della decisione su `/api/consent-log`: la prova del
+ * consenso è per noi, non per l'utente, quindi un errore di rete non
+ * deve mai impedire di registrare la scelta (che resta nel cookie).
+ */
+function logConsent(action: ConsentAction, state: ConsentState): void {
+  if (typeof fetch === "undefined") return;
+  void fetch("/api/consent-log", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action,
+      version: state.version,
+      categories: state.categories,
+    }),
+    keepalive: true,
+  }).catch(() => {
+    // best effort: il consenso è già salvato nel cookie
+  });
+}
+
 export function ConsentProvider({ children }: { children: ReactNode }) {
   const consent = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const hydrated = useSyncExternalStore(
@@ -102,7 +123,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     getServerFlag,
   );
 
-  const commit = useCallback((next: ConsentState | null) => {
+  const commit = useCallback((next: ConsentState | null, action?: ConsentAction) => {
     if (next) writeConsent(next);
     else clearConsent();
     if (typeof window !== "undefined") {
@@ -110,10 +131,11 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
         new CustomEvent(CONSENT_CHANGE_EVENT, { detail: next }),
       );
     }
+    if (action && next) logConsent(action, next);
   }, []);
 
   const acceptAll = useCallback(
-    () => commit(buildState(ALL_CATEGORIES)),
+    () => commit(buildState(ALL_CATEGORIES), "accept_all"),
     [commit],
   );
 
@@ -126,6 +148,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
           analytics: false,
           marketing: false,
         }),
+        "reject_all",
       ),
     [commit],
   );
@@ -138,11 +161,16 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
           ...categories,
           necessary: true,
         }),
+        "custom",
       ),
     [commit],
   );
 
-  const reset = useCallback(() => commit(null), [commit]);
+  const reset = useCallback(() => {
+    // La revoca logga lo stato che viene annullato, prima di cancellarlo.
+    if (consent) logConsent("revoke", consent);
+    commit(null);
+  }, [consent, commit]);
 
   const hasConsent = useCallback(
     (category: keyof ConsentCategories) =>

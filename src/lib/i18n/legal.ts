@@ -1,10 +1,11 @@
 /**
- * Documenti legali (privacy, termini di servizio, politica di rimborso) e
- * relative traduzioni.
+ * Documenti legali (privacy, termini di servizio, politica di rimborso,
+ * cookie policy) e relative traduzioni.
  *
  * Perché un modulo separato e non il dizionario: `dictionaries.ts` finisce nel
  * bundle client (lo importa `LanguageProvider`), mentre questi testi servono solo
- * alle pagine server-rendered `/privacy`, `/terms` e `/refunds`. Qui vivono i
+ * alle pagine server-rendered `/privacy`, `/terms`, `/refunds` e
+ * `/cookie-policy`. Qui vivono i
  * documenti per esteso (IT ed EN) e le traduzioni complete ES/DE/FR; il dizionario
  * conserva soltanto i link incrociati e `backHome`.
  *
@@ -14,6 +15,7 @@
  */
 import { getDictionary } from "./dictionaries";
 import type { Locale } from "./constants";
+import type { ConsentCategory } from "../consent/types";
 
 export type LegalDocumentKey = "privacy" | "terms" | "refunds";
 
@@ -100,7 +102,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Usiamo un numero limitato di cookie, tutti necessari al funzionamento del Servizio. I cookie di autenticazione di Supabase mantengono la sessione attiva. Un cookie di preferenza memorizza la lingua e uno il tema chiaro/scuro, così il sito si apre con la lingua e l'aspetto corretti. Un cookie di breve durata viene impostato durante i flussi di lista d'attesa e di autorizzazione OAuth, per proteggerli da falsificazioni.",
           "Alcune informazioni sono salvate localmente nel browser anziché in un cookie, per esempio il contenuto del carrello. Puoi cancellarle svuotando il carrello o eliminando i dati del browser.",
-          "Usiamo Vercel Analytics e Speed Insights per capire il traffico aggregato e le prestazioni. Sono strumenti rispettosi della privacy e non usano cookie per profilarti su più siti; non utilizziamo cookie pubblicitari o di tracciamento cross-site. Poiché utilizziamo solo tecnologie tecnicamente necessarie e misurazioni aggregate, non è richiesto un banner di consenso; puoi comunque bloccare i cookie dalle impostazioni del browser, tenendo presente che alcune parti del Servizio (per esempio la sessione di accesso) smetteranno di funzionare.",
+          "Per le preferenze (lingua e metodo di accesso usato per ultimo) usiamo cookie tecnici che vengono attivati solo con il tuo consenso, raccolto dal banner alla prima visita: puoi accettare, rifiutare o scegliere categoria per categoria, e revocare in qualsiasi momento dal link \"Gestisci cookie\" nel footer. Non usiamo cookie pubblicitari né di tracciamento cross-site; le categorie Analitici e Marketing restano disattivate finché non introduciamo tali strumenti e la loro attivazione futura richiederà un nuovo consenso. Puoi comunque bloccare i cookie dalle impostazioni del browser, tenendo presente che alcune parti del Servizio (per esempio la sessione di accesso) smetteranno di funzionare. L'elenco completo dei cookie è nella Cookie Policy.",
         ],
       },
       {
@@ -432,7 +434,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "We use a small number of cookies, all of them necessary to operate the Service. Supabase authentication cookies keep you signed in. A preference cookie stores your language and another stores your light or dark theme, so the site opens with the right language and appearance. A short-lived cookie is set while you complete a waitlist or OAuth authorisation flow, to protect it against forgery.",
           "Some information is stored locally in your browser rather than in a cookie \u2014 for example the contents of your shopping cart. You can clear it by emptying the cart or clearing your browser storage.",
-          "We use Vercel Analytics and Speed Insights to understand aggregate traffic and performance. They are privacy-friendly and do not use cookies to profile you across sites; we do not run advertising or cross-site tracking cookies. Because we only use technically necessary technologies and aggregate measurement, no consent banner is required for them; you can still block cookies in your browser settings, although parts of the Service (such as the login session) will then stop working.",
+          "For preferences (language and the last sign-in method used) we use technically necessary cookies that are only activated with your consent, collected by the banner on your first visit: you can accept, reject, or choose category by category, and revoke at any time via the \"Manage cookies\" link in the footer. We do not run advertising or cross-site tracking cookies; the Analytics and Marketing categories stay disabled until we introduce such tools, and enabling them will require fresh consent. You can still block cookies in your browser settings, although parts of the Service (such as the login session) will then stop working. The complete cookie list is in the Cookie Policy.",
         ],
       },
       {
@@ -764,7 +766,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Utilizamos un número reducido de cookies, todas necesarias para el funcionamiento del Servicio. Las cookies de autenticación de Supabase mantienen tu sesión iniciada. Una cookie de preferencias guarda tu idioma y otra tu tema claro u oscuro, para que el sitio se abra con el idioma y el aspecto correctos. Durante los flujos de lista de espera o de autorización OAuth se establece una cookie de corta duración para protegerlos frente a falsificaciones.",
           "Parte de la información se guarda localmente en tu navegador en lugar de en una cookie, por ejemplo el contenido del carrito. Puedes borrarla vaciando el carrito o eliminando los datos del navegador.",
-          "Utilizamos Vercel Analytics y Speed Insights para entender el tráfico agregado y el rendimiento. Son respetuosos con la privacidad y no usan cookies para perfilarte entre sitios; no utilizamos cookies publicitarias ni de seguimiento entre sitios. Como solo empleamos tecnologías técnicamente necesarias y medición agregada, no se requiere un banner de consentimiento; aun así puedes bloquear las cookies desde tu navegador, teniendo en cuenta que algunas partes del Servicio (por ejemplo la sesión) dejarán de funcionar.",
+          "Para las preferencias (idioma y método de acceso usado por último) usamos cookies técnicas que solo se activan con tu consentimiento, recogido mediante el banner en tu primera visita: puedes aceptar, rechazar o elegir categoría por categoría, y revocarlo en cualquier momento desde el enlace «Gestionar cookies» del pie de página. No utilizamos cookies publicitarias ni de seguimiento entre sitios; las categorías Analíticas y Marketing permanecen desactivadas hasta que incorporemos dichas herramientas, y su activación futura requerirá un nuevo consentimiento. Aún así puedes bloquear las cookies desde tu navegador, teniendo en cuenta que algunas partes del Servicio (por ejemplo la sesión) dejarán de funcionar. La lista completa de cookies está en la Política de cookies.",
         ],
       },
       {
@@ -1096,7 +1098,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Wir verwenden wenige Cookies, alle sind für den Betrieb des Dienstes erforderlich. Supabase-Authentifizierungs-Cookies halten dich angemeldet. Ein Präferenz-Cookie speichert deine Sprache und ein weiteres dein helles oder dunkles Design, damit die Seite in der richtigen Sprache und Darstellung lädt. Während Wartelisten- oder OAuth-Autorisierungsvorgängen wird ein kurzlebiges Cookie gesetzt, um Fälschungen zu verhindern.",
           "Einige Informationen werden lokal im Browser statt in einem Cookie gespeichert, zum Beispiel der Inhalt deines Warenkorbs. Du kannst sie löschen, indem du den Warenkorb leerst oder die Browserdaten entfernst.",
-          "Wir nutzen Vercel Analytics und Speed Insights, um aggregierten Traffic und Leistung zu verstehen. Sie sind datenschutzfreundlich und verwenden keine Cookies, um dich seitenübergreifend zu profilieren; Werbe- oder Cross-Site-Tracking-Cookies setzen wir nicht ein. Da wir nur technisch notwendige Technologien und aggregierte Messungen verwenden, ist kein Consent-Banner erforderlich; du kannst Cookies dennoch in den Browsereinstellungen blockieren - Teile des Dienstes (etwa die Anmeldung) funktionieren dann nicht mehr.",
+          "Für Einstellungen (Sprache und zuletzt verwendete Anmeldeart) verwenden wir technisch notwendige Cookies, die nur mit deiner Einwilligung aktiviert werden; diese holen wir beim ersten Besuch über den Banner ein: du kannst akzeptieren, ablehnen oder einzeln wählen und jederzeit über den Link „Cookies verwalten“ im Footer widerrufen. Wir setzen keine Werbe- oder Cross-Site-Tracking-Cookies ein; die Kategorien Analyse und Marketing bleiben deaktiviert, bis wir entsprechende Tools einführen, und ihre spätere Aktivierung erfordert eine neue Einwilligung. Du kannst Cookies dennoch in den Browsereinstellungen blockieren – Teile des Dienstes (etwa die Anmeldung) funktionieren dann nicht mehr. Die vollständige Cookie-Liste findest du in der Cookie-Richtlinie.",
         ],
       },
       {
@@ -1428,7 +1430,7 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Nous utilisons un nombre limité de cookies, tous nécessaires au fonctionnement du Service. Les cookies d'authentification Supabase maintiennent votre session ouverte. Un cookie de préférence enregistre votre langue et un autre votre thème clair ou sombre, pour que le site s'ouvre avec la bonne langue et la bonne apparence. Un cookie de courte durée est déposé pendant les parcours de liste d'attente ou d'autorisation OAuth, afin de les protéger contre la falsification.",
           "Certaines informations sont stockées localement dans votre navigateur plutôt que dans un cookie, par exemple le contenu de votre panier. Vous pouvez les effacer en vidant le panier ou en supprimant les données du navigateur.",
-          "Nous utilisons Vercel Analytics et Speed Insights pour comprendre le trafic agrégé et les performances. Ils respectent la vie privée et n'utilisent pas de cookies pour vous profiler entre les sites ; nous n'utilisons pas de cookies publicitaires ni de suivi inter-sites. Comme nous n'employons que des technologies techniquement nécessaires et une mesure agrégée, aucune bannière de consentement n'est requise ; vous pouvez néanmoins bloquer les cookies dans votre navigateur, sachant que certaines parties du Service (par exemple la session) cesseront de fonctionner.",
+          "Pour les préférences (langue et méthode de connexion utilisée pour la dernière fois) nous utilisons des cookies techniques activés uniquement avec votre consentement, recueilli par la bannière lors de votre première visite : vous pouvez accepter, refuser ou choisir catégorie par catégorie, et révoquer à tout moment via le lien « Gérer les cookies » en pied de page. Nous n'utilisons ni cookies publicitaires ni suivi inter-sites ; les catégories Analyse et Marketing restent désactivées jusqu'à l'introduction de ces outils, et leur activation future nécessitera un nouveau consentement. Vous pouvez toujours bloquer les cookies dans les réglages de votre navigateur, en sachant que certaines parties du Service (par exemple la session) cesseront de fonctionner. La liste complète des cookies figure dans la Politique de cookies.",
         ],
       },
       {
@@ -1706,4 +1708,584 @@ export function getLegalDocument(
       ? BASE[locale][key]
       : TRANSLATIONS[locale as "es" | "de" | "fr"]?.[key] ?? BASE.en[key];
   return { backHome, ...document };
+}
+
+// ── Cookie Policy ───────────────────────────────────────────────────────
+//
+// Diversa dagli altri documenti: la sezione "elenco" non è prosa ma una
+// tabella generata da `COOKIE_INVENTORY` (src/lib/consent/config), che è
+// la fonte usata anche dal banner. Qui stanno i testi localizzati per
+// cookie (scopo/durata) e le intestazioni della tabella.
+
+export type CookiePolicyDocument = LegalDocument & {
+  /** Testi localizzati per cookie, chiave = nome in `COOKIE_INVENTORY`. */
+  cookieTexts: Record<string, { purpose: string; duration: string }>;
+  ui: {
+    headers: {
+      name: string;
+      category: string;
+      purpose: string;
+      duration: string;
+      party: string;
+    };
+    categories: Record<ConsentCategory, string>;
+    party: { first: string; third: string };
+  };
+};
+
+type CookiePolicyTranslation = Omit<CookiePolicyDocument, "backHome">;
+
+const COOKIE_IT: CookiePolicyTranslation = {
+  title: "Cookie Policy",
+  lastUpdated: "Ultimo aggiornamento: 15 settembre 2026",
+  sections: [
+    {
+      heading: "1. Chi siamo e cosa sono i cookie",
+      paragraphs: [
+        "AgentCloud (\"noi\") gestisce il sito agentcloud.agency e i relativi servizi (il \"Servizio\"). Questa Cookie Policy spiega quali cookie e tecnologie simili usiamo, per quale motivo e come puoi controllarli; per il trattamento dei dati personali fai riferimento alla Privacy Policy.",
+        "I cookie sono piccoli file di testo salvati sul tuo dispositivo quando visiti un sito. I cookie di prima parte sono impostati dal dominio che stai visitando, quelli di terza parte da altri domini. Tutti i cookie elencati di seguito sono di prima parte.",
+      ],
+    },
+    {
+      heading: "2. Come raccogliamo il consenso",
+      paragraphs: [
+        "Alla prima visita mostriamo un banner con tre azioni di pari evidenza: \"Accetta tutti\", \"Rifiuta tutti\" e \"Personalizza\". Non usiamo muri di consenso: il sito resta navigabile anche prima della scelta, non ricaviamo consenso dallo scroll e nessuna casella è preselezionata.",
+        "La scelta viene salvata nel cookie ac_consent per 180 giorni e puoi cambiarla in qualsiasi momento dal link \"Gestisci cookie\" nel footer. Se la versione della Cookie Policy cambia, oppure dopo 180 giorni, il banner viene ripresentato.",
+      ],
+    },
+    {
+      heading: "3. Categorie di cookie",
+      paragraphs: [
+        "Necessari: sempre attivi e non disattivabili, perché senza di essi il sito non funziona (sessione di accesso, sicurezza, quota demo, protezione dei flussi OAuth, attribuzione del referral e memorizzazione del tuo consenso).",
+        "Preferenze: vengono attivati solo con il tuo consenso e ricordano la lingua scelta e il metodo di accesso usato per ultimo.",
+        "Analitici e Marketing: al momento non esistono cookie o script di queste categorie, quindi restano disattivate e non compaiono nel banner. Se in futuro introdurremo tali strumenti, la loro attivazione avverrà solo con un nuovo consenso.",
+      ],
+    },
+    {
+      heading: "4. Elenco dei cookie",
+      paragraphs: [
+        "La tabella seguente è generata dall'inventario dei cookie del sito e riporta nome, categoria, scopo, durata e se il cookie è di prima o terza parte.",
+      ],
+    },
+    {
+      heading: "5. Script e servizi di terze parti",
+      paragraphs: [
+        "Il sito carica uno script esterno: Shopify App Bridge, necessario per il pannello dell'app dentro l'amministrazione Shopify. È classificato tra i cookie necessari e non rientra nelle categorie negoziabili.",
+        "Durante l'accesso con Google o Shopify viene reindirizzato ai rispettivi siti, dove valgono le loro policy sui cookie. Non usiamo reti pubblicitarie, pixel di tracciamento o strumenti analitici di terze parti.",
+      ],
+    },
+    {
+      heading: "6. Come gestire e revocare i cookie",
+      paragraphs: [
+        "Puoi scegliere dal banner alla prima visita, dal pannello \"Personalizza\" con un interruttore per categoria, oppure dal link \"Gestisci cookie\" nel footer, che riapre il pannello con le scelte correnti. Puoi anche cancellare o bloccare i cookie dalle impostazioni del browser: bloccare i cookie necessari, però, disabilita l'accesso e altre funzioni base del Servizio.",
+        "La revoca non pregiudica la liceità del trattamento svolto prima della revoca. Per maggiori dettagli vedi la Privacy Policy e i Termini di Servizio.",
+      ],
+    },
+    {
+      heading: "7. Durata, aggiornamenti e contatti",
+      paragraphs: [
+        "Il consenso è memorizzato per 180 giorni e poi richiesto di nuovo. Aggiorniamo questa policy incrementandone la versione: una policy aggiornata comporta un nuovo banner alla visita successiva.",
+        "Domande sui cookie: privacy@agentcloud.agency.",
+      ],
+    },
+  ],
+  cookieTexts: {
+    "sb-<project-ref>-auth-token": {
+      purpose:
+        "Mantiene attiva la tua sessione di autenticazione (Supabase), con rotazione del refresh token.",
+      duration: "Sessione (rotazione del refresh token)",
+    },
+    agentcloud_guest_usage: {
+      purpose: "Quota di utilizzo della demo per visitatori non autenticati (anti-abuso).",
+      duration: "1 giorno",
+    },
+    ac_consent: {
+      purpose: "Memorizza le tue scelte di consenso cookie.",
+      duration: "180 giorni",
+    },
+    onboarding_deferred: {
+      purpose: "Posticipa la tour di onboarding al prossimo accesso.",
+      duration: "Sessione",
+    },
+    "oauth_state_*, ac_integrations_state, ac_google_state, ac_shopify_state, ac_mcp_state": {
+      purpose:
+        "Protegge i flussi di collegamento account (OAuth/PKCE) contro le falsificazioni.",
+      duration: "10-15 minuti",
+    },
+    ac_ref: {
+      purpose: "Attribuisce il referral al momento della registrazione.",
+      duration: "30 giorni",
+    },
+    agentcloud_locale: {
+      purpose: "Ricorda la lingua scelta.",
+      duration: "1 anno",
+    },
+    ac_last_auth_method: {
+      purpose: "Ricorda il metodo di accesso usato per ultimo.",
+      duration: "1 anno",
+    },
+  },
+  ui: {
+    headers: {
+      name: "Cookie",
+      category: "Categoria",
+      purpose: "Scopo",
+      duration: "Durata",
+      party: "Parte",
+    },
+    categories: {
+      necessary: "Necessari",
+      preferences: "Preferenze",
+      analytics: "Analitici",
+      marketing: "Marketing",
+    },
+    party: { first: "Prima parte", third: "Terza parte" },
+  },
+};
+
+const COOKIE_EN: CookiePolicyTranslation = {
+  title: "Cookie Policy",
+  lastUpdated: "Last updated: 15 September 2026",
+  sections: [
+    {
+      heading: "1. Who we are and what cookies are",
+      paragraphs: [
+        "AgentCloud (\"we\") operates the agentcloud.agency website and related services (the \"Service\"). This Cookie Policy explains which cookies and similar technologies we use, why, and how you can control them; for the processing of personal data see the Privacy Policy.",
+        "Cookies are small text files stored on your device when you visit a site. First-party cookies are set by the domain you are visiting, third-party cookies by other domains. All cookies listed below are first-party.",
+      ],
+    },
+    {
+      heading: "2. How we collect consent",
+      paragraphs: [
+        "On your first visit we show a banner with three equally prominent actions: \"Accept all\", \"Reject all\" and \"Customise\". No consent walls: the site stays usable before you choose, we do not infer consent from scrolling, and no box is pre-ticked.",
+        "Your choice is stored in the ac_consent cookie for 180 days and you can change it at any time via the \"Manage cookies\" link in the footer. If the Cookie Policy version changes, or after 180 days, the banner is shown again.",
+      ],
+    },
+    {
+      heading: "3. Cookie categories",
+      paragraphs: [
+        "Necessary: always on and not switchable off, because without them the site does not work (sign-in session, security, demo quota, protection of OAuth flows, referral attribution and storage of your consent).",
+        "Preferences: activated only with your consent; they remember the language you chose and the last sign-in method used.",
+        "Analytics and Marketing: no cookies or scripts in these categories exist at present, so they stay disabled and do not appear in the banner. If we introduce such tools later, enabling them will require new consent.",
+      ],
+    },
+    {
+      heading: "4. Cookie list",
+      paragraphs: [
+        "The table below is generated from the site's cookie inventory and lists name, category, purpose, duration, and whether the cookie is first or third party.",
+      ],
+    },
+    {
+      heading: "5. Third-party scripts and services",
+      paragraphs: [
+        "The site loads one external script: Shopify App Bridge, required for the app panel inside the Shopify admin. It is classified as necessary and is not part of the negotiable categories.",
+        "When you sign in with Google or Shopify you are redirected to their sites, where their own cookie policies apply. We run no advertising networks, tracking pixels or third-party analytics tools.",
+      ],
+    },
+    {
+      heading: "6. Managing and withdrawing cookies",
+      paragraphs: [
+        "You can choose from the banner on first visit, from the \"Customise\" panel with one switch per category, or from the \"Manage cookies\" link in the footer, which reopens the panel with your current choices. You can also delete or block cookies in your browser settings: blocking necessary cookies, however, disables sign-in and other core features of the Service.",
+        "Withdrawal does not affect the lawfulness of processing carried out before it. See the Privacy Policy and Terms of Service for details.",
+      ],
+    },
+    {
+      heading: "7. Duration, updates and contact",
+      paragraphs: [
+        "Consent is stored for 180 days and then requested again. We update this policy by incrementing its version: an updated policy means a new banner on your next visit.",
+        "Cookie questions: privacy@agentcloud.agency.",
+      ],
+    },
+  ],
+  cookieTexts: {
+    "sb-<project-ref>-auth-token": {
+      purpose:
+        "Keeps your sign-in session active (Supabase), with refresh token rotation.",
+      duration: "Session (refresh token rotation)",
+    },
+    agentcloud_guest_usage: {
+      purpose: "Demo usage quota for signed-out visitors (anti-abuse).",
+      duration: "1 day",
+    },
+    ac_consent: {
+      purpose: "Stores your cookie consent choices.",
+      duration: "180 days",
+    },
+    onboarding_deferred: {
+      purpose: "Defers the onboarding tour to your next visit.",
+      duration: "Session",
+    },
+    "oauth_state_*, ac_integrations_state, ac_google_state, ac_shopify_state, ac_mcp_state": {
+      purpose: "Protects account-linking flows (OAuth/PKCE) against forgery.",
+      duration: "10-15 minutes",
+    },
+    ac_ref: {
+      purpose: "Attributes the referral at sign-up.",
+      duration: "30 days",
+    },
+    agentcloud_locale: {
+      purpose: "Remembers the language you chose.",
+      duration: "1 year",
+    },
+    ac_last_auth_method: {
+      purpose: "Remembers the last sign-in method used.",
+      duration: "1 year",
+    },
+  },
+  ui: {
+    headers: {
+      name: "Cookie",
+      category: "Category",
+      purpose: "Purpose",
+      duration: "Duration",
+      party: "Party",
+    },
+    categories: {
+      necessary: "Necessary",
+      preferences: "Preferences",
+      analytics: "Analytics",
+      marketing: "Marketing",
+    },
+    party: { first: "First party", third: "Third party" },
+  },
+};
+
+const COOKIE_ES: CookiePolicyTranslation = {
+  title: "Política de cookies",
+  lastUpdated: "Última actualización: 15 de septiembre de 2026",
+  sections: [
+    {
+      heading: "1. Quiénes somos y qué son las cookies",
+      paragraphs: [
+        "AgentCloud (\"nosotros\") gestiona el sitio agentcloud.agency y sus servicios (el \"Servicio\"). Esta Política de cookies explica qué cookies y tecnologías similares usamos, por qué y cómo puedes controlarlas; para el tratamiento de datos personales consulta la Política de Privacidad.",
+        "Las cookies son pequeños archivos de texto guardados en tu dispositivo al visitar un sitio. Las cookies de primera parte las establece el dominio que visitas, las de tercera parte otros dominios. Todas las cookies de la lista siguiente son de primera parte.",
+      ],
+    },
+    {
+      heading: "2. Cómo recogemos el consentimiento",
+      paragraphs: [
+        "En tu primera visita mostramos un banner con tres acciones de igual prominencia: «Aceptar todo», «Rechazar todo» y «Personalizar». Sin muros de consentimiento: el sitio es navegable antes de que elijas, no sacamos el consentimiento del scroll y ninguna casilla viene premarcada.",
+        "La elección se guarda en la cookie ac_consent durante 180 días y puedes cambiarla en cualquier momento desde el enlace «Gestionar cookies» del pie de página. Si cambia la versión de la Política de cookies, o después de 180 días, el banner se vuelve a mostrar.",
+      ],
+    },
+    {
+      heading: "3. Categorías de cookies",
+      paragraphs: [
+        "Necesarias: siempre activas y no desactivables, porque sin ellas el sitio no funciona (sesión de acceso, seguridad, cuota de demo, protección de los flujos OAuth, atribución del referral y guardado de tu consentimiento).",
+        "Preferencias: solo se activan con tu consentimiento y recuerdan el idioma elegido y el método de acceso usado por último.",
+        "Analíticas y Marketing: actualmente no existen cookies ni scripts de estas categorías, así que permanecen desactivadas y no aparecen en el banner. Si en el futuro incorporamos dichas herramientas, su activación requerirá un nuevo consentimiento.",
+      ],
+    },
+    {
+      heading: "4. Lista de cookies",
+      paragraphs: [
+        "La tabla siguiente se genera a partir del inventario de cookies del sitio y muestra nombre, categoría, propósito, duración y si la cookie es de primera o de tercera parte.",
+      ],
+    },
+    {
+      heading: "5. Scripts y servicios de terceros",
+      paragraphs: [
+        "El sitio carga un script externo: Shopify App Bridge, necesario para el panel de la app dentro de la administración de Shopify. Está clasificado entre las cookies necesarias y no forma parte de las categorías negociables.",
+        "Al acceder con Google o Shopify se te redirige a sus sitios, donde rigen sus propias políticas de cookies. No usamos redes publicitarias, píxeles de seguimiento ni herramientas analíticas de terceros.",
+      ],
+    },
+    {
+      heading: "6. Cómo gestionar y revocar las cookies",
+      paragraphs: [
+        "Puedes elegir desde el banner en la primera visita, desde el panel «Personalizar» con un interruptor por categoría, o desde el enlace «Gestionar cookies» del pie de página, que reabre el panel con tus elecciones actuales. También puedes eliminar o bloquear las cookies desde la configuración del navegador: bloquear las cookies necesarias, eso sí, desactiva el acceso y otras funciones básicas del Servicio.",
+        "La revocación no perjudica la licitud del tratamiento realizado antes de ella. Consulta la Política de Privacidad y los Términos del Servicio para más detalles.",
+      ],
+    },
+    {
+      heading: "7. Duración, actualizaciones y contacto",
+      paragraphs: [
+        "El consentimiento se guarda durante 180 días y luego se vuelve a pedir. Actualizamos esta política incrementando su versión: una política actualizada implica un nuevo banner en tu próxima visita.",
+        "Dudas sobre cookies: privacy@agentcloud.agency.",
+      ],
+    },
+  ],
+  cookieTexts: {
+    "sb-<project-ref>-auth-token": {
+      purpose:
+        "Mantiene tu sesión de acceso activa (Supabase), con rotación del refresh token.",
+      duration: "Sesión (rotación del refresh token)",
+    },
+    agentcloud_guest_usage: {
+      purpose: "Cuota de uso de la demo para visitantes sin sesión (anti-abuso).",
+      duration: "1 día",
+    },
+    ac_consent: {
+      purpose: "Guarda tus elecciones de consentimiento de cookies.",
+      duration: "180 días",
+    },
+    onboarding_deferred: {
+      purpose: "Posibilita el tour de onboarding a tu próximo acceso.",
+      duration: "Sesión",
+    },
+    "oauth_state_*, ac_integrations_state, ac_google_state, ac_shopify_state, ac_mcp_state": {
+      purpose:
+        "Protege los flujos de vinculación de cuenta (OAuth/PKCE) contra falsificaciones.",
+      duration: "10-15 minutos",
+    },
+    ac_ref: {
+      purpose: "Atribuye el referral en el momento del registro.",
+      duration: "30 días",
+    },
+    agentcloud_locale: {
+      purpose: "Recuerda el idioma elegido.",
+      duration: "1 año",
+    },
+    ac_last_auth_method: {
+      purpose: "Recuerda el método de acceso usado por último.",
+      duration: "1 año",
+    },
+  },
+  ui: {
+    headers: {
+      name: "Cookie",
+      category: "Categoría",
+      purpose: "Propósito",
+      duration: "Duración",
+      party: "Parte",
+    },
+    categories: {
+      necessary: "Necesarias",
+      preferences: "Preferencias",
+      analytics: "Analíticas",
+      marketing: "Marketing",
+    },
+    party: { first: "Primera parte", third: "Tercera parte" },
+  },
+};
+
+const COOKIE_DE: CookiePolicyTranslation = {
+  title: "Cookie-Richtlinie",
+  lastUpdated: "Zuletzt aktualisiert: 15. September 2026",
+  sections: [
+    {
+      heading: "1. Wer wir sind und was Cookies sind",
+      paragraphs: [
+        "AgentCloud („wir”) betreibt die Website agentcloud.agency und die zugehörigen Dienste (der „Dienst”). Diese Cookie-Richtlinie erklärt, welche Cookies und ähnlichen Technologien wir einsetzen, warum und wie du sie steuerst; die Verarbeitung personenbezogener Daten erläutert die Datenschutzerklärung.",
+        "Cookies sind kleine Textdateien, die beim Besuch einer Website auf deinem Gerät gespeichert werden. First-Party-Cookies stammen von der Domain, die du besuchst, Third-Party-Cookies von anderen Domains. Alle unten aufgeführten Cookies sind First-Party-Cookies.",
+      ],
+    },
+    {
+      heading: "2. Wie wir die Einwilligung einholen",
+      paragraphs: [
+        "Beim ersten Besuch zeigen wir ein Banner mit drei gleich prominenten Aktionen: „Alle akzeptieren”, „Alle ablehnen” und „Anpassen”. Keine Consent-Walls: Die Seite bleibt vor deiner Wahl nutzbar, wir leiten die Einwilligung nicht aus dem Scrollen ab und kein Kästchen ist vorausgewählt.",
+        "Deine Wahl wird 180 Tage lang im Cookie ac_consent gespeichert und jederzeit über den Link „Cookies verwalten” im Footer geändert. Wenn sich die Version der Cookie-Richtlinie ändert oder nach 180 Tagen, wird das Banner erneut angezeigt.",
+      ],
+    },
+    {
+      heading: "3. Cookie-Kategorien",
+      paragraphs: [
+        "Notwendig: immer aktiv und nicht abschaltbar, denn ohne sie funktioniert die Seite nicht (Anmeldesitzung, Sicherheit, Demo-Kontingent, Schutz der OAuth-Flows, Referral-Zuordnung und Speicherung deiner Einwilligung).",
+        "Präferenzen: nur mit deiner Einwilligung aktiv; sie merken sich die gewählte Sprache und die zuletzt verwendete Anmeldeart.",
+        "Analyse und Marketing: Derzeit gibt es keine Cookies oder Skripte dieser Kategorien, sie bleiben daher deaktiviert und erscheinen nicht im Banner. Sollten wir solche Tools später einführen, erfordert ihre Aktivierung eine neue Einwilligung.",
+      ],
+    },
+    {
+      heading: "4. Cookie-Liste",
+      paragraphs: [
+        "Die folgende Tabelle wird aus dem Cookie-Inventar der Seite generiert und zeigt Name, Kategorie, Zweck, Dauer sowie ob das Cookie First- oder Third-Party ist.",
+      ],
+    },
+    {
+      heading: "5. Third-Party-Skripte und -Dienste",
+      paragraphs: [
+        "Die Seite lädt ein externes Skript: Shopify App Bridge, benötigt für das App-Panel in der Shopify-Admin. Es zählt zu den notwendigen Cookies und gehört nicht zu den verhandelbaren Kategorien.",
+        "Bei der Anmeldung mit Google oder Shopify wirst du zu deren Seiten weitergeleitet, wo deren Cookie-Richtlinien gelten. Wir nutzen keine Werbenetzwerke, Tracking-Pixel oder Third-Party-Analysetools.",
+      ],
+    },
+    {
+      heading: "6. Cookies verwalten und widerrufen",
+      paragraphs: [
+        "Du kannst im Banner beim ersten Besuch wählen, im Panel „Anpassen” mit einem Schalter pro Kategorie oder über den Link „Cookies verwalten” im Footer, der das Panel mit deinen aktuellen Wahlen erneut öffnet. Cookies kannst du auch in den Browsereinstellungen löschen oder blockieren: Notwendige Cookies zu blockieren deaktiviert jedoch die Anmeldung und andere Grundfunktionen des Dienstes.",
+        "Der Widerruf berührt nicht die Rechtmäßigkeit der Verarbeitung vor dem Widerruf. Details in der Datenschutzerklärung und den Nutzungsbedingungen.",
+      ],
+    },
+    {
+      heading: "7. Dauer, Aktualisierungen und Kontakt",
+      paragraphs: [
+        "Die Einwilligung wird 180 Tage gespeichert und dann erneut angefragt. Wir aktualisieren diese Richtlinie, indem wir ihre Version erhöhen: eine aktualisierte Richtlinie bedeutet ein neues Banner beim nächsten Besuch.",
+        "Fragen zu Cookies: privacy@agentcloud.agency.",
+      ],
+    },
+  ],
+  cookieTexts: {
+    "sb-<project-ref>-auth-token": {
+      purpose:
+        "Hält deine Anmeldesitzung aktiv (Supabase), mit Rotation des Refresh-Tokens.",
+      duration: "Sitzung (Refresh-Token-Rotation)",
+    },
+    agentcloud_guest_usage: {
+      purpose: "Demo-Nutzungskontingent für Besucher ohne Anmeldung (Anti-Abuse).",
+      duration: "1 Tag",
+    },
+    ac_consent: {
+      purpose: "Speichert deine Cookie-Einwilligungsentscheidungen.",
+      duration: "180 Tage",
+    },
+    onboarding_deferred: {
+      purpose: "Verschiebt die Onboarding-Tour auf den nächsten Besuch.",
+      duration: "Sitzung",
+    },
+    "oauth_state_*, ac_integrations_state, ac_google_state, ac_shopify_state, ac_mcp_state": {
+      purpose:
+        "Schützt Account-Verknüpfungs-Flows (OAuth/PKCE) vor Fälschung.",
+      duration: "10-15 Minuten",
+    },
+    ac_ref: {
+      purpose: "Ordnet das Referral bei der Registrierung zu.",
+      duration: "30 Tage",
+    },
+    agentcloud_locale: {
+      purpose: "Merkt sich die gewählte Sprache.",
+      duration: "1 Jahr",
+    },
+    ac_last_auth_method: {
+      purpose: "Merkt sich die zuletzt verwendete Anmeldeart.",
+      duration: "1 Jahr",
+    },
+  },
+  ui: {
+    headers: {
+      name: "Cookie",
+      category: "Kategorie",
+      purpose: "Zweck",
+      duration: "Dauer",
+      party: "Herkunft",
+    },
+    categories: {
+      necessary: "Notwendig",
+      preferences: "Präferenzen",
+      analytics: "Analyse",
+      marketing: "Marketing",
+    },
+    party: { first: "First Party", third: "Third Party" },
+  },
+};
+
+const COOKIE_FR: CookiePolicyTranslation = {
+  title: "Politique de cookies",
+  lastUpdated: "Dernière mise à jour : 15 septembre 2026",
+  sections: [
+    {
+      heading: "1. Qui nous sommes et ce que sont les cookies",
+      paragraphs: [
+        "AgentCloud (« nous ») exploite le site agentcloud.agency et ses services (le « Service »). Cette Politique de cookies explique quels cookies et technologies similaires nous utilisons, pourquoi, et comment vous pouvez les contrôler ; pour le traitement des données personnelles, voir la Politique de confidentialité.",
+        "Les cookies sont de petits fichiers texte enregistrés sur votre appareil lors de la visite d'un site. Les cookies de première partie sont posés par le domaine que vous visitez, ceux de tiers par d'autres domaines. Tous les cookies listés ci-dessous sont de première partie.",
+      ],
+    },
+    {
+      heading: "2. Comment nous recueillons le consentement",
+      paragraphs: [
+        "Lors de votre première visite, nous affichons un bandeau avec trois actions d'égale importance : « Tout accepter », « Tout refuser » et « Personnaliser ». Pas de mur de consentement : le site reste utilisable avant votre choix, nous ne déduisons pas le consentement du défilement et aucune case n'est pré-cochée.",
+        "Votre choix est enregistré dans le cookie ac_consent pendant 180 jours et vous pouvez le modifier à tout moment via le lien « Gérer les cookies » en pied de page. Si la version de la Politique de cookies change, ou après 180 jours, le bandeau est à nouveau affiché.",
+      ],
+    },
+    {
+      heading: "3. Catégories de cookies",
+      paragraphs: [
+        "Nécessaires : toujours actifs et non désactivables, car sans eux le site ne fonctionne pas (session de connexion, sécurité, quota de démonstration, protection des flux OAuth, attribution du parrainage et enregistrement de votre consentement).",
+        "Préférences : activés uniquement avec votre consentement ; ils mémorisent la langue choisie et la dernière méthode de connexion utilisée.",
+        "Analyse et Marketing : aucune cookie ni script de ces catégories n'existe à ce jour, ils restent donc désactivés et n'apparaissent pas dans le bandeau. Si nous introduisons ces outils ultérieurement, leur activation nécessitera un nouveau consentement.",
+      ],
+    },
+    {
+      heading: "4. Liste des cookies",
+      paragraphs: [
+        "Le tableau ci-dessous est généré à partir de l'inventaire des cookies du site et indique le nom, la catégorie, l'objectif, la durée et si le cookie est de première ou de tiers.",
+      ],
+    },
+    {
+      heading: "5. Scripts et services tiers",
+      paragraphs: [
+        "Le site charge un script externe : Shopify App Bridge, nécessaire au panneau de l'app dans l'administration Shopify. Il est classé parmi les cookies nécessaires et ne fait pas partie des catégories négociables.",
+        "Lors de la connexion avec Google ou Shopify, vous êtes redirigé vers leurs sites, où s'appliquent leurs propres politiques de cookies. Nous n'utilisons ni réseaux publicitaires, ni pixels de suivi, ni outils d'analyse tiers.",
+      ],
+    },
+    {
+      heading: "6. Gérer et révoquer les cookies",
+      paragraphs: [
+        "Vous pouvez choisir depuis le bandeau lors de la première visite, depuis le panneau « Personnaliser » avec un interrupteur par catégorie, ou via le lien « Gérer les cookies » en pied de page, qui rouvre le panneau avec vos choix actuels. Vous pouvez aussi supprimer ou bloquer les cookies dans les réglages de votre navigateur : bloquer les cookies nécessaires désactive toutefois la connexion et d'autres fonctions de base du Service.",
+        "La révocation ne préjuge pas de la licéité du traitement effectué avant elle. Voir la Politique de confidentialité et les Conditions de service pour plus de détails.",
+      ],
+    },
+    {
+      heading: "7. Durée, mises à jour et contact",
+      paragraphs: [
+        "Le consentement est conservé 180 jours puis redemandé. Nous mettons à jour cette politique en incrémentant sa version : une politique mise à jour entraîne un nouveau bandeau à votre prochaine visite.",
+        "Questions sur les cookies : privacy@agentcloud.agency.",
+      ],
+    },
+  ],
+  cookieTexts: {
+    "sb-<project-ref>-auth-token": {
+      purpose:
+        "Maintient votre session de connexion active (Supabase), avec rotation du refresh token.",
+      duration: "Session (rotation du refresh token)",
+    },
+    agentcloud_guest_usage: {
+      purpose: "Quota d'utilisation de la démo pour les visiteurs sans session (anti-abus).",
+      duration: "1 jour",
+    },
+    ac_consent: {
+      purpose: "Mémorise vos choix de consentement aux cookies.",
+      duration: "180 jours",
+    },
+    onboarding_deferred: {
+      purpose: "Reporte le parcours d'onboarding à votre prochaine visite.",
+      duration: "Session",
+    },
+    "oauth_state_*, ac_integrations_state, ac_google_state, ac_shopify_state, ac_mcp_state": {
+      purpose:
+        "Protège les flux de liaison de compte (OAuth/PKCE) contre la falsification.",
+      duration: "10-15 minutes",
+    },
+    ac_ref: {
+      purpose: "Attribue le parrainage au moment de l'inscription.",
+      duration: "30 jours",
+    },
+    agentcloud_locale: {
+      purpose: "Mémorise la langue choisie.",
+      duration: "1 an",
+    },
+    ac_last_auth_method: {
+      purpose: "Mémorise la dernière méthode de connexion utilisée.",
+      duration: "1 an",
+    },
+  },
+  ui: {
+    headers: {
+      name: "Cookie",
+      category: "Catégorie",
+      purpose: "Objectif",
+      duration: "Durée",
+      party: "Provenance",
+    },
+    categories: {
+      necessary: "Nécessaires",
+      preferences: "Préférences",
+      analytics: "Analyse",
+      marketing: "Marketing",
+    },
+    party: { first: "Première partie", third: "Tiers" },
+  },
+};
+
+// Le lingue senza traduzione dedicata (le altre di `Locale`) cadono
+// sull'inglese, come fa `getLegalDocument`.
+const COOKIE_POLICY: Partial<Record<Locale, CookiePolicyTranslation>> = {
+  it: COOKIE_IT,
+  en: COOKIE_EN,
+  es: COOKIE_ES,
+  de: COOKIE_DE,
+  fr: COOKIE_FR,
+};
+
+/** Cookie Policy completa nella lingua richiesta. */
+export function getCookiePolicy(locale: Locale): CookiePolicyDocument {
+  const { backHome } = getDictionary(locale).legal.cookie;
+  return { backHome, ...(COOKIE_POLICY[locale] ?? COOKIE_EN) };
 }

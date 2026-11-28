@@ -1880,6 +1880,10 @@ reasons: [
     seeTerms: "Vedi i Termini di Servizio",
     seeRefunds: "Vedi la Politica di Rimborso",
     seePrivacy: "Vedi l'Informativa Privacy",
+    seeCookiePolicy: "Vedi la Cookie Policy",
+    // Solo backHome: il testo completo della Cookie Policy vive in
+    // legal.ts (server-only, non finisce nel bundle client).
+    cookie: { backHome: "Torna alla home" },
     privacy: {
       backHome: "Torna alla home",
       title: "Informativa Privacy",
@@ -4752,6 +4756,8 @@ chat: {
     seeTerms: "See the Terms of Service",
     seeRefunds: "See the Refund Policy",
     seePrivacy: "See the Privacy Policy",
+    seeCookiePolicy: "See the Cookie Policy",
+    cookie: { backHome: "Back to home" },
     privacy: {
       backHome: "Back to home",
       title: "Privacy Policy",
@@ -7620,6 +7626,8 @@ agentsPage: {
     seeTerms: "Ver los Términos de Servicio",
     seeRefunds: "Ver la Política de Reembolso",
     seePrivacy: "Ver la Política de Privacidad",
+    seeCookiePolicy: "Ver la Política de cookies",
+    cookie: { backHome: "Volver al inicio" },
     privacy: {
       backHome: "Volver al inicio",
       title: "Privacy Policy",
@@ -10489,6 +10497,8 @@ chat: {
     seeTerms: "Nutzungsbedingungen ansehen",
     seeRefunds: "Rückerstattungsrichtlinie ansehen",
     seePrivacy: "Datenschutzrichtlinie ansehen",
+    seeCookiePolicy: "Cookie-Richtlinie ansehen",
+    cookie: { backHome: "Zur Startseite" },
     privacy: {
       backHome: "Zur Startseite",
       title: "Privacy Policy",
@@ -13358,6 +13368,8 @@ browseMarketplace: "Parcourir la marketplace",
     seeTerms: "Voir les Conditions d'utilisation",
     seeRefunds: "Voir la Politique de remboursement",
     seePrivacy: "Voir la Politique de confidentialité",
+    seeCookiePolicy: "Voir la Politique de cookies",
+    cookie: { backHome: "Retour à l'accueil" },
     privacy: {
       backHome: "Retour à l'accueil",
       title: "Privacy Policy",
