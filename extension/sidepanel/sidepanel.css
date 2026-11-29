@@ -21,13 +21,13 @@ body { display:flex; flex-direction:column; margin:0; min-width:260px; height:10
 .state-view { display:flex; flex:1; flex-direction:column; justify-content:center; align-items:center; gap:12px; text-align:center; }
 .state-view h1, .section-heading h1 { margin:0; font-size:19px; letter-spacing:-.4px; }
 .state-view p, .muted { max-width:320px; margin:0; color:#98a0b1; line-height:1.55; }
-.hero-icon { color:#038bfe; font-size:44px; line-height:1; }
+.hero-icon { color:#2e9bf7; font-size:44px; line-height:1; }
 .error-icon { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#542222; color:#ffaaaa; font-weight:800; font-size:21px; }
-.spinner { width:28px; height:28px; border:3px solid #2b3545; border-top-color:#038bfe; border-radius:50%; animation:spin .8s linear infinite; }
+.spinner { width:28px; height:28px; border:3px solid #2b3545; border-top-color:#2e9bf7; border-radius:50%; animation:spin .8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 
 .btn-primary, .btn-secondary, .btn-link { width:100%; border-radius:9px; padding:11px 14px; border:0; font-weight:700; cursor:pointer; font-size:13px; }
-.btn-primary { margin-top:8px; background:#038bfe; color:#fff; }
+.btn-primary { margin-top:8px; background:#2e9bf7; color:#fff; }
 .btn-primary:hover { background:#2b9dff; }
 .btn-secondary { background:#202633; border:1px solid #384152; color:#dce5f5; }
 .btn-secondary:hover { background:#2a3342; }
@@ -43,7 +43,7 @@ body { display:flex; flex-direction:column; margin:0; min-width:260px; height:10
 
 .agent-list, .catalog-grid { display:grid; gap:9px; }
 .agent-card { display:flex; align-items:center; gap:10px; padding:11px; border:1px solid #2b3140; border-radius:10px; background:#181c26; }
-.agent-card .agent-symbol { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,#038bfe,#8b5cf6); font-weight:800; }
+.agent-card .agent-symbol { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,#2e9bf7,#8b5cf6); font-weight:800; }
 .agent-card strong { display:block; }
 .agent-card small { display:block; margin-top:3px; color:#8290a5; }
 .agent-card .open-agent { margin-left:auto; padding:6px 9px; border:1px solid #314760; border-radius:7px; background:#15283d; color:#80c6ff; cursor:pointer; font-size:11px; font-weight:700; }
@@ -61,7 +61,7 @@ body { display:flex; flex-direction:column; margin:0; min-width:260px; height:10
 .notice { margin-bottom:10px; border:1px solid #724040; border-radius:8px; padding:9px; background:#351d1d; color:#ffb1b1; font-size:12px; line-height:1.4; }
 .messages { flex:1; min-height:0; overflow-y:auto; padding:4px 1px 12px; }
 .message { max-width:92%; margin:0 0 10px; border-radius:12px; padding:10px 11px; white-space:pre-wrap; font-size:13px; line-height:1.5; }
-.message.user { margin-left:auto; background:#038bfe; color:#fff; }
+.message.user { margin-left:auto; background:#2e9bf7; color:#fff; }
 .message.assistant { border:1px solid #2b3443; background:#1a202b; color:#e4ebf5; }
 .message.tool { border:1px dashed #38506a; background:#142333; color:#8ccaff; font-size:11px; }
 .typing { padding:5px 2px 8px; color:#7dc5ff; font-size:11px; }
@@ -78,15 +78,15 @@ textarea::placeholder { color:#738096; }
 .composer-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; }
 .secondary-btn, .send-btn { border-radius:7px; padding:8px 10px; cursor:pointer; font-size:11px; font-weight:700; }
 .secondary-btn { border:1px solid #37465a; background:#202b39; color:#a9c8e7; }
-.send-btn { border:0; background:#038bfe; color:#fff; }
+.send-btn { border:0; background:#2e9bf7; color:#fff; }
 .send-btn:disabled, .secondary-btn:disabled { cursor:wait; opacity:.5; }
 .privacy-note { margin:9px 2px 0; color:#657389; font-size:10px; line-height:1.35; }
 
 /* ——— Auth view che replica src/app/login/page.tsx ——— */
 .ext-auth-view { position:relative; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; min-height:0; flex:1; overflow-y:auto; overflow-x:hidden; background:#0e0f13; padding:0; gap:0; text-align:left; }
 .ext-auth-bg { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.ext-auth-hairline { position:absolute; inset-inline:0; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(3,139,254,0.2), transparent); }
-.ext-auth-radials { position:absolute; inset:0; opacity:0.35; background: radial-gradient(circle at 10% 20%, rgba(3,139,254,0.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,0.15), transparent 26%); }
+.ext-auth-hairline { position:absolute; inset-inline:0; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(46, 155, 247,0.2), transparent); }
+.ext-auth-radials { position:absolute; inset:0; opacity:0.35; background: radial-gradient(circle at 10% 20%, rgba(46, 155, 247,0.15), transparent 30%), radial-gradient(circle at 90% 16%, rgba(234,67,53,0.15), transparent 26%); }
 .ext-auth-bubbles { position:absolute; inset:0; }
 .ext-bubble { position:absolute; border-radius:999px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); backdrop-filter:blur(6px); }
 .ext-bubble.b1 { width:44px; height:44px; left:6%; top:12%; opacity:0.6; }
@@ -96,7 +96,7 @@ textarea::placeholder { color:#738096; }
 .ext-auth-inner { position:relative; z-index:1; width:100%; max-width:360px; margin:0 auto; padding:18px 14px 20px; display:flex; flex-direction:column; gap:14px; }
 .ext-home-pill { align-self:center; display:inline-flex; align-items:center; gap:6px; border-radius:999px; border:1px solid rgba(255,255,255,0.1); background:rgba(23,24,29,0.6); padding:6px 12px; color:#cbd5e1; font-size:11px; font-weight:700; text-decoration:none; }
 .ext-home-pill:hover { border-color:rgba(255,255,255,0.25); color:#fff; }
-.ext-home-dot { color:#038bfe; }
+.ext-home-dot { color:#2e9bf7; }
 .ext-title-block { text-align:center; padding:4px 0 2px; }
 .ext-title-block h1 { margin:0; font-size:22px; font-weight:800; letter-spacing:-0.4px; color:#fff; }
 .ext-title-block p { margin:6px 0 0; color:#9aa3b2; font-size:12px; line-height:1.5; }
@@ -106,14 +106,14 @@ textarea::placeholder { color:#738096; }
 .ext-label span { display:block; margin-bottom:6px; color:#cbd5e1; font-size:12px; font-weight:600; }
 .ext-label input { width:100%; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:#23242b; padding:10px 12px; color:#fff; font-size:13px; outline:none; transition:border-color .15s, box-shadow .15s; }
 .ext-label input::placeholder { color:#6b7280; }
-.ext-label input:focus { border-color:rgba(3,139,254,0.5); box-shadow:0 0 0 1px rgba(3,139,254,0.2); }
+.ext-label input:focus { border-color:rgba(46, 155, 247,0.5); box-shadow:0 0 0 1px rgba(46, 155, 247,0.2); }
 .ext-input-wrap { position:relative; }
 .ext-input-wrap input { padding-left:34px; }
 .ext-input-icon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:#6b7280; font-size:12px; pointer-events:none; }
 .honeypot { position:absolute; left:-9999px; opacity:0; height:0; width:0; overflow:hidden; }
 .ext-error { border:1px solid rgba(239,68,68,0.3); background:rgba(239,68,68,0.1); color:#fca5a5; border-radius:10px; padding:8px 10px; font-size:12px; line-height:1.4; }
 .ext-success { border:1px solid rgba(34,197,94,0.3); background:rgba(34,197,94,0.1); color:#86efac; border-radius:10px; padding:8px 10px; font-size:12px; line-height:1.4; }
-.ext-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%; border:0; border-radius:12px; background:#038bfe; padding:11px 14px; color:#fff; font-size:13px; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(3,139,254,0.2); transition:background .15s, transform .1s, opacity .15s; }
+.ext-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%; border:0; border-radius:12px; background:#2e9bf7; padding:11px 14px; color:#fff; font-size:13px; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(46, 155, 247,0.2); transition:background .15s, transform .1s, opacity .15s; }
 .ext-primary:hover { background:#2b9dff; }
 .ext-primary:active { transform:scale(0.99); }
 .ext-primary:disabled { opacity:0.5; cursor:not-allowed; }

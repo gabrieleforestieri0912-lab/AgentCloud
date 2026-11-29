@@ -134,8 +134,8 @@ export function buildQuoteHtmlEmail(quote: QuoteData): string {
 
   return `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; color: #111827;">
-      <div style="border-bottom: 2px solid #038bfe; padding-bottom: 16px; margin-bottom: 20px;">
-        <h1 style="color: #038bfe; margin: 0; font-size: 24px;">Preventivo Ufficiale</h1>
+      <div style="border-bottom: 2px solid #2e9bf7; padding-bottom: 16px; margin-bottom: 20px;">
+        <h1 style="color: #2e9bf7; margin: 0; font-size: 24px;">Preventivo Ufficiale</h1>
         <p style="color: #6b7280; margin: 4px 0 0 0; font-size: 14px;">Rif: <strong>${quote.quoteId}</strong></p>
       </div>
 
@@ -161,7 +161,7 @@ export function buildQuoteHtmlEmail(quote: QuoteData): string {
       <div style="text-align: right; font-size: 14px; margin-bottom: 24px;">
         <p style="margin: 4px 0; color: #4b5563;">Subtotale: <strong>${symbol}${quote.subtotal.toFixed(2)}</strong></p>
         <p style="margin: 4px 0; color: #4b5563;">IVA (${(quote.taxRate * 100).toFixed(0)}%): <strong>${symbol}${quote.taxAmount.toFixed(2)}</strong></p>
-        <p style="margin: 8px 0 0 0; font-size: 18px; color: #111827;">Totale: <strong style="color: #038bfe;">${symbol}${quote.total.toFixed(2)}</strong></p>
+        <p style="margin: 8px 0 0 0; font-size: 18px; color: #111827;">Totale: <strong style="color: #2e9bf7;">${symbol}${quote.total.toFixed(2)}</strong></p>
       </div>
 
       ${quote.notes ? `<div style="background: #f3f4f6; padding: 12px; border-radius: 8px; font-size: 13px; color: #4b5563; margin-bottom: 20px;"><strong>Note:</strong> ${quote.notes}</div>` : ""}

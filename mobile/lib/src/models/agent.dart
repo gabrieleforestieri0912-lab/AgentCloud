@@ -197,7 +197,7 @@ class Agent {
       priceCents: 899,
       displayPrice: '€8,99/mo',
       setupTime: '1 giorno',
-      accent: Color(0xFF038BFE),
+      accent: Color(0xFF2e9bf7),
       capabilities: ['Fatture e pagamenti', 'Tracciamento spese', 'Report cash flow', 'Solleciti di pagamento'],
     ),
     Agent(

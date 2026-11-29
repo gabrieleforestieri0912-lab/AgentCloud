@@ -41,7 +41,7 @@ class _WelcomeNameDialogState extends State<WelcomeNameDialog> {
         children: [
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF038BFE), Color(0xFFE879A8)]), borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF2e9bf7), Color(0xFFE879A8)]), borderRadius: BorderRadius.circular(16)),
             child: const Icon(Icons.auto_awesome, color: Colors.white),
           ),
           const SizedBox(height: 12),

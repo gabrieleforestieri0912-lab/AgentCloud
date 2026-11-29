@@ -13,7 +13,7 @@ function esc(s: string): string {
 
 /**
  * Pagina "Accesso completato, puoi tornare al terminale" nel look del sito
- * (bg #0A0A0F, brand #038BFE, verde #10B981 — vedi src/app/globals.css).
+ * (bg #0A0A0F, brand #2e9bf7, verde #10B981 — vedi src/app/globals.css).
  */
 function successPage(): string {
   return `<!doctype html><html lang="it"><head><meta charset="utf-8">
@@ -29,7 +29,7 @@ function successPage(): string {
            background:rgba(16,185,129,.15); color:#10B981; font-size:22px; }
   h1 { font-size:18px; margin:0 0 8px; }
   p { color:#8E8FA4; font-size:13px; margin:0; }
-  .brand { color:#038BFE; font-weight:700; }
+  .brand { color:#2e9bf7; font-weight:700; }
 </style></head><body>
 <div class="card"><div class="badge">&#10003;</div>
 <h1>Accesso completato</h1>

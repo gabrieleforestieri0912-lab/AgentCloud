@@ -270,7 +270,7 @@ export default function IntegrationsSection() {
                           <li key="center" className="min-h-0 min-w-0">
                             <span
                               title="AgentCloud"
-                              className="flex aspect-square h-full w-full items-center justify-center rounded-xl border border-blue-300 bg-blue-600 sm:rounded-2xl"
+                              className="flex aspect-square h-full w-full items-center justify-center rounded-xl border border-brand-300 bg-brand-500 sm:rounded-2xl"
                             >
                               <Image
                                 src="/agentcloud-transparent.png"

@@ -34,7 +34,7 @@ export default function Image() {
  letterSpacing: "-0.02em",
  }}
  >
- <span style={{ color: "#0389fe" }}>Agent</span>
+ <span style={{ color: "#2e9bf7" }}>Agent</span>
  <span style={{ color: "#ffffff" }}>Cloud</span>
  </div>
 

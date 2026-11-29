@@ -74,7 +74,7 @@ export default async function Image({ params }: Props) {
  letterSpacing: "-0.02em",
  }}
  >
- <span style={{ color: "#0389fe" }}>Agent</span>
+ <span style={{ color: "#2e9bf7" }}>Agent</span>
  <span style={{ color: "#ffffff" }}>Cloud</span>
  <span
  style={{
@@ -151,7 +151,7 @@ export default async function Image({ params }: Props) {
  style={{
  fontSize: 36,
  fontWeight: 800,
- color: "#0389fe",
+ color: "#2e9bf7",
  }}
  >
  {priceMo}

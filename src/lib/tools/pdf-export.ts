@@ -128,7 +128,7 @@ export function generateChatReport(
     body: tableData,
     theme: "striped",
     headStyles: {
-      fillColor: [3, 139, 254], // brand-500
+      fillColor: [46, 155, 247], // brand-500
       textColor: [255, 255, 255],
       fontStyle: "bold",
       fontSize: 9,
@@ -246,7 +246,7 @@ export function generateDashboardReport(
     body: dailyData,
     theme: "striped",
     headStyles: {
-      fillColor: [3, 139, 254],
+      fillColor: [46, 155, 247],
       textColor: [255, 255, 255],
       fontStyle: "bold",
       fontSize: 9,

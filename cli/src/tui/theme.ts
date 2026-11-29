@@ -3,8 +3,8 @@
  *
  * Palette estratta dal sito (`src/app/globals.css`, Tailwind v4 `@theme`):
  * i valori qui sotto NON sono inventati, corrispondono ai token reali:
- *   primary   = --color-brand-500  (#038BFE) — colore primario del sito
- *   primaryHi = --color-brand-400  (#2EA3FF) — puntata chiara del gradiente
+ *   primary   = --color-brand-500  (#2e9bf7) — colore primario del sito
+ *   primaryHi = --color-brand-400  (#4fb0fa) — puntata chiara del gradiente
  *   highest   = --color-brand-300  (#5CB8FF) — più chiara, per accenti inline
  *   background = themeColor del sito (#0A0A0F, vedi src/app/layout.tsx)
  *   panel     = pannello card del sito (#13131A usato in /cli/auth)
@@ -52,7 +52,7 @@ export type Theme = {
 };
 
 export const agentCloudTheme: Theme = {
-  primary: "#038BFE",  primaryHi: "#2EA3FF",
+  primary: "#2e9bf7",  primaryHi: "#4fb0fa",
   accent: "#5CB8FF",
   background: "#0A0A0F",
   panel: "#13131A",
@@ -68,7 +68,7 @@ export const agentCloudTheme: Theme = {
   shadow: "#082A4B",
   // Stile "a riempimento": la selezione è un blocco brand pieno, i pannelli
   // hanno uno sfondo proprio e i badge sono chip scuri con testo colorato.
-  selectBg: "#038BFE",
+  selectBg: "#2e9bf7",
   selectFg: "#FFFFFF",
   panelBg: "#15151D",
   chipBg: "#10304F",

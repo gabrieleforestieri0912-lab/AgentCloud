@@ -32,15 +32,15 @@ export default function Image() {
  letterSpacing: "-0.02em",
  }}
  >
- <span style={{ color: "#0389fe" }}>Agent</span>
+ <span style={{ color: "#2e9bf7" }}>Agent</span>
  <span style={{ color: "#ffffff" }}>Cloud</span>
  <span
  style={{
  marginLeft: 16,
  fontSize: 18,
  fontWeight: 700,
- color: "#0389fe",
- background: "rgba(3,139,254,0.15)",
+ color: "#2e9bf7",
+ background: "rgba(46, 155, 247,0.15)",
  padding: "6px 14px",
  borderRadius: 20,
  }}
@@ -85,7 +85,7 @@ export default function Image() {
  {[
  { text: "-15% Trimestrale", color: "#10b981" },
  { text: "-30% Annuale", color: "#10b981" },
- { text: "4 Bundle", color: "#0389fe" },
+ { text: "4 Bundle", color: "#2e9bf7" },
  ].map((badge) => (
  <div
  key={badge.text}

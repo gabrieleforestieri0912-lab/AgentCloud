@@ -315,7 +315,7 @@ All'avvio la schermata è "vuota e centrata": il benvenuto dell'agente e
 l'input multilinea stanno al centro dello schermo. Appena parte il primo
 messaggio l'input scende in basso e la chat parte da li.
 
-I colori seguono la palette del sito (bg #0A0A0F, brand #038BFE) e degradano
+I colori seguono la palette del sito (bg #0A0A0F, brand #2e9bf7) e degradano
 da soli: truecolor → 256 → 16 colori, e si spengono del tutto con
 `NO_COLOR=1` o quando l'output non è un terminale.
 

@@ -301,7 +301,7 @@ export function formatInvoiceHtml(invoice: InvoiceData): string {
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${invoice.invoiceId}</title></head>
 <body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;max-width:640px;margin:24px auto;color:#111827;">
-  <h1 style="color:#038bfe;margin:0 0 8px;">Fattura ${invoice.invoiceId}</h1>
+  <h1 style="color:#2e9bf7;margin:0 0 8px;">Fattura ${invoice.invoiceId}</h1>
   <p>Cliente: <strong>${invoice.clientName}</strong> (${invoice.clientEmail})</p>
   <p>Emessa: ${invoice.issuedAt} · Scadenza: ${invoice.dueDate}</p>
   <table style="width:100%;border-collapse:collapse;font-size:14px;">

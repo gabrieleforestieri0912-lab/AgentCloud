@@ -116,7 +116,7 @@ export default function Footer() {
  ];
 
  return (
- <footer className="relative border-t border-line-hair surface-footer pb-[env(safe-area-inset-bottom)] text-[var(--ink)]"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
+ <footer className="relative surface-footer pb-[env(safe-area-inset-bottom)] text-[var(--ink)]"> <div className="pointer-events-none absolute inset-0 select-none page-aurora" />
 
  <div className="relative mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-6 lg:px-8">
  {/* Blocco brand + colonne di link: il brand prende due colonne su
@@ -172,7 +172,7 @@ export default function Footer() {
  </div>
 
  {/* Ragione sociale: P.IVA e indirizzo da aggiungere con dati reali. *}
- <div className="border-t border-line-hair py-4 text-center text-xs text-[var(--ink-faint)]">
+ <div className="py-4 text-center text-xs text-[var(--ink-faint)]">
  <p>AgentCloud di Gabriele Forestieri &middot; info@agentcloud.agency</p>
  </div>
 

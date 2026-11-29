@@ -190,7 +190,7 @@ export default function HowItWorksSection() {
                             lit
                               ? "border-brand-400 bg-brand-500"
                               : "border-line surface-base"
-                          } ${isActive ? "shadow-[0_0_0_4px_rgba(3,139,254,0.18)]" : ""}`}
+                          } ${isActive ? "shadow-[0_0_0_4px_rgba(46, 155, 247,0.18)]" : ""}`}
                         />
                         <span
                           className={`mt-2 text-[11px] font-semibold tabular-nums transition-colors ${

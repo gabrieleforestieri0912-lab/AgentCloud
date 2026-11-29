@@ -24,7 +24,7 @@ export interface WidgetConfig {
   title?: string;
   /** Sottotitolo o stato visualizzato sotto il titolo (es. "Risponde in pochi secondi") */
   subtitle?: string;
-  /** Colore primario del pulsante e del tema in formato esadecimale (es. "#038bfe") */
+  /** Colore primario del pulsante e del tema in formato esadecimale (es. "#2e9bf7") */
   primaryColor?: string;
   /** Posizione del widget sullo schermo del visitatore */
   position?: "bottom-right" | "bottom-left";
@@ -78,14 +78,14 @@ export function validateWidgetConfig(config: Partial<WidgetConfig>): WidgetValid
   // Sanitizzazione tenantId
   const sanitizedTenantId = config.tenantId ? config.tenantId.trim() : "default";
 
-  // Validazione del colore primario (fallback su blu AgentCloud #038bfe)
-  let sanitizedColor = "#038bfe";
+  // Validazione del colore primario (fallback su blu AgentCloud #2e9bf7)
+  let sanitizedColor = "#2e9bf7";
   if (config.primaryColor) {
     const trimmedColor = config.primaryColor.trim();
     if (HEX_COLOR_REGEX.test(trimmedColor)) {
       sanitizedColor = trimmedColor;
     } else {
-      errors.push("Il colore primario deve essere un codice esadecimale valido (es. #038bfe).");
+      errors.push("Il colore primario deve essere un codice esadecimale valido (es. #2e9bf7).");
     }
   }
 

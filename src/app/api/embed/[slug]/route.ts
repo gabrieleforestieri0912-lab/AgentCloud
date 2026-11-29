@@ -26,7 +26,7 @@ type Props = {
  * - `mode`: "embed" | "popup" (default: "embed")
  * - `apiKey`: chiave API del tenant per autenticazione
  * - `tenantId`: identificativo del tenant per l'isolamento multi-tenant
- * - `primaryColor`: codice esadecimale del colore del brand (es. "#038bfe")
+ * - `primaryColor`: codice esadecimale del colore del brand (es. "#2e9bf7")
  * - `position`: "bottom-right" | "bottom-left" (default: "bottom-right")
  * - `title`: titolo mostrato nel widget
  * - `initialMessage`: messaggio iniziale di benvenuto
@@ -89,7 +89,7 @@ export async function GET(req: Request, { params }: Props) {
   const isLeft = sanitized.position === "bottom-left";
   const positionCss = isLeft ? "inset-inline-start:20px;" : "inset-inline-end:20px;";
   const framePositionCss = isLeft ? "inset-inline-start:0;" : "inset-inline-end:0;";
-  const primaryColor = sanitized.primaryColor || "#038bfe";
+  const primaryColor = sanitized.primaryColor || "#2e9bf7";
 
   // Costruzione parametri per l'URL caricato nell'iframe
   const iframeParams = new URLSearchParams();
@@ -127,10 +127,10 @@ export async function GET(req: Request, { params }: Props) {
   btn.id = id + "-btn";
   btn.setAttribute("aria-label", "${widgetLabel.replace(/"/g, '\\"')}");
   btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 5v5l3 3"/></svg>';
-  btn.style.cssText = "width:56px;height:56px;border-radius:50%;border:none;background:linear-gradient(135deg,${primaryColor},#d4538a);color:white;cursor:pointer;box-shadow:0 8px 24px rgba(3,139,254,0.35);display:flex;align-items:center;justify-content:center;transition:transform 0.2s,box-shadow 0.2s;margin-inline-start:auto;";
+  btn.style.cssText = "width:56px;height:56px;border-radius:50%;border:none;background:linear-gradient(135deg,${primaryColor},#d4538a);color:white;cursor:pointer;box-shadow:0 8px 24px rgba(46, 155, 247,0.35);display:flex;align-items:center;justify-content:center;transition:transform 0.2s,box-shadow 0.2s;margin-inline-start:auto;";
   
-  btn.onmouseenter = function() { btn.style.transform = "scale(1.08)"; btn.style.boxShadow = "0 12px 32px rgba(3,139,254,0.45)"; };
-  btn.onmouseleave = function() { btn.style.transform = "scale(1)"; btn.style.boxShadow = "0 8px 24px rgba(3,139,254,0.35)"; };
+  btn.onmouseenter = function() { btn.style.transform = "scale(1.08)"; btn.style.boxShadow = "0 12px 32px rgba(46, 155, 247,0.45)"; };
+  btn.onmouseleave = function() { btn.style.transform = "scale(1)"; btn.style.boxShadow = "0 8px 24px rgba(46, 155, 247,0.35)"; };
 
   btn.onclick = function() {
     if (mode === "popup") {

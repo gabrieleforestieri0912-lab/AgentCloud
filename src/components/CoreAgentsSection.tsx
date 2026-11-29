@@ -89,7 +89,7 @@ export default function CoreAgentsSection({
           </motion.div>
         </OwnedProvider>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/70 pt-6">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pt-6">
           <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--ink-muted)]">
             <Link href="/bundles" className="hover:text-[var(--ink)] transition-colors">
               {locale === "it" ? "Bundle" : "Bundles"}

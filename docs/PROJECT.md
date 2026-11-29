@@ -95,8 +95,7 @@ src/
 ## Design System
 
 ### Brand Colors
-- **CTA azzurri**: `#1F4FE0` — bottoni e accenti principali della landing
-- **brand**: `#038bfe` — scala di accento e decorazioni
+- **brand / CTA azzurri**: `#2e9bf7` — bottoni, accenti e decorazioni
 - **pink**: `#e879a8` · **purple**: `#c084fc` · **orange**: `#f97316` · **indigo**: `#a78bfa`
 - **neutral**: grigi — testo, bordi, background
 

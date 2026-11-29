@@ -21,7 +21,7 @@ export default function IntegrationLogoStrip() {
 
   return (
     <div
-      className="mt-12 border-t border-line/70 pt-8"
+      className="mt-12 pt-8"
       aria-label={dict.hero.integrationsStripLabel}
     >
       <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wider text-[var(--ink-faint)]">

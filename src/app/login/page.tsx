@@ -326,7 +326,7 @@ export default function LoginPage() {
  aria-hidden
  style={{
  backgroundImage:
- "radial-gradient(65% 55% at 20% 15%, rgba(3, 139, 254, 0.16), transparent 62%), radial-gradient(55% 45% at 88% 88%, rgba(3, 139, 254, 0.09), transparent 68%)",
+ "radial-gradient(65% 55% at 20% 15%, rgba(46, 155, 247, 0.16), transparent 62%), radial-gradient(55% 45% at 88% 88%, rgba(46, 155, 247, 0.09), transparent 68%)",
  }}
  />
 

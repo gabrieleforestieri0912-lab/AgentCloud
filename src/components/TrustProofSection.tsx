@@ -52,7 +52,7 @@ export default function TrustProofSection() {
       ];
 
   return (
-    <section className="py-16 sm:py-20 border-y border-line/60 surface-sunken/30">
+    <section className="py-16 sm:py-20 surface-sunken/30">
       <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <motion.div className="mb-10 max-w-2xl" {...reveal(16, 0.45)}>
           <p className="text-xs font-semibold uppercase tracking-wider text-brand-400">

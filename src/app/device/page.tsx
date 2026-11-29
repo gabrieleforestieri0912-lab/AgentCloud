@@ -23,7 +23,7 @@ export default function DevicePage() {
  fallback={
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
- <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#038BFE]" />
+ <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#2e9bf7]" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Caricamento…</p>
  </div>
  </main>
@@ -99,7 +99,7 @@ function DeviceInner() {
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8">
  <div className="text-center">
- <KeyRound className="mx-auto h-10 w-10 text-[#038BFE]" />
+ <KeyRound className="mx-auto h-10 w-10 text-[#2e9bf7]" />
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">Inserisci il codice mostrato nel terminale.</p>
  </div>
@@ -115,12 +115,12 @@ function DeviceInner() {
  onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 9))}
  placeholder="XXXX-XXXX"
  aria-label="Codice dispositivo"
- className="w-full rounded-xl border border-line bg-[#17171C] px-4 py-3 text-center text-lg font-mono text-[var(--ink)] placeholder-neutral-600 outline-none focus:border-[#038BFE]/50"
+ className="w-full rounded-xl border border-line bg-[#17171C] px-4 py-3 text-center text-lg font-mono text-[var(--ink)] placeholder-neutral-600 outline-none focus:border-[#2e9bf7]/50"
  />
  <button
  type="submit"
  disabled={phase === "approving" || code.trim().length < 4}
- className="inline-flex items-center justify-center gap-2 rounded-full bg-[#038BFE] px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-[#038BFE]/20 hover:bg-[#2EA3FF] disabled:opacity-50"
+ className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2e9bf7] px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-[#2e9bf7]/20 hover:bg-[#4fb0fa] disabled:opacity-50"
  >
  {phase === "approving" ? <Loader2 size={16} className="animate-spin" /> : null}
  Approva il login
@@ -137,7 +137,7 @@ function DeviceInner() {
  </p>
  {/* Torna alla home: allineato a sinistra, non centrato. */}
  <p className="mt-2 text-start text-xs">
- <Link href="/" className="text-[#038BFE] hover:underline">Torna alla home</Link>
+ <Link href="/" className="text-[#2e9bf7] hover:underline">Torna alla home</Link>
  </p>
  </div>
  </main>

@@ -23,7 +23,7 @@ export default function SecurityStrip() {
       ];
 
   return (
-    <section aria-label={isIt ? "Sicurezza" : "Security"} className="py-8 border-b border-line/60">
+    <section aria-label={isIt ? "Sicurezza" : "Security"} className="py-8">
       <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">

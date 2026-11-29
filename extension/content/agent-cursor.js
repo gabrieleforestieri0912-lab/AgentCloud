@@ -30,20 +30,20 @@
       #${CURSOR_ID} .ac-cursor-dot {
         width: 36px; height: 36px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #038bfe 0%, #8b5cf6 100%);
-        box-shadow: 0 4px 18px rgba(3,139,254,0.45), 0 0 0 4px rgba(139,92,246,0.18);
+        background: linear-gradient(135deg, #2e9bf7 0%, #8b5cf6 100%);
+        box-shadow: 0 4px 18px rgba(46, 155, 247,0.45), 0 0 0 4px rgba(139,92,246,0.18);
         display: grid; place-items: center;
         color: #fff; font-size: 16px; font-weight: 800;
         transition: transform 0.18s ease, box-shadow 0.18s ease;
       }
       #${CURSOR_ID}.ac-clicking .ac-cursor-dot {
         transform: scale(0.82);
-        box-shadow: 0 2px 10px rgba(3,139,254,0.5), 0 0 0 7px rgba(139,92,246,0.28);
+        box-shadow: 0 2px 10px rgba(46, 155, 247,0.5), 0 0 0 7px rgba(139,92,246,0.28);
       }
       #${CURSOR_ID} .ac-cursor-ring {
         position: absolute; inset: -6px;
         border-radius: 50%;
-        border: 2px solid rgba(3,139,254,0.35);
+        border: 2px solid rgba(46, 155, 247,0.35);
         animation: ac-ring-pulse 1.6s ease-in-out infinite;
       }
       @keyframes ac-ring-pulse {
@@ -70,7 +70,7 @@
       #${CURSOR_ID} .ac-cursor-ripple {
         position: absolute; inset: 0;
         border-radius: 50%;
-        border: 2px solid rgba(3,139,254,0.9);
+        border: 2px solid rgba(46, 155, 247,0.9);
         animation: ac-ripple 0.55s ease-out forwards;
         pointer-events: none;
       }
@@ -79,15 +79,15 @@
         100% { transform: scale(2.2); opacity: 0; }
       }
       .${HIGHLIGHT_CLASS} {
-        outline: 2px solid #038bfe !important;
+        outline: 2px solid #2e9bf7 !important;
         outline-offset: 2px !important;
-        box-shadow: 0 0 0 4px rgba(3,139,254,0.18) !important;
+        box-shadow: 0 0 0 4px rgba(46, 155, 247,0.18) !important;
         transition: outline 0.2s ease, box-shadow 0.2s ease !important;
       }
       .ac-typing-caret {
         display: inline-block;
         width: 2px; height: 1em;
-        background: #038bfe;
+        background: #2e9bf7;
         margin-left: 1px;
         vertical-align: text-bottom;
         animation: ac-caret-blink 0.9s step-end infinite;
@@ -106,7 +106,7 @@
       #ac-scan-progress.ac-on { display: block; }
       #ac-scan-progress .ac-scan-fill {
         height: 100%; width: 0%;
-        background: linear-gradient(90deg, #038bfe, #8b5cf6);
+        background: linear-gradient(90deg, #2e9bf7, #8b5cf6);
         transition: width 0.25s ease;
       }
       /* Badge percentuale: sempre leggibile anche se la barra è sottile */
@@ -129,8 +129,8 @@
       #ac-scan-badge.ac-on { display: inline-flex; }
       #ac-scan-badge .ac-scan-dot {
         width: 7px; height: 7px; border-radius: 50%;
-        background: #038bfe;
-        box-shadow: 0 0 0 3px rgba(3,139,254,0.18);
+        background: #2e9bf7;
+        box-shadow: 0 0 0 3px rgba(46, 155, 247,0.18);
       }
       /* prefers-reduced-motion: niente animazioni del cursore, della barra e del badge */
       #${CURSOR_ID}.ac-reduce { transition: none !important; }
