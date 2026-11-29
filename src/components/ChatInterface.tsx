@@ -3385,7 +3385,7 @@ export default function ChatInterface({
  destra. Il disclaimer resta sotto la casella. */}
  <div
  aria-busy={isTyping}
- className={`rounded-[32px] border border-line surface-sunken-60 backdrop-blur-2xl px-5 sm:px-6 pb-4 pt-3.5 transition-colors focus-within:border-brand-500/50 ${
+ className={`o3d-panel rounded-[32px] border border-line px-5 sm:px-6 pb-4 pt-3.5 transition-colors ${
  isTyping ? "o3d-input-generating" : ""
  }`}
  >

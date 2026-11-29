@@ -632,7 +632,7 @@ export default function HeroSection() {
  <CircuitLines className="bottom-1/2 start-1/2 h-[380px] w-[1400px] max-w-none -translate-x-1/2" />
  </div>
  <div
- className="surface-glass-60 backdrop-blur-2xl rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative"
+ className="o3d-panel rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}

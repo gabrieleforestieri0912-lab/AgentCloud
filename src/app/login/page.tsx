@@ -513,7 +513,7 @@ export default function LoginPage() {
  value={email}
  onChange={(e) => setEmail(e.target.value)}
  placeholder={a.login.emailPlaceholder}
- className="w-full rounded-xl border border-line surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors"
  />
  </div>
 
@@ -542,7 +542,7 @@ export default function LoginPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder="••••••••"
- className="w-full rounded-xl border border-line surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+ className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors"
  />
  </div>
 

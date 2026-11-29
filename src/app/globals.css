@@ -540,31 +540,66 @@ html.light .o3d-button.o3d-button:hover {
     0 16px 28px -10px rgba(0, 0, 0, 0.24);
 }
 
-/* Pannello 3D bianco (composer della hero): stessa costruzione della card
-   neutra in chiaro — faccia bianca, parete estrusa, ombra di contatto —
-   così il campo si distingue dal fondo anche dove i due bianchi si
+/* Pannello 3D dei campi (composer della hero e della chat): stessa
+   costruzione della card — faccia, parete estrusa, ombra di contatto —
+   così il campo si stacca dal fondo anche dove i due bianchi si
    incontrano. Il volume lo fanno bordo e ombra, non il colore. */
-.o3d-panel {
+.o3d-panel,
+.o3d-field {
+  --o3d-panel-face: linear-gradient(180deg, #2a2a2a 0%, #171717 100%);
+  --o3d-panel-wall: #000000;
+  --o3d-panel-edge: rgba(255, 255, 255, 0.10);
+  --o3d-panel-border: var(--line-strong);
+  --o3d-panel-ring: rgba(46, 155, 247, 0.35);
+  background-image: var(--o3d-dome-gloss), var(--o3d-panel-face) !important;
+  border-color: var(--o3d-panel-border) !important;
+}
+html.light .o3d-panel,
+html.light .o3d-field {
   --o3d-panel-face: linear-gradient(180deg, #ffffff 0%, #f6f9fd 100%);
   --o3d-panel-wall: #ccd8e8;
-  background-image: var(--o3d-dome-gloss), var(--o3d-panel-face) !important;
-  border-color: #d8e1ec !important;
+  --o3d-panel-edge: rgba(255, 255, 255, 0.95);
+  --o3d-panel-border: #d8e1ec;
+  --o3d-panel-ring: rgba(46, 155, 247, 0.22);
+}
+.o3d-panel {
   box-shadow:
-    inset 0 2px 8px -3px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 var(--o3d-panel-edge),
+    inset 0 -10px 14px -12px color-mix(in srgb, #000000 45%, transparent),
+    0 calc(var(--o3d-depth) + 2px) 18px -4px color-mix(in srgb, var(--o3d-panel-wall) 55%, transparent),
+    0 22px 40px -18px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.18s ease;
+}
+html.light .o3d-panel {
+  box-shadow:
+    inset 0 2px 8px -3px var(--o3d-panel-edge),
     inset 0 -10px 14px -12px rgba(31, 41, 55, 0.18),
     0 calc(var(--o3d-depth) + 2px) 18px -4px color-mix(in srgb, var(--o3d-panel-wall) 70%, transparent),
     0 22px 40px -18px rgba(31, 41, 55, 0.26);
-  transition: box-shadow 0.18s ease;
 }
 /* Focus da tastiera: anello interno leggibile, senza il riquadro azzurro
    pieno che la regola globale dei campi disegna sul textarea. */
-.o3d-panel:focus-within {
+.o3d-panel:focus-within,
+.o3d-field:focus {
+  border-color: var(--ac-azure-line) !important;
   box-shadow:
-    inset 0 2px 8px -3px rgba(255, 255, 255, 0.95),
-    inset 0 -10px 14px -12px rgba(31, 41, 55, 0.18),
-    0 0 0 3px rgba(46, 155, 247, 0.22),
-    0 calc(var(--o3d-depth) + 2px) 18px -4px color-mix(in srgb, var(--o3d-panel-wall) 70%, transparent),
-    0 22px 40px -18px rgba(31, 41, 55, 0.26);
+    inset 0 1px 0 var(--o3d-panel-edge),
+    0 0 0 3px var(--o3d-panel-ring),
+    0 calc(var(--o3d-depth) + 2px) 18px -4px color-mix(in srgb, var(--o3d-panel-wall) 55%, transparent);
+}
+html.light .o3d-panel:focus-within,
+html.light .o3d-field:focus {
+  box-shadow:
+    inset 0 2px 8px -3px var(--o3d-panel-edge),
+    0 0 0 3px var(--o3d-panel-ring),
+    0 calc(var(--o3d-depth) + 2px) 18px -4px color-mix(in srgb, var(--o3d-panel-wall) 70%, transparent);
+}
+/* Campo isolato (accesso, registrazione): la faccia del pannello con una
+   parete più bassa, perché il campo è alto 44px. */
+.o3d-field {
+  box-shadow:
+    inset 0 1px 0 var(--o3d-panel-edge),
+    0 3px 10px -6px color-mix(in srgb, var(--o3d-panel-wall) 60%, transparent);
 }
 
 .pricing-plan-card {

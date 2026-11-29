@@ -352,7 +352,7 @@ export default function SignupPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Gabriele Forestieri"
-                  className="w-full rounded-xl border border-line surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+                  className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors"
                 />
               </div>
 
@@ -371,7 +371,7 @@ export default function SignupPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tu@azienda.it"
-                  className="w-full rounded-xl border border-line surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+                  className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors"
                 />
               </div>
 
@@ -390,7 +390,7 @@ export default function SignupPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimo 8 caratteri"
-                  className="w-full rounded-xl border border-line surface-sunken-80 px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20"
+                  className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors"
                 />
               </div>
 
