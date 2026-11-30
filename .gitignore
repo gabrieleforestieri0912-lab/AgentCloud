@@ -93,3 +93,12 @@ extension/dist/
 
 # clone esterno (github.com/lemomo-ai/lemo-opuscar): repo anidata, non entra nel repository
 lemo-opuscar/
+
+# local tooling / agent configs (not needed in repo)
+.claude/
+.opencode/
+.impeccable/
+.kilo/
+.shopify/
+logs/
+.vercel/

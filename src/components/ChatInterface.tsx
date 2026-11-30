@@ -52,12 +52,15 @@ import {
  List,
  Filter,
  X,
+ Presentation,
+ Palette,
 } from "lucide-react";
 import Image from "next/image";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/dictionaries";
 import { chatChipsFor, type ChatChip } from "@/lib/i18n/chat-chips";
+import { artifactCreateFor, type ArtifactCreateKind } from "@/lib/i18n/artifact-create";
 import MarkdownText, { type CodeCommentPayload } from "./MarkdownText";
 import ConnectorReauthBanner from "./ConnectorReauthBanner";
 import VoiceInput from "./VoiceInput";
@@ -155,6 +158,7 @@ import {
  saveProjects,
  type Project,
 } from "@/lib/projects";
+import { getBrain, brainContextBlock } from "@/lib/business-brain";
 // Modalità Ghost (chat incognito): helper puri che decidono COSA si persiste.
 import {
  ephemeralConversationIds,
@@ -165,6 +169,13 @@ import {
 import { useGhostMode } from "./GhostModeProvider";
 import GhostModeButton from "./GhostModeButton";
 import GhostConfirmDialog from "./GhostConfirmDialog";
+
+/** Icona e tinta dei tre tipi artefatto (vista Artefatti). */
+const ARTIFACT_CREATE_ICON: Record<ArtifactCreateKind, { Icon: typeof FileText; tint: string }> = {
+ document: { Icon: FileText, tint: "bg-[#2e9bf7]/15 text-[#7cc0fb]" },
+ presentation: { Icon: Presentation, tint: "bg-[#f97316]/15 text-[#fdad6a]" },
+ design: { Icon: Palette, tint: "bg-[#8b5cf6]/15 text-[#c4b5fd]" },
+};
 
 type LocalMessage = {
  id: string;
@@ -910,6 +921,7 @@ export default function ChatInterface({
  // Suggerimenti sotto il campo vuoto: chip propri della chat, diversi da
  // quelli della hero. Pillola → frase completa e specifica nell'input.
  const chatChips = chatChipsFor(locale);
+ const artifactCreate = artifactCreateFor(locale);
  function handleHeroChipClick(chip: ChatChip) {
  setInput(chip.prompt);
  setTimeout(() => inputRef.current?.focus(), 0);
@@ -2398,6 +2410,13 @@ export default function ChatInterface({
  setMobileSidebarOpen(false);
  }
 
+ /** Apre una nuova chat con il prompt del tipo artefatto scelto. */
+ function startArtifactChat(prompt: string) {
+ handleNewChat();
+ setInput(prompt);
+ setTimeout(() => inputRef.current?.focus(), 0);
+ }
+
  // ── Progetti ─────────────────────────────────────────────────────────────
  function updateProjects(next: Project[]) {
  setProjects(next);
@@ -2728,7 +2747,9 @@ export default function ChatInterface({
  ? projectsRef.current.find((p) => p.id === convForSend.projectId)
  : undefined;
  const projBlock = projectContextBlock(projForSend);
- const apiText = projBlock ? `${projBlock}\n\n${baseText}` : baseText;
+ const brainBlock = brainContextBlock(projForSend ? getBrain(projForSend.id) : null);
+ const combined = [projBlock, brainBlock].filter(Boolean).join("\n\n");
+ const apiText = combined ? `${combined}\n\n${baseText}` : baseText;
  const visionText = buildVisionText(apiText, hasImages);
  const apiContent: unknown = hasImages
  ? ([{ type: "text" as const, text: visionText }, ...visionBlocks] as unknown)
@@ -4245,6 +4266,29 @@ export default function ChatInterface({
  <h2 className="text-xl font-bold text-[var(--ink)] mb-1">
  {dict.chat.artifacts} {allFiles.length > 0 && <span className="text-sm text-[var(--ink-faint)]">· {allFiles.length}</span>}
  </h2>
+ </div>
+ </div>
+ <div>
+ <p className="mb-2 px-1 text-xs font-bold text-[var(--ink-faint)]">{artifactCreate.heading}</p>
+ <div className="overflow-hidden rounded-xl border border-line-hair surface-sunken-30 backdrop-blur-xl">
+ {artifactCreate.items.map((item, i) => {
+ const { Icon, tint } = ARTIFACT_CREATE_ICON[item.kind];
+ return (
+ <button
+ key={item.kind}
+ type="button"
+ onClick={() => startArtifactChat(item.prompt)}
+ className={`flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:surface-hover-sunken ${
+ i > 0 ? "border-t border-line-hair" : ""
+ }`}
+ >
+ <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tint}`}>
+ <Icon size={16} />
+ </span>
+ <span className="text-sm font-bold text-[var(--ink)]">{item.label}</span>
+ </button>
+ );
+ })}
  </div>
  </div>
  {allFiles.length === 0 ? (

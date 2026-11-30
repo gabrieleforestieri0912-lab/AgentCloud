@@ -10,7 +10,7 @@ Il pannello laterale è **l'unica UI** dell'estensione: non esiste più il popup
 - **Sessione condivisa:** il pannello verifica `GET /api/extension/session` con i cookie del dominio `www.agentcloud.agency`. Se accedi dall'estensione (email+password o codice via email) la sessione Supabase viene salvata in `chrome.storage.local` (`ac_supabase_session`) e inviata come `Authorization: Bearer`; la **password non viene mai salvata**.
 - **Accesso (tre metodi nel pannello):** 1) **email + password**; 2) **codice via email** — inserisci l'email, ricevi un codice a 6 cifre e lo confermi, con "Rinvia codice" e "Cambia email"; 3) **Google** — apre il login web.
 - **Ritorno dal login web:** il pulsante Google apre il login web e il background rileva automaticamente il ritorno su una qualsiasi pagina AgentCloud (anche `/waitlist` in pre-lancio), aggiorna la sessione e notifica il pannello.
-- **Account senza agenti:** mostra il catalogo statico (`shared/catalog.js`, sincronizzato con `src/lib/agents.ts` e `docs/PRICING.md`). Il checkout non è mai eseguito nell'estensione: ogni card apre il marketplace web.
+- **Account senza agenti:** mostra il catalogo statico (`shared/catalog.js`, sincronizzato con `src/lib/agents.ts` e `docs/BILLING.md`). Il checkout non è mai eseguito nell'estensione: ogni card apre il marketplace web.
 - **Account con agenti:** lista degli agenti posseduti con bottone **Usa**: apre una **nuova scheda operativa** (`/agents/<slug>`) dove l'agente lavora e mostra il **cursore reattivo** che attua davvero le operazioni sulla pagina (evidenzia, clicca, compila input, scrolla). La selezione è persistita in `chrome.storage.local` (`ac_selected_agent`), la tab operativa in `ac_operating_tab_id`.
 - **Chat reale:** `POST /api/agent/run` con il contratto web `{ agentId, messages }`, streaming SSE inoltrato parola per parola al pannello tramite `AGENT_STREAM`.
 - **Contesto privacy-first:** il pulsante "Usa selezione" legge solo su richiesta titolo, URL e testo selezionato della scheda attiva via `chrome.scripting`, quindi serve il permesso `activeTab` concesso dal click sull'icona: non esiste alcun content script sempre attivo e non viene fatto scraping automatico del DOM.
@@ -44,7 +44,7 @@ Il pannello non può funzionare se il deployment di `www.agentcloud.agency` non 
 
 1. il route handler `src/app/api/extension/session/route.ts` (`GET /api/extension/session`);
 2. l'esenzione dal gate pre-lancio in `src/proxy.ts`: `/api/extension/*`, `/api/agent/run` e `/api/user/usage` devono passare anche prima del 1 ottobre 2026;
-3. per l'**accesso con codice** (e per i link email di Supabase): in **Supabase → Authentication → SMTP** lo SMTP puntato a **Resend** (host `smtp.resend.com`, user `resend`, password = `RESEND_API_KEY`, mittente = dominio verificato) e il template **"Magic Link"** con `{{ .Token }}`. Senza il token l'email arriva ma **senza codice** (vedi [docs/PROJECT.md → Accesso con codice](../docs/PROJECT.md#accesso-con-codice-via-email-otp)).
+3. per l'**accesso con codice** (e per i link email di Supabase): in **Supabase → Authentication → SMTP** lo SMTP puntato a **Resend** (host `smtp.resend.com`, user `resend`, password = `RESEND_API_KEY`, mittente = dominio verificato) e il template **"Magic Link"** con `{{ .Token }}`. Senza il token l'email arriva ma **senza codice** (vedi [docs/ARCHITECTURE.md → Accesso con codice](../docs/ARCHITECTURE.md#accesso-con-codice-via-email-otp)).
 
 Senza di esse il gate risponde `307 → /waitlist` (HTML) e l'estensione mostra nel pannello:
 

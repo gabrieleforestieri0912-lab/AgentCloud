@@ -1,4 +1,4 @@
-// SYNC WITH src/lib/agents.ts and docs/PRICING.md.
+// SYNC WITH src/lib/agents.ts and docs/BILLING.md.
 // Fonte di verità: `src/lib/agents.ts` — slug, name, category, price e lo stato
 // `comingSoon` devono restare identici. Il test `scripts/test-clients-alignment.mjs`
 // confronta i due file e fallisce se divergono.

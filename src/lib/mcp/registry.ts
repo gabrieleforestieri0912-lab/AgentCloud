@@ -15,7 +15,7 @@
  *     `handler` che non esiste.
  *
  * I campi `url` dei server pubblici sono quelli documentati dai rispettivi
- * vendor (vedi `docs/mcp.md`): se un vendor cambia endpoint, si cambia UNA
+ * vendor (vedi `docs/INTEGRATIONS.md`): se un vendor cambia endpoint, si cambia UNA
  * riga qui e il resto del sistema non se ne accorge.
  */
 

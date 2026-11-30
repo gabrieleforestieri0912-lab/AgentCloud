@@ -170,7 +170,7 @@ export const INTEGRATION_GUIDES: Record<string, IntegrationGuide> = {
       },
       { title: "Prova", desc: "Connesso. Chiedi: quali sono gli ordini in lavorazione? P poi: elenca i prodotti esauriti. Se la card resta su “Approvazione ricevuta”, ricarica: le credenziali arrivano con una richiesta separata." },
     ],
-    needHelp: "Se non compare la schermata di autorizzazione: controlla i permaletti (Impostazioni → Permaletti, non “Semplice”) e il ruolo di chi approva (serve Amministratore o Manager). Se l'approvazione parte ma la card resta in attesa, le credenziali non sono ancora arrivate: ricarica la pagina. Guida completa in docs/woocommerce-setup.md.",
+    needHelp: "Se non compare la schermata di autorizzazione: controlla i permaletti (Impostazioni → Permaletti, non “Semplice”) e il ruolo di chi approva (serve Amministratore o Manager). Se l'approvazione parte ma la card resta in attesa, le credenziali non sono ancora arrivate: ricarica la pagina. Guida completa in docs/INTEGRATIONS.md.",
   },
   mailchimp: {
     provider: "mailchimp",

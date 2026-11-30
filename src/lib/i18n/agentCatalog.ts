@@ -137,4 +137,4 @@ export function getLocalizedAgentInfo(
   const localized = getAgentLocalization(slug, locale);
   if (!localized) return fallback;
   return { name: localized.name, description: localized.description };
-}
+}

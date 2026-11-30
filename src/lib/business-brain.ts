@@ -1,0 +1,103 @@
+export type BusinessBrain = {
+  id: string;
+  projectId: string;
+  brandName: string;
+  toneOfVoice: string;
+  offer: string;
+  targetAudience: string;
+  decisions: string[];
+  assets: string[];
+  updatedAt: string;
+};
+
+const KEY = "agentcloud_business_brain_v1";
+
+function readAll(): Record<string, BusinessBrain> {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return {};
+    const raw = window.localStorage.getItem(KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeAll(map: Record<string, BusinessBrain>) {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return;
+    window.localStorage.setItem(KEY, JSON.stringify(map));
+  } catch {}
+}
+
+export async function fetchBrain(userId: string, projectId: string): Promise<BusinessBrain | null> {
+  try {
+    const res = await fetch(`/api/business-brain?user=${encodeURIComponent(userId)}&project=${encodeURIComponent(projectId)}`);
+    if (!res.ok) return getBrain(projectId);
+    const data = await res.json();
+    if (!data) return getBrain(projectId);
+    return {
+      id: data.id,
+      projectId: data.project_id,
+      brandName: data.brand_name ?? "",
+      toneOfVoice: data.tone_of_voice ?? "",
+      offer: data.offer ?? "",
+      targetAudience: data.target_audience ?? "",
+      decisions: data.decisions ?? [],
+      assets: data.assets ?? [],
+      updatedAt: data.updated_at,
+    };
+  } catch {
+    return getBrain(projectId);
+  }
+}
+
+export async function persistBrain(userId: string, brain: BusinessBrain): Promise<void> {
+  try {
+    await fetch("/api/business-brain", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId, projectId: brain.projectId, brandName: brain.brandName, toneOfVoice: brain.toneOfVoice, offer: brain.offer, targetAudience: brain.targetAudience, decisions: brain.decisions, assets: brain.assets }),
+    });
+  } catch {}
+  saveBrain(brain);
+}
+
+export function getBrain(projectId: string): BusinessBrain | null {
+  const all = readAll();
+  return all[projectId] ?? null;
+}
+
+export function saveBrain(brain: BusinessBrain): void {
+  const all = readAll();
+  all[brain.projectId] = { ...brain, updatedAt: new Date().toISOString() };
+  writeAll(all);
+}
+
+export function createBrain(projectId: string, partial: Partial<Omit<BusinessBrain, "id" | "projectId" | "updatedAt">> = {}): BusinessBrain {
+  return {
+    id: (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : Math.random().toString(36).slice(2),
+    projectId,
+    brandName: partial.brandName ?? "",
+    toneOfVoice: partial.toneOfVoice ?? "",
+    offer: partial.offer ?? "",
+    targetAudience: partial.targetAudience ?? "",
+    decisions: partial.decisions ?? [],
+    assets: partial.assets ?? [],
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export function brainContextBlock(brain: BusinessBrain | null): string {
+  if (!brain) return "";
+  const lines = [
+    brain.brandName && `Brand: ${brain.brandName}`,
+    brain.toneOfVoice && `Tono di voce: ${brain.toneOfVoice}`,
+    brain.offer && `Offerta: ${brain.offer}`,
+    brain.targetAudience && `Target: ${brain.targetAudience}`,
+    brain.decisions.length && `Decisioni: ${brain.decisions.join("; ")}`,
+  ].filter(Boolean);
+  if (!lines.length) return "";
+  return `[Business Brain]\n${lines.join("\n")}`;
+}

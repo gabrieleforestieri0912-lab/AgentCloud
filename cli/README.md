@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentClo
 ```
 
 I problemi d'installazione (permessi, PATH, proxy, Windows/WSL2…) sono trattati
-in [docs/installazione.md](../docs/installazione.md).
+in [docs/OPERATIONS.md](../docs/OPERATIONS.md).
 
 Via npm (tutti i sistemi):
 

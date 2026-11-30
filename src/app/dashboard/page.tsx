@@ -13,6 +13,9 @@ import {
  Zap,
 } from "lucide-react";
 import DashboardShell from "@/components/DashboardShell";
+import JourneyStepper from "@/components/JourneyStepper";
+import KillSwitch from "@/components/KillSwitch";
+import PlanBadge from "@/components/PlanBadge";
 import SetupReminder from "@/components/SetupReminder";
 import DashboardCharts from "@/components/DashboardCharts";
 import DashboardExportBar from "@/components/DashboardExportBar";
@@ -703,6 +706,7 @@ export default async function DashboardPage({
  <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <SetupReminder show={showSetupReminder} />
+ <div className="mb-4 flex items-center justify-between"><JourneyStepper current={0} /><div className="flex items-center gap-2"><PlanBadge plan="Free" /><KillSwitch /></div></div>
  <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
  <div>
  <div className="mb-4 flex items-center gap-2">

@@ -35,7 +35,7 @@ import { verifyShopifyWebhookSignature } from "@/lib/shopify/verify-webhook";
  * **trasmissione**: il risultato di `shopify_list_customers` (nome, cognome,
  * email) entra nel prompt inviato al provider LLM durante il run. Non viene
  * persistito da noi, ma è divulgato a un subprocessor. È scritto in
- * docs/shopify-compliance.md e va dichiarato nell'informativa privacy.
+ * docs/INTEGRATIONS.md e va dichiarato nell'informativa privacy.
  *
  * ── Perché il lavoro pesante è sincrono ────────────────────────────────────
  * Shopify ritenta sui 5xx, e su Vercel una funzione "fire and forget" viene
@@ -159,7 +159,7 @@ export async function collectCustomerData(): Promise<{
  * Nulla da cancellare lato server. La chat con i dati del cliente vive nel
  * `localStorage` del browser di chi l'ha scritta e il server non può
  * raggiungerlo: è il merchant a doverla rimuovere dai propri utenti. Questo
- * limite è dichiarato in docs/shopify-compliance.md e non è aggirabile da qui.
+ * limite è dichiarato in docs/INTEGRATIONS.md e non è aggirabile da qui.
  */
 export async function redactCustomerData(): Promise<{
   surfaces: string[];

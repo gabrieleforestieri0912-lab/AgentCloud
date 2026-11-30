@@ -16,7 +16,7 @@ set -eu
 PKG="agentcloud-cli"
 MIN_NODE=20
 SCRIPT_URL="https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh"
-DOCS="docs/installazione.md nel repo (guida completa: https://github.com/gabrieleforestieri0912-lab/AgentCloud/blob/main/docs/installazione.md)"
+DOCS="docs/OPERATIONS.md nel repo (guida completa: https://github.com/gabrieleforestieri0912-lab/AgentCloud/blob/main/docs/OPERATIONS.md)"
 
 fail() {
   echo "agentcloud: ERRORE: $1" >&2
