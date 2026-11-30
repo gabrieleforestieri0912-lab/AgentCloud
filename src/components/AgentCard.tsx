@@ -101,6 +101,8 @@ export default function AgentCard({
  </div>
  </div>
 
+ {/* Contenuto che cresce per allineare il piè di card tra le card */}
+ <div className="flex-1">
  {/* Tempo di setup */}
  <div className="relative mb-3 flex items-center gap-1.5 text-xs text-[var(--ink-faint)] font-semibold">
  <Clock size={12} />
@@ -128,6 +130,7 @@ export default function AgentCard({
  <span className="font-semibold text-[var(--ink-emphasis)]">{task}</span>
  </div>
  ))}
+ </div>
  </div>
  </div>
 
