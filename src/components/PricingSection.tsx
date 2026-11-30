@@ -177,15 +177,11 @@ export function PricingPlans({
         <span className={`whitespace-nowrap text-sm font-semibold transition-colors duration-200 ${annual ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
           {copy.toggleAnnual}
         </span>
-        <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-bold transition-colors ${
-            annual
-              ? "bg-brand-500/15 text-brand-700"
-              : "surface-tint text-[var(--ink-muted)]"
-          }`}
-        >
-          {copy.save}
-        </span>
+        {annual && (
+          <span className="rounded-full bg-brand-500/15 px-2.5 py-0.5 text-xs font-bold text-brand-700 pricing-value-enter">
+            {copy.save}
+          </span>
+        )}
       </div>
 
       {/* Card */}

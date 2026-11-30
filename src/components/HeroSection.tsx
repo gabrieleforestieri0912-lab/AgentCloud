@@ -545,9 +545,6 @@ export default function HeroSection() {
  }
  `}</style>
 
- {/* Puntini leggeri sul fondo bianco: nessun alone o elemento che segue il cursore. */}
- <DotGrid className="inset-0 h-[78%] opacity-40" gap={28} />
-
  {/* Wrapper flessibile esterno per schermi larghi */}
  <div
  className={`w-full max-w-[var(--container-page)] 3xl:max-w-430 mx-auto flex items-center justify-between relative ${
