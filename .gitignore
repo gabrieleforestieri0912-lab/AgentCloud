@@ -102,3 +102,6 @@ lemo-opuscar/
 .shopify/
 logs/
 .vercel/
+
+# local agent skills
+.agents/
