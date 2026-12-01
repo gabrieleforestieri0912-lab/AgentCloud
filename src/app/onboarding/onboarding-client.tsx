@@ -752,13 +752,6 @@ export default function OnboardingClient({
  className="onboard-surface relative isolate flex min-h-dvh flex-col overflow-hidden surface-base text-[var(--ink)]"
  onKeyDown={onScreenKeyDown}
  >
- {/* Motivo del logo dietro a tutto: due alone e la costellazione di nodi,
-     come nella landing. Stanno a `-z-10` dentro il contenitore `isolate`,
-     quindi non coprono né il testo né i pulsanti. */}
- <GlowOrb className="-z-10 start-1/2 top-[-8%] h-[520px] w-[860px] -translate-x-1/2" tone="brand" />
- <GlowOrb className="-z-10 bottom-[-10%] end-[-8%] h-[420px] w-[680px]" tone="cyan" />
- <NodeConstellation className="-z-10 inset-x-0 top-0 h-[220px] w-full opacity-60" />
-
  <a href="#onboard-screen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-modal focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-[var(--ink)]">
  Salta al contenuto
  </a>
@@ -787,14 +780,14 @@ export default function OnboardingClient({
  <button
  type="button"
  onClick={handleDefer}
- className="rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-hover"
+ className="text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:text-brand-300"
  >
  {copy.nav.defer}
  </button>
  <button
  type="button"
  onClick={handleSkip}
- className="rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-hover"
+ className="text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:text-brand-300"
  >
  {copy.nav.skip}
  </button>
@@ -823,15 +816,13 @@ export default function OnboardingClient({
  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: direction * -48 }}
  transition={reducedMotion ? { duration: 0.18 } : { type: "spring", stiffness: 260, damping: 26 }}
  >
- <div className="rounded-3xl border border-line surface-glass-70 p-6 backdrop-blur-sm sm:p-8">
  {current.content}
- </div>
  </motion.div>
  </AnimatePresence>
  </main>
 
  {/* Footer: indietro / avanti — sticky, rispetta la safe-area mobile */}
- <footer className="fixed bottom-0 start-0 end-0 z-header border-t border-line-hair surface-veil-90 backdrop-blur">
+ className="fixed bottom-0 start-0 end-0 z-header"
  <div
  className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3"
  style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
@@ -840,7 +831,7 @@ export default function OnboardingClient({
  type="button"
  onClick={goBack}
  disabled={step === 0 || Boolean(leaving)}
- className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-sm font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-tint-hover disabled:opacity-40"
+ className="text-sm font-bold text-[var(--ink-emphasis)] transition-colors hover:text-brand-300 disabled:opacity-40"
  >
  <ArrowLeft size={15} /> {copy.nav.back}
  </button>
@@ -849,7 +840,7 @@ export default function OnboardingClient({
  type="button"
  onClick={goNext}
  disabled={Boolean(leaving)}
- className="o3d-button inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
+ className="text-sm font-bold text-brand-300 transition-colors hover:text-brand-200 disabled:opacity-60"
  >
  {copy.nav.next} <ArrowRight size={15} />
  </button>
