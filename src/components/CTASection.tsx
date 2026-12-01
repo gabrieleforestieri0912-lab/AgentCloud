@@ -98,7 +98,7 @@ export default function CTASection() {
           </Link>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center rounded-full border border-line surface-raised px-8 py-4 text-base font-bold text-(--ink) shadow-sm transition-colors hover:border-line-strong-hover "
+            className="inline-flex items-center justify-center text-base font-bold text-[var(--ink)] transition-colors hover:text-brand-300"
           >
             {dict.cta.seeDashboard}
           </Link>
