@@ -822,7 +822,8 @@ export default function OnboardingClient({
  </main>
 
  {/* Footer: indietro / avanti — sticky, rispetta la safe-area mobile */}
- className="fixed bottom-0 start-0 end-0 z-header"
+ <footer
+ className="fixed bottom-0 start-0 end-0 z-header">
  <div
  className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3"
  style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
