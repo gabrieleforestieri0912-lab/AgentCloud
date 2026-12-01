@@ -1,11 +1,128 @@
 # AgentCloud — Prodotto
 
-Questo documento raccoglie i principi di prodotto e i comportamenti chiave della
-piattaforma: requisiti di progettazione, feature flags e verticali, chat con file
-generati, artefatti e notifiche. Le scelte di design system, token e componenti
-visivi sono trattate in `ARCHITECTURE.md` e non vengono ripetute qui.
+<!-- impeccable:product-schema 1 -->
 
-## Indice
+Registro di prodotto: chi usa AgentCloud, cosa rende il prodotto diverso e quali
+fatti vanno preservati. Le sezioni numerate più sotto sono la specifica
+operativa (principi tradotti in requisiti, feature flags, chat, artefatti,
+notifiche). Design system e token visivi restano in `ARCHITECTURE.md`.
+
+## Platform
+
+web
+
+## Users
+
+**Utente principale (confermato): freelance e piccoli team senza competenze
+tecniche.** Vogliono che il lavoro digitale della propria attività venga
+eseguito, non vogliono imparare strumenti nuovi né scrivere codice.
+
+Verticali già modellati dal prodotto e attivabili per deployment con i feature
+flags (`shopify`, `services`, `full`, vedi §2): negozi Shopify e attività di
+servizi (ristoranti, professionisti, immobiliare). Il verticale Network
+Marketing (§6) è documentato come proposta, non come target del lancio.
+
+## Product Purpose
+
+AgentCloud mette a disposizione dell'utente un team di agenti AI che esegue
+lavoro reale: sito e contenuti, ordini e prodotti, lead, supporto clienti,
+email, report. L'utente descrive l'attività, l'Orchestratore propone il team e
+il lavoro viene prodotto in chat, sempre sotto il controllo dell'utente.
+
+Successo significa che una persona non tecnica arriva a un primo asset
+realmente pubblicato in meno di dieci minuti dall'iscrizione (§1.1, R1.5).
+
+## Positioning
+
+Il meccanismo difendibile non è "un agente che scrive", ma **il team di agenti
+orchestrato con controllo umano di default**:
+
+- l'Orchestratore compone un team di 2-5 agenti e motiva ogni scelta, invece di
+  offrire un assistente generico;
+- ogni azione esterna richiede approvazione, con anteprima esatta, motivo,
+  costo stimato e audit leggibile;
+- l'autonomia è opt-in per singolo agente, con kill switch sempre disponibile.
+
+Un concorrente vicino può replicare un singolo agente o un singolo tool. Non può
+replicare onestamente l'orchestrazione con approvazione di default, audit e
+limiti di spesa, perché è un vincolo di prodotto che riduce la libertà
+dell'automazione a favore della fiducia.
+
+## Operating Context
+
+- **Superficie principale**: la chat con l'Orchestratore e con gli agenti.
+- **Dashboard**: approvazioni, run e Replay, costi, file generati, competenze
+  installate, impostazioni e notifiche.
+- **Marketplace**: catalogo di agenti, bundle e competenze, con pagina di
+  dettaglio per slug.
+- **Integrazioni** collegate via OAuth (Shopify, Google, Slack, Notion, HubSpot
+  e altre; elenco in `src/lib/brands.ts` e `/integrations`), mai obbligatorie
+  per completare il percorso.
+- **Onboarding guidato** che raccoglie attività, mercato target e lingua, e
+  propone il team di agenti.
+- **Lingue**: italiano e inglese al lancio, contenuti nella lingua del mercato
+  target.
+
+## Capabilities and Constraints
+
+- Applicazione Next.js su Vercel, dati su Supabase (Postgres con RLS per
+  `account_id`/`tenant_id`), pagamenti Stripe, email transazionali Resend.
+- Un agente esiste per il runtime solo se ha una entry in
+  `src/lib/agents/registry.ts`; il catalogo può mostrarlo anche senza runtime
+  (caso WebDev Code Agent, "in anteprima").
+- Feature flags e verticali si configurano da variabili d'ambiente, senza
+  migrazioni (§2).
+- Gli schemi SQL si applicano a mano su Supabase: non esiste una pipeline di
+  migration automatica.
+- Limiti noti: piano Free 5 messaggi/giorno per agente; Web Push fuori scope
+  (§5.3); niente retention automatica delle notifiche.
+- Fatti ancora da decidere, da non inventare: percentuale del marketplace
+  (default 20%), limiti del piano Free, paesi supportati da Stripe, tempo
+  massimo dichiarato per la cancellazione dei dati (§1.8).
+
+## Brand Commitments
+
+- Nome: **AgentCloud**. Logo in `public/agentcloud.png`.
+- Interfaccia bilingue italiano/inglese, senza stringhe hardcoded (§1.6).
+- La voce dell'utente (tono di brand) è un dato del Business Brain e va
+  rispettata dagli agenti in ogni lingua.
+- Nessuna guida di tono o personalità di marca confermata: è una decisione
+  aperta, non un fatto da dedurre.
+
+## Evidence on Hand
+
+**Nessuna. Il prodotto è pre-lancio.** Non esistono clienti, testimonianze,
+case study, benchmark di risultato, numeri di utilizzo o loghi di aziende
+utilizzatrici.
+
+Conseguenza vincolante per ogni lavoro futuro: non inventare prove sociali,
+metriche, recensioni o riferimenti a clienti. I loghi di terze parti mostrati
+sul sito indicano integrazioni tecniche disponibili, non clienti.
+
+## Product Principles
+
+1. **Il controllo umano è il default, l'autonomia è un opt-in.** Nessuna azione
+   esterna parte senza approvazione; il kill switch è sempre raggiungibile.
+2. **Il valore si vede in minuti, non in configurazione.** Il percorso si
+   completa senza passare dal marketplace e produce un asset reale.
+3. **Nessun lock-in.** Dati, codice, contatti, dominio e Business Brain sono
+   esportabili; gli agenti sono sostituibili senza perdere il contesto.
+4. **Trasparenza prima dell'esecuzione.** Costo stimato prima, costo reale
+   dopo, split visibile di chi guadagna cosa.
+5. **Specializzazione visibile.** Ogni task dice quale agente lo esegue e
+   perché, invece di nascondere il lavoro dietro un unico assistente.
+
+## Accessibility & Inclusion
+
+Requisiti già normati nel prodotto e vincolanti: navigazione da tastiera con
+Invio/Spazio sulle card, chiusura con Esc nel pannello di anteprima, rispetto di
+`prefers-reduced-motion`, layout mobile a colonna singola sotto il breakpoint
+`lg`, focus visibile sui controlli interattivi, interfaccia completa in
+italiano e inglese.
+
+---
+
+## Indice della specifica operativa
 
 1. [Principi di prodotto](#1-principi-di-prodotto)
 2. [Feature flags e verticali](#2-feature-flags-e-verticali)
