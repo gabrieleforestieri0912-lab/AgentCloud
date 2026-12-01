@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import TrustedBySection from "@/components/TrustedBySection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import CoreAgentsSection from "@/components/CoreAgentsSection";
 import TrustProofSection from "@/components/TrustProofSection";
@@ -18,6 +19,7 @@ export default function Home() {
       <main id="main-content" className="relative z-content">
         <Navbar />
         <HeroSection />
+        <TrustedBySection />
         <HowItWorksSection />
         {/* Disponibilità agenti calcolata qui (lato server): i feature flag sono
             env var solo server, quindi è l'unico posto dove valgono davvero. */}
