@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+import { handleAgentFront } from "./agent-front";
 import { isPublicPath } from "@/lib/public-paths";
 import { DEFAULT_LOCALE, detectLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/constants";
 import { ensureAdminRole } from "@/lib/admin-access";
@@ -114,7 +115,13 @@ async function resolveSession(request: NextRequest) {
   return { user, response, supabase };
 }
 
-export async function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  // ora.ai Agent Front: riporta il traffico degli agenti e, in Autopilot,
+  // serve robots.txt / llms.txt / agents.md / markdown / ask / mcp prima di
+  // qualsiasi logica di auth. Restituisce null quando non ha nulla da servire.
+  const oraResponse = await handleAgentFront(request, event);
+  if (oraResponse) return oraResponse;
+
   const { pathname } = request.nextUrl;
   const landingChatStart =
     pathname === "/chat" &&
@@ -326,6 +333,18 @@ export const config = {
   // L'ultima riga esclude ogni path con estensione di asset noto: ogni
   // richiesta risparmiata è CPU che non si brucia dove non serve.
   matcher: [
+    // Path agent-facing (ora.ai Agent Front): il matcher generale qui sotto li
+    // escluderebbe per estensione, quindi vanno elencati a parte.
+    "/robots.txt",
+    "/llms.txt",
+    "/agents.md",
+    "/openapi.json",
+    "/ask",
+    "/ask/",
+    "/mcp",
+    "/mcp/",
+    "/.well-known/:path*",
+    "/(.*\\.md)",
     "/((?!_next/static|_next/image|favicon.ico|google[a-z0-9]+\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|txt|xml|json|js|css|woff2?|ttf|otf|eot|mp4|webm|mp3|wav|wasm|map|webmanifest|md|docx|xlsx|pptx|zip)$).*)",
   ],
 };
