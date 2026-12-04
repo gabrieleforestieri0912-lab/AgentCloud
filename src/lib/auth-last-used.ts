@@ -1,7 +1,7 @@
-export type AuthMethod = "google" | "apple" | "email";
+export type AuthMethod = "google" | "email";
 
 export const LAST_AUTH_METHOD_KEY = "ac_last_auth_method";
-const VALID_METHODS = new Set<string>(["google", "apple", "email"]);
+const VALID_METHODS = new Set<string>(["google", "email"]);
 
 export function isAuthMethod(value: unknown): value is AuthMethod {
   return typeof value === "string" && VALID_METHODS.has(value);

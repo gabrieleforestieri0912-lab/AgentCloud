@@ -256,7 +256,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-content cursor-default"
  />
- <div className="absolute end-0 top-9 z-sticky w-48 rounded-xl border border-line surface-raised py-1 shadow-2xl">
+ <div className="menu-panel absolute end-0 top-9 z-sticky w-48 py-1">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}

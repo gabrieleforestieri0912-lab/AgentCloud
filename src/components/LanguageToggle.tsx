@@ -64,7 +64,7 @@ export default function LanguageToggle({
         <div
           role="menu"
           aria-label={t(dict.common.chooseLanguage, { lang: active.long })}
-          className={`absolute start-0 z-modal max-h-72 min-w-40 overflow-y-auto rounded-xl border border-line surface-raised p-1 shadow-xl ${
+          className={`menu-panel absolute start-0 z-modal max-h-72 min-w-40 overflow-y-auto p-1 ${
             direction === "up" ? "bottom-full mb-2" : "top-full mt-2"
           }`}
         >

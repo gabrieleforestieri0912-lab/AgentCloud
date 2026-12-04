@@ -83,14 +83,14 @@ export default function AddBundleToCartButton({
  <button
  onClick={handle}
  disabled={loading}
- className={`group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/25 transition-colors duration-200 hover:shadow-xl hover:shadow-brand-500/30 active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100 ${className}`}
+ className={`o3d-button group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] disabled:opacity-60 ${className}`}
  >
  {loading ? (
  <Loader2 size={15} className="animate-spin" />
  ) : done ? (
  <Check size={15} className="text-[var(--ink)]" />
  ) : (
- <ShoppingCart size={15} className="transition-transform group-" />
+ <ShoppingCart size={15} className="transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0" />
  )}
  {done ? dict.agentDetail.added : dict.agentDetail.addBundleToCart}
  </button>

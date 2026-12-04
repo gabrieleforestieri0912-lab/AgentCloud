@@ -95,7 +95,7 @@ export default function ArtifactHeader({
           </button>
 
           {titleOpen && (
-            <div className="absolute left-0 top-full z-50 mt-1 w-[320px] overflow-hidden rounded-xl border border-line-hair surface-glass-90 p-1 text-sm shadow-2xl shadow-black/40 backdrop-blur-xl">
+            <div className="menu-panel absolute left-0 top-full z-50 mt-1 w-[320px] overflow-hidden p-1 text-sm">
               <div className="px-2.5 py-1.5 text-[11px] text-[var(--ink-faint)]">{lastEdited}</div>
               <MenuItem icon={<MessageCircle size={15} />} label="Mostra tutti i commenti" onClick={() => run(actions.onComments)} />
               <MenuItem icon={<History size={15} />} label="Cronologia versioni" onClick={() => run(actions.onHistory)} />
@@ -151,7 +151,7 @@ export default function ArtifactHeader({
             </button>
 
             {modeOpen && (
-              <div className="absolute right-0 top-full z-50 mt-1 w-[260px] overflow-hidden rounded-xl border border-line-hair surface-glass-90 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl">
+              <div className="menu-panel absolute right-0 top-full z-50 mt-1 w-[260px] overflow-hidden p-1">
                 <ModeItem
                   active={mode === "editing"}
                   icon={<Pencil size={15} />}

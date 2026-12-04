@@ -435,7 +435,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </button>
 
  {open && (
- <div className="absolute end-0 top-full mt-2 z-modal w-80 rounded-xl border border-line surface-base p-3 shadow-xl shadow-black/40 animate-fade-in-up">
+ <div className="menu-panel absolute end-0 top-full mt-2 z-modal w-80 p-3">
  <div className="mb-2 flex items-center justify-between px-1">
  <span className="text-sm font-bold text-[var(--ink)]">
  {dict.notifications.title}

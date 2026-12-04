@@ -109,7 +109,7 @@ export default function ArtifactToolbar({
           </button>
 
           {open && (
-            <div className="absolute bottom-full left-1/2 z-50 mb-2 w-[260px] -translate-x-1/2 overflow-hidden rounded-xl border border-line-hair surface-glass-90 p-1 text-sm shadow-2xl shadow-black/40 backdrop-blur-xl">
+            <div className="menu-panel absolute bottom-full left-1/2 z-50 mb-2 w-[260px] -translate-x-1/2 overflow-hidden p-1 text-sm">
               <div className="px-2.5 pb-2 pt-1.5 text-[11px] leading-4 text-[var(--ink-faint)]">
                 {words.toLocaleString("it-IT")} parole in
                 <br />

@@ -145,7 +145,7 @@ export default function ChatModelPicker({
         onKeyDown={(event) => {
          if (event.key === "Escape") closePicker();
         }}
-        className={`w-[min(19rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-line-soft surface-sunken shadow-2xl shadow-black/50 ${showAgents ? "hidden sm:block" : "block"}`}
+        className={`w-[min(19rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl ${showAgents ? "hidden sm:block" : "block"}`}
        >
         <div className="px-4 pb-2 pt-3">
          <h2 className="text-sm font-bold text-[var(--ink)]">{copy.title}</h2>
@@ -243,7 +243,7 @@ export default function ChatModelPicker({
           onKeyDown={(event) => {
            if (event.key === "Escape") closePicker();
           }}
-          className="absolute bottom-0 end-full me-2 flex max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line-soft surface-sunken shadow-2xl shadow-black/50 max-sm:bottom-0 max-sm:end-0 max-sm:me-0 sm:me-2"
+          className="absolute bottom-0 end-full me-2 flex max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl max-sm:bottom-0 max-sm:end-0 max-sm:me-0 sm:me-2"
          >
           <div className="flex items-center gap-2 border-b border-line-hair px-3 py-2.5">
            <button

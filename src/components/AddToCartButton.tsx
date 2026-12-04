@@ -84,7 +84,7 @@ export default function AddToCartButton({
  <button
  onClick={handle}
  disabled={loading}
- className={`group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/25 transition-colors duration-200 hover:shadow-xl hover:shadow-brand-500/30 active:scale-[0.98] disabled:opacity-60 disabled:hover:scale-100 ${className} ${compact ? "!px-3 !py-1.5 !text-xs" : ""}`}
+ className={`o3d-button group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] disabled:opacity-60 ${className} ${compact ? "!px-3 !py-1.5 !text-xs" : ""}`}
  >
  {loading ? (
  <Loader2 size={15} className="animate-spin" />

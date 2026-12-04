@@ -440,7 +440,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  onMouseLeave={scheduleClose}
  >
- <div className="overflow-hidden rounded-2xl border border-line surface-veil-95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl animate-fade-in-up">
+ <div className="menu-panel overflow-hidden p-3">
  {item.key === "marketplace" && (
  <div className="w-[520px]">
  <p className={MENU_GROUP}>{dict.chat.featuredAgents}</p>
@@ -642,7 +642,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  )}
  </button>
  {userMenuOpen && (
- <div className="absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden rounded-xl border border-line surface-raised p-2 shadow-xl"
+ <div className="menu-panel absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden p-2"
  >
  <div className="px-3 py-2">
  <p className="truncate text-sm font-bold text-[var(--ink)]">

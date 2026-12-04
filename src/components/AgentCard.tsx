@@ -47,16 +47,10 @@ export default function AgentCard({
  <article
  className={`group relative flex flex-col rounded-2xl border surface-raised p-6 shadow-sm transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out motion-reduce:transition-none ${
  isAgentAvailable
- ? "border-line-hair hover:-translate-y-2 hover:!border-brand-500/30 hover:!shadow-2xl hover:!shadow-brand-500/10 focus-within:!border-brand-500/30 focus-within:!shadow-2xl focus-within:!shadow-brand-500/10 motion-reduce:hover:translate-y-0"
+ ? "border-line-hair hover:-translate-y-2 hover:shadow-xl focus-within:shadow-xl motion-reduce:hover:translate-y-0"
  : "border-line-hair opacity-60"
  } ${className}`}
  >
- {/* Gradiente d'accento in alto */}
- <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
- {isAgentAvailable && (
- <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-500/[0.05] to-brand-400/[0.03] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
- )}
-
  {owned && isAgentAvailable ? (
  <div className="absolute end-4 top-4 z-content flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-300">
  <CheckCircle2 size={12} />
@@ -142,7 +136,15 @@ export default function AgentCard({
  <p className="text-xl font-bold text-[var(--ink)] leading-none mt-0.5">{agent.price}</p>
  <p className="mt-1 text-xs font-semibold text-[var(--ink-faint)]">{agent.setupTime} · {dict.agentCard.noCommitment}</p>
  </div>
- {!isAgentAvailable && (
+ {isAgentAvailable ? (
+ <Link
+ href={`/agents/${agent.slug}`}
+ className="o3d-button o3d-button--white relative z-sticky inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold"
+ >
+ {dict.agentCard.view}
+ <ArrowRight size={13} />
+ </Link>
+ ) : (
  <span className="inline-flex shrink-0 items-center gap-2 rounded-full surface-sunken px-4 py-2 text-xs font-semibold text-[var(--ink-faint)] cursor-not-allowed">
  {dict.common.comingSoon}
  </span>
@@ -156,9 +158,16 @@ export default function AgentCard({
  )}
  </div>
 
- {/* Overlay cliccabile dell'intera card (tranne la CTA) */}
+ {/* Overlay cliccabile dell'intera card: solo per il mouse, il link
+ visibile "Vedi agente" resta l'unica voce da tastiera e per gli
+ screen reader. */}
  {isAgentAvailable && (
- <Link href={`/agents/${agent.slug}`} aria-label={`${dict.common.view} ${agent.name}`} className="absolute inset-0 rounded-2xl" />
+ <Link
+ href={`/agents/${agent.slug}`}
+ aria-hidden="true"
+ tabIndex={-1}
+ className="absolute inset-0 rounded-2xl"
+ />
  )}
  </article>
  );

@@ -669,7 +669,7 @@ export default function PreviewPanel({
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-content cursor-default"
  />
- <div className="absolute end-0 top-9 z-sticky w-52 overflow-hidden rounded-xl border border-line surface-raised py-1 shadow-2xl shadow-black/60">
+ <div className="menu-panel absolute end-0 top-9 z-sticky w-52 overflow-hidden py-1">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}

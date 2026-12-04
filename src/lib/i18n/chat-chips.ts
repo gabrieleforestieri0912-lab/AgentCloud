@@ -1,8 +1,8 @@
 /**
- * Chip di suggerimento della chat (/chat) vuota: etichetta corta nel pannello,
- * frase estesa e specifica nell'input al click. Diversi dai chip dell'hero
- * (dict.hero.chips + hero-chips.ts): la hero parla del prodotto, la chat
- * parte da richieste operative concrete che l'utente può chiedere da subito.
+ * Chip di suggerimento della chat vuota (/chat e sotto l'input della hero):
+ * etichetta corta nel bottone, frase estesa e specifica nell'input al click.
+ * La hero mostra la stessa raccolta: richieste operative concrete che l'utente
+ * può chiedere da subito, invece di etichette di prodotto.
  */
 export type ChatChip = { label: string; prompt: string };
 

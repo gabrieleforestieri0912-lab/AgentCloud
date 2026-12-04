@@ -504,6 +504,16 @@
   --o3d-button-face: linear-gradient(180deg, #f05ab7 0%, #d52d91 100%);
   --o3d-button-wall: #681044;
 }
+/* Variante bianca (suggerimenti della hero, CTA secondaria delle card):
+   faccia chiara, filo di bordo e parete fredda sotto, testo scuro.
+   Su fondo bianco il bottone si stacca con bordo e ombra, non col colore. */
+.o3d-button--white {
+  --o3d-button-face: linear-gradient(180deg, #ffffff 0%, #eef3f9 100%);
+  --o3d-button-wall: #b9c7d8;
+  border: 1px solid #d8e1ec;
+  color: #16202c;
+  text-shadow: none;
+}
 /* In tema chiaro la regola `html.light .bg-brand-500` azzera lo sfondo con
    la scorciatoia `background`: qui la faccia a gradiente torna, perche' il
    bottone resta 3D anche sul chiaro. Il doppio classe serve solo a vincere
@@ -2325,6 +2335,17 @@ html.light {
 @utility surface-glass-80 { background-color: var(--surface-glass-80); }
 @utility surface-glass-90 { background-color: var(--surface-glass-90); }
 @utility surface-glass-95 { background-color: var(--surface-glass-95); }
+/* Menu a comparsa: una sola superficie per tutti i dropdown dell'app.
+   Vetro quasi opaco, hairline, ombra profonda e la stessa entrata breve:
+   i singoli menu cambiano solo larghezza, posizione e padding. */
+@utility menu-panel {
+  background-color: var(--surface-glass-95);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(24px);
+  animation: scale-up-menu 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 /* Veli: le barre incollate in alto (navbar, drawer). */
 @utility surface-veil-10 { background-color: var(--surface-veil-10); }
 @utility surface-veil-20 { background-color: var(--surface-veil-20); }

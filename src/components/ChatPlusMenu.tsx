@@ -170,7 +170,7 @@ function MenuPanel({
 
  return (
  <div
- className="min-w-[15rem] max-w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-line surface-glass-95 py-1 shadow-2xl shadow-black/50 backdrop-blur-xl"
+ className="menu-panel min-w-[15rem] max-w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden py-1"
  role="menu"
  >
  {items.map((item) => {
@@ -653,7 +653,7 @@ export default function ChatPlusMenu({
  ) : repoFormOpen ? (
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).
- <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-line surface-glass-95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
+ <div className="menu-panel w-[min(20rem,calc(100vw-2rem))] p-3">
  <label className="mb-2 block text-[12px] font-semibold text-[var(--ink)]">
  {labels.linkRepoTitle}
  </label>

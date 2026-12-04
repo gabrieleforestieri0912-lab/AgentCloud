@@ -3847,7 +3847,7 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute end-0 top-full z-modal mt-1 w-44 rounded-xl border border-line surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="menu-panel absolute end-0 top-full z-modal mt-1 w-44 p-1"
  >
  <button
  role="menuitem"
@@ -4395,7 +4395,7 @@ export default function ChatInterface({
  />
  <div
  role="menu"
- className="absolute end-0 top-1 z-header w-48 rounded-xl border border-line surface-glass-95 p-1 shadow-2xl shadow-black/40 backdrop-blur-xl"
+ className="menu-panel absolute end-0 top-1 z-header w-48 p-1"
  >
  {(
  [

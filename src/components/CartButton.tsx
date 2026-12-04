@@ -50,7 +50,7 @@ export default function CartButton({ className }: { className?: string }) {
  )}
  </button>
  {open && (
- <div className="absolute end-0 top-full z-modal mt-2 w-80 animate-fade-in-up">
+ <div className="absolute end-0 top-full z-modal mt-2 w-80">
  <CartPreview onNavigate={() => setOpen(false)} />
  </div>
  )}

@@ -77,7 +77,7 @@ export default function LoginPage() {
  const [error, setError] = useState("");
  const [resetSent, setResetSent] = useState("");
   const [loading, setLoading] = useState(false);
-  const [oauthLoading, setOauthLoading] = useState<"google" | "apple" | null>(null);
+  const [oauthLoading, setOauthLoading] = useState<"google" | null>(null);
   const [lastAuthMethod, setLastAuthMethodState] = useState<AuthMethod | null>(null);
   const [resetting, setResetting] = useState(false);
   const [authNextPath, setAuthNextPath] = useState<string | null>(null);
@@ -183,22 +183,17 @@ export default function LoginPage() {
  }
  }
 
-  async function handleOAuth(provider: "google" | "apple") {
+  async function handleOAuth(provider: "google") {
     if (oauthLoading !== null) return;
-    const providerError =
-      provider === "apple" ? a.errors.appleFailed : a.errors.googleFailed;
     setError("");
     setOauthLoading(provider);
     try {
       const supabase = createClient();
       const next = getNextParam();
-      const oauthOptions =
-        provider === "google"
-          ? {
-              scopes: "email profile",
-              queryParams: { access_type: "offline", prompt: "consent" },
-            }
-          : {};
+      const oauthOptions = {
+        scopes: "email profile",
+        queryParams: { access_type: "offline", prompt: "consent" },
+      };
 
       if (desktop) {
         const redirectTo = `agentcloud://auth${next ? `?next=${encodeURIComponent(next)}` : ""}`;
@@ -211,7 +206,7 @@ export default function LoginPage() {
           },
         });
         if (oauthError || !data?.url) {
-          setError(providerError);
+          setError(a.errors.googleFailed);
           return;
         }
         await desktop.openExternal(data.url);
@@ -228,7 +223,7 @@ export default function LoginPage() {
           ...oauthOptions,
         },
       });
-      if (err) setError(providerError);
+      if (err) setError(a.errors.googleFailed);
     } catch {
       setError(a.errors.network);
     } finally {
@@ -406,49 +401,26 @@ export default function LoginPage() {
  </div>
  </Suspense>
 
-              {/* Social login: Google e Apple */}
-              <div className="space-y-3">
-                <div className="relative">
-                  {lastAuthMethod === "google" && (
-                    <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
-                      {a.login.lastUsed}
-                    </span>
+              {/* Social login: Google */}
+              <div className="relative">
+                {lastAuthMethod === "google" && (
+                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                    {a.login.lastUsed}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleOAuth("google")}
+                  disabled={oauthLoading !== null}
+                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+                >
+                  {oauthLoading === "google" ? (
+                    <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                  ) : (
+                    <BrandLogo slug="google" size={17} />
                   )}
-                  <button
-                    type="button"
-                    onClick={() => handleOAuth("google")}
-                    disabled={oauthLoading !== null}
-                    className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
-                  >
-                    {oauthLoading === "google" ? (
-                      <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
-                    ) : (
-                      <BrandLogo slug="google" size={17} />
-                    )}
-                    <span>{a.login.google}</span>
-                  </button>
-                </div>
-
-                <div className="relative">
-                  {lastAuthMethod === "apple" && (
-                    <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
-                      {a.login.lastUsed}
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => handleOAuth("apple")}
-                    disabled={oauthLoading !== null}
-                    className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
-                  >
-                    {oauthLoading === "apple" ? (
-                      <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
-                    ) : (
-                      <BrandLogo slug="apple" size={17} />
-                    )}
-                    <span>{a.login.apple}</span>
-                  </button>
-                </div>
+                  <span>{a.login.google}</span>
+                </button>
               </div>
 
  {/* Divisore */}

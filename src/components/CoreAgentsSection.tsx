@@ -8,12 +8,6 @@ import { useLanguage } from "./LanguageProvider";
 import { AGENTS, localizeAgent } from "@/lib/agents";
 import AgentCard from "./AgentCard";
 import { OwnedProvider } from "./OwnedProvider";
-import { CloudOutline } from "@/components/decor";
-
-type CoreAgentsSectionProps = {
-  /** Slug abilitati dai feature flag, risolti lato server. */
-  availableSlugs: string[];
-};
 
 const CORE_AGENT_SLUGS = [
   "support-agent",
@@ -21,9 +15,7 @@ const CORE_AGENT_SLUGS = [
   "cart-recovery-agent",
 ];
 
-export default function CoreAgentsSection({
-  availableSlugs,
-}: CoreAgentsSectionProps) {
+export default function CoreAgentsSection() {
   const { dict, locale } = useLanguage();
 
   const coreAgents = CORE_AGENT_SLUGS.map((slug) => {
@@ -66,8 +58,7 @@ export default function CoreAgentsSection({
               visible: { transition: { staggerChildren: 0.07 } },
             }}
           >
-            <div className="relative grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              <CloudOutline className="pointer-events-none start-1/2 top-1/2 h-[420px] w-[1020px] max-w-none -translate-x-1/2 -translate-y-1/2" />
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {coreAgents.map((agent) => (
                 <motion.div
                   key={agent.slug}
@@ -80,7 +71,6 @@ export default function CoreAgentsSection({
                   <AgentCard
                     agent={agent}
                     available
-                    comingSoonTag={!availableSlugs.includes(agent.slug)}
                     className="h-full"
                   />
                 </motion.div>

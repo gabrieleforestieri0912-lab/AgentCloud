@@ -226,7 +226,7 @@ export default function AccountMenu({
  ? { insetInlineStart: sidebarWidth + 12 }
  : undefined
  }
- className={`fixed z-modal w-[310px] overflow-hidden rounded-3xl border border-line bg-secondary-950 p-4 text-[var(--ink)] shadow-2xl shadow-black/80 animate-scaleUp ${
+ className={`menu-panel fixed z-modal w-[310px] overflow-hidden p-4 text-[var(--ink)] ${
  position === "top-right"
  ? "top-16 right-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto"
  : "left-[268px] bottom-4 max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"

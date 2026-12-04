@@ -34,15 +34,6 @@ class _LoginScreenState extends State<LoginScreen> {
               label: const Text('Continua con Google'),
               style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: AgentCloudTheme.surfaceBorder), padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
             ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () async {
-                try { await _auth.signInWithApple(); } catch (e) { setState(() => _error = e.toString()); }
-              },
-              icon: const Icon(Icons.apple, size: 18),
-              label: const Text('Continua con Apple'),
-              style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: AgentCloudTheme.surfaceBorder), padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-            ),
           ],
         ),
       ),

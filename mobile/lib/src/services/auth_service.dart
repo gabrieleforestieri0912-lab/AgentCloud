@@ -27,11 +27,6 @@ class AuthService {
         redirectTo: '${AppConfig.siteUrl}/auth/callback');
   }
 
-  Future<void> signInWithApple() async {
-    await _supabase.auth.signInWithOAuth(OAuthProvider.apple,
-        redirectTo: '${AppConfig.siteUrl}/auth/callback');
-  }
-
   Future<void> signOut() async {
     await _supabase.auth.signOut();
     await _storage.delete(key: _tokenKey);

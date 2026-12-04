@@ -127,7 +127,7 @@ export default function ChatAttachPopup({
   }
 
   return (
-    <div className="w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-line surface-glass-95 py-1 shadow-2xl shadow-black/50 backdrop-blur-xl">
+    <div className="menu-panel w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden py-1">
       <button type="button" autoFocus onClick={onPickComputer} className={ROW}>
         <span className={ICON}>
           <Upload size={15} />

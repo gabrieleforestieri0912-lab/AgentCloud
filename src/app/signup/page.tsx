@@ -44,7 +44,7 @@ export default function SignupPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
-  const [oauthLoading, setOauthLoading] = useState<"google" | "apple" | null>(null);
+  const [oauthLoading, setOauthLoading] = useState<"google" | null>(null);
   const [lastAuthMethod, setLastAuthMethodState] = useState<AuthMethod | null>(null);
   const [nextPath, setNextPath] = useState("/dashboard");
 
@@ -134,31 +134,23 @@ export default function SignupPage() {
     }
   }
 
-  async function handleOAuth(provider: "google" | "apple") {
+  async function handleOAuth(provider: "google") {
     if (oauthLoading !== null) return;
-    const providerError =
-      provider === "apple" ? a.errors.appleFailed : a.errors.googleFailed;
     setError("");
     setOauthLoading(provider);
     try {
       const supabase = createClient();
       const next = getNextPath();
       const callbackParams = new URLSearchParams({ next, provider });
-      const oauthOptions =
-        provider === "google"
-          ? {
-              scopes: "email profile",
-              queryParams: { access_type: "offline", prompt: "consent" },
-            }
-          : {};
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
           redirectTo: `${window.location.origin}/auth/callback?${callbackParams.toString()}`,
-          ...oauthOptions,
+          scopes: "email profile",
+          queryParams: { access_type: "offline", prompt: "consent" },
         },
       });
-      if (error) setError(providerError);
+      if (error) setError(a.errors.googleFailed);
     } catch {
       setError(a.errors.network);
     } finally {
@@ -250,48 +242,25 @@ export default function SignupPage() {
               Inizia in 5 minuti: crea il tuo account gratuito.
             </p>
 
-            <div className="space-y-3">
-              <div className="relative">
-                {lastAuthMethod === "google" && (
-                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
-                    {a.login.lastUsed}
-                  </span>
+            <div className="relative">
+              {lastAuthMethod === "google" && (
+                <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                  {a.login.lastUsed}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => handleOAuth("google")}
+                disabled={oauthLoading !== null}
+                className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+              >
+                {oauthLoading === "google" ? (
+                  <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                ) : (
+                  <BrandLogo slug="google" size={17} />
                 )}
-                <button
-                  type="button"
-                  onClick={() => handleOAuth("google")}
-                  disabled={oauthLoading !== null}
-                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
-                >
-                  {oauthLoading === "google" ? (
-                    <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
-                  ) : (
-                    <BrandLogo slug="google" size={17} />
-                  )}
-                  <span>{a.signup.google}</span>
-                </button>
-              </div>
-
-              <div className="relative">
-                {lastAuthMethod === "apple" && (
-                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
-                    {a.login.lastUsed}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => handleOAuth("apple")}
-                  disabled={oauthLoading !== null}
-                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
-                >
-                  {oauthLoading === "apple" ? (
-                    <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
-                  ) : (
-                    <BrandLogo slug="apple" size={17} />
-                  )}
-                  <span>{a.signup.apple}</span>
-                </button>
-              </div>
+                <span>{a.signup.google}</span>
+              </button>
             </div>
 
             <div className="relative my-6 flex items-center justify-center">

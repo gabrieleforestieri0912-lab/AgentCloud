@@ -251,7 +251,7 @@ export default function SearchWithSuggestions({
  <ul
  id={id ? `${id}-suggestions` : undefined}
  role="listbox"
- className="absolute start-0 end-0 top-full z-panel mt-2 overflow-hidden rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur"
+ className="menu-panel absolute start-0 end-0 top-full z-panel mt-2 overflow-hidden"
  >
  {ranked.map((s, i) => {
  const isActive = i === activeIndex;

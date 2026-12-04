@@ -31,7 +31,7 @@ import type { ChatAttachment } from "@/lib/chat-attachments";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 import { landingChatUrl } from "@/lib/landing-chat";
-import { CircuitLines, DotGrid } from "@/components/decor";
+import { chatChipsFor } from "@/lib/i18n/chat-chips";
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -65,7 +65,7 @@ function heroId() {
 const DEMO_LIMIT = 5;
 
 export default function HeroSection() {
- const { dict } = useLanguage();
+ const { dict, locale } = useLanguage();
  const router = useRouter();
  const attachLabels = chatAttachLabels(dict);
  const attach = useChatAttachments();
@@ -111,6 +111,9 @@ export default function HeroSection() {
  const queueRef = useRef<{ text: string; pending: ChatAttachment[] }[]>([]);
 
  const hasMessages = messages.length > 0 || isTyping;
+ // Stessa raccolta di suggerimenti della chat vuota: etichetta breve nel
+ // bottone, frase completa nell'input al click (src/lib/i18n/chat-chips.ts).
+ const suggestions = chatChipsFor(locale);
  const userCount = messages.filter((m) => m.role === "user").length;
  // Quota gratuita residua, come la conosce il SERVER (l'unico contatore
  // valido). Finché non arriva la prima risposta si usa la stima locale.
@@ -618,16 +621,6 @@ export default function HeroSection() {
  },
  }}
  >
- {/* Circuito che converge sulla casella: la punta del disegno cade a
- metà altezza del riquadro, così le linee "entrano" nell'input. Sopra
- `md` soltanto; il riquadro resta cliccabile perché lo strato non
- riceve eventi. */}
- <div
- aria-hidden="true"
- className="pointer-events-none absolute inset-0 hidden md:block"
- >
- <CircuitLines className="bottom-1/2 start-1/2 h-[380px] w-[1400px] max-w-none -translate-x-1/2" />
- </div>
  <div
  className="o3d-panel rounded-[32px] border border-line transition-colors duration-500 ease-out flex flex-col relative"
  onDragEnter={attach.onDragEnter}
@@ -899,6 +892,26 @@ export default function HeroSection() {
  </div>
  </div>
  </div>
+
+ {/* Suggerimenti sotto la casella: bottoni bianchi 3D, stessa raccolta
+ della chat vuota. Il click riempie l'input, non invia. */}
+ {!hasMessages && (
+ <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+ {suggestions.map((chip) => (
+ <button
+ key={chip.label}
+ type="button"
+ onClick={() => {
+ setInput(chip.prompt);
+ textareaRef.current?.focus();
+ }}
+ className="o3d-button o3d-button--white cursor-pointer rounded-full px-4 text-[13px] font-semibold"
+ >
+ {chip.label}
+ </button>
+ ))}
+ </div>
+ )}
 
  {/* ── CTA apri chat completa ── */}
  {hasMessages && (
