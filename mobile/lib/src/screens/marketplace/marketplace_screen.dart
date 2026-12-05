@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../api/agentcloud_client.dart';
+import '../../config/app_config.dart';
 import '../../models/agent.dart';
 import '../../models/bundle.dart';
 import '../../services/cart_service.dart';
@@ -103,7 +105,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
             hintStyle: const TextStyle(color: AgentCloudTheme.textMuted),
             prefixIcon: const Icon(Icons.search, color: AgentCloudTheme.textMuted),
             suffixIcon: _query.isEmpty
-                ? const Icon(null)
+                ? const SizedBox.shrink()
                 : IconButton(
                     icon: const Icon(Icons.clear, size: 18, color: AgentCloudTheme.textMuted),
                     tooltip: 'Cancella',
@@ -113,7 +115,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
                     },
                   ),
             filled: true,
-            fillColor: AgentCloudTheme.surfaceCard,
+            fillColor: AgentCloudTheme.surface,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AgentCloudTheme.surfaceBorder)),
             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AgentCloudTheme.surfaceBorder)),
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AgentCloudTheme.primary)),
@@ -194,6 +196,27 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
       final matchC = _category == 'Tutti' || a.category == _category;
       return matchQ && matchC;
     }).toList();
+    final available = filtered.where((a) => a.active).toList();
+    final comingSoon = filtered.where((a) => !a.active).toList();
+
+    // Come sul web (/agents): prima ciò che è acquistabile ora, poi il
+    // resto, invece di mescolare card spente alle attive.
+    Widget cardFor(Agent agent) => InkWell(
+          onTap: () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => AgentDetailScreen(agent: agent))),
+          child: AgentCard(
+            agent: agent,
+            inCart: cart.contains(agent.slug),
+            owned: _owned.contains(agent.slug),
+            onAddToCart: () => cart.add(agent.slug),
+            // pushNamed senza onGenerateRoute falliva: si apre
+            // direttamente la ChatScreen con lo slug dell'agente.
+            onOpenChat: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => ChatScreen(agentSlug: agent.slug)),
+            ),
+          ),
+        );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Marketplace')),
@@ -210,40 +233,128 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
-                      children: categories.map((c) => Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(c, style: const TextStyle(fontSize: 12)),
-                          selected: _category == c,
-                          onSelected: (_) => setState(() => _category = c),
-                          selectedColor: AgentCloudTheme.primary.withValues(alpha: 0.3),
-                        ),
-                      )).toList(),
+                      children: categories.map((c) {
+                        final selected = _category == c;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            label: Text(
+                              c,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: selected
+                                    ? AgentCloudTheme.primaryLight
+                                    : AgentCloudTheme.textSecondary,
+                              ),
+                            ),
+                            selected: selected,
+                            showCheckmark: false,
+                            onSelected: (_) =>
+                                setState(() => _category = c),
+                            backgroundColor: AgentCloudTheme.surface,
+                            selectedColor:
+                                AgentCloudTheme.primary.withValues(alpha: 0.18),
+                            side: BorderSide(
+                              color: selected
+                                  ? AgentCloudTheme.primary.withValues(
+                                      alpha: 0.45)
+                                  : AgentCloudTheme.surfaceBorder,
+                            ),
+                          ),
+                        );
+                      }).toList(),
                     ),
                   ),
                   const SizedBox(height: 16),
                   const Text('Bundle & Risparmia', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 8),
                   SizedBox(
-                    height: 140,
+                    height: 148,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: Bundle.all.length,
                       separatorBuilder: (_, __) => const SizedBox(width: 12),
                       itemBuilder: (_, i) {
                         final b = Bundle.all[i];
-                        return Container(
-                          width: 260,
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(color: AgentCloudTheme.surfaceCard, borderRadius: BorderRadius.circular(16), border: Border.all(color: AgentCloudTheme.surfaceBorder)),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(b.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                              Text(b.description, style: const TextStyle(color: AgentCloudTheme.textSecondary, fontSize: 12)),
-                              const Spacer(),
-                              Text('Da €${(b.monthlyCents/100).toStringAsFixed(2)}/mo', style: const TextStyle(color: AgentCloudTheme.primaryLight, fontWeight: FontWeight.bold, fontSize: 12)),
-                            ],
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(16),
+                          onTap: () => launchUrl(
+                            Uri.parse(
+                                '${AppConfig.siteUrl}/bundles/${b.slug}'),
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          child: Container(
+                            width: 260,
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: AgentCloudTheme.surfaceCard,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                  color: AgentCloudTheme.surfaceBorder),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: AgentCloudTheme.primary
+                                            .withValues(alpha: 0.15),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        b.badge,
+                                        style: const TextStyle(
+                                          color: AgentCloudTheme.primaryLight,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    const Icon(Icons.arrow_outward_rounded,
+                                        size: 14,
+                                        color: AgentCloudTheme.textMuted),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  b.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: AgentCloudTheme.textPrimary,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  b.description,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: AgentCloudTheme.textSecondary,
+                                    fontSize: 11,
+                                    height: 1.35,
+                                  ),
+                                ),
+                                const Spacer(),
+                                Text(
+                                  'Da €${(b.monthlyCents / 100).toStringAsFixed(2)}/mo',
+                                  style: const TextStyle(
+                                    color: AgentCloudTheme.primaryLight,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         );
                       },
@@ -256,28 +367,34 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             sliver: SliverList.separated(
-              itemCount: filtered.length,
+              itemCount: available.length,
               separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (_, i) {
-                final agent = filtered[i];
-                return InkWell(
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AgentDetailScreen(agent: agent))),
-                  child: AgentCard(
-                    agent: agent,
-                    inCart: cart.contains(agent.slug),
-                    owned: _owned.contains(agent.slug),
-                    onAddToCart: () => cart.add(agent.slug),
-                    // pushNamed senza onGenerateRoute falliva: si apre
-                    // direttamente la ChatScreen con lo slug dell'agente.
-                    onOpenChat: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => ChatScreen(agentSlug: agent.slug)),
-                    ),
-                  ),
-                );
-              },
+              itemBuilder: (_, i) => cardFor(available[i]),
             ),
           ),
+          if (comingSoon.isNotEmpty) ...[
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: Text(
+                  'Prossimamente',
+                  style: TextStyle(
+                    color: AgentCloudTheme.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              sliver: SliverList.separated(
+                itemCount: comingSoon.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                itemBuilder: (_, i) => cardFor(comingSoon[i]),
+              ),
+            ),
+          ],
         ],
       ),
     );

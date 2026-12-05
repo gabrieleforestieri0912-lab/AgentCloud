@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import '../api/agentcloud_client.dart';
 import '../models/cart.dart';
 
 class CartService extends ChangeNotifier {
   final List<CartItem> _items = [];
+  final AgentCloudClient _client = AgentCloudClient();
 
   List<CartItem> get items => List.unmodifiable(_items);
   int get count => _items.length;
@@ -14,16 +16,20 @@ class CartService extends ChangeNotifier {
     if (_items.any((it) => it.agentSlug == slug)) return;
     _items.add(CartItem(agentSlug: slug));
     notifyListeners();
+    // Best effort: il carrello server è quello che il checkout web legge.
+    _client.addToCart(slug);
   }
 
   void remove(String slug) {
     _items.removeWhere((it) => it.agentSlug == slug);
     notifyListeners();
+    _client.removeFromCart(slug);
   }
 
   void clear() {
     _items.clear();
     notifyListeners();
+    _client.clearServerCart();
   }
 
   bool contains(String slug) => _items.any((it) => it.agentSlug == slug);

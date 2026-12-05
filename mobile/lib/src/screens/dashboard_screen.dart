@@ -1,11 +1,11 @@
-// ignore_for_file: prefer_const_declarations
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../theme/theme.dart';
 import '../api/agentcloud_client.dart';
 import '../models/agent.dart';
 import '../services/cart_service.dart';
+import '../widgets/primary_3d_button.dart';
 import 'chat/chat_screen.dart';
 import 'install_screen.dart';
 
@@ -36,20 +36,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final agents = Agent.all;
+    const agents = Agent.all;
     return Scaffold(
       appBar: AppBar(
         title: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                  color: AgentCloudTheme.primary.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(10)),
-              child: const Icon(Icons.auto_awesome,
-                  color: AgentCloudTheme.primaryLight, size: 20),
-            ),
-            const SizedBox(width: 12),
+            Image.asset('assets/images/agentcloud.png',
+                width: 30, height: 30),
+            const SizedBox(width: 10),
             const Text('AgentCloud'),
           ],
         ),
@@ -71,58 +65,54 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                  colors: [Color(0xFF1E1B4B), Color(0xFF312E81)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight),
+              gradient: AgentCloudTheme.bannerGradient,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF4338CA)),
+              border: Border.all(color: AgentCloudTheme.bannerBorder),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Ecosistema AgentCloud',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold)),
+                const Text(
+                  'Ecosistema AgentCloud',
+                  style: TextStyle(
+                    color: AgentCloudTheme.textPrimary,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.4,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 const Text(
-                    'Gestisci ed esegui i tuoi agenti autonomi in mobilità con connessione real-time.',
-                    style: TextStyle(
-                        color: Color(0xFFC7D2FE), fontSize: 13, height: 1.4)),
+                  'Gestisci ed esegui i tuoi agenti autonomi in mobilità con connessione real-time.',
+                  style: TextStyle(
+                      color: AgentCloudTheme.bannerText,
+                      fontSize: 13,
+                      height: 1.45),
+                ),
                 const SizedBox(height: 16),
                 Wrap(
                   spacing: 12,
-                  runSpacing: 8,
+                  runSpacing: 10,
                   children: [
-                    ElevatedButton.icon(
+                    Primary3DButton(
+                      label: 'Avvia chat',
+                      icon: Icons.chat_bubble_outline_rounded,
                       onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => const ChatScreen(
-                                  agentSlug: 'support-agent'))),
-                      icon: const Icon(Icons.chat_bubble_outline_rounded,
-                          size: 18),
-                      label: const Text('Avvia Chat Rapida'),
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: AgentCloudTheme.primary,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10))),
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) =>
+                                const ChatScreen(agentSlug: 'support-agent')),
+                      ),
                     ),
-                    OutlinedButton.icon(
+                    Primary3DButton(
+                      label: 'Installa CLI',
+                      icon: Icons.download_rounded,
+                      light: true,
                       onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => const InstallScreen())),
-                      icon: const Icon(Icons.download_rounded, size: 18),
-                      label: const Text('Installa CLI'),
-                      style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          side: const BorderSide(color: Color(0xFF6366F1)),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10))),
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const InstallScreen()),
+                      ),
                     ),
                   ],
                 ),
@@ -133,25 +123,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // Stats
           Row(
             children: [
-              _stat('Agenti', '${agents.length}', Icons.smart_toy),
+              _stat('Agenti', '${agents.length}', Icons.smart_toy_outlined),
               const SizedBox(width: 10),
               _stat('Attivi', '${agents.where((a) => a.active).length}',
-                  Icons.check_circle),
+                  Icons.check_circle_outline),
               const SizedBox(width: 10),
               Consumer<CartService>(
-                  builder: (_, cart, __) =>
-                      _stat('Carrello', '${cart.count}', Icons.shopping_cart)),
+                  builder: (_, cart, __) => _stat(
+                      'Carrello', '${cart.count}', Icons.shopping_cart_outlined)),
             ],
           ),
           const SizedBox(height: 20),
-          const Text('I tuoi Agenti AI',
-              style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AgentCloudTheme.textPrimary)),
+          const Text(
+            'I tuoi Agenti AI',
+            style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: AgentCloudTheme.textPrimary,
+                letterSpacing: -0.3),
+          ),
           const SizedBox(height: 12),
           ...agents.map((agent) {
             final isAvailable = agent.active;
+            final isOwned = _owned.contains(agent.slug);
             return Card(
               margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
@@ -164,33 +158,53 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       borderRadius: BorderRadius.circular(12)),
                   child: Icon(agent.icon, color: agent.accent),
                 ),
-                title: Text(agent.name,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w600, color: Colors.white)),
-                subtitle: Text(agent.description,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: AgentCloudTheme.textMuted, fontSize: 12)),
-                trailing: _owned.contains(agent.slug)
-                    ? const Chip(
-                        label: Text('Tuo',
-                            style: TextStyle(
-                                fontSize: 11, color: Colors.white)),
-                        backgroundColor: Color(0xFF10B981),
-                        padding: EdgeInsets.zero,
+                title: Text(
+                  agent.name,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: AgentCloudTheme.textPrimary),
+                ),
+                subtitle: Text(
+                  agent.description,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: AgentCloudTheme.textMuted, fontSize: 12),
+                ),
+                trailing: isOwned
+                    ? Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AgentCloudTheme.successSurface,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: const Text(
+                          'Tuo',
+                          style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: AgentCloudTheme.success),
+                        ),
                       )
-                    : Chip(
-                        label: Text(isAvailable ? 'Attivo' : 'Presto',
-                            style: TextStyle(
-                                fontSize: 11,
-                                color: isAvailable
-                                    ? const Color(0xFF34D399)
-                                    : AgentCloudTheme.textMuted)),
-                        backgroundColor: isAvailable
-                            ? const Color(0xFF064E3B).withValues(alpha: 0.5)
-                            : AgentCloudTheme.surface,
-                        padding: EdgeInsets.zero,
+                    : Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: isAvailable
+                              ? AgentCloudTheme.successSurface
+                              : AgentCloudTheme.surface,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          isAvailable ? 'Attivo' : 'Presto',
+                          style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: isAvailable
+                                  ? AgentCloudTheme.success
+                                  : AgentCloudTheme.textMuted),
+                        ),
                       ),
                 onTap: isAvailable
                     ? () => Navigator.push(
@@ -237,7 +251,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 6),
           Text(value,
               style: const TextStyle(
-                  color: Colors.white,
+                  color: AgentCloudTheme.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.w800)),
           Text(label,

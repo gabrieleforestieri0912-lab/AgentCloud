@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/app_config.dart';
 
@@ -36,7 +37,13 @@ class AgentCloudClient {
 
   AgentCloudClient({this.baseUrl = AppConfig.apiBaseUrl});
 
+  /// Il server accetta il Supabase access token come Bearer (stessa sessione
+  /// del web). Il token salvato resta come fallback per login CLI/legacy.
   Future<String?> getToken() async {
+    final session = Supabase.instance.client.auth.currentSession;
+    if (session != null && session.accessToken.isNotEmpty) {
+      return session.accessToken;
+    }
     return await _storage.read(key: 'agentcloud_token');
   }
 
@@ -228,6 +235,54 @@ class AgentCloudClient {
     final owned = data['owned'];
     if (owned is! List) return const [];
     return owned.whereType<String>().toList();
+  }
+
+  /// Aggiunge un agente al carrello server (`POST /api/cart`): stesso
+  /// carrello del web, così il checkout nella pagina /cart trova gli item.
+  /// `false` quando manca la sessione o la richiesta fallisce.
+  Future<bool> addToCart(String slug) async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) return false;
+    try {
+      final res = await http.post(
+        Uri.parse('$baseUrl/api/cart'),
+        headers: _headers(token),
+        body: jsonEncode({'agentSlug': slug}),
+      );
+      // 409 = già posseduto: non è un errore di sincronizzazione.
+      return (res.statusCode >= 200 && res.statusCode < 300) ||
+          res.statusCode == 409;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Rimuove un agente dal carrello server (`DELETE ?agentSlug=`).
+  Future<void> removeFromCart(String slug) async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) return;
+    try {
+      await http.delete(
+        Uri.parse('$baseUrl/api/cart?agentSlug=${Uri.encodeQueryComponent(slug)}'),
+        headers: _headers(token),
+      );
+    } catch (_) {
+      // Best effort.
+    }
+  }
+
+  /// Svuota il carrello server (DELETE senza query).
+  Future<void> clearServerCart() async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) return;
+    try {
+      await http.delete(
+        Uri.parse('$baseUrl/api/cart'),
+        headers: _headers(token),
+      );
+    } catch (_) {
+      // Best effort: il carrello locale resta la fonte in caso di offline.
+    }
   }
 
   /// URL web per collegare un'integrazione dopo un evento `connection`:

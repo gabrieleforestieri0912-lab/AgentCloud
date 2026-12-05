@@ -21,7 +21,7 @@ class InstallScreen extends StatelessWidget {
             Text(message),
           ],
         ),
-        backgroundColor: const Color(0xFF10B981),
+        backgroundColor: AgentCloudTheme.success,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ),
@@ -41,13 +41,9 @@ class InstallScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF1E1B4B), Color(0xFF312E81)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              gradient: AgentCloudTheme.bannerGradient,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF4338CA)),
+              border: Border.all(color: AgentCloudTheme.bannerBorder),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +74,10 @@ class InstallScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 const Text(
                   'Usa AgentCloud ovunque: nel terminale con la CLI, nel browser con l\'estensione Chrome e in mobilità con l\'app Flutter.',
-                  style: TextStyle(color: Color(0xFFC7D2FE), fontSize: 13, height: 1.4),
+                  style: TextStyle(
+                      color: AgentCloudTheme.bannerText,
+                      fontSize: 13,
+                      height: 1.45),
                 ),
               ],
             ),

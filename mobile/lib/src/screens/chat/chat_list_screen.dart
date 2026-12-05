@@ -59,12 +59,32 @@ class _ChatListScreenState extends State<ChatListScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF1E1B4B), Color(0xFF312E81)]), borderRadius: BorderRadius.circular(16)),
-            child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Chatta con i tuoi agenti', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-              SizedBox(height: 6),
-              Text('Ogni agente ha memoria della conversazione e accesso ai tuoi strumenti collegati.', style: TextStyle(color: Color(0xFFC7D2FE), fontSize: 12)),
-            ]),
+            decoration: BoxDecoration(
+              gradient: AgentCloudTheme.bannerGradient,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AgentCloudTheme.bannerBorder),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Chatta con i tuoi agenti',
+                  style: TextStyle(
+                      color: AgentCloudTheme.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                      letterSpacing: -0.3),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'Ogni agente ha memoria della conversazione e accesso ai tuoi strumenti collegati.',
+                  style: TextStyle(
+                      color: AgentCloudTheme.bannerText,
+                      fontSize: 12,
+                      height: 1.45),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
 
@@ -73,7 +93,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
             Row(
               children: [
                 const Expanded(
-                  child: Text('Recenti', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                  child: Text('Recenti', style: TextStyle(color: AgentCloudTheme.textPrimary, fontWeight: FontWeight.w600)),
                 ),
                 TextButton(
                   onPressed: () async {
@@ -81,7 +101,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       context: context,
                       builder: (ctx) => AlertDialog(
                         backgroundColor: AgentCloudTheme.surfaceCard,
-                        title: const Text('Svuota la cronologia?', style: TextStyle(color: Colors.white, fontSize: 16)),
+                        title: const Text('Svuota la cronologia?', style: TextStyle(color: AgentCloudTheme.textPrimary, fontSize: 16)),
                         content: const Text('Tutte le conversazioni salvate su questo dispositivo verranno eliminate.', style: TextStyle(color: AgentCloudTheme.textSecondary, fontSize: 13)),
                         actions: [
                           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annulla')),
@@ -111,7 +131,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                         color: Agent.bySlug(conv.agentSlug)?.accent ?? AgentCloudTheme.primaryLight,
                       ),
                     ),
-                    title: Text(conv.title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    title: Text(conv.title, style: const TextStyle(color: AgentCloudTheme.textPrimary, fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
                     subtitle: Text(
                       '${conv.messages.length} messaggi · ${Agent.bySlug(conv.agentSlug)?.name ?? conv.agentSlug}',
                       style: const TextStyle(color: AgentCloudTheme.textMuted, fontSize: 12),
@@ -123,16 +143,16 @@ class _ChatListScreenState extends State<ChatListScreen> {
                   ),
                 )),
             const SizedBox(height: 12),
-            const Text('Nuova chat', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+            const Text('Nuova chat', style: TextStyle(color: AgentCloudTheme.textPrimary, fontWeight: FontWeight.w600)),
             const SizedBox(height: 12),
           ] else ...[
-            const Text('Scegli un agente', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+            const Text('Scegli un agente', style: TextStyle(color: AgentCloudTheme.textPrimary, fontWeight: FontWeight.w600)),
             const SizedBox(height: 12),
           ],
           ...agents.map((a) => Card(
                 child: ListTile(
                   leading: Container(padding: const EdgeInsets.all(10), decoration: BoxDecoration(color: a.accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12)), child: Icon(a.icon, color: a.accent)),
-                  title: Text(a.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                  title: Text(a.name, style: const TextStyle(color: AgentCloudTheme.textPrimary, fontWeight: FontWeight.w600)),
                   subtitle: Text(a.category, style: const TextStyle(color: AgentCloudTheme.textMuted, fontSize: 12)),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: AgentCloudTheme.textMuted),
                   onTap: () => _openChat(a.slug),
@@ -142,7 +162,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
           Card(
             child: ListTile(
               leading: Container(padding: const EdgeInsets.all(10), decoration: BoxDecoration(color: AgentCloudTheme.surface, borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.auto_awesome, color: AgentCloudTheme.textSecondary)),
-              title: const Text('Chat generica', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+              title: const Text('Chat generica', style: TextStyle(color: AgentCloudTheme.textPrimary, fontWeight: FontWeight.w600)),
               subtitle: const Text('Parla con il router: instrada al giusto agente', style: TextStyle(color: AgentCloudTheme.textMuted, fontSize: 12)),
               trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: AgentCloudTheme.textMuted),
               onTap: () => _openChat('general'),

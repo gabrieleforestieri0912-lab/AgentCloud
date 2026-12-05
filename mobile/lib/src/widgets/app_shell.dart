@@ -42,9 +42,18 @@ class _AppShellState extends State<AppShell> {
               selectedIcon: Icon(Icons.dashboard),
               label: 'Dashboard'),
           NavigationDestination(
-              icon: Icon(Icons.store_outlined),
-              selectedIcon: Icon(Icons.store),
-              label: 'Marketplace'),
+            icon: Consumer<CartService>(
+                builder: (_, cart, __) => Badge(
+                    label: Text('${cart.count}'),
+                    isLabelVisible: cart.count > 0,
+                    child: const Icon(Icons.store_outlined))),
+            selectedIcon: Consumer<CartService>(
+                builder: (_, cart, __) => Badge(
+                    label: Text('${cart.count}'),
+                    isLabelVisible: cart.count > 0,
+                    child: const Icon(Icons.store))),
+            label: 'Marketplace',
+          ),
           NavigationDestination(
             icon: Icon(Icons.chat_bubble_outline),
             selectedIcon: Icon(Icons.chat_bubble),
@@ -55,18 +64,9 @@ class _AppShellState extends State<AppShell> {
               selectedIcon: Icon(Icons.hub),
               label: 'Integrazioni'),
           NavigationDestination(
-            icon: Consumer<CartService>(
-                builder: (_, cart, __) => Badge(
-                    label: Text('${cart.count}'),
-                    isLabelVisible: cart.count > 0,
-                    child: const Icon(Icons.person_outline))),
-            selectedIcon: Consumer<CartService>(
-                builder: (_, cart, __) => Badge(
-                    label: Text('${cart.count}'),
-                    isLabelVisible: cart.count > 0,
-                    child: const Icon(Icons.person))),
-            label: 'Account',
-          ),
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Account'),
         ],
       ),
       floatingActionButton: _idx == 1

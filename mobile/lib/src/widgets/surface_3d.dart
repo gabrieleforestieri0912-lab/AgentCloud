@@ -13,10 +13,8 @@ import 'package:flutter/material.dart';
 ///   - infine l'ombra a contatto stacca l'oggetto dal piano su cui
 ///     appoggia.
 ///
-/// Sul web la stessa costruzione è in `.o3d-badge` / `.o3d-input`.
-/// Qui i colori sono quelli dell'app (indigo), non quelli del web
-/// (azzurro): la STRUTTURA è la stessa, la palette resta quella
-/// dell'app.
+/// Sul web la stessa costruzione è in `.o3d-badge` / `.o3d-input`,
+/// con gli stessi colori (superfici neutre, parete azzurra).
 class Surface3D extends StatefulWidget {
   const Surface3D({
     super.key,
