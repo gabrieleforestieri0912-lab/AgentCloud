@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Token dell'app allineati al sito (`src/app/globals.css`): nero pieno,
 /// superfici neutre, un solo accento azzurro `#2e9bf7`. La palette del web

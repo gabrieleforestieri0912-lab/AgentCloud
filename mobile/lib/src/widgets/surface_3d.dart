@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Superficie 3D: lo stesso costrutto del badge azzurro del sito web
 /// (`src/app/globals.css` → `--o3d-*`).

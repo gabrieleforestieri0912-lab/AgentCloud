@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Catalogo statico delle integrazioni mostrate nella schermata Integrazioni.
 ///
