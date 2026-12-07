@@ -8,10 +8,20 @@ import DashboardShell from "@/components/DashboardShell";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
-import { CreditCard, Calendar, CheckCircle2, XCircle, Clock, Receipt, ExternalLink, ShieldCheck } from "lucide-react";
+import { CreditCard, Calendar, CheckCircle2, XCircle, Clock, Receipt, ExternalLink, ShieldCheck, AlertCircle } from "lucide-react";
+import { billingManageCopy, isBillingNotice } from "@/lib/i18n/billing-manage";
+import { t } from "@/lib/i18n/interpolate";
 
-export default async function SubscriptionsPage() {
+export default async function SubscriptionsPage({
+ searchParams,
+}: {
+ searchParams: Promise<{ billing?: string }>;
+}) {
+ const { billing } = await searchParams;
  const locale = await getLocale();
+ const manage = billingManageCopy(locale);
+ const notice = isBillingNotice(billing) ? billing : null;
+ const noticeIsError = notice === "portal_unavailable" || notice === "cancel_error";
  const dict = getDictionary(locale);
  const user = await getSessionUser();
  // Admin: accesso a tutti gli agenti, nessun billing Stripe/PayPal.
@@ -21,16 +31,16 @@ export default async function SubscriptionsPage() {
  const email = user?.email ?? "";
 
  const db = createAdminClient();
- let active: Array<{ agent_slug: string; status: string; activated_at: string | null; current_period_end: string | null; config: Record<string, unknown> | null }> = [];
+ let active: Array<{ agent_slug: string; status: string; activated_at: string | null; current_period_end: string | null; stripe_subscription_id: string | null; config: Record<string, unknown> | null }> = [];
  let history: Array<{ agent_slug: string; status: string; activated_at: string | null; cancelled_at: string | null; current_period_end: string | null }> = [];
  let allSubs: Array<{ agent_id: string; status: string; stripe_subscription_id: string | null; created_at: string }> = [];
 
  if (db && effectiveId) {
  const [{ data: ua }, { data: subs }] = await Promise.all([
- db.from("user_agents").select("agent_slug, status, activated_at, current_period_end, cancelled_at, config").eq("user_id", effectiveId).order("activated_at", { ascending: false }),
+ db.from("user_agents").select("agent_slug, status, activated_at, current_period_end, cancelled_at, stripe_subscription_id, config").eq("user_id", effectiveId).order("activated_at", { ascending: false }),
  db.from("subscriptions").select("agent_id, status, stripe_subscription_id, created_at").eq("user_id", effectiveId).order("created_at", { ascending: false }).limit(20),
  ]);
- const rows = (ua ?? []) as Array<{ agent_slug: string; status: string; activated_at: string | null; current_period_end: string | null; cancelled_at: string | null; config: Record<string, unknown> | null }>;
+ const rows = (ua ?? []) as Array<{ agent_slug: string; status: string; activated_at: string | null; current_period_end: string | null; cancelled_at: string | null; stripe_subscription_id: string | null; config: Record<string, unknown> | null }>;
  active = rows.filter((r) => r.status === "active") as typeof active;
  history = rows as typeof history;
  allSubs = (subs ?? []) as Array<{ agent_id: string; status: string; stripe_subscription_id: string | null; created_at: string }>;
@@ -55,6 +65,16 @@ export default async function SubscriptionsPage() {
  {dict.subscriptionsPage.subscriptionsDesc}
  </p>
  </div>
+
+ {notice && (
+ <div
+ role={noticeIsError ? "alert" : "status"}
+ className={`mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-6 ${noticeIsError ? "border-amber-500/30 bg-amber-500/10 text-amber-200" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"}`}
+ >
+ {noticeIsError ? <AlertCircle size={16} className="mt-1 shrink-0" aria-hidden /> : <CheckCircle2 size={16} className="mt-1 shrink-0" aria-hidden />}
+ {manage.notices[notice]}
+ </div>
+ )}
 
  {/* Billing actions — nascoste agli admin: nessun checkout Stripe/PayPal. */}
  {!isAdmin && (
@@ -95,14 +115,38 @@ export default async function SubscriptionsPage() {
  <p className="mt-4 text-sm text-[var(--ink-faint)]">{dict.subscriptionsPage.noActiveSubscriptions} <Link href="/agents" className="font-bold text-brand-400 hover:underline">{dict.subscriptionsPage.browseAgents}</Link></p>
  ) : (
  <div className="mt-4 grid gap-3 sm:grid-cols-2">
- {active.map((s) => (
- <div key={s.agent_slug} className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+ {active.map((s) => {
+ const cfg = (s.config ?? {}) as Record<string, unknown>;
+ const isPaypal = Boolean(cfg.paypal);
+ const isStripe = !isPaypal && Boolean(s.stripe_subscription_id?.startsWith("sub_"));
+ const cancelling = cfg.cancelAtPeriodEnd === true;
+ return (
+ <div key={s.agent_slug} className={`flex flex-col rounded-xl border p-4 ${cancelling ? "border-amber-500/25 bg-amber-500/5" : "border-emerald-500/20 bg-emerald-500/5"}`}>
  <p className="text-sm font-bold text-[var(--ink)]">{s.agent_slug}</p>
- <p className="text-xs text-emerald-300 flex items-center gap-1"><Calendar size={12} /> {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)} · {dict.subscriptionsPage.nextRenewal} {formatDate(s.current_period_end)}</p>
- {!!(s.config as Record<string, unknown>)?.paypal && <span className="mt-1 inline-flex rounded-full bg-secondary-500/15 px-2 py-0.5 text-xs font-bold text-secondary-500">PayPal</span>}
- {!!(s.config as Record<string, unknown>)?.stripeSubscriptionItemId && <span className="ms-1 inline-flex rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-bold text-violet-300">Stripe</span>}
+ <p className={`flex items-center gap-1 text-xs ${cancelling ? "text-amber-200" : "text-emerald-300"}`}>
+ <Calendar size={12} aria-hidden />
+ {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)} · {t(cancelling ? manage.endsOn : manage.renewsOn, { date: formatDate(s.current_period_end) })}
+ </p>
+ <div className="mt-1 flex flex-wrap gap-1">
+ {isPaypal && <span className="inline-flex rounded-full bg-secondary-500/15 px-2 py-0.5 text-xs font-bold text-secondary-500">PayPal</span>}
+ {!!cfg.stripeSubscriptionItemId && <span className="inline-flex rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-bold text-violet-300">Stripe</span>}
  </div>
- ))}
+ {isStripe && !isAdmin && (
+ <form action="/api/billing/cancel" method="post" className="mt-3 border-t border-line-hair pt-3">
+ <input type="hidden" name="agent_slug" value={s.agent_slug} />
+ <input type="hidden" name="action" value={cancelling ? "resume" : "cancel"} />
+ <button
+ type="submit"
+ className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ >
+ {cancelling ? manage.resume : manage.cancel}
+ </button>
+ {!cancelling && <p className="mt-1.5 text-[11px] leading-4 text-[var(--ink-faint)]">{manage.cancelConfirmHint}</p>}
+ </form>
+ )}
+ </div>
+ );
+ })}
  </div>
  )}
  </div>

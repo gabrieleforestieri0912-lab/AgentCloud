@@ -964,7 +964,13 @@ export async function POST(req: Request) {
           // Anonimo in freemium: incrementa il contatore distribuito
           await incrementAnonymousFreeCount(ipForFree).catch(() => {});
         }
-      } catch {
+      } catch (error) {
+        // Senza questo log un provider che rifiuta la chiave è invisibile:
+        // l'utente vede solo l'errore generico in chat.
+        console.error(
+          `Agent run error (${agentId}):`,
+          error instanceof Error ? error.message.slice(0, 600) : error,
+        );
         emitter.stop();
         send({
           type: "error",

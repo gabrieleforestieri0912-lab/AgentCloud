@@ -17,8 +17,8 @@ import { openAIReasoningEffortFor, withReasoningGuidance } from "./reasoning";
  */
 
 const DEFAULT_OPENAI_MODEL =
-  process.env.XT_MODEL ||
-  process.env.XKIRO_MODEL ||
+  cleanEnvValue(process.env.XT_MODEL) ||
+  cleanEnvValue(process.env.XKIRO_MODEL) ||
   // AGENT_LLM_MODEL vale solo se non è un id Claude (quelli verrebbero
   // rimappati sul default e diventerebbero un circolo vizioso).
   (process.env.AGENT_LLM_MODEL && !process.env.AGENT_LLM_MODEL.startsWith("claude")
@@ -28,28 +28,58 @@ const DEFAULT_OPENAI_MODEL =
   "gpt-4o-mini";
 const DEFAULT_BASE_URL = "https://api.openai.com/v1";
 
+/**
+ * Valore di una variabile d'ambiente ripulito: chi incolla una chiave nel
+ * pannello di Vercel si porta spesso dietro spazi, a capo o virgolette, e
+ * un header `Authorization` con un a capo fa fallire `fetch` prima ancora di
+ * raggiungere xKiro. Stringa vuota = non impostata.
+ */
+export function cleanEnvValue(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const v = raw.trim().replace(/^["']+|["']+$/g, "").trim();
+  return v || undefined;
+}
+
 function getApiKey(override?: string): string | undefined {
+  const anthropic = cleanEnvValue(process.env.ANTHROPIC_API_KEY);
   return (
-    override ||
-    process.env.XT_API_KEY ||
-    process.env.XKIRO_API_KEY ||
-    process.env.OPENAI_API_KEY ||
-    process.env.LLM_API_KEY ||
-    (process.env.ANTHROPIC_API_KEY?.startsWith("sk-xt-")
-      ? process.env.ANTHROPIC_API_KEY
-      : undefined)
+    cleanEnvValue(override) ||
+    cleanEnvValue(process.env.XT_API_KEY) ||
+    cleanEnvValue(process.env.XKIRO_API_KEY) ||
+    cleanEnvValue(process.env.OPENAI_API_KEY) ||
+    cleanEnvValue(process.env.LLM_API_KEY) ||
+    (anthropic?.startsWith("sk-xt-") ? anthropic : undefined)
   );
+}
+
+/**
+ * Base URL del gateway. Tollera le forme sbagliate più comuni: barra finale,
+ * URL completo di `/chat/completions` e host xKiro senza `/v1`.
+ */
+export function normalizeBaseUrl(raw: string): string {
+  let url = raw.trim().replace(/\/+$/, "");
+  url = url.replace(/\/chat\/completions$/, "");
+  if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+  try {
+    const parsed = new URL(url);
+    if (/(^|\.)xkiro\.com$/i.test(parsed.hostname) && !/\/v\d+/.test(parsed.pathname)) {
+      url = `${url}/v1`;
+    }
+  } catch {
+    // URL non valido: lo lasciamo com'è, l'errore di fetch lo dirà nei log.
+  }
+  return url;
 }
 
 function getBaseUrl(override?: string): string {
   const raw =
-    override ||
-    process.env.XT_API_BASE ||
-    process.env.XKIRO_API_BASE ||
-    process.env.OPENAI_API_BASE ||
-    process.env.LLM_API_BASE ||
+    cleanEnvValue(override) ||
+    cleanEnvValue(process.env.XT_API_BASE) ||
+    cleanEnvValue(process.env.XKIRO_API_BASE) ||
+    cleanEnvValue(process.env.OPENAI_API_BASE) ||
+    cleanEnvValue(process.env.LLM_API_BASE) ||
     DEFAULT_BASE_URL;
-  return raw.replace(/\/$/, "");
+  return normalizeBaseUrl(raw);
 }
 
 function resolveModel(requested?: string): string {
