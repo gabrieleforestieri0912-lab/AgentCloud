@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getAgentBySlug, isAvailable } from "@/lib/agents";
 import { couponDiscountCents, couponIsApplicable, COUPON_CODE } from "@/lib/coupon";
-import { tryConsumeCoupon } from "@/lib/coupon-server";
+import { releaseCoupon, tryConsumeCoupon } from "@/lib/coupon-server";
 import { getSessionUser } from "@/lib/supabase/server";
 import { resolveIsAdmin } from "@/lib/admin-access";
 import { getSiteUrl } from "@/lib/site-url";
@@ -117,7 +117,7 @@ export async function POST(req: Request) {
       if (couponCode !== COUPON_CODE || !couponIsApplicable(agent.priceCents)) {
         return NextResponse.json({ error: "coupon_invalid" }, { status: 400 });
       }
-      const consumed = tryConsumeCoupon(couponCode);
+      const consumed = await tryConsumeCoupon(couponCode);
       if (!consumed.ok) {
         return NextResponse.json(
           { error: consumed.error === "INVALID_CODE" ? "coupon_invalid" : "coupon_exhausted" },
@@ -171,9 +171,14 @@ export async function POST(req: Request) {
       ...(email ? { customer_email: email } : {}),
       success_url: `${baseUrl}/dashboard?checkout=success`,
       cancel_url: `${baseUrl}/agents/${agentId}`,
+    }).catch(async (error: unknown) => {
+      // Checkout non creato: l'uso del coupon consumato sopra va restituito.
+      if (couponApplied) await releaseCoupon(couponApplied);
+      throw error;
     });
 
     if (!session.url) {
+      if (couponApplied) await releaseCoupon(couponApplied);
       return NextResponse.json(
         { error: "Failed to create checkout session" },
         { status: 500 },

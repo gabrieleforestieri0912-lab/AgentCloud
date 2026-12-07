@@ -1,88 +1,43 @@
 /**
- * Store server-side dei coupon (SOLO server — usa `node:fs`, mai importare
- * dai client component).
+ * Store server-side dei coupon (SOLO server — mai importare dai client
+ * component).
  *
  * Perché esiste: il conteggio usi del coupon deve essere unico e condiviso
- * tra `/api/coupon/limit`, `/api/coupon/decrement`, `/api/checkout` e
- * `/api/cart/checkout`. Prima ogni route aveva la sua copia in-memory con
- * rischio di divergenza: ora la logica vive qui una sola volta.
+ * tra `/api/coupon/limit`, `/api/checkout` e `/api/cart/checkout`, e tra
+ * TUTTE le istanze del server. Il contatore vive su Supabase
+ * (`public.coupon_uses`, vedi supabase/schema-coupon-uses.sql) e il consumo è
+ * un UPDATE atomico nella funzione `consume_coupon`: due checkout simultanei
+ * non possono superare il limite.
  *
- * Limite noto: in-memory per processo (vale per dev/single server; su
- * serverless multi-istanza il conteggio è best-effort, come prima).
+ * Senza Supabase configurato: in sviluppo si usa un contatore in memoria; in
+ * produzione il coupon risulta esaurito (fail closed), mai illimitato.
  */
-import fs from "node:fs";
-import path from "node:path";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { COUPON_CODE, COUPON_MAX_USES } from "./coupon";
 
-const TTL_MS = 5 * 60 * 1000; // 5 min per warmup
+/** Contatore di ripiego per lo sviluppo locale senza database. */
+let devUsed = 0;
 
-// In-memory store per serverless (persiste solo dentro lo stesso processo)
-let memoryStore: Map<string, number> | null = null;
-
-function getStore(): Map<string, number> {
-  if (memoryStore) return memoryStore;
-
-  // Prova a leggere da un file per persistenza cross-request (solo dev/single server)
-  if (typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
-    try {
-      const filePath = path.join(process.cwd(), ".coupon-store.json");
-      if (fs.existsSync(filePath)) {
-        const raw = fs.readFileSync(filePath, "utf-8");
-        memoryStore = new Map(JSON.parse(raw));
-        return memoryStore;
-      }
-    } catch {
-      // ignora errori
-    }
-  }
-
-  memoryStore = new Map();
-  return memoryStore;
+function allowDevFallback(): boolean {
+  return process.env.NODE_ENV !== "production";
 }
 
-function setStore(map: Map<string, number>) {
-  memoryStore = map;
+/** Usi rimanenti del coupon (0 se esaurito o non verificabile in produzione). */
+export async function getCouponRemaining(): Promise<number> {
+  const db = createAdminClient();
+  if (!db) return allowDevFallback() ? Math.max(COUPON_MAX_USES - devUsed, 0) : 0;
 
-  // Persistenza su file (solo dev/single server)
-  if (typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
-    try {
-      const filePath = path.join(process.cwd(), ".coupon-store.json");
-      fs.writeFileSync(filePath, JSON.stringify(Array.from(map.entries())));
-    } catch {
-      // ignora errori
-    }
+  const { data, error } = await db
+    .from("coupon_uses")
+    .select("used, max_uses")
+    .eq("code", COUPON_CODE)
+    .maybeSingle();
+  if (error) {
+    console.error("coupon: lettura contatore fallita", error.message);
+    return 0;
   }
-}
-
-function load(): Map<string, number> {
-  let map = getStore();
-  if (map.size === 0) {
-    map = new Map();
-    // Warmup: il coupon è attivo finché ci sono usi liberi
-    for (let i = COUPON_MAX_USES; i > 0; i -= 1) map.set(i.toString(), i);
-    setStore(map);
-  }
-  return map;
-}
-
-/** Pulisce le voci scadute e restituisce gli usi rimanenti. */
-export function getCouponRemaining(): number {
-  const now = Date.now();
-  const map = load();
-  let remaining = map.get("0") ?? COUPON_MAX_USES;
-
-  for (const [key, value] of map.entries()) {
-    const lastUpdated = Number(key);
-    if (lastUpdated + TTL_MS <= now) {
-      map.delete(key);
-    } else if (key === "0") {
-      remaining = value;
-    }
-  }
-
-  map.set("0", remaining);
-  setStore(map);
-  return remaining;
+  if (!data) return COUPON_MAX_USES;
+  return Math.max(Number(data.max_uses) - Number(data.used), 0);
 }
 
 export type ConsumeResult =
@@ -90,20 +45,47 @@ export type ConsumeResult =
   | { ok: false; error: "INVALID_CODE" | "INSUFFICIENT_USES" };
 
 /**
- * Valida il codice e consuma un utilizzo in modo atomico (singolo processo).
+ * Valida il codice e consuma un utilizzo in modo atomico.
  * Da chiamare SOLO al momento della creazione del checkout Stripe, mai al
  * claim del banner: gli usi si consumano con l'acquisto, non con l'intenzione.
+ * Se la creazione del checkout fallisce dopo il consumo, chiamare
+ * `releaseCoupon` per restituire l'uso.
  */
-export function tryConsumeCoupon(code: unknown): ConsumeResult {
+export async function tryConsumeCoupon(code: unknown): Promise<ConsumeResult> {
   if (code !== COUPON_CODE) return { ok: false, error: "INVALID_CODE" };
 
-  const remaining = getCouponRemaining();
-  if (remaining <= 0) return { ok: false, error: "INSUFFICIENT_USES" };
+  const db = createAdminClient();
+  if (!db) {
+    if (!allowDevFallback() || devUsed >= COUPON_MAX_USES) {
+      return { ok: false, error: "INSUFFICIENT_USES" };
+    }
+    devUsed += 1;
+    return { ok: true, remaining: COUPON_MAX_USES - devUsed };
+  }
 
-  const map = load();
-  const next = remaining - 1;
-  map.set("0", next);
-  map.set(Date.now().toString(), next);
-  setStore(map);
-  return { ok: true, remaining: next };
+  const { data, error } = await db.rpc("consume_coupon", {
+    p_code: COUPON_CODE,
+    p_max_uses: COUPON_MAX_USES,
+  });
+  if (error) {
+    console.error("coupon: consumo fallito", error.message);
+    return { ok: false, error: "INSUFFICIENT_USES" };
+  }
+  const remaining = Number(data);
+  if (!Number.isFinite(remaining) || remaining < 0) {
+    return { ok: false, error: "INSUFFICIENT_USES" };
+  }
+  return { ok: true, remaining };
+}
+
+/** Restituisce un uso consumato da un checkout che poi non è stato creato. */
+export async function releaseCoupon(code: string): Promise<void> {
+  if (code !== COUPON_CODE) return;
+  const db = createAdminClient();
+  if (!db) {
+    if (allowDevFallback()) devUsed = Math.max(devUsed - 1, 0);
+    return;
+  }
+  const { error } = await db.rpc("release_coupon", { p_code: COUPON_CODE });
+  if (error) console.error("coupon: rilascio fallito", error.message);
 }

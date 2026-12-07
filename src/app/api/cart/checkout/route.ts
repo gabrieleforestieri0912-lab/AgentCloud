@@ -5,7 +5,7 @@ import { resolveIsAdmin } from "@/lib/admin-access";
 import { getSiteUrl } from "@/lib/site-url";
 import { getEnrichedCart } from "@/lib/cart";
 import { couponDiscountCents, couponIsApplicable, couponRawDiscountCents, COUPON_CODE } from "@/lib/coupon";
-import { tryConsumeCoupon } from "@/lib/coupon-server";
+import { releaseCoupon, tryConsumeCoupon } from "@/lib/coupon-server";
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -94,7 +94,7 @@ export async function POST(req: Request) {
     if (couponCode !== COUPON_CODE || !eligible) {
       return NextResponse.json({ error: "coupon_invalid" }, { status: 400 });
     }
-    const consumed = tryConsumeCoupon(couponCode);
+    const consumed = await tryConsumeCoupon(couponCode);
     if (!consumed.ok) {
       return NextResponse.json(
         { error: consumed.error === "INVALID_CODE" ? "coupon_invalid" : "coupon_exhausted" },
@@ -193,9 +193,14 @@ export async function POST(req: Request) {
     customer_email: effectiveEmail ?? undefined,
     success_url: `${baseUrl}/dashboard?checkout=success&cart=${cart.id}`,
     cancel_url: `${baseUrl}/cart`,
+  }).catch(async (error: unknown) => {
+    // Checkout non creato: l'uso del coupon consumato sopra va restituito.
+    if (couponApplied) await releaseCoupon(couponApplied);
+    throw error;
   });
 
   if (!session.url) {
+    if (couponApplied) await releaseCoupon(couponApplied);
     return NextResponse.json({ error: "Failed to create checkout session" }, { status: 500 });
   }
   return NextResponse.json({ url: session.url });
