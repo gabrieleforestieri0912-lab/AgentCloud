@@ -1,3 +1,5 @@
+import { notifyLocalStore } from "@/lib/local-store";
+
 export type BusinessBrain = {
   id: string;
   projectId: string;
@@ -10,12 +12,12 @@ export type BusinessBrain = {
   updatedAt: string;
 };
 
-const KEY = "agentcloud_business_brain_v1";
+export const BUSINESS_BRAIN_STORAGE_KEY = "agentcloud_business_brain_v1";
 
 function readAll(): Record<string, BusinessBrain> {
   try {
     if (typeof window === "undefined" || !window.localStorage) return {};
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(BUSINESS_BRAIN_STORAGE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === "object" ? parsed : {};
@@ -27,13 +29,14 @@ function readAll(): Record<string, BusinessBrain> {
 function writeAll(map: Record<string, BusinessBrain>) {
   try {
     if (typeof window === "undefined" || !window.localStorage) return;
-    window.localStorage.setItem(KEY, JSON.stringify(map));
+    window.localStorage.setItem(BUSINESS_BRAIN_STORAGE_KEY, JSON.stringify(map));
+    notifyLocalStore();
   } catch {}
 }
 
-export async function fetchBrain(userId: string, projectId: string): Promise<BusinessBrain | null> {
+export async function fetchBrain(projectId: string): Promise<BusinessBrain | null> {
   try {
-    const res = await fetch(`/api/business-brain?user=${encodeURIComponent(userId)}&project=${encodeURIComponent(projectId)}`);
+    const res = await fetch(`/api/business-brain?project=${encodeURIComponent(projectId)}`);
     if (!res.ok) return getBrain(projectId);
     const data = await res.json();
     if (!data) return getBrain(projectId);
@@ -53,12 +56,12 @@ export async function fetchBrain(userId: string, projectId: string): Promise<Bus
   }
 }
 
-export async function persistBrain(userId: string, brain: BusinessBrain): Promise<void> {
+export async function persistBrain(brain: BusinessBrain): Promise<void> {
   try {
     await fetch("/api/business-brain", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId, projectId: brain.projectId, brandName: brain.brandName, toneOfVoice: brain.toneOfVoice, offer: brain.offer, targetAudience: brain.targetAudience, decisions: brain.decisions, assets: brain.assets }),
+      body: JSON.stringify({ projectId: brain.projectId, brandName: brain.brandName, toneOfVoice: brain.toneOfVoice, offer: brain.offer, targetAudience: brain.targetAudience, decisions: brain.decisions, assets: brain.assets }),
     });
   } catch {}
   saveBrain(brain);
