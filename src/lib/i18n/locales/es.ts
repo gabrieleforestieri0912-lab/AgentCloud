@@ -128,6 +128,12 @@ const es: Dictionary = {
     faqLabel: "FAQ",
     faqText: "Respuestas a las preguntas más frecuentes",
     companyLabel: "Empresa",
+    menuFooter: {
+      marketplaceText: "Agentes de IA listos para trabajar para tu negocio.",
+      solutionsText: "El plan adecuado para tu equipo, con prueba gratuita.",
+      solutionsCta: "Ver planes",
+      integrationsText: "Conecta las herramientas que ya usas, sin código.",
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",

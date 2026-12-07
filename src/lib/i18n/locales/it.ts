@@ -128,6 +128,12 @@ const it = {
     faqLabel: "FAQ",
     faqText: "Le risposte alle domande più comuni",
     companyLabel: "Azienda",
+    menuFooter: {
+      marketplaceText: "Agenti AI pronti a lavorare per la tua attività.",
+      solutionsText: "Il piano giusto per il tuo team, prova gratuita inclusa.",
+      solutionsCta: "Vedi i piani",
+      integrationsText: "Collega gli strumenti che usi già, senza codice.",
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",

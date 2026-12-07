@@ -127,6 +127,12 @@ const en: Dictionary = {
     faqLabel: "FAQ",
     faqText: "Answers to the most common questions",
     companyLabel: "Company",
+    menuFooter: {
+      marketplaceText: "AI agents ready to work for your business.",
+      solutionsText: "The right plan for your team, free trial included.",
+      solutionsCta: "See plans",
+      integrationsText: "Connect the tools you already use, no code needed.",
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",

@@ -128,6 +128,12 @@ const de: Dictionary = {
     faqLabel: "FAQ",
     faqText: "Antworten auf die häufigsten Fragen",
     companyLabel: "Unternehmen",
+    menuFooter: {
+      marketplaceText: "KI-Agenten, die für dein Unternehmen arbeiten.",
+      solutionsText: "Der passende Plan für dein Team, inklusive kostenloser Testphase.",
+      solutionsCta: "Pläne ansehen",
+      integrationsText: "Verbinde die Tools, die du schon nutzt, ganz ohne Code.",
+    },
     integrationsItems: [
       "Gmail",
       "Google Calendar",

@@ -56,19 +56,11 @@ import { getIntegrationDescription } from "@/lib/i18n/integrations";
 // per un accesso rapido
 const INTEGRATIONS = ALL_INTEGRATIONS.slice(0, 8);
 
-// Riga condivisa da tutte le voci dei dropdown: solo testo, nessuna icona.
-// Il nome in primo piano e una descrizione breve sotto, come in una pagina
-// indice. La riga intera è il bersaglio del link.
-const MENU_ROW =
- "group block rounded-lg px-3 py-2 transition-colors hover:surface-tint-hair-hover";
-const MENU_LABEL =
- "block text-sm font-semibold leading-5 text-white transition-colors group-hover:text-brand-300";
-const MENU_TEXT = "mt-0.5 block text-xs leading-5 text-neutral-500 line-clamp-2";
-const MENU_GROUP = "mb-2 px-3 text-xs font-semibold text-neutral-500";
-// Voce di chiusura del pannello: un link quieto sotto una hairline, non un
-// bottone colorato che compete con le voci.
-const MENU_FOOTER =
- "mt-3 block border-t border-line-hair px-3 pt-3 text-sm font-semibold text-[var(--ink-quiet)] transition-colors hover:text-white";
+// Tutti i dropdown della navbar condividono lo stesso layout (MenuPanel):
+// due colonne con un'etichetta di gruppo ciascuna, voci solo testo (nome +
+// descrizione breve) e una barra di chiusura a tutta larghezza con titolo,
+// frase e link a destra. Stessa larghezza per ogni pannello.
+const MENU_WIDTH = 640;
 
 let cachedSession: Session | null | undefined = undefined;
 let cachedAuthLoaded = false;
@@ -306,15 +298,6 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  const [panelPos, setPanelPos] = useState<{ left: number; top: number } | null>(null);
  const triggerRefs = useRef<Partial<Record<MenuKey, HTMLDivElement | null>>>({});
 
- // Larghezza di ogni pannello: la stessa usata dal markup qui sotto, così il
- // pannello centrato sul trigger resta dentro il viewport.
- const PANEL_WIDTH: Record<MenuKey, number> = {
- marketplace: 546,
- solutions: 586,
- resources: 586,
- integrations: 586,
- };
-
  function openMenu(key: MenuKey) {
  if (closeTimer.current) clearTimeout(closeTimer.current);
  setActiveMenu(key);
@@ -323,7 +306,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  const trigger = triggerRefs.current[key];
  if (trigger && typeof window !== "undefined") {
  const rect = trigger.getBoundingClientRect();
- const half = PANEL_WIDTH[key] / 2 + 12;
+ const half = MENU_WIDTH / 2 + 12;
  const center = rect.left + rect.width / 2;
  const left = Math.min(Math.max(center, half), window.innerWidth - half);
  setPanelPos({ left, top: rect.bottom + 10 });
@@ -343,6 +326,122 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  window.addEventListener("resize", close);
  return () => window.removeEventListener("resize", close);
  }, [activeMenu]);
+
+
+ // Contenuto di ogni dropdown nel formato condiviso di MenuPanel.
+ function menuContent(key: MenuKey): MenuPanelProps {
+ const half = (n: number) => Math.ceil(n / 2);
+ switch (key) {
+ case "marketplace": {
+ const agentItems: MenuItem[] = featuredAgents.map((agent) => ({
+ key: agent.slug,
+ label: agent.name,
+ text: agent.description,
+ href: `/agents/${agent.slug}`,
+ }));
+ const n = half(agentItems.length);
+ return {
+ columns: [
+ { groups: [{ label: dict.chat.featuredAgents, items: agentItems.slice(0, n) }] },
+ { groups: [{ label: null, items: agentItems.slice(n) }] },
+ ],
+ footer: {
+ title: dict.navbar.marketplace,
+ text: dict.navbar.menuFooter.marketplaceText,
+ cta: dict.navbar.browseAllAgents,
+ href: "/agents",
+ },
+ };
+ }
+ case "solutions":
+ return {
+ columns: [
+ {
+ groups: [
+ {
+ label: dict.navbar.solutions,
+ items: solutions.map(({ title, text, href }) => ({ key: href, label: title, text, href })),
+ },
+ ],
+ },
+ { groups: [{ label: dict.navbar.contactLabel, items: contactItems }] },
+ ],
+ footer: {
+ title: dict.navbar.pricing,
+ text: dict.navbar.menuFooter.solutionsText,
+ cta: dict.navbar.menuFooter.solutionsCta,
+ href: "/plans",
+ },
+ };
+ case "resources":
+ return {
+ columns: [
+ {
+ groups: [
+ {
+ label: dict.navbar.learnLabel,
+ items: [
+ ...resourceItems
+ .filter(({ key }) => key !== "help" && key !== "docs")
+ .map((item) => ({ ...item, badge: item.href ? undefined : dict.chat.comingSoon })),
+ ...learnItems,
+ ],
+ },
+ ],
+ },
+ {
+ groups: [
+ {
+ label: dict.navbar.contactLabel,
+ items: contactItems.filter(({ key }) => key === "contact" || key === "help"),
+ },
+ { label: dict.navbar.companyLabel, items: companyItems },
+ ],
+ },
+ ],
+ footer: {
+ title: dict.navbar.resources.docs.label,
+ text: dict.navbar.resources.docs.text,
+ cta: dict.accountMenu.learnMore,
+ href: "/docs",
+ },
+ };
+ case "integrations": {
+ const integrationItems: MenuItem[] = INTEGRATIONS.map((integration) => ({
+ key: integration.name,
+ label: integration.name,
+ text: getIntegrationDescription(integration.description, locale),
+ href:
+ integration.available && integration.agentSlug
+ ? `/agents/${integration.agentSlug}`
+ : "/integrations",
+ badge: integration.available ? undefined : dict.chat.comingSoon,
+ }));
+ const n = half(integrationItems.length);
+ return {
+ columns: [
+ {
+ groups: [
+ {
+ label: t(dict.chat.integrationsCount, {
+ count: INTEGRATIONS.filter((i) => i.available).length,
+ }),
+ items: integrationItems.slice(0, n),
+ },
+ ],
+ },
+ { groups: [{ label: null, items: integrationItems.slice(n) }] },
+ ],
+ footer: {
+ title: dict.navbar.integrations,
+ text: dict.navbar.menuFooter.integrationsText,
+ cta: dict.chat.viewAllIntegrations,
+ href: "/integrations",
+ },
+ };
+ }
+ }
+ }
 
  return (
  <>
@@ -440,151 +539,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  onMouseEnter={() => openMenu(item.key)}
  onMouseLeave={scheduleClose}
  >
- <div className="menu-panel overflow-hidden p-3">
- {item.key === "marketplace" && (
- <div className="w-[520px]">
- <p className={MENU_GROUP}>{dict.chat.featuredAgents}</p>
- <div className="grid grid-cols-2 gap-x-1">
- {featuredAgents.map((agent) => (
- <Link
- key={agent.slug}
- href={`/agents/${agent.slug}`}
- className={MENU_ROW}
- >
- <span className={MENU_LABEL}>{agent.name}</span>
- <span className={MENU_TEXT}>{agent.description}</span>
- </Link>
- ))}
- </div>
- <Link href="/agents" className={MENU_FOOTER}>
- {dict.navbar.browseAllAgents}
- </Link>
- </div>
- )}
-
- {item.key === "solutions" && (
- <div className="grid w-[560px] grid-cols-2 gap-x-6">
- <div>
- <p className={MENU_GROUP}>{dict.navbar.solutions}</p>
- {solutions.map(({ title, text, href }) => (
- <Link key={title} href={href} className={MENU_ROW}>
- <span className={MENU_LABEL}>{title}</span>
- <span className={MENU_TEXT}>{text}</span>
- </Link>
- ))}
- </div>
- <div>
- <p className={MENU_GROUP}>{dict.navbar.contactLabel}</p>
- {contactItems.map(({ key, label, text, href }) => (
- <Link key={key} href={href} className={MENU_ROW}>
- <span className={MENU_LABEL}>{label}</span>
- <span className={MENU_TEXT}>{text}</span>
- </Link>
- ))}
- </div>
- </div>
- )}
-
- {item.key === "resources" && (
- <div className="-m-3 w-[586px]">
- <div className="grid grid-cols-2 gap-x-6 p-5">
- <div>
- <p className={MENU_GROUP}>{dict.navbar.learnLabel}</p>
- {resourceItems.filter(({ key }) => key !== "help").map(({ key, label, text, href }) =>
- href ? (
- <Link key={key} href={href} className={MENU_ROW}>
- <span className={MENU_LABEL}>{label}</span>
- <span className={MENU_TEXT}>{text}</span>
- </Link>
- ) : (
- <div key={key} aria-disabled className="block cursor-default rounded-lg px-3 py-2 opacity-60">
- <span className={MENU_LABEL}>
- {label}
- <span className="ms-1.5 text-[10px] font-medium text-[var(--ink-faint)]">
- {dict.chat.comingSoon}
- </span>
- </span>
- <span className={MENU_TEXT}>{text}</span>
- </div>
- ),
- )}
- {learnItems.map(({ key, label, text, href }) => (
- <Link key={key} href={href} className={MENU_ROW}>
- <span className={MENU_LABEL}>{label}</span>
- <span className={MENU_TEXT}>{text}</span>
- </Link>
- ))}
- </div>
- <div>
- <p className={MENU_GROUP}>{dict.navbar.contactLabel}</p>
- {contactItems.filter(({ key }) => key === "contact" || key === "help").map(({ key, label, text, href }) => (
- <Link key={key} href={href} className={MENU_ROW}>
- <span className={MENU_LABEL}>{label}</span>
- <span className={MENU_TEXT}>{text}</span>
- </Link>
- ))}
-
- <p className={`${MENU_GROUP} mt-5`}>{dict.navbar.companyLabel}</p>
- {companyItems.map(({ key, label, text, href }) => (
- <Link key={key} href={href} className={MENU_ROW}>
- <span className={MENU_LABEL}>{label}</span>
- <span className={MENU_TEXT}>{text}</span>
- </Link>
- ))}
- </div>
- </div>
- <Link
- href="/docs"
- className="group flex items-center justify-between gap-6 border-t border-line-hair surface-tint px-5 py-4 transition-colors hover:surface-tint-soft-hover"
- >
- <span className="min-w-0">
- <span className="block text-sm font-semibold text-[var(--ink)]">
- {dict.navbar.resources.docs.label}
- </span>
- <span className="mt-0.5 block text-xs leading-5 text-[var(--ink-muted)]">
- {dict.navbar.resources.docs.text}
- </span>
- </span>
- <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)] transition-colors group-hover:text-white">
- {dict.accountMenu.learnMore}
- <ChevronRight size={15} />
- </span>
- </Link>
- </div>
- )}
-
- {item.key === "integrations" && (
- <div className="w-[560px]">
- <p className={MENU_GROUP}>
- {t(dict.chat.integrationsCount, { count: INTEGRATIONS.filter((i) => i.available).length })}
- </p>
- <div className="grid grid-cols-2 gap-x-4">
- {INTEGRATIONS.map((integration) => {
- const href =
- integration.available && integration.agentSlug
- ? `/agents/${integration.agentSlug}`
- : "/integrations";
- return (
- <Link key={integration.name} href={href} className={MENU_ROW}>
- <span className={MENU_LABEL}>
- {integration.name}
- {!integration.available && (
- <span className="ms-1.5 text-[10px] font-medium text-[var(--ink-faint)]">
- {dict.chat.comingSoon}
- </span>
- )}
- </span>
- <span className={MENU_TEXT}>{getIntegrationDescription(integration.description, locale)}</span>
- </Link>
- );
- })}
- </div>
- <Link href="/integrations" className={MENU_FOOTER}>
- {dict.chat.viewAllIntegrations}
- </Link>
- </div>
- )}
- </div>
+ <MenuPanel {...menuContent(item.key)} />
  </div>,
  document.body,
  )}
@@ -765,6 +720,92 @@ function ChevronDown({
  );
 }
 
+type MenuItem = {
+ key: string;
+ label: string;
+ text: string;
+ href: string | null;
+ badge?: string;
+};
 
+type MenuPanelProps = {
+ columns: Array<{ groups: Array<{ label: string | null; items: MenuItem[] }> }>;
+ footer: { title: string; text: string; cta: string; href: string };
+};
 
-
+/**
+ * Layout unico dei dropdown della navbar: due colonne di voci testuali
+ * (etichetta di gruppo, nome, descrizione) e sotto una barra a tutta
+ * larghezza con titolo, frase breve e link "›" a destra.
+ */
+function MenuPanel({ columns, footer }: MenuPanelProps) {
+ return (
+ <div className="menu-panel overflow-hidden" style={{ width: MENU_WIDTH }}>
+ <div className="grid grid-cols-2 gap-x-8 px-4 pb-4 pt-5">
+ {columns.map((column, ci) => (
+ <div key={ci}>
+ {column.groups.map((group, gi) => (
+ <div key={gi} className={gi > 0 ? "mt-4" : undefined}>
+ {/* Etichetta vuota nelle colonne che continuano il gruppo
+ della prima: tiene allineate le voci delle due colonne. */}
+ <p
+ className="mb-1 px-3 text-[13px] font-medium leading-5 text-[var(--ink-faint)]"
+ aria-hidden={group.label ? undefined : true}
+ >
+ {group.label ?? "\u00a0"}
+ </p>
+ {group.items.map((item) => {
+ const body = (
+ <>
+ <span className="block text-[15px] font-semibold leading-6 text-[var(--ink)]">
+ {item.label}
+ {item.badge && (
+ <span className="ms-1.5 text-[11px] font-medium text-[var(--ink-faint)]">
+ {item.badge}
+ </span>
+ )}
+ </span>
+ <span className="mt-0.5 block text-[13px] leading-5 text-[var(--ink-muted)] line-clamp-2">
+ {item.text}
+ </span>
+ </>
+ );
+ return item.href ? (
+ <Link
+ key={item.key}
+ href={item.href}
+ className="block rounded-lg px-3 py-2.5 transition-colors hover:surface-tint-hair-hover"
+ >
+ {body}
+ </Link>
+ ) : (
+ <div
+ key={item.key}
+ aria-disabled
+ className="block cursor-default rounded-lg px-3 py-2.5 opacity-60"
+ >
+ {body}
+ </div>
+ );
+ })}
+ </div>
+ ))}
+ </div>
+ ))}
+ </div>
+ <Link
+ href={footer.href}
+ className="group flex items-center justify-between gap-6 border-t border-line-hair surface-tint px-7 py-4 transition-colors hover:surface-tint-soft-hover"
+ >
+ <span className="min-w-0 truncate text-[13px]">
+ <span className="font-semibold text-[var(--ink)]">{footer.title}</span>
+ <span className="ms-2 text-[var(--ink-muted)]">{footer.text}</span>
+ </span>
+ <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-[var(--ink)]">
+ {footer.cta}
+ <ChevronRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+ </span>
+ </Link>
+ </div>
+ );
+}
