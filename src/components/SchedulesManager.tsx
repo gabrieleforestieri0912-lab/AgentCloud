@@ -24,6 +24,14 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AgentScheduleRow } from "@/types/agents-db";
+import {
+ SCHEDULE_TIMEZONES as TIMEZONES,
+ cronFromTiming,
+ defaultScheduleTimezone,
+ weekdayNames,
+ type SchedulePreset,
+ type ScheduleTiming,
+} from "@/lib/agents/schedule-draft";
 
 export type ScheduleCard = AgentScheduleRow & { upcoming: string[] };
 
@@ -32,36 +40,15 @@ export type AgentOption = {
  name: string;
 };
 
-type Preset = "hourly" | "daily" | "weekdays" | "weekly" | "custom";
+type Preset = SchedulePreset;
 
-type Draft = {
+type Draft = ScheduleTiming & {
  id: string | null;
  name: string;
  agentSlug: string;
  instructions: string;
- preset: Preset;
- time: string; // HH:MM
- weekday: number; // 0-6
- cron: string;
  timezone: string;
 };
-
-const TIMEZONES = [
- "Europe/Rome",
- "Europe/London",
- "Europe/Berlin",
- "Europe/Paris",
- "Europe/Madrid",
- "America/New_York",
- "America/Chicago",
- "America/Los_Angeles",
- "America/Sao_Paulo",
- "UTC",
-];
-
-const WEEKDAYS = [
- "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
-];
 
 function emptyDraft(agents: AgentOption[]): Draft {
  return {
@@ -73,20 +60,11 @@ function emptyDraft(agents: AgentOption[]): Draft {
  time: "08:00",
  weekday: 1,
  cron: "0 8 * * *",
- timezone: "Europe/Rome",
+ timezone: defaultScheduleTimezone(),
  };
 }
 
-function cronFromDraft(d: Draft): string {
- if (d.preset === "custom") return d.cron.trim();
- const [hh, mm] = (d.time || "08:00").split(":");
- const hour = String(Math.min(23, Math.max(0, Number(hh) || 0)));
- const minute = String(Math.min(59, Math.max(0, Number(mm) || 0)));
- if (d.preset === "hourly") return `${minute} * * * *`;
- if (d.preset === "daily") return `${minute} ${hour} * * *`;
- if (d.preset === "weekdays") return `${minute} ${hour} * * 1-5`;
- return `${minute} ${hour} * * ${d.weekday}`;
-}
+const cronFromDraft = cronFromTiming;
 
 function formatIso(iso: string | null, locale: string): string {
  if (!iso) return "—";
@@ -369,7 +347,7 @@ export default function SchedulesManager({
  onChange={(e) => setDraft({ ...draft, weekday: Number(e.target.value) })}
  className="appearance-none rounded-xl border border-line-fine surface-tint-hair px-3 py-2.5 text-sm text-[var(--ink)] focus:border-brand-400/60 focus:outline-none"
  >
- {WEEKDAYS.map((day, index) => (
+ {weekdayNames(locale).map((day, index) => (
  <option key={day} value={index}>{day}</option>
  ))}
  </select>

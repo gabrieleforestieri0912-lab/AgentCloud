@@ -148,6 +148,10 @@ import ProjectsView from "./chat/ProjectsView";
 import ChatSidebar from "./chat/ChatSidebar";
 import MessageList from "./chat/MessageList";
 import ChatComposer from "./chat/ChatComposer";
+import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
+import type { AutomateChoice } from "./ChatPlusMenu";
+import { chatToolsCopy } from "@/lib/i18n/chat-tools";
+import { instructionsFromConversation } from "@/lib/agents/schedule-draft";
 
 /**
  * Quanto della conversazione deve uscire dalla vista prima di mostrare
@@ -958,6 +962,43 @@ export default function ChatInterface({
  if (availableAgents.length > 0) return availableAgents;
  return [];
  }, [availableAgents]);
+
+ // ── Automazioni dalla chat ────────────────────────────────────────────
+ // Testi di automazioni, comandi "/" e chat secondaria (modulo dedicato).
+ const toolsCopy = useMemo(() => chatToolsCopy(locale), [locale]);
+ const [automationRequest, setAutomationRequest] = useState<AutomationRequest | null>(null);
+ // Solo gli agenti attivi sull'account possono eseguire da soli: è la
+ // stessa regola che il server applica alla creazione.
+ const automationAgents = useMemo(
+ () =>
+ ownedAgentSlugs.map((slug) => ({
+ slug,
+ name:
+ effectiveAvailableAgents.find((a) => a.slug === slug)?.name ??
+ AGENTS.find((a) => a.slug === slug)?.name ??
+ slug,
+ })),
+ [ownedAgentSlugs, effectiveAvailableAgents],
+ );
+
+ /**
+ * Apre "Nuova automazione". `text` (da /pianifica) vince sulla chat; senza
+ * testo le istruzioni sono le richieste della conversazione aperta.
+ */
+ function openAutomation(choice: AutomateChoice, text?: string) {
+ const conv = conversationsRef.current.find((c) => c.id === activeId);
+ const fromConversation = conv ? instructionsFromConversation(conv.messages) : "";
+ const instructions = text?.trim() || fromConversation || input.trim();
+ const titled = conv && conv.messages.length > 0 ? conv.title : "";
+ setAutomationRequest({
+ preset: choice === "monday" ? "weekly" : "daily",
+ weekday: 1,
+ name: titled || instructions.split("\n")[0].replace(/^- /, "").slice(0, 80),
+ instructions,
+ fromChat: !text?.trim() && Boolean(fromConversation),
+ agentSlug: selectedAgentSlugs.find((s) => ownedAgentSlugs.includes(s)),
+ });
+ }
 
  // Catalogo localizzato per slug: serve agli avatar dei messaggi, alla pill
  // dell'agente che sta conversando e al selettore dell'header.
@@ -3125,6 +3166,9 @@ export default function ChatInterface({
  (input.trim().length > 0 || attach.attachments.length > 0) && !isTyping && !!activeId;
  return (
  <ChatComposer
+  automationLabels={toolsCopy.automation}
+  onAutomate={(choice) => openAutomation(choice)}
+  canAutomateChat={messages.some((m) => m.role === "user")}
   activeGithubRepo={activeGithubRepo}
   activeId={activeId}
   addAgentToChat={addAgentToChat}
@@ -3955,6 +3999,16 @@ export default function ChatInterface({
   shareUrlFor={shareUrlFor}
  />
 )}
+ {automationRequest && (
+ <AutomationDialog
+ request={automationRequest}
+ agents={automationAgents}
+ isAuthenticated={isAuthenticated}
+ locale={locale}
+ copy={toolsCopy.automation}
+ onClose={() => setAutomationRequest(null)}
+ />
+ )}
  {/* Modale crea/modifica progetto */}
  {projectModal && (
 <ProjectFormModal

@@ -7,7 +7,8 @@ DropHint
 } from "@/components/ChatAttachments";
 import { type RecentAttachFile } from "@/components/ChatAttachPopup";
 import ChatModelPicker from "@/components/ChatModelPicker";
-import ChatPlusMenu from "@/components/ChatPlusMenu";
+import ChatPlusMenu, { type AutomateChoice } from "@/components/ChatPlusMenu";
+import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { type Agent } from "@/lib/agents";
 import {
@@ -26,6 +27,11 @@ import TokenBudgetLine from "../TokenBudgetLine";
 import VoiceInput from "../VoiceInput";
 
 export type ChatComposerProps = {
+ automationLabels: ChatToolsCopy["automation"];
+ onAutomate: (choice: AutomateChoice) => void;
+ canAutomateChat: boolean;
+ /** Contenuto sopra la casella (es. menu dei comandi "/"). */
+ aboveInput?: React.ReactNode;
  activeGithubRepo: GithubRepoLink | null;
  activeId: string | null;
  addAgentToChat: (slug: string) => void;
@@ -111,6 +117,10 @@ export default function ChatComposer({
  trialAgentSlugs,
  unlinkGithubRepo,
  webSearchEnabled,
+ automationLabels,
+ onAutomate,
+ canAutomateChat,
+ aboveInput,
 }: ChatComposerProps) {
  return (
  <div>
@@ -129,6 +139,7 @@ export default function ChatComposer({
  >
  <div className="relative">
  <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
+ {aboveInput}
  <ChatFileChanges
  files={latestAssistantFileChanges}
  title={dict.chat.fileChanges.title}
@@ -148,6 +159,9 @@ export default function ChatComposer({
  <div className="flex items-center gap-1 pb-1">
  <ChatPlusMenu
  labels={plusLabels}
+ automationLabels={automationLabels}
+ onAutomate={onAutomate}
+ canAutomateChat={canAutomateChat}
  attachLabels={attachPopupLbl}
  recentFiles={attachRecentFiles}
  disabled={isTyping}

@@ -18,6 +18,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
  Blocks,
+ CalendarClock,
  Camera,
  Check,
  ChevronRight,
@@ -26,10 +27,15 @@ import {
  Paperclip,
  Plug,
  Plus,
+ Repeat,
  Search,
+ ShoppingCart,
  Sparkles,
  Trash2,
+ Wand2,
+ Zap,
 } from "lucide-react";
+import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { GithubRepoLink } from "@/lib/github-repos";
 import { parseGithubRepoInput } from "@/lib/github-repos";
 import { CHAT_ATTACH_ACCEPT } from "@/lib/chat-attachments";
@@ -96,8 +102,17 @@ type SkillSummary = { slug: string; name: string };
 type PluginSummary = { slug: string; name: string };
 type ConnectorSummary = { provider: string; label: string };
 
+/** Cosa automatizzare, scelto dal ramo "Automatizza" del menu. */
+export type AutomateChoice = "daily" | "monday" | "chat";
+
 type ChatPlusMenuProps = {
  labels: PlusMenuLabels;
+ /** Etichette del ramo "Automatizza". */
+ automationLabels: ChatToolsCopy["automation"];
+ /** Apre il dialogo "Nuova automazione" con la frequenza scelta. */
+ onAutomate: (choice: AutomateChoice) => void;
+ /** La chat ha almeno una richiesta da trasformare in automazione. */
+ canAutomateChat: boolean;
  /** Etichette del popup "Carica o aggiungi file". */
  attachLabels: AttachPopupLabels;
  /** Artefatti recenti mostrati nel popup allegati. */
@@ -259,6 +274,9 @@ function MenuPanel({
 
 export default function ChatPlusMenu({
  labels,
+ automationLabels,
+ onAutomate,
+ canAutomateChat,
  attachLabels,
  recentFiles,
  disabled,
@@ -395,6 +413,47 @@ export default function ChatPlusMenu({
  }, [labels.linkRepoInvalid, onLinkRepo, repoInput]);
 
  const items: PlusMenuItem[] = [
+ {
+ type: "submenu",
+ id: "automate",
+ label: automationLabels.menuLabel,
+ icon: <Zap size={15} />,
+ items: [
+ {
+ type: "action",
+ id: "automate-daily",
+ label: automationLabels.repeatDaily,
+ icon: <Repeat size={15} />,
+ onSelect: () => onAutomate("daily"),
+ },
+ {
+ type: "action",
+ id: "automate-monday",
+ label: automationLabels.repeatMonday,
+ icon: <CalendarClock size={15} />,
+ onSelect: () => onAutomate("monday"),
+ },
+ {
+ // Gli eventi (es. nuovo ordine Shopify) non hanno ancora un
+ // ricevitore lato server: la voce si vede ma resta spenta.
+ type: "action",
+ id: "automate-order",
+ label: automationLabels.onOrder,
+ icon: <ShoppingCart size={15} />,
+ hint: automationLabels.soon,
+ disabled: true,
+ onSelect: () => {},
+ },
+ {
+ type: "action",
+ id: "automate-chat",
+ label: automationLabels.fromChat,
+ icon: <Wand2 size={15} />,
+ disabled: !canAutomateChat,
+ onSelect: () => onAutomate("chat"),
+ },
+ ],
+ },
  {
  type: "action",
  id: "attach",
