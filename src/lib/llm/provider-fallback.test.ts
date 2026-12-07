@@ -1,31 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
-import { withFallback } from "./index";
-import { cleanEnvValue, normalizeBaseUrl } from "./openai";
-import type { LLMProvider, LLMResponse } from "./types";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { getLLMProvider } from "./index";
+import { cleanEnvValue, normalizeBaseUrl, postCompletion, withTimeout, MAX_ATTEMPTS } from "./openai";
 
-const ok: LLMResponse = { text: "ciao", toolUses: [], stopReason: "end_turn", usage: { inputTokens: 1, outputTokens: 1 } };
-const params = { system: "s", messages: [], tools: [], maxTokens: 10 } as unknown as Parameters<LLMProvider["chat"]>[0];
+afterEach(() => vi.restoreAllMocks());
 
-describe("withFallback", () => {
-  it("passa al secondo provider se il primo fallisce prima di scrivere", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const primary: LLMProvider = { name: "xt", chat: async () => { throw new Error("OpenAI API error 401: invalid key"); } };
-    const secondary: LLMProvider = { name: "anthropic", chat: async () => ok };
-    await expect(withFallback(primary, secondary).chat(params)).resolves.toBe(ok);
-  });
-
-  it("non ripete la richiesta se il testo è già uscito", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const primary: LLMProvider = {
-      name: "xt",
-      chat: async (_p, onText) => {
-        onText?.("parz");
-        throw new Error("stream cut");
-      },
-    };
-    const secondary = { name: "anthropic" as const, chat: vi.fn(async () => ok) };
-    await expect(withFallback(primary, secondary).chat(params, () => {})).rejects.toThrow("stream cut");
-    expect(secondary.chat).not.toHaveBeenCalled();
+describe("provider", () => {
+  it("usa sempre xKiro, anche se viene chiesto Anthropic", () => {
+    expect(getLLMProvider("anthropic").name).toBe("xt");
+    expect(getLLMProvider().name).toBe("xt");
   });
 });
 
@@ -40,6 +22,39 @@ describe("configurazione xKiro", () => {
     expect(normalizeBaseUrl("https://api.xkiro.com/v1/")).toBe("https://api.xkiro.com/v1");
     expect(normalizeBaseUrl("https://api.xkiro.com/v1/chat/completions")).toBe("https://api.xkiro.com/v1");
     expect(normalizeBaseUrl("api.xkiro.com/v1")).toBe("https://api.xkiro.com/v1");
-    expect(normalizeBaseUrl("https://api.openai.com/v1")).toBe("https://api.openai.com/v1");
+  });
+});
+
+describe("rete xKiro", () => {
+  it("ritenta gli errori temporanei e poi risponde", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("busy", { status: 503 }))
+      .mockRejectedValueOnce(new TypeError("fetch failed"))
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+    const res = await postCompletion("https://x/v1/chat/completions", "k", {}, fetchImpl as unknown as typeof fetch, 1);
+    expect(res.status).toBe(200);
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+  });
+
+  it("non ritenta una chiave rifiutata", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(new Response("bad key", { status: 401 }));
+    const res = await postCompletion("https://x", "k", {}, fetchImpl as unknown as typeof fetch, 1);
+    expect(res.status).toBe(401);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("si arrende con un errore chiaro invece di restare appesa", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchImpl = vi.fn().mockRejectedValue(new TypeError("fetch failed"));
+    await expect(postCompletion("https://x", "k", {}, fetchImpl as unknown as typeof fetch, 1)).rejects.toThrow(/unreachable/);
+    expect(fetchImpl).toHaveBeenCalledTimes(MAX_ATTEMPTS);
+  });
+
+  it("interrompe un'attesa troppo lunga", async () => {
+    const onTimeout = vi.fn();
+    await expect(withTimeout(new Promise(() => {}), 10, "test", onTimeout)).rejects.toThrow(/timeout/);
+    expect(onTimeout).toHaveBeenCalled();
   });
 });

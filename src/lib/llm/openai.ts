@@ -149,6 +149,94 @@ function llmMessagesToOpenAI(system: string, messages: LLMMessage[]): unknown[] 
   return out;
 }
 
+// ---------------------------------------------------------------------------
+// Rete: la chat non deve mai restare appesa.
+// Ogni chiamata a xKiro ha un tempo massimo per rispondere e, in streaming,
+// un tempo massimo di silenzio tra un pezzo e l'altro. Errori temporanei
+// (rete, timeout, 429, 5xx) vengono ritentati con una breve attesa.
+// ---------------------------------------------------------------------------
+
+export const RESPONSE_TIMEOUT_MS = 60_000;
+export const STREAM_IDLE_TIMEOUT_MS = 45_000;
+export const MAX_ATTEMPTS = 3;
+
+export function isRetryableStatus(status: number): boolean {
+  return status === 408 || status === 409 || status === 425 || status === 429 || status >= 500;
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/** Rifiuta se `promise` non si risolve entro `ms`; `onTimeout` libera le risorse. */
+export async function withTimeout<T>(promise: Promise<T>, ms: number, label: string, onTimeout?: () => void): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          onTimeout?.();
+          reject(new Error(`xKiro timeout: ${label} after ${Math.round(ms / 1000)}s`));
+        }, ms);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/**
+ * POST a `/chat/completions` con timeout e nuovi tentativi. Restituisce la
+ * risposta (anche non ok, se l'errore non è temporaneo o i tentativi sono
+ * finiti): il chiamante legge il corpo dell'errore e lo riporta.
+ */
+export async function postCompletion(
+  url: string,
+  key: string,
+  body: unknown,
+  fetchImpl: typeof fetch = fetch,
+  backoffMs = 700,
+): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const controller = new AbortController();
+    try {
+      const res = await withTimeout(
+        fetchImpl(url, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${key}`,
+            "x-api-key": key,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+          signal: controller.signal,
+        }),
+        RESPONSE_TIMEOUT_MS,
+        "no response",
+        () => controller.abort(),
+      );
+      if (res.ok || !isRetryableStatus(res.status) || attempt === MAX_ATTEMPTS) return res;
+      const detail = await res.text().catch(() => "");
+      lastError = new Error(`OpenAI API error ${res.status}: ${detail.slice(0, 300)}`);
+      const retryAfter = Number(res.headers.get("retry-after"));
+      console.warn(`[llm] xKiro ${res.status}, retry ${attempt}/${MAX_ATTEMPTS - 1}`);
+      await sleep(Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 5000) : backoffMs * attempt);
+    } catch (error) {
+      lastError = error;
+      if (attempt === MAX_ATTEMPTS) break;
+      console.warn(`[llm] xKiro request failed (${errorText(error)}), retry ${attempt}/${MAX_ATTEMPTS - 1}`);
+      await sleep(backoffMs * attempt);
+    }
+  }
+  throw new Error(`xKiro unreachable after ${MAX_ATTEMPTS} attempts: ${errorText(lastError).slice(0, 400)}`);
+}
+
 export function createOpenAIProvider(options?: { apiKey?: string; baseUrl?: string; model?: string }): LLMProvider {
   const defaultModel = options?.model || DEFAULT_OPENAI_MODEL;
 
@@ -205,27 +293,12 @@ export function createOpenAIProvider(options?: { apiKey?: string; baseUrl?: stri
         // Alcuni gateway OpenAI-compatible non lo accettano: in quel caso si
         // ritenta senza (il consumo resta semplicemente non disponibile).
         const streamingBody = { ...body, stream_options: { include_usage: true } };
-        let res = await fetch(`${baseUrl}/chat/completions`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${key}`,
-            "x-api-key": key,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(streamingBody),
-        });
+        const url = `${baseUrl}/chat/completions`;
+        let res = await postCompletion(url, key, streamingBody);
         if (!res.ok) {
           const errText = await res.text().catch(() => "");
           if (errText.includes("stream_options")) {
-            res = await fetch(`${baseUrl}/chat/completions`, {
-              method: "POST",
-              headers: {
-                Authorization: `Bearer ${key}`,
-                "x-api-key": key,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(body),
-            });
+            res = await postCompletion(url, key, body);
           } else {
             throw new Error(`OpenAI API error ${res.status}: ${errText.slice(0, 500)}`);
           }
@@ -247,7 +320,14 @@ export function createOpenAIProvider(options?: { apiKey?: string; baseUrl?: stri
         let finishReason: string | null = null;
 
         while (true) {
-          const { done, value } = await reader.read();
+          // Un gateway che smette di mandare dati senza chiudere lo stream
+          // terrebbe la chat ferma per sempre: oltre il limite si interrompe.
+          const { done, value } = await withTimeout(
+            reader.read(),
+            STREAM_IDLE_TIMEOUT_MS,
+            "stream stalled",
+            () => void reader.cancel().catch(() => {}),
+          );
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
           const lines = buffer.split("\n");
@@ -335,20 +415,12 @@ export function createOpenAIProvider(options?: { apiKey?: string; baseUrl?: stri
       }
 
       // Non-streaming
-      const res = await fetch(`${baseUrl}/chat/completions`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${key}`,
-          "x-api-key": key,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ ...body, stream: false }),
-      });
+      const res = await postCompletion(`${baseUrl}/chat/completions`, key, { ...body, stream: false });
       if (!res.ok) {
         const text = await res.text().catch(() => "");
         throw new Error(`OpenAI API error ${res.status}: ${text.slice(0, 500)}`);
       }
-      const json = (await res.json()) as {
+      const json = (await withTimeout(res.json(), RESPONSE_TIMEOUT_MS, "response body")) as {
         choices: { message: { content?: string | null; tool_calls?: { id: string; function: { name: string; arguments: string } }[] }; finish_reason?: string }[];
         usage?: { prompt_tokens?: number; completion_tokens?: number };
       };
