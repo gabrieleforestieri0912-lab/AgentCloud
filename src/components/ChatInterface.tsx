@@ -149,6 +149,9 @@ import ChatSidebar from "./chat/ChatSidebar";
 import MessageList from "./chat/MessageList";
 import ChatComposer from "./chat/ChatComposer";
 import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
+import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
+import { matchAgent } from "./chat/slash-commands";
+import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { instructionsFromConversation } from "@/lib/agents/schedule-draft";
@@ -999,6 +1002,58 @@ export default function ChatInterface({
  agentSlug: selectedAgentSlugs.find((s) => ownedAgentSlugs.includes(s)),
  });
  }
+
+ // ── Comandi "/" ───────────────────────────────────────────────────────
+ // Avviso breve sotto il menu dei comandi (es. "nessuna risposta da fermare").
+ const [slashNotice, setSlashNotice] = useState<string | null>(null);
+ useEffect(() => {
+ if (!slashNotice) return;
+ const timer = setTimeout(() => setSlashNotice(null), 4000);
+ return () => clearTimeout(timer);
+ }, [slashNotice]);
+
+ function runSlashCommand(id: SlashCommandId, arg: string) {
+ const copy = toolsCopy.slash;
+ if (id === "plan") {
+ openAutomation("daily", arg);
+ return;
+ }
+ if (id === "agent") {
+ // "" = assistente generale; altrimenti uno degli agenti disponibili.
+ const target = arg ? matchAgent(arg, effectiveAvailableAgents) : null;
+ if (arg && !target) {
+ setSlashNotice(copy.agentNotFound);
+ return;
+ }
+ const slug = target?.slug ?? "";
+ const already = slug ? selectedAgentSlugs.length === 1 && selectedAgentSlugs[0] === slug : selectedAgentSlugs.length === 0;
+ if (!already) toggleAgent(slug);
+ return;
+ }
+ if (id === "stop") {
+ if (activeId && isTyping) {
+ stopStreaming(activeId);
+ setSlashNotice(copy.stopped);
+ } else {
+ setSlashNotice(copy.nothingToStop);
+ }
+ return;
+ }
+ const destinations: Record<"connect" | "brain" | "approvals", string> = {
+ connect: arg ? `/dashboard/integrations?app=${encodeURIComponent(arg.toLowerCase())}` : "/dashboard/integrations",
+ brain: "/dashboard/brain",
+ approvals: "/dashboard/approvals",
+ };
+ window.location.assign(destinations[id]);
+ }
+
+ const slash = useSlashCommands({
+ input,
+ setInput: (value) => handleInputChange(value),
+ copy: toolsCopy.slash,
+ agents: effectiveAvailableAgents,
+ onRun: runSlashCommand,
+ });
 
  // Catalogo localizzato per slug: serve agli avatar dei messaggi, alla pill
  // dell'agente che sta conversando e al selettore dell'header.
@@ -3131,6 +3186,8 @@ export default function ChatInterface({
  }
 
  function handleKeyDown(e: React.KeyboardEvent) {
+ // Menu dei comandi aperto: frecce, Invio, Tab ed Esc sono suoi.
+ if (slash.onKeyDown(e)) return;
  if (e.key === "Enter" && !e.shiftKey) {
  e.preventDefault();
  handleSend();
@@ -3169,6 +3226,17 @@ export default function ChatInterface({
   automationLabels={toolsCopy.automation}
   onAutomate={(choice) => openAutomation(choice)}
   canAutomateChat={messages.some((m) => m.role === "user")}
+  commandsLabel={toolsCopy.slash.title}
+  aboveInput={
+  <>
+  <SlashCommandMenu menu={slash} copy={toolsCopy.slash} />
+  {slashNotice && !slash.open && (
+  <p role="status" className="absolute inset-x-0 bottom-full mb-2 text-center text-xs text-[var(--ink-muted)]">
+  <span className="inline-block rounded-full border border-line surface-raised px-3 py-1">{slashNotice}</span>
+  </p>
+  )}
+  </>
+  }
   activeGithubRepo={activeGithubRepo}
   activeId={activeId}
   addAgentToChat={addAgentToChat}

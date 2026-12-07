@@ -20,6 +20,7 @@ type Project
 } from "@/lib/projects";
 import {
 ArrowUp,
+Slash,
 Square
 } from "lucide-react";
 import ChatFileChanges,{ type ChatFileChange } from "../ChatFileChanges";
@@ -32,6 +33,8 @@ export type ChatComposerProps = {
  canAutomateChat: boolean;
  /** Contenuto sopra la casella (es. menu dei comandi "/"). */
  aboveInput?: React.ReactNode;
+ /** Etichetta del bottone che apre i comandi "/". */
+ commandsLabel: string;
  activeGithubRepo: GithubRepoLink | null;
  activeId: string | null;
  addAgentToChat: (slug: string) => void;
@@ -121,6 +124,7 @@ export default function ChatComposer({
  onAutomate,
  canAutomateChat,
  aboveInput,
+ commandsLabel,
 }: ChatComposerProps) {
  return (
  <div>
@@ -178,6 +182,19 @@ export default function ChatComposer({
  webSearch={webSearchEnabled}
  onToggleWebSearch={setWebSearchEnabled}
  />
+ <button
+ type="button"
+ onClick={() => {
+ // Apre il menu dei comandi: basta un "/" all'inizio dell'input.
+ if (!input.startsWith("/")) handleInputChange("/");
+ inputRef.current?.focus();
+ }}
+ aria-label={commandsLabel}
+ title={commandsLabel}
+ className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)]"
+ >
+ <Slash size={15} strokeWidth={2.25} />
+ </button>
  <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
  <ChatModelPicker
   agents={chatAgentCatalog}
