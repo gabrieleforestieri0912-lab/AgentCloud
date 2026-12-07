@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import { reveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import {
   AGENTS,
   AVAILABLE_AGENTS,

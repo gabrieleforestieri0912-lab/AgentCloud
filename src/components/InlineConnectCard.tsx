@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { ExternalLink, Plug } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { isIntegrationAvailable } from "@/lib/integrations";
 import { resolveShopDomain } from "@/lib/shopify-input";
 

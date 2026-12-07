@@ -22,7 +22,7 @@ import type { Agent } from "@/lib/agents";
 import { formatPrice, formatMonthlyPrice, getBundleAgents } from "@/lib/bundles";
 import AgentIcon from "./AgentIcon";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import AddBundleToCartButton from "./AddBundleToCartButton";
 import AnimatedSavingsCounter from "./AnimatedSavingsCounter";
 

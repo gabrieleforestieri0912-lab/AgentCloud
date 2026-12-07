@@ -15,7 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import MarkdownText from "./MarkdownText";
 import DemoLimitModal from "./DemoLimitModal";
 import { useAccountSession, accountTooltipLabel } from "@/lib/use-account-session";

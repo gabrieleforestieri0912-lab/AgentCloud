@@ -33,7 +33,7 @@ import {
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { useTheme, type Theme } from "./ThemeProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import {
  NOTIFICATION_CATEGORIES,

@@ -58,7 +58,7 @@ import {
 import Image from "next/image";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { chatChipsFor, type ChatChip } from "@/lib/i18n/chat-chips";
 import { artifactCreateFor, type ArtifactCreateKind } from "@/lib/i18n/artifact-create";
 import MarkdownText, { type CodeCommentPayload } from "./MarkdownText";

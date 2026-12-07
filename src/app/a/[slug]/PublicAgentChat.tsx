@@ -24,7 +24,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import MarkdownText from "@/components/MarkdownText";
 import AgentIcon from "@/components/AgentIcon";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import {
  AttachPlusButton,
  AttachmentChips,

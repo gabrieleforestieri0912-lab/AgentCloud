@@ -12,7 +12,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { LOCALES, LOCALE_LABELS, type Locale } from "@/lib/i18n/constants";
 
 export default function LanguageToggle({

@@ -12,7 +12,7 @@ import { reveal } from "@/lib/motion";
 import { motion } from "framer-motion";
 import { Clock3, TrendingDown, MessageCircleWarning, ArrowRight } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { AGENTS } from "@/lib/agents";
 
 // Icone allineate per indice con `dict.problemSolution.items`.

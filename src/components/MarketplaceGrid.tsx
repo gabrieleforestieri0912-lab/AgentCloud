@@ -14,7 +14,7 @@ import { useLanguage } from "./LanguageProvider";
 import AgentCard from "./AgentCard";
 import SearchWithSuggestions from "./SearchWithSuggestions";
 import type { Agent } from "@/lib/agents";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 
 type MarketplaceGridProps = {
  availableAgents: Agent[];

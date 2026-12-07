@@ -30,7 +30,7 @@ import {
  type Agent,
 } from "@/lib/agents";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
 
 type MenuKey =

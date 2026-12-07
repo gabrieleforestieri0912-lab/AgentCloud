@@ -7,7 +7,7 @@ import { useCart, type CartItem } from "@/components/CartProvider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import AgentIcon from "@/components/AgentIcon";
-import { t as interpolate } from "@/lib/i18n/dictionaries";
+import { t as interpolate } from "@/lib/i18n/interpolate";
 import { getBundleBySlug, getBundleAgents } from "@/lib/bundles";
 import { COUPON_CODE, couponIsApplicable, couponDiscountCents, couponRawDiscountCents } from "@/lib/coupon";
 

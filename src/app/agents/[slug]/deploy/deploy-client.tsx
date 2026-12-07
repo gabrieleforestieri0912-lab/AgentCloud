@@ -25,7 +25,7 @@ import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { getAgentBySlug, localizeAgent, type Agent } from "@/lib/agents";
 import { COUPON_CODE } from "@/lib/coupon";
 import { getSiteUrl } from "@/lib/site-url";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { readableConnectReason } from "@/lib/connect-errors";
 import { resolveShopDomain } from "@/lib/shopify-input";
 import { isIntegrationAvailable } from "@/lib/integrations";

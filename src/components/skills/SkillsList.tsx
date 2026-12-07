@@ -18,7 +18,7 @@ import FilterSelect, {
  FILTER_OPTION_CLASS,
 } from "@/components/skills/FilterSelect";
 import { getSkillsDictionary, type SkillsDictionary } from "@/lib/i18n/skills";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import type { Locale } from "@/lib/i18n/constants";
 
 /** Una skill appiattita dal catalogo, con il contesto del plugin padre. */

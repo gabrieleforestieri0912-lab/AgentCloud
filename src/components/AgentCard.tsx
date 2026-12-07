@@ -14,7 +14,7 @@ import type { Agent } from "@/lib/agents";
 import { isAvailable } from "@/lib/agents";
 import AgentIcon from "./AgentIcon";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import AddToCartButton from "./AddToCartButton";
 import { useOwned } from "@/hooks/useOwned";
 

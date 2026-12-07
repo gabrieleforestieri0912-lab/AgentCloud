@@ -15,7 +15,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 
 const CONTACT_REASON_ICONS = [MessageSquare, Sparkles, Mail, Puzzle, Sparkles, MessageSquare];
 

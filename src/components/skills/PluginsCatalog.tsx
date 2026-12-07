@@ -24,7 +24,7 @@ import SkillIcon from "./SkillIcon";
 import { Download, Sparkles, CheckCircle2, AlertTriangle, ShieldAlert } from "lucide-react";
 import type { ResolvedPlugin } from "@/lib/skills/data";
 import { getSkillsDictionary, type SkillsDictionary } from "@/lib/i18n/skills";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import type { Locale } from "@/lib/i18n/constants";
 
 type Props = {

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Languages, Bell, Shield, Palette, Database, Globe, Check, Sun, Moon, Monitor, Save, Download, Loader2 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import { useTheme, type Theme } from "@/components/ThemeProvider";
 import { NOTIFICATION_CATEGORIES, type NotificationCategory } from "@/lib/notification-rules";

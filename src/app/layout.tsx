@@ -16,6 +16,7 @@ import AppShortcuts from "@/components/AppShortcuts";
 import KeyboardShortcutsProvider from "@/components/KeyboardShortcutsProvider";
 import { themeInitScript } from "@/lib/theme-script";
 import { getLocale, type Locale } from "@/lib/i18n/locale";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import {
   LOCALE_LABELS,
   LOCALES,
@@ -343,7 +344,7 @@ export default async function RootLayout({
  azzererebbe lo stato client (conversazioni chat, scroll, menu) e
  ri-renderizzerebbe l'intero albero. Il provider cambia sul posto e
  chiama router.refresh() così i contenuti server si aggiornano. */}
- <LanguageProvider initialLocale={locale}>
+ <LanguageProvider initialLocale={locale} initialDictionary={getDictionary(locale)}>
  <ThemeProvider>
  <KeyboardShortcutsProvider>
  <CartProvider>

@@ -4,7 +4,7 @@ import { reveal } from "@/lib/motion";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { AVAILABLE_AGENTS } from "@/lib/agents";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
 import DotGrid from "@/components/decor/DotGrid";

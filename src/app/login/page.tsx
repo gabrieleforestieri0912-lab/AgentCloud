@@ -8,7 +8,7 @@ import { Loader2, Mail, AlertCircle, Sparkles } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
-import { t } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/interpolate";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 import {
   getLastAuthMethod,
