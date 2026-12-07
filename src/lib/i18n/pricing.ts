@@ -1,4 +1,4 @@
-import type { PlanBadge, PlanId } from "../pricing";
+import type { ComparisonGroup, PlanBadge, PlanId } from "../pricing";
 
 export type PricingCopy = {
   badge: string;
@@ -23,9 +23,13 @@ export type PricingCopy = {
   comparisonFeatureColumn: string;
   comparisonIncluded: string;
   comparisonNotIncluded: string;
+  comparisonGroups: Record<ComparisonGroup, string>;
   comparisonLabels: Record<string, string>;
   comparisonDescriptions: Record<string, string>;
   comparisonValues: Record<string, string>;
+  compareAllLink: string;
+  pageTitle: string;
+  pageSubtitle: string;
   faqTitle: string;
   faq: { q: string; a: string }[];
   finalCtaTitle: string;
@@ -53,7 +57,7 @@ const IT: PricingCopy = {
   contactUs: "Contattaci",
   planBadges: {
     mostPopular: "Più popolare",
-    bestValue: "Best value",
+    bestValue: "Miglior prezzo per credito",
   },
   planNames: {
     free: "Free",
@@ -103,8 +107,21 @@ const IT: PricingCopy = {
   comparisonFeatureColumn: "Funzionalità",
   comparisonIncluded: "Incluso",
   comparisonNotIncluded: "Non incluso",
+  comparisonGroups: {
+    usage: "Uso",
+    channels: "Canali e negozi",
+    tools: "Strumenti inclusi",
+    billing: "Fatturazione e supporto",
+  },
   comparisonLabels: {
     usage: "Prova / crediti mensili",
+    brain: "Business Brain",
+    approvals: "Approvazioni",
+    schedules: "Attività programmate",
+    connections: "Collegamenti alle tue app",
+    runs: "Storico attività e costi",
+    annual: "Pagamento annuale",
+    cancel: "Disdetta",
     agents: "Agenti inclusi",
     webChat: "Web Chat",
     email: "Email",
@@ -124,8 +141,15 @@ const IT: PricingCopy = {
     instagram: "Canale Instagram.",
     stores: "Numero di negozi che puoi collegare.",
     bothVerticals: "Più negozi e canali nello stesso piano.",
-    autonomousAgents: "Disponibili nel piano Max.",
+    autonomousAgents: "Lavorano da soli su più passaggi, senza che tu avvii ogni richiesta.",
     support: "Livello di assistenza incluso.",
+    brain: "Le informazioni sulla tua attività che gli agenti usano in ogni risposta.",
+    approvals: "Le azioni verso clienti e altre app aspettano il tuo ok.",
+    schedules: "Gli agenti lavorano da soli a giorni e orari fissi.",
+    connections: "Gmail, Shopify, Google Calendar e le altre app che usi.",
+    runs: "Cosa ha fatto ogni agente e quanti crediti ha usato.",
+    annual: "Paghi una volta l'anno e risparmi rispetto al mensile.",
+    cancel: "Il piano resta attivo fino alla fine del periodo pagato.",
   },
   comparisonValues: {
     trial14Days: "14 giorni (tutto incluso)",
@@ -137,7 +161,15 @@ const IT: PricingCopy = {
     dedicated: "SLA dedicato",
     daily: "al giorno",
     monthly: "al mese",
+    notApplicable: "—",
+    annualDiscount: "-20%",
+    nothingToCancel: "Niente da disdire",
+    oneClick: "In 1 click",
   },
+  compareAllLink: "Confronta tutti i piani",
+  pageTitle: "Prezzi",
+  pageSubtitle:
+    "Prova tutto gratis per 14 giorni, poi scegli quanti crediti e canali ti servono. Nessuna carta per iniziare.",
   faqTitle: "Domande frequenti",
   faq: [
     {
@@ -191,7 +223,7 @@ const EN: PricingCopy = {
   contactUs: "Contact us",
   planBadges: {
     mostPopular: "Most popular",
-    bestValue: "Best value",
+    bestValue: "Lowest cost per credit",
   },
   planNames: {
     free: "Free",
@@ -241,8 +273,21 @@ const EN: PricingCopy = {
   comparisonFeatureColumn: "Feature",
   comparisonIncluded: "Included",
   comparisonNotIncluded: "Not included",
+  comparisonGroups: {
+    usage: "Usage",
+    channels: "Channels and stores",
+    tools: "Included tools",
+    billing: "Billing and support",
+  },
   comparisonLabels: {
     usage: "Trial / monthly credits",
+    brain: "Business Brain",
+    approvals: "Approvals",
+    schedules: "Scheduled tasks",
+    connections: "Connections to your apps",
+    runs: "Activity history and costs",
+    annual: "Annual billing",
+    cancel: "Cancellation",
     agents: "Included agents",
     webChat: "Web Chat",
     email: "Email",
@@ -262,8 +307,15 @@ const EN: PricingCopy = {
     instagram: "Instagram channel.",
     stores: "Number of stores you can connect.",
     bothVerticals: "More stores and channels in the same plan.",
-    autonomousAgents: "Available on the Max plan.",
+    autonomousAgents: "They work through several steps on their own, without you starting each request.",
     support: "Support level included.",
+    brain: "The details about your business that agents use in every reply.",
+    approvals: "Actions that reach customers or other apps wait for your OK.",
+    schedules: "Agents work on their own on set days and times.",
+    connections: "Gmail, Shopify, Google Calendar and the other apps you use.",
+    runs: "What each agent did and how many credits it used.",
+    annual: "Pay once a year and save compared to monthly.",
+    cancel: "Your plan stays active until the end of the paid period.",
   },
   comparisonValues: {
     trial14Days: "14 days (all features)",
@@ -275,7 +327,15 @@ const EN: PricingCopy = {
     dedicated: "Dedicated SLA",
     daily: "per day",
     monthly: "per month",
+    notApplicable: "—",
+    annualDiscount: "-20%",
+    nothingToCancel: "Nothing to cancel",
+    oneClick: "In 1 click",
   },
+  compareAllLink: "Compare all plans",
+  pageTitle: "Pricing",
+  pageSubtitle:
+    "Try everything free for 14 days, then pick the credits and channels you need. No card to start.",
   faqTitle: "Frequently asked questions",
   faq: [
     {

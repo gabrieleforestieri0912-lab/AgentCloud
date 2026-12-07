@@ -395,7 +395,7 @@ export default function HelpPage() {
                 <span>{copy.contactCta}</span>
               </Link>
               <Link
-                href="/#pricing"
+                href="/plans"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-line surface-tint hover:surface-tint-soft-hover px-5 py-3 text-sm font-semibold text-[var(--ink)] transition-colors active:scale-[0.98]"
               >
                 <span>{copy.plansCta}</span>

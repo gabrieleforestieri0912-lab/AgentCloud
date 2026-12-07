@@ -83,8 +83,13 @@ export const PLANS: Plan[] = [
   ], "bestValue"),
 ];
 
+/** Sezioni della tabella di confronto, nell'ordine in cui appaiono. */
+export const COMPARISON_GROUPS = ["usage", "channels", "tools", "billing"] as const;
+export type ComparisonGroup = (typeof COMPARISON_GROUPS)[number];
+
 export type ComparisonRow = {
   id: string;
+  group: ComparisonGroup;
   labelKey: string;
   descriptionKey: string;
   values: Record<PlanId, ComparisonValue>;
@@ -105,9 +110,12 @@ function supportKey(support: string): string {
   }
 }
 
+const ALL: Record<PlanId, ComparisonValue> = { free: true, basic: true, pro: true, max: true };
+
 export const COMPARISON: ComparisonRow[] = [
   {
     id: "usage",
+    group: "usage",
     labelKey: "usage",
     descriptionKey: "usage",
     values: {
@@ -119,6 +127,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     id: "agents",
+    group: "usage",
     labelKey: "agents",
     descriptionKey: "agents",
     values: {
@@ -130,6 +139,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     id: "webChat",
+    group: "channels",
     labelKey: "webChat",
     descriptionKey: "webChat",
     values: {
@@ -141,6 +151,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     id: "email",
+    group: "channels",
     labelKey: "email",
     descriptionKey: "email",
     values: {
@@ -152,6 +163,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     id: "whatsapp",
+    group: "channels",
     labelKey: "whatsapp",
     descriptionKey: "whatsapp",
     values: {
@@ -163,6 +175,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     id: "instagram",
+    group: "channels",
     labelKey: "instagram",
     descriptionKey: "instagram",
     values: {
@@ -174,6 +187,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     id: "stores",
+    group: "channels",
     labelKey: "stores",
     descriptionKey: "stores",
     values: {
@@ -185,6 +199,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     id: "autonomousAgents",
+    group: "tools",
     labelKey: "autonomousAgents",
     descriptionKey: "autonomousAgents",
     values: {
@@ -194,8 +209,29 @@ export const COMPARISON: ComparisonRow[] = [
       max: SCALE.features.includes("Agenti autonomi + SLA"),
     },
   },
+  // Strumenti di lavoro: inclusi in ogni piano (nel Free per tutta la prova).
+  { id: "brain", group: "tools", labelKey: "brain", descriptionKey: "brain", values: ALL },
+  { id: "approvals", group: "tools", labelKey: "approvals", descriptionKey: "approvals", values: ALL },
+  { id: "schedules", group: "tools", labelKey: "schedules", descriptionKey: "schedules", values: ALL },
+  { id: "connections", group: "tools", labelKey: "connections", descriptionKey: "connections", values: ALL },
+  { id: "runs", group: "tools", labelKey: "runs", descriptionKey: "runs", values: ALL },
+  {
+    id: "annual",
+    group: "billing",
+    labelKey: "annual",
+    descriptionKey: "annual",
+    values: { free: "notApplicable", basic: "annualDiscount", pro: "annualDiscount", max: "annualDiscount" },
+  },
+  {
+    id: "cancel",
+    group: "billing",
+    labelKey: "cancel",
+    descriptionKey: "cancel",
+    values: { free: "nothingToCancel", basic: "oneClick", pro: "oneClick", max: "oneClick" },
+  },
   {
     id: "support",
+    group: "billing",
     labelKey: "support",
     descriptionKey: "support",
     values: {

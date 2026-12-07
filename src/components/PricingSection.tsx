@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Cloud, Gem, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
 import { motion } from "framer-motion";
 import { reveal } from "@/lib/motion";
-import { COMPARISON, PLANS, type ComparisonRow, type PlanId } from "@/lib/pricing";
+import { COMPARISON, COMPARISON_GROUPS, PLANS, type ComparisonRow, type PlanId } from "@/lib/pricing";
 import { pricingCopy, type PricingCopy } from "@/lib/i18n/pricing";
 import { useLanguage } from "./LanguageProvider";
 
@@ -85,14 +85,12 @@ function ComparisonValueDisplay({
     return value ? (
       <span className="inline-flex items-center justify-center">
         <span className="sr-only">{copy.comparisonIncluded}</span>
-        <span className={`pricing-comparison-check pricing-comparison-check--${planId}`}>
-          <Check aria-hidden="true" size={13} strokeWidth={2.8} />
-        </span>
+        <Check aria-hidden="true" size={18} strokeWidth={2.6} className={`pricing-comparison-check pricing-comparison-check--${planId}`} />
       </span>
     ) : (
       <span className="inline-flex items-center justify-center">
         <span className="sr-only">{copy.comparisonNotIncluded}</span>
-        <X aria-hidden="true" size={16} className="text-[var(--ink-faint)]" />
+        <Minus aria-hidden="true" size={16} className="text-[var(--ink-faint)]" />
       </span>
     );
   }
@@ -124,9 +122,19 @@ function ComparisonValueDisplay({
 export function PricingPlans({
   className = "",
   includeComparison = false,
+  includeFaq = false,
+  compareLink = false,
+  heading = "h2",
 }: {
   className?: string;
+  /** Tabella completa di confronto (pagina /plans). */
   includeComparison?: boolean;
+  /** Domande frequenti sui piani (pagina /plans). */
+  includeFaq?: boolean;
+  /** Link "Confronta tutti i piani" verso /plans (landing). */
+  compareLink?: boolean;
+  /** h1 sulla pagina dedicata, h2 dentro la landing. */
+  heading?: "h1" | "h2";
 }) {
   const { locale } = useLanguage();
   const copy = pricingCopy(locale);
@@ -138,9 +146,15 @@ export function PricingPlans({
   return (
     <div className={`mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8 ${className}`}>
       <motion.div className="mx-auto max-w-3xl text-center" {...reveal(16, 0.5)}>
-        <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
-          {copy.titleA} {copy.titleB}
-        </h2>
+        {heading === "h1" ? (
+          <h1 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
+            {copy.titleA} {copy.titleB}
+          </h1>
+        ) : (
+          <h2 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
+            {copy.titleA} {copy.titleB}
+          </h2>
+        )}
         <p className="mt-4 text-base leading-7 text-[var(--ink-muted)]">
           {copy.subtitle}
         </p>
@@ -203,19 +217,14 @@ export function PricingPlans({
                   : "border-line-soft"
               }`}
             >
-              {plan.badge && (
-                <div className={`pricing-plan-badge pricing-plan-badge--${color}`}>
-                  {plan.badge === "bestValue" ? (
-                    <Gem aria-hidden="true" size={14} strokeWidth={2.2} />
-                  ) : (
-                    <Cloud aria-hidden="true" size={14} strokeWidth={2.2} />
-                  )}
-                  <span>{copy.planBadges[plan.badge]}</span>
-                </div>
-              )}
-              <h3 className="text-lg font-bold text-[var(--ink)]">
-                {copy.planNames[plan.id]}
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <h3 className="text-lg font-bold text-[var(--ink)]">
+                  {copy.planNames[plan.id]}
+                </h3>
+                {plan.badge && (
+                  <span className="pricing-plan-badge">{copy.planBadges[plan.badge]}</span>
+                )}
+              </div>
               <p className="mt-1 text-sm leading-6 text-[var(--ink-muted)]">
                 {copy.planDescriptions[plan.id]}
               </p>
@@ -275,29 +284,40 @@ export function PricingPlans({
         <span className="font-medium">{copy.cancelAnytimeOneClick}</span>
       </div>
 
+      {compareLink && (
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/plans#confronto"
+            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:border-brand-400 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          >
+            {copy.compareAllLink}
+            <ArrowRight aria-hidden="true" size={15} />
+          </Link>
+        </div>
+      )}
+
       {includeComparison && (
         <section
+          id="confronto"
           aria-labelledby="pricing-comparison-title"
-          className="pricing-comparison mx-auto mt-16 max-w-[var(--container-wide)] md:mt-24"
+          className="pricing-comparison mx-auto mt-20 max-w-[var(--container-narrow)] scroll-mt-24 md:mt-28"
         >
-          <div className="mb-7 max-w-2xl">
-            <h3
+          <div className="mb-8 max-w-2xl">
+            <h2
               id="pricing-comparison-title"
               className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl"
             >
               {copy.comparisonTitle}
-            </h3>
+            </h2>
             <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">
               {copy.comparisonSubtitle}
             </p>
           </div>
 
-          <div className="mb-4 md:hidden">
-            <p className="mb-3 text-xs font-semibold text-[var(--ink-muted)]">
-              {copy.comparisonPlanPrompt}
-            </p>
+          {/* Mobile: un piano per volta, stesse sezioni della tabella */}
+          <div className="md:hidden">
             <div
-              className="grid grid-cols-2 gap-2"
+              className="grid grid-cols-4 gap-1 rounded-xl border border-line p-1"
               role="group"
               aria-label={copy.comparisonPlanPrompt}
             >
@@ -309,170 +329,157 @@ export function PricingPlans({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setComparisonPlanId(plan.id)}
-                    className={`min-h-14 rounded-xl border px-3 py-2.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] ${
-                      isSelected
-                        ? "border-brand-500 bg-brand-500/10"
-                        : "border-line surface-base"
+                    className={`min-h-11 rounded-lg px-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                      isSelected ? "bg-brand-500 text-white" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                     }`}
                   >
-                    <span className="block text-sm font-bold text-[var(--ink)]">
+                    {copy.planNames[plan.id]}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-sm text-[var(--ink-muted)]">
+              <AnimatedPrice
+                plan={selectedComparisonPlan}
+                annual={annual}
+                locale={locale}
+                copy={copy}
+                className="text-lg font-bold text-[var(--ink)]"
+              />{" "}
+              {copy.perMonth}
+            </p>
+            {COMPARISON_GROUPS.map((group) => (
+              <div key={group} className="mt-6">
+                <h3 className="border-b border-line-strong pb-2 text-sm font-bold text-[var(--ink)]">
+                  {copy.comparisonGroups[group]}
+                </h3>
+                {COMPARISON.filter((row) => row.group === group).map((row) => (
+                  <div key={row.id} className="border-b border-line py-3.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--ink)]">
+                        {copy.comparisonLabels[row.labelKey]}
+                      </p>
+                      <div className="max-w-[45%] shrink-0 text-right text-sm text-[var(--ink-quiet)]">
+                        <ComparisonValueDisplay
+                          row={row}
+                          planId={selectedComparisonPlan.id}
+                          locale={locale}
+                          copy={copy}
+                        />
+                      </div>
+                    </div>
+                    <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">
+                      {copy.comparisonDescriptions[row.descriptionKey]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: tabella con intestazione fissa e una sezione per gruppo */}
+          <table className="pricing-comparison-table hidden w-full text-sm md:table">
+            <caption className="sr-only">{copy.comparisonTitle}</caption>
+            <colgroup>
+              <col className="w-[32%]" />
+              {PLANS.map((plan) => (
+                <col key={plan.id} className="w-[17%]" />
+              ))}
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" className="pricing-comparison-sticky px-4 pb-4 pt-5 text-start align-bottom">
+                  <span className="sr-only">{copy.comparisonFeatureColumn}</span>
+                </th>
+                {PLANS.map((plan) => (
+                  <th
+                    key={plan.id}
+                    scope="col"
+                    className={`pricing-comparison-sticky pricing-comparison-column pricing-comparison-column--${plan.id} px-3 pb-4 pt-5 text-start align-bottom`}
+                  >
+                    <span className="block text-base font-bold text-[var(--ink)]">
                       {copy.planNames[plan.id]}
                     </span>
-                    <span className="mt-0.5 block text-xs text-[var(--ink-muted)]">
+                    <span className="mt-0.5 block text-xs font-medium text-[var(--ink-muted)]">
                       <AnimatedPrice
                         plan={plan}
                         annual={annual}
                         locale={locale}
                         copy={copy}
-                        className="inline"
+                        className="text-sm font-bold text-[var(--ink)]"
                       />{" "}
                       {copy.perMonth}
                     </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            className="mb-4 overflow-hidden rounded-2xl border border-line surface-base md:hidden"
-            role="region"
-            aria-labelledby={`pricing-comparison-plan-${selectedComparisonPlan.id}`}
-          >
-            <div className="bg-brand-500/5 px-4 py-4">
-              <h4
-                id={`pricing-comparison-plan-${selectedComparisonPlan.id}`}
-                className="font-bold text-[var(--ink)]"
-              >
-                {copy.planNames[selectedComparisonPlan.id]}
-              </h4>
-              <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                <AnimatedPrice
-                  plan={selectedComparisonPlan}
-                  annual={annual}
-                  locale={locale}
-                  copy={copy}
-                  className="inline"
-                />{" "}
-                {copy.perMonth}
-                <AnimatedBillingNote
-                  annual={
-                    annual &&
-                    selectedComparisonPlan.priceMonthly !== null &&
-                    selectedComparisonPlan.priceMonthly > 0
-                  }
-                  copy={copy}
-                  className="block text-xs"
-                />
-              </p>
-            </div>
-            <div>
-              {COMPARISON.map((row) => (
-                <div
-                  key={row.id}
-                  className="border-t border-line px-4 py-3.5"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--ink)]">
-                      {copy.comparisonLabels[row.labelKey]}
-                    </p>
-                    <div className="w-24 shrink-0 pt-0.5 text-right text-sm text-[var(--ink-quiet)]">
-                      <ComparisonValueDisplay
-                        row={row}
-                        planId={selectedComparisonPlan.id}
-                        locale={locale}
-                        copy={copy}
-                      />
-                    </div>
-                  </div>
-                  <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">
-                    {copy.comparisonDescriptions[row.descriptionKey]}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div
-            tabIndex={0}
-            role="group"
-            aria-label={copy.comparisonTitle}
-            className="hidden overflow-x-visible rounded-2xl border border-line surface-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:block"
-          >
-            <table className="pricing-comparison-table w-full min-w-[700px] text-sm">
-              <caption className="sr-only">{copy.comparisonTitle}</caption>
-              <thead>
+                    <Link
+                      href={plan.billingPlanId && annual ? `${plan.ctaHref}&interval=year` : plan.ctaHref}
+                      className={`mt-3 inline-flex w-full items-center justify-center rounded-full px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                        plan.highlighted
+                          ? "bg-brand-500 text-white hover:bg-brand-600"
+                          : "border border-line-strong text-[var(--ink)] hover:border-brand-400"
+                      }`}
+                    >
+                      {copy.cta[plan.ctaKey]}
+                    </Link>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {COMPARISON_GROUPS.map((group) => (
+              <tbody key={group}>
                 <tr>
                   <th
-                    scope="col"
-                    className="pricing-comparison-sticky w-[180px] border-b border-line px-5 py-5 text-start font-semibold text-[var(--ink-muted)] sm:w-[30%]"
+                    scope="colgroup"
+                    colSpan={PLANS.length + 1}
+                    className="border-b border-line-strong px-4 pb-2 pt-8 text-start text-sm font-bold text-[var(--ink)]"
                   >
-                    {copy.comparisonFeatureColumn}
+                    {copy.comparisonGroups[group]}
                   </th>
-                  {PLANS.map((plan) => (
-                    <th
-                      key={plan.id}
-                      scope="col"
-                      className={`pricing-comparison-sticky pricing-comparison-column pricing-comparison-column--${plan.id} w-[145px] border-b border-line px-4 py-4 text-center sm:w-[17.5%]`}
-                    >
-                      <span className={`pricing-comparison-plan-label pricing-comparison-plan-label--${plan.id}`}>
-                        {copy.planNames[plan.id]}
-                      </span>
-                      <span className="mt-1 block text-xs font-medium text-[var(--ink-muted)]">
-                        <AnimatedPrice
-                          plan={plan}
-                          annual={annual}
-                          locale={locale}
-                          copy={copy}
-                          className="inline"
-                        />{" "}
-                        {copy.perMonth}
-                      </span>
-                      <AnimatedBillingNote
-                        annual={annual && plan.priceMonthly !== null && plan.priceMonthly > 0}
-                        copy={copy}
-                        className="mt-1 block text-[11px] text-[var(--ink-faint)]"
-                      />
-                    </th>
-                  ))}
                 </tr>
-              </thead>
-              <tbody>
-                {COMPARISON.map((row) => (
+                {COMPARISON.filter((row) => row.group === group).map((row) => (
                   <tr key={row.id}>
-                    <th
-                      scope="row"
-                      className="border-b border-line px-5 py-4 text-start align-middle"
-                    >
+                    <th scope="row" className="border-b border-line px-4 py-3.5 text-start align-top font-normal">
                       <span className="block font-semibold text-[var(--ink)]">
                         {copy.comparisonLabels[row.labelKey]}
                       </span>
-                      <span className="mt-1 block text-xs font-normal leading-5 text-[var(--ink-muted)]">
+                      <span className="mt-0.5 block max-w-sm text-xs leading-5 text-[var(--ink-muted)]">
                         {copy.comparisonDescriptions[row.descriptionKey]}
                       </span>
                     </th>
-                    {PLANS.map((plan) => {
-                      return (
-                        <td
-                          key={plan.id}
-                          className={`pricing-comparison-column pricing-comparison-column--${plan.id} border-b border-line px-4 py-4 text-center align-middle text-[var(--ink-quiet)]`}
-                        >
-                          <ComparisonValueDisplay
-                            row={row}
-                            planId={plan.id}
-                            locale={locale}
-                            copy={copy}
-                          />
-                        </td>
-                      );
-                    })}
+                    {PLANS.map((plan) => (
+                      <td
+                        key={plan.id}
+                        className={`pricing-comparison-column pricing-comparison-column--${plan.id} border-b border-line px-3 py-3.5 text-start align-top text-[var(--ink-quiet)]`}
+                      >
+                        <ComparisonValueDisplay row={row} planId={plan.id} locale={locale} copy={copy} />
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
-            </table>
+            ))}
+          </table>
+        </section>
+      )}
+
+      {includeFaq && (
+        <section aria-labelledby="pricing-faq-title" className="mx-auto mt-20 max-w-3xl md:mt-28">
+          <h2 id="pricing-faq-title" className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+            {copy.faqTitle}
+          </h2>
+          <div className="mt-6 divide-y divide-line border-y border-line">
+            {copy.faq.map((item) => (
+              <details key={item.q} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-start text-base font-semibold text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+                  {item.q}
+                  <ChevronDown aria-hidden size={18} className="shrink-0 text-[var(--ink-faint)] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="max-w-2xl pb-5 text-sm leading-relaxed text-[var(--ink-muted)]">{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
       )}
+
 
       {/* CTA finale */}
       <div className="mx-auto mt-20 max-w-3xl rounded-2xl border border-line surface-glass-60 p-8 text-center">
@@ -520,7 +527,7 @@ export default function PricingSection() {
   return (
     <section id="pricing" className="relative isolate overflow-hidden py-20 sm:py-24">
       <div className="relative z-content">
-        <PricingPlans includeComparison />
+        <PricingPlans compareLink />
       </div>
     </section>
   );

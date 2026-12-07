@@ -98,6 +98,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      // Prezzi: piani, confronto completo e domande sui piani.
+      url: `${BASE_URL}/plans`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       // FAQ pubblica: contenuto informativo linkato dal footer.
       url: `${BASE_URL}/faq`,
       lastModified: new Date(),
