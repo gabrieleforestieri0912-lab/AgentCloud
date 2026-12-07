@@ -1,6 +1,7 @@
 /**
- * Finestra e soglie del freemium (pure, senza DB): 5 messaggi gratuiti al
- * giorno in totale, su tutti gli agenti, con reset alla mezzanotte UTC.
+ * Finestra e soglie della DEMO per gli ospiti (pure, senza DB): 5 messaggi
+ * gratuiti al giorno, con reset alla mezzanotte UTC. Chi ha un account usa
+ * invece la prova di 14 giorni (vedi trial.ts).
  * Testabile con `node --experimental-strip-types` (vedi tests/free-limit).
  *
  * IL NUMERO È CONFIGURABILE (`FREE_MESSAGES_PER_DAY`): il free tier è una

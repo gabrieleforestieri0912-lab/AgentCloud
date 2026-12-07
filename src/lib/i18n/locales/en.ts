@@ -7,7 +7,7 @@ const en: Dictionary = {
     phrase: "Write your request: the agent answers right away, with real data.",
     placeholder: "Ask the agent to create a task that...",
     send: "Send message",
-    disclaimer: "5 free messages a day. No card required.",
+    disclaimer: "Free demo. Create an account for a full 14-day trial, no card required.",
   },
   common: {
     comingSoon: "Coming soon",
@@ -74,7 +74,9 @@ const en: Dictionary = {
     aiConnectionFailed:
       "Could not reach the AI backend. Please try again later.",
     internalServerError: "Internal server error",
-    freeLimitReached: "You've used today's 5 free messages. Remember: it's 5 per day in total across all agents — not 5 per agent. They refill at midnight, or subscribe for unlimited conversations.",
+    freeLimitReached: "You've used today's 5 free demo messages. Create a free account to start your 14-day trial with every feature, no card needed.",
+    trialEnded: "Your 14-day free trial has ended. Your data and chats are still here: choose a plan to keep messaging your agents.",
+    trialCreditsUsed: "You've used all {limit} credits in your free trial. Choose a plan to keep messaging your agents.",
   },
 
   navbar: {
@@ -267,7 +269,7 @@ howItWorks: {
       },
       {
         title: "The agent works for you",
-        desc: "Ask in chat and the agent executes: search products, build cart links, book appointments, send emails. Try it free with 5 messages a day in total across all agents.",
+        desc: "Ask in chat and the agent executes: search products, build cart links, book appointments, send emails. Try it free for 14 days, with every feature.",
       },
       {
         title: "Manage everything in one place",
@@ -298,7 +300,7 @@ howItWorks: {
         desc: "{count} agents across {cats} categories. Guided setup, clear pricing.",
         details: [
           "Catalog with pricing and use cases for every agent",
-          "Free trial with 5 messages per day in total",
+          "14-day free trial, no card required",
           "Monthly subscription, cancel anytime",
         ],
         cta: "Browse agents",
@@ -668,8 +670,8 @@ browseMarketplace: "Browse marketplace",
     customAgent: "Request a custom agent",
     points: [
       {
-        title: "5 free messages a day",
-        desc: "total across all agents, every day",
+        title: "14-day free trial",
+        desc: "every Pro feature, no card required",
       },
       {
         title: "Your data is safe",
@@ -700,7 +702,7 @@ browseMarketplace: "Browse marketplace",
       },
       {
         q: "How do credits work?",
-        a: "The Free plan includes 5 messages per day shared across all agents. Paid plans (Basic, Pro, Max) include a monthly credit allowance; when credits run out, you can upgrade to a higher plan.",
+        a: "The 14-day free trial includes 1,000 credits (1 credit = 1 message to an agent) and every feature. Paid plans (Basic, Pro, Max) include a monthly credit allowance; when credits run out, you can upgrade to a higher plan.",
       },
       {
         q: "How do I cancel and request a refund?",
@@ -813,8 +815,12 @@ chat: {
     assistantName: "Personal assistant",
     multiAgents: "{count} agents",
     dailyLimit: "{remaining}/{limit} free left today · new messages at {time}",
+    trialCounter: "Free trial: {remaining}/{limit} credits left · until {date}",
+    trialEnded: "Free trial ended",
     subscribeCard: {
       trial: "Free trial: {remaining}/{limit} messages today · resets at {time}",
+      trialActive: "Free trial: {remaining}/{limit} credits · until {date}",
+      trialEnded: "Free trial ended · choose a plan to continue",
       cta: "Subscribe",
     },
     referral: {
@@ -1291,7 +1297,7 @@ chat: {
     realTranscript: "Real transcript",
     howItWorksLiveDesc: "here’s a typical exchange with tools and timing",
     interactiveDemo: "Interactive demo",
-    tryWithData: "Try with your data — 5 free messages per day in total",
+    tryWithData: "Try it with your data — free for 14 days, no card",
     whyThisAgent: "Why this agent",
     whyBullets: [
       "Chat → direct action (cart, booking, email) — no forms.",
@@ -2542,22 +2548,27 @@ chat: {
   demoLimitModal: {
     signInToContinue: "Sign in to continue",
     signInToSend: "Sign in to send your question and continue in the full chat with all your agents.",
-    demoLimitDesc: "You've used today's 5 free messages. Sign in to continue in the full chat - your conversation will be waiting there, and the free messages refill every day at midnight.",
+    demoLimitDesc: "You've used today's 5 free demo messages. Sign in or create an account to continue in the full chat: your conversation will be waiting there, and your account starts a 14-day free trial.",
     signIn: "Sign in",
     createAccount: "Create account",
     continueAsGuest: "Continue as guest",
     exploreDemo: "explore demo",
     messagesLeft: "messages left",
     redirectNote: "After signing in you'll be redirected to /chat with your conversation saved.",
-      usedFreeMessages: "You've used today's 5 free messages. Sign in to continue in the full chat — your conversation will be waiting there, and the free messages refill every day at midnight.",
+      usedFreeMessages: "You've used today's 5 free demo messages. Sign in or create an account to continue in the full chat: your conversation will be waiting there, and your account starts a 14-day free trial.",
   },
   paywallModal: {
     title: "Free limit reached",
-    description: "You've used up today's 5 free messages, including those with {agent}. It's 5 per day in total across all agents — not 5 per agent — and they refill at midnight. Or subscribe for unlimited conversations and all features.",
+    description: "You've used today's 5 free demo messages, including those with {agent}. Create a free account for a 14-day trial with every feature, or choose a plan.",
     subscribe: "Subscribe now",
     viewPlans: "View plans",
-    remaining: "{count}/5 of today's free messages used (total)",
+    remaining: "{count}/5 of today's demo messages used",
     limitReached: "Free limit reached",
+    trialEndedTitle: "Your free trial has ended",
+    trialEndedDescription: "Your 14 days are over. Your chats, data and settings stay available: choose a plan to keep messaging {agent} and your other agents.",
+    trialCreditsTitle: "Trial credits used up",
+    trialCreditsDescription: "You've used all the credits in your free trial. Choose a plan to keep messaging {agent} and your other agents.",
+    choosePlan: "Choose a plan",
   },
   apiTokens: {
     title: "API tokens for the CLI",
@@ -2579,7 +2590,7 @@ chat: {
   },
   apiKeys: {
     title: "API keys for your projects",
-    desc: "Integrate your agents into external sites and apps via POST /api/v1/run. In code you always specify the model (slug): with an active subscription the plan quota applies, without one the same 5 free messages per day as the chat apply (shared counter). You can scope each key to a single model, and revoke it anytime.",
+    desc: "Integrate your agents into external sites and apps via POST /api/v1/run. In code you always specify the model (slug): with an active subscription the plan quota applies, without one your 14-day free trial applies (same credits as the chat). You can scope each key to a single model, and revoke it anytime.",
     namePlaceholder: "Key name (e.g. Marketing site, CRM)",
     scopeLabel: "Model (agent)",
     scopeAll: "All owned models",

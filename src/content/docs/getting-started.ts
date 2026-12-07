@@ -268,12 +268,12 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
       {
         type: "heading",
         level: 2,
-        title: "Daily Free Messages",
-        id: "daily-free-messages",
+        title: "Free Trial",
+        id: "free-trial",
       },
       {
         type: "paragraph",
-        text: "Every free account includes 5 free messages per day across all agents. The message count is workspace-wide (not per agent) and requires no payment method.",
+        text: "Every new account starts a 14-day free trial with every feature and 1,000 credits (1 credit = 1 message to an agent). Credits are shared across all agents and no payment method is required. When the trial ends, choose a plan to keep messaging your agents.",
       },
       {
         type: "heading",

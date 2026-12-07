@@ -248,12 +248,12 @@ export const CHAT_PAGES: DocPage[] = [
       {
         type: "heading",
         level: 2,
-        title: "Daily Message Allocation",
-        id: "daily-allocation",
+        title: "Free Trial Credits",
+        id: "trial-credits",
       },
       {
         type: "paragraph",
-        text: "Free accounts receive 5 messages per day. This allowance refreshes automatically every midnight (00:00 UTC).",
+        text: "Accounts without a plan get a 14-day free trial with 1,000 credits; each message to an agent uses 1 credit. The counter above the chat input shows the credits left and the trial end date. Visitors without an account can try a short demo of 5 messages a day.",
       },
       {
         type: "heading",

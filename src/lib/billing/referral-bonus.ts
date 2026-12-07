@@ -1,35 +1,28 @@
 /**
- * Bonus messaggi da referral: il pool di crediti una tantum che integra il
- * limite giornaliero del freemium.
+ * Bonus messaggi da referral: messaggi extra per chi invita persone.
  *
  * REGOLA
  * ------
- * Chi non ha abbonamento attivo e finisce i 5 messaggi gratuiti del giorno può
- * continuare a scrivere consumando un POOL DI CREDITI: 3 messaggi per ogni
- * persona che si è registrata completando l'auth dal suo link
- * (/signup?ref=<codice>). I crediti:
- *   - sono una tantum (non si ricaricano ogni giorno, non scadono);
- *   - si consumano SOLO dopo i 5 base del giorno (glicine: prima il daily, poi
- *     il pool);
- *   - valgono solo per utenti autenticati: gli ospiti non hanno un profilo su
- *     cui accumulare inviti.
+ * Ogni persona che si registra completando l'auth dal link di invito
+ * (/signup?ref=<codice>) aggiunge 3 messaggi ai crediti della prova gratuita
+ * di 14 giorni di chi l'ha invitata. I messaggi extra:
+ *   - si sommano al tetto della prova e si consumano dopo i suoi crediti;
+ *   - valgono solo durante la prova: finita la prova serve un piano;
+ *   - valgono solo per utenti con account (gli ospiti non hanno un profilo).
  *
  * Dove si decide
  * --------------
- * Il totale (base + bonus) passa da `checkFreeUsage`, che è l'unico punto che
+ * Il totale passa da `checkFreeUsage` (free-usage.ts), l'unico punto che
  * risponde "posso ancora scrivere?" per /api/chat, /api/agent/run e
- * /api/v1/run. La UI legge lo stesso calcolo via /api/agent/limit: numero e
- * copy non possono quindi discostarsi dall'enforcement.
+ * /api/v1/run. La UI legge lo stesso calcolo via /api/agent/limit.
  *
- * Calcolo (la parte pesante vive nella RPC `referral_bonus_state`, vedi
- * supabase/schema-referral-message-bonus.sql):
- *   earned = 3 × referral validi (una riga in referral_message_grants ciascuno)
- *   spent  = Σ sui giorni UTC dal primo accredito di max(0, run_del_giorno − base)
- *   available = min(earned, TETTO) − spent
+ * Da qui serve solo `earned` (3 × referral validi, con tetto) e il codice
+ * invito: la RPC `referral_bonus_state` (supabase/schema-referral-message-bonus.sql)
+ * calcola anche uno `spent` giornaliero che appartiene al vecchio modello e
+ * che free-usage ricalcola sulla prova.
  *
- * FAIL-SILENT, sempre: se la migrazione non è ancora applicata (tabella o RPC
- * assenti) o Supabase non risponde, il modulo torna uno stato vuoto e il
- * freemium resta identico a prima — 5 messaggi al giorno, niente inviti.
+ * FAIL-SILENT, sempre: se la migrazione non è applicata o Supabase non
+ * risponde, il modulo torna uno stato vuoto e la prova resta ai suoi crediti.
  */
 
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -46,11 +39,11 @@ export const REFERRAL_MESSAGES_PER_REFERRAL = 3;
 export const REFERRAL_BONUS_CAP = 300;
 
 export type ReferralBonusState = {
-  /** Messaggi extra ancora disponibili oltre i base del giorno. */
+  /** Messaggi extra ancora disponibili. */
   available: number;
   /** Messaggi extra totali maturati (3 × referral validi, tetto applicato). */
   earned: number;
-  /** Messaggi extra già consumati (uso oltre i base, per giorno UTC). */
+  /** Messaggi extra già consumati. */
   spent: number;
   /** Quanti referral validi ha l'utente. */
   referrals: number;
@@ -69,9 +62,7 @@ const EMPTY_BONUS: ReferralBonusState = {
 /**
  * Stato del bonus per un utente autenticato.
  *
- * `basePerDay` è il free tier configurabile (FREE_MESSAGES_PER_DAY): lo passa
- * il chiamante perché è lì che vive la configurazione, e la RPC deve drenare
- * il pool esattamente con la stessa base usata per bloccare il messaggio.
+ * `basePerDay` è passato alla RPC per compatibilità (vedi nota in testa).
  */
 export async function getReferralBonusState(
   userId: string,
@@ -88,7 +79,7 @@ export async function getReferralBonusState(
       p_base: basePerDay,
     });
     // RPC assente (migrazione non applicata) o errore di rete/permessi:
-    // si torna allo stato vuoto, il freemium resta ai 5 base.
+    // si torna allo stato vuoto, la prova resta ai suoi crediti.
     if (error) return EMPTY_BONUS;
 
     const row = (Array.isArray(data) ? data[0] : data) as

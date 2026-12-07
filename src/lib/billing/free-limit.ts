@@ -1,14 +1,12 @@
 /**
- * Limite freemium: 5 messaggi gratuiti AL GIORNO in totale, su tutti gli agenti.
+ * Contatori del piano gratuito.
  *
- * Chi è abbonato (user_agents.status = 'active') non ha limiti.
+ * Chi è abbonato (user_agents.status = 'active') non passa da qui.
  * Admin e beta_tester/internal_qa bypassano.
- * Per gli altri: 5 messaggi al giorno per utente (non per agente), con reset
- * alla mezzanotte UTC. La UI mostra l'ora locale del reset (vedi getNextResetAt).
- * Al superamento, il server risponde 402 FREE_LIMIT_REACHED e la chat mostra
- * il paywall per l'agente in uso in quel momento.
- *  - Utente autenticato: conteggio su `agent_runs` per user_id con
- *    `started_at` dentro il giorno UTC corrente (tutti gli agent_slug).
+ *  - Utente autenticato: prova di 14 giorni (vedi trial.ts); il consumo è il
+ *    numero di `agent_runs` dall'inizio della prova (getMessagesUsedSince).
+ *  - Ospite (demo): 5 messaggi al giorno, reset alla mezzanotte UTC.
+ *    Al superamento il server risponde 402 FREE_LIMIT_REACHED.
  *  - Anonimo: conteggio distribuito su `rate_limits` con bucket `free-chat`
  *    chiave `${ip}` e window_start = inizio giorno UTC. Fallback in-memory
  *    se Supabase non è configurato.
@@ -77,6 +75,40 @@ export async function getFreeMessagesUsed(userId: string, ip?: string): Promise<
 
   if (ip) return anonMemory.get(anonKey(ip)) ?? 0;
   return 0;
+}
+
+/**
+ * Messaggi agli agenti inviati da `since` in poi: il consumo della prova
+ * gratuita (vedi lib/billing/trial.ts).
+ */
+export async function getMessagesUsedSince(userId: string, since: Date): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  const { count } = await db
+    .from("agent_runs")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .gte("started_at", since.toISOString());
+  return count ?? 0;
+}
+
+/** Data di registrazione dell'utente (profiles.created_at), o null. */
+export async function getSignupDate(userId: string): Promise<Date | null> {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const { data } = await db
+      .from("profiles")
+      .select("created_at")
+      .eq("id", userId)
+      .maybeSingle();
+    const raw = (data as { created_at?: string | null } | null)?.created_at;
+    if (!raw) return null;
+    const date = new Date(raw);
+    return Number.isFinite(date.getTime()) ? date : null;
+  } catch {
+    return null;
+  }
 }
 
 /**

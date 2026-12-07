@@ -218,7 +218,7 @@ export async function POST(req: Request) {
   }
 
   // Agente predefinito: validità reale contro il runtime; non serve possederlo
-  // (il piano gratuito copre comunque 5 messaggi/giorno su QUALSIASI agente).
+  // (la prova gratuita copre QUALSIASI agente).
   let warning: string | undefined;
   if (action !== "skip" && typeof answers.defaultAgentSlug === "string") {
     const slug = answers.defaultAgentSlug;

@@ -41,7 +41,7 @@ export default async function ChatPage(props: {
  // l'intero catalogo (stessa gestione degli utenti normali, con cronologia).
  // Gli agenti posseduti dall'utente (abbonamento attivo in `user_agents`)
  // hanno la precedenza: chi li ha li vede sempre. Chi non possiede nulla
- // vede comunque gli agenti abilitati in prova gratuita (5 messaggi/giorno).
+ // vede comunque gli agenti abilitati in prova gratuita (14 giorni).
  let availableAgents: { slug: string; name: string }[] = [];
  let ownedAgentSlugs: string[] = [];
  let trialAgentSlugs: string[] = [];
@@ -53,11 +53,11 @@ export default async function ChatPage(props: {
  }));
  }
 
- // Chi non possiede agenti non resta a botte ferme: il freemium di 5 messaggi
- // al giorno vale per QUALSIASI agente (/api/agent/run non chiede il possesso,
- // conta solo il budget giornaliero), quindi il selettore mostra l'elenco
- // ristretto degli agenti abilitati dai feature flag — il gateway vero resta
- // il contatore dei 5 messaggi, non l'acquisto.
+ // Chi non possiede agenti non resta a botte ferme: la prova gratuita vale
+ // per QUALSIASI agente (/api/agent/run non chiede il possesso, conta solo i
+ // crediti della prova), quindi il selettore mostra l'elenco ristretto degli
+ // agenti abilitati dai feature flag — il gateway vero resta la prova, non
+ // l'acquisto.
  if (availableAgents.length === 0) {
  trialAgentSlugs = getEnabledAgentSlugs()
 	.filter((slug) => Boolean(AGENT_RUNTIME[slug]));

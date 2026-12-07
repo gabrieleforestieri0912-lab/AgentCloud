@@ -8,7 +8,7 @@ const de: Dictionary = {
       "Schreib deine Anfrage: der Agent antwortet sofort, mit echten Daten.",
     placeholder: "Bitte den Agenten, eine Aufgabe zu erstellen, die...",
     send: "Nachricht senden",
-    disclaimer: "5 kostenlose Nachrichten pro Tag. Keine Karte nötig.",
+    disclaimer: "Kostenlose Demo. Mit einem Konto bekommst du 14 Tage volle Testphase, ohne Karte.",
   },
   common: {
     comingSoon: "Demnächst",
@@ -75,7 +75,9 @@ const de: Dictionary = {
     aiConnectionFailed:
       "KI-Backend nicht erreichbar. Bitte versuche es später erneut.",
     internalServerError: "Interner Serverfehler",
-    freeLimitReached: "Du hast die 5 kostenlosen Nachrichten von heute verbraucht. Denk dran: Es sind insgesamt 5 pro Tag für alle Agenten zusammen — nicht 5 pro Agent. Um Mitternacht gibt es neue, oder abonniere für unbegrenzte Gespräche.",
+    freeLimitReached: "Du hast die 5 kostenlosen Demo-Nachrichten von heute verbraucht. Erstelle ein kostenloses Konto, um die 14-tägige Testphase mit allen Funktionen zu starten – ohne Karte.",
+    trialEnded: "Deine 14-tägige kostenlose Testphase ist beendet. Deine Daten und Chats bleiben erhalten: Wähle einen Plan, um deinen Agenten weiter zu schreiben.",
+    trialCreditsUsed: "Du hast alle {limit} Credits deiner kostenlosen Testphase verbraucht. Wähle einen Plan, um deinen Agenten weiter zu schreiben.",
   },
 
   navbar: {
@@ -268,7 +270,7 @@ howItWorks: {
       },
       {
         title: "Der Agent arbeitet für dich",
-        desc: "Frag im Chat und der Agent führt aus: Produkte suchen, Warenkorb-Links erstellen, Termine buchen, E-Mails senden. Teste ihn gratis mit 5 Nachrichten pro Tag insgesamt für alle Agenten.",
+        desc: "Frag im Chat und der Agent führt aus: Produkte suchen, Warenkorb-Links erstellen, Termine buchen, E-Mails senden. Teste ihn 14 Tage gratis, mit allen Funktionen.",
       },
       {
         title: "Alles an einem Ort verwalten",
@@ -299,7 +301,7 @@ howItWorks: {
         desc: "{count} Agenten in {cats} Kategorien. Geführte Einrichtung, klare Preise.",
         details: [
           "Katalog mit Preisen und Use Cases pro Agent",
-          "Kostenlos testen mit 5 Nachrichten pro Tag insgesamt",
+          "14 Tage kostenlos testen, ohne Karte",
           "Monatliches Abo, jederzeit kündbar",
         ],
         cta: "Agenten entdecken",
@@ -669,8 +671,8 @@ browseMarketplace: "Marktplatz durchsuchen",
     customAgent: "Maßgeschneiderten Agenten anfragen",
     points: [
       {
-        title: "5 Nachrichten pro Tag gratis",
-        desc: "insgesamt für alle Agenten, jeden Tag",
+        title: "14 Tage kostenlos testen",
+        desc: "alle Funktionen des Pro-Plans, ohne Karte",
       },
       {
         title: "Deine Daten sind sicher",
@@ -701,7 +703,7 @@ browseMarketplace: "Marktplatz durchsuchen",
       },
       {
         q: "Wie funktionieren Credits?",
-        a: "Der Free-Plan enthält 5 Nachrichten pro Tag, geteilt über alle Agenten. Bezahlte Pläne (Basic, Pro, Max) enthalten ein monatliches Credit-Kontingent; sind sie aufgebraucht, kannst du jederzeit upgraden.",
+        a: "Die 14-tägige Testphase enthält 1.000 Credits (1 Credit = 1 Nachricht an einen Agenten) und alle Funktionen. Bezahlte Pläne (Basic, Pro, Max) enthalten ein monatliches Credit-Kontingent; sind sie aufgebraucht, kannst du jederzeit upgraden.",
       },
       {
         q: "Wie kann ich kündigen und eine Erstattung anfordern?",
@@ -814,8 +816,12 @@ chat: {
     assistantName: "Persönlicher Assistent",
     multiAgents: "{count} Agenten",
     dailyLimit: "{remaining}/{limit} heute noch gratis · neue Nachrichten um {time}",
+    trialCounter: "Kostenlose Testphase: {remaining}/{limit} Credits übrig · bis {date}",
+    trialEnded: "Testphase beendet",
     subscribeCard: {
       trial: "Gratis-Test: {remaining}/{limit} Nachrichten heute · Reset um {time}",
+      trialActive: "Kostenlose Testphase: {remaining}/{limit} Credits · bis {date}",
+      trialEnded: "Testphase beendet · wähle einen Plan, um weiterzumachen",
       cta: "Abonnieren",
     },
     referral: {
@@ -1290,7 +1296,7 @@ chat: {
     realTranscript: "Echtes Transkript",
     howItWorksLiveDesc: "hier ist ein typischer Ablauf mit Tools und Zeiten",
     interactiveDemo: "Interaktive Demo",
-    tryWithData: "Mit deinen Daten testen — 5 kostenlose Nachrichten pro Tag insgesamt",
+    tryWithData: "Mit deinen Daten testen — 14 Tage gratis, ohne Karte",
     whyThisAgent: "Warum dieser Agent",
     whyBullets: [
       "Chat → direkte Aktion (Warenkorb, Termin, E-Mail) — ohne Formulare.",
@@ -2541,22 +2547,27 @@ chat: {
   demoLimitModal: {
     signInToContinue: "Anmelden um fortzufahren",
     signInToSend: "Melde dich an, um deine Frage zu senden und im vollständigen Chat mit allen deinen Agenten weiterzumachen.",
-    demoLimitDesc: "Du hast die 5 kostenlosen Nachrichten von heute verwendet. Melde dich an, um im vollständigen Chat fortzufahren - dein Gespräch wird dort auf dich warten, und die Gratis-Nachrichten laden sich jeden Tag um Mitternacht neu.",
+    demoLimitDesc: "Du hast die 5 kostenlosen Demo-Nachrichten von heute verwendet. Melde dich an oder erstelle ein Konto, um im vollständigen Chat weiterzumachen: Dein Gespräch wartet dort, und mit dem Konto startet die 14-tägige Testphase.",
     signIn: "Anmelden",
     createAccount: "Konto erstellen",
     continueAsGuest: "Als Gast fortfahren",
     exploreDemo: "Demo ansehen",
     messagesLeft: "Nachrichten übrig",
     redirectNote: "Nach der Anmeldung wirst du zu /chat mit deinem gespeicherten Gespräch weitergeleitet.",
-      usedFreeMessages: "Du hast die 5 kostenlosen Nachrichten von heute genutzt. Melde dich mit deinem Konto an, um im vollständigen Chat weiterzumachen — dein Gespräch wartet dort bereits, und die Nachrichten laden sich täglich um Mitternacht neu.",
+      usedFreeMessages: "Du hast die 5 kostenlosen Demo-Nachrichten von heute genutzt. Melde dich an oder erstelle ein Konto, um im vollständigen Chat weiterzumachen: Dein Gespräch wartet dort bereits, und mit dem Konto startet die 14-tägige Testphase.",
   },
   paywallModal: {
     title: "Kostenloses Limit erreicht",
-    description: "Du hast die 5 kostenlosen Nachrichten von heute aufgebraucht, einschließlich derer mit {agent}. Es sind insgesamt 5 pro Tag für alle Agenten — nicht 5 pro Agent — und um Mitternacht gibt es neue. Oder abonniere für unbegrenzte Gespräche und alle Funktionen.",
+    description: "Du hast die 5 kostenlosen Demo-Nachrichten von heute aufgebraucht, einschließlich derer mit {agent}. Erstelle ein kostenloses Konto für die 14-tägige Testphase mit allen Funktionen, oder wähle einen Plan.",
     subscribe: "Jetzt abonnieren",
     viewPlans: "Plane ansehen",
-    remaining: "{count}/5 kostenlose Nachrichten von heute verwendet (insgesamt)",
+    remaining: "{count}/5 Demo-Nachrichten von heute verwendet",
     limitReached: "Kostenloses Limit erreicht",
+    trialEndedTitle: "Deine Testphase ist beendet",
+    trialEndedDescription: "Deine 14 Tage sind vorbei. Chats, Daten und Einstellungen bleiben verfügbar: Wähle einen Plan, um {agent} und deinen anderen Agenten weiter zu schreiben.",
+    trialCreditsTitle: "Test-Credits aufgebraucht",
+    trialCreditsDescription: "Du hast alle Credits deiner Testphase verbraucht. Wähle einen Plan, um {agent} und deinen anderen Agenten weiter zu schreiben.",
+    choosePlan: "Plan wählen",
   },
   apiTokens: {
     title: "API-Token für die CLI",
@@ -2578,7 +2589,7 @@ chat: {
   },
   apiKeys: {
     title: "API-Keys für deine Projekte",
-    desc: "Binde deine Agenten per POST /api/v1/run in externe Seiten und Apps ein. Im Code gibst du immer das Modell (Slug) an: Mit aktivem Abo gilt die Plan-Quote, ohne Abo gelten dieselben 5 Gratis-Nachrichten pro Tag wie im Chat (geteilter Zähler). Jeder Key lässt sich auf ein Modell beschränken und jederzeit widerrufen.",
+    desc: "Binde deine Agenten per POST /api/v1/run in externe Seiten und Apps ein. Im Code gibst du immer das Modell (Slug) an: Mit aktivem Abo gilt die Plan-Quote, ohne Abo gilt die 14-tägige Testphase (dieselben Credits wie im Chat). Jeder Key lässt sich auf ein Modell beschränken und jederzeit widerrufen.",
     namePlaceholder: "Key-Name (z. B. Website, CRM)",
     scopeLabel: "Modell (Agent)",
     scopeAll: "Alle eigenen Modelle",

@@ -1,57 +1,57 @@
 /**
- * Uso gratuito: il contatore UNICO dei messaggi gratuiti al giorno.
+ * Uso gratuito: l'unico punto che risponde "posso ancora scrivere?" per chi
+ * non ha un abbonamento (/api/chat, /api/agent/run, /api/v1/run e il
+ * contatore della UI in /api/agent/limit).
  *
- * Il freemium è un solo piano, non tre limiti diversi: 5 messaggi al giorno
- * IN TOTALE (demo della home, chat generica, agenti), con reset alla
- * mezzanotte UTC. Un utente che spende i suoi 5 messaggi nella demo non ne
- * ha più per gli agenti, e viceversa: è quello che la copy promette ("in
- * totale") e quello che il contatore deve misurare.
+ * UTENTI CON ACCOUNT → prova di 14 giorni (vedi trial.ts): tutte le funzioni,
+ * un tetto di crediti (1 credito = 1 messaggio) contato sulle `agent_runs`
+ * dall'inizio della prova. Gli inviti validi (/signup?ref=…) aggiungono
+ * messaggi alla prova, non la allungano. Finita la prova serve un piano.
  *
- * PRIMA c'erano tre buchi diversi:
- *   - la demo home aveva 10 messaggi contati lato CLIENT (un refresh li
- *     azzerava: di fatto uso illimitato);
- *   - la chat generica in /chat non aveva alcun limite;
- *   - gli agenti avevano 5/giorno, server-side.
- * Adesso il limite è uno solo ed è enforced dal server.
- *
- * IL METRO
- * --------
- *   - utente autenticato → le run di oggi (`agent_runs`);
- *   - ospite con il contatore del DISPOSITIVO (cookie firmato dal server) →
- *     il contatore del dispositivo: è esatto e non penalizza chi sta dietro
- *     una NAT (vedi lib/billing/guest-counter.ts);
- *   - ospite senza contatore del dispositivo → il contatore per IP, che è la
- *     rete di sicurezza per bot e client che non conservano i cookie.
- *
- * BONUS REFERRAL: per gli autenticati il limite del giorno è 5 + i crediti
- * maturati invitando persone (/signup?ref=…, vedi referral-bonus.ts). Il pool
- * è una tantum e si consuma solo dopo i 5 base; gli ospiti no.
- *
- * Perché il dispositivo vince quando c'è: il contatore per IP arriva dal DB
- * e soffre di replica-lag (una richiesta può leggere il valore di una
- * richiesta precedente), quindi usarlo come metro renderebbe l'arbitragrio
- * anche per i browser normali. Il cookie, invece, è letto dalla richiesta:
- * è esatto.
+ * OSPITI (demo senza account) → 5 messaggi al giorno, reset a mezzanotte UTC:
+ *   - con il contatore del DISPOSITIVO (cookie firmato dal server) vale
+ *     quello: è esatto e non penalizza chi sta dietro una NAT (vedi
+ *     guest-counter.ts);
+ *   - senza, decide il contatore per IP, rete di sicurezza per bot e client
+ *     che non conservano i cookie.
  */
 
 import {
   FREE_MESSAGES_PER_DAY,
   getFreeMessagesUsed,
+  getMessagesUsedSince,
+  getSignupDate,
   incrementAnonymousFreeCount,
 } from "./free-limit";
+import { TRIAL_CREDITS, trialStatus, trialWindow } from "./trial";
+import { apiErrorMessageForLocale } from "@/lib/i18n/api-errors";
+import type { Locale } from "@/lib/i18n/constants";
 import {
   getReferralBonusState,
   type ReferralBonusState,
 } from "./referral-bonus";
 
+/** Perché il messaggio è rifiutato (null quando è consentito). */
+export type FreeUsageCode = "FREE_LIMIT_REACHED" | "TRIAL_ENDED" | "TRIAL_CREDITS_USED";
+
+export type FreeTrialInfo = {
+  startsAt: string;
+  endsAt: string;
+  expired: boolean;
+  daysLeft: number;
+};
+
 export type FreeUsage = {
-  /** false quando i messaggi gratuiti del giorno sono finiti. */
+  /** false quando non si può più scrivere senza un piano. */
   allowed: boolean;
+  code: FreeUsageCode | null;
+  /** Solo per gli utenti con account: la loro prova di 14 giorni. */
+  trial: FreeTrialInfo | null;
   /** Messaggi già consumati (dal metro "vero": dispositivo o IP). */
   used: number;
-  /** Messaggi ancora disponibili (base del giorno + bonus referral). */
+  /** Messaggi ancora disponibili. */
   remaining: number;
-  /** Massimo del giorno: base + bonus referral ancora disponibili. */
+  /** Massimo: crediti della prova (+ inviti) o i messaggi del giorno per gli ospiti. */
   limit: number;
   /** Bonus referral (zero per gli ospiti e per chi non ha inviti validi). */
   bonus: ReferralBonusState;
@@ -66,35 +66,56 @@ const NO_BONUS: ReferralBonusState = {
 };
 
 /**
- * Quanti messaggi gratuiti ha ancora l'utente oggi.
+ * Quanti messaggi gratuiti ha ancora l'utente.
  *
- * `ip` serve per gli anonimi (il contatore è per indirizzo).
- * `guestUsed` è il contatore del DISPOSITIVO: `null` se il visitatore non ha
- * un cookie valido (prima messaggio, o cookie perso/cancellato).
- *
- * Per gli UTENTI AUTENTICATI il limite del giorno è base + bonus referral
- * (pool di crediti una tantum, vedi referral-bonus.ts): gli ospiti restano ai
- * base, perché non hanno un profilo su cui accumulare inviti.
+ * `ip` serve per gli ospiti (il contatore è per indirizzo).
+ * `guestUsed` è il contatore del DISPOSITIVO dell'ospite: `null` se il
+ * visitatore non ha un cookie valido (primo messaggio, o cookie perso).
  */
 export async function checkFreeUsage(
   userId: string,
-  opts: { ip?: string; guestUsed?: number | null } = {},
+  opts: { ip?: string; guestUsed?: number | null; now?: Date } = {},
 ): Promise<FreeUsage> {
   const base = FREE_MESSAGES_PER_DAY;
 
-  // Utente autenticato: contatore unico (le run di oggi) + pool di crediti.
-  // Le due query sono indipendenti: partono insieme.
   if (userId !== "anonymous") {
-    const [bonus, used] = await Promise.all([
-      getReferralBonusState(userId, base),
-      getFreeMessagesUsed(userId, opts.ip),
+    const signedUpAt = await getSignupDate(userId);
+    const window = trialWindow(signedUpAt);
+    const [referral, used] = await Promise.all([
+      getReferralBonusState(userId, TRIAL_CREDITS),
+      getMessagesUsedSince(userId, window.startsAt),
     ]);
-    const limit = base + bonus.available;
-    return {
-      allowed: used < limit,
+    const trial = trialStatus({
+      window,
       used,
-      remaining: Math.max(0, limit - used),
-      limit,
+      extraCredits: referral.earned,
+      now: opts.now,
+    });
+    // I messaggi da inviti si consumano dopo i crediti della prova.
+    const bonus: ReferralBonusState = {
+      ...referral,
+      spent: Math.min(referral.earned, Math.max(0, used - TRIAL_CREDITS)),
+      available: trial.expired
+        ? 0
+        : Math.max(0, referral.earned - Math.max(0, used - TRIAL_CREDITS)),
+    };
+    const code: FreeUsageCode | null = trial.expired
+      ? "TRIAL_ENDED"
+      : trial.remaining <= 0
+        ? "TRIAL_CREDITS_USED"
+        : null;
+    return {
+      allowed: code === null,
+      code,
+      trial: {
+        startsAt: trial.startsAt.toISOString(),
+        endsAt: trial.endsAt.toISOString(),
+        expired: trial.expired,
+        daysLeft: trial.daysLeft,
+      },
+      used: trial.used,
+      remaining: trial.remaining,
+      limit: trial.limit,
       bonus,
     };
   }
@@ -111,6 +132,8 @@ export async function checkFreeUsage(
   if (deviceRemaining !== null) {
     return {
       allowed: deviceRemaining > 0,
+      code: deviceRemaining > 0 ? null : "FREE_LIMIT_REACHED",
+      trial: null,
       used: base - deviceRemaining,
       remaining: deviceRemaining,
       limit: base,
@@ -120,6 +143,8 @@ export async function checkFreeUsage(
 
   return {
     allowed: ipRemaining > 0,
+    code: ipRemaining > 0 ? null : "FREE_LIMIT_REACHED",
+    trial: null,
     used: ipUsed,
     remaining: ipRemaining,
     limit: base,
@@ -130,7 +155,7 @@ export async function checkFreeUsage(
 /**
  * Consuma un messaggio gratuito del contatore anonimo.
  *
- * Per gli utenti autenticati il contatore avanza da solo: la run finisce in
+ * Per gli utenti con account il contatore avanza da solo: la run finisce in
  * `agent_runs` e `getFreeMessagesUsed` la conta. Qui si occupa solo del
  * caso anonimo, che non ha una run salvata.
  */
@@ -142,3 +167,32 @@ export async function consumeFreeUsage(
     await incrementAnonymousFreeCount(ip ?? "unknown");
   }
 }
+
+/**
+ * Corpo della risposta 402 quando il piano gratuito non consente il
+ * messaggio: stesso codice e stesso testo per /api/chat, /api/agent/run e
+ * /api/v1/run. La UI apre il paywall su tutti e tre i codici.
+ */
+export function freeUsageDeniedBody(usage: FreeUsage, locale: Locale) {
+  const code: FreeUsageCode = usage.code ?? "FREE_LIMIT_REACHED";
+  const key =
+    code === "TRIAL_ENDED"
+      ? "trialEnded"
+      : code === "TRIAL_CREDITS_USED"
+        ? "trialCreditsUsed"
+        : "freeLimitReached";
+  return {
+    error: apiErrorMessageForLocale(locale, key, { limit: usage.limit }),
+    code,
+    remaining: 0,
+    limit: usage.limit,
+    trialEndsAt: usage.trial?.endsAt ?? null,
+  };
+}
+
+/** I codici 402 del piano gratuito: tutti aprono il paywall nella UI. */
+export const FREE_USAGE_DENIED_CODES: readonly string[] = [
+  "FREE_LIMIT_REACHED",
+  "TRIAL_ENDED",
+  "TRIAL_CREDITS_USED",
+];

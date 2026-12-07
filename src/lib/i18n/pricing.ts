@@ -80,7 +80,7 @@ const IT: PricingCopy = {
     allFeaturesIncluded: "Tutte le funzionalità incluse",
     noCardRequired: "Nessuna carta di credito richiesta",
     cancelAnytime: "Disdici quando vuoi in 1 click",
-    freeMessages: "5 messaggi gratuiti al giorno in totale",
+    freeMessages: "1.000 crediti per i 14 giorni di prova",
     agents1: "1 agente incluso",
     webChat: "Canale Web Chat",
     communitySupport: "Supporto community",
@@ -152,7 +152,7 @@ const IT: PricingCopy = {
     cancel: "Il piano resta attivo fino alla fine del periodo pagato.",
   },
   comparisonValues: {
-    trial14Days: "14 giorni (tutto incluso)",
+    trial14Days: "1.000 crediti in 14 giorni",
     allCore: "Tutti gli agenti core",
     unlimited: "Illimitati",
     community: "Community",
@@ -174,7 +174,11 @@ const IT: PricingCopy = {
   faq: [
     {
       q: "Posso provare AgentCloud senza carta di credito?",
-      a: "Sì. Il piano Free offre 14 giorni di prova completa senza carta di credito. Puoi passare a Basic, Pro o Max in qualsiasi momento.",
+      a: "Sì. Il piano Free offre 14 giorni di prova completa senza carta di credito, con 1.000 crediti e tutte le funzionalità. Puoi passare a Basic, Pro o Max in qualsiasi momento.",
+    },
+    {
+      q: "Cosa succede quando finisce la prova?",
+      a: "Il tuo account resta attivo: chat, dati e impostazioni restano disponibili. Per continuare a scrivere agli agenti scegli un piano. Non ci sono addebiti automatici, perché la prova non chiede la carta.",
     },
     {
       q: "Come funziona il cambio di piano?",
@@ -246,7 +250,7 @@ const EN: PricingCopy = {
     allFeaturesIncluded: "All features included",
     noCardRequired: "No credit card required",
     cancelAnytime: "Cancel anytime in 1 click",
-    freeMessages: "5 free messages per day total",
+    freeMessages: "1,000 credits for your 14-day trial",
     agents1: "1 included agent",
     webChat: "Web Chat channel",
     communitySupport: "Community support",
@@ -318,7 +322,7 @@ const EN: PricingCopy = {
     cancel: "Your plan stays active until the end of the paid period.",
   },
   comparisonValues: {
-    trial14Days: "14 days (all features)",
+    trial14Days: "1,000 credits over 14 days",
     allCore: "All core agents",
     unlimited: "Unlimited",
     community: "Community",
@@ -340,7 +344,11 @@ const EN: PricingCopy = {
   faq: [
     {
       q: "Can I try AgentCloud without a credit card?",
-      a: "Yes. The Free plan gives you a 14-day full trial with no credit card required. You can upgrade to Basic, Pro, or Max anytime.",
+      a: "Yes. The Free plan gives you a 14-day full trial with 1,000 credits and every feature, no credit card required. You can upgrade to Basic, Pro, or Max anytime.",
+    },
+    {
+      q: "What happens when the trial ends?",
+      a: "Your account stays active: chats, data and settings remain available. To keep messaging your agents, choose a plan. There are no automatic charges, because the trial doesn't ask for a card.",
     },
     {
       q: "How does changing plans work?",

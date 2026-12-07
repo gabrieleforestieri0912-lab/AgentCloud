@@ -90,7 +90,7 @@ export const GENERIC_AGENT_SLUG = "assistant";
  *
  * La demo gira sul provider economico ed è un assaggio del prodotto: NON
  * consuma il pool (l'abbonato può usarla liberamente) ma, per chi non è
- * abbonato, conta nei suoi 5 messaggi gratuiti del giorno.
+ * abbonato, conta nei crediti della sua prova gratuita.
  */
 export const DEMO_AGENT_SLUG = "demo";
 

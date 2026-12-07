@@ -12,6 +12,7 @@ export default function SubscribePaywallModal({
  agentSlug,
  remaining,
  limit,
+ trial,
 }: {
  open: boolean;
  onClose: () => void;
@@ -20,6 +21,8 @@ export default function SubscribePaywallModal({
  /** Messaggi free rimasti e massimo del giorno (sale coi referral: es. 8). */
  remaining?: number;
  limit?: number;
+ /** Prova di 14 giorni dell'utente con account (null per gli ospiti). */
+ trial?: { expired: boolean } | null;
 }) {
  const { dict } = useLanguage();
 
@@ -36,15 +39,27 @@ export default function SubscribePaywallModal({
 
  if (!open) return null;
 
- const title = dict.paywallModal.title;
- const descTemplate = dict.paywallModal.description;
+ // Con un account il blocco arriva dalla prova: o sono passati i 14 giorni,
+ // o sono finiti i crediti. Gli ospiti vedono il testo della demo.
+ const pm = dict.paywallModal;
+ const title = trial
+ ? trial.expired
+ ? pm.trialEndedTitle
+ : pm.trialCreditsTitle
+ : pm.title;
+ const descTemplate = trial
+ ? trial.expired
+ ? pm.trialEndedDescription
+ : pm.trialCreditsDescription
+ : pm.description;
  const desc = descTemplate.replace("{agent}", agentName);
- const ctaSubscribe = dict.paywallModal.subscribe;
- const ctaView = dict.paywallModal.viewPlans;
+ const ctaSubscribe = trial ? pm.choosePlan : pm.subscribe;
+ const ctaView = pm.viewPlans;
 
- // Link to agent detail or marketplace: use /agents/[slug] for subscription
- const subscribeHref = `/agents/${agentSlug}`;
- const plansHref = `/marketplace`;
+ // Con la prova finita si sceglie un piano (/plans); per gli ospiti resta
+ // la pagina dell'agente.
+ const subscribeHref = trial ? "/plans" : `/agents/${agentSlug}`;
+ const plansHref = trial ? `/agents/${agentSlug}` : "/plans";
 
  return (
  <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-modal flex items-center justify-center p-4">
@@ -62,14 +77,14 @@ export default function SubscribePaywallModal({
  </div>
  <h3 className="text-lg font-bold text-[var(--ink)]">{title}</h3>
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{desc}</p>
+ {!trial?.expired && (
  <p className="mt-3 text-xs font-semibold text-amber-300">
- {dict.paywallModal.limitReached}
- {/* Anche qui il totale non è più sempre 5: con crediti referral
- il massimo giornaliero sale (es. 0/8). */}
+ {pm.limitReached}
  {typeof remaining === "number" && typeof limit === "number"
  ? ` • ${remaining}/${limit}`
- : " • 5/5"}
+ : ""}
  </p>
+ )}
  <div className="mt-6 flex flex-col gap-3">
  <Link
  href={subscribeHref}

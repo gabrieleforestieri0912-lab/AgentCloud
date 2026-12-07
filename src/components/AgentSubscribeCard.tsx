@@ -25,17 +25,33 @@ export default function AgentSubscribeCard({
  remaining,
  limit,
  resetAt,
+ trial,
 }: {
  agent: Agent;
  slug: string;
  remaining: number;
  limit: number;
  resetAt?: string | null;
+ /** Prova di 14 giorni (null per gli ospiti, che hanno la demo giornaliera). */
+ trial?: { endsAt: string; expired: boolean } | null;
 }) {
  const { dict } = useLanguage();
  const time = resetAt
  ? new Date(resetAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
  : "—";
+ const card = dict.chat.subscribeCard;
+ const line = trial
+ ? trial.expired
+ ? card.trialEnded
+ : t(card.trialActive, {
+ remaining,
+ limit,
+ date: new Date(trial.endsAt).toLocaleDateString(undefined, {
+ day: "numeric",
+ month: "short",
+ }),
+ })
+ : t(card.trial, { remaining, limit, time });
 
  return (
  <div className="flex w-full max-w-2xl min-w-0 items-center gap-3 rounded-2xl border border-line surface-glass-80 px-4 py-3 shadow-lg shadow-black/20 backdrop-blur-sm">
@@ -43,11 +59,11 @@ export default function AgentSubscribeCard({
  <div className="min-w-0 flex-1">
  <p className="break-words text-sm font-bold leading-tight text-[var(--ink)]">{agent.name}</p>
  <p className="mt-0.5 break-words text-xs font-semibold leading-tight text-[var(--ink-muted)]">
- {t(dict.chat.subscribeCard.trial, { remaining, limit, time })}
+ {line}
  </p>
  </div>
  <Link
- href={`/agents/${slug}`}
+ href={trial ? "/plans" : `/agents/${slug}`}
  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 sm:text-sm"
  >
  <Sparkles size={14} />

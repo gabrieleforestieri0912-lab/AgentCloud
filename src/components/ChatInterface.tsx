@@ -521,9 +521,12 @@ export default function ChatInterface({
  | {
  unlimited: false;
  remaining: number;
- /** Massimo del giorno: base (5) + eventuali crediti da referral. */
+ /** Crediti della prova (+ inviti) o messaggi del giorno per gli ospiti. */
  limit: number;
- resetAt: string;
+ /** Solo demo ospiti: prossimo reset a mezzanotte UTC. */
+ resetAt: string | null;
+ /** Prova di 14 giorni (null per gli ospiti). */
+ trial: { endsAt: string; expired: boolean } | null;
  /** Crediti extra ancora disponibili (0 = niente inviti validi). */
  bonusAvailable: number;
  bonusEarned: number;
@@ -564,7 +567,7 @@ export default function ChatInterface({
  return { ratio: budget.ratio, level: budget.level, text };
  })();
 
- // Budget giornaliero freemium (5/giorno per agente, reset a mezzanotte UTC)
+ // Piano gratuito (prova di 14 giorni, o demo giornaliera per gli ospiti)
  // e budget di token del piano: mostrati sopra l'input.
  //
  // L'agente è opzionale nella richiesta: senza agent il server risponde con
@@ -600,7 +603,11 @@ export default function ChatInterface({
  unlimited: false,
  remaining: data.remaining,
  limit: data.limit ?? 5,
- resetAt: data.resetAt,
+ resetAt: typeof data.resetAt === "string" ? data.resetAt : null,
+ trial:
+ data.trial && typeof data.trial.endsAt === "string"
+ ? { endsAt: data.trial.endsAt, expired: Boolean(data.trial.expired) }
+ : null,
  bonusAvailable: Number(data.bonus?.available) || 0,
  bonusEarned: Number(data.bonus?.earned) || 0,
  bonusPerReferral: Number(data.bonus?.perReferral) || 3,
@@ -619,8 +626,8 @@ export default function ChatInterface({
 
  /**
  * Copia il link di invito personale (/signup?ref=…): ogni persona che si
- * registra da quel link completando l'auth dà 3 messaggi extra al posto dei
- * 5 giornalieri (pool una tantum, vedi lib/billing/referral-bonus.ts).
+ * registra da quel link completando l'auth aggiunge messaggi alla prova
+ * gratuita (vedi lib/billing/free-usage.ts).
  */
  const copyInviteLink = useCallback(() => {
  if (!dailyLimit || dailyLimit.unlimited || !dailyLimit.inviteCode) return;
@@ -2797,7 +2804,11 @@ export default function ChatInterface({
  if (serverMessage) streamErrorMessage = serverMessage;
  if (code) streamErrorCode = code;
  // propagate paywall immediately
- if (code === "FREE_LIMIT_REACHED") {
+ if (
+ code === "FREE_LIMIT_REACHED" ||
+ code === "TRIAL_ENDED" ||
+ code === "TRIAL_CREDITS_USED"
+ ) {
  setPaywallSlug(agent?.slug ?? targetSlugs[0] ?? null);
  // Il limite è davvero finito: ricarica i numeri del budget
  // giornaliero. Senza questo tick il banner resterebbe con i
@@ -3792,6 +3803,7 @@ export default function ChatInterface({
  remaining={dailyLimit.remaining}
  limit={dailyLimit.limit}
  resetAt={dailyLimit.resetAt}
+ trial={dailyLimit.trial}
  />
  </div>
  )}
@@ -3911,8 +3923,21 @@ export default function ChatInterface({
  onDrop={attach.makeDrop(attachLabels)}
  >
  <div ref={composerDockRef} className="relative mx-auto max-w-4xl">
- {/* Budget giornaliero freemium sopra l'input, con ora locale del reset */}
- {dailyLimit && !dailyLimit.unlimited && limitSlug && (
+ {/* Piano gratuito sopra l'input: crediti e scadenza della prova,
+ o per gli ospiti i messaggi del giorno con l'ora del reset. */}
+ {dailyLimit && !dailyLimit.unlimited && limitSlug && dailyLimit.trial && !dailyLimit.trial.expired && (
+ <p className="mb-2 text-center text-[11px] font-semibold text-[var(--ink-faint)]">
+ {t(dict.chat.trialCounter, {
+ remaining: dailyLimit.remaining,
+ limit: dailyLimit.limit,
+ date: new Date(dailyLimit.trial.endsAt).toLocaleDateString(undefined, {
+ day: "numeric",
+ month: "short",
+ }),
+ })}
+ </p>
+ )}
+ {dailyLimit && !dailyLimit.unlimited && limitSlug && !dailyLimit.trial && (
  <p className="mb-2 text-center text-[11px] font-semibold text-[var(--ink-faint)]">
  {t(dict.chat.dailyLimit, {
  remaining: dailyLimit.remaining,
@@ -3935,24 +3960,22 @@ export default function ChatInterface({
  <div className="mb-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2">
  <div className="flex items-center justify-between gap-3">
  <p className="text-xs font-semibold text-amber-300">
- {dict.paywallModal.limitReached}
- {/* Il "5/5" non è più fisso: con crediti da referral il
- massimo del giorno sale (es. 8/8). */}
- {dailyLimit && !dailyLimit.unlimited
- ? ` — ${dailyLimit.remaining}/${dailyLimit.limit}`
- : ""}
+ {dailyLimit.trial?.expired
+ ? dict.chat.trialEnded
+ : `${dict.paywallModal.limitReached} — ${dailyLimit.remaining}/${dailyLimit.limit}`}
  </p>
  <button
  onClick={() => setPaywallSlug(limitSlug ?? paywallSlug)}
  className="shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-amber-400"
  >
- {dict.paywallModal.subscribe}
+ {dailyLimit.trial ? dict.paywallModal.choosePlan : dict.paywallModal.subscribe}
  </button>
  </div>
  {/* Invita amici: solo per chi ha un account (il bonus si
  accumula sul profilo) e un codice invito. */}
  {dailyLimit &&
  !dailyLimit.unlimited &&
+ !dailyLimit.trial?.expired &&
  dailyLimit.inviteCode &&
  accountEmail && (
  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-amber-500/20 pt-2">
@@ -4141,6 +4164,7 @@ export default function ChatInterface({
  agentSlug={paywallSlug}
  remaining={dailyLimit && !dailyLimit.unlimited ? dailyLimit.remaining : undefined}
  limit={dailyLimit && !dailyLimit.unlimited ? dailyLimit.limit : undefined}
+ trial={dailyLimit && !dailyLimit.unlimited ? dailyLimit.trial : null}
  />
  )}
  {chatSearchOpen && (

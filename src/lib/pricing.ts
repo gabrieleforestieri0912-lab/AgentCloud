@@ -47,6 +47,7 @@ export const PLANS: Plan[] = [
     ctaHref: "/signup",
     features: [
       "trial14Days",
+      "freeMessages",
       "allFeaturesIncluded",
       "noCardRequired",
       "cancelAnytime",

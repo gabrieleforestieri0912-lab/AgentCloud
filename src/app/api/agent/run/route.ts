@@ -34,11 +34,9 @@ import {
   createAgentNotification,
 } from "@/lib/agents/notifications";
 import {
-  FREE_MESSAGES_PER_DAY,
-  getFreeMessagesUsed,
   incrementAnonymousFreeCount,
 } from "@/lib/billing/free-limit";
-import { checkFreeUsage } from "@/lib/billing/free-usage";
+import { checkFreeUsage, freeUsageDeniedBody } from "@/lib/billing/free-usage";
 import { guestUsageCookie, readGuestUsed } from "@/lib/billing/guest-counter";
 import { extractConnectMarkers, requestedConnectProviders } from "@/lib/integrations";
 import { isMicrosoftTool as isMicrosoftToolName } from "@/lib/agents/microsoft-tools";
@@ -240,8 +238,8 @@ export async function POST(req: Request) {
   const check = await assertRunAllowed(userId, agentId, locale, isAdmin);
   const ipForFree = getClientIp(req);
 
-  // Freemium: 5 messaggi gratuiti AL GIORNO in totale (tutti gli agenti) per chi
-  // non ha abbonamento attivo. Admin e beta bypassano. Gli abbonati attivi non
+  // Piano gratuito per chi non ha abbonamento attivo: prova di 14 giorni per
+  // chi ha un account, demo giornaliera per gli ospiti. Admin e beta bypassano. Gli abbonati attivi non
   // passano da qui.
   //
   // `enforceFree` vive fuori dal blocco: serve anche dopo, per impostare il
@@ -269,12 +267,7 @@ export async function POST(req: Request) {
       });
       if (!free.allowed) {
         return Response.json(
-          {
-            error: apiErrorMessageForLocale(locale, "freeLimitReached"),
-            code: "FREE_LIMIT_REACHED",
-            remaining: 0,
-            limit: free.limit,
-          },
+          freeUsageDeniedBody(free, locale),
           { status: 402 },
         );
       }

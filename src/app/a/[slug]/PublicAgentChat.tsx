@@ -195,7 +195,12 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  if (data && typeof data.error === "string") message = data.error;
  if (data && typeof data.code === "string") code = data.code;
  } catch {}
- if (code === "FREE_LIMIT_REACHED") setPaywallOpen(true);
+ if (
+ code === "FREE_LIMIT_REACHED" ||
+ code === "TRIAL_ENDED" ||
+ code === "TRIAL_CREDITS_USED"
+ )
+ setPaywallOpen(true);
  updateLastAssistant((last) => ({
  ...last,
  content: `\n\n${message}`,

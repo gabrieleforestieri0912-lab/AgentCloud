@@ -14,8 +14,9 @@ import { resolveIsAdmin } from "@/lib/admin-access";
  *
  * Due limiti distinti, e la UI li deve mostrare insieme:
  *
- *  1. il LIMITE GIORNALIERO dei 5 messaggi, che vale solo per chi non ha
- *     abbonamento (admin e beta bypassano);
+ *  1. il PIANO GRATUITO di chi non ha abbonamento (admin e beta bypassano):
+ *     la prova di 14 giorni per chi ha un account, la demo giornaliera per
+ *     gli ospiti;
  *  2. il POOL DI TOKEN del piano, che vale per chi è abbonato: budget
  *     condiviso fra gli agenti del piano, misurato nel periodo di
  *     abbonamento.
@@ -24,7 +25,8 @@ import { resolveIsAdmin } from "@/lib/admin-access";
  *   - abbonato:   { unlimited: true, pool: {...}, exhausted: boolean }
  *     (`unlimited` = nessun limite di messaggi; il vincolo è il budget)
  *   - abbonato con budget finito: { unlimited: true, pool, exhausted: true, code }
- *   - non abbonato: { unlimited: false, used, remaining, limit, resetAt }
+ *   - non abbonato: { unlimited: false, used, remaining, limit, resetAt, trial, code }
+ *     (`trial` è null per gli ospiti; `resetAt` vale solo per la demo)
  *   - admin/beta:  { unlimited: true }
  */
 export async function GET(req: Request) {
@@ -95,10 +97,9 @@ export async function GET(req: Request) {
     );
   }
 
-  // Non abbonato: limite giornaliero, oggi 5 + eventuali crediti maturati con
-  // gli inviti (pool una tantum, vedi lib/billing/referral-bonus.ts). Si passa
-  // da checkFreeUsage perché è lo STESSO calcolo che decide l'402 sulle run:
-  // numero mostrato e numero enforced non possono discostarsi.
+  // Non abbonato: prova di 14 giorni (o demo giornaliera per gli ospiti). Si
+  // passa da checkFreeUsage perché è lo STESSO calcolo che decide il 402
+  // sulle run: numero mostrato e numero enforced non possono discostarsi.
   const ip = getClientIp(req);
   const usage = await checkFreeUsage(userId, { ip: ip ?? undefined });
   return NextResponse.json(
@@ -107,7 +108,9 @@ export async function GET(req: Request) {
       used: usage.used,
       remaining: usage.remaining,
       limit: usage.limit,
-      resetAt: getNextResetAt().toISOString(),
+      resetAt: usage.trial ? null : getNextResetAt().toISOString(),
+      trial: usage.trial,
+      code: usage.code,
       // Bonus e codice invito servono al banner paywall della chat: senza
       // inviti validi (o per gli ospiti) sono a zero/null e il banner non
       // mostra nulla di diverso da prima.

@@ -6,7 +6,7 @@ const it = {
       "Scrivi una richiesta: l'agente risponde subito, con dati reali.",
     placeholder: "Chiedi all'agente di creare un'attivita' che...",
     send: "Invia il messaggio",
-    disclaimer: "5 messaggi gratuiti al giorno. Nessuna carta richiesta.",
+    disclaimer: "Demo gratuita. Con un account hai 14 giorni di prova completa, senza carta.",
   },
   common: {
     comingSoon: "Prossimamente",
@@ -75,8 +75,9 @@ const it = {
     aiConnectionFailed:
       "Impossibile contattare il backend AI. Riprova più tardi.",
     internalServerError: "Errore interno del server",
-    freeLimitReached:
-      "Hai usato i 5 messaggi gratuiti di oggi. Ricorda: sono 5 in totale al giorno su tutti gli agenti — non 5 per agente. Si ricaricano a mezzanotte, oppure abbonati per conversazioni illimitate.",
+    freeLimitReached: "Hai usato i 5 messaggi gratuiti della demo di oggi. Crea un account gratuito per iniziare la prova di 14 giorni con tutte le funzioni, senza carta.",
+    trialEnded: "La tua prova gratuita di 14 giorni è finita. I tuoi dati e le chat restano qui: scegli un piano per continuare a scrivere agli agenti.",
+    trialCreditsUsed: "Hai usato tutti i {limit} crediti della prova gratuita. Scegli un piano per continuare a scrivere agli agenti.",
   },
 
   navbar: {
@@ -269,7 +270,7 @@ howItWorks: {
       },
       {
         title: "L’agente lavora per te",
-        desc: "Chiedi in chat e l’agente esegue: cerca prodotti, crea link al carrello, prenota appuntamenti, invia email. Provalo gratis con 5 messaggi al giorno in totale su tutti gli agenti.",
+        desc: "Chiedi in chat e l’agente esegue: cerca prodotti, crea link al carrello, prenota appuntamenti, invia email. Provalo gratis per 14 giorni, con tutte le funzioni.",
       },
       {
         title: "Gestisci tutto da un posto",
@@ -300,7 +301,7 @@ howItWorks: {
         desc: "{count} agenti in {cats} categorie. Configurazione guidata, prezzi chiari.",
         details: [
           "Catalogo con prezzi e casi d'uso per ogni agente",
-          "Prova gratuita con 5 messaggi al giorno in totale",
+          "Prova gratuita di 14 giorni, senza carta",
           "Abbonamento mensile, disdici quando vuoi",
         ],
         cta: "Sfoglia gli agenti",
@@ -709,8 +710,8 @@ cta: {
     customAgent: "Richiedi un agente su misura",
     points: [
       {
-        title: "5 messaggi gratis al giorno",
-        desc: "in totale su tutti gli agenti, ogni giorno",
+        title: "14 giorni di prova gratuita",
+        desc: "tutte le funzioni del piano Pro, senza carta",
       },
       {
         title: "Dati al sicuro",
@@ -741,7 +742,7 @@ cta: {
       },
       {
         q: "Come funzionano i crediti?",
-        a: "Il piano Free include 5 messaggi al giorno condivisi tra tutti gli agenti. I piani a pagamento (Basic, Pro, Max) includono un monte crediti mensile; quando finiscono puoi passare a un piano superiore.",
+        a: "Con la prova gratuita di 14 giorni hai 1.000 crediti (1 credito = 1 messaggio a un agente) e tutte le funzioni. I piani a pagamento (Basic, Pro, Max) includono un monte crediti mensile; quando finiscono puoi passare a un piano superiore.",
       },
       {
         q: "Come posso disdire e chiedere un rimborso?",
@@ -875,8 +876,12 @@ chat: {
     assistantName: "Assistente personale",
     multiAgents: "{count} agenti",
     dailyLimit: "{remaining}/{limit} gratuiti rimasti oggi · nuovi messaggi alle {time}",
+    trialCounter: "Prova gratuita: {remaining}/{limit} crediti rimasti · fino al {date}",
+    trialEnded: "Prova gratuita terminata",
     subscribeCard: {
       trial: "Prova gratuita: {remaining}/{limit} messaggi oggi · si resetta alle {time}",
+      trialActive: "Prova gratuita: {remaining}/{limit} crediti · fino al {date}",
+      trialEnded: "Prova gratuita terminata · scegli un piano per continuare",
       cta: "Abbonati",
     },
     referral: {
@@ -1355,7 +1360,7 @@ chat: {
     realTranscript: "Transcript reale",
     howItWorksLiveDesc: "ecco uno scambio tipico con strumenti e tempi",
     interactiveDemo: "Demo interattiva",
-    tryWithData: "Provalo con i tuoi dati — 5 messaggi gratuiti al giorno in totale",
+    tryWithData: "Provalo con i tuoi dati — 14 giorni gratis, senza carta",
     whyThisAgent: "Perché questo agente",
     whyBullets: [
       "Chat → azione diretta (carrello, booking, email) senza moduli.",
@@ -2610,22 +2615,27 @@ reasons: [
   demoLimitModal: {
     signInToContinue: "Accedi per continuare",
     signInToSend: "Accedi per inviare la domanda e continuare nella chat completa con tutti i tuoi agenti.",
-    demoLimitDesc: "Hai usato i 5 messaggi gratuiti di oggi. Accedi con il tuo account per continuare nella chat completa - la ritroverai già salvata, e i messaggi si ricaricano ogni giorno a mezzanotte.",
+    demoLimitDesc: "Hai usato i 5 messaggi gratuiti della demo di oggi. Accedi o crea un account per continuare nella chat completa: la ritroverai già salvata, e con l'account parte la prova gratuita di 14 giorni.",
     signIn: "Accedi",
     createAccount: "Crea account",
     continueAsGuest: "Continua come ospite",
     exploreDemo: "vedi la demo",
     messagesLeft: "messaggi rimasti",
     redirectNote: "Dopo l'accesso verrai reindirizzato a /chat con la conversazione salvata.",
-      usedFreeMessages: "Hai usato i 5 messaggi gratuiti di oggi. Accedi con il tuo account per continuare la conversazione nella chat completa — la ritroverai già salvata, e i messaggi si ricaricano ogni giorno a mezzanotte.",
+      usedFreeMessages: "Hai usato i 5 messaggi gratuiti della demo di oggi. Accedi o crea un account per continuare la conversazione nella chat completa: la ritroverai già salvata, e con l'account parte la prova gratuita di 14 giorni.",
   },
   paywallModal: {
     title: "Hai raggiunto il limite gratuito",
-    description: "Hai esaurito i 5 messaggi gratuiti di oggi, inclusi quelli con {agent}. Sono 5 in totale al giorno su tutti gli agenti — non 5 per agente — e si ricaricano a mezzanotte. Oppure abbonati per conversazioni illimitate e tutte le funzionalità.",
+    description: "Hai usato i 5 messaggi gratuiti della demo di oggi, inclusi quelli con {agent}. Crea un account gratuito per la prova di 14 giorni con tutte le funzioni, oppure scegli un piano.",
     subscribe: "Abbonati ora",
     viewPlans: "Vedi piani",
-    remaining: "{count}/5 messaggi gratuiti di oggi usati (in totale)",
+    remaining: "{count}/5 messaggi della demo di oggi usati",
     limitReached: "Limite gratuito raggiunto",
+    trialEndedTitle: "La prova gratuita è finita",
+    trialEndedDescription: "I 14 giorni di prova sono finiti. Chat, dati e impostazioni restano disponibili: scegli un piano per continuare a scrivere a {agent} e agli altri agenti.",
+    trialCreditsTitle: "Crediti della prova finiti",
+    trialCreditsDescription: "Hai usato tutti i crediti della prova gratuita. Scegli un piano per continuare a scrivere a {agent} e agli altri agenti.",
+    choosePlan: "Scegli un piano",
   },
   apiTokens: {
     title: "Token API per la CLI",
@@ -2647,7 +2657,7 @@ reasons: [
   },
   apiKeys: {
     title: "API keys per i tuoi progetti",
-    desc: "Integra i tuoi agenti in siti e app esterne via POST /api/v1/run. Nel codice specifichi il modello (slug): con abbonamento attivo vale la quota del piano, senza abbonamento valgono gli stessi 5 messaggi gratuiti al giorno della chat (contatore condiviso). Puoi limitare ogni key a un solo modello, e revocarla in qualsiasi momento.",
+    desc: "Integra i tuoi agenti in siti e app esterne via POST /api/v1/run. Nel codice specifichi il modello (slug): con abbonamento attivo vale la quota del piano, senza abbonamento vale la prova gratuita di 14 giorni (stessi crediti della chat). Puoi limitare ogni key a un solo modello, e revocarla in qualsiasi momento.",
     namePlaceholder: "Nome della key (es. Sito vetrina, CRM)",
     scopeLabel: "Modello (agente)",
     scopeAll: "Tutti i modelli posseduti",

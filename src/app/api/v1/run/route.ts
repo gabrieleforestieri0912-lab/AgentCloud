@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { assertRunAllowed } from "@/lib/billing/usage-tracking";
-import { checkFreeUsage } from "@/lib/billing/free-usage";
+import { checkFreeUsage, freeUsageDeniedBody } from "@/lib/billing/free-usage";
 import { getClientIp } from "@/lib/request-ip";
 import { resolveIsAdmin } from "@/lib/admin-access";
 import { getLocale } from "@/lib/i18n/locale";
@@ -22,8 +22,8 @@ import {
  *
  * Nel codice si specifica SEMPRE il modello (slug): il server verifica che
  * la key sia valida e che lo scope lo consenta. Con abbonamento attivo vale
- * la quota del piano; senza abbonamento valgono gli stessi 5 messaggi
- * gratuiti al giorno della chat (stesso contatore condiviso).
+ * la quota del piano; senza abbonamento vale la prova gratuita di 14 giorni
+ * (stessi crediti della chat, vedi lib/billing/free-usage.ts).
  *
  * Risposta: JSON { ok, agent, reply } oppure — con "stream": true — lo stesso
  * SSE di /api/agent/run. Le conferme umane dei tool distruttivi non sono
@@ -88,8 +88,8 @@ export async function POST(req: NextRequest) {
   }
 
   // Abbonamento: attivo → quota del piano. Senza abbonamento attivo la key
-  // NON viene rifiutata: vale lo stesso freemium della chat (5 messaggi al
-  // giorno in totale, stesso contatore condiviso). Solo gli altri blocchi
+  // NON viene rifiutata: vale la stessa prova gratuita della chat (stessi
+  // crediti, stesso contatore). Solo gli altri blocchi
   // (scaduto ma con piano, limiti mensili superati, …) tornano 402/429.
   const isAdmin = await resolveIsAdmin(cred.user);
   const check = await assertRunAllowed(cred.user.id, agent, locale, isAdmin);
@@ -108,13 +108,7 @@ export async function POST(req: NextRequest) {
       });
       if (!free.allowed) {
         return NextResponse.json(
-          {
-            ok: false,
-            code: "FREE_LIMIT_REACHED",
-            error: apiErrorMessageForLocale(locale, "freeLimitReached"),
-            remaining: 0,
-            limit: free.limit,
-          },
+          { ok: false, ...freeUsageDeniedBody(free, locale) },
           { status: 402 },
         );
       }

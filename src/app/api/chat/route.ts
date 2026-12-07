@@ -44,7 +44,7 @@ import { extractConnectMarkers, requestedConnectProviders } from "@/lib/integrat
 import { apiErrorMessage, apiErrorMessageForLocale } from "@/lib/i18n/api-errors";
 import { getClientIp } from "@/lib/request-ip";
 import { RATE_LIMIT_WINDOWS, rateLimit } from "@/lib/rate-limit";
-import { checkFreeUsage, consumeFreeUsage } from "@/lib/billing/free-usage";
+import { checkFreeUsage, consumeFreeUsage, freeUsageDeniedBody } from "@/lib/billing/free-usage";
 import { guestUsageCookie, readGuestUsed } from "@/lib/billing/guest-counter";
 import {
   assertPrimaryPoolAllowed,
@@ -276,11 +276,10 @@ export async function POST(req: Request) {
 
     // ── Piano gratuito: un solo contatore per tutta la piattaforma ─────────
     //
-    // Il freemium è 5 messaggi al giorno IN TOTALE: demo della home, chat
-    // generica e agenti contano sullo stesso contatore (è quello che la copy
-    // promette). Chi non è abbonato e ha finito i suoi 5 non può più scrivere
-    // da nessuna parte; chi è abbonato non ha limiti (il suo vincolo è il pool
-    // di token, vedi assertPrimaryPoolAllowed).
+    // Chi ha un account e non è abbonato è nella prova di 14 giorni (crediti
+    // contati su tutte le superfici); gli ospiti hanno la demo giornaliera.
+    // Finita la prova serve un piano. Chi è abbonato ha come vincolo il pool
+    // di token (vedi assertPrimaryPoolAllowed).
     const ip = getClientIp(req);
     const primaryPool = userId === "anonymous" ? null : await getPrimaryTokenPool(userId);
     const isSubscriber = Boolean(primaryPool);
@@ -296,12 +295,7 @@ export async function POST(req: Request) {
         // rifiutato: così il visitatore dietro una NAT non resta bloccato
         // dall'IP condiviso al tentativo successivo.
         return Response.json(
-          {
-            error: apiErrorMessageForLocale(locale, "freeLimitReached"),
-            code: "FREE_LIMIT_REACHED",
-            remaining: free.remaining,
-            limit: free.limit,
-          },
+          freeUsageDeniedBody(free, locale),
           {
             status: 402,
             headers: {

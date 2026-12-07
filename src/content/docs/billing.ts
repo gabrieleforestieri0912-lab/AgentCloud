@@ -6,7 +6,7 @@ const pricingRows = [
     FREE_TIER.name,
     `€${FREE_TIER.priceMonthly}/month`,
     String(FREE_TIER.includedAgents),
-    "5 free messages/day total",
+    "14-day trial · 1,000 credits",
     `${FREE_TIER.stores} store · ${FREE_TIER.channels.join(", ")}`,
   ],
   ...BILLING_PLANS.map((plan) => [
@@ -59,7 +59,7 @@ export const BILLING_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "The Free plan includes 5 messages per day total across agents. Basic, Pro, and Max include monthly credits; the available agents, channels, and store limits vary by plan.",
+        text: "The Free plan is a 14-day trial with every feature and 1,000 credits (1 credit = 1 message to an agent). When the trial ends your account, chats and settings stay available, and you need a plan to keep messaging agents. Basic, Pro, and Max include monthly credits; the available agents, channels, and store limits vary by plan.",
       },
       {
         type: "heading",

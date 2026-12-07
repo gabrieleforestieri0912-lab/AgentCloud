@@ -254,7 +254,7 @@ export default function DecorPreviewClient() {
               Testo bianco, fascio ciano dall&apos;alto, nodi collegati.
             </p>
             <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-xs font-bold text-brand-400">
-              5 messaggi gratis al giorno
+              14 giorni di prova gratuita
             </span>
           </div>
         </Panel>
