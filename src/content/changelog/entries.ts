@@ -2,46 +2,46 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
-    id: "2026-12-07-automate-from-chat-and-agent-controls",
+    id: "2026-12-07-free-trial-automations-and-dashboard",
     date: "December 7, 2026",
     isoDate: "2026-12-07",
-    title: "Automate From the Chat, Agent Controls, and One Place for Connections",
+    title: "A 14-Day Free Trial, Automations From the Chat, and a Clearer Dashboard",
     summary:
-      "Turn a chat into a recurring automation, use quick commands, decide how much each agent can do on its own, and manage every connected app from a single page.",
+      "Try everything free for 14 days, turn any chat into a recurring automation, decide how much each agent can do on its own, and see the results of your agents at a glance.",
     tags: ["New", "Improved", "Fixed"],
     showPopup: true,
     highlights: [
+      "A 14-day free trial with every feature and 1,000 credits, no card needed.",
       "Turn any chat into an automation from the + menu.",
-      "Set how much each agent can do on its own, with a spending cap per run.",
-      "Select text in a reply to ask about it in a side chat.",
+      "Approve or reject waiting actions right from the chat.",
     ],
     changes: [
       {
-        text: "Turn any chat into an automation from the + menu: run it every day, every Monday, or repeat what you just asked, with a preview of the next runs.",
+        text: "Every account without a plan now gets a 14-day free trial with every feature and 1,000 credits, no card needed. If you were already signed up, your trial starts today. When it ends, your chats, data and settings stay available, and a plan lets you keep messaging your agents.",
         tag: "New",
       },
       {
-        text: "Type / in the chat for quick commands: schedule a task, switch agent, connect an app, open your Business Brain or approvals, or stop a reply.",
+        text: "Turn any chat into an automation from the + menu, start from ready-made automation ideas for your industry, and type / for quick commands.",
         tag: "New",
       },
       {
-        text: "Each agent now has its own settings page: how much it can do on its own, which actions need your OK, a spending cap per run and which notifications you get.",
+        text: "Each agent has its own settings page with how much it can do on its own, which actions need your OK and a spending cap per run. A new Assistant tab sets your default agent, tone and reply language.",
         tag: "New",
       },
       {
-        text: "Business Brain and a new Costs and usage page are now in the menu, showing your plan usage, spend per agent and recent runs.",
+        text: "Approve or reject waiting actions right from the chat or the notification bell, see what your agents achieved in the new Results section, and run an automation on demand with Run now.",
         tag: "New",
       },
       {
-        text: "Select text in a reply and open a side chat to ask about that passage without cluttering the conversation, then bring the answer back with one click.",
-        tag: "New",
-      },
-      {
-        text: "All your connections, from built-in apps to MCP servers, now live on one Connections page.",
+        text: "A new pricing page compares every plan side by side, you can cancel or resume your subscription from the Subscriptions page, and setup now adapts to your type of business and ends with a personal automation plan.",
         tag: "Improved",
       },
       {
-        text: "Fixed some apps showing up twice in the list of apps you can connect.",
+        text: "Business Brain, Costs and usage and a single Connections page are in the menu, you can ask about selected text in a side chat, and agent names and categories now follow your language, with full Spanish, German and French translations.",
+        tag: "Improved",
+      },
+      {
+        text: "Chat replies no longer hang and recover on their own from temporary errors, the dashboard is faster and no longer scrolls sideways on laptops, and apps no longer show up twice in the list.",
         tag: "Fixed",
       },
     ],
