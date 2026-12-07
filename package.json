@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "lint:naming": "node check-naming.mjs",
     "eval": "vitest run --config vitest.eval.config.mts",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

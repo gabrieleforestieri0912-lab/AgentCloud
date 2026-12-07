@@ -1,0 +1,27 @@
+name: web
+
+# Web app (src/): typecheck, lint e test a ogni PR e a ogni push su main.
+# Le parti con un workflow proprio (cli/, desktop/, mobile/) restano fuori.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["cli/**", "desktop/**", "mobile/**", "docs/**", "**/*.md"]
+  pull_request:
+    paths-ignore: ["cli/**", "desktop/**", "mobile/**", "docs/**", "**/*.md"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: typecheck + lint + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # Fallisce sugli errori; i warning restano visibili nel log.
+      - run: npm run lint
+      - run: npm test

@@ -208,13 +208,13 @@ export async function delegateToAgent(
 
   // Registrazione del task sul run dell'ORCHESTRATORE (sul run di chi
   // delega, non sul child: la riga è un'istruzione che il padre dà).
-  const titolo = maskSecrets((args.title ?? instructions).trim().slice(0, 300));
+  const stepTitle = maskSecrets((args.title ?? instructions).trim().slice(0, 300));
   const { data: task, error: taskError } = await client
     .from("agent_tasks")
     .insert({
       run_id: run.id,
       tenant_id: run.user_id,
-      titolo: `→ ${agentSlug}: ${titolo}`,
+      titolo: `→ ${agentSlug}: ${stepTitle}`,
       assegnato_ad: agentSlug,
       dipende_da: [],
       stato: "pending",

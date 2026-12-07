@@ -23,7 +23,7 @@ import {
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AgentRunStepRow, AgentRunStepType } from "@/types/agents-db";
 
-const TIPO_ICON: Record<AgentRunStepType, React.ReactNode> = {
+const STEP_TYPE_ICON: Record<AgentRunStepType, React.ReactNode> = {
  llm: <Bot size={14} />,
  tool: <Wrench size={14} />,
  delegation: <Users size={14} />,
@@ -121,7 +121,7 @@ export default function RunReplay({
  <div className="mt-3 rounded-2xl border border-line surface-glass-60 p-5">
  <div className="flex flex-wrap items-center gap-2 text-xs">
  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/15 px-3 py-1 font-semibold text-brand-300">
- {TIPO_ICON[step.tipo]}
+ {STEP_TYPE_ICON[step.tipo]}
  {step.tipo}
  </span>
  {step.tool_name && (
