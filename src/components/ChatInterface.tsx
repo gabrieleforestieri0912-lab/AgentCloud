@@ -118,7 +118,7 @@ import {
  saveProjects,
  type Project,
 } from "@/lib/projects";
-import { getBrain, brainContextBlock } from "@/lib/business-brain";
+import { getBrain, brainContextBlock, fetchBrain } from "@/lib/business-brain";
 // Modalità Ghost (chat incognito): helper puri che decidono COSA si persiste.
 import {
  ephemeralConversationIds,
@@ -1002,6 +1002,12 @@ export default function ChatInterface({
  agentSlug: selectedAgentSlugs.find((s) => ownedAgentSlugs.includes(s)),
  });
  }
+
+ // Business Brain dell'account: copia locale aggiornata all'apertura, così
+ // la chat usa la versione salvata anche da un altro dispositivo.
+ useEffect(() => {
+ if (isAuthenticated) void fetchBrain("default");
+ }, [isAuthenticated]);
 
  // ── Comandi "/" ───────────────────────────────────────────────────────
  // Avviso breve sotto il menu dei comandi (es. "nessuna risposta da fermare").
@@ -2588,7 +2594,10 @@ export default function ChatInterface({
  ? projectsRef.current.find((p) => p.id === convForSend.projectId)
  : undefined;
  const projBlock = projectContextBlock(projForSend);
- const brainBlock = brainContextBlock(projForSend ? getBrain(projForSend.id) : null);
+ // Brain del progetto se c'è, altrimenti quello dell'account ("default").
+ const brainBlock = brainContextBlock(
+ (projForSend ? getBrain(projForSend.id) : null) ?? getBrain("default"),
+ );
  const combined = [projBlock, brainBlock].filter(Boolean).join("\n\n");
  const apiText = combined ? `${combined}\n\n${baseText}` : baseText;
  const visionText = buildVisionText(apiText, hasImages);

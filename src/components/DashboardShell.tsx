@@ -20,6 +20,8 @@ import {
  ShieldCheck,
  Activity,
  PanelLeftClose,
+ Brain,
+ Coins,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import SidebarAccount from "./SidebarAccount";
@@ -91,6 +93,8 @@ export default function DashboardShell({
  { href: "/dashboard/schedules", label: ds.navSchedules, icon: CalendarClock },
  { href: "/dashboard/runs", label: ds.navRuns, icon: Activity },
  { href: "/dashboard/approvals", label: ds.navApprovals, icon: ShieldCheck },
+ { href: "/dashboard/brain", label: ds.navBrain, icon: Brain },
+ { href: "/dashboard/costs", label: ds.navCosts, icon: Coins },
  { href: "/agents", label: ds.navMarketplace, icon: Store },
  { href: "/cart", label: ds.navCart, icon: ShoppingCart },
  { href: "/dashboard/subscriptions", label: ds.navSubscriptions, icon: CreditCard },

@@ -34,13 +34,17 @@ function writeAll(map: Record<string, BusinessBrain>) {
   } catch {}
 }
 
+/**
+ * Brain del progetto letto dall'account (con copia locale come cache per la
+ * chat). Se il server non risponde resta la copia locale.
+ */
 export async function fetchBrain(projectId: string): Promise<BusinessBrain | null> {
   try {
     const res = await fetch(`/api/business-brain?project=${encodeURIComponent(projectId)}`);
     if (!res.ok) return getBrain(projectId);
     const data = await res.json();
     if (!data) return getBrain(projectId);
-    return {
+    const brain: BusinessBrain = {
       id: data.id,
       projectId: data.project_id,
       brandName: data.brand_name ?? "",
@@ -51,20 +55,28 @@ export async function fetchBrain(projectId: string): Promise<BusinessBrain | nul
       assets: data.assets ?? [],
       updatedAt: data.updated_at,
     };
+    const all = readAll();
+    all[projectId] = brain;
+    writeAll(all);
+    return brain;
   } catch {
     return getBrain(projectId);
   }
 }
 
-export async function persistBrain(brain: BusinessBrain): Promise<void> {
+/** Salva sull'account e in locale. `true` se il server ha confermato. */
+export async function persistBrain(brain: BusinessBrain): Promise<boolean> {
+  saveBrain(brain);
   try {
-    await fetch("/api/business-brain", {
+    const res = await fetch("/api/business-brain", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ projectId: brain.projectId, brandName: brain.brandName, toneOfVoice: brain.toneOfVoice, offer: brain.offer, targetAudience: brain.targetAudience, decisions: brain.decisions, assets: brain.assets }),
     });
-  } catch {}
-  saveBrain(brain);
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 export function getBrain(projectId: string): BusinessBrain | null {
