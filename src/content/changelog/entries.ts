@@ -2,6 +2,51 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-07-automate-from-chat-and-agent-controls",
+    date: "December 7, 2026",
+    isoDate: "2026-12-07",
+    title: "Automate From the Chat, Agent Controls, and One Place for Connections",
+    summary:
+      "Turn a chat into a recurring automation, use quick commands, decide how much each agent can do on its own, and manage every connected app from a single page.",
+    tags: ["New", "Improved", "Fixed"],
+    showPopup: true,
+    highlights: [
+      "Turn any chat into an automation from the + menu.",
+      "Set how much each agent can do on its own, with a spending cap per run.",
+      "Select text in a reply to ask about it in a side chat.",
+    ],
+    changes: [
+      {
+        text: "Turn any chat into an automation from the + menu: run it every day, every Monday, or repeat what you just asked, with a preview of the next runs.",
+        tag: "New",
+      },
+      {
+        text: "Type / in the chat for quick commands: schedule a task, switch agent, connect an app, open your Business Brain or approvals, or stop a reply.",
+        tag: "New",
+      },
+      {
+        text: "Each agent now has its own settings page: how much it can do on its own, which actions need your OK, a spending cap per run and which notifications you get.",
+        tag: "New",
+      },
+      {
+        text: "Business Brain and a new Costs and usage page are now in the menu, showing your plan usage, spend per agent and recent runs.",
+        tag: "New",
+      },
+      {
+        text: "Select text in a reply and open a side chat to ask about that passage without cluttering the conversation, then bring the answer back with one click.",
+        tag: "New",
+      },
+      {
+        text: "All your connections, from built-in apps to MCP servers, now live on one Connections page.",
+        tag: "Improved",
+      },
+      {
+        text: "Fixed some apps showing up twice in the list of apps you can connect.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-11-25-setup-on-your-schedule",
     date: "November 25, 2026",
     isoDate: "2026-11-25",
