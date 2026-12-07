@@ -170,6 +170,20 @@ import { useGhostMode } from "./GhostModeProvider";
 import GhostModeButton from "./GhostModeButton";
 import GhostConfirmDialog from "./GhostConfirmDialog";
 
+import {
+ extractCartSlugs,
+ extractDisconnectedProviders,
+ formatRelativeTime,
+ formatTime,
+ generateId,
+ getConvTitle,
+ lastAgentSlugFor,
+ stripCartMarkers,
+ stripDisconnectedMarkers,
+ type LocalConversation,
+ type LocalMessage,
+} from "./chat/chat-model";
+
 /** Icona e tinta dei tre tipi artefatto (vista Artefatti). */
 const ARTIFACT_CREATE_ICON: Record<ArtifactCreateKind, { Icon: typeof FileText; tint: string }> = {
  document: { Icon: FileText, tint: "bg-[#2e9bf7]/15 text-[#7cc0fb]" },
@@ -177,162 +191,6 @@ const ARTIFACT_CREATE_ICON: Record<ArtifactCreateKind, { Icon: typeof FileText; 
  design: { Icon: Palette, tint: "bg-[#8b5cf6]/15 text-[#c4b5fd]" },
 };
 
-type LocalMessage = {
- id: string;
- role: "user" | "assistant" | "system";
- content: string;
- created_at: string;
- // True per le bolle dell'assistente che contengono un errore invece di una
- // risposta AI; la UI mostra allora un link di contatto sotto il messaggio.
- error?: boolean;
- attachments?: Pick<ChatAttachment, "id" | "name" | "kind" | "previewUrl">[];
- // File prodotti dal modello (blocco <agentcloud_file>): qui vivono le
- // versioni, così card e anteprima restano disponibili dopo il reload.
- files?: ChatFileRecord[];
- // Agente che ha prodotto la bolla (assente per l'assistente generico):
- // serve a mostrare avatar e nome corretti anche dopo un reload.
- // Per i divisori di sistema (systemKind "agent-switch") è l'agente di
- // destinazione (assente = assistente generico).
- agentSlug?: string;
- agentName?: string;
- // Divisore di sistema dentro la stessa conversazione (es. cambio agente):
- // non va mai inviato alle API, solo renderizzato come avviso visivo.
- systemKind?: "agent-switch";
- // Cambio agente: da dove si proviene (per il testo "da X a Y").
- switchFromSlug?: string;
-  // Connettore che richiede riautenticazione (token OAuth scaduto/revocato):
-  // la UI mostra un banner con pulsante Ricollega.
-  reauthProvider?: string;
- switchFromName?: string;
- // Divisore di ENTRATA in collaborazione ("+" nel selettore): cambia solo
- // la frase di accompagnamento, il layout resta quello del cambio.
- addedAgent?: boolean;
- // Traccia operativa dell'esecuzione (task, strumenti, approvazioni):
- // deriva dagli eventi SSE, mai dal ragionamento del modello.
- activity?: AgentStep[];
-};
-
-type LocalConversation = {
- id: string;
- title: string;
- messages: LocalMessage[];
- created_at: string;
- agentSlugs?: string[];
- archived_at?: string;
- deleted_at?: string;
- // Token del link di condivisione in sola lettura (se creato): vive qui così
- // sopravvive al reload e la revoca resta a un click dal menu conversazione.
- shareToken?: string;
- // Progetto di appartenenza (organizzazione locale, come i Projects di Claude).
- projectId?: string;
- // Chat fissata in cima all'elenco della sidebar: persistente insieme alla
- // conversazione, le fissate precedono sempre le altre a parità di ordine.
- pinned?: boolean;
- // Chat fantasma (modalità incognito): questa conversazione vive solo in
- // memoria. NON viene mai scritta in localStorage, non viene inviata al
- // backend per essere conservata e non genera notifiche né log.
- ephemeral?: boolean;
-};
-
-/**
- * Ultimo agente usato in una conversazione: quello dell'ultima bolla prodotta
- * (o dell'ultimo divisore di cambio agente). Le bolle utente e quelle
- * dell'assistente generico non hanno `agentSlug`, quindi il ciclo parte dalla
- * fine e prende il primo che ne ha uno. In una chat ancora vuota torna
- * l'agente selezionato, che è comunque quello che risponderà per primo.
- */
-function lastAgentSlugFor(conv: LocalConversation): string | undefined {
- for (let i = conv.messages.length - 1; i >= 0; i--) {
- const slug = conv.messages[i]?.agentSlug;
- if (slug) return slug;
- }
- return conv.agentSlugs?.[0];
-}
-
-function formatTime(dateStr: string) {
- return new Date(dateStr).toLocaleTimeString([], {
- hour: "2-digit",
- minute: "2-digit",
- });
-}
-
-/**
- * Tempo relativo per il piè di pagina dei messaggi AI ("30 minuti fa").
- * Dopo una settimana torna all'ora esatta: "12 giorni fa" non dice nulla di
- * utile. Intl.RelativeTimeFormat usa la lingua dell'interfaccia, quindi le
- * stesse parole dell'esempio ("30 minuti fa") senza dizionari ad hoc.
- */
-function formatRelativeTime(dateStr: string, loc: string) {
- const then = new Date(dateStr).getTime();
- if (!Number.isFinite(then)) return formatTime(dateStr);
- const minutes = Math.floor((Date.now() - then) / 60000);
- try {
- const rtf = new Intl.RelativeTimeFormat(loc, { numeric: "auto" });
- if (minutes < 1) return rtf.format(0, "minute");
- if (minutes < 60) return rtf.format(-minutes, "minute");
- const hours = Math.floor(minutes / 60);
- if (hours < 24) return rtf.format(-hours, "hour");
- const days = Math.floor(hours / 24);
- if (days < 7) return rtf.format(-days, "day");
- } catch {
- // Locale non supportato dal runtime: sotto si ricade sull'ora esatta.
- }
- return formatTime(dateStr);
-}
-
-function extractCartSlugs(text: string): string[] {
- const slugs: string[] = [];
- const markerRe = /\[\[CART:([a-zA-Z0-9_\-]+)\]\]/g;
- let m: RegExpExecArray | null;
- while ((m = markerRe.exec(text)) !== null) {
- if (m[1] && !slugs.includes(m[1].toLowerCase())) slugs.push(m[1].toLowerCase());
- }
- const jsonRe = /"type"\s*:\s*"cart_added"[^}]*"agent_slug"\s*:\s*"([^"]+)"/g;
- while ((m = jsonRe.exec(text)) !== null) {
- if (m[1] && !slugs.includes(m[1].toLowerCase())) slugs.push(m[1].toLowerCase());
- }
- return slugs;
-}
-
-function stripCartMarkers(text: string): string {
- return text
- .replace(/\[\[CART:[a-zA-Z0-9_\-]+\]\]/g, "")
- .replace(/\{"type":"cart_added"[^}]+\}/g, "")
- .trim();
-}
-
-function extractDisconnectedProviders(text: string): string[] {
- const providers: string[] = [];
- const markerRe = /\[\[DISCONNECTED:([a-zA-Z0-9_\-]+)\]\]/g;
- let m: RegExpExecArray | null;
- while ((m = markerRe.exec(text)) !== null) {
- if (m[1] && !providers.includes(m[1].toLowerCase())) providers.push(m[1].toLowerCase());
- }
- const jsonRe = /"type"\s*:\s*"integration_disconnected"[^}]*"provider"\s*:\s*"([^"]+)"/g;
- while ((m = jsonRe.exec(text)) !== null) {
- if (m[1] && !providers.includes(m[1].toLowerCase())) providers.push(m[1].toLowerCase());
- }
- return providers;
-}
-
-function stripDisconnectedMarkers(text: string): string {
- return text
- .replace(/\[\[DISCONNECTED:[a-zA-Z0-9_\-]+\]\]/g, "")
- .replace(/\{"type":"integration_disconnected"[^}]+\}/g, "")
- .trim();
-}
-
-function getConvTitle(messages: LocalMessage[], fallback: string): string {
- const first = messages.find((m) => m.role === "user");
- if (!first) return fallback;
- return first.content.length > 36
- ? first.content.substring(0, 36) + "..."
- : first.content;
-}
-
-function generateId() {
- return Math.random().toString(36).substring(2, 15);
-}
 
 /**
  * Quanto della conversazione deve uscire dalla vista prima di mostrare

@@ -1,0 +1,78 @@
+import { describe, expect, it } from "vitest";
+import {
+  extractCartSlugs,
+  extractDisconnectedProviders,
+  getConvTitle,
+  lastAgentSlugFor,
+  stripCartMarkers,
+  stripDisconnectedMarkers,
+  type LocalConversation,
+  type LocalMessage,
+} from "./chat-model";
+
+const msg = (over: Partial<LocalMessage>): LocalMessage => ({
+  id: "m",
+  role: "user",
+  content: "",
+  created_at: "2026-01-01T00:00:00Z",
+  ...over,
+});
+
+describe("marcatori carrello", () => {
+  it("estrae gli slug dai marcatori e dal JSON, senza duplicati e in minuscolo", () => {
+    const text =
+      'Fatto [[CART:Shopify-Agent]] e [[CART:shopify-agent]] {"type":"cart_added","agent_slug":"lead-capture"}';
+    expect(extractCartSlugs(text)).toEqual(["shopify-agent", "lead-capture"]);
+  });
+
+  it("rimuove i marcatori dal testo mostrato", () => {
+    expect(stripCartMarkers('Ok [[CART:a]] {"type":"cart_added","agent_slug":"b"}')).toBe("Ok");
+  });
+});
+
+describe("marcatori connettori scollegati", () => {
+  it("estrae i provider dai marcatori e dal JSON", () => {
+    const text = '[[DISCONNECTED:Gmail]] {"type":"integration_disconnected","provider":"slack"}';
+    expect(extractDisconnectedProviders(text)).toEqual(["gmail", "slack"]);
+  });
+
+  it("rimuove i marcatori dal testo mostrato", () => {
+    expect(stripDisconnectedMarkers("Ricollega [[DISCONNECTED:gmail]]")).toBe("Ricollega");
+  });
+});
+
+describe("getConvTitle", () => {
+  it("usa il primo messaggio utente, troncato a 36 caratteri", () => {
+    const long = "a".repeat(40);
+    expect(getConvTitle([msg({ role: "assistant", content: "x" }), msg({ content: long })], "Nuova")).toBe(
+      "a".repeat(36) + "...",
+    );
+  });
+
+  it("ricade sul fallback senza messaggi utente", () => {
+    expect(getConvTitle([], "Nuova chat")).toBe("Nuova chat");
+  });
+});
+
+describe("lastAgentSlugFor", () => {
+  const conv = (messages: LocalMessage[], agentSlugs?: string[]): LocalConversation => ({
+    id: "c",
+    title: "t",
+    created_at: "2026-01-01T00:00:00Z",
+    messages,
+    agentSlugs,
+  });
+
+  it("prende l'agente dell'ultima bolla che ne ha uno", () => {
+    const c = conv([
+      msg({ role: "assistant", agentSlug: "a" }),
+      msg({ role: "assistant", agentSlug: "b" }),
+      msg({ role: "user" }),
+    ]);
+    expect(lastAgentSlugFor(c)).toBe("b");
+  });
+
+  it("in una chat vuota torna l'agente selezionato", () => {
+    expect(lastAgentSlugFor(conv([], ["seller"]))).toBe("seller");
+  });
+});
