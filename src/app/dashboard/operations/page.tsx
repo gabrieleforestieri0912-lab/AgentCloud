@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { listTasks, addTask, moveTask, type Task, type TaskStatus } from "@/lib/tasks";
+import { use, useMemo, useState } from "react";
+import { TASKS_STORAGE_KEY, listTasks, addTask, moveTask, type TaskStatus } from "@/lib/tasks";
 import { opsDict, getOpsLocale } from "@/lib/i18n/operations";
+import { useLocalStorageRaw } from "@/hooks/useLocalStorageRaw";
 
-export default function OperationsPage() {
-  const [projectId, setProjectId] = useState("default");
-  const [tasks, setTasks] = useState<Task[]>([]);
+type PageProps = { searchParams: Promise<{ project?: string | string[] }> };
+
+export default function OperationsPage({ searchParams }: PageProps) {
+  const { project } = use(searchParams);
+  const projectId = (typeof project === "string" && project) || "default";
+  // addTask/moveTask notificano la scrittura: la lista si ricalcola da sola.
+  const raw = useLocalStorageRaw(TASKS_STORAGE_KEY);
+  const tasks = useMemo(() => (raw === null ? [] : listTasks(projectId)), [raw, projectId]);
   const [title, setTitle] = useState("");
   const t = opsDict[getOpsLocale()];
   const COLS: { key: TaskStatus; label: string }[] = [
@@ -16,18 +22,10 @@ export default function OperationsPage() {
     { key: "done", label: t.done },
   ];
 
-  const refresh = () => setTasks(listTasks(projectId));
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("project") || "default";
-    setProjectId(id);
-  }, []);
-  useEffect(() => { refresh(); }, [projectId]);
-
   const onAdd = () => {
     if (!title.trim()) return;
     addTask(projectId, title);
     setTitle("");
-    refresh();
   };
 
   return (
@@ -47,7 +45,7 @@ export default function OperationsPage() {
                   <p className="text-sm">{t.title}</p>
                   <div className="flex gap-1 mt-2">
                     {COLS.filter((c) => c.key !== t.status).map((c) => (
-                      <button key={c.key} className="text-xs px-2 py-1 border rounded" onClick={() => { moveTask(t.id, c.key); refresh(); }}>
+                      <button key={c.key} className="text-xs px-2 py-1 border rounded" onClick={() => moveTask(t.id, c.key)}>
                         → {c.label}
                       </button>
                     ))}

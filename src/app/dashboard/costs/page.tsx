@@ -1,20 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getBalance, listEntries, type LedgerEntry } from "@/lib/credit-ledger";
+import { use, useMemo } from "react";
+import { CREDIT_LEDGER_STORAGE_KEY, listEntries } from "@/lib/credit-ledger";
 import { costsDict, getCostsLocale } from "@/lib/i18n/costs";
+import { useLocalStorageRaw } from "@/hooks/useLocalStorageRaw";
 
-export default function CostsPage() {
-  const [projectId, setProjectId] = useState("default");
-  const [entries, setEntries] = useState<LedgerEntry[]>([]);
+/** Saldo iniziale quando il progetto non ha ancora movimenti. */
+const STARTING_BALANCE = 500;
+
+type PageProps = { searchParams: Promise<{ project?: string | string[] }> };
+
+export default function CostsPage({ searchParams }: PageProps) {
+  const { project } = use(searchParams);
+  const projectId = (typeof project === "string" && project) || "default";
+  const raw = useLocalStorageRaw(CREDIT_LEDGER_STORAGE_KEY);
+  const entries = useMemo(
+    () => (raw === null ? [] : listEntries(projectId)),
+    [raw, projectId],
+  );
   const t = costsDict[getCostsLocale()];
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("project") || "default";
-    setProjectId(id);
-    setEntries(listEntries(id));
-  }, []);
-
-  const balance = getBalance(projectId);
+  // Derivato dalle stesse voci mostrate: identico tra server e client.
+  const balance = entries.length ? entries[entries.length - 1].balanceAfter : STARTING_BALANCE;
 
   return (
     <main className="p-6 max-w-3xl mx-auto">
@@ -27,7 +33,7 @@ export default function CostsPage() {
             <th className="text-left p-2">{t.reason}</th>
             <th className="text-left p-2">{t.agent}</th>
             <th className="text-right p-2">{t.delta}</th>
-            <th className="text-right p-2">Saldo</th>
+            <th className="text-right p-2">{t.balance}</th>
           </tr>
         </thead>
         <tbody>

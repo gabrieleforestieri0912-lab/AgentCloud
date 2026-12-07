@@ -1,28 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getBrain, saveBrain, createBrain, type BusinessBrain } from "@/lib/business-brain";
+import { use, useMemo, useState } from "react";
+import {
+  BUSINESS_BRAIN_STORAGE_KEY,
+  getBrain,
+  saveBrain,
+  createBrain,
+  type BusinessBrain,
+} from "@/lib/business-brain";
 import { brainDict, getBrainLocale } from "@/lib/i18n/brain";
+import { useLocalStorageRaw } from "@/hooks/useLocalStorageRaw";
 
-export default function BusinessBrainPage() {
-  const [projectId, setProjectId] = useState("");
-  const [brain, setBrain] = useState<BusinessBrain | null>(null);
+type PageProps = { searchParams: Promise<{ project?: string | string[] }> };
+
+export default function BusinessBrainPage({ searchParams }: PageProps) {
+  const { project } = use(searchParams);
+  const projectId = (typeof project === "string" && project) || "default";
+  const raw = useLocalStorageRaw(BUSINESS_BRAIN_STORAGE_KEY);
+  // Brain salvato (o vuoto) per il progetto; `draft` contiene le modifiche
+  // non ancora salvate e ha la precedenza.
+  const stored = useMemo(
+    () => (raw === null ? null : getBrain(projectId)) ?? createBrain(projectId),
+    [raw, projectId],
+  );
+  const [draft, setDraft] = useState<BusinessBrain | null>(null);
   const [saved, setSaved] = useState(false);
+  const brain = draft ?? stored;
   const locale = getBrainLocale();
   const t = brainDict[locale];
 
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("project") || "default";
-    setProjectId(id);
-    setBrain(getBrain(id) ?? createBrain(id));
-  }, []);
-
-  if (!brain) return null;
-
-  const update = (patch: Partial<BusinessBrain>) => setBrain({ ...brain, ...patch });
+  const update = (patch: Partial<BusinessBrain>) => setDraft({ ...brain, ...patch });
 
   const onSave = () => {
     saveBrain(brain);
+    setDraft(null);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };

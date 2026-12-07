@@ -1,3 +1,5 @@
+import { notifyLocalStore } from "@/lib/local-store";
+
 export type TaskStatus = "todo" | "in_progress" | "review" | "done";
 export type Task = {
   id: string;
@@ -9,12 +11,12 @@ export type Task = {
   updatedAt: string;
 };
 
-const KEY = "agentcloud_tasks_v1";
+export const TASKS_STORAGE_KEY = "agentcloud_tasks_v1";
 
 function readAll(): Task[] {
   try {
     if (typeof window === "undefined" || !window.localStorage) return [];
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(TASKS_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -25,7 +27,8 @@ function readAll(): Task[] {
 function writeAll(tasks: Task[]) {
   try {
     if (typeof window === "undefined" || !window.localStorage) return;
-    window.localStorage.setItem(KEY, JSON.stringify(tasks));
+    window.localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+    notifyLocalStore();
   } catch {}
 }
 

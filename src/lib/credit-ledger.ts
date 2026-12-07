@@ -1,3 +1,5 @@
+import { notifyLocalStore } from "@/lib/local-store";
+
 export type LedgerEntry = {
   id: string;
   projectId: string;
@@ -8,12 +10,12 @@ export type LedgerEntry = {
   createdAt: string;
 };
 
-const KEY = "agentcloud_credit_ledger_v1";
+export const CREDIT_LEDGER_STORAGE_KEY = "agentcloud_credit_ledger_v1";
 
 function readAll(): LedgerEntry[] {
   try {
     if (typeof window === "undefined" || !window.localStorage) return [];
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(CREDIT_LEDGER_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -24,7 +26,8 @@ function readAll(): LedgerEntry[] {
 function writeAll(entries: LedgerEntry[]) {
   try {
     if (typeof window === "undefined" || !window.localStorage) return;
-    window.localStorage.setItem(KEY, JSON.stringify(entries));
+    window.localStorage.setItem(CREDIT_LEDGER_STORAGE_KEY, JSON.stringify(entries));
+    notifyLocalStore();
   } catch {}
 }
 
