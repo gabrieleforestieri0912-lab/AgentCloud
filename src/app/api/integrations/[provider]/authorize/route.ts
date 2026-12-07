@@ -101,12 +101,12 @@ export async function GET(
   }
 
   const returnParam = req.nextUrl.searchParams.get("returnTo");
-  const returnTo = returnParam && isSafeRedirectPath(returnParam) ? returnParam : "/dashboard/integrations";
+  const returnTo = returnParam && isSafeRedirectPath(returnParam) ? returnParam : "/dashboard/connections";
 
   const user = await getSessionUser();
   if (!user) {
     const loginUrl = new URL("/login", req.url);
-    loginUrl.searchParams.set("next", `/api/integrations/${provider}/authorize${returnTo !== "/dashboard/integrations" ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`);
+    loginUrl.searchParams.set("next", `/api/integrations/${provider}/authorize${returnTo !== "/dashboard/connections" ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`);
     return NextResponse.redirect(loginUrl);
   }
   const tenantId = user.id;

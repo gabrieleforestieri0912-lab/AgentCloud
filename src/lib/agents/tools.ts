@@ -3693,7 +3693,7 @@ export async function executeTool(
       try {
         const { createAdminClient } = await import("@/lib/supabase/admin");
         const admin = createAdminClient();
-        if (!admin) return "integration_disconnect failed: database unavailable. Tell the user to disconnect from /dashboard/integrations.";
+        if (!admin) return "integration_disconnect failed: database unavailable. Tell the user to disconnect from /dashboard/connections.";
         // Revoca best-effort lato provider (come la route /disconnect): fallimenti ignorati.
         try {
           const { getProvider } = await import("@/lib/integrations/registry");
@@ -3756,7 +3756,7 @@ export async function executeTool(
           } catch { /* non-fatal */ }
         }
         if (deleted === 0) {
-          return `integration_disconnect: no active "${finalProvider}" connection found for this user. Tell them it's already disconnected — they can verify in /dashboard/integrations.`;
+          return `integration_disconnect: no active "${finalProvider}" connection found for this user. Tell them it's already disconnected — they can verify in /dashboard/connections.`;
         }
         return JSON.stringify({
           type: "integration_disconnected",

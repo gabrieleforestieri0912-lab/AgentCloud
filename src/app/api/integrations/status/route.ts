@@ -6,7 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
  * GET /api/integrations/status
  * Returns all tenant_integrations for the current tenant (generic providers).
  * Used by agent pages and deploy flows to show "already connected" when
- * the user configured the provider via /dashboard/integrations.
+ * the user configured the provider via /dashboard/connections.
  */
 export async function GET(req: NextRequest) {
   const user = await getSessionUser();

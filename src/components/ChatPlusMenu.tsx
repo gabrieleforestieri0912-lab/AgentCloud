@@ -548,7 +548,7 @@ export default function ChatPlusMenu({
  label: c.label,
  icon: <Plug size={15} />,
  onSelect: () => {
- window.location.href = "/dashboard/integrations";
+ window.location.href = "/dashboard/connections";
  },
  }))
  : [
@@ -567,7 +567,7 @@ export default function ChatPlusMenu({
  label: labels.manageConnectors,
  icon: <Plug size={15} />,
  onSelect: () => {
- window.location.href = "/dashboard/integrations";
+ window.location.href = "/dashboard/connections";
  },
  },
  ],

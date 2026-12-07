@@ -2355,6 +2355,7 @@ chat: {
     navApprovals: "Approvals",
     navBrain: "Business Brain",
     navCosts: "Costs and usage",
+    navConnections: "Connections",
     navRuns: "Mission Control",
     mobileTitle: "Dashboard",
   },
@@ -2498,12 +2499,12 @@ chat: {
   },
   agentIntegrations: {
     integrations: "Integrations",
-    connectToolsDesc: "Connect your tools - if already connected from /dashboard/integrations they show as connected",
+    connectToolsDesc: "Connect your tools - if already connected from /dashboard/connections they show as connected",
     connected: "Connected",
     manage: "Manage",
     connect: "Connect",
-    configNote: "Configure either here (agent page) or from /dashboard/integrations - same link. If you subscribe, the agent shows already connected.",
-      configureNote: "Configure either here (agent page) or from /dashboard/integrations — same link. If you subscribe, the agent shows already connected.",
+    configNote: "Configure either here (agent page) or from /dashboard/connections - same link. If you subscribe, the agent shows already connected.",
+      configureNote: "Configure either here (agent page) or from /dashboard/connections — same link. If you subscribe, the agent shows already connected.",
   },
   integrationsGrid: {
     comingSoon: "Coming soon",

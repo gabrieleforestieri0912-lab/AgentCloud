@@ -55,7 +55,7 @@ export function mcpCallbackUrl(reqUrl: string): string {
 }
 
 /** Dove l'utente torna dopo la connessione (l'app "Connetti app"). */
-export const MCP_RETURN_PATH = "/dashboard/apps";
+export const MCP_RETURN_PATH = "/dashboard/connections";
 
 /**
  * Avvia l'autorizzazione.

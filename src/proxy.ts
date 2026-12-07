@@ -231,6 +231,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
       // la destinazione dei callback OAuth in corso non interrompibile.
       "/onboarding",
       "/account",
+      "/dashboard/connections",
       "/dashboard/integrations",
     ];
     const setupExempt = SETUP_EXEMPT_PATHS.some(

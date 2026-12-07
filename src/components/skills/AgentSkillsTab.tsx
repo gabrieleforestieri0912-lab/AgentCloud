@@ -419,7 +419,7 @@ export default function AgentSkillsTab({
  </span>
  </span>
  <Link
- href="/dashboard/integrations"
+ href="/dashboard/connections"
  className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-[11px] font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.connectInTwoMinutes}

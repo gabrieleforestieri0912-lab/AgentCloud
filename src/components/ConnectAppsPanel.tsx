@@ -112,7 +112,7 @@ export default function ConnectAppsPanel({
  // OAuth: il browser viene portato al provider e torna su
  // /api/mcp/callback, che poi riporta qui.
  window.location.assign(
- `/api/mcp/authorize?serverId=${encodeURIComponent(server.id)}&returnTo=${encodeURIComponent("/dashboard/apps")}`,
+ `/api/mcp/authorize?serverId=${encodeURIComponent(server.id)}&returnTo=${encodeURIComponent("/dashboard/connections")}`,
  );
  return;
  }

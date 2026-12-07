@@ -751,6 +751,20 @@ export const INTEGRATIONS: Integration[] = [
 ];
 
 /**
+ * Una card per app: alcune app compaiono più volte in INTEGRATIONS (una per
+ * agente che le usa). Nella pagina Connessioni la connessione è una sola, quindi
+ * si tiene la prima voce disponibile per brand.
+ */
+export const CONNECTABLE_INTEGRATIONS: Integration[] = (() => {
+  const byBrand = new Map<string, Integration>();
+  for (const app of INTEGRATIONS) {
+    const seen = byBrand.get(app.brand);
+    if (!seen || (!seen.available && app.available)) byBrand.set(app.brand, app);
+  }
+  return [...byBrand.values()];
+})();
+
+/**
  * Brand della UI → id del provider OAuth. È la mappa che unisce il catalogo
  * statico delle app (brand) alle righe `tenant_integrations` (provider).
  *

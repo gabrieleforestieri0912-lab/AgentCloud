@@ -2423,6 +2423,7 @@ reasons: [
     navApprovals: "Approvazioni",
     navBrain: "Business Brain",
     navCosts: "Costi e consumi",
+    navConnections: "Connessioni",
     navRuns: "Mission Control",
     mobileTitle: "Dashboard",
   },
@@ -2566,12 +2567,12 @@ reasons: [
   },
   agentIntegrations: {
     integrations: "Integrazioni",
-    connectToolsDesc: "Collega i tuoi strumenti - se già connessi da /dashboard/integrations appaiono come già connessi",
+    connectToolsDesc: "Collega i tuoi strumenti - se già connessi da /dashboard/connections appaiono come già connessi",
     connected: "Connesso",
     manage: "Gestisci",
     connect: "Connetti",
-    configNote: "Configura sia da qui (pagina agente) sia da /dashboard/integrations - è lo stesso collegamento. Se ti abboni, l'agente risulta già connesso.",
-      configureNote: "Configura sia da qui (pagina agente) sia da /dashboard/integrations — è lo stesso collegamento. Se ti abboni, l'agente risulta già connesso.",
+    configNote: "Configura sia da qui (pagina agente) sia da /dashboard/connections - è lo stesso collegamento. Se ti abboni, l'agente risulta già connesso.",
+      configureNote: "Configura sia da qui (pagina agente) sia da /dashboard/connections — è lo stesso collegamento. Se ti abboni, l'agente risulta già connesso.",
   },
   integrationsGrid: {
     comingSoon: "Prossimamente",

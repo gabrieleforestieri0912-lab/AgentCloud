@@ -1046,7 +1046,7 @@ export default function ChatInterface({
  return;
  }
  const destinations: Record<"connect" | "brain" | "approvals", string> = {
- connect: arg ? `/dashboard/integrations?app=${encodeURIComponent(arg.toLowerCase())}` : "/dashboard/integrations",
+ connect: arg ? `/dashboard/connections?q=${encodeURIComponent(arg.toLowerCase())}` : "/dashboard/connections",
  brain: "/dashboard/brain",
  approvals: "/dashboard/approvals",
  };

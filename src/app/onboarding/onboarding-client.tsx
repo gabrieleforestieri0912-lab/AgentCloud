@@ -705,7 +705,7 @@ export default function OnboardingClient({
  <p className="text-sm font-bold text-[var(--ink)]">{copy.screen8.integrationsTitle}</p>
  <p className="mt-1 text-xs text-[var(--ink-muted)]">{copy.screen8.integrationsHint}</p>
  <a
- href="/dashboard/integrations"
+ href="/dashboard/connections"
  className="mt-3 inline-flex rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  {copy.screen8.connectCta} →

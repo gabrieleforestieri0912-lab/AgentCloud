@@ -1,18 +1,11 @@
-import type { Metadata } from "next";
-import { getLocale } from "@/lib/i18n/locale";
-import { pageSeo } from "@/lib/seo";
-import ConnectorsClient from "./ConnectorsClient";
+import { redirect } from "next/navigation";
+import { connectionsUrl } from "@/lib/connections-redirect";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  return pageSeo({
-    title: "Connettori",
-    description: "Collega i tuoi servizi a AgentCloud.",
-    path: "/settings/connectors",
-    locale,
-  });
-}
-
-export default function ConnectorsPage() {
-  return <ConnectorsClient />;
+/** Pagina confluita in /dashboard/connections. */
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  redirect(connectionsUrl(await searchParams));
 }

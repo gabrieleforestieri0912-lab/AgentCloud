@@ -50,7 +50,7 @@ const NO_CONNECTIONS: DeployConnections = {
  * "google" → OAuth Google (Gmail + Calendar)
  * "notion" | "slack" | "hubspot" | "google_sheets" | "google_drive" | "github" | "clickup" | "asana" | "airtable" | "trello" | "woocommerce" | "mailchimp" | "microsoft" | "microsoft_outlook" | "google_docs" | "google_forms" | "google_analytics" → OAuth generico
  * via /api/integrations/[provider]/authorize (stessa tabella usata
- * dalla pagina /dashboard/integrations — single source of truth).
+ * dalla pagina /dashboard/connections — single source of truth).
  * null → nessun connettore attivo
  */
 type ConnectorKind = "shopify" | "google" | "notion" | "slack" | "hubspot" | "google_sheets" | "google_drive" | "github" | "clickup" | "asana" | "airtable" | "trello" | "woocommerce" | "mailchimp" | "microsoft" | "microsoft_outlook" | "google_docs" | "google_forms" | "google_analytics" | null;
@@ -209,7 +209,7 @@ export default function DeployAgentClient({
  (genericProvider && !!(connections.genericConnected as Record<string, boolean>)[genericProvider]);
  // Già connesso → gestisci dalla pagina integrazioni (single source of truth).
  if (isConnected) {
- router.push("/dashboard/integrations");
+ router.push("/dashboard/connections");
  return;
  }
  if (kind === "shopify") {

@@ -153,7 +153,7 @@ export default function ChatAttachPopup({
         <p className={SECTION_TITLE}>{labels.drive}</p>
         {drive.kind === "loading" && <p className={HINT}>…</p>}
         {drive.kind === "disconnected" && (
-          <a href="/dashboard/integrations" className={ROW}>
+          <a href="/dashboard/connections" className={ROW}>
             <span className={ICON}>
               <BrandLogo slug="googledrive" size={15} />
             </span>

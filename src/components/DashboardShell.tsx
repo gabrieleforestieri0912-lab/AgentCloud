@@ -15,7 +15,6 @@ import {
  ChevronDown,
  Sparkles,
  Blocks,
- AppWindow,
  CalendarClock,
  ShieldCheck,
  Activity,
@@ -95,16 +94,16 @@ export default function DashboardShell({
  { href: "/dashboard/approvals", label: ds.navApprovals, icon: ShieldCheck },
  { href: "/dashboard/brain", label: ds.navBrain, icon: Brain },
  { href: "/dashboard/costs", label: ds.navCosts, icon: Coins },
+ { href: "/dashboard/connections", label: ds.navConnections, icon: Plug },
  { href: "/agents", label: ds.navMarketplace, icon: Store },
  { href: "/cart", label: ds.navCart, icon: ShoppingCart },
  { href: "/dashboard/subscriptions", label: ds.navSubscriptions, icon: CreditCard },
  { href: "/account", label: ds.navAccount, icon: User },
  ];
 
- // Gruppo Personalizzazione: integrazioni, app, competenze e plugin
+ // Gruppo Personalizzazione: competenze e plugin. Le connessioni (app,
+ // integrazioni native e server MCP) hanno una voce propria nel menu.
  const personalization = [
- { href: "/dashboard/integrations", label: ds.navIntegrations, icon: Plug },
- { href: "/dashboard/apps", label: ds.navApps, icon: AppWindow },
  { href: "/skills", label: ds.navSkills, icon: Sparkles },
  { href: "/plugins", label: ds.navPlugins, icon: Blocks },
  ];

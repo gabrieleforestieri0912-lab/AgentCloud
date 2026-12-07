@@ -176,7 +176,7 @@ export default async function IntegrationsPage() {
  <li className="flex gap-2 text-xs leading-5 text-[var(--ink-muted)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line surface-sunken text-[10px] font-bold">3</span><span>Torna qui: usa l’agente</span></li>
  </ol>
  <Link
- href={user ? "/dashboard/integrations" : (app.agentSlug ? `/agents/${app.agentSlug}` : "/agents")}
+ href={user ? "/dashboard/connections" : (app.agentSlug ? `/agents/${app.agentSlug}` : "/agents")}
  className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {isConnected ? "Gestisci" : "Connetti in 2 minuti"} <ArrowRight size={14} />

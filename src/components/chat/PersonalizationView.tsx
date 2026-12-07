@@ -29,7 +29,7 @@ export default function PersonalizationView({
  </div>
  <div className="space-y-2">
  {[
- { href: "/dashboard/integrations", label: dict.dashboardShell.navIntegrations, icon: Plug },
+ { href: "/dashboard/connections", label: dict.dashboardShell.navConnections, icon: Plug },
  { href: "/skills", label: dict.dashboardShell.navSkills, icon: Sparkles },
  { href: "/plugins", label: dict.dashboardShell.navPlugins, icon: Blocks },
  ].map(({ href, label, icon: Icon }) => (

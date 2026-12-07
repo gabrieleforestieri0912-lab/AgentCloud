@@ -256,13 +256,13 @@ export default function AccountClient({
  <div className="rounded-xl border border-line-hair surface-sunken p-4">
  <p className="text-sm font-bold text-[var(--ink)]">Shopify</p>
  <p className="text-xs text-[var(--ink-faint)]">{shopifyShops.length ? shopifyShops.join(", ") : dict.chat.accountNotConnected}</p>
- <Link href="/dashboard/integrations" className="mt-3 inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
+ <Link href="/dashboard/connections" className="mt-3 inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
  </div>
  <div className="rounded-xl border border-line-hair surface-sunken p-4">
  <p className="text-sm font-bold text-[var(--ink)]">Google</p>
  <p className="text-xs text-[var(--ink-faint)]">{google ?? (dict.chat.accountNotConnected)}</p>
  <div className="mt-3 flex flex-wrap items-center gap-3">
- <Link href="/dashboard/integrations" className="inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
+ <Link href="/dashboard/connections" className="inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
  {google && (
  <button
  onClick={handleGoogleDisconnect}

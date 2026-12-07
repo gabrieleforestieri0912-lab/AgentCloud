@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/constants";
-import { INTEGRATIONS, BRAND_TO_PROVIDER } from "@/lib/integrations";
+import { CONNECTABLE_INTEGRATIONS as INTEGRATIONS, BRAND_TO_PROVIDER } from "@/lib/integrations";
 import { getIntegrationDescription } from "@/lib/i18n/integrations";
 import { getCatalogEntry, INTEGRATION_CATEGORIES } from "@/lib/integrations/catalog";
 import { skillUsageCounts } from "@/lib/skills/catalog";
@@ -49,8 +49,11 @@ export default function IntegrationsGrid({
  locale,
  shopifyConnections = [],
  googleConnection = null,
+ initialQuery = "",
 }: {
  rows: Row[];
+ /** Filtro iniziale della ricerca, es. da `/collega shopify` in chat. */
+ initialQuery?: string;
  locale: Locale;
  shopifyConnections?: ShopifyConn[];
  googleConnection?: GoogleConn;
@@ -58,7 +61,7 @@ export default function IntegrationsGrid({
  const { dict } = useLanguage();
  const ig = dict.integrationsGrid;
  const [busy, setBusy] = useState<string | null>(null);
- const [query, setQuery] = useState("");
+ const [query, setQuery] = useState(initialQuery);
  const [category, setCategory] = useState<string | null>(null);
  const [disconnectError, setDisconnectError] = useState<string | null>(null);
  const byProvider = new Map(rows.map((r) => [r.provider, r]));
@@ -72,7 +75,7 @@ export default function IntegrationsGrid({
  try {
  const res = await fetch(`/api/integrations/${provider}/disconnect`, { method: "POST" });
  if (res.ok || res.redirected) {
- window.location.href = `/dashboard/integrations?integration=${provider}&status=disconnected`;
+ window.location.href = `/dashboard/connections?integration=${provider}&status=disconnected`;
  } else {
  // Finora la rete andava a reload() silenzioso: un 500 sembrava un click
  // senza effetto. Ora l'utente viene avvisato.

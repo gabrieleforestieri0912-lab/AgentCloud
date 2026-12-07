@@ -91,7 +91,7 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  ? `/api/integrations/${prov}/authorize?returnTo=${encodeURIComponent(`/agents/${agentSlug}`)}`
  : prov === "google"
  ? `/api/auth/google/connect?returnTo=${encodeURIComponent(`/agents/${agentSlug}`)}`
- : `/dashboard/integrations`;
+ : `/dashboard/connections`;
  // Shopify richiede il dominio del negozio: lo chiediamo inline,
  // altrimenti /api/shopify/install rifiuta la richiesta (invalid_shop).
  const needsShopInput = prov === "shopify" && !connected && !soon;
@@ -105,7 +105,7 @@ export default function AgentIntegrationsCard({ integrations, agentSlug, generic
  {connected && <span className="text-xs font-bold text-emerald-400">· {dict.agentIntegrations.connected}</span>}
  </span>
  {connected ? (
- <Link href="/dashboard/integrations" className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20">
+ <Link href="/dashboard/connections" className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20">
  {dict.agentIntegrations.manage} <ArrowRight size={12} />
  </Link>
  ) : soon ? (

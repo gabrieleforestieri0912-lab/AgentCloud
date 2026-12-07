@@ -141,7 +141,7 @@ export async function GET(
 
   const returnBase = () => {
     const c = req.cookies.get(INTEGRATIONS_RETURN_COOKIE)?.value;
-    return c && isSafeRedirectPath(c) ? c : "/dashboard/integrations";
+    return c && isSafeRedirectPath(c) ? c : "/dashboard/connections";
   };
   const out = (search: string) => {
     const base = returnBase();

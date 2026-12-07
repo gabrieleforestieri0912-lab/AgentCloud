@@ -70,7 +70,7 @@ export async function POST(
   const wantsJson = req.headers.get("content-type")?.includes("application/json");
   if (wantsJson) return NextResponse.json({ ok: true });
 
-  const url = new URL("/dashboard/integrations", req.url);
+  const url = new URL("/dashboard/connections", req.url);
   url.searchParams.set("integration", provider);
   url.searchParams.set("status", "disconnected");
   return NextResponse.redirect(url);
