@@ -129,7 +129,7 @@ const ECOMMERCE: SkillPlugin = {
       permissions: ["read:orders"],
       whenNot: [
         "Non ci sono ordini collegati: chiedi numero ordine o email di acquisto",
-        "Il cliente chiede un reso o un rimborso (non è tracking: porta a Support Agent)",
+        "Il cliente chiede un reso o un rimborso (non è tracking: porta all'Agente Supporto Clienti)",
       ],
       procedure: [
         "Identifica l'ordine: numero ordine, email o nome + cognome",
@@ -227,7 +227,7 @@ const ECOMMERCE: SkillPlugin = {
     },
   ],
   agents: [
-    { slug: "shopify-agent", fit: "primary", rationale: "Shopify Agent gestisce nativamente catalogo e ordini" },
+    { slug: "shopify-agent", fit: "primary", rationale: "L'Agente Shopify gestisce nativamente catalogo e ordini" },
     { slug: "inventory-logistics", fit: "primary", rationale: "Inventory & Logistics gestisce magazzino e scorte" },
     { slug: "finance-manager", fit: "secondary", rationale: "Finance Manager analizza le metriche vendite" },
     { slug: "reviews-agent", fit: "secondary", rationale: "Reviews & Reputation usa i dati ordini per le recensioni" },
@@ -284,7 +284,7 @@ const LEAD_SALES: SkillPlugin = {
       permissions: ["read:contacts", "create:contacts"],
       whenNot: [
         "Il contatto è già in CRM: aggiorna (Arricchimento Profilo), non duplicare",
-        "Richiesta che è in realtà assistenza post-vendita: passa a Support Agent",
+        "Richiesta che è in realtà assistenza post-vendita: passa all'Agente Supporto Clienti",
       ],
       procedure: [
         "Estrai i dati disponibili: nome, email, telefono, azienda, fonte",
@@ -438,8 +438,8 @@ const LEAD_SALES: SkillPlugin = {
   ],
   agents: [
     { slug: "lead-capture", fit: "primary", rationale: "Lead Capture è dedicato a cattura e gestione lead" },
-    { slug: "crm-agent", fit: "primary", rationale: "CRM Agent gestisce pipeline e lead qualificati" },
-    { slug: "whatsapp-agent", fit: "secondary", rationale: "WhatsApp Agent segue i lead via chat" },
+    { slug: "crm-agent", fit: "primary", rationale: "L'Agente CRM gestisce pipeline e lead qualificati" },
+    { slug: "whatsapp-agent", fit: "secondary", rationale: "L'Agente WhatsApp segue i lead via chat" },
     { slug: "calendar-booking", fit: "secondary", rationale: "Calendar Booking chiude il lead con un appuntamento" },
   ],
   integrations: [
@@ -587,10 +587,10 @@ const SUPPORT: SkillPlugin = {
     },
   ],
   agents: [
-    { slug: "support-agent", fit: "primary", rationale: "Support Agent gestisce ticket e knowledge base" },
+    { slug: "support-agent", fit: "primary", rationale: "L'Agente Supporto Clienti gestisce ticket e knowledge base" },
     { slug: "reviews-agent", fit: "primary", rationale: "Reviews & Reputation gestisce recensioni e reputazione" },
-    { slug: "whatsapp-agent", fit: "secondary", rationale: "WhatsApp Agent supporta i clienti via chat" },
-    { slug: "email-manager", fit: "secondary", rationale: "Email Manager gestisce i ticket via email" },
+    { slug: "whatsapp-agent", fit: "secondary", rationale: "L'Agente WhatsApp supporta i clienti via chat" },
+    { slug: "email-manager", fit: "secondary", rationale: "L'agente Gestione Email gestisce i ticket via email" },
   ],
   integrations: [
     { brand: "slack", status: "required", rationale: "Slack gestisce l'escalation umana" },
@@ -766,7 +766,7 @@ const BOOKINGS: SkillPlugin = {
     { slug: "calendar-booking", fit: "primary", rationale: "Calendar Booking gestisce appuntamenti e disponibilità" },
     { slug: "personal-assistant", fit: "primary", rationale: "Personal Assistant pianifica agenda e task" },
     { slug: "hr-recruiter", fit: "secondary", rationale: "HR & Recruiter pianifica i colloqui" },
-    { slug: "whatsapp-agent", fit: "secondary", rationale: "WhatsApp Agent conferma gli appuntamenti via chat" },
+    { slug: "whatsapp-agent", fit: "secondary", rationale: "L'Agente WhatsApp conferma gli appuntamenti via chat" },
   ],
   integrations: [
     { brand: "googlecalendar", status: "required", rationale: "Calendar è indispensabile per le prenotazioni" },
@@ -915,7 +915,7 @@ const QUOTES: SkillPlugin = {
   agents: [
     { slug: "quote-agent", fit: "primary", rationale: "Quotes & Estimates genera preventivi professionali" },
     { slug: "finance-manager", fit: "primary", rationale: "Finance Manager gestisce contabilità e fatture" },
-    { slug: "invoice-agent", fit: "secondary", rationale: "Invoice Agent gestisce la fatturazione" },
+    { slug: "invoice-agent", fit: "secondary", rationale: "L'Agente Fatture gestisce la fatturazione" },
     { slug: "business-manager", fit: "secondary", rationale: "Business Manager analizza le metriche finanziarie" },
   ],
   integrations: [
@@ -1101,7 +1101,7 @@ const CONTENT_SEO: SkillPlugin = {
     { slug: "seo-agent", fit: "primary", rationale: "SEO Content Agent ottimizza i contenuti per la ricerca" },
     { slug: "copywriter", fit: "primary", rationale: "Copywriter crea copy persuasivi" },
     { slug: "social-media-agent", fit: "secondary", rationale: "Social Media usa i contenuti per i post" },
-    { slug: "research-agent", fit: "secondary", rationale: "Research Agent fornisce i dati per i contenuti" },
+    { slug: "research-agent", fit: "secondary", rationale: "L'Agente Ricerche fornisce i dati per i contenuti" },
   ],
   integrations: [
     { brand: "notion", status: "required", rationale: "Notion per bozze e revisione dei contenuti" },
@@ -1458,8 +1458,8 @@ const INBOX: SkillPlugin = {
     },
   ],
   agents: [
-    { slug: "email-manager", fit: "primary", rationale: "Email Manager gestisce inbox ed email" },
-    { slug: "email-agent", fit: "primary", rationale: "Email Agent fa triage e risponde alle email" },
+    { slug: "email-manager", fit: "primary", rationale: "L'agente Gestione Email gestisce inbox ed email" },
+    { slug: "email-agent", fit: "primary", rationale: "L'Agente Email fa triage e risponde alle email" },
     { slug: "personal-assistant", fit: "primary", rationale: "Personal Assistant gestisce la produttività" },
     { slug: "business-manager", fit: "secondary", rationale: "Business Manager usa le sintesi di produttività" },
   ],
@@ -1664,9 +1664,9 @@ const REPORTS: SkillPlugin = {
   ],
   agents: [
     { slug: "business-manager", fit: "primary", rationale: "Business Manager analizza dati e decisioni" },
-    { slug: "analytics-agent", fit: "primary", rationale: "Analytics Agent genera report dettagliati" },
+    { slug: "analytics-agent", fit: "primary", rationale: "L'Agente Analisi Dati genera report dettagliati" },
     { slug: "finance-manager", fit: "secondary", rationale: "Finance Manager usa i dati finanziari" },
-    { slug: "shopify-agent", fit: "secondary", rationale: "Shopify Agent fornisce i dati e-commerce" },
+    { slug: "shopify-agent", fit: "secondary", rationale: "L'Agente Shopify fornisce i dati e-commerce" },
   ],
   integrations: [
     { brand: "googlesheets", status: "required", rationale: "Sheets è la fonte dati principale" },
@@ -1842,7 +1842,7 @@ const HR: SkillPlugin = {
   agents: [
     { slug: "hr-recruiter", fit: "primary", rationale: "HR & Recruiter gestisce la selezione del personale" },
     { slug: "calendar-booking", fit: "secondary", rationale: "Calendar Booking pianifica i colloqui" },
-    { slug: "email-manager", fit: "secondary", rationale: "Email Manager comunica con i candidati" },
+    { slug: "email-manager", fit: "secondary", rationale: "L'agente Gestione Email comunica con i candidati" },
   ],
   integrations: [
     { brand: "gmail", status: "required", rationale: "Gmail comunica con i candidati" },
@@ -2052,10 +2052,10 @@ const DOCUMENTS: SkillPlugin = {
     },
   ],
   agents: [
-    { slug: "document-agent", fit: "primary", rationale: "Document Agent gestisce i documenti" },
+    { slug: "document-agent", fit: "primary", rationale: "L'Agente Documenti gestisce i documenti" },
     { slug: "quote-agent", fit: "primary", rationale: "Quotes & Estimates genera i documenti formali" },
     { slug: "business-manager", fit: "secondary", rationale: "Business Manager analizza i documenti" },
-    { slug: "support-agent", fit: "secondary", rationale: "Support Agent risponde sulle domande dei clienti" },
+    { slug: "support-agent", fit: "secondary", rationale: "L'Agente Supporto Clienti risponde sulle domande dei clienti" },
   ],
   integrations: [
     { brand: "microsoftword", status: "required", rationale: "Word per la creazione dei documenti" },
@@ -2204,7 +2204,7 @@ const RESEARCH: SkillPlugin = {
     },
   ],
   agents: [
-    { slug: "research-agent", fit: "primary", rationale: "Research Agent analizza mercato e competitor" },
+    { slug: "research-agent", fit: "primary", rationale: "L'Agente Ricerche analizza mercato e competitor" },
     { slug: "seo-agent", fit: "secondary", rationale: "SEO Content usa i dati dei competitor" },
     { slug: "business-manager", fit: "secondary", rationale: "Business Manager usa le analisi" },
     { slug: "social-media-agent", fit: "secondary", rationale: "Social Media monitora i competitor" },
@@ -2378,7 +2378,7 @@ const PROJECTS: SkillPlugin = {
   agents: [
     { slug: "personal-assistant", fit: "primary", rationale: "Personal Assistant gestisce task e progetti" },
     { slug: "business-manager", fit: "primary", rationale: "Business Manager traccia l'avanzamento dei progetti" },
-    { slug: "email-manager", fit: "secondary", rationale: "Email Manager comunica task e scadenze" },
+    { slug: "email-manager", fit: "secondary", rationale: "L'agente Gestione Email comunica task e scadenze" },
   ],
   integrations: [
     { brand: "trello", status: "optional", rationale: "Trello per il project management" },
@@ -2722,7 +2722,7 @@ const NETWORK_MARKETING: SkillPlugin = {
     { slug: "calendar-booking", fit: "secondary", rationale: "Calendar Booking chiude con presentazioni e appuntamenti" },
     { slug: "social-media-agent", fit: "secondary", rationale: "Social Media Agent riusa i contenuti conformi" },
     { slug: "copywriter", fit: "secondary", rationale: "Copywriter rifinisce testi e varianti" },
-    { slug: "email-manager", fit: "secondary", rationale: "Email Manager gestisce inviti e follow-up via email" },
+    { slug: "email-manager", fit: "secondary", rationale: "L'agente Gestione Email gestisce inviti e follow-up via email" },
   ],
   integrations: [
     { brand: "hubspot", status: "required", rationale: "HubSpot è il CRM di contatti e pipeline" },

@@ -1317,16 +1317,19 @@ export default function ChatInterface({
  setMobileSidebarOpen(false);
  }
 
+ // Categoria canonica (inglese): quella di `selectedAgents` è tradotta.
+ const activeCategoryKey =
+ selectedAgents.length === 1 ? AGENTS.find((a) => a.slug === selectedAgents[0].slug)?.category : undefined;
  const activeThinkingCategory =
  selectedAgents.length !== 1
  ? "general"
- : selectedAgents[0].category === "E-commerce & Finance"
+ : activeCategoryKey === "E-commerce & Finance"
  ? "ecommerce"
- : selectedAgents[0].category === "Customer Service"
+ : activeCategoryKey === "Customer Service"
  ? "support"
- : selectedAgents[0].category === "Business & Operations"
+ : activeCategoryKey === "Business & Operations"
  ? "operations"
- : selectedAgents[0].category === "Marketing & Sales"
+ : activeCategoryKey === "Marketing & Sales"
  ? "marketing"
  : "general";
  const activeThinkingPhrases = dict.chat.thinkingSteps[activeThinkingCategory];

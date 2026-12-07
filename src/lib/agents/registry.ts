@@ -911,7 +911,7 @@ Guidelines:
 
   "quote-agent": {
     id: "quote-agent",
-    name: "Preventivi & Quote Agent",
+    name: "Quotes & Estimates Agent",
     description:
       "Gathers requirements in chat, structures detailed quotes and emails them straight to the customer",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
@@ -965,7 +965,7 @@ Guidelines:
 
   "reviews-agent": {
     id: "reviews-agent",
-    name: "Recensioni & Reputation Agent",
+    name: "Reviews & Reputation Agent",
     description:
       "Monitors Google Business reviews, analyses sentiment and drafts empathetic, professional replies",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
@@ -1127,7 +1127,7 @@ Guidelines:
 
   "order-shipping-manager": {
     id: "order-shipping-manager",
-    name: "Controllo Ordini e Spedizioni",
+    name: "Order & Shipping Manager",
     description:
       "Tracks store orders, synchronizes shipping carriers, detects delays, and keeps customers informed",
     price: 999,
@@ -1165,7 +1165,7 @@ Responsibilities:
 
   "cart-recovery-agent": {
     id: "cart-recovery-agent",
-    name: "Marketing Assistant",
+    name: "Cart Recovery & Marketing Assistant",
     description:
       "Recovers abandoned checkouts, generates dynamic discount links, and drafts high-converting follow-ups",
     price: 999,

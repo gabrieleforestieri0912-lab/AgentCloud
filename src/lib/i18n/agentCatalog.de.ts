@@ -342,9 +342,9 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     ],
   },
   "webdev-agent": {
-    name: "WebDev Code Agent",
-    shortName: "WebDev",
-    category: "Development",
+    name: "Webentwicklungs-Agent",
+    shortName: "Webentwicklung",
+    category: "Entwicklung",
     description:
       "Erkundet deinen Code, plant, bearbeitet Dateien und liefert Änderungen als Pull Request auf GitHub.",
     longDescription:

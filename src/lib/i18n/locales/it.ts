@@ -280,7 +280,7 @@ howItWorks: {
     demoStep1: "1. Scegli",
     demoStep2: "2. Collega",
     demoStep3: "3. Delega",
-    demoAgentName: "Shopify Agent",
+    demoAgentName: "Agente Shopify",
     demoAgentPrice: "€9.99/mese",
     demoAgentReady: "Pronto oggi",
     demoConnected: "Negozio Shopify collegato",
@@ -363,22 +363,22 @@ howItWorks: {
         problem:
           "Ore perse a copiare ordini e prodotti tra Shopify, email e fogli.",
         solution:
-          "Shopify Agent cerca nel catalogo, genera link carrello e verifica lo stato ordine in tempo reale — in chat, senza copiare.",
-        agent: "Shopify Agent",
+          "L'Agente Shopify cerca nel catalogo, genera link carrello e verifica lo stato ordine in tempo reale — in chat, senza copiare.",
+        agent: "Agente Shopify",
         workflow: "Query catalogo → Suggerisci → Carrello rapido → Conferma",
       },
       {
         problem: "Lead dai moduli che restano senza follow-up e senza contesto.",
         solution:
           "Lead Capture cattura, valida email, arricchisce profilo e notifica Slack/HubSpot con score High/Medium/Low.",
-        agent: "Lead Capture Agent",
+        agent: "Agente Acquisizione Contatti",
         workflow: "Cattura → Arricchisci → Score → Notifica vendite",
       },
       {
         problem:
           "Recensioni Google e ticket senza risposta rapida, perdita di fiducia.",
         solution:
-          "Reviews Agent monitora Google Business, analizza sentiment e propone bozze empatiche da approvare; Support Agent scala solo se serve umano.",
+          "L'Agente Recensioni monitora Google Business, analizza sentiment e propone bozze empatiche da approvare; se serve una persona, passa il caso all'Agente Supporto Clienti.",
         agent: "Reviews & Reputation / Support",
         workflow: "Fetch → Analizza tono → Bozza → Pubblica su approvazione",
       },
@@ -386,8 +386,8 @@ howItWorks: {
         problem:
           "Email clienti di supporto, tracking, resi, rimborsi: ore al giorno per rispondere.",
         solution:
-          "Support Agent classifica email, consulta ordini Shopify/Woo in tempo reale, prepara risposte con tono brand. Tu approvi, lui invia.",
-        agent: "Support Agent",
+          "L'Agente Supporto Clienti classifica email, consulta ordini Shopify/Woo in tempo reale, prepara risposte con tono brand. Tu approvi, lui invia.",
+        agent: "Agente Supporto Clienti",
         workflow: "Email in arrivo → Classifica → Consulta ordine → Bozza → Tu approvi → Invia",
       },
       {
@@ -409,8 +409,8 @@ howItWorks: {
         problem:
           "Report giornalieri, KPI, anomale: perdere tempo su fogli di calcolo.",
         solution:
-          "Business Manager genera report automatici (vende, top prodotti, problemi), li salva in DB e li invia via email ogni mattina alle 8.",
-        agent: "Business Manager",
+          "L'Agente Gestione Aziendale genera report automatici (vendite, top prodotti, problemi), li salva in DB e li invia via email ogni mattina alle 8.",
+        agent: "Agente Gestione Aziendale",
         workflow: "Schedulazione 8:00 → Legge dati → Genera report → Salva DB → Invia email",
       },
       {
@@ -437,7 +437,7 @@ howItWorks: {
         eyebrow: "E-commerce D2C",
         title: "Shopify: dal prodotto al carrello in chat",
         problem: "Ordini copiati a mano, link carrello lenti, scorte non viste.",
-        agent: "Shopify Agent + Inventory & Logistics",
+        agent: "Agente Shopify + Agente Magazzino e Logistica",
         tasks: [
           "Ricerca catalogo",
           "Link carrello diretto",
@@ -449,7 +449,7 @@ howItWorks: {
         eyebrow: "Studio / Clinica / Salone",
         title: "Prenotazioni senza ping-pong",
         problem: "Email avanti-indietro per trovare una data.",
-        agent: "Calendar Booking Agent",
+        agent: "Agente Prenotazioni",
         tasks: [
           "Disponibilità Google Calendar",
           "Prenota con Meet",
@@ -812,17 +812,17 @@ sidebar: [
     agentsHeading: "I tuoi agenti",
     recentActivity: "Attività recente",
     events: [
-      ["09:42", "Shopify Agent ha creato il prodotto 'T-shirt organica'"],
-      ["08:15", "Email Manager ha smistato 23 email in priorità"],
+      ["09:42", "L'Agente Shopify ha creato il prodotto 'T-shirt organica'"],
+      ["08:15", "L'agente Gestione Email ha smistato 23 email in priorità"],
       ["07:30", "Lead Capture ha registrato un nuovo lead: acme@azienda.com"],
-      ["Ieri", "Support Agent ha risolto 12 ticket in autonomia"],
+      ["Ieri", "L'Agente Supporto Clienti ha risolto 12 ticket in autonomia"],
       ["Ieri", "Calendar Agent ha prenotato 'Call con Acme'"],
     ] as [string, string][],
     agents: [
-      ["Shopify Agent", "Attivo", "42 run", "98.5%", "2 min fa"],
-      ["Email Manager", "Attivo", "18 run", "99.1%", "1 ora fa"],
+      ["Agente Shopify", "Attivo", "42 run", "98.5%", "2 min fa"],
+      ["Gestione Email", "Attivo", "18 run", "99.1%", "1 ora fa"],
       ["Lead Capture", "Attivo", "27 run", "97.8%", "3 ore fa"],
-      ["Support Agent", "Attivo", "12 run", "98.9%", "5 ore fa"],
+      ["Agente Supporto Clienti", "Attivo", "12 run", "98.9%", "5 ore fa"],
       ["Copywriter", "In pausa", "5 run", "96.2%", "1 giorno fa"],
     ] as [string, string, string, string, string][],
   },
@@ -1661,7 +1661,7 @@ chat: {
     step1Desc:
       "Descrivi ciò che vuoi con parole tue. Scegli un template (E-commerce, Supporto, Marketing) e personalizza il comportamento senza codice.",
     step1MockTitle: "Agent Builder",
-    step1MockDesc: "Shopify Agent • Support Agent • Lead Capture",
+    step1MockDesc: "Agente Shopify • Agente Supporto Clienti • Acquisizione Contatti",
     step2Title: "L'agente lavora",
     step2Desc:
       "L'agente risponde su WhatsApp, sincronizza Shopify, invia email e notifica il team su Slack — 24/7, senza che tu muova un dito.",

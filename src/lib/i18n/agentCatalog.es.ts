@@ -33,8 +33,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "business-manager": {
-    name: "Business Manager",
-    shortName: "Business",
+    name: "Gestor de Negocio",
+    shortName: "Negocio",
     category: "Negocio y operaciones",
     description:
       "Un COO en el chat: informes, planificación y apoyo a la toma de decisiones.",
@@ -342,9 +342,9 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "webdev-agent": {
-    name: "WebDev Code Agent",
-    shortName: "WebDev",
-    category: "Development",
+    name: "Agente de Desarrollo Web",
+    shortName: "Desarrollo Web",
+    category: "Desarrollo",
     description:
       "Explora tu código, planifica, edita archivos y entrega los cambios como pull request en GitHub.",
     longDescription:

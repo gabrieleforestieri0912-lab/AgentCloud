@@ -15,19 +15,19 @@ export default function TrustProofSection() {
           icon: MessageSquare,
           title: "Ticket di supporto risolti al volo",
           desc: "Risposte basate su ordini reali Shopify, politiche di reso e disponibilità prodotti, senza inventare.",
-          meta: "Support Agent",
+          meta: "Agente Supporto Clienti",
         },
         {
           icon: Clock,
           title: "Tracciamento ordini in 2 click",
           desc: "I clienti controllano spedizioni, corrieri e stato consegna direttamente in chat senza aprire ticket manuali.",
-          meta: "Order & Shipping",
+          meta: "Ordini e Spedizioni",
         },
         {
           icon: ShoppingCart,
           title: "Recupero carrelli con tua approvazione",
           desc: "L'agente prepara il follow-up personalizzato sul carrello abbandonato; tu decidi se inviarlo in autonomia o approvarlo.",
-          meta: "Cart Recovery",
+          meta: "Recupero Carrelli",
         },
       ]
     : [
