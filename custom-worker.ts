@@ -30,6 +30,8 @@ export default {
 
     const cronName = String((event as { cron?: string })?.cron ?? "");
     const routes = [
+      // Giornaliero ("0 3 * * *"): rinnovo dei token OAuth dei connettori.
+      { cron: "0 3 * * *", path: "/api/cron/refresh-connectors", label: "refresh-connectors" },
       // Giornaliero ("27 8 * * *"): abbonamenti in scadenza.
       { cron: "27 8 * * *", path: "/api/billing/notify-expiring", label: "notify-expiring" },
       // Ogni minuto: worker della coda agenti (Fase 2: agent_jobs).

@@ -38,7 +38,7 @@ consumo) vive su Supabase; i segreti dei provider restano lato server.
 
 | Componente | Tecnologia | Ruolo |
 |---|---|---|
-| Framework | Next.js 16.2.9 (Turbopack) | Routing, SSR, route API |
+| Framework | Next.js 16 (Turbopack; versione esatta in `package.json`) | Routing, SSR, route API |
 | UI | React 19.2.4, Tailwind CSS v4 (`@theme`) | Interfaccia e design system |
 | Linguaggio | TypeScript ^5 | Type safety end-to-end |
 | Auth | Supabase Auth + `@supabase/ssr` | Password, Google OAuth, OTP via email |

@@ -48,15 +48,18 @@ npm run build      # build di produzione (con typecheck)
 npm run start      # avvio della build in locale
 ```
 
-`vercel.json` contiene il cron Vercel:
+I job pianificati sono gli stessi su entrambe le piattaforme; quando se ne
+aggiunge o toglie uno vanno aggiornati **insieme** `vercel.json` e
+`wrangler.jsonc` (più la tabella `routes` di `custom-worker.ts`):
 
-```json
-{
-  "crons": [
-    { "path": "/api/cron/refresh-connectors", "schedule": "0 3 * * *" }
-  ]
-}
-```
+| Job | Route | Orario (UTC) | Vercel (`vercel.json`) | Cloudflare (`wrangler.jsonc`) |
+|---|---|---|---|---|
+| Rinnovo token connettori | `/api/cron/refresh-connectors` | `0 3 * * *` | sì | sì |
+| Avvisi abbonamenti in scadenza | `/api/billing/notify-expiring` | `27 8 * * *` | sì | sì |
+| Worker coda agenti | `/api/agents/worker` | ogni minuto | no: lo guida pg_cron (§3.5) | sì (`* * * * *`) |
+
+Tutte le route verificano `Authorization: Bearer $CRON_SECRET`, che Vercel
+invia da solo quando la variabile `CRON_SECRET` è impostata.
 
 Il cron `/api/cron/refresh-connectors` gira una volta al giorno e rinnova i
 token dei connettori. Non è il canale di schedulazione degli agenti: quello è
@@ -359,6 +362,8 @@ Catena principale:
 | 16 | `supabase/schema-mcp.sql` | `mcp_connections` |
 | 17 | `supabase/schema-connector-connections.sql` | Connessioni dei connettori OAuth e stato `needs_reauth` |
 | 18 | `supabase/schema-skills.sql` → `schema-skills-separation.sql` → `schema-skills-agent-target.sql` | Competenze: tabelle, poi colonne `scope`/`body_md`/`status`/`created_by`, poi `agent_target` |
+| 19 | `supabase/schema-coupon-uses.sql` | Contatore usi dei coupon condiviso tra le istanze (`coupon_uses`, funzioni `consume_coupon`/`release_coupon`). Senza, in produzione il coupon risulta esaurito |
+| 20 | `supabase/schema-credit-ledger.sql` → `schema-credit-ledger-readonly.sql` | Registro crediti; il secondo rende la tabella in sola lettura per gli utenti (scrive solo il server) |
 
 Moduli aggiuntivi, ognuno con la propria documentazione: waitlist e referral
 (`schema-waitlist*.sql`, `schema-referral-message-bonus.sql`), network
@@ -884,6 +889,7 @@ Checklist unica da eseguire prima di ogni deploy in produzione.
 - [ ] `npm run build` passa (include il typecheck).
 - [ ] `npm run typecheck` (`tsc --noEmit`) senza errori.
 - [ ] `npm run lint` senza errori.
+- [ ] `npm test` verde (gira anche in CI: `.github/workflows/web.yml`).
 - [ ] Nessun segreto o valore di sviluppo committato; `.env.local` non è tracciato.
 - [ ] Le modifiche a rotte pubbliche/protette rispettano `public-paths.ts` (le pagine legali devono restare pubbliche per la verifica OAuth).
 
@@ -930,7 +936,7 @@ Checklist unica da eseguire prima di ogni deploy in produzione.
 - [ ] Vault secret `AGENTS_WORKER_CRON_SECRET` creato con lo stesso valore di `CRON_SECRET`.
 - [ ] Job `agentcloud-agents-worker` presente e attivo (`select * from cron.job;`).
 - [ ] `app.site_url` corretto per il database di produzione.
-- [ ] Cron Vercel `/api/cron/refresh-connectors` attivo (`vercel.json`) e token dei connettori rinnovati.
+- [ ] Cron Vercel `/api/cron/refresh-connectors` e `/api/billing/notify-expiring` attivi (`vercel.json`) e token dei connettori rinnovati.
 - [ ] In assenza di pg_cron, cron alternativo che chiama `/api/agents/worker` con `x-vercel-cron-authorization`.
 - [ ] Verifica manuale: schedule → "Esegui ora" → run in Mission Control → Replay con i passi.
 - [ ] Verifica della pausa automatica dopo 3 fallimenti consecutivi.

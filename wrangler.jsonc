@@ -11,9 +11,11 @@
     "binding": "ASSETS"
   },
   "triggers": {
-    // Cron: "27 8 * * *" notifiche abbonamenti in scadenza (era il cron
-    // Vercel); "* * * * *" worker della coda agenti (Fase 2: agent_jobs).
-    "crons": ["27 8 * * *", "* * * * *"]
+    // Stessi job giornalieri di vercel.json (tenerli allineati):
+    // "0 3 * * *" rinnovo token connettori, "27 8 * * *" notifiche
+    // abbonamenti in scadenza; in più "* * * * *" worker della coda agenti
+    // (su Vercel lo guida pg_cron, vedi docs/OPERATIONS.md).
+    "crons": ["0 3 * * *", "27 8 * * *", "* * * * *"]
   },
   // Smart Placement: riduce lo round-trip verso Supabase, tenendo le isolate
   // vicino al backend invece che distribuite al bordo di ogni PoP.

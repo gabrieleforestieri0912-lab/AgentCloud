@@ -21,6 +21,8 @@ npm run dev
 | `npm run start` | avvio produzione |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | Test unitari (Vitest) |
+| `npm run lint:naming` | Guard del naming in inglese (`check-naming.mjs`) |
 
 ## Database
 
