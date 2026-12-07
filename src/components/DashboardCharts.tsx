@@ -244,7 +244,7 @@ export default function DashboardCharts({
  </div>
 
  {/* Charts row */}
- <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+ <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
  {/* Runs bar chart */}
  <div className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10">
  <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)] mb-4">

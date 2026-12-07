@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -38,16 +38,42 @@ import { hydrateMissingPreferences } from "@/lib/preferences-sync";
 /** Larghezza della sidebar del dashboard in px (preferenza, vedi il hook). */
 const SIDEBAR_WIDTH_KEY = "agentcloud_dashboard_sidebar_width";
 
-export default function DashboardShell({
- children,
- email,
- account = null,
-}: {
+type ShellProps = {
  children: React.ReactNode;
  email: string;
  /** Identità risolta lato server, per la sidebar account. */
  account?: AccountIdentity | null;
-}) {
+};
+
+/**
+ * Vero quando la cornice è già montata da `app/dashboard/(shell)/layout.tsx`.
+ * Il layout resta montato tra una pagina e l'altra della dashboard: sidebar
+ * e header non si ricostruiscono a ogni click, cambia solo il contenuto (che
+ * nel frattempo mostra `loading.tsx`).
+ */
+const ShellMounted = createContext(false);
+
+/** Cornice persistente, usata dal layout della dashboard. */
+export function DashboardShellFrame(props: ShellProps) {
+ return (
+ <ShellMounted.Provider value={true}>
+ <ShellFrame {...props} />
+ </ShellMounted.Provider>
+ );
+}
+
+/**
+ * Le pagine continuano a usare `<DashboardShell>`: dentro il layout della
+ * dashboard è trasparente, fuori (per esempio le impostazioni di un agente)
+ * disegna la cornice completa.
+ */
+export default function DashboardShell(props: ShellProps) {
+ const mounted = useContext(ShellMounted);
+ if (mounted) return <>{props.children}</>;
+ return <ShellFrame {...props} />;
+}
+
+function ShellFrame({ children, email, account = null }: ShellProps) {
  const [mobileOpen, setMobileOpen] = useState(false);
  const [showOnboarding, setShowOnboarding] = useState(false);
  const [pendingApprovals, setPendingApprovals] = useState(0);
@@ -120,7 +146,7 @@ export default function DashboardShell({
  }, []);
 
  return (
- <div className="flex h-dvh surface-base">
+ <div className="flex h-dvh overflow-hidden surface-base">
  {showOnboarding && (
  <DashboardOnboarding onComplete={() => setShowOnboarding(false)} />
  )}
@@ -289,7 +315,7 @@ export default function DashboardShell({
  </button>
  </div>
  <AppHeader variant="dashboard" subtitle={email} />
- <div className="flex-1 overflow-y-auto surface-base">
+ <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none surface-base">
  {children}
  </div>
  </div>

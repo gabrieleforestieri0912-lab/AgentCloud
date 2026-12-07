@@ -64,7 +64,7 @@ export default function DashboardOutcomes({
   const hasWork = outcomes.completedRuns > 0;
 
   return (
-    <section aria-label={copy.sectionLabel} className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+    <section aria-label={copy.sectionLabel} className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       {/* Il numero che conta: tempo restituito all'utente. */}
       <div className="flex flex-col justify-between rounded-2xl border border-line-hair surface-tint-faint p-6 sm:p-7">
         {hasWork ? (

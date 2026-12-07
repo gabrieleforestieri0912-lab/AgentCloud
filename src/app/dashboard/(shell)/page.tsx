@@ -5,7 +5,6 @@ import { accountIdentityFromUser } from "@/lib/account-identity";
 import {
  Activity,
  AlertCircle,
- Clock3,
  CreditCard,
  Plus,
  Power,
@@ -18,7 +17,6 @@ import SetupReminder from "@/components/SetupReminder";
 import DashboardCharts from "@/components/DashboardCharts";
 import DashboardExportBar from "@/components/DashboardExportBar";
 import DashboardSkills from "@/components/skills/DashboardSkills";
-import AgentIcon from "@/components/AgentIcon";
 import { getInstalledSkillsSummary } from "@/lib/skills/metrics";
 import { getLocalizedSkillInfo } from "@/lib/i18n/skillCatalog";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
@@ -30,6 +28,7 @@ import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 import GeneratedFilesPanel from "@/components/GeneratedFilesPanel";
+import InstalledAgentRow from "@/components/dashboard/InstalledAgentRow";
 import DashboardOutcomes, { type FixRow, type UpcomingRun } from "@/components/DashboardOutcomes";
 import { dashboardOutcomesCopy } from "@/lib/i18n/dashboard-outcomes";
 import {
@@ -121,6 +120,74 @@ export default async function DashboardPage({
 
  // ── Dati reali (service-role, lato server) — anche per il mock admin
  const db = createAdminClient();
+
+ // Le letture indipendenti partono tutte subito e in parallelo: prima
+ // ognuna aspettava la precedente (7 giri verso il database in fila) e la
+ // pagina impiegava la somma dei tempi. Le query Supabase partono solo
+ // quando qualcuno chiama `.then`, da qui `Promise.resolve(...)`. Ogni
+ // lettura ha il suo ripiego, così un errore non resta "non gestito"
+ // mentre le altre sono ancora in corso.
+ const emptySkills = { installed: [], totals: { installed: 0, enabled: 0, uses: 0, successRate: 0 } };
+ const skillsPromise = userId
+ ? getInstalledSkillsSummary(userId).catch(() => emptySkills)
+ : Promise.resolve(emptySkills);
+ const setupProfilePromise =
+ db && userId
+ ? Promise.resolve(
+ db.from("profiles").select("onboarding_completed_at").eq("id", userId).maybeSingle(),
+ ).then((r) => r.data as { onboarding_completed_at?: string | null } | null, () => null)
+ : Promise.resolve(null);
+ const tokenPoolsPromise = userId
+ ? getTokenPoolsForUser(userId).catch(() => [] as Awaited<ReturnType<typeof getTokenPoolsForUser>>)
+ : Promise.resolve([] as Awaited<ReturnType<typeof getTokenPoolsForUser>>);
+ const preferencesPromise: Promise<Record<string, unknown>> = user?.id
+ ? readPreferences(user.id).catch(() => ({}))
+ : Promise.resolve({});
+ const chartRunsPromise =
+ db && userId
+ ? Promise.resolve(
+ db
+ .from("agent_runs")
+ .select("started_at, input_tokens, output_tokens")
+ .eq("user_id", userId)
+ .gte("started_at", isoDaysAgo(7)),
+ ).then((r) => r.data ?? [], () => [])
+ : Promise.resolve([]);
+ const outcomesPromise =
+ db && userId
+ ? Promise.all([
+ Promise.resolve(
+ db
+ .from("agent_schedules")
+ .select("id, name, agent_slug, status, next_run_at, consecutive_failures")
+ .eq("tenant_id", userId)
+ .order("next_run_at", { ascending: true, nullsFirst: false })
+ .limit(50),
+ ),
+ Promise.resolve(
+ db
+ .from("agent_runs")
+ .select("id, agent_slug, status, tool_calls, started_at, errore")
+ .eq("user_id", userId)
+ .eq("status", "failed")
+ .gte("started_at", isoDaysAgo(7))
+ .order("started_at", { ascending: false })
+ .limit(50),
+ ),
+ Promise.resolve(
+ db
+ .from("agent_approvals")
+ .select("id", { count: "exact", head: true })
+ .eq("tenant_id", userId)
+ .eq("stato", "pending"),
+ ),
+ Promise.resolve(
+ db.from("tenant_integrations").select("provider").eq("tenant_id", userId).eq("status", "error"),
+ ),
+ ])
+ : null;
+ // Evita l'avviso di promessa rifiutata non gestita finché non la si attende.
+ outcomesPromise?.catch(() => {});
  let installed: InstalledAgent[] = [];
  let agentUsage: Array<{ slug: string; name: string; runs: number; tokens: number }> = [];
  let totalRuns = 0;
@@ -209,9 +276,7 @@ export default async function DashboardPage({
  // Competenze installate con le metriche di attivazione (stato vuoto se le
  // tabelle non sono ancora migrate: la sezione dice "nessuna competenza",
  // che è la verità per quell'account, non un errore).
- const skillsSummary = userId
- ? await getInstalledSkillsSummary(userId)
- : { installed: [], totals: { installed: 0, enabled: 0, uses: 0, successRate: 0 } };
+ const skillsSummary = await skillsPromise;
  const skillsDict = getSkillsDictionary(locale);
  // Nomi/descrizioni ufficiali nella lingua attiva (dal catalogo localizzato):
  // le skill personali dell'utente restano come sono.
@@ -241,15 +306,7 @@ export default async function DashboardPage({
  // Invito soft al setup: solo chi non l'ha MAI concluso lo vede, ed è
  // dismissibile (SetupReminder si occupa del "non rompere più"). Nulla di
  // bloccante: la dashboard resta pienamente usabile.
- const setupProfile = db
- ? (
- await db
- .from("profiles")
- .select("onboarding_completed_at")
- .eq("id", userId)
- .maybeSingle()
- ).data as { onboarding_completed_at?: string | null } | null
- : null;
+ const setupProfile = await setupProfilePromise;
  const showSetupReminder = Boolean(userId && !setupProfile?.onboarding_completed_at);
 
  // ── Risultati: tempo risparmiato, prossime esecuzioni, cose da sistemare ──
@@ -257,33 +314,8 @@ export default async function DashboardPage({
  const outcomes = computeOutcomes(monthRuns);
  let upcoming: UpcomingRun[] = [];
  let fixes: FixRow[] = [];
- if (db && userId) {
- const [schedulesRes, failedRes, approvalsRes, integrationsRes] = await Promise.all([
- db
- .from("agent_schedules")
- .select("id, name, agent_slug, status, next_run_at, consecutive_failures")
- .eq("tenant_id", userId)
- .order("next_run_at", { ascending: true, nullsFirst: false })
- .limit(50),
- db
- .from("agent_runs")
- .select("id, agent_slug, status, tool_calls, started_at, errore")
- .eq("user_id", userId)
- .eq("status", "failed")
- .gte("started_at", isoDaysAgo(7))
- .order("started_at", { ascending: false })
- .limit(50),
- db
- .from("agent_approvals")
- .select("id", { count: "exact", head: true })
- .eq("tenant_id", userId)
- .eq("stato", "pending"),
- db
- .from("tenant_integrations")
- .select("provider")
- .eq("tenant_id", userId)
- .eq("status", "error"),
- ]);
+ if (outcomesPromise) {
+ const [schedulesRes, failedRes, approvalsRes, integrationsRes] = await outcomesPromise;
  const scheduleRows = (schedulesRes.data ?? []) as Array<{
  id: string;
  name: string;
@@ -371,11 +403,11 @@ export default async function DashboardPage({
 
  // Pool di token: il budget dei piani attivi (uno per abbonamento). È il
  // numero che l'utente deve poter leggere per capire quanto ha ancora.
- const tokenPools = userId ? await getTokenPoolsForUser(userId) : [];
+ const tokenPools = await tokenPoolsPromise;
 
  // Layout personalizzato delle sezioni: la preferenza (se esiste) elenca le
  // sezioni visibili nell'ordine scelto; senza preferenza vale il default.
- const savedPreferences = user?.id ? await readPreferences(user.id) : {};
+ const savedPreferences = await preferencesPromise;
  const savedLayout =
  typeof savedPreferences.agentcloud_dashboard_sections === "string"
  ? savedPreferences.agentcloud_dashboard_sections
@@ -395,15 +427,7 @@ export default async function DashboardPage({
  // Fetch delle run degli ultimi 7 giorni per i grafici (indipendente dalle
  // statistiche mensili)
  let chartRuns: Array<{ started_at: string | null; input_tokens: number | null; output_tokens: number | null }> = [];
- if (db && userId) {
- const sevenDaysAgo = isoDaysAgo(7);
- const { data } = await db
- .from("agent_runs")
- .select("started_at, input_tokens, output_tokens")
- .eq("user_id", userId)
- .gte("started_at", sevenDaysAgo);
- chartRuns = (data ?? []) as typeof chartRuns;
- }
+ chartRuns = (await chartRunsPromise) as typeof chartRuns;
 
  // 2024-01-07 è una domenica: si formattano i 7 giorni in ordine Dom→Sab nella
  // lingua attiva, invece di tenere due sole liste (italiano/inglese).
@@ -573,8 +597,8 @@ export default async function DashboardPage({
  );
 
  sectionNodes.agents = (
- <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
- <div className="rounded-lg border border-line-hair surface-glass-60 backdrop-blur-xl shadow-sm">
+ <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+ <div className="@container min-w-0 rounded-lg border border-line-hair surface-glass-60 backdrop-blur-xl shadow-sm">
  <div className="border-b border-line-hair p-5">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.installedAgents}
@@ -623,87 +647,30 @@ export default async function DashboardPage({
  (config as Record<string, unknown> | undefined)
  ?.cancelAtPeriodEnd === true;
  return (
- <div
+ <InstalledAgentRow
  key={slug}
- className="grid gap-4 p-5 lg:grid-cols-[1fr_120px_100px_100px_110px_190px] lg:items-center max-md:rounded-lg max-md:border max-md:border-white/5 max-md:bg-neutral-900/50"
- >
- <div className="flex items-center gap-3">
- <div
- className={`flex h-11 w-11 items-center justify-center rounded-lg ${accent}`}
- >
- {agent ? (
- <AgentIcon
- icon={agent.icon}
- brand={agent.brand}
- size={21}
- className="text-[var(--ink)]"
- />
- ) : (
- <span className="text-[var(--ink)] text-sm font-bold">
- {slug.charAt(0).toUpperCase()}
- </span>
- )}
- </div>
- <div>
- <Link
- href={`/agents/${slug}`}
- className="font-bold text-[var(--ink)] transition-colors hover:text-brand-400"
- >
- {displayName}
- </Link>
- <p className="text-sm text-[var(--ink-faint)]">
- {category}
- </p>
- </div>
- </div>
-
- <span
- className={`w-fit rounded-full px-2.5 py-1 text-xs font-bold ${
+ slug={slug}
+ name={displayName}
+ category={category}
+ accent={accent}
+ icon={agent ? { icon: agent.icon, brand: agent.brand } : null}
+ tone={cancelsAtPeriodEnd ? "cancelling" : active ? "active" : "other"}
+ statusLabel={
  cancelsAtPeriodEnd
- ? "bg-amber-500/20 text-amber-300"
- : active
- ? "bg-purple-500/20 text-purple-300"
- : "surface-sunken text-neutral-400"
- }`}
- >
- {cancelsAtPeriodEnd
  ? dict.dashboard.cancelsAtPeriodEnd
  : active
  ? dict.dashboard.active
- : status}
- </span>
- <p className="text-sm font-bold text-[var(--ink)]">
- {t(dict.dashboard.runs, { count: runs })}
- </p>
- <p className="text-sm font-bold text-[var(--ink)]">
- {t(dict.dashboard.tokens, { count: formatTokens(tokens) })}
- </p>
- <div className="flex items-center gap-2 text-sm text-[var(--ink-muted)]">
- <Clock3 size={15} />
- {timeAgo(lastRun, dict)}
- </div>
- {/* Gestione agente: apri in chat + gestisci abbonamento */}
- <div className="flex flex-wrap items-center gap-2">
- <Link
- href={`/chat?agent=${slug}`}
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
- >
- {dict.dashboard.openInChat}
- </Link>
- <Link
- href={`/agents/${slug}/settings`}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- {agentSettingsCopy(locale).settingsLink}
- </Link>
- <Link
- href="/dashboard/subscriptions"
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- {dict.dashboard.manage}
- </Link>
- </div>
- </div>
+ : status
+ }
+ runsLabel={t(dict.dashboard.runs, { count: runs })}
+ tokensLabel={t(dict.dashboard.tokens, { count: formatTokens(tokens) })}
+ lastRunLabel={timeAgo(lastRun, dict)}
+ labels={{
+ openInChat: dict.dashboard.openInChat,
+ settings: agentSettingsCopy(locale).settingsLink,
+ manage: dict.dashboard.manage,
+ }}
+ />
  );
  },
  )}

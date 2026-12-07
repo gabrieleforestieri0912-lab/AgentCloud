@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   // (impostato dal flusso `next upgrade --agent=security`).
   experimental: {
     agentUpgrade: "security",
+    // Le pagine dinamiche (dashboard) restano nella cache del browser per
+    // 30 secondi: tornare su una sezione appena vista è immediato invece di
+    // rifare tutto il rendering sul server. Dopo un'azione che cambia i dati
+    // (redirect o router.refresh) la pagina si aggiorna comunque.
+    staleTimes: {
+      dynamic: 30,
+    },
   },
   images: {
     // Su Cloudflare Workers (OpenNext) l'ottimizzazione immagini di Next

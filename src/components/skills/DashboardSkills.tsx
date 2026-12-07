@@ -128,7 +128,7 @@ export default function DashboardSkills({
  {items.map((skill) => (
  <div
  key={skill.installedId}
- className="grid gap-4 p-5 lg:grid-cols-[1fr_140px_120px_110px_90px] lg:items-center"
+ className="grid gap-4 p-5 xl:grid-cols-[minmax(0,1fr)_140px_120px_110px_90px] lg:items-center"
  >
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-2">
