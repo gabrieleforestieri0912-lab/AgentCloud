@@ -17,6 +17,14 @@ import { lastUserText, replyLanguage } from "@/lib/agents/language";
 import type { LLMMessage, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
 import { buildAgentSystemPrompt } from "@/lib/agents/system-prompt";
+import { readPreferences } from "@/lib/user-preferences";
+import {
+  assistantPreferencesFrom,
+  resolveReplyLocale,
+  toneDirective,
+  ASSISTANT_DEFAULTS,
+} from "@/lib/assistant-preferences";
+import { ruleRequiresConfirmation } from "@/lib/agents/assistant-confirmation";
 import { rateLimit, RATE_LIMIT_WINDOWS } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
 import { getSessionUser } from "@/lib/supabase/server";
@@ -413,7 +421,7 @@ export async function POST(req: Request) {
       );
     }
   } catch {}
-  const [microsoftConnected, outlookConnected, skillsRun, memoryRuntime] =
+  const [microsoftConnected, outlookConnected, skillsRun, memoryRuntime, assistantPrefs] =
     await Promise.all([
       isMicrosoftConnected(effectiveTenant),
       isOutlookConnected(effectiveTenant),
@@ -436,7 +444,16 @@ export async function POST(req: Request) {
             }))
             .catch(() => null)
         : Promise.resolve(null),
+      // Preferenze dell'assistente (tono, lingua, regola di conferma): lette
+      // dal DB e non dal body, così la regola di conferma non si aggira.
+      userId !== "anonymous"
+        ? readPreferences(userId)
+            .then(assistantPreferencesFrom)
+            .catch(() => ASSISTANT_DEFAULTS)
+        : Promise.resolve(ASSISTANT_DEFAULTS),
     ]);
+  const effectiveReplyLocale = resolveReplyLocale(assistantPrefs.replyLanguage, replyLocale);
+  const toneBlock = toneDirective(assistantPrefs.tone);
   const memoryConfig = memoryRuntime?.config ?? resolveMemoryConfig(agentId);
   // Blocco di memoria per il prompt. `null` quando non c'è niente da
   // ricordare: un blocco vuoto sarebbe solo rumore.
@@ -481,7 +498,9 @@ export async function POST(req: Request) {
   // lista è statica; per i tool MCP dipende da cosa dichiara il server
   // (annotation) e dal nome del tool.
   const needsConfirmation = (toolName: string): boolean =>
-    toolRequiresConfirmation(toolName) || mcpCatalog.writeToolNames.has(toolName);
+    toolRequiresConfirmation(toolName) ||
+    mcpCatalog.writeToolNames.has(toolName) ||
+    ruleRequiresConfirmation(toolName, assistantPrefs.confirm);
 
   // Risolve il backend del modello una volta per richiesta (xKiro o Anthropic).
   const provider = getLLMProvider();
@@ -647,7 +666,8 @@ export async function POST(req: Request) {
               // Direttive condivise e ordine sono definiti una volta sola in
               // lib/agents/system-prompt.ts, così route e test usano lo stesso
               // prompt (connect guidance, formato, identità, consegna, lingua).
-              system: buildAgentSystemPrompt(config.systemPrompt, replyLocale, undefined, skillsIndex) +
+              system: buildAgentSystemPrompt(config.systemPrompt, effectiveReplyLocale, undefined, skillsIndex) +
+                (toneBlock ? `\n\n${toneBlock}` : "") +
                 (repoContext ? `\n\n${repoContext}` : "") +
                 (memoryBlock ? `\n\n${memoryBlock}` : "") +
                 (summaryBlock ? `\n\n${summaryBlock}` : ""),

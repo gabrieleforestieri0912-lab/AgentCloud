@@ -12,6 +12,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
  CalendarClock,
  Pause,
@@ -21,7 +22,9 @@ import {
  Trash2,
  Rocket,
  Clock,
+ Store,
 } from "lucide-react";
+import { agentOpsCopy } from "@/lib/i18n/agent-ops";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AgentScheduleRow } from "@/types/agents-db";
 import {
@@ -85,6 +88,8 @@ export default function SchedulesManager({
 }) {
  const { locale, dict } = useLanguage();
  const t = dict.agentSchedules;
+ const ops = agentOpsCopy(locale).schedulesEmpty;
+ const noAgents = agents.length === 0;
  const router = useRouter();
 
  // I dati arrivano dal server component: router.refresh() ri-rendirizza e
@@ -241,15 +246,24 @@ export default function SchedulesManager({
  <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{t.subtitle}</p>
  </div>
  </div>
- {!formOpen && (
+ {/* Senza agenti attivi il bottone non può fare nulla: al suo
+ posto un link al marketplace, e sotto la spiegazione. */}
+ {!formOpen && !noAgents && (
  <button
  type="button"
- disabled={agents.length === 0}
  onClick={() => { setDraft(emptyDraft(agents)); setEditingId(null); setFormOpen(true); }}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  <Plus size={16} /> {t.newSchedule}
  </button>
+ )}
+ {noAgents && (
+ <Link
+ href="/agents"
+ className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ >
+ <Store size={16} /> {ops.cta}
+ </Link>
  )}
  </div>
  </header>
@@ -419,7 +433,19 @@ export default function SchedulesManager({
  </section>
  )}
 
- {schedules.length === 0 && !formOpen ? (
+ {schedules.length === 0 && !formOpen && noAgents ? (
+ <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
+ <Store size={28} className="mx-auto text-neutral-500" aria-hidden />
+ <p className="mt-4 text-sm font-semibold text-[var(--ink-quiet)]">{ops.title}</p>
+ <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{ops.body}</p>
+ <Link
+ href="/agents"
+ className="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+ >
+ {ops.cta}
+ </Link>
+ </div>
+ ) : schedules.length === 0 && !formOpen ? (
  <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
  <CalendarClock size={28} className="mx-auto text-neutral-600" aria-hidden />
  <p className="mt-4 text-sm font-semibold text-[var(--ink-quiet)]">{t.empty}</p>

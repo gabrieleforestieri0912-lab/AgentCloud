@@ -35,7 +35,6 @@ import {
 import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
-import { chatChipsFor, type ChatChip } from "@/lib/i18n/chat-chips";
 import { artifactCreateFor } from "@/lib/i18n/artifact-create";
 import { type CodeCommentPayload } from "./MarkdownText";
 import AccountMenu from "@/components/AccountMenu";
@@ -149,6 +148,9 @@ import ChatSidebar from "./chat/ChatSidebar";
 import MessageList from "./chat/MessageList";
 import ChatComposer from "./chat/ChatComposer";
 import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
+import AutomationRecipes from "./chat/AutomationRecipes";
+import PendingApprovals from "./PendingApprovals";
+import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
 import { matchAgent } from "./chat/slash-commands";
@@ -686,6 +688,7 @@ export default function ChatInterface({
  convId: string;
  toolName: string;
  token: string;
+ agentName?: string;
  } | null>(null);
  // File attualmente aperto nel pannello di anteprima (slug del blocco
  // <agentcloud_file>). Nullo = pannello chiuso.
@@ -736,14 +739,7 @@ export default function ChatInterface({
  const messagesRef = useRef<HTMLDivElement>(null);
  const inputRef = useRef<HTMLTextAreaElement>(null);
 
- // Suggerimenti sotto il campo vuoto: chip propri della chat, diversi da
- // quelli della hero. Pillola → frase completa e specifica nell'input.
- const chatChips = chatChipsFor(locale);
  const artifactCreate = artifactCreateFor(locale);
- function handleHeroChipClick(chip: ChatChip) {
- setInput(chip.prompt);
- setTimeout(() => inputRef.current?.focus(), 0);
- }
 
  // Copia sincronizzata delle conversazioni: dentro sendMessage (async) lo
  // stato React è quello del render precedente, quindi la cronologia va letta
@@ -2934,6 +2930,7 @@ export default function ChatInterface({
  convId,
  toolName: String(evt.toolName ?? "tool"),
  token: evt.token,
+ agentName: agent?.name,
  });
  }
  }
@@ -3458,12 +3455,34 @@ export default function ChatInterface({
  <p className="truncate text-sm font-bold text-[var(--ink)]">
  {activeConv?.title ?? dict.chat.newChat}
  </p>
- {selectedAgents.length > 0 && (
+ {/* Un agente attivo sull'account: nome con lo stato dell'ultima
+ esecuzione automatica e "Esegui ora". Altrimenti la sola etichetta. */}
+ {isAuthenticated &&
+ !isGhostMode &&
+ selectedAgentSlugs.length === 1 &&
+ ownedAgentSlugs.includes(selectedAgentSlugs[0]) ? (
+ <AgentStatusPill
+ key={selectedAgentSlugs[0]}
+ agentSlug={selectedAgentSlugs[0]}
+ agentName={activeAgentDisplayName}
+ locale={locale}
+ onCreateSchedule={() =>
+ setAutomationRequest({
+ preset: "daily",
+ weekday: 1,
+ name: "",
+ instructions: "",
+ fromChat: false,
+ agentSlug: selectedAgentSlugs[0],
+ })
+ }
+ />
+ ) : selectedAgents.length > 0 ? (
  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-300">
  <Bot size={10} />
  {activeAgentDisplayName}
  </span>
- )}
+ ) : null}
  {/* Etichetta discreta di modalità Ghost: dice chiaramente che la
  conversazione non verrà salvata. */}
  {isGhostMode && (
@@ -3795,31 +3814,25 @@ export default function ChatInterface({
  {renderChatInput()}
  </div>
 
- {/* Suggerimenti: chip propri della chat, più specifici di quelli
- dell'hero. Etichetta e frase in src/lib/i18n/chat-chips.ts. */}
- <div className="mt-8 flex w-full max-w-4xl flex-col items-center gap-3.5 px-4">
- <div className="flex flex-wrap justify-center gap-3">
- {chatChips.slice(0, 3).map((chip) => (
- <button
- key={chip.label}
- onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-[var(--ink-quiet)] shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
- >
- {chip.label}
- </button>
- ))}
- </div>
- <div className="flex flex-wrap justify-center gap-3">
- {chatChips.slice(3).map((chip) => (
- <button
- key={chip.label}
- onClick={() => handleHeroChipClick(chip)}
- className="cursor-pointer rounded-full border border-line surface-glass-60 backdrop-blur-xl px-4.5 py-2 text-sm font-semibold text-[var(--ink-quiet)] shadow-sm transition-colors hover:border-brand-500/50 hover:surface-hover-sunken hover:text-[var(--ink)]"
- >
- {chip.label}
- </button>
- ))}
- </div>
+ {/* Ricette di automazione per settore: lavori ricorrenti, non
+ compiti singoli. Il click apre "Nuova automazione" compilata. */}
+ <div className="mt-8 flex w-full max-w-4xl justify-center px-4">
+ <AutomationRecipes
+ locale={locale}
+ ownedAgentSlugs={ownedAgentSlugs}
+ onPick={(recipe, agentName) =>
+ setAutomationRequest({
+ preset: recipe.preset,
+ weekday: recipe.weekday ?? 1,
+ time: recipe.time,
+ name: recipe.name,
+ instructions: recipe.instructions,
+ fromChat: false,
+ agentSlug: recipe.agentSlug,
+ recommendedAgent: { slug: recipe.agentSlug, name: agentName },
+ })
+ }
+ />
  </div>
  </div>
  </motion.div>
@@ -3963,36 +3976,24 @@ export default function ChatInterface({
  )}
  </div>
  )}
- {pendingApproval && pendingApproval.convId === activeId && (
- <div
- role="alertdialog"
- aria-label={dict.chat.activity.toolApprovalTitle}
- className="mb-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2.5"
- >
- <p className="text-xs font-bold text-amber-200">
- {dict.chat.activity.toolApprovalTitle}
- </p>
- <p className="mt-1 font-mono text-[11px] text-amber-100/80">
- {pendingApproval.toolName}
- </p>
- <div className="mt-2 flex gap-2">
- <button
- type="button"
- onClick={approvePending}
- className="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-amber-400"
- >
- {dict.chat.activity.toolApprovalApprove}
- </button>
- <button
- type="button"
- onClick={denyPending}
- className="rounded-full surface-tint-soft px-3 py-1 text-xs font-bold text-[var(--ink-emphasis)] hover:surface-tint-bold-hover"
- >
- {dict.chat.activity.toolApprovalDeny}
- </button>
- </div>
- </div>
- )}
+ {/* Azioni in attesa: la conferma di questa chat e quelle delle
+ automazioni in un solo riepilogo, con Approva / Rifiuta diretti. */}
+ {isAuthenticated || (pendingApproval && pendingApproval.convId === activeId) ? (
+ <PendingApprovals
+ variant="chat"
+ locale={locale}
+ inline={
+ pendingApproval && pendingApproval.convId === activeId
+ ? {
+ toolName: pendingApproval.toolName,
+ agentName: pendingApproval.agentName,
+ onApprove: () => void approvePending(),
+ onReject: denyPending,
+ }
+ : null
+ }
+ />
+ ) : null}
  {renderChatInput()}
  {/* Torna in fondo: visibile solo se il thread è più alto della
  view e la coda è coperta. Un messaggio corto tutto a schermo

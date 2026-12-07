@@ -32,6 +32,7 @@ import { useLanguage } from "./LanguageProvider";
 import { AGENTS, localizeAgent } from "@/lib/agents";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { AgentNotificationKind } from "@/lib/agents/notifications";
+import PendingApprovals from "./PendingApprovals";
 
 type SubscriptionNotification = {
  id: string;
@@ -95,6 +96,9 @@ export default function NotificationBell({ className }: { className?: string } =
  const [open, setOpen] = useState(false);
  const [filter, setFilter] = useState<"all" | "unread">("all");
  const [toasts, setToasts] = useState<AgentNotification[]>([]);
+ // Azioni degli agenti in attesa di approvazione: contano nel badge, e il
+ // pannello le mostra in cima con Approva / Rifiuta.
+ const [pendingApprovals, setPendingApprovals] = useState(0);
  const ref = useRef<HTMLDivElement>(null);
  // Id già visti: solo le righe NUOVE mentre la tab è attiva fanno toast (mai
  // al primo caricamento). Un solo tab fa toast (quello col focus): gli altri
@@ -142,8 +146,21 @@ export default function NotificationBell({ className }: { className?: string } =
  .catch(() => {
  // offline / transitorio — mantieni l'ultimo stato noto
  });
+ const loadApprovals = () =>
+ fetch("/api/agents/approvals?count=1", { cache: "no-store" })
+ .then((r) => (r.ok ? (r.json() as Promise<{ pending?: number }>) : null))
+ .then((d) => {
+ if (active && d && typeof d.pending === "number") setPendingApprovals(d.pending);
+ })
+ .catch(() => {});
  load(false);
- const interval = setInterval(() => load(true), POLL_MS);
+ void loadApprovals();
+ const interval = setInterval(() => {
+ load(true);
+ void loadApprovals();
+ }, POLL_MS);
+ const onApprovalsChanged = () => void loadApprovals();
+ window.addEventListener("agentcloud:approvals-changed", onApprovalsChanged);
  // Aggiorna subito quando un agente completa un'azione (ChatInterface /
  // PublicAgentChat dispatchano 'agentcloud:notifications-refresh')
  const onAgentDone = () => load(true);
@@ -170,6 +187,7 @@ export default function NotificationBell({ className }: { className?: string } =
  clearInterval(interval);
  bc?.close();
  window.removeEventListener("agentcloud:notifications-refresh", onAgentDone);
+ window.removeEventListener("agentcloud:approvals-changed", onApprovalsChanged);
  document.removeEventListener("visibilitychange", onVisibility);
  window.removeEventListener("focus", onVisibility);
  };
@@ -186,6 +204,7 @@ export default function NotificationBell({ className }: { className?: string } =
  }, []);
 
  const unreadCount = agentItems.filter((n) => !n.read).length;
+ const badgeCount = unreadCount + pendingApprovals;
  const hasItems = agentItems.length > 0 || subItems.length > 0;
  const visibleItems = filter === "unread" ? agentItems.filter((n) => !n.read) : agentItems;
 
@@ -427,9 +446,9 @@ export default function NotificationBell({ className }: { className?: string } =
  className={className ?? "relative flex h-8 w-8 items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"}
  >
  <Bell size={18} strokeWidth={1.75} />
- {unreadCount > 0 && (
+ {badgeCount > 0 && (
  <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-[var(--ink)]">
- {unreadCount}
+ {badgeCount}
  </span>
  )}
  </button>
@@ -451,6 +470,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </button>
  )}
  </div>
+ {pendingApprovals > 0 && <PendingApprovals variant="bell" locale={locale} />}
  <div className="mb-2 flex gap-1 px-1" role="tablist" aria-label={dict.notifications.title}>
  {(["all", "unread"] as const).map((f) => (
  <button

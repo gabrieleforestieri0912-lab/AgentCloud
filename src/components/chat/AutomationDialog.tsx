@@ -12,7 +12,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarClock, Check, Clock, X } from "lucide-react";
+import { CalendarClock, Check, Clock, Info, X } from "lucide-react";
+import { t } from "@/lib/i18n/interpolate";
+import { recipeAgentCopy } from "@/lib/automation-recipes";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import {
   SCHEDULE_TIMEZONES,
@@ -30,6 +32,13 @@ export type AutomationRequest = {
   /** Le istruzioni sono state ricavate dalla chat (mostra l'avviso). */
   fromChat: boolean;
   agentSlug?: string;
+  /** Orario proposto (HH:MM); default 09:00. */
+  time?: string;
+  /**
+   * Agente per cui è pensata la richiesta (ricette): se l'utente non lo ha
+   * attivo, il dialog lo dice e porta alla sua pagina.
+   */
+  recommendedAgent?: { slug: string; name: string };
 };
 
 type Props = {
@@ -68,7 +77,7 @@ export default function AutomationDialog({
   );
   const [instructions, setInstructions] = useState(request.instructions);
   const [preset, setPreset] = useState<AutomationRequest["preset"]>(request.preset);
-  const [time, setTime] = useState("09:00");
+  const [time, setTime] = useState(request.time ?? "09:00");
   const [weekday, setWeekday] = useState(request.weekday ?? 1);
   const [timezone, setTimezone] = useState(defaultScheduleTimezone);
   const [preview, setPreview] = useState<string[] | null>(null);
@@ -161,12 +170,27 @@ export default function AutomationDialog({
       </div>
     );
   } else if (agents.length === 0) {
+    const rec = request.recommendedAgent;
     body = (
       <div className="mt-4 space-y-3 text-sm text-[var(--ink-muted)]">
         <p>{copy.noAgents}</p>
-        <Link href="/agents" className="inline-flex rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400">
-          {copy.browseAgents}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          {rec && (
+            <Link href={`/agents/${rec.slug}`} className="inline-flex rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400">
+              {t(recipeAgentCopy(locale).activateAgent, { agent: rec.name })}
+            </Link>
+          )}
+          <Link
+            href="/agents"
+            className={
+              rec
+                ? "inline-flex rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
+                : "inline-flex rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
+            }
+          >
+            {copy.browseAgents}
+          </Link>
+        </div>
       </div>
     );
   } else if (created) {
@@ -195,6 +219,18 @@ export default function AutomationDialog({
           void submit();
         }}
       >
+        {request.recommendedAgent &&
+          !agents.some((a) => a.slug === request.recommendedAgent?.slug) && (
+            <p className="flex items-start gap-2 rounded-xl border border-line-hair surface-sunken-50 px-3 py-2 text-xs leading-5 text-[var(--ink-muted)]">
+              <Info size={14} className="mt-0.5 shrink-0 text-[var(--ink-faint)]" aria-hidden />
+              <span>
+                {t(recipeAgentCopy(locale).needsAgent, { agent: request.recommendedAgent.name })}{" "}
+                <Link href={`/agents/${request.recommendedAgent.slug}`} className="font-bold text-[var(--ink)] underline underline-offset-2">
+                  {t(recipeAgentCopy(locale).activateAgent, { agent: request.recommendedAgent.name })}
+                </Link>
+              </span>
+            </p>
+          )}
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className={labelClass}>{copy.name}</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import {
 Check,
@@ -41,6 +42,17 @@ export default function ShareConversationModal({
  shareUrlFor,
 }: ShareConversationModalProps) {
  const conv = conversations.find((c) => c.id === shareConvId);
+ // Esc chiude la modale come il click sullo sfondo. In cattura e con
+ // stopPropagation: altrimenti lo stesso Esc arriva anche alla chat sotto.
+ useEffect(() => {
+ const onKey = (e: KeyboardEvent) => {
+ if (e.key !== "Escape") return;
+ e.stopPropagation();
+ setShareConvId(null);
+ };
+ window.addEventListener("keydown", onKey, true);
+ return () => window.removeEventListener("keydown", onKey, true);
+ }, [setShareConvId]);
  if (!conv) return null;
  return (
  <div className="fixed inset-0 z-modal flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={dict.chat.shareTitle}>

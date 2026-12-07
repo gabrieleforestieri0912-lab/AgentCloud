@@ -20,6 +20,14 @@ import {
   toolRequiresConfirmation,
   verifyApprovalToken,
 } from "@/lib/agents/tool-confirmation";
+import { readPreferences } from "@/lib/user-preferences";
+import {
+  assistantPreferencesFrom,
+  resolveReplyLocale,
+  toneDirective,
+  ASSISTANT_DEFAULTS,
+} from "@/lib/assistant-preferences";
+import { ruleRequiresConfirmation } from "@/lib/agents/assistant-confirmation";
 import { getSessionUser } from "@/lib/supabase/server";
 import { logAudit } from "@/lib/audit";
 import {
@@ -243,10 +251,22 @@ export async function POST(req: Request) {
 
     // Lingua della risposta: quella dell'ultimo messaggio, con la lingua della
     // piattaforma come default quando il messaggio non ne indica una.
-    const replyLocale = replyLanguage(
-      locale,
-      lastUserText(conversationMessages),
+    // Preferenze dell'assistente (tono, lingua, regola di conferma): dal DB,
+    // non dal body, così la regola di conferma non si aggira dal client.
+    const assistantPrefs =
+      userId !== "anonymous"
+        ? await readPreferences(userId)
+            .then(assistantPreferencesFrom)
+            .catch(() => ASSISTANT_DEFAULTS)
+        : ASSISTANT_DEFAULTS;
+    const replyLocale = resolveReplyLocale(
+      assistantPrefs.replyLanguage,
+      replyLanguage(locale, lastUserText(conversationMessages)),
     );
+    const toneBlock = toneDirective(assistantPrefs.tone);
+    const needsConfirmation = (toolName: string): boolean =>
+      toolRequiresConfirmation(toolName) ||
+      ruleRequiresConfirmation(toolName, assistantPrefs.confirm);
 
     // Override esplicito solo dalla hero (provider: "xt"); tutto il resto
     // usa il default di configurazione. La allowlist vive in getLLMProvider.
@@ -408,6 +428,7 @@ export async function POST(req: Request) {
         // usare, altrimenti non li chiama mai.
         const repoContext = buildGithubRepoContext(repoRef);
         if (repoContext) systemPrompt = `${systemPrompt}\n\n${repoContext}`;
+        if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
 
         // Re-emette i delta di testo del provider una parola alla volta così
         // il messaggio viene "scritto" in ogni UI chat invece di apparire intero.
@@ -503,7 +524,7 @@ export async function POST(req: Request) {
               !pending ||
               pending.t !== effectiveTenant ||
               !confirmed ||
-              !toolRequiresConfirmation(confirmed.name)
+              !needsConfirmation(confirmed.name)
             ) {
               emitter.stop();
               send({ type: "error", message: streamErrorMessage });
@@ -553,7 +574,7 @@ export async function POST(req: Request) {
             // eseguire, l'utente conferma. Il token firmato contiene il batch
             // approvato, quindi il client non può cambiarne i parametri.
             const confirmIndex = response.toolUses.findIndex((u) =>
-              toolRequiresConfirmation(u.name),
+              needsConfirmation(u.name),
             );
             if (confirmIndex >= 0) {
               const pendingUse = response.toolUses[confirmIndex];

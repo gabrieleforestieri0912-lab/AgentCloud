@@ -5,12 +5,10 @@ import { accountIdentityFromUser } from "@/lib/account-identity";
 import {
  Activity,
  AlertCircle,
- CheckCircle2,
  Clock3,
  CreditCard,
  Plus,
  Power,
- Zap,
 } from "lucide-react";
 import DashboardShell from "@/components/DashboardShell";
 import JourneyStepper from "@/components/JourneyStepper";
@@ -32,6 +30,13 @@ import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 import GeneratedFilesPanel from "@/components/GeneratedFilesPanel";
+import DashboardOutcomes, { type FixRow, type UpcomingRun } from "@/components/DashboardOutcomes";
+import { dashboardOutcomesCopy } from "@/lib/i18n/dashboard-outcomes";
+import {
+ buildFixList,
+ computeOutcomes,
+ type OutcomeRun,
+} from "@/lib/dashboard-outcomes";
 import DashboardSections, {
  type DashboardCustomizeLabels,
 } from "@/components/DashboardSections";
@@ -74,10 +79,6 @@ type InstalledAgent = {
  config?: Record<string, unknown>;
 };
 
-function formatCount(n: number): string {
- if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
- return String(n);
-}
 
 // Timestamp ISO di `days` giorni fa. La lettura dell'orologio vive qui, fuori
 // dal render del server component: `Date.now()` in un componente è impuro
@@ -125,6 +126,8 @@ export default async function DashboardPage({
  let totalRuns = 0;
  let totalTokens = 0;
  let dbAvailable = false;
+ // Run del mese per la sezione Risultati (tempo risparmiato, azioni).
+ let monthRuns: OutcomeRun[] = [];
 
  if (db && userId) {
  dbAvailable = true;
@@ -144,13 +147,14 @@ export default async function DashboardPage({
  .order("activated_at", { ascending: false }),
  db
  .from("agent_runs")
- .select("agent_slug, input_tokens, output_tokens, started_at")
+ .select("id, agent_slug, status, tool_calls, input_tokens, output_tokens, started_at")
  .eq("user_id", userId)
  .gte("started_at", periodStart)
  // Tetto difensivo: l'aggregazione mensile non serve da 5.000 righe.
  .limit(5000),
  ]);
 
+ monthRuns = (runs ?? []) as OutcomeRun[];
  const runsByAgent = new Map<
  string,
  { runs: number; tokens: number; lastRun: string | null }
@@ -248,16 +252,122 @@ export default async function DashboardPage({
  : null;
  const showSetupReminder = Boolean(userId && !setupProfile?.onboarding_completed_at);
 
- const statCards: Array<[string, string, typeof Zap]> = [
- [String(installed.length), dict.dashboard.statInstalledAgents, Zap],
- [formatCount(totalRuns), dict.dashboard.statRunsThisMonth, Activity],
- [formatCount(totalTokens), dict.dashboard.statTokensUsed, CheckCircle2],
- [
- String(installed.filter((a) => a.status === "active").length),
- dict.dashboard.statActiveAgents,
- AlertCircle,
- ],
- ];
+ // ── Risultati: tempo risparmiato, prossime esecuzioni, cose da sistemare ──
+ const outcomesCopy = dashboardOutcomesCopy(locale);
+ const outcomes = computeOutcomes(monthRuns);
+ let upcoming: UpcomingRun[] = [];
+ let fixes: FixRow[] = [];
+ if (db && userId) {
+ const [schedulesRes, failedRes, approvalsRes, integrationsRes] = await Promise.all([
+ db
+ .from("agent_schedules")
+ .select("id, name, agent_slug, status, next_run_at, consecutive_failures")
+ .eq("tenant_id", userId)
+ .order("next_run_at", { ascending: true, nullsFirst: false })
+ .limit(50),
+ db
+ .from("agent_runs")
+ .select("id, agent_slug, status, tool_calls, started_at, errore")
+ .eq("user_id", userId)
+ .eq("status", "failed")
+ .gte("started_at", isoDaysAgo(7))
+ .order("started_at", { ascending: false })
+ .limit(50),
+ db
+ .from("agent_approvals")
+ .select("id", { count: "exact", head: true })
+ .eq("tenant_id", userId)
+ .eq("stato", "pending"),
+ db
+ .from("tenant_integrations")
+ .select("provider")
+ .eq("tenant_id", userId)
+ .eq("status", "error"),
+ ]);
+ const scheduleRows = (schedulesRes.data ?? []) as Array<{
+ id: string;
+ name: string;
+ agent_slug: string;
+ status: string;
+ next_run_at: string | null;
+ consecutive_failures: number | null;
+ }>;
+ const agentShortName = (slug: string) => {
+ const catalog = AGENTS.find((a) => a.slug === slug);
+ return catalog ? localizeAgent(catalog, locale).shortName : slug;
+ };
+ const dateLocale = DATE_LOCALES[locale];
+ const todayKey = new Date().toDateString();
+ upcoming = scheduleRows
+ .filter((r) => r.status === "active" && r.next_run_at)
+ .slice(0, 3)
+ .map((r) => {
+ const d = new Date(r.next_run_at as string);
+ return {
+ id: r.id,
+ name: r.name,
+ agentName: agentShortName(r.agent_slug),
+ when: d.toLocaleString(dateLocale, { dateStyle: "full", timeStyle: "short" }),
+ day:
+ d.toDateString() === todayKey
+ ? new Intl.RelativeTimeFormat(dateLocale, { numeric: "auto" }).format(0, "day")
+ : d.toLocaleDateString(dateLocale, { weekday: "short", day: "numeric" }),
+ time: d.toLocaleTimeString(dateLocale, { hour: "2-digit", minute: "2-digit" }),
+ };
+ });
+ const fixItems = buildFixList({
+ failedRuns: (failedRes.data ?? []) as OutcomeRun[],
+ pendingApprovals: approvalsRes.count ?? 0,
+ integrationErrors: ((integrationsRes.data ?? []) as { provider: string }[]).map((r) => r.provider),
+ schedules: scheduleRows,
+ });
+ const providerName = (provider: string) =>
+ provider.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+ fixes = fixItems.slice(0, 5).map((f): FixRow => {
+ switch (f.kind) {
+ case "approvals":
+ return {
+ key: "approvals",
+ tone: "approval",
+ icon: "approval",
+ text: f.count === 1 ? outcomesCopy.fixApprovalsOne : t(outcomesCopy.fixApprovalsMany, { n: f.count }),
+ href: "/dashboard/approvals",
+ cta: outcomesCopy.fixApprovalsCta,
+ };
+ case "schedule":
+ return {
+ key: `schedule-${f.scheduleId}`,
+ tone: "error",
+ icon: "schedule",
+ text: t(outcomesCopy.fixScheduleLine, { name: f.name, n: f.failures }),
+ href: "/dashboard/schedules",
+ cta: outcomesCopy.fixScheduleCta,
+ };
+ case "integration":
+ return {
+ key: `integration-${f.provider}`,
+ tone: "error",
+ icon: "integration",
+ text: t(outcomesCopy.fixIntegrationLine, { provider: providerName(f.provider) }),
+ href: `/dashboard/connections?q=${encodeURIComponent(f.provider)}`,
+ cta: outcomesCopy.fixIntegrationCta,
+ };
+ case "failed_run":
+ return {
+ key: `run-${f.agentSlug}`,
+ tone: "error",
+ icon: "run",
+ text:
+ f.count === 1
+ ? t(outcomesCopy.fixRunLineOne, { agent: agentShortName(f.agentSlug) })
+ : t(outcomesCopy.fixRunLineMany, { agent: agentShortName(f.agentSlug), n: f.count }),
+ detail: f.error,
+ href: `/dashboard/runs/${f.runId}`,
+ cta: outcomesCopy.fixRunCta,
+ };
+ }
+ });
+ }
 
  // Pool di token: il budget dei piani attivi (uno per abbonamento). È il
  // numero che l'utente deve poter leggere per capire quanto ha ancora.
@@ -423,20 +533,13 @@ export default async function DashboardPage({
  }
 
  sectionNodes.stats = (
- <div className="grid gap-4 md:grid-cols-4">
- {statCards.map(([value, label, Icon]) => (
- <div
- key={label}
- className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
- >
- <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500 text-[var(--ink)]">
- <Icon size={19} />
- </div>
- <p className="text-3xl font-bold text-[var(--ink)]">{value}</p>
- <p className="text-sm text-[var(--ink-muted)]">{label}</p>
- </div>
- ))}
- </div>
+ <DashboardOutcomes
+ copy={outcomesCopy}
+ outcomes={outcomes}
+ upcoming={upcoming}
+ fixes={fixes}
+ numberLocale={DATE_LOCALES[locale]}
+ />
  );
 
  // Competenze installate: stato, ultimo uso, attivazioni, successo
@@ -701,7 +804,7 @@ export default async function DashboardPage({
  show: dict.dashboard.customizeShow,
  sectionTitles: {
  budget: dict.dashboard.sectionBudget,
- stats: dict.dashboard.sectionStats,
+ stats: outcomesCopy.sectionLabel,
  skills: dict.dashboard.sectionSkills,
  charts: dict.dashboard.sectionCharts,
  agents: dict.dashboard.sectionAgents,

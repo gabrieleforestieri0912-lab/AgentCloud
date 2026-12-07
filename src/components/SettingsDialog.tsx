@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
  Bell,
+ Bot,
  Check,
  Database,
  Download,
@@ -32,6 +33,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
+import AssistantSettingsPanel from "./settings/AssistantSettingsPanel";
+import { assistantSettingsCopy } from "@/lib/i18n/assistant-settings";
 import { useTheme, type Theme } from "./ThemeProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
@@ -40,7 +43,7 @@ import {
  type NotificationCategory,
 } from "@/lib/notification-rules";
 
-type TabId = "appearance" | "language" | "notifications" | "privacy";
+type TabId = "assistant" | "appearance" | "language" | "notifications" | "privacy";
 
 export default function SettingsDialog({
  email,
@@ -52,7 +55,7 @@ export default function SettingsDialog({
  const { dict, locale, setLocale } = useLanguage();
  const { theme, resolvedTheme, setTheme } = useTheme();
  const panelRef = useRef<HTMLDivElement>(null);
- const [tab, setTab] = useState<TabId>("appearance");
+ const [tab, setTab] = useState<TabId>("assistant");
  const [emailNotif, setEmailNotif] = useState(true);
  const [productUpdates, setProductUpdates] = useState(true);
  const [notifPrefs, setNotifPrefs] = useState<Record<string, boolean> | null>(null);
@@ -204,6 +207,7 @@ export default function SettingsDialog({
  }
 
  const tabs: { id: TabId; label: string; icon: typeof Palette }[] = [
+ { id: "assistant", label: assistantSettingsCopy(locale).tab, icon: Bot },
  { id: "appearance", label: dict.chat.settingsAppearance, icon: Palette },
  { id: "language", label: dict.chat.settingsLanguage, icon: Languages },
  { id: "notifications", label: dict.chat.settingsNotifications, icon: Bell },
@@ -276,6 +280,8 @@ export default function SettingsDialog({
 
  {/* Contenuto della sezione */}
  <div className="min-w-0 flex-1 overflow-y-auto p-5">
+ {tab === "assistant" && <AssistantSettingsPanel />}
+
  {tab === "appearance" && (
  <section>
  <p className="text-sm text-[var(--ink-muted)]">{dict.chat.settingsAppearanceDesc}</p>

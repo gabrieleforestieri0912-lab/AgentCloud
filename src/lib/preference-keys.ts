@@ -14,6 +14,10 @@ export const PREFERENCE_KEYS = [
   "agentcloud_chat_default_agent",
   "agentcloud_pref_email_notif",
   "agentcloud_pref_product_updates",
+  // Preferenze dell'assistente (vedi assistant-preferences.ts).
+  "agentcloud_assistant_tone",
+  "agentcloud_assistant_reply_language",
+  "agentcloud_assistant_confirm",
 ] as const;
 
 export type PreferenceKey = (typeof PREFERENCE_KEYS)[number];

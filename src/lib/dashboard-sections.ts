@@ -18,9 +18,12 @@
  * sia dal server component della pagina sia dal client che lo riedita.
  */
 
+// "stats" è la sezione Risultati (tempo risparmiato, prossime esecuzioni,
+// cose da sistemare): apre la dashboard. L'id resta "stats" perché è già
+// salvato nei layout personalizzati degli utenti.
 export const DASHBOARD_SECTION_IDS = [
-  "budget",
   "stats",
+  "budget",
   "skills",
   "charts",
   "agents",
