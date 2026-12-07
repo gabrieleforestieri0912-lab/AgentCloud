@@ -14,6 +14,7 @@
  */
 
 import {
+  BUSINESS_TYPES,
   FREE_TEXT_MAX,
   GOALS,
   LANGUAGES,
@@ -21,10 +22,15 @@ import {
   OCCUPATIONS,
   ROLES,
   STUDY_LEVELS,
-  TONES,
+  TEAM_SIZES,
   TOOL_IDS,
+  WEEKLY_HOURS,
+  normalizeTone,
   type OnboardingPatch,
 } from "./constants";
+
+/** "Cosa ti ruba più tempo": una frase o due, non un tema. */
+export const PAIN_POINT_MAX = 300;
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -64,6 +70,12 @@ const PATCH_KEYS = [
   "roleOther",
   "studyLevel",
   "studyArea",
+  "businessType",
+  "businessTypeOther",
+  "businessName",
+  "teamSize",
+  "weeklyHours",
+  "painPoint",
   "goals",
   "tools",
   "tone",
@@ -94,8 +106,8 @@ export function normalizePatch(input: unknown): OnboardingPatch {
 
   const role = oneOf(input.role, ROLES);
   if (role) out.role = role;
-  // "other" non è tra i ROLES fissi: arriva come stringa nel campo libero.
-  if (typeof input.role === "string" && !role) {
+  // "Altro" non è tra i ROLES fissi: vive nel campo libero, senza `role`.
+  if (!role) {
     const roleOther = cleanText(input.roleOther, FREE_TEXT_MAX);
     if (roleOther !== null) out.roleOther = roleOther;
   }
@@ -106,13 +118,35 @@ export function normalizePatch(input: unknown): OnboardingPatch {
   const studyArea = cleanText(input.studyArea, FREE_TEXT_MAX);
   if (studyArea !== null) out.studyArea = studyArea;
 
-  const goals = cleanList(input.goals, GOALS, 3);
-  if (goals.length > 0) out.goals = goals as OnboardingPatch["goals"];
+  // Una lista vuota è una risposta ("nessuno di questi"): si salva anche lei.
+  if (Array.isArray(input.goals)) {
+    out.goals = cleanList(input.goals, GOALS, 3) as OnboardingPatch["goals"];
+  }
 
-  const tools = cleanList(input.tools, TOOL_IDS, 10);
-  if (tools.length > 0) out.tools = tools as OnboardingPatch["tools"];
+  if (Array.isArray(input.tools)) {
+    out.tools = cleanList(input.tools, TOOL_IDS, TOOL_IDS.length) as OnboardingPatch["tools"];
+  }
 
-  const tone = oneOf(input.tone, TONES);
+  const businessType = oneOf(input.businessType, BUSINESS_TYPES);
+  if (businessType) out.businessType = businessType;
+
+  const businessTypeOther = cleanText(input.businessTypeOther, FREE_TEXT_MAX);
+  if (businessTypeOther !== null) out.businessTypeOther = businessTypeOther;
+
+  const businessName = cleanText(input.businessName, NAME_MAX);
+  if (businessName !== null) out.businessName = businessName;
+
+  const teamSize = oneOf(input.teamSize, TEAM_SIZES);
+  if (teamSize) out.teamSize = teamSize;
+
+  const weeklyHours = oneOf(input.weeklyHours, WEEKLY_HOURS);
+  if (weeklyHours) out.weeklyHours = weeklyHours;
+
+  const painPoint = cleanText(input.painPoint, PAIN_POINT_MAX);
+  if (painPoint !== null) out.painPoint = painPoint;
+
+  // Accetta anche i toni salvati nel formato precedente.
+  const tone = normalizeTone(input.tone);
   if (tone) out.tone = tone;
 
   const language = oneOf(input.language, LANGUAGES);

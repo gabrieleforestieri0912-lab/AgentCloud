@@ -113,9 +113,72 @@ export function toolLabel(id: string): string {
   return TOOLS.find((t) => t.id === id)?.label ?? "";
 }
 
-/** Tono delle risposte (schermata 6). */
-export const TONES = ["direct", "stepbystep", "technical", "friendly"] as const;
+/**
+ * Tipo di attività (schermata 2). È la prima informazione di business: adatta
+ * esempi, obiettivi e prima richiesta in chat, e finisce nel Business Brain.
+ * "starting" = chi sta avviando un'attività (prima "studente/esploro").
+ */
+export const BUSINESS_TYPES = [
+  "ecommerce",
+  "services",
+  "agency",
+  "local",
+  "creator",
+  "starting",
+  "other",
+] as const;
+export type BusinessType = (typeof BUSINESS_TYPES)[number];
+
+/** Categorie del catalogo tipiche di ogni attività: +1 nello scoring. */
+export const BUSINESS_TYPE_CATEGORIES: Record<BusinessType, readonly string[]> = {
+  ecommerce: ["E-commerce & Finance", "Customer Service"],
+  services: ["Business & Operations", "Customer Service"],
+  agency: ["Marketing & Sales", "Design & Content"],
+  local: ["Customer Service", "Marketing & Sales"],
+  creator: ["Design & Content", "Marketing & Sales"],
+  starting: ["Business & Operations"],
+  other: [],
+};
+
+/** Quante persone lavorano nell'attività (schermata 3). */
+export const TEAM_SIZES = ["solo", "small", "medium", "large"] as const;
+export type TeamSize = (typeof TEAM_SIZES)[number];
+
+/** Ore a settimana sulle attività da delegare (schermata 4). */
+export const WEEKLY_HOURS = ["lt2", "2to5", "5to10", "gt10"] as const;
+export type WeeklyHours = (typeof WEEKLY_HOURS)[number];
+
+/**
+ * Primo obiettivo di ore da riprendersi a settimana: circa metà del tempo
+ * dichiarato, arrotondato per difetto. È un obiettivo, non una promessa, e
+ * l'interfaccia lo presenta così.
+ */
+export const HOURS_TARGET: Record<WeeklyHours, number> = {
+  lt2: 1,
+  "2to5": 2,
+  "5to10": 4,
+  gt10: 6,
+};
+
+/** Tono delle risposte (schermata 6): gli stessi valori delle impostazioni
+ *  dell'assistente (`agentcloud_assistant_tone`), così la scelta fatta qui
+ *  cambia davvero come rispondono gli agenti. */
+export const TONES = ["professional", "friendly", "concise", "formal"] as const;
 export type Tone = (typeof TONES)[number];
+
+/** Valori del tono salvati prima dell'allineamento con le impostazioni. */
+export const LEGACY_TONES: Record<string, Tone> = {
+  direct: "concise",
+  stepbystep: "friendly",
+  technical: "professional",
+};
+
+/** Tono valido a partire da un valore salvato (anche nel vecchio formato). */
+export function normalizeTone(value: unknown): Tone | null {
+  if (typeof value !== "string") return null;
+  if ((TONES as readonly string[]).includes(value)) return value as Tone;
+  return LEGACY_TONES[value] ?? null;
+}
 
 import { LOCALES, type Locale } from "@/lib/i18n/constants";
 
@@ -199,6 +262,15 @@ export type OnboardingAnswers = {
   roleOther?: string;
   studyLevel?: StudyLevel;
   studyArea?: string;
+  businessType?: BusinessType;
+  /** Campo libero se businessType === "other". */
+  businessTypeOther?: string;
+  /** Nome dell'attività (va anche nel Business Brain). */
+  businessName?: string;
+  teamSize?: TeamSize;
+  weeklyHours?: WeeklyHours;
+  /** "Cosa ti ruba più tempo": diventa la prima richiesta in chat. */
+  painPoint?: string;
   goals?: GoalId[];
   tools?: ToolId[];
   tone?: Tone;

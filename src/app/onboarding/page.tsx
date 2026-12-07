@@ -81,6 +81,9 @@ export default async function OnboardingPage(props: {
  name: localized?.name ?? slug,
  shortName: localized?.shortName ?? slug,
  category: (localized?.category ?? "") as string,
+ // Categoria canonica (inglese) del catalogo: lo scoring e il piano la
+ // confrontano con GOAL_CATEGORY, qualunque sia la lingua dell'utente.
+ categoryKey: (catalog?.category ?? "") as string,
  priceCents: catalog?.priceCents ?? 0,
  integrations: (catalog?.integrations ?? []) as string[],
  };

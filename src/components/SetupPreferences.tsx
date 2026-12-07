@@ -19,7 +19,7 @@ import { useRouter } from "next/navigation";
 import { Check, MessageSquare, RotateCcw, Languages } from "lucide-react";
 import AgentDefaultPicker, { type PickerAgent } from "./AgentDefaultPicker";
 import { saveDefaultAgent } from "@/lib/chat-settings";
-import { TONES } from "@/lib/onboarding/constants";
+import { TONES, normalizeTone } from "@/lib/onboarding/constants";
 import { getOnboardingCopy } from "@/lib/i18n/onboarding";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -41,7 +41,7 @@ export default function SetupPreferences({
  const { locale } = useLanguage();
  const copy = getOnboardingCopy(locale);
  const [defaultAgent, setDefaultAgent] = useState<string>(initialDefaultAgent);
- const [tone, setTone] = useState<string>(initialTone);
+ const [tone, setTone] = useState<string>(normalizeTone(initialTone) ?? "");
  const [language, setLanguage] = useState<string>(initialLanguage);
  const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -70,12 +70,12 @@ export default function SetupPreferences({
 
  function handleTone(value: string) {
  setTone(value);
- void patch({ tone: value || undefined });
+ void patch({ tone: value || null });
  }
 
  function handleLanguage(value: string) {
  setLanguage(value);
- void patch({ language: value || undefined });
+ void patch({ language: value || null });
  }
 
  async function handleRedo() {

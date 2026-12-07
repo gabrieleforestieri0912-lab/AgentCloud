@@ -10,6 +10,7 @@
  *   +3  la categoria dell'agente combacia con un obiettivo scelto (schermata 4)
  *   +2  almeno una integrazione dell'agente coincide con un tool scelto (scht. 5)
  *   +1  il ruolo dell'utente è tra i ruoli tipici dell'agente (AGENT_ROLE_FIT)
+ *   +1  la categoria dell'agente è tipica del tipo di attività (schermata 2)
  *
  * A parità di punti: prima chi è già posseduto, poi chi costa meno, poi slug —
  * così la lista non cambia tra un render e il successivo.
@@ -21,12 +22,13 @@
 
 import {
   AGENT_ROLE_FIT,
+  BUSINESS_TYPE_CATEGORIES,
   GOAL_CATEGORY,
   POPULAR_PREFERENCE,
   STUDENT_PREFERENCE,
   toolLabel,
 } from "./constants";
-import type { GoalId } from "./constants";
+import type { BusinessType, GoalId } from "./constants";
 
 export type RecommendCandidate = {
   slug: string;
@@ -52,6 +54,8 @@ export type RecommendInput = {
    *  su obiettivi+tool, e se tutto resta a zero entra il fallback. */
   role?: string | null;
   occupation?: string | null;
+  /** Tipo di attività (schermata 2). */
+  businessType?: string | null;
 };
 
 export type AgentScore = { slug: string; score: number };
@@ -69,6 +73,7 @@ export function scoreAgent(
     goalCategories?: readonly string[];
     toolLabels?: readonly string[];
     role?: string | null;
+    businessCategories?: readonly string[];
   },
 ): number {
   let score = 0;
@@ -80,6 +85,7 @@ export function scoreAgent(
   }
   const roles = AGENT_ROLE_FIT[agent.slug];
   if (matches.role && roles?.some((r) => r === matches.role)) score += 1;
+  if (matches.businessCategories?.includes(agent.category)) score += 1;
   return score;
 }
 
@@ -96,6 +102,9 @@ export function scoreAgents(input: RecommendInput): AgentScore[] {
     .map((toolId) => toolLabel(toolId))
     .filter((label): label is string => Boolean(label));
   const role = input.role ?? null;
+  const businessCategories = input.businessType
+    ? BUSINESS_TYPE_CATEGORIES[input.businessType as BusinessType] ?? []
+    : [];
 
   const eligible = new Set(input.eligibleSlugs);
   const owned = new Set(input.ownedSlugs ?? []);
@@ -106,7 +115,7 @@ export function scoreAgents(input: RecommendInput): AgentScore[] {
     if (!eligible.has(agent.slug) && !owned.has(agent.slug)) continue;
     results.push({
       slug: agent.slug,
-      score: scoreAgent(agent, { goalCategories, toolLabels, role }),
+      score: scoreAgent(agent, { goalCategories, toolLabels, role, businessCategories }),
     });
   }
 
@@ -143,7 +152,9 @@ export function recommendAgents(input: RecommendInput): AgentScore[] {
   // pool online blocca quelli preferiti si riempe con il resto (stesso
   // ordine di scoreAgents, stabile).
   const preference =
-    input.occupation === "student" || input.occupation === "exploring"
+    input.businessType === "starting" ||
+    input.occupation === "student" ||
+    input.occupation === "exploring"
       ? STUDENT_PREFERENCE
       : POPULAR_PREFERENCE;
   const online = all.filter((entry) => eligible.has(entry.slug));
