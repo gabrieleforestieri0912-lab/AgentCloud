@@ -16,7 +16,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Metti in ordine la casella, non perdere mai un impegno importante e ricevi un riepilogo quotidiano.",
     longDescription:
-      "L'agente Email Manager porta ordine nella tua casella e tiene sotto controllo ogni impegno. Smista i messaggi in arrivo, etichetta e archivia ciò che conta, scrive risposte chiare da approvare e sorveglia scadenze, riunioni e follow-up nascosti nelle conversazioni - trasformandoli in impegni tracciati con promemoria. Riepiloga la giornata in un breve digest, segnala ciò che richiede una decisione e segue ogni follow-up fino a conclusione. Collegato a Gmail, Google Calendar, Outlook e Slack, ti fa risparmiare ore di gestione email ogni settimana: rispondi a ciò che conta e nessun appuntamento importante ti sfugge.",
+      "L'agente Gestione Email porta ordine nella tua casella e tiene sotto controllo ogni impegno. Smista i messaggi in arrivo, etichetta e archivia ciò che conta, scrive risposte chiare da approvare e sorveglia scadenze, riunioni e follow-up nascosti nelle conversazioni - trasformandoli in impegni tracciati con promemoria. Riepiloga la giornata in un breve digest, segnala ciò che richiede una decisione e segue ogni follow-up fino a conclusione. Collegato a Gmail, Google Calendar, Outlook e Slack, ti fa risparmiare ore di gestione email ogni settimana: rispondi a ciò che conta e nessun appuntamento importante ti sfugge.",
     industry: "Founder, dirigenti e professionisti",
     tasks: [
       "Smistamento casella",
@@ -38,7 +38,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Un COO in chat: report, pianificazione e supporto alle decisioni.",
     longDescription:
-      "L'agente Business Manager funge da capo di gabinetto per imprenditori e founder. Legge i tuoi dati operativi, redige report dirigenziali, coordina il lavoro tra team e supporta pianificazione e decisioni. Collegato a Google Calendar, Gmail, Sheets e Slack, trasforma fogli sparsi e aggiornamenti di stato in un quadro chiaro del business - così i leader hanno numeri e narrativa per decidere più in fretta e far crescere l'azienda senza lasciare nulla per strada.",
+      "L'Agente Gestione Aziendale funge da capo di gabinetto per imprenditori e founder. Legge i tuoi dati operativi, redige report dirigenziali, coordina il lavoro tra team e supporta pianificazione e decisioni. Collegato a Google Calendar, Gmail, Sheets e Slack, trasforma fogli sparsi e aggiornamenti di stato in un quadro chiaro del business - così i leader hanno numeri e narrativa per decidere più in fretta e far crescere l'azienda senza lasciare nulla per strada.",
     industry: "PMI e founder",
     tasks: [
       "Report dirigenziali",
@@ -192,7 +192,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Tieni sotto controllo fatture, spese e cash flow - senza il caos dei fogli di calcolo.",
     longDescription:
-      "L'agente Finance Manager tiene in ordine i numeri della tua azienda. Concilia entrate e uscite, prepara fatture chiare e messaggi di sollecito di pagamento da approvare, e trasforma i dati sparsi in un briefing del cash flow in linguaggio semplice: cosa è entrato, cosa è uscito, cosa è in scadenza e cosa prioritizzare. Segnala le anomalie invece di nasconderle, si collega a Stripe, QuickBooks, Google Sheets e Slack, e non inventa mai cifre - così founder e piccoli team hanno una panoramica finanziaria affidabile in pochi minuti invece del caos dei fogli di calcolo.",
+      "L'Agente Finanze tiene in ordine i numeri della tua azienda. Concilia entrate e uscite, prepara fatture chiare e messaggi di sollecito di pagamento da approvare, e trasforma i dati sparsi in un briefing del cash flow in linguaggio semplice: cosa è entrato, cosa è uscito, cosa è in scadenza e cosa prioritizzare. Segnala le anomalie invece di nasconderle, si collega a Stripe, QuickBooks, Google Sheets e Slack, e non inventa mai cifre - così founder e piccoli team hanno una panoramica finanziaria affidabile in pochi minuti invece del caos dei fogli di calcolo.",
     industry: "PMI e founder",
     tasks: [
       "Fatture e pagamenti",
@@ -237,7 +237,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Raccoglie requisiti in chat, calcola subtotale, IVA e sconti e invia preventivi formali via email.",
     longDescription:
-      "Il Preventivi Agent guida i potenziali clienti nella definizione dei servizi richiesti, genera istantaneamente una stima trasparente con calcolo delle imposte e, su richiesta dell'utente, trasmette una proposta formale via email con allegato di riepilogo.",
+      "L'Agente Preventivi guida i potenziali clienti nella definizione dei servizi richiesti, genera istantaneamente una stima trasparente con calcolo delle imposte e, su richiesta dell'utente, trasmette una proposta formale via email con allegato di riepilogo.",
     industry: "PMI, artigiani, officine e agenzie",
     tasks: [
       "Raccolta specifiche del progetto",
@@ -259,7 +259,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Monitora le recensioni Google Business, rileva il sentiment e risponde con messaggi personalizzati ed empatici.",
     longDescription:
-      "Il Recensioni Agent protegge e valorizza la reputazione del tuo locale o attività su Google Business Profile. Analizza i feedback dei clienti, individua criticità e propone bozze di risposta gentili e mirate, pronte per essere pubblicate con la tua approvazione.",
+      "L'Agente Recensioni e Reputazione protegge e valorizza la reputazione del tuo locale o attività su Google Business Profile. Analizza i feedback dei clienti, individua criticità e propone bozze di risposta gentili e mirate, pronte per essere pubblicate con la tua approvazione.",
     industry: "Ristoranti, hotel, negozi e attività locali",
     tasks: [
       "Monitoraggio recensioni Google Business",
@@ -281,7 +281,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Automatizza la selezione del personale: screening CV, prequalifica candidati e organizzazione colloqui.",
     longDescription:
-      "L'HR Recruiter Agent accelera il processo di assunzione per la tua azienda. Analizza i curricula ricevuti confrontandoli con i requisiti della posizione, formula domande di prequalifica e pianifica i primi colloqui su Calendar.",
+      "L'Agente Selezione del Personale accelera il processo di assunzione per la tua azienda. Analizza i curricula ricevuti confrontandoli con i requisiti della posizione, formula domande di prequalifica e pianifica i primi colloqui su Calendar.",
     industry: "PMI in crescita, agenzie e reparti risorse umane",
     tasks: [
       "Screening automatico dei CV",
@@ -303,7 +303,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Pianifica il calendario editoriale social, crea caption ingaggianti, suggerisce hashtag e analizza i trend.",
     longDescription:
-      "Il Social Media Agent è il tuo copywriter e planner dedicato per Instagram, LinkedIn, TikTok e Facebook. Propone idee di post basate sui trend del momento, scrive testi coinvolgenti con hashtag mirati e organizza il piano editoriale settimanale.",
+      "L'Agente Social Media è il tuo copywriter e planner dedicato per Instagram, LinkedIn, TikTok e Facebook. Propone idee di post basate sui trend del momento, scrive testi coinvolgenti con hashtag mirati e organizza il piano editoriale settimanale.",
     industry: "Brand, negozi, agenzie e content creator",
     tasks: [
       "Piani editoriali settimanali",
@@ -348,7 +348,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Recupera carrelli abbandonati con sconti personalizzati e attiva sequenze di follow-up via email e WhatsApp.",
     longDescription:
-      "Il Marketing Assistant trasforma i carrelli abbandonati in ordini completati. Identifica i clienti che non hanno finalizzato l'acquisto, genera coupon e link di carrello con sconto istantaneo, e invia sequenze di riattivazione mirate via WhatsApp ed email per massimizzare il conversion rate.",
+      "L'Agente Recupero Carrelli trasforma i carrelli abbandonati in ordini completati. Identifica i clienti che non hanno finalizzato l'acquisto, genera coupon e link di carrello con sconto istantaneo, e invia sequenze di riattivazione mirate via WhatsApp ed email per massimizzare il conversion rate.",
     tasks: [
       "Rilevamento carrelli abbandonati in tempo reale",
       "Generazione link checkout con sconti dinamici",
@@ -369,7 +369,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Monitora le scorte in magazzino, allerta sui prodotti sottoscorta e traccia le spedizioni dei fornitori.",
     longDescription:
-      "L'Inventory & Logistics Agent evita rotture di stock e ritardi nelle consegne. Controlla le giacenze di magazzino in tempo reale, calcola i tempi ottimali di riordino merci e monitora le spedizioni in transito segnalando tempestivamente le anomalie.",
+      "L'Agente Magazzino e Logistica evita rotture di stock e ritardi nelle consegne. Controlla le giacenze di magazzino in tempo reale, calcola i tempi ottimali di riordino merci e monitora le spedizioni in transito segnalando tempestivamente le anomalie.",
     industry: "E-commerce, rivenditori e magazzini fisici",
     tasks: [
       "Controllo livelli scorte magazzino",
@@ -391,7 +391,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Legge, classifica e gestisce le email operative: risposte AI, bozze ed escalation di ciò che conta.",
     longDescription:
-      "L'Email Agent azzera la casella senza lavoro manuale. Classifica ogni messaggio in arrivo, genera risposte AI per le richieste di routine, estrae richieste e task, prepara bozze pronte all'invio e scala solo le email importanti che richiedono una decisione umana. Collegato a Gmail e Outlook, impara tono e priorità settimana dopo settimana.",
+      "L'Agente Email azzera la casella senza lavoro manuale. Classifica ogni messaggio in arrivo, genera risposte AI per le richieste di routine, estrae richieste e task, prepara bozze pronte all'invio e scala solo le email importanti che richiedono una decisione umana. Collegato a Gmail e Outlook, impara tono e priorità settimana dopo settimana.",
     industry: "Qualsiasi azienda sommersa dalle email",
     tasks: [
       "Classificazione automatica email",
@@ -413,7 +413,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Gestisce in automatico le conversazioni WhatsApp: risponde, qualifica lead e prenota appuntamenti.",
     longDescription:
-      "Il WhatsApp Agent incontra i clienti dove già sono. Risponde subito alle domande frequenti, qualifica i nuovi lead con follow-up naturali, raccoglie le informazioni che servono al team, prenota appuntamenti sul calendario e passa la conversazione a un operatore umano quando conta — salvando ogni lead direttamente nel CRM.",
+      "L'Agente WhatsApp incontra i clienti dove già sono. Risponde subito alle domande frequenti, qualifica i nuovi lead con follow-up naturali, raccoglie le informazioni che servono al team, prenota appuntamenti sul calendario e passa la conversazione a un operatore umano quando conta — salvando ogni lead direttamente nel CRM.",
     industry: "Attività locali, cliniche, negozi e servizi",
     tasks: [
       "Risposte immediate ai clienti",
@@ -435,7 +435,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Automatizza l'intero ciclo fatture: generazione, estrazione dati, invio e solleciti.",
     longDescription:
-      "L'Invoice Agent chiude il cerchio dal lavoro fatto ai soldi incassati. Genera fatture pulite dai tuoi documenti, controlla totali e dati fiscali, le invia ai clienti, monitora lo stato dei pagamenti e sollecita le fatture scadute con promemoria automatici e gentili — così nulla si perde e il cash flow resta sano.",
+      "L'Agente Fatture chiude il cerchio dal lavoro fatto ai soldi incassati. Genera fatture pulite dai tuoi documenti, controlla totali e dati fiscali, le invia ai clienti, monitora lo stato dei pagamenti e sollecita le fatture scadute con promemoria automatici e gentili — così nulla si perde e il cash flow resta sano.",
     industry: "Freelance, PMI e agenzie",
     tasks: [
       "Generazione fatture",
@@ -457,7 +457,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Trasforma i dati aziendali in decisioni: report KPI, anomalie e raccomandazioni in chiaro.",
     longDescription:
-      "L'Analytics Agent osserva i tuoi numeri al posto tuo. Collegato a Google Analytics, Sheets, Shopify e CRM, produce report giornalieri e settimanali con KPI, variazioni e anomalie — spiegati in linguaggio chiaro con prossimi passi concreti. Il briefing del lunedì si scrive da solo.",
+      "L'Agente Analisi Dati osserva i tuoi numeri al posto tuo. Collegato a Google Analytics, Sheets, Shopify e CRM, produce report giornalieri e settimanali con KPI, variazioni e anomalie — spiegati in linguaggio chiaro con prossimi passi concreti. Il briefing del lunedì si scrive da solo.",
     industry: "E-commerce, team marketing e founder",
     tasks: [
       "Report KPI giornalieri e settimanali",
@@ -479,7 +479,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Tiene aggiornato il CRM da solo: lead, contatti, deal e suggerimenti di follow-up.",
     longDescription:
-      "Il CRM Agent mette fine alle pipeline ferme. Crea lead da ogni canale, aggiorna contatti e deal man mano che si muovono, assegna punteggi e instrada i lead ai commerciali giusti, registra ogni attività e ti segnala i lead dormienti con follow-up suggeriti. Perfetto col Lead Capture Agent per una pipeline del tutto automatica.",
+      "L'Agente CRM mette fine alle pipeline ferme. Crea lead da ogni canale, aggiorna contatti e deal man mano che si muovono, assegna punteggi e instrada i lead ai commerciali giusti, registra ogni attività e ti segnala i lead dormienti con follow-up suggeriti. Perfetto con l'Agente Acquisizione Contatti per una pipeline del tutto automatica.",
     industry: "Team vendite e agenzie",
     tasks: [
       "Creazione e instradamento lead",
@@ -501,7 +501,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Capisce ogni documento: legge PDF, estrae dati, riassume e risponde alle domande.",
     longDescription:
-      "Il Document Agent è il tuo lettore per preventivi, contratti, fatture e manuali. Carica un PDF e ottieni dati strutturati, confronti fianco a fianco, riassunti in chiaro e risposte fondate sul documento — per poi generare un nuovo documento pronto all'invio. Carica, analizza, agisci.",
+      "L'Agente Documenti è il tuo lettore per preventivi, contratti, fatture e manuali. Carica un PDF e ottieni dati strutturati, confronti fianco a fianco, riassunti in chiaro e risposte fondate sul documento — per poi generare un nuovo documento pronto all'invio. Carica, analizza, agisci.",
     industry: "Agenzie, studi e PMI con contratti",
     tasks: [
       "Lettura e riassunto PDF",
@@ -523,7 +523,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Ricerca qualsiasi cosa, in automatico: cerca, confronta e verifica con report citati.",
     longDescription:
-      "Il Research Agent fa il lavoro profondo al posto tuo. Chiedi i principali competitor di un mercato e lui cerca sul web, apre e legge le fonti, estrae prezzi, servizi e recensioni, confronta tutto fianco a fianco, verifica le affermazioni e consegna un report strutturato con fonti — pronto per la tua prossima decisione.",
+      "L'Agente Ricerche fa il lavoro profondo al posto tuo. Chiedi i principali competitor di un mercato e lui cerca sul web, apre e legge le fonti, estrae prezzi, servizi e recensioni, confronta tutto fianco a fianco, verifica le affermazioni e consegna un report strutturato con fonti — pronto per la tua prossima decisione.",
     industry: "Founder, marketer e analisti",
     tasks: [
       "Ricerca competitor sul web",
@@ -545,7 +545,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Il tuo assistente per lista contatti, follow-up, presentazioni e team: più conversazioni vere, zero spam, tutto in regola.",
     longDescription:
-      "Il Network Marketing Agent è il coach e il segretario operativo dell'incaricato alle vendite dirette. Organizza la lista contatti con promemoria di follow-up, scrive bozze di approccio personalizzate (sempre da approvare), prenota presentazioni, gestisce clienti e riordini, crea piani di onboarding 30/60/90 per i nuovi incaricati e controlla ogni bozza prima che esca: niente promesse di guadagno, niente claim di salute, niente spam. Ogni invio verso terzi è una bozza che approvi tu.",
+      "L'Agente Network Marketing è il coach e il segretario operativo dell'incaricato alle vendite dirette. Organizza la lista contatti con promemoria di follow-up, scrive bozze di approccio personalizzate (sempre da approvare), prenota presentazioni, gestisce clienti e riordini, crea piani di onboarding 30/60/90 per i nuovi incaricati e controlla ogni bozza prima che esca: niente promesse di guadagno, niente claim di salute, niente spam. Ogni invio verso terzi è una bozza che approvi tu.",
     industry: "Incaricati alle vendite dirette, team leader, consulenti indipendenti",
     tasks: [
       "Lista contatti e pipeline con promemoria follow-up",
@@ -567,7 +567,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Esplora il tuo codice, pianifica, modifica i file e consegna le modifiche con una pull request su GitHub.",
     longDescription:
-      "Il WebDev Code Agent è un compagno di sviluppo per il tuo progetto web. Collega un repository GitHub dalla chat: legge il README e il codice reale, propone un piano breve, fa modifiche piccole e mirate su un branch dedicato, esegue lint, build e test del progetto e apre una pull request con una descrizione chiara. Ogni scrittura passa dalla tua conferma: nulla finisce sul branch principale senza revisione. Repository non collegato? Prosegue comunque: esamina il codice che gli viene condiviso in chat, spiega gli errori e prepara funzioni, snippet e piani di refactoring.",
+      "L'Agente Sviluppo Web è un compagno di sviluppo per il tuo progetto web. Collega un repository GitHub dalla chat: legge il README e il codice reale, propone un piano breve, fa modifiche piccole e mirate su un branch dedicato, esegue lint, build e test del progetto e apre una pull request con una descrizione chiara. Ogni scrittura passa dalla tua conferma: nulla finisce sul branch principale senza revisione. Repository non collegato? Prosegue comunque: esamina il codice che gli viene condiviso in chat, spiega gli errori e prepara funzioni, snippet e piani di refactoring.",
     industry: "Fondatori, indie maker e piccoli team senza sviluppatori dedicati",
     tasks: [
       "Esplorazione del codice e piani di implementazione brevi",

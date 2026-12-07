@@ -605,7 +605,7 @@ const SEEDS: AgentSeed[] = [
     description:
       "Recovers abandoned checkouts with personalized offers and drives repeat purchases via email and WhatsApp.",
     longDescription:
-      "The Marketing Assistant / Cart Recovery Agent turns lost store visitors into revenue. It detects checkout abandonments in real time, generates custom dynamic discount links, and sends timely, high-converting follow-up sequences across WhatsApp and email.",
+      "The Cart Recovery & Marketing Assistant turns lost store visitors into revenue. It detects checkout abandonments in real time, generates custom dynamic discount links, and sends timely, high-converting follow-up sequences across WhatsApp and email.",
     tasks: [
       "Real-time abandoned cart detection and segmentation",
       "Dynamic checkout and discount link generation",

@@ -449,7 +449,7 @@ ON CONFLICT (plugin_id, skill_id) DO NOTHING;
 
 -- Operazioni E-commerce
 INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
-  SELECT p.id, 'shopify-agent', 'primary', 'Shopify Agent gestisce nativamente catalogo e ordini' FROM plugins p WHERE p.slug = 'ecommerce-operations'
+  SELECT p.id, 'shopify-agent', 'primary', 'L''Agente Shopify gestisce nativamente catalogo e ordini' FROM plugins p WHERE p.slug = 'ecommerce-operations'
 UNION ALL
   SELECT p.id, 'inventory-logistics', 'primary', 'Inventory & Logistics gestisce magazzino e scorte' FROM plugins p WHERE p.slug = 'ecommerce-operations'
 UNION ALL
@@ -464,9 +464,9 @@ ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
 INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
   SELECT p.id, 'lead-capture', 'primary', 'Lead Capture è dedicato a cattura e gestione lead' FROM plugins p WHERE p.slug = 'lead-sales'
 UNION ALL
-  SELECT p.id, 'crm-agent', 'primary', 'CRM Agent gestisce pipeline e lead qualificati' FROM plugins p WHERE p.slug = 'lead-sales'
+  SELECT p.id, 'crm-agent', 'primary', 'L''Agente CRM gestisce pipeline e lead qualificati' FROM plugins p WHERE p.slug = 'lead-sales'
 UNION ALL
-  SELECT p.id, 'whatsapp-agent', 'secondary', 'WhatsApp Agent segue i lead via chat' FROM plugins p WHERE p.slug = 'lead-sales'
+  SELECT p.id, 'whatsapp-agent', 'secondary', 'L''Agente WhatsApp segue i lead via chat' FROM plugins p WHERE p.slug = 'lead-sales'
 UNION ALL
   SELECT p.id, 'calendar-booking', 'secondary', 'Calendar Booking chiude il lead con un appuntamento' FROM plugins p WHERE p.slug = 'lead-sales'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
@@ -475,13 +475,13 @@ ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
 
 -- Assistenza & Reputazione
 INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
-  SELECT p.id, 'support-agent', 'primary', 'Support Agent gestisce ticket e knowledge base' FROM plugins p WHERE p.slug = 'support-reputation'
+  SELECT p.id, 'support-agent', 'primary', 'L''Agente Supporto Clienti gestisce ticket e knowledge base' FROM plugins p WHERE p.slug = 'support-reputation'
 UNION ALL
   SELECT p.id, 'reviews-agent', 'primary', 'Reviews & Reputation gestisce recensioni e reputazione' FROM plugins p WHERE p.slug = 'support-reputation'
 UNION ALL
-  SELECT p.id, 'whatsapp-agent', 'secondary', 'WhatsApp Agent supporta i clienti via chat' FROM plugins p WHERE p.slug = 'support-reputation'
+  SELECT p.id, 'whatsapp-agent', 'secondary', 'L''Agente WhatsApp supporta i clienti via chat' FROM plugins p WHERE p.slug = 'support-reputation'
 UNION ALL
-  SELECT p.id, 'email-manager', 'secondary', 'Email Manager gestisce i ticket via email' FROM plugins p WHERE p.slug = 'support-reputation'
+  SELECT p.id, 'email-manager', 'secondary', 'L''agente Gestione Email gestisce i ticket via email' FROM plugins p WHERE p.slug = 'support-reputation'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
   fit = EXCLUDED.fit,
   rationale = EXCLUDED.rationale;
@@ -494,7 +494,7 @@ UNION ALL
 UNION ALL
   SELECT p.id, 'hr-recruiter', 'secondary', 'HR & Recruiter pianifica i colloqui' FROM plugins p WHERE p.slug = 'bookings-calendar'
 UNION ALL
-  SELECT p.id, 'whatsapp-agent', 'secondary', 'WhatsApp Agent conferma gli appuntamenti via chat' FROM plugins p WHERE p.slug = 'bookings-calendar'
+  SELECT p.id, 'whatsapp-agent', 'secondary', 'L''Agente WhatsApp conferma gli appuntamenti via chat' FROM plugins p WHERE p.slug = 'bookings-calendar'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
   fit = EXCLUDED.fit,
   rationale = EXCLUDED.rationale;
@@ -505,7 +505,7 @@ INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
 UNION ALL
   SELECT p.id, 'finance-manager', 'primary', 'Finance Manager gestisce contabilità e fatture' FROM plugins p WHERE p.slug = 'quotes-finance'
 UNION ALL
-  SELECT p.id, 'invoice-agent', 'secondary', 'Invoice Agent gestisce la fatturazione' FROM plugins p WHERE p.slug = 'quotes-finance'
+  SELECT p.id, 'invoice-agent', 'secondary', 'L''Agente Fatture gestisce la fatturazione' FROM plugins p WHERE p.slug = 'quotes-finance'
 UNION ALL
   SELECT p.id, 'business-manager', 'secondary', 'Business Manager analizza le metriche finanziarie' FROM plugins p WHERE p.slug = 'quotes-finance'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
@@ -520,7 +520,7 @@ UNION ALL
 UNION ALL
   SELECT p.id, 'social-media-agent', 'secondary', 'Social Media usa i contenuti per i post' FROM plugins p WHERE p.slug = 'content-seo'
 UNION ALL
-  SELECT p.id, 'research-agent', 'secondary', 'Research Agent fornisce i dati per i contenuti' FROM plugins p WHERE p.slug = 'content-seo'
+  SELECT p.id, 'research-agent', 'secondary', 'L''Agente Ricerche fornisce i dati per i contenuti' FROM plugins p WHERE p.slug = 'content-seo'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
   fit = EXCLUDED.fit,
   rationale = EXCLUDED.rationale;
@@ -538,9 +538,9 @@ ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
 
 -- Inbox & Produttività
 INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
-  SELECT p.id, 'email-manager', 'primary', 'Email Manager gestisce inbox ed email' FROM plugins p WHERE p.slug = 'inbox-productivity'
+  SELECT p.id, 'email-manager', 'primary', 'L''agente Gestione Email gestisce inbox ed email' FROM plugins p WHERE p.slug = 'inbox-productivity'
 UNION ALL
-  SELECT p.id, 'email-agent', 'primary', 'Email Agent fa triage e risponde alle email' FROM plugins p WHERE p.slug = 'inbox-productivity'
+  SELECT p.id, 'email-agent', 'primary', 'L''Agente Email fa triage e risponde alle email' FROM plugins p WHERE p.slug = 'inbox-productivity'
 UNION ALL
   SELECT p.id, 'personal-assistant', 'primary', 'Personal Assistant gestisce la produttività' FROM plugins p WHERE p.slug = 'inbox-productivity'
 UNION ALL
@@ -553,11 +553,11 @@ ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
 INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
   SELECT p.id, 'business-manager', 'primary', 'Business Manager analizza dati e decisioni' FROM plugins p WHERE p.slug = 'reports-bi'
 UNION ALL
-  SELECT p.id, 'analytics-agent', 'primary', 'Analytics Agent genera report dettagliati' FROM plugins p WHERE p.slug = 'reports-bi'
+  SELECT p.id, 'analytics-agent', 'primary', 'L''Agente Analisi Dati genera report dettagliati' FROM plugins p WHERE p.slug = 'reports-bi'
 UNION ALL
   SELECT p.id, 'finance-manager', 'secondary', 'Finance Manager usa i dati finanziari' FROM plugins p WHERE p.slug = 'reports-bi'
 UNION ALL
-  SELECT p.id, 'shopify-agent', 'secondary', 'Shopify Agent fornisce i dati e-commerce' FROM plugins p WHERE p.slug = 'reports-bi'
+  SELECT p.id, 'shopify-agent', 'secondary', 'L''Agente Shopify fornisce i dati e-commerce' FROM plugins p WHERE p.slug = 'reports-bi'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
   fit = EXCLUDED.fit,
   rationale = EXCLUDED.rationale;
@@ -568,27 +568,27 @@ INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
 UNION ALL
   SELECT p.id, 'calendar-booking', 'secondary', 'Calendar Booking pianifica i colloqui' FROM plugins p WHERE p.slug = 'hr-recruiting'
 UNION ALL
-  SELECT p.id, 'email-manager', 'secondary', 'Email Manager comunica con i candidati' FROM plugins p WHERE p.slug = 'hr-recruiting'
+  SELECT p.id, 'email-manager', 'secondary', 'L''agente Gestione Email comunica con i candidati' FROM plugins p WHERE p.slug = 'hr-recruiting'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
   fit = EXCLUDED.fit,
   rationale = EXCLUDED.rationale;
 
 -- Documenti & Ufficio
 INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
-  SELECT p.id, 'document-agent', 'primary', 'Document Agent gestisce i documenti' FROM plugins p WHERE p.slug = 'documents-office'
+  SELECT p.id, 'document-agent', 'primary', 'L''Agente Documenti gestisce i documenti' FROM plugins p WHERE p.slug = 'documents-office'
 UNION ALL
   SELECT p.id, 'quote-agent', 'primary', 'Quotes & Estimates genera i documenti formali' FROM plugins p WHERE p.slug = 'documents-office'
 UNION ALL
   SELECT p.id, 'business-manager', 'secondary', 'Business Manager analizza i documenti' FROM plugins p WHERE p.slug = 'documents-office'
 UNION ALL
-  SELECT p.id, 'support-agent', 'secondary', 'Support Agent risponde sulle domande dei clienti' FROM plugins p WHERE p.slug = 'documents-office'
+  SELECT p.id, 'support-agent', 'secondary', 'L''Agente Supporto Clienti risponde sulle domande dei clienti' FROM plugins p WHERE p.slug = 'documents-office'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
   fit = EXCLUDED.fit,
   rationale = EXCLUDED.rationale;
 
 -- Ricerca Competitor
 INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
-  SELECT p.id, 'research-agent', 'primary', 'Research Agent analizza mercato e competitor' FROM plugins p WHERE p.slug = 'research-competitor'
+  SELECT p.id, 'research-agent', 'primary', 'L''Agente Ricerche analizza mercato e competitor' FROM plugins p WHERE p.slug = 'research-competitor'
 UNION ALL
   SELECT p.id, 'seo-agent', 'secondary', 'SEO Content usa i dati dei competitor' FROM plugins p WHERE p.slug = 'research-competitor'
 UNION ALL
@@ -605,7 +605,7 @@ INSERT INTO plugin_agents (plugin_id, agent_slug, fit, rationale)
 UNION ALL
   SELECT p.id, 'business-manager', 'primary', 'Business Manager traccia l''avanzamento dei progetti' FROM plugins p WHERE p.slug = 'projects-tasks'
 UNION ALL
-  SELECT p.id, 'email-manager', 'secondary', 'Email Manager comunica task e scadenze' FROM plugins p WHERE p.slug = 'projects-tasks'
+  SELECT p.id, 'email-manager', 'secondary', 'L''agente Gestione Email comunica task e scadenze' FROM plugins p WHERE p.slug = 'projects-tasks'
 ON CONFLICT (plugin_id, agent_slug) DO UPDATE SET
   fit = EXCLUDED.fit,
   rationale = EXCLUDED.rationale;
