@@ -14,3 +14,11 @@ Non aggiornare il changelog senza prima leggere `docs/CHANGELOG_RULES.md`.
 Prima di scrivere, mostra le modifiche candidate divise in Includere/Escluse
 con motivazione e attendi conferma. Le voci pubbliche sono in inglese e
 parlano agli utenti, non al team: niente nomi di file, componenti o stile.
+
+## Git e deploy
+
+Il deploy di produzione su Vercel parte da `main`: a fine lavoro le modifiche
+vanno portate su `main` e pushate, non lasciate su un branch. Prima del push:
+typecheck, lint, test e build verdi. Se il lavoro richiede script SQL su
+Supabase, nuove variabili d'ambiente o attiva invii verso utenti reali (email,
+notifiche), dillo all'utente prima del push: il deploy è immediato.
