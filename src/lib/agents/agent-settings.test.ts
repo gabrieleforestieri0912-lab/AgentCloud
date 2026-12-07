@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import {
+  AGENT_SETTINGS_DEFAULTS,
+  actionGroupsForTools,
+  sanitizeAgentSettings,
+} from "./agent-settings";
+
+describe("sanitizeAgentSettings", () => {
+  it("falls back to defaults for missing or invalid input", () => {
+    expect(sanitizeAgentSettings(null)).toEqual(AGENT_SETTINGS_DEFAULTS);
+    expect(sanitizeAgentSettings({ maxCreditsPerRun: "abc", notifyActions: "no" })).toEqual(
+      AGENT_SETTINGS_DEFAULTS,
+    );
+  });
+
+  it("clamps numbers into the allowed range", () => {
+    const s = sanitizeAgentSettings({ maxCreditsPerRun: 999_999, maxStepsPerRun: 0.5 });
+    expect(s.maxCreditsPerRun).toBe(5_000);
+    expect(s.maxStepsPerRun).toBe(1);
+  });
+
+  it("keeps valid values", () => {
+    expect(
+      sanitizeAgentSettings({ maxCreditsPerRun: "120", maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false }),
+    ).toEqual({ maxCreditsPerRun: 120, maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false });
+  });
+});
+
+describe("actionGroupsForTools", () => {
+  it("groups only side-effect tools, in a fixed order", () => {
+    expect(
+      actionGroupsForTools(["web_search", "write_file", "gmail_send", "shopify_create_product", "read_file"]),
+    ).toEqual([
+      { id: "email", tools: ["gmail_send"] },
+      { id: "store", tools: ["shopify_create_product"] },
+      { id: "files", tools: ["write_file"] },
+    ]);
+  });
+
+  it("returns nothing for read-only agents", () => {
+    expect(actionGroupsForTools(["web_search", "scrape_page"])).toEqual([]);
+  });
+});

@@ -12,6 +12,7 @@
 import type { AgentRunRow } from "@/types/agents-db";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
 import * as store from "./store";
+import { readAgentSettings } from "@/lib/agents/agent-settings-store";
 
 export const INSTRUCTIONS_MAX_CHARS = 8_000;
 
@@ -69,6 +70,12 @@ export async function createBackgroundRun(
     };
   }
 
+  // Budget non indicato dal chiamante (schedule, "esegui ora"): vale quello
+  // scelto dall'utente nelle impostazioni dell'agente. La delega passa il
+  // suo budget esplicito e non legge le preferenze.
+  const needsSettings = opts.budgetMaxStep === undefined || opts.budgetMaxCrediti === undefined;
+  const settings = needsSettings ? await readAgentSettings(tenantId, agentSlug) : null;
+
   const inserted = await store.insertRun({
     tenantId,
     agentSlug,
@@ -77,8 +84,8 @@ export async function createBackgroundRun(
     trigger: opts.trigger ?? "manual",
     scheduleId: opts.scheduleId ?? null,
     parentRunId: opts.parentRunId ?? null,
-    budgetMaxStep: clamp(opts.budgetMaxStep, 20, 1, 100),
-    budgetMaxCrediti: clamp(opts.budgetMaxCrediti, 50, 1, 5_000),
+    budgetMaxStep: clamp(opts.budgetMaxStep ?? settings?.maxStepsPerRun, 20, 1, 100),
+    budgetMaxCrediti: clamp(opts.budgetMaxCrediti ?? settings?.maxCreditsPerRun, 50, 1, 5_000),
   });
   if (!inserted.ok) {
     return { ok: false, code: "db_unavailable", message: `Creazione run fallita: ${inserted.reason}` };

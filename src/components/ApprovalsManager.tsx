@@ -13,7 +13,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, X, Pencil, ShieldCheck, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { Check, X, Pencil, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react";
+import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AutonomyLevel } from "@/types/agents-db";
 export type ApprovalView = {
@@ -45,13 +47,18 @@ export default function ApprovalsManager({
  decided,
  autonomy,
  promotionThreshold,
+ agents = [],
 }: {
  pending: ApprovalView[];
  decided: ApprovalView[];
  autonomy: AutonomyView[];
  promotionThreshold: number;
+ /** Agenti attivi dell'account, con link alle loro impostazioni. */
+ agents?: { slug: string; name: string }[];
 }) {
- const { dict } = useLanguage();
+ const { dict, locale } = useLanguage();
+ const settingsLabel = agentSettingsCopy(locale).settingsLink;
+ const agentName = (slug: string) => agents.find((a) => a.slug === slug)?.name ?? slug;
  const t = dict.agentApprovals;
  const router = useRouter();
  const [editing, setEditing] = useState<string | null>(null);
@@ -258,14 +265,29 @@ export default function ApprovalsManager({
  <section className="mt-10">
  <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t.autonomyTitle}</h2>
  <p className="mt-1 max-w-2xl text-sm text-[var(--ink-muted)]">{t.autonomySubtitle}</p>
+ {agents.length > 0 && (
+ <div className="mt-4 flex flex-wrap gap-2">
+ {agents.map((a) => (
+ <Link
+ key={a.slug}
+ href={`/agents/${a.slug}/settings`}
+ className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ >
+ <SlidersHorizontal size={13} /> {a.name} · {settingsLabel}
+ </Link>
+ ))}
+ </div>
+ )}
  {Object.entries(grouped).length === 0 ? (
- <p className="mt-4 text-sm text-[var(--ink-faint)]">{t.empty}</p>
+ agents.length === 0 && <p className="mt-4 text-sm text-[var(--ink-faint)]">{t.empty}</p>
  ) : (
  <ul className="mt-4 space-y-3">
  {Object.entries(grouped).map(([slug, rows]) => (
  <li key={slug} className="rounded-2xl border border-line surface-glass-50 p-5">
  <div className="flex flex-wrap items-center justify-between gap-2">
- <h3 className="text-sm font-bold text-[var(--ink)]">{slug}</h3>
+ <h3 className="text-sm font-bold text-[var(--ink)]">
+ <Link href={`/agents/${slug}/settings`} className="hover:underline">{agentName(slug)}</Link>
+ </h3>
  {(rows.some((r) => r.promozioneSuggerita) ||
  rows.some(
  (r) =>

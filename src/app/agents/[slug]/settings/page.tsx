@@ -1,23 +1,43 @@
-"use client";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import { notFound, redirect } from "next/navigation";
+import DashboardShell from "@/components/DashboardShell";
+import AgentSettingsPanel from "@/components/agent/AgentSettingsPanel";
+import { accountIdentityFromUser } from "@/lib/account-identity";
+import { getAgentBySlug, localizeAgent } from "@/lib/agents";
+import { getLocale } from "@/lib/i18n/locale";
+import { createClient, getSessionUser } from "@/lib/supabase/server";
 
-export default function AgentSettingsPage() {
-  const params = useParams();
-  const slug = String(params?.slug ?? "");
-  const [budget, setBudget] = useState("100");
-  const [autonomous, setAutonomous] = useState(false);
+/**
+ * Impostazioni di un agente (autonomia, conferme, budget, notifiche).
+ * Server component: verifica la sessione e se l'agente è attivo
+ * sull'account; il pannello carica e salva i valori via API.
+ */
+export default async function AgentSettingsPage(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params;
+  const agent = getAgentBySlug(slug);
+  if (!agent) notFound();
+
+  const user = await getSessionUser();
+  if (!user) redirect(`/login?next=${encodeURIComponent(`/agents/${slug}/settings`)}`);
+
+  const locale = await getLocale();
+  const client = await createClient();
+  const owned = client
+    ? Boolean(
+        (
+          await client
+            .from("user_agents")
+            .select("agent_slug")
+            .eq("user_id", user.id)
+            .eq("agent_slug", slug)
+            .eq("status", "active")
+            .maybeSingle()
+        ).data,
+      )
+    : false;
+
   return (
-    <main className="p-6 max-w-xl mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Impostazioni agente: {slug}</h1>
-      <label className="flex items-center gap-2 mb-4">
-        <input type="checkbox" checked={autonomous} onChange={(e) => setAutonomous(e.target.checked)} />
-        Modalità autonoma
-      </label>
-      <label className="block mb-4">Budget max per turno (crediti)
-        <input className="border rounded p-2 w-full mt-1" value={budget} onChange={(e) => setBudget(e.target.value)} />
-      </label>
-      <button className="px-4 py-2 bg-blue-600 text-white rounded">Salva</button>
-    </main>
+    <DashboardShell email={user.email ?? ""} account={accountIdentityFromUser(user)}>
+      <AgentSettingsPanel agentSlug={slug} agentName={localizeAgent(agent, locale).name} owned={owned} />
+    </DashboardShell>
   );
 }

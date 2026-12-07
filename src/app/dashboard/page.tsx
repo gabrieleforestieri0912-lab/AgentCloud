@@ -28,6 +28,7 @@ import { AGENTS, localizeAgent } from "@/lib/agents";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getLocale } from "@/lib/i18n/locale";
+import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 import GeneratedFilesPanel from "@/components/GeneratedFilesPanel";
@@ -585,6 +586,12 @@ export default async function DashboardPage({
  className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
  {dict.dashboard.openInChat}
+ </Link>
+ <Link
+ href={`/agents/${slug}/settings`}
+ className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ >
+ {agentSettingsCopy(locale).settingsLink}
  </Link>
  <Link
  href="/dashboard/subscriptions"

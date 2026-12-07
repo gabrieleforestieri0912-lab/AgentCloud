@@ -63,6 +63,8 @@ import {
   consumeApprovedApproval,
 } from "./approvals";
 import { sendApprovalRequestedEmail } from "./approval-email";
+import { readAgentSettings } from "@/lib/agents/agent-settings-store";
+import { businessBrainBlockForTenant } from "@/lib/business-brain-server";
 import {
   DELEGATION_TOOL,
   delegateToAgent,
@@ -117,6 +119,10 @@ async function notifyApprovalRequested(
   } catch {
     // best-effort
   }
+  // Email solo se l'utente vuole sapere delle approvazioni di questo agente
+  // (la richiesta resta comunque nella pagina Approvazioni).
+  const settings = await readAgentSettings(run.user_id, run.agent_slug);
+  if (!settings.notifyApprovals) return;
   try {
     await sendApprovalRequestedEmail(run, approval);
   } catch {
@@ -413,7 +419,11 @@ export async function executeBackgroundRun(
   ];
 
   const locale = replyLanguage(DEFAULT_LOCALE, instructions);
-  const system = buildAgentSystemPrompt(config.systemPrompt, locale);
+  // Contesto aziendale dell'account (Business Brain): le automazioni
+  // scrivono con lo stesso brand, tono e offerta delle chat.
+  const brainBlock = await businessBrainBlockForTenant(tenantId);
+  const baseSystem = buildAgentSystemPrompt(config.systemPrompt, locale);
+  const system = brainBlock ? `${baseSystem}\n\n${brainBlock}` : baseSystem;
   const provider = deps.provider ?? getLLMProvider();
 
   // ── passo 4: esecuzione dei tool mai partiti (crash tra LLM e claim) ──

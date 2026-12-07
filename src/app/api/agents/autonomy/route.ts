@@ -72,13 +72,18 @@ export async function PATCH(request: Request) {
 
   // Upsert col client admin (il client utente NON può INSERT su agent_autonomy:
   // le policy lo riservano al server, e l'upsert è esattamente questo caso).
-  const { data: existing } = await admin!
+  // `eq("azione", null)` non trova mai la riga di default (in SQL
+  // `azione = null` è sempre falso): serve `is null`, altrimenti ogni
+  // salvataggio del default tenta un nuovo insert e urta l'indice unico.
+  const lookup = admin!
     .from("agent_autonomy")
     .select("id")
     .eq("tenant_id", user.id)
-    .eq("agent_slug", agentSlug)
-    .eq("azione", action)
-    .maybeSingle();
+    .eq("agent_slug", agentSlug);
+  const { data: existing } = await (action === null
+    ? lookup.is("azione", null)
+    : lookup.eq("azione", action)
+  ).maybeSingle();
 
   if (existing) {
     const { error } = await admin!

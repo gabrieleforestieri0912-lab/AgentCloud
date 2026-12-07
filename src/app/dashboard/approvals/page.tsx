@@ -7,6 +7,8 @@ import ApprovalsManager, {
 } from "@/components/ApprovalsManager";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { PROMOTION_THRESHOLD } from "@/lib/agents/autonomy";
+import { getAgentBySlug, localizeAgent } from "@/lib/agents";
+import { getLocale } from "@/lib/i18n/locale";
 
 /**
  * Pagina Approvazioni (Fase 4): le proposte d'azione degli agenti L1 aspettano
@@ -19,7 +21,8 @@ export default async function ApprovalsPage() {
  if (!user) redirect("/login");
 
  const client = await createClient();
- const [approvalsRows, autonomyRows] = await Promise.all([
+ const locale = await getLocale();
+ const [approvalsRows, autonomyRows, ownedRows] = await Promise.all([
  client
  .from("agent_approvals")
  .select("*")
@@ -31,7 +34,18 @@ export default async function ApprovalsPage() {
  .select("*")
  .eq("tenant_id", user.id)
  .order("agent_slug"),
+ client
+ .from("user_agents")
+ .select("agent_slug")
+ .eq("user_id", user.id)
+ .eq("status", "active"),
  ]);
+ // Agenti attivi: ognuno ha un link alle sue impostazioni (livello,
+ // conferme, budget), anche prima di avere righe di autonomia.
+ const agentNames = [...new Set((ownedRows.data ?? []).map((r) => String(r.agent_slug)))].map((slug) => {
+ const agent = getAgentBySlug(slug);
+ return { slug, name: agent ? localizeAgent(agent, locale).shortName : slug };
+ });
 
  const rows = (approvalsRows.data ?? []) as ApprovalView[];
  const pending = rows.filter((r) => r.stato === "pending");
@@ -50,6 +64,7 @@ export default async function ApprovalsPage() {
  decided={decided}
  autonomy={autonomy}
  promotionThreshold={PROMOTION_THRESHOLD}
+ agents={agentNames}
  />
  </DashboardShell>
  );

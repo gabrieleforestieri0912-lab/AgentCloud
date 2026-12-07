@@ -1,0 +1,330 @@
+"use client";
+
+/**
+ * Impostazioni di un agente: livello di autonomia, conferma per tipo di
+ * azione, budget per esecuzione e notifiche.
+ *
+ * Autonomia e conferme si salvano subito a ogni scelta (PATCH
+ * /api/agents/autonomy, la tabella letta dal runner). Budget e notifiche
+ * hanno un bottone Salva (PUT /api/agents/settings): sono numeri che si
+ * scrivono, salvarli a ogni tasto non avrebbe senso.
+ */
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { Bell, Check, Gauge, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { t } from "@/lib/i18n/interpolate";
+import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
+import {
+  AGENT_SETTINGS_LIMITS,
+  type ActionGroupId,
+  type AgentSettings,
+} from "@/lib/agents/agent-settings";
+
+type Level = "L0" | "L1" | "L2" | "L3";
+const LEVELS: Level[] = ["L0", "L1", "L2", "L3"];
+/** Default del runner per le azioni con effetti senza riga esplicita. */
+const SIDE_EFFECT_DEFAULT: Level = "L1";
+
+type Loaded = {
+  settings: AgentSettings;
+  autonomy: { agentLevel: Level | null; actions: Record<string, Level>; promotionSuggested: boolean };
+  actionGroups: { id: ActionGroupId; tools: string[] }[];
+};
+
+const card = "rounded-2xl border border-line surface-glass-60 p-5 sm:p-6";
+const sectionTitle = "flex items-center gap-2 text-sm font-bold text-[var(--ink)]";
+const hint = "mt-1 text-sm text-[var(--ink-muted)]";
+
+export default function AgentSettingsPanel({
+  agentSlug,
+  agentName,
+  owned,
+}: {
+  agentSlug: string;
+  agentName: string;
+  owned: boolean;
+}) {
+  const { locale } = useLanguage();
+  const copy = agentSettingsCopy(locale);
+  const [data, setData] = useState<Loaded | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [draft, setDraft] = useState<AgentSettings | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/agents/settings?agent=${encodeURIComponent(agentSlug)}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      const json = (await res.json()) as Loaded;
+      setData(json);
+      setDraft(json.settings);
+    } catch {
+      setLoadFailed(true);
+    }
+  }, [agentSlug]);
+
+  useEffect(() => {
+    // Caricamento iniziale dal server: il setState arriva dopo il fetch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    if (status?.kind !== "ok") return;
+    const timer = setTimeout(() => setStatus(null), 2500);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  async function patchLevel(action: string, level: Level) {
+    const res = await fetch("/api/agents/autonomy", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ agentSlug, action, livello: level }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+  }
+
+  async function setAgentLevel(level: Level) {
+    if (!data) return;
+    setBusy("level");
+    try {
+      await patchLevel("", level);
+      setData({ ...data, autonomy: { ...data.autonomy, agentLevel: level } });
+      setStatus({ kind: "ok", text: copy.saved });
+    } catch {
+      setStatus({ kind: "error", text: copy.error });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function setGroupLevel(tools: string[], level: Level, groupId: string) {
+    if (!data) return;
+    setBusy(groupId);
+    try {
+      await Promise.all(tools.map((tool) => patchLevel(tool, level)));
+      const actions = { ...data.autonomy.actions };
+      for (const tool of tools) actions[tool] = level;
+      setData({ ...data, autonomy: { ...data.autonomy, actions } });
+      setStatus({ kind: "ok", text: copy.saved });
+    } catch {
+      setStatus({ kind: "error", text: copy.error });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function saveSettings() {
+    if (!draft) return;
+    setBusy("settings");
+    try {
+      const res = await fetch("/api/agents/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agentSlug, settings: draft }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const json = (await res.json()) as { settings: AgentSettings };
+      setDraft(json.settings);
+      setStatus({ kind: "ok", text: copy.saved });
+    } catch {
+      setStatus({ kind: "error", text: copy.error });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const agentLevel = data?.autonomy.agentLevel ?? null;
+  // Livello effettivo di un tool: riga specifica → livello agente → default.
+  const effective = (tool: string): Level =>
+    data?.autonomy.actions[tool] ?? agentLevel ?? SIDE_EFFECT_DEFAULT;
+
+  return (
+    <div className="mx-auto w-full max-w-3xl px-4 pb-24 sm:px-6">
+      <header className="pt-10 pb-6 sm:pt-14">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/15">
+            <SlidersHorizontal size={20} className="text-brand-400" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t(copy.title, { name: agentName })}</h1>
+            <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{copy.subtitle}</p>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+          <Link href="/dashboard/approvals" className="rounded-full border border-line px-3 py-1.5 text-[var(--ink-muted)] hover:text-[var(--ink)]">
+            {copy.openApprovals}
+          </Link>
+          <Link href="/dashboard/schedules" className="rounded-full border border-line px-3 py-1.5 text-[var(--ink-muted)] hover:text-[var(--ink)]">
+            {copy.openSchedules}
+          </Link>
+        </div>
+      </header>
+
+      <p className="mb-4 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-[var(--ink-muted)]">{copy.scope}</p>
+      {!owned && (
+        <p className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">{copy.notOwned}</p>
+      )}
+      {status && (
+        <p role="status" className={`mb-4 text-sm ${status.kind === "ok" ? "text-emerald-400" : "text-red-400"}`}>
+          {status.text}
+        </p>
+      )}
+
+      {loadFailed && <p className="text-sm text-red-400">{copy.loadError}</p>}
+      {!data && !loadFailed && <div className="h-64 animate-pulse rounded-2xl surface-tint-hair" />}
+
+      {data && draft && (
+        <div className="space-y-5">
+          <section className={card} aria-labelledby="autonomy-title">
+            <h2 id="autonomy-title" className={sectionTitle}>
+              <ShieldCheck size={16} className="text-brand-400" /> {copy.levelTitle}
+            </h2>
+            <p className={hint}>{copy.levelHint}</p>
+            {data.autonomy.promotionSuggested && (
+              <p className="mt-3 flex items-start gap-2 rounded-xl bg-brand-500/10 px-3 py-2 text-sm text-brand-300">
+                <Sparkles size={15} className="mt-0.5 shrink-0" /> {copy.promotion}
+              </p>
+            )}
+            <div className="mt-4 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-labelledby="autonomy-title">
+              {LEVELS.map((level) => {
+                const current = (agentLevel ?? SIDE_EFFECT_DEFAULT) === level;
+                return (
+                  <button
+                    key={level}
+                    type="button"
+                    role="radio"
+                    aria-checked={current}
+                    disabled={busy !== null}
+                    onClick={() => void setAgentLevel(level)}
+                    className={`rounded-xl border p-3 text-start transition-colors disabled:opacity-60 ${
+                      current ? "border-brand-400/60 bg-brand-500/10" : "border-line hover:surface-tint-hover"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
+                      <span className="rounded-md surface-tint-soft px-1.5 py-0.5 font-mono text-[11px]">{level}</span>
+                      {copy.levels[level].name}
+                      {level === SIDE_EFFECT_DEFAULT && !agentLevel && (
+                        <span className="text-[11px] font-semibold text-[var(--ink-faint)]">· {copy.defaultBadge}</span>
+                      )}
+                      {current && <Check size={14} className="ms-auto text-brand-400" />}
+                    </span>
+                    <span className="mt-1 block text-xs text-[var(--ink-muted)]">{copy.levels[level].desc}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className={card} aria-labelledby="actions-title">
+            <h2 id="actions-title" className={sectionTitle}>
+              <Check size={16} className="text-brand-400" /> {copy.actionsTitle}
+            </h2>
+            <p className={hint}>{data.actionGroups.length ? copy.actionsHint : copy.noActions}</p>
+            <ul className="mt-4 divide-y divide-[var(--line)]">
+              {data.actionGroups.map((group) => {
+                const levels = new Set(group.tools.map(effective));
+                const single = levels.size === 1 ? [...levels][0] : null;
+                const choice = single === "L3" ? "L2" : single;
+                const options: [Level, string][] = [
+                  ["L0", copy.blocked],
+                  ["L1", copy.askFirst],
+                  ["L2", copy.actAndNotify],
+                ];
+                return (
+                  <li key={group.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="text-sm text-[var(--ink-emphasis)]">{copy.groups[group.id]}</span>
+                    <div className="inline-flex shrink-0 rounded-full border border-line p-0.5" role="radiogroup" aria-label={copy.groups[group.id]}>
+                      {options.map(([level, label]) => (
+                        <button
+                          key={level}
+                          type="button"
+                          role="radio"
+                          aria-checked={choice === level}
+                          disabled={busy !== null}
+                          onClick={() => void setGroupLevel(group.tools, level, group.id)}
+                          className={`rounded-full px-3 py-1 text-xs font-bold transition-colors disabled:opacity-60 ${
+                            choice === level ? "bg-brand-500/20 text-brand-300" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section className={card} aria-labelledby="budget-title">
+            <h2 id="budget-title" className={sectionTitle}>
+              <Gauge size={16} className="text-brand-400" /> {copy.budgetTitle}
+            </h2>
+            <p className={hint}>{copy.budgetHint}</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {(
+                [
+                  ["maxCreditsPerRun", copy.credits],
+                  ["maxStepsPerRun", copy.steps],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key} className="block">
+                  <span className="mb-1 block text-xs font-semibold text-[var(--ink-muted)]">{label}</span>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={AGENT_SETTINGS_LIMITS[key].min}
+                    max={AGENT_SETTINGS_LIMITS[key].max}
+                    value={draft[key]}
+                    onChange={(e) => setDraft({ ...draft, [key]: Number(e.target.value) })}
+                    className="w-full rounded-xl border border-line surface-sunken px-3 py-2 text-base text-[var(--ink)] outline-none focus:border-brand-500 sm:text-sm"
+                  />
+                  <span className="mt-1 block text-[11px] text-[var(--ink-faint)]">
+                    {AGENT_SETTINGS_LIMITS[key].min}–{AGENT_SETTINGS_LIMITS[key].max}
+                  </span>
+                </label>
+              ))}
+            </div>
+
+            <h2 className={`${sectionTitle} mt-6`}>
+              <Bell size={16} className="text-brand-400" /> {copy.notifyTitle}
+            </h2>
+            <div className="mt-3 space-y-2">
+              {(
+                [
+                  ["notifyApprovals", copy.notifyApprovals],
+                  ["notifyActions", copy.notifyActions],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5">
+                  <span className="text-sm text-[var(--ink-emphasis)]">{label}</span>
+                  <input
+                    type="checkbox"
+                    checked={draft[key]}
+                    onChange={(e) => setDraft({ ...draft, [key]: e.target.checked })}
+                    className="h-4 w-4 accent-[var(--color-brand-500,#2e9bf7)]"
+                  />
+                </label>
+              ))}
+            </div>
+
+            <div className="mt-5 flex justify-end">
+              <button
+                type="button"
+                disabled={busy !== null}
+                onClick={() => void saveSettings()}
+                className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 disabled:opacity-50"
+              >
+                {busy === "settings" ? copy.saving : copy.save}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -19,6 +19,7 @@
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { categoryForKind, dedupeKeyFor } from "@/lib/notification-rules";
+import { readAgentSettings } from "@/lib/agents/agent-settings-store";
 
 export type AgentNotificationKind =
   | "approval_requested"
@@ -287,6 +288,13 @@ export async function createAgentNotification(input: {
     );
     return false;
   }
+
+  // Impostazioni dell'agente: l'utente può spegnere le notifiche delle
+  // approvazioni o delle azioni completate per un singolo agente.
+  const agentSettings = await readAgentSettings(input.userId, input.agentSlug);
+  const wanted =
+    input.kind === "approval_requested" ? agentSettings.notifyApprovals : agentSettings.notifyActions;
+  if (!wanted) return true;
 
   const category = categoryForKind(input.kind);
   try {
