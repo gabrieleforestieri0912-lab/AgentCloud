@@ -14,11 +14,14 @@ create index if not exists idx_credit_ledger_tenant_project
 
 alter table public.credit_ledger enable row level security;
 
+-- Gli utenti possono solo LEGGERE i propri movimenti: i crediti li scrive
+-- solo il server (service role). Una policy `for all` permetteva di
+-- assegnarsi crediti dal browser.
 drop policy if exists "Users manage own credit_ledger" on public.credit_ledger;
-create policy "Users manage own credit_ledger"
-  on public.credit_ledger for all
-  using (auth.uid()::text = tenant_id)
-  with check (auth.uid()::text = tenant_id);
+drop policy if exists "Users read own credit_ledger" on public.credit_ledger;
+create policy "Users read own credit_ledger"
+  on public.credit_ledger for select
+  using (auth.uid()::text = tenant_id);
 
 drop policy if exists "Service role can manage credit_ledger" on public.credit_ledger;
 create policy "Service role can manage credit_ledger"

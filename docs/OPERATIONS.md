@@ -363,7 +363,7 @@ Catena principale:
 | 17 | `supabase/schema-connector-connections.sql` | Connessioni dei connettori OAuth e stato `needs_reauth` |
 | 18 | `supabase/schema-skills.sql` → `schema-skills-separation.sql` → `schema-skills-agent-target.sql` | Competenze: tabelle, poi colonne `scope`/`body_md`/`status`/`created_by`, poi `agent_target` |
 | 19 | `supabase/schema-coupon-uses.sql` | Contatore usi dei coupon condiviso tra le istanze (`coupon_uses`, funzioni `consume_coupon`/`release_coupon`). Senza, in produzione il coupon risulta esaurito |
-| 20 | `supabase/schema-credit-ledger.sql` → `schema-credit-ledger-readonly.sql` | Registro crediti; il secondo rende la tabella in sola lettura per gli utenti (scrive solo il server) |
+| 20 | `supabase/schema-credit-ledger.sql` | Registro crediti, in sola lettura per gli utenti (scrive solo il server). `schema-credit-ledger-readonly.sql` serve solo a correggere database creati con la versione precedente; se la tabella non esiste non fa nulla |
 
 Moduli aggiuntivi, ognuno con la propria documentazione: waitlist e referral
 (`schema-waitlist*.sql`, `schema-referral-message-bonus.sql`), network
