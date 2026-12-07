@@ -20,66 +20,34 @@ import {
  LayoutDashboard,
  MessageSquare,
  Plus,
- Trash2,
- PanelLeftClose,
  PanelLeftOpen,
  Menu,
- ArrowUp,
  Folder,
- FolderPlus,
- Plug,
- Sparkles,
- Blocks,
- FileText,
  Bot,
- ArrowRight,
  ArrowDown,
- Pencil,
- Archive,
- RotateCcw,
- MoreVertical,
  Pin,
- Square,
  Share2,
- Link2,
- Copy,
- Check,
  Ghost,
  Settings,
- ThumbsUp,
- ThumbsDown,
  Search,
- List,
- Filter,
  X,
- Presentation,
- Palette,
 } from "lucide-react";
 import Image from "next/image";
-import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { chatChipsFor, type ChatChip } from "@/lib/i18n/chat-chips";
-import { artifactCreateFor, type ArtifactCreateKind } from "@/lib/i18n/artifact-create";
-import MarkdownText, { type CodeCommentPayload } from "./MarkdownText";
-import ConnectorReauthBanner from "./ConnectorReauthBanner";
-import VoiceInput from "./VoiceInput";
-import InlineConnectCard from "@/components/InlineConnectCard";
-import InlineCartCard from "@/components/InlineCartCard";
+import { artifactCreateFor } from "@/lib/i18n/artifact-create";
+import { type CodeCommentPayload } from "./MarkdownText";
 import AccountMenu from "@/components/AccountMenu";
 import SettingsDialog from "@/components/SettingsDialog";
-import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 import ChatOnboarding from "./ChatOnboarding";
 import {
- AttachmentChips,
- DropHint,
  chatAttachLabels,
  useChatAttachments,
 } from "@/components/ChatAttachments";
-import ChatPlusMenu, { chatPlusMenuLabels } from "@/components/ChatPlusMenu";
+import { chatPlusMenuLabels } from "@/components/ChatPlusMenu";
 import { chatAttachPopupLabels, type RecentAttachFile } from "@/components/ChatAttachPopup";
-import ChatModelPicker from "@/components/ChatModelPicker";
 import type { ReasoningEffort } from "@/lib/llm/reasoning";
 import {
  addGithubRepo,
@@ -95,7 +63,6 @@ import type { ChatAttachment } from "@/lib/chat-attachments";
 import { createClient } from "@/lib/supabase/client";
 import CartButton from "./CartButton";
 import NotificationBell from "./NotificationBell";
-import AgentAvatar from "./AgentAvatar";
 import AgentSubscribeCard from "./AgentSubscribeCard";
 import TypingDots from "./TypingDots";
 import { avatarThumbnail } from "@/lib/avatar";
@@ -103,18 +70,12 @@ import type { AccountIdentity } from "@/lib/account-identity";
 import AgentIcon from "./AgentIcon";
 import { AGENTS, localizeAgent, type Agent } from "@/lib/agents";
 import {
- requestedConnectProviders,
- extractConnectMarkers,
- stripConnectMarkers,
-} from "@/lib/integrations";
-import {
  HERO_CONVERSATION_STORAGE_KEY,
  HERO_CONVERSATION_HISTORY_KEY,
 } from "./HeroSection";
 import SubscribePaywallModal from "./SubscribePaywallModal";
 import DemoLimitModal from "./DemoLimitModal";
 import { landingChatUrl } from "@/lib/landing-chat";
-import { ActivityFeed, AgentErrorCard, WorkingIndicator } from "./agent/AgentActivity";
 import {
  completeStep,
  createConnectionStep,
@@ -138,12 +99,11 @@ import {
  writeChatAccountOwner,
  type ChatTextSize,
 } from "@/lib/chat-settings";
-import { useResizableSidebar, SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH } from "@/lib/useResizableSidebar";
+import { useResizableSidebar } from "@/lib/useResizableSidebar";
 import { hydrateMissingPreferences } from "@/lib/preferences-sync";
 import { formatTokens } from "@/lib/format-tokens";
-import TokenBudgetLine from "./TokenBudgetLine";
 import FileCard from "./FileCard";
-import ChatFileChanges, { type ChatFileChange } from "./ChatFileChanges";
+import { type ChatFileChange } from "./ChatFileChanges";
 import PreviewPanel from "./PreviewPanel";
 import {
  mergeFileRecords,
@@ -169,28 +129,25 @@ import {
 import { useGhostMode } from "./GhostModeProvider";
 import GhostModeButton from "./GhostModeButton";
 import GhostConfirmDialog from "./GhostConfirmDialog";
+import ProjectFormModal from "./chat/ProjectFormModal";
+import { useShareLinks } from "./chat/useShareLinks";
 
 import {
- extractCartSlugs,
- extractDisconnectedProviders,
- formatRelativeTime,
  formatTime,
  generateId,
  getConvTitle,
  lastAgentSlugFor,
- stripCartMarkers,
- stripDisconnectedMarkers,
  type LocalConversation,
  type LocalMessage,
 } from "./chat/chat-model";
-
-/** Icona e tinta dei tre tipi artefatto (vista Artefatti). */
-const ARTIFACT_CREATE_ICON: Record<ArtifactCreateKind, { Icon: typeof FileText; tint: string }> = {
- document: { Icon: FileText, tint: "bg-[#2e9bf7]/15 text-[#7cc0fb]" },
- presentation: { Icon: Presentation, tint: "bg-[#f97316]/15 text-[#fdad6a]" },
- design: { Icon: Palette, tint: "bg-[#8b5cf6]/15 text-[#c4b5fd]" },
-};
-
+import ShareConversationModal from "./chat/ShareConversationModal";
+import PersonalizationView from "./chat/PersonalizationView";
+import AllChatsView from "./chat/AllChatsView";
+import ArtifactsView from "./chat/ArtifactsView";
+import ProjectsView from "./chat/ProjectsView";
+import ChatSidebar from "./chat/ChatSidebar";
+import MessageList from "./chat/MessageList";
+import ChatComposer from "./chat/ChatComposer";
 
 /**
  * Quanto della conversazione deve uscire dalla vista prima di mostrare
@@ -352,11 +309,6 @@ export default function ChatInterface({
  const [conversationMenuId, setConversationMenuId] = useState<string | null>(null);
  // Condivisione in sola lettura: id della conversazione col modale aperto,
  // link creato, stato di caricamento/errore/copia.
- const [shareConvId, setShareConvId] = useState<string | null>(null);
- const [shareBusy, setShareBusy] = useState(false);
- const [shareError, setShareError] = useState<string | null>(null);
- const [shareNotice, setShareNotice] = useState<string | null>(null);
- const [shareCopied, setShareCopied] = useState(false);
  // Progetti (organizzazione locale, come i Projects di Claude): filtro attivo,
  // modale crea/modifica, form controllati.
  const [projects, setProjects] = useState<Project[]>([]);
@@ -1070,14 +1022,14 @@ export default function ChatInterface({
  null,
  64,
  );
- const accountLabelBase =
+ const accountLabelBase: string =
  sidebarSession?.user?.user_metadata?.full_name ||
  sidebarSession?.user?.email ||
  account?.name ||
  account?.email ||
  "";
  // Tooltip dell'avatar: nome e email quando entrambi presenti.
- const accountTooltip =
+ const accountTooltip: string | null =
  accountLabelBase && accountEmail && accountLabelBase !== accountEmail
  ? `${accountLabelBase} · ${accountEmail}`
  : accountLabelBase || accountEmail || null;
@@ -2377,89 +2329,24 @@ export default function ChatInterface({
  setConversationMenuId(null);
  }
 
- // ── Condivisione in sola lettura ──────────────────────────────────────────
- // Il link apre uno snapshot congelato (titolo + testo dei messaggi): chi lo
- // apre vede senza poter modificare nulla (nessun input/azione nella pagina
- // pubblica, nessuna API di scrittura). Allegati e file non entrano nello
- // snapshot; i marker di connessione vengono rimossi dal testo.
+ // ── Condivisione in sola lettura: stato e chiamate in useShareLinks ──────
+ const {
+ shareConvId,
+ setShareConvId,
+ shareBusy,
+ shareError,
+ shareNotice,
+ shareCopied,
+ openShare: openShareDialog,
+ shareUrlFor,
+ createShareLink,
+ copyShareLink,
+ revokeShareLink,
+ } = useShareLinks({ dict, conversationsRef, setConversations });
 
  function openShare(id: string) {
  setConversationMenuId(null);
- setShareConvId(id);
- setShareError(null);
- setShareNotice(null);
- setShareCopied(false);
- }
-
- function shareUrlFor(token: string): string {
- return `${window.location.origin}/chat/shared/${token}`;
- }
-
- async function createShareLink(id: string) {
- const conv = conversationsRef.current.find((c) => c.id === id);
- if (!conv || conv.messages.length === 0) {
- setShareError(dict.chat.shareEmpty);
- return;
- }
- // Una chat fantasma non è condivisibile: non esiste da nessuna parte,
- // quindi non può neppure essere pubblicata.
- if (isEphemeralConversation(conv)) {
- setShareError(dict.chat.ghost.shareDisabled);
- return;
- }
- if (conv.shareToken) return;
- setShareBusy(true);
- setShareError(null);
- try {
- const res = await fetch("/api/chat/share", {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify({
- title: conv.title,
- agentSlugs: conv.agentSlugs ?? [],
- messages: conv.messages.map((m) => ({
- role: m.role,
- content: stripConnectMarkers(m.content).trim(),
- agentSlug: m.agentSlug,
- agentName: m.agentName,
- created_at: m.created_at,
- })),
- }),
- });
- const data = (await res.json().catch(() => null)) as { token?: string } | null;
- if (!res.ok || !data?.token) throw new Error("share_failed");
- const token = data.token;
- setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, shareToken: token } : c)));
- } catch {
- setShareError(dict.chat.shareError);
- } finally {
- setShareBusy(false);
- }
- }
-
- async function copyShareLink(token: string) {
- try {
- await navigator.clipboard.writeText(shareUrlFor(token));
- setShareCopied(true);
- window.setTimeout(() => setShareCopied(false), 2000);
- } catch {
- setShareError(dict.chat.shareError);
- }
- }
-
- async function revokeShareLink(id: string, token: string) {
- setShareBusy(true);
- setShareError(null);
- try {
- const res = await fetch(`/api/chat/share?token=${encodeURIComponent(token)}`, { method: "DELETE" });
- if (!res.ok) throw new Error("revoke_failed");
- setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, shareToken: undefined } : c)));
- setShareNotice(dict.chat.shareRevoked);
- } catch {
- setShareError(dict.chat.shareError);
- } finally {
- setShareBusy(false);
- }
+ openShareDialog(id);
  }
 
  function startRename(id: string, currentTitle: string) {
@@ -3237,136 +3124,49 @@ export default function ChatInterface({
  const canSend =
  (input.trim().length > 0 || attach.attachments.length > 0) && !isTyping && !!activeId;
  return (
- <div>
- {tokenBudgetLine && (
- <TokenBudgetLine
- ratio={tokenBudgetLine.ratio}
- level={tokenBudgetLine.level}
- text={tokenBudgetLine.text}
- />
- )}
- <div
- onDragEnter={attach.onDragEnter}
- onDragOver={attach.onDragOver}
- onDragLeave={attach.onDragLeave}
- onDrop={attach.makeDrop(attachLabels)}
- >
- <div className="relative">
- <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
- <ChatFileChanges
- files={latestAssistantFileChanges}
- title={dict.chat.fileChanges.title}
- addedLabel={dict.chat.fileChanges.added}
- removedLabel={dict.chat.fileChanges.removed}
- />
- {/* Casella a pillola grande, stessa forma della hero: tutte le
- altre opzioni in cima, il testo al centro, l'invio in basso a
- destra. Il disclaimer resta sotto la casella. */}
- <div
- aria-busy={isTyping}
- className={`o3d-panel rounded-[32px] border border-line px-5 sm:px-6 pb-4 pt-3.5 transition-colors ${
- isTyping ? "o3d-input-generating" : ""
- }`}
- >
- {/* Opzioni sopra l'input */}
- <div className="flex items-center gap-1 pb-1">
- <ChatPlusMenu
- labels={plusLabels}
- attachLabels={attachPopupLbl}
- recentFiles={attachRecentFiles}
- disabled={isTyping}
- onFiles={(files) => attach.addFiles(files, attachLabels)}
- onScreenshot={(file) => attach.addFiles([file], attachLabels)}
- projects={projects.map((p) => ({ id: p.id, name: p.name }))}
- onSelectProject={addToProject}
- repos={githubRepos}
- activeRepo={activeGithubRepo}
- onSelectRepo={selectGithubRepo}
- onUnlinkRepo={unlinkGithubRepo}
- onLinkRepo={linkGithubRepo}
- githubConnected={githubConnected}
- webSearch={webSearchEnabled}
- onToggleWebSearch={setWebSearchEnabled}
- />
- <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
- <ChatModelPicker
-  agents={chatAgentCatalog}
-  availableAgentSlugs={availableAgents.map((agent) => agent.slug)}
+ <ChatComposer
+  activeGithubRepo={activeGithubRepo}
+  activeId={activeId}
+  addAgentToChat={addAgentToChat}
+  addToProject={addToProject}
+  attach={attach}
+  attachLabels={attachLabels}
+  attachPopupLbl={attachPopupLbl}
+  attachRecentFiles={attachRecentFiles}
+  availableAgents={availableAgents}
+  canSend={canSend}
+  chatAgentCatalog={chatAgentCatalog}
+  dict={dict}
+  githubConnected={githubConnected}
+  githubRepos={githubRepos}
+  handleInputChange={handleInputChange}
+  handleKeyDown={handleKeyDown}
+  handleSend={handleSend}
+  input={input}
+  inputRef={inputRef}
+  isAuthenticated={isAuthenticated}
+  isTyping={isTyping}
+  isVoiceMode={isVoiceMode}
+  landingStart={landingStart}
+  latestAssistantFileChanges={latestAssistantFileChanges}
+  linkGithubRepo={linkGithubRepo}
   ownedAgentSlugs={ownedAgentSlugs}
-  trialAgentSlugs={trialAgentSlugs}
-  selectedAgentSlugs={selectedAgentSlugs}
+  plusLabels={plusLabels}
+  projects={projects}
   reasoningEffort={reasoningEffort}
-  onReasoningEffortChange={setReasoningEffort}
-  onSelectAgent={toggleAgent}
-  onAddAgent={addAgentToChat}
-    copy={{
-     ...dict.chat.agentPicker,
-     button: dict.chat.changeAgent,
-    multiAgents: dict.chat.multiAgents,
-     close: dict.chat.close,
-     assistantName: dict.chat.assistantName,
-   costNote: dict.chat.reasoning.costNote,
-   levels: dict.chat.reasoning.levels,
-  }}
-  disabled={isTyping}
+  selectGithubRepo={selectGithubRepo}
+  selectedAgentSlugs={selectedAgentSlugs}
+  setInput={setInput}
+  setIsVoiceMode={setIsVoiceMode}
+  setReasoningEffort={setReasoningEffort}
+  setWebSearchEnabled={setWebSearchEnabled}
+  stopStreaming={stopStreaming}
+  toggleAgent={toggleAgent}
+  tokenBudgetLine={tokenBudgetLine}
+  trialAgentSlugs={trialAgentSlugs}
+  unlinkGithubRepo={unlinkGithubRepo}
+  webSearchEnabled={webSearchEnabled}
  />
- </div>
- <AttachmentChips
- items={attach.attachments}
- onRemove={attach.remove}
- removeLabel={(name) => dict.chat.removeAttachment.replace("{name}", name)}
- imageAlt={dict.common.imageAttached}
- />
- {attach.notice && <p className="pb-2 text-xs text-amber-400">{attach.notice}</p>}
- <LinkAwareTextarea
- inputRef={inputRef}
- value={input}
- readOnly={landingStart && !isAuthenticated}
- onChange={handleInputChange}
- onKeyDown={handleKeyDown}
- onPaste={attach.makePaste(attachLabels)}
- placeholder={dict.chat.placeholder}
- rows={1}
- wrapperClassName="w-full"
- className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
- style={{ fieldSizing: "content", minHeight: "80px", maxHeight: "180px" } as React.CSSProperties}
- />
- {/* Invio in basso a destra */}
- <div className="flex justify-end pt-1 pe-0.5">
- {isTyping ? (
- <button
- type="button"
- onClick={() => activeId && stopStreaming(activeId)}
- aria-label={dict.chat.activity.stopGeneration}
- title={dict.chat.activity.stopGeneration}
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full chip text-[var(--ink)] transition-colors hover:surface-hover-dot"
- >
- <Square size={15} fill="currentColor" />
- </button>
- ) : (
- <button
- type="button"
- onClick={handleSend}
- disabled={!canSend}
- aria-label={dict.chat.sendMessage}
- title={dict.chat.sendMessage}
- className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
- canSend
- ? "bg-gradient-to-br from-[#2e9bf7] to-secondary-700 text-white active:scale-[0.98]"
- : "bg-neutral-700/70 text-neutral-400"
- }`}
- >
- <ArrowUp size={18} strokeWidth={2.5} />
- </button>
- )}
- </div>
- </div>
- <div className="mt-1.5 px-1">
- <p className="text-[12px] leading-[18px] text-[var(--ink-faint)]">{dict.chat.disclaimer}</p>
- </div>
- </div>
- </div>
- </div>
  );
  };
 
@@ -3449,427 +3249,57 @@ export default function ChatInterface({
  )}
 
  {/* Sidebar — glassmorphism style matching header */}
- <div className="relative shrink-0 lg:flex">
- {/* Zona hover sul bordo sinistro: quando la sidebar è chiusa, basta
- passarci col mouse per riaprirla in formato flottante. */}
- {sidebarPeekable && (
- <div
- aria-hidden
- className="hidden lg:block fixed inset-y-0 start-0 z-panel w-3"
- onMouseEnter={() => setSidebarPeek(true)}
+ <ChatSidebar
+  SIDEBAR_CONV_LIMIT={SIDEBAR_CONV_LIMIT}
+  accountAvatarUrl={accountAvatarUrl}
+  accountEmail={accountEmail}
+  accountLabelBase={accountLabelBase}
+  accountMenuOpen={accountMenuOpen}
+  accountTooltip={accountTooltip}
+  activeId={activeId}
+  confirmRename={confirmRename}
+  conversationChips={conversationChips}
+  conversationFiles={conversationFiles}
+  conversationMenuId={conversationMenuId}
+  conversations={conversations}
+  dict={dict}
+  handleArchive={handleArchive}
+  handleDelete={handleDelete}
+  handleNewChat={handleNewChat}
+  mobileSidebarVisible={mobileSidebarVisible}
+  moveConversationToProject={moveConversationToProject}
+  openShare={openShare}
+  previewSlug={previewSlug}
+  projects={projects}
+  renameValue={renameValue}
+  renamingId={renamingId}
+  selectedProjectId={selectedProjectId}
+  setAccountMenuOpen={setAccountMenuOpen}
+  setChatSearchOpen={setChatSearchOpen}
+  setChatSearchQuery={setChatSearchQuery}
+  setConversationMenuId={setConversationMenuId}
+  setMobileSidebarOpen={setMobileSidebarOpen}
+  setPreviewSlug={setPreviewSlug}
+  setRenameValue={setRenameValue}
+  setRenamingId={setRenamingId}
+  setSelectedProjectId={setSelectedProjectId}
+  setSettingsOpen={setSettingsOpen}
+  setShowArchived={setShowArchived}
+  setSidebar={setSidebar}
+  setSidebarPeek={setSidebarPeek}
+  setSidebarView={setSidebarView}
+  showArchived={showArchived}
+  sidebarFloating={sidebarFloating}
+  sidebarPeek={sidebarPeek}
+  sidebarPeekable={sidebarPeekable}
+  sidebarResize={sidebarResize}
+  sidebarView={sidebarView}
+  sidebarVisible={sidebarVisible}
+  startRename={startRename}
+  switchConversation={switchConversation}
+  toggleConversationPin={toggleConversationPin}
+  visibleConversations={visibleConversations}
  />
- )}
- <aside
- style={
- sidebarResize.isDesktop && (sidebarVisible || sidebarFloating)
- ? { width: sidebarResize.width }
- : undefined
- }
- className={`
- ${sidebarFloating ? "lg:absolute" : "lg:static"} fixed inset-y-0 left-0 z-30
- w-64 surface-veil-80 backdrop-blur-2xl border-r border-line-hair h-dvh
- flex flex-col shrink-0 overflow-y-auto
- ${sidebarResize.dragging ? "transition-none" : "transition-colors duration-300"}
- ${mobileSidebarVisible ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
- ${sidebarVisible
- ? "lg:w-64 lg:translate-x-0"
- : sidebarFloating
- ? "lg:z-40 lg:w-64 lg:translate-x-0 lg:opacity-100 lg:overflow-y-auto lg:border-r lg:border-white/[0.06]"
- : "lg:w-0 lg:overflow-hidden lg:border-0 lg:opacity-0"}
- `}
- onMouseLeave={() => {
- if (sidebarPeek) setSidebarPeek(false);
- }}
- >
- {/* Header: logo + nome piattaforma + chiudi. Logo e nome portano
- alla landing: sono il riferimento del brand, non un'etichetta. */}
- <div className="flex items-center justify-between p-4 border-b border-line-hair">
- <Link
- href="/"
- className="flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80"
- aria-label="AgentCloud"
- >
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={28}
- height={28}
- className="h-7 w-7"
- />
- <span className="text-sm font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
- </Link>
- <button
- onClick={() => {
- // Su mobile il bottone chiude il drawer; su desktop restringe la
- // sidebar. Il nuovo toggle la riapre (vedi il bottone in testata
- // della chat, mostrato solo quando è ristretta).
- setMobileSidebarOpen(false);
- setSidebar(false);
- }}
- aria-label={dict.chat.closeSidebar}
- title={dict.chat.closeSidebar}
- className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- <PanelLeftClose size={16} />
- </button>
- </div>
-
- {/* Navigazione principale: solo nuova chat, progetti, artefatti e
- personalizzazione. Ognuno mostra il suo contenuto nello spazio chat. */}
- <nav data-onboard="nav" className="px-3 pt-3 pb-2 space-y-1">
- <button
- data-onboard="new-chat"
- onClick={() => {
- setSidebarView("chat");
- handleNewChat();
- }}
- className="flex h-9 w-full items-center gap-2 rounded-xl bg-white px-3 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
- >
- <Plus size={13} strokeWidth={2.5} className="shrink-0" />
- {dict.chat.newChat}
- </button>
- <button
- onClick={() => setSidebarView("projects")}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- sidebarView === "projects"
- ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <Folder size={13} className="shrink-0" />
- {dict.chat.projects}
- </button>
- <button
- onClick={() => setSidebarView("artifacts")}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- sidebarView === "artifacts"
- ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <FileText size={13} className="shrink-0" />
- {dict.chat.artifacts}
- </button>
- <button
- onClick={() => setSidebarView("personalization")}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- sidebarView === "personalization"
- ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <Sparkles size={13} className="shrink-0" />
- {dict.dashboardShell.navPersonalization}
- </button>
- </nav>
-
- {/* Progetti: sempre visibili nella sidebar (non richiedono di aprire la
- vista dedicata), così uno appena creato si vede subito. Click =
- filtro delle conversazioni su quel progetto; ricliccare il progetto
- attivo cancella il filtro. È solo un promemoria compatto: gestione
- completa nella vista "Progetti". */}
- {projects.length > 0 && (
- <div className="px-2.5 pb-1">
- <div className="max-h-40 overflow-y-auto space-y-0.5">
- {projects.map((p) => (
- <button
- key={p.id}
- onClick={() => {
- const turningOn = selectedProjectId !== p.id;
- setSelectedProjectId(turningOn ? p.id : null);
- if (turningOn) setSidebarView("chat");
- setMobileSidebarOpen(false);
- }}
- className={`flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-xs font-medium transition-colors ${
- selectedProjectId === p.id
- ? "bg-brand-500/15 text-brand-300"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <Folder size={12} className="shrink-0" />
- <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
- <span className="shrink-0 text-[10px] text-neutral-600">
- {conversations.filter((c) => c.projectId === p.id && !c.deleted_at).length}
- </span>
- </button>
- ))}
- </div>
- </div>
- )}
-
- {/* Conversations list */}
- <div data-onboard="conversations" className="flex-1 overflow-y-auto px-2.5 py-2 space-y-0.5">
- <div className="flex items-center justify-between px-3 py-2">
- <p className="text-[10px] font-bold text-neutral-600 ">
- {showArchived ? dict.chat.archived : dict.chat.conversations}
- </p>
- <div className="flex items-center gap-2">
- <button
- onClick={() => {
- setChatSearchQuery("");
- setChatSearchOpen(true);
- }}
- aria-label={dict.chat.searchChats}
- title={dict.chat.searchChats}
- className="text-[10px] font-bold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
- >
- <Search size={12} />
- </button>
- <button
- onClick={() => setShowArchived((v) => !v)}
- className="text-[10px] font-bold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
- >
- {showArchived ? dict.chat.activeTab : dict.chat.archived}
- </button>
- </div>
- </div>
- {visibleConversations.length === 0 ? (
- <p className="text-xs text-neutral-600 px-3 py-6 text-center">
- {showArchived ? dict.chat.noArchivedConversations : dict.chat.noConversations}
- </p>
- ) : (
- visibleConversations
- .slice(0, SIDEBAR_CONV_LIMIT)
- .map((conv) => (
- <div
- key={conv.id}
- role="button"
- tabIndex={0}
- onClick={() => switchConversation(conv.id)}
- onKeyDown={(e) => {
- if (e.key === "Enter" || e.key === " ") {
- e.preventDefault();
- switchConversation(conv.id);
- }
- }}
- className={`group flex w-full cursor-pointer flex-col gap-1 px-2.5 py-2 rounded-lg text-[13px] text-start transition-colors ${
- conv.id === activeId
- ? "surface-tint-muted text-white border border-line"
- : "text-neutral-400 hover:text-white hover:surface-tint-quiet-hover"
- }`}
- >
- <div className="flex w-full items-center gap-2.5">
- <div className={`flex h-5 w-5 items-center justify-center rounded-md shrink-0 ${
- conv.id === activeId ? "bg-brand-500/15" : "surface-tint"
- }`}>
- <MessageSquare
- size={12}
- className={`${conv.id === activeId ? "text-brand-400" : "text-[var(--ink-faint)]"}`}
- />
- </div>
- {renamingId === conv.id ? (
- <input
- autoFocus
- value={renameValue}
- onChange={(e) => setRenameValue(e.target.value)}
- onKeyDown={(e) => {
- if (e.key === "Enter") confirmRename(conv.id);
- if (e.key === "Escape") setRenamingId(null);
- }}
- onBlur={() => confirmRename(conv.id)}
- className="flex-1 min-w-0 bg-transparent border-b border-brand-500 text-[var(--ink)] text-base outline-none px-0 py-0"
- onClick={(e) => e.stopPropagation()}
- />
- ) : (
- <span className="truncate flex-1 font-medium">{conv.title}</span>
- )}
- {conv.pinned && (
- <Pin size={10} className="shrink-0 text-brand-400" fill="currentColor" aria-label={dict.chat.pinToTop} />
- )}
- <div className="relative shrink-0">
- <button
- onClick={(e) => {
- e.stopPropagation();
- setConversationMenuId((v) => (v === conv.id ? null : conv.id));
- }}
- aria-haspopup="menu"
- aria-expanded={conversationMenuId === conv.id}
- aria-label={dict.chat.conversationOptions}
- className={`p-1.5 min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 flex items-center justify-center rounded-lg text-[var(--ink-faint)] hover:text-[var(--ink)] hover:surface-tint-soft-hover transition-colors ${
- conversationMenuId === conv.id
- ? "opacity-100 surface-tint-soft text-white"
- : conv.id === activeId
- ? "opacity-100"
- : "opacity-40 group-hover:opacity-100"
- }`}
- title={dict.chat.conversationOptions}
- >
- <MoreVertical size={14} />
- </button>
- {conversationMenuId === conv.id && (
- <>
- <button
- aria-label={dict.chat.close}
- className="fixed inset-0 z-header cursor-default"
- onClick={(e) => { e.stopPropagation(); setConversationMenuId(null); }}
- />
- <div
- role="menu"
- className="menu-panel absolute end-0 top-full z-modal mt-1 w-44 p-1"
- >
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); toggleConversationPin(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Pin size={12} className={conv.pinned ? "text-brand-400" : ""} fill={conv.pinned ? "currentColor" : "none"} />
- {conv.pinned ? dict.chat.unpinFromTop : dict.chat.pinToTop}
- </button>
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); startRename(conv.id, conv.title); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Pencil size={12} />
- {dict.chat.rename}
- </button>
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); handleArchive(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- {conv.archived_at ? <RotateCcw size={12} /> : <Archive size={12} />}
- {conv.archived_at ? dict.chat.restore : dict.chat.archiveAction}
- </button>
- {/* Come il bottone nell'intestazione: si può condividere
- solo una chat già iniziata. */}
- {conv.messages.length > 0 && (
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); openShare(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Share2 size={12} />
- {dict.chat.shareConversation}
- </button>
- )}
- {projects.length > 0 && (
- <>
- <div className="mx-2 my-1 border-t border-line-hair" />
- <p className="px-2.5 pb-1 text-[10px] font-bold text-neutral-600">
- {dict.chat.moveToProject}
- </p>
- <div className="max-h-36 overflow-y-auto">
- {projects.map((p) => (
- <button
- key={p.id}
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, conv.projectId === p.id ? undefined : p.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Folder size={12} className={conv.projectId === p.id ? "text-brand-400" : ""} />
- <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
- {conv.projectId === p.id && <Check size={12} className="shrink-0 text-emerald-400" />}
- </button>
- ))}
- </div>
- {conv.projectId && (
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, undefined); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Folder size={12} />
- {dict.chat.removeFromProject}
- </button>
- )}
- </>
- )}
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); handleDelete(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-400 hover:bg-red-500/15 hover:text-red-300 transition-colors"
- >
- <Trash2 size={12} />
- {dict.chat.deleteConversation}
- </button>
- </div>
- </>
- )}
- </div>
- </div>
- {conversationChips(conv)}
- </div>
- ))
- )}
-
- {/* Troppe chat in sidebar: in fondo il pulsante che apre la vista
-  *  completa "Chat e attivita" con ricerca, filtro e selezione. */}
- {visibleConversations.length > SIDEBAR_CONV_LIMIT && (
- <button
- type="button"
- onClick={() => setSidebarView("chats")}
- className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-line-hair px-3 py-2 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:surface-tint-hair-hover hover:text-[var(--ink)]"
- >
- <List size={13} className="shrink-0" />
- {dict.chat.showAllChats}
- </button>
- )}
-
- {/* File della conversazione — click apre l'anteprima laterale. */}
- {conversationFiles.length > 0 && (
- <div className="px-2.5 pb-3 pt-1">
- <p className="px-3 py-2 text-[10px] font-bold text-neutral-600">
- {dict.chat.files.conversationFiles}
- </p>
- <div className="space-y-0.5">
- {conversationFiles.slice(0, 12).map(({ record }) => (
- <button
- key={record.slug}
- type="button"
- onClick={() => setPreviewSlug(record.slug)}
- className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-start text-xs transition-colors ${
- previewSlug === record.slug
- ? "surface-tint-muted text-white"
- : "text-neutral-400 hover:surface-tint-quiet-hover hover:text-white"
- }`}
- >
- <FileText size={12} className="shrink-0 text-[var(--ink-faint)]" />
- <span className="min-w-0 flex-1 truncate">{record.title || record.name}</span>
- {record.currentVersion > 1 && (
- <span className="shrink-0 rounded-full bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">
- v{record.currentVersion}
- </span>
- )}
- </button>
- ))}
- </div>
- </div>
- )}
- </div>
-
- {/* Account: il click apre il menu account di fianco alla sidebar */}
- <div data-onboard="account" className="relative p-2 border-t border-line-hair">
- <AccountMenu
- email={accountEmail}
- avatarUrl={accountAvatarUrl}
- labelBase={accountLabelBase}
- tooltip={accountTooltip}
- sidebarWidth={sidebarResize.width}
- isDesktop={sidebarResize.isDesktop}
- open={accountMenuOpen}
- onOpenChange={setAccountMenuOpen}
- onOpenSettings={() => setSettingsOpen(true)}
- />
- </div>
- </aside>
- {/* Maniglia di ridimensionamento: si trascina il bordo destro (solo
- desktop e solo con la sidebar aperta). */}
- <div
- role="separator"
- aria-orientation="vertical"
- aria-label={dict.chat.resizeSidebar}
- aria-valuenow={sidebarResize.width}
- aria-valuemin={SIDEBAR_MIN_WIDTH}
- aria-valuemax={SIDEBAR_MAX_WIDTH}
- tabIndex={0}
- onPointerDown={sidebarResize.startResize}
- onKeyDown={sidebarResize.onKeyDown}
- className={`absolute inset-y-0 end-0 z-header w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 ${
- sidebarVisible ? "hidden lg:block" : "hidden"
- } ${sidebarResize.dragging ? "bg-brand-500/40" : "hover:bg-brand-500/20"}`}
- />
- </div>
 
  <div className="relative flex flex-1 flex-col min-w-0 overflow-hidden">
  {/* Header trasparente sopra i messaggi: titolo + agente a sinistra;
@@ -4041,374 +3471,59 @@ export default function ChatInterface({
  >
  {/* ── Projects view ────────────────────────────────────── */}
  {sidebarView === "projects" && (
- <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-14 pb-6">
- <div className="mx-auto max-w-3xl space-y-4">
- <div className="flex items-start justify-between gap-3">
- <div className="flex items-start gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-hair bg-brand-500/15">
- <Folder size={18} className="text-brand-300" />
- </span>
- <div className="min-w-0">
- <h2 className="text-xl font-bold text-[var(--ink)] mb-1">{dict.chat.projects}</h2>
- </div>
- </div>
- <button
- type="button"
- onClick={openProjectCreate}
- className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
- >
- <FolderPlus size={13} />
- {dict.chat.newProject}
- </button>
- </div>
- {projects.length === 0 ? (
- <p className="rounded-xl border border-line-hair surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
- {dict.chat.newProject}
- </p>
- ) : (
- <div className="space-y-2">
- {projects.map((p) => {
- const count = conversations.filter((c) => c.projectId === p.id && !c.deleted_at).length;
- const selected = selectedProjectId === p.id;
- return (
- <div
- key={p.id}
- className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${selected ? "border-brand-500/40 bg-brand-500/5" : "border-line-hair surface-sunken-50"}`}
- >
- <Folder size={16} className={`shrink-0 ${selected ? "text-brand-400" : "text-[var(--ink-faint)]"}`} />
- <div className="min-w-0 flex-1">
- <p className="truncate text-sm font-bold text-[var(--ink)]">{p.name}</p>
- <p className="truncate text-xs text-[var(--ink-faint)]">
- {count} · {p.agentSlugs.length > 0 ? p.agentSlugs.map((s) => agentsBySlug.get(s)?.name ?? s).join(", ") : dict.chat.assistantName}
- </p>
- {p.instructions && (
- <p className="mt-0.5 truncate text-xs italic text-neutral-600">{p.instructions}</p>
- )}
- </div>
- <button
- type="button"
- onClick={() => {
- setSelectedProjectId(selected ? null : p.id);
- setSidebarView("chat");
- }}
- className="shrink-0 rounded-full surface-tint-soft px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:surface-tint-bold-hover transition-colors"
- >
- {selected ? dict.chat.close : dict.chat.open}
- </button>
- <button
- type="button"
- onClick={() => openProjectEdit(p.id)}
- aria-label={`${dict.chat.projectEdit}: ${p.name}`}
- className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- <Pencil size={13} />
- </button>
- </div>
- );
- })}
- </div>
- )}
- </div>
- </div>
- )}
+<ProjectsView
+  agentsBySlug={agentsBySlug}
+  conversations={conversations}
+  dict={dict}
+  openProjectCreate={openProjectCreate}
+  openProjectEdit={openProjectEdit}
+  projects={projects}
+  selectedProjectId={selectedProjectId}
+  setSelectedProjectId={setSelectedProjectId}
+  setSidebarView={setSidebarView}
+ />
+)}
 
  {/* ── Artifacts view ────────────────────────────────────── */}
  {sidebarView === "artifacts" && (
- <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
- <div className="mx-auto max-w-3xl space-y-4">
- <div className="flex items-start gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-hair bg-brand-500/15">
- <FileText size={18} className="text-brand-300" />
- </span>
- <div className="min-w-0">
- <h2 className="text-xl font-bold text-[var(--ink)] mb-1">
- {dict.chat.artifacts} {allFiles.length > 0 && <span className="text-sm text-[var(--ink-faint)]">· {allFiles.length}</span>}
- </h2>
- </div>
- </div>
- <div>
- <p className="mb-2 px-1 text-xs font-bold text-[var(--ink-faint)]">{artifactCreate.heading}</p>
- <div className="overflow-hidden rounded-xl border border-line-hair surface-sunken-30 backdrop-blur-xl">
- {artifactCreate.items.map((item, i) => {
- const { Icon, tint } = ARTIFACT_CREATE_ICON[item.kind];
- return (
- <button
- key={item.kind}
- type="button"
- onClick={() => startArtifactChat(item.prompt)}
- className={`flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:surface-hover-sunken ${
- i > 0 ? "border-t border-line-hair" : ""
- }`}
- >
- <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tint}`}>
- <Icon size={16} />
- </span>
- <span className="text-sm font-bold text-[var(--ink)]">{item.label}</span>
- </button>
- );
- })}
- </div>
- </div>
- {allFiles.length === 0 ? (
- <p className="rounded-xl border border-line-hair surface-sunken-30 backdrop-blur-xl px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
- {dict.chat.files.noFiles}
- </p>
- ) : (
- <div className="space-y-2">
- {allFiles.map((f) => (
- <button
- key={`${f.convId}:${f.slug}`}
- type="button"
- onClick={() => openArtifact(f.convId, f.slug)}
- className="flex w-full items-center gap-3 rounded-xl border border-line-hair surface-sunken-50 px-4 py-3 text-start transition-colors hover:surface-hover-sunken hover:border-line-hover"
- >
- <FileText size={16} className="shrink-0 text-[var(--ink-faint)]" />
- <div className="min-w-0 flex-1">
- <p className="truncate text-sm font-bold text-[var(--ink)]">{f.name}</p>
- <p className="truncate text-xs text-[var(--ink-faint)]">{f.convTitle}</p>
- </div>
- <ArrowRight size={14} className="text-neutral-600 shrink-0" />
- </button>
- ))}
- </div>
- )}
- </div>
- </div>
- )}
+<ArtifactsView
+  allFiles={allFiles}
+  artifactCreate={artifactCreate}
+  dict={dict}
+  openArtifact={openArtifact}
+  startArtifactChat={startArtifactChat}
+ />
+)}
 
  {/* ── Tutte le chat: ricerca, filtro, selezione ─────────── */}
  {sidebarView === "chats" && (
- <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-14 pb-6">
- <div className="mx-auto max-w-3xl space-y-4">
- {/* Intestazione: titolo + ricerca + filtro + selezione + nuova chat */}
- <div className="flex flex-wrap items-center justify-between gap-3">
- <h2 className="text-xl font-bold text-[var(--ink)]">{dict.chat.chatsPageTitle}</h2>
- <div className="flex items-center gap-2">
- <button
- type="button"
- onClick={() => setChatsFilterOpen((v) => !v)}
- aria-label={dict.chat.filterChats}
- title={dict.chat.filterChats}
- className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
- chatsFilter !== "all" || chatsFilterOpen
- ? "surface-tint-soft text-white"
- : "text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
- }`}
- >
- <Filter size={15} />
- </button>
- <button
- type="button"
- onClick={() => {
- setChatsSelectMode((v) => !v);
- setChatsSelected([]);
- }}
- className={`h-8 rounded-full px-3 text-xs font-bold transition-colors ${
- chatsSelectMode
- ? "bg-white text-neutral-900 hover:surface-hover-wash"
- : "surface-tint-soft text-white hover:surface-tint-bold-hover"
- }`}
- >
- {dict.chat.selectChats}
- </button>
- <button
- type="button"
- onClick={() => handleNewChat()}
- className="h-8 rounded-full bg-white px-3 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
- >
- {dict.chat.newChat}
- </button>
- </div>
- </div>
-
- {/* Barra di ricerca: appare con la lente, filtra i titoli in tempo reale */}
- <div className="flex items-center gap-2 rounded-xl border border-line surface-glass-60 px-3">
- <Search size={15} className="shrink-0 text-[var(--ink-faint)]" />
- <input
- value={chatsQuery}
- onChange={(e) => setChatsQuery(e.target.value)}
- placeholder={dict.chat.searchChatsPlaceholder}
- className="h-10 flex-1 bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-faint)]"
+<AllChatsView
+  allChatsList={allChatsList}
+  chatsFilter={chatsFilter}
+  chatsFilterOpen={chatsFilterOpen}
+  chatsQuery={chatsQuery}
+  chatsSelectMode={chatsSelectMode}
+  chatsSelected={chatsSelected}
+  dict={dict}
+  handleArchive={handleArchive}
+  handleDelete={handleDelete}
+  handleNewChat={handleNewChat}
+  locale={locale}
+  setChatsFilter={setChatsFilter}
+  setChatsFilterOpen={setChatsFilterOpen}
+  setChatsQuery={setChatsQuery}
+  setChatsSelectMode={setChatsSelectMode}
+  setChatsSelected={setChatsSelected}
+  switchConversation={switchConversation}
  />
- {chatsQuery && (
- <button
- type="button"
- onClick={() => setChatsQuery("")}
- aria-label={dict.chat.close}
- className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--ink-faint)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- <X size={13} />
- </button>
- )}
- </div>
-
- {/* Menù filtro: stato delle chat (tutte, attive, archiviate, fissate, condivise) */}
- {chatsFilterOpen && (
- <div className="relative">
- <button
- type="button"
- className="fixed inset-0 z-panel cursor-default"
- aria-label={dict.chat.close}
- onClick={() => setChatsFilterOpen(false)}
- />
- <div
- role="menu"
- className="menu-panel absolute end-0 top-1 z-header w-48 p-1"
- >
- {(
- [
- { id: "all", label: dict.chat.filterChatsAll },
- { id: "active", label: dict.chat.activeTab },
- { id: "archived", label: dict.chat.archived },
- { id: "pinned", label: dict.chat.filterChatsPinned },
- { id: "shared", label: dict.chat.filterChatsShared },
- ] as const
- ).map((opt) => (
- <button
- key={opt.id}
- type="button"
- role="menuitemradio"
- aria-checked={chatsFilter === opt.id}
- onClick={() => {
- setChatsFilter(opt.id);
- setChatsFilterOpen(false);
- }}
- className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- {opt.label}
- {chatsFilter === opt.id && <Check size={12} className="text-brand-400" />}
- </button>
- ))}
- </div>
- </div>
- )}
-
- {/* Barra selezione multipla: archivia o elimina le chat scelte */}
- {chatsSelectMode && chatsSelected.length > 0 && (
- <div className="flex items-center justify-between gap-3 rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5">
- <span className="text-xs font-bold text-brand-300">
- {chatsSelected.length}
- </span>
- <div className="flex items-center gap-2">
- <button
- type="button"
- onClick={() => {
- chatsSelected.forEach((id) => handleArchive(id));
- setChatsSelected([]);
- }}
- className="rounded-full surface-tint-soft px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-bold-hover"
- >
- {dict.chat.archiveAction}
- </button>
- <button
- type="button"
- onClick={() => {
- chatsSelected.forEach((id) => handleDelete(id));
- setChatsSelected([]);
- }}
- className="rounded-full bg-red-500/20 px-3 py-1.5 text-xs font-bold text-red-300 transition-colors hover:bg-red-500/30"
- >
- {dict.chat.deleteConversation}
- </button>
- </div>
- </div>
- )}
-
- {/* Elenco chat */}
- {allChatsList.length === 0 ? (
- <p className="rounded-xl border border-line-hair surface-sunken-30 px-4 py-6 text-center text-sm text-[var(--ink-faint)]">
- {chatsQuery ? dict.chat.noSearchResults : dict.chat.noConversations}
- </p>
- ) : (
- <div className="space-y-0.5">
- {allChatsList.map((conv) => {
- const selected = chatsSelected.includes(conv.id);
- return (
- <button
- key={conv.id}
- type="button"
- onClick={() => {
- if (chatsSelectMode) {
- setChatsSelected((prev) =>
- prev.includes(conv.id)
- ? prev.filter((x) => x !== conv.id)
- : [...prev, conv.id]
- );
- } else {
- switchConversation(conv.id);
- }
- }}
- className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm transition-colors ${
- selected
- ? "border border-brand-500/40 bg-brand-500/10 text-white"
- : "border border-transparent text-[var(--ink-quiet)] hover:surface-tint-hair-hover hover:text-white"
- }`}
- >
- {chatsSelectMode ? (
- <span
- aria-hidden
- className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
- selected ? "border-brand-400 bg-brand-500" : "border-neutral-600"
- }`}
- >
- {selected && <Check size={11} className="text-[var(--ink)]" />}
- </span>
- ) : (
- <MessageSquare size={14} className="shrink-0 text-[var(--ink-faint)]" />
- )}
- <span className="min-w-0 flex-1 truncate font-medium">{conv.title}</span>
- {conv.pinned && (
- <Pin size={11} className="shrink-0 text-brand-400" fill="currentColor" />
- )}
- {conv.shareToken && (
- <span className="shrink-0 rounded-full border border-line-soft px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
- {dict.chat.sharedBadge}
- </span>
- )}
- <span className="shrink-0 text-xs text-[var(--ink-faint)]">
- {formatRelativeTime(conv.created_at, locale)}
- </span>
- </button>
- );
- })}
- </div>
- )}
- </div>
- </div>
- )}
+)}
 
  {/* ── Personalization view ────────────────────────────────────── */}
  {sidebarView === "personalization" && (
- <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
- <div className="mx-auto max-w-3xl space-y-4">
- <div className="flex items-start gap-3">
- <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-hair bg-brand-500/15">
- <Sparkles size={18} className="text-brand-300" />
- </span>
- <div className="min-w-0">
- <h2 className="text-xl font-bold text-[var(--ink)] mb-1">{dict.dashboardShell.navPersonalization}</h2>
- </div>
- </div>
- <div className="space-y-2">
- {[
- { href: "/dashboard/integrations", label: dict.dashboardShell.navIntegrations, icon: Plug },
- { href: "/skills", label: dict.dashboardShell.navSkills, icon: Sparkles },
- { href: "/plugins", label: dict.dashboardShell.navPlugins, icon: Blocks },
- ].map(({ href, label, icon: Icon }) => (
- <Link
- key={href}
- href={href}
- className="flex items-center gap-3 rounded-xl border border-line-hair surface-sunken-50 px-4 py-3 transition-colors hover:surface-hover-sunken hover:border-line-hover"
- >
- <Icon size={16} className="shrink-0 text-[var(--ink-muted)]" />
- <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--ink)]">{label}</span>
- <ArrowRight size={14} className="text-neutral-600 shrink-0" />
- </Link>
- ))}
- </div>
- </div>
- </div>
- )}
+<PersonalizationView
+  dict={dict}
+ />
+)}
 
  {/* ── Chat panel ────────────────────────────────────── */}
  {sidebarView === "chat" && (
@@ -4597,319 +3712,32 @@ export default function ChatInterface({
  className="flex-1 overflow-y-auto px-3 sm:px-6 pt-14 pb-64 sm:pb-60"
  >
  <div ref={contentRef} className="space-y-6 mx-auto max-w-4xl">
- {messages.map((msg, msgIndex) => {
- // Divisore di cambio agente: avviso visivo nella stessa chat,
- // mai inviato alle API. Mostra da quale agente a quale si passa.
- if (msg.role === "system" && msg.systemKind === "agent-switch") {
- const target = msg.agentSlug ? agentForMessage(msg) : null;
- const toName = msg.agentName ?? dict.chat.assistantName;
- return (
- <div key={msg.id} className="flex items-center gap-3 py-1" role="separator" aria-label={msg.addedAgent ? t(dict.chat.agentJoinedTitle, { name: toName }) : t(dict.chat.nowChattingWith, { name: toName })}>
- <span className="h-px flex-1 surface-tint-soft" />
- <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-line surface-tint-hair px-3 py-1.5 text-xs">
- {target ? (
- <AgentAvatar agent={target} size="sm" />
- ) : (
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={24}
- height={24}
- className="h-6 w-6 shrink-0"
+ {(
+<MessageList
+  accountAvatarUrl={accountAvatarUrl}
+  accountTooltip={accountTooltip}
+  activeId={activeId}
+  agentForMessage={agentForMessage}
+  copiedMsgId={copiedMsgId}
+  copyMessageContent={copyMessageContent}
+  dict={dict}
+  filesOfMessage={filesOfMessage}
+  handleCodeComment={handleCodeComment}
+  handleReplyToPhrase={handleReplyToPhrase}
+  isStreamingActive={isStreamingActive}
+  isTyping={isTyping}
+  justSentId={justSentId}
+  locale={locale}
+  messages={messages}
+  msgFeedback={msgFeedback}
+  regenerateMessage={regenerateMessage}
+  retryFile={retryFile}
+  setPreviewSlug={setPreviewSlug}
+  streamingConvs={streamingConvs}
+  streamingMsgIds={streamingMsgIds}
+  toggleMessageFeedback={toggleMessageFeedback}
  />
- )}
- <span className="min-w-0 text-start">
- <span className="block truncate font-bold text-[var(--ink)]">
- {msg.addedAgent
- ? t(dict.chat.agentJoinedTitle, { name: toName })
- : t(dict.chat.nowChattingWith, { name: toName })}
- </span>
- <span className="block text-[11px] font-medium text-[var(--ink-faint)]">
- {msg.addedAgent
- ? dict.chat.collaborationHint
- : dict.chat.agentSwitchHint}
- </span>
- </span>
- </span>
- <span className="h-px flex-1 surface-tint-soft" />
- </div>
- );
- }
- return (
- <div
- key={msg.id}
- className={`flex items-start gap-3 ${
- msg.role === "user" ? "justify-end" : "justify-start"
- }${msg.role === "user" && msg.id === justSentId ? " animate-msg-send" : ""}`}
- >
- {/* Durante lo streaming l'avatar è sostituito dai tre
- puntini (stesso ingombro): l'avatar dell'agente torna
- visibile quando il messaggio è completo. */}
- {msg.role === "assistant" &&
- (streamingMsgIds.includes(msg.id) ? (
- <div className={`${msg.agentName ? "mt-0.5" : "mt-1.5"} shrink-0`}>
- <TypingDots size="sm" />
- </div>
- ) : agentForMessage(msg) ? (
- <div className={`${msg.agentName ? "mt-0.5" : "mt-1.5"} shrink-0`}>
- <AgentAvatar agent={agentForMessage(msg)!} size="sm" />
- </div>
- ) : (
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={28}
- height={28}
- className={`${msg.agentName ? "mt-0.5" : "mt-1.5"} h-7 w-7 shrink-0`}
- />
- ))}
- <div
- className={`${
- msg.role === "user"
- // La bolla utente abbraccia il contenuto (senza w-full):
- // i messaggi corti non si allargano per tutta la riga.
- ? "order-1 max-w-[80%] sm:max-w-[55%]"
- : "max-w-[85%] sm:max-w-[75%] w-full"
- }`}
- >
- {/* Chi sta parlando: nome dell'agente sopra la bolla */}
- {msg.role === "assistant" && msg.agentName && (
- <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink-faint)]">
- <span className={`h-1.5 w-1.5 rounded-full ${agentForMessage(msg)?.accent ?? "bg-brand-400"}`} />
- {msg.agentName}
- </p>
- )}
- <div
- className={`px-3.5 py-2.5 text-sm leading-relaxed ${
- msg.role === "user"
- ? "whitespace-pre-wrap surface-tint text-white rounded-2xl rounded-br-md border border-line backdrop-blur-md"
- : "text-[var(--ink)]"
- }`}
- >
- {msg.role === "assistant" ? (
- (() => {
- const providers = extractConnectMarkers(msg.content);
- const cartSlugs = extractCartSlugs(msg.content);
- const disconnected = extractDisconnectedProviders(msg.content);
- const cleanText = stripDisconnectedMarkers(stripCartMarkers(stripConnectMarkers(msg.content)));
- // I blocchi <agentcloud_file> non si vedono mai come testo:
- // il parser li estrae e al loro posto finisce la card.
- const isLiveFileMessage =
- isStreamingActive && msg.id === messages[messages.length - 1]?.id;
- // I blocchi <agentcloud_file> vanno estratti SEMPRE, anche
- // dopo lo streaming: altrimenti il contenuto del file resta
- // sparso nel testo della bolla.
- const parsedFiles = parseChatFiles(cleanText);
- const msgFiles = filesOfMessage(msg, isLiveFileMessage);
- // La card "Connetti" compare SOLO se l'utente l'ha chiesta
- // esplicitamente nel messaggio che precede questa risposta
- // ("collega Gmail"). Se il modello scrive il marker di sua
- // iniziativa, il marker resta invisibile e nessuna card
- // spinge alla connessione.
- const prevUserText = [...messages.slice(0, msgIndex)]
- .reverse()
- .find((m) => m.role === "user")?.content;
- const requested =
- typeof prevUserText === "string"
- ? new Set(requestedConnectProviders(prevUserText))
- : new Set<string>();
- const cardProvider = providers.find((p) => requested.has(p));
- // Errore di generazione: card azionabile invece del testo tecnico.
- if (msg.error) {
- return (
- <AgentErrorCard
- message={cleanText || dict.common.aiUnavailable}
- supportEmail={PUBLIC_SUPPORT_EMAIL}
- />
- );
- }
- const steps = msg.activity ?? [];
- const runningStep = steps.find((s) => s.status === "running");
- const isLive =
- runningStep !== undefined &&
- streamingConvs.includes(activeId ?? "");
- return (
- <>
- {isLive && <WorkingIndicator label={runningStep.label} />}
-  {msg.reauthProvider && <ConnectorReauthBanner provider={msg.reauthProvider} />}
- {steps.length > 0 && <ActivityFeed steps={steps} />}
- {parsedFiles.text && <MarkdownText text={parsedFiles.text} onReply={handleReplyToPhrase} onCodeComment={handleCodeComment} />}
- {cardProvider && (
- <InlineConnectCard provider={cardProvider} />
- )}
- {cartSlugs.map((slug) => (
- <InlineCartCard key={slug} slug={slug} />
- ))}
- {disconnected.map((prov) => (
- <p key={prov} className="my-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-muted)]">
- <Plug size={12} aria-hidden className="text-[var(--ink-faint)]" />
- {prov} disconnesso — l&apos;agente non vi accede più.
- </p>
- ))}
- {msgFiles.map((record) => (
- <FileCard
- key={record.slug}
- record={record}
- streaming={isLiveFileMessage && record.versions[record.versions.length - 1]?.content !== parsedFiles.files.find((f) => f.id === record.slug)?.content}
- onOpen={setPreviewSlug}
- onRetry={retryFile}
- disabled={isTyping && !isLiveFileMessage}
- />
- ))}
- </>
- );
- })()
- ) : (
- <>
- {msg.content}
- {msg.attachments && msg.attachments.length > 0 && (
- <div className="mt-2 flex flex-wrap gap-2">
- {msg.attachments.map((file) =>
- file.kind === "image" && file.previewUrl ? (
- // eslint-disable-next-line @next/next/no-img-element
- <img
- key={file.id}
- src={file.previewUrl}
- alt={file.name || dict.common.imageAttached}
- className="max-h-36 max-w-[180px] rounded-lg object-cover border border-line"
- loading="lazy"
- />
- ) : (
- <span
- key={file.id}
- className="inline-flex items-center rounded-lg surface-tint-strong px-2 py-1 text-[11px]"
- >
- {file.name}
- </span>
- ),
- )}
- </div>
- )}
- </>
- )}
- </div>
- {msg.role === "assistant" && !msg.error ? (
- (() => {
- // Mentre il messaggio sta ancora crescendo niente azioni:
- // copiare/rigenerare un testo a metà non ha senso.
- const msgIsStreaming =
- isTyping && msgIndex === messages.length - 1;
- const canRegenerate =
- !msgIsStreaming &&
- !messages.slice(msgIndex + 1).some((m) => m.role !== "system");
- const feedback = msgFeedback[msg.id];
- if (msgIsStreaming) {
- return (
- <p className="mt-1 text-[10px] text-neutral-600 text-start">
- {formatTime(msg.created_at)}
- </p>
- );
- }
- return (
- <div className="mt-1 flex items-center gap-0.5 text-[var(--ink-faint)]">
- <button
- type="button"
- onClick={() => void copyMessageContent(msg)}
- title={copiedMsgId === msg.id ? dict.chat.copied : dict.chat.copyMessage}
- aria-label={dict.chat.copyMessage}
- className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- {copiedMsgId === msg.id ? (
- <Check size={14} className="text-emerald-400" />
- ) : (
- <Copy size={14} />
- )}
- </button>
- <button
- type="button"
- onClick={() => toggleMessageFeedback(msg.id, "up")}
- aria-pressed={feedback === "up"}
- aria-label={dict.chat.goodAnswer}
- title={dict.chat.goodAnswer}
- className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] ${
- feedback === "up" ? "text-emerald-400" : ""
- }`}
- >
- <ThumbsUp size={14} />
- </button>
- <button
- type="button"
- onClick={() => toggleMessageFeedback(msg.id, "down")}
- aria-pressed={feedback === "down"}
- aria-label={dict.chat.badAnswer}
- title={dict.chat.badAnswer}
- className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] ${
- feedback === "down" ? "text-amber-400" : ""
- }`}
- >
- <ThumbsDown size={14} />
- </button>
- {canRegenerate && (
- <button
- type="button"
- onClick={() => regenerateMessage(msg)}
- aria-label={dict.chat.regenerate}
- title={dict.chat.regenerate}
- className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- <RotateCcw size={14} />
- </button>
- )}
- <span className="ms-1.5 text-[10px] text-neutral-600">
- {formatRelativeTime(msg.created_at, locale)}
- </span>
- </div>
- );
- })()
- ) : (
- <p
- className={`text-[10px] text-neutral-600 mt-1 ${
- msg.role === "user" ? "text-right" : "text-left"
- }`}
- >
- {formatTime(msg.created_at)}
- </p>
- )}
- </div>
- {msg.role === "user" && (
- <div
- // Stessa geometria dell'avatar dell'assistente: centro
- // allineato alla prima riga della bolla (py-2.5 + ~21px).
- className="relative mt-1.5 order-2 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg chip"
- title={accountTooltip ?? undefined}
- aria-label={accountTooltip ?? undefined}
- >
- {/* Fallback iniziale: icona persona, resta visibile se l'avatar non carica. */}
- <svg
- width="14"
- height="14"
- viewBox="0 0 24 24"
- fill="none"
- stroke="currentColor"
- strokeWidth="2"
- strokeLinecap="round"
- strokeLinejoin="round"
- className="text-[var(--ink)]"
- aria-hidden="true"
- >
- <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
- <circle cx="12" cy="7" r="4" />
- </svg>
- {accountAvatarUrl && (
- // eslint-disable-next-line @next/next/no-img-element
- <img
- src={accountAvatarUrl}
- alt=""
- referrerPolicy="no-referrer"
- className="absolute inset-0 h-full w-full object-cover"
- onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
- />
- )}
- </div>
- )}
- </div>
- );
- })}
+)}
 
  {/* Indicatori di generazione.
  I tre puntini SOSTITUISCONO l'avatar dell'agente (stesso ingombro,
@@ -5111,192 +3939,42 @@ export default function ChatInterface({
  />
  )}
  {/* Modale condivisione in sola lettura: crea/copia/revoca il link. */}
- {shareConvId && (() => {
- const conv = conversations.find((c) => c.id === shareConvId);
- if (!conv) return null;
- return (
- <div className="fixed inset-0 z-modal flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={dict.chat.shareTitle}>
- <button
- type="button"
- aria-label={dict.chat.close}
- className="absolute inset-0 cursor-default overlay-soft"
- onClick={() => setShareConvId(null)}
+ {shareConvId && (
+<ShareConversationModal
+  conversations={conversations}
+  copyShareLink={copyShareLink}
+  createShareLink={createShareLink}
+  dict={dict}
+  revokeShareLink={revokeShareLink}
+  setShareConvId={setShareConvId}
+  shareBusy={shareBusy}
+  shareConvId={shareConvId}
+  shareCopied={shareCopied}
+  shareError={shareError}
+  shareNotice={shareNotice}
+  shareUrlFor={shareUrlFor}
  />
- <div className="relative w-full max-w-md rounded-2xl border border-line surface-raised p-5 shadow-2xl shadow-black/60">
- <div className="flex items-center gap-2.5">
- <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
- <Share2 size={16} />
- </span>
- <div className="min-w-0">
- <h2 className="truncate text-sm font-bold text-[var(--ink)]">{dict.chat.shareTitle}</h2>
- <p className="truncate text-xs text-[var(--ink-faint)]">{conv.title}</p>
- </div>
- </div>
- <p className="mt-3 text-xs leading-5 text-[var(--ink-muted)]">{dict.chat.shareWarning}</p>
- {shareError && (
- <p role="alert" className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300">
- {shareError}
- </p>
- )}
- {shareNotice && (
- <p role="status" className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300">
- {shareNotice}
- </p>
- )}
- {conv.shareToken ? (
- <div className="mt-4 space-y-2">
- <div className="flex items-center gap-2 rounded-xl border border-line surface-tint px-3 py-2">
- <Link2 size={14} className="shrink-0 text-[var(--ink-faint)]" />
- <span className="min-w-0 flex-1 truncate text-xs text-[var(--ink-quiet)]">
- {shareUrlFor(conv.shareToken)}
- </span>
- </div>
- <div className="flex gap-2">
- <button
- type="button"
- onClick={() => copyShareLink(conv.shareToken!)}
- className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
- >
- {shareCopied ? <Check size={13} /> : <Copy size={13} />}
- {shareCopied ? dict.chat.shareCopied : dict.chat.shareCopyLink}
- </button>
- <button
- type="button"
- disabled={shareBusy}
- onClick={() => revokeShareLink(conv.id, conv.shareToken!)}
- className="flex-1 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300 hover:bg-red-500/20 transition-colors disabled:opacity-50"
- >
- {dict.chat.shareRevoke}
- </button>
- </div>
- </div>
- ) : (
- <button
- type="button"
- disabled={shareBusy || conv.messages.length === 0}
- onClick={() => createShareLink(conv.id)}
- className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-500 px-3 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 transition-colors disabled:opacity-50"
- >
- <Link2 size={14} />
- {dict.chat.shareCreateLink}
- </button>
- )}
- <button
- type="button"
- onClick={() => setShareConvId(null)}
- className="mt-3 w-full rounded-full px-3 py-2 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
- >
- {dict.chat.close}
- </button>
- </div>
- </div>
- );
- })()}
+)}
  {/* Modale crea/modifica progetto */}
  {projectModal && (
- <div className="fixed inset-0 z-modal flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={dict.chat.projects}>
- <button
- type="button"
- aria-label={dict.chat.close}
- className="absolute inset-0 cursor-default overlay-soft"
- onClick={() => setProjectModal(null)}
+<ProjectFormModal
+  agentsBySlug={agentsBySlug}
+  deleteProject={deleteProject}
+  dict={dict}
+  projectDeleteArmed={projectDeleteArmed}
+  projectFormAgents={projectFormAgents}
+  projectFormInstructions={projectFormInstructions}
+  projectFormName={projectFormName}
+  projectModal={projectModal}
+  saveProjectModal={saveProjectModal}
+  selectableAgents={selectableAgents}
+  setProjectDeleteArmed={setProjectDeleteArmed}
+  setProjectFormAgents={setProjectFormAgents}
+  setProjectFormInstructions={setProjectFormInstructions}
+  setProjectFormName={setProjectFormName}
+  setProjectModal={setProjectModal}
  />
- <div className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-line surface-raised p-5 shadow-2xl shadow-black/60">
- <div className="flex items-center gap-2.5">
- <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
- <Folder size={16} />
- </span>
- <h2 className="text-sm font-bold text-[var(--ink)]">
- {projectModal.mode === "create" ? dict.chat.newProject : dict.chat.projectEdit}
- </h2>
- </div>
- <label className="mt-4 block">
- <span className="mb-1 block text-[11px] font-bold text-[var(--ink-faint)]">
- {dict.chat.projectName}
- </span>
- <input
- value={projectFormName}
- onChange={(e) => setProjectFormName(e.target.value)}
- placeholder={dict.chat.projectName}
- maxLength={80}
- className="w-full rounded-xl border border-line surface-sunken px-3 py-2 text-base text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
- />
- </label>
- <label className="mt-3 block">
- <span className="mb-1 block text-[11px] font-bold text-[var(--ink-faint)]">
- {dict.chat.projectInstructions}
- </span>
- <textarea
- value={projectFormInstructions}
- onChange={(e) => setProjectFormInstructions(e.target.value)}
- placeholder={dict.chat.projectInstructionsHint}
- rows={3}
- maxLength={4000}
- style={{ minHeight: "80px" } as React.CSSProperties}
- className="w-full resize-y rounded-xl border border-line surface-sunken px-3 py-2 text-base leading-relaxed text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500"
- />
- </label>
- {selectableAgents.length > 0 && (
- <div className="mt-3">
- <p className="mb-1 text-[11px] font-bold text-[var(--ink-faint)]">
- {dict.chat.projectAgentsHint}
- </p>
- <div className="max-h-36 space-y-0.5 overflow-y-auto rounded-xl border border-line surface-sunken-50 p-1">
- {selectableAgents.map((a) => {
- const on = projectFormAgents.includes(a.slug);
- const full = agentsBySlug.get(a.slug);
- return (
- <button
- key={a.slug}
- type="button"
- aria-pressed={on}
- onClick={() => setProjectFormAgents((prev) => (on ? prev.filter((s) => s !== a.slug) : [...prev, a.slug]))}
- className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-xs font-bold transition-colors ${on ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"}`}
- >
- {full ? <AgentAvatar agent={full} size="sm" /> : <Bot size={12} />}
- <span className="min-w-0 flex-1 truncate">{a.name}</span>
- {on && <Check size={12} className="shrink-0 text-emerald-400" />}
- </button>
- );
- })}
- </div>
- </div>
- )}
- <div className="mt-4 flex gap-2">
- <button
- type="button"
- disabled={!projectFormName.trim()}
- onClick={saveProjectModal}
- className="flex-1 rounded-full bg-brand-500 px-3 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 transition-colors disabled:opacity-50"
- >
- {projectModal.mode === "create" ? dict.chat.projectCreate : dict.chat.projectSave}
- </button>
- <button
- type="button"
- onClick={() => setProjectModal(null)}
- className="rounded-full px-3 py-2 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
- >
- {dict.chat.close}
- </button>
- </div>
- {projectModal.mode === "edit" && (
- <button
- type="button"
- onClick={() => {
- if (!projectDeleteArmed) {
- setProjectDeleteArmed(true);
- return;
- }
- deleteProject(projectModal.id);
- }}
- className={`mt-2 w-full rounded-full px-3 py-2 text-xs font-bold transition-colors ${projectDeleteArmed ? "bg-red-500 text-[var(--ink)] hover:bg-red-400" : "text-red-400 hover:bg-red-500/15"}`}
- >
- {projectDeleteArmed ? dict.chat.projectConfirmDelete : dict.chat.projectDelete}
- </button>
- )}
- </div>
- </div>
- )}
+)}
  {paywallSlug && (
  <SubscribePaywallModal
  open={!!paywallSlug}

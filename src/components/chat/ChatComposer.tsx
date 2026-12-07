@@ -1,0 +1,247 @@
+"use client";
+
+import type { useChatAttachments } from "@/components/ChatAttachments";
+import {
+AttachmentChips,
+DropHint
+} from "@/components/ChatAttachments";
+import { type RecentAttachFile } from "@/components/ChatAttachPopup";
+import ChatModelPicker from "@/components/ChatModelPicker";
+import ChatPlusMenu from "@/components/ChatPlusMenu";
+import LinkAwareTextarea from "@/components/LinkAwareTextarea";
+import { type Agent } from "@/lib/agents";
+import {
+type GithubRepoLink
+} from "@/lib/github-repos";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
+import {
+type Project
+} from "@/lib/projects";
+import {
+ArrowUp,
+Square
+} from "lucide-react";
+import ChatFileChanges,{ type ChatFileChange } from "../ChatFileChanges";
+import TokenBudgetLine from "../TokenBudgetLine";
+import VoiceInput from "../VoiceInput";
+
+export type ChatComposerProps = {
+ activeGithubRepo: GithubRepoLink | null;
+ activeId: string | null;
+ addAgentToChat: (slug: string) => void;
+ addToProject: (projectId: string) => void;
+ attach: ReturnType<typeof useChatAttachments>;
+ attachLabels: import("@/components/ChatAttachments").Labels;
+ attachPopupLbl: import("@/components/ChatAttachPopup").AttachPopupLabels;
+ attachRecentFiles: RecentAttachFile[];
+ availableAgents: { slug: string; name: string; }[];
+ canSend: boolean;
+ chatAgentCatalog: Agent[];
+ dict: Dictionary;
+ githubConnected: boolean;
+ githubRepos: GithubRepoLink[];
+ handleInputChange: (value: string) => void;
+ handleKeyDown: (e: React.KeyboardEvent) => void;
+ handleSend: () => Promise<void>;
+ input: string;
+ inputRef: React.RefObject<HTMLTextAreaElement | null>;
+ isAuthenticated: boolean;
+ isTyping: boolean;
+ isVoiceMode: boolean;
+ landingStart: boolean;
+ latestAssistantFileChanges: ChatFileChange[];
+ linkGithubRepo: (owner: string, repo: string) => void;
+ ownedAgentSlugs: string[];
+ plusLabels: import("@/components/ChatPlusMenu").PlusMenuLabels;
+ projects: Project[];
+ reasoningEffort: "shallow" | "light" | "medium" | "high" | "max";
+ selectGithubRepo: (repo: GithubRepoLink) => void;
+ selectedAgentSlugs: string[];
+ setInput: React.Dispatch<React.SetStateAction<string>>;
+ setIsVoiceMode: React.Dispatch<React.SetStateAction<boolean>>;
+ setReasoningEffort: React.Dispatch<React.SetStateAction<"shallow" | "light" | "medium" | "high" | "max">>;
+ setWebSearchEnabled: React.Dispatch<React.SetStateAction<boolean>>;
+ stopStreaming: (convId: string) => void;
+ toggleAgent: (slug: string) => void;
+ tokenBudgetLine: { ratio: number; level: "ok" | "warning" | "critical"; text: string; } | null;
+ trialAgentSlugs: string[];
+ unlinkGithubRepo: (repo: GithubRepoLink) => void;
+ webSearchEnabled: boolean;
+};
+
+export default function ChatComposer({
+ activeGithubRepo,
+ activeId,
+ addAgentToChat,
+ addToProject,
+ attach,
+ attachLabels,
+ attachPopupLbl,
+ attachRecentFiles,
+ availableAgents,
+ canSend,
+ chatAgentCatalog,
+ dict,
+ githubConnected,
+ githubRepos,
+ handleInputChange,
+ handleKeyDown,
+ handleSend,
+ input,
+ inputRef,
+ isAuthenticated,
+ isTyping,
+ isVoiceMode,
+ landingStart,
+ latestAssistantFileChanges,
+ linkGithubRepo,
+ ownedAgentSlugs,
+ plusLabels,
+ projects,
+ reasoningEffort,
+ selectGithubRepo,
+ selectedAgentSlugs,
+ setInput,
+ setIsVoiceMode,
+ setReasoningEffort,
+ setWebSearchEnabled,
+ stopStreaming,
+ toggleAgent,
+ tokenBudgetLine,
+ trialAgentSlugs,
+ unlinkGithubRepo,
+ webSearchEnabled,
+}: ChatComposerProps) {
+ return (
+ <div>
+ {tokenBudgetLine && (
+ <TokenBudgetLine
+ ratio={tokenBudgetLine.ratio}
+ level={tokenBudgetLine.level}
+ text={tokenBudgetLine.text}
+ />
+ )}
+ <div
+ onDragEnter={attach.onDragEnter}
+ onDragOver={attach.onDragOver}
+ onDragLeave={attach.onDragLeave}
+ onDrop={attach.makeDrop(attachLabels)}
+ >
+ <div className="relative">
+ <DropHint visible={attach.dragOver} text={attachLabels.dropHint} />
+ <ChatFileChanges
+ files={latestAssistantFileChanges}
+ title={dict.chat.fileChanges.title}
+ addedLabel={dict.chat.fileChanges.added}
+ removedLabel={dict.chat.fileChanges.removed}
+ />
+ {/* Casella a pillola grande, stessa forma della hero: tutte le
+ altre opzioni in cima, il testo al centro, l'invio in basso a
+ destra. Il disclaimer resta sotto la casella. */}
+ <div
+ aria-busy={isTyping}
+ className={`o3d-panel rounded-[32px] border border-line px-5 sm:px-6 pb-4 pt-3.5 transition-colors ${
+ isTyping ? "o3d-input-generating" : ""
+ }`}
+ >
+ {/* Opzioni sopra l'input */}
+ <div className="flex items-center gap-1 pb-1">
+ <ChatPlusMenu
+ labels={plusLabels}
+ attachLabels={attachPopupLbl}
+ recentFiles={attachRecentFiles}
+ disabled={isTyping}
+ onFiles={(files) => attach.addFiles(files, attachLabels)}
+ onScreenshot={(file) => attach.addFiles([file], attachLabels)}
+ projects={projects.map((p) => ({ id: p.id, name: p.name }))}
+ onSelectProject={addToProject}
+ repos={githubRepos}
+ activeRepo={activeGithubRepo}
+ onSelectRepo={selectGithubRepo}
+ onUnlinkRepo={unlinkGithubRepo}
+ onLinkRepo={linkGithubRepo}
+ githubConnected={githubConnected}
+ webSearch={webSearchEnabled}
+ onToggleWebSearch={setWebSearchEnabled}
+ />
+ <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
+ <ChatModelPicker
+  agents={chatAgentCatalog}
+  availableAgentSlugs={availableAgents.map((agent) => agent.slug)}
+  ownedAgentSlugs={ownedAgentSlugs}
+  trialAgentSlugs={trialAgentSlugs}
+  selectedAgentSlugs={selectedAgentSlugs}
+  reasoningEffort={reasoningEffort}
+  onReasoningEffortChange={setReasoningEffort}
+  onSelectAgent={toggleAgent}
+  onAddAgent={addAgentToChat}
+    copy={{
+     ...dict.chat.agentPicker,
+     button: dict.chat.changeAgent,
+    multiAgents: dict.chat.multiAgents,
+     close: dict.chat.close,
+     assistantName: dict.chat.assistantName,
+   costNote: dict.chat.reasoning.costNote,
+   levels: dict.chat.reasoning.levels,
+  }}
+  disabled={isTyping}
+ />
+ </div>
+ <AttachmentChips
+ items={attach.attachments}
+ onRemove={attach.remove}
+ removeLabel={(name) => dict.chat.removeAttachment.replace("{name}", name)}
+ imageAlt={dict.common.imageAttached}
+ />
+ {attach.notice && <p className="pb-2 text-xs text-amber-400">{attach.notice}</p>}
+ <LinkAwareTextarea
+ inputRef={inputRef}
+ value={input}
+ readOnly={landingStart && !isAuthenticated}
+ onChange={handleInputChange}
+ onKeyDown={handleKeyDown}
+ onPaste={attach.makePaste(attachLabels)}
+ placeholder={dict.chat.placeholder}
+ rows={1}
+ wrapperClassName="w-full"
+ className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+ style={{ fieldSizing: "content", minHeight: "80px", maxHeight: "180px" } as React.CSSProperties}
+ />
+ {/* Invio in basso a destra */}
+ <div className="flex justify-end pt-1 pe-0.5">
+ {isTyping ? (
+ <button
+ type="button"
+ onClick={() => activeId && stopStreaming(activeId)}
+ aria-label={dict.chat.activity.stopGeneration}
+ title={dict.chat.activity.stopGeneration}
+ className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full chip text-[var(--ink)] transition-colors hover:surface-hover-dot"
+ >
+ <Square size={15} fill="currentColor" />
+ </button>
+ ) : (
+ <button
+ type="button"
+ onClick={handleSend}
+ disabled={!canSend}
+ aria-label={dict.chat.sendMessage}
+ title={dict.chat.sendMessage}
+ className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
+ canSend
+ ? "bg-gradient-to-br from-[#2e9bf7] to-secondary-700 text-white active:scale-[0.98]"
+ : "bg-neutral-700/70 text-neutral-400"
+ }`}
+ >
+ <ArrowUp size={18} strokeWidth={2.5} />
+ </button>
+ )}
+ </div>
+ </div>
+ <div className="mt-1.5 px-1">
+ <p className="text-[12px] leading-[18px] text-[var(--ink-faint)]">{dict.chat.disclaimer}</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ );
+}
