@@ -51,6 +51,9 @@ export type MessageListProps = {
  filesOfMessage: (msg: LocalMessage, isLive: boolean) => ChatFileRecord[];
  handleCodeComment: ({ line, code, note }: CodeCommentPayload) => void;
  handleReplyToPhrase: (phrase: string) => void;
+ /** Chat secondaria sul passaggio selezionato (testo completo del messaggio + passaggio). */
+ handleAskAside?: (source: string, phrase: string) => void;
+ selectionLabels?: { reply: string; askAside: string };
  isStreamingActive: boolean;
  isTyping: boolean;
  justSentId: string | null;
@@ -76,6 +79,8 @@ export default function MessageList({
  filesOfMessage,
  handleCodeComment,
  handleReplyToPhrase,
+ handleAskAside,
+ selectionLabels,
  isStreamingActive,
  isTyping,
  justSentId,
@@ -226,7 +231,7 @@ export default function MessageList({
  {isLive && <WorkingIndicator label={runningStep.label} />}
   {msg.reauthProvider && <ConnectorReauthBanner provider={msg.reauthProvider} />}
  {steps.length > 0 && <ActivityFeed steps={steps} />}
- {parsedFiles.text && <MarkdownText text={parsedFiles.text} onReply={handleReplyToPhrase} onCodeComment={handleCodeComment} />}
+ {parsedFiles.text && <MarkdownText text={parsedFiles.text} onReply={handleReplyToPhrase} onAskAside={handleAskAside ? (phrase) => handleAskAside(parsedFiles.text, phrase) : undefined} selectionLabels={selectionLabels} onCodeComment={handleCodeComment} />}
  {cardProvider && (
  <InlineConnectCard provider={cardProvider} />
  )}

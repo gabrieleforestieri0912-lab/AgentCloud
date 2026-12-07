@@ -150,6 +150,7 @@ import MessageList from "./chat/MessageList";
 import ChatComposer from "./chat/ChatComposer";
 import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
+import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
 import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
@@ -970,6 +971,9 @@ export default function ChatInterface({
  // Testi di automazioni, comandi "/" e chat secondaria (modulo dedicato).
  const toolsCopy = useMemo(() => chatToolsCopy(locale), [locale]);
  const [automationRequest, setAutomationRequest] = useState<AutomationRequest | null>(null);
+ // Chat secondaria aperta su un passaggio selezionato di una risposta.
+ const [sideChat, setSideChat] = useState<SideChatSource | null>(null);
+ const closeSideChat = useCallback(() => setSideChat(null), []);
  // Solo gli agenti attivi sull'account possono eseguire da soli: è la
  // stessa regola che il server applica alla creazione.
  const automationAgents = useMemo(
@@ -3845,6 +3849,8 @@ export default function ChatInterface({
   filesOfMessage={filesOfMessage}
   handleCodeComment={handleCodeComment}
   handleReplyToPhrase={handleReplyToPhrase}
+  handleAskAside={(source, quote) => setSideChat({ source, quote })}
+  selectionLabels={{ reply: toolsCopy.sideChat.reply, askAside: toolsCopy.sideChat.askAside }}
   isStreamingActive={isStreamingActive}
   isTyping={isTyping}
   justSentId={justSentId}
@@ -4076,6 +4082,20 @@ export default function ChatInterface({
   shareUrlFor={shareUrlFor}
  />
 )}
+ {sideChat && (
+ <SideChatPanel
+ key={sideChat.quote}
+ target={sideChat}
+ copy={toolsCopy.sideChat}
+ onClose={closeSideChat}
+ onInsert={(answer) => {
+ const quoted = `> ${sideChat.quote.trim().replace(/\n/g, "\n> ")}\n\n${answer.trim()}\n`;
+ setInput((prev) => (prev ? prev + "\n" + quoted : quoted));
+ setSideChat(null);
+ setTimeout(() => inputRef.current?.focus(), 0);
+ }}
+ />
+ )}
  {automationRequest && (
  <AutomationDialog
  request={automationRequest}

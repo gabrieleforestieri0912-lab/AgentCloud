@@ -479,10 +479,16 @@ function Block({
 export default function MarkdownText({
  text,
  onReply,
+ onAskAside,
+ selectionLabels,
  onCodeComment,
 }: {
  text: string;
  onReply?: (phrase: string) => void;
+ /** Apre la chat secondaria sul passaggio selezionato. */
+ onAskAside?: (phrase: string) => void;
+ /** Etichette localizzate dei bottoni sulla selezione. */
+ selectionLabels?: { reply: string; askAside: string };
  /** Suggerimento su una riga di un blocco di codice (icona nel gutter). */
  onCodeComment?: (payload: CodeCommentPayload) => void;
 }) {
@@ -493,7 +499,7 @@ export default function MarkdownText({
  const [sel, setSel] = useState<{ text: string; top: number; left: number } | null>(null);
 
  const handlePointerUp = useCallback(() => {
- if (!onReply || !containerRef.current) return;
+ if ((!onReply && !onAskAside) || !containerRef.current) return;
  // Ritarda di un tick così la selezione è già aggiornata (mouseUp)
  setTimeout(() => {
  const selection = window.getSelection();
@@ -533,7 +539,7 @@ export default function MarkdownText({
  setSel(null);
  }
  }, 30);
- }, [onReply, setSel]);
+ }, [onReply, onAskAside, setSel]);
 
  const clearSel = useCallback(() => {
  // Chiude il tag se si clicca fuori dalla selezione (defer per non chiudere prima del click su Rispondi)
@@ -555,26 +561,51 @@ export default function MarkdownText({
  {blocks.map((block, i) => (
  <Block key={i} block={block} onCodeComment={onCodeComment} />
  ))}
- {sel && onReply && (
+ {sel && (onReply || onAskAside) && (
+ <div
+ role="toolbar"
+ className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-0.5 rounded-full surface-sunken border border-line p-0.5 shadow-xl"
+ style={{ top: sel.top - 8, insetInlineStart: sel.left }}
+ >
+ {onReply && (
  <button
  type="button"
  onMouseDown={(e) => e.preventDefault()}
  onClick={() => {
  const t = sel.text;
  setSel(null);
- // Rimuove evidenziazione dopo il click
  window.getSelection()?.removeAllRanges();
  onReply(t);
  }}
- className="fixed z-panel -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 rounded-full surface-sunken border border-line px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-xl hover:surface-hover-chip"
- style={{ top: sel.top - 8, insetInlineStart: sel.left }}
+ className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:surface-hover-chip"
  >
- <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
  <path d="M9 14 4 9l5-5" />
  <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
  </svg>
- Rispondi
+ {selectionLabels?.reply ?? "Reply"}
  </button>
+ )}
+ {onAskAside && (
+ <button
+ type="button"
+ onMouseDown={(e) => e.preventDefault()}
+ onClick={() => {
+ const t = sel.text;
+ setSel(null);
+ window.getSelection()?.removeAllRanges();
+ onAskAside(t);
+ }}
+ className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:surface-hover-chip"
+ >
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+ <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+ <path d="M8 9h8M8 13h5" />
+ </svg>
+ {selectionLabels?.askAside ?? "Side chat"}
+ </button>
+ )}
+ </div>
  )}
  </div>
  );
