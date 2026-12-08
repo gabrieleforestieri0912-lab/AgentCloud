@@ -42,6 +42,9 @@ const CONFIRMATION_TOOLS = new Set<string>([
   // Recupero carrelli: email reali a clienti del negozio e codici sconto
   // creati su Shopify. Una conferma per tutto il gruppo, sempre.
   "cart_recovery_send",
+  // Meta: messaggi e risposte pubbliche a clienti reali, uno per uno.
+  "whatsapp_send_message",
+  "instagram_reply_comment",
   // Disconnessione integrazione: distruttiva (revoca token, stop accesso agente).
   // La UI mostra la conferma con provider e conseguenze prima di eseguire.
   "integration_disconnect",

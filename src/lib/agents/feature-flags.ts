@@ -231,6 +231,17 @@ export const ALL_TOOLS_LIST = [
 ];
 
 /**
+ * Strumenti Meta (WhatsApp Business, Instagram): pronti ma spenti finché
+ * l'app Meta non supera l'App Review. Si accendono con
+ * META_MESSAGING_ENABLED=1, solo per gli agenti elencati qui; fuori da
+ * ALL_TOOLS_LIST di proposito, così senza il flag nessuna strada li espone.
+ */
+export const META_TOOLS_BY_AGENT: Record<string, readonly string[]> = {
+  "support-agent": ["whatsapp_send_message", "instagram_list_comments", "instagram_reply_comment"],
+  "social-media-agent": ["instagram_list_comments", "instagram_reply_comment"],
+};
+
+/**
  * Configurazione di default per il lancio verticale Shopify e-commerce.
  */
 export const SHOPIFY_LAUNCH_CONFIG: FeatureFlags = {
@@ -351,20 +362,26 @@ export function getEnabledToolsForAgent(agentId: string): string[] {
     enabledTools.add("rewrite_artifact");
   }
 
+  const metaTools =
+    process.env.META_MESSAGING_ENABLED === "1" ? (META_TOOLS_BY_AGENT[agentId] ?? []) : [];
+
   // Infine si filtra con l'elenco globale dei tool abilitati (se presente),
   // così un tool bandito globalmente non può essere riattivato da un agente.
   // request_integration_connect / marketplace_add_to_cart / integration_disconnect bypass the global filter.
   if (flags.enabledTools.length > 0) {
-    return Array.from(enabledTools).filter(
-      (tool: string) =>
-        tool === "request_integration_connect" ||
-        tool === "marketplace_add_to_cart" ||
-        tool === "integration_disconnect" ||
-        flags.enabledTools.includes(tool),
-    );
+    return [
+      ...Array.from(enabledTools).filter(
+        (tool: string) =>
+          tool === "request_integration_connect" ||
+          tool === "marketplace_add_to_cart" ||
+          tool === "integration_disconnect" ||
+          flags.enabledTools.includes(tool),
+      ),
+      ...metaTools,
+    ];
   }
 
-  return Array.from(enabledTools);
+  return [...Array.from(enabledTools), ...metaTools];
 }
 
 /**

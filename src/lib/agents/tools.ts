@@ -78,6 +78,14 @@ import {
 } from "@/lib/tools/social";
 import { buildPresentationHtml, PALETTES } from "@/lib/presentation";
 import {
+  instagramRecentComments,
+  instagramReplyComment,
+  metaMessagingEnabled,
+  normalizeWhatsAppNumber,
+  whatsappSendText,
+} from "@/lib/integrations/meta";
+import { resolveIntegrationToken } from "@/lib/integrations/api-proxy";
+import {
   RECOVERY_DEFAULTS,
   contactedCheckoutIds,
   fetchAbandonedCheckouts,
@@ -260,6 +268,45 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
         },
       },
       required: ["checkout_ids", "subject", "message"],
+    },
+  },
+
+  whatsapp_send_message: {
+    name: "whatsapp_send_message",
+    description:
+      "Reply on WhatsApp from the merchant's WhatsApp Business number. Only to a customer who wrote to the business in the last 24 hours (Meta rule). Every message waits for the merchant's approval.",
+    input_schema: {
+      type: "object",
+      properties: {
+        to: { type: "string", description: "Customer phone number with country code, e.g. +39 333 1234567." },
+        text: { type: "string", description: "Plain-text reply (max 4096 characters)." },
+      },
+      required: ["to", "text"],
+    },
+  },
+
+  instagram_list_comments: {
+    name: "instagram_list_comments",
+    description: "Read the latest comments on the merchant's recent Instagram posts (comment id, author, text, date).",
+    input_schema: {
+      type: "object",
+      properties: {
+        posts: { type: "integer", description: "How many recent posts to read (default 5, max 20)." },
+      },
+    },
+  },
+
+  instagram_reply_comment: {
+    name: "instagram_reply_comment",
+    description:
+      "Publicly reply to an Instagram comment on the merchant's account. Use the comment id from instagram_list_comments. Every reply waits for the merchant's approval.",
+    input_schema: {
+      type: "object",
+      properties: {
+        comment_id: { type: "string", description: "Comment id from instagram_list_comments." },
+        message: { type: "string", description: "Reply text." },
+      },
+      required: ["comment_id", "message"],
     },
   },
 
@@ -2220,6 +2267,55 @@ export async function executeTool(
         parts.push(`Only the first ${RECOVERY_DEFAULTS.maxBatch} checkouts were processed; send the rest in another batch.`);
       }
       return parts.join("\n");
+    }
+
+    case "whatsapp_send_message": {
+      if (!metaMessagingEnabled()) return "WhatsApp is not available yet on AgentCloud.";
+      if (!context.tenantId) return "whatsapp_send_message requires a logged-in workspace.";
+      const to = normalizeWhatsAppNumber(String(input.to || ""));
+      const text = String(input.text || "").slice(0, 4096).trim();
+      if (!to) return "whatsapp_send_message requires a valid phone number with country code.";
+      if (!text) return "whatsapp_send_message requires text.";
+      const conn = await resolveIntegrationToken(context.tenantId, "whatsapp_business");
+      if (!conn.ok) return conn.error;
+      const phoneNumberId = String(conn.token.metadata.phone_number_id || conn.token.account || "");
+      if (!phoneNumberId) return "WhatsApp Business is connected without a phone number. Ask the user to reconnect it.";
+      const sent = await whatsappSendText(conn.token.accessToken, phoneNumberId, to, text);
+      if (!sent.ok) {
+        // 131047: fuori dalla finestra di 24 ore, serve un template approvato.
+        return /131047|24 hours|re-engagement/i.test(sent.error)
+          ? "WhatsApp not sent: the customer last wrote more than 24 hours ago, and Meta only allows approved templates outside that window."
+          : `WhatsApp send failed: ${sent.error}`;
+      }
+      return `WhatsApp message sent to +${to}.`;
+    }
+
+    case "instagram_list_comments": {
+      if (!metaMessagingEnabled()) return "Instagram is not available yet on AgentCloud.";
+      if (!context.tenantId) return "instagram_list_comments requires a logged-in workspace.";
+      const conn = await resolveIntegrationToken(context.tenantId, "meta_instagram");
+      if (!conn.ok) return conn.error;
+      const igUserId = String(conn.token.metadata.ig_user_id || conn.token.account || "");
+      if (!igUserId) return "Instagram is connected without a professional account. Ask the user to reconnect it.";
+      const res = await instagramRecentComments(conn.token.accessToken, igUserId, Number(input.posts) || 5);
+      if (!res.ok) return `Instagram comments failed: ${res.error}`;
+      if (res.data.length === 0) return "No comments on the recent posts.";
+      return res.data
+        .map((c) => `id ${c.id} · @${c.username ?? "?"} · ${c.timestamp.slice(0, 16).replace("T", " ")} · ${sanitizeText(c.text, 300)}`)
+        .join("\n");
+    }
+
+    case "instagram_reply_comment": {
+      if (!metaMessagingEnabled()) return "Instagram is not available yet on AgentCloud.";
+      if (!context.tenantId) return "instagram_reply_comment requires a logged-in workspace.";
+      const commentId = sanitizeText(input.comment_id || "", 100);
+      const message = String(input.message || "").slice(0, 2000).trim();
+      if (!commentId || !message) return "instagram_reply_comment requires comment_id and message.";
+      const conn = await resolveIntegrationToken(context.tenantId, "meta_instagram");
+      if (!conn.ok) return conn.error;
+      const res = await instagramReplyComment(conn.token.accessToken, commentId, message);
+      if (!res.ok) return `Instagram reply failed: ${res.error}`;
+      return `Instagram reply posted (id: ${res.data.id ?? "unknown"}).`;
     }
 
     case "shopify_build_cart_url": {

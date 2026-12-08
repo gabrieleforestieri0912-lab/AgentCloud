@@ -1,23 +1,46 @@
 import type { IntegrationProvider } from "../types";
+import { discoverWhatsApp, metaOAuthDialogUrl, metaTokenFromCode } from "../meta";
 
+const WA_SCOPES = "whatsapp_business_management whatsapp_business_messaging business_management";
+
+/**
+ * WhatsApp Business (Cloud API). Dopo l'autorizzazione salva il token di lunga
+ * durata, l'account WhatsApp Business e il numero da cui rispondere.
+ * Gli strumenti restano spenti finché `META_MESSAGING_ENABLED` non è "1"
+ * (vedi src/lib/integrations/meta.ts).
+ */
 export const whatsappBusinessProvider: IntegrationProvider = {
   provider: "whatsapp_business",
   getAuthUrl({ state, redirectUri }) {
     const clientId = process.env.META_APP_ID || "";
     if (!clientId) throw new Error("WhatsApp Business non configurato");
-    const params = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri, response_type: "code", scope: "whatsapp_business_management whatsapp_business_messaging", state });
-    return `https://www.facebook.com/v19.0/dialog/oauth?${params.toString()}`;
+    const params = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      response_type: "code",
+      scope: WA_SCOPES.split(" ").join(","),
+      state,
+    });
+    return metaOAuthDialogUrl(params);
   },
   async exchangeCode({ code, redirectUri }) {
-    const clientId = process.env.META_APP_ID || "";
-    const clientSecret = process.env.META_APP_SECRET || "";
-    const url = `https://graph.facebook.com/v19.0/oauth/access_token?client_id=${clientId}&client_secret=${clientSecret}&redirect_uri=${encodeURIComponent(redirectUri)}&code=${code}`;
-    const res = await fetch(url);
-    const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-    if (!res.ok) throw new Error("WhatsApp Business token exchange failed");
-    const accessToken = json.access_token as string | undefined;
-    if (!accessToken) throw new Error("WhatsApp Business: no access_token");
-    return { accessToken, refreshToken: null, expiresAt: null, scope: "whatsapp_business_messaging", externalAccountId: null, metadata: {}, raw: json };
+    const { accessToken, expiresAt } = await metaTokenFromCode(code, redirectUri, "WhatsApp Business");
+    const account = await discoverWhatsApp(accessToken);
+    if (!account) {
+      throw new Error(
+        "WhatsApp Business: nessun numero trovato. Autorizza un account WhatsApp Business con almeno un numero registrato.",
+      );
+    }
+    return {
+      accessToken,
+      refreshToken: null,
+      expiresAt,
+      scope: WA_SCOPES,
+      externalAccountId: account.phoneNumberId,
+      metadata: { waba_id: account.wabaId, phone_number_id: account.phoneNumberId, display_phone: account.displayPhone },
+    };
   },
-  async refreshToken() { throw new Error("WhatsApp Business: token statico"); },
+  async refreshToken() {
+    throw new Error("WhatsApp Business: il token dura circa 60 giorni, poi va ricollegato");
+  },
 };

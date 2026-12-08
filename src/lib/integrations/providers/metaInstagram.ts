@@ -1,7 +1,13 @@
 import type { IntegrationProvider } from "../types";
+import { discoverInstagram, metaOAuthDialogUrl, metaTokenFromCode } from "../meta";
 
-const IG_SCOPES = "instagram_basic instagram_content_publish instagram_manage_comments instagram_manage_insights pages_show_list pages_read_engagement";
+const IG_SCOPES = "instagram_basic instagram_manage_comments pages_show_list pages_read_engagement";
 
+/**
+ * Instagram professionale collegato a una Pagina Facebook. Salva il token di
+ * lunga durata e l'id dell'account Instagram. Gli strumenti restano spenti
+ * finché `META_MESSAGING_ENABLED` non è "1" (vedi src/lib/integrations/meta.ts).
+ */
 export const metaInstagramProvider: IntegrationProvider = {
   provider: "meta_instagram",
   getAuthUrl({ state, redirectUri }) {
@@ -15,18 +21,26 @@ export const metaInstagramProvider: IntegrationProvider = {
       scope: scopes,
       state,
     });
-    return `https://www.facebook.com/v19.0/dialog/oauth?${params.toString()}`;
+    return metaOAuthDialogUrl(params);
   },
   async exchangeCode({ code, redirectUri }) {
-    const clientId = process.env.META_APP_ID || "";
-    const clientSecret = process.env.META_APP_SECRET || "";
-    const url = `https://graph.facebook.com/v19.0/oauth/access_token?client_id=${clientId}&client_secret=${clientSecret}&redirect_uri=${encodeURIComponent(redirectUri)}&code=${code}`;
-    const res = await fetch(url);
-    const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-    if (!res.ok) throw new Error((json.error_message as string) || "Instagram token exchange failed");
-    const accessToken = json.access_token as string | undefined;
-    if (!accessToken) throw new Error("Instagram: no access_token");
-    return { accessToken, refreshToken: null, expiresAt: null, scope: IG_SCOPES, externalAccountId: null, metadata: { scope: IG_SCOPES }, raw: json };
+    const { accessToken, expiresAt } = await metaTokenFromCode(code, redirectUri, "Instagram");
+    const account = await discoverInstagram(accessToken);
+    if (!account) {
+      throw new Error(
+        "Instagram: nessun account professionale trovato. Collega l'account Instagram a una Pagina Facebook e riprova.",
+      );
+    }
+    return {
+      accessToken,
+      refreshToken: null,
+      expiresAt,
+      scope: IG_SCOPES,
+      externalAccountId: account.igUserId,
+      metadata: { ig_user_id: account.igUserId, username: account.username, page_id: account.pageId },
+    };
   },
-  async refreshToken() { throw new Error("Instagram tokens do not refresh via this flow"); },
+  async refreshToken() {
+    throw new Error("Instagram: il token dura circa 60 giorni, poi va ricollegato");
+  },
 };

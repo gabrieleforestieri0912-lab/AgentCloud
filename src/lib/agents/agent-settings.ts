@@ -89,6 +89,8 @@ const GROUP_OF_TOOL: Record<string, ActionGroupId> = {
   gmail_send: "email",
   gmail_trash: "email",
   cart_recovery_send: "email",
+  whatsapp_send_message: "social",
+  instagram_reply_comment: "social",
   quote_send_email: "email",
   calendar_delete_event: "calendar",
   calendar_set_reminder: "calendar",
