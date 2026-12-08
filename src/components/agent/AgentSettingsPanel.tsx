@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 /**
  * Impostazioni di un agente: livello di autonomia, conferma per tipo di
  * azione, budget per esecuzione e notifiche.
@@ -41,10 +43,13 @@ export default function AgentSettingsPanel({
   agentSlug,
   agentName,
   owned,
+  extra,
 }: {
   agentSlug: string;
   agentName: string;
   owned: boolean;
+  /** Sezioni specifiche dell'agente, in fondo alla pagina. */
+  extra?: ReactNode;
 }) {
   const { locale } = useLanguage();
   const copy = agentSettingsCopy(locale);
@@ -323,6 +328,7 @@ export default function AgentSettingsPanel({
               </button>
             </div>
           </section>
+          {extra}
         </div>
       )}
     </div>

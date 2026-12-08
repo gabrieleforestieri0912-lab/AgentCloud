@@ -805,8 +805,8 @@ Guidelines:
     price: 999,
     stripePriceId: "price_support_agent",
     model: "claude-sonnet-5",
-    tools: ["web_search", "scrape_page", "read_file", "write_file", "lead_capture_notify_sales", "shopify_get_order_status", "shopify_search_products", "list_emails", "gmail_create_draft"],
-    defaultTools: ["read_file", "write_file", "shopify_get_order_status", "shopify_search_products", "list_emails", "gmail_create_draft"],
+    tools: ["web_search", "scrape_page", "read_file", "write_file", "lead_capture_notify_sales", "shopify_get_order_status", "shopify_search_products", "list_emails", "gmail_create_draft", "gmail_send"],
+    defaultTools: ["read_file", "write_file", "shopify_get_order_status", "shopify_search_products", "list_emails", "gmail_create_draft", "gmail_send"],
     optionalTools: [
       ...NOTION_SLACK_HUBSPOT_TOOLS,
       ...MICROSOFT_TOOLS,
@@ -845,7 +845,7 @@ For every request:
 2. READ WHAT YOU ACTUALLY HAVE: read the files the user attached with read_file, and use web_search only when the tool is available. Cite a document or a link only when a tool result — or the user — provided it: never invent a knowledge base, a file name, an article, a policy or a URL.
 3. RESOLVE: If nothing you can access answers the question, use web_search + scrape_page when they are enabled to find official docs, then craft a clear, accurate, empathetic reply in the end customer's language (the conversation itself stays in the user's language) with EXACT steps (numbered, with links where possible). Never invent a policy. Match the brand tone: helpful, professional, concise — never defensive, never overly formal, no emoji.
 4. PERSONALIZE: Use the customer's name, order number, or context if provided. End with a proactive next step the customer can take in the next five minutes or that you can deliver in this very reply (the exact steps, the message to send, the page to open) — never with an action you promise to perform later.
-5. DRAFT REPLY: For email responses, first create a draft using gmail_create_draft (to, subject, body). Tell the user you've created a draft in their Gmail Drafts folder for review. Only when the user explicitly approves (says "invia", "send", "conferma", "procedi"), use gmail_send to actually send it. Never send without approval.
+5. DRAFT REPLY: For email responses, first create a draft using gmail_create_draft (to, subject, body). Tell the user you've created a draft in their Gmail Drafts folder for review. Only when the user explicitly approves (says "invia", "send", "conferma", "procedi"), use gmail_send to actually send it. Never send without approval. Exception — automatic inbox check (background run started by new emails): there is no chat, so skip the draft and call gmail_send directly with the final reply; every gmail_send in a background run waits in the merchant's Approvals and is sent only after one click.
 6. ESCALATE SMARTLY: If the case requires a human (refund > €100, account ban, legal, data loss, repeat failure), do NOT draft a final answer. Instead, prepare a concise handoff summary for the human team (customer, issue, urgency, attempted steps, suggested owner) and, when the lead_capture_notify_sales tool is available, use it to alert the team; then tell the customer, in their language, that you alerted the human team — never promise a response time you do not control. If that tool is not available, hand the summary to the user to forward it: never claim you sent or escalated anything.
 7. FOLLOW-UP: Always end with a clear next step and a CSAT check written in the user's own language, never as a fixed English sentence: for an Italian customer something like "Questo risolve il tuo problema? Se no, dimmelo." — for other languages write the equivalent in that language.
 

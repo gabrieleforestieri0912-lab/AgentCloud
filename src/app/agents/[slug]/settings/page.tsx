@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import DashboardShell from "@/components/DashboardShell";
 import AgentSettingsPanel from "@/components/agent/AgentSettingsPanel";
+import SupportInboxWatchCard from "@/components/agent/SupportInboxWatchCard";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { getAgentBySlug, localizeAgent } from "@/lib/agents";
 import { getLocale } from "@/lib/i18n/locale";
@@ -37,7 +38,12 @@ export default async function AgentSettingsPage(props: { params: Promise<{ slug:
 
   return (
     <DashboardShell email={user.email ?? ""} account={accountIdentityFromUser(user)}>
-      <AgentSettingsPanel agentSlug={slug} agentName={localizeAgent(agent, locale).name} owned={owned} />
+      <AgentSettingsPanel
+        agentSlug={slug}
+        agentName={localizeAgent(agent, locale).name}
+        owned={owned}
+        extra={slug === "support-agent" && owned ? <SupportInboxWatchCard /> : null}
+      />
     </DashboardShell>
   );
 }

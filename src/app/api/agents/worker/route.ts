@@ -10,6 +10,7 @@ import {
   handleScheduleOutcome,
   purgeExpiredRuns,
 } from "@/lib/agents/background/scheduler";
+import { scanInboxWatches } from "@/lib/agents/background/inbox-watch";
 import {
   claimJob,
   completeJob,
@@ -129,6 +130,9 @@ async function runTick(maxJobs: number, leaseSeconds: number, workerId: string) 
   // Fase 3: prima di consumare la coda, gli schedule dovuti generano i loro
   // run. Fallito o vuoto, il worker prosegue comunque sui job esistenti.
   const scan = await scanSchedules();
+  // Casella del Support Agent: controllo Gmail senza modello, ogni 5 minuti
+  // per tenant; avvia un run solo se ci sono email nuove (inbox-watch.ts).
+  const inbox = await scanInboxWatches().catch(() => null);
 
   // Fase 7 (D9): retention dei payload vecchi, a spizzico (≈1 tick su 20).
   if (Math.random() < 0.05) void purgeExpiredRuns();
@@ -196,7 +200,7 @@ async function runTick(maxJobs: number, leaseSeconds: number, workerId: string) 
     });
   }
 
-  return { ok: true, workerId, claimed, outcomes, scan };
+  return { ok: true, workerId, claimed, outcomes, scan, inbox };
 }
 
 export async function GET(request: Request) {

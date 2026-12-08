@@ -187,12 +187,22 @@ export default function PendingApprovals({ variant, locale, inline = null }: Pro
         const decided = done[item.id];
         const action = item.azione?.label || getToolLabel(item.azione?.tool ?? "", locale);
         const detail = summarizeToolInput(item.azione?.input);
+        const rawPreview = item.azione?.input?.body ?? item.azione?.input?.message ?? item.azione?.input?.text;
+        const preview = typeof rawPreview === "string" ? rawPreview : null;
         return (
           <li key={item.id} className="flex items-center gap-3 border-t border-line-hair py-2.5 first:border-t-0">
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-semibold text-[var(--ink-faint)]">{agentName(item.agent_slug, locale)}</p>
               <p className="truncate text-xs font-semibold text-[var(--ink)]">{action}</p>
               {detail && <p className="truncate text-[11px] text-[var(--ink-muted)]">{detail}</p>}
+              {preview && (
+                <details className="mt-1">
+                  <summary className="cursor-pointer text-[11px] font-semibold text-[var(--ink-muted)]">{copy.previewLabel}</summary>
+                  <p className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-line-hair p-2 text-[11px] leading-5 text-[var(--ink-muted)]">
+                    {preview}
+                  </p>
+                </details>
+              )}
             </div>
             {decided ? (
               <span
