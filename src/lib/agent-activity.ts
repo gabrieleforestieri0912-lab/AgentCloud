@@ -63,6 +63,8 @@ const TOOL_META: Record<string, ToolMeta> = {
   run_python: { labelIt: "Esecuzione analisi", labelEn: "Running analysis", impact: "read" },
   shopify_search_products: { labelIt: "Ricerca catalogo Shopify", labelEn: "Searching Shopify catalog", impact: "read", brand: "shopify" },
   shopify_get_order_status: { labelIt: "Controllo ordine Shopify", labelEn: "Checking Shopify order", impact: "read", brand: "shopify" },
+  shopify_list_abandoned_checkouts: { labelIt: "Lettura carrelli abbandonati", labelEn: "Reading abandoned carts", impact: "read", brand: "shopify" },
+  cart_recovery_send: { labelIt: "Email di recupero carrelli", labelEn: "Cart recovery emails", impact: "high", brand: "gmail" },
   shopify_list_orders: { labelIt: "Lettura ordini Shopify", labelEn: "Reading Shopify orders", impact: "read", brand: "shopify" },
   shopify_build_cart_url: { labelIt: "Creazione link carrello", labelEn: "Creating cart link", impact: "write", brand: "shopify" },
   shopify_setup_store: { labelIt: "Configurazione store", labelEn: "Setting up store", impact: "high", brand: "shopify" },
@@ -208,6 +210,18 @@ function truncate(value: string, max = 64): string {
 export function summarizeToolInput(input: unknown): string | undefined {
   if (!input || typeof input !== "object") return undefined;
   const record = input as Record<string, unknown>;
+  // Invio a gruppo (recupero carrelli): quanti destinatari, sconto e
+  // durata contano più dell'oggetto, che da solo nasconderebbe la portata.
+  if (Array.isArray(record.checkout_ids)) {
+    const n = record.checkout_ids.length;
+    const pct = record.discount_percent === undefined ? 10 : Number(record.discount_percent) || 0;
+    const days = Number(record.expires_days) || 7;
+    const subject = typeof record.subject === "string" ? record.subject : "";
+    return truncate(
+      [`×${n}`, pct > 0 ? `−${pct}% · ${days}d` : "", subject ? `“${subject}”` : ""].filter(Boolean).join(" · "),
+      96,
+    );
+  }
   for (const field of SUMMARY_FIELDS) {
     const value = record[field];
     if (typeof value !== "string" || !value.trim()) continue;

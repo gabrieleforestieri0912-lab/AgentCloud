@@ -152,177 +152,24 @@ dei dati.
 | File generati | `chat_files`, `chat_file_versions` | soft delete su `chat_files`; versioni in cascata dalla cancellazione dell'account |
 | Consenso | `consent_logs` | una riga per decisione; pulizia delle righe più vecchie di 13 mesi |
 | Connessioni Shopify | `shopify_connections` | token cifrato; eliminazione definitiva su `shop/redact` |
-| Audit Shopify | `shopify_compliance_events` | `webhook_id`, `shop_domain`, topic, esito, data; eliminato con il negozio tranne l'evento in corso |
-| Connessioni Google | `google_connections` | token cifrati AES-256-GCM; cancellati alla disconnessione |
-| Altre integrazioni | `tenant_integrations` | token cifrati; cancellati alla disconnessione |
+| Audit Shopify | `shopify_compliance_events` | `webhook_id`, `shop_domain`, topic, esito, data | no |
+| `cart_recoveries` | email di recupero carrello inviate dopo l'approvazione del merchant: email del cliente, codice sconto, date, ordine risultante | sì (email) |
 
-Non esiste alcuna tabella con prodotti, ordini o clienti di un negozio Shopify.
-I tool Shopify leggono dalla Admin API e restituiscono il risultato al modello
-senza fare caching.
-
-### 2.2 Export e cancellazione
-
-- Export one-click in `/account/export` (JSON e Markdown, modulo
-  `lib/business-brain.ts`).
-- Memoria agente: `GET /api/agents/[id]/memory/export?user_id=` esporta in JSON;
-  `DELETE /api/agents/[id]/memory?user_id=` cancella tutta la memoria del
-  soggetto; `DELETE /api/agents/[id]/memory/{memory_id}` cancella un singolo
-  item. Le operazioni lasciano audit senza il contenuto.
-- Cancellazione account: pagina `/account/delete`. Le tabelle con FK
-  `ON DELETE CASCADE` da `auth.users` seguono l'account (per esempio
-  `chat_files` e `chat_file_versions`).
-- La cancellazione lato server di `consent_logs` non cancella il cookie
-  `ac_consent`: solo il client può rimuoverlo. La revoca globale non è
-  automatizzata; l'utente revoca dal footer.
-- La cronologia chat si cancella solo nel browser (`localStorage`), non ha una
-  controparte server.
-
-### 2.3 RLS e isolamento multi-tenant
-
-Il tenant è l'utente Supabase: `auth.uid()`. Non esistono organizzazioni o
-workspace. Tre convenzioni di colonna convergono sullo stesso identificatore:
-
-| Colonna | Tabelle | Isolamento |
-|---|---|---|
-| `user_id text` | `profiles`, `user_agents`, `agent_runs`, `subscriptions`, `carts` | `auth.uid()::text = user_id` |
-| `tenant_id text` | `agent_memory_items`, `tenant_integrations`, `mcp_connections`, `conversations` | `auth.uid()::text = tenant_id` |
-| `account_id uuid` | skills, network-marketing, `chat_files` | `auth.uid() = account_id` |
-
-Regole:
-
-- ogni tabella espone `enable row level security`; le tabelle senza policy sono
-  deny-by-default (`rate_limits`, `api_keys`, `shared_chats`);
-- una policy destinata al server deve dichiarare `to service_role`. Senza il
-  ruolo, `for all using (true)` vale anche per `anon` e `authenticated` e apre
-  le righe di tutti i tenant;
-- `createAdminClient()` (`src/lib/supabase/admin.ts`) usa la service role e
-  bypassa RLS: va usato solo server-side e solo dove il filtro di tenant è
-  esplicito nel codice;
-- le nuove tabelle nascono con `tenant_id text` e con test di isolamento.
-
-Stato noto: 46 tabelle hanno RLS attiva; 7 sono deny-by-default. Otto policy
-`for all using (true)` senza `to service_role` riguardano tabelle sensibili,
-tra cui `tenant_integrations`, `shopify_connections` e `google_connections`.
-Vanno chiuse prima del rilascio; l'elenco puntuale è in
-[`archive/archive/agents-audit.md`](./archive/archive/agents-audit.md) §3.3.
-
-Verifica manuale da eseguire come ruolo `anon`, dopo il fix:
-
-```sql
-select count(*) from public.tenant_integrations limit 1;
-select count(*) from public.shopify_connections limit 1;
-```
-
-Entrambe devono restituire 0.
-
-### 2.4 Minimizzazione nei log
-
-- I webhook Shopify loggano solo topic, `shop_domain` ed esito: il payload non
-  viene mai stampato perché contiene nome, email e telefono del cliente.
-- L'audit della memoria registra l'operazione, non il contenuto.
-- I passi dei run sono mascherati prima della persistenza; il Replay rimaschera
-  lato server come seconda difesa.
-- I token di integrazione non compaiono in prompt, log o risposte al browser.
-
----
-
-## 3. Consenso cookie
-
-### 3.1 Categorie e stato
-
-| Categoria | Stato | Note |
-|---|---|---|
-| `necessary` | sempre attiva | non compare tra le categorie negoziabili |
-| `preferences` | attiva e mostrata | unica voce in `ACTIVE_CATEGORIES` |
-| `analytics` | modellata, nascosta | si attiva solo quando esiste uno script reale |
-| `marketing` | modellata, nascosta | si attiva solo quando esiste uno script reale |
-
-Costanti in `src/lib/consent/config.ts`:
-
-- `CONSENT_VERSION = "1.0"`;
-- `CONSENT_DURATION_DAYS = 180`, come da linea guida del Garante;
-- `CONSENT_MAX_AGE_SECONDS` derivato dai 180 giorni;
-- cookie `ac_consent`, `path: "/"`, `sameSite: "Lax"`, `secure` solo su https;
-- eventi `consentchange` (cambio consenso) e `consentmanage` (riapertura dal
-  footer).
-
-L'inventario in `COOKIE_INVENTORY` elenca i cookie realmente usati: sessione
-Supabase, `agentcloud_guest_usage` (1 giorno), `ac_consent` (180 giorni),
-`onboarding_deferred`, stati OAuth (`oauth_state_*`, `ac_integrations_state`,
-`ac_google_state`, `ac_shopify_state`, `ac_mcp_state`, 10–15 minuti), `ac_ref`
-(30 giorni), `agentcloud_locale` e `ac_last_auth_method` (1 anno).
-
-### 3.2 Versioning e re-prompt
-
-- Un cookie con versione diversa da `CONSENT_VERSION` viene trattato come
-  assente e il banner viene ripresentato.
-- Un consenso più vecchio di `CONSENT_DURATION_DAYS` viene ripresentato.
-- Attivare una nuova categoria richiede: aggiunta a `ACTIVE_CATEGORIES`, script
-  dietro il gate `hasConsent(...)`, incremento di `CONSENT_VERSION`,
-  aggiornamento di `COOKIE_INVENTORY` e della Cookie Policy.
-- Qualsiasi modifica alla Cookie Policy richiede l'incremento di
-  `CONSENT_VERSION`: tutti i visitatori rivedono il banner.
-
-### 3.3 Log delle decisioni
-
-`consent_logs` riceve una riga per decisione tramite `/api/consent-log`. Le
-azioni sono `accept_all`, `reject_all`, `custom`, `revoke`. Il log serve come
-prova del consenso; non contiene il contenuto delle preferenze oltre a quanto
-necessario a ricostruire la decisione.
-
-### 3.4 Metriche da monitorare
-
-| Metrica | Fonte | Cosa indica |
-|---|---|---|
-| Volume giornaliero per `action` | `consent_logs` | distribuzione delle decisioni |
-| Tasso di rifiuto (`reject_all` + `custom` con categorie false) | `consent_logs` | attrito del banner |
-| Decisioni senza `user_id` | `consent_logs` | copertura degli ospiti anonimi |
-| Decisioni con versione precedente a `CONSENT_VERSION` | `consent_logs` | re-prompt in corso |
-| Errori di inserimento | log server di `/api/consent-log` | affidabilità della prova |
-| Apertura del banner | evento `consentchange` lato client | esposizione reale |
-| Errori JS di `CookieConsent` | Sentry o monitoring frontend | regressioni del componente |
-| CLS / LCP della home | metriche frontend | il banner è fixed: CLS deve restare 0 |
-
-### 3.5 Alert
-
-- Picco anomalo di `reject_all` da un singolo IP: possibile bot.
-- Tasso di errore di `/api/consent-log` superiore all'1%.
-- Nessuna decisione per più di 24 ore con traffico non nullo: banner rotto.
-
-### 3.6 Retention e revoca
-
-`consent_logs` cresce di una riga per decisione. La pulizia periodica elimina le
-righe più vecchie di 13 mesi, compromesso tra prova del consenso e
-minimizzazione. La revoca è disponibile dal footer; cancellare le righe lato
-server non ha effetto sul cookie client-side, che solo il browser può eliminare.
-
----
-
-## 4. Privacy e conformità Shopify
-
-Questa sezione copre cosa conserviamo, cosa trasmettiamo e come rispondiamo alle
-richieste GDPR. URL, registrazione nel Partner Dashboard e verifica della firma
-sono in [`INTEGRATIONS.md`](./INTEGRATIONS.md).
-
-### 4.1 Dati conservati per negozio
-
-| Tabella | Contenuto | Dato personale |
-|---|---|---|
-| `shopify_connections` | `shop_domain`, access token cifrato, scope | no |
-| `shopify_compliance_events` | `webhook_id`, `shop_domain`, topic, esito, data | no |
-
-Nient'altro. Non esiste una tabella con prodotti, ordini o clienti del negozio.
-La chat vive nel browser dell'operatore, i run salvano solo contatori e i tool
-Shopify non fanno caching.
+Nient'altro. `cart_recoveries` è l'unica tabella con dati di clienti del negozio:
+serve a non scrivere due volte per lo stesso checkout e a contare i carrelli
+recuperati. Le email partono solo a chi ha accettato il marketing al checkout.
+La chat vive nel browser dell'operatore, i run salvano solo contatori e gli
+altri tool Shopify non fanno caching.
 
 ### 4.2 Richieste GDPR
 
-- `customers/data_request`: non abbiamo dati del cliente, quindi l'esito è
-  "nulla trovato" e si risponde `200` senza toccare dati. L'handler non riceve e
-  non conserva l'oggetto `customer`, che porterebbe email e telefono.
-- `customers/redact`: nulla da cancellare lato server.
+- `customers/data_request`: si cercano le righe `cart_recoveries` del negozio
+  con l'email del cliente e se ne registra solo il numero, mai l'email. Gli
+  stessi invii sono nella cartella "Inviati" del Gmail del merchant.
+- `customers/redact`: elimina le righe `cart_recoveries` del negozio con
+  l'email del cliente.
 - `shop/redact`: elimina definitivamente le righe `shopify_connections` del
-  negozio, cioè i token, e le righe di audit precedenti dello stesso negozio
+  negozio, cioè i token, tutte le righe `cart_recoveries` del negozio e le righe di audit precedenti dello stesso negozio
   tranne l'evento in corso, che resta come ricevuta e non contiene dati di
   clienti.
 

@@ -3,17 +3,26 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { markShopifyUninstalled } from "@/lib/shopify/connections";
 import { verifyShopifyWebhookSignature } from "@/lib/shopify/verify-webhook";
+import {
+  cartRecoveriesForCustomer,
+  deleteShopCartRecoveries,
+  redactCartRecoveries,
+} from "@/lib/shopify/cart-recovery";
 
 /**
  * Webhook di conformità Shopify (privacy webhooks).
  *
  * ── Cosa l'app conserva davvero, per shop ──────────────────────────────────
- * Due tabelle, e solo due:
+ * Tre tabelle:
  *
  *   shopify_connections        shop_domain + access token cifrato + scope.
  *                              Nessun dato di cliente del negozio.
  *   shopify_compliance_events  audit: webhook_id, shop_domain, topic, esito.
  *                              Nessun dato personale.
+ *   cart_recoveries            un'email di recupero carrello inviata (approvata
+ *                              dal merchant): email del cliente, codice sconto,
+ *                              date ed eventuale ordine. È l'unico dato di
+ *                              cliente del negozio che conserviamo.
  *
  * I prodotti, gli ordini e i clienti che l'agente legge arrivano dalla Admin
  * API di Shopify **durante il run** e non vengono scritti da nessuna parte:
@@ -25,11 +34,8 @@ import { verifyShopifyWebhookSignature } from "@/lib/shopify/verify-webhook";
  *     `tool_calls`), mai il contenuto;
  *   - i tool Shopify non fanno caching (`src/lib/agents/tools.ts`).
  *
- * Quindi per `customers/data_request` e `customers/redact` non c'è nulla da
- * estrarre o cancellare lato server. È una constatazione, non unplaceholder:
- * le funzioni sono scritte per elencare le superfici che potrebbero contenere
- * dati di cliente, così se un domani ne venisse aggiunta una si vede subito
- * dove registrarla.
+ * Quindi per `customers/data_request` e `customers/redact` l'unica superficie
+ * è `cart_recoveries`, cercata per shop + email del cliente.
  *
  * Quello che resta da dichiarare a Shopify non è la conservazione ma la
  * **trasmissione**: il risultato di `shopify_list_customers` (nome, cognome,
@@ -74,7 +80,7 @@ export type ShopifyCompliancePayload = {
 export async function deleteShopData(
   shopDomain: string,
   keepWebhookId: string | null,
-): Promise<{ connections: number; auditRows: number }> {
+): Promise<{ connections: number; auditRows: number; cartRecoveries: number }> {
   const admin = createAdminClient();
   if (!admin) throw new Error("Supabase admin client unavailable.");
 
@@ -113,62 +119,59 @@ export async function deleteShopData(
     }
   }
 
-  return { connections: connections ?? 0, auditRows };
+  // Invii di recupero carrello: dati di clienti del negozio, si cancellano
+  // tutti. Errore fatale: un 200 senza questa cancellazione sarebbe falso.
+  const cartRecoveries = await deleteShopCartRecoveries(shopDomain);
+
+  return { connections: connections ?? 0, auditRows, cartRecoveries };
 }
 
 /**
- * Superfici che l'app potrebbe usare per conservare dati di un cliente del
- * negozio. Oggi sono tutte vuote: nessuna tabella le implementa.
- *
- * Se un domani si aggiunge una persistenza di dati di cliente (per esempio un
- * cache delle risposte dei tool, o messaggi di chat salvati sul server), il suo
- * nome va aggiunto qui e la logica dei due handler qui sotto va aggiornata.
- * Finché l'elenco è vuoto, `customers/data_request` e `customers/redact` non
- * hanno nulla da fare e rispondono 200 senza toccare dati.
+ * Superfici dove l'app conserva dati di un cliente del negozio. Se se ne
+ * aggiunge una, va registrata qui e gestita nei due handler qui sotto.
  */
 export const CUSTOMER_DATA_SURFACES: ReadonlyArray<{
   name: string;
   holdsCustomerData: boolean;
-}> = [];
+}> = [{ name: "cart_recoveries", holdsCustomerData: true }];
 
 /**
  * `customers/data_request`: il merchant chiede i dati del cliente che abbiamo.
  *
- * Non ne abbiamo (vedi `CUSTOMER_DATA_SURFACES`), quindi l'esito è "nulla
- * trovato" e si risponde 200 senza toccare dati.
- *
- * Non riceve e non conserva l'oggetto `customer` della richiesta, che porta
- * email e telefono del cliente del negozio: non serve a nulla e conservarlo
- * creerebbe proprio la PII che questo webhook è lì per evitare. Se un domani
- * si aggiunge una superficie con dati di cliente, qui si passa a ricevere lo
- * shop e il cliente per delimitare l'ambito della ricerca.
+ * Gli unici sono gli invii di recupero carrello (email, codice, date, ordine),
+ * che il merchant ha anche nella cartella "Inviati" del proprio Gmail, da cui
+ * sono partiti. Qui si contano e basta: nei log e nell'audit non finisce mai
+ * l'email del cliente.
  */
-export async function collectCustomerData(): Promise<{
-  surfaces: string[];
-  found: boolean;
-}> {
-  const surfaces = CUSTOMER_DATA_SURFACES.filter((s) => s.holdsCustomerData).map(
-    (s) => s.name,
-  );
-  return { surfaces, found: surfaces.length > 0 };
+export async function collectCustomerData(
+  shopDomain: string,
+  customer: ShopifyCompliancePayload["customer"],
+): Promise<{ surfaces: string[]; found: boolean; records: number }> {
+  const email = customer?.email?.trim();
+  if (!email) return { surfaces: [], found: false, records: 0 };
+  const rows = await cartRecoveriesForCustomer(shopDomain, email);
+  return {
+    surfaces: rows.length ? ["cart_recoveries"] : [],
+    found: rows.length > 0,
+    records: rows.length,
+  };
 }
 
 /**
- * `customers/redact`: il merchant chiede di cancellare i dati di un cliente.
+ * `customers/redact`: cancella gli invii di recupero carrello a quel cliente.
  *
- * Nulla da cancellare lato server. La chat con i dati del cliente vive nel
- * `localStorage` del browser di chi l'ha scritta e il server non può
- * raggiungerlo: è il merchant a doverla rimuovere dai propri utenti. Questo
- * limite è dichiarato in docs/INTEGRATIONS.md e non è aggirabile da qui.
+ * La chat con i dati del cliente vive nel `localStorage` del browser di chi
+ * l'ha scritta e il server non può raggiungerla: è il merchant a doverla
+ * rimuovere dai propri utenti (docs/INTEGRATIONS.md).
  */
-export async function redactCustomerData(): Promise<{
-  surfaces: string[];
-  redacted: number;
-}> {
-  const surfaces = CUSTOMER_DATA_SURFACES.filter((s) => s.holdsCustomerData).map(
-    (s) => s.name,
-  );
-  return { surfaces, redacted: 0 };
+export async function redactCustomerData(
+  shopDomain: string,
+  customer: ShopifyCompliancePayload["customer"],
+): Promise<{ surfaces: string[]; redacted: number }> {
+  const email = customer?.email?.trim();
+  if (!email) return { surfaces: [], redacted: 0 };
+  const redacted = await redactCartRecoveries(shopDomain, email);
+  return { surfaces: ["cart_recoveries"], redacted };
 }
 
 export type ComplianceEventOutcome = "new" | "duplicate" | "unavailable";
@@ -289,10 +292,10 @@ export async function receiveShopifyWebhook(
   try {
     switch (topic) {
       case "customers/data_request":
-        await collectCustomerData();
+        await collectCustomerData(shopDomain, payload?.customer);
         break;
       case "customers/redact":
-        await redactCustomerData();
+        await redactCustomerData(shopDomain, payload?.customer);
         break;
       case "shop/redact":
         await deleteShopData(shopDomain, webhookId);

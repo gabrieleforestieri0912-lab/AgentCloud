@@ -19,6 +19,7 @@ export type AgentOpsCopy = {
     openAll: string;
     error: string;
     thisChat: string;
+    previewLabel: string;
     /** "{agent} vuole: {action}" */
     proposes: string;
     listLabel: string;
@@ -64,6 +65,7 @@ const it: AgentOpsCopy = {
     openAll: "Apri tutte le approvazioni",
     error: "Decisione non salvata. Riprova.",
     thisChat: "In questa chat",
+    previewLabel: "Leggi il testo che verrà inviato",
     proposes: "{agent} vuole: {action}",
     listLabel: "Azioni in attesa di approvazione",
   },
@@ -108,6 +110,7 @@ const en: AgentOpsCopy = {
     openAll: "Open all approvals",
     error: "Decision not saved. Try again.",
     thisChat: "In this chat",
+    previewLabel: "Read the text that will be sent",
     proposes: "{agent} wants to: {action}",
     listLabel: "Actions waiting for approval",
   },
@@ -152,6 +155,7 @@ const es: AgentOpsCopy = {
     openAll: "Abrir todas las aprobaciones",
     error: "Decisión no guardada. Inténtalo de nuevo.",
     thisChat: "En este chat",
+    previewLabel: "Lee el texto que se enviará",
     proposes: "{agent} quiere: {action}",
     listLabel: "Acciones pendientes de aprobación",
   },
@@ -196,6 +200,7 @@ const de: AgentOpsCopy = {
     openAll: "Alle Freigaben öffnen",
     error: "Entscheidung nicht gespeichert. Versuche es erneut.",
     thisChat: "In diesem Chat",
+    previewLabel: "Text lesen, der gesendet wird",
     proposes: "{agent} möchte: {action}",
     listLabel: "Aktionen, die auf Freigabe warten",
   },
@@ -240,6 +245,7 @@ const fr: AgentOpsCopy = {
     openAll: "Ouvrir toutes les approbations",
     error: "Décision non enregistrée. Réessaie.",
     thisChat: "Dans ce chat",
+    previewLabel: "Lire le texte qui sera envoyé",
     proposes: "{agent} veut : {action}",
     listLabel: "Actions en attente d'approbation",
   },

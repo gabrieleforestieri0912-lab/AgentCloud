@@ -88,6 +88,7 @@ const GROUP_OF_TOOL: Record<string, ActionGroupId> = {
   woocommerce_create_store: "store",
   gmail_send: "email",
   gmail_trash: "email",
+  cart_recovery_send: "email",
   quote_send_email: "email",
   calendar_delete_event: "calendar",
   calendar_set_reminder: "calendar",

@@ -80,6 +80,8 @@ export const ALL_TOOLS_LIST = [
   "shopify_search_products",
   "shopify_get_order_status",
   "shopify_list_orders",
+  "shopify_list_abandoned_checkouts",
+  "cart_recovery_send",
   "shopify_build_cart_url",
   "shopify_list_customers",
   "shopify_get_analytics",

@@ -182,6 +182,20 @@ const TOOL_ACTION_RULES: Record<string, ToolActionRule> = {
     }),
   },
 
+  cart_recovery_send: {
+    kind: "email_sent",
+    success: (r) => /^Recovery emails sent: [1-9]/.test(r),
+    params: (input, result) => ({
+      // "mario@x.it +11": neutro rispetto alla lingua, la UI lo inserisce in {to}.
+      to: (() => {
+        const n = Number(matchGroup(result, /^Recovery emails sent: (\d+)/) ?? 0);
+        const first = matchGroup(result, /\n- ([^\s(]+)/) ?? "";
+        return n > 1 ? `${first} +${n - 1}` : first;
+      })(),
+      subject: input.subject || "",
+    }),
+  },
+
   gmail_send: {
     kind: "email_sent",
     success: (r) => r.startsWith("Email sent"),

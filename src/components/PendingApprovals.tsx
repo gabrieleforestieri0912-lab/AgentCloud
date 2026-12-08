@@ -39,6 +39,10 @@ type Decision = "approved" | "rejected";
 export type InlineApproval = {
   toolName: string;
   agentName?: string;
+  /** Riepilogo degli argomenti (destinatari, sconto, oggetto…). */
+  detail?: string;
+  /** Testo che partirà davvero (corpo dell'email), da leggere prima di approvare. */
+  preview?: string;
   onApprove: () => void;
   onReject: () => void;
 };
@@ -166,6 +170,15 @@ export default function PendingApprovals({ variant, locale, inline = null }: Pro
                 ? t(copy.proposes, { agent: inline.agentName, action: getToolLabel(inline.toolName, locale) })
                 : getToolLabel(inline.toolName, locale)}
             </p>
+            {inline.detail && <p className="truncate text-[11px] text-[var(--ink-faint)]">{inline.detail}</p>}
+            {inline.preview && (
+              <details className="mt-1">
+                <summary className="cursor-pointer text-[11px] font-semibold text-[var(--ink-muted)]">{copy.previewLabel}</summary>
+                <p className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-line-hair p-2 text-[11px] leading-5 text-[var(--ink-muted)]">
+                  {inline.preview}
+                </p>
+              </details>
+            )}
           </div>
           {buttons(inline.onApprove, inline.onReject, false)}
         </li>

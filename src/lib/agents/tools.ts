@@ -77,6 +77,13 @@ import {
   schedulePost,
 } from "@/lib/tools/social";
 import { buildPresentationHtml, PALETTES } from "@/lib/presentation";
+import {
+  RECOVERY_DEFAULTS,
+  contactedCheckoutIds,
+  fetchAbandonedCheckouts,
+  isContactable,
+  sendRecoveryBatch,
+} from "@/lib/shopify/cart-recovery";
 
 export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
   web_search: {
@@ -213,6 +220,46 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
         },
         limit: { type: "integer", description: "Max orders to return (default 20, max 50)." },
       },
+    },
+  },
+
+  shopify_list_abandoned_checkouts: {
+    name: "shopify_list_abandoned_checkouts",
+    description:
+      "List abandoned Shopify checkouts (not completed for at least 1 hour, last 7 days by default). For each one shows the checkout id, customer, cart value, items, whether the customer accepted marketing emails and whether they were already contacted. Only customers with marketing consent who were not contacted yet can receive a recovery email.",
+    input_schema: {
+      type: "object",
+      properties: {
+        lookback_days: { type: "integer", description: "How many days back to look (default 7, max 30)." },
+        min_age_hours: { type: "integer", description: "Minimum hours since the checkout was abandoned (default 1)." },
+      },
+    },
+  },
+
+  cart_recovery_send: {
+    name: "cart_recovery_send",
+    description:
+      "Send recovery emails from the merchant's Gmail to a batch of abandoned checkouts, with ONE approval for the whole batch. For each checkout it creates a unique single-use discount code, builds a link that reopens the cart with the discount applied and sends the email. Checkouts without marketing consent, already contacted or already completed are skipped automatically. Max 25 per batch. Placeholders available in subject and message: {first_name}, {items}, {link}, {code}, {discount}, {expires}.",
+    input_schema: {
+      type: "object",
+      properties: {
+        checkout_ids: {
+          type: "array",
+          items: { type: "string" },
+          description: "Checkout ids from shopify_list_abandoned_checkouts.",
+        },
+        discount_percent: {
+          type: "integer",
+          description: "Percentage discount for each code (default 10, 0 for no discount, max 50).",
+        },
+        expires_days: { type: "integer", description: "Days the code stays valid (default 7, max 30)." },
+        subject: { type: "string", description: "Email subject. Can use placeholders." },
+        message: {
+          type: "string",
+          description: "Plain-text email body, in the shop's language. Must include {link}; can use the other placeholders.",
+        },
+      },
+      required: ["checkout_ids", "subject", "message"],
     },
   },
 
@@ -2082,6 +2129,97 @@ export async function executeTool(
       } catch (e) {
         return `Shopify list orders network error: ${e instanceof Error ? e.message : String(e)}`;
       }
+    }
+
+    case "shopify_list_abandoned_checkouts": {
+      const creds = await resolveShopifyCredentials(context.tenantId);
+      if (!creds) {
+        return "Shopify non configurato. Collega il tuo store dal pannello 'Connetti Shopify' (OAuth).";
+      }
+      const lookbackDays = Number(input.lookback_days) || RECOVERY_DEFAULTS.lookbackDays;
+      const minAgeHours =
+        input.min_age_hours !== undefined && input.min_age_hours !== ""
+          ? Number(input.min_age_hours)
+          : RECOVERY_DEFAULTS.minAgeHours;
+      const fetched = await fetchAbandonedCheckouts(creds, { lookbackDays, minAgeHours });
+      if (!fetched.ok) {
+        if (fetched.status === 401) {
+          return "La connessione Shopify è scaduta o è stata revocata. Riconnetti lo store dal pannello 'Connetti Shopify'.";
+        }
+        if (fetched.status === 403) {
+          return "Shopify ha negato l'accesso ai checkout abbandonati: riconnetti lo store per concedere i permessi sugli ordini.";
+        }
+        return `Shopify abandoned checkouts failed: ${fetched.error}`;
+      }
+      if (fetched.checkouts.length === 0) return "No abandoned checkouts in this period.";
+      const contacted = context.tenantId
+        ? await contactedCheckoutIds(context.tenantId, creds.shopDomain)
+        : new Set<string>();
+      let eligible = 0;
+      const lines = fetched.checkouts.map((c) => {
+        const already = contacted.has(c.id);
+        const ok = isContactable(c) && !already;
+        if (ok) eligible++;
+        const status = already
+          ? "already contacted"
+          : !c.acceptsMarketing
+            ? "no marketing consent (do not email)"
+            : !c.email
+              ? "no email"
+              : "can be contacted";
+        const items = c.items.map((i) => `${i.quantity}× ${i.title}`).join(", ");
+        return `id ${c.id} · ${c.firstName ?? "—"} · ${c.total} ${c.currency} · ${c.createdAt.slice(0, 16).replace("T", " ")} · ${items} · ${status}`;
+      });
+      return `Abandoned checkouts (last ${lookbackDays} days, at least ${minAgeHours}h old): ${fetched.checkouts.length}, ${eligible} can be contacted.\n${lines.join("\n")}`;
+    }
+
+    case "cart_recovery_send": {
+      if (!context.tenantId) return "cart_recovery_send requires a logged-in workspace.";
+      const creds = await resolveShopifyCredentials(context.tenantId);
+      if (!creds) {
+        return "Shopify non configurato. Collega il tuo store dal pannello 'Connetti Shopify' (OAuth).";
+      }
+      const rawIds: unknown = (input as Record<string, unknown>).checkout_ids;
+      const checkoutIds = (Array.isArray(rawIds) ? rawIds : String(rawIds ?? "").split(","))
+        .map((v) => String(v).trim())
+        .filter(Boolean);
+      if (checkoutIds.length === 0) return "cart_recovery_send requires checkout_ids (from shopify_list_abandoned_checkouts).";
+      const subject = sanitizeText(input.subject || "", 300);
+      const message = (input.message || "").toString().slice(0, 5000);
+      if (!subject) return "cart_recovery_send requires a subject.";
+      if (!message) return "cart_recovery_send requires a message.";
+      const tokenData = await getGoogleTokenForContext(context);
+      if (!tokenData) return "No Google account connected. Connect Gmail from the dashboard, then retry.";
+      const discountRaw = (input as Record<string, unknown>).discount_percent;
+      const expiresRaw = (input as Record<string, unknown>).expires_days;
+      const result = await sendRecoveryBatch({
+        tenantId: context.tenantId,
+        creds,
+        gmailAccessToken: tokenData.accessToken,
+        input: {
+          checkoutIds,
+          discountPercent:
+            discountRaw === undefined || discountRaw === "" ? RECOVERY_DEFAULTS.discountPercent : Number(discountRaw) || 0,
+          expiresDays: Number(expiresRaw) || RECOVERY_DEFAULTS.expiresDays,
+          subject,
+          message,
+        },
+      });
+      if ("error" in result) return result.error;
+      const parts = [`Recovery emails sent: ${result.sent.length}.`];
+      if (result.sent.length) {
+        parts.push(result.sent.map((s) => `- ${s.email}${s.code ? ` (code ${s.code})` : ""}`).join("\n"));
+      }
+      if (result.skipped.length) {
+        parts.push(`Skipped ${result.skipped.length}:\n${result.skipped.map((s) => `- ${s.id}: ${s.reason}`).join("\n")}`);
+      }
+      if (result.failed.length) {
+        parts.push(`Failed ${result.failed.length}:\n${result.failed.map((f) => `- ${f.id}: ${f.error}`).join("\n")}`);
+      }
+      if (checkoutIds.length > RECOVERY_DEFAULTS.maxBatch) {
+        parts.push(`Only the first ${RECOVERY_DEFAULTS.maxBatch} checkouts were processed; send the rest in another batch.`);
+      }
+      return parts.join("\n");
     }
 
     case "shopify_build_cart_url": {

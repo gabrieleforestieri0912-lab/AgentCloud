@@ -14,6 +14,9 @@ export type DashboardOutcomesCopy = {
   /** "{actions} azioni completate in {runs} richieste" */
   actionsLine: string;
   estimateNote: string;
+  /** Recupero carrelli: "{recovered} carrelli recuperati su {sent} email inviate" */
+  cartsLine: string;
+  cartsLineOne: string;
   nextTitle: string;
   nextEmpty: string;
   nextEmptyCta: string;
@@ -41,6 +44,8 @@ const it: DashboardOutcomesCopy = {
   savedNone: "Questo mese gli agenti non hanno ancora lavorato per te. Parti da una richiesta in chat o da un'automazione.",
   actionsLine: "{actions} azioni completate in {runs} richieste",
   estimateNote: "Stima: {perRun} minuti per richiesta completata e {perAction} per ogni azione eseguita.",
+  cartsLine: "{recovered} carrelli recuperati su {sent} email di recupero questo mese",
+  cartsLineOne: "1 carrello recuperato su {sent} email di recupero questo mese",
   nextTitle: "Prossime esecuzioni",
   nextEmpty: "Nessuna automazione in programma.",
   nextEmptyCta: "Crea un'automazione",
@@ -68,6 +73,8 @@ const en: DashboardOutcomesCopy = {
   savedNone: "Your agents haven't worked for you yet this month. Start from a request in chat or an automation.",
   actionsLine: "{actions} actions completed across {runs} requests",
   estimateNote: "Estimate: {perRun} minutes per completed request and {perAction} per action taken.",
+  cartsLine: "{recovered} carts recovered from {sent} recovery emails this month",
+  cartsLineOne: "1 cart recovered from {sent} recovery emails this month",
   nextTitle: "Next runs",
   nextEmpty: "No automations scheduled.",
   nextEmptyCta: "Create an automation",
@@ -95,6 +102,8 @@ const es: DashboardOutcomesCopy = {
   savedNone: "Este mes tus agentes aún no han trabajado para ti. Empieza con una petición en el chat o una automatización.",
   actionsLine: "{actions} acciones completadas en {runs} peticiones",
   estimateNote: "Estimación: {perRun} minutos por petición completada y {perAction} por cada acción realizada.",
+  cartsLine: "{recovered} carritos recuperados de {sent} emails de recuperación este mes",
+  cartsLineOne: "1 carrito recuperado de {sent} emails de recuperación este mes",
   nextTitle: "Próximas ejecuciones",
   nextEmpty: "Ninguna automatización programada.",
   nextEmptyCta: "Crear una automatización",
@@ -122,6 +131,8 @@ const de: DashboardOutcomesCopy = {
   savedNone: "Deine Agenten haben diesen Monat noch nicht für dich gearbeitet. Starte mit einer Anfrage im Chat oder einer Automation.",
   actionsLine: "{actions} Aktionen in {runs} Anfragen erledigt",
   estimateNote: "Schätzung: {perRun} Minuten pro erledigter Anfrage und {perAction} pro ausgeführter Aktion.",
+  cartsLine: "{recovered} Warenkörbe aus {sent} Wiederherstellungs-E-Mails diesen Monat zurückgewonnen",
+  cartsLineOne: "1 Warenkorb aus {sent} Wiederherstellungs-E-Mails diesen Monat zurückgewonnen",
   nextTitle: "Nächste Ausführungen",
   nextEmpty: "Keine Automationen geplant.",
   nextEmptyCta: "Automation erstellen",
@@ -149,6 +160,8 @@ const fr: DashboardOutcomesCopy = {
   savedNone: "Tes agents n'ont pas encore travaillé pour toi ce mois-ci. Commence par une demande dans le chat ou une automatisation.",
   actionsLine: "{actions} actions réalisées sur {runs} demandes",
   estimateNote: "Estimation : {perRun} minutes par demande terminée et {perAction} par action effectuée.",
+  cartsLine: "{recovered} paniers récupérés sur {sent} e-mails de relance ce mois-ci",
+  cartsLineOne: "1 panier récupéré sur {sent} e-mails de relance ce mois-ci",
   nextTitle: "Prochaines exécutions",
   nextEmpty: "Aucune automatisation programmée.",
   nextEmptyCta: "Créer une automatisation",

@@ -56,6 +56,7 @@ export const SIDE_EFFECT_TOOLS: ReadonlySet<string> = new Set([
   "sheets_append_row",
   "gmail_send",
   "gmail_trash",
+  "cart_recovery_send",
   "calendar_delete_event",
   "calendar_set_reminder",
   "calendar_book_event",

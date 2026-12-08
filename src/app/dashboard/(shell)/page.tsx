@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { recoveryStats, syncRecoveredCarts, type RecoveryStats } from "@/lib/shopify/cart-recovery";
+import { getShopifyConnection } from "@/lib/shopify/connections";
 import { getSessionUser } from "@/lib/supabase/server";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import {
@@ -153,6 +156,22 @@ export default async function DashboardPage({
  .gte("started_at", isoDaysAgo(7)),
  ).then((r) => r.data ?? [], () => [])
  : Promise.resolve([]);
+ // Carrelli recuperati (Assistente Marketing): i numeri del mese, letti
+ // subito; la verifica degli ordini su Shopify gira dopo la risposta e
+ // aggiorna il conteggio per la visita successiva.
+ const cartStatsPromise: Promise<RecoveryStats | null> =
+ db && userId
+ ? recoveryStats(
+ userId,
+ new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString(),
+ ).catch(() => null)
+ : Promise.resolve(null);
+ if (db && userId) {
+ after(async () => {
+ const creds = await getShopifyConnection(userId).catch(() => null);
+ if (creds) await syncRecoveredCarts(userId, creds).catch(() => 0);
+ });
+ }
  const outcomesPromise =
  db && userId
  ? Promise.all([
@@ -312,6 +331,7 @@ export default async function DashboardPage({
  // ── Risultati: tempo risparmiato, prossime esecuzioni, cose da sistemare ──
  const outcomesCopy = dashboardOutcomesCopy(locale);
  const outcomes = computeOutcomes(monthRuns);
+ const cartStats = await cartStatsPromise;
  let upcoming: UpcomingRun[] = [];
  let fixes: FixRow[] = [];
  if (outcomesPromise) {
@@ -560,6 +580,7 @@ export default async function DashboardPage({
  <DashboardOutcomes
  copy={outcomesCopy}
  outcomes={outcomes}
+ carts={cartStats && cartStats.sent > 0 ? cartStats : null}
  upcoming={upcoming}
  fixes={fixes}
  numberLocale={DATE_LOCALES[locale]}

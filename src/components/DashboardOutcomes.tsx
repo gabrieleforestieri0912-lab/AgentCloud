@@ -8,7 +8,7 @@
  */
 
 import Link from "next/link";
-import { AlertTriangle, CalendarClock, CheckCircle2, PlugZap, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CalendarClock, CheckCircle2, PlugZap, ShieldCheck, ShoppingCart } from "lucide-react";
 import type { DashboardOutcomesCopy } from "@/lib/i18n/dashboard-outcomes";
 import { t } from "@/lib/i18n/interpolate";
 import {
@@ -17,6 +17,7 @@ import {
   splitMinutes,
   type Outcomes,
 } from "@/lib/dashboard-outcomes";
+import type { RecoveryStats } from "@/lib/shopify/cart-recovery";
 
 export type UpcomingRun = {
   id: string;
@@ -49,12 +50,15 @@ const ICONS = {
 export default function DashboardOutcomes({
   copy,
   outcomes,
+  carts,
   upcoming,
   fixes,
   numberLocale,
 }: {
   copy: DashboardOutcomesCopy;
   outcomes: Outcomes;
+  /** Recupero carrelli del mese; null se non è stata inviata nessuna email. */
+  carts?: RecoveryStats | null;
   upcoming: UpcomingRun[];
   fixes: FixRow[];
   numberLocale: string;
@@ -99,6 +103,26 @@ export default function DashboardOutcomes({
           <p className="mt-1 text-xs text-[var(--ink-faint)]">
             {t(copy.estimateNote, { perRun: MINUTES_PER_COMPLETED_RUN, perAction: MINUTES_PER_ACTION })}
           </p>
+          {carts && (
+            <p className="mt-3 flex items-start gap-2 text-sm font-semibold text-[var(--ink)]">
+              <ShoppingCart size={16} className="mt-0.5 shrink-0 text-emerald-400" aria-hidden />
+              <span>
+                {t(carts.recovered === 1 ? copy.cartsLineOne : copy.cartsLine, {
+                  recovered: fmt.format(carts.recovered),
+                  sent: fmt.format(carts.sent),
+                })}
+                {carts.recovered > 0 && carts.revenue > 0 && (
+                  <span className="font-normal text-[var(--ink-muted)]">
+                    {" · "}
+                    {new Intl.NumberFormat(numberLocale, {
+                      style: "currency",
+                      currency: carts.currency || "EUR",
+                    }).format(carts.revenue)}
+                  </span>
+                )}
+              </span>
+            </p>
+          )}
         </div>
       </div>
 

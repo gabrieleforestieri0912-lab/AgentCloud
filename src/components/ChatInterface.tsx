@@ -92,6 +92,7 @@ import {
  createToolStep,
  type AgentStatus,
  type AgentStep,
+ summarizeToolInput,
 } from "@/lib/agent-activity";
 import {
  chatTextZoom,
@@ -768,6 +769,7 @@ export default function ChatInterface({
  toolName: string;
  token: string;
  agentName?: string;
+ toolInput?: Record<string, unknown>;
  } | null>(null);
  // File attualmente aperto nel pannello di anteprima (slug del blocco
  // <agentcloud_file>). Nullo = pannello chiuso.
@@ -3021,7 +3023,7 @@ export default function ChatInterface({
  }
  }
  if (json.type === "tool_confirm") {
- const evt = json as unknown as { toolName?: string; token?: string };
+ const evt = json as unknown as { toolName?: string; token?: string; toolInput?: unknown };
  if (typeof evt.token === "string") {
  // Il server ha messo in pausa la run: salviamo come riprenderla
  // e mostriamo la conferma. Non è un errore, quindi lo stream
@@ -3035,6 +3037,10 @@ export default function ChatInterface({
  toolName: String(evt.toolName ?? "tool"),
  token: evt.token,
  agentName: agent?.name,
+ toolInput:
+ evt.toolInput && typeof evt.toolInput === "object"
+ ? (evt.toolInput as Record<string, unknown>)
+ : undefined,
  });
  }
  }
@@ -4143,6 +4149,13 @@ export default function ChatInterface({
  ? {
  toolName: pendingApproval.toolName,
  agentName: pendingApproval.agentName,
+ detail: summarizeToolInput(pendingApproval.toolInput),
+ preview:
+ typeof pendingApproval.toolInput?.message === "string"
+ ? pendingApproval.toolInput.message
+ : typeof pendingApproval.toolInput?.body === "string"
+ ? pendingApproval.toolInput.body
+ : undefined,
  onApprove: () => void approvePending(),
  onReject: denyPending,
  }

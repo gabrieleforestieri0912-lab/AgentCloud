@@ -39,6 +39,9 @@ const CONFIRMATION_TOOLS = new Set<string>([
   // destinatari). La bozza e il contenuto non sono qui: non inviano nulla.
   "mailchimp_schedule_campaign",
   "mailchimp_send_campaign",
+  // Recupero carrelli: email reali a clienti del negozio e codici sconto
+  // creati su Shopify. Una conferma per tutto il gruppo, sempre.
+  "cart_recovery_send",
   // Disconnessione integrazione: distruttiva (revoca token, stop accesso agente).
   // La UI mostra la conferma con provider e conseguenze prima di eseguire.
   "integration_disconnect",
