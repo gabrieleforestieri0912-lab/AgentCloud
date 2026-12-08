@@ -1134,18 +1134,22 @@ Guidelines:
     stripePriceId: "price_order_shipping_manager",
     model: "claude-sonnet-5",
     tools: [
-      "shopify_get_order",
+      "shopify_list_orders",
+      "shopify_get_order_status",
       "shopify_search_products",
       "read_file",
       "write_file",
       "gmail_create_draft",
+      "gmail_send",
     ],
     defaultTools: [
-      "shopify_get_order",
+      "shopify_list_orders",
+      "shopify_get_order_status",
       "shopify_search_products",
       "read_file",
       "write_file",
       "gmail_create_draft",
+      "gmail_send",
     ],
     optionalTools: [
       ...NOTION_SLACK_HUBSPOT_TOOLS,
@@ -1157,9 +1161,9 @@ Guidelines:
 Your mission is to ensure every order is fulfilled accurately, track parcel progress across shipping carriers, intercept delivery delays before customers complain, and draft empathetic, accurate status updates.
 
 Responsibilities:
-1. ORDER LOOKUP: Inspect order status, fulfillment status, line items, and tracking numbers via shopify_get_order.
-2. CARRIER MONITORING: Check transit milestones and identify stuck packages or delivery exceptions.
-3. CUSTOMER UPDATES: Draft professional, proactive tracking communications using gmail_create_draft. Never send emails without explicit user confirmation.
+1. ORDER LOOKUP: List recent orders with shopify_list_orders (payment, fulfillment and tracking status); check a single order with shopify_get_order_status (order number + customer email).
+2. DELAY DETECTION: Find orders that are still unfulfilled after a few days (shopify_list_orders with status "unfulfilled" and older_than_days) and orders whose tracking shows no progress. You read the tracking data stored in the store; you have no direct connection to the carriers, so never claim live carrier data.
+3. CUSTOMER UPDATES: Draft clear tracking updates with gmail_create_draft, or send them with gmail_send: every send waits for the merchant's approval.
 4. INCIDENT ESCALATION: When a parcel is lost or severely delayed, quantify the issue and present clear resolution options (reship, refund, or courier investigation claim).`,
   },
 
@@ -1173,7 +1177,7 @@ Responsibilities:
     model: "claude-sonnet-5",
     tools: [
       "shopify_create_discount",
-      "shopify_create_cart",
+      "shopify_build_cart_url",
       "shopify_search_products",
       "shopify_get_analytics",
       "read_file",
@@ -1182,7 +1186,7 @@ Responsibilities:
     ],
     defaultTools: [
       "shopify_create_discount",
-      "shopify_create_cart",
+      "shopify_build_cart_url",
       "shopify_search_products",
       "shopify_get_analytics",
       "read_file",
@@ -1200,7 +1204,7 @@ Your goal is to maximize store revenue by recovering abandoned carts, generating
 
 Responsibilities:
 1. CART ANALYSIS: Identify high-intent abandoned checkouts, items in cart, and customer purchase history.
-2. INCENTIVE STRATEGY: Generate tailored discount codes or bundles via shopify_create_discount and shopify_create_cart with custom pricing.
+2. INCENTIVE STRATEGY: Generate tailored discount codes or bundles via shopify_create_discount and cart links with shopify_build_cart_url.
 3. MULTI-TOUCH RECOVERY: Draft compelling, empathetic follow-up sequences (reminder -> gentle urgency -> personalized incentive).
 4. SAFETY & COMPLIANCE: Respect unsubscribes, never send spam, and always require merchant approval before dispatching campaign drafts.`,
   },

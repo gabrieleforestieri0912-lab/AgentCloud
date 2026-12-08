@@ -4,7 +4,7 @@
  * Una ricetta non è un compito da fare una volta ("scrivi un'email") ma un
  * lavoro ricorrente con agente, frequenza e istruzioni già decisi: al click la
  * chat apre "Nuova automazione" compilata, e basta confermare. Gli agenti
- * citati sono quelli abilitati di default (feature-flags ACTIVE_16_AGENTS):
+ * citati sono quelli abilitati di default (feature-flags ACTIVE_18_AGENTS):
  * una ricetta con un agente che l'utente non ha porta alla sua pagina.
  *
  * Testi completi nelle cinque lingue core, le altre ricadono sull'inglese.

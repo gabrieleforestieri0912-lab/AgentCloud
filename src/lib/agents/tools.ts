@@ -196,6 +196,26 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
     },
   },
 
+  shopify_list_orders: {
+    name: "shopify_list_orders",
+    description:
+      "List recent Shopify orders with payment, fulfillment and tracking status. Use it to find orders that are unfulfilled or late (e.g. status 'unfulfilled' and older_than_days 3).",
+    input_schema: {
+      type: "object",
+      properties: {
+        status: {
+          type: "string",
+          description: 'Fulfillment filter: "unfulfilled" (default), "fulfilled" or "any".',
+        },
+        older_than_days: {
+          type: "integer",
+          description: "Only orders created at least this many days ago (e.g. 3 to find late shipments).",
+        },
+        limit: { type: "integer", description: "Max orders to return (default 20, max 50)." },
+      },
+    },
+  },
+
   shopify_build_cart_url: {
     name: "shopify_build_cart_url",
     description:
@@ -1981,6 +2001,86 @@ export async function executeTool(
         ].join("\n");
       } catch (e) {
         return `Shopify order status network error: ${e instanceof Error ? e.message : String(e)}`;
+      }
+    }
+
+    case "shopify_list_orders": {
+      const creds = await resolveShopifyCredentials(context.tenantId);
+      if (!creds) {
+        return "Shopify non configurato. Collega il tuo store dal pannello 'Connetti Shopify' (OAuth).";
+      }
+      const status = ["unfulfilled", "fulfilled", "any"].includes(String(input.status))
+        ? String(input.status)
+        : "unfulfilled";
+      const limit = Math.min(Math.max(Number(input.limit) || 20, 1), 50);
+      const olderThan = Math.max(Number(input.older_than_days) || 0, 0);
+      const filters = ["status:open"];
+      if (status !== "any") filters.push(`fulfillment_status:${status}`);
+      if (olderThan > 0) {
+        const before = new Date(Date.now() - olderThan * 86400000).toISOString();
+        filters.push(`created_at:<=${before}`);
+      }
+      const graphql = `
+        query listOrders($first: Int!, $query: String!) {
+          orders(first: $first, query: $query, sortKey: CREATED_AT, reverse: true) {
+            edges {
+              node {
+                name
+                createdAt
+                email
+                displayFinancialStatus
+                displayFulfillmentStatus
+                fulfillments { trackingInfo { number url company } }
+              }
+            }
+          }
+        }
+      `;
+      try {
+        const result = await shopifyGraphQL(
+          creds.shopDomain,
+          creds.accessToken,
+          graphql,
+          { first: limit, query: filters.join(" AND ") },
+          { userId: context.tenantId },
+        );
+        if (result.status === 401) {
+          return "La connessione Shopify è scaduta o è stata revocata. Riconnetti lo store dal pannello 'Connetti Shopify'.";
+        }
+        if (!result.ok) return `Shopify list orders failed: ${result.statusText}`;
+        if (result.errors) return `Shopify list orders error: ${JSON.stringify(result.errors)}`;
+        type ListedOrder = {
+          name?: string;
+          createdAt?: string;
+          email?: string | null;
+          displayFinancialStatus?: string;
+          displayFulfillmentStatus?: string;
+          fulfillments?: Array<{ trackingInfo?: Array<{ number?: string; url?: string; company?: string }> }>;
+        };
+        const edges =
+          (result.data as { orders?: { edges?: Array<{ node?: ListedOrder }> } } | undefined)?.orders?.edges ?? [];
+        if (edges.length === 0) return "No orders match these filters.";
+        const lines = edges.map(({ node }) => {
+          const age = node?.createdAt
+            ? Math.floor((Date.now() - new Date(node.createdAt).getTime()) / 86400000)
+            : null;
+          const tracking = node?.fulfillments?.flatMap((f) => f.trackingInfo ?? [])[0];
+          return [
+            `${node?.name ?? "?"}`,
+            age !== null ? `${age}d ago` : "",
+            node?.email ?? "",
+            `paid: ${node?.displayFinancialStatus ?? "N/A"}`,
+            `fulfillment: ${node?.displayFulfillmentStatus ?? "N/A"}`,
+            tracking
+              ? `tracking: ${tracking.company ?? ""} ${tracking.number ?? ""} ${tracking.url ?? ""}`.trim()
+              : "tracking: none",
+          ]
+            .filter(Boolean)
+            .join(" · ");
+        });
+        return `Orders (${status}${olderThan ? `, at least ${olderThan} days old` : ""}):\n${lines.join("\n")}`;
+      } catch (e) {
+        return `Shopify list orders network error: ${e instanceof Error ? e.message : String(e)}`;
       }
     }
 

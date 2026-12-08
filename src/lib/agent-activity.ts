@@ -63,6 +63,7 @@ const TOOL_META: Record<string, ToolMeta> = {
   run_python: { labelIt: "Esecuzione analisi", labelEn: "Running analysis", impact: "read" },
   shopify_search_products: { labelIt: "Ricerca catalogo Shopify", labelEn: "Searching Shopify catalog", impact: "read", brand: "shopify" },
   shopify_get_order_status: { labelIt: "Controllo ordine Shopify", labelEn: "Checking Shopify order", impact: "read", brand: "shopify" },
+  shopify_list_orders: { labelIt: "Lettura ordini Shopify", labelEn: "Reading Shopify orders", impact: "read", brand: "shopify" },
   shopify_build_cart_url: { labelIt: "Creazione link carrello", labelEn: "Creating cart link", impact: "write", brand: "shopify" },
   shopify_setup_store: { labelIt: "Configurazione store", labelEn: "Setting up store", impact: "high", brand: "shopify" },
   shopify_create_store: { labelIt: "Creazione store", labelEn: "Creating store", impact: "high", brand: "shopify" },

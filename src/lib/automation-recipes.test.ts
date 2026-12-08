@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ACTIVE_16_AGENTS } from "./agents/feature-flags";
+import { ACTIVE_18_AGENTS } from "./agents/feature-flags";
 import { AUTOMATION_RECIPES, localizedRecipes, suggestedSector } from "./automation-recipes";
 import { CONNECTABLE_INTEGRATIONS } from "./integrations";
 
 describe("ricette di automazione", () => {
   it("usano solo agenti abilitati di default", () => {
-    for (const r of AUTOMATION_RECIPES) expect(ACTIVE_16_AGENTS).toContain(r.agentSlug);
+    for (const r of AUTOMATION_RECIPES) expect(ACTIVE_18_AGENTS).toContain(r.agentSlug);
   });
 
   it("hanno testo in tutte le lingue core", () => {

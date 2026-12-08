@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 /// Catalogo agenti dell'app, specchio di `src/lib/agents.ts` (fonte web).
 ///
 /// SYNC WITH web: slugs, ordine, prezzi/pricesCents e stato `active` devono
-/// restare identici al catalogo canonico (16 attivi + 10 "prossimamente").
+/// restare identici al catalogo canonico (18 attivi + 8 "prossimamente").
 /// I testi sono quelli dell'overlay italiano `src/lib/i18n/agentCatalog.it.ts`,
 /// così l'app parla come la pagina web in italiano; `capabilities` è la lista
 /// `tasks` del web e `setupTime` è `setupTime` tradotto ("Same day" →
@@ -351,47 +351,46 @@ class Agent {
       ],
     ),
 
-    // ─── Prossimamente (stesso ordine di src/lib/agents.ts) ───
     Agent(
       slug: 'order-shipping-manager',
       name: 'Controllo Ordini e Spedizioni',
       shortName: 'Ordini e Spedizioni',
       category: 'E-commerce e finanza',
-      description: 'Traccia gli ordini dei clienti, monitora i corrieri e risolve ritardi di spedizione in tempo reale.',
+      description: 'Segue ordini e spedizioni del tuo store, segnala i ritardi e prepara gli aggiornamenti di tracking per i clienti.',
       icon: Icons.local_shipping_rounded,
       brand: 'shopify',
       priceCents: 999,
       displayPrice: '€9,99/mo',
       setupTime: '1-2 giorni',
-      active: false,
       accent: Color(0xFF2E9BF7),
       capabilities: [
-        'Tracciamento ordini in tempo reale',
-        'Sincronizzazione corrieri e lettere di vettura',
-        'Avvisi proattivi su ritardi di spedizione',
-        'Risposte automatiche di tracking spedizione',
+        'Stato di ordini ed evasione a colpo d\'occhio',
+        'Numeri e link di tracking presi dal tuo store',
+        'Avvisi sugli ordini in ritardo o non evasi',
+        'Email di aggiornamento ai clienti, inviate su tua approvazione',
       ],
     ),
     Agent(
       slug: 'cart-recovery-agent',
-      name: 'Agente Recupero Carrelli',
-      shortName: 'Recupero Carrelli',
+      name: 'Assistente Marketing e Recupero Carrelli',
+      shortName: 'Assistente Marketing',
       category: 'Marketing e vendite',
-      description: 'Recupera carrelli abbandonati con sconti personalizzati e attiva sequenze di follow-up via email e WhatsApp.',
+      description: 'Trova i checkout abbandonati del tuo store, crea codici sconto e link al carrello personali e invia le email di recupero dopo la tua approvazione.',
       icon: Icons.remove_shopping_cart_rounded,
       brand: 'shopify',
       priceCents: 999,
       displayPrice: '€9,99/mo',
       setupTime: '1-2 giorni',
-      active: false,
       accent: Color(0xFF059669),
       capabilities: [
-        'Rilevamento carrelli abbandonati in tempo reale',
-        'Generazione link checkout con sconti dinamici',
-        'Sequenze di recupero su WhatsApp ed Email',
-        'Analisi del tasso di recupero e incremento vendite',
+        'Checkout abbandonati letti dal tuo store Shopify',
+        'Codici sconto e link al carrello personali',
+        'Email di recupero dal tuo Gmail, approvate con un clic',
+        'Conteggio dei carrelli recuperati con i suoi codici sconto',
       ],
     ),
+
+    // ─── Prossimamente (stesso ordine di src/lib/agents.ts) ───
     Agent(
       slug: 'webdev-agent',
       name: 'Agente Sviluppo Web',

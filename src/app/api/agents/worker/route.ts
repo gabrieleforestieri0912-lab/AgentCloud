@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { verifyCronOrAdminToken } from "@/lib/admin-token";
 import {
@@ -46,6 +46,12 @@ import {
  */
 
 const MAX_JOB_DURATION_MS = 80_000;
+
+/**
+ * Budget della funzione: deve contenere la deadline del batch (80s) anche
+ * quando il lavoro gira in `after()` dopo la risposta.
+ */
+export const maxDuration = 120;
 const RETRY_BASE_DELAY_MS = 5_000;
 const RETRY_MAX_DELAY_MS = 15 * 60_000;
 
@@ -97,6 +103,21 @@ async function handle(request: Request): Promise<NextResponse> {
       ? body.workerId.slice(0, 128)
       : `wrk_${crypto.randomUUID()}`;
 
+  // Timer esterni (cron-job.org) chiudono la richiesta dopo ~30s e la
+  // segnano fallita: con `?background=1` si risponde subito (202) e il batch
+  // prosegue dopo la risposta, entro maxDuration. Senza parametro il
+  // comportamento resta sincrono (risposta con l'esito, usata dai test e
+  // dalle invocazioni manuali).
+  if (url.searchParams.get("background") === "1") {
+    after(() => runTick(maxJobs, leaseSeconds, workerId).then(() => undefined));
+    return NextResponse.json({ ok: true, accepted: true, workerId }, { status: 202 });
+  }
+
+  return NextResponse.json(await runTick(maxJobs, leaseSeconds, workerId));
+}
+
+/** Un tick del worker: avanza gli schedule e consuma fino a `maxJobs` job. */
+async function runTick(maxJobs: number, leaseSeconds: number, workerId: string) {
   const deadline = Date.now() + MAX_JOB_DURATION_MS;
   const outcomes: Array<{
     runId: string;
@@ -175,7 +196,7 @@ async function handle(request: Request): Promise<NextResponse> {
     });
   }
 
-  return NextResponse.json({ ok: true, workerId, claimed, outcomes, scan });
+  return { ok: true, workerId, claimed, outcomes, scan };
 }
 
 export async function GET(request: Request) {

@@ -45,13 +45,16 @@ export const ACTIVE_10_AGENTS = [
   "business-manager",
 ];
 
-/** Agenti abilitati di default: i 10 della verticale Shopify + 6 trasversali
- *  (finanza, HR, social, inventory, network, assistente personale). Il numero
- *  nel nome deve riflettere il conteggio REALE della lista (10 + 6 = 16): se
- *  se ne aggiunge uno, si aggiorna anche qui. Il catalogo completo — compresi
- *  gli agenti "in arrivo" — vive in src/lib/agents.ts. */
-export const ACTIVE_16_AGENTS = [
+/** Agenti abilitati di default: i 10 della verticale Shopify + 8 trasversali
+ *  (finanza, HR, social, inventory, network, assistente personale, ordini e
+ *  spedizioni, recupero carrelli). Il numero nel nome deve riflettere il
+ *  conteggio REALE della lista (10 + 8 = 18): se se ne aggiunge uno, si
+ *  aggiorna anche qui. Il catalogo completo — compresi gli agenti "in
+ *  arrivo" — vive in src/lib/agents.ts. */
+export const ACTIVE_18_AGENTS = [
   ...ACTIVE_10_AGENTS,
+  "order-shipping-manager",
+  "cart-recovery-agent",
   "finance-manager",
   "personal-assistant",
   "hr-recruiter",
@@ -76,6 +79,7 @@ export const ALL_TOOLS_LIST = [
   "woocommerce_setup_store",
   "shopify_search_products",
   "shopify_get_order_status",
+  "shopify_list_orders",
   "shopify_build_cart_url",
   "shopify_list_customers",
   "shopify_get_analytics",
@@ -103,6 +107,7 @@ export const ALL_TOOLS_LIST = [
   "asana_list_tasks",
   "asana_create_task",
   "list_emails",
+  "gmail_create_draft",
   "gmail_send",
   "gmail_trash",
   "lead_capture_submit",
@@ -227,7 +232,7 @@ export const ALL_TOOLS_LIST = [
  * Configurazione di default per il lancio verticale Shopify e-commerce.
  */
 export const SHOPIFY_LAUNCH_CONFIG: FeatureFlags = {
-  enabledAgents: [...ACTIVE_16_AGENTS],
+  enabledAgents: [...ACTIVE_18_AGENTS],
   enabledTools: ALL_TOOLS_LIST,
   agentToolOverrides: {},
   enableOptionalToolsByDefault: true,
@@ -237,7 +242,7 @@ export const SHOPIFY_LAUNCH_CONFIG: FeatureFlags = {
  * Configurazione per la verticale servizi (ristoranti, professionisti, immobiliare)
  */
 export const SERVICES_LAUNCH_CONFIG: FeatureFlags = {
-  enabledAgents: [...ACTIVE_16_AGENTS],
+  enabledAgents: [...ACTIVE_18_AGENTS],
   enabledTools: ALL_TOOLS_LIST,
   agentToolOverrides: {},
   enableOptionalToolsByDefault: true,
@@ -245,11 +250,11 @@ export const SERVICES_LAUNCH_CONFIG: FeatureFlags = {
 
 /**
  * Configurazione piattaforma completa (tutti gli agenti attivi abilitati:
- * gli stessi di ACTIVE_16_AGENTS, elencati da capo perché ogni verticale
+ * gli stessi di ACTIVE_18_AGENTS, elencati da capo perché ogni verticale
  * possa tagliare la lista che le serve)
  */
 export const FULL_PLATFORM_CONFIG: FeatureFlags = {
-  enabledAgents: [...ACTIVE_16_AGENTS],
+  enabledAgents: [...ACTIVE_18_AGENTS],
   enabledTools: ALL_TOOLS_LIST,
   agentToolOverrides: {},
   enableOptionalToolsByDefault: true,
