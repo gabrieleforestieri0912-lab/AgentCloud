@@ -111,8 +111,10 @@ describe("template ed email", () => {
 });
 
 describe("approvazione dell'invio a gruppo", () => {
-  it("cart_recovery_send chiede sempre conferma, in chat e in background", () => {
-    expect(toolRequiresConfirmation("cart_recovery_send")).toBe(true);
+  it("cart_recovery_send e le email esterne chiedono sempre conferma, in chat e in background", () => {
+    for (const tool of ["cart_recovery_send", "gmail_send", "quote_send_email", "finance_send_reminder"]) {
+      expect(toolRequiresConfirmation(tool), tool).toBe(true);
+    }
     expect(SIDE_EFFECT_TOOLS.has("cart_recovery_send")).toBe(true);
   });
 

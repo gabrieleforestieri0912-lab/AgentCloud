@@ -39,6 +39,11 @@ const CONFIRMATION_TOOLS = new Set<string>([
   // destinatari). La bozza e il contenuto non sono qui: non inviano nulla.
   "mailchimp_schedule_campaign",
   "mailchimp_send_campaign",
+  // Email a persone esterne: in chat come in background nessuna parte senza
+  // un clic su Approva, a prescindere dalla regola dell'assistente.
+  "gmail_send",
+  "quote_send_email",
+  "finance_send_reminder",
   // Recupero carrelli: email reali a clienti del negozio e codici sconto
   // creati su Shopify. Una conferma per tutto il gruppo, sempre.
   "cart_recovery_send",
