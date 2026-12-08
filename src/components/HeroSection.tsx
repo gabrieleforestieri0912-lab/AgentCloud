@@ -32,6 +32,7 @@ import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 import { landingChatUrl } from "@/lib/landing-chat";
 import { chatChipsFor } from "@/lib/i18n/chat-chips";
+import HeroSideDecor from "./HeroSideDecor";
 
 // La conversazione dell'hero viene salvata qui così la pagina chat completa
 // (/chat) la riprende in automatico come conversazione salvata.
@@ -546,6 +547,9 @@ export default function HeroSection() {
  animation: fade-in-up 0.5s ease-out both;
  }
  `}</style>
+
+ {/* Cerchi con app e agenti ai lati: solo a riposo, solo su schermi larghi. */}
+ {!hasMessages && <HeroSideDecor />}
 
  {/* Wrapper flessibile esterno per schermi larghi */}
  <div

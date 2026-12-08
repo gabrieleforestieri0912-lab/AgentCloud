@@ -7,6 +7,7 @@ import TrustProofSection from "@/components/TrustProofSection";
 import SecurityStrip from "@/components/SecurityStrip";
 import FeaturesSection from "@/components/FeaturesSection";
 import PricingSection from "@/components/PricingSection";
+import ScrollStepsSection from "@/components/ScrollStepsSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -23,6 +24,7 @@ export default function Home() {
         <TrustProofSection />
         <SecurityStrip />
         <FeaturesSection />
+        <ScrollStepsSection />
         <PricingSection />
         <FAQSection />
         <CTASection />
