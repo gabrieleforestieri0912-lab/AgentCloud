@@ -1,0 +1,291 @@
+import { promises as fs } from "node:fs";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+
+/**
+ * Operazioni sulle cartelle collegate dall'utente (logica pura, senza
+ * Electron: testabile da sola).
+ *
+ * Regole di sicurezza, valide qualunque cosa chieda la pagina:
+ * - si lavora SOLO dentro la cartella scelta con il selettore di sistema: un
+ *   percorso che esce (`..`, assoluto, link simbolico verso fuori) è rifiutato;
+ * - file di segreti (`.env`, chiavi private) non si leggono né si scrivono:
+ *   finirebbero nel prompt del modello;
+ * - letture, ricerche ed elenchi hanno tetti di dimensione e numero.
+ *
+ * I testi restituiti sono per il modello, quindi in inglese come gli altri
+ * risultati dei tool.
+ */
+
+/** Cartelle pesanti o generate: saltate da elenco ricorsivo e ricerca. */
+export const SKIPPED_DIRS = new Set([
+  ".git",
+  "node_modules",
+  ".next",
+  ".turbo",
+  ".cache",
+  "dist",
+  "build",
+  "out",
+  "coverage",
+  ".venv",
+  "venv",
+  "__pycache__",
+  ".dart_tool",
+  ".gradle",
+  "Pods",
+  "DerivedData",
+  "target",
+]);
+
+export const MAX_READ_BYTES = 512 * 1024;
+export const MAX_WRITE_BYTES = 1024 * 1024;
+export const MAX_RESULT_CHARS = 100_000;
+const MAX_LIST_ENTRIES = 500;
+const MAX_LIST_DEPTH = 8;
+const MAX_SEARCH_MATCHES = 200;
+const MAX_SEARCH_FILES = 3000;
+const MAX_SEARCH_FILE_BYTES = 1024 * 1024;
+
+export class FolderError extends Error {}
+
+/** File che contengono segreti: mai nel prompt di un modello. */
+export function isProtectedFile(relPath: string): boolean {
+  const name = basename(relPath).toLowerCase();
+  if (name === ".env" || name.startsWith(".env.")) return true;
+  if (/^id_(rsa|dsa|ecdsa|ed25519)(\.pub)?$/.test(name)) return true;
+  if (/\.(pem|key|p12|pfx|keystore|jks)$/.test(name)) return true;
+  if (name === ".npmrc" || name === ".pypirc" || name === ".netrc") return true;
+  const parts = relPath.split(/[\\/]/);
+  return parts.includes(".git") || parts.includes(".ssh");
+}
+
+/**
+ * Normalizza un percorso relativo arrivato dal modello: slash in avanti,
+ * niente slash iniziali. Un percorso assoluto è rifiutato.
+ */
+export function normalizeRelPath(raw: unknown): string {
+  const value = typeof raw === "string" ? raw.trim().replace(/\\/g, "/") : "";
+  if (!value || value === "." || value === "./") return "";
+  if (isAbsolute(value) || /^[A-Za-z]:/.test(value) || value.startsWith("~")) {
+    throw new FolderError(`Path must be relative to the linked folder: ${value}`);
+  }
+  return value.replace(/^\.\/+/, "").replace(/^\/+/, "").replace(/\/+$/, "");
+}
+
+function isInside(root: string, target: string): boolean {
+  const rel = relative(root, target);
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+}
+
+/**
+ * Percorso assoluto di `relPath` dentro `root`, verificato anche dopo aver
+ * risolto i link simbolici (della destinazione o, se non esiste ancora, della
+ * cartella che la conterrà).
+ */
+export async function resolveInside(root: string, relPath: string): Promise<string> {
+  const realRoot = await fs.realpath(root);
+  const target = resolve(realRoot, relPath);
+  if (!isInside(realRoot, target)) {
+    throw new FolderError(`Path is outside the linked folder: ${relPath}`);
+  }
+  let existing = target;
+  // Risale fino al primo antenato esistente (per le scritture di file nuovi).
+  for (;;) {
+    try {
+      const real = await fs.realpath(existing);
+      if (!isInside(realRoot, real)) {
+        throw new FolderError(`Path is outside the linked folder: ${relPath}`);
+      }
+      return target;
+    } catch (error) {
+      if (error instanceof FolderError) throw error;
+      const parent = dirname(existing);
+      if (parent === existing) throw new FolderError(`Path not found: ${relPath}`);
+      existing = parent;
+    }
+  }
+}
+
+function toPosix(path: string): string {
+  return path.split(sep).join("/");
+}
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** Elenco di una cartella (o dell'albero sotto, con `recursive`). */
+export async function listFiles(root: string, rawPath: unknown, recursive: boolean): Promise<string> {
+  const relPath = normalizeRelPath(rawPath);
+  const start = await resolveInside(root, relPath);
+  const stat = await fs.stat(start).catch(() => null);
+  if (!stat) throw new FolderError(`Folder not found: ${relPath || "(root)"}`);
+  if (!stat.isDirectory()) throw new FolderError(`Not a folder: ${relPath}`);
+
+  const realRoot = await fs.realpath(root);
+  const lines: string[] = [];
+  let truncated = false;
+
+  async function walk(dir: string, depth: number): Promise<void> {
+    if (truncated) return;
+    const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+    entries.sort((a, b) => {
+      if (a.isDirectory() !== b.isDirectory()) return a.isDirectory() ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+    for (const entry of entries) {
+      if (lines.length >= MAX_LIST_ENTRIES) {
+        truncated = true;
+        return;
+      }
+      const full = join(dir, entry.name);
+      const rel = toPosix(relative(realRoot, full));
+      if (entry.isDirectory()) {
+        const skipped = SKIPPED_DIRS.has(entry.name);
+        lines.push(`${rel}/${skipped && recursive ? " (skipped)" : ""}`);
+        if (recursive && !skipped && depth < MAX_LIST_DEPTH) await walk(full, depth + 1);
+      } else if (entry.isFile()) {
+        const size = await fs.stat(full).then((s) => s.size).catch(() => 0);
+        lines.push(`${rel} (${formatSize(size)})`);
+      }
+    }
+  }
+
+  await walk(start, 0);
+  if (lines.length === 0) return `The folder ${relPath || "(root)"} is empty.`;
+  return lines.join("\n") + (truncated ? `\n…[only the first ${MAX_LIST_ENTRIES} entries]` : "");
+}
+
+function looksBinary(buffer: Buffer): boolean {
+  const sample = buffer.subarray(0, 8000);
+  return sample.includes(0);
+}
+
+/** Contenuto di un file di testo. */
+export async function readFile(root: string, rawPath: unknown): Promise<string> {
+  const relPath = normalizeRelPath(rawPath);
+  if (!relPath) throw new FolderError("A file path is required.");
+  if (isProtectedFile(relPath)) {
+    throw new FolderError(`${relPath} may contain secrets: it cannot be read by the agent.`);
+  }
+  const target = await resolveInside(root, relPath);
+  const stat = await fs.stat(target).catch(() => null);
+  if (!stat || !stat.isFile()) throw new FolderError(`File not found: ${relPath}`);
+  if (stat.size > MAX_READ_BYTES) {
+    throw new FolderError(`${relPath} is too large to read (${formatSize(stat.size)}, limit ${formatSize(MAX_READ_BYTES)}).`);
+  }
+  const buffer = await fs.readFile(target);
+  if (looksBinary(buffer)) throw new FolderError(`${relPath} is a binary file and cannot be read as text.`);
+  const text = buffer.toString("utf8");
+  return text.length > MAX_RESULT_CHARS ? `${text.slice(0, MAX_RESULT_CHARS)}\n…[truncated]` : text;
+}
+
+/** Righe che contengono `query` (senza distinzione maiuscole/minuscole). */
+export async function searchFiles(root: string, rawQuery: unknown, rawPath: unknown): Promise<string> {
+  const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+  if (!query) throw new FolderError("A search query is required.");
+  const needle = query.toLowerCase();
+  const relPath = normalizeRelPath(rawPath);
+  const start = await resolveInside(root, relPath);
+  const realRoot = await fs.realpath(root);
+
+  const matches: string[] = [];
+  let scanned = 0;
+  let stopped = false;
+
+  async function scanFile(full: string): Promise<void> {
+    const rel = toPosix(relative(realRoot, full));
+    if (isProtectedFile(rel)) return;
+    if (++scanned > MAX_SEARCH_FILES) {
+      stopped = true;
+      return;
+    }
+    const size = await fs.stat(full).then((s) => s.size).catch(() => Infinity);
+    if (size > MAX_SEARCH_FILE_BYTES) return;
+    const buffer = await fs.readFile(full).catch(() => null);
+    if (!buffer || looksBinary(buffer)) return;
+    const lines = buffer.toString("utf8").split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      if (!lines[i].toLowerCase().includes(needle)) continue;
+      matches.push(`${rel}:${i + 1}: ${lines[i].trim().slice(0, 240)}`);
+      if (matches.length >= MAX_SEARCH_MATCHES) {
+        stopped = true;
+        return;
+      }
+    }
+  }
+
+  async function walk(dir: string, depth: number): Promise<void> {
+    if (stopped || depth > MAX_LIST_DEPTH) return;
+    const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+    for (const entry of entries) {
+      if (stopped) return;
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (!SKIPPED_DIRS.has(entry.name)) await walk(full, depth + 1);
+      } else if (entry.isFile()) {
+        await scanFile(full);
+      }
+    }
+  }
+
+  const stat = await fs.stat(start).catch(() => null);
+  if (!stat) throw new FolderError(`Not found: ${relPath || "(root)"}`);
+  if (stat.isFile()) await scanFile(start);
+  else await walk(start, 0);
+  if (matches.length === 0) return `No matches for "${query}"${relPath ? ` in ${relPath}` : ""}.`;
+  return matches.join("\n") + (stopped ? "\n…[search stopped: too many results or files]" : "");
+}
+
+/** Prepara una scrittura: verifica tutto PRIMA di chiedere il permesso. */
+export async function prepareWrite(
+  root: string,
+  rawPath: unknown,
+  rawContent: unknown,
+): Promise<{ relPath: string; target: string; content: string; exists: boolean; bytes: number }> {
+  const relPath = normalizeRelPath(rawPath);
+  if (!relPath) throw new FolderError("A file path is required.");
+  if (isProtectedFile(relPath)) {
+    throw new FolderError(`${relPath} may contain secrets: the agent cannot write it.`);
+  }
+  if (typeof rawContent !== "string") throw new FolderError("The file content is required.");
+  const bytes = Buffer.byteLength(rawContent, "utf8");
+  if (bytes > MAX_WRITE_BYTES) {
+    throw new FolderError(`Content too large (${formatSize(bytes)}, limit ${formatSize(MAX_WRITE_BYTES)}).`);
+  }
+  const target = await resolveInside(root, relPath);
+  const stat = await fs.stat(target).catch(() => null);
+  if (stat && !stat.isFile()) throw new FolderError(`${relPath} is a folder, not a file.`);
+  return { relPath, target, content: rawContent, exists: Boolean(stat), bytes };
+}
+
+export async function commitWrite(prepared: { target: string; content: string }): Promise<void> {
+  await fs.mkdir(dirname(prepared.target), { recursive: true });
+  await fs.writeFile(prepared.target, prepared.content, "utf8");
+}
+
+/**
+ * Branch git attuale della cartella, letto da `.git/HEAD` (niente processi
+ * esterni). `null` se non è un repository; lo SHA breve se HEAD è staccato.
+ */
+export async function readGitBranch(root: string): Promise<string | null> {
+  try {
+    let gitDir = join(root, ".git");
+    const stat = await fs.stat(gitDir);
+    if (stat.isFile()) {
+      // Worktree o submodule: `.git` è un file con "gitdir: <percorso>".
+      const pointer = (await fs.readFile(gitDir, "utf8")).trim();
+      const match = /^gitdir:\s*(.+)$/m.exec(pointer);
+      if (!match) return null;
+      gitDir = resolve(root, match[1].trim());
+    }
+    const head = (await fs.readFile(join(gitDir, "HEAD"), "utf8")).trim();
+    const ref = /^ref:\s*refs\/heads\/(.+)$/.exec(head);
+    if (ref) return ref[1].trim();
+    return /^[0-9a-f]{7,40}$/i.test(head) ? head.slice(0, 7) : null;
+  } catch {
+    return null;
+  }
+}

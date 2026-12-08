@@ -6,7 +6,8 @@
  * Un solo bottone apre tutte le azioni che si possono fare prima di scrivere:
  * allegare file, catturare uno screenshot, scegliere il progetto, attivare
  * una skill, aprire i connettori, scegliere un plugin, accendere la ricerca
- * web e collegare un repository GitHub su cui l'agente può lavorare.
+ * web, collegare un repository GitHub (con il branch su cui lavorare) e, nell'app
+ * desktop, una cartella del computer su cui l'agente può lavorare.
  *
  * Perché un componente dedicato e non un blocco dentro `ChatInterface.tsx`:
  * il menu ha uno stato proprio (aperto/chiuso, sotto-menu, dati caricati
@@ -22,6 +23,7 @@ import {
  Camera,
  Check,
  ChevronRight,
+ Folder,
  FolderPlus,
  GitBranch,
  Paperclip,
@@ -37,7 +39,8 @@ import {
 } from "lucide-react";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { GithubRepoLink } from "@/lib/github-repos";
-import { parseGithubRepoInput } from "@/lib/github-repos";
+import { cleanBranchName, parseGithubRepoInput } from "@/lib/github-repos";
+import type { LinkedFolder } from "@/lib/local-folders";
 import { CHAT_ATTACH_ACCEPT } from "@/lib/chat-attachments";
 import ChatAttachPopup, { type AttachPopupLabels, type RecentAttachFile } from "./ChatAttachPopup";
 
@@ -67,8 +70,30 @@ export type PlusMenuLabels = {
  linkRepoInvalid: string;
  unlinkRepo: string;
  githubNotConnected: string;
+ /** Selettore del branch nel form del repository. */
+ branchLabel: string;
+ branchPlaceholder: string;
+ branchDefault: string;
+ branchLoading: string;
+ branchLoadError: string;
+ changeBranch: string;
+ /** Cartella del computer (solo app desktop). */
+ localFolder: string;
+ noLocalFolders: string;
+ linkLocalFolder: string;
+ unlinkLocalFolder: string;
  /** Testo inserito nell'input quando l'utente sceglie una skill. */
  useSkill: string;
+};
+
+/** Cartelle del computer nel menu: presenti solo dentro l'app desktop. */
+export type LocalFolderMenu = {
+ folders: LinkedFolder[];
+ active: LinkedFolder | null;
+ onPick: () => void;
+ /** `null` = nessuna cartella per questa chat (la cartella resta collegata). */
+ onSelect: (folder: LinkedFolder | null) => void;
+ onUnlink: (folder: LinkedFolder) => void;
 };
 
 export type PlusMenuItem = | {
@@ -129,9 +154,12 @@ type ChatPlusMenuProps = {
  activeRepo: GithubRepoLink | null;
  onSelectRepo: (repo: GithubRepoLink) => void;
  onUnlinkRepo: (repo: GithubRepoLink) => void;
- onLinkRepo: (owner: string, repo: string) => void;
+ /** Collega un repository; senza branch si lavora sul branch predefinito (main). */
+ onLinkRepo: (owner: string, repo: string, branch?: string) => void;
  /** GitHub è collegato come integrazione? */
  githubConnected: boolean;
+ /** Cartelle del computer: `null` fuori dall'app desktop (la voce non compare). */
+ localFolders?: LocalFolderMenu | null;
  webSearch: boolean;
  onToggleWebSearch: (next: boolean) => void;
 };
@@ -290,6 +318,7 @@ export default function ChatPlusMenu({
  onUnlinkRepo,
  onLinkRepo,
  githubConnected,
+ localFolders = null,
  webSearch,
  onToggleWebSearch,
 }: ChatPlusMenuProps) {
@@ -303,6 +332,14 @@ export default function ChatPlusMenu({
  const [repoInput, setRepoInput] = useState("");
  const [repoFormOpen, setRepoFormOpen] = useState(false);
  const [repoError, setRepoError] = useState<string | null>(null);
+ // Branch su cui lavorare: vuoto = branch predefinito del repository.
+ const [branchInput, setBranchInput] = useState("");
+ const [branchOptions, setBranchOptions] = useState<{
+ key: string;
+ status: "loading" | "ready" | "error";
+ defaultBranch: string | null;
+ branches: string[];
+ } | null>(null);
  const rootRef = useRef<HTMLDivElement>(null);
  const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -404,13 +441,63 @@ export default function ChatPlusMenu({
  setRepoError(labels.linkRepoInvalid);
  return;
  }
- onLinkRepo(parts.owner, parts.repo);
+ // Il branch scritto nel campo vince su quello dentro l'URL/`#branch`.
+ onLinkRepo(parts.owner, parts.repo, cleanBranchName(branchInput) ?? parts.branch);
  setRepoInput("");
+ setBranchInput("");
  setRepoError(null);
  setRepoFormOpen(false);
  setOpen(false);
  setNotice(null);
- }, [labels.linkRepoInvalid, onLinkRepo, repoInput]);
+ }, [branchInput, labels.linkRepoInvalid, onLinkRepo, repoInput]);
+
+ // Branch del repository scritto nel form: letti da GitHub con il token
+ // dell'integrazione (lato server), così si sceglie tra main e gli altri.
+ const parsedRepo = repoFormOpen ? parseGithubRepoInput(repoInput) : null;
+ const parsedRepoKey = parsedRepo ? `${parsedRepo.owner}/${parsedRepo.repo}`.toLowerCase() : "";
+ useEffect(() => {
+ if (!repoFormOpen || !parsedRepoKey || !githubConnected) return;
+ if (branchOptions?.key === parsedRepoKey) return;
+ const [owner, repo] = parsedRepoKey.split("/");
+ let cancelled = false;
+ const timer = window.setTimeout(() => {
+ setBranchOptions({ key: parsedRepoKey, status: "loading", defaultBranch: null, branches: [] });
+ fetch(`/api/github/branches?owner=${encodeURIComponent(owner)}&repo=${encodeURIComponent(repo)}`)
+ .then(async (r) => {
+ if (!r.ok) throw new Error(String(r.status));
+ return (await r.json()) as { defaultBranch?: string | null; branches?: string[] };
+ })
+ .then((data) => {
+ if (cancelled) return;
+ setBranchOptions({
+ key: parsedRepoKey,
+ status: "ready",
+ defaultBranch: data.defaultBranch ?? null,
+ branches: Array.isArray(data.branches) ? data.branches : [],
+ });
+ })
+ .catch(() => {
+ if (!cancelled) {
+ setBranchOptions({ key: parsedRepoKey, status: "error", defaultBranch: null, branches: [] });
+ }
+ });
+ }, 350);
+ return () => {
+ cancelled = true;
+ window.clearTimeout(timer);
+ };
+ }, [branchOptions?.key, githubConnected, parsedRepoKey, repoFormOpen]);
+
+ const branchState = branchOptions && branchOptions.key === parsedRepoKey ? branchOptions : null;
+ const defaultBranchName = branchState?.defaultBranch ?? "main";
+
+ /** Apre il form del repository (vuoto, o precompilato per cambiare branch). */
+ const openRepoForm = useCallback((repo?: GithubRepoLink) => {
+ setRepoInput(repo ? `${repo.owner}/${repo.repo}` : "");
+ setBranchInput(repo?.branch ?? "");
+ setRepoError(null);
+ setRepoFormOpen(true);
+ }, []);
 
  const items: PlusMenuItem[] = [
  {
@@ -647,14 +734,18 @@ export default function ChatPlusMenu({
  label: labels.linkRepo,
  icon: <Plus size={15} />,
  keepOpen: true,
- onSelect: () => {
- setRepoInput("");
- setRepoError(null);
- setRepoFormOpen(true);
- },
+ onSelect: () => openRepoForm(),
  },
  ...(activeRepo
  ? [
+ {
+ type: "action" as const,
+ id: "repo-branch",
+ label: `${labels.changeBranch} (${activeRepo.branch ?? labels.branchDefault})`,
+ icon: <GitBranch size={15} />,
+ keepOpen: true,
+ onSelect: () => openRepoForm(activeRepo),
+ },
  {
  type: "action" as const,
  id: "repo-unlink",
@@ -666,6 +757,59 @@ export default function ChatPlusMenu({
  : []),
  ],
  },
+ ...(localFolders
+ ? [
+ {
+ type: "submenu" as const,
+ id: "local-folder",
+ label: localFolders.active
+ ? `${labels.localFolder} · ${localFolders.active.name}`
+ : labels.localFolder,
+ icon: <Folder size={15} />,
+ items: [
+ ...(localFolders.folders.length
+ ? localFolders.folders.map((f) => ({
+ type: "toggle" as const,
+ id: `folder-${f.id}`,
+ label: `${f.name}${f.branch ? ` · ${f.branch}` : ""}`,
+ icon: <Folder size={15} />,
+ checked: localFolders.active?.id === f.id,
+ onSelect: () => localFolders.onSelect(localFolders.active?.id === f.id ? null : f),
+ }))
+ : [
+ {
+ type: "action" as const,
+ id: "folder-empty",
+ label: labels.noLocalFolders,
+ icon: <Folder size={15} />,
+ disabled: true,
+ onSelect: () => {},
+ },
+ ]),
+ {
+ type: "action" as const,
+ id: "folder-link",
+ label: labels.linkLocalFolder,
+ icon: <Plus size={15} />,
+ onSelect: () => localFolders.onPick(),
+ },
+ ...(localFolders.active
+ ? [
+ {
+ type: "action" as const,
+ id: "folder-unlink",
+ label: `${labels.unlinkLocalFolder} ${localFolders.active.name}`,
+ icon: <Trash2 size={15} />,
+ onSelect: () => {
+ if (localFolders.active) localFolders.onUnlink(localFolders.active);
+ },
+ },
+ ]
+ : []),
+ ],
+ },
+ ]
+ : []),
  ];
 
  return (
@@ -732,6 +876,54 @@ export default function ChatPlusMenu({
  className="w-full rounded-lg border border-line surface-base px-3 py-2 text-[16px] text-[var(--ink)] outline-none placeholder-neutral-600 focus:border-brand-500/60"
  />
  {repoError && <p className="mt-1.5 text-[11px] text-red-400">{repoError}</p>}
+ <label className="mb-1.5 mt-3 flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink)]">
+ <GitBranch size={13} className="text-[var(--ink-muted)]" />
+ {labels.branchLabel}
+ </label>
+ <input
+ value={branchInput}
+ onChange={(e) => setBranchInput(e.target.value)}
+ onKeyDown={(e) => {
+ if (e.key === "Enter") submitRepo();
+ }}
+ placeholder={labels.branchPlaceholder.replace("{branch}", defaultBranchName)}
+ autoCapitalize="off"
+ autoCorrect="off"
+ spellCheck={false}
+ className="w-full rounded-lg border border-line surface-base px-3 py-2 text-[16px] text-[var(--ink)] outline-none placeholder-neutral-600 focus:border-brand-500/60"
+ />
+ {branchState?.status === "loading" && (
+ <p className="mt-1.5 text-[11px] text-[var(--ink-muted)]">{labels.branchLoading}</p>
+ )}
+ {branchState?.status === "error" && (
+ <p className="mt-1.5 text-[11px] text-amber-400">{labels.branchLoadError}</p>
+ )}
+ {branchState?.status === "ready" && branchState.branches.length > 0 && (
+ // Scelta rapida: il branch predefinito (main) per primo, poi gli altri.
+ <div className="mt-2 flex max-h-24 flex-wrap gap-1.5 overflow-y-auto" role="listbox" aria-label={labels.branchLabel}>
+ {branchState.branches.slice(0, 30).map((name) => {
+ const isDefault = name === branchState.defaultBranch;
+ const selected = (cleanBranchName(branchInput) ?? branchState.defaultBranch) === name;
+ return (
+ <button
+ key={name}
+ type="button"
+ role="option"
+ aria-selected={selected}
+ onClick={() => setBranchInput(isDefault ? "" : name)}
+ className={`max-w-full truncate rounded-full border px-2 py-0.5 text-[11px] transition-colors ${
+ selected
+ ? "border-brand-500/70 bg-brand-500/15 text-[var(--ink)]"
+ : "border-line text-[var(--ink-muted)] hover:surface-tint-soft-hover"
+ }`}
+ >
+ {name}
+ {isDefault ? ` · ${labels.branchDefault}` : ""}
+ </button>
+ );
+ })}
+ </div>
+ )}
  {!githubConnected && (
  <p className="mt-1.5 text-[11px] text-amber-400">{labels.githubNotConnected}</p>
  )}
@@ -740,6 +932,7 @@ export default function ChatPlusMenu({
  type="button"
  onClick={() => {
  setRepoInput("");
+ setBranchInput("");
  setRepoError(null);
  setRepoFormOpen(false);
  }}
@@ -799,6 +992,16 @@ export function chatPlusMenuLabels(dict: {
  linkRepoInvalid: string;
  unlinkRepo: string;
  githubNotConnected: string;
+ branchLabel: string;
+ branchPlaceholder: string;
+ branchDefault: string;
+ branchLoading: string;
+ branchLoadError: string;
+ changeBranch: string;
+ localFolder: string;
+ noLocalFolders: string;
+ linkLocalFolder: string;
+ unlinkLocalFolder: string;
  useSkill: string;
  };
  };
@@ -830,6 +1033,16 @@ export function chatPlusMenuLabels(dict: {
  linkRepoInvalid: p.linkRepoInvalid,
  unlinkRepo: p.unlinkRepo,
  githubNotConnected: p.githubNotConnected,
+ branchLabel: p.branchLabel,
+ branchPlaceholder: p.branchPlaceholder,
+ branchDefault: p.branchDefault,
+ branchLoading: p.branchLoading,
+ branchLoadError: p.branchLoadError,
+ changeBranch: p.changeBranch,
+ localFolder: p.localFolder,
+ noLocalFolders: p.noLocalFolders,
+ linkLocalFolder: p.linkLocalFolder,
+ unlinkLocalFolder: p.unlinkLocalFolder,
  useSkill: p.useSkill,
  };
 }

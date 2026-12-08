@@ -67,3 +67,39 @@ export function isAuthUrl(url: string): boolean {
     return false;
   }
 }
+
+/**
+ * Le pagine che possono usare le cartelle collegate: lo stesso origin del web
+ * app caricato nella finestra (e i suoi sottodomini www/apex), il dev server
+ * del renderer nativo o il renderer impacchettato (`file:`).
+ *
+ * Una pagina esterna finita nella finestra (un link, un redirect) non deve
+ * poter leggere i file dell'utente.
+ */
+export function isTrustedSender(
+  senderUrl: string,
+  allowed: { webUrl: string | null; rendererUrl?: string | undefined },
+): boolean {
+  let sender: URL;
+  try {
+    sender = new URL(senderUrl);
+  } catch {
+    return false;
+  }
+  if (sender.protocol === "file:") return !allowed.webUrl;
+
+  const origins = new Set<string>();
+  for (const candidate of [allowed.webUrl, allowed.rendererUrl]) {
+    if (!candidate) continue;
+    try {
+      const url = new URL(candidate);
+      origins.add(url.origin);
+      // www.example.com e example.com sono lo stesso sito (redirect canonico).
+      const host = url.hostname.startsWith("www.") ? url.hostname.slice(4) : `www.${url.hostname}`;
+      origins.add(`${url.protocol}//${host}${url.port ? `:${url.port}` : ""}`);
+    } catch {
+      // URL di configurazione non valido: nessun origin in più.
+    }
+  }
+  return origins.has(sender.origin);
+}

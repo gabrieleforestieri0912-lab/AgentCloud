@@ -56,6 +56,17 @@ import {
  setActiveGithubRepo as persistActiveGithubRepo,
  type GithubRepoLink,
 } from "@/lib/github-repos";
+import {
+ MAX_CLIENT_TOOL_ROUNDS,
+ desktopFolders,
+ localFolderPayload,
+ parseClientToolEvent,
+ persistActiveFolderId,
+ readActiveFolderId,
+ runClientTools,
+ type ClientToolRequest,
+ type LinkedFolder,
+} from "@/lib/local-folders";
 import { buildVisionText, composeUserContent, toFilesMap, toVisionBlocks } from "@/lib/chat-attachments";
 import { diffLines } from "@/lib/chat-diff";
 import type { ChatAttachment } from "@/lib/chat-attachments";
@@ -337,6 +348,11 @@ export default function ChatInterface({
  const [githubRepos, setGithubRepos] = useState<GithubRepoLink[]>([]);
  const [activeGithubRepo, setActiveGithubRepo] = useState<GithubRepoLink | null>(null);
  const [githubConnected, setGithubConnected] = useState(false);
+ // Cartelle del computer (solo app desktop): l'agente ci lavora con i tool
+ // `local_folder_*`, eseguiti qui tramite il ponte del desktop.
+ const [desktopFoldersAvailable, setDesktopFoldersAvailable] = useState(false);
+ const [localFolders, setLocalFolders] = useState<LinkedFolder[]>([]);
+ const [activeLocalFolder, setActiveLocalFolder] = useState<LinkedFolder | null>(null);
  // Ricerca web: quando è accesa il modello può usare il tool `web_search`.
  const [webSearchEnabled, setWebSearchEnabled] = useState(false);
  // Profondità per la prossima richiesta: vive nel composer, non nelle impostazioni.
@@ -437,9 +453,65 @@ export default function ChatInterface({
  };
  }, []);
 
- /** Collega un repository GitHub e lo rende quello attivo. */
- function linkGithubRepo(owner: string, repo: string) {
- const link = addGithubRepo(owner, repo);
+ // Cartelle collegate nell'app desktop: lette dal main a ogni apertura
+ // (il branch git può essere cambiato nel frattempo).
+ useEffect(() => {
+ if (!chatAccountReady) return;
+ const bridge = desktopFolders();
+ if (!bridge) return;
+ let cancelled = false;
+ setDesktopFoldersAvailable(true);
+ bridge
+ .list()
+ .then((folders) => {
+ if (cancelled) return;
+ setLocalFolders(folders);
+ const activeId = readActiveFolderId();
+ setActiveLocalFolder(folders.find((f) => f.id === activeId) ?? null);
+ })
+ .catch(() => {});
+ return () => {
+ cancelled = true;
+ };
+ }, [chatAccountReady]);
+
+ /** Apre il selettore di sistema e rende attiva la cartella scelta. */
+ async function pickLocalFolder() {
+ const bridge = desktopFolders();
+ if (!bridge) return;
+ try {
+ const folder = await bridge.pick();
+ if (!folder) return;
+ setLocalFolders(await bridge.list());
+ persistActiveFolderId(folder.id);
+ setActiveLocalFolder(folder);
+ } catch {
+ // Selettore chiuso o ponte non disponibile: niente da collegare.
+ }
+ }
+
+ /** Sceglie la cartella su cui l'agente lavorerà (null = nessuna). */
+ function selectLocalFolder(folder: LinkedFolder | null) {
+ persistActiveFolderId(folder?.id ?? null);
+ setActiveLocalFolder(folder);
+ }
+
+ /** Scollega una cartella: il desktop dimentica anche il percorso. */
+ async function unlinkLocalFolder(folder: LinkedFolder) {
+ const bridge = desktopFolders();
+ if (!bridge) return;
+ try {
+ await bridge.remove(folder.id);
+ setLocalFolders(await bridge.list());
+ } catch {
+ setLocalFolders((prev) => prev.filter((f) => f.id !== folder.id));
+ }
+ if (activeLocalFolder?.id === folder.id) selectLocalFolder(null);
+ }
+
+ /** Collega un repository GitHub (con il branch di lavoro) e lo rende quello attivo. */
+ function linkGithubRepo(owner: string, repo: string, branch?: string) {
+ const link = addGithubRepo(owner, repo, branch);
  if (!link) return;
  setGithubRepos(readGithubRepos());
  setActiveGithubRepo(link);
@@ -2689,6 +2761,8 @@ export default function ChatInterface({
  // Messaggio di errore lato server (localizzato) catturato dallo stream SSE.
  let streamErrorMessage: string | null = null;
  let streamErrorCode: string | null = null;
+ // Giri "agente → cartella del computer → agente" di questo messaggio.
+ let clientToolRounds = 0;
  try {
  // Invia l'intera cronologia della conversazione così l'AI resta coerente
  // nei messaggi successivi (e risponde sempre sui dati piattaforma più
@@ -2749,6 +2823,9 @@ export default function ChatInterface({
  // reader senza toccare le altre conversazioni e senza bolla di errore.
  const controller = new AbortController();
  abortControllers.current.set(convId, controller);
+ // Richiesta di operazioni sulla cartella del computer (evento `client_tool`).
+ let clientToolRequest: ClientToolRequest | null = null;
+ let clientToolMessageId = "";
  const markSteps = (from: AgentStatus, to: AgentStatus) => {
  setConversations((prev) =>
  prev.map((c) =>
@@ -2930,6 +3007,19 @@ export default function ChatInterface({
  return steps;
  });
  }
+ // Operazioni sulla cartella del computer: la run si è fermata e
+ // aspetta i risultati. Le eseguiamo a stream chiuso, poi riprendiamo.
+ if (json.type === "client_tool") {
+ const request = parseClientToolEvent(json);
+ if (request) {
+ clientToolRequest = request;
+ convActivityProduced = true;
+ ensureAssistant();
+ // Il messaggio deve esistere prima dei passi (il testo è a frame).
+ patchAssistant(assistantId, prefix + localText, false, agent);
+ clientToolMessageId = assistantId;
+ }
+ }
  if (json.type === "tool_confirm") {
  const evt = json as unknown as { toolName?: string; token?: string };
  if (typeof evt.token === "string") {
@@ -3038,6 +3128,32 @@ export default function ChatInterface({
  } finally {
  abortControllers.current.delete(convId);
  }
+
+ // La run aspetta le operazioni sulla cartella del computer: il desktop
+ // le esegue (le scritture chiedono il permesso con una finestra di
+ // sistema) e la run riprende con i risultati, nello stesso messaggio
+ // dell'utente. Lo Stop o il tetto dei giri chiudono qui.
+ const pendingClientTools = clientToolRequest as ClientToolRequest | null;
+ if (
+ pendingClientTools &&
+ !controller.signal.aborted &&
+ !stopRequested.current.has(convId) &&
+ clientToolRounds < MAX_CLIENT_TOOL_ROUNDS
+ ) {
+ clientToolRounds++;
+ // I passi restano "in corso" finché il computer non ha risposto
+ // (una scrittura aspetta il clic dell'utente).
+ const steps = pendingClientTools.uses.map((use) => createToolStep(use.name, use.input, locale));
+ if (clientToolMessageId) patchSteps(clientToolMessageId, (prev) => [...prev, ...steps]);
+ const results = await runClientTools(desktopFolders(), activeLocalFolder, pendingClientTools.uses);
+ markSteps("running", "completed");
+ if (stopRequested.current.has(convId)) return;
+ await streamOne(
+ url,
+ { ...body, approval: { token: pendingClientTools.token }, clientToolResults: results },
+ agent,
+ );
+ }
  }
 
  // Repository GitHub collegato: senza questo dato il modello non sa che
@@ -3058,6 +3174,7 @@ export default function ChatInterface({
  {
  messages: apiMessages,
  githubRepo: githubRepoPayload,
+ localFolder: localFolderPayload(activeLocalFolder),
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3073,6 +3190,7 @@ export default function ChatInterface({
  messages: apiMessages,
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
+ localFolder: localFolderPayload(activeLocalFolder),
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3091,6 +3209,7 @@ export default function ChatInterface({
  messages: apiMessages,
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
+ localFolder: localFolderPayload(activeLocalFolder),
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3286,6 +3405,17 @@ export default function ChatInterface({
   landingStart={landingStart}
   latestAssistantFileChanges={latestAssistantFileChanges}
   linkGithubRepo={linkGithubRepo}
+  localFolders={
+  desktopFoldersAvailable
+  ? {
+  folders: localFolders,
+  active: activeLocalFolder,
+  onPick: () => void pickLocalFolder(),
+  onSelect: selectLocalFolder,
+  onUnlink: (folder) => void unlinkLocalFolder(folder),
+  }
+  : null
+  }
   ownedAgentSlugs={ownedAgentSlugs}
   plusLabels={plusLabels}
   projects={projects}

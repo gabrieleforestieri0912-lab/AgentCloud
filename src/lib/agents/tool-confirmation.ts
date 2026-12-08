@@ -68,6 +68,12 @@ export type PendingBatch = {
   u: PendingToolUse[];
   /** indice in `u` del tool che ha richiesto la conferma */
   c: number;
+  /**
+   * Natura della pausa. Assente = conferma umana di un tool che scrive.
+   * `"client"` = operazioni da eseguire sul client (cartella locale collegata
+   * dall'app desktop, vedi `local-folder-tools.ts`).
+   */
+  k?: "client";
   /** scadenza epoch ms */
   e: number;
 };
@@ -106,6 +112,7 @@ function validShape(p: unknown): p is PendingBatch {
   if (typeof v.c !== "number" || typeof v.e !== "number") return false;
   if (!Array.isArray(v.u) || v.u.length === 0) return false;
   if (v.c < 0 || v.c >= v.u.length) return false;
+  if (v.k !== undefined && v.k !== "client") return false;
   for (const use of v.u) {
     if (!use || typeof use !== "object") return false;
     const u = use as Record<string, unknown>;

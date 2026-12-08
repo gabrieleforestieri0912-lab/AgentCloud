@@ -7,7 +7,7 @@ DropHint
 } from "@/components/ChatAttachments";
 import { type RecentAttachFile } from "@/components/ChatAttachPopup";
 import ChatModelPicker from "@/components/ChatModelPicker";
-import ChatPlusMenu, { type AutomateChoice } from "@/components/ChatPlusMenu";
+import ChatPlusMenu, { type AutomateChoice, type LocalFolderMenu } from "@/components/ChatPlusMenu";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import LinkAwareTextarea from "@/components/LinkAwareTextarea";
 import { type Agent } from "@/lib/agents";
@@ -59,7 +59,9 @@ export type ChatComposerProps = {
  isVoiceMode: boolean;
  landingStart: boolean;
  latestAssistantFileChanges: ChatFileChange[];
- linkGithubRepo: (owner: string, repo: string) => void;
+ linkGithubRepo: (owner: string, repo: string, branch?: string) => void;
+ /** Cartelle del computer: `null` fuori dall'app desktop. */
+ localFolders: LocalFolderMenu | null;
  ownedAgentSlugs: string[];
  plusLabels: import("@/components/ChatPlusMenu").PlusMenuLabels;
  projects: Project[];
@@ -104,6 +106,7 @@ export default function ChatComposer({
  landingStart,
  latestAssistantFileChanges,
  linkGithubRepo,
+ localFolders,
  ownedAgentSlugs,
  plusLabels,
  projects,
@@ -179,6 +182,7 @@ export default function ChatComposer({
  onUnlinkRepo={unlinkGithubRepo}
  onLinkRepo={linkGithubRepo}
  githubConnected={githubConnected}
+ localFolders={localFolders}
  webSearch={webSearchEnabled}
  onToggleWebSearch={setWebSearchEnabled}
  />

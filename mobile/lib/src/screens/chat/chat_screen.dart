@@ -8,9 +8,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../theme/theme.dart';
 import '../../api/agentcloud_client.dart';
 import '../../chat/chat_files.dart';
+import '../../models/github_repo.dart';
+import '../../services/github_repo_service.dart';
 import '../../services/conversation_service.dart';
 import '../../widgets/surface_3d.dart';
 import 'file_preview_screen.dart';
+import 'repo_picker_sheet.dart';
 
 /// Messaggio in chat: testo già pulito dai blocchi file + card allegate.
 class _ChatMessage {
@@ -70,6 +73,10 @@ class _ChatScreenState extends State<ChatScreen> {
   /// annullare richieste async in Dart senza abort di connessione.
   int _runEpoch = 0;
 
+  /// Repository GitHub su cui l'agente lavora (con il branch scelto): come il
+  /// menu "+" della chat web, resta scelto tra una chat e l'altra.
+  GithubRepoLink? _githubRepo;
+
   /// Conversazione corrente (solo in RAM finché possibile): con il primo
   /// messaggio riceve un titolo e viene salvata nel negozio locale.
   Conversation? _conversation;
@@ -94,6 +101,16 @@ class _ChatScreenState extends State<ChatScreen> {
     }
     // Scroll al fondo appena il primo frame è pronto (conversazioni riprese).
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollDown());
+    GithubRepoService().readActive().then((repo) {
+      if (mounted) setState(() => _githubRepo = repo);
+    });
+  }
+
+  /// Sceglie il repository (e il branch) su cui l'agente lavora.
+  Future<void> _pickRepo() async {
+    final result = await showRepoPickerSheet(context, active: _githubRepo);
+    if (result == null || !mounted) return;
+    setState(() => _githubRepo = result.active);
   }
 
   @override
@@ -170,6 +187,7 @@ class _ChatScreenState extends State<ChatScreen> {
         prompt: prompt,
         history: history,
         approvalToken: approvalToken,
+        githubRepo: _githubRepo,
         onEvent: _onEvent,
       );
       // Stop dell'utente: la run abbandonata è tentata, non tocca lo stato.
@@ -348,6 +366,15 @@ class _ChatScreenState extends State<ChatScreen> {
       appBar: AppBar(
         title: Text(_conversation?.title ?? 'Chat: ${_agentNameOrSlug()}'),
         actions: [
+          IconButton(
+            icon: Icon(
+              Icons.call_split_rounded,
+              size: 20,
+              color: _githubRepo != null ? AgentCloudTheme.primaryLight : null,
+            ),
+            tooltip: 'Repository GitHub e branch',
+            onPressed: _isLoading ? null : _pickRepo,
+          ),
           if (_messages.isNotEmpty)
             _sharing
                 ? const Padding(
@@ -363,6 +390,24 @@ class _ChatScreenState extends State<ChatScreen> {
       ),
       body: Column(
         children: [
+          if (_githubRepo != null)
+            // Il repository collegato resta visibile: l'utente sa su quale
+            // codice (e quale branch) lavorerà l'agente.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: ActionChip(
+                  avatar: const Icon(Icons.call_split_rounded, size: 16, color: AgentCloudTheme.primaryLight),
+                  label: Text(
+                    _githubRepo!.label(defaultLabel: 'predefinito'),
+                    style: const TextStyle(color: AgentCloudTheme.textPrimary, fontSize: 12),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onPressed: _isLoading ? null : _pickRepo,
+                ),
+              ),
+            ),
           Expanded(
             child: _messages.isEmpty && _streamingText.isEmpty
                 ? const Center(

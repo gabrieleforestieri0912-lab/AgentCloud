@@ -145,6 +145,11 @@ const TOOL_META: Record<string, ToolMeta> = {
   create_artifact: { labelIt: "Creazione artefatto", labelEn: "Creating artifact", impact: "write" },
   update_artifact: { labelIt: "Modifica artefatto", labelEn: "Updating artifact", impact: "write" },
   rewrite_artifact: { labelIt: "Riscrittura artefatto", labelEn: "Rewriting artifact", impact: "write" },
+  // Cartella del computer collegata dall'app desktop (eseguiti dal client).
+  local_folder_list_files: { labelIt: "Elenco file della cartella", labelEn: "Listing folder files", impact: "read" },
+  local_folder_read_file: { labelIt: "Lettura file dal computer", labelEn: "Reading file from computer", impact: "read" },
+  local_folder_search: { labelIt: "Ricerca nella cartella", labelEn: "Searching the folder", impact: "read" },
+  local_folder_write_file: { labelIt: "Scrittura file sul computer", labelEn: "Writing file on computer", impact: "write" },
 };
 
 function humanizeToolName(tool: string): string {
@@ -171,6 +176,7 @@ export function getToolBrand(tool: string): string | undefined {
 /** Campi input sicuri da mostrare (mai segreti o payload interni). */
 const SUMMARY_FIELDS = [
   "query",
+  "path",
   "url",
   "filename",
   "to",

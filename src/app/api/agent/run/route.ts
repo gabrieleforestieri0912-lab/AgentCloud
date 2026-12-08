@@ -55,6 +55,16 @@ import {
   buildGithubRepoContext,
 } from "@/lib/agents/github-repo-tools";
 import {
+  LOCAL_FOLDER_TOOL_DEFINITIONS,
+  buildLocalFolderContext,
+  clientToolIndex,
+  clientToolRequests,
+  isValidResumeTarget,
+  parseLocalFolder,
+  readClientToolResults,
+  resolveResumedBatch,
+} from "@/lib/agents/local-folder-tools";
+import {
   ShortTermMemory,
   buildConversationSummaryBlock,
   llmMessageText,
@@ -133,6 +143,13 @@ export async function POST(req: Request) {
     ephemeral?: boolean;
     /** Repository GitHub collegato dalla chat (menu "+"): owner/repo/branch. */
     githubRepo?: { owner?: string; repo?: string; branch?: string };
+    /**
+     * Cartella del computer collegata dall'app desktop (menu "+"): id opaco,
+     * nome e branch git. Espone i tool `local_folder_*`, eseguiti dal client.
+     */
+    localFolder?: unknown;
+    /** Risultati delle operazioni locali, alla ripresa dopo `client_tool`. */
+    clientToolResults?: unknown;
     /** Ricerca web accesa dal menu "+": espone il tool `web_search`. */
     webSearch?: boolean;
     /** Effort selezionato dall'utente nel composer chat. */
@@ -157,7 +174,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const { agentId, messages, files, approval, ephemeral, githubRepo, webSearch, reasoningEffort, anonSessionId } = body;
+  const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId } = body;
   const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
     ? reasoningEffort
     : undefined;
@@ -333,6 +350,10 @@ export async function POST(req: Request) {
         }
       : null;
 
+  // Cartella locale collegata dall'app desktop: i tool `local_folder_*` li
+  // esegue il client (il server non vede il disco dell'utente).
+  const folderRef = parseLocalFolder(localFolder);
+
   // Rispetta i feature flag: espone solo gli strumenti abilitati per l'agente.
   let enabledToolNames = getEnabledToolsForAgent(agentId);
 
@@ -469,6 +490,9 @@ export async function POST(req: Request) {
   if (repoRef) {
     enabledTools.push(...Object.values(GITHUB_REPO_TOOL_DEFINITIONS));
   }
+  if (folderRef) {
+    enabledTools.push(...Object.values(LOCAL_FOLDER_TOOL_DEFINITIONS));
+  }
 
   // Ricerca web accesa dal menu "+": il tool entra anche se l'agente non lo
   // aveva tra i suoi default. L'utente l'ha chiesto esplicitamente.
@@ -503,6 +527,7 @@ export async function POST(req: Request) {
   // lavorare e con quali tool (senza questo i tool github_repo_* restano
   // scoperti e il modello non li usa mai).
   const repoContext = buildGithubRepoContext(repoRef);
+  const folderContext = buildLocalFolderContext(folderRef);
 
   const encoder = new TextEncoder();
   const conversationId = crypto.randomUUID();
@@ -604,37 +629,41 @@ export async function POST(req: Request) {
         // il loop continua come se la conferma non fosse esistita.
         if (approval?.token) {
           const pending = verifyApprovalToken(approval.token);
-          const confirmed = pending ? pending.u[pending.c] : undefined;
           if (
             !pending ||
             pending.t !== effectiveTenant ||
             pending.a !== agentId ||
-            !confirmed ||
-            !needsConfirmation(confirmed.name)
+            !isValidResumeTarget(pending, needsConfirmation)
           ) {
             emitter.stop();
             send({ type: "error", message: executionErrorMessage });
             return;
           }
-          const results: LLMToolResult[] = [];
-          for (const use of pending.u) {
-            const startedAt = Date.now();
-            const result = await executeTool(
-              use.name,
-              use.input as Record<string, string>,
-              { userId, tenantId, files: files as Record<string, string> | undefined, ephemeral: isEphemeral, githubRepo: repoRef ?? undefined },
-            );
-            results.push({ id: use.id, content: result });
-            toolCalls++;
-            logAudit("tool_exec", {
-              userId,
-              agent: agentId,
-              tool: use.name,
-              durationMs: Date.now() - startedAt,
-              resultBytes: result.length,
-              resumed: true,
-            });
-          }
+          // Conferma: si eseguono i tool approvati. Pausa per il client: i
+          // tool locali prendono il risultato rimandato dall'app desktop.
+          const results: LLMToolResult[] = await resolveResumedBatch({
+            pending,
+            clientResults: readClientToolResults(clientToolResults, pending),
+            needsConfirmation,
+            execute: async (use) => {
+              const startedAt = Date.now();
+              const result = await executeTool(
+                use.name,
+                use.input as Record<string, string>,
+                { userId, tenantId, files: files as Record<string, string> | undefined, ephemeral: isEphemeral, githubRepo: repoRef ?? undefined },
+              );
+              logAudit("tool_exec", {
+                userId,
+                agent: agentId,
+                tool: use.name,
+                durationMs: Date.now() - startedAt,
+                resultBytes: result.length,
+                resumed: true,
+              });
+              return result;
+            },
+          });
+          toolCalls += results.length;
           conversationMessages = [
             ...conversationMessages,
             { role: "assistant", content: pending.u },
@@ -662,6 +691,7 @@ export async function POST(req: Request) {
               system: buildAgentSystemPrompt(config.systemPrompt, effectiveReplyLocale, undefined, skillsIndex) +
                 (toneBlock ? `\n\n${toneBlock}` : "") +
                 (repoContext ? `\n\n${repoContext}` : "") +
+                (folderContext ? `\n\n${folderContext}` : "") +
                 (memoryBlock ? `\n\n${memoryBlock}` : "") +
                 (summaryBlock ? `\n\n${summaryBlock}` : ""),
               messages: conversationMessages,
@@ -709,6 +739,28 @@ export async function POST(req: Request) {
             // pausa. Eseguire i tool "sicuri" dello stesso batch e fermarsi dopo
             // li farebbe rieseguire alla ripresa, con effetti duplicati (es. due
             // file creati). Il client approva e riprende con il token.
+            // Cartella locale: le operazioni le esegue l'app desktop. La run
+            // si ferma, il client esegue e riprende con i risultati (token
+            // firmato con `k: "client"`, come per la conferma). Ha la
+            // precedenza sulla conferma: un tool del server che chiede
+            // conferma nello stesso batch non viene eseguito alla ripresa e
+            // il modello lo richiama da solo (vedi `resolveResumedBatch`).
+            const localIndex = folderRef ? clientToolIndex(response.toolUses) : -1;
+            if (localIndex >= 0) {
+              await emitter.flush();
+              const uses = response.toolUses.map((u) => ({ id: u.id, name: u.name, input: u.input }));
+              const token = buildApprovalToken({
+                t: effectiveTenant,
+                a: agentId,
+                u: uses,
+                c: localIndex,
+                k: "client",
+              });
+              send({ type: "client_tool", token, uses: clientToolRequests(uses) });
+              send({ type: "awaiting_client_tool" });
+              break;
+            }
+
             const confirmIndex = response.toolUses.findIndex((u) =>
               needsConfirmation(u.name),
             );

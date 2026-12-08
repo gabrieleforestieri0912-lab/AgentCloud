@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/app_config.dart';
+import '../models/github_repo.dart';
 
 /// Conferma umana in attesa: il server ha messo in pausa la run con
 /// `tool_confirm` perché un tool modifica contenuto esistente. Il token è
@@ -13,6 +14,24 @@ class PendingApproval {
   final String token;
   final String toolName;
   const PendingApproval({required this.token, required this.toolName});
+}
+
+/// Branch di un repository GitHub (`GET /api/github/branches`): il branch
+/// predefinito (di solito `main`) è sempre il primo della lista.
+class GithubBranches {
+  final String? defaultBranch;
+  final List<String> branches;
+  const GithubBranches({required this.defaultBranch, required this.branches});
+}
+
+/// Errore leggibile del caricamento dei branch; `githubNotConnected` quando
+/// l'account GitHub non è collegato (409 `GITHUB_NOT_CONNECTED`).
+class GithubBranchesException implements Exception {
+  final String message;
+  final bool githubNotConnected;
+  const GithubBranchesException(this.message, {this.githubNotConnected = false});
+  @override
+  String toString() => message;
 }
 
 /// Esito di una run: testo accumulato e, se presente, la conferma in attesa.
@@ -96,6 +115,7 @@ class AgentCloudClient {
     required String prompt,
     List<Map<String, String>>? history,
     String? approvalToken,
+    GithubRepoLink? githubRepo,
     void Function(Map<String, dynamic> event)? onEvent,
   }) async {
     final token = await getToken();
@@ -108,6 +128,9 @@ class AgentCloudClient {
         {'role': 'user', 'content': prompt},
       ],
       if (approvalToken != null) 'approval': {'token': approvalToken},
+      // Repository collegato: il server espone i tool `github_repo_*` sul
+      // branch scelto (senza branch: quello predefinito del repository).
+      if (githubRepo != null) 'githubRepo': githubRepo.toPayload(),
     };
 
     final request = http.Request('POST', url)
@@ -215,6 +238,44 @@ class AgentCloudClient {
     final path = data['url'] as String?;
     if (path == null || path.isEmpty) throw Exception('Risposta di condivisione inattesa.');
     return path.startsWith('http') ? path : '$baseUrl$path';
+  }
+
+  /// Branch di un repository, letti dal server con il token dell'integrazione
+  /// GitHub del tenant (l'app non vede mai il token).
+  Future<GithubBranches> fetchGithubBranches(String owner, String repo) async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) {
+      throw const GithubBranchesException('Accedi per leggere i branch.');
+    }
+    final uri = Uri.parse('$baseUrl/api/github/branches').replace(
+      queryParameters: {'owner': owner, 'repo': repo},
+    );
+    final res = await http.get(uri, headers: _headers(token));
+    Map<String, dynamic> data = const {};
+    try {
+      final decoded = jsonDecode(res.body);
+      if (decoded is Map<String, dynamic>) data = decoded;
+    } catch (_) {}
+    if (res.statusCode == 409 || data['code'] == 'GITHUB_NOT_CONNECTED') {
+      throw const GithubBranchesException(
+        'GitHub non è collegato: collegalo dalle integrazioni per usare il repository.',
+        githubNotConnected: true,
+      );
+    }
+    if (res.statusCode == 404) {
+      throw const GithubBranchesException('Repository non trovato o senza accesso.');
+    }
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw GithubBranchesException('Impossibile leggere i branch (${res.statusCode}).');
+    }
+    final branches = (data['branches'] is List)
+        ? (data['branches'] as List).whereType<String>().toList()
+        : <String>[];
+    final defaultBranch = data['defaultBranch'];
+    return GithubBranches(
+      defaultBranch: defaultBranch is String ? defaultBranch : null,
+      branches: branches,
+    );
   }
 
   /// Agenti posseduti dall'utente (GET /api/user/owned, stesso contratto usato

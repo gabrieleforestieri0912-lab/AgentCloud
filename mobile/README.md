@@ -7,6 +7,7 @@ App mobile ufficiale di **AgentCloud** per iOS e Android.
 - **Chat e Task execution**: interazione via chat e trigger di esecuzioni agentiche con le API di AgentCloud. La risposta arriva in **streaming real-time** (eventi `text` SSE mostrati in bolla viva) e si può **interrompere** a metà generazione (l'arrivo parziale resta in chat).
 - **Conversazioni persistite**: la cronologia vive in locale (SharedPreferences) come la sidebar della chat web vive in localStorage; la lista "Recenti" riprende le chat con titolo, messaggi e agente.
 - **Conferma umana**: quando un tool modifica contenuto esistente, la chat mostra Approva/Annulla e riprende la run con il token firmato (stesso flusso della chat web).
+- **Repository GitHub e branch**: dalla chat (icona branch in alto) si collega un repository (`owner/repo`, URL GitHub, anche `/tree/<branch>`) e si sceglie su quale branch lavora l'agente: il predefinito (`main`) o un altro, con la lista dei branch letta dal server (`GET /api/github/branches`). Il repository attivo viaggia come `githubRepo` nel body di `/api/agent/run`; il token GitHub resta sul server.
 - **Reset password**: link "Password dimenticata?" col medesimo redirectTo della pagina web `/reset-password`.
 - **Notifiche push**: avvisi istantanei su task completati (in arrivo con Firebase/APNs).
 
@@ -16,7 +17,8 @@ Contratti e cataloghi seguono la fonte di verità web (`src/`):
 
 - contratti SSE e conferma umana → `src/app/api/agent/run/route.ts`, client in `lib/src/api/agentcloud_client.dart`;
 - catalogo agenti → `src/lib/agents.ts`, modello in `lib/src/models/agent.dart`;
-- catalogo integrazioni → `src/lib/integrations.ts`, modello in `lib/src/models/integration.dart`.
+- catalogo integrazioni → `CONNECTABLE_INTEGRATIONS` di `src/lib/integrations.ts` (una voce per brand), modello in `lib/src/models/integration.dart`;
+- repository collegati → `src/lib/github-repos.ts` (stesso parser), modello in `lib/src/models/github_repo.dart`.
 
 Non esiste un test automatico di allineamento: dopo ogni modifica al catalogo
 web (`src/lib/agents.ts`, `src/lib/i18n/agentCatalog.it.ts`, `src/lib/integrations.ts`)

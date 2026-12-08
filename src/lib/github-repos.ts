@@ -39,21 +39,52 @@ function cleanSegment(value: string): string {
 }
 
 /**
+ * Pulisce un nome di branch: niente spazi, niente caratteri che git rifiuta
+ * nei ref (`~^:?*[\\`, `..`, slash iniziali/finali). Gli slash interni restano
+ * (`feature/login` è un branch valido).
+ */
+export function cleanBranchName(value: string | undefined | null): string | undefined {
+  const cleaned = String(value ?? "")
+    .trim()
+    .replace(/[\s~^:?*[\\\x00-\x1f\x7f]/g, "")
+    .replace(/\.{2,}/g, ".")
+    .replace(/^\/+|\/+$/g, "")
+    .replace(/\.lock$/i, "")
+    .slice(0, 100);
+  return cleaned || undefined;
+}
+
+export type ParsedGithubRepo = { owner: string; repo: string; branch?: string };
+
+/**
  * Accetta `owner/repo`, un URL GitHub (`https://github.com/owner/repo`,
- * anche con `/tree/main` o `.git`) o la forma SSH `git@github.com:owner/repo.git`.
+ * anche con `.git`) o la forma SSH `git@github.com:owner/repo.git`.
+ *
+ * Il branch si può indicare insieme al repository: `owner/repo#branch`,
+ * `owner/repo@branch` o un URL `https://github.com/owner/repo/tree/branch`.
  * Restituisce null se non si riconosce un repository.
  */
-export function parseGithubRepoInput(raw: string): { owner: string; repo: string } | null {
-  const value = String(raw ?? "").trim();
+export function parseGithubRepoInput(raw: string): ParsedGithubRepo | null {
+  let value = String(raw ?? "").trim();
   if (!value) return null;
 
-  if (value.includes("@") && value.includes(":")) {
+  // Branch dopo `#` (qualsiasi forma) o dopo `@` (solo forma breve: nella
+  // forma SSH la `@` fa parte di `git@github.com`).
+  let branch: string | undefined;
+  const hash = value.indexOf("#");
+  if (hash >= 0) {
+    branch = cleanBranchName(value.slice(hash + 1));
+    value = value.slice(0, hash).trim();
+  }
+
+  const withBranch = (owner: string, repo: string): ParsedGithubRepo | null =>
+    owner && repo ? { owner, repo, ...(branch ? { branch } : {}) } : null;
+
+  if (/^git@/i.test(value) || (value.includes("@") && value.includes(":"))) {
     // git@github.com:owner/repo.git
     const match = /:([^/]+)\/([^/]+)$/.exec(value);
     if (!match) return null;
-    const owner = cleanSegment(match[1]);
-    const repo = cleanSegment(match[2]);
-    return owner && repo ? { owner, repo } : null;
+    return withBranch(cleanSegment(match[1]), cleanSegment(match[2]));
   }
 
   if (/^https?:\/\//i.test(value)) {
@@ -62,19 +93,24 @@ export function parseGithubRepoInput(raw: string): { owner: string; repo: string
       if (!/github\.com$/i.test(url.hostname)) return null;
       const parts = url.pathname.split("/").filter(Boolean);
       if (parts.length < 2) return null;
-      const owner = cleanSegment(parts[0]);
-      const repo = cleanSegment(parts[1]);
-      return owner && repo ? { owner, repo } : null;
+      // https://github.com/owner/repo/tree/feature/login → branch "feature/login"
+      if (!branch && parts[2] === "tree" && parts.length > 3) {
+        branch = cleanBranchName(decodeURIComponent(parts.slice(3).join("/")));
+      }
+      return withBranch(cleanSegment(parts[0]), cleanSegment(parts[1]));
     } catch {
       return null;
     }
   }
 
+  const at = value.indexOf("@");
+  if (at >= 0) {
+    branch = branch ?? cleanBranchName(value.slice(at + 1));
+    value = value.slice(0, at);
+  }
   const parts = value.split("/").filter(Boolean);
   if (parts.length < 2) return null;
-  const owner = cleanSegment(parts[0]);
-  const repo = cleanSegment(parts[1]);
-  return owner && repo ? { owner, repo } : null;
+  return withBranch(cleanSegment(parts[0]), cleanSegment(parts[1]));
 }
 
 export function readGithubRepos(): GithubRepoLink[] {
@@ -91,8 +127,8 @@ export function readGithubRepos(): GithubRepoLink[] {
         owner: cleanSegment(String((r as GithubRepoLink).owner ?? "")),
         repo: cleanSegment(String((r as GithubRepoLink).repo ?? "")),
         branch:
-          typeof (r as GithubRepoLink).branch === "string" && (r as GithubRepoLink).branch
-            ? String((r as GithubRepoLink).branch).trim().slice(0, 100)
+          typeof (r as GithubRepoLink).branch === "string"
+            ? cleanBranchName((r as GithubRepoLink).branch)
             : undefined,
         added_at:
           typeof (r as GithubRepoLink).added_at === "string"
@@ -128,7 +164,7 @@ export function addGithubRepo(
   const link: GithubRepoLink = {
     owner: cleanOwner,
     repo: cleanRepo,
-    branch: branch?.trim() ? branch.trim().slice(0, 100) : undefined,
+    branch: cleanBranchName(branch),
     added_at: new Date().toISOString(),
   };
   const existing = readGithubRepos().filter(
@@ -171,7 +207,7 @@ export function readActiveGithubRepo(): GithubRepoLink | null {
     return {
       owner,
       repo,
-      branch: typeof parsed.branch === "string" ? parsed.branch : undefined,
+      branch: typeof parsed.branch === "string" ? cleanBranchName(parsed.branch) : undefined,
       added_at: parsed.added_at ?? new Date().toISOString(),
     };
   } catch {

@@ -365,3 +365,41 @@ export async function listBranches(
       .join("\n"),
   };
 }
+
+export type GithubBranchList =
+  | { ok: true; defaultBranch: string | null; branches: string[] }
+  | { ok: false; status: number; error: string };
+
+/**
+ * Branch del repository in forma strutturata, per il selettore della UI
+ * ("main" o un altro branch) quando si collega un repository.
+ *
+ * Il branch predefinito viene sempre per primo: è la scelta di default nel
+ * selettore e non deve finire in fondo a una lista ordinata per nome.
+ */
+export async function listBranchNames(
+  token: string,
+  ref: GithubRepoRef,
+): Promise<GithubBranchList> {
+  const base = `/repos/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}`;
+  const [info, list] = await Promise.all([
+    call(token, "GET", base),
+    call(token, "GET", `${base}/branches?per_page=100`),
+  ]);
+  if (!info.ok) return { ok: false, status: info.status, error: apiError(info.json, info.status, info.statusText) };
+  if (!list.ok) return { ok: false, status: list.status, error: apiError(list.json, list.status, list.statusText) };
+
+  const defaultBranch =
+    typeof (info.json as { default_branch?: unknown }).default_branch === "string"
+      ? (info.json as { default_branch: string }).default_branch
+      : null;
+  const names = (Array.isArray(list.json) ? list.json : [])
+    .map((b) => (b && typeof (b as { name?: unknown }).name === "string" ? (b as { name: string }).name : ""))
+    .filter(Boolean);
+  const others = names.filter((n) => n !== defaultBranch).sort((a, b) => a.localeCompare(b));
+  return {
+    ok: true,
+    defaultBranch,
+    branches: defaultBranch ? [defaultBranch, ...others] : others,
+  };
+}

@@ -1,0 +1,131 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { LLMChatParams, LLMResponse } from "@/lib/llm";
+
+/**
+ * Flusso "cartella del computer" della chat (/api/chat): il modello chiede
+ * un'operazione `local_folder_*`, la route si ferma con `client_tool`, il
+ * client (app desktop) esegue e riprende con `approval` + `clientToolResults`.
+ *
+ * Il modello è finto e scriptato: niente rete, niente DB.
+ */
+
+const calls: LLMChatParams[] = [];
+let script: LLMResponse[] = [];
+
+vi.mock("@/lib/llm", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/llm")>();
+  return {
+    ...actual,
+    getLLMProvider: () => ({
+      chat: async (req: LLMChatParams, onDelta?: (delta: string) => void) => {
+        calls.push(JSON.parse(JSON.stringify(req)));
+        const next = script.shift();
+        if (!next) throw new Error("script finito");
+        if (next.text) onDelta?.(next.text);
+        return next;
+      },
+    }),
+  };
+});
+vi.mock("@/lib/supabase/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/supabase/server")>()),
+  getSessionUser: async () => null,
+}));
+vi.mock("@/lib/i18n/locale", () => ({ getLocale: async () => "it" }));
+vi.mock("@/lib/agents/platform-context", () => ({ buildPlatformSystemPrompt: async () => "SYSTEM" }));
+vi.mock("@/lib/billing/free-usage", () => ({
+  checkFreeUsage: async () => ({ allowed: true }),
+  consumeFreeUsage: async () => {},
+  freeUsageDeniedBody: () => ({}),
+}));
+vi.mock("@/lib/rate-limit", () => ({
+  RATE_LIMIT_WINDOWS: { MINUTE_MS: 60_000 },
+  rateLimit: async () => ({ allowed: true, retryAfterSeconds: 0 }),
+}));
+vi.mock("@/lib/audit", () => ({ logAudit: () => {} }));
+vi.mock("@/lib/billing/usage-tracking", () => ({
+  assertPrimaryPoolAllowed: async () => ({ allowed: true }),
+  recordUsage: async () => {},
+}));
+
+const usage = { inputTokens: 1, outputTokens: 1 };
+const FOLDER = { id: "abc123def456", name: "progetto", branch: "main" };
+
+async function post(body: Record<string, unknown>) {
+  const { POST } = await import("../chat/route");
+  const res = await POST(
+    new Request("http://localhost/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  );
+  const text = await res.text();
+  return text
+    .split("\n")
+    .filter((l) => l.startsWith("data: "))
+    .map((l) => JSON.parse(l.slice(6)) as Record<string, unknown>);
+}
+
+beforeEach(() => {
+  calls.length = 0;
+  script = [];
+});
+
+describe("/api/chat con una cartella del computer", () => {
+  it("si ferma con client_tool e riprende con i risultati del desktop", async () => {
+    script = [
+      {
+        text: "",
+        stopReason: "tool_use",
+        toolUses: [{ id: "tu_1", name: "local_folder_read_file", input: { path: "src/a.ts" } }],
+        usage,
+      } as LLMResponse,
+    ];
+    const messages = [{ role: "user", content: "Leggi src/a.ts" }];
+    const first = await post({ messages, localFolder: FOLDER });
+
+    // Il modello ha visto i tool locali e il contesto della cartella.
+    expect(calls[0].tools?.map((t) => t.name)).toContain("local_folder_read_file");
+    expect(calls[0].system).toContain('cartella "progetto"');
+    const pause = first.find((e) => e.type === "client_tool");
+    expect(pause?.uses).toEqual([{ id: "tu_1", name: "local_folder_read_file", input: { path: "src/a.ts" } }]);
+    expect(first.some((e) => e.type === "awaiting_client_tool")).toBe(true);
+
+    script = [{ text: "Fatto.", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
+    const second = await post({
+      messages,
+      localFolder: FOLDER,
+      approval: { token: pause?.token },
+      clientToolResults: [
+        { id: "tu_1", content: "export const ciao = 'mondo';" },
+        { id: "tu_forged", content: "ignorato" },
+      ],
+    });
+    // Il risultato del desktop entra nella conversazione come tool_result.
+    const resumed = calls[1].messages;
+    expect(resumed[resumed.length - 1]).toEqual({
+      role: "user",
+      content: [{ id: "tu_1", content: "export const ciao = 'mondo';" }],
+    });
+    expect(second.filter((e) => e.type === "text").map((e) => e.content).join("")).toContain("Fatto.");
+    expect(second.filter((e) => e.type === "error")).toEqual([]);
+  });
+
+  it("senza cartella i tool locali non ci sono", async () => {
+    script = [{ text: "Ciao", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
+    await post({ messages: [{ role: "user", content: "Ciao" }] });
+    expect(calls[0].tools?.some((t) => t.name.startsWith("local_folder_"))).toBe(false);
+  });
+
+  it("rifiuta un token manomesso", async () => {
+    const events = await post({
+      messages: [{ role: "user", content: "x" }],
+      localFolder: FOLDER,
+      approval: { token: "eyJ0IjoiYW5vbnltb3VzIn0.deadbeef" },
+      clientToolResults: [{ id: "tu_1", content: "x" }],
+    });
+    expect(events.some((e) => e.type === "error")).toBe(true);
+    expect(calls).toHaveLength(0);
+  });
+});

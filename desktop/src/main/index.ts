@@ -1,6 +1,7 @@
 import { app, BrowserWindow, shell } from "electron";
 import { join } from "node:path";
-import { isAuthUrl, resolveTargetUrl } from "./target";
+import { isAuthUrl, isTrustedSender, resolveTargetUrl } from "./target";
+import { registerFolderIpc } from "./folders";
 
 /**
  * Processo main: una finestra, navigazione esterna nel browser di sistema,
@@ -106,6 +107,12 @@ if (!gotLock) {
     if (!app.isDefaultProtocolClient(PROTOCOL)) {
       app.setAsDefaultProtocolClient(PROTOCOL);
     }
+    // Cartelle del computer collegate alla chat: solo il web app di
+    // AgentCloud (o il renderer locale) può usarle.
+    const web = targetUrl();
+    registerFolderIpc((url) =>
+      isTrustedSender(url, { webUrl: web, rendererUrl: process.env["ELECTRON_RENDERER_URL"] }),
+    );
     createWindow();
     app.on("activate", () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();

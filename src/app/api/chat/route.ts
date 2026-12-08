@@ -16,6 +16,16 @@ import {
   buildGithubRepoContext,
 } from "@/lib/agents/github-repo-tools";
 import {
+  LOCAL_FOLDER_TOOL_DEFINITIONS,
+  buildLocalFolderContext,
+  clientToolIndex,
+  clientToolRequests,
+  isValidResumeTarget,
+  parseLocalFolder,
+  readClientToolResults,
+  resolveResumedBatch,
+} from "@/lib/agents/local-folder-tools";
+import {
   buildApprovalToken,
   toolRequiresConfirmation,
   verifyApprovalToken,
@@ -89,6 +99,10 @@ import {
  * branch e pull request) e aggiunge il contesto del repository al prompt.
  * Le scritture chiedono la conferma all'utente, come in /api/agent/run.
  *
+ * `localFolder: { id, name, branch? }` è la cartella del computer collegata
+ * dall'app desktop: espone i tool `local_folder_*`, che esegue il client
+ * (evento `client_tool`, ripresa con `approval` + `clientToolResults`).
+ *
  * `approval: { token }` riprende una run ferma su una conferma: il token
  * firmato contiene il batch di tool approvato, il client non può cambiarlo.
  *
@@ -108,6 +122,8 @@ export async function POST(req: Request) {
       webSearch,
       reasoningEffort,
       githubRepo,
+      localFolder,
+      clientToolResults,
       approval,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
       // "chat" (la chat vera, con o senza agente).
@@ -143,6 +159,8 @@ export async function POST(req: Request) {
           }
         : null;
     const repoRef = linkedRepo?.owner && linkedRepo?.repo ? linkedRepo : null;
+    // Cartella del computer (app desktop): mai sulla demo della home.
+    const folderRef = isDemoSurface ? null : parseLocalFolder(localFolder);
 
     // La locale viene letta subito così la costruzione lenta del prompt di
     // piattaforma (query live sul DB) può avvenire in modo lazy dentro lo
@@ -422,6 +440,8 @@ export async function POST(req: Request) {
         // usare, altrimenti non li chiama mai.
         const repoContext = buildGithubRepoContext(repoRef);
         if (repoContext) systemPrompt = `${systemPrompt}\n\n${repoContext}`;
+        const folderContext = buildLocalFolderContext(folderRef);
+        if (folderContext) systemPrompt = `${systemPrompt}\n\n${folderContext}`;
         if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
 
         // Re-emette i delta di testo del provider una parola alla volta così
@@ -472,6 +492,9 @@ export async function POST(req: Request) {
           if (repoRef) {
             chatTools.push(...Object.values(GITHUB_REPO_TOOL_DEFINITIONS));
           }
+          if (folderRef) {
+            chatTools.push(...Object.values(LOCAL_FOLDER_TOOL_DEFINITIONS));
+          }
 
           const chatWithTools = async (messages: LLMMessage[]) => {
             try {
@@ -513,42 +536,46 @@ export async function POST(req: Request) {
           // la conferma non fosse mai esistita.
           if (approval?.token) {
             const pending = verifyApprovalToken(approval.token);
-            const confirmed = pending ? pending.u[pending.c] : undefined;
             if (
               !pending ||
               pending.t !== effectiveTenant ||
-              !confirmed ||
-              !needsConfirmation(confirmed.name)
+              !isValidResumeTarget(pending, needsConfirmation)
             ) {
               emitter.stop();
               send({ type: "error", message: streamErrorMessage });
               return;
             }
-            const results: LLMToolResult[] = [];
-            for (const use of pending.u) {
-              const startedAt = Date.now();
-              const content = await executeTool(
-                use.name,
-                use.input as Record<string, string>,
-                {
-                  userId,
-                  tenantId,
-                  files: undefined,
-                  ephemeral: isEphemeral,
-                  githubRepo: repoRef ?? undefined,
-                },
-              );
-              results.push({ id: use.id, content });
-              tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
-              if (!isEphemeral) {
-                logAudit("tool_exec", {
-                  tool: use.name,
-                  durationMs: Date.now() - startedAt,
-                  resultBytes: content.length,
-                  surface: "chat",
-                });
-              }
-            }
+            // Conferma: si eseguono i tool approvati. Pausa per il client: i
+            // tool locali prendono il risultato rimandato dall'app desktop.
+            const results: LLMToolResult[] = await resolveResumedBatch({
+              pending,
+              clientResults: readClientToolResults(clientToolResults, pending),
+              needsConfirmation,
+              execute: async (use) => {
+                const startedAt = Date.now();
+                const content = await executeTool(
+                  use.name,
+                  use.input as Record<string, string>,
+                  {
+                    userId,
+                    tenantId,
+                    files: undefined,
+                    ephemeral: isEphemeral,
+                    githubRepo: repoRef ?? undefined,
+                  },
+                );
+                tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
+                if (!isEphemeral) {
+                  logAudit("tool_exec", {
+                    tool: use.name,
+                    durationMs: Date.now() - startedAt,
+                    resultBytes: content.length,
+                    surface: "chat",
+                  });
+                }
+                return content;
+              },
+            });
             chatMessages = [
               ...chatMessages,
               { role: "assistant", content: pending.u },
@@ -567,6 +594,24 @@ export async function POST(req: Request) {
             // Scritture (es. su un file del repository GitHub): prima di
             // eseguire, l'utente conferma. Il token firmato contiene il batch
             // approvato, quindi il client non può cambiarne i parametri.
+            // Cartella locale: le operazioni le esegue l'app desktop. La run
+            // si ferma e riprende con i risultati (token firmato, `k: "client"`).
+            const localIndex = folderRef ? clientToolIndex(response.toolUses) : -1;
+            if (localIndex >= 0) {
+              const uses = response.toolUses.map((u) => ({ id: u.id, name: u.name, input: u.input }));
+              const token = buildApprovalToken({
+                t: effectiveTenant,
+                a: agentId || "chat",
+                u: uses,
+                c: localIndex,
+                k: "client",
+              });
+              send({ type: "client_tool", token, uses: clientToolRequests(uses) });
+              send({ type: "awaiting_client_tool" });
+              emitter.stop();
+              return;
+            }
+
             const confirmIndex = response.toolUses.findIndex((u) =>
               needsConfirmation(u.name),
             );

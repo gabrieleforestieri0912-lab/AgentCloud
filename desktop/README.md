@@ -24,7 +24,38 @@ Tutto ciò che un browser non può fare, e che vale la pena tenere:
 - **link esterni nel browser di sistema**: marketplace, integrazioni, documenti;
 - **anteprima file in sandbox**: `iframe sandbox="allow-scripts"` senza
   `allow-same-origin` (il web non lo fa);
+- **cartelle del computer collegate alla chat** (vedi sotto);
 - (Fase 2) tray, badge, notifiche native, auto-update, firma del codice.
+
+## Cartelle del computer
+
+Dal menu "+" della chat → **Cartella del computer** → *Collega una cartella…*
+si sceglie una cartella con il selettore di sistema. L'agente può poi
+elencarne i file, leggerli, cercare testo e scriverci (tool `local_folder_*`).
+Se la cartella è un repository git, il menu mostra il branch attuale.
+
+Il server non vede il disco, quindi le operazioni le esegue l'app:
+
+1. il modello chiama un tool `local_folder_*`; la route (`/api/chat` o
+   `/api/agent/run`) mette in pausa la run e manda `client_tool` con un token
+   firmato (`k: "client"`, vedi `src/lib/agents/local-folder-tools.ts`);
+2. la pagina chiama `window.agentcloud.folders.run(...)`; il main esegue
+   l'operazione (`src/main/folders.ts`, `src/main/folder-fs.ts`);
+3. la pagina riprende la run con `approval` + `clientToolResults`.
+
+Regole fisse, decise dal main e non dalla pagina:
+
+- la pagina conosce solo un **id opaco** e il nome della cartella, mai il
+  percorso; può aggiungere cartelle solo tramite il selettore di sistema;
+- nessun percorso esce dalla cartella (`..`, percorsi assoluti, link simbolici);
+- `.env`, chiavi private e `.git/` non si leggono né si scrivono;
+- **ogni scrittura chiede il permesso** con una finestra di sistema
+  (default: Rifiuta);
+- solo il web app di AgentCloud (o il renderer locale) può usare il ponte:
+  le chiamate da altri origin sono rifiutate (`isTrustedSender`).
+
+Il registro delle cartelle è in `linked-folders.json` nella cartella dati
+dell'app (`userData`).
 
 ## Configurazione
 
@@ -90,7 +121,8 @@ su macOS). Firma/notarizzazione e auto-update (`electron-updater`) sono Fase 2.
 ## Sicurezza
 
 - `contextIsolation` + `sandbox: true` + `nodeIntegration: false` nel renderer;
-  il preload espone solo `openExternal`, deep-link e versioni;
+  il preload espone solo `openExternal`, deep-link, versioni e le cartelle
+  collegate (con le regole descritte sopra);
 - CSP restrittiva nell'`index.html` del renderer nativo; i link esterni si
   aprono sempre nel browser di sistema, mai nella finestra;
 - anteprime HTML in `<iframe sandbox="allow-scripts">` senza `allow-same-origin`;
