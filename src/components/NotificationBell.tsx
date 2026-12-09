@@ -447,7 +447,7 @@ export default function NotificationBell({ className }: { className?: string } =
  >
  <Bell size={18} strokeWidth={1.75} />
  {badgeCount > 0 && (
- <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-[var(--ink)]">
+ <span className="absolute end-0 top-0 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-brand-500 px-1 text-[9px] font-semibold leading-none tabular-nums text-fixed-white ring-2 ring-[var(--surface)]">
  {badgeCount}
  </span>
  )}

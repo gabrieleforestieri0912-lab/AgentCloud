@@ -158,9 +158,7 @@ export default function ChatComposer({
  destra. Il disclaimer resta sotto la casella. */}
  <div
  aria-busy={isTyping}
- className={`o3d-panel rounded-[32px] border border-line px-5 sm:px-6 pb-4 pt-3.5 transition-colors ${
- isTyping ? "o3d-input-generating" : ""
- }`}
+ className="o3d-panel rounded-[32px] border border-line px-5 sm:px-6 pb-4 pt-3.5 transition-colors"
  >
  {/* Opzioni sopra l'input */}
  <div className="flex items-center gap-1 pb-1">

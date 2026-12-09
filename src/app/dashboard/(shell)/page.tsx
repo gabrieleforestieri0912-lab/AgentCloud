@@ -6,16 +6,12 @@ import { getShopifyConnection } from "@/lib/shopify/connections";
 import { getSessionUser } from "@/lib/supabase/server";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import {
- Activity,
  AlertCircle,
  CreditCard,
  Plus,
  Power,
 } from "lucide-react";
 import DashboardShell from "@/components/DashboardShell";
-import JourneyStepper from "@/components/JourneyStepper";
-import KillSwitch from "@/components/KillSwitch";
-import PlanBadge from "@/components/PlanBadge";
 import SetupReminder from "@/components/SetupReminder";
 import DashboardCharts from "@/components/DashboardCharts";
 import DashboardExportBar from "@/components/DashboardExportBar";
@@ -804,20 +800,12 @@ export default async function DashboardPage({
  <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <SetupReminder show={showSetupReminder} />
- <div className="mb-4 flex items-center justify-between"><JourneyStepper current={0} /><div className="flex items-center gap-2"><PlanBadge plan="Free" /><KillSwitch /></div></div>
- <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+ <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
  <div>
- <div className="mb-4 flex items-center gap-2">
- <Activity size={13} className="text-brand-400" />
- <span className="text-xs font-bold text-brand-400">
- {dict.dashboard.myAgents}
- </span>
- </div>
  <h1 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {greeting}
  </h1>
- <p className="mt-2 text-sm text-[var(--ink-faint)]">{email}</p>
- <p className="mt-2 max-w-2xl text-lg leading-8 text-[var(--ink-muted)]">
+ <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--ink-muted)]">
  {dict.dashboard.tagline}
  </p>
  </div>
@@ -825,7 +813,7 @@ export default async function DashboardPage({
  <div className="flex flex-wrap gap-3">
  <Link
  href="/agents"
- className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-fixed-white transition-colors hover:bg-brand-400"
  >
  <Plus size={16} />
  {dict.dashboard.installAgent}
