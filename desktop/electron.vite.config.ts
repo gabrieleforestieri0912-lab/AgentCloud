@@ -1,6 +1,7 @@
 import { defineConfig, externalizeDepsPlugin } from "electron-vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
+import { version } from "./package.json";
 
 export default defineConfig({
   main: {
@@ -12,6 +13,8 @@ export default defineConfig({
   },
   preload: {
     plugins: [externalizeDepsPlugin()],
+    // Nell'app pacchettizzata npm_package_version non esiste: la versione entra al build.
+    define: { __APP_VERSION__: JSON.stringify(version) },
     build: {
       outDir: "out/preload",
       rollupOptions: { input: { index: resolve(__dirname, "src/preload/index.ts") } },

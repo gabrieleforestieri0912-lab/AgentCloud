@@ -1,5 +1,7 @@
 import { contextBridge, ipcRenderer, shell } from "electron";
 
+declare const __APP_VERSION__: string;
+
 /**
  * Preload: ponte minimo e tipizzato tra la pagina e il main.
  * Niente secret: apertura link esterni, deep-link OAuth in ingresso e le
@@ -122,7 +124,7 @@ const api: DesktopApi = {
     run: (tool, input) => ipcRenderer.invoke("agentcloud:browser:run", tool, input) as Promise<string>,
   },
   versions: {
-    app: process.env["npm_package_version"] ?? "0.2.0",
+    app: __APP_VERSION__,
     electron: process.versions.electron ?? "",
     platform: process.platform,
   },

@@ -129,3 +129,43 @@ describe("/api/chat con una cartella del computer", () => {
     expect(calls).toHaveLength(0);
   });
 });
+
+describe("/api/chat con il browser dell'agente", () => {
+  it("offre i tool browser_ solo col pannello aperto e riprende col risultato", async () => {
+    script = [{ text: "Ciao", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
+    await post({ messages: [{ role: "user", content: "Ciao" }] });
+    expect(calls[0].tools?.some((t) => t.name.startsWith("browser_"))).toBe(false);
+
+    calls.length = 0;
+    script = [
+      {
+        text: "",
+        stopReason: "tool_use",
+        toolUses: [{ id: "tu_b", name: "browser_navigate", input: { url: "example.com" } }],
+        usage,
+      } as LLMResponse,
+    ];
+    const messages = [{ role: "user", content: "Apri example.com" }];
+    const first = await post({ messages, browser: true });
+    expect(calls[0].tools?.map((t) => t.name)).toEqual(
+      expect.arrayContaining(["browser_navigate", "browser_click", "browser_type", "browser_scroll", "browser_extract_content"]),
+    );
+    const pause = first.find((e) => e.type === "client_tool");
+    expect(pause?.uses).toEqual([{ id: "tu_b", name: "browser_navigate", input: { url: "example.com" } }]);
+
+    script = [{ text: "Aperta.", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
+    const second = await post({
+      messages,
+      browser: true,
+      approval: { token: pause?.token },
+      clientToolResults: [{ id: "tu_b", content: "URL: https://example.com/\nTitle: Example Domain" }],
+    });
+    const resumed = calls[1].messages;
+    expect(resumed[resumed.length - 1]).toEqual({
+      role: "user",
+      content: [{ id: "tu_b", content: "URL: https://example.com/\nTitle: Example Domain" }],
+    });
+    expect(second.filter((e) => e.type === "text").map((e) => e.content).join("")).toContain("Aperta.");
+    expect(second.filter((e) => e.type === "error")).toEqual([]);
+  });
+});
