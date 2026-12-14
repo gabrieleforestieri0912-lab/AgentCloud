@@ -14,6 +14,14 @@
 /brand/*
   Cache-Control: public, max-age=86400
 
+# Video di "Come funziona" e foto delle funzionalità: nomi fissi, quindi
+# niente immutable; un giorno di cache come i loghi.
+/how-it-works/*
+  Cache-Control: public, max-age=86400
+
+/feature-shots/*
+  Cache-Control: public, max-age=86400
+
 /agentcloud.png
   Cache-Control: public, max-age=604800
 

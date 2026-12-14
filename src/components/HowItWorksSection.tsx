@@ -5,82 +5,51 @@
  * Il blocco resta fermo al centro dello schermo mentre la pagina scorre
  * (track alto `steps × 70vh`, pannello `sticky`). In alto una barra orizzontale
  * si riempie da sinistra a destra con lo scroll, attraversando un nodo per
- * passo; sotto restano sempre in vista l'immagine del passo attivo, il suo
+ * passo; sotto restano sempre in vista il video del passo attivo, il suo
  * titolo e il suo testo.
  *
- * Le immagini si aggiungono senza toccare il codice: basta mettere i file in
- * `public/how-it-works/step-1.webp` … `step-4.webp` (uno per passo, nell'ordine
- * dei titoli). Finché il file manca, il riquadro mostra una miniatura di
- * interfaccia costruita qui sotto: la cornice non resta mai vuota.
+ * I video sono registrazioni del prodotto vero (dati di un negozio di prova)
+ * in `public/how-it-works/step-N.<it|en>.mp4`, con il fotogramma finale come
+ * poster `.webp`. Le altre lingue usano la versione inglese. Parte solo il
+ * video del passo attivo, e solo con la sezione in vista; con "riduci
+ * movimento" resta il poster e il video si avvia a mano dai controlli.
  */
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useInView,
+  useMotionValue,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
 } from "framer-motion";
-import {
-  Activity,
-  ArrowRight,
-  Calendar,
-  Check,
-  Mail,
-  ShoppingBag,
-  Users,
-  Zap,
-} from "lucide-react";
+import { Lock } from "lucide-react";
 import { reveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
-import {
-  AGENTS,
-  AVAILABLE_AGENTS,
-  localizeAgent,
-  formatAgentPriceRange,
-  type Agent,
-} from "@/lib/agents";
-import { formatPrice } from "@/lib/format";
-import AgentIcon from "./AgentIcon";
-import { demoCopy, type DemoCopy } from "@/lib/i18n/how-it-works-demo";
+import { AVAILABLE_AGENTS, formatAgentPriceRange } from "@/lib/agents";
 
-// Prodotti dell'esempio: nomi e prezzi non si traducono, sono il catalogo di
-// un negozio fittizio. `share` è la larghezza della barra proporzionale.
-const DEMO_PRODUCTS = [
-  { name: "Essential Hoodie", price: "€59", share: 100 },
-  { name: "Basic Tee", price: "€24", share: 62 },
-  { name: "Logo Cap", price: "€19", share: 38 },
-];
+// Pagina del prodotto mostrata in ogni video, nell'ordine dei passi: compare
+// nella barra dell'indirizzo della cornice.
+const STEP_PATHS = ["agents", "dashboard/connections", "chat", "dashboard"];
 
-// Agenti mostrati nella miniatura del primo passo: nomi dal catalogo, così
-// restano localizzati e coerenti con il marketplace.
-const PICK_SLUGS = [
-  "shopify-agent",
-  "order-shipping-manager",
-  "cart-recovery-agent",
-  "support-agent",
-];
+// Sul telefono la cornice è 4:5 e il video 16:10 la copre ingrandito ~2×:
+// questo è il punto orizzontale dove succede l'azione di ogni video (prime
+// schede del catalogo, scheda Gmail, chat, pannello dei risultati).
+const STEP_FOCUS = ["0%", "76%", "71%", "48%"];
 
-// Immagini dei passi: nomi fissi, così aggiungerle è un drop-in nel repo.
-const STEP_VISUALS = [
-  "/how-it-works/step-1.webp",
-  "/how-it-works/step-2.webp",
-  "/how-it-works/step-3.webp",
-  "/how-it-works/step-4.webp",
-];
+// Larghezza della cornice: piena sul telefono, mai oltre 56rem, e abbastanza
+// stretta da far stare video 16:10 + barra + testo nell'altezza dello schermo.
+const FRAME_WIDTH = "min(100%, 56rem, calc((100dvh - 23rem) * 1.6))";
 
 export default function HowItWorksSection() {
   const { dict, locale } = useLanguage();
   const hw = dict.howItWorks;
-  const demo = demoCopy(locale);
+  const media = locale === "it" ? "it" : "en";
   // Conteggi pubblici: solo gli agenti attivabili oggi. Il catalogo `AGENTS`
   // contiene anche le voci "in arrivo" e non va usato per i numeri mostrati.
   const categories = new Set(AVAILABLE_AGENTS.map((a) => a.category)).size;
   const total = hw.steps.length;
-  const pickAgents = PICK_SLUGS.map((slug) =>
-    AGENTS.find((agent) => agent.slug === slug),
-  )
-    .filter((agent): agent is Agent => Boolean(agent))
-    .map((agent) => localizeAgent(agent, locale));
 
   const trackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -89,33 +58,39 @@ export default function HowItWorksSection() {
   });
 
   const [active, setActive] = useState(0);
-  // Le immagini dei passi arrivano da `public/how-it-works/`. Finché il file
-  // non esiste (o non ha finito di caricare) mostriamo la miniatura qui sotto:
-  // niente icona di immagine rotta, la cornice non resta mai vuota.
-  const [loadedVisuals, setLoadedVisuals] = useState<Record<number, boolean>>({});
+  const inView = useInView(trackRef, { amount: 0.05 });
+  const reduceMotion = useReducedMotion();
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  // Avanzamento del video attivo: riempie la linea sotto la barra indirizzo.
+  const clipProgress = useMotionValue(0);
 
+  // Cambio passo: i video non attivi si fermano e ripartono da capo.
   useEffect(() => {
-    let cancelled = false;
-    const probes: HTMLImageElement[] = [];
-    for (let idx = 0; idx < total; idx += 1) {
-      const probe = new Image();
-      probe.onload = () => {
-        if (!cancelled) {
-          setLoadedVisuals((prev) =>
-            prev[idx] ? prev : { ...prev, [idx]: true },
-          );
-        }
-      };
-      probe.src = STEP_VISUALS[idx % STEP_VISUALS.length];
-      probes.push(probe);
+    videoRefs.current.forEach((video, idx) => {
+      if (!video || idx === active) return;
+      video.pause();
+      video.currentTime = 0;
+    });
+    clipProgress.set(0);
+  }, [active, clipProgress]);
+
+  // Il video attivo gira solo con la sezione in vista e senza "riduci movimento".
+  useEffect(() => {
+    const video = videoRefs.current[active];
+    if (!video || reduceMotion) return;
+    if (!inView) {
+      video.pause();
+      return;
     }
-    return () => {
-      cancelled = true;
-      probes.forEach((probe) => {
-        probe.onload = null;
-      });
+    video.play().catch(() => {});
+    let raf = 0;
+    const tick = () => {
+      if (video.duration) clipProgress.set(video.currentTime / video.duration);
+      raf = requestAnimationFrame(tick);
     };
-  }, [total]);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, inView, reduceMotion, clipProgress]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     // I nodi sono posizionati a `idx / (total - 1)`: il passo cambia nel
@@ -157,7 +132,10 @@ export default function HowItWorksSection() {
         <div className="sticky top-0 flex h-dvh items-center overflow-hidden pt-16 pb-4 sm:pb-6">
           <div className="mx-auto w-full max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
             {/* Barra orizzontale: si riempie da sinistra a destra con lo scroll. */}
-            <div className="relative mx-auto mb-8 w-full max-w-4xl px-4 sm:mb-10 sm:px-0">
+            <div
+              className="relative mx-auto mb-8 px-4 sm:mb-10 sm:px-0"
+              style={{ width: FRAME_WIDTH }}
+            >
               <div
                 aria-hidden
                 className="absolute left-4 right-4 top-2 h-[3px] -translate-y-1/2 rounded-full surface-tint-soft sm:left-0 sm:right-0"
@@ -213,36 +191,50 @@ export default function HowItWorksSection() {
               </ol>
             </div>
 
-            {/* Pannello: immagine, titolo e testo del passo attivo. */}
-            <div className="mx-auto max-w-4xl">
-              <div className="relative h-[clamp(170px,30vh,400px)] w-full overflow-hidden rounded-2xl border border-line bg-[var(--surface-raised)] shadow-xl shadow-black/20">
-                {hw.steps.map((s, idx) => (
-                  <div
-                    key={s.title}
-                    className={`absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-                      idx === active ? "opacity-100" : "opacity-0"
-                    }`}
-                  >
-                    <StepMock
-                      index={idx}
-                      title={s.title}
-                      demo={demo}
-                      result={hw.demoResult}
-                      agents={pickAgents}
-                    />
-                    {loadedVisuals[idx] && (
-                      // eslint-disable-next-line @next/next/no-img-element -- file aggiunti dall'utente in public/, non ottimizzabili a build time
-                      <img
-                        src={STEP_VISUALS[idx % STEP_VISUALS.length]}
-                        alt={s.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 h-full w-full object-cover"
+            {/* Pannello: video, titolo e testo del passo attivo. */}
+            <div className="mx-auto" style={{ width: FRAME_WIDTH }}>
+              <figure className="overflow-hidden rounded-xl border border-line bg-[var(--surface-raised)] shadow-xl shadow-black/10">
+                <div className="relative flex h-9 items-center gap-2 border-b border-line px-3.5 text-xs">
+                  <Lock size={12} aria-hidden className="shrink-0 text-[var(--ink-faint)]" />
+                  <p className="truncate">
+                    <span className="text-[var(--ink-faint)]">agentcloud.agency/</span>
+                    <span className="font-medium text-[var(--ink)]">{STEP_PATHS[active]}</span>
+                  </p>
+                  <motion.span
+                    aria-hidden
+                    className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brand-500"
+                    style={{ scaleX: clipProgress }}
+                  />
+                </div>
+                <div className="relative aspect-[4/5] max-h-[calc(100dvh-23rem)] w-full surface-base sm:aspect-[16/10] sm:max-h-none">
+                  {hw.steps.map((s, idx) => {
+                    const isActive = idx === active;
+                    const base = `/how-it-works/step-${idx + 1}.${media}`;
+                    return (
+                      <video
+                        key={s.title}
+                        ref={(el) => {
+                          videoRefs.current[idx] = el;
+                        }}
+                        src={`${base}.mp4`}
+                        poster={`${base}.webp`}
+                        aria-label={s.title}
+                        aria-hidden={!isActive}
+                        muted
+                        loop
+                        playsInline
+                        preload={isActive ? "auto" : "none"}
+                        controls={Boolean(reduceMotion) && isActive}
+                        tabIndex={isActive ? undefined : -1}
+                        style={{ objectPosition: `${STEP_FOCUS[idx]} top` }}
+                        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+                          isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                        }`}
                       />
-                    )}
-                  </div>
-                ))}
-              </div>
+                    );
+                  })}
+                </div>
+              </figure>
 
               <div className="relative mt-5 min-h-[7.5rem] sm:mt-6 sm:min-h-[6.5rem]">
                 {hw.steps.map((s, idx) => {
@@ -297,193 +289,5 @@ export default function HowItWorksSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-/** Cornice comune delle miniature: barra del titolo + area contenuto. */
-function StepMock({
-  index,
-  title,
-  demo,
-  result,
-  agents,
-}: {
-  index: number;
-  title: string;
-  demo: DemoCopy;
-  result: string;
-  agents: Agent[];
-}) {
-  return (
-    <div
-      aria-hidden
-      className="absolute inset-0 flex flex-col surface-base"
-    >
-      <div className="flex h-10 shrink-0 items-center gap-2 border-b border-line-hair px-4">
-        <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-        <p className="truncate text-[11px] font-semibold text-[var(--ink)]">{title}</p>
-      </div>
-      <div className="flex min-h-0 flex-1 items-center p-3 sm:p-5">
-        {index === 0 && <PickMock agents={agents} />}
-        {index === 1 && <ConnectMock />}
-        {index === 2 && <ChatMock demo={demo} result={result} />}
-        {index === 3 && <DashboardMock />}
-      </div>
-    </div>
-  );
-}
-
-function PickMock({ agents }: { agents: Agent[] }) {
-  return (
-    <div className="grid w-full grid-cols-2 gap-2.5">
-      {agents.map((agent, i) => {
-        const selected = i === 0;
-        return (
-          <div
-            key={agent.slug}
-            className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2.5 ${
-              selected
-                ? "border-brand-500/60 bg-brand-500/10"
-                : "border-line-hair surface-tint-faint"
-            }`}
-          >
-            <span
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-md ${
-                selected
-                  ? "bg-brand-500 text-white"
-                  : "surface-tint-muted text-neutral-400"
-              }`}
-            >
-              <AgentIcon icon={agent.icon} brand={agent.brand} size={15} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[11px] font-semibold text-[var(--ink)]">
-                {agent.shortName}
-              </span>
-              <span className="mt-0.5 block text-[10px] tabular-nums text-[var(--ink-muted)]">
-                {formatPrice(agent.priceCents / 100)}
-              </span>
-            </span>
-            {selected && (
-              <Check size={13} className="shrink-0 text-brand-300" />
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-const CONNECT_APPS = [
-  { name: "Shopify", Icon: ShoppingBag },
-  { name: "Gmail", Icon: Mail },
-  { name: "Google Calendar", Icon: Calendar },
-];
-
-function ConnectMock() {
-  return (
-    <div className="w-full space-y-2">
-      {CONNECT_APPS.map(({ name, Icon }) => (
-        <div
-          key={name}
-          className="flex items-center gap-2.5 rounded-lg border border-line-hair surface-tint-faint px-3 py-2.5"
-        >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md surface-tint-muted text-[var(--ink-quiet)]">
-            <Icon size={15} />
-          </span>
-          <span className="flex-1 truncate text-[11px] font-semibold text-[var(--ink)]">
-            {name}
-          </span>
-          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-400">
-            <Check size={11} />
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ChatMock({ demo, result }: { demo: DemoCopy; result: string }) {
-  return (
-    <div className="w-full space-y-3">
-      <div className="flex justify-end">
-        <p className="max-w-[88%] rounded-2xl rounded-br-sm bg-brand-500 px-3 py-1.5 text-[11px] leading-5 text-[var(--ink)]">
-          {demo.question}
-        </p>
-      </div>
-
-      <div>
-        <p className="text-[10px] font-medium text-[var(--ink-faint)]">
-          {demo.bestSellers}
-        </p>
-        <ul className="mt-1.5 divide-y divide-line-hair rounded-lg border border-line-hair">
-          {DEMO_PRODUCTS.map((product) => (
-            <li
-              key={product.name}
-              className="flex items-center gap-2 px-2.5 py-1.5"
-            >
-              <span className="flex-1 truncate text-[11px] font-semibold text-[var(--ink)]">
-                {product.name}
-              </span>
-              <span
-                aria-hidden
-                className="hidden h-1.5 w-14 overflow-hidden rounded-full surface-tint sm:block"
-              >
-                <span
-                  className="block h-full rounded-full bg-brand-400/70"
-                  style={{ width: `${product.share}%` }}
-                />
-              </span>
-              <span className="w-8 text-end text-[11px] tabular-nums text-[var(--ink-muted)]">
-                {product.price}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-2 hidden rounded-lg border border-line-hair surface-tint-faint px-2.5 py-2 sm:block">
-          <p className="text-[10px] leading-4 text-[var(--ink-muted)]">{result}</p>
-          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full surface-tint-muted px-2.5 py-1 text-[10px] font-semibold text-[var(--ink)]">
-            {demo.cart}
-            <ArrowRight size={10} />
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const STAT_ICONS = [
-  { Icon: Users, value: "4" },
-  { Icon: Activity, value: "128" },
-  { Icon: Zap, value: "1K" },
-];
-
-function DashboardMock() {
-  return (
-    <div className="w-full space-y-2.5">
-      <div className="grid grid-cols-3 gap-2">
-        {STAT_ICONS.map(({ Icon, value }, i) => (
-          <div
-            key={i}
-            className="rounded-lg border border-line-hair surface-tint-faint px-2.5 py-2.5"
-          >
-            <Icon size={13} className="text-brand-400" />
-            <p className="mt-2 text-base font-semibold tabular-nums text-[var(--ink)]">
-              {value}
-            </p>
-          </div>
-        ))}
-      </div>
-      <div className="flex h-20 items-end gap-1.5 rounded-lg border border-line-hair surface-tint-faint px-3 py-3 lg:h-24">
-        {[38, 62, 48, 74, 58, 88, 70].map((height, i) => (
-          <span
-            key={i}
-            className="flex-1 rounded-sm bg-brand-500/60"
-            style={{ height: `${height}%` }}
-          />
-        ))}
-      </div>
-    </div>
   );
 }
