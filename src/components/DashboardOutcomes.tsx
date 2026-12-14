@@ -93,7 +93,11 @@ export default function DashboardOutcomes({
         ) : (
           <p className="max-w-md text-base leading-7 text-[var(--ink-muted)]">{copy.savedNone}</p>
         )}
+        {/* Senza lavoro svolto "0 azioni su 0 richieste" non dice nulla. */}
+        {(hasWork || carts) && (
         <div className="mt-6 border-t border-line-hair pt-4">
+          {hasWork && (
+          <>
           <p className="text-sm font-semibold text-[var(--ink)]">
             {t(copy.actionsLine, {
               actions: fmt.format(outcomes.actions),
@@ -103,6 +107,8 @@ export default function DashboardOutcomes({
           <p className="mt-1 text-xs text-[var(--ink-faint)]">
             {t(copy.estimateNote, { perRun: MINUTES_PER_COMPLETED_RUN, perAction: MINUTES_PER_ACTION })}
           </p>
+          </>
+          )}
           {carts && (
             <p className="mt-3 flex items-start gap-2 text-sm font-semibold text-[var(--ink)]">
               <ShoppingCart size={16} className="mt-0.5 shrink-0 text-emerald-400" aria-hidden />
@@ -124,6 +130,7 @@ export default function DashboardOutcomes({
             </p>
           )}
         </div>
+        )}
       </div>
 
       <div className="grid gap-4">

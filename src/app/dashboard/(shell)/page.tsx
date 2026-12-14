@@ -588,8 +588,9 @@ export default async function DashboardPage({
  <DashboardSkills summary={skillsSummary} dict={skillsDict} />
  );
 
- // Grafici e costi
- sectionNodes.charts = (
+ // Grafici e costi: solo con attività reale. Un account nuovo vedeva
+ // quattro contatori a zero, due grafici vuoti e un export di niente.
+ if (totalRuns > 0) sectionNodes.charts = (
  <div>
  <DashboardCharts
  daily={dailyBuckets}
@@ -614,7 +615,7 @@ export default async function DashboardPage({
  );
 
  sectionNodes.agents = (
- <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+ <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
  <div className="@container min-w-0 rounded-lg border border-line-hair surface-glass-60 backdrop-blur-xl shadow-sm">
  <div className="border-b border-line-hair p-5">
  <h2 className="text-xl font-bold text-[var(--ink)]">
@@ -698,17 +699,11 @@ export default async function DashboardPage({
  <aside className="space-y-6">
  <GeneratedFilesPanel />
 
+ {installed.length > 0 && (
  <div className="rounded-lg border border-line-hair surface-raised p-5 shadow-sm">
  <h2 className="text-xl font-bold text-[var(--ink)]">
  {dict.dashboard.monthlyUsage}
  </h2>
- {installed.length === 0 ? (
- <p className="mt-4 text-sm leading-6 text-[var(--ink-muted)]">
- {dbAvailable
- ? dict.dashboard.usageEmpty
- : dict.dashboard.usageEmptyDesc}
- </p>
- ) : (
  <div className="mt-4 space-y-4">
  {(() => {
  const maxTokens = Math.max(1, ...installed.map((a) => a.tokens));
@@ -729,11 +724,11 @@ export default async function DashboardPage({
  });
  })()}
  </div>
- )}
  </div>
+ )}
 
- <div className="rounded-lg border border-line-hair bg-linear-to-br from-neutral-900 to-neutral-950 p-5 text-[var(--ink)] shadow-sm">
- <Power size={20} className="mb-4 text-purple-400" />
+ <div className="rounded-lg border border-line-hair surface-raised p-5 text-[var(--ink)] shadow-sm">
+ <Power size={20} className="mb-4 text-brand-500" />
  <h2 className="text-xl font-bold">{dict.dashboard.controlCenter}</h2>
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">
  {dict.dashboard.controlCenterDesc}
@@ -747,13 +742,14 @@ export default async function DashboardPage({
  <p className="text-xs font-bold text-[var(--ink-faint)]">
  {dict.dashboard.gettingStarted}
  </p>
- {dict.dashboard.gettingStartedSteps.map((label, i) => (
+ {/* L'ultimo passo ("guarda la dashboard") portava qui stessi. */}
+ {dict.dashboard.gettingStartedSteps.slice(0, 3).map((label, i) => (
  <Link
  key={label}
- href={i < 3 ? "/agents" : "/dashboard"}
+ href={i === 2 ? "/dashboard/connections" : "/agents"}
  className="flex items-center gap-3 rounded-lg surface-tint px-3.5 py-3 text-sm transition-colors hover:surface-tint-soft-hover"
  >
- <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-500/20 text-xs font-bold text-purple-400">
+ <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-xs font-bold text-brand-600">
  {i + 1}
  </span>
  <span className="text-[var(--ink-quiet)]">{label}</span>
@@ -797,10 +793,10 @@ export default async function DashboardPage({
 
  return (
  <DashboardShell email={email} account={accountIdentityFromUser(user)}>
- <section className="px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+ <section className="px-4 pb-16 pt-2 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <SetupReminder show={showSetupReminder} />
- <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+ <div className="mb-6 mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
  <div>
  <h1 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
  {greeting}

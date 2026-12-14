@@ -50,7 +50,7 @@ type ChatAttachPopupProps = {
 
 // Stesse classi delle righe del menu "+" (hover/focus nel sistema attuale).
 const ROW =
-  "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-[13px] text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400";
+  "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-[13px] text-[var(--ink)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400";
 const ICON = "flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]";
 const SECTION_TITLE = "px-3 pt-3 pb-1 text-xs font-semibold text-[var(--ink-quiet)]";
 const HINT = "px-3 pb-2 text-[13px] text-[var(--ink-faint)]";
@@ -127,7 +127,7 @@ export default function ChatAttachPopup({
   }
 
   return (
-    <div className="menu-panel w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden py-1">
+    <div className="menu-panel max-h-[var(--menu-max-h,24rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain py-1">
       <button type="button" autoFocus onClick={onPickComputer} className={ROW}>
         <span className={ICON}>
           <Upload size={15} />

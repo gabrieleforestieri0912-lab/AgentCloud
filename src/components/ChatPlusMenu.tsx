@@ -200,22 +200,28 @@ export async function captureScreenFile(): Promise<File> {
  }
 }
 
-function MenuPanel({
+const ROW =
+ "flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-40";
+const ICON = "flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]";
+
+/**
+ * Voci del menu. I sottomenu si aprono IN LINEA sotto la voce (fisarmonica):
+ * un pannello a comparsa a fianco veniva tagliato dal pannello stesso e
+ * restava invisibile, e un solo pannello che scorre sta sempre nello schermo.
+ */
+function MenuItems({
  items,
  onClose,
- depth = 0,
+ nested = false,
 }: {
  items: PlusMenuItem[];
  onClose: () => void;
- depth?: number;
+ nested?: boolean;
 }) {
  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
 
  return (
- <div
- className="menu-panel min-w-[15rem] max-w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden py-1"
- role="menu"
- >
+ <div role="menu" className={nested ? "ms-5 border-s border-line" : undefined}>
  {items.map((item) => {
  if (item.type === "toggle") {
  return (
@@ -228,13 +234,11 @@ function MenuPanel({
  item.onSelect();
  onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover"
+ className={ROW}
  >
- <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
- {item.icon}
- </span>
+ <span className={ICON}>{item.icon}</span>
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
- {item.checked && <Check size={14} className="shrink-0 text-brand-400" />}
+ {item.checked && <Check size={14} className="shrink-0 text-brand-500" />}
  </button>
  );
  }
@@ -242,34 +246,23 @@ function MenuPanel({
  if (item.type === "submenu") {
  const open = openSubmenu === item.id;
  return (
- <div key={item.id} className="relative">
+ <div key={item.id}>
  <button
  type="button"
  role="menuitem"
  aria-haspopup="menu"
  aria-expanded={open}
  onClick={() => setOpenSubmenu(open ? null : item.id)}
- onMouseEnter={() => setOpenSubmenu(item.id)}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover"
+ className={ROW}
  >
- <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
- {item.icon}
- </span>
+ <span className={ICON}>{item.icon}</span>
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
- <ChevronRight size={14} className="shrink-0 text-[var(--ink-faint)]" />
+ <ChevronRight
+ size={14}
+ className={`shrink-0 text-[var(--ink-faint)] transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
+ />
  </button>
- {open && (
- <div
- className={
- // Desktop: il sottomenu apre a fianco della voce. Su
- // schermi stretti spaccherebbe il viewport: diventa un
- // blocco in linea sotto la voce, dentro il pannello.
- "max-sm:static max-sm:mt-1 sm:absolute sm:left-full sm:top-0 sm:z-20 sm:ml-1"
- }
- >
- <MenuPanel items={item.items} onClose={onClose} depth={depth + 1} />
- </div>
- )}
+ {open && <MenuItems items={item.items} onClose={onClose} nested />}
  </div>
  );
  }
@@ -284,11 +277,9 @@ function MenuPanel({
  item.onSelect();
  if (!item.keepOpen) onClose();
  }}
- className="flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-40"
+ className={ROW}
  >
- <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
- {item.icon}
- </span>
+ <span className={ICON}>{item.icon}</span>
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
  {item.hint && (
  <span className="shrink-0 text-[11px] text-[var(--ink-faint)]">{item.hint}</span>
@@ -298,6 +289,27 @@ function MenuPanel({
  })}
  </div>
  );
+}
+
+/** Altezza della barra in alto della chat: il menu non ci deve finire sotto. */
+const TOP_BAR = 72;
+const GAP = 8;
+
+type Placement = { dir: "up" | "down"; maxHeight: number };
+
+/**
+ * Sceglie se aprire il menu sopra o sotto il "+": sopra quando c'è posto
+ * (chat con messaggi, input in fondo), sotto quando l'input sta in alto
+ * (chat vuota). L'altezza massima è lo spazio disponibile: oltre, scorre.
+ */
+function placementFor(anchor: HTMLElement | null): Placement {
+ if (!anchor || typeof window === "undefined") return { dir: "up", maxHeight: 420 };
+ const rect = anchor.getBoundingClientRect();
+ const above = rect.top - TOP_BAR - GAP;
+ const below = window.innerHeight - rect.bottom - GAP * 2;
+ return above >= 360 || above >= below
+ ? { dir: "up", maxHeight: Math.max(160, above) }
+ : { dir: "down", maxHeight: Math.max(160, below) };
 }
 
 export default function ChatPlusMenu({
@@ -323,6 +335,7 @@ export default function ChatPlusMenu({
  onToggleWebSearch,
 }: ChatPlusMenuProps) {
  const [open, setOpen] = useState(false);
+ const [placement, setPlacement] = useState<Placement>({ dir: "up", maxHeight: 420 });
  // Il popup allegati sostituisce il menu dentro lo stesso contenitore.
  const [attachOpen, setAttachOpen] = useState(false);
  const [notice, setNotice] = useState<string | null>(null);
@@ -342,6 +355,11 @@ export default function ChatPlusMenu({
  } | null>(null);
  const rootRef = useRef<HTMLDivElement>(null);
  const fileInputRef = useRef<HTMLInputElement>(null);
+
+ const openMenu = useCallback(() => {
+ setPlacement(placementFor(rootRef.current));
+ setOpen(true);
+ }, []);
 
  const openFilePicker = useCallback(() => {
  fileInputRef.current?.click();
@@ -379,12 +397,12 @@ export default function ChatPlusMenu({
  const target = e.target as HTMLElement | null;
  if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
  e.preventDefault();
- setOpen(true);
+ openMenu();
  setAttachOpen(true);
  };
  document.addEventListener("keydown", onKey);
  return () => document.removeEventListener("keydown", onKey);
- }, []);
+ }, [openMenu]);
 
  // Dati caricati pigramente: solo quando il ramo del menu viene aperto.
  useEffect(() => {
@@ -828,7 +846,7 @@ export default function ChatPlusMenu({
  <button
  type="button"
  disabled={disabled}
- onClick={() => (open ? close() : setOpen(true))}
+ onClick={() => (open ? close() : openMenu())}
  aria-label={labels.aria}
  title={labels.aria}
  aria-haspopup="menu"
@@ -839,7 +857,13 @@ export default function ChatPlusMenu({
  </button>
 
  {open && (
- <div className="absolute bottom-full start-0 z-header mb-2 max-w-[calc(100vw-2rem)]">
+ <div
+ className={`absolute start-0 z-dropdown max-w-[calc(100vw-2rem)] ${
+ placement.dir === "up" ? "bottom-full mb-2" : "top-full mt-2"
+ }`}
+ // Letta dai pannelli (menu, allegati, repository) come altezza massima.
+ style={{ "--menu-max-h": `${placement.maxHeight}px` } as React.CSSProperties}
+ >
  {attachOpen ? (
  <ChatAttachPopup
  labels={attachLabels}
@@ -856,7 +880,7 @@ export default function ChatPlusMenu({
  ) : repoFormOpen ? (
  // Il form SOSTITUISCE il menu: metterli insieme spingerebbe il
  // menu fuori dal viewport (il contenitore cresce verso l'alto).
- <div className="menu-panel w-[min(20rem,calc(100vw-2rem))] p-3">
+ <div className="menu-panel max-h-[var(--menu-max-h)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto p-3">
  <label className="mb-2 block text-[12px] font-semibold text-[var(--ink)]">
  {labels.linkRepoTitle}
  </label>
@@ -950,7 +974,9 @@ export default function ChatPlusMenu({
  </div>
  </div>
  ) : (
- <MenuPanel items={items} onClose={close} />
+ <div className="menu-panel max-h-[var(--menu-max-h)] w-[min(17rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain py-1">
+ <MenuItems items={items} onClose={close} />
+ </div>
  )}
  {notice && <p className="mt-2 w-[min(20rem,calc(100vw-2rem))] text-[11px] text-amber-400">{notice}</p>}
  </div>

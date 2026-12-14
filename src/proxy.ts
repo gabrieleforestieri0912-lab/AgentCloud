@@ -165,15 +165,15 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
       const resolved = await resolveSession(request);
       res = resolved.response;
 
-      // ─── Utente autenticato sulla landing: dritto alla chat ───
+      // ─── Utente autenticato sulla landing: dritto alla dashboard ───
       // La vetrina resta pubblica per i motori di ricerca e per chi non ha
       // account (nessun redirect a /login), ma chi è già dentro non ha
-      // motivo di rileggerla: digitando "/" finisce dove lavora davvero.
-      // Solo la home esatta: le altre pagine pubbliche restano consultabili.
-      // Il vecchio /pricing viene reindirizzato alla landing in next.config.
+      // motivo di rileggerla: digitando "/" entra nella dashboard, come
+      // dopo il login. Solo la home esatta: le altre pagine pubbliche
+      // restano consultabili. Il vecchio /pricing va alla landing in next.config.
       if (resolved.user && pathname === "/") {
         const url = request.nextUrl.clone();
-        url.pathname = "/chat";
+        url.pathname = "/dashboard";
         url.search = "";
         url.hash = "";
         const redirectRes = NextResponse.redirect(url);

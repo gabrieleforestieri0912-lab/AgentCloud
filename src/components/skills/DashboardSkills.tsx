@@ -86,6 +86,9 @@ export default function DashboardSkills({
  <Sparkles size={18} className="text-brand-400" />
  {dict.dashboardTitle}
  </h2>
+ {/* Contatori e link solo con skill installate: da vuoto c'è già il
+ bottone nel corpo, e "0 attivazioni · 0%" non dice nulla. */}
+ {items.length > 0 && (
  <div className="flex items-center gap-4">
  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-muted)]">
  <Activity size={12} />
@@ -102,6 +105,7 @@ export default function DashboardSkills({
  {dict.browseSkills}
  </Link>
  </div>
+ )}
  </div>
 
  {error && (

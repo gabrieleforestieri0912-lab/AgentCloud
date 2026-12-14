@@ -300,7 +300,7 @@ export default function OnboardingClient({
     } catch {
       // Cookie non scritto: il guard riporta a /onboarding, niente di peggio.
     }
-    router.push(returnTo || "/chat");
+    router.push(returnTo || "/dashboard");
   }
 
   function updateAnswers(patch: OnboardingAnswers) {
