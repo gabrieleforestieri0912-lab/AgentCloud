@@ -3,9 +3,10 @@ import { spawn, type IPty } from "@lydell/node-pty";
 import { randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import { basename } from "node:path";
-import { ask, italian as it } from "./approvals";
+import { cancelApprovals, decide, deniedMessage, italian as it } from "./approvals";
+import { maskSecrets, secretEnv } from "./env-vault";
 import { linkedFolderPath } from "./folders";
-import { classifyCommand, cleanOutput, completionMarker, findCompletion } from "./terminal-policy";
+import { classifyCommand, cleanOutput, completionMarker, dangerousReason, findCompletion } from "./terminal-policy";
 
 /**
  * Terminali veri (PTY) condivisi tra utente e agente. La pagina disegna
@@ -13,9 +14,11 @@ import { classifyCommand, cleanOutput, completionMarker, findCompletion } from "
  * `terminal_read_output`. Ogni sessione è una shell persistente: cwd e
  * variabili restano tra un comando e l'altro.
  *
- * L'agente esegue senza chiedere solo i comandi di sola lettura
- * (terminal-policy); per tutto il resto serve un "Consenti" nella finestra
- * di sistema. Quello che l'utente digita a mano non passa da nessun filtro.
+ * Ogni comando dell'agente passa dal motore dei permessi (policy.ts): in
+ * base alla modalità e alle regole parte subito, chiede (card in chat, o
+ * finestra di sistema per quelli distruttivi) o è bloccato. Le variabili del
+ * vault cifrato entrano nella shell ma non nell'output restituito al modello.
+ * Quello che l'utente digita a mano non passa da nessun filtro.
  */
 
 type Session = {
@@ -27,6 +30,8 @@ type Session = {
   /** Caratteri già scartati dall'inizio del buffer (per gli indici assoluti). */
   dropped: number;
   exited: boolean;
+  /** Valori del vault iniettati nella shell: da mascherare nell'output per il modello. */
+  secrets: Record<string, string>;
   /** Comando dell'agente in corso: finisce quando compare il marcatore. */
   running: { nonce: string; from: number; done?: (code: number | null) => void } | null;
 };
@@ -64,13 +69,14 @@ async function createSession(owner: string, folderId: unknown): Promise<Session>
     throw new Error(`Too many terminals open (max ${MAX_SESSIONS}). Close one first.`);
   }
   const cwd = (await linkedFolderPath(folderId)) ?? homedir();
+  const secrets = await secretEnv(typeof folderId === "string" ? folderId : null);
   const { file, args } = shell();
   const pty = spawn(file, args, {
     name: "xterm-256color",
     cols: 100,
     rows: 30,
     cwd,
-    env: { ...process.env, TERM: "xterm-256color" } as Record<string, string>,
+    env: { ...process.env, ...secrets, TERM: "xterm-256color" } as Record<string, string>,
   });
   const session: Session = {
     id: `t${randomBytes(3).toString("hex")}`,
@@ -80,6 +86,7 @@ async function createSession(owner: string, folderId: unknown): Promise<Session>
     buffer: "",
     dropped: 0,
     exited: false,
+    secrets,
     running: null,
   };
   pty.onData((data) => {
@@ -146,10 +153,17 @@ async function exec(input: Record<string, unknown>, agent: string, folderId: unk
   if (command.length > 4000 || /[\r\n]/.test(command)) return "Error: send one command line (max 4000 characters).";
 
   const verdict = classifyCommand(command);
-  if (!verdict.safe) {
-    const ok = await ask(it() ? "Eseguire questo comando?" : "Run this command?", `${command}\n\n${verdict.reason}`, agent);
-    if (!ok) return `The user blocked this command (${verdict.reason}). Do not retry it; tell the user or find another way.`;
-  }
+  const folder = typeof folderId === "string" ? folderId : null;
+  const decision = await decide(
+    { kind: "command", folderId: folder, command, readOnly: verdict.safe, danger: dangerousReason(command) },
+    agent,
+    {
+      title: it() ? "Eseguire questo comando?" : "Run this command?",
+      detail: verdict.safe ? "" : verdict.reason,
+      preview: { kind: "command", text: command },
+    },
+  );
+  if (!decision.allowed) return deniedMessage(`run \`${command.slice(0, 200)}\``, decision.feedback);
 
   const session = await sessionFor(input, agent, folderId);
   if (session.running) {
@@ -164,7 +178,7 @@ async function exec(input: Record<string, unknown>, agent: string, folderId: unk
   if (background) {
     session.pty.write(`${command}\r`);
     await new Promise((r) => setTimeout(r, 1500));
-    return `${header}\nStarted without waiting. First output:\n${tail(cleanOutput(since(session, from)))}`;
+    return `${header}\nStarted without waiting. First output:\n${tail(maskSecrets(cleanOutput(since(session, from)), session.secrets))}`;
   }
 
   const code = await new Promise<number | null | "timeout">((resolve) => {
@@ -185,7 +199,7 @@ async function exec(input: Record<string, unknown>, agent: string, folderId: unk
     session.pty.write(`${command}${completionMarker(nonce, POWERSHELL)}\r`);
   });
 
-  const output = tail(cleanOutput(since(session, from)));
+  const output = tail(maskSecrets(cleanOutput(since(session, from)), session.secrets));
   if (code === "timeout") {
     return `${header}\nStill running after ${timeoutMs / 1000}s. Output so far:\n${output}\nUse terminal_read_output to follow it.`;
   }
@@ -198,7 +212,7 @@ function readOutput(input: Record<string, unknown>, agent: string): string {
   const s = find(id);
   if (!s) return "Error: no such terminal session. Open one with terminal_exec.";
   const lines = Math.min(500, Math.max(1, Number(input.lines) || 100));
-  const text = cleanOutput(s.buffer).split("\n").slice(-lines).join("\n");
+  const text = maskSecrets(cleanOutput(s.buffer), s.secrets).split("\n").slice(-lines).join("\n");
   return `Session: ${s.id}${s.running ? " (a command is still running)" : ""}${s.exited ? " (ended)" : ""}\n${tail(text)}`;
 }
 
@@ -251,6 +265,7 @@ export function registerTerminalIpc(isTrustedSender: (url: string) => boolean): 
     if (s && !s.exited && c > 1 && r > 1) s.pty.resize(Math.min(c, 500), Math.min(r, 200));
   });
   handle("stop", (id) => {
+    if (!id) cancelApprovals();
     for (const s of id ? sessions.filter((x) => x.id === id) : sessions) if (s.running) interrupt(s);
   });
   handle("close", (id) => {

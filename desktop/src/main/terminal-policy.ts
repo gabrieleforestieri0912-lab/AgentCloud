@@ -61,6 +61,15 @@ function segmentIsReadOnly(segment: string): boolean {
   return TOOL_INFO.test(segment.trim()) || PACKAGE_READ_ONLY.test(segment.trim());
 }
 
+/** Motivo se il comando è distruttivo o di sistema (rm, sudo, git push…), altrimenti null. */
+export function dangerousReason(raw: string): string | null {
+  const command = raw.trim();
+  for (const [pattern, reason] of DANGEROUS) {
+    if (pattern.test(command)) return reason;
+  }
+  return null;
+}
+
 export function classifyCommand(raw: string): CommandVerdict {
   const command = raw.trim();
   if (!command) return { safe: false, reason: "empty command" };

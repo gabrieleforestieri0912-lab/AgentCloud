@@ -58,7 +58,6 @@ export type ChatComposerProps = {
  inputRef: React.RefObject<HTMLTextAreaElement | null>;
  isAuthenticated: boolean;
  isTyping: boolean;
- isVoiceMode: boolean;
  landingStart: boolean;
  latestAssistantFileChanges: ChatFileChange[];
  linkGithubRepo: (owner: string, repo: string, branch?: string) => void;
@@ -71,7 +70,6 @@ export type ChatComposerProps = {
  selectGithubRepo: (repo: GithubRepoLink) => void;
  selectedAgentSlugs: string[];
  setInput: React.Dispatch<React.SetStateAction<string>>;
- setIsVoiceMode: React.Dispatch<React.SetStateAction<boolean>>;
  setReasoningEffort: React.Dispatch<React.SetStateAction<"shallow" | "light" | "medium" | "high" | "max">>;
  setWebSearchEnabled: React.Dispatch<React.SetStateAction<boolean>>;
  stopStreaming: (convId: string) => void;
@@ -104,7 +102,6 @@ export default function ChatComposer({
  inputRef,
  isAuthenticated,
  isTyping,
- isVoiceMode,
  landingStart,
  latestAssistantFileChanges,
  linkGithubRepo,
@@ -116,7 +113,6 @@ export default function ChatComposer({
  selectGithubRepo,
  selectedAgentSlugs,
  setInput,
- setIsVoiceMode,
  setReasoningEffort,
  setWebSearchEnabled,
  stopStreaming,
@@ -200,7 +196,7 @@ export default function ChatComposer({
  >
  <Slash size={15} strokeWidth={2.25} />
  </button>
- <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev ? " " : "") + text)} onVoiceModeToggle={setIsVoiceMode} disabled={isTyping || !activeId} isVoiceMode={isVoiceMode} />
+ <VoiceInput onTranscript={(text) => setInput((prev) => prev + (prev && !prev.endsWith(" ") ? " " : "") + text)} />
  <ChatModelPicker
   agents={chatAgentCatalog}
   availableAgentSlugs={availableAgents.map((agent) => agent.slug)}

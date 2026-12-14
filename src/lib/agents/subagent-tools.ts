@@ -18,7 +18,7 @@ export function isSubagentTool(name: string): name is SubagentToolName {
 }
 
 /** Gruppi di tool che un sotto-agente può ricevere (sempre un sottoinsieme di quelli attivi). */
-export const SUBAGENT_TOOL_GROUPS = ["web_search", "scrape_page", "browser", "terminal", "local_folder", "github_repo"] as const;
+export const SUBAGENT_TOOL_GROUPS = ["web_search", "scrape_page", "browser", "terminal", "local_folder", "github_repo", "mcp"] as const;
 
 export const SUBAGENT_TOOL_DEFINITIONS: Record<SubagentToolName, LLMTool> = {
   spawn_subagent: {
@@ -80,5 +80,8 @@ export function buildSubagentRoleDirective(): string {
 export function filterToolsByGroups<T extends { name: string }>(tools: T[], groups: unknown): T[] {
   if (!Array.isArray(groups)) return tools;
   const allowed = groups.filter((g): g is string => typeof g === "string");
-  return tools.filter((t) => allowed.some((g) => t.name === g || t.name.startsWith(`${g}_`)));
+  // "mcp": connettori remoti (`mcp__…`) e server locali (`mcpl__…`).
+  return tools.filter((t) =>
+    allowed.some((g) => t.name === g || t.name.startsWith(`${g}_`) || (g === "mcp" && t.name.startsWith("mcpl__"))),
+  );
 }

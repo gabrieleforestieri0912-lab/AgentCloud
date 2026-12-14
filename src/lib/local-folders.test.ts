@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { localFolderPayload, parseClientToolEvent, runClientTools } from "./local-folders";
+import { getArtifacts, resetArtifactsForTests } from "./workspace/artifacts";
 import type { DesktopBrowserBridge, DesktopFoldersBridge, DesktopTerminalBridge } from "@/types/desktop";
 
 describe("parseClientToolEvent", () => {
@@ -40,7 +41,7 @@ describe("runClientTools", () => {
       ],
       { folders: bridge, folder },
     );
-    expect(run).toHaveBeenCalledWith("abc123def", "local_folder_read_file", { path: "a" });
+    expect(run).toHaveBeenCalledWith("abc123def", "local_folder_read_file", { path: "a" }, "main");
     expect(results).toEqual([
       { id: "1", content: "ok local_folder_read_file" },
       { id: "2", content: "Error: the desktop app could not run this operation." },
@@ -111,5 +112,38 @@ describe("localFolderPayload", () => {
   it("manda id, nome e branch (solo se c'è)", () => {
     expect(localFolderPayload(null)).toBeUndefined();
     expect(localFolderPayload({ id: "abc123def", name: "shop", branch: null })).toEqual({ id: "abc123def", name: "shop" });
+  });
+});
+
+describe("runClientTools: MCP locale e artefatti", () => {
+  it("manda i tool mcpl__ al desktop e registra i file scritti come artefatti versionati", async () => {
+    resetArtifactsForTests();
+    const mcp = { run: vi.fn(async () => "rows: 3") };
+    const run = vi.fn(async (_id: string, tool: string, input: Record<string, unknown>) =>
+      tool === "local_folder_read_file" ? "const a = 2;\n" : `File updated: ${String(input.path)} (12 bytes) in the sandbox copy (the user applies it to the folder).`,
+    );
+    const folders = { run } as unknown as DesktopFoldersBridge;
+    const folder = { id: "f1", name: "app", branch: null };
+    const results = await runClientTools(
+      [
+        { id: "1", name: "mcpl__db_ab12__query", input: { sql: "select 1" } },
+        { id: "2", name: "local_folder_write_file", input: { path: "src/a.ts", content: "const a = 1;\n" } },
+        { id: "3", name: "local_folder_apply_diff", input: { path: "src/a.ts", edits: [] } },
+      ],
+      { folders, folder, mcp: mcp as never, agent: "sa2" },
+    );
+    expect(mcp.run).toHaveBeenCalledWith("mcpl__db_ab12__query", { sql: "select 1" }, "sa2", "f1");
+    expect(results[0].content).toBe("rows: 3");
+    const [artifact] = getArtifacts();
+    expect(artifact).toMatchObject({ key: "file:f1:src/a.ts", path: "src/a.ts", sandbox: true });
+    expect(artifact.versions.map((v) => [v.version, v.content, v.agent])).toEqual([
+      [1, "const a = 1;\n", "sa2"],
+      [2, "const a = 2;\n", "sa2"],
+    ]);
+  });
+
+  it("senza desktop i tool MCP locali rispondono al modello", async () => {
+    const [r] = await runClientTools([{ id: "1", name: "mcpl__x__y", input: {} }], {});
+    expect(r.content).toMatch(/only available in the desktop app/);
   });
 });

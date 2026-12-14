@@ -1,6 +1,6 @@
 {
   "name": "agentcloud-desktop",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "AgentCloud Desktop — chat con gli agenti AI dal tuo computer (Electron + TypeScript, come Claude Desktop)",
   "main": "out/main/index.js",
   "author": "AgentCloud Team <support@agentcloud.agency>",
@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@lydell/node-pty": "1.2.0-beta.18",
+    "@modelcontextprotocol/sdk": "1.32.1",
     "@supabase/supabase-js": "^2.47.0",
     "dompurify": "^3.2.4",
     "marked": "^16.2.0",

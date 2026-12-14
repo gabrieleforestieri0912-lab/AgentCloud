@@ -20,6 +20,7 @@ import { useCart } from "./CartProvider";
 import { createClient } from "@/lib/supabase/client";
 import { avatarThumbnail } from "@/lib/avatar";
 import type { Session } from "@supabase/supabase-js";
+import AvatarImg from "@/components/AvatarImg";
 
 type MobileNavProps = {
  marketplaceAgents?: Agent[];
@@ -474,13 +475,10 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <>
  {/* User info */}
  <div className="flex items-center gap-3 rounded-xl border border-line-hair surface-tint-faint p-3">
- <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 text-xs font-bold text-brand-300 shrink-0 overflow-hidden ring-2 ring-white/[0.06]">
- {avatarUrl ? (
- <img src={avatarUrl} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")} />
- ) : userInitials ? (
- userInitials
- ) : (
- "?"
+ <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 text-xs font-bold text-brand-300 shrink-0 overflow-hidden ring-2 ring-white/[0.06]">
+ {userInitials || "?"}
+ {avatarUrl && (
+ <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover" />
  )}
  </div>
  <div className="min-w-0 flex-1">

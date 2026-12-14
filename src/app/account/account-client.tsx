@@ -11,6 +11,7 @@ import { useAccountSession } from "@/lib/use-account-session";
 import { t } from "@/lib/i18n/interpolate";
 import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";
 import { User, Mail, Shield, CreditCard, Plug, Trash2, LogOut, CheckCircle2, AlertCircle, Save, Unplug, Loader2 } from "lucide-react";
+import AvatarImg from "@/components/AvatarImg";
 
 export default function AccountClient({
  initialEmail,
@@ -154,14 +155,7 @@ export default function AccountClient({
  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-500/15 text-brand-300 text-lg font-bold">
  <span>{initials}</span>
  {avatarUrl && (
- // eslint-disable-next-line @next/next/no-img-element
- <img
- src={avatarUrl}
- alt=""
- referrerPolicy="no-referrer"
- className="absolute inset-0 h-full w-full object-cover"
- onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
- />
+ <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover" />
  )}
  </div>
  <div className="flex-1">

@@ -19,6 +19,7 @@ import { isReasoningEffort } from "@/lib/llm/reasoning";
 import type { LLMMessage, LLMResponse, LLMTool, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
 import { TOOL_DEFINITIONS, executeTool } from "@/lib/agents/tools";
+import { loadMcpToolsForTenant, toLlmTools } from "@/lib/mcp/tools";
 import {
   GITHUB_REPO_TOOL_DEFINITIONS,
   buildGithubRepoContext,
@@ -26,6 +27,8 @@ import {
 import {
   LOCAL_FOLDER_TOOL_DEFINITIONS,
   buildLocalFolderContext,
+  buildProjectInstructions,
+  parseLocalMcpTools,
   clientToolIndex,
   clientToolRequests,
   isValidResumeTarget,
@@ -140,6 +143,10 @@ export async function POST(req: Request) {
       // Questa richiesta È un sotto-agente: niente spawn, gruppi di tool ammessi.
       subagent,
       toolsAllowed,
+      // Cartella collegata: AGENTS.md/CLAUDE.md letto dal desktop, e tool dei
+      // server MCP locali (stdio) dell'app.
+      projectInstructions,
+      localMcpTools,
       clientToolResults,
       approval,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
@@ -304,8 +311,17 @@ export async function POST(req: Request) {
       replyLanguage(locale, lastUserText(conversationMessages)),
     );
     const toneBlock = toneDirective(assistantPrefs.tone);
+    // Connettori MCP remoti collegati dall'utente (Ambiente & Connettori):
+    // solo i tool abilitati; quelli che scrivono chiedono conferma.
+    const mcpCatalog =
+      !isDemoSurface && userId !== "anonymous"
+        ? await loadMcpToolsForTenant(userId).catch(() => null)
+        : null;
+    const remoteMcpTools = mcpCatalog ? toLlmTools(mcpCatalog) : [];
+    const localMcp = isDemoSurface ? [] : parseLocalMcpTools(localMcpTools);
     const needsConfirmation = (toolName: string): boolean =>
       toolRequiresConfirmation(toolName) ||
+      Boolean(mcpCatalog?.writeToolNames.has(toolName)) ||
       ruleRequiresConfirmation(toolName, assistantPrefs.confirm);
 
     // Override esplicito solo dalla hero (provider: "xt"); tutto il resto
@@ -464,6 +480,8 @@ export async function POST(req: Request) {
         if (repoContext) systemPrompt = `${systemPrompt}\n\n${repoContext}`;
         const folderContext = buildLocalFolderContext(folderRef);
         if (folderContext) systemPrompt = `${systemPrompt}\n\n${folderContext}`;
+        const instructions = buildProjectInstructions(projectInstructions, folderRef);
+        if (instructions) systemPrompt = `${systemPrompt}\n\n${instructions}`;
         const browserContext = buildBrowserContext(browserOn);
         if (browserContext) systemPrompt = `${systemPrompt}\n\n${browserContext}`;
         const terminalContext = buildTerminalContext(terminalOn);
@@ -533,6 +551,7 @@ export async function POST(req: Request) {
           if (subagentsOn) {
             chatTools.push(...Object.values(SUBAGENT_TOOL_DEFINITIONS));
           }
+          chatTools.push(...localMcp, ...remoteMcpTools);
           // Un sotto-agente può solo restringere i tool, mai aggiungerne.
           if (isSubagent) chatTools = filterToolsByGroups(chatTools, toolsAllowed);
 
@@ -637,7 +656,9 @@ export async function POST(req: Request) {
             // Cartella locale: le operazioni le esegue l'app desktop. La run
             // si ferma e riprende con i risultati (token firmato, `k: "client"`).
             const localIndex =
-              folderRef || browserOn || terminalOn || subagentsOn ? clientToolIndex(response.toolUses) : -1;
+              folderRef || browserOn || terminalOn || subagentsOn || localMcp.length > 0
+                ? clientToolIndex(response.toolUses)
+                : -1;
             if (localIndex >= 0) {
               const uses = response.toolUses.map((u) => ({ id: u.id, name: u.name, input: u.input }));
               const token = buildApprovalToken({

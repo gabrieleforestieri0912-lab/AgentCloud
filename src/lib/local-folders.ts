@@ -11,11 +11,13 @@
  * risultati (vedi `src/lib/agents/local-folder-tools.ts`).
  */
 
-import { isClientTool } from "@/lib/agents/local-folder-tools";
+import { isClientTool, isLocalMcpTool } from "@/lib/agents/local-folder-tools";
+import { recordArtifact } from "@/lib/workspace/artifacts";
 import type {
   DesktopBrowserBridge,
   DesktopFoldersBridge,
   DesktopLinkedFolder,
+  DesktopMcpBridge,
   DesktopTerminalBridge,
 } from "@/types/desktop";
 
@@ -43,6 +45,13 @@ export function desktopTerminal(): DesktopTerminalBridge | null {
   if (typeof window === "undefined") return null;
   const terminal = window.agentcloud?.terminal;
   return terminal && typeof terminal.run === "function" ? terminal : null;
+}
+
+/** I server MCP locali dell'app desktop, se la versione li supporta. */
+export function desktopMcp(): DesktopMcpBridge | null {
+  if (typeof window === "undefined") return null;
+  const mcp = window.agentcloud?.mcp;
+  return mcp && typeof mcp.run === "function" ? mcp : null;
 }
 
 /** Il browser dell'agente, solo in un'app desktop che lo supporta. */
@@ -112,6 +121,7 @@ export type ClientToolContext = {
   folder?: LinkedFolder | null;
   browser?: DesktopBrowserBridge | null;
   terminal?: DesktopTerminalBridge | null;
+  mcp?: DesktopMcpBridge | null;
   /** Esegue `spawn_subagent` / `subagent_wait` (l'orchestratore della pagina). */
   subagents?: ((name: string, input: Record<string, unknown>) => Promise<string>) | null;
   /** Chi chiede: "main" o l'id di un sotto-agente (compare nelle approvazioni). */
@@ -124,7 +134,31 @@ const UNAVAILABLE = {
   terminal: "The terminal is not available (only in the desktop app).",
   subagents: "Sub-agents are not available here.",
   folder: "No local folder is linked anymore (the user unlinked it or is not using the desktop app).",
+  mcp: "Local MCP servers are only available in the desktop app.",
 };
+
+const FILE_CHANGED = /^File (created|updated): /;
+
+/** Un file scritto dall'agente diventa (o aggiorna) un artefatto nella scheda Output. */
+async function recordFileArtifact(use: ClientToolUse, result: string, ctx: ClientToolContext): Promise<void> {
+  if (!ctx.folders || !ctx.folder || !FILE_CHANGED.test(result)) return;
+  const path = typeof use.input.path === "string" ? use.input.path.replace(/^\.?\/+/, "") : "";
+  if (!path) return;
+  const content =
+    use.name === "local_folder_write_file" && typeof use.input.content === "string"
+      ? use.input.content
+      : await ctx.folders.run(ctx.folder.id, "local_folder_read_file", { path }, ctx.agent ?? "main");
+  recordArtifact({
+    key: `file:${ctx.folder.id}:${path}`,
+    kind: "file",
+    title: path,
+    content,
+    agent: ctx.agent,
+    path,
+    folderId: ctx.folder.id,
+    sandbox: result.includes("in the sandbox copy"),
+  });
+}
 
 async function runOne(use: ClientToolUse, ctx: ClientToolContext): Promise<string> {
   const agent = ctx.agent ?? "main";
@@ -137,8 +171,15 @@ async function runOne(use: ClientToolUse, ctx: ClientToolContext): Promise<strin
   if (use.name === "spawn_subagent" || use.name === "subagent_wait") {
     return ctx.subagents ? ctx.subagents(use.name, use.input) : UNAVAILABLE.subagents;
   }
+  if (isLocalMcpTool(use.name)) {
+    return ctx.mcp ? ctx.mcp.run(use.name, use.input, agent, ctx.folder?.id ?? null) : UNAVAILABLE.mcp;
+  }
   if (!ctx.folders || !ctx.folder) return UNAVAILABLE.folder;
-  return ctx.folders.run(ctx.folder.id, use.name, use.input);
+  const result = await ctx.folders.run(ctx.folder.id, use.name, use.input, agent);
+  if (use.name === "local_folder_write_file" || use.name === "local_folder_apply_diff") {
+    await recordFileArtifact(use, result, ctx).catch(() => undefined);
+  }
+  return result;
 }
 
 export async function runClientTools(

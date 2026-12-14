@@ -40,7 +40,7 @@ export function cleanEnvValue(raw: string | undefined): string | undefined {
   return v || undefined;
 }
 
-function getApiKey(override?: string): string | undefined {
+export function getApiKey(override?: string): string | undefined {
   const anthropic = cleanEnvValue(process.env.ANTHROPIC_API_KEY);
   return (
     cleanEnvValue(override) ||
@@ -71,7 +71,7 @@ export function normalizeBaseUrl(raw: string): string {
   return url;
 }
 
-function getBaseUrl(override?: string): string {
+export function getBaseUrl(override?: string): string {
   const raw =
     cleanEnvValue(override) ||
     cleanEnvValue(process.env.XT_API_BASE) ||

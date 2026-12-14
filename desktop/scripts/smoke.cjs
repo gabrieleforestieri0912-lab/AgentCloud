@@ -66,7 +66,7 @@ function expect(label, text, pattern) {
     const term = (tool, input) => win.evaluate(([t, i]) => window.agentcloud.terminal.run(t, i, "main", null), [tool, input]);
     expect("terminal exec", await term("terminal_exec", { command: "echo smoke-ok" }), /Exit code: 0[\s\S]*smoke-ok/);
     expect("terminal state kept", await term("terminal_exec", { command: "pwd" }), /Exit code: 0/);
-    expect("terminal risky blocked", await term("terminal_exec", { command: "rm -rf smoke-nothing" }), /blocked this command/);
+    expect("terminal risky blocked", await term("terminal_exec", { command: "rm -rf smoke-nothing" }), /blocked this action/);
     expect("terminal read", await term("terminal_read_output", { lines: 20 }), /smoke-ok/);
   } finally {
     await app.close();

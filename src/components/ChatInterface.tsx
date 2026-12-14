@@ -61,6 +61,7 @@ import {
  MAX_CLIENT_TOOL_ROUNDS,
  desktopBrowser,
  desktopFolders,
+ desktopMcp,
  desktopTerminal,
  localFolderPayload,
  parseClientToolEvent,
@@ -168,6 +169,7 @@ import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
 import WorkspacePanel, { type WorkspaceTab } from "./chat/workspace/WorkspacePanel";
+import ApprovalCard from "./chat/workspace/ApprovalCard";
 import { onDesktopApproval, subagentExecutor } from "@/lib/workspace/subagents";
 import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
@@ -243,7 +245,6 @@ export default function ChatInterface({
  const [showLandingAuthPrompt, setShowLandingAuthPrompt] = useState(
  landingStart && !isAuthenticated,
  );
- const [isVoiceMode, setIsVoiceMode] = useState(false);
  // Conversazioni che stanno attualmente generando (una per conv; più conv
  // possono streamare in parallelo dopo uno switch). isTyping / hasPartialReply
  // sono DERIVATI dalla conversazione attiva: così uno switch a metà
@@ -462,12 +463,14 @@ export default function ChatInterface({
  // desktop che li espone, Sessioni (sotto-agenti) per chi ha un account.
  const [browserBridge, setBrowserBridge] = useState<ReturnType<typeof desktopBrowser>>(null);
  const [terminalBridge, setTerminalBridge] = useState<ReturnType<typeof desktopTerminal>>(null);
+ const [desktopBridge, setDesktopBridge] = useState<NonNullable<Window["agentcloud"]> | null>(null);
  const [workspaceOpen, setWorkspaceOpen] = useState(false);
  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("browser");
  const workspaceAvailable = Boolean(browserBridge || terminalBridge || isAuthenticated);
  useEffect(() => {
  setBrowserBridge(desktopBrowser());
  setTerminalBridge(desktopTerminal());
+ setDesktopBridge(window.agentcloud ?? null);
  // Le finestre di permesso del desktop dicono quale sotto-agente aspetta.
  return window.agentcloud?.onApproval?.(onDesktopApproval);
  }, []);
@@ -824,6 +827,8 @@ export default function ChatInterface({
  /** Ferma la generazione in corso senza errori e senza perdere il parziale. */
  function stopStreaming(convId: string) {
  stopRequested.current.add(convId);
+ // Le richieste di permesso ancora aperte vengono negate.
+ window.agentcloud?.approvals?.cancel();
  try {
  abortControllers.current.get(convId)?.abort();
  } catch {
@@ -3178,11 +3183,13 @@ export default function ChatInterface({
  if (firstTool.startsWith("browser_")) openWorkspace("browser");
  else if (firstTool.startsWith("terminal_")) openWorkspace("terminal");
  else if (firstTool === "spawn_subagent") openWorkspace("sessions");
+ else if (firstTool === "local_folder_write_file" || firstTool === "local_folder_apply_diff") openWorkspace("outputs");
  const tools = {
  folders: desktopFolders(),
  folder: activeLocalFolder,
  browser: desktopBrowser(),
  terminal: desktopTerminal(),
+ mcp: desktopMcp(),
  };
  const mainStopped = () => stopRequested.current.has(convId);
  // I sotto-agenti ereditano flag, cartella e ponti della chat principale.
@@ -3216,6 +3223,12 @@ export default function ChatInterface({
  : undefined;
 
  if (targetSlugs.length === 0) {
+ // Strumenti dei server MCP locali e istruzioni del progetto (AGENTS.md…):
+ // li legge l'app desktop, il server li valida.
+ const localMcpTools = await desktopMcp()?.tools().catch(() => undefined);
+ const projectInstructions = activeLocalFolder
+ ? await desktopFolders()?.instructions?.(activeLocalFolder.id).catch(() => undefined)
+ : undefined;
  await streamOne(
  "/api/chat",
  withEphemeralFlag(
@@ -3226,6 +3239,8 @@ export default function ChatInterface({
  browser: desktopBrowser() !== null,
  terminal: desktopTerminal() !== null,
  subagents: isAuthenticated,
+ localMcpTools: localMcpTools?.length ? localMcpTools : undefined,
+ projectInstructions: projectInstructions || undefined,
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3455,7 +3470,6 @@ export default function ChatInterface({
   inputRef={inputRef}
   isAuthenticated={isAuthenticated}
   isTyping={isTyping}
-  isVoiceMode={isVoiceMode}
   landingStart={landingStart}
   latestAssistantFileChanges={latestAssistantFileChanges}
   linkGithubRepo={linkGithubRepo}
@@ -3477,7 +3491,6 @@ export default function ChatInterface({
   selectGithubRepo={selectGithubRepo}
   selectedAgentSlugs={selectedAgentSlugs}
   setInput={setInput}
-  setIsVoiceMode={setIsVoiceMode}
   setReasoningEffort={setReasoningEffort}
   setWebSearchEnabled={setWebSearchEnabled}
   stopStreaming={stopStreaming}
@@ -4203,6 +4216,7 @@ export default function ChatInterface({
  }
  />
  ) : null}
+ {desktopBridge?.approvals && <ApprovalCard bridge={desktopBridge.approvals} copy={toolsCopy.env} />}
  {renderChatInput()}
  {/* Torna in fondo: visibile solo se il thread è più alto della
  view e la coda è coperta. Un messaggio corto tutto a schermo
@@ -4239,7 +4253,13 @@ export default function ChatInterface({
  onTab={setWorkspaceTab}
  browser={browserBridge}
  terminal={terminalBridge}
- folderId={activeLocalFolder?.id ?? null}
+ desktop={desktopBridge}
+ folder={activeLocalFolder}
+ isAuthenticated={isAuthenticated}
+ onAsk={(text) => {
+ setInput(text);
+ setTimeout(() => inputRef.current?.focus(), 0);
+ }}
  copy={toolsCopy}
  agentRunning={isTyping}
  onClose={() => setWorkspaceOpen(false)}

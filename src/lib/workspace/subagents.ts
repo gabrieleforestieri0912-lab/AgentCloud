@@ -14,6 +14,7 @@
  */
 
 import { useSyncExternalStore } from "react";
+import { recordArtifact } from "./artifacts";
 import { parseDataLine } from "@/components/chat/side-chat";
 import {
   MAX_CLIENT_TOOL_ROUNDS,
@@ -179,6 +180,7 @@ async function runTurn(a: Internal): Promise<void> {
       a.messages.push({ role: "assistant", content: text });
       a.data.log.push({ kind: "assistant", text });
       patch(a, { report: text, activity: "" });
+      if (text) recordArtifact({ key: `report:${a.data.id}`, kind: "report", title: a.data.title, content: text, agent: a.data.id });
       return;
     }
 

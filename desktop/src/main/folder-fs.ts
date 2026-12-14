@@ -289,3 +289,50 @@ export async function readGitBranch(root: string): Promise<string | null> {
     return null;
   }
 }
+
+export type TextEdit = { old_text: string; new_text: string };
+
+/**
+ * Applica una serie di sostituzioni (`apply_diff`): ogni `old_text` deve
+ * comparire UNA sola volta nel testo come risulta dopo le modifiche
+ * precedenti, così una modifica non finisce nel punto sbagliato.
+ */
+export function applyEdits(content: string, rawEdits: unknown): string {
+  if (!Array.isArray(rawEdits) || rawEdits.length === 0) throw new FolderError("edits must be a non-empty list.");
+  if (rawEdits.length > 50) throw new FolderError("Too many edits in one call (max 50).");
+  let text = content;
+  rawEdits.forEach((raw, i) => {
+    const edit = raw as Partial<TextEdit>;
+    if (typeof edit?.old_text !== "string" || typeof edit.new_text !== "string" || !edit.old_text) {
+      throw new FolderError(`Edit ${i + 1}: old_text and new_text are required.`);
+    }
+    const first = text.indexOf(edit.old_text);
+    if (first < 0) throw new FolderError(`Edit ${i + 1}: old_text was not found. Read the file again and copy it exactly.`);
+    if (text.indexOf(edit.old_text, first + 1) >= 0) {
+      throw new FolderError(`Edit ${i + 1}: old_text appears more than once. Include more surrounding lines.`);
+    }
+    text = text.slice(0, first) + edit.new_text + text.slice(first + edit.old_text.length);
+  });
+  return text;
+}
+
+/** Testo attuale di un file per l'anteprima del diff (vuoto se manca o non è testo). */
+export async function readForDiff(target: string): Promise<string> {
+  const buffer = await fs.readFile(target).catch(() => null);
+  if (!buffer || buffer.length > MAX_WRITE_BYTES || looksBinary(buffer)) return "";
+  return buffer.toString("utf8");
+}
+
+/** File di istruzioni del progetto caricati nel prompt, in ordine di preferenza. */
+export const INSTRUCTION_FILES = ["AGENTS.md", "AGENT.md", "CLAUDE.md"];
+export const MAX_INSTRUCTIONS_CHARS = 16_000;
+
+export async function readInstructions(root: string): Promise<{ file: string; text: string } | null> {
+  for (const file of INSTRUCTION_FILES) {
+    const buffer = await fs.readFile(join(root, file)).catch(() => null);
+    if (buffer && !looksBinary(buffer)) {
+      return { file, text: buffer.toString("utf8").slice(0, MAX_INSTRUCTIONS_CHARS) };
+    }
+  }
+  return null;
+}

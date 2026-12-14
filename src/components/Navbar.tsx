@@ -51,6 +51,7 @@ type NavbarProps = {
 
 import { INTEGRATIONS as ALL_INTEGRATIONS } from "@/lib/integrations";
 import { getIntegrationDescription } from "@/lib/i18n/integrations";
+import AvatarImg from "@/components/AvatarImg";
 
 // Il menu a tendina della navbar mostra un sottoinsieme compatto di 8 elementi
 // per un accesso rapido
@@ -579,21 +580,11 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  <button
  onClick={() => setUserMenuOpen((v) => !v)}
  aria-label={dict.navbar.ariaAccount}
- className="flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-full border border-line bg-brand-500/15 text-sm font-bold text-brand-300 transition-colors hover:border-brand-500/40 hover:bg-brand-500/25 overflow-hidden"
+ className="relative flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-full border border-line bg-brand-500/15 text-sm font-bold text-brand-300 transition-colors hover:border-brand-500/40 hover:bg-brand-500/25 overflow-hidden"
  >
- {avatarUrl ? (
- // <img> invece di next/image: evita blocco remotePatterns e gestisce referrer Google
- <img
- src={avatarUrl}
- alt="Account"
- referrerPolicy="no-referrer"
- className="h-9 w-9 rounded-full object-cover"
- onError={(e) => {
- (e.currentTarget as HTMLImageElement).style.display = "none";
- }}
- />
- ) : (
- accountInitials
+ {accountInitials}
+ {avatarUrl && (
+ <AvatarImg src={avatarUrl} alt="Account" className="absolute inset-0 h-full w-full rounded-full object-cover" />
  )}
  </button>
  {userMenuOpen && (

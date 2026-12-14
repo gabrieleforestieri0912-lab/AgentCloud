@@ -131,6 +131,91 @@ export type ChatToolsCopy = {
     seconds: string;
     approvalHint: string;
   };
+  voice: {
+    listening: string;
+    transcribing: string;
+    denied: string;
+    noMic: string;
+    failed: string;
+    unavailable: string;
+    signIn: string;
+  };
+  env: {
+    tabEnvironment: string;
+    tabOutputs: string;
+    permissions: string;
+    modeAsk: string;
+    modeAutoEdits: string;
+    modeFullAuto: string;
+    modeAskHint: string;
+    modeAutoEditsHint: string;
+    modeFullAutoHint: string;
+    rules: string;
+    rulesEmpty: string;
+    allow: string;
+    deny: string;
+    ruleCommand: string;
+    ruleDomain: string;
+    ruleWrite: string;
+    ruleMcp: string;
+    rulePattern: string;
+    thisProject: string;
+    everywhere: string;
+    add: string;
+    remove: string;
+    folder: string;
+    noFolder: string;
+    modeDirect: string;
+    modeSandbox: string;
+    sandboxHint: string;
+    sandboxNeedsGit: string;
+    changes: string;
+    noChanges: string;
+    applyAll: string;
+    discard: string;
+    instructions: string;
+    noInstructions: string;
+    envVars: string;
+    envHint: string;
+    envName: string;
+    envValue: string;
+    envEmpty: string;
+    envNoEncryption: string;
+    connectors: string;
+    remote: string;
+    manage: string;
+    connected: string;
+    disconnected: string;
+    error: string;
+    connecting: string;
+    localServers: string;
+    localHint: string;
+    serverName: string;
+    serverCommand: string;
+    addServer: string;
+    reconnect: string;
+    tools: string;
+    desktopOnly: string;
+    noRemote: string;
+    outputsEmpty: string;
+    view: string;
+    diff: string;
+    applyToFolder: string;
+    copy: string;
+    copied: string;
+    download: string;
+    askEdit: string;
+    selectHint: string;
+    inSandbox: string;
+    firstVersion: string;
+    report: string;
+    approvalAllowOnce: string;
+    approvalAllowAlways: string;
+    approvalDeny: string;
+    approvalFeedback: string;
+    approvalRequestedBy: string;
+    approvalMore: string;
+  };
 };
 
 const it: ChatToolsCopy = {
@@ -265,6 +350,91 @@ const it: ChatToolsCopy = {
     tokens: "token",
     seconds: "s",
     approvalHint: "Rispondi nella finestra di sistema aperta dall'app.",
+  },
+  voice: {
+    listening: "In ascolto…",
+    transcribing: "Trascrizione…",
+    denied: "Consenti l'accesso al microfono per dettare.",
+    noMic: "Nessun microfono trovato.",
+    failed: "Trascrizione non riuscita. Riprova.",
+    unavailable: "Dettatura non disponibile al momento.",
+    signIn: "Accedi per usare la dettatura.",
+  },
+  env: {
+    tabEnvironment: "Ambiente",
+    tabOutputs: "Output",
+    permissions: "Permessi",
+    modeAsk: "Chiedi sempre",
+    modeAutoEdits: "Approva modifiche",
+    modeFullAuto: "Autonomo",
+    modeAskHint: "Chiede prima di ogni modifica, comando o azione del browser.",
+    modeAutoEditsHint: "Modifica i file da solo; chiede per comandi, siti nuovi e connettori.",
+    modeFullAutoHint: "Fa da solo; le azioni critiche chiedono comunque.",
+    rules: "Regole",
+    rulesEmpty: "Nessuna regola.",
+    allow: "Consenti sempre",
+    deny: "Blocca sempre",
+    ruleCommand: "Comando",
+    ruleDomain: "Dominio",
+    ruleWrite: "File",
+    ruleMcp: "Connettore",
+    rulePattern: "es. npm test",
+    thisProject: "Questo progetto",
+    everywhere: "Ovunque",
+    add: "Aggiungi",
+    remove: "Rimuovi",
+    folder: "Cartella di lavoro",
+    noFolder: "Collega una cartella dal menu + della chat (app desktop).",
+    modeDirect: "Diretta",
+    modeSandbox: "Sandbox (git worktree)",
+    sandboxHint: "L'agente lavora su una copia: la cartella cambia solo quando applichi.",
+    sandboxNeedsGit: "La sandbox richiede un repository git.",
+    changes: "{n} modifiche in sandbox",
+    noChanges: "Nessuna modifica in sandbox.",
+    applyAll: "Applica tutto",
+    discard: "Scarta",
+    instructions: "Istruzioni di progetto: {file}",
+    noInstructions: "Nessun AGENTS.md: aggiungilo nella cartella per dare regole all'agente.",
+    envVars: "Variabili d'ambiente",
+    envHint: "Cifrate sul computer e iniettate solo nei comandi: l'agente non vede i valori.",
+    envName: "NOME",
+    envValue: "valore",
+    envEmpty: "Nessuna variabile.",
+    envNoEncryption: "Cifratura non disponibile su questo sistema.",
+    connectors: "Connettori",
+    remote: "Servizi collegati",
+    manage: "Gestisci collegamenti",
+    connected: "Connesso",
+    disconnected: "Disconnesso",
+    error: "Errore",
+    connecting: "Connessione…",
+    localServers: "Server MCP locali (stdio)",
+    localHint: "Programmi sul tuo computer, es. npx -y @modelcontextprotocol/server-filesystem .",
+    serverName: "Nome",
+    serverCommand: "Comando",
+    addServer: "Aggiungi server",
+    reconnect: "Riconnetti",
+    tools: "{n} tool",
+    desktopOnly: "Disponibile nell'app desktop.",
+    noRemote: "Nessun servizio collegato.",
+    outputsEmpty: "Qui compaiono i file scritti dall'agente e i report dei sotto-agenti.",
+    view: "Contenuto",
+    diff: "Differenze",
+    applyToFolder: "Applica alla cartella",
+    copy: "Copia",
+    copied: "Copiato",
+    download: "Scarica",
+    askEdit: "Chiedi modifica",
+    selectHint: "Seleziona una parte del testo per chiedere una modifica mirata.",
+    inSandbox: "in sandbox",
+    firstVersion: "Prima versione: niente da confrontare.",
+    report: "Report",
+    approvalAllowOnce: "Consenti una volta",
+    approvalAllowAlways: "Consenti sempre per questo progetto",
+    approvalDeny: "Rifiuta",
+    approvalFeedback: "Feedback per l'agente (facoltativo)",
+    approvalRequestedBy: "Richiesto da {agent}",
+    approvalMore: "altre {n} righe",
   },
 };
 
@@ -401,6 +571,91 @@ const en: ChatToolsCopy = {
     seconds: "s",
     approvalHint: "Answer in the system window the app opened.",
   },
+  voice: {
+    listening: "Listening…",
+    transcribing: "Transcribing…",
+    denied: "Allow microphone access to dictate.",
+    noMic: "No microphone found.",
+    failed: "Transcription failed. Try again.",
+    unavailable: "Dictation is unavailable right now.",
+    signIn: "Sign in to use dictation.",
+  },
+  env: {
+    tabEnvironment: "Environment",
+    tabOutputs: "Outputs",
+    permissions: "Permissions",
+    modeAsk: "Ask every time",
+    modeAutoEdits: "Auto-accept edits",
+    modeFullAuto: "Full auto",
+    modeAskHint: "Asks before every edit, command or browser action.",
+    modeAutoEditsHint: "Edits files on its own; asks for commands, new sites and connectors.",
+    modeFullAutoHint: "Works on its own; critical actions still ask.",
+    rules: "Rules",
+    rulesEmpty: "No rules.",
+    allow: "Always allow",
+    deny: "Always block",
+    ruleCommand: "Command",
+    ruleDomain: "Domain",
+    ruleWrite: "File",
+    ruleMcp: "Connector",
+    rulePattern: "e.g. npm test",
+    thisProject: "This project",
+    everywhere: "Everywhere",
+    add: "Add",
+    remove: "Remove",
+    folder: "Working folder",
+    noFolder: "Link a folder from the chat's + menu (desktop app).",
+    modeDirect: "Direct",
+    modeSandbox: "Sandbox (git worktree)",
+    sandboxHint: "The agent works on a copy: the folder changes only when you apply.",
+    sandboxNeedsGit: "Sandbox mode needs a git repository.",
+    changes: "{n} changes in the sandbox",
+    noChanges: "No changes in the sandbox.",
+    applyAll: "Apply all",
+    discard: "Discard",
+    instructions: "Project instructions: {file}",
+    noInstructions: "No AGENTS.md: add one to the folder to give the agent rules.",
+    envVars: "Environment variables",
+    envHint: "Encrypted on this computer and injected only into commands: the agent never sees the values.",
+    envName: "NAME",
+    envValue: "value",
+    envEmpty: "No variables.",
+    envNoEncryption: "Encryption is not available on this system.",
+    connectors: "Connectors",
+    remote: "Connected services",
+    manage: "Manage connections",
+    connected: "Connected",
+    disconnected: "Disconnected",
+    error: "Error",
+    connecting: "Connecting…",
+    localServers: "Local MCP servers (stdio)",
+    localHint: "Programs on your computer, e.g. npx -y @modelcontextprotocol/server-filesystem .",
+    serverName: "Name",
+    serverCommand: "Command",
+    addServer: "Add server",
+    reconnect: "Reconnect",
+    tools: "{n} tools",
+    desktopOnly: "Available in the desktop app.",
+    noRemote: "No connected services.",
+    outputsEmpty: "Files the agent writes and sub-agent reports show up here.",
+    view: "Content",
+    diff: "Changes",
+    applyToFolder: "Apply to folder",
+    copy: "Copy",
+    copied: "Copied",
+    download: "Download",
+    askEdit: "Ask for a change",
+    selectHint: "Select part of the text to ask for a targeted change.",
+    inSandbox: "in sandbox",
+    firstVersion: "First version: nothing to compare.",
+    report: "Report",
+    approvalAllowOnce: "Allow once",
+    approvalAllowAlways: "Always allow for this project",
+    approvalDeny: "Deny",
+    approvalFeedback: "Feedback for the agent (optional)",
+    approvalRequestedBy: "Requested by {agent}",
+    approvalMore: "{n} more lines",
+  },
 };
 
 const es: ChatToolsCopy = {
@@ -535,6 +790,91 @@ const es: ChatToolsCopy = {
     tokens: "tokens",
     seconds: "s",
     approvalHint: "Responde en la ventana del sistema que abrió la app.",
+  },
+  voice: {
+    listening: "Escuchando…",
+    transcribing: "Transcribiendo…",
+    denied: "Permite el acceso al micrófono para dictar.",
+    noMic: "No se encontró ningún micrófono.",
+    failed: "No se pudo transcribir. Inténtalo de nuevo.",
+    unavailable: "El dictado no está disponible ahora.",
+    signIn: "Inicia sesión para usar el dictado.",
+  },
+  env: {
+    tabEnvironment: "Entorno",
+    tabOutputs: "Resultados",
+    permissions: "Permisos",
+    modeAsk: "Preguntar siempre",
+    modeAutoEdits: "Aceptar ediciones",
+    modeFullAuto: "Autónomo",
+    modeAskHint: "Pregunta antes de cada edición, comando o acción del navegador.",
+    modeAutoEditsHint: "Edita archivos solo; pregunta por comandos, sitios nuevos y conectores.",
+    modeFullAutoHint: "Trabaja solo; las acciones críticas siguen preguntando.",
+    rules: "Reglas",
+    rulesEmpty: "Sin reglas.",
+    allow: "Permitir siempre",
+    deny: "Bloquear siempre",
+    ruleCommand: "Comando",
+    ruleDomain: "Dominio",
+    ruleWrite: "Archivo",
+    ruleMcp: "Conector",
+    rulePattern: "p. ej. npm test",
+    thisProject: "Este proyecto",
+    everywhere: "En todas partes",
+    add: "Añadir",
+    remove: "Quitar",
+    folder: "Carpeta de trabajo",
+    noFolder: "Vincula una carpeta desde el menú + del chat (app de escritorio).",
+    modeDirect: "Directa",
+    modeSandbox: "Sandbox (git worktree)",
+    sandboxHint: "El agente trabaja en una copia: la carpeta cambia solo cuando aplicas.",
+    sandboxNeedsGit: "El sandbox necesita un repositorio git.",
+    changes: "{n} cambios en el sandbox",
+    noChanges: "Sin cambios en el sandbox.",
+    applyAll: "Aplicar todo",
+    discard: "Descartar",
+    instructions: "Instrucciones del proyecto: {file}",
+    noInstructions: "Sin AGENTS.md: añádelo a la carpeta para dar reglas al agente.",
+    envVars: "Variables de entorno",
+    envHint: "Cifradas en este equipo e inyectadas solo en los comandos: el agente no ve los valores.",
+    envName: "NOMBRE",
+    envValue: "valor",
+    envEmpty: "Sin variables.",
+    envNoEncryption: "El cifrado no está disponible en este sistema.",
+    connectors: "Conectores",
+    remote: "Servicios conectados",
+    manage: "Gestionar conexiones",
+    connected: "Conectado",
+    disconnected: "Desconectado",
+    error: "Error",
+    connecting: "Conectando…",
+    localServers: "Servidores MCP locales (stdio)",
+    localHint: "Programas en tu equipo, p. ej. npx -y @modelcontextprotocol/server-filesystem .",
+    serverName: "Nombre",
+    serverCommand: "Comando",
+    addServer: "Añadir servidor",
+    reconnect: "Reconectar",
+    tools: "{n} herramientas",
+    desktopOnly: "Disponible en la app de escritorio.",
+    noRemote: "Sin servicios conectados.",
+    outputsEmpty: "Aquí aparecen los archivos que escribe el agente y los informes de los subagentes.",
+    view: "Contenido",
+    diff: "Cambios",
+    applyToFolder: "Aplicar a la carpeta",
+    copy: "Copiar",
+    copied: "Copiado",
+    download: "Descargar",
+    askEdit: "Pedir un cambio",
+    selectHint: "Selecciona parte del texto para pedir un cambio concreto.",
+    inSandbox: "en sandbox",
+    firstVersion: "Primera versión: nada que comparar.",
+    report: "Informe",
+    approvalAllowOnce: "Permitir una vez",
+    approvalAllowAlways: "Permitir siempre en este proyecto",
+    approvalDeny: "Rechazar",
+    approvalFeedback: "Comentario para el agente (opcional)",
+    approvalRequestedBy: "Lo pide {agent}",
+    approvalMore: "{n} líneas más",
   },
 };
 
@@ -671,6 +1011,91 @@ const de: ChatToolsCopy = {
     seconds: "s",
     approvalHint: "Antworte im Systemfenster, das die App geöffnet hat.",
   },
+  voice: {
+    listening: "Hört zu…",
+    transcribing: "Wird transkribiert…",
+    denied: "Erlaube den Mikrofonzugriff zum Diktieren.",
+    noMic: "Kein Mikrofon gefunden.",
+    failed: "Transkription fehlgeschlagen. Versuche es erneut.",
+    unavailable: "Diktieren ist gerade nicht verfügbar.",
+    signIn: "Melde dich an, um zu diktieren.",
+  },
+  env: {
+    tabEnvironment: "Umgebung",
+    tabOutputs: "Ausgaben",
+    permissions: "Berechtigungen",
+    modeAsk: "Immer fragen",
+    modeAutoEdits: "Änderungen erlauben",
+    modeFullAuto: "Autonom",
+    modeAskHint: "Fragt vor jeder Änderung, jedem Befehl und jeder Browser-Aktion.",
+    modeAutoEditsHint: "Ändert Dateien selbst; fragt bei Befehlen, neuen Websites und Konnektoren.",
+    modeFullAutoHint: "Arbeitet selbstständig; kritische Aktionen fragen trotzdem.",
+    rules: "Regeln",
+    rulesEmpty: "Keine Regeln.",
+    allow: "Immer erlauben",
+    deny: "Immer blockieren",
+    ruleCommand: "Befehl",
+    ruleDomain: "Domain",
+    ruleWrite: "Datei",
+    ruleMcp: "Konnektor",
+    rulePattern: "z. B. npm test",
+    thisProject: "Dieses Projekt",
+    everywhere: "Überall",
+    add: "Hinzufügen",
+    remove: "Entfernen",
+    folder: "Arbeitsordner",
+    noFolder: "Verknüpfe einen Ordner über das +-Menü des Chats (Desktop-App).",
+    modeDirect: "Direkt",
+    modeSandbox: "Sandbox (git worktree)",
+    sandboxHint: "Der Agent arbeitet an einer Kopie: Der Ordner ändert sich erst, wenn du übernimmst.",
+    sandboxNeedsGit: "Die Sandbox braucht ein Git-Repository.",
+    changes: "{n} Änderungen in der Sandbox",
+    noChanges: "Keine Änderungen in der Sandbox.",
+    applyAll: "Alles übernehmen",
+    discard: "Verwerfen",
+    instructions: "Projektanweisungen: {file}",
+    noInstructions: "Keine AGENTS.md: Lege eine im Ordner an, um dem Agenten Regeln zu geben.",
+    envVars: "Umgebungsvariablen",
+    envHint: "Auf diesem Computer verschlüsselt und nur in Befehle eingefügt: Der Agent sieht die Werte nie.",
+    envName: "NAME",
+    envValue: "Wert",
+    envEmpty: "Keine Variablen.",
+    envNoEncryption: "Verschlüsselung ist auf diesem System nicht verfügbar.",
+    connectors: "Konnektoren",
+    remote: "Verbundene Dienste",
+    manage: "Verbindungen verwalten",
+    connected: "Verbunden",
+    disconnected: "Getrennt",
+    error: "Fehler",
+    connecting: "Verbinde…",
+    localServers: "Lokale MCP-Server (stdio)",
+    localHint: "Programme auf deinem Computer, z. B. npx -y @modelcontextprotocol/server-filesystem .",
+    serverName: "Name",
+    serverCommand: "Befehl",
+    addServer: "Server hinzufügen",
+    reconnect: "Neu verbinden",
+    tools: "{n} Tools",
+    desktopOnly: "In der Desktop-App verfügbar.",
+    noRemote: "Keine verbundenen Dienste.",
+    outputsEmpty: "Hier erscheinen die Dateien des Agenten und die Berichte der Sub-Agenten.",
+    view: "Inhalt",
+    diff: "Änderungen",
+    applyToFolder: "In den Ordner übernehmen",
+    copy: "Kopieren",
+    copied: "Kopiert",
+    download: "Herunterladen",
+    askEdit: "Änderung anfragen",
+    selectHint: "Markiere einen Teil des Textes, um eine gezielte Änderung anzufragen.",
+    inSandbox: "in der Sandbox",
+    firstVersion: "Erste Version: nichts zu vergleichen.",
+    report: "Bericht",
+    approvalAllowOnce: "Einmal erlauben",
+    approvalAllowAlways: "Für dieses Projekt immer erlauben",
+    approvalDeny: "Ablehnen",
+    approvalFeedback: "Feedback für den Agenten (optional)",
+    approvalRequestedBy: "Angefragt von {agent}",
+    approvalMore: "{n} weitere Zeilen",
+  },
 };
 
 const fr: ChatToolsCopy = {
@@ -805,6 +1230,91 @@ const fr: ChatToolsCopy = {
     tokens: "tokens",
     seconds: "s",
     approvalHint: "Répondez dans la fenêtre système ouverte par l'app.",
+  },
+  voice: {
+    listening: "À l'écoute…",
+    transcribing: "Transcription…",
+    denied: "Autorisez l'accès au micro pour dicter.",
+    noMic: "Aucun micro trouvé.",
+    failed: "Échec de la transcription. Réessayez.",
+    unavailable: "La dictée n'est pas disponible pour le moment.",
+    signIn: "Connectez-vous pour utiliser la dictée.",
+  },
+  env: {
+    tabEnvironment: "Environnement",
+    tabOutputs: "Sorties",
+    permissions: "Autorisations",
+    modeAsk: "Toujours demander",
+    modeAutoEdits: "Accepter les modifications",
+    modeFullAuto: "Autonome",
+    modeAskHint: "Demande avant chaque modification, commande ou action du navigateur.",
+    modeAutoEditsHint: "Modifie les fichiers seul ; demande pour les commandes, nouveaux sites et connecteurs.",
+    modeFullAutoHint: "Travaille seul ; les actions critiques demandent quand même.",
+    rules: "Règles",
+    rulesEmpty: "Aucune règle.",
+    allow: "Toujours autoriser",
+    deny: "Toujours bloquer",
+    ruleCommand: "Commande",
+    ruleDomain: "Domaine",
+    ruleWrite: "Fichier",
+    ruleMcp: "Connecteur",
+    rulePattern: "ex. npm test",
+    thisProject: "Ce projet",
+    everywhere: "Partout",
+    add: "Ajouter",
+    remove: "Retirer",
+    folder: "Dossier de travail",
+    noFolder: "Liez un dossier depuis le menu + du chat (application de bureau).",
+    modeDirect: "Direct",
+    modeSandbox: "Sandbox (git worktree)",
+    sandboxHint: "L'agent travaille sur une copie : le dossier ne change que lorsque vous appliquez.",
+    sandboxNeedsGit: "La sandbox nécessite un dépôt git.",
+    changes: "{n} modifications dans la sandbox",
+    noChanges: "Aucune modification dans la sandbox.",
+    applyAll: "Tout appliquer",
+    discard: "Abandonner",
+    instructions: "Instructions du projet : {file}",
+    noInstructions: "Pas d'AGENTS.md : ajoutez-en un au dossier pour donner des règles à l'agent.",
+    envVars: "Variables d'environnement",
+    envHint: "Chiffrées sur cet ordinateur et injectées seulement dans les commandes : l'agent ne voit jamais les valeurs.",
+    envName: "NOM",
+    envValue: "valeur",
+    envEmpty: "Aucune variable.",
+    envNoEncryption: "Le chiffrement n'est pas disponible sur ce système.",
+    connectors: "Connecteurs",
+    remote: "Services connectés",
+    manage: "Gérer les connexions",
+    connected: "Connecté",
+    disconnected: "Déconnecté",
+    error: "Erreur",
+    connecting: "Connexion…",
+    localServers: "Serveurs MCP locaux (stdio)",
+    localHint: "Programmes sur votre ordinateur, ex. npx -y @modelcontextprotocol/server-filesystem .",
+    serverName: "Nom",
+    serverCommand: "Commande",
+    addServer: "Ajouter un serveur",
+    reconnect: "Reconnecter",
+    tools: "{n} outils",
+    desktopOnly: "Disponible dans l'application de bureau.",
+    noRemote: "Aucun service connecté.",
+    outputsEmpty: "Les fichiers écrits par l'agent et les rapports des sous-agents apparaissent ici.",
+    view: "Contenu",
+    diff: "Modifications",
+    applyToFolder: "Appliquer au dossier",
+    copy: "Copier",
+    copied: "Copié",
+    download: "Télécharger",
+    askEdit: "Demander une modification",
+    selectHint: "Sélectionnez une partie du texte pour demander une modification ciblée.",
+    inSandbox: "en sandbox",
+    firstVersion: "Première version : rien à comparer.",
+    report: "Rapport",
+    approvalAllowOnce: "Autoriser une fois",
+    approvalAllowAlways: "Toujours autoriser pour ce projet",
+    approvalDeny: "Refuser",
+    approvalFeedback: "Retour pour l'agent (facultatif)",
+    approvalRequestedBy: "Demandé par {agent}",
+    approvalMore: "{n} lignes de plus",
   },
 };
 

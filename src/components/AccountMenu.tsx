@@ -35,6 +35,7 @@ import PricingDialog from "./PricingDialog";
 import { useLanguage } from "./LanguageProvider";
 import { useTheme } from "./ThemeProvider";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
+import AvatarImg from "@/components/AvatarImg";
 
 export type AccountMenuProps = {
  /** Email mostrata nell'intestazione del menu. */
@@ -159,18 +160,12 @@ export default function AccountMenu({
  aria-expanded={open}
  aria-haspopup="menu"
  title={tooltip ?? displayName}
- className="touch-target flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
+ className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
  >
- {avatarUrl ? (
- <img
- src={avatarUrl}
- alt=""
- referrerPolicy="no-referrer"
- className="h-full w-full object-cover"
- onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
- />
- ) : (
- initial
+ {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
+ {initial}
+ {avatarUrl && (
+ <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover rounded-full" />
  )}
  </button>
  ) : (
@@ -182,17 +177,11 @@ export default function AccountMenu({
  title={tooltip ?? undefined}
  className="w-full flex items-center gap-3 rounded-2xl p-2 hover:surface-tint-muted-hover transition-colors cursor-pointer"
  >
- <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
- {avatarUrl ? (
- <img
- src={avatarUrl}
- alt=""
- referrerPolicy="no-referrer"
- className="h-full w-full object-cover"
- onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
- />
- ) : (
- initial
+ <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
+ {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
+ {initial}
+ {avatarUrl && (
+ <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover rounded-full" />
  )}
  </div>
  <div className="min-w-0 flex-1 text-start">
@@ -239,17 +228,11 @@ export default function AccountMenu({
  className="flex items-center justify-between p-1 rounded-xl hover:surface-tint-hair-hover transition-colors group cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
- <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-[var(--ink)] shrink-0 shadow-sm">
- {avatarUrl ? (
- <img
- src={avatarUrl}
- alt=""
- referrerPolicy="no-referrer"
- className="h-full w-full object-cover rounded-full"
- onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
- />
- ) : (
- initial
+ <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-[var(--ink)] shrink-0 shadow-sm">
+ {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
+ {initial}
+ {avatarUrl && (
+ <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover rounded-full" />
  )}
  </div>
  <div className="min-w-0 text-start">

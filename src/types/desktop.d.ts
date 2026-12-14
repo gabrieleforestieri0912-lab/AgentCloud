@@ -18,8 +18,91 @@ export type DesktopFoldersBridge = {
   /** Selettore di sistema; `null` se l'utente annulla. */
   pick: () => Promise<DesktopLinkedFolder | null>;
   remove: (id: string) => Promise<void>;
-  /** Esegue un tool `local_folder_*` e restituisce il testo per il modello. */
-  run: (id: string, tool: string, input: Record<string, unknown>) => Promise<string>;
+  /** Esegue un tool `local_folder_*` e restituisce il testo per il modello. `agent`: chi lo chiede. */
+  run: (id: string, tool: string, input: Record<string, unknown>, agent?: string) => Promise<string>;
+  /** Le funzioni sotto mancano nelle versioni del desktop precedenti alla 0.5. */
+  instructions?: (id: string) => Promise<{ file: string; text: string } | null>;
+  workspace?: (id: string) => Promise<DesktopFolderWorkspace>;
+  setMode?: (id: string, mode: "direct" | "sandbox") => Promise<void>;
+  apply?: (id: string, path?: string) => Promise<{ applied: number }>;
+  discard?: (id: string) => Promise<void>;
+};
+
+/** Ambiente di una cartella: diretta o sandbox (git worktree) con le modifiche in attesa. */
+export type DesktopFolderWorkspace = {
+  mode: "direct" | "sandbox";
+  git: boolean;
+  changes: string[];
+  instructions: string | null;
+};
+
+export type DesktopPermissionMode = "ask" | "auto_edits" | "full_auto";
+export type DesktopPermissionRule = {
+  id: string;
+  kind: "command" | "domain" | "write" | "mcp";
+  pattern: string;
+  effect: "allow" | "deny";
+  folderId: string | null;
+};
+export type DesktopPermissionState = { mode: DesktopPermissionMode; rules: DesktopPermissionRule[] };
+
+export type DesktopApprovalPreview =
+  | { kind: "command" | "url" | "text"; text: string }
+  | { kind: "diff"; path: string; before: string; after: string };
+
+/** Richiesta di approvazione mostrata come card in chat. */
+export type DesktopApprovalCard = {
+  id: string;
+  agent: string;
+  title: string;
+  detail: string;
+  preview: DesktopApprovalPreview | null;
+  rememberable: boolean;
+};
+
+export type DesktopApprovalsBridge = {
+  attach: () => Promise<DesktopApprovalCard | null>;
+  onRequest: (cb: (card: DesktopApprovalCard) => void) => () => void;
+  onCancelled: (cb: (id: string) => void) => () => void;
+  respond: (id: string, decision: "once" | "always" | "deny", feedback?: string) => Promise<void>;
+  cancel: (agent?: string) => Promise<void>;
+};
+
+export type DesktopPermissionsBridge = {
+  get: () => Promise<DesktopPermissionState>;
+  onState: (cb: (state: DesktopPermissionState) => void) => () => void;
+  setMode: (mode: DesktopPermissionMode) => Promise<DesktopPermissionState>;
+  addRule: (rule: Omit<DesktopPermissionRule, "id">) => Promise<DesktopPermissionState>;
+  removeRule: (id: string) => Promise<DesktopPermissionState>;
+};
+
+export type DesktopEnvBridge = {
+  list: (scope: string) => Promise<string[]>;
+  set: (scope: string, name: string, value: string) => Promise<{ ok: boolean; error?: string }>;
+  remove: (scope: string, name: string) => Promise<void>;
+};
+
+export type DesktopMcpServer = {
+  id: string;
+  name: string;
+  command: string;
+  enabled: boolean;
+  status: "connecting" | "connected" | "disconnected" | "error";
+  error: string | null;
+  tools: Array<{ name: string; description: string; enabled: boolean }>;
+};
+export type DesktopMcpTool = { name: string; description: string; input_schema: Record<string, unknown> };
+
+export type DesktopMcpBridge = {
+  state: () => Promise<DesktopMcpServer[]>;
+  onState: (cb: (servers: DesktopMcpServer[]) => void) => () => void;
+  add: (server: { name: string; command: string; args: string[] }) => Promise<{ ok: boolean; id?: string; error?: string }>;
+  remove: (id: string) => Promise<void>;
+  setEnabled: (id: string, enabled: boolean) => Promise<void>;
+  setToolEnabled: (id: string, tool: string, enabled: boolean) => Promise<void>;
+  reconnect: (id: string) => Promise<void>;
+  tools: () => Promise<DesktopMcpTool[]>;
+  run: (tool: string, input: Record<string, unknown>, agent?: string, folderId?: string | null) => Promise<string>;
 };
 
 /** Una scheda del browser dell'agente. */
@@ -89,6 +172,11 @@ export type DesktopBridge = {
   /** Terminali e approvazioni: assenti nelle versioni del desktop precedenti. */
   terminal?: DesktopTerminalBridge;
   onApproval?: (cb: (event: { agent: string; pending: boolean }) => void) => () => void;
+  /** Permessi, card di approvazione, vault e MCP locale: dal desktop 0.5. */
+  approvals?: DesktopApprovalsBridge;
+  permissions?: DesktopPermissionsBridge;
+  env?: DesktopEnvBridge;
+  mcp?: DesktopMcpBridge;
   versions: { app: string; electron: string; platform: string };
 };
 

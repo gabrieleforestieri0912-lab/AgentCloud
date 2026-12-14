@@ -4,13 +4,19 @@ import { promises as fs } from "node:fs";
 import { basename, join } from "node:path";
 import {
   FolderError,
+  applyEdits,
   commitWrite,
   listFiles,
   prepareWrite,
   readFile,
+  readForDiff,
   readGitBranch,
+  readInstructions,
+  resolveInside,
   searchFiles,
 } from "./folder-fs";
+import { decide, deniedMessage } from "./approvals";
+import { applyWorktree, discardWorktree, ensureWorktree, isGitRepo, worktreeChanges } from "./sandbox";
 
 /**
  * Cartelle del computer collegate all'app (menu "+" della chat).
@@ -20,12 +26,14 @@ import {
  * cartelle che l'UTENTE ha scelto nel selettore di sistema: la pagina non può
  * aggiungere un percorso da sola.
  *
- * Ogni scrittura chiede il permesso con una finestra di sistema, mostrata dal
- * main: nemmeno una pagina compromessa può scrivere sul disco senza un clic
- * dell'utente.
+ * Ogni scrittura passa dal motore dei permessi (card con il diff in chat, o
+ * automatica in "approva modifiche"/"autonomo"). In modalità sandbox
+ * l'agente lavora in un git worktree separato: la cartella dell'utente
+ * cambia solo quando lui applica le modifiche (con una finestra di sistema).
  */
 
-type StoredFolder = { id: string; path: string; name: string; addedAt: string };
+export type ExecutionMode = "direct" | "sandbox";
+type StoredFolder = { id: string; path: string; name: string; addedAt: string; mode?: ExecutionMode };
 
 /** Quello che vede la pagina: niente percorso. */
 export type PublicFolder = { id: string; name: string; branch: string | null };
@@ -36,7 +44,15 @@ const TOOL_NAMES = new Set([
   "local_folder_read_file",
   "local_folder_search",
   "local_folder_write_file",
+  "local_folder_apply_diff",
 ]);
+
+const worktreePath = (folder: StoredFolder) => join(app.getPath("userData"), "worktrees", folder.id);
+
+/** Dove lavora l'agente: la cartella, o la sua copia in modalità sandbox. */
+async function agentRoot(folder: StoredFolder): Promise<string> {
+  return folder.mode === "sandbox" ? ensureWorktree(folder.path, worktreePath(folder)) : folder.path;
+}
 
 function storePath(): string {
   return join(app.getPath("userData"), "linked-folders.json");
@@ -80,72 +96,89 @@ async function findFolder(id: unknown): Promise<StoredFolder> {
 
 const italian = (): boolean => app.getLocale().toLowerCase().startsWith("it");
 
-/** Chiede il permesso di scrivere un file. Default: rifiuta. */
-async function confirmWrite(
-  win: BrowserWindow | null,
+/** Scrittura (nuovo contenuto completo): permesso con il diff, poi su disco. */
+async function writeWithApproval(
   folder: StoredFolder,
-  relPath: string,
-  exists: boolean,
-  bytes: number,
-): Promise<boolean> {
+  root: string,
+  rawPath: unknown,
+  content: unknown,
+  agent: string,
+): Promise<string> {
+  const prepared = await prepareWrite(root, rawPath, content);
   const it = italian();
-  const options = {
-    type: "question" as const,
-    buttons: it ? ["Consenti", "Rifiuta"] : ["Allow", "Deny"],
-    defaultId: 1,
-    cancelId: 1,
-    noLink: true,
-    title: "AgentCloud",
-    message: it
-      ? `Consentire all'agente di ${exists ? "modificare" : "creare"} "${relPath}"?`
-      : `Allow the agent to ${exists ? "overwrite" : "create"} "${relPath}"?`,
-    detail: it
-      ? `Cartella: ${folder.name}\n${exists ? "Il contenuto attuale del file verrà sostituito." : "Verrà creato un nuovo file."} (${bytes} byte)`
-      : `Folder: ${folder.name}\n${exists ? "The current content of the file will be replaced." : "A new file will be created."} (${bytes} bytes)`,
-  };
-  const result = win ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options);
-  return result.response === 0;
+  const sandbox = folder.mode === "sandbox";
+  const result = await decide({ kind: "write", folderId: folder.id, path: prepared.relPath }, agent, {
+    title: it
+      ? `${prepared.exists ? "Modificare" : "Creare"} ${prepared.relPath}?`
+      : `${prepared.exists ? "Edit" : "Create"} ${prepared.relPath}?`,
+    detail: `${it ? "Cartella" : "Folder"}: ${folder.name}${sandbox ? (it ? " (sandbox)" : " (sandbox)") : ""} · ${prepared.bytes} byte`,
+    preview: {
+      kind: "diff",
+      path: prepared.relPath,
+      before: prepared.exists ? await readForDiff(prepared.target) : "",
+      after: prepared.content,
+    },
+  });
+  if (!result.allowed) return deniedMessage(`write ${prepared.relPath}: the file was NOT changed`, result.feedback);
+  await commitWrite(prepared);
+  return `File ${prepared.exists ? "updated" : "created"}: ${prepared.relPath} (${prepared.bytes} bytes)${sandbox ? " in the sandbox copy (the user applies it to the folder)" : ""}.`;
 }
 
 /** Esegue un tool `local_folder_*` e restituisce il testo per il modello. */
-async function runTool(
-  win: BrowserWindow | null,
-  id: unknown,
-  name: unknown,
-  rawInput: unknown,
-): Promise<string> {
+async function runTool(id: unknown, name: unknown, rawInput: unknown, agent: string): Promise<string> {
   if (typeof name !== "string" || !TOOL_NAMES.has(name)) return `Unknown local folder tool: ${String(name)}.`;
   const input = (rawInput && typeof rawInput === "object" ? rawInput : {}) as Record<string, unknown>;
   try {
     const folder = await findFolder(id);
+    const root = await agentRoot(folder);
     switch (name) {
       case "local_folder_list_files":
-        return await listFiles(folder.path, input.path, input.recursive === true || input.recursive === "true");
+        return await listFiles(root, input.path, input.recursive === true || input.recursive === "true");
       case "local_folder_read_file":
-        return await readFile(folder.path, input.path);
+        return await readFile(root, input.path);
       case "local_folder_search":
-        return await searchFiles(folder.path, input.query, input.path);
-      case "local_folder_write_file": {
-        const prepared = await prepareWrite(folder.path, input.path, input.content);
-        const allowed = await confirmWrite(win, folder, prepared.relPath, prepared.exists, prepared.bytes);
-        if (!allowed) {
-          return `The user denied writing ${prepared.relPath}: the file was NOT changed.`;
-        }
-        await commitWrite(prepared);
-        return `File ${prepared.exists ? "updated" : "created"}: ${prepared.relPath} (${prepared.bytes} bytes).`;
+        return await searchFiles(root, input.query, input.path);
+      case "local_folder_write_file":
+        return await writeWithApproval(folder, root, input.path, input.content, agent);
+      case "local_folder_apply_diff": {
+        const current = await readFile(root, input.path);
+        if (current.endsWith("…[truncated]")) throw new FolderError("The file is too large to edit with apply_diff.");
+        const next = applyEdits(current, input.edits);
+        return await writeWithApproval(folder, root, input.path, next, agent);
       }
     }
   } catch (error) {
     if (error instanceof FolderError) return `Error: ${error.message}`;
     const code = (error as NodeJS.ErrnoException)?.code;
+    if (!code && error instanceof Error) return `Error: ${error.message}`;
     return `Error: the operation failed on the computer${code ? ` (${code})` : ""}.`;
   }
   return `Unknown local folder tool: ${name}.`;
 }
 
-/** Percorso di una cartella collegata (solo per il main: la pagina non lo vede mai). */
+async function confirmNative(win: BrowserWindow | null, message: string, detail: string): Promise<boolean> {
+  const it = italian();
+  const options = {
+    type: "question" as const,
+    buttons: it ? ["Conferma", "Annulla"] : ["Confirm", "Cancel"],
+    defaultId: 1,
+    cancelId: 1,
+    noLink: true,
+    title: "AgentCloud",
+    message,
+    detail,
+  };
+  const result = win ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options);
+  return result.response === 0;
+}
+
+/** Dove lavora l'agente per una cartella (la copia, in sandbox). Solo per il main. */
 export async function linkedFolderPath(id: unknown): Promise<string | null> {
-  return findFolder(id).then((f) => f.path, () => null);
+  try {
+    return await agentRoot(await findFolder(id));
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -196,8 +229,70 @@ export function registerFolderIpc(isTrustedSender: (url: string) => boolean): vo
     await writeStore(folders.filter((f) => f.id !== id));
   });
 
-  ipcMain.handle("agentcloud:folders:run", async (event, id: unknown, name: unknown, input: unknown) => {
+  ipcMain.handle("agentcloud:folders:run", async (event, id: unknown, name: unknown, input: unknown, agent: unknown) => {
+    guard(event);
+    return runTool(id, name, input, typeof agent === "string" && agent ? agent.slice(0, 60) : "main");
+  });
+
+  /** Istruzioni del progetto (AGENTS.md…) per il prompt: dalla cartella dell'utente. */
+  ipcMain.handle("agentcloud:folders:instructions", async (event, id: unknown) => {
+    guard(event);
+    const folder = await findFolder(id).catch(() => null);
+    return folder ? readInstructions(folder.path) : null;
+  });
+
+  /** Stato dell'ambiente di lavoro di una cartella. */
+  ipcMain.handle("agentcloud:folders:workspace", async (event, id: unknown) => {
+    guard(event);
+    const folder = await findFolder(id);
+    return {
+      mode: folder.mode ?? "direct",
+      git: await isGitRepo(folder.path),
+      changes: await worktreeChanges(worktreePath(folder)),
+      instructions: (await readInstructions(folder.path))?.file ?? null,
+    };
+  });
+
+  ipcMain.handle("agentcloud:folders:setMode", async (event, id: unknown, mode: unknown) => {
+    guard(event);
+    const folder = await findFolder(id);
+    if (mode !== "direct" && mode !== "sandbox") return;
+    if (mode === "sandbox" && !(await isGitRepo(folder.path))) throw new Error("Sandbox mode needs a git repository.");
+    const folders = await readStore();
+    await writeStore(folders.map((f) => (f.id === folder.id ? { ...f, mode } : f)));
+  });
+
+  /** Applica le modifiche della sandbox: tutte, o un solo file. Conferma di sistema. */
+  ipcMain.handle("agentcloud:folders:apply", async (event, id: unknown, relPath: unknown) => {
     const win = guard(event);
-    return runTool(win, id, name, input);
+    const folder = await findFolder(id);
+    const worktree = worktreePath(folder);
+    const changes = await worktreeChanges(worktree);
+    if (changes.length === 0) return { applied: 0 };
+    const it = italian();
+    if (typeof relPath === "string" && relPath) {
+      const source = await resolveInside(worktree, relPath);
+      const target = await resolveInside(folder.path, relPath);
+      const ok = await confirmNative(win, it ? `Applicare ${relPath} alla cartella?` : `Apply ${relPath} to the folder?`, folder.name);
+      if (!ok) return { applied: 0 };
+      await fs.mkdir(join(target, ".."), { recursive: true });
+      await fs.copyFile(source, target);
+      return { applied: 1 };
+    }
+    const ok = await confirmNative(
+      win,
+      it ? `Applicare ${changes.length} modifiche alla cartella?` : `Apply ${changes.length} changes to the folder?`,
+      `${folder.name}\n\n${changes.slice(0, 20).join("\n")}`,
+    );
+    if (!ok) return { applied: 0 };
+    return { applied: await applyWorktree(folder.path, worktree) };
+  });
+
+  ipcMain.handle("agentcloud:folders:discard", async (event, id: unknown) => {
+    const win = guard(event);
+    const folder = await findFolder(id);
+    const it = italian();
+    const ok = await confirmNative(win, it ? "Scartare le modifiche della sandbox?" : "Discard the sandbox changes?", folder.name);
+    if (ok) await discardWorktree(folder.path, worktreePath(folder));
   });
 }

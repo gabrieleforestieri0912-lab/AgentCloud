@@ -4,7 +4,9 @@ import { isAuthUrl, isTrustedSender, resolveTargetUrl } from "./target";
 import { registerFolderIpc } from "./folders";
 import { attachBrowserWindow, registerBrowserIpc } from "./browser";
 import { attachTerminalWindow, registerTerminalIpc } from "./terminal";
-import { setApprovalWindow } from "./approvals";
+import { registerApprovalIpc, setApprovalWindow } from "./approvals";
+import { registerEnvVaultIpc } from "./env-vault";
+import { attachMcpWindow, registerMcpIpc } from "./mcp-local";
 
 /**
  * Processo main: una finestra, navigazione esterna nel browser di sistema,
@@ -51,6 +53,7 @@ function createWindow(): void {
   setApprovalWindow(mainWindow);
   attachBrowserWindow(mainWindow);
   attachTerminalWindow(mainWindow);
+  attachMcpWindow(mainWindow);
 
   // I link esterni (marketplace, integrazioni, documenti) si aprono nel browser
   // di sistema, mai nella finestra.
@@ -124,6 +127,9 @@ if (!gotLock) {
     registerBrowserIpc(trusted);
     // Terminali (PTY) condivisi tra utente e agente.
     registerTerminalIpc(trusted);
+    registerApprovalIpc(trusted);
+    registerEnvVaultIpc(trusted);
+    registerMcpIpc(trusted);
     createWindow();
     app.on("activate", () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();

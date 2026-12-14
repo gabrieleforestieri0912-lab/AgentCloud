@@ -6,7 +6,7 @@ import {
   type IpcMainInvokeEvent,
   type WebContents,
 } from "electron";
-import { ask as askUser, italian as it } from "./approvals";
+import { cancelApprovals, decide, deniedMessage, italian as it } from "./approvals";
 import { criticalActionReason, hostOf, isCriticalHost, normalizeUrl } from "./browser-policy";
 import { call, focusScript, scrollScript, snapshotScript, targetScript, type PageSnapshot, type TargetDetails } from "./browser-page";
 
@@ -63,7 +63,6 @@ let stopped = false;
 // Chi sta usando il browser ora (le azioni passano una alla volta).
 let agent = "main";
 let queue: Promise<unknown> = Promise.resolve();
-const ask = (message: string, detail: string) => askUser(message, detail, agent);
 // Domini già approvati in questa sessione dell'app.
 const allowedHosts = new Set<string>();
 
@@ -141,22 +140,41 @@ function closeTab(id: number): void {
   emit();
 }
 
-/** Primo accesso dell'agente a un dominio, o dominio bancario: serve un sì. */
-async function allowHost(host: string, navigating: boolean): Promise<boolean> {
-  const critical = isCriticalHost(host);
-  if (allowedHosts.has(host) && !(critical && navigating)) return true;
-  const ok = await ask(
-    it() ? `Consentire all'agente di usare ${host}?` : `Allow the agent to use ${host}?`,
-    critical
-      ? it()
-        ? "È un sito bancario o di pagamento: l'agente chiede ogni volta."
-        : "This is a banking or payment site: the agent asks every time."
-      : it()
-        ? "L'agente potrà aprire pagine, leggere e cliccare su questo dominio fino alla chiusura dell'app."
-        : "The agent can open pages, read and click on this domain until the app is closed.",
+/**
+ * Uso di un dominio da parte dell'agente: deciso dal motore dei permessi.
+ * In "chiedi sempre" e "approva modifiche" il primo uso di un sito chiede;
+ * i siti bancari chiedono a ogni apertura in ogni modalità.
+ */
+async function allowHost(host: string, navigating: boolean): Promise<string | null> {
+  const critical = isCriticalHost(host) && navigating;
+  const result = await decide(
+    { kind: "domain", folderId: null, host, critical, known: allowedHosts.has(host) },
+    agent,
+    {
+      title: it() ? `Consentire all'agente di usare ${host}?` : `Allow the agent to use ${host}?`,
+      detail: critical
+        ? it()
+          ? "È un sito bancario o di pagamento: l'agente chiede ogni volta."
+          : "This is a banking or payment site: the agent asks every time."
+        : it()
+          ? "L'agente potrà aprire pagine, leggere e cliccare su questo dominio."
+          : "The agent can open pages, read and click on this domain.",
+      preview: { kind: "url", text: host },
+    },
   );
-  if (ok) allowedHosts.add(host);
-  return ok;
+  if (!result.allowed) return deniedMessage(`use ${host}`, result.feedback);
+  allowedHosts.add(host);
+  return null;
+}
+
+/** Clic o digitazione: chiede in "chiedi sempre" e per le azioni critiche (pagare, inviare, eliminare). */
+async function allowAction(host: string, title: string, what: string, risk: string | null): Promise<string | null> {
+  const result = await decide({ kind: "browser", folderId: null, host, risk }, agent, {
+    title,
+    detail: risk ?? what,
+    preview: { kind: "text", text: what },
+  });
+  return result.allowed ? null : deniedMessage(risk ?? what, result.feedback);
 }
 
 function waitForLoad(wc: WebContents, timeoutMs = 8000): Promise<void> {
@@ -193,7 +211,6 @@ async function snapshot(wc: WebContents): Promise<string> {
 }
 
 const STOPPED = "Stopped by the user: do not continue the browser task unless they ask again.";
-const DENIED = (what: string) => `The user blocked this action (${what}). Do not retry it; tell the user.`;
 
 async function runTool(name: string, input: Record<string, unknown>): Promise<string> {
   if (!BROWSER_TOOL_NAMES.has(name)) return `Unknown browser tool: ${name}.`;
@@ -201,7 +218,8 @@ async function runTool(name: string, input: Record<string, unknown>): Promise<st
   if (name === "browser_navigate") {
     const url = normalizeUrl(String(input.url ?? ""));
     if (!url) return "Error: only http and https addresses can be opened.";
-    if (!(await allowHost(hostOf(url)!, true))) return DENIED(`open ${hostOf(url)}`);
+    const blocked = await allowHost(hostOf(url)!, true);
+    if (blocked) return blocked;
     if (stopped) return STOPPED;
     const tab = active();
     if (!tab) openTab(url);
@@ -215,7 +233,10 @@ async function runTool(name: string, input: Record<string, unknown>): Promise<st
   if (!tab) return "Error: no page is open. Use browser_navigate first.";
   const wc = tab.view.webContents;
   const host = hostOf(wc.getURL());
-  if (host && !(await allowHost(host, false))) return DENIED(`use ${host}`);
+  if (host) {
+    const blocked = await allowHost(host, false);
+    if (blocked) return blocked;
+  }
   if (stopped) return STOPPED;
 
   if (name === "browser_scroll") {
@@ -242,10 +263,10 @@ async function runTool(name: string, input: Record<string, unknown>): Promise<st
     if (target.isPassword) return "Password fields are filled in by the user, never by the agent. Ask the user to type it.";
     const text = String(input.text ?? "");
     const enter = input.press_enter === true || input.press_enter === "true";
-    if (enter) {
-      const reason = criticalActionReason({ ...target, submits: target.inForm });
-      if (reason && !(await ask(it() ? "Approvare l'invio?" : "Approve this submission?", reason))) return DENIED(reason);
-    }
+    const reason = enter ? criticalActionReason({ ...target, submits: target.inForm }) : null;
+    const what = `${it() ? "Scrivere" : "Type"} "${text.slice(0, 80)}" ${it() ? "in" : "into"} ${target.tag} "${target.text.slice(0, 80)}"${enter ? " + Enter" : ""}`;
+    const blocked = await allowAction(host ?? "", enter ? (it() ? "Approvare l'invio?" : "Approve this submission?") : it() ? "Approvare la digitazione?" : "Approve typing?", what, reason);
+    if (blocked) return blocked;
     if (stopped) return STOPPED;
     await wc.executeJavaScript(call(focusScript, id));
     wc.insertText(text);
@@ -260,7 +281,8 @@ async function runTool(name: string, input: Record<string, unknown>): Promise<st
 
   // browser_click: un clic vero del mouse al centro dell'elemento.
   const reason = criticalActionReason({ ...target, submits: target.submitButton });
-  if (reason && !(await ask(it() ? "Approvare questo clic?" : "Approve this click?", reason))) return DENIED(reason);
+  const blocked = await allowAction(host ?? "", it() ? "Approvare questo clic?" : "Approve this click?", `${it() ? "Clic su" : "Click"} ${target.tag} "${target.text.slice(0, 80)}"`, reason);
+  if (blocked) return blocked;
   if (stopped) return STOPPED;
   const x = Math.round(target.x);
   const y = Math.round(target.y);
@@ -322,6 +344,7 @@ export function registerBrowserIpc(isTrustedSender: (url: string) => boolean): v
   handle("reload", () => active()?.view.webContents.reload());
   handle("stop", () => {
     stopped = true;
+    cancelApprovals();
     active()?.view.webContents.stop();
   });
   handle("clearData", () => session.fromPartition(PARTITION).clearStorageData());

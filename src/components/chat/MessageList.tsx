@@ -39,6 +39,7 @@ stripCartMarkers,
 stripDisconnectedMarkers,
 type LocalMessage
 } from "./chat-model";
+import AvatarImg from "@/components/AvatarImg";
 
 export type MessageListProps = {
  accountAvatarUrl: string | null;
@@ -394,14 +395,7 @@ export default function MessageList({
  <circle cx="12" cy="7" r="4" />
  </svg>
  {accountAvatarUrl && (
- // eslint-disable-next-line @next/next/no-img-element
- <img
- src={accountAvatarUrl}
- alt=""
- referrerPolicy="no-referrer"
- className="absolute inset-0 h-full w-full object-cover"
- onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
- />
+ <AvatarImg src={accountAvatarUrl} className="absolute inset-0 h-full w-full object-cover" />
  )}
  </div>
  )}

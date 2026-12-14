@@ -1,46 +1,59 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Bot, Globe, Maximize2, Minimize2, SquareTerminal, X } from "lucide-react";
+import { Bot, FileStack, Globe, Maximize2, Minimize2, Settings2, SquareTerminal, X } from "lucide-react";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import { useSubagents } from "@/lib/workspace/subagents";
-import type { DesktopBrowserBridge, DesktopTerminalBridge } from "@/types/desktop";
+import { useArtifacts } from "@/lib/workspace/artifacts";
+import type { DesktopBridge, DesktopBrowserBridge, DesktopLinkedFolder, DesktopTerminalBridge } from "@/types/desktop";
 import BrowserView from "./BrowserView";
+import EnvironmentView, { PermissionModeSelect } from "./EnvironmentView";
+import OutputsView from "./OutputsView";
 import SessionsView from "./SessionsView";
 import TerminalView from "./TerminalView";
 import { iconBtn } from "./shared";
 
-export type WorkspaceTab = "browser" | "terminal" | "sessions";
+export type WorkspaceTab = "browser" | "terminal" | "sessions" | "environment" | "outputs";
 
 const MIN_WIDTH = 320;
 
 /**
- * Pannello a destra della chat: Browser, Terminale e Sessioni (sotto-agenti)
- * in schede. Ridimensionabile (minimo 320px), a schermo intero o chiuso.
- * Browser e Terminale esistono solo nell'app desktop; le Sessioni ovunque.
+ * Pannello a destra della chat: Browser, Terminale, Sessioni (sotto-agenti),
+ * Ambiente & Connettori e Output in schede. Ridimensionabile (minimo 320px),
+ * a schermo intero o chiuso. Browser e Terminale esistono solo nell'app
+ * desktop; le altre schede ovunque. Nell'intestazione, la modalità dei permessi.
  */
 export default function WorkspacePanel({
   tab,
   onTab,
   browser,
   terminal,
-  folderId,
+  desktop,
+  folder,
+  isAuthenticated,
   copy,
   agentRunning,
   onStopAgent,
+  onAsk,
   onClose,
 }: {
   tab: WorkspaceTab;
   onTab: (tab: WorkspaceTab) => void;
   browser: DesktopBrowserBridge | null;
   terminal: DesktopTerminalBridge | null;
-  folderId: string | null;
+  desktop: DesktopBridge | null;
+  folder: DesktopLinkedFolder | null;
+  isAuthenticated: boolean;
   copy: ChatToolsCopy;
   agentRunning: boolean;
   onStopAgent: () => void;
+  /** "Chiedi modifica" dagli Output: testo da mettere nel composer. */
+  onAsk: (text: string) => void;
   onClose: () => void;
 }) {
+  const folderId = folder?.id ?? null;
+  const outputs = useArtifacts().length;
   const [width, setWidth] = useState<number | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -90,6 +103,8 @@ export default function WorkspacePanel({
     ...(browser ? [{ id: "browser" as const, label: w.tabBrowser, icon: Globe, busy: browserBusy }] : []),
     ...(terminal ? [{ id: "terminal" as const, label: w.tabTerminal, icon: SquareTerminal, busy: terminalBusy }] : []),
     { id: "sessions", label: w.tabSessions, icon: Bot, busy: subagentsActive > 0 },
+    { id: "environment", label: copy.env.tabEnvironment, icon: Settings2, busy: false },
+    { id: "outputs", label: copy.env.tabOutputs, icon: FileStack, busy: false },
   ];
   const current = tabs.some((t) => t.id === tab) ? tab : "sessions";
 
@@ -115,7 +130,7 @@ export default function WorkspacePanel({
         />
       )}
 
-      <div className="flex h-10 shrink-0 items-center gap-1 border-b border-line px-2" role="tablist" aria-label={w.open}>
+      <div className="flex h-10 shrink-0 items-center gap-1 overflow-x-auto border-b border-line px-2" role="tablist" aria-label={w.open}>
         {tabs.map(({ id, label, icon: Icon, busy }) => (
           <button
             key={id}
@@ -130,10 +145,12 @@ export default function WorkspacePanel({
             <Icon size={13} aria-hidden="true" />
             {label}
             {id === "sessions" && subagentsActive > 0 && <span className="tabular-nums">{subagentsActive}</span>}
+            {id === "outputs" && outputs > 0 && <span className="tabular-nums text-[var(--ink-muted)]">{outputs}</span>}
             {busy && <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />}
           </button>
         ))}
         <div className="ms-auto flex shrink-0 items-center gap-0.5">
+          {desktop?.permissions && <PermissionModeSelect bridge={desktop.permissions} copy={copy.env} compact />}
           <button
             type="button"
             onClick={() => setFullscreen((f) => !f)}
@@ -156,6 +173,10 @@ export default function WorkspacePanel({
         <TerminalView bridge={terminal} copy={w} folderId={folderId} onStopAgent={onStopAgent} />
       )}
       {current === "sessions" && <SessionsView copy={w} stopLabel={copy.browser.stop} />}
+      {current === "environment" && (
+        <EnvironmentView desktop={desktop} folder={folder} isAuthenticated={isAuthenticated} copy={copy.env} />
+      )}
+      {current === "outputs" && <OutputsView copy={{ ...copy.env, back: copy.workspace.back }} folders={desktop?.folders ?? null} onAsk={onAsk} />}
     </aside>
   );
 }
