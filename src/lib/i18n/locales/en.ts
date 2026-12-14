@@ -2560,6 +2560,19 @@ chat: {
     step3Done: "Step 3 done — try the agent now.",
     defaultShortTime: "2 min",
     defaultLongTime: "2 minutes",
+    availableHeading: "Available now · {n} · 3 steps, 1-2 minutes",
+    show: "show",
+    hide: "hide",
+    usedBySkill: "Used by {n} skill",
+    usedBySkills: "Used by {n} skills",
+    discover: "explore",
+    tenantFields: {
+      store_url: {
+        label: "Your WooCommerce store URL",
+        placeholder: "https://your-store.com",
+        hint: "Your WordPress shop domain, without /wp-admin.",
+      },
+    },
   },
   demoLimitModal: {
     signInToContinue: "Sign in to continue",

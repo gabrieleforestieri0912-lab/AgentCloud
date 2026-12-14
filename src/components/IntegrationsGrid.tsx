@@ -8,6 +8,7 @@ import { getIntegrationDescription } from "@/lib/i18n/integrations";
 import { getCatalogEntry, INTEGRATION_CATEGORIES } from "@/lib/integrations/catalog";
 import { skillUsageCounts } from "@/lib/skills/catalog";
 import { useLanguage } from "./LanguageProvider";
+import { t } from "@/lib/i18n/interpolate";
 import IntegrationSteps from "./IntegrationSteps";
 import BrandLogo from "./BrandLogo";
 
@@ -219,7 +220,7 @@ export default function IntegrationsGrid({
  {/* Disponibili con guida 3 passi */}
  <div>
  <h3 className="mb-3 text-xs font-bold text-[var(--ink-faint)]">
- Disponibili ora · {filteredAvailable.length} · 3 passi, 1-2 minuti
+ {t(ig.availableHeading, { n: filteredAvailable.length })}
  </h3>
 
  {filteredAvailable.length === 0 ? (
@@ -304,10 +305,10 @@ export default function IntegrationsGrid({
  <details className="group" open={filteredComingSoon.length > 0 && filtersActive}>
  <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none">
  <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-300">
- Prossimamente · {filteredComingSoon.length}
+ {ig.comingSoon} · {filteredComingSoon.length}
  </span>
- <span className="text-xs font-semibold text-[var(--ink-faint)] group-open:hidden">mostra</span>
- <span className="hidden text-xs font-semibold text-[var(--ink-faint)] group-open:inline">nascondi</span>
+ <span className="text-xs font-semibold text-[var(--ink-faint)] group-open:hidden">{ig.show}</span>
+ <span className="hidden text-xs font-semibold text-[var(--ink-faint)] group-open:inline">{ig.hide}</span>
  </summary>
  {filteredComingSoon.length === 0 ? (
  <p className="mt-4 text-sm text-[var(--ink-faint)]">{ig.noResults}</p>

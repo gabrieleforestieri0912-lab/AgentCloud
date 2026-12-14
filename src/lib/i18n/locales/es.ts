@@ -2559,6 +2559,19 @@ agentsPage: {
     step3Done: "Paso 3 completado — prueba el agente ahora.",
     defaultShortTime: "2 min",
     defaultLongTime: "2 minutos",
+    availableHeading: "Disponibles ahora · {n} · 3 pasos, 1-2 minutos",
+    show: "mostrar",
+    hide: "ocultar",
+    usedBySkill: "Usada por {n} habilidad",
+    usedBySkills: "Usada por {n} habilidades",
+    discover: "descubrir",
+    tenantFields: {
+      store_url: {
+        label: "URL de tu tienda WooCommerce",
+        placeholder: "https://tu-tienda.com",
+        hint: "El dominio de tu tienda WordPress, sin /wp-admin.",
+      },
+    },
   },
   demoLimitModal: {
     signInToContinue: "Inicia sesión para continuar",

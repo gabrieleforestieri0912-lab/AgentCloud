@@ -3,6 +3,7 @@
  * Testi semplici, non tecnici, per utenti non sviluppatori.
  * Ogni provider ha 3 passi: Prepara -> Collega -> Prova.
  */
+import { INTEGRATION_GUIDES_EN } from "./guides.en";
 
 export type GuideStep = {
   title: string;
@@ -232,6 +233,9 @@ export const INTEGRATION_GUIDES: Record<string, IntegrationGuide> = {
   },
 };
 
-export function getGuideForBrand(brand: string): IntegrationGuide | null {
-  return INTEGRATION_GUIDES[brand.toLowerCase()] ?? null;
+/** Guida nella lingua richiesta: italiano per "it", inglese per tutte le altre. */
+export function getGuideForBrand(brand: string, locale: string): IntegrationGuide | null {
+  const key = brand.toLowerCase();
+  if (locale === "it") return INTEGRATION_GUIDES[key] ?? null;
+  return INTEGRATION_GUIDES_EN[key] ?? null;
 }

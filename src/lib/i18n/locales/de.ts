@@ -2559,6 +2559,19 @@ chat: {
     step3Done: "Schritt 3 erledigt — teste den Agenten jetzt.",
     defaultShortTime: "2 Min.",
     defaultLongTime: "2 Minuten",
+    availableHeading: "Jetzt verfügbar · {n} · 3 Schritte, 1-2 Minuten",
+    show: "anzeigen",
+    hide: "ausblenden",
+    usedBySkill: "Von {n} Fähigkeit genutzt",
+    usedBySkills: "Von {n} Fähigkeiten genutzt",
+    discover: "entdecken",
+    tenantFields: {
+      store_url: {
+        label: "URL deines WooCommerce-Shops",
+        placeholder: "https://dein-shop.com",
+        hint: "Die Domain deines WordPress-Shops, ohne /wp-admin.",
+      },
+    },
   },
   demoLimitModal: {
     signInToContinue: "Anmelden um fortzufahren",

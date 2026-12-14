@@ -2627,6 +2627,19 @@ reasons: [
     step3Done: "Passo 3 completato — prova l’agente ora.",
     defaultShortTime: "2 min",
     defaultLongTime: "2 minuti",
+    availableHeading: "Disponibili ora · {n} · 3 passi, 1-2 minuti",
+    show: "mostra",
+    hide: "nascondi",
+    usedBySkill: "Usata da {n} competenza",
+    usedBySkills: "Usata da {n} competenze",
+    discover: "scopri",
+    tenantFields: {
+      store_url: {
+        label: "URL del tuo store WooCommerce",
+        placeholder: "https://tuo-store.com",
+        hint: "Il dominio del tuo shop WordPress, senza /wp-admin.",
+      },
+    },
   },
   demoLimitModal: {
     signInToContinue: "Accedi per continuare",
