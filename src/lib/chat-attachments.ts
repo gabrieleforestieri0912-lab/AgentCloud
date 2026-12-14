@@ -15,8 +15,9 @@
  * in localStorage, così lo storage non si satura con i data URL originali.
  */
 
+// .doc (Word 97-2003) escluso: non ha un lettore nel browser, solo .docx.
 export const CHAT_ATTACH_ACCEPT =
-  "image/*,.txt,.csv,.md,.json,.html,.xml,.log,.tsv,.yml,.yaml,.pdf,.doc,.docx";
+  "image/*,.txt,.csv,.md,.json,.html,.xml,.log,.tsv,.yml,.yaml,.pdf,.docx";
 
 export const CHAT_ATTACH_MAX_BYTES = 8 * 1024 * 1024;
 export const CHAT_ATTACH_MAX_FILES = 6;
@@ -167,6 +168,36 @@ function isTextFile(file: File): boolean {
   return TEXT_EXT.test(file.name);
 }
 
+function isPdfFile(file: File): boolean {
+  return file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+}
+
+function isDocxFile(file: File): boolean {
+  return (
+    file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+    /\.docx$/i.test(file.name)
+  );
+}
+
+/**
+ * Testo di un PDF o di un .docx, estratto nel browser: il modello riceve il
+ * contenuto vero e il file non passa dal server (niente limite di 4,5 MB).
+ * Le librerie si caricano solo quando serve.
+ */
+export async function extractDocumentText(file: File): Promise<string> {
+  const data = new Uint8Array(await file.arrayBuffer());
+  if (isPdfFile(file)) {
+    const { extractText } = await import("unpdf");
+    const { text } = await extractText(data, { mergePages: true });
+    return text.trim();
+  }
+  const mammoth = await import("mammoth");
+  // Il build browser di mammoth legge `arrayBuffer`, quello Node (test) `buffer`.
+  const input = { arrayBuffer: data.buffer, buffer: data.buffer };
+  const { value } = await mammoth.extractRawText(input as { arrayBuffer: ArrayBuffer });
+  return value.trim();
+}
+
 function readAsText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -239,8 +270,21 @@ export async function readDroppedFiles(
           size: file.size,
           content: raw.slice(0, CHAT_ATTACH_TEXT_CAP),
         });
+      } else if (isPdfFile(file) || isDocxFile(file)) {
+        const text = await extractDocumentText(file);
+        attachments.push({
+          id,
+          name: file.name,
+          kind: "text",
+          mime: file.type || "application/octet-stream",
+          size: file.size,
+          // Un PDF scansionato non ha testo: il modello deve saperlo.
+          content: text
+            ? text.slice(0, CHAT_ATTACH_TEXT_CAP)
+            : `[${file.name}: nessun testo leggibile, probabilmente è una scansione]`,
+        });
       } else {
-        // Binari (pdf/doc/...) : non leggibili nel browser, si manda solo un
+        // Altri binari: non leggibili nel browser, si manda solo un
         // segnaposto descrittivo così l'agente sa che esiste ma non può leggerlo.
         attachments.push({
           id,
