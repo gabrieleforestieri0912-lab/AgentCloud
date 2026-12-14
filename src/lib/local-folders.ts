@@ -11,7 +11,7 @@
  * risultati (vedi `src/lib/agents/local-folder-tools.ts`).
  */
 
-import type { DesktopFoldersBridge, DesktopLinkedFolder } from "@/types/desktop";
+import type { DesktopBrowserBridge, DesktopFoldersBridge, DesktopLinkedFolder } from "@/types/desktop";
 
 export type LinkedFolder = DesktopLinkedFolder;
 
@@ -22,13 +22,21 @@ const ACTIVE_KEY = "agentcloud_local_active_folder_v1";
  * è una nuova richiesta al server: il tetto evita un ciclo senza fine se il
  * modello continua a chiedere file.
  */
-export const MAX_CLIENT_TOOL_ROUNDS = 12;
+// Una navigazione fa un passo per clic: 12 bastavano ai file, non alle pagine.
+export const MAX_CLIENT_TOOL_ROUNDS = 25;
 
 /** Il ponte delle cartelle, solo dentro un'app desktop che lo supporta. */
 export function desktopFolders(): DesktopFoldersBridge | null {
   if (typeof window === "undefined") return null;
   const folders = window.agentcloud?.folders;
   return folders && typeof folders.run === "function" ? folders : null;
+}
+
+/** Il browser dell'agente, solo in un'app desktop che lo supporta. */
+export function desktopBrowser(): DesktopBrowserBridge | null {
+  if (typeof window === "undefined") return null;
+  const browser = window.agentcloud?.browser;
+  return browser && typeof browser.run === "function" ? browser : null;
 }
 
 export function readActiveFolderId(): string | null {
@@ -70,7 +78,7 @@ export function parseClientToolEvent(event: unknown): ClientToolRequest | null {
     if (!raw || typeof raw !== "object") continue;
     const u = raw as { id?: unknown; name?: unknown; input?: unknown };
     if (typeof u.id !== "string" || typeof u.name !== "string") continue;
-    if (!u.name.startsWith("local_folder_")) continue;
+    if (!u.name.startsWith("local_folder_") && !u.name.startsWith("browser_")) continue;
     uses.push({
       id: u.id,
       name: u.name,
@@ -90,9 +98,28 @@ export async function runClientTools(
   bridge: DesktopFoldersBridge | null,
   folder: LinkedFolder | null,
   uses: ClientToolUse[],
+  browser: DesktopBrowserBridge | null = null,
+  shouldStop: () => boolean = () => false,
 ): Promise<Array<{ id: string; content: string }>> {
   const results: Array<{ id: string; content: string }> = [];
   for (const use of uses) {
+    if (shouldStop()) {
+      results.push({ id: use.id, content: "Stopped by the user before this step." });
+      continue;
+    }
+    if (use.name.startsWith("browser_")) {
+      if (!browser) {
+        results.push({ id: use.id, content: "The browser panel is not available (the user closed it or is not using the desktop app)." });
+        continue;
+      }
+      try {
+        const content = await browser.run(use.name, use.input);
+        results.push({ id: use.id, content: typeof content === "string" ? content : "" });
+      } catch {
+        results.push({ id: use.id, content: "Error: the desktop app could not run this browser action." });
+      }
+      continue;
+    }
     if (!bridge || !folder) {
       results.push({
         id: use.id,

@@ -1,4 +1,5 @@
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
+import { BROWSER_TOOL_DEFINITIONS, buildBrowserContext } from "@/lib/agents/browser-tools";
 import { buildPlatformSystemPrompt } from "@/lib/agents/platform-context";
 import { getLocale } from "@/lib/i18n/locale";
 import {
@@ -123,6 +124,8 @@ export async function POST(req: Request) {
       reasoningEffort,
       githubRepo,
       localFolder,
+      // Pannello browser aperto nell'app desktop: espone i tool `browser_*`.
+      browser,
       clientToolResults,
       approval,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
@@ -161,6 +164,7 @@ export async function POST(req: Request) {
     const repoRef = linkedRepo?.owner && linkedRepo?.repo ? linkedRepo : null;
     // Cartella del computer (app desktop): mai sulla demo della home.
     const folderRef = isDemoSurface ? null : parseLocalFolder(localFolder);
+    const browserOn = !isDemoSurface && browser === true;
 
     // La locale viene letta subito così la costruzione lenta del prompt di
     // piattaforma (query live sul DB) può avvenire in modo lazy dentro lo
@@ -442,6 +446,8 @@ export async function POST(req: Request) {
         if (repoContext) systemPrompt = `${systemPrompt}\n\n${repoContext}`;
         const folderContext = buildLocalFolderContext(folderRef);
         if (folderContext) systemPrompt = `${systemPrompt}\n\n${folderContext}`;
+        const browserContext = buildBrowserContext(browserOn);
+        if (browserContext) systemPrompt = `${systemPrompt}\n\n${browserContext}`;
         if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
 
         // Re-emette i delta di testo del provider una parola alla volta così
@@ -494,6 +500,9 @@ export async function POST(req: Request) {
           }
           if (folderRef) {
             chatTools.push(...Object.values(LOCAL_FOLDER_TOOL_DEFINITIONS));
+          }
+          if (browserOn) {
+            chatTools.push(...Object.values(BROWSER_TOOL_DEFINITIONS));
           }
 
           const chatWithTools = async (messages: LLMMessage[]) => {
@@ -596,7 +605,7 @@ export async function POST(req: Request) {
             // approvato, quindi il client non può cambiarne i parametri.
             // Cartella locale: le operazioni le esegue l'app desktop. La run
             // si ferma e riprende con i risultati (token firmato, `k: "client"`).
-            const localIndex = folderRef ? clientToolIndex(response.toolUses) : -1;
+            const localIndex = folderRef || browserOn ? clientToolIndex(response.toolUses) : -1;
             if (localIndex >= 0) {
               const uses = response.toolUses.map((u) => ({ id: u.id, name: u.name, input: u.input }));
               const token = buildApprovalToken({

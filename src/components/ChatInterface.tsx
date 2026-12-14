@@ -31,6 +31,7 @@ import {
  Settings,
  Search,
  X,
+ Globe,
 } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
@@ -58,6 +59,7 @@ import {
 } from "@/lib/github-repos";
 import {
  MAX_CLIENT_TOOL_ROUNDS,
+ desktopBrowser,
  desktopFolders,
  localFolderPayload,
  parseClientToolEvent,
@@ -164,6 +166,7 @@ import PendingApprovals from "./PendingApprovals";
 import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
+import BrowserPanel from "./chat/BrowserPanel";
 import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
@@ -451,6 +454,18 @@ export default function ChatInterface({
  return () => {
  cancelled = true;
  };
+ }, []);
+
+ // Browser dell'agente: solo nell'app desktop che lo espone. Il ref serve
+ // alle richieste già in volo (closure async) per leggere lo stato attuale.
+ const [browserBridge, setBrowserBridge] = useState<ReturnType<typeof desktopBrowser>>(null);
+ const [browserOpen, setBrowserOpen] = useState(false);
+ const browserOpenRef = useRef(false);
+ useEffect(() => {
+ browserOpenRef.current = browserOpen;
+ }, [browserOpen]);
+ useEffect(() => {
+ setBrowserBridge(desktopBrowser());
  }, []);
 
  // Cartelle collegate nell'app desktop: lette dal main a ogni apertura
@@ -3150,7 +3165,14 @@ export default function ChatInterface({
  // (una scrittura aspetta il clic dell'utente).
  const steps = pendingClientTools.uses.map((use) => createToolStep(use.name, use.input, locale));
  if (clientToolMessageId) patchSteps(clientToolMessageId, (prev) => [...prev, ...steps]);
- const results = await runClientTools(desktopFolders(), activeLocalFolder, pendingClientTools.uses);
+ if (pendingClientTools.uses.some((u) => u.name.startsWith("browser_"))) setBrowserOpen(true);
+ const results = await runClientTools(
+ desktopFolders(),
+ activeLocalFolder,
+ pendingClientTools.uses,
+ desktopBrowser(),
+ () => stopRequested.current.has(convId),
+ );
  markSteps("running", "completed");
  if (stopRequested.current.has(convId)) return;
  await streamOne(
@@ -3180,6 +3202,7 @@ export default function ChatInterface({
  messages: apiMessages,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
+ browser: browserOpenRef.current,
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3196,6 +3219,7 @@ export default function ChatInterface({
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
+ browser: browserOpenRef.current,
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3215,6 +3239,7 @@ export default function ChatInterface({
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
+ browser: browserOpenRef.current,
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3656,6 +3681,20 @@ export default function ChatInterface({
  riga condivisa con Condividi e l'avatar esce già al limite):
  da lì in poi la stessa modale si apre da Impostazioni del menu
  account, quindi nessuna funzione va persa. */}
+ {browserBridge && (
+ <button
+ type="button"
+ onClick={() => setBrowserOpen((o) => !o)}
+ aria-label={toolsCopy.browser.open}
+ aria-pressed={browserOpen}
+ title={toolsCopy.browser.open}
+ className={`touch-target hidden h-8 w-8 items-center justify-center rounded-full transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] sm:flex ${
+ browserOpen ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)]"
+ }`}
+ >
+ <Globe size={15} />
+ </button>
+ )}
  <button
  type="button"
  onClick={() => setSettingsOpen(true)}
@@ -4171,6 +4210,15 @@ export default function ChatInterface({
  </AnimatePresence>
  )}
  </main>
+ {browserOpen && browserBridge && (
+ <BrowserPanel
+ bridge={browserBridge}
+ copy={toolsCopy.browser}
+ agentRunning={isTyping}
+ onClose={() => setBrowserOpen(false)}
+ onStopAgent={() => activeId && stopStreaming(activeId)}
+ />
+ )}
  <AnimatePresence>
  {activePreviewFile && (
  <PreviewPanel

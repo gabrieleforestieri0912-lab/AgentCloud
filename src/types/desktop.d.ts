@@ -22,6 +22,38 @@ export type DesktopFoldersBridge = {
   run: (id: string, tool: string, input: Record<string, unknown>) => Promise<string>;
 };
 
+/** Una scheda del browser dell'agente. */
+export type DesktopBrowserTab = {
+  id: number;
+  title: string;
+  url: string;
+  favicon: string | null;
+  loading: boolean;
+  canGoBack: boolean;
+  canGoForward: boolean;
+};
+export type DesktopBrowserState = { tabs: DesktopBrowserTab[]; activeId: number | null; busy: boolean };
+export type DesktopBrowserBounds = { x: number; y: number; width: number; height: number };
+
+/** Browser dell'agente (partizione separata): la pagina disegna solo i controlli. */
+export type DesktopBrowserBridge = {
+  state: () => Promise<DesktopBrowserState>;
+  onState: (cb: (state: DesktopBrowserState) => void) => () => void;
+  /** Dove disegnare la pagina (coordinate della finestra); `null` la nasconde. */
+  setBounds: (rect: DesktopBrowserBounds | null) => Promise<void>;
+  newTab: (url?: string) => Promise<number>;
+  closeTab: (id: number) => Promise<void>;
+  activate: (id: number) => Promise<void>;
+  navigate: (url: string) => Promise<boolean>;
+  back: () => Promise<void>;
+  forward: () => Promise<void>;
+  reload: () => Promise<void>;
+  stop: () => Promise<void>;
+  clearData: () => Promise<void>;
+  /** Esegue un tool `browser_*` e restituisce il testo per il modello. */
+  run: (tool: string, input: Record<string, unknown>) => Promise<string>;
+};
+
 export type DesktopBridge = {
   /** true: la pagina gira dentro l'app desktop. */
   isDesktop: true;
@@ -34,6 +66,8 @@ export type DesktopBridge = {
    * desktop precedenti a questa funzione: il web deve controllarlo.
    */
   folders?: DesktopFoldersBridge;
+  /** Browser dell'agente: assente nelle versioni del desktop precedenti. */
+  browser?: DesktopBrowserBridge;
   versions: { app: string; electron: string; platform: string };
 };
 

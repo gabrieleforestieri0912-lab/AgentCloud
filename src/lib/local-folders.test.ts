@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { localFolderPayload, parseClientToolEvent, runClientTools } from "./local-folders";
-import type { DesktopFoldersBridge } from "@/types/desktop";
+import type { DesktopBrowserBridge, DesktopFoldersBridge } from "@/types/desktop";
 
 describe("parseClientToolEvent", () => {
   it("tiene solo le operazioni sulla cartella", () => {
@@ -47,6 +47,36 @@ describe("runClientTools", () => {
   it("senza cartella o senza ponte risponde comunque", async () => {
     const results = await runClientTools(null, null, [{ id: "1", name: "local_folder_list_files", input: {} }]);
     expect(results[0].content).toMatch(/No local folder/);
+  });
+});
+
+describe("runClientTools con il browser", () => {
+  it("manda i browser_ al browser e rispetta lo Stop", async () => {
+    const run = vi.fn(async () => "Page: Example");
+    const browser = { run } as unknown as DesktopBrowserBridge;
+    let stop = false;
+    const results = await runClientTools(
+      null,
+      null,
+      [
+        { id: "1", name: "browser_navigate", input: { url: "example.com" } },
+        { id: "2", name: "browser_click", input: { element_id: 3 } },
+      ],
+      browser,
+      () => {
+        const now = stop;
+        stop = true;
+        return now;
+      },
+    );
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(run).toHaveBeenCalledWith("browser_navigate", { url: "example.com" });
+    expect(results.map((r) => r.content)).toEqual(["Page: Example", "Stopped by the user before this step."]);
+  });
+
+  it("senza browser risponde al modello invece di bloccarsi", async () => {
+    const results = await runClientTools(null, null, [{ id: "1", name: "browser_extract_content", input: {} }]);
+    expect(results[0].content).toMatch(/not available/);
   });
 });
 

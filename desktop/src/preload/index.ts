@@ -27,12 +27,46 @@ export type DesktopFoldersApi = {
   run: (id: string, tool: string, input: Record<string, unknown>) => Promise<string>;
 };
 
+/** Stato delle schede del browser dell'agente, come lo vede la pagina. */
+export type BrowserTabState = {
+  id: number;
+  title: string;
+  url: string;
+  favicon: string | null;
+  loading: boolean;
+  canGoBack: boolean;
+  canGoForward: boolean;
+};
+export type BrowserState = { tabs: BrowserTabState[]; activeId: number | null; busy: boolean };
+export type BrowserBounds = { x: number; y: number; width: number; height: number };
+
+export type DesktopBrowserApi = {
+  state: () => Promise<BrowserState>;
+  onState: (cb: (state: BrowserState) => void) => () => void;
+  /** Dove disegnare la pagina (coordinate della finestra); `null` la nasconde. */
+  setBounds: (rect: BrowserBounds | null) => Promise<void>;
+  newTab: (url?: string) => Promise<number>;
+  closeTab: (id: number) => Promise<void>;
+  activate: (id: number) => Promise<void>;
+  navigate: (url: string) => Promise<boolean>;
+  back: () => Promise<void>;
+  forward: () => Promise<void>;
+  reload: () => Promise<void>;
+  /** Ferma subito l'azione dell'agente in corso. */
+  stop: () => Promise<void>;
+  /** Cancella cookie e dati dei siti del browser dell'agente. */
+  clearData: () => Promise<void>;
+  /** Esegue un tool `browser_*` chiesto dall'agente; testo per il modello. */
+  run: (tool: string, input: Record<string, unknown>) => Promise<string>;
+};
+
 export type DesktopApi = {
   /** La pagina gira dentro l'app desktop. */
   isDesktop: true;
   openExternal: (url: string) => Promise<void>;
   onDeepLink: (cb: (url: string) => void) => () => void;
   folders: DesktopFoldersApi;
+  browser: DesktopBrowserApi;
   versions: { app: string; electron: string; platform: string };
 };
 
@@ -67,6 +101,25 @@ const api: DesktopApi = {
     remove: (id: string) => ipcRenderer.invoke("agentcloud:folders:remove", id) as Promise<void>,
     run: (id: string, tool: string, input: Record<string, unknown>) =>
       ipcRenderer.invoke("agentcloud:folders:run", id, tool, input) as Promise<string>,
+  },
+  browser: {
+    state: () => ipcRenderer.invoke("agentcloud:browser:state") as Promise<BrowserState>,
+    onState: (cb: (state: BrowserState) => void) => {
+      const listener = (_event: unknown, state: BrowserState) => cb(state);
+      ipcRenderer.on("agentcloud:browser:state", listener as never);
+      return () => ipcRenderer.removeListener("agentcloud:browser:state", listener as never);
+    },
+    setBounds: (rect) => ipcRenderer.invoke("agentcloud:browser:setBounds", rect) as Promise<void>,
+    newTab: (url) => ipcRenderer.invoke("agentcloud:browser:newTab", url) as Promise<number>,
+    closeTab: (id) => ipcRenderer.invoke("agentcloud:browser:closeTab", id) as Promise<void>,
+    activate: (id) => ipcRenderer.invoke("agentcloud:browser:activate", id) as Promise<void>,
+    navigate: (url) => ipcRenderer.invoke("agentcloud:browser:navigate", url) as Promise<boolean>,
+    back: () => ipcRenderer.invoke("agentcloud:browser:back") as Promise<void>,
+    forward: () => ipcRenderer.invoke("agentcloud:browser:forward") as Promise<void>,
+    reload: () => ipcRenderer.invoke("agentcloud:browser:reload") as Promise<void>,
+    stop: () => ipcRenderer.invoke("agentcloud:browser:stop") as Promise<void>,
+    clearData: () => ipcRenderer.invoke("agentcloud:browser:clearData") as Promise<void>,
+    run: (tool, input) => ipcRenderer.invoke("agentcloud:browser:run", tool, input) as Promise<string>,
   },
   versions: {
     app: process.env["npm_package_version"] ?? "0.2.0",

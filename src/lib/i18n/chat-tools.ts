@@ -84,6 +84,25 @@ export type ChatToolsCopy = {
     you: string;
     assistant: string;
   };
+  browser: {
+    open: string;
+    newTab: string;
+    closeTab: string;
+    back: string;
+    forward: string;
+    reload: string;
+    address: string;
+    secure: string;
+    insecure: string;
+    options: string;
+    clearData: string;
+    fullscreen: string;
+    exitFullscreen: string;
+    close: string;
+    resize: string;
+    agentActive: string;
+    stop: string;
+  };
 };
 
 const it: ChatToolsCopy = {
@@ -171,6 +190,25 @@ const it: ChatToolsCopy = {
     error: "Risposta non disponibile, riprova.",
     you: "Tu",
     assistant: "AgentCloud",
+  },
+  browser: {
+    open: "Browser",
+    newTab: "Nuova scheda",
+    closeTab: "Chiudi scheda",
+    back: "Indietro",
+    forward: "Avanti",
+    reload: "Ricarica",
+    address: "Cerca o scrivi un indirizzo",
+    secure: "Connessione sicura",
+    insecure: "Connessione non sicura",
+    options: "Opzioni",
+    clearData: "Cancella cookie e dati",
+    fullscreen: "Schermo intero",
+    exitFullscreen: "Esci da schermo intero",
+    close: "Chiudi browser",
+    resize: "Ridimensiona",
+    agentActive: "Agente attivo",
+    stop: "Ferma",
   },
 };
 
@@ -260,6 +298,25 @@ const en: ChatToolsCopy = {
     you: "You",
     assistant: "AgentCloud",
   },
+  browser: {
+    open: "Browser",
+    newTab: "New tab",
+    closeTab: "Close tab",
+    back: "Back",
+    forward: "Forward",
+    reload: "Reload",
+    address: "Search or type an address",
+    secure: "Secure connection",
+    insecure: "Not secure",
+    options: "Options",
+    clearData: "Clear cookies and data",
+    fullscreen: "Fullscreen",
+    exitFullscreen: "Exit fullscreen",
+    close: "Close browser",
+    resize: "Resize",
+    agentActive: "Agent active",
+    stop: "Stop",
+  },
 };
 
 const es: ChatToolsCopy = {
@@ -347,6 +404,25 @@ const es: ChatToolsCopy = {
     error: "Respuesta no disponible, inténtalo de nuevo.",
     you: "Tú",
     assistant: "AgentCloud",
+  },
+  browser: {
+    open: "Navegador",
+    newTab: "Nueva pestaña",
+    closeTab: "Cerrar pestaña",
+    back: "Atrás",
+    forward: "Adelante",
+    reload: "Recargar",
+    address: "Busca o escribe una dirección",
+    secure: "Conexión segura",
+    insecure: "No seguro",
+    options: "Opciones",
+    clearData: "Borrar cookies y datos",
+    fullscreen: "Pantalla completa",
+    exitFullscreen: "Salir de pantalla completa",
+    close: "Cerrar navegador",
+    resize: "Redimensionar",
+    agentActive: "Agente activo",
+    stop: "Detener",
   },
 };
 
@@ -436,6 +512,25 @@ const de: ChatToolsCopy = {
     you: "Du",
     assistant: "AgentCloud",
   },
+  browser: {
+    open: "Browser",
+    newTab: "Neuer Tab",
+    closeTab: "Tab schließen",
+    back: "Zurück",
+    forward: "Vorwärts",
+    reload: "Neu laden",
+    address: "Suchen oder Adresse eingeben",
+    secure: "Sichere Verbindung",
+    insecure: "Nicht sicher",
+    options: "Optionen",
+    clearData: "Cookies und Daten löschen",
+    fullscreen: "Vollbild",
+    exitFullscreen: "Vollbild beenden",
+    close: "Browser schließen",
+    resize: "Größe ändern",
+    agentActive: "Agent aktiv",
+    stop: "Stopp",
+  },
 };
 
 const fr: ChatToolsCopy = {
@@ -523,6 +618,25 @@ const fr: ChatToolsCopy = {
     error: "Réponse indisponible, réessayez.",
     you: "Vous",
     assistant: "AgentCloud",
+  },
+  browser: {
+    open: "Navigateur",
+    newTab: "Nouvel onglet",
+    closeTab: "Fermer l'onglet",
+    back: "Retour",
+    forward: "Suivant",
+    reload: "Actualiser",
+    address: "Rechercher ou saisir une adresse",
+    secure: "Connexion sécurisée",
+    insecure: "Non sécurisé",
+    options: "Options",
+    clearData: "Effacer cookies et données",
+    fullscreen: "Plein écran",
+    exitFullscreen: "Quitter le plein écran",
+    close: "Fermer le navigateur",
+    resize: "Redimensionner",
+    agentActive: "Agent actif",
+    stop: "Arrêter",
   },
 };
 

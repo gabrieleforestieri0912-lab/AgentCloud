@@ -23,6 +23,7 @@
 
 import type { LLMTool, LLMToolResult } from "@/lib/llm";
 import type { PendingBatch, PendingToolUse } from "./tool-confirmation";
+import { isBrowserTool } from "./browser-tools";
 
 export const LOCAL_FOLDER_TOOL_NAMES = [
   "local_folder_list_files",
@@ -35,6 +36,11 @@ export type LocalFolderToolName = (typeof LOCAL_FOLDER_TOOL_NAMES)[number];
 
 export function isLocalFolderTool(name: string): name is LocalFolderToolName {
   return (LOCAL_FOLDER_TOOL_NAMES as readonly string[]).includes(name);
+}
+
+/** Tool eseguiti dal client: cartella del computer o browser dell'agente. */
+export function isClientTool(name: string): boolean {
+  return isLocalFolderTool(name) || isBrowserTool(name);
 }
 
 /** Cartella collegata alla conversazione (dal menu "+" dell'app desktop). */
@@ -148,13 +154,13 @@ export function buildLocalFolderContext(folder: LocalFolderRef | null | undefine
 
 /** Indice della prima operazione da eseguire sul client, -1 se nessuna. */
 export function clientToolIndex(uses: Array<{ name: string }>): number {
-  return uses.findIndex((u) => isLocalFolderTool(u.name));
+  return uses.findIndex((u) => isClientTool(u.name));
 }
 
 /** Le operazioni da mandare al client nell'evento `client_tool`. */
 export function clientToolRequests(uses: PendingToolUse[]): PendingToolUse[] {
   return uses
-    .filter((u) => isLocalFolderTool(u.name))
+    .filter((u) => isClientTool(u.name))
     .map((u) => ({ id: u.id, name: u.name, input: u.input ?? {} }));
 }
 
@@ -167,7 +173,7 @@ export function readClientToolResults(
   raw: unknown,
   pending: PendingBatch,
 ): Map<string, string> {
-  const allowed = new Set(pending.u.filter((u) => isLocalFolderTool(u.name)).map((u) => u.id));
+  const allowed = new Set(pending.u.filter((u) => isClientTool(u.name)).map((u) => u.id));
   const out = new Map<string, string>();
   if (!Array.isArray(raw)) return out;
   for (const item of raw) {
@@ -196,13 +202,13 @@ export function isValidResumeTarget(
 ): boolean {
   const target = pending.u[pending.c];
   if (!target) return false;
-  return pending.k === "client" ? isLocalFolderTool(target.name) : needsConfirmation(target.name);
+  return pending.k === "client" ? isClientTool(target.name) : needsConfirmation(target.name);
 }
 
 const NOT_RETURNED =
-  "The desktop app did not return a result for this operation (the folder may have been disconnected). Tell the user and do not assume it succeeded.";
+  "The desktop app did not return a result for this operation (the folder or browser may have been closed). Tell the user and do not assume it succeeded.";
 const NEEDS_OWN_CONFIRMATION =
-  "Not executed: this action needs the user's confirmation. Call it again on its own, without local folder operations in the same step.";
+  "Not executed: this action needs the user's confirmation. Call it again on its own, without folder or browser operations in the same step.";
 
 /**
  * Esegue il batch firmato di una ripresa: i tool locali prendono il
@@ -221,7 +227,7 @@ export async function resolveResumedBatch(options: {
   const { pending, clientResults, needsConfirmation, execute } = options;
   const results: LLMToolResult[] = [];
   for (const use of pending.u) {
-    if (isLocalFolderTool(use.name)) {
+    if (isClientTool(use.name)) {
       results.push({ id: use.id, content: clientResults.get(use.id) ?? NOT_RETURNED });
       continue;
     }

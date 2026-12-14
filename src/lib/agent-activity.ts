@@ -156,6 +156,12 @@ const TOOL_META: Record<string, ToolMeta> = {
   local_folder_read_file: { labelIt: "Lettura file dal computer", labelEn: "Reading file from computer", impact: "read" },
   local_folder_search: { labelIt: "Ricerca nella cartella", labelEn: "Searching the folder", impact: "read" },
   local_folder_write_file: { labelIt: "Scrittura file sul computer", labelEn: "Writing file on computer", impact: "write" },
+  // Browser dell'agente nel pannello della chat (eseguiti dal desktop).
+  browser_navigate: { labelIt: "Apertura pagina", labelEn: "Opening page", impact: "read" },
+  browser_click: { labelIt: "Clic sulla pagina", labelEn: "Clicking on the page", impact: "write" },
+  browser_type: { labelIt: "Scrittura nella pagina", labelEn: "Typing on the page", impact: "write" },
+  browser_scroll: { labelIt: "Scorrimento pagina", labelEn: "Scrolling the page", impact: "read" },
+  browser_extract_content: { labelIt: "Lettura pagina", labelEn: "Reading the page", impact: "read" },
 };
 
 function humanizeToolName(tool: string): string {
