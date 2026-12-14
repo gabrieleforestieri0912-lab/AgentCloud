@@ -34,7 +34,13 @@ jobs:
       - run: npm run build
       # Firma e notarizzazione partono da sole quando questi secret esistono
       # (Settings → Secrets → Actions); senza, la build resta non firmata.
-      - run: npm run dist
+      # Un secret assente arriva come stringa vuota, che electron-builder legge
+      # come percorso del certificato: le variabili vuote vanno tolte.
+      - run: |
+          for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; do
+            [ -n "${!v}" ] || unset "$v"
+          done
+          npm run dist
         env:
           CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
