@@ -24,6 +24,8 @@
 import type { LLMTool, LLMToolResult } from "@/lib/llm";
 import type { PendingBatch, PendingToolUse } from "./tool-confirmation";
 import { isBrowserTool } from "./browser-tools";
+import { isSubagentTool } from "./subagent-tools";
+import { isTerminalTool } from "./terminal-tools";
 
 export const LOCAL_FOLDER_TOOL_NAMES = [
   "local_folder_list_files",
@@ -38,9 +40,9 @@ export function isLocalFolderTool(name: string): name is LocalFolderToolName {
   return (LOCAL_FOLDER_TOOL_NAMES as readonly string[]).includes(name);
 }
 
-/** Tool eseguiti dal client: cartella del computer o browser dell'agente. */
+/** Tool eseguiti dal client: cartella, browser, terminale, sotto-agenti. */
 export function isClientTool(name: string): boolean {
-  return isLocalFolderTool(name) || isBrowserTool(name);
+  return isLocalFolderTool(name) || isBrowserTool(name) || isTerminalTool(name) || isSubagentTool(name);
 }
 
 /** Cartella collegata alla conversazione (dal menu "+" dell'app desktop). */

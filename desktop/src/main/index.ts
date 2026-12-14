@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { isAuthUrl, isTrustedSender, resolveTargetUrl } from "./target";
 import { registerFolderIpc } from "./folders";
 import { attachBrowserWindow, registerBrowserIpc } from "./browser";
+import { attachTerminalWindow, registerTerminalIpc } from "./terminal";
+import { setApprovalWindow } from "./approvals";
 
 /**
  * Processo main: una finestra, navigazione esterna nel browser di sistema,
@@ -46,7 +48,9 @@ function createWindow(): void {
     },
   });
 
+  setApprovalWindow(mainWindow);
   attachBrowserWindow(mainWindow);
+  attachTerminalWindow(mainWindow);
 
   // I link esterni (marketplace, integrazioni, documenti) si aprono nel browser
   // di sistema, mai nella finestra.
@@ -118,6 +122,8 @@ if (!gotLock) {
     registerFolderIpc(trusted);
     // Browser dell'agente nel pannello a destra della chat.
     registerBrowserIpc(trusted);
+    // Terminali (PTY) condivisi tra utente e agente.
+    registerTerminalIpc(trusted);
     createWindow();
     app.on("activate", () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();

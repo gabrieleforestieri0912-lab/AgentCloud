@@ -169,3 +169,28 @@ describe("/api/chat con il browser dell'agente", () => {
     expect(second.filter((e) => e.type === "error")).toEqual([]);
   });
 });
+
+describe("/api/chat con terminale e sotto-agenti", () => {
+  it("un sotto-agente riceve solo i gruppi di tool ammessi, mai lo spawn", async () => {
+    script = [{ text: "ok", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
+    const events = await post({
+      messages: [{ role: "user", content: "x" }],
+      terminal: true,
+      browser: true,
+      subagents: true,
+      subagent: true,
+      toolsAllowed: ["terminal"],
+    });
+    expect(calls[0].tools?.map((t) => t.name)).toEqual(["terminal_exec", "terminal_read_output"]);
+    expect(calls[0].system).toContain("[Sei un sotto-agente]");
+    expect(events.find((e) => e.type === "done")?.usage).toEqual({ input: 1, output: 1 });
+  });
+
+  it("gli ospiti non possono avviare sotto-agenti", async () => {
+    script = [{ text: "ok", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
+    await post({ messages: [{ role: "user", content: "x" }], subagents: true, terminal: true });
+    const names = calls[0].tools?.map((t) => t.name) ?? [];
+    expect(names).toContain("terminal_exec");
+    expect(names).not.toContain("spawn_subagent");
+  });
+});

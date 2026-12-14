@@ -1,6 +1,6 @@
 // Smoke test dell'app PACCHETTIZZATA (dist/*-unpacked o .app): si avvia, espone
-// il browser dell'agente e lo usa su una pagina locale, con le regole di
-// sicurezza. Uso: node scripts/smoke.cjs [percorso dell'eseguibile]
+// browser e terminale dell'agente e li usa (pagina locale, comandi innocui),
+// con le regole di sicurezza. Uso: node scripts/smoke.cjs [percorso dell'eseguibile]
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -61,6 +61,13 @@ function expect(label, text, pattern) {
     expect("risky click blocked", await run("browser_click", { element_id: 3 }), /blocked this action/);
     expect("link click", await run("browser_click", { element_id: 1 }), /Title: Done/);
     expect("extract", await run("browser_extract_content", {}), /ok/);
+
+    // Terminale (PTY vero): sola lettura senza chiedere, il resto passa dalla finestra (qui "Blocca").
+    const term = (tool, input) => win.evaluate(([t, i]) => window.agentcloud.terminal.run(t, i, "main", null), [tool, input]);
+    expect("terminal exec", await term("terminal_exec", { command: "echo smoke-ok" }), /Exit code: 0[\s\S]*smoke-ok/);
+    expect("terminal state kept", await term("terminal_exec", { command: "pwd" }), /Exit code: 0/);
+    expect("terminal risky blocked", await term("terminal_exec", { command: "rm -rf smoke-nothing" }), /blocked this command/);
+    expect("terminal read", await term("terminal_read_output", { lines: 20 }), /smoke-ok/);
   } finally {
     await app.close();
     server.close();

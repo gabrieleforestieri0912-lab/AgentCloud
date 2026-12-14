@@ -143,6 +143,11 @@ async function runTool(
   return `Unknown local folder tool: ${name}.`;
 }
 
+/** Percorso di una cartella collegata (solo per il main: la pagina non lo vede mai). */
+export async function linkedFolderPath(id: unknown): Promise<string | null> {
+  return findFolder(id).then((f) => f.path, () => null);
+}
+
 /**
  * Registra gli handler IPC. `isTrustedSender` decide quali pagine possono
  * usare le cartelle: solo il web app di AgentCloud o il renderer locale, mai

@@ -31,7 +31,7 @@ import {
  Settings,
  Search,
  X,
- Globe,
+ PanelRight,
 } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
@@ -61,6 +61,7 @@ import {
  MAX_CLIENT_TOOL_ROUNDS,
  desktopBrowser,
  desktopFolders,
+ desktopTerminal,
  localFolderPayload,
  parseClientToolEvent,
  persistActiveFolderId,
@@ -166,7 +167,8 @@ import PendingApprovals from "./PendingApprovals";
 import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
-import BrowserPanel from "./chat/BrowserPanel";
+import WorkspacePanel, { type WorkspaceTab } from "./chat/workspace/WorkspacePanel";
+import { onDesktopApproval, subagentExecutor } from "@/lib/workspace/subagents";
 import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
@@ -456,17 +458,23 @@ export default function ChatInterface({
  };
  }, []);
 
- // Browser dell'agente: solo nell'app desktop che lo espone. Il ref serve
- // alle richieste già in volo (closure async) per leggere lo stato attuale.
+ // Spazio di lavoro a destra della chat: Browser e Terminale solo nell'app
+ // desktop che li espone, Sessioni (sotto-agenti) per chi ha un account.
  const [browserBridge, setBrowserBridge] = useState<ReturnType<typeof desktopBrowser>>(null);
- const [browserOpen, setBrowserOpen] = useState(false);
- const browserOpenRef = useRef(false);
- useEffect(() => {
- browserOpenRef.current = browserOpen;
- }, [browserOpen]);
+ const [terminalBridge, setTerminalBridge] = useState<ReturnType<typeof desktopTerminal>>(null);
+ const [workspaceOpen, setWorkspaceOpen] = useState(false);
+ const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("browser");
+ const workspaceAvailable = Boolean(browserBridge || terminalBridge || isAuthenticated);
  useEffect(() => {
  setBrowserBridge(desktopBrowser());
+ setTerminalBridge(desktopTerminal());
+ // Le finestre di permesso del desktop dicono quale sotto-agente aspetta.
+ return window.agentcloud?.onApproval?.(onDesktopApproval);
  }, []);
+ function openWorkspace(tab: WorkspaceTab) {
+ setWorkspaceTab(tab);
+ setWorkspaceOpen(true);
+ }
 
  // Cartelle collegate nell'app desktop: lette dal main a ogni apertura
  // (il branch git può essere cambiato nel frattempo).
@@ -3165,14 +3173,27 @@ export default function ChatInterface({
  // (una scrittura aspetta il clic dell'utente).
  const steps = pendingClientTools.uses.map((use) => createToolStep(use.name, use.input, locale));
  if (clientToolMessageId) patchSteps(clientToolMessageId, (prev) => [...prev, ...steps]);
- if (pendingClientTools.uses.some((u) => u.name.startsWith("browser_"))) setBrowserOpen(true);
- const results = await runClientTools(
- desktopFolders(),
- activeLocalFolder,
- pendingClientTools.uses,
- desktopBrowser(),
- () => stopRequested.current.has(convId),
- );
+ // Il pannello si apre da solo sulla scheda dello strumento usato.
+ const firstTool = pendingClientTools.uses[0]?.name ?? "";
+ if (firstTool.startsWith("browser_")) openWorkspace("browser");
+ else if (firstTool.startsWith("terminal_")) openWorkspace("terminal");
+ else if (firstTool === "spawn_subagent") openWorkspace("sessions");
+ const tools = {
+ folders: desktopFolders(),
+ folder: activeLocalFolder,
+ browser: desktopBrowser(),
+ terminal: desktopTerminal(),
+ };
+ const mainStopped = () => stopRequested.current.has(convId);
+ // I sotto-agenti ereditano flag, cartella e ponti della chat principale.
+ const baseBody: Record<string, unknown> = { ...body };
+ for (const key of ["messages", "approval", "clientToolResults", "agentId"]) delete baseBody[key];
+ const results = await runClientTools(pendingClientTools.uses, {
+ ...tools,
+ subagents: subagentExecutor({ url, baseBody, tools, mainStopped }),
+ agent: "main",
+ shouldStop: mainStopped,
+ });
  markSteps("running", "completed");
  if (stopRequested.current.has(convId)) return;
  await streamOne(
@@ -3202,7 +3223,9 @@ export default function ChatInterface({
  messages: apiMessages,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
- browser: browserOpenRef.current,
+ browser: desktopBrowser() !== null,
+ terminal: desktopTerminal() !== null,
+ subagents: isAuthenticated,
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3219,7 +3242,7 @@ export default function ChatInterface({
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
- browser: browserOpenRef.current,
+ browser: desktopBrowser() !== null,
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3239,7 +3262,7 @@ export default function ChatInterface({
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
- browser: browserOpenRef.current,
+ browser: desktopBrowser() !== null,
  webSearch: webSearchEnabled,
  reasoningEffort,
  },
@@ -3681,18 +3704,18 @@ export default function ChatInterface({
  riga condivisa con Condividi e l'avatar esce già al limite):
  da lì in poi la stessa modale si apre da Impostazioni del menu
  account, quindi nessuna funzione va persa. */}
- {browserBridge && (
+ {workspaceAvailable && (
  <button
  type="button"
- onClick={() => setBrowserOpen((o) => !o)}
- aria-label={toolsCopy.browser.open}
- aria-pressed={browserOpen}
- title={toolsCopy.browser.open}
+ onClick={() => setWorkspaceOpen((o) => !o)}
+ aria-label={toolsCopy.workspace.open}
+ aria-pressed={workspaceOpen}
+ title={toolsCopy.workspace.open}
  className={`touch-target hidden h-8 w-8 items-center justify-center rounded-full transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] sm:flex ${
- browserOpen ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)]"
+ workspaceOpen ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)]"
  }`}
  >
- <Globe size={15} />
+ <PanelRight size={15} />
  </button>
  )}
  <button
@@ -4210,12 +4233,16 @@ export default function ChatInterface({
  </AnimatePresence>
  )}
  </main>
- {browserOpen && browserBridge && (
- <BrowserPanel
- bridge={browserBridge}
- copy={toolsCopy.browser}
+ {workspaceOpen && workspaceAvailable && (
+ <WorkspacePanel
+ tab={workspaceTab}
+ onTab={setWorkspaceTab}
+ browser={browserBridge}
+ terminal={terminalBridge}
+ folderId={activeLocalFolder?.id ?? null}
+ copy={toolsCopy}
  agentRunning={isTyping}
- onClose={() => setBrowserOpen(false)}
+ onClose={() => setWorkspaceOpen(false)}
  onStopAgent={() => activeId && stopStreaming(activeId)}
  />
  )}

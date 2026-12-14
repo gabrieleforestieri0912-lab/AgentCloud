@@ -58,8 +58,29 @@ export type DesktopBrowserApi = {
   stop: () => Promise<void>;
   /** Cancella cookie e dati dei siti del browser dell'agente. */
   clearData: () => Promise<void>;
-  /** Esegue un tool `browser_*` chiesto dall'agente; testo per il modello. */
-  run: (tool: string, input: Record<string, unknown>) => Promise<string>;
+  /** Esegue un tool `browser_*` chiesto dall'agente; testo per il modello. `agent`: chi lo chiede. */
+  run: (tool: string, input: Record<string, unknown>, agent?: string) => Promise<string>;
+};
+
+export type TerminalSessionState = { id: string; title: string; owner: string; busy: boolean; exited: boolean };
+export type TerminalState = { sessions: TerminalSessionState[] };
+
+export type DesktopTerminalApi = {
+  state: () => Promise<TerminalState>;
+  onState: (cb: (state: TerminalState) => void) => () => void;
+  /** Output grezzo (con i colori) di tutte le sessioni, per xterm.js. */
+  onData: (cb: (id: string, data: string) => void) => () => void;
+  /** Nuova shell, nella cartella collegata se indicata (altrimenti la home). */
+  create: (folderId?: string | null) => Promise<string>;
+  /** Output già ricevuto, per ridisegnare una sessione aperta prima. */
+  buffer: (id: string) => Promise<string>;
+  write: (id: string, data: string) => Promise<void>;
+  resize: (id: string, cols: number, rows: number) => Promise<void>;
+  /** Ctrl+C sul comando dell'agente (una sessione, o tutte senza id). */
+  stop: (id?: string) => Promise<void>;
+  close: (id: string) => Promise<void>;
+  /** Esegue un tool `terminal_*`: i comandi non di sola lettura chiedono il permesso. */
+  run: (tool: string, input: Record<string, unknown>, agent?: string, folderId?: string | null) => Promise<string>;
 };
 
 export type DesktopApi = {
@@ -69,6 +90,9 @@ export type DesktopApi = {
   onDeepLink: (cb: (url: string) => void) => () => void;
   folders: DesktopFoldersApi;
   browser: DesktopBrowserApi;
+  terminal: DesktopTerminalApi;
+  /** Una finestra di approvazione è aperta (o chiusa) per un agente ("main" o un sotto-agente). */
+  onApproval: (cb: (event: { agent: string; pending: boolean }) => void) => () => void;
   versions: { app: string; electron: string; platform: string };
 };
 
@@ -84,6 +108,13 @@ function isSafeExternal(url: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Ascolta un canale del main; restituisce la funzione per smettere. */
+function listen<A extends unknown[]>(channel: string, cb: (...args: A) => void): () => void {
+  const listener = (_event: unknown, ...args: unknown[]) => cb(...(args as A));
+  ipcRenderer.on(channel, listener as never);
+  return () => ipcRenderer.removeListener(channel, listener as never);
 }
 
 const api: DesktopApi = {
@@ -121,8 +152,22 @@ const api: DesktopApi = {
     reload: () => ipcRenderer.invoke("agentcloud:browser:reload") as Promise<void>,
     stop: () => ipcRenderer.invoke("agentcloud:browser:stop") as Promise<void>,
     clearData: () => ipcRenderer.invoke("agentcloud:browser:clearData") as Promise<void>,
-    run: (tool, input) => ipcRenderer.invoke("agentcloud:browser:run", tool, input) as Promise<string>,
+    run: (tool, input, agent) => ipcRenderer.invoke("agentcloud:browser:run", tool, input, agent) as Promise<string>,
   },
+  terminal: {
+    state: () => ipcRenderer.invoke("agentcloud:terminal:state") as Promise<TerminalState>,
+    onState: (cb) => listen("agentcloud:terminal:state", cb),
+    onData: (cb) => listen("agentcloud:terminal:data", cb),
+    create: (folderId) => ipcRenderer.invoke("agentcloud:terminal:create", folderId ?? null) as Promise<string>,
+    buffer: (id) => ipcRenderer.invoke("agentcloud:terminal:buffer", id) as Promise<string>,
+    write: (id, data) => ipcRenderer.invoke("agentcloud:terminal:write", id, data) as Promise<void>,
+    resize: (id, cols, rows) => ipcRenderer.invoke("agentcloud:terminal:resize", id, cols, rows) as Promise<void>,
+    stop: (id) => ipcRenderer.invoke("agentcloud:terminal:stop", id ?? null) as Promise<void>,
+    close: (id) => ipcRenderer.invoke("agentcloud:terminal:close", id) as Promise<void>,
+    run: (tool, input, agent, folderId) =>
+      ipcRenderer.invoke("agentcloud:terminal:run", tool, input, agent, folderId ?? null) as Promise<string>,
+  },
+  onApproval: (cb) => listen("agentcloud:approval", cb),
   versions: {
     app: __APP_VERSION__,
     electron: process.versions.electron ?? "",

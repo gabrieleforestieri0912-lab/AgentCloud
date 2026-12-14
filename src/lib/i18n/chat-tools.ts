@@ -103,6 +103,34 @@ export type ChatToolsCopy = {
     agentActive: string;
     stop: string;
   };
+  workspace: {
+    open: string;
+    tabBrowser: string;
+    tabTerminal: string;
+    tabSessions: string;
+    newTerminal: string;
+    closeTerminal: string;
+    ownerUser: string;
+    ownerAgent: string;
+    agentCommand: string;
+    sessionsEmpty: string;
+    sessionsActive: string;
+    stopAll: string;
+    back: string;
+    running: string;
+    waiting: string;
+    completed: string;
+    failed: string;
+    stopped: string;
+    approvalTitle: string;
+    approve: string;
+    deny: string;
+    messagePlaceholder: string;
+    send: string;
+    tokens: string;
+    seconds: string;
+    approvalHint: string;
+  };
 };
 
 const it: ChatToolsCopy = {
@@ -209,6 +237,34 @@ const it: ChatToolsCopy = {
     resize: "Ridimensiona",
     agentActive: "Agente attivo",
     stop: "Ferma",
+  },
+  workspace: {
+    open: "Spazio di lavoro",
+    tabBrowser: "Browser",
+    tabTerminal: "Terminale",
+    tabSessions: "Sessioni",
+    newTerminal: "Nuovo terminale",
+    closeTerminal: "Chiudi terminale",
+    ownerUser: "Tu",
+    ownerAgent: "Agente",
+    agentCommand: "L'agente sta eseguendo un comando",
+    sessionsEmpty: "Nessun sotto-agente. L'agente li avvia per i compiti lunghi o paralleli.",
+    sessionsActive: "{n} in esecuzione",
+    stopAll: "Ferma tutti",
+    back: "Indietro",
+    running: "In esecuzione",
+    waiting: "In attesa di approvazione",
+    completed: "Completato",
+    failed: "Non riuscito",
+    stopped: "Fermato",
+    approvalTitle: "Il sotto-agente chiede di eseguire",
+    approve: "Approva",
+    deny: "Rifiuta",
+    messagePlaceholder: "Scrivi al sotto-agente…",
+    send: "Invia",
+    tokens: "token",
+    seconds: "s",
+    approvalHint: "Rispondi nella finestra di sistema aperta dall'app.",
   },
 };
 
@@ -317,6 +373,34 @@ const en: ChatToolsCopy = {
     agentActive: "Agent active",
     stop: "Stop",
   },
+  workspace: {
+    open: "Workspace",
+    tabBrowser: "Browser",
+    tabTerminal: "Terminal",
+    tabSessions: "Sessions",
+    newTerminal: "New terminal",
+    closeTerminal: "Close terminal",
+    ownerUser: "You",
+    ownerAgent: "Agent",
+    agentCommand: "The agent is running a command",
+    sessionsEmpty: "No sub-agents yet. The agent starts them for long or parallel tasks.",
+    sessionsActive: "{n} running",
+    stopAll: "Stop all",
+    back: "Back",
+    running: "Running",
+    waiting: "Waiting for approval",
+    completed: "Completed",
+    failed: "Failed",
+    stopped: "Stopped",
+    approvalTitle: "The sub-agent wants to run",
+    approve: "Approve",
+    deny: "Deny",
+    messagePlaceholder: "Message the sub-agent…",
+    send: "Send",
+    tokens: "tokens",
+    seconds: "s",
+    approvalHint: "Answer in the system window the app opened.",
+  },
 };
 
 const es: ChatToolsCopy = {
@@ -423,6 +507,34 @@ const es: ChatToolsCopy = {
     resize: "Redimensionar",
     agentActive: "Agente activo",
     stop: "Detener",
+  },
+  workspace: {
+    open: "Espacio de trabajo",
+    tabBrowser: "Navegador",
+    tabTerminal: "Terminal",
+    tabSessions: "Sesiones",
+    newTerminal: "Nueva terminal",
+    closeTerminal: "Cerrar terminal",
+    ownerUser: "Tú",
+    ownerAgent: "Agente",
+    agentCommand: "El agente está ejecutando un comando",
+    sessionsEmpty: "Aún no hay subagentes. El agente los inicia para tareas largas o paralelas.",
+    sessionsActive: "{n} en ejecución",
+    stopAll: "Detener todos",
+    back: "Atrás",
+    running: "En ejecución",
+    waiting: "Esperando aprobación",
+    completed: "Completado",
+    failed: "Fallido",
+    stopped: "Detenido",
+    approvalTitle: "El subagente quiere ejecutar",
+    approve: "Aprobar",
+    deny: "Rechazar",
+    messagePlaceholder: "Escribe al subagente…",
+    send: "Enviar",
+    tokens: "tokens",
+    seconds: "s",
+    approvalHint: "Responde en la ventana del sistema que abrió la app.",
   },
 };
 
@@ -531,6 +643,34 @@ const de: ChatToolsCopy = {
     agentActive: "Agent aktiv",
     stop: "Stopp",
   },
+  workspace: {
+    open: "Arbeitsbereich",
+    tabBrowser: "Browser",
+    tabTerminal: "Terminal",
+    tabSessions: "Sitzungen",
+    newTerminal: "Neues Terminal",
+    closeTerminal: "Terminal schließen",
+    ownerUser: "Du",
+    ownerAgent: "Agent",
+    agentCommand: "Der Agent führt einen Befehl aus",
+    sessionsEmpty: "Noch keine Sub-Agenten. Der Agent startet sie für lange oder parallele Aufgaben.",
+    sessionsActive: "{n} aktiv",
+    stopAll: "Alle stoppen",
+    back: "Zurück",
+    running: "Läuft",
+    waiting: "Wartet auf Freigabe",
+    completed: "Abgeschlossen",
+    failed: "Fehlgeschlagen",
+    stopped: "Gestoppt",
+    approvalTitle: "Der Sub-Agent möchte ausführen",
+    approve: "Freigeben",
+    deny: "Ablehnen",
+    messagePlaceholder: "Nachricht an den Sub-Agenten…",
+    send: "Senden",
+    tokens: "Tokens",
+    seconds: "s",
+    approvalHint: "Antworte im Systemfenster, das die App geöffnet hat.",
+  },
 };
 
 const fr: ChatToolsCopy = {
@@ -637,6 +777,34 @@ const fr: ChatToolsCopy = {
     resize: "Redimensionner",
     agentActive: "Agent actif",
     stop: "Arrêter",
+  },
+  workspace: {
+    open: "Espace de travail",
+    tabBrowser: "Navigateur",
+    tabTerminal: "Terminal",
+    tabSessions: "Sessions",
+    newTerminal: "Nouveau terminal",
+    closeTerminal: "Fermer le terminal",
+    ownerUser: "Vous",
+    ownerAgent: "Agent",
+    agentCommand: "L'agent exécute une commande",
+    sessionsEmpty: "Aucun sous-agent pour l'instant. L'agent les lance pour les tâches longues ou parallèles.",
+    sessionsActive: "{n} en cours",
+    stopAll: "Tout arrêter",
+    back: "Retour",
+    running: "En cours",
+    waiting: "En attente d'approbation",
+    completed: "Terminé",
+    failed: "Échoué",
+    stopped: "Arrêté",
+    approvalTitle: "Le sous-agent veut exécuter",
+    approve: "Approuver",
+    deny: "Refuser",
+    messagePlaceholder: "Écrire au sous-agent…",
+    send: "Envoyer",
+    tokens: "tokens",
+    seconds: "s",
+    approvalHint: "Répondez dans la fenêtre système ouverte par l'app.",
   },
 };
 

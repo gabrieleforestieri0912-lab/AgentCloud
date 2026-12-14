@@ -50,8 +50,26 @@ export type DesktopBrowserBridge = {
   reload: () => Promise<void>;
   stop: () => Promise<void>;
   clearData: () => Promise<void>;
-  /** Esegue un tool `browser_*` e restituisce il testo per il modello. */
-  run: (tool: string, input: Record<string, unknown>) => Promise<string>;
+  /** Esegue un tool `browser_*` e restituisce il testo per il modello. `agent`: chi lo chiede. */
+  run: (tool: string, input: Record<string, unknown>, agent?: string) => Promise<string>;
+};
+
+/** Un terminale (PTY) dell'app desktop. `owner`: "user", "main" o un sotto-agente. */
+export type DesktopTerminalSession = { id: string; title: string; owner: string; busy: boolean; exited: boolean };
+export type DesktopTerminalState = { sessions: DesktopTerminalSession[] };
+
+export type DesktopTerminalBridge = {
+  state: () => Promise<DesktopTerminalState>;
+  onState: (cb: (state: DesktopTerminalState) => void) => () => void;
+  onData: (cb: (id: string, data: string) => void) => () => void;
+  create: (folderId?: string | null) => Promise<string>;
+  buffer: (id: string) => Promise<string>;
+  write: (id: string, data: string) => Promise<void>;
+  resize: (id: string, cols: number, rows: number) => Promise<void>;
+  stop: (id?: string) => Promise<void>;
+  close: (id: string) => Promise<void>;
+  /** Esegue un tool `terminal_*`; i comandi non di sola lettura chiedono il permesso. */
+  run: (tool: string, input: Record<string, unknown>, agent?: string, folderId?: string | null) => Promise<string>;
 };
 
 export type DesktopBridge = {
@@ -68,6 +86,9 @@ export type DesktopBridge = {
   folders?: DesktopFoldersBridge;
   /** Browser dell'agente: assente nelle versioni del desktop precedenti. */
   browser?: DesktopBrowserBridge;
+  /** Terminali e approvazioni: assenti nelle versioni del desktop precedenti. */
+  terminal?: DesktopTerminalBridge;
+  onApproval?: (cb: (event: { agent: string; pending: boolean }) => void) => () => void;
   versions: { app: string; electron: string; platform: string };
 };
 

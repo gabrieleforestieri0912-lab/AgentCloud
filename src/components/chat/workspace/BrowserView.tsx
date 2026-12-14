@@ -1,62 +1,40 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Globe,
-  Lock,
-  LockOpen,
-  Maximize2,
-  Minimize2,
-  MoreVertical,
-  Plus,
-  RotateCw,
-  Square,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe, Lock, LockOpen, MoreVertical, Plus, RotateCw, X } from "lucide-react";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { DesktopBrowserBridge, DesktopBrowserState } from "@/types/desktop";
-
-const MIN_WIDTH = 320;
-
-const iconBtn =
-  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-35 disabled:hover:bg-transparent";
+import { AgentStatusBar, iconBtn } from "./shared";
 
 /**
- * Pannello del browser dell'agente, a destra della chat. La pagina vera è
- * una vista nativa dell'app desktop (partizione isolata) disegnata SOPRA il
- * DOM nel rettangolo del contenitore: qui ci sono solo i controlli. Per questo
- * menu e trascinamento nascondono la vista, altrimenti la coprirebbe.
+ * Browser dell'agente. La pagina vera è una vista nativa dell'app desktop
+ * (partizione isolata) disegnata SOPRA il DOM nel rettangolo del contenitore:
+ * qui ci sono solo i controlli. Quando qualcosa del DOM deve stare sopra
+ * (menu, trascinamento, altra scheda) la vista si nasconde.
  */
-export default function BrowserPanel({
+export default function BrowserView({
   bridge,
   copy,
-  onClose,
-  onStopAgent,
+  hidden,
   agentRunning,
+  onStopAgent,
 }: {
   bridge: DesktopBrowserBridge;
   copy: ChatToolsCopy["browser"];
-  onClose: () => void;
-  /** Ferma anche il giro dell'agente nella chat, non solo l'azione in corso. */
-  onStopAgent: () => void;
-  /** La chat sta generando: tra un'azione e l'altra il badge resta acceso. */
+  /** Un'altra scheda è attiva o il pannello si sta ridimensionando. */
+  hidden: boolean;
   agentRunning: boolean;
+  onStopAgent: () => void;
 }) {
   const [state, setState] = useState<DesktopBrowserState>({ tabs: [], activeId: null, busy: false });
-  const [width, setWidth] = useState<number | null>(null);
-  const [fullscreen, setFullscreen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dragging, setDragging] = useState(false);
   const [draft, setDraft] = useState("");
   const [editing, setEditing] = useState(false);
-  const panelRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
   const active = state.tabs.find((t) => t.id === state.activeId) ?? null;
-  const viewHidden = menuOpen || dragging;
+  const viewHidden = hidden || menuOpen;
 
   // Il main segna "busy" solo durante la singola azione: il giro dell'agente
   // dura finché la chat genera, se nel frattempo ha toccato il browser.
@@ -74,12 +52,6 @@ export default function BrowserPanel({
       off();
     };
   }, [bridge]);
-
-  // Larghezza iniziale: metà dello spazio disponibile.
-  useLayoutEffect(() => {
-    const parent = panelRef.current?.parentElement;
-    if (parent && width === null) setWidth(Math.max(MIN_WIDTH, Math.round(parent.clientWidth / 2)));
-  }, [width]);
 
   // La vista nativa segue il rettangolo del contenitore.
   useLayoutEffect(() => {
@@ -101,7 +73,7 @@ export default function BrowserPanel({
       ro.disconnect();
       window.removeEventListener("resize", report);
     };
-  }, [bridge, viewHidden, fullscreen, width]);
+  }, [bridge, viewHidden, agentActive]);
 
   useEffect(() => () => void bridge.setBounds(null), [bridge]);
 
@@ -112,60 +84,13 @@ export default function BrowserPanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  function startResize(e: React.PointerEvent<HTMLDivElement>) {
-    const parent = panelRef.current?.parentElement;
-    if (!parent) return;
-    e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setDragging(true);
-    const right = parent.getBoundingClientRect().right;
-    const max = Math.max(MIN_WIDTH, parent.clientWidth - MIN_WIDTH);
-    const move = (ev: PointerEvent) => setWidth(Math.min(max, Math.max(MIN_WIDTH, right - ev.clientX)));
-    const up = () => {
-      setDragging(false);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-  }
-
-  function resizeByKey(e: React.KeyboardEvent<HTMLDivElement>) {
-    const step = e.key === "ArrowLeft" ? 40 : e.key === "ArrowRight" ? -40 : 0;
-    if (!step) return;
-    e.preventDefault();
-    const parent = panelRef.current?.parentElement;
-    const max = parent ? Math.max(MIN_WIDTH, parent.clientWidth - MIN_WIDTH) : Infinity;
-    setWidth((w) => Math.min(max, Math.max(MIN_WIDTH, (w ?? MIN_WIDTH) + step)));
-  }
-
   const url = active?.url ?? "";
   const secure = url.startsWith("https://");
 
   return (
-    <aside
-      ref={panelRef}
-      aria-label={copy.open}
-      style={fullscreen ? undefined : { width: width ?? "50%" }}
-      className={`flex min-h-0 flex-col border-s border-line surface-raised ${
-        // pt-16: l'header della chat è sovrapposto a tutta la colonna (h ~60px).
-        fullscreen ? "fixed inset-0 z-modal" : "relative shrink-0 pt-16"
-      }`}
-    >
-      {!fullscreen && (
-        <div
-          role="separator"
-          aria-orientation="vertical"
-          aria-label={copy.resize}
-          tabIndex={0}
-          onPointerDown={startResize}
-          onKeyDown={resizeByKey}
-          className="absolute -start-1.5 top-0 z-content h-full w-3 cursor-col-resize outline-none after:absolute after:inset-y-0 after:start-1/2 after:w-px after:bg-transparent hover:after:bg-[var(--brand)] focus-visible:after:bg-[var(--brand)]"
-        />
-      )}
-
+    <div className="flex min-h-0 flex-1 flex-col">
       {/* Schede */}
-      <div className="flex h-9 shrink-0 items-center gap-1 overflow-x-auto px-2 pt-1.5" role="tablist">
+      <div className="flex h-9 shrink-0 items-center gap-1 overflow-x-auto px-2 pt-1" role="tablist">
         {state.tabs.map((tab) => {
           const selected = tab.id === state.activeId;
           return (
@@ -206,20 +131,6 @@ export default function BrowserPanel({
         <button type="button" onClick={() => void bridge.newTab()} aria-label={copy.newTab} title={copy.newTab} className={iconBtn}>
           <Plus size={14} />
         </button>
-        <div className="ms-auto flex shrink-0 items-center gap-0.5">
-          <button
-            type="button"
-            onClick={() => setFullscreen((f) => !f)}
-            aria-label={fullscreen ? copy.exitFullscreen : copy.fullscreen}
-            title={fullscreen ? copy.exitFullscreen : copy.fullscreen}
-            className={iconBtn}
-          >
-            {fullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-          </button>
-          <button type="button" onClick={onClose} aria-label={copy.close} title={copy.close} className={iconBtn}>
-            <X size={14} />
-          </button>
-        </div>
       </div>
 
       {/* Navigazione */}
@@ -300,30 +211,19 @@ export default function BrowserPanel({
         </div>
       </div>
 
-      {/* Stato dell'agente: Stop sempre a portata quando sta agendo. */}
       {agentActive && (
-        <div role="status" className="flex shrink-0 items-center gap-2 border-b border-line bg-[var(--brand)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--ink)]">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--brand)] opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--brand)]" />
-          </span>
-          {copy.agentActive}
-          <button
-            type="button"
-            onClick={() => {
-              void bridge.stop();
-              onStopAgent();
-            }}
-            className="ms-auto flex h-6 items-center gap-1 rounded-full bg-red-600 px-2.5 text-[11px] font-bold text-white hover:bg-red-700"
-          >
-            <Square size={9} fill="currentColor" aria-hidden="true" />
-            {copy.stop}
-          </button>
-        </div>
+        <AgentStatusBar
+          label={copy.agentActive}
+          stopLabel={copy.stop}
+          onStop={() => {
+            void bridge.stop();
+            onStopAgent();
+          }}
+        />
       )}
 
       {/* Qui sopra l'app disegna la pagina (vista isolata). */}
       <div ref={contentRef} className="min-h-0 flex-1 bg-white" />
-    </aside>
+    </div>
   );
 }

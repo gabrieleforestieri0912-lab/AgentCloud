@@ -1,13 +1,12 @@
 import {
   BrowserWindow,
   WebContentsView,
-  app,
-  dialog,
   ipcMain,
   session,
   type IpcMainInvokeEvent,
   type WebContents,
 } from "electron";
+import { ask as askUser, italian as it } from "./approvals";
 import { criticalActionReason, hostOf, isCriticalHost, normalizeUrl } from "./browser-policy";
 import { call, focusScript, scrollScript, snapshotScript, targetScript, type PageSnapshot, type TargetDetails } from "./browser-page";
 
@@ -61,10 +60,13 @@ let activeId: number | null = null;
 let bounds: Bounds | null = null;
 let busy = false;
 let stopped = false;
+// Chi sta usando il browser ora (le azioni passano una alla volta).
+let agent = "main";
+let queue: Promise<unknown> = Promise.resolve();
+const ask = (message: string, detail: string) => askUser(message, detail, agent);
 // Domini già approvati in questa sessione dell'app.
 const allowedHosts = new Set<string>();
 
-const it = () => app.getLocale().toLowerCase().startsWith("it");
 const active = (): Tab | undefined => tabs.find((t) => t.id === activeId);
 
 function state(): BrowserState {
@@ -137,21 +139,6 @@ function closeTab(id: number): void {
   if (activeId === id) activeId = tabs[Math.min(index, tabs.length - 1)]?.id ?? null;
   layout();
   emit();
-}
-
-/** Chiede all'utente con una finestra di sistema. */
-async function ask(message: string, detail: string): Promise<boolean> {
-  const options = {
-    type: "warning" as const,
-    buttons: it() ? ["Consenti", "Blocca"] : ["Allow", "Block"],
-    defaultId: 1,
-    cancelId: 1,
-    title: "AgentCloud",
-    message,
-    detail,
-  };
-  const result = win ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options);
-  return result.response === 0;
 }
 
 /** Primo accesso dell'agente a un dominio, o dominio bancario: serve un sì. */
@@ -338,17 +325,26 @@ export function registerBrowserIpc(isTrustedSender: (url: string) => boolean): v
     active()?.view.webContents.stop();
   });
   handle("clearData", () => session.fromPartition(PARTITION).clearStorageData());
-  handle("run", async (name, input) => {
-    stopped = false;
-    busy = true;
-    emit();
-    try {
-      return await runTool(String(name), (input && typeof input === "object" ? input : {}) as Record<string, unknown>);
-    } catch {
-      return "Error: the browser action failed. Look at the page again before retrying.";
-    } finally {
-      busy = false;
+  // Più agenti (principale e sotto-agenti) usano la stessa pagina: le azioni
+  // passano in coda, una alla volta.
+  handle("run", (name, input, by) => {
+    const run = async (): Promise<string> => {
+      stopped = false;
+      busy = true;
+      agent = typeof by === "string" && by ? by.slice(0, 60) : "main";
       emit();
-    }
+      try {
+        return await runTool(String(name), (input && typeof input === "object" ? input : {}) as Record<string, unknown>);
+      } catch {
+        return "Error: the browser action failed. Look at the page again before retrying.";
+      } finally {
+        busy = false;
+        agent = "main";
+        emit();
+      }
+    };
+    const next = queue.then(run, run);
+    queue = next.catch(() => undefined);
+    return next;
   });
 }

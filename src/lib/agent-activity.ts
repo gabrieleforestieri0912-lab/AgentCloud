@@ -162,6 +162,11 @@ const TOOL_META: Record<string, ToolMeta> = {
   browser_type: { labelIt: "Scrittura nella pagina", labelEn: "Typing on the page", impact: "write" },
   browser_scroll: { labelIt: "Scorrimento pagina", labelEn: "Scrolling the page", impact: "read" },
   browser_extract_content: { labelIt: "Lettura pagina", labelEn: "Reading the page", impact: "read" },
+  // Terminale e sotto-agenti dello spazio di lavoro.
+  terminal_exec: { labelIt: "Comando nel terminale", labelEn: "Running a command", impact: "write" },
+  terminal_read_output: { labelIt: "Lettura del terminale", labelEn: "Reading the terminal", impact: "read" },
+  spawn_subagent: { labelIt: "Avvio sotto-agente", labelEn: "Starting a sub-agent", impact: "read" },
+  subagent_wait: { labelIt: "Attesa dei sotto-agenti", labelEn: "Waiting for sub-agents", impact: "read" },
 };
 
 function humanizeToolName(tool: string): string {

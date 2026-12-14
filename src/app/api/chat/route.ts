@@ -1,4 +1,11 @@
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
+import { TERMINAL_TOOL_DEFINITIONS, buildTerminalContext } from "@/lib/agents/terminal-tools";
+import {
+  SUBAGENT_TOOL_DEFINITIONS,
+  buildSubagentContext,
+  buildSubagentRoleDirective,
+  filterToolsByGroups,
+} from "@/lib/agents/subagent-tools";
 import { BROWSER_TOOL_DEFINITIONS, buildBrowserContext } from "@/lib/agents/browser-tools";
 import { buildPlatformSystemPrompt } from "@/lib/agents/platform-context";
 import { getLocale } from "@/lib/i18n/locale";
@@ -126,6 +133,13 @@ export async function POST(req: Request) {
       localFolder,
       // Pannello browser aperto nell'app desktop: espone i tool `browser_*`.
       browser,
+      // Terminale dell'app desktop (tool `terminal_*`).
+      terminal,
+      // La pagina sa orchestrare sotto-agenti (tool `spawn_subagent`).
+      subagents,
+      // Questa richiesta È un sotto-agente: niente spawn, gruppi di tool ammessi.
+      subagent,
+      toolsAllowed,
       clientToolResults,
       approval,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
@@ -165,6 +179,8 @@ export async function POST(req: Request) {
     // Cartella del computer (app desktop): mai sulla demo della home.
     const folderRef = isDemoSurface ? null : parseLocalFolder(localFolder);
     const browserOn = !isDemoSurface && browser === true;
+    const terminalOn = !isDemoSurface && terminal === true;
+    const isSubagent = !isDemoSurface && subagent === true;
 
     // La locale viene letta subito così la costruzione lenta del prompt di
     // piattaforma (query live sul DB) può avvenire in modo lazy dentro lo
@@ -180,6 +196,8 @@ export async function POST(req: Request) {
     // ha una sessione), altrimenti il token firmato non supererebbe la
     // validazione della forma e la conferma non potrebbe mai riprendersi.
     const effectiveTenant = userId;
+    // Sotto-agenti solo con un account (consumano crediti) e mai annidati.
+    const subagentsOn = !isDemoSurface && subagents === true && !isSubagent && userId !== "anonymous";
 
     // Modello dal registry degli agenti quando è indicato un agente. I client
     // possono inviare un nome modello (es. dalla config di un agente). Se non
@@ -448,6 +466,11 @@ export async function POST(req: Request) {
         if (folderContext) systemPrompt = `${systemPrompt}\n\n${folderContext}`;
         const browserContext = buildBrowserContext(browserOn);
         if (browserContext) systemPrompt = `${systemPrompt}\n\n${browserContext}`;
+        const terminalContext = buildTerminalContext(terminalOn);
+        if (terminalContext) systemPrompt = `${systemPrompt}\n\n${terminalContext}`;
+        const subagentContext = buildSubagentContext(subagentsOn);
+        if (subagentContext) systemPrompt = `${systemPrompt}\n\n${subagentContext}`;
+        if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
         if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
 
         // Re-emette i delta di testo del provider una parola alla volta così
@@ -490,7 +513,7 @@ export async function POST(req: Request) {
           // collegare un repository GitHub: in quel caso i tool corrispondenti
           // vengono esposti (le scritture sul repository chiedono conferma).
           const MAX_TOOL_ITERATIONS = 3;
-          const chatTools: LLMTool[] = [TOOL_DEFINITIONS.scrape_page].filter(Boolean);
+          let chatTools: LLMTool[] = [TOOL_DEFINITIONS.scrape_page].filter(Boolean);
           if (webSearch === true) {
             const webTool = TOOL_DEFINITIONS.web_search;
             if (webTool) chatTools.push(webTool);
@@ -504,6 +527,14 @@ export async function POST(req: Request) {
           if (browserOn) {
             chatTools.push(...Object.values(BROWSER_TOOL_DEFINITIONS));
           }
+          if (terminalOn) {
+            chatTools.push(...Object.values(TERMINAL_TOOL_DEFINITIONS));
+          }
+          if (subagentsOn) {
+            chatTools.push(...Object.values(SUBAGENT_TOOL_DEFINITIONS));
+          }
+          // Un sotto-agente può solo restringere i tool, mai aggiungerne.
+          if (isSubagent) chatTools = filterToolsByGroups(chatTools, toolsAllowed);
 
           const chatWithTools = async (messages: LLMMessage[]) => {
             try {
@@ -605,7 +636,8 @@ export async function POST(req: Request) {
             // approvato, quindi il client non può cambiarne i parametri.
             // Cartella locale: le operazioni le esegue l'app desktop. La run
             // si ferma e riprende con i risultati (token firmato, `k: "client"`).
-            const localIndex = folderRef || browserOn ? clientToolIndex(response.toolUses) : -1;
+            const localIndex =
+              folderRef || browserOn || terminalOn || subagentsOn ? clientToolIndex(response.toolUses) : -1;
             if (localIndex >= 0) {
               const uses = response.toolUses.map((u) => ({ id: u.id, name: u.name, input: u.input }));
               const token = buildApprovalToken({
@@ -777,6 +809,8 @@ export async function POST(req: Request) {
 
           send({
             type: "done",
+            // Token dell'ultimo giro: la scheda dei sotto-agenti li somma.
+            usage: { input: inputTokens, output: outputTokens },
             quota: quota
               ? { remaining: quota.remaining, limit: quota.limit }
               : null,

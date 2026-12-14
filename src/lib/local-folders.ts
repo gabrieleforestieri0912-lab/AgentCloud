@@ -11,7 +11,13 @@
  * risultati (vedi `src/lib/agents/local-folder-tools.ts`).
  */
 
-import type { DesktopBrowserBridge, DesktopFoldersBridge, DesktopLinkedFolder } from "@/types/desktop";
+import { isClientTool } from "@/lib/agents/local-folder-tools";
+import type {
+  DesktopBrowserBridge,
+  DesktopFoldersBridge,
+  DesktopLinkedFolder,
+  DesktopTerminalBridge,
+} from "@/types/desktop";
 
 export type LinkedFolder = DesktopLinkedFolder;
 
@@ -30,6 +36,13 @@ export function desktopFolders(): DesktopFoldersBridge | null {
   if (typeof window === "undefined") return null;
   const folders = window.agentcloud?.folders;
   return folders && typeof folders.run === "function" ? folders : null;
+}
+
+/** I terminali dell'app desktop, se la versione li supporta. */
+export function desktopTerminal(): DesktopTerminalBridge | null {
+  if (typeof window === "undefined") return null;
+  const terminal = window.agentcloud?.terminal;
+  return terminal && typeof terminal.run === "function" ? terminal : null;
 }
 
 /** Il browser dell'agente, solo in un'app desktop che lo supporta. */
@@ -78,7 +91,7 @@ export function parseClientToolEvent(event: unknown): ClientToolRequest | null {
     if (!raw || typeof raw !== "object") continue;
     const u = raw as { id?: unknown; name?: unknown; input?: unknown };
     if (typeof u.id !== "string" || typeof u.name !== "string") continue;
-    if (!u.name.startsWith("local_folder_") && !u.name.startsWith("browser_")) continue;
+    if (!isClientTool(u.name)) continue;
     uses.push({
       id: u.id,
       name: u.name,
@@ -94,41 +107,52 @@ export function parseClientToolEvent(event: unknown): ClientToolRequest | null {
  * ponte diventa un risultato per il modello, mai un'eccezione: la run deve
  * poter riprendere e spiegare cosa non è andato.
  */
+export type ClientToolContext = {
+  folders?: DesktopFoldersBridge | null;
+  folder?: LinkedFolder | null;
+  browser?: DesktopBrowserBridge | null;
+  terminal?: DesktopTerminalBridge | null;
+  /** Esegue `spawn_subagent` / `subagent_wait` (l'orchestratore della pagina). */
+  subagents?: ((name: string, input: Record<string, unknown>) => Promise<string>) | null;
+  /** Chi chiede: "main" o l'id di un sotto-agente (compare nelle approvazioni). */
+  agent?: string;
+  shouldStop?: () => boolean;
+};
+
+const UNAVAILABLE = {
+  browser: "The browser panel is not available (the user closed it or is not using the desktop app).",
+  terminal: "The terminal is not available (only in the desktop app).",
+  subagents: "Sub-agents are not available here.",
+  folder: "No local folder is linked anymore (the user unlinked it or is not using the desktop app).",
+};
+
+async function runOne(use: ClientToolUse, ctx: ClientToolContext): Promise<string> {
+  const agent = ctx.agent ?? "main";
+  if (use.name.startsWith("browser_")) {
+    return ctx.browser ? ctx.browser.run(use.name, use.input, agent) : UNAVAILABLE.browser;
+  }
+  if (use.name.startsWith("terminal_")) {
+    return ctx.terminal ? ctx.terminal.run(use.name, use.input, agent, ctx.folder?.id ?? null) : UNAVAILABLE.terminal;
+  }
+  if (use.name === "spawn_subagent" || use.name === "subagent_wait") {
+    return ctx.subagents ? ctx.subagents(use.name, use.input) : UNAVAILABLE.subagents;
+  }
+  if (!ctx.folders || !ctx.folder) return UNAVAILABLE.folder;
+  return ctx.folders.run(ctx.folder.id, use.name, use.input);
+}
+
 export async function runClientTools(
-  bridge: DesktopFoldersBridge | null,
-  folder: LinkedFolder | null,
   uses: ClientToolUse[],
-  browser: DesktopBrowserBridge | null = null,
-  shouldStop: () => boolean = () => false,
+  ctx: ClientToolContext,
 ): Promise<Array<{ id: string; content: string }>> {
   const results: Array<{ id: string; content: string }> = [];
   for (const use of uses) {
-    if (shouldStop()) {
+    if (ctx.shouldStop?.()) {
       results.push({ id: use.id, content: "Stopped by the user before this step." });
       continue;
     }
-    if (use.name.startsWith("browser_")) {
-      if (!browser) {
-        results.push({ id: use.id, content: "The browser panel is not available (the user closed it or is not using the desktop app)." });
-        continue;
-      }
-      try {
-        const content = await browser.run(use.name, use.input);
-        results.push({ id: use.id, content: typeof content === "string" ? content : "" });
-      } catch {
-        results.push({ id: use.id, content: "Error: the desktop app could not run this browser action." });
-      }
-      continue;
-    }
-    if (!bridge || !folder) {
-      results.push({
-        id: use.id,
-        content: "No local folder is linked anymore (the user unlinked it or is not using the desktop app).",
-      });
-      continue;
-    }
     try {
-      const content = await bridge.run(folder.id, use.name, use.input);
+      const content = await runOne(use, ctx);
       results.push({ id: use.id, content: typeof content === "string" ? content : "" });
     } catch {
       results.push({ id: use.id, content: "Error: the desktop app could not run this operation." });

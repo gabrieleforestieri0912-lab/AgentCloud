@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { localFolderPayload, parseClientToolEvent, runClientTools } from "./local-folders";
-import type { DesktopBrowserBridge, DesktopFoldersBridge } from "@/types/desktop";
+import type { DesktopBrowserBridge, DesktopFoldersBridge, DesktopTerminalBridge } from "@/types/desktop";
 
 describe("parseClientToolEvent", () => {
   it("tiene solo le operazioni sulla cartella", () => {
@@ -33,10 +33,13 @@ describe("runClientTools", () => {
       return `ok ${tool}`;
     });
     const bridge = { run, list: vi.fn(), pick: vi.fn(), remove: vi.fn() } as unknown as DesktopFoldersBridge;
-    const results = await runClientTools(bridge, folder, [
-      { id: "1", name: "local_folder_read_file", input: { path: "a" } },
-      { id: "2", name: "local_folder_write_file", input: { path: "b", content: "x" } },
-    ]);
+    const results = await runClientTools(
+      [
+        { id: "1", name: "local_folder_read_file", input: { path: "a" } },
+        { id: "2", name: "local_folder_write_file", input: { path: "b", content: "x" } },
+      ],
+      { folders: bridge, folder },
+    );
     expect(run).toHaveBeenCalledWith("abc123def", "local_folder_read_file", { path: "a" });
     expect(results).toEqual([
       { id: "1", content: "ok local_folder_read_file" },
@@ -45,7 +48,7 @@ describe("runClientTools", () => {
   });
 
   it("senza cartella o senza ponte risponde comunque", async () => {
-    const results = await runClientTools(null, null, [{ id: "1", name: "local_folder_list_files", input: {} }]);
+    const results = await runClientTools([{ id: "1", name: "local_folder_list_files", input: {} }], {});
     expect(results[0].content).toMatch(/No local folder/);
   });
 });
@@ -56,27 +59,51 @@ describe("runClientTools con il browser", () => {
     const browser = { run } as unknown as DesktopBrowserBridge;
     let stop = false;
     const results = await runClientTools(
-      null,
-      null,
       [
         { id: "1", name: "browser_navigate", input: { url: "example.com" } },
         { id: "2", name: "browser_click", input: { element_id: 3 } },
       ],
-      browser,
-      () => {
-        const now = stop;
-        stop = true;
-        return now;
+      {
+        browser,
+        agent: "sa1",
+        shouldStop: () => {
+          const now = stop;
+          stop = true;
+          return now;
+        },
       },
     );
     expect(run).toHaveBeenCalledTimes(1);
-    expect(run).toHaveBeenCalledWith("browser_navigate", { url: "example.com" });
+    expect(run).toHaveBeenCalledWith("browser_navigate", { url: "example.com" }, "sa1");
     expect(results.map((r) => r.content)).toEqual(["Page: Example", "Stopped by the user before this step."]);
   });
 
   it("senza browser risponde al modello invece di bloccarsi", async () => {
-    const results = await runClientTools(null, null, [{ id: "1", name: "browser_extract_content", input: {} }]);
+    const results = await runClientTools([{ id: "1", name: "browser_extract_content", input: {} }], {});
     expect(results[0].content).toMatch(/not available/);
+  });
+});
+
+describe("runClientTools con terminale e sotto-agenti", () => {
+  it("passa agente e cartella al terminale, e i sotto-agenti all'orchestratore", async () => {
+    const terminal = { run: vi.fn(async () => "Exit code: 0") } as unknown as DesktopTerminalBridge;
+    const subagents = vi.fn(async () => "Started sub-agent sa1");
+    const results = await runClientTools(
+      [
+        { id: "1", name: "terminal_exec", input: { command: "ls" } },
+        { id: "2", name: "spawn_subagent", input: { task_prompt: "x" } },
+      ],
+      { terminal, subagents, folder: { id: "f1", name: "shop", branch: null }, agent: "main" },
+    );
+    expect(terminal.run).toHaveBeenCalledWith("terminal_exec", { command: "ls" }, "main", "f1");
+    expect(subagents).toHaveBeenCalledWith("spawn_subagent", { task_prompt: "x" });
+    expect(results.map((r) => r.content)).toEqual(["Exit code: 0", "Started sub-agent sa1"]);
+  });
+
+  it("accetta gli eventi client_tool dei nuovi tool", () => {
+    expect(
+      parseClientToolEvent({ type: "client_tool", token: "t", uses: [{ id: "1", name: "terminal_exec", input: {} }, { id: "2", name: "subagent_wait" }] })?.uses.map((u) => u.name),
+    ).toEqual(["terminal_exec", "subagent_wait"]);
   });
 });
 
