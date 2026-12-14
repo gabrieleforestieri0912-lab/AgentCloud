@@ -31,6 +31,8 @@ export type ChatComposerProps = {
  automationLabels: ChatToolsCopy["automation"];
  onAutomate: (choice: AutomateChoice) => void;
  canAutomateChat: boolean;
+ /** Chat già avviata: il testo parte da una riga sola. */
+ compact: boolean;
  /** Contenuto sopra la casella (es. menu dei comandi "/"). */
  aboveInput?: React.ReactNode;
  /** Etichetta del bottone che apre i comandi "/". */
@@ -126,6 +128,7 @@ export default function ChatComposer({
  automationLabels,
  onAutomate,
  canAutomateChat,
+ compact,
  aboveInput,
  commandsLabel,
 }: ChatComposerProps) {
@@ -158,7 +161,7 @@ export default function ChatComposer({
  destra. Il disclaimer resta sotto la casella. */}
  <div
  aria-busy={isTyping}
- className="o3d-panel rounded-[32px] border border-line px-5 sm:px-6 pb-4 pt-3.5 transition-colors"
+ className="o3d-panel rounded-3xl border border-line px-4 pb-2.5 pt-2 transition-colors"
  >
  {/* Opzioni sopra l'input */}
  <div className="flex items-center gap-1 pb-1">
@@ -227,6 +230,8 @@ export default function ChatComposer({
  imageAlt={dict.common.imageAttached}
  />
  {attach.notice && <p className="pb-2 text-xs text-amber-400">{attach.notice}</p>}
+ {/* Testo e invio sulla stessa riga: l'invio resta in basso a destra. */}
+ <div className="flex items-end gap-2">
  <LinkAwareTextarea
  inputRef={inputRef}
  value={input}
@@ -236,19 +241,17 @@ export default function ChatComposer({
  onPaste={attach.makePaste(attachLabels)}
  placeholder={dict.chat.placeholder}
  rows={1}
- wrapperClassName="w-full"
- className="pt-1 pb-2 leading-[26px] text-[15px] sm:text-[16px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
- style={{ fieldSizing: "content", minHeight: "80px", maxHeight: "180px" } as React.CSSProperties}
+ wrapperClassName="min-w-0 flex-1"
+ className="py-1.5 leading-6 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+ style={{ fieldSizing: "content", minHeight: compact ? "36px" : "60px", maxHeight: "180px" } as React.CSSProperties}
  />
- {/* Invio in basso a destra */}
- <div className="flex justify-end pt-1 pe-0.5">
  {isTyping ? (
  <button
  type="button"
  onClick={() => activeId && stopStreaming(activeId)}
  aria-label={dict.chat.activity.stopGeneration}
  title={dict.chat.activity.stopGeneration}
- className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full chip text-[var(--ink)] transition-colors hover:surface-hover-dot"
+ className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full chip text-[var(--ink)] transition-colors hover:surface-hover-dot"
  >
  <Square size={15} fill="currentColor" />
  </button>
@@ -259,7 +262,7 @@ export default function ChatComposer({
  disabled={!canSend}
  aria-label={dict.chat.sendMessage}
  title={dict.chat.sendMessage}
- className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
+ className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
  canSend
  ? "bg-gradient-to-br from-[#2e9bf7] to-secondary-700 text-white active:scale-[0.98]"
  : "bg-neutral-700/70 text-neutral-400"

@@ -160,7 +160,6 @@ import ChatSidebar from "./chat/ChatSidebar";
 import MessageList from "./chat/MessageList";
 import ChatComposer from "./chat/ChatComposer";
 import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
-import AutomationRecipes from "./chat/AutomationRecipes";
 import PendingApprovals from "./PendingApprovals";
 import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
@@ -3375,6 +3374,7 @@ export default function ChatInterface({
   automationLabels={toolsCopy.automation}
   onAutomate={(choice) => openAutomation(choice)}
   canAutomateChat={messages.some((m) => m.role === "user")}
+  compact={messages.length > 0}
   commandsLabel={toolsCopy.slash.title}
   aboveInput={
   <>
@@ -3846,7 +3846,7 @@ export default function ChatInterface({
  <h2 className="text-3xl sm:text-4xl font-bold text-[var(--ink)] mb-6 truncate">
  {project?.name ?? dict.chat.projects}
  </h2>
- <div className="w-full max-w-4xl">
+ <div className="w-full max-w-3xl">
  {renderChatInput()}
  </div>
  <div className="mt-8 w-full max-w-4xl">
@@ -3943,9 +3943,7 @@ export default function ChatInterface({
  />
  </div>
  )}
- {/* Contenuto spinto un po' più in basso rispetto al centro:
- il padding top asimmetrico abbassa input, chip e titolo. */}
- <div className="flex flex-1 flex-col items-center justify-center py-4 pt-16">
+ <div className="flex flex-1 flex-col items-center justify-center py-16">
  {/* Welcome message */}
  <div className="mb-6 flex items-center justify-center gap-3 text-center">
  <Image
@@ -3961,30 +3959,10 @@ export default function ChatInterface({
  </div>
 
  {/* Input: direttamente la chat (identico, un solo sorgente). */}
- <div className="w-full max-w-4xl px-4">
+ <div className="w-full max-w-3xl px-4">
  {renderChatInput()}
  </div>
 
- {/* Ricette di automazione per settore: lavori ricorrenti, non
- compiti singoli. Il click apre "Nuova automazione" compilata. */}
- <div className="mt-8 flex w-full max-w-4xl justify-center px-4">
- <AutomationRecipes
- locale={locale}
- ownedAgentSlugs={ownedAgentSlugs}
- onPick={(recipe, agentName) =>
- setAutomationRequest({
- preset: recipe.preset,
- weekday: recipe.weekday ?? 1,
- time: recipe.time,
- name: recipe.name,
- instructions: recipe.instructions,
- fromChat: false,
- agentSlug: recipe.agentSlug,
- recommendedAgent: { slug: recipe.agentSlug, name: agentName },
- })
- }
- />
- </div>
  </div>
  </motion.div>
  ) : (
@@ -4000,7 +3978,7 @@ export default function ChatInterface({
  onScroll={handleMessagesScroll}
  className="flex-1 overflow-y-auto px-3 sm:px-6 pt-14 pb-64 sm:pb-60"
  >
- <div ref={contentRef} className="space-y-6 mx-auto max-w-4xl">
+ <div ref={contentRef} className="space-y-6 mx-auto max-w-3xl">
  {(
 <MessageList
   accountAvatarUrl={accountAvatarUrl}
@@ -4058,7 +4036,7 @@ export default function ChatInterface({
  onDragLeave={attach.onDragLeave}
  onDrop={attach.makeDrop(attachLabels)}
  >
- <div ref={composerDockRef} className="relative mx-auto max-w-4xl">
+ <div ref={composerDockRef} className="relative mx-auto max-w-3xl">
  {/* Piano gratuito sopra l'input: crediti e scadenza della prova,
  o per gli ospiti i messaggi del giorno con l'ora del reset. */}
  {dailyLimit && !dailyLimit.unlimited && limitSlug && dailyLimit.trial && !dailyLimit.trial.expired && (
