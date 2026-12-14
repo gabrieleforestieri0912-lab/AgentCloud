@@ -20,6 +20,9 @@ export default defineConfig({
   renderer: {
     root: "src/renderer",
     plugins: [react()],
+    // CSS semplice: senza questo Vite risale al postcss.config della web app
+    // (Tailwind), che nel desktop non è installato.
+    css: { postcss: {} },
     build: {
       outDir: "../../out/renderer",
       rollupOptions: { input: { index: resolve(__dirname, "src/renderer/index.html") } },
