@@ -14,6 +14,8 @@ export const PREFERENCE_KEYS = [
   "agentcloud_chat_default_agent",
   "agentcloud_pref_email_notif",
   "agentcloud_pref_product_updates",
+  // Popup preferenze notifiche già mostrato all'ingresso in chat.
+  "agentcloud_notif_prompt_seen",
   // Preferenze dell'assistente (vedi assistant-preferences.ts).
   "agentcloud_assistant_tone",
   "agentcloud_assistant_reply_language",

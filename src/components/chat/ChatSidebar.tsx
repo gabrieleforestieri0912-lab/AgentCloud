@@ -1,6 +1,8 @@
 "use client";
 
 import AccountMenu from "@/components/AccountMenu";
+import { useLanguage } from "@/components/LanguageProvider";
+import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import {
 type ChatFileRecord
 } from "@/lib/chat-files";
@@ -11,6 +13,7 @@ type Project
 import { SIDEBAR_MAX_WIDTH,SIDEBAR_MIN_WIDTH } from "@/lib/useResizableSidebar";
 import {
 Archive,
+CalendarClock,
 Check,
 FileText,
 Folder,
@@ -71,13 +74,13 @@ export type ChatSidebarProps = {
  setShowArchived: React.Dispatch<React.SetStateAction<boolean>>;
  setSidebar: (open: boolean) => void;
  setSidebarPeek: React.Dispatch<React.SetStateAction<boolean>>;
- setSidebarView: React.Dispatch<React.SetStateAction<"chat" | "projects" | "artifacts" | "personalization" | "chats">>;
+ setSidebarView: React.Dispatch<React.SetStateAction<"chat" | "projects" | "artifacts" | "scheduled" | "personalization" | "chats">>;
  showArchived: boolean;
  sidebarFloating: boolean;
  sidebarPeek: boolean;
  sidebarPeekable: boolean;
  sidebarResize: { width: number; dragging: boolean; isDesktop: boolean; startResize: (event: React.PointerEvent<HTMLElement>) => void; onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void; };
- sidebarView: "chat" | "projects" | "artifacts" | "personalization" | "chats";
+ sidebarView: "chat" | "projects" | "artifacts" | "scheduled" | "personalization" | "chats";
  sidebarVisible: boolean;
  startRename: (id: string, currentTitle: string) => void;
  switchConversation: (id: string) => void;
@@ -136,6 +139,7 @@ export default function ChatSidebar({
  toggleConversationPin,
  visibleConversations,
 }: ChatSidebarProps) {
+ const { locale } = useLanguage();
  return (
  <div className="relative shrink-0 lg:flex">
  {/* Zona hover sul bordo sinistro: quando la sidebar è chiusa, basta
@@ -237,6 +241,17 @@ export default function ChatSidebar({
  >
  <FileText size={13} className="shrink-0" />
  {dict.chat.artifacts}
+ </button>
+ <button
+ onClick={() => setSidebarView("scheduled")}
+ className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
+ sidebarView === "scheduled"
+ ? "bg-white text-neutral-900"
+ : "text-neutral-400 hover:text-white hover:surface-tint-hover"
+ }`}
+ >
+ <CalendarClock size={13} className="shrink-0" />
+ {chatToolsCopy(locale).scheduled.title}
  </button>
  <button
  onClick={() => setSidebarView("personalization")}

@@ -23,7 +23,7 @@ export type ProjectsViewProps = {
  projects: Project[];
  selectedProjectId: string | null;
  setSelectedProjectId: React.Dispatch<React.SetStateAction<string | null>>;
- setSidebarView: React.Dispatch<React.SetStateAction<"chat" | "projects" | "artifacts" | "personalization" | "chats">>;
+ setSidebarView: React.Dispatch<React.SetStateAction<"chat" | "projects" | "artifacts" | "scheduled" | "personalization" | "chats">>;
 };
 
 export default function ProjectsView({

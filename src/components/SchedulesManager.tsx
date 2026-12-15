@@ -27,6 +27,8 @@ import {
 import { agentOpsCopy } from "@/lib/i18n/agent-ops";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AgentScheduleRow } from "@/types/agents-db";
+import type { ScheduleSession } from "@/lib/agents/schedule-sessions";
+import ScheduleSessionList from "@/components/ScheduleSessionList";
 import {
  SCHEDULE_TIMEZONES as TIMEZONES,
  cronFromTiming,
@@ -36,7 +38,7 @@ import {
  type ScheduleTiming,
 } from "@/lib/agents/schedule-draft";
 
-export type ScheduleCard = AgentScheduleRow & { upcoming: string[] };
+export type ScheduleCard = AgentScheduleRow & { upcoming: string[]; sessions: ScheduleSession[] };
 
 export type AgentOption = {
  slug: string;
@@ -544,6 +546,9 @@ export default function SchedulesManager({
  <Trash2 size={15} />
  </button>
  </div>
+ </div>
+ <div className="mt-4">
+ <ScheduleSessionList sessions={card.sessions} />
  </div>
  </li>
  ))}

@@ -164,6 +164,8 @@ import ChatSidebar from "./chat/ChatSidebar";
 import MessageList from "./chat/MessageList";
 import ChatComposer from "./chat/ChatComposer";
 import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
+import ScheduledView from "./chat/ScheduledView";
+import NotificationPrefsDialog, { notifPromptSeen } from "./chat/NotificationPrefsDialog";
 import PendingApprovals from "./PendingApprovals";
 import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
@@ -322,8 +324,10 @@ export default function ChatInterface({
  // L'input parte centrato nella pagina; dopo il primo messaggio si sposta in basso
  const [inputCentered, setInputCentered] = useState(true);
  // Pannello attivo nella sidebar: chat, tools o agents
- const [sidebarView, setSidebarView] = useState<"chat" | "projects" | "artifacts" | "personalization" | "chats">("chat");
+ const [sidebarView, setSidebarView] = useState<"chat" | "projects" | "artifacts" | "scheduled" | "personalization" | "chats">("chat");
  const [showOnboarding, setShowOnboarding] = useState(false);
+ // Preferenze notifiche al centro: una volta per account, dopo il tour.
+ const [notifPrompt, setNotifPrompt] = useState(false);
  const [showArchived, setShowArchived] = useState(false);
   // Vista "Chat e attivita" (tutte le chat): ricerca, filtro e selezione multipla.
   const [chatsQuery, setChatsQuery] = useState("");
@@ -1075,6 +1079,8 @@ export default function ChatInterface({
  // Testi di automazioni, comandi "/" e chat secondaria (modulo dedicato).
  const toolsCopy = useMemo(() => chatToolsCopy(locale), [locale]);
  const [automationRequest, setAutomationRequest] = useState<AutomationRequest | null>(null);
+ // Sale a ogni chiusura del dialog: la vista Azioni pianificate si ricarica.
+ const [schedulesReload, setSchedulesReload] = useState(0);
  // Chat secondaria aperta su un passaggio selezionato di una risposta.
  const [sideChat, setSideChat] = useState<SideChatSource | null>(null);
  const closeSideChat = useCallback(() => setSideChat(null), []);
@@ -1787,15 +1793,20 @@ export default function ChatInterface({
  setChatAccountReady(true);
  }, [chatAccount]);
 
- // Check onboarding state
+ // Check onboarding state. Il popup notifiche si decide DOPO: così non
+ // compare mai sotto il tour (il render lo tiene nascosto finché è aperto).
  useEffect(() => {
  fetch("/api/user/onboarding")
  .then((r) => r.json())
  .then((data: { chat?: boolean }) => {
  if (data.chat === false) setShowOnboarding(true);
+ return isAuthenticated ? notifPromptSeen() : true;
+ })
+ .then((seen) => {
+ if (!seen) setNotifPrompt(true);
  })
  .catch(() => {});
- }, []);
+ }, [isAuthenticated]);
 
  // Cronologia persistente: admin e utenti normali gestiti allo stesso modo.
  // Gate: parte solo quando l'account è risolto e il cambio account (se c'è
@@ -3572,6 +3583,9 @@ export default function ChatInterface({
  {showOnboarding && (
  <ChatOnboarding onComplete={() => setShowOnboarding(false)} />
  )}
+ {notifPrompt && !showOnboarding && (
+ <NotificationPrefsDialog onClose={() => setNotifPrompt(false)} />
+ )}
 
  {/* Overlay sidebar mobile */}
  {mobileSidebarVisible && (
@@ -3863,6 +3877,24 @@ export default function ChatInterface({
   startArtifactChat={startArtifactChat}
  />
 )}
+
+ {/* ── Azioni pianificate e loro sessioni ─────────────────── */}
+ {sidebarView === "scheduled" && (
+ <ScheduledView
+ agentName={(slug) => agentsBySlug.get(slug)?.name ?? slug}
+ onNew={() =>
+ setAutomationRequest({
+ preset: "daily",
+ weekday: 1,
+ name: "",
+ instructions: "",
+ fromChat: false,
+ agentSlug: selectedAgentSlugs.find((s) => ownedAgentSlugs.includes(s)),
+ })
+ }
+ reloadKey={schedulesReload}
+ />
+ )}
 
  {/* ── Tutte le chat: ricerca, filtro, selezione ─────────── */}
  {sidebarView === "chats" && (
@@ -4346,7 +4378,10 @@ export default function ChatInterface({
  isAuthenticated={isAuthenticated}
  locale={locale}
  copy={toolsCopy.automation}
- onClose={() => setAutomationRequest(null)}
+ onClose={() => {
+ setAutomationRequest(null);
+ setSchedulesReload((n) => n + 1);
+ }}
  />
  )}
  {/* Modale crea/modifica progetto */}

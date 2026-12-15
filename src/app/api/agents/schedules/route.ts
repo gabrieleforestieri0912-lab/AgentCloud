@@ -5,12 +5,14 @@ import {
   validateScheduleInput,
   nextRuns,
 } from "@/lib/agents/cron";
+import { loadScheduleSessions } from "@/lib/agents/schedule-sessions";
 
 /**
  * GET/POST /api/agents/schedules (Fase 3)
  *
  * GET — gli schedule del tenant, con l'anteprima delle prossime 5 esecuzioni
- *       (calcolata lato server: la UI non reimplementa il cron).
+ *       (calcolata lato server: la UI non reimplementa il cron) e le ultime
+ *       sessioni (run) di ciascuno.
  * POST — creazione: validazione cron + timezone + frequenza minima (D8) e
  *        scheletro `next_run_at`; l'agente deve essere tra quelli attivi
  *        dell'utente (`user_agents`).
@@ -49,6 +51,7 @@ export async function GET() {
   }
 
   const rows = (schedules ?? []) as AgentScheduleRow[];
+  const sessions = await loadScheduleSessions(client, user.id, rows.map((r) => r.id));
   const withPreview = rows.map((row) => {
     let upcoming: string[] = [];
     try {
@@ -56,7 +59,7 @@ export async function GET() {
     } catch {
       upcoming = [];
     }
-    return { ...row, upcoming };
+    return { ...row, upcoming, sessions: sessions[row.id] ?? [] };
   });
 
   return NextResponse.json(

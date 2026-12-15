@@ -5,6 +5,7 @@ import SchedulesManager, { type ScheduleCard, type AgentOption } from "@/compone
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { AGENTS, localizeAgent } from "@/lib/agents";
 import { nextRuns } from "@/lib/agents/cron";
+import { loadScheduleSessions } from "@/lib/agents/schedule-sessions";
 import { getLocale } from "@/lib/i18n/locale";
 import type { AgentScheduleRow } from "@/types/agents-db";
 
@@ -33,7 +34,9 @@ export default async function SchedulesPage() {
  .eq("status", "active"),
  ]);
 
- const schedules: ScheduleCard[] = ((scheduleRows.data ?? []) as AgentScheduleRow[]).map(
+ const rows = (scheduleRows.data ?? []) as AgentScheduleRow[];
+ const sessions = await loadScheduleSessions(client, user.id, rows.map((r) => r.id));
+ const schedules: ScheduleCard[] = rows.map(
  (row) => {
  let upcoming: string[] = [];
  try {
@@ -42,7 +45,7 @@ export default async function SchedulesPage() {
  // cron non interpretabile: l'anteprima resta vuota (il badge di
  // stato del form lo mostrerà come invalido al prossimo edit).
  }
- return { ...row, upcoming };
+ return { ...row, upcoming, sessions: sessions[row.id] ?? [] };
  },
  );
 

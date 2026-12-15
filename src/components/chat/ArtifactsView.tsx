@@ -27,7 +27,7 @@ export default function ArtifactsView({
  startArtifactChat,
 }: ArtifactsViewProps) {
  return (
- <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+ <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-14 pb-6">
  <div className="mx-auto max-w-3xl space-y-4">
  <div className="flex items-start gap-3">
  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-hair bg-brand-500/15">

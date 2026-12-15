@@ -33,10 +33,30 @@ for (let day = new Date(monthStart); day.getTime() < Date.now(); day.setDate(day
       id: `run-${runs.length}`, user_id: UID, agent_slug: AGENTS[Math.floor(rnd() * AGENTS.length)],
       status: "completed", tool_calls: 1 + Math.floor(rnd() * 4),
       input_tokens: 1200 + Math.floor(rnd() * 2600), output_tokens: 300 + Math.floor(rnd() * 600),
-      started_at: new Date(t).toISOString(), errore: null,
+      started_at: new Date(t).toISOString(), errore: null, schedule_id: null, trigger: "manual",
     });
   }
 }
+
+// Sessions of the scheduled actions (newest first: the mock does not sort).
+const SESSIONS = [
+  ["s2", "cart-recovery-agent", 1, "succeeded", 48],
+  ["s3", "order-shipping-manager", 1, "succeeded", 31],
+  ["s1", "shopify-agent", 1, "succeeded", 74],
+  ["s2", "cart-recovery-agent", 2, "succeeded", 52],
+  ["s3", "order-shipping-manager", 2, "failed", 12],
+  ["s2", "cart-recovery-agent", 3, "succeeded", 45],
+  ["s3", "order-shipping-manager", 3, "succeeded", 29],
+  ["s1", "shopify-agent", 8, "succeeded", 81],
+];
+runs.unshift(...SESSIONS.map(([schedule_id, agent_slug, daysAgo, status, secs], i) => {
+  const start = Date.now() - daysAgo * D - (i % 3) * H;
+  return {
+    id: `run-s${i}`, user_id: UID, agent_slug, schedule_id, trigger: i === 3 ? "manual" : "schedule",
+    status, tool_calls: 3, input_tokens: 2400, output_tokens: 520, errore: status === "failed" ? "timeout" : null,
+    started_at: new Date(start).toISOString(), finished_at: new Date(start + secs * 1000).toISOString(),
+  };
+}));
 
 const STATE = {
   connected: { shopify: true, google: true, slack: true },

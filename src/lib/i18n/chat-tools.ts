@@ -11,6 +11,31 @@
 export type SlashCommandId = "plan" | "agent" | "connect" | "brain" | "approvals" | "stop";
 
 export type ChatToolsCopy = {
+  scheduled: {
+    title: string;
+    subtitle: string;
+    newAction: string;
+    manage: string;
+    runNow: string;
+    runStarted: string;
+    runFailed: string;
+    active: string;
+    paused: string;
+    nextRun: string;
+    sessions: string;
+    noSessions: string;
+    empty: string;
+    emptyHint: string;
+    loadError: string;
+    retry: string;
+  };
+  notifPrompt: {
+    title: string;
+    subtitle: string;
+    footnote: string;
+    done: string;
+    close: string;
+  };
   automation: {
     menuLabel: string;
     repeatDaily: string;
@@ -219,6 +244,31 @@ export type ChatToolsCopy = {
 };
 
 const it: ChatToolsCopy = {
+  scheduled: {
+    title: "Azioni pianificate",
+    subtitle: "Lavori che gli agenti ripetono da soli. Ogni esecuzione è una sessione che puoi ripercorrere passo per passo.",
+    newAction: "Nuova azione",
+    manage: "Gestisci",
+    runNow: "Esegui ora",
+    runStarted: "Avviata: la sessione compare qui tra pochi secondi.",
+    runFailed: "Non è stato possibile avviare l'azione. Riprova.",
+    active: "Attiva",
+    paused: "In pausa",
+    nextRun: "Prossima esecuzione",
+    sessions: "Sessioni",
+    noSessions: "Ancora nessuna sessione: la prima parte alla prossima esecuzione.",
+    empty: "Nessuna azione pianificata",
+    emptyHint: "Chiedi a un agente di ripetere un lavoro ogni giorno o ogni settimana: ogni esecuzione diventa una sessione da rivedere.",
+    loadError: "Non è stato possibile caricare le azioni pianificate.",
+    retry: "Riprova",
+  },
+  notifPrompt: {
+    title: "Quali notifiche vuoi ricevere?",
+    subtitle: "Gli agenti lavorano anche quando non sei in chat. Tieni attivi gli aggiornamenti che ti servono, il resto resta in silenzio.",
+    footnote: "Puoi cambiarle quando vuoi da Impostazioni › Notifiche.",
+    done: "Fatto",
+    close: "Chiudi",
+  },
   automation: {
     menuLabel: "Automatizza",
     repeatDaily: "Ripeti ogni giorno",
@@ -439,6 +489,31 @@ const it: ChatToolsCopy = {
 };
 
 const en: ChatToolsCopy = {
+  scheduled: {
+    title: "Scheduled actions",
+    subtitle: "Work your agents repeat on their own. Each run is a session you can replay step by step.",
+    newAction: "New action",
+    manage: "Manage",
+    runNow: "Run now",
+    runStarted: "Started: the session shows up here in a few seconds.",
+    runFailed: "The action couldn't be started. Try again.",
+    active: "Active",
+    paused: "Paused",
+    nextRun: "Next run",
+    sessions: "Sessions",
+    noSessions: "No sessions yet: the first one starts at the next run.",
+    empty: "No scheduled actions",
+    emptyHint: "Ask an agent to repeat a task every day or every week: each run becomes a session you can review.",
+    loadError: "Scheduled actions couldn't be loaded.",
+    retry: "Try again",
+  },
+  notifPrompt: {
+    title: "Which notifications do you want?",
+    subtitle: "Agents keep working when you're not in the chat. Keep the updates you need on, and the rest stays quiet.",
+    footnote: "You can change them anytime in Settings › Notifications.",
+    done: "Done",
+    close: "Close",
+  },
   automation: {
     menuLabel: "Automate",
     repeatDaily: "Repeat every day",
@@ -659,6 +734,31 @@ const en: ChatToolsCopy = {
 };
 
 const es: ChatToolsCopy = {
+  scheduled: {
+    title: "Acciones programadas",
+    subtitle: "Tareas que los agentes repiten solos. Cada ejecución es una sesión que puedes revisar paso a paso.",
+    newAction: "Nueva acción",
+    manage: "Gestionar",
+    runNow: "Ejecutar ahora",
+    runStarted: "Iniciada: la sesión aparece aquí en unos segundos.",
+    runFailed: "No se pudo iniciar la acción. Inténtalo de nuevo.",
+    active: "Activa",
+    paused: "En pausa",
+    nextRun: "Próxima ejecución",
+    sessions: "Sesiones",
+    noSessions: "Aún no hay sesiones: la primera empieza en la próxima ejecución.",
+    empty: "No hay acciones programadas",
+    emptyHint: "Pide a un agente que repita una tarea cada día o cada semana: cada ejecución se convierte en una sesión que puedes revisar.",
+    loadError: "No se pudieron cargar las acciones programadas.",
+    retry: "Reintentar",
+  },
+  notifPrompt: {
+    title: "¿Qué notificaciones quieres recibir?",
+    subtitle: "Los agentes siguen trabajando cuando no estás en el chat. Deja activas las novedades que necesitas; el resto queda en silencio.",
+    footnote: "Puedes cambiarlas cuando quieras en Ajustes › Notificaciones.",
+    done: "Hecho",
+    close: "Cerrar",
+  },
   automation: {
     menuLabel: "Automatizar",
     repeatDaily: "Repetir cada día",
@@ -879,6 +979,31 @@ const es: ChatToolsCopy = {
 };
 
 const de: ChatToolsCopy = {
+  scheduled: {
+    title: "Geplante Aktionen",
+    subtitle: "Aufgaben, die deine Agenten selbst wiederholen. Jede Ausführung ist eine Sitzung, die du Schritt für Schritt nachverfolgen kannst.",
+    newAction: "Neue Aktion",
+    manage: "Verwalten",
+    runNow: "Jetzt ausführen",
+    runStarted: "Gestartet: Die Sitzung erscheint in wenigen Sekunden hier.",
+    runFailed: "Die Aktion konnte nicht gestartet werden. Versuche es erneut.",
+    active: "Aktiv",
+    paused: "Pausiert",
+    nextRun: "Nächste Ausführung",
+    sessions: "Sitzungen",
+    noSessions: "Noch keine Sitzungen: Die erste startet bei der nächsten Ausführung.",
+    empty: "Keine geplanten Aktionen",
+    emptyHint: "Bitte einen Agenten, eine Aufgabe täglich oder wöchentlich zu wiederholen: Jede Ausführung wird zu einer Sitzung, die du ansehen kannst.",
+    loadError: "Die geplanten Aktionen konnten nicht geladen werden.",
+    retry: "Erneut versuchen",
+  },
+  notifPrompt: {
+    title: "Welche Benachrichtigungen möchtest du erhalten?",
+    subtitle: "Agenten arbeiten weiter, auch wenn du nicht im Chat bist. Lass die Updates an, die du brauchst – der Rest bleibt still.",
+    footnote: "Du kannst sie jederzeit unter Einstellungen › Benachrichtigungen ändern.",
+    done: "Fertig",
+    close: "Schließen",
+  },
   automation: {
     menuLabel: "Automatisieren",
     repeatDaily: "Jeden Tag wiederholen",
@@ -1099,6 +1224,31 @@ const de: ChatToolsCopy = {
 };
 
 const fr: ChatToolsCopy = {
+  scheduled: {
+    title: "Actions planifiées",
+    subtitle: "Des tâches que vos agents répètent seuls. Chaque exécution est une session que vous pouvez revoir étape par étape.",
+    newAction: "Nouvelle action",
+    manage: "Gérer",
+    runNow: "Exécuter maintenant",
+    runStarted: "Lancée : la session apparaît ici dans quelques secondes.",
+    runFailed: "Impossible de lancer l'action. Réessayez.",
+    active: "Active",
+    paused: "En pause",
+    nextRun: "Prochaine exécution",
+    sessions: "Sessions",
+    noSessions: "Aucune session pour l'instant : la première démarre à la prochaine exécution.",
+    empty: "Aucune action planifiée",
+    emptyHint: "Demandez à un agent de répéter une tâche chaque jour ou chaque semaine : chaque exécution devient une session à revoir.",
+    loadError: "Impossible de charger les actions planifiées.",
+    retry: "Réessayer",
+  },
+  notifPrompt: {
+    title: "Quelles notifications voulez-vous recevoir ?",
+    subtitle: "Les agents continuent de travailler quand vous n'êtes pas dans le chat. Gardez les mises à jour utiles, le reste reste silencieux.",
+    footnote: "Vous pouvez les modifier à tout moment dans Paramètres › Notifications.",
+    done: "Terminé",
+    close: "Fermer",
+  },
   automation: {
     menuLabel: "Automatiser",
     repeatDaily: "Répéter chaque jour",
