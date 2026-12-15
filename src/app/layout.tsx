@@ -24,6 +24,7 @@ import {
 } from "@/lib/i18n/constants";
 import { getSiteUrl } from "@/lib/site-url";
 import HashRedirect from "@/components/HashRedirect";
+import Analytics from "@/components/Analytics";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
 
 /** next/font: la famiglia testo e' il font di sistema richiesto
@@ -45,29 +46,29 @@ const BASE_URL = getSiteUrl();
 
 const META: Record<Locale, { title: string; description: string }> = {
  it: {
- title: "AgentCloud | Agenti AI per la tua azienda",
+ title: "AgentCloud | Agenti AI per negozi Shopify e WooCommerce",
  description:
- "AgentCloud è la piattaforma che distribuisce agenti AI per automatizzare i tuoi workflow, gestire le comunicazioni e far crescere le operazioni — senza codice.",
+ "Recupera i carrelli abbandonati del tuo store in automatico. Agenti AI per Shopify e WooCommerce che rispondono ai clienti e seguono gli ordini. 14 giorni gratis.",
  },
  en: {
- title: "AgentCloud | AI Agents for E-commerce Businesses",
+ title: "AgentCloud | AI agents for Shopify and WooCommerce stores",
  description:
- "AI agents for e-commerce businesses: customer care, orders, inventory and marketing on Shopify and WooCommerce.",
+ "Recover your store's abandoned carts automatically. AI agents for Shopify and WooCommerce that answer customers and track orders. 14 days free.",
  },
  es: {
- title: "AgentCloud | Agentes IA para tu empresa",
+ title: "AgentCloud | Agentes IA para tiendas Shopify y WooCommerce",
  description:
- "AgentCloud es la plataforma que despliega agentes IA para automatizar tus flujos de trabajo, gestionar comunicaciones y escalar operaciones — sin código.",
+ "Recupera los carritos abandonados de tu tienda en automático. Agentes IA para Shopify y WooCommerce que responden a los clientes y siguen los pedidos. 14 días gratis.",
  },
  de: {
- title: "AgentCloud | KI-Agenten für dein Unternehmen",
+ title: "AgentCloud | KI-Agenten für Shopify- und WooCommerce-Shops",
  description:
- "AgentCloud ist die Plattform, die KI-Agenten bereitstellt, um Workflows zu automatisieren, Kommunikation zu verwalten und Operationen zu skalieren — ohne Code.",
+ "Hol dir abgebrochene Warenkörbe automatisch zurück. KI-Agenten für Shopify und WooCommerce, die Kunden antworten und Bestellungen verfolgen. 14 Tage gratis.",
  },
  fr: {
- title: "AgentCloud | Agents IA pour votre entreprise",
+ title: "AgentCloud | Agents IA pour boutiques Shopify et WooCommerce",
  description:
- "AgentCloud est la plateforme qui déploie des agents IA pour automatiser vos workflows, gérer les communications et scaler les opérations — sans code.",
+ "Récupérez automatiquement les paniers abandonnés de votre boutique. Des agents IA pour Shopify et WooCommerce qui répondent aux clients et suivent les commandes. 14 jours gratuits.",
  },
  zh: {
  title: "AgentCloud | 面向企业的 AI 智能体",
@@ -358,6 +359,9 @@ export default async function RootLayout({
  </ThemeProvider>
  </LanguageProvider>
  <AppShortcuts />
+ {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+ <Analytics domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} />
+ )}
  <HashRedirect />
  </body>
  </html>

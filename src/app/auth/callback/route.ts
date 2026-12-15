@@ -1,8 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 import { ensureAdminRole, isAdminEmail } from "@/lib/admin-access";
 import { isAuthMethod, LAST_AUTH_METHOD_KEY, type AuthMethod } from "@/lib/auth-last-used";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { EVENTS, setEventCookie } from "@/lib/analytics";
+import { sendWelcomeEmail } from "@/lib/lifecycle-emails";
 
 
 
@@ -43,6 +46,7 @@ export async function GET(request: Request) {
   // Open Decision #7: referral points awarded only when referred user reaches auth_method_completed=true
   let userEmail: string | null = null;
   let userId: string | null = null;
+  let firstSignIn = false;
   const providerParam = searchParams.get("provider");
   let lastAuthMethod: AuthMethod | null = isAuthMethod(providerParam) ? providerParam : null;
   // Referral messaggi: il link di invito (/signup?ref=…) sopravvive al salto
@@ -65,13 +69,15 @@ export async function GET(request: Request) {
       // a completed=true che accredita i 3 messaggi extra al referrer (trigger
       // nel DB). Solo per chi non ha ancora completato (altrimenti questo è un
       // semplice re-login: nessun premio a posteriori) e mai col proprio codice.
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("auth_method_completed, referral_code")
+        .eq("id", user.id)
+        .maybeSingle();
+      // Primo accesso confermato (email o Google): è qui che la registrazione è completa.
+      firstSignIn = profile ? !profile.auth_method_completed : false;
       if (validRefCode) {
         try {
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("auth_method_completed, referral_code")
-            .eq("id", user.id)
-            .maybeSingle();
           if (!profile?.auth_method_completed && profile?.referral_code !== validRefCode) {
             await supabase
               .from("profiles")
@@ -111,6 +117,12 @@ export async function GET(request: Request) {
   // Consenti solo destinazioni relative same-origin per evitare open redirect.
   const safeNext = isSafeRedirectPath(next) ? next : "/dashboard";
   const response = NextResponse.redirect(`${origin}${safeNext}`);
+  if (firstSignIn && userId) {
+    setEventCookie(response, EVENTS.signup);
+    const admin = createAdminClient();
+    const id = userId;
+    if (admin) after(() => sendWelcomeEmail(admin, id));
+  }
   setLastAuthMethodCookie(response, lastAuthMethod);
   clearReferralCookie(response, cookieHeader);
   return response;

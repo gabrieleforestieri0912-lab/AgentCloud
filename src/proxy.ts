@@ -171,7 +171,8 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
       // motivo di rileggerla: digitando "/" entra nella dashboard, come
       // dopo il login. Solo la home esatta: le altre pagine pubbliche
       // restano consultabili. Il vecchio /pricing va alla landing in next.config.
-      if (resolved.user && pathname === "/") {
+      // Lo stesso per /signup: i "Provalo gratis" del sito portano lì anche chi ha già un account.
+      if (resolved.user && (pathname === "/" || pathname === "/signup")) {
         const url = request.nextUrl.clone();
         url.pathname = "/dashboard";
         url.search = "";

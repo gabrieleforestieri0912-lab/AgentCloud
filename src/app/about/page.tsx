@@ -13,17 +13,12 @@ import Button from "@/components/ui/Button";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getSiteUrl } from "@/lib/site-url";
+import { pageSeo } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
  const { about } = getDictionary(locale);
- return {
- title: about.metaTitle,
- description: about.metaDescription,
- alternates: {
- canonical: `${getSiteUrl()}/about`,
- },
- };
+ return pageSeo({ title: about.metaTitle, description: about.metaDescription, path: "/about", locale });
 }
 
 export default async function AboutPage() {

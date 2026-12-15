@@ -3,27 +3,31 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import { useLanguage } from "./LanguageProvider";
 import { BRANDS } from "@/lib/brands";
+import { CONNECTABLE_INTEGRATIONS } from "@/lib/integrations";
 
-// Strumenti realmente collegabili ad AgentCloud (vedi src/lib/brands.ts):
-// il logo e il colore sono quelli ufficiali del marchio, non ricostruiti.
+// Solo app davvero collegabili oggi: il filtro su `available` toglie un logo
+// appena un'integrazione viene spenta in src/lib/integrations.ts.
+const LIVE = CONNECTABLE_INTEGRATIONS.filter((i) => i.available);
 const INTEGRATIONS = [
-  "google",
+  "shopify",
+  "woocommerce",
+  "gmail",
+  "googlesheets",
+  "mailchimp",
+  "hubspot",
   "slack",
   "notion",
-  "stripe",
-  "shopify",
-  "hubspot",
-  "airtable",
-  "github",
-];
+].filter((slug) => LIVE.some((i) => i.brand === slug));
 
 export default function TrustedBySection() {
+  const it = useLanguage().locale === "it";
   return (
     <section className="relative px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-[var(--ink-faint)]">
-          Si integra con gli strumenti che già usi
+          {it ? "Si collega agli strumenti che già usi" : "Connects to the tools you already use"}
         </p>
 
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
@@ -44,16 +48,13 @@ export default function TrustedBySection() {
           })}
         </ul>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <Link
-            href="/chat"
-            className="o3d-button group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-(--ink) transition-colors hover:bg-brand-400"
+            href="/integrations"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
           >
-            Avvia la tua attività
-            <ArrowRight
-              size={18}
-              className="transition-transform group-hover:translate-x-1"
-            />
+            {it ? `Tutte le ${LIVE.length} integrazioni` : `All ${LIVE.length} integrations`}
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

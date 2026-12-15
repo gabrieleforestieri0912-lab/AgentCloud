@@ -16,6 +16,9 @@ import SearchWithSuggestions from "./SearchWithSuggestions";
 import type { Agent } from "@/lib/agents";
 import { t } from "@/lib/i18n/interpolate";
 
+// Agenti per negozi online: in cima al catalogo, gli altri sotto "Altri agenti".
+const FEATURED_SLUGS = ["cart-recovery-agent", "support-agent", "order-shipping-manager", "shopify-agent"];
+
 type MarketplaceGridProps = {
  availableAgents: Agent[];
  comingSoonAgents: Agent[];
@@ -97,6 +100,30 @@ export default function MarketplaceGrid({
  href: `/agents/${a.slug}`,
  })),
  [availableAgents],
+ );
+
+ // Senza ricerca né filtro: prima gli agenti e-commerce, poi gli altri.
+ const browsing = !selectedCategory && !query.trim();
+ const featured = browsing
+ ? FEATURED_SLUGS.map((slug) => filteredAvailable.find((a) => a.slug === slug)).filter((a): a is Agent => Boolean(a))
+ : [];
+ const others = filteredAvailable.filter((a) => !featured.includes(a));
+
+ const renderGrid = (list: Agent[]) => (
+ <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
+ {list.map((agent, index) => (
+ <motion.div
+ key={agent.slug}
+ initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+ whileInView={{ opacity: 1, y: 0 }}
+ viewport={{ once: true, margin: "-60px" }}
+ transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
+ className="h-full"
+ >
+ <AgentCard agent={agent} available={true} className="h-full" />
+ </motion.div>
+ ))}
+ </div>
  );
 
  return (
@@ -188,20 +215,16 @@ export default function MarketplaceGrid({
  {/* Griglia agenti disponibili — ogni card in questa lista è disponibile
  per costruzione: il server mette qui solo gli agenti abilitati dai
  flag. Non ricalcolare mai la disponibilità dai flag lato client. */}
- <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
- {filteredAvailable.map((agent, index) => (
- <motion.div
- key={agent.slug}
- initial={reduceMotion ? false : { opacity: 0, y: 18 }}
- whileInView={{ opacity: 1, y: 0 }}
- viewport={{ once: true, margin: "-60px" }}
- transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
- className="h-full"
- >
- <AgentCard agent={agent} available={true} className="h-full" />
- </motion.div>
- ))}
- </div>
+ {featured.length > 0 && (
+ <h3 className="mb-4 text-lg font-bold text-[var(--ink)]">{dict.marketplaceGrid.featuredTitle}</h3>
+ )}
+ {renderGrid(featured.length > 0 ? featured : filteredAvailable)}
+ {featured.length > 0 && others.length > 0 && (
+ <>
+ <h3 className="mb-4 mt-12 text-lg font-bold text-[var(--ink)]">{dict.marketplaceGrid.otherAgents}</h3>
+ {renderGrid(others)}
+ </>
+ )}
 
  {/* Messaggio nessun risultato */}
  {filteredAvailable.length === 0 && (
@@ -233,7 +256,7 @@ export default function MarketplaceGrid({
  {dict.marketplaceGrid.noUpcomingMatch}
  </p>
  ) : (
- <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
+ <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
  {filteredComingSoon.map((agent, index) => (
  <motion.div
  key={agent.slug}
@@ -256,4 +279,4 @@ export default function MarketplaceGrid({
  </div>
  </div>
  );
-}
+}

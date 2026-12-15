@@ -16,7 +16,7 @@ const CORE_AGENT_SLUGS = [
 ];
 
 export default function CoreAgentsSection() {
-  const { dict, locale } = useLanguage();
+  const { locale } = useLanguage();
 
   const coreAgents = CORE_AGENT_SLUGS.map((slug) => {
     const a = AGENTS.find((agent) => agent.slug === slug);
@@ -25,16 +25,16 @@ export default function CoreAgentsSection() {
 
   const title =
     locale === "it"
-      ? "3 agenti essenziali per iniziare"
-      : "3 core agents to run your store";
+      ? "I 3 agenti per il tuo store"
+      : "The 3 agents for your store";
 
   const subtitle =
     locale === "it"
-      ? "Parti da supporto clienti, controllo ordini e recupero carrelli. Espandi quando vuoi con marketplace, bundle, skill e plugin."
-      : "Start with customer support, order tracking, and cart recovery. Expand anytime with the full marketplace, bundles, skills, and plugins.";
+      ? "Supporto clienti, ordini e carrelli abbandonati. Gli agenti sono inclusi nel piano: Basic ne comprende 3 a scelta, Pro e Max tutti. Li provi gratis per 14 giorni, senza carta."
+      : "Customer support, orders and abandoned carts. Agents are included in your plan: Basic covers any 3, Pro and Max cover them all. Try them free for 14 days, no card needed.";
 
   const moreLabel =
-    locale === "it" ? "Altri agenti, bundle e plugin" : "More agents, bundles & plugins";
+    locale === "it" ? "Tutti gli agenti" : "All agents";
 
   return (
     <section id="agent-store" className="py-20 sm:py-24">
@@ -58,7 +58,7 @@ export default function CoreAgentsSection() {
               visible: { transition: { staggerChildren: 0.07 } },
             }}
           >
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
               {coreAgents.map((agent) => (
                 <motion.div
                   key={agent.slug}
@@ -79,20 +79,7 @@ export default function CoreAgentsSection() {
           </motion.div>
         </OwnedProvider>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pt-6">
-          <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--ink-muted)]">
-            <Link href="/bundles" className="hover:text-[var(--ink)] transition-colors">
-              {locale === "it" ? "Bundle" : "Bundles"}
-            </Link>
-            <span aria-hidden="true" className="text-line">·</span>
-            <Link href="/skills" className="hover:text-[var(--ink)] transition-colors">
-              {dict.navbar.skills}
-            </Link>
-            <span aria-hidden="true" className="text-line">·</span>
-            <Link href="/plugins" className="hover:text-[var(--ink)] transition-colors">
-              {dict.navbar.plugins}
-            </Link>
-          </div>
+        <div className="mt-10 flex justify-end pt-6">
           <Link
             href="/agents"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-400 hover:text-brand-300 transition-colors"

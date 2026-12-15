@@ -1,145 +1,144 @@
 /**
- * Chip di suggerimento della chat vuota (/chat e sotto l'input della hero):
- * etichetta corta nel bottone, frase estesa e specifica nell'input al click.
- * La hero mostra la stessa raccolta: richieste operative concrete che l'utente
- * può chiedere da subito, invece di etichette di prodotto.
+ * Chip di suggerimento sotto l'input della hero: etichetta corta nel bottone,
+ * frase estesa nell'input al click. Sono richieste da negozio online
+ * (Shopify/WooCommerce), il caso d'uso su cui la landing è centrata.
  */
 export type ChatChip = { label: string; prompt: string };
 
 const CHAT_CHIPS: Record<string, ChatChip[]> = {
   it: [
     {
-      label: "Riassunto riunione",
+      label: "Carrelli abbandonati di oggi",
       prompt:
-        "Ti incollo nel prossimo messaggio gli appunti di una riunione: riassumili in un testo breve con decisioni prese, assegnatari e scadenze.",
+        "Mostrami i carrelli abbandonati di oggi, con valore e cliente, e prepara un'email di recupero per ciascuno.",
     },
     {
-      label: "Email di preventivo",
+      label: "Dov'è l'ordine #1234?",
       prompt:
-        "Scrivi un'email professionale per inviare un preventivo a un nuovo cliente: evidenzia i vantaggi, proponi una call di 20 minuti e resta sotto le 150 parole.",
+        "Dov'è l'ordine #1234? Dimmi stato, corriere e data di consegna prevista.",
     },
     {
-      label: "Piano marketing 30 giorni",
+      label: "Più venduti della settimana",
       prompt:
-        "Crea un piano marketing di 30 giorni per il lancio di una nuova collezione di un brand di abbigliamento, con canali, obiettivi settimanali e budget indicativo.",
+        "Quali sono i 5 prodotti più venduti questa settimana nel mio store?",
     },
     {
-      label: "Risposta a reclamo",
+      label: "Prodotti in esaurimento",
       prompt:
-        "Scrivi la risposta a un cliente insoddisfatto per un ritardo di consegna: si scusi senza giri di parole, spieghi la causa e proponga un risarcimento concreto.",
+        "Quali prodotti stanno per finire in magazzino? Ordinali per giorni di scorta rimasti.",
     },
     {
-      label: "Report vendite settimanale",
+      label: "Risposta a un reclamo",
       prompt:
-        "Imposta il template di un report settimanale per il team vendite: KPI principali, confronto con la settimana precedente dove metto i miei dati, e note operative finali.",
+        "Scrivi la risposta a un cliente insoddisfatto per un ritardo di consegna: scusati senza giri di parole, spiega la causa e proponi un rimedio concreto.",
     },
   ],
   en: [
     {
-      label: "Meeting summary",
+      label: "Today's abandoned carts",
       prompt:
-        "I'll paste my meeting notes in the next message: turn them into a short summary with decisions made, owners and deadlines.",
+        "Show me today's abandoned carts, with value and customer, and draft a recovery email for each one.",
     },
     {
-      label: "Quote email",
+      label: "Where is order #1234?",
       prompt:
-        "Write a professional email to send a quote to a new customer: highlight the benefits, propose a 20-minute call and keep it under 150 words.",
+        "Where is order #1234? Tell me the status, carrier and expected delivery date.",
     },
     {
-      label: "30-day marketing plan",
+      label: "Best sellers this week",
       prompt:
-        "Create a 30-day marketing plan for launching a new clothing collection, with channels, weekly goals and an indicative budget.",
+        "What are the 5 best-selling products in my store this week?",
     },
     {
-      label: "Complaint reply",
+      label: "Running low on stock",
       prompt:
-        "Write the reply to a customer unhappy about a delivery delay: apologize without beating around the bush, explain the cause and offer a concrete remedy.",
+        "Which products are about to run out of stock? Sort them by days of stock left.",
     },
     {
-      label: "Weekly sales report",
+      label: "Reply to a complaint",
       prompt:
-        "Set up the template of a weekly report for the sales team: main KPIs, week-over-week comparison where I'll paste my data, and closing action notes.",
+        "Write the reply to a customer unhappy about a delivery delay: apologize plainly, explain the cause and offer a concrete remedy.",
     },
   ],
   es: [
     {
-      label: "Resumen de reunión",
+      label: "Carritos abandonados de hoy",
       prompt:
-        "Te pego en el siguiente mensaje las notas de una reunión: resúmelas en un texto breve con decisiones, responsables y plazos.",
+        "Muéstrame los carritos abandonados de hoy, con valor y cliente, y prepara un email de recuperación para cada uno.",
     },
     {
-      label: "Email de presupuesto",
+      label: "¿Dónde está el pedido #1234?",
       prompt:
-        "Escribe un email profesional para enviar un presupuesto a un cliente nuevo: destaca las ventajas, propone una llamada de 20 minutos y no supera las 150 palabras.",
+        "¿Dónde está el pedido #1234? Dime el estado, el transportista y la fecha de entrega prevista.",
     },
     {
-      label: "Plan de marketing 30 días",
+      label: "Más vendidos de la semana",
       prompt:
-        "Crea un plan de marketing de 30 días para el lanzamiento de una nueva colección de ropa, con canales, objetivos semanales y presupuesto orientativo.",
+        "¿Cuáles son los 5 productos más vendidos esta semana en mi tienda?",
     },
     {
-      label: "Respuesta a reclamo",
+      label: "Productos con poco stock",
       prompt:
-        "Escribe la respuesta a un cliente insatisfecho por un retraso de entrega: discúlpese sin rodeos, explique la causa y ofrezca una solución concreta.",
+        "¿Qué productos están a punto de agotarse? Ordénalos por días de stock restantes.",
     },
     {
-      label: "Informe de ventas semanal",
+      label: "Respuesta a una queja",
       prompt:
-        "Prepara la plantilla de un informe semanal para el equipo de ventas: KPI principales, comparación con la semana anterior donde pondré mis datos, y notas finales de acción.",
+        "Escribe la respuesta a un cliente molesto por un retraso en la entrega: discúlpate sin rodeos, explica la causa y propón una solución concreta.",
     },
   ],
   de: [
     {
-      label: "Meeting-Zusammenfassung",
+      label: "Heutige abgebrochene Warenkörbe",
       prompt:
-        "Ich füge im nächsten Beitrag meine Meeting-Notizen ein: fasse sie in einem kurzen Text mit Entscheidungen, Verantwortlichen und Deadlines zusammen.",
+        "Zeig mir die heute abgebrochenen Warenkörbe mit Wert und Kunde und entwirf für jeden eine Rückhol-E-Mail.",
     },
     {
-      label: "Angebots-E-Mail",
+      label: "Wo ist Bestellung #1234?",
       prompt:
-        "Schreibe eine professionelle E-Mail, um einem Neukunden ein Angebot zu senden: hebe die Vorteile hervor, schlage ein 20-minütiges Gespräch vor und bleibe unter 150 Wörtern.",
+        "Wo ist Bestellung #1234? Nenne mir Status, Versanddienst und voraussichtliches Lieferdatum.",
     },
     {
-      label: "30-Tage-Marketingplan",
+      label: "Bestseller der Woche",
       prompt:
-        "Erstelle einen 30-Tage-Marketingplan für den Launch einer neuen Modekollektion, mit Kanälen, Wochenzielen und einem Richtwert-Budget.",
+        "Welche 5 Produkte haben sich diese Woche in meinem Shop am besten verkauft?",
     },
     {
-      label: "Antwort auf Reklamation",
+      label: "Knapper Lagerbestand",
       prompt:
-        "Schreibe die Antwort an einen Kunden, der wegen einer Lieferverzögerung unzufrieden ist: entschuldige dich ohne Umwege, erkläre die Ursache und biete eine konkrete Lösung an.",
+        "Welche Produkte sind bald ausverkauft? Sortiere sie nach verbleibenden Lagertagen.",
     },
     {
-      label: "Wöchentlicher Vertriebsbericht",
+      label: "Antwort auf eine Beschwerde",
       prompt:
-        "Erstelle die Vorlage eines Wochenberichts für das Vertriebsteam: wichtigste KPIs, Vergleich mit der Vorwoche (meine Zahlen reiche ich nach) und konkrete Maßnahmen zum Schluss.",
+        "Schreib die Antwort an einen Kunden, der wegen einer Lieferverzögerung verärgert ist: entschuldige dich klar, erkläre die Ursache und biete eine konkrete Lösung an.",
     },
   ],
   fr: [
     {
-      label: "Résumé de réunion",
+      label: "Paniers abandonnés du jour",
       prompt:
-        "Je te colle au prochain message mes notes de réunion : résume-les en un texte court avec les décisions, les responsables et les échéances.",
+        "Montre-moi les paniers abandonnés d'aujourd'hui, avec montant et client, et prépare un email de relance pour chacun.",
     },
     {
-      label: "Email de devis",
+      label: "Où en est la commande #1234 ?",
       prompt:
-        "Rédige un email professionnel pour envoyer un devis à un nouveau client : mets en avant les avantages, propose un appel de 20 minutes et reste sous les 150 mots.",
+        "Où en est la commande #1234 ? Donne-moi le statut, le transporteur et la date de livraison prévue.",
     },
     {
-      label: "Plan marketing 30 jours",
+      label: "Meilleures ventes de la semaine",
       prompt:
-        "Crée un plan marketing de 30 jours pour le lancement d'une nouvelle collection de vêtements, avec les canaux, des objectifs hebdomadaires et un budget indicatif.",
+        "Quels sont les 5 produits les plus vendus cette semaine dans ma boutique ?",
+    },
+    {
+      label: "Stock bientôt épuisé",
+      prompt:
+        "Quels produits sont sur le point d'être en rupture ? Classe-les par jours de stock restants.",
     },
     {
       label: "Réponse à une réclamation",
       prompt:
-        "Rédige la réponse à un client mécontent d'un retard de livraison : excuse-toi sans détour, explique la cause et propose une compensation concrète.",
-    },
-    {
-      label: "Rapport de ventes hebdomadaire",
-      prompt:
-        "Prépare le modèle d'un rapport hebdomadaire pour l'équipe commerciale : KPI principaux, comparaison avec la semaine précédente (j'ajouterai mes données) et actions à la fin.",
+        "Écris la réponse à un client mécontent d'un retard de livraison : excuse-toi franchement, explique la cause et propose une solution concrète.",
     },
   ],
 };

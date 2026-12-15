@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
+import { MotionConfig } from "framer-motion";
 import { isAppPath, THEME_COLOR } from "@/lib/theme-script";
 
 export type Theme = "light" | "dark" | "system";
@@ -89,7 +90,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
  return (
  <ThemeContext.Provider value={{ theme, resolvedTheme: forcedDark ? "dark" : resolved, setTheme }}>
- {children}
+ {/* Con "riduci movimento" attivo nel sistema, framer-motion salta gli spostamenti e lascia solo le dissolvenze. */}
+ <MotionConfig reducedMotion="user">{children}</MotionConfig>
  </ThemeContext.Provider>
  );
 }

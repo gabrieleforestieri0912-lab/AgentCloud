@@ -109,7 +109,7 @@ export function getFAQs(
         ],
         [
           `Quanto tempo serve perché ${name} sia pienamente operativo?`,
-          `Il setup richiede in genere 1-2 giorni lavorativi, inclusa la configurazione delle integrazioni e il primo test del workflow.`,
+          `Colleghi lo store e gli strumenti in circa 5 minuti, senza codice. Poi l'agente è subito operativo e puoi provarlo in chat.`,
         ],
         [
           `I miei dati sono al sicuro con ${name}?`,
@@ -128,7 +128,7 @@ export function getFAQs(
         ],
         [
           `¿Cuánto tiempo tarda ${name} en estar totalmente operativo?`,
-          `La configuración suele tardar 1-2 días laborables, incluida la configuración de las integraciones y la primera prueba del flujo.`,
+          `Conectas la tienda y las herramientas en unos 5 minutos, sin código. Después el agente funciona al momento y puedes probarlo en el chat.`,
         ],
         [
           `¿Mis datos están seguros con ${name}?`,
@@ -147,7 +147,7 @@ export function getFAQs(
         ],
         [
           `Wie lange dauert es, bis ${name} voll einsatzbereit ist?`,
-          `Die Einrichtung dauert in der Regel 1-2 Werktage, einschließlich Konfiguration der Integrationen und des ersten Workflow-Tests.`,
+          `Du verbindest Shop und Tools in etwa 5 Minuten, ohne Code. Danach ist der Agent sofort einsatzbereit und du kannst ihn im Chat testen.`,
         ],
         [
           `Sind meine Daten bei ${name} sicher?`,
@@ -166,7 +166,7 @@ export function getFAQs(
         ],
         [
           `Combien de temps faut-il pour que ${name} soit pleinement opérationnel ?`,
-          `La configuration prend généralement 1 à 2 jours ouvrés, y compris la configuration des intégrations et le premier test du flux.`,
+          `Vous connectez la boutique et les outils en 5 minutes environ, sans code. L'agent est ensuite opérationnel tout de suite et vous pouvez le tester dans le chat.`,
         ],
         [
           `Mes données sont-elles en sécurité avec ${name} ?`,
@@ -185,7 +185,7 @@ export function getFAQs(
         ],
         [
           `How long until ${name} is fully operational?`,
-          `Setup typically takes 1-2 business days, including integration configuration and first workflow test.`,
+          `You connect your store and tools in about 5 minutes, no code. The agent then works right away and you can try it in chat.`,
         ],
         [
           `Is my data secure with ${name}?`,

@@ -186,7 +186,7 @@ const en: Dictionary = {
   footer: {
     tagline: "AgentCloud - The AI Agent Platform",
     follow: "FOLLOW",
-    company: "COMPANY",
+    company: "Company",
     about: "About",
     faq: "FAQ",
     contact: "Contact",
@@ -203,18 +203,18 @@ const en: Dictionary = {
   },
 
   hero: {
-    titleA: "Run your business with",
+    titleA: "Recover your store's abandoned carts,",
     titleConnector: "",
-    titleB: "AI execution",
+    titleB: "automatically",
     subtitle:
-      "Automate customer care, orders, inventory, and marketing. Your AI agents work for you, while you stay in control.",
-    placeholderEmpty: "Tell us what you'd like to automate...",
+      "AI agents for Shopify and WooCommerce stores: they win back abandoned carts, answer customers and track orders. You approve, they do the work.",
+    placeholderEmpty: "Ask anything about your store...",
     placeholderPrompts: [
-      "How do I start an online store for handmade goods?",
-      "What online business can I start on a small budget?",
-      "How can I find my first online customers?",
-      "Help me plan a business I can run online",
-      "How can I automate orders and customer support?",
+      "Show me today's abandoned carts",
+      "Where is order #1234?",
+      "Write a recovery email for an €80 cart",
+      "Which products are running low on stock?",
+      "Reply to a customer asking for a return",
     ],
     placeholderContinued: "Continue the conversation...",
     sendMessage: "Send message",
@@ -267,7 +267,7 @@ howItWorks: {
     steps: [
       {
         title: "Pick an agent",
-        desc: "{count} agents across {cats} categories. Clear pricing ({price} per month) and guided setup, no code.",
+        desc: "{count} agents included in your plan. Start with abandoned carts, orders and customer support: guided setup, no code.",
       },
       {
         title: "Connect your tools",
@@ -672,7 +672,7 @@ viewAllLink: "View all →",
     subtitle:
       "Pick an agent, connect your tools, and turn repetitive business work into an automated system.",
 browseMarketplace: "Browse marketplace",
-    seeDashboard: "See dashboard",
+    startFree: "Start free",
     customAgent: "Request a custom agent",
     points: [
       {
@@ -716,7 +716,7 @@ browseMarketplace: "Browse marketplace",
       },
       {
         q: "Which stores are supported today?",
-        a: "Today our e-commerce agents support Shopify and WooCommerce, alongside 20+ connected tools including Gmail, Slack, HubSpot, and Stripe. See the live status on /integrations.",
+        a: "Today our e-commerce agents support Shopify and WooCommerce, plus 21 more connectable tools (23 in total) including Gmail, Google Sheets, Mailchimp, HubSpot, and Slack. See the live status on /integrations.",
       },
     ],
     items: [
@@ -730,7 +730,7 @@ browseMarketplace: "Browse marketplace",
       },
       {
         q: "How long does setup take?",
-        a: "Most agents are live in under a day. Connect your store or tool accounts in a few clicks with no coding required.",
+        a: "You connect your store in about 5 minutes and the agent works right away. A few clicks, no coding required.",
       },
       {
         q: "Where is data stored and are you GDPR compliant?",
@@ -1400,12 +1400,12 @@ chat: {
 
   agentCard: {
     comingSoon: "Coming soon",
-    setup: "Setup",
+    included: "Included in your plan",
     view: "View agent",
-    buy: "Buy",
+    tryFree: "Try it free",
       whatYouGet: "What you get",
-      noCommitment: "no commitment",
-      tagline: "Perfect for {industry} — setup {setup}",
+      noCommitment: "14 days free",
+      tagline: "Perfect for {industry}, ready in {setup}",
   },
 
   dashboard: {
@@ -2285,11 +2285,13 @@ chat: {
     priceWithoutBundle: "Price without bundle",
     cancelAnytime: "Cancel anytime",
     freeUpdates: "Free updates",
-      setupFast: "Setup in 24h",
+      setupFast: "Ready in 5 minutes",
       savingsNote: "Save up to 30% with quarterly and annual plans.",
       youSave: "You save",
   },
   marketplaceGrid: {
+    featuredTitle: "For your online store",
+    otherAgents: "Other agents",
     searchPlaceholder: "Search agents by name, category or feature...",
     agentsFound: "agents found",
     filters: "Filters",

@@ -9,6 +9,7 @@ import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
+import { EVENTS, track } from "@/lib/analytics";
 import {
   getLastAuthMethod,
   setLastAuthMethod,
@@ -117,6 +118,7 @@ export default function SignupPage() {
       setLastAuthMethodState("email");
 
       if (data.session) {
+        track(EVENTS.signup);
         try {
           await fetch("/api/waitlist/complete-referral", { method: "POST" });
         } catch {
@@ -209,15 +211,8 @@ export default function SignupPage() {
             <form onSubmit={handleEmailSignup} className="space-y-4">
               <div
                 aria-hidden="true"
-                style={{
-                  opacity: 0,
-                  position: "absolute",
-                  top: 0,
-                  insetInlineStart: 0,
-                  height: 0,
-                  width: 0,
-                  zIndex: -1,
-                }}
+                // Anti-spam: invisibile a persone e screen reader, i bot lo compilano.
+                style={{ display: "none" }}
               >
                 <label htmlFor={HONEYPOT_FIELD_NAME}>Leave empty</label>
                 <input

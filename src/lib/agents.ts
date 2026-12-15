@@ -102,7 +102,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_shopify_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Run your whole Shopify store: product search, discount creation, direct cart links and sales tracking.",
@@ -133,7 +133,7 @@ const SEEDS: AgentSeed[] = [
     price: "€4.99/mo",
     priceCents: 499,
     stripePriceId: "price_lead_capture",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Capture every lead from your site, enrich profiles with company data and alert the sales team in real time.",
@@ -164,7 +164,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_support_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Answers tickets 24/7 from your company knowledge base and escalates intelligently only when needed.",
@@ -195,7 +195,7 @@ const SEEDS: AgentSeed[] = [
     price: "€4.99/mo",
     priceCents: 499,
     stripePriceId: "price_calendar_booking",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Fast setup",
     description:
       "Checks availability, books appointments on Google Calendar and sends confirmations with a video link.",
@@ -226,7 +226,7 @@ const SEEDS: AgentSeed[] = [
     price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_quote_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Collects requirements in chat, calculates subtotal, VAT and discounts, and sends formal quotes by email.",
@@ -257,7 +257,7 @@ const SEEDS: AgentSeed[] = [
     price: "€4.99/mo",
     priceCents: 499,
     stripePriceId: "price_reviews_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Monitors Google Business reviews, reads the sentiment and replies with personalised, empathetic messages.",
@@ -288,7 +288,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_seo_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Writes structured, search-optimised articles with competitor analysis and keyword research.",
@@ -319,7 +319,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_email_manager",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Tidies up your inbox, tracks deadlines and key commitments, and delivers a daily summary.",
@@ -350,7 +350,7 @@ const SEEDS: AgentSeed[] = [
     price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_copywriter",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Writes high-converting copy for landing pages, ad campaigns and email marketing, with A/B variants.",
@@ -381,7 +381,7 @@ const SEEDS: AgentSeed[] = [
     price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_business_manager",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Customizable",
     description:
       "A virtual COO in chat: operational reports, KPI sync and strategic decision support.",
@@ -414,7 +414,7 @@ const SEEDS: AgentSeed[] = [
     price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_finance_manager",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Monitors cash flow, tax deadlines, payment reconciliation and invoice reminders.",
@@ -445,7 +445,7 @@ const SEEDS: AgentSeed[] = [
     price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_personal_assistant",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Fast setup",
     description:
       "Plans your days, organises your to-do list, summarises meetings and protects time for deep work.",
@@ -476,7 +476,7 @@ const SEEDS: AgentSeed[] = [
     price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_hr_recruiter",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Automates hiring: CV screening, candidate pre-qualification and interview scheduling.",
@@ -507,7 +507,7 @@ const SEEDS: AgentSeed[] = [
     price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_social_media_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Plans your social content calendar, writes engaging captions, suggests hashtags and tracks trends.",
@@ -538,7 +538,7 @@ const SEEDS: AgentSeed[] = [
     price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_inventory_logistics",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Monitors warehouse stock, alerts you on low-stock products and tracks supplier shipments.",
@@ -569,7 +569,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_order_shipping_manager",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "Popular",
     description:
       "Tracks your store's orders and shipments, flags delays and prepares tracking updates for your customers.",
@@ -600,7 +600,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_cart_recovery_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Finds abandoned checkouts in your store, creates personal discount codes and cart links, and sends recovery emails after your approval.",
@@ -631,7 +631,7 @@ const SEEDS: AgentSeed[] = [
     price: "€14.99/mo",
     priceCents: 1499,
     stripePriceId: "price_network_marketing",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Your assistant for contact lists, follow-ups, presentations and team: more real conversations, zero spam, always compliant.",
@@ -666,7 +666,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_webdev_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Explores your code, plans, edits files and delivers changes as a pull request on GitHub.",
@@ -697,7 +697,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_email_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Reads, classifies and manages operational email: AI replies, drafts and escalation of what matters.",
@@ -728,7 +728,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_whatsapp_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Handles WhatsApp conversations automatically: replies, qualifies leads and books appointments.",
@@ -759,7 +759,7 @@ const SEEDS: AgentSeed[] = [
     price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_invoice_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Automates the full invoice cycle: generation, data extraction, sending and overdue reminders.",
@@ -790,7 +790,7 @@ const SEEDS: AgentSeed[] = [
     price: "€8.99/mo",
     priceCents: 899,
     stripePriceId: "price_analytics_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Turns company data into decisions: KPI reports, anomalies and plain-language recommendations.",
@@ -821,7 +821,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_crm_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Keeps your CRM up to date on its own: leads, contacts, deals and follow-up suggestions.",
@@ -852,7 +852,7 @@ const SEEDS: AgentSeed[] = [
     price: "€7.99/mo",
     priceCents: 799,
     stripePriceId: "price_document_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Understands every document: reads PDFs, extracts data, summarizes and answers questions.",
@@ -883,7 +883,7 @@ const SEEDS: AgentSeed[] = [
     price: "€9.99/mo",
     priceCents: 999,
     stripePriceId: "price_research_agent",
-    setupTime: "1-2 days",
+    setupTime: "5 minutes",
     badge: "New",
     description:
       "Research anything, automatically: search, compare and verify with sourced reports.",

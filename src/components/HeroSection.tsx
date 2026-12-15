@@ -566,7 +566,9 @@ export default function HeroSection() {
  : ""
  }`}
  variants={{
- hidden: { opacity: 0 },
+ // Titolo e sottotitolo visibili dal primo frame: sono il contenuto
+ // principale (LCP), un'entrata in dissolvenza lo ritarda di secondi su mobile.
+ hidden: { opacity: 1 },
  visible: {
  opacity: 1,
  transition: {
@@ -578,7 +580,7 @@ export default function HeroSection() {
  <motion.h1
  className="relative z-content text-[clamp(1.75rem,7.4vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
  variants={{
- hidden: { opacity: 0, y: 24 },
+ hidden: { opacity: 1, y: 0 },
  visible: {
  opacity: 1,
  y: 0,
@@ -597,7 +599,7 @@ export default function HeroSection() {
  <motion.p
  className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-[var(--ink-muted)]"
  variants={{
- hidden: { opacity: 0, y: 24 },
+ hidden: { opacity: 1, y: 0 },
  visible: {
  opacity: 1,
  y: 0,

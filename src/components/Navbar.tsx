@@ -473,7 +473,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  </span>
  </Link>
 
- <nav className="hidden flex-1 items-center gap-1 lg:flex">
+ <nav className="hidden flex-1 items-center gap-1 xl:flex">
  {menuItems.map((item) => (
  <div
  key={item.key}
@@ -571,7 +571,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  {/* Su mobile resta solo il menu a tre trattini: carrello e azioni
  rapide vivono dentro MobileNav come elenco organizzato. */}
  <div className="flex items-center gap-2 lg:gap-3">
- <div className="hidden items-center gap-3 lg:flex">
+ <div className="hidden items-center gap-3 xl:flex">
  {authLoaded ? (
  showAsLoggedIn ? (
  <div className="flex items-center gap-3">

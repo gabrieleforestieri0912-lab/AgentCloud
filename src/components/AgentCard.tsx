@@ -4,9 +4,9 @@
  * Card di un agente nel marketplace.
  *
  * Mostra badge di disponibilità (in arrivo/attivo), icona, nome, categoria,
- * descrizione e prezzo, con link alle azioni principali: pagina agente,
- * deploy/acquisto e avvio della chat. Usata da MarketplaceGrid e agenti
- * correlati in home.
+ * descrizione e cosa fa. Niente prezzo: gli agenti sono inclusi nei piani,
+ * quindi la card porta alla pagina agente o alla prova gratuita. Usata da
+ * MarketplaceGrid e agenti correlati in home.
  */
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Users, Zap, MessageSquare } from "lucide-react";
@@ -15,7 +15,6 @@ import { isAvailable } from "@/lib/agents";
 import AgentIcon from "./AgentIcon";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
-import AddToCartButton from "./AddToCartButton";
 import { useOwned } from "@/hooks/useOwned";
 
 type AgentCardProps = {
@@ -41,7 +40,6 @@ export default function AgentCard({
  });
 
  const benefitsTitle = dict.agentCard.whatYouGet;
- const setupLabel = dict.agentCard.setup;
 
  return (
  <article
@@ -97,12 +95,6 @@ export default function AgentCard({
 
  {/* Contenuto che cresce per allineare il piè di card tra le card */}
  <div className="flex-1">
- {/* Tempo di setup */}
- <div className="relative mb-3 flex items-center gap-1.5 text-xs text-[var(--ink-faint)] font-semibold">
- <Clock size={12} />
- {agent.setupTime}
- </div>
-
  {/* Descrizione persuasiva */}
  <p className="relative text-sm font-bold leading-6 text-[var(--ink)] line-clamp-2">{agent.description}</p>
  <p className="relative mt-2 text-xs leading-5 text-[var(--ink-muted)] line-clamp-2">
@@ -128,13 +120,12 @@ export default function AgentCard({
  </div>
  </div>
 
- {/* Piè di card: prezzo + CTA */}
+ {/* Piè di card: cosa include + CTA */}
  <div className="relative mt-5 border-t border-line-hair pt-5">
  <div className="flex items-end justify-between gap-3">
  <div>
- <p className="text-[11px] font-bold text-[var(--ink-faint)]">{setupLabel}</p>
- <p className="text-xl font-bold text-[var(--ink)] leading-none mt-0.5">{agent.price}</p>
- <p className="mt-1 text-xs font-semibold text-[var(--ink-faint)]">{agent.setupTime} · {dict.agentCard.noCommitment}</p>
+ <p className="text-sm font-bold text-[var(--ink)] leading-none">{dict.agentCard.included}</p>
+ <p className="mt-1.5 text-xs font-semibold text-[var(--ink-faint)]">{dict.agentCard.noCommitment}</p>
  </div>
  {isAgentAvailable ? (
  <Link
@@ -151,10 +142,13 @@ export default function AgentCard({
  )}
  </div>
 
- {isAgentAvailable && (
- <div className="relative z-sticky mt-4">
- <AddToCartButton slug={agent.slug} className="w-full justify-center py-2.5 text-sm" />
- </div>
+ {isAgentAvailable && !owned && (
+ <Link
+ href="/signup"
+ className="o3d-button relative z-sticky mt-4 flex w-full items-center justify-center rounded-full bg-brand-500 py-2.5 text-sm font-bold text-[var(--ink)]"
+ >
+ {dict.agentCard.tryFree}
+ </Link>
  )}
  </div>
 

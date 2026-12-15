@@ -3,11 +3,8 @@ import HeroSection from "@/components/HeroSection";
 import TrustedBySection from "@/components/TrustedBySection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import CoreAgentsSection from "@/components/CoreAgentsSection";
-import TrustProofSection from "@/components/TrustProofSection";
 import SecurityStrip from "@/components/SecurityStrip";
-import FeaturesSection from "@/components/FeaturesSection";
 import PricingSection from "@/components/PricingSection";
-import ScrollStepsSection from "@/components/ScrollStepsSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -18,13 +15,10 @@ export default function Home() {
       <main id="main-content" className="relative z-content">
         <Navbar />
         <HeroSection />
-        <TrustedBySection />
         <HowItWorksSection />
+        <TrustedBySection />
         <CoreAgentsSection />
-        <TrustProofSection />
         <SecurityStrip />
-        <FeaturesSection />
-        <ScrollStepsSection />
         <PricingSection />
         <FAQSection />
         <CTASection />

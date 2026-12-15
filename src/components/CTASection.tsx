@@ -87,20 +87,21 @@ export default function CTASection() {
           }}
         >
           <Link
-            href="/agents"
+            href="/signup"
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-(--ink) transition-colors hover:bg-brand-400 o3d-button"
           >
-            {dict.cta.browseMarketplace}
+            {dict.cta.startFree}
             <ArrowRight
               size={18}
               className="transition-transform group-hover:translate-x-1"
             />
           </Link>
+          {/* /dashboard porta al login per chi non ha un account: qui serve il catalogo. */}
           <Link
-            href="/dashboard"
+            href="/agents"
             className="inline-flex items-center justify-center text-base font-bold text-[var(--ink)] transition-colors hover:text-brand-300"
           >
-            {dict.cta.seeDashboard}
+            {dict.cta.browseMarketplace}
           </Link>
         </motion.div>
       </motion.div>

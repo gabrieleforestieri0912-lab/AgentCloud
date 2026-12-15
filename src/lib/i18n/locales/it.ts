@@ -100,7 +100,7 @@ const it = {
       label: "Risorse",
       docs: {
         label: "Documentazione",
-        text: "Guide, riferimento API e skill",
+        text: "Guide, riferimento API e competenze",
       },
       changelog: {
         label: "Novità",
@@ -187,7 +187,7 @@ const it = {
   footer: {
     tagline: "AgentCloud - La Piattaforma di Agenti AI",
     follow: "SEGUICI",
-    company: "AZIENDA",
+    company: "Azienda",
     about: "Chi siamo",
     faq: "FAQ",
     contact: "Contatti",
@@ -200,22 +200,22 @@ const it = {
     manageCookies: "Gestisci cookie",
     product: "Prodotto",
     legal: "Note legali",
-    bundles: "Bundle",
+    bundles: "Pacchetti",
   },
 
   hero: {
-    titleA: "Fai girare il tuo business con",
+    titleA: "Recupera i carrelli abbandonati del tuo store,",
     titleConnector: "",
-    titleB: "agenti AI",
+    titleB: "in automatico",
     subtitle:
-      "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
-    placeholderEmpty: "Dicci cosa vorresti automatizzare...",
+      "Agenti AI per negozi Shopify e WooCommerce: recuperano i carrelli abbandonati, rispondono ai clienti e seguono gli ordini. Tu approvi, loro eseguono.",
+    placeholderEmpty: "Chiedi qualcosa sul tuo store...",
     placeholderPrompts: [
-      "Come apro un negozio online di prodotti artigianali?",
-      "Quale business online posso avviare con poco budget?",
-      "Come trovo i primi clienti per la mia attività online?",
-      "Aiutami a creare un piano per vendere online",
-      "Come automatizzo ordini e assistenza clienti?",
+      "Mostrami i carrelli abbandonati di oggi",
+      "Dov'è l'ordine #1234?",
+      "Scrivi l'email di recupero per un carrello da 80 €",
+      "Quali prodotti stanno finendo in magazzino?",
+      "Rispondi a un cliente che chiede un reso",
     ],
     placeholderContinued: "Continua la conversazione...",
     sendMessage: "Invia messaggio",
@@ -268,7 +268,7 @@ howItWorks: {
     steps: [
       {
         title: "Scegli l’agente",
-        desc: "{count} agenti in {cats} categorie. Prezzi chiari ({price} al mese) e configurazione guidata, senza codice.",
+        desc: "{count} agenti inclusi nel tuo piano. Parti da carrelli abbandonati, ordini e assistenza clienti: configurazione guidata, senza codice.",
       },
       {
         title: "Collega i tuoi strumenti",
@@ -344,11 +344,11 @@ howItWorks: {
       },
       {
         title: "Agenti autonomi",
-        desc: "Orari programmati, esecuzione in background, approvazioni dove conta e Replay passo a passo: lavori anche quando non ci sei.",
+        desc: "Orari programmati, esecuzione in background, approvazioni dove conta e riproduzione passo a passo: lavori anche quando non ci sei.",
         details: [
           "Schedule con orari e fuso orario scelti da te",
           "Scala di autonomia L0–L3: l'ultimo livello è tua scelta",
-          "Replay del run: ogni azione ripassabile passo per passo",
+          "Riproduzione di ogni esecuzione, azione per azione",
         ],
         cta: "Scopri l'autonomia",
       },
@@ -377,7 +377,7 @@ howItWorks: {
       {
         problem: "Lead dai moduli che restano senza follow-up e senza contesto.",
         solution:
-          "Lead Capture cattura, valida email, arricchisce profilo e notifica Slack/HubSpot con score High/Medium/Low.",
+          "Acquisizione Contatti raccoglie il contatto, verifica l'email, completa il profilo e avvisa su Slack/HubSpot con un punteggio alto/medio/basso.",
         agent: "Agente Acquisizione Contatti",
         workflow: "Cattura → Arricchisci → Score → Notifica vendite",
       },
@@ -712,7 +712,7 @@ cta: {
     subtitle:
       "Scegli un agente, collega i tuoi strumenti e trasforma il lavoro ripetitivo in un sistema automatico.",
     browseMarketplace: "Sfoglia il marketplace",
-    seeDashboard: "Vedi il dashboard",
+    startFree: "Inizia gratis",
     customAgent: "Richiedi un agente su misura",
     points: [
       {
@@ -756,7 +756,7 @@ cta: {
       },
       {
         q: "Su quali negozi funziona oggi?",
-        a: "Oggi gli agenti e-commerce supportano Shopify e WooCommerce, oltre a oltre 20 strumenti collegabili come Gmail, Slack, HubSpot e Stripe. Vedi lo stato aggiornato su /integrations.",
+        a: "Oggi gli agenti e-commerce supportano Shopify e WooCommerce, più altri 21 strumenti collegabili (23 in tutto) come Gmail, Google Sheets, Mailchimp, HubSpot e Slack. Vedi lo stato aggiornato su /integrations.",
       },
     ],
     items: [
@@ -770,7 +770,7 @@ cta: {
       },
       {
         q: "Quanto tempo richiede la configurazione?",
-        a: "La maggior parte degli agenti è operativa in meno di un giorno. Colleghi il tuo store o i tuoi account in pochi click, senza competenze di programmazione.",
+        a: "Colleghi il tuo store in circa 5 minuti e l'agente è subito operativo. Bastano pochi click, senza competenze di programmazione.",
       },
       {
         q: "Dove vengono conservati i dati e siete conformi al GDPR?",
@@ -821,14 +821,14 @@ sidebar: [
     events: [
       ["09:42", "L'Agente Shopify ha creato il prodotto 'T-shirt organica'"],
       ["08:15", "L'agente Gestione Email ha smistato 23 email in priorità"],
-      ["07:30", "Lead Capture ha registrato un nuovo lead: acme@azienda.com"],
+      ["07:30", "Acquisizione Contatti ha registrato un nuovo contatto: acme@azienda.com"],
       ["Ieri", "L'Agente Supporto Clienti ha risolto 12 ticket in autonomia"],
       ["Ieri", "Calendar Agent ha prenotato 'Call con Acme'"],
     ] as [string, string][],
     agents: [
       ["Agente Shopify", "Attivo", "42 run", "98.5%", "2 min fa"],
       ["Gestione Email", "Attivo", "18 run", "99.1%", "1 ora fa"],
-      ["Lead Capture", "Attivo", "27 run", "97.8%", "3 ore fa"],
+      ["Acquisizione Contatti", "Attivo", "27 esecuzioni", "97,8%", "3 ore fa"],
       ["Agente Supporto Clienti", "Attivo", "12 run", "98.9%", "5 ore fa"],
       ["Copywriter", "In pausa", "5 run", "96.2%", "1 giorno fa"],
     ] as [string, string, string, string, string][],
@@ -836,12 +836,12 @@ sidebar: [
 
   agentCard: {
     comingSoon: "Prossimamente",
-    setup: "Setup",
+    included: "Incluso nel piano",
     view: "Vedi agente",
-    buy: "Acquista",
+    tryFree: "Provalo gratis",
       whatYouGet: "Cosa ottieni",
-      noCommitment: "senza vincoli",
-      tagline: "Ideale per {industry} — setup {setup}",
+      noCommitment: "14 giorni gratis",
+      tagline: "Ideale per {industry}, pronto in {setup}",
   },
 
 chat: {
@@ -1013,7 +1013,7 @@ chat: {
       addToProject: "Aggiungi al progetto",
       noProjects: "Nessun progetto",
       skills: "Skills",
-      noSkills: "Nessuna skill",
+      noSkills: "Nessuna competenza",
       connectors: "Connettori",
       noConnectors: "Nessuna app collegata",
       manageConnectors: "Gestisci le app",
@@ -1040,7 +1040,7 @@ chat: {
       noLocalFolders: "Nessuna cartella collegata",
       linkLocalFolder: "Collega una cartella…",
       unlinkLocalFolder: "Scollega",
-      useSkill: "Usa la skill \"{name}\" per questo task.",
+      useSkill: "Usa la competenza \"{name}\" per questo task.",
     },
     // Popup "Carica o aggiungi file" (sostituisce il picker nativo)
     attachPopup: {
@@ -1309,7 +1309,7 @@ chat: {
   },
 
   agentsPage: {
-    badge: "Agent marketplace",
+    badge: "Catalogo agenti",
     title: "Agenti AI per automatizzare i workflow aziendali.",
     subtitle:
       "Scegli tra agenti AI preconfigurati per marketing, operations, supporto, finanza e altro. Ogni agente può usare ricerca, caricamenti di file e azioni con strumenti per portare a termine il lavoro.",
@@ -1362,13 +1362,13 @@ chat: {
     askOurAi: "Chiedi alla nostra AI",
       addToCart: "Aggiungi al carrello",
       added: "Aggiunto!",
-      addBundleToCart: "Aggiungi bundle al carrello",
+      addBundleToCart: "Aggiungi il pacchetto al carrello",
       guidedSetupNote: "Configurazione guidata senza codice: colleghi i tuoi strumenti e attivi l'agente in pochi minuti.",
     tryInChat: "Prova in chat",
     talkToUs: "Parla con noi",
     worksWith: "Funziona con",
-    saveWithBundle: "Risparmia con il bundle",
-    viewBundle: "Vedi bundle",
+    saveWithBundle: "Risparmia con il pacchetto",
+    viewBundle: "Vedi il pacchetto",
     capabilitiesLabel: "capacità",
     capabilitiesLabelPlural: "capabilità",
     integrationsLabel: "integrazioni",
@@ -1731,7 +1731,7 @@ chat: {
       },
       {
         q: "Quanto costa?",
-        a: "Gratis in fase waitlist. Al lancio piani da €19.99/mese (3 agenti + 1.000 crediti) e bundle. Nessun vincolo, disdici quando vuoi.",
+        a: "Gratis in fase waitlist. Al lancio piani da €19.99/mese (3 agenti + 1.000 crediti) e pacchetti. Nessun vincolo, disdici quando vuoi.",
       },
       {
         q: "Quando arrivano gli inviti?",
@@ -2332,10 +2332,10 @@ reasons: [
   },
 
   bundleDetail: {
-    allBundles: "Tutti i bundle",
+    allBundles: "Tutti i pacchetti",
     includedAgents: "Agenti inclusi",
     standalone: "singolo",
-    bundleIncludesTitle: "Cosa include ogni bundle",
+    bundleIncludesTitle: "Cosa include ogni pacchetto",
     quickSetupDesc: "Configurazione guidata, senza codice",
     nativeIntegrationsDesc: "Integrazioni native con i tuoi strumenti",
     prioritySupportDesc: "Supporto prioritario via chat",
@@ -2349,14 +2349,16 @@ reasons: [
     pricePerMonthYearly: "/mese (fatt. annuale)",
     savings: "risparmio",
     total: "Totale",
-    priceWithoutBundle: "Prezzo senza bundle",
+    priceWithoutBundle: "Prezzo senza pacchetto",
     cancelAnytime: "Cancelli quando vuoi",
     freeUpdates: "Aggiornamenti gratuiti",
-      setupFast: "Setup in 24h",
+      setupFast: "Pronto in 5 minuti",
       savingsNote: "Risparmia fino al 30% con piani trimestrali e annuali.",
       youSave: "Risparmi",
   },
   marketplaceGrid: {
+    featuredTitle: "Per il tuo negozio online",
+    otherAgents: "Altri agenti",
     searchPlaceholder: "Cerca agenti per nome, categoria o funzionalità...",
     agentsFound: "agenti trovati",
     filters: "Filtri",
@@ -2442,7 +2444,7 @@ reasons: [
     navAccount: "Account",
     navSchedules: "Automazioni",
     navApprovals: "Approvazioni",
-    navBrain: "Business Brain",
+    navBrain: "Memoria aziendale",
     navCosts: "Costi e consumi",
     navConnections: "Connessioni",
     navRuns: "Mission Control",
@@ -2526,7 +2528,7 @@ reasons: [
   },
   agentRuns: {
     title: "Mission Control",
-    subtitle: "Ogni esecuzione degli agenti, in diretta: replay passo-passo, token, esiti.",
+    subtitle: "Ogni esecuzione degli agenti, in diretta: riproduzione passo passo, token, esiti.",
     empty: "Nessun run in background",
     emptyHint: "Esegui un agente dalla pianificazione o con run-now: qui compare tutto, passo per passo.",
     open: "Ripassa",
@@ -2550,7 +2552,7 @@ reasons: [
     stepsCount: "Passi",
     children: "Run delegati",
     parent: "Run padre",
-    replayTitle: "Replay",
+    replayTitle: "Riproduzione",
     stepOf: "Passo",
     prevStep: "Passo precedente",
     nextStep: "Passo successivo",
@@ -2718,7 +2720,7 @@ reasons: [
   },
 
   marketplacePage: {
-    bundlesAndSave: "Bundle & Risparmia",
+    bundlesAndSave: "Pacchetti e risparmio",
     bundlesDesc: "Raggruppa agenti e risparmia fino al 30% con piani trimestrali e annuali",
     viewAll: "Vedi tutti",
     customTitle: "Su misura",
@@ -2740,22 +2742,22 @@ reasons: [
     },
   },
   bundlePage: {
-    bundlesAndSave: "Bundle & Risparmia",
-    aiAgentBundles: "Bundle di Agenti AI",
-    bundlesDescription: "Bundle di agenti AI con offerte trimestrali e annuali. Risparmia fino al 30% rispetto al prezzo singolo.",
-    bundlesDescriptionMeta: "Bundle di agenti AI con offerte trimestrali e annuali. Risparmia fino al 30%.",
+    bundlesAndSave: "Pacchetti e risparmio",
+    aiAgentBundles: "Pacchetti di agenti AI",
+    bundlesDescription: "Pacchetti di agenti AI con offerte trimestrali e annuali. Risparmia fino al 30% rispetto al prezzo singolo.",
+    bundlesDescriptionMeta: "Pacchetti di agenti AI con offerte trimestrali e annuali. Risparmia fino al 30%.",
     groupAndSave: "Raggruppa gli agenti che ti servono e risparmia fino al 30%. Scegli il piano trimestrale o annuale e automatizza la tua azienda.",
     quarterlyPlan: "Piano Trimestrale",
     yearlyPlan: "Piano Annuale",
-    availableBundles: "Bundle Disponibili",
-    noBundleFits: "Nessun bundle ti torna?",
-    customBundleDesc: "Crea il tuo bundle personalizzato scegliendo gli agenti che ti servono. Contattaci per un preventivo su misura.",
+    availableBundles: "Pacchetti disponibili",
+    noBundleFits: "Nessun pacchetto fa per te?",
+    customBundleDesc: "Crea il tuo pacchetto personalizzato scegliendo gli agenti che ti servono. Contattaci per un preventivo su misura.",
     contactUs: "Contattaci",
     askOurAI: "Chiedi alla nostra AI",
     custom: "Su misura",
     seeSingleAgents: "Vedi agenti singoli",
-      metaTitle: "Bundle Agenti AI — Risparmia fino al 30%",
-      metaDescription: "Bundle di agenti AI con offerte trimestrali e annuali. Risparmia fino al 30% rispetto al prezzo singolo. E-commerce, Marketing, Operations e All-in-One.",
+      metaTitle: "Pacchetti di agenti AI: risparmia fino al 30%",
+      metaDescription: "Pacchetti di agenti AI con offerte trimestrali e annuali. Risparmia fino al 30% rispetto al prezzo singolo. E-commerce, Marketing, Operatività e Tutto incluso.",
   },
   subscriptionsPage: {
     mySubscriptions: "I miei abbonamenti",

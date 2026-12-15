@@ -13,7 +13,7 @@ const PROMPT = {
 const FILTER = { it: "E-commerce e finanza", en: "E-commerce & finance" };
 
 const SCENES = {
-  // 1. Scegli l'agente: catalogo → filtro → scheda dell'agente.
+  // 1. Scegli l'agente: catalogo → filtro → agente Shopify.
   async 1({ page, c }) {
     await state({ owned: false });
     await page.goto(`${BASE}/agents`, { waitUntil: "networkidle" });
@@ -27,17 +27,10 @@ const SCENES = {
       await c.click(filter, 800);
       await page.waitForTimeout(900);
     }
+    // Finisce sul catalogo: il fotogramma finale fa da locandina e non deve mostrare prezzi.
     const card = page.locator('a[href="/agents/shopify-agent"]').first();
     await c.to(card, 900);
-    await page.waitForTimeout(900);
-    await c.click(card, 300);
-    await page.waitForURL("**/agents/shopify-agent");
-    await page.waitForLoadState("networkidle");
-    await c.park();
-    await page.waitForTimeout(700);
-    const price = page.getByText(/€\s?9[.,]99/).first();
-    if (await price.count()) await c.to(price, 900);
-    await page.waitForTimeout(1600);
+    await page.waitForTimeout(2200);
     return cap;
   },
 

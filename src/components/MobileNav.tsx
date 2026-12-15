@@ -270,10 +270,10 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
 
  return (
  <>
- {/* Bottone menu mobile — lg:hidden per allinearsi a navbar (lg:flex) */}
+ {/* Bottone menu mobile — xl:hidden per allinearsi a navbar (xl:flex) */}
  <button
  onClick={() => setIsOpen(true)}
- className="ms-auto flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] lg:hidden"
+ className="ms-auto flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] xl:hidden"
  aria-label={dict.navbar.openMenu}
  >
  <Menu size={20} />
@@ -297,13 +297,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
  onClick={() => setIsOpen(false)}
- className="fixed inset-0 z-modal overlay-soft backdrop-blur-sm lg:hidden"
+ className="fixed inset-0 z-modal overlay-soft backdrop-blur-sm xl:hidden"
  />
 
  {/* Menu panel */}
  <motion.div
  {...panel("100%", 0.3)}
- className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[88vw] overflow-y-auto overscroll-contain border-s border-line surface-base shadow-2xl shadow-black/20 lg:hidden"
+ className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[88vw] overflow-y-auto overscroll-contain border-s border-line surface-base shadow-2xl shadow-black/20 xl:hidden"
  >
  {/* Header */}
  <div className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-line surface-veil-90 px-4 backdrop-blur-xl">

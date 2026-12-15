@@ -177,6 +177,7 @@ import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
+import { EVENTS, trackOnce } from "@/lib/analytics";
 import { instructionsFromConversation } from "@/lib/agents/schedule-draft";
 
 /**
@@ -3233,6 +3234,7 @@ export default function ChatInterface({
  }
  : undefined;
 
+ trackOnce(EVENTS.firstAgentMessage);
  if (targetSlugs.length === 0) {
  // Strumenti dei server MCP locali e istruzioni del progetto (AGENTS.md…):
  // li legge l'app desktop, il server li valida.

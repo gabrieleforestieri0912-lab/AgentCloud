@@ -187,7 +187,7 @@ const de: Dictionary = {
   footer: {
     tagline: "AgentCloud - Die KI-Agenten-Plattform",
     follow: "FOLGEN SIE UNS",
-    company: "UNTERNEHMEN",
+    company: "Unternehmen",
     about: "Über uns",
     faq: "FAQ",
     contact: "Kontakt",
@@ -204,18 +204,18 @@ const de: Dictionary = {
   },
 
   hero: {
-    titleA: "Führe dein Unternehmen mit",
+    titleA: "Hol dir die abgebrochenen Warenkörbe deines Shops zurück,",
     titleConnector: "",
-    titleB: "KI-Agenten",
+    titleB: "automatisch",
     subtitle:
-      "Automatisiere Kundenservice, Bestellungen, Lager und Marketing. Deine KI-Agenten arbeiten für dich, während du die Kontrolle behältst.",
-    placeholderEmpty: "Sag uns, was du automatisieren möchtest...",
+      "KI-Agenten für Shopify- und WooCommerce-Shops: Sie holen abgebrochene Warenkörbe zurück, antworten Kunden und verfolgen Bestellungen. Du gibst frei, sie erledigen den Rest.",
+    placeholderEmpty: "Frag etwas zu deinem Shop...",
     placeholderPrompts: [
-      "Wie starte ich einen Onlineshop für handgemachte Produkte?",
-      "Welches Online-Business kann ich mit wenig Budget starten?",
-      "Wie finde ich meine ersten Kunden im Internet?",
-      "Hilf mir, ein Online-Business zu planen",
-      "Wie automatisiere ich Bestellungen und Kundenservice?",
+      "Zeig mir die heute abgebrochenen Warenkörbe",
+      "Wo ist Bestellung #1234?",
+      "Schreib eine Rückhol-E-Mail für einen Warenkorb über 80 €",
+      "Welche Produkte werden knapp?",
+      "Antworte einem Kunden, der eine Rücksendung möchte",
     ],
     placeholderContinued: "Gespräch fortsetzen...",
     sendMessage: "Nachricht senden",
@@ -268,7 +268,7 @@ howItWorks: {
     steps: [
       {
         title: "Agent auswählen",
-        desc: "{count} Agenten in {cats} Kategorien. Klare Preise ({price} pro Monat) und geführte Einrichtung, ohne Code.",
+        desc: "{count} Agenten in deinem Tarif enthalten. Starte mit abgebrochenen Warenkörben, Bestellungen und Kundenservice: geführte Einrichtung, ohne Code.",
       },
       {
         title: "Tools verbinden",
@@ -673,7 +673,7 @@ viewAllLink: "Alle ansehen →",
     subtitle:
       "Wähle einen Agenten, verbinde deine Tools und mach repetitive Arbeit zu einem automatischen System.",
 browseMarketplace: "Marktplatz durchsuchen",
-    seeDashboard: "Dashboard ansehen",
+    startFree: "Kostenlos starten",
     customAgent: "Maßgeschneiderten Agenten anfragen",
     points: [
       {
@@ -717,7 +717,7 @@ browseMarketplace: "Marktplatz durchsuchen",
       },
       {
         q: "Welche Shops werden heute unterstützt?",
-        a: "Aktuell unterstützen unsere E-Commerce-Agenten Shopify und WooCommerce sowie über 20 Tools wie Gmail, Slack, HubSpot und Stripe. Den aktuellen Stand findest du unter /integrations.",
+        a: "Aktuell unterstützen unsere E-Commerce-Agenten Shopify und WooCommerce plus 21 weitere verbindbare Tools (23 insgesamt) wie Gmail, Google Sheets, Mailchimp, HubSpot und Slack. Den aktuellen Stand findest du unter /integrations.",
       },
     ],
     items: [
@@ -731,7 +731,7 @@ browseMarketplace: "Marktplatz durchsuchen",
       },
       {
         q: "Wie lange dauert die Einrichtung?",
-        a: "Die meisten Agenten sind in weniger als einem Tag einsatzbereit. Verbinde deinen Shop oder deine Konten mit wenigen Klicks, ganz ohne Programmierkenntnisse.",
+        a: "Du verbindest deinen Shop in etwa 5 Minuten und der Agent ist sofort einsatzbereit. Ein paar Klicks genügen, ganz ohne Programmierkenntnisse.",
       },
       {
         q: "Wo werden Daten gespeichert und seid ihr DSGVO-konform?",
@@ -1399,12 +1399,12 @@ chat: {
 
   agentCard: {
     comingSoon: "Bald verfügbar",
-    setup: "Setup",
+    included: "Im Tarif enthalten",
     view: "Agent ansehen",
-    buy: "Kaufen",
+    tryFree: "Kostenlos testen",
       whatYouGet: "Das bekommst du",
-      noCommitment: "ohne Bindung",
-      tagline: "Ideal für {industry} — Einrichtung {setup}",
+      noCommitment: "14 Tage gratis",
+      tagline: "Ideal für {industry}, startklar in {setup}",
   },
 
   dashboard: {
@@ -2284,11 +2284,13 @@ chat: {
     priceWithoutBundle: "Preis ohne Paket",
     cancelAnytime: "Jederzeit kündbar",
     freeUpdates: "Kostenlose Updates",
-      setupFast: "Einrichtung in 24 Std.",
+      setupFast: "Startklar in 5 Minuten",
       savingsNote: "Spare bis zu 30 % mit vierteljährlichen und jährlichen Plänen.",
       youSave: "Du sparst",
   },
   marketplaceGrid: {
+    featuredTitle: "Für deinen Onlineshop",
+    otherAgents: "Weitere Agenten",
     searchPlaceholder: "Agenten nach Name, Kategorie oder Funktion suchen...",
     agentsFound: "Agenten gefunden",
     filters: "Filter",

@@ -67,17 +67,8 @@ export default function Footer() {
  { label: dict.navbar.skills, href: "/skills" },
  { label: dict.navbar.plugins, href: "/plugins" },
  { label: dict.navbar.pricing, href: "/plans" },
- ],
- },
- {
- title: dict.navbar.appsLabel,
- links: [
+ // CLI, estensione, app desktop e mobile non sono ancora usciti: niente link finché non esistono.
  { label: dict.chat.aiChat, href: "/chat" },
- { label: dict.navbar.appsLabel, href: "/apps" },
- { label: `${dict.apps.cliTitle} (${dict.apps.soon})`, href: "/cli" },
- { label: `${dict.apps.extTitle} (${dict.apps.soon})`, href: "/extension" },
- { label: `${dict.apps.desktopTitle} (${dict.apps.soon})`, href: "/desktop" },
- { label: `${dict.mobile.badge} (${dict.apps.soon})`, href: "/mobile" },
  ],
  },
  {

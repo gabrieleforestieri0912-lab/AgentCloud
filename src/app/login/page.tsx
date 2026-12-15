@@ -369,15 +369,8 @@ export default function LoginPage() {
  {/* Campo honeypot invisibile */}
  <div
  aria-hidden="true"
- style={{
- opacity: 0,
- position: "absolute",
- top: 0,
- insetInlineStart: 0,
- height: 0,
- width: 0,
- zIndex: -1,
- }}
+ // Anti-spam: invisibile a persone e screen reader, i bot lo compilano.
+ style={{ display: "none" }}
  >
  <label htmlFor={HONEYPOT_FIELD_NAME}>Leave empty</label>
  <input

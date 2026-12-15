@@ -95,24 +95,28 @@ const SETUP_TIME_LABELS: Partial<
 > = {
   it: {
     "1-2 days": "1-2 giorni",
+    "5 minutes": "5 minuti",
     "Same day": "In giornata",
     "1 day": "1 giorno",
     "2 days": "2 giorni",
   },
   es: {
     "1-2 days": "1-2 días",
+    "5 minutes": "5 minutos",
     "Same day": "Mismo día",
     "1 day": "1 día",
     "2 days": "2 días",
   },
   de: {
     "1-2 days": "1-2 Tage",
+    "5 minutes": "5 Minuten",
     "Same day": "Am selben Tag",
     "1 day": "1 Tag",
     "2 days": "2 Tage",
   },
   fr: {
     "1-2 days": "1-2 jours",
+    "5 minutes": "5 minutes",
     "Same day": "Le jour même",
     "1 day": "1 jour",
     "2 days": "2 jours",

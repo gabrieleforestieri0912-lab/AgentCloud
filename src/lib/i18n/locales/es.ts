@@ -187,7 +187,7 @@ const es: Dictionary = {
   footer: {
     tagline: "AgentCloud - La Plataforma de Agentes IA",
     follow: "SÍGUENOS",
-    company: "EMPRESA",
+    company: "Empresa",
     about: "Sobre nosotros",
     faq: "FAQ",
     contact: "Contacto",
@@ -204,18 +204,18 @@ const es: Dictionary = {
   },
 
   hero: {
-    titleA: "Gestiona tu negocio con",
+    titleA: "Recupera los carritos abandonados de tu tienda,",
     titleConnector: "",
-    titleB: "agentes de IA",
+    titleB: "en automático",
     subtitle:
-      "Automatiza atención al cliente, pedidos, inventario y marketing. Tus agentes IA trabajan para ti, mientras tú mantienes el control.",
-    placeholderEmpty: "Dinos qué te gustaría automatizar...",
+      "Agentes de IA para tiendas Shopify y WooCommerce: recuperan carritos abandonados, responden a los clientes y siguen los pedidos. Tú apruebas, ellos ejecutan.",
+    placeholderEmpty: "Pregunta lo que quieras sobre tu tienda...",
     placeholderPrompts: [
-      "¿Cómo empiezo una tienda online de productos artesanales?",
-      "¿Qué negocio online puedo empezar con poco presupuesto?",
-      "¿Cómo consigo mis primeros clientes por internet?",
-      "Ayúdame a planear un negocio que pueda vender online",
-      "¿Cómo automatizo los pedidos y la atención al cliente?",
+      "Muéstrame los carritos abandonados de hoy",
+      "¿Dónde está el pedido #1234?",
+      "Escribe el email de recuperación para un carrito de 80 €",
+      "¿Qué productos se están agotando?",
+      "Responde a un cliente que pide una devolución",
     ],
     placeholderContinued: "Continúa la conversación...",
     sendMessage: "Enviar mensaje",
@@ -268,7 +268,7 @@ howItWorks: {
     steps: [
       {
         title: "Elige el agente",
-        desc: "{count} agentes en {cats} categorías. Precios claros ({price} al mes) y configuración guiada, sin código.",
+        desc: "{count} agentes incluidos en tu plan. Empieza por carritos abandonados, pedidos y atención al cliente: configuración guiada, sin código.",
       },
       {
         title: "Conecta tus herramientas",
@@ -673,7 +673,7 @@ viewAllLink: "Ver todos →",
     subtitle:
       "Elige un agente, conecta tus herramientas y convierte el trabajo repetitivo en un sistema automático.",
 browseMarketplace: "Ver el marketplace",
-    seeDashboard: "Ver el dashboard",
+    startFree: "Empieza gratis",
     customAgent: "Solicita un agente a medida",
     points: [
       {
@@ -717,7 +717,7 @@ browseMarketplace: "Ver el marketplace",
       },
       {
         q: "¿Qué tiendas son compatibles hoy?",
-        a: "Hoy nuestros agentes de e-commerce funcionan con Shopify y WooCommerce, junto con más de 20 herramientas como Gmail, Slack, HubSpot y Stripe. Consulta /integrations.",
+        a: "Hoy nuestros agentes de e-commerce funcionan con Shopify y WooCommerce, más otras 21 herramientas conectables (23 en total) como Gmail, Google Sheets, Mailchimp, HubSpot y Slack. Consulta /integrations.",
       },
     ],
     items: [
@@ -731,7 +731,7 @@ browseMarketplace: "Ver el marketplace",
       },
       {
         q: "¿Cuánto tiempo requiere la configuración?",
-        a: "La mayoría de los agentes están operativos en menos de un día. Conecta tu tienda o cuentas en pocos clics, sin conocimientos de programación.",
+        a: "Conectas tu tienda en unos 5 minutos y el agente funciona al momento. Bastan pocos clics, sin conocimientos de programación.",
       },
       {
         q: "¿Dónde se almacenan los datos y cumplen con el RGPD?",
@@ -1399,12 +1399,12 @@ agentsPage: {
 
   agentCard: {
     comingSoon: "Próximamente",
-    setup: "Configuración",
+    included: "Incluido en tu plan",
     view: "Ver agente",
-    buy: "Comprar",
+    tryFree: "Pruébalo gratis",
       whatYouGet: "Qué obtienes",
-      noCommitment: "sin compromiso",
-      tagline: "Ideal para {industry} — configuración {setup}",
+      noCommitment: "14 días gratis",
+      tagline: "Ideal para {industry}, listo en {setup}",
   },
 
   dashboard: {
@@ -2284,11 +2284,13 @@ agentsPage: {
     priceWithoutBundle: "Precio sin paquete",
     cancelAnytime: "Cancela cuando quieras",
     freeUpdates: "Actualizaciones gratuitas",
-      setupFast: "Configuración en 24 h",
+      setupFast: "Listo en 5 minutos",
       savingsNote: "Ahorra hasta un 30 % con planes trimestrales y anuales.",
       youSave: "Ahorras",
   },
   marketplaceGrid: {
+    featuredTitle: "Para tu tienda online",
+    otherAgents: "Otros agentes",
     searchPlaceholder: "Buscar agentes por nombre, categoría o función...",
     agentsFound: "agentes encontrados",
     filters: "Filtros",

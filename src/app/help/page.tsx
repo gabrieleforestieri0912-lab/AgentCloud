@@ -111,7 +111,7 @@ const IT: HelpCopy = {
     {
       category: "getting-started",
       q: "Come attivo il mio primo agente?",
-      a: "Crea un account, scegli un agente dal catalogo, collega le integrazioni che ti servono e completa la configurazione guidata. Non serve scrivere codice: il tempo di setup tipico è di 1-2 giorni lavorativi.",
+      a: "Crea un account, scegli un agente dal catalogo, collega le integrazioni che ti servono e completa la configurazione guidata. Non serve scrivere codice: colleghi lo store in circa 5 minuti e l'agente è subito operativo.",
     },
     {
       category: "agents",

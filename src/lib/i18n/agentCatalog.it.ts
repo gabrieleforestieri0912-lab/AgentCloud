@@ -126,7 +126,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     description:
       "Cattura ogni lead, arricchiscilo e avvisa le vendite in pochi secondi.",
     longDescription:
-      "L'agente Lead Capture non lascia mai scappare un prospect. Raccoglie i dettagli da form, chat e sito, arricchisce i contatti con dati firmografici e contestuali e avvisa il team vendite con un alert su Slack e il prossimo passo consigliato. Collegato a Slack, HubSpot, Salesforce e Zapier, trasforma le tue fonti di lead in una pipeline sempre attiva - così le vendite reagiscono subito e nessuna richiesta in entrata resta senza risposta.",
+      "L'agente Acquisizione Contatti non lascia mai scappare un prospect. Raccoglie i dettagli da form, chat e sito, arricchisce i contatti con dati firmografici e contestuali e avvisa il team vendite con un alert su Slack e il prossimo passo consigliato. Collegato a Slack, HubSpot, Salesforce e Zapier, trasforma le tue fonti di lead in una pipeline sempre attiva - così le vendite reagiscono subito e nessuna richiesta in entrata resta senza risposta.",
     industry: "Vendite e lead generation",
     tasks: [
       "Cattura lead",
@@ -146,9 +146,9 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     shortName: "Supporto Clienti",
     category: "Assistenza clienti",
     description:
-      "Rispondi a ogni ticket 24/7 ed escalada solo ciò che richiede un umano.",
+      "Rispondi a ogni ticket 24/7 e passa a te solo ciò che richiede una persona.",
     longDescription:
-      "L'agente Supporto risolve i problemi dei tuoi clienti 24 ore su 24. Addestrato sulla tua knowledge base, risponde ai ticket in pochi secondi, scrive risposte accurate, classifica ogni problema ed escalada al tuo team umano solo quando il caso richiede davvero una persona. Collegato a Zendesk, Intercom, Help Scout e Slack, riduce nettamente il tempo di prima risposta e il backlog dei ticket - permettendoti un supporto rapido e costante senza aumentare l'organico.",
+      "L'agente Supporto risolve i problemi dei tuoi clienti 24 ore su 24. Addestrato sulla tua knowledge base, risponde ai ticket in pochi secondi, scrive risposte accurate, classifica ogni problema e passa al tuo team solo i casi che richiedono davvero una persona. Collegato a Gmail, Shopify e Slack, riduce nettamente il tempo di prima risposta e il backlog dei ticket - permettendoti un supporto rapido e costante senza aumentare l'organico.",
     industry: "Team assistenza clienti",
     tasks: [
       "Risposte 24/7",
@@ -389,7 +389,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
     shortName: "Agente Email",
     category: "Business e operazioni",
     description:
-      "Legge, classifica e gestisce le email operative: risposte AI, bozze ed escalation di ciò che conta.",
+      "Legge, classifica e gestisce le email operative: risposte AI, bozze e inoltro a te di ciò che conta.",
     longDescription:
       "L'Agente Email azzera la casella senza lavoro manuale. Classifica ogni messaggio in arrivo, genera risposte AI per le richieste di routine, estrae richieste e task, prepara bozze pronte all'invio e scala solo le email importanti che richiedono una decisione umana. Collegato a Gmail e Outlook, impara tono e priorità settimana dopo settimana.",
     industry: "Qualsiasi azienda sommersa dalle email",
@@ -397,7 +397,7 @@ export const AGENT_LOCALIZATIONS_IT: Record<string, AgentLocalization> = {
       "Classificazione automatica email",
       "Risposte generate dall'AI",
       "Estrazione richieste e task",
-      "Bozze ed escalation intelligente",
+      "Bozze e inoltro a te dei casi importanti",
     ],
     workflow: [
       "Legge la posta in arrivo",
