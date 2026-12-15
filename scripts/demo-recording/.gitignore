@@ -1,0 +1,4 @@
+out/
+frames-*/
+mock.log
+mock.out
