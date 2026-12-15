@@ -141,7 +141,7 @@ export default function Footer() {
  {/* Colonne di link raggruppate per tema */}
  {columns.map(({ title, links }) => (
  <div key={title} className="flex flex-col gap-3">
- <span className="text-base font-semibold leading-5 text-black">
+ <span className="text-base font-semibold leading-5 text-[var(--ink)]">
  {title}
  </span>
  <ul className="flex flex-col gap-0.5">

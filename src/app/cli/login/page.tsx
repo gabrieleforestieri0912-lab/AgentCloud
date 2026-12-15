@@ -25,7 +25,7 @@ export default function CliLoginPage() {
  fallback={
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
- <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#2e9bf7]" />
+ <Loader2 className="mx-auto h-8 w-8 animate-spin text-brand-400" />
  <p className="mt-3 text-sm text-[#9CA3AF]">Caricamento…</p>
  </div>
  </main>
@@ -111,7 +111,7 @@ function CliLoginInner() {
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
- <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#2e9bf7]" />
+ <Loader2 className="mx-auto h-8 w-8 animate-spin text-brand-400" />
  <p className="mt-3 text-sm text-[#9CA3AF]">{label}</p>
  </div>
  </main>
@@ -122,14 +122,14 @@ function CliLoginInner() {
  return (
  <main className="min-h-dvh flex items-center justify-center bg-[#0A0A0F] px-4">
  <div className="w-full max-w-md rounded-2xl border border-line bg-[#13131A] p-8 text-center">
- <TerminalSquare className="mx-auto h-10 w-10 text-[#2e9bf7]" />
+ <TerminalSquare className="mx-auto h-10 w-10 text-brand-400" />
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Autorizza AgentCloud CLI</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">
  Devi prima accedere sul web: dopo il login torni automaticamente qui e la CLI riceve l&apos;accesso.
  </p>
  <Link
  href={`/login?next=${encodeURIComponent(`/cli/login?port=${port}&state=${state ?? ""}&code_challenge=${challenge ?? ""}`)}`}
- className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#2e9bf7] px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-[#4fb0fa]"
+ className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] hover:bg-brand-600"
  >
  Accedi per autorizzare
  </Link>
@@ -149,7 +149,7 @@ function CliLoginInner() {
  <h1 className="mt-3 text-xl font-bold text-[var(--ink)]">Sto restituendo l&apos;accesso al terminale…</h1>
  <p className="mt-2 text-sm text-[#9CA3AF]">
  La pagina si chiude da sola. Se il browser la blocca,{" "}
- <a href={manualUrl ?? "#"} className="text-[#2e9bf7] underline">clicca qui per completare</a>.
+ <a href={manualUrl ?? "#"} className="text-brand-400 underline">clicca qui per completare</a>.
  </p>
  <p className="mt-4 text-xs text-[#6B7280]">
  

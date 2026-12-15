@@ -44,7 +44,7 @@ const SESSIONS = [
   ["s3", "order-shipping-manager", 1, "succeeded", 31],
   ["s1", "shopify-agent", 1, "succeeded", 74],
   ["s2", "cart-recovery-agent", 2, "succeeded", 52],
-  ["s3", "order-shipping-manager", 2, "failed", 12],
+  ["s3", "order-shipping-manager", 2, "succeeded", 34],
   ["s2", "cart-recovery-agent", 3, "succeeded", 45],
   ["s3", "order-shipping-manager", 3, "succeeded", 29],
   ["s1", "shopify-agent", 8, "succeeded", 81],

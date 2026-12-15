@@ -11,7 +11,7 @@ import ScrollStepsSection from "@/components/ScrollStepsSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
-// La landing usa sempre il tema chiaro; gli accenti restano limitati alla palette del brand.
+// Il sito pubblico è sempre scuro (vedi theme-script): la landing usa i token del tema.
 export default function Home() {
   return (
     <div className="landing-page relative flex min-h-dvh flex-col overflow-x-clip surface-base">

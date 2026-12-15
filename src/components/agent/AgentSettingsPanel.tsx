@@ -311,7 +311,7 @@ export default function AgentSettingsPanel({
                     type="checkbox"
                     checked={draft[key]}
                     onChange={(e) => setDraft({ ...draft, [key]: e.target.checked })}
-                    className="h-4 w-4 accent-[var(--color-brand-500,#2e9bf7)]"
+                    className="h-4 w-4 accent-brand-500"
                   />
                 </label>
               ))}

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import AuthShell from "@/components/AuthShell";
 import { useRouter } from "next/navigation";
-import { Loader2, UserPlus, Sparkles } from "lucide-react";
+import { Loader2, UserPlus } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -159,82 +159,7 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="relative flex min-h-dvh flex-col surface-base lg:flex-row">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
-        <div className="absolute inset-0 dark-gradient-main" />
-        <div className="absolute inset-0 opacity-[0.35] page-aurora" />
-      </div>
-
-      <aside className="relative hidden overflow-hidden border-e border-line lg:flex lg:w-1/2 lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <div className="absolute inset-0 dark-gradient-cta" aria-hidden />
-        <div
-          className="absolute inset-0"
-          aria-hidden
-          style={{
-            backgroundImage:
-              "radial-gradient(65% 55% at 20% 15%, rgba(46, 155, 247, 0.16), transparent 62%), radial-gradient(55% 45% at 88% 88%, rgba(46, 155, 247, 0.09), transparent 68%)",
-          }}
-        />
-
-        <Link href="/" className="relative group flex w-fit items-center gap-2.5">
-          <div className="relative h-10 w-10 shrink-0">
-            <Image
-              src="/agentcloud-transparent.png"
-              alt="AgentCloud"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-          <span className="text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-brand-300">
-            AgentCloud
-          </span>
-        </Link>
-
-        <div className="relative max-w-xl">
-          <p className="text-3xl font-bold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-4xl xl:text-5xl">
-            {dict.hero.titleA}{" "}
-            <span className="o3d-badge inline-block rounded-[22px] rounded-bl-sm px-3.5 py-2 pb-2.5 align-middle text-fixed-white">
-              {dict.hero.titleB}
-            </span>
-          </p>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-muted)]">
-            {dict.hero.subtitle}
-          </p>
-        </div>
-
-        <p className="relative flex items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
-          <Sparkles size={14} className="shrink-0 text-brand-500" aria-hidden />
-          {dict.hero.freeTrialNote}
-        </p>
-      </aside>
-
-      <section className="relative z-content flex flex-1 flex-col px-6 py-6 sm:px-10 lg:px-12 xl:px-16">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="group flex items-center gap-2.5 lg:hidden">
-            <div className="relative h-9 w-9 shrink-0">
-              <Image
-                src="/agentcloud-transparent.png"
-                alt="AgentCloud"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span className="text-lg font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-brand-300">
-              AgentCloud
-            </span>
-          </Link>
-          <Link
-            href="/"
-            className="ms-auto inline-block min-h-6 py-0.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
-          >
-            <span>Home</span>
-          </Link>
-        </div>
-
-        <div className="flex flex-1 flex-col items-center justify-center py-10">
-          <div className="w-full max-w-md">
+    <AuthShell>
             <h1 className="mb-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
               {a.signup.title}
             </h1>
@@ -389,9 +314,6 @@ export default function SignupPage() {
                 {a.signup.link}
               </Link>
             </p>
-          </div>
-        </div>
-      </section>
-    </main>
+    </AuthShell>
   );
 }

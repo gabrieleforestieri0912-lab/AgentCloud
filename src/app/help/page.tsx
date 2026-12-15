@@ -246,7 +246,7 @@ export default function HelpPage() {
   const categoryIds = Object.keys(CATEGORY_ICONS) as CategoryId[];
 
   return (
-    <div className="min-h-dvh bg-[#0a0a0f] text-[var(--ink)]">
+    <div className="min-h-dvh surface-base text-[var(--ink)]">
       <Navbar />
 
       <main className="relative pt-28 pb-20 overflow-hidden">

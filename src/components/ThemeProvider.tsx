@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
+import { isAppPath, THEME_COLOR } from "@/lib/theme-script";
 
 export type Theme = "light" | "dark" | "system";
 
@@ -16,7 +17,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = "agentcloud_theme";
 
 function getSystemTheme(): "light" | "dark" {
- if (typeof window === "undefined") return "light";
+ if (typeof window === "undefined") return "dark";
  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
@@ -27,66 +28,67 @@ function applyTheme(theme: Theme) {
  root.classList.add(resolved);
  root.setAttribute("data-theme", resolved);
  const meta = document.querySelector('meta[name="theme-color"]');
- if (meta) meta.setAttribute("content", resolved === "light" ? "#eef0f5" : "#000000");
+ if (meta) meta.setAttribute("content", THEME_COLOR[resolved]);
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
- const isLanding = usePathname() === "/";
+ // Fuori dall'app (sito pubblico, login, signup) il tema è sempre scuro.
+ const forcedDark = !isAppPath(usePathname());
  const [theme, setThemeState] = useState<Theme>(() => {
  if (typeof window !== "undefined") {
  const s = localStorage.getItem(STORAGE_KEY) as Theme | null;
  if (s === "light" || s === "dark" || s === "system") return s;
  }
- return "light";
+ return "dark";
  });
  const [resolved, setResolved] = useState<"light" | "dark">(() => {
- if (isLanding) return "light";
+ if (forcedDark) return "dark";
  if (typeof window !== "undefined") {
- const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
+ const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "dark";
  if (s === "system") return getSystemTheme();
  if (s === "light" || s === "dark") return s;
  }
- return "light";
+ return "dark";
  });
 
  useEffect(() => {
- const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
- const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "light";
+ const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "dark";
+ const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "dark";
  // eslint-disable-next-line react-hooks/set-state-in-effect
  setThemeState(valid);
- const r = isLanding ? "light" : valid === "system" ? getSystemTheme() : valid;
+ const r = forcedDark ? "dark" : valid === "system" ? getSystemTheme() : valid;
  setResolved(r);
- applyTheme(isLanding ? "light" : valid);
+ applyTheme(forcedDark ? "dark" : valid);
  // Listen system changes when in system mode
  const mql = window.matchMedia("(prefers-color-scheme: light)");
  const onChange = () => {
  if (valid === "system" || localStorage.getItem(STORAGE_KEY) === "system") {
  const sys = mql.matches ? "light" : "dark";
- setResolved(isLanding ? "light" : sys);
- if (!isLanding) applyTheme("system");
+ setResolved(forcedDark ? "dark" : sys);
+ if (!forcedDark) applyTheme("system");
  }
  };
  mql.addEventListener("change", onChange);
  return () => mql.removeEventListener("change", onChange);
- }, [isLanding]);
+ }, [forcedDark]);
 
  const setTheme = useCallback((next: Theme) => {
  setThemeState(next);
  localStorage.setItem(STORAGE_KEY, next);
  const r = next === "system" ? getSystemTheme() : next;
- setResolved(isLanding ? "light" : r);
- applyTheme(isLanding ? "light" : next);
- }, [isLanding]);
+ setResolved(forcedDark ? "dark" : r);
+ applyTheme(forcedDark ? "dark" : next);
+ }, [forcedDark]);
 
- // Keep the landing light without changing the saved preference.
+ // Il sito pubblico resta scuro senza toccare la preferenza salvata.
  useEffect(() => {
- applyTheme(isLanding ? "light" : theme);
+ applyTheme(forcedDark ? "dark" : theme);
  // eslint-disable-next-line react-hooks/set-state-in-effect
- setResolved(isLanding ? "light" : theme === "system" ? getSystemTheme() : theme);
- }, [theme, isLanding]);
+ setResolved(forcedDark ? "dark" : theme === "system" ? getSystemTheme() : theme);
+ }, [theme, forcedDark]);
 
  return (
- <ThemeContext.Provider value={{ theme, resolvedTheme: isLanding ? "light" : resolved, setTheme }}>
+ <ThemeContext.Provider value={{ theme, resolvedTheme: forcedDark ? "dark" : resolved, setTheme }}>
  {children}
  </ThemeContext.Provider>
  );

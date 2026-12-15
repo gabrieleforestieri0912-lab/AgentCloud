@@ -36,10 +36,10 @@ const APP_SLUGS = [
 
 /** Sfondi degli avatar degli agenti: solo toni della palette del brand. */
 const AVATAR_BG = [
-  "bg-[linear-gradient(135deg,#4fb0fa,#1c86e0)]",
-  "bg-[linear-gradient(135deg,#8accff,#2e9bf7)]",
-  "bg-[linear-gradient(135deg,#2e9bf7,#3b5bdb)]",
-  "bg-[linear-gradient(135deg,#5cb8ff,#6366f1)]",
+  "bg-[linear-gradient(135deg,var(--accent-from),var(--color-brand-600))]",
+  "bg-[linear-gradient(135deg,var(--accent-to),var(--color-brand-500))]",
+  "bg-[linear-gradient(135deg,var(--color-brand-500),var(--accent-from))]",
+  "bg-[var(--accent-gradient)]",
 ];
 
 /** Posizioni iniziali fisse: sparse, vicine alla colonna centrale. */
@@ -213,7 +213,7 @@ function SideGrid({
             <div
               key={slot}
               // Righe alterne sfalsate di mezzo cerchio: trama a nido d'ape.
-              className={`relative h-14 w-14 rounded-full bg-[#eceef2] ${
+              className={`relative h-14 w-14 rounded-full surface-raised ring-1 ring-[var(--line)] ${
                 row % 2 === 1 ? "translate-x-1/2" : ""
               } ${item !== undefined ? "z-10" : ""}`}
             >
@@ -241,7 +241,7 @@ function SideGrid({
 
 function AppBubble({ slug }: { slug: string }) {
   return (
-    <div className="flex h-full w-full items-center justify-center rounded-full bg-[#fff] shadow-[0_6px_18px_-6px_rgba(15,23,42,0.25)] ring-1 ring-[rgba(15,23,42,0.06)]">
+    <div className="flex h-full w-full items-center justify-center rounded-full bg-[var(--logo-tile)] shadow-[0_6px_18px_-6px_var(--overlay)]">
       <BrandLogo slug={slug} size={26} className="h-[26px] w-[26px]" />
     </div>
   );
@@ -251,13 +251,13 @@ function AgentBubble({ agent, tone }: { agent: Agent; tone: number }) {
   return (
     <div className="relative h-full w-full">
       <div
-        className={`flex h-full w-full items-center justify-center rounded-full text-[#fff] shadow-[0_8px_20px_-6px_rgba(46,155,247,0.55)] ring-2 ring-[#fff] ${
+        className={`flex h-full w-full items-center justify-center rounded-full text-[var(--accent-ink)] shadow-[0_8px_20px_-6px_color-mix(in_srgb,var(--accent-from)_55%,transparent)] ring-2 ring-[var(--surface)] ${
           AVATAR_BG[tone % AVATAR_BG.length]
         }`}
       >
-        <AgentIcon icon={agent.icon} brand={agent.brand} size={24} className="text-[#fff]" />
+        <AgentIcon icon={agent.icon} brand={agent.brand} size={24} className="text-[var(--accent-ink)]" />
       </div>
-      <span className="absolute left-1/2 top-full z-10 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#fff] px-2.5 py-1 text-[11px] font-medium leading-none text-[#2f3340] shadow-[0_4px_12px_-4px_rgba(15,23,42,0.2)] ring-1 ring-[rgba(15,23,42,0.06)]">
+      <span className="absolute left-1/2 top-full z-10 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full surface-raised px-2.5 py-1 text-[11px] font-medium leading-none text-[var(--ink-quiet)] ring-1 ring-[var(--line)]">
         {agent.shortName}
       </span>
     </div>

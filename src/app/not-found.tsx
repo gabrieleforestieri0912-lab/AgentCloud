@@ -91,7 +91,7 @@ export default function NotFound() {
  className="absolute inset-0"
  style={{
  backgroundImage:
- "linear-gradient(to bottom, rgba(10, 10, 15, 0.4), rgba(10, 10, 15, 0.95))",
+ "linear-gradient(to bottom, color-mix(in srgb, var(--bg) 40%, transparent), color-mix(in srgb, var(--bg) 95%, transparent))",
  }}
  />
  </div>

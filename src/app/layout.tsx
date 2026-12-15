@@ -14,7 +14,7 @@ import CookieConsent from "@/components/CookieConsent";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AppShortcuts from "@/components/AppShortcuts";
 import KeyboardShortcutsProvider from "@/components/KeyboardShortcutsProvider";
-import { themeInitScript } from "@/lib/theme-script";
+import { THEME_COLOR, themeInitScript } from "@/lib/theme-script";
 import { getLocale, type Locale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import {
@@ -133,7 +133,7 @@ export const viewport: Viewport = {
  // sovrapporsi: il composer della chat si solleva sopra la tastiera senza
  // JavaScript. (iOS lo fa già di suo: gestito lato chat con visualViewport.)
  interactiveWidget: "resizes-content",
- themeColor: "#000000",
+ themeColor: THEME_COLOR.dark,
 };
 
 export async function generateMetadata(): Promise<Metadata> {

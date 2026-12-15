@@ -6,7 +6,7 @@ import { ArrowRight, FileText, Palette, Presentation } from "lucide-react";
 
 /** Icona e tinta dei tre tipi artefatto (vista Artefatti). */
 const ARTIFACT_CREATE_ICON: Record<ArtifactCreateKind, { Icon: typeof FileText; tint: string }> = {
- document: { Icon: FileText, tint: "bg-[#2e9bf7]/15 text-[#7cc0fb]" },
+ document: { Icon: FileText, tint: "bg-brand-500/15 text-brand-300" },
  presentation: { Icon: Presentation, tint: "bg-[#f97316]/15 text-[#fdad6a]" },
  design: { Icon: Palette, tint: "bg-[#8b5cf6]/15 text-[#c4b5fd]" },
 };
