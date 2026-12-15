@@ -665,28 +665,25 @@ viewAllLink: "View all →",
       insufficientUses: "Coupon exhausted (20 uses)",
     },
   },
-
   cta: {
-    titleA: "Launch your first",
-    titleB: "AI agent workflow.",
-    subtitle:
-      "Pick an agent, connect your tools, and turn repetitive business work into an automated system.",
-browseMarketplace: "Browse marketplace",
-    startFree: "Start free",
-    customAgent: "Request a custom agent",
-    points: [
-      {
-        title: "14-day free trial",
-        desc: "every Pro feature, no card required",
-      },
-      {
-        title: "Your data is safe",
-        desc: "encrypted connections and separate accounts",
-      },
-      {
-        title: "Guided setup",
-        desc: "you connect everything in 2 clicks",
-      },
+    title: "Your agents are ready. Are you?",
+    inputLabel: "Describe what you want to automate",
+    placeholder: "Ask an agent to recover this week's abandoned carts…",
+    send: "Send",
+    note: "14 days free, no card required.",
+    browse: "Browse agents",
+  },
+
+  capabilities: {
+    title: "Everything your store needs, run by agents.",
+    gridLabel: "Apps you connect to AgentCloud",
+    items: [
+      { title: "Abandoned carts, recovered", desc: "Finds checkouts left halfway on Shopify or WooCommerce, creates a personal discount code and drafts the recovery email." },
+      { title: "Customer support, day and night", desc: "Sorts your email, drafts replies about orders, returns and shipping, and hands you only what needs a person." },
+      { title: "Orders and shipping under control", desc: "Reads the status and tracking of every order, flags the late ones and drafts updates for your customers." },
+      { title: "Nothing goes out without your OK", desc: "Every email or store change waits for your approval. Once you trust the agent, you give it more autonomy." },
+      { title: "Works with the apps you use", desc: "{count} integrations you connect in 2 clicks, from Shopify and Google Workspace to Slack, Notion and HubSpot." },
+      { title: "Your data stays yours", desc: "Encrypted tokens, keys only on our servers. Export or delete your data whenever you want." },
     ],
   },
 

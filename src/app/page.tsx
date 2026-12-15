@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import TrustedBySection from "@/components/TrustedBySection";
+import CapabilitiesSection from "@/components/CapabilitiesSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import CoreAgentsSection from "@/components/CoreAgentsSection";
 import SecurityStrip from "@/components/SecurityStrip";
@@ -16,7 +16,7 @@ export default function Home() {
         <Navbar />
         <HeroSection />
         <HowItWorksSection />
-        <TrustedBySection />
+        <CapabilitiesSection />
         <CoreAgentsSection />
         <SecurityStrip />
         <PricingSection />

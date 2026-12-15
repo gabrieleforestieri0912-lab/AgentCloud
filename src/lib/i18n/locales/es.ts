@@ -666,28 +666,25 @@ viewAllLink: "Ver todos →",
       insufficientUses: "Cupón agotado (20 usos)",
     },
   },
-
   cta: {
-    titleA: "Lanza tu primer",
-    titleB: "flujo de trabajo con agentes IA.",
-    subtitle:
-      "Elige un agente, conecta tus herramientas y convierte el trabajo repetitivo en un sistema automático.",
-browseMarketplace: "Ver el marketplace",
-    startFree: "Empieza gratis",
-    customAgent: "Solicita un agente a medida",
-    points: [
-      {
-        title: "14 días de prueba gratuita",
-        desc: "todas las funciones del plan Pro, sin tarjeta",
-      },
-      {
-        title: "Tus datos, a salvo",
-        desc: "conexiones cifradas y cuentas separadas",
-      },
-      {
-        title: "Configuración guiada",
-        desc: "conectas todo en 2 clics",
-      },
+    title: "Tus agentes están listos. ¿Y tú?",
+    inputLabel: "Describe qué quieres automatizar",
+    placeholder: "Pide a un agente que recupere los carritos abandonados de esta semana…",
+    send: "Enviar",
+    note: "14 días gratis, sin tarjeta.",
+    browse: "Ver los agentes",
+  },
+
+  capabilities: {
+    title: "Todo lo que tu tienda necesita, gestionado por agentes.",
+    gridLabel: "Las apps que conectas a AgentCloud",
+    items: [
+      { title: "Carritos abandonados, recuperados", desc: "Encuentra los checkouts a medias en Shopify o WooCommerce, crea un código de descuento personal y prepara el email de recuperación." },
+      { title: "Atención al cliente, día y noche", desc: "Clasifica los emails, prepara respuestas sobre pedidos, devoluciones y envíos y te pasa solo lo que necesita a una persona." },
+      { title: "Pedidos y envíos bajo control", desc: "Lee el estado y el seguimiento de cada pedido, señala los retrasados y prepara las actualizaciones para tus clientes." },
+      { title: "Nada sale sin tu OK", desc: "Cada email o cambio en la tienda espera tu aprobación. Cuando confíes, das al agente más autonomía." },
+      { title: "Funciona con las apps que usas", desc: "{count} integraciones que conectas en 2 clics, de Shopify y Google Workspace a Slack, Notion y HubSpot." },
+      { title: "Tus datos siguen siendo tuyos", desc: "Tokens cifrados y claves solo en nuestros servidores. Exporta o borra tus datos cuando quieras." },
     ],
   },
 

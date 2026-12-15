@@ -311,6 +311,12 @@
   }
 }
 
+/* Barra di avanzamento delle funzionalità in home (CapabilitiesSection). */
+@keyframes cap-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @keyframes fade-in-up {
   from {
     opacity: 0;

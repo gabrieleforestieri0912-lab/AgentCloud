@@ -666,28 +666,25 @@ viewAllLink: "Alle ansehen →",
       insufficientUses: "Gutschein aufgebraucht (20 Einlösungen)",
     },
   },
-
   cta: {
-    titleA: "Starte deinen ersten",
-    titleB: "KI-Agenten-Workflow.",
-    subtitle:
-      "Wähle einen Agenten, verbinde deine Tools und mach repetitive Arbeit zu einem automatischen System.",
-browseMarketplace: "Marktplatz durchsuchen",
-    startFree: "Kostenlos starten",
-    customAgent: "Maßgeschneiderten Agenten anfragen",
-    points: [
-      {
-        title: "14 Tage kostenlos testen",
-        desc: "alle Funktionen des Pro-Plans, ohne Karte",
-      },
-      {
-        title: "Deine Daten sind sicher",
-        desc: "verschlüsselte Verbindungen und getrennte Konten",
-      },
-      {
-        title: "Geführte Einrichtung",
-        desc: "du verbindest alles in 2 Klicks",
-      },
+    title: "Deine Agenten sind bereit. Und du?",
+    inputLabel: "Beschreibe, was du automatisieren willst",
+    placeholder: "Bitte einen Agenten, die abgebrochenen Warenkörbe dieser Woche zurückzuholen…",
+    send: "Senden",
+    note: "14 Tage kostenlos, ohne Karte.",
+    browse: "Agenten ansehen",
+  },
+
+  capabilities: {
+    title: "Alles, was dein Shop braucht, erledigt von Agenten.",
+    gridLabel: "Apps, die du mit AgentCloud verbindest",
+    items: [
+      { title: "Abgebrochene Warenkörbe, zurückgeholt", desc: "Findet halb abgeschlossene Checkouts in Shopify oder WooCommerce, erstellt einen persönlichen Rabattcode und entwirft die Erinnerungs-E-Mail." },
+      { title: "Kundenservice, Tag und Nacht", desc: "Sortiert E-Mails, entwirft Antworten zu Bestellungen, Retouren und Versand und gibt dir nur, was ein Mensch klären muss." },
+      { title: "Bestellungen und Versand im Griff", desc: "Liest Status und Tracking jeder Bestellung, markiert verspätete und entwirft Updates für deine Kunden." },
+      { title: "Nichts geht raus ohne dein OK", desc: "Jede E-Mail und jede Änderung am Shop wartet auf deine Freigabe. Wenn du vertraust, gibst du dem Agenten mehr Freiraum." },
+      { title: "Funktioniert mit deinen Apps", desc: "{count} Integrationen, die du mit 2 Klicks verbindest, von Shopify und Google Workspace bis Slack, Notion und HubSpot." },
+      { title: "Deine Daten bleiben deine", desc: "Verschlüsselte Tokens, Schlüssel nur auf unseren Servern. Exportiere oder lösche deine Daten, wann du willst." },
     ],
   },
 

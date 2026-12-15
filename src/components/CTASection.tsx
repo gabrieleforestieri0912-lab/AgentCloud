@@ -1,110 +1,110 @@
 "use client";
 
 /**
- * Sezione CTA finale della landing: invita a entrare in chat o a esplorare il
- * marketplace. Testi localizzati (dizionario) e micro-animazioni framer-motion
- * in ingresso allo scroll.
+ * CTA finale della landing: un cielo (il marchio è una nuvola) con un campo
+ * chat. Il testo scritto apre la chat come il campo della hero.
  */
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { ArrowUp } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
+import { landingChatUrl } from "@/lib/landing-chat";
+
+// Nuvole: ellissi bianche sfrangiate da rumore frattale. Statico, nessuna immagine da scaricare.
+function Clouds() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] w-full"
+      viewBox="0 0 1200 300"
+      preserveAspectRatio="xMidYMax slice"
+    >
+      <defs>
+        <filter id="cta-cloud" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="5" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="90" />
+          <feGaussianBlur stdDeviation="1.2" />
+        </filter>
+        <linearGradient id="cta-cloud-shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#dbe7f5" />
+        </linearGradient>
+      </defs>
+      <g filter="url(#cta-cloud)" fill="url(#cta-cloud-shade)">
+        <ellipse cx="170" cy="270" rx="190" ry="70" />
+        <ellipse cx="330" cy="245" rx="120" ry="60" />
+        <ellipse cx="610" cy="285" rx="110" ry="45" />
+        <ellipse cx="900" cy="260" rx="170" ry="65" />
+        <ellipse cx="1090" cy="240" rx="130" ry="70" />
+      </g>
+    </svg>
+  );
+}
 
 export default function CTASection() {
   const { dict } = useLanguage();
+  const router = useRouter();
+  const [text, setText] = useState("");
+  const send = () => {
+    if (text.trim()) router.push(landingChatUrl(text.trim()));
+  };
+
   return (
-    <section
-      id="cta"
-      className="relative isolate overflow-hidden px-4 py-16 sm:py-20 sm:px-6 lg:px-8"
-    >
-      {/* La banda usa il celeste della landing e mantiene la costellazione
-          di nodi e la grana come dettagli di sfondo. Tutto a
-          `-z-10` dentro la sezione `isolate`: sotto ogni testo e pulsante,
-          mai sopra, e nessuno strato riceve click. */}
+    <section id="cta" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-linear-to-b from-[#3f86f0] via-[#6eaaf4] to-[#a9d2f8] px-5 pb-40 pt-14 text-center sm:px-10 sm:pb-48 sm:pt-16">
+        <Clouds />
 
-      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/5 to-transparent" />
+        <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-[0_10px_30px_rgba(16,48,110,0.25)]">
+          <Image src="/agentcloud-transparent.png" alt="" width={44} height={44} />
+        </div>
 
-      <motion.div
-        className="relative mx-auto max-w-5xl rounded-2xl border border-line-hair surface-raised p-6 text-center sm:p-10"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={{
-          hidden: { opacity: 0, y: 40 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-              duration: 0.6,
-              ease: "easeOut",
-              staggerChildren: 0.1,
-              delayChildren: 0.1,
-            },
-          },
-        }}
-      >
-        <motion.h2
-          className="text-4xl font-bold leading-tight tracking-tight text-(--ink) sm:text-5xl md:text-6xl"
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+        <h2 className="relative mt-8 text-4xl font-bold tracking-tight text-[#0a1838] sm:text-6xl">
+          {dict.cta.title}
+        </h2>
+
+        <form
+          className="relative mx-auto mt-10 max-w-2xl"
+          onSubmit={(e) => {
+            e.preventDefault();
+            send();
           }}
         >
-          {dict.cta.titleA}
-          <br />
-          {dict.cta.titleB}
-        </motion.h2>
-
-        <motion.p
-          className="mx-auto mt-4 max-w-xl text-lg leading-7 text-(--ink-muted)"
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-          }}
-        >
-          {dict.cta.subtitle}
-        </motion.p>
-
-        {/* Piano gratuito: l'invito a provare gratis vive qui, al momento della
-            conversione, invece che nella hero. */}
-        <motion.div
-          className="mx-auto mt-5 flex justify-center"
-          variants={{
-            hidden: { opacity: 0, y: 16 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-          }}
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-caption sm:text-sm font-bold text-brand-400">
-            {dict.hero.freeTrialNote}
-          </span>
-        </motion.div>
-
-        <motion.div
-          className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-          }}
-        >
-          <Link
-            href="/signup"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-(--ink) transition-colors hover:bg-brand-400 o3d-button"
+          <label htmlFor="cta-prompt" className="sr-only">
+            {dict.cta.inputLabel}
+          </label>
+          <textarea
+            id="cta-prompt"
+            rows={3}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                send();
+              }
+            }}
+            placeholder={dict.cta.placeholder}
+            className="block w-full resize-none rounded-3xl border border-white/70 bg-white/95 px-5 pb-14 pt-5 text-left text-base text-[#0a1838] shadow-[0_20px_50px_rgba(16,48,110,0.25)] placeholder:text-[#5b6b86] focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+          />
+          <button
+            type="submit"
+            aria-label={dict.cta.send}
+            disabled={!text.trim()}
+            className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0a1838] text-white transition-colors hover:bg-[#1d3570] disabled:bg-[#c9d3e3] disabled:text-white"
           >
-            {dict.cta.startFree}
-            <ArrowRight
-              size={18}
-              className="transition-transform group-hover:translate-x-1"
-            />
+            <ArrowUp size={18} aria-hidden="true" />
+          </button>
+        </form>
+
+        <p className="relative mt-5 text-sm font-medium text-[#0a1838]/80">
+          {dict.cta.note}{" "}
+          <Link href="/agents" className="font-semibold text-[#0a1838] underline underline-offset-4 hover:no-underline">
+            {dict.cta.browse}
           </Link>
-          {/* /dashboard porta al login per chi non ha un account: qui serve il catalogo. */}
-          <Link
-            href="/agents"
-            className="inline-flex items-center justify-center text-base font-bold text-[var(--ink)] transition-colors hover:text-brand-300"
-          >
-            {dict.cta.browseMarketplace}
-          </Link>
-        </motion.div>
-      </motion.div>
+        </p>
+      </div>
     </section>
   );
 }

@@ -705,28 +705,25 @@ previewMeta: "{count} agenti • {cats} categorie • da {price}/mese",
       insufficientUses: "Coupon esaurito (20 utilizzi)",
     },
   },
+  cta: {
+    title: "I tuoi agenti sono pronti. E tu?",
+    inputLabel: "Scrivi cosa vuoi automatizzare",
+    placeholder: "Chiedi a un agente di recuperare i carrelli abbandonati di questa settimana…",
+    send: "Invia",
+    note: "14 giorni gratis, senza carta.",
+    browse: "Sfoglia gli agenti",
+  },
 
-cta: {
-    titleA: "Lancia il tuo primo",
-    titleB: "workflow con agenti AI.",
-    subtitle:
-      "Scegli un agente, collega i tuoi strumenti e trasforma il lavoro ripetitivo in un sistema automatico.",
-    browseMarketplace: "Sfoglia il marketplace",
-    startFree: "Inizia gratis",
-    customAgent: "Richiedi un agente su misura",
-    points: [
-      {
-        title: "14 giorni di prova gratuita",
-        desc: "tutte le funzioni del piano Pro, senza carta",
-      },
-      {
-        title: "Dati al sicuro",
-        desc: "connessioni cifrate e account separati",
-      },
-      {
-        title: "Setup guidato",
-        desc: "colleghi tutto in 2 click",
-      },
+  capabilities: {
+    title: "Tutto ciò che serve al tuo store, gestito dagli agenti.",
+    gridLabel: "Le app che colleghi ad AgentCloud",
+    items: [
+      { title: "Carrelli abbandonati, recuperati", desc: "Trova i checkout lasciati a metà su Shopify o WooCommerce, crea un codice sconto personale e prepara l'email di recupero." },
+      { title: "Assistenza clienti, giorno e notte", desc: "Smista le email, prepara le risposte su ordini, resi e spedizioni e passa a te solo ciò che richiede una persona." },
+      { title: "Ordini e spedizioni sotto controllo", desc: "Legge stato e tracking di ogni ordine, segnala quelli in ritardo e prepara gli aggiornamenti per i clienti." },
+      { title: "Niente parte senza il tuo OK", desc: "Ogni email o modifica allo store aspetta la tua approvazione. Quando ti fidi, lasci all'agente più autonomia." },
+      { title: "Funziona con le app che usi", desc: "{count} integrazioni che colleghi in 2 click, da Shopify e Google Workspace a Slack, Notion e HubSpot." },
+      { title: "I tuoi dati restano tuoi", desc: "Token cifrati e chiavi solo sui nostri server. Puoi esportare o cancellare i tuoi dati quando vuoi." },
     ],
   },
 

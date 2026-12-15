@@ -666,28 +666,25 @@ viewAllLink: "Tout voir →",
       insufficientUses: "Code promo épuisé (20 utilisations)",
     },
   },
-
   cta: {
-    titleA: "Lancez votre premier",
-    titleB: "workflow d'agents IA.",
-    subtitle:
-      "Choisissez un agent, connectez vos outils et transformez le travail répétitif en système automatisé.",
-browseMarketplace: "Parcourir la marketplace",
-    startFree: "Commencer gratuitement",
-    customAgent: "Demander un agent sur mesure",
-    points: [
-      {
-        title: "14 jours d'essai gratuit",
-        desc: "toutes les fonctionnalités du forfait Pro, sans carte",
-      },
-      {
-        title: "Vos données en sécurité",
-        desc: "connexions chiffrées et comptes séparés",
-      },
-      {
-        title: "Configuration guidée",
-        desc: "vous connectez tout en 2 clics",
-      },
+    title: "Vos agents sont prêts. Et vous ?",
+    inputLabel: "Décrivez ce que vous voulez automatiser",
+    placeholder: "Demandez à un agent de récupérer les paniers abandonnés de cette semaine…",
+    send: "Envoyer",
+    note: "14 jours gratuits, sans carte.",
+    browse: "Voir les agents",
+  },
+
+  capabilities: {
+    title: "Tout ce dont votre boutique a besoin, géré par des agents.",
+    gridLabel: "Les apps que vous connectez à AgentCloud",
+    items: [
+      { title: "Paniers abandonnés, récupérés", desc: "Repère les checkouts laissés en cours sur Shopify ou WooCommerce, crée un code promo personnel et prépare l'email de relance." },
+      { title: "Service client, jour et nuit", desc: "Trie les emails, prépare les réponses sur les commandes, retours et livraisons et ne vous transmet que ce qui demande une personne." },
+      { title: "Commandes et livraisons sous contrôle", desc: "Lit le statut et le suivi de chaque commande, signale celles en retard et prépare les mises à jour pour vos clients." },
+      { title: "Rien ne part sans votre accord", desc: "Chaque email ou modification de la boutique attend votre validation. Quand vous avez confiance, vous donnez plus d'autonomie à l'agent." },
+      { title: "Fonctionne avec vos apps", desc: "{count} intégrations à connecter en 2 clics, de Shopify et Google Workspace à Slack, Notion et HubSpot." },
+      { title: "Vos données restent à vous", desc: "Jetons chiffrés, clés uniquement sur nos serveurs. Exportez ou supprimez vos données quand vous voulez." },
     ],
   },
 
