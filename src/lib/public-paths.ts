@@ -100,6 +100,8 @@ export const PUBLIC_PATHS = [
   "/api/email/webhook",
   "/api/email/send",
   "/api/whatsapp/webhook",
+  // Bot Telegram: firmato con l'header segreto, verificato nell'handler.
+  "/api/telegram/webhook",
   "/api/billing/webhook",
   // Cron notifiche scadenza (Vercel Cron): self-authenticato dentro l'handler
   // con `Authorization: Bearer $CRON_SECRET` / `$ADMIN_API_TOKEN`, quindi deve

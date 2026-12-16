@@ -3,6 +3,8 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { rateLimit, RATE_LIMIT_WINDOWS } from "@/lib/rate-limit";
 import {
   SMS_CODE_TTL_MS,
+  SMS_PHONE_KEY,
+  type SmsPhoneRecord,
   codeHash,
   codeMatches,
   generateCode,
@@ -11,7 +13,7 @@ import {
   verifiedPhone,
 } from "@/lib/sms/phone";
 import { sendSms, smsConfigured } from "@/lib/sms/send";
-import { readSmsRecord, writeSmsRecord } from "@/lib/sms/store";
+import { readChannelRecord, writeChannelRecord } from "@/lib/channel-store";
 
 /**
  * Numero di telefono per gli SMS degli agenti (uno per account, valido per
@@ -43,7 +45,7 @@ async function body(req: Request): Promise<Record<string, unknown> | null> {
 export async function GET() {
   const user = await getSessionUser();
   if (!user?.id) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const record = await readSmsRecord(user.id);
+  const record = await readChannelRecord<SmsPhoneRecord>(user.id, SMS_PHONE_KEY);
   return NextResponse.json(
     {
       configured: smsConfigured(),
@@ -68,8 +70,8 @@ export async function POST(req: Request) {
   }
   const locale = typeof b?.locale === "string" && b.locale in CODE_TEXT ? b.locale : "en";
   const code = generateCode();
-  const record = (await readSmsRecord(user.id)) ?? {};
-  const saved = await writeSmsRecord(user.id, {
+  const record = (await readChannelRecord<SmsPhoneRecord>(user.id, SMS_PHONE_KEY)) ?? {};
+  const saved = await writeChannelRecord(user.id, SMS_PHONE_KEY, {
     ...record,
     locale,
     pending: { phone, hash: codeHash(user.id, phone, code), exp: Date.now() + SMS_CODE_TTL_MS },
@@ -89,12 +91,12 @@ export async function PUT(req: Request) {
   }
   const b = await body(req);
   const code = String(b?.code ?? "").replace(/\s/g, "");
-  const record = await readSmsRecord(user.id);
+  const record = await readChannelRecord<SmsPhoneRecord>(user.id, SMS_PHONE_KEY);
   if (!record?.pending || !codeMatches(user.id, record, code)) {
     return NextResponse.json({ error: "invalid_code" }, { status: 400 });
   }
   const phone = record.pending.phone;
-  const saved = await writeSmsRecord(user.id, { phone, sig: phoneSignature(user.id, phone), locale: record.locale });
+  const saved = await writeChannelRecord(user.id, SMS_PHONE_KEY, { phone, sig: phoneSignature(user.id, phone), locale: record.locale });
   if (!saved) return NextResponse.json({ error: "db_unavailable" }, { status: 503 });
   return NextResponse.json({ ok: true, phone });
 }
@@ -102,6 +104,6 @@ export async function PUT(req: Request) {
 export async function DELETE() {
   const user = await getSessionUser();
   if (!user?.id) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const ok = await writeSmsRecord(user.id, null);
+  const ok = await writeChannelRecord(user.id, SMS_PHONE_KEY, null);
   return ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "db_unavailable" }, { status: 503 });
 }

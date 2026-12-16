@@ -16,21 +16,19 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { MessageSquareText } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 import { integrationStepsCopy } from "@/lib/i18n/integration-steps";
 import { t } from "@/lib/i18n/interpolate";
 
 const STEP_COUNT = 5;
-const SMS = "sms";
 
-/** Le 23 integrazioni collegabili più gli SMS, in griglia 5×5 attorno alla nuvola (cella 12). */
+/** Le 23 integrazioni collegabili più Telegram (avvisi), in griglia 5×5 attorno alla nuvola (cella 12). */
 const GRID = [
   "gmail", "googlecalendar", "shopify", "slack", "notion",
   "mailchimp", "googlesheets", "googleanalytics", "trello", "microsoftoutlook",
   "hubspot", "googleforms", /* nuvola */ "github", "woocommerce",
-  "airtable", SMS, "googledocs", "asana", "microsoftexcel",
+  "airtable", "telegram", "googledocs", "asana", "microsoftexcel",
   "googledrive", "microsoftword", "clickup", "microsoftonenote", "microsoftpowerpoint",
 ] as const;
 
@@ -40,7 +38,7 @@ const STEP_APPS: readonly (readonly string[])[] = [
   ["gmail", "microsoftoutlook", "mailchimp", "hubspot"],
   ["googlecalendar", "googleforms", "microsoftoutlook"],
   ["googlesheets", "googledocs", "googledrive", "microsoftword", "microsoftexcel", "microsoftpowerpoint", "microsoftonenote", "notion", "airtable"],
-  ["slack", "trello", "asana", "clickup", "github", SMS],
+  ["slack", "trello", "asana", "clickup", "github", "telegram"],
 ];
 
 type TileState = "active" | "done" | "idle";
@@ -99,7 +97,7 @@ export default function IntegrationStepsSection() {
                           <div className="flex flex-wrap gap-2 pb-4 md:hidden">
                             {STEP_APPS[i].map((slug) => (
                               <span key={slug} className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFFFFF]">
-                                <TileIcon slug={slug} size={18} className="h-[18px] w-[18px]" />
+                                <BrandLogo slug={slug} size={18} className="h-[18px] w-[18px]" />
                               </span>
                             ))}
                           </div>
@@ -121,7 +119,7 @@ export default function IntegrationStepsSection() {
                   {Array.from({ length: 25 }, (_, cell) => {
                     if (cell === 12) return <CloudTile key="cloud" glow={glow} />;
                     const slug = GRID[cell < 12 ? cell : cell - 1];
-                    return <AppTile key={slug} slug={slug} state={tileState(slug, active)} label={copy.sms} />;
+                    return <AppTile key={slug} slug={slug} state={tileState(slug, active)} />;
                   })}
                 </div>
               </div>
@@ -133,11 +131,6 @@ export default function IntegrationStepsSection() {
   );
 }
 
-function TileIcon({ slug, size, className }: { slug: string; size: number; className?: string }) {
-  if (slug === SMS) return <MessageSquareText size={size} className={`text-[#2F6BFF] ${className ?? ""}`} />;
-  return <BrandLogo slug={slug} size={size} className={className} />;
-}
-
 // Colori espliciti in tutta la sezione: in tema chiaro globals.css rimappa
 // text-white, bg-white e bg-black verso l'inchiostro, e qui il fondo è scuro.
 
@@ -145,7 +138,7 @@ function TileIcon({ slug, size, className }: { slug: string; size: number; class
  * Spenta: tessera chiara quasi trasparente sul fondo scuro, così anche i
  * loghi neri (GitHub, Notion) restano un'ombra leggibile. Accesa: piena.
  */
-function AppTile({ slug, state, label }: { slug: string; state: TileState; label: string }) {
+function AppTile({ slug, state }: { slug: string; state: TileState }) {
   const look = {
     active:
       "bg-[#FFFFFF] opacity-100 scale-100 shadow-[0_0_0_1px_rgba(255,255,255,0.6),0_0_28px_color-mix(in_srgb,var(--accent-from)_70%,transparent)]",
@@ -154,10 +147,9 @@ function AppTile({ slug, state, label }: { slug: string; state: TileState; label
   }[state];
   return (
     <div
-      title={slug === SMS ? label : undefined}
       className={`flex aspect-square w-12 items-center justify-center rounded-2xl transition-all duration-500 ease-out lg:w-[4.25rem] ${look}`}
     >
-      <TileIcon slug={slug} size={32} className="h-6 w-6 lg:h-8 lg:w-8" />
+      <BrandLogo slug={slug} size={32} className="h-6 w-6 lg:h-8 lg:w-8" />
     </div>
   );
 }

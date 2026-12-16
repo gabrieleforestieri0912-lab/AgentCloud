@@ -7,11 +7,15 @@
  */
 import { logAudit } from "@/lib/audit";
 
+/** shortcut: SMS "prossimamente" nelle impostazioni, mettere true quando si aprono agli utenti. */
+const SMS_ENABLED = false;
+
 export function smsConfigured(): boolean {
-  return Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM_NUMBER);
+  return SMS_ENABLED && Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM_NUMBER);
 }
 
 export async function sendSms(to: string, text: string): Promise<{ ok: boolean; status?: number }> {
+  if (!SMS_ENABLED) return { ok: false };
   const sid = process.env.TWILIO_ACCOUNT_SID;
   const token = process.env.TWILIO_AUTH_TOKEN;
   const from = process.env.TWILIO_FROM_NUMBER;

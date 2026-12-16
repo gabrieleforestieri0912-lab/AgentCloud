@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, Check, Gauge, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles } from "lucide-react";
+import { Bell, Check, Gauge, Send, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
@@ -30,6 +30,7 @@ const LEVELS: Level[] = ["L0", "L1", "L2", "L3"];
 const SIDE_EFFECT_DEFAULT: Level = "L1";
 
 type SmsState = { configured: boolean; phone: string | null; pending: string | null };
+type TelegramState = { configured: boolean; linked: boolean };
 
 type Loaded = {
   settings: AgentSettings;
@@ -61,6 +62,7 @@ export default function AgentSettingsPanel({
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [sms, setSms] = useState<SmsState | null>(null);
+  const [telegram, setTelegram] = useState<TelegramState | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -82,6 +84,10 @@ export default function AgentSettingsPanel({
       .then((res) => (res.ok ? (res.json() as Promise<SmsState>) : null))
       .then(setSms)
       .catch(() => setSms(null));
+    fetch("/api/notifications/telegram", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<TelegramState>) : null))
+      .then(setTelegram)
+      .catch(() => setTelegram(null));
   }, [load]);
 
   useEffect(() => {
@@ -322,7 +328,26 @@ export default function AgentSettingsPanel({
                   />
                 </label>
               ))}
-              {sms?.configured && (
+              {telegram?.configured && (
+                <label
+                  className={`flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 ${
+                    telegram.linked ? "cursor-pointer" : "opacity-60"
+                  }`}
+                >
+                  <span className="text-sm text-[var(--ink-emphasis)]">
+                    {copy.notifyTelegram}
+                    {!telegram.linked && <span className="block text-xs text-[var(--ink-faint)]">{copy.tgNeedsLink}</span>}
+                  </span>
+                  <input
+                    type="checkbox"
+                    disabled={!telegram.linked}
+                    checked={draft.notifyTelegram && telegram.linked}
+                    onChange={(e) => setDraft({ ...draft, notifyTelegram: e.target.checked })}
+                    className="h-4 w-4 accent-brand-500"
+                  />
+                </label>
+              )}
+              {sms?.configured ? (
                 <label
                   className={`flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 ${
                     sms.phone ? "cursor-pointer" : "opacity-60"
@@ -340,8 +365,16 @@ export default function AgentSettingsPanel({
                     className="h-4 w-4 accent-brand-500"
                   />
                 </label>
+              ) : (
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 opacity-60">
+                  <span className="text-sm text-[var(--ink-emphasis)]">{copy.notifySms}</span>
+                  <span className="rounded-full surface-tint-soft px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+                    {copy.comingSoon}
+                  </span>
+                </div>
               )}
             </div>
+            {telegram?.configured && <TelegramField state={telegram} onChange={setTelegram} />}
             {sms && <SmsPhoneField sms={sms} onChange={setSms} />}
 
             <div className="mt-5 flex justify-end">
@@ -492,6 +525,97 @@ function SmsPhoneField({ sms, onChange }: { sms: SmsState; onChange: (next: SmsS
       {error && (
         <p role="alert" className="mt-2 text-xs text-red-400">
           {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Chat Telegram per gli avvisi, unica per l'account. "Collega" apre il bot
+ * con un link firmato; premuto Avvia, il webhook collega la chat e qui un
+ * controllo periodico se ne accorge da solo.
+ */
+function TelegramField({ state, onChange }: { state: TelegramState; onChange: (next: TelegramState) => void }) {
+  const { locale } = useLanguage();
+  const copy = agentSettingsCopy(locale);
+  const [waiting, setWaiting] = useState(false);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (!waiting || state.linked) return;
+    let tries = 0;
+    const id = window.setInterval(async () => {
+      tries += 1;
+      const res = await fetch("/api/notifications/telegram", { cache: "no-store" }).catch(() => null);
+      const next = res?.ok ? ((await res.json()) as TelegramState) : null;
+      if (next?.linked) onChange(next);
+      // 15 minuti, come la validità del link.
+      if (next?.linked || tries >= 300) {
+        window.clearInterval(id);
+        setWaiting(false);
+      }
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [waiting, state.linked, onChange]);
+
+  async function connect() {
+    setError(false);
+    // Finestra aperta subito, dentro il clic: dopo l'await il browser la bloccherebbe.
+    const tab = window.open("", "_blank");
+    const res = await fetch("/api/notifications/telegram", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ locale }),
+    }).catch(() => null);
+    const json = res?.ok ? ((await res.json()) as { url?: string }) : null;
+    if (!json?.url) {
+      tab?.close();
+      setError(true);
+      return;
+    }
+    if (tab) tab.location.href = json.url;
+    else window.location.href = json.url;
+    setWaiting(true);
+  }
+
+  async function disconnect() {
+    const res = await fetch("/api/notifications/telegram", { method: "DELETE" }).catch(() => null);
+    if (res?.ok) onChange({ ...state, linked: false });
+    else setError(true);
+  }
+
+  const button =
+    "shrink-0 rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover disabled:opacity-50";
+
+  return (
+    <div className="mt-4 rounded-xl border border-line px-3 py-3">
+      <p className="flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
+        <Send size={15} className="text-brand-400" /> {copy.tgTitle}
+      </p>
+      <p className="mt-1 text-xs text-[var(--ink-muted)]">{copy.tgHint}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {state.linked ? (
+          <>
+            <span className="me-auto flex items-center gap-1.5 text-sm font-semibold text-emerald-400">
+              <Check size={14} /> {copy.tgConnected}
+            </span>
+            <button type="button" className={button} onClick={() => void disconnect()}>
+              {copy.tgDisconnect}
+            </button>
+          </>
+        ) : (
+          <>
+            <button type="button" className={button} onClick={() => void connect()}>
+              {copy.tgConnect}
+            </button>
+            {waiting && <span className="text-xs text-[var(--ink-muted)]">{copy.tgWaiting}</span>}
+          </>
+        )}
+      </div>
+      {error && (
+        <p role="alert" className="mt-2 text-xs text-red-400">
+          {copy.error}
         </p>
       )}
     </div>

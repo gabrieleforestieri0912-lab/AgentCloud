@@ -32,6 +32,15 @@ export type AgentSettingsCopy = {
   notifyApprovals: string;
   notifyActions: string;
   notifySms: string;
+  comingSoon: string;
+  notifyTelegram: string;
+  tgNeedsLink: string;
+  tgTitle: string;
+  tgHint: string;
+  tgConnect: string;
+  tgWaiting: string;
+  tgConnected: string;
+  tgDisconnect: string;
   smsPhoneTitle: string;
   smsPhoneHint: string;
   smsPhonePlaceholder: string;
@@ -95,6 +104,15 @@ const it: AgentSettingsCopy = {
   notifyApprovals: "Quando chiede un'approvazione (anche via email)",
   notifyActions: "Quando completa un'azione",
   notifySms: "Anche via SMS al mio telefono",
+  comingSoon: "Prossimamente",
+  notifyTelegram: "Anche su Telegram",
+  tgNeedsLink: "Collega Telegram qui sotto per attivarlo.",
+  tgTitle: "Telegram",
+  tgHint: "Gratis. Una sola chat per tutti gli agenti: ognuno sceglie qui sopra se scriverti.",
+  tgConnect: "Collega Telegram",
+  tgWaiting: "Nel bot premi «Avvia», poi torna qui: il collegamento si completa da solo.",
+  tgConnected: "Telegram collegato",
+  tgDisconnect: "Scollega",
   smsPhoneTitle: "Telefono per gli SMS",
   smsPhoneHint: "Un solo numero per tutti gli agenti. Ogni agente sceglie qui sopra se scriverti.",
   smsPhonePlaceholder: "+39 333 123 4567",
@@ -158,6 +176,15 @@ const en: AgentSettingsCopy = {
   notifyApprovals: "When it asks for an approval (also by email)",
   notifyActions: "When it completes an action",
   notifySms: "Also by text message to my phone",
+  comingSoon: "Coming soon",
+  notifyTelegram: "Also on Telegram",
+  tgNeedsLink: "Connect Telegram below to turn this on.",
+  tgTitle: "Telegram",
+  tgHint: "Free. One chat for all your agents: each one chooses above whether to message you.",
+  tgConnect: "Connect Telegram",
+  tgWaiting: "In the bot, press “Start”, then come back here: it connects on its own.",
+  tgConnected: "Telegram connected",
+  tgDisconnect: "Disconnect",
   smsPhoneTitle: "Phone for text messages",
   smsPhoneHint: "One number for all your agents. Each agent chooses above whether to text you.",
   smsPhonePlaceholder: "+1 555 123 4567",
@@ -221,6 +248,15 @@ const es: AgentSettingsCopy = {
   notifyApprovals: "Cuando pide una aprobación (también por correo)",
   notifyActions: "Cuando completa una acción",
   notifySms: "También por SMS a mi teléfono",
+  comingSoon: "Próximamente",
+  notifyTelegram: "También en Telegram",
+  tgNeedsLink: "Conecta Telegram abajo para activarlo.",
+  tgTitle: "Telegram",
+  tgHint: "Gratis. Un solo chat para todos los agentes: cada uno elige arriba si escribirte.",
+  tgConnect: "Conectar Telegram",
+  tgWaiting: "En el bot pulsa «Iniciar» y vuelve aquí: se conecta solo.",
+  tgConnected: "Telegram conectado",
+  tgDisconnect: "Desconectar",
   smsPhoneTitle: "Teléfono para los SMS",
   smsPhoneHint: "Un solo número para todos los agentes. Cada agente elige arriba si escribirte.",
   smsPhonePlaceholder: "+34 612 345 678",
@@ -284,6 +320,15 @@ const de: AgentSettingsCopy = {
   notifyApprovals: "Wenn er eine Freigabe anfragt (auch per E-Mail)",
   notifyActions: "Wenn er eine Aktion abschließt",
   notifySms: "Auch per SMS an mein Telefon",
+  comingSoon: "Demnächst",
+  notifyTelegram: "Auch über Telegram",
+  tgNeedsLink: "Verbinde Telegram unten, um das zu aktivieren.",
+  tgTitle: "Telegram",
+  tgHint: "Kostenlos. Ein Chat für alle Agenten: Jeder entscheidet oben, ob er dir schreibt.",
+  tgConnect: "Telegram verbinden",
+  tgWaiting: "Drück im Bot auf „Starten“ und komm dann zurück: Die Verbindung klappt von selbst.",
+  tgConnected: "Telegram verbunden",
+  tgDisconnect: "Trennen",
   smsPhoneTitle: "Telefon für SMS",
   smsPhoneHint: "Eine Nummer für alle Agenten. Jeder Agent entscheidet oben, ob er dir schreibt.",
   smsPhonePlaceholder: "+49 151 2345 6789",
@@ -347,6 +392,15 @@ const fr: AgentSettingsCopy = {
   notifyApprovals: "Quand il demande une approbation (aussi par e-mail)",
   notifyActions: "Quand il termine une action",
   notifySms: "Aussi par SMS sur mon téléphone",
+  comingSoon: "Bientôt",
+  notifyTelegram: "Aussi sur Telegram",
+  tgNeedsLink: "Connecte Telegram ci-dessous pour l'activer.",
+  tgTitle: "Telegram",
+  tgHint: "Gratuit. Un seul chat pour tous les agents : chacun choisit ci-dessus s'il t'écrit.",
+  tgConnect: "Connecter Telegram",
+  tgWaiting: "Dans le bot, appuie sur « Démarrer », puis reviens ici : la connexion se fait toute seule.",
+  tgConnected: "Telegram connecté",
+  tgDisconnect: "Déconnecter",
   smsPhoneTitle: "Téléphone pour les SMS",
   smsPhoneHint: "Un seul numéro pour tous les agents. Chaque agent choisit ci-dessus s'il t'écrit.",
   smsPhonePlaceholder: "+33 6 12 34 56 78",
