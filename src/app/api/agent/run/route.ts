@@ -684,33 +684,48 @@ export async function POST(req: Request) {
         // termine, che guarda lo scambio completo (domande + risposte).
         const assistantAnswers: string[] = [];
 
+        // Modalità Crea: modello dedicato opzionale (id xKiro, es. anthropic/claude-sonnet-5).
+        let createModel = isCreateMode ? process.env.CREATE_LLM_MODEL?.trim() || undefined : undefined;
+
         while (iterations < MAX_ITERATIONS) {
           iterations++;
 
-          const response = await provider.chat(
-            {
-              // Modalità Crea: modello dedicato opzionale (id xKiro, es. anthropic/claude-sonnet-5).
-              model: (isCreateMode && process.env.CREATE_LLM_MODEL?.trim()) || config.model,
-              // Il system prompt dell'agente è in inglese e non parla di lingua:
-              // la direttiva (lingua del messaggio, altrimenti lingua della
-              // piattaforma) è quella condivisa, uguale per tutti gli agenti.
-              // Direttive condivise e ordine sono definiti una volta sola in
-              // lib/agents/system-prompt.ts, così route e test usano lo stesso
-              // prompt (connect guidance, formato, identità, consegna, lingua).
-              system: buildAgentSystemPrompt(config.systemPrompt, effectiveReplyLocale, undefined, skillsIndex) +
-                (toneBlock ? `\n\n${toneBlock}` : "") +
-                (repoContext ? `\n\n${repoContext}` : "") +
-                (folderContext ? `\n\n${folderContext}` : "") +
-                (memoryBlock ? `\n\n${memoryBlock}` : "") +
-                (summaryBlock ? `\n\n${summaryBlock}` : "") +
-                (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : ""),
-              messages: conversationMessages,
-              tools: enabledTools,
-              maxTokens: MAX_TOKENS,
-              reasoningEffort: selectedReasoningEffort,
-            },
-            (delta) => emitter.push(delta),
-          );
+          const chatParams: Parameters<typeof provider.chat>[0] = {
+            model: createModel || config.model,
+            // Il system prompt dell'agente è in inglese e non parla di lingua:
+            // la direttiva (lingua del messaggio, altrimenti lingua della
+            // piattaforma) è quella condivisa, uguale per tutti gli agenti.
+            // Direttive condivise e ordine sono definiti una volta sola in
+            // lib/agents/system-prompt.ts, così route e test usano lo stesso
+            // prompt (connect guidance, formato, identità, consegna, lingua).
+            system: buildAgentSystemPrompt(config.systemPrompt, effectiveReplyLocale, undefined, skillsIndex) +
+              (toneBlock ? `\n\n${toneBlock}` : "") +
+              (repoContext ? `\n\n${repoContext}` : "") +
+              (folderContext ? `\n\n${folderContext}` : "") +
+              (memoryBlock ? `\n\n${memoryBlock}` : "") +
+              (summaryBlock ? `\n\n${summaryBlock}` : "") +
+              (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : ""),
+            messages: conversationMessages,
+            tools: enabledTools,
+            maxTokens: MAX_TOKENS,
+            reasoningEffort: selectedReasoningEffort,
+          };
+          let streamed = false;
+          const onDelta = (delta: string) => {
+            streamed = true;
+            emitter.push(delta);
+          };
+          let response: Awaited<ReturnType<typeof provider.chat>>;
+          try {
+            response = await provider.chat(chatParams, onDelta);
+          } catch (error) {
+            // Modello dedicato non disponibile sul gateway: si ripiega su quello
+            // dell'agente, purché l'utente non abbia già visto testo.
+            if (!createModel || streamed) throw error;
+            console.error(`[create] model ${createModel} failed, falling back to the agent model`);
+            createModel = undefined;
+            response = await provider.chat({ ...chatParams, model: config.model }, onDelta);
+          }
 
           inputTokens += response.usage.inputTokens;
           outputTokens += response.usage.outputTokens;
