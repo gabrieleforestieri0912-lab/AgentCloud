@@ -238,7 +238,7 @@ export default function ChatComposer({
  placeholder={dict.chat.placeholder}
  rows={1}
  wrapperClassName="min-w-0 flex-1"
- className="py-1.5 leading-6 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+ className="no-focus-ring py-1.5 leading-6 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
  style={{ fieldSizing: "content", minHeight: compact ? "36px" : "60px", maxHeight: "180px" } as React.CSSProperties}
  />
  {isTyping ? (
