@@ -107,6 +107,10 @@ export const PUBLIC_PATHS = [
   "/api/billing/notify-expiring",
   // Cron email di benvenuto/promemoria: stesso schema, Bearer $CRON_SECRET nell'handler.
   "/api/cron/lifecycle-emails",
+  // Cron refresh token dei connettori (Vercel Cron): stesso schema, Bearer
+  // $CRON_SECRET nell'handler. Senza questa voce il proxy rispondeva 401 e il
+  // cron non arrivava mai alla route.
+  "/api/cron/refresh-connectors",
   // Worker della coda agenti (Fase 2): stesso schema del cron qui sopra,
   // autenticato dall'header `Bearer $CRON_SECRET` / `$ADMIN_API_TOKEN`.
   // Prefisso esatto: NON apre le altre rotte sotto `/api/agents/...`.
