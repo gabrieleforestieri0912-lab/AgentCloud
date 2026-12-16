@@ -566,4 +566,16 @@ export const AGENT_LOCALIZATIONS_FR: Record<string, AgentLocalization> = {
       "Livre le rapport",
     ],
   },
+  "web-store-architect": {
+    name: "Architecte Web & Boutique",
+    shortName: "Web Architect",
+    category: "Design et contenu",
+    description:
+      "Construit votre landing page ou votre boutique à partir de votre brief : mise en page moderne, textes écrits pour vos clients, paiement et collecte de contacts déjà branchés.",
+    longDescription:
+      "L'Architecte Web & Boutique transforme le brief du projet et votre kit de marque en un site qui convertit. Il compose les pages à partir d'une bibliothèque de sections soignées (hero, bénéfices, avis, produits, FAQ, collecte de contacts), rédige les textes pour votre client cible et applique votre palette et votre ton. Le paiement passe par Shopify, WooCommerce ou un lien de paiement, et les nouveaux contacts arrivent directement aux autres agents du projet. Demandez des modifications dans le chat et exportez le site quand vous voulez.",
+    industry: "Marques, boutiques et entreprises de services qui ont besoin d'un site qui vend",
+    tasks: ["Landing pages et boutiques créées depuis votre brief", "Textes pour le hero, les bénéfices, les fiches produit et la FAQ", "Paiement et collecte de contacts reliés au projet", "Modifications dans le chat, chaque version conservée"],
+    workflow: ["Décrivez le projet ou partez de votre brief", "L'agent propose structure, textes et style", "Demandez des modifications et comparez les versions", "Exportez ou publiez le site"],
+  },
 };

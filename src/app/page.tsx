@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
+import HomeHero from "@/components/HomeHero";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import CoreAgentsSection from "@/components/CoreAgentsSection";
@@ -14,7 +14,7 @@ export default function Home() {
     <div className="landing-page relative flex min-h-dvh flex-col overflow-x-clip surface-base">
       <main id="main-content" className="relative z-content">
         <Navbar />
-        <HeroSection />
+        <HomeHero />
         <HowItWorksSection />
         <CapabilitiesSection />
         <CoreAgentsSection />

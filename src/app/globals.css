@@ -2693,3 +2693,8 @@ html.light .landing-page :is(input, textarea):focus {
     padding-inline: 0;
   }
 }
+
+/* Command Center (anteprima): i chip del team entrano uno alla volta mentre si scrive il brief. */
+@keyframes cc-chip { from { opacity: 0; transform: translateY(3px) scale(.96); } to { opacity: 1; transform: none; } }
+.cc-chip { animation: cc-chip .22s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .cc-chip { animation: none; } }

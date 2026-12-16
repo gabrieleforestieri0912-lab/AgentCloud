@@ -567,4 +567,16 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
       "Bericht liefern",
     ],
   },
+  "web-store-architect": {
+    name: "Web- & Store-Architekt",
+    shortName: "Web Architect",
+    category: "Design & Inhalte",
+    description:
+      "Baut deine Landingpage oder deinen Shop aus deinem Briefing: modernes Layout, Texte für deine Kunden, Checkout und Lead-Erfassung bereits verbunden.",
+    longDescription:
+      "Der Web- & Store-Architekt macht aus deinem Projekt-Briefing und deinem Brand-Kit eine Website, die verkauft. Er setzt die Seiten aus einer kuratierten Bibliothek von Abschnitten zusammen (Hero, Vorteile, Bewertungen, Produkte, FAQ, Lead-Erfassung), schreibt die Texte für deine Zielkunden und übernimmt Farben und Tonalität. Der Checkout läuft über Shopify, WooCommerce oder einen Zahlungslink, neue Leads gehen direkt an die anderen Agenten des Projekts. Änderungen wünschst du dir im Chat, exportieren kannst du jederzeit.",
+    industry: "Marken, Shops und Dienstleister, die eine Website brauchen, die verkauft",
+    tasks: ["Landingpages und Shops aus deinem Briefing", "Texte für Hero, Vorteile, Produktseiten und FAQ", "Checkout und Lead-Erfassung mit dem Projekt verbunden", "Änderungen im Chat, jede Version bleibt gespeichert"],
+    workflow: ["Beschreibe das Projekt oder starte mit deinem Briefing", "Der Agent schlägt Struktur, Texte und Stil vor", "Wünsch dir Änderungen im Chat und vergleiche Versionen", "Exportiere oder veröffentliche die Website"],
+  },
 };
