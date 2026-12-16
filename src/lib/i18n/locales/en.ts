@@ -267,7 +267,7 @@ howItWorks: {
     steps: [
       {
         title: "Pick an agent",
-        desc: "{count} agents included in your plan. Start with abandoned carts, orders and customer support: guided setup, no code.",
+        desc: "{count} agents included in your plan, for customers, sales, marketing and operations: guided setup, no code.",
       },
       {
         title: "Connect your tools",
@@ -668,20 +668,20 @@ viewAllLink: "View all →",
   cta: {
     title: "Your agents are ready. Are you?",
     inputLabel: "Describe what you want to automate",
-    placeholder: "Ask an agent to recover this week's abandoned carts…",
+    placeholder: "Ask an agent to answer today's customer emails…",
     send: "Send",
     note: "14 days free, no card required.",
     browse: "Browse agents",
   },
 
   capabilities: {
-    title: "Everything your store needs, run by agents.",
+    title: "Everything your business needs, run by agents.",
     gridLabel: "Apps you connect to AgentCloud",
     items: [
-      { title: "Abandoned carts, recovered", desc: "Finds checkouts left halfway on Shopify or WooCommerce, creates a personal discount code and drafts the recovery email." },
-      { title: "Customer support, day and night", desc: "Sorts your email, drafts replies about orders, returns and shipping, and hands you only what needs a person." },
-      { title: "Orders and shipping under control", desc: "Reads the status and tracking of every order, flags the late ones and drafts updates for your customers." },
-      { title: "Nothing goes out without your OK", desc: "Every email or store change waits for your approval. Once you trust the agent, you give it more autonomy." },
+      { title: "Customers looked after, day and night", desc: "Sorts your email and messages, drafts replies in your brand's voice, and hands you only what needs a person." },
+      { title: "New leads, never lost", desc: "Collects requests from your website and forms, qualifies them and drafts quotes and follow-ups." },
+      { title: "Sales, orders and bookings", desc: "Recovers abandoned carts on Shopify or WooCommerce, tracks orders and manages appointments in your calendar." },
+      { title: "Nothing goes out without your OK", desc: "Every email or change waits for your approval. Once you trust the agent, you give it more autonomy." },
       { title: "Works with the apps you use", desc: "{count} integrations you connect in 2 clicks, from Shopify and Google Workspace to Slack, Notion and HubSpot." },
       { title: "Your data stays yours", desc: "Encrypted tokens, keys only on our servers. Export or delete your data whenever you want." },
     ],
@@ -712,22 +712,22 @@ viewAllLink: "View all →",
         a: "Cancel anytime in one click from your dashboard—your plan stays active until the end of the billing period. Refunds follow our Refund Policy (/refunds) for billing errors or service defects.",
       },
       {
-        q: "Which stores are supported today?",
-        a: "Today our e-commerce agents support Shopify and WooCommerce, plus 21 more connectable tools (23 in total) including Gmail, Google Sheets, Mailchimp, HubSpot, and Slack. See the live status on /integrations.",
+        q: "Which tools does it work with today?",
+        a: "Shopify and WooCommerce for online stores, plus 21 more connectable tools (23 in total) including Gmail, Google Sheets, Mailchimp, HubSpot, and Slack. See the live status on /integrations.",
       },
     ],
     items: [
       {
         q: "What is AgentCloud?",
-        a: "AgentCloud is an AI agent platform with pre-built agents that automate customer support, order tracking, abandoned cart recovery, and daily operations across the tools you already use—no coding required.",
+        a: "AgentCloud is an AI agent platform with pre-built agents that run your business: customer support, leads, sales, orders, bookings and marketing, across the tools you already use, with no coding required.",
       },
       {
         q: "Who is AgentCloud for?",
-        a: "It is built for e-commerce stores, founders, and operations teams who want to automate daily workflows without hiring developers or building from scratch.",
+        a: "Anyone running a business, of any kind: online stores, professional practices, agencies, local businesses, founders and teams who want to automate daily work without hiring developers.",
       },
       {
         q: "How long does setup take?",
-        a: "You connect your store in about 5 minutes and the agent works right away. A few clicks, no coding required.",
+        a: "You connect your tools in about 5 minutes and the agent works right away. A few clicks, no coding required.",
       },
       {
         q: "Where is data stored and are you GDPR compliant?",

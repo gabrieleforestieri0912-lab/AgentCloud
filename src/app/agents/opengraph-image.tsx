@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage("Agenti AI per il tuo store", "Carrelli abbandonati, ordini e assistenza clienti.");
+  return ogImage("Agenti AI per il tuo business", "Assistenza clienti, contatti, vendite, ordini e marketing.");
 }

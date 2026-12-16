@@ -268,7 +268,7 @@ howItWorks: {
     steps: [
       {
         title: "Scegli l’agente",
-        desc: "{count} agenti inclusi nel tuo piano. Parti da carrelli abbandonati, ordini e assistenza clienti: configurazione guidata, senza codice.",
+        desc: "{count} agenti inclusi nel tuo piano, per clienti, vendite, marketing e operatività: configurazione guidata, senza codice.",
       },
       {
         title: "Collega i tuoi strumenti",
@@ -708,20 +708,20 @@ previewMeta: "{count} agenti • {cats} categorie • da {price}/mese",
   cta: {
     title: "I tuoi agenti sono pronti. E tu?",
     inputLabel: "Scrivi cosa vuoi automatizzare",
-    placeholder: "Chiedi a un agente di recuperare i carrelli abbandonati di questa settimana…",
+    placeholder: "Chiedi a un agente di rispondere alle email dei clienti di oggi…",
     send: "Invia",
     note: "14 giorni gratis, senza carta.",
     browse: "Sfoglia gli agenti",
   },
 
   capabilities: {
-    title: "Tutto ciò che serve al tuo store, gestito dagli agenti.",
+    title: "Tutto ciò che serve al tuo business, gestito dagli agenti.",
     gridLabel: "Le app che colleghi ad AgentCloud",
     items: [
-      { title: "Carrelli abbandonati, recuperati", desc: "Trova i checkout lasciati a metà su Shopify o WooCommerce, crea un codice sconto personale e prepara l'email di recupero." },
-      { title: "Assistenza clienti, giorno e notte", desc: "Smista le email, prepara le risposte su ordini, resi e spedizioni e passa a te solo ciò che richiede una persona." },
-      { title: "Ordini e spedizioni sotto controllo", desc: "Legge stato e tracking di ogni ordine, segnala quelli in ritardo e prepara gli aggiornamenti per i clienti." },
-      { title: "Niente parte senza il tuo OK", desc: "Ogni email o modifica allo store aspetta la tua approvazione. Quando ti fidi, lasci all'agente più autonomia." },
+      { title: "Clienti seguiti, giorno e notte", desc: "Smista email e messaggi, prepara le risposte con il tono del tuo brand e passa a te solo ciò che richiede una persona." },
+      { title: "Nuovi contatti, mai persi", desc: "Raccoglie le richieste dal sito e dai moduli, le qualifica e prepara preventivi e follow-up." },
+      { title: "Vendite, ordini e appuntamenti", desc: "Recupera i carrelli abbandonati su Shopify o WooCommerce, segue gli ordini e gestisce le prenotazioni in agenda." },
+      { title: "Niente parte senza il tuo OK", desc: "Ogni email o modifica aspetta la tua approvazione. Quando ti fidi, lasci all'agente più autonomia." },
       { title: "Funziona con le app che usi", desc: "{count} integrazioni che colleghi in 2 click, da Shopify e Google Workspace a Slack, Notion e HubSpot." },
       { title: "I tuoi dati restano tuoi", desc: "Token cifrati e chiavi solo sui nostri server. Puoi esportare o cancellare i tuoi dati quando vuoi." },
     ],
@@ -752,22 +752,22 @@ previewMeta: "{count} agenti • {cats} categorie • da {price}/mese",
         a: "Puoi disdire in qualsiasi momento dal dashboard in un click: il piano resta attivo fino a fine periodo. I rimborsi seguono la Politica di rimborso (/refunds) per addebiti errati o malfunzionamenti.",
       },
       {
-        q: "Su quali negozi funziona oggi?",
-        a: "Oggi gli agenti e-commerce supportano Shopify e WooCommerce, più altri 21 strumenti collegabili (23 in tutto) come Gmail, Google Sheets, Mailchimp, HubSpot e Slack. Vedi lo stato aggiornato su /integrations.",
+        q: "Con quali strumenti funziona oggi?",
+        a: "Con Shopify e WooCommerce per i negozi online, più altri 21 strumenti collegabili (23 in tutto) come Gmail, Google Sheets, Mailchimp, HubSpot e Slack. Vedi lo stato aggiornato su /integrations.",
       },
     ],
     items: [
       {
         q: "Cos'è AgentCloud?",
-        a: "AgentCloud è una piattaforma di agenti AI preconfigurati per automatizzare supporto clienti, ordini, carrelli abbandonati e attività operative sugli strumenti che già usi, senza scrivere codice.",
+        a: "AgentCloud è una piattaforma di agenti AI preconfigurati che fanno girare il tuo business: assistenza clienti, contatti, vendite, ordini, appuntamenti e marketing, sugli strumenti che già usi e senza scrivere codice.",
       },
       {
         q: "A chi è rivolto AgentCloud?",
-        a: "È pensato per store e-commerce, founder e team operations che vogliono automatizzare i processi quotidiani senza assumere sviluppatori o costruire flussi da zero.",
+        a: "A chi ha un'attività, di qualunque tipo: negozi online, studi professionali, agenzie, attività locali, founder e team che vogliono automatizzare il lavoro di ogni giorno senza assumere sviluppatori.",
       },
       {
         q: "Quanto tempo richiede la configurazione?",
-        a: "Colleghi il tuo store in circa 5 minuti e l'agente è subito operativo. Bastano pochi click, senza competenze di programmazione.",
+        a: "Colleghi i tuoi strumenti in circa 5 minuti e l'agente è subito operativo. Bastano pochi click, senza competenze di programmazione.",
       },
       {
         q: "Dove vengono conservati i dati e siete conformi al GDPR?",

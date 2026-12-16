@@ -268,7 +268,7 @@ howItWorks: {
     steps: [
       {
         title: "Agent auswählen",
-        desc: "{count} Agenten in deinem Tarif enthalten. Starte mit abgebrochenen Warenkörben, Bestellungen und Kundenservice: geführte Einrichtung, ohne Code.",
+        desc: "{count} Agenten in deinem Tarif enthalten, für Kunden, Vertrieb, Marketing und Abläufe: geführte Einrichtung, ohne Code.",
       },
       {
         title: "Tools verbinden",
@@ -669,20 +669,20 @@ viewAllLink: "Alle ansehen →",
   cta: {
     title: "Deine Agenten sind bereit. Und du?",
     inputLabel: "Beschreibe, was du automatisieren willst",
-    placeholder: "Bitte einen Agenten, die abgebrochenen Warenkörbe dieser Woche zurückzuholen…",
+    placeholder: "Bitte einen Agenten, die Kunden-E-Mails von heute zu beantworten…",
     send: "Senden",
     note: "14 Tage kostenlos, ohne Karte.",
     browse: "Agenten ansehen",
   },
 
   capabilities: {
-    title: "Alles, was dein Shop braucht, erledigt von Agenten.",
+    title: "Alles, was dein Business braucht, erledigt von Agenten.",
     gridLabel: "Apps, die du mit AgentCloud verbindest",
     items: [
-      { title: "Abgebrochene Warenkörbe, zurückgeholt", desc: "Findet halb abgeschlossene Checkouts in Shopify oder WooCommerce, erstellt einen persönlichen Rabattcode und entwirft die Erinnerungs-E-Mail." },
-      { title: "Kundenservice, Tag und Nacht", desc: "Sortiert E-Mails, entwirft Antworten zu Bestellungen, Retouren und Versand und gibt dir nur, was ein Mensch klären muss." },
-      { title: "Bestellungen und Versand im Griff", desc: "Liest Status und Tracking jeder Bestellung, markiert verspätete und entwirft Updates für deine Kunden." },
-      { title: "Nichts geht raus ohne dein OK", desc: "Jede E-Mail und jede Änderung am Shop wartet auf deine Freigabe. Wenn du vertraust, gibst du dem Agenten mehr Freiraum." },
+      { title: "Kunden betreut, Tag und Nacht", desc: "Sortiert E-Mails und Nachrichten, entwirft Antworten im Ton deiner Marke und gibt dir nur, was ein Mensch klären muss." },
+      { title: "Neue Kontakte, nie verloren", desc: "Sammelt Anfragen von Website und Formularen, qualifiziert sie und entwirft Angebote und Follow-ups." },
+      { title: "Verkäufe, Bestellungen und Termine", desc: "Holt abgebrochene Warenkörbe in Shopify oder WooCommerce zurück, verfolgt Bestellungen und verwaltet Termine im Kalender." },
+      { title: "Nichts geht raus ohne dein OK", desc: "Jede E-Mail und jede Änderung wartet auf deine Freigabe. Wenn du vertraust, gibst du dem Agenten mehr Freiraum." },
       { title: "Funktioniert mit deinen Apps", desc: "{count} Integrationen, die du mit 2 Klicks verbindest, von Shopify und Google Workspace bis Slack, Notion und HubSpot." },
       { title: "Deine Daten bleiben deine", desc: "Verschlüsselte Tokens, Schlüssel nur auf unseren Servern. Exportiere oder lösche deine Daten, wann du willst." },
     ],
@@ -713,22 +713,22 @@ viewAllLink: "Alle ansehen →",
         a: "Du kannst jederzeit mit einem Klick im Dashboard kündigen – dein Plan bleibt bis zum Ende des Zeitraums aktiv. Erstattungen folgen unserer Rückerstattungsrichtlinie (/refunds) bei Fehlabbuchungen oder Störungen.",
       },
       {
-        q: "Welche Shops werden heute unterstützt?",
-        a: "Aktuell unterstützen unsere E-Commerce-Agenten Shopify und WooCommerce plus 21 weitere verbindbare Tools (23 insgesamt) wie Gmail, Google Sheets, Mailchimp, HubSpot und Slack. Den aktuellen Stand findest du unter /integrations.",
+        q: "Mit welchen Tools funktioniert es heute?",
+        a: "Mit Shopify und WooCommerce für Onlineshops plus 21 weiteren verbindbaren Tools (23 insgesamt) wie Gmail, Google Sheets, Mailchimp, HubSpot und Slack. Den aktuellen Stand findest du unter /integrations.",
       },
     ],
     items: [
       {
         q: "Was ist AgentCloud?",
-        a: "AgentCloud ist eine KI-Agenten-Plattform mit vorkonfigurierten Agenten für Kundensupport, Bestellstatus, Warenkorb-Wiederherstellung und tägliche Abläufe in deinen bestehenden Tools – ohne Programmierung.",
+        a: "AgentCloud ist eine KI-Agenten-Plattform mit vorkonfigurierten Agenten, die dein Business am Laufen halten: Kundenservice, Kontakte, Verkauf, Bestellungen, Termine und Marketing, in deinen bestehenden Tools und ohne Programmierung.",
       },
       {
         q: "Für wen ist AgentCloud gedacht?",
-        a: "Für E-Commerce-Shops, Gründer:innen und Operations-Teams, die wiederkehrende Abläufe automatisieren möchten, ohne Entwickler:innen einzustellen.",
+        a: "Für alle, die ein Business führen, egal welches: Onlineshops, Praxen und Kanzleien, Agenturen, lokale Betriebe, Gründer:innen und Teams, die ihre tägliche Arbeit automatisieren möchten, ohne Entwickler:innen einzustellen.",
       },
       {
         q: "Wie lange dauert die Einrichtung?",
-        a: "Du verbindest deinen Shop in etwa 5 Minuten und der Agent ist sofort einsatzbereit. Ein paar Klicks genügen, ganz ohne Programmierkenntnisse.",
+        a: "Du verbindest deine Tools in etwa 5 Minuten und der Agent ist sofort einsatzbereit. Ein paar Klicks genügen, ganz ohne Programmierkenntnisse.",
       },
       {
         q: "Wo werden Daten gespeichert und seid ihr DSGVO-konform?",

@@ -11,7 +11,7 @@ import { OwnedProvider } from "./OwnedProvider";
 
 const CORE_AGENT_SLUGS = [
   "support-agent",
-  "order-shipping-manager",
+  "lead-capture",
   "cart-recovery-agent",
 ];
 
@@ -25,13 +25,13 @@ export default function CoreAgentsSection() {
 
   const title =
     locale === "it"
-      ? "I 3 agenti per il tuo store"
-      : "The 3 agents for your store";
+      ? "3 agenti per iniziare"
+      : "3 agents to get started";
 
   const subtitle =
     locale === "it"
-      ? "Supporto clienti, ordini e carrelli abbandonati. Gli agenti sono inclusi nel piano: Basic ne comprende 3 a scelta, Pro e Max tutti. Li provi gratis per 14 giorni, senza carta."
-      : "Customer support, orders and abandoned carts. Agents are included in your plan: Basic covers any 3, Pro and Max cover them all. Try them free for 14 days, no card needed.";
+      ? "Clienti seguiti, nuovi contatti, vendite recuperate. Gli agenti sono inclusi nel piano: Basic ne comprende 3 a scelta, Pro e Max tutti. Li provi gratis per 14 giorni, senza carta."
+      : "Customers looked after, new leads, recovered sales. Agents are included in your plan: Basic covers any 3, Pro and Max cover them all. Try them free for 14 days, no card needed.";
 
   const moreLabel =
     locale === "it" ? "Tutti gli agenti" : "All agents";

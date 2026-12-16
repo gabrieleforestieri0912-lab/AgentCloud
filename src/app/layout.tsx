@@ -46,29 +46,29 @@ const BASE_URL = getSiteUrl();
 
 const META: Record<Locale, { title: string; description: string }> = {
  it: {
- title: "AgentCloud | Agenti AI per negozi Shopify e WooCommerce",
+ title: "AgentCloud | Agenti AI per il tuo business",
  description:
- "Recupera i carrelli abbandonati del tuo store in automatico. Agenti AI per Shopify e WooCommerce che rispondono ai clienti e seguono gli ordini. 14 giorni gratis.",
+ "Fai girare il tuo business con agenti AI: assistenza clienti, contatti, vendite, ordini, appuntamenti e marketing, sugli strumenti che già usi. Tu approvi, loro eseguono. 14 giorni gratis.",
  },
  en: {
- title: "AgentCloud | AI agents for Shopify and WooCommerce stores",
+ title: "AgentCloud | AI agents for your business",
  description:
- "Recover your store's abandoned carts automatically. AI agents for Shopify and WooCommerce that answer customers and track orders. 14 days free.",
+ "Run your business with AI agents: customer support, leads, sales, orders, bookings and marketing, on the tools you already use. You approve, they do the work. 14 days free.",
  },
  es: {
- title: "AgentCloud | Agentes IA para tiendas Shopify y WooCommerce",
+ title: "AgentCloud | Agentes IA para tu negocio",
  description:
- "Recupera los carritos abandonados de tu tienda en automático. Agentes IA para Shopify y WooCommerce que responden a los clientes y siguen los pedidos. 14 días gratis.",
+ "Haz funcionar tu negocio con agentes IA: atención al cliente, contactos, ventas, pedidos, citas y marketing, con las herramientas que ya usas. Tú apruebas, ellos ejecutan. 14 días gratis.",
  },
  de: {
- title: "AgentCloud | KI-Agenten für Shopify- und WooCommerce-Shops",
+ title: "AgentCloud | KI-Agenten für dein Business",
  description:
- "Hol dir abgebrochene Warenkörbe automatisch zurück. KI-Agenten für Shopify und WooCommerce, die Kunden antworten und Bestellungen verfolgen. 14 Tage gratis.",
+ "Führe dein Business mit KI-Agenten: Kundenservice, Kontakte, Verkauf, Bestellungen, Termine und Marketing, in den Tools, die du schon nutzt. Du gibst frei, sie erledigen es. 14 Tage gratis.",
  },
  fr: {
- title: "AgentCloud | Agents IA pour boutiques Shopify et WooCommerce",
+ title: "AgentCloud | Agents IA pour votre activité",
  description:
- "Récupérez automatiquement les paniers abandonnés de votre boutique. Des agents IA pour Shopify et WooCommerce qui répondent aux clients et suivent les commandes. 14 jours gratuits.",
+ "Faites tourner votre activité avec des agents IA : service client, contacts, ventes, commandes, rendez-vous et marketing, avec vos outils habituels. Vous validez, ils exécutent. 14 jours gratuits.",
  },
  zh: {
  title: "AgentCloud | 面向企业的 AI 智能体",

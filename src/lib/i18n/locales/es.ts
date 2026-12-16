@@ -268,7 +268,7 @@ howItWorks: {
     steps: [
       {
         title: "Elige el agente",
-        desc: "{count} agentes incluidos en tu plan. Empieza por carritos abandonados, pedidos y atención al cliente: configuración guiada, sin código.",
+        desc: "{count} agentes incluidos en tu plan, para clientes, ventas, marketing y operaciones: configuración guiada, sin código.",
       },
       {
         title: "Conecta tus herramientas",
@@ -669,20 +669,20 @@ viewAllLink: "Ver todos →",
   cta: {
     title: "Tus agentes están listos. ¿Y tú?",
     inputLabel: "Describe qué quieres automatizar",
-    placeholder: "Pide a un agente que recupere los carritos abandonados de esta semana…",
+    placeholder: "Pide a un agente que responda los emails de clientes de hoy…",
     send: "Enviar",
     note: "14 días gratis, sin tarjeta.",
     browse: "Ver los agentes",
   },
 
   capabilities: {
-    title: "Todo lo que tu tienda necesita, gestionado por agentes.",
+    title: "Todo lo que tu negocio necesita, gestionado por agentes.",
     gridLabel: "Las apps que conectas a AgentCloud",
     items: [
-      { title: "Carritos abandonados, recuperados", desc: "Encuentra los checkouts a medias en Shopify o WooCommerce, crea un código de descuento personal y prepara el email de recuperación." },
-      { title: "Atención al cliente, día y noche", desc: "Clasifica los emails, prepara respuestas sobre pedidos, devoluciones y envíos y te pasa solo lo que necesita a una persona." },
-      { title: "Pedidos y envíos bajo control", desc: "Lee el estado y el seguimiento de cada pedido, señala los retrasados y prepara las actualizaciones para tus clientes." },
-      { title: "Nada sale sin tu OK", desc: "Cada email o cambio en la tienda espera tu aprobación. Cuando confíes, das al agente más autonomía." },
+      { title: "Clientes atendidos, día y noche", desc: "Clasifica emails y mensajes, prepara respuestas con el tono de tu marca y te pasa solo lo que necesita a una persona." },
+      { title: "Nuevos contactos, nunca perdidos", desc: "Recoge las solicitudes de tu web y formularios, las cualifica y prepara presupuestos y seguimientos." },
+      { title: "Ventas, pedidos y citas", desc: "Recupera carritos abandonados en Shopify o WooCommerce, sigue los pedidos y gestiona las reservas en tu agenda." },
+      { title: "Nada sale sin tu OK", desc: "Cada email o cambio espera tu aprobación. Cuando confíes, das al agente más autonomía." },
       { title: "Funciona con las apps que usas", desc: "{count} integraciones que conectas en 2 clics, de Shopify y Google Workspace a Slack, Notion y HubSpot." },
       { title: "Tus datos siguen siendo tuyos", desc: "Tokens cifrados y claves solo en nuestros servidores. Exporta o borra tus datos cuando quieras." },
     ],
@@ -713,22 +713,22 @@ viewAllLink: "Ver todos →",
         a: "Cancela cuando quieras en un clic desde el dashboard: tu plan sigue activo hasta el final del periodo. Los reembolsos siguen la Política de reembolso (/refunds) por cobros erróneos o fallos del servicio.",
       },
       {
-        q: "¿Qué tiendas son compatibles hoy?",
-        a: "Hoy nuestros agentes de e-commerce funcionan con Shopify y WooCommerce, más otras 21 herramientas conectables (23 en total) como Gmail, Google Sheets, Mailchimp, HubSpot y Slack. Consulta /integrations.",
+        q: "¿Con qué herramientas funciona hoy?",
+        a: "Con Shopify y WooCommerce para tiendas online, más otras 21 herramientas conectables (23 en total) como Gmail, Google Sheets, Mailchimp, HubSpot y Slack. Consulta /integrations.",
       },
     ],
     items: [
       {
         q: "¿Qué es AgentCloud?",
-        a: "AgentCloud es una plataforma de agentes IA preconfigurados para automatizar soporte al cliente, pedidos, carritos abandonados y operaciones diarias con las herramientas que ya usas, sin programar.",
+        a: "AgentCloud es una plataforma de agentes IA preconfigurados que hacen funcionar tu negocio: atención al cliente, contactos, ventas, pedidos, citas y marketing, con las herramientas que ya usas y sin programar.",
       },
       {
         q: "¿A quién va dirigido AgentCloud?",
-        a: "Está pensado para tiendas e-commerce, fundadores y equipos de operaciones que quieren automatizar flujos diarios sin contratar desarrolladores.",
+        a: "A quien tiene un negocio, de cualquier tipo: tiendas online, despachos profesionales, agencias, negocios locales, fundadores y equipos que quieren automatizar el trabajo diario sin contratar desarrolladores.",
       },
       {
         q: "¿Cuánto tiempo requiere la configuración?",
-        a: "Conectas tu tienda en unos 5 minutos y el agente funciona al momento. Bastan pocos clics, sin conocimientos de programación.",
+        a: "Conectas tus herramientas en unos 5 minutos y el agente funciona al momento. Bastan pocos clics, sin conocimientos de programación.",
       },
       {
         q: "¿Dónde se almacenan los datos y cumplen con el RGPD?",
