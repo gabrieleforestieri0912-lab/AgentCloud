@@ -8,15 +8,19 @@
  * passo; sotto restano sempre in vista l'immagine del passo attivo, il suo
  * titolo e il suo testo.
  *
- * Le immagini si aggiungono senza toccare il codice: basta mettere i file in
- * `public/how-it-works/step-1.webp` … `step-4.webp` (uno per passo, nell'ordine
- * dei titoli). Finché il file manca, il riquadro mostra una miniatura di
- * interfaccia costruita qui sotto: la cornice non resta mai vuota.
+ * Ogni passo ha un breve video registrato in
+ * `public/how-it-works/<lingua>/step-1.mp4` … `step-4.mp4` (e `-mobile.mp4`,
+ * composti in quadrato per il telefono): parte da capo
+ * quando il passo diventa attivo e si ferma sull'ultimo fotogramma. Sotto il
+ * video resta la miniatura statica costruita qui sotto: la vede chi ha
+ * "riduci movimento" attivo e chiunque finché il video non è pronto.
  */
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useInView,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
 } from "framer-motion";
 import {
@@ -60,13 +64,9 @@ const PICK_SLUGS = [
   "support-agent",
 ];
 
-// Immagini dei passi: nomi fissi, così aggiungerle è un drop-in nel repo.
-const STEP_VISUALS = [
-  "/how-it-works/step-1.webp",
-  "/how-it-works/step-2.webp",
-  "/how-it-works/step-3.webp",
-  "/how-it-works/step-4.webp",
-];
+// Lingue con i video registrati; le altre usano quelli in inglese, come
+// `demoCopy` e i testi della sezione che ricadono sull'inglese.
+const VIDEO_LOCALES = ["it", "en", "es", "de", "fr"];
 
 export default function HowItWorksSection() {
   const { dict, locale } = useLanguage();
@@ -89,33 +89,25 @@ export default function HowItWorksSection() {
   });
 
   const [active, setActive] = useState(0);
-  // Le immagini dei passi arrivano da `public/how-it-works/`. Finché il file
-  // non esiste (o non ha finito di caricare) mostriamo la miniatura qui sotto:
-  // niente icona di immagine rotta, la cornice non resta mai vuota.
-  const [loadedVisuals, setLoadedVisuals] = useState<Record<number, boolean>>({});
+  const reduceMotion = useReducedMotion();
+  // I video si scaricano solo quando la sezione si avvicina allo schermo.
+  const nearView = useInView(trackRef, { once: true, margin: "600px 0px" });
+  const inView = useInView(trackRef);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const videoLang = VIDEO_LOCALES.includes(locale) ? locale : "en";
 
   useEffect(() => {
-    let cancelled = false;
-    const probes: HTMLImageElement[] = [];
-    for (let idx = 0; idx < total; idx += 1) {
-      const probe = new Image();
-      probe.onload = () => {
-        if (!cancelled) {
-          setLoadedVisuals((prev) =>
-            prev[idx] ? prev : { ...prev, [idx]: true },
-          );
-        }
-      };
-      probe.src = STEP_VISUALS[idx % STEP_VISUALS.length];
-      probes.push(probe);
-    }
-    return () => {
-      cancelled = true;
-      probes.forEach((probe) => {
-        probe.onload = null;
-      });
-    };
-  }, [total]);
+    videoRefs.current.forEach((video, idx) => {
+      if (!video) return;
+      if (idx === active && inView) {
+        video.currentTime = 0;
+        // play() può essere rifiutato (risparmio energetico): resta la miniatura.
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [active, inView, nearView]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     // I nodi sono posizionati a `idx / (total - 1)`: il passo cambia nel
@@ -215,7 +207,7 @@ export default function HowItWorksSection() {
 
             {/* Pannello: immagine, titolo e testo del passo attivo. */}
             <div className="mx-auto max-w-4xl">
-              <div className="relative h-[clamp(170px,30vh,400px)] w-full overflow-hidden rounded-2xl border border-line bg-[var(--surface-raised)] shadow-xl shadow-black/20">
+              <div className="relative aspect-square max-h-[calc(100dvh-20rem)] sm:aspect-[2/1] min-h-[170px] w-full overflow-hidden rounded-2xl border border-line bg-[var(--surface-raised)] shadow-xl shadow-black/20">
                 {hw.steps.map((s, idx) => (
                   <div
                     key={s.title}
@@ -230,15 +222,28 @@ export default function HowItWorksSection() {
                       result={hw.demoResult}
                       agents={pickAgents}
                     />
-                    {loadedVisuals[idx] && (
-                      // eslint-disable-next-line @next/next/no-img-element -- file aggiunti dall'utente in public/, non ottimizzabili a build time
-                      <img
-                        src={STEP_VISUALS[idx % STEP_VISUALS.length]}
-                        alt={s.title}
-                        loading="lazy"
-                        decoding="async"
+                    {nearView && !reduceMotion && (
+                      <video
+                        ref={(el) => {
+                          videoRefs.current[idx] = el;
+                        }}
+                        aria-hidden
+                        muted
+                        playsInline
+                        preload="auto"
                         className="absolute inset-0 h-full w-full object-cover"
-                      />
+                      >
+                        {/* Sotto `sm` il riquadro è quadrato: video composto per il telefono, testo leggibile. */}
+                        <source
+                          media="(min-width: 640px)"
+                          src={`/how-it-works/${videoLang}/step-${idx + 1}.mp4`}
+                          type="video/mp4"
+                        />
+                        <source
+                          src={`/how-it-works/${videoLang}/step-${idx + 1}-mobile.mp4`}
+                          type="video/mp4"
+                        />
+                      </video>
                     )}
                   </div>
                 ))}
