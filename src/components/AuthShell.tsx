@@ -41,7 +41,7 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
 export const authStyles = {
   title: "mb-10 text-[32px] font-semibold tracking-tight text-[#1c2333]",
   google:
-    "flex h-[54px] w-full items-center justify-center gap-3 rounded-xl bg-[#1f2128] px-4 text-[17px] font-medium text-white shadow-[0_6px_16px_rgba(15,22,35,0.18)] transition-colors hover:bg-[#2c2f38] active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2",
+    "flex h-[54px] w-full items-center justify-center gap-3 rounded-xl bg-[#1f2128] px-4 text-[17px] font-medium text-fixed-white shadow-[0_6px_16px_rgba(15,22,35,0.18)] transition-colors hover:bg-[#2c2f38] active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2",
   divider: "my-7 flex items-center gap-3 text-[15px] text-[#6b7280] before:h-px before:flex-1 before:bg-[#b8c4d6] after:h-px after:flex-1 after:bg-[#b8c4d6]",
   label: "mb-2 block text-[15px] font-medium text-[#374151]",
   input:

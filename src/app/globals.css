@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Il focus da tastiera di pulsanti e link riprende l'hover: ogni hover:
+   vale anche per :focus-visible, senza anelli azzurri. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &:focus-visible {
+    @slot;
+  }
+}
+
 @theme {
   /* ── Token semantici ──────────────────────────────────────────────────────
      Il tema scuro e' la base: qui i valori sono quelli del nero. Il tema
@@ -549,10 +562,10 @@ html.light .o3d-button--white {
 html.light .o3d-button.o3d-button {
   background-image: var(--o3d-dome-gloss), var(--o3d-button-face) !important;
 }
-html.light .o3d-button.o3d-button:hover {
+html.light .o3d-button.o3d-button:is(:hover, :focus-visible) {
   background-image: var(--o3d-dome-gloss), var(--o3d-button-face) !important;
 }
-.o3d-button:hover {
+.o3d-button:is(:hover, :focus-visible) {
   transform: translateY(-1px);
   box-shadow:
     inset 0 2px 9px -2px rgba(255, 255, 255, 0.4),
@@ -1329,36 +1342,36 @@ html.light .ring-brand-500\/30,
 html.light .ring-brand-500\/20 { --tw-ring-color: rgba(46, 155, 247, 0.28) !important; }
 
 /* ── Hover / focus: azzurro di rinforzo, mai "spento" ── */
-html.light .hover\:bg-white\/5:hover { background-color: rgba(47, 51, 64, 0.045) !important; }
-html.light .hover\:bg-white\/10:hover { background-color: rgba(47, 51, 64, 0.06) !important; }
-html.light .hover\:bg-white\/15:hover,
-html.light .hover\:bg-white\/20:hover { background-color: rgba(47, 51, 64, 0.08) !important; }
-html.light .hover\:bg-white\/\[0\.02\]:hover { background-color: rgba(47, 51, 64, 0.03) !important; }
-html.light .hover\:bg-white\/\[0\.03\]:hover { background-color: rgba(47, 51, 64, 0.04) !important; }
-html.light .hover\:bg-white\/\[0\.04\]:hover { background-color: rgba(47, 51, 64, 0.05) !important; }
-html.light .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(47, 51, 64, 0.07) !important; }
-html.light .hover\:border-white\/\[0\.12\]:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
-html.light .hover\:bg-neutral-800:hover { background: linear-gradient(135deg, #eef2fa 0%, #e5eaf6 100%) !important; }
-html.light .hover\:bg-neutral-800\/60:hover,
-html.light .hover\:bg-neutral-800\/50:hover { background-color: #eaeef8 !important; }
-html.light .hover\:bg-neutral-700:hover,
-html.light .hover\:bg-neutral-700\/60:hover,
-html.light .hover\:bg-neutral-700\/50:hover { background-color: #e0e5f2 !important; }
-html.light .hover\:bg-neutral-900:hover { background: var(--ac-surface) !important; }
-html.light .hover\:text-white:hover { color: var(--ac-ink) !important; }
-html.light .hover\:border-white\/20:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
-html.light .hover\:border-white\/25:hover { border-color: rgba(47, 51, 64, 0.18) !important; }
-html.light .hover\:border-white\/10:hover { border-color: rgba(47, 51, 64, 0.12) !important; }
+html.light .hover\:bg-white\/5:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.045) !important; }
+html.light .hover\:bg-white\/10:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.06) !important; }
+html.light .hover\:bg-white\/15:is(:hover, :focus-visible),
+html.light .hover\:bg-white\/20:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.08) !important; }
+html.light .hover\:bg-white\/\[0\.02\]:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.03) !important; }
+html.light .hover\:bg-white\/\[0\.03\]:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.04) !important; }
+html.light .hover\:bg-white\/\[0\.04\]:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.05) !important; }
+html.light .hover\:bg-white\/\[0\.06\]:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.07) !important; }
+html.light .hover\:border-white\/\[0\.12\]:is(:hover, :focus-visible) { border-color: rgba(47, 51, 64, 0.16) !important; }
+html.light .hover\:bg-neutral-800:is(:hover, :focus-visible) { background: linear-gradient(135deg, #eef2fa 0%, #e5eaf6 100%) !important; }
+html.light .hover\:bg-neutral-800\/60:is(:hover, :focus-visible),
+html.light .hover\:bg-neutral-800\/50:is(:hover, :focus-visible) { background-color: #eaeef8 !important; }
+html.light .hover\:bg-neutral-700:is(:hover, :focus-visible),
+html.light .hover\:bg-neutral-700\/60:is(:hover, :focus-visible),
+html.light .hover\:bg-neutral-700\/50:is(:hover, :focus-visible) { background-color: #e0e5f2 !important; }
+html.light .hover\:bg-neutral-900:is(:hover, :focus-visible) { background: var(--ac-surface) !important; }
+html.light .hover\:text-white:is(:hover, :focus-visible) { color: var(--ac-ink) !important; }
+html.light .hover\:border-white\/20:is(:hover, :focus-visible) { border-color: rgba(47, 51, 64, 0.16) !important; }
+html.light .hover\:border-white\/25:is(:hover, :focus-visible) { border-color: rgba(47, 51, 64, 0.18) !important; }
+html.light .hover\:border-white\/10:is(:hover, :focus-visible) { border-color: rgba(47, 51, 64, 0.12) !important; }
 /* Bottoni azzurri: hover più profondo, non più chiaro */
-html.light .hover\:bg-brand-400:hover,
-html.light .hover\:bg-brand-500:hover,
-html.light .hover\:bg-brand-600:hover { background: var(--ac-azure-fill-hover) !important; }
-html.light .hover\:bg-brand-500\/10:hover { background-color: rgba(46, 155, 247, 0.10) !important; }
-html.light .hover\:border-brand-500\/30:hover,
-html.light .hover\:border-brand-500\/40:hover { border-color: var(--ac-azure-line) !important; }
+html.light .hover\:bg-brand-400:is(:hover, :focus-visible),
+html.light .hover\:bg-brand-500:is(:hover, :focus-visible),
+html.light .hover\:bg-brand-600:is(:hover, :focus-visible) { background: var(--ac-azure-fill-hover) !important; }
+html.light .hover\:bg-brand-500\/10:is(:hover, :focus-visible) { background-color: rgba(46, 155, 247, 0.10) !important; }
+html.light .hover\:border-brand-500\/30:is(:hover, :focus-visible),
+html.light .hover\:border-brand-500\/40:is(:hover, :focus-visible) { border-color: var(--ac-azure-line) !important; }
 html.light .focus\:border-brand-500:focus { border-color: var(--ac-azure) !important; }
-html.light .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.14) !important; }
-html.light .hover\:bg-red-500\/10:hover { background-color: rgba(220, 38, 38, 0.14) !important; }
+html.light .hover\:bg-emerald-500\/10:is(:hover, :focus-visible) { background-color: rgba(5, 150, 105, 0.14) !important; }
+html.light .hover\:bg-red-500\/10:is(:hover, :focus-visible) { background-color: rgba(220, 38, 38, 0.14) !important; }
 
 /* ── Ombre: profondità morbida, alone azzurro sugli elementi interattivi ── */
 html.light .shadow-black\/20 { --tw-shadow-color: rgba(47, 51, 64, 0.06) !important; }
@@ -1459,8 +1472,8 @@ html.light .bg-linear-to-br.from-brand-500.to-purple-500 {
   --tw-gradient-from: #2e9bf7 !important;
   --tw-gradient-to: #5b8ef0 !important;
 }
-html.light .hover\:from-brand-400:hover { --tw-gradient-from: #4fb0fa !important; }
-html.light .hover\:to-purple-400:hover { --tw-gradient-to: #7aa8f5 !important; }
+html.light .hover\:from-brand-400:is(:hover, :focus-visible) { --tw-gradient-from: #4fb0fa !important; }
+html.light .hover\:to-purple-400:is(:hover, :focus-visible) { --tw-gradient-to: #7aa8f5 !important; }
 
 /* Superfici con hex scuro (chat Ghost, CLI auth) che bypassano le utility. */
 html.light [class*="bg-[#0b0913]"],
@@ -1544,8 +1557,14 @@ html.light footer.text-white {
 html.light footer.border-white\/5 { border-color: var(--ac-line) !important; }
 html.light footer.border-white\/10 { border-color: rgba(47, 51, 64, 0.10) !important; }
 
-/* ── Focus visibile: anello azzurro su ogni controllo ── */
-html.light :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+/* ── Focus visibile: pulsanti e link mostrano l'hover (vedi @custom-variant
+   hover), niente anelli; i campi di testo tengono l'anello. ── */
+:is(a, button, summary, [role="button"], [tabindex]:not(input, select, textarea)):focus-visible {
+  outline: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+html.light :is(input, select, textarea):focus-visible {
   outline: 2px solid rgba(46, 155, 247, 0.55) !important;
   outline-offset: 2px;
 }
@@ -1570,42 +1589,42 @@ html.light ::selection {
 html.light .accent-brand-500 { accent-color: var(--ac-azure); }
 
 /* ── Hover non coperti sopra: stesse tinte, nessuna sorpresa in chiaro ── */
-html.light .hover\:bg-white\/80:hover { background-color: rgba(255, 255, 255, 0.8) !important; }
-html.light .hover\:bg-neutral-600:hover { background-color: #d5dae8 !important; }
-html.light .hover\:bg-neutral-900:hover { background-color: var(--ac-surface) !important; }
-html.light .hover\:bg-neutral-900\/60:hover,
-html.light .hover\:bg-neutral-900\/80:hover,
-html.light .hover\:bg-neutral-800\/70:hover { background-color: #f2f4fa !important; }
-html.light .hover\:bg-brand-500\/20:hover,
-html.light .hover\:bg-brand-500\/25:hover { background-color: rgba(46, 155, 247, 0.16) !important; }
-html.light .hover\:bg-emerald-500\/20:hover,
-html.light .hover\:bg-emerald-500\/25:hover { background-color: rgba(5, 150, 105, 0.16) !important; }
-html.light .hover\:bg-red-500\/15:hover { background-color: rgba(220, 38, 38, 0.16) !important; }
-html.light .hover\:border-white\/15:hover { border-color: rgba(47, 51, 64, 0.14) !important; }
-html.light .hover\:border-brand-500\/20:hover,
-html.light .hover\:border-brand-500\/50:hover,
-html.light .hover\:border-brand-500\/60:hover { border-color: var(--ac-azure-line) !important; }
-html.light .hover\:border-emerald-500\/30:hover,
-html.light .hover\:border-emerald-500\/50:hover { border-color: rgba(5, 150, 105, 0.35) !important; }
-html.light .hover\:border-red-500\/30:hover { border-color: rgba(220, 38, 38, 0.35) !important; }
-html.light .hover\:border-amber-500\/40:hover { border-color: rgba(217, 119, 6, 0.4) !important; }
-html.light .hover\:text-brand-200:hover,
-html.light .hover\:text-brand-300:hover,
-html.light .hover\:text-brand-400:hover { color: var(--ac-azure-ink) !important; }
-html.light .hover\:text-amber-200:hover { color: #b45309 !important; }
-html.light .hover\:text-purple-200:hover { color: #7e22ce !important; }
-html.light .hover\:text-red-200:hover,
-html.light .hover\:text-red-300:hover,
-html.light .hover\:text-red-400:hover { color: #dc2626 !important; }
+html.light .hover\:bg-white\/80:is(:hover, :focus-visible) { background-color: rgba(255, 255, 255, 0.8) !important; }
+html.light .hover\:bg-neutral-600:is(:hover, :focus-visible) { background-color: #d5dae8 !important; }
+html.light .hover\:bg-neutral-900:is(:hover, :focus-visible) { background-color: var(--ac-surface) !important; }
+html.light .hover\:bg-neutral-900\/60:is(:hover, :focus-visible),
+html.light .hover\:bg-neutral-900\/80:is(:hover, :focus-visible),
+html.light .hover\:bg-neutral-800\/70:is(:hover, :focus-visible) { background-color: #f2f4fa !important; }
+html.light .hover\:bg-brand-500\/20:is(:hover, :focus-visible),
+html.light .hover\:bg-brand-500\/25:is(:hover, :focus-visible) { background-color: rgba(46, 155, 247, 0.16) !important; }
+html.light .hover\:bg-emerald-500\/20:is(:hover, :focus-visible),
+html.light .hover\:bg-emerald-500\/25:is(:hover, :focus-visible) { background-color: rgba(5, 150, 105, 0.16) !important; }
+html.light .hover\:bg-red-500\/15:is(:hover, :focus-visible) { background-color: rgba(220, 38, 38, 0.16) !important; }
+html.light .hover\:border-white\/15:is(:hover, :focus-visible) { border-color: rgba(47, 51, 64, 0.14) !important; }
+html.light .hover\:border-brand-500\/20:is(:hover, :focus-visible),
+html.light .hover\:border-brand-500\/50:is(:hover, :focus-visible),
+html.light .hover\:border-brand-500\/60:is(:hover, :focus-visible) { border-color: var(--ac-azure-line) !important; }
+html.light .hover\:border-emerald-500\/30:is(:hover, :focus-visible),
+html.light .hover\:border-emerald-500\/50:is(:hover, :focus-visible) { border-color: rgba(5, 150, 105, 0.35) !important; }
+html.light .hover\:border-red-500\/30:is(:hover, :focus-visible) { border-color: rgba(220, 38, 38, 0.35) !important; }
+html.light .hover\:border-amber-500\/40:is(:hover, :focus-visible) { border-color: rgba(217, 119, 6, 0.4) !important; }
+html.light .hover\:text-brand-200:is(:hover, :focus-visible),
+html.light .hover\:text-brand-300:is(:hover, :focus-visible),
+html.light .hover\:text-brand-400:is(:hover, :focus-visible) { color: var(--ac-azure-ink) !important; }
+html.light .hover\:text-amber-200:is(:hover, :focus-visible) { color: #b45309 !important; }
+html.light .hover\:text-purple-200:is(:hover, :focus-visible) { color: #7e22ce !important; }
+html.light .hover\:text-red-200:is(:hover, :focus-visible),
+html.light .hover\:text-red-300:is(:hover, :focus-visible),
+html.light .hover\:text-red-400:is(:hover, :focus-visible) { color: #dc2626 !important; }
 
 /* ── Group-hover: in chiaro seguono le stesse regole degli hover ── */
-html.light .group:hover .group-hover\:bg-white\/10 { background-color: rgba(47, 51, 64, 0.06) !important; }
-html.light .group:hover .group-hover\:bg-brand-500\/15,
-html.light .group:hover .group-hover\:bg-brand-500\/20 { background-color: rgba(46, 155, 247, 0.16) !important; }
-html.light .group:hover .group-hover\:bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.16) !important; }
-html.light .group:hover .group-hover\:text-white { color: var(--ac-ink) !important; }
-html.light .group:hover .group-hover\:text-brand-300,
-html.light .group:hover .group-hover\:text-brand-400 { color: var(--ac-azure-ink) !important; }
+html.light .group:is(:hover, :focus-visible) .group-hover\:bg-white\/10 { background-color: rgba(47, 51, 64, 0.06) !important; }
+html.light .group:is(:hover, :focus-visible) .group-hover\:bg-brand-500\/15,
+html.light .group:is(:hover, :focus-visible) .group-hover\:bg-brand-500\/20 { background-color: rgba(46, 155, 247, 0.16) !important; }
+html.light .group:is(:hover, :focus-visible) .group-hover\:bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.16) !important; }
+html.light .group:is(:hover, :focus-visible) .group-hover\:text-white { color: var(--ac-ink) !important; }
+html.light .group:is(:hover, :focus-visible) .group-hover\:text-brand-300,
+html.light .group:is(:hover, :focus-visible) .group-hover\:text-brand-400 { color: var(--ac-azure-ink) !important; }
 
 /* ── Scrollbar ── */
 html.light ::-webkit-scrollbar-thumb { background: #cdd2de; border-radius: 8px; }
@@ -1725,7 +1744,7 @@ html.light .text-neutral-950 { color: var(--ac-ink) !important; }
 
 /* Bordi sottili bianchi senza mappatura: su fondo chiaro spariscono */
 html.light .border-white\/\[0\.07\] { border-color: var(--ac-line) !important; }
-html.light .hover\:border-white\/\[0\.14\]:hover { border-color: rgba(47, 51, 64, 0.16) !important; }
+html.light .hover\:border-white\/\[0\.14\]:is(:hover, :focus-visible) { border-color: rgba(47, 51, 64, 0.16) !important; }
 
 /* Bordi d'accento non mappati: stessa scala degli altri override */
 html.light .border-brand-400\/30,
@@ -1762,9 +1781,9 @@ html.light .bg-white\/\[0\.05\],
 html.light .bg-white\/\[0\.07\],
 html.light .bg-white\/\[0\.08\] { background-color: rgba(47, 51, 64, 0.06) !important; }
 html.light .bg-white\/\[0\.12\] { background-color: rgba(47, 51, 64, 0.09) !important; }
-html.light .hover\:bg-white\/\[0\.05\]:hover,
-html.light .hover\:bg-white\/\[0\.07\]:hover { background-color: rgba(47, 51, 64, 0.05) !important; }
-html.light .hover\:bg-white\/\[0\.12\]:hover { background-color: rgba(47, 51, 64, 0.09) !important; }
+html.light .hover\:bg-white\/\[0\.05\]:is(:hover, :focus-visible),
+html.light .hover\:bg-white\/\[0\.07\]:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.05) !important; }
+html.light .hover\:bg-white\/\[0\.12\]:is(:hover, :focus-visible) { background-color: rgba(47, 51, 64, 0.09) !important; }
 
 /* Ombre nere senza mappatura: profondità morbida come le altre */
 html.light .shadow-black\/25 { --tw-shadow-color: rgba(47, 51, 64, 0.07) !important; }
@@ -1775,7 +1794,7 @@ html.light .shadow-black\/70 { --tw-shadow-color: rgba(47, 51, 64, 0.13) !import
 /* Sottolineature bianche o troppo chiare: tornano visibili */
 html.light .decoration-white { text-decoration-color: rgba(47, 51, 64, 0.35) !important; }
 html.light .decoration-brand-300\/40 { text-decoration-color: rgba(46, 155, 247, 0.45) !important; }
-html.light .hover\:decoration-brand-200\/70:hover { text-decoration-color: rgba(46, 155, 247, 0.55) !important; }
+html.light .hover\:decoration-brand-200\/70:is(:hover, :focus-visible) { text-decoration-color: rgba(46, 155, 247, 0.55) !important; }
 
 /* ═══════════════════════════════════════════════════════════════════
    PALETTE SECONDARIA — mapping del tema chiaro
@@ -1821,10 +1840,10 @@ html.light .ring-secondary-500\/40 { --tw-ring-color: var(--ac-secondary-line) !
 html.light .focus\:border-secondary-500:focus { border-color: var(--ac-secondary) !important; }
 
 /* Hover: una tonalità più luminosa dello stesso azzurro CTA. */
-html.light .hover\:bg-secondary-700:hover { background-color: var(--ac-azure-fill-hover) !important; }
-html.light .hover\:text-secondary-500:hover { color: var(--ac-secondary) !important; }
-html.light .group:hover .group-hover\:text-secondary-500 { color: var(--ac-secondary) !important; }
-html.light .group:hover .group-hover\:bg-secondary-500\/15 { background-color: color-mix(in srgb, var(--color-secondary-500) 16%, transparent) !important; }
+html.light .hover\:bg-secondary-700:is(:hover, :focus-visible) { background-color: var(--ac-azure-fill-hover) !important; }
+html.light .hover\:text-secondary-500:is(:hover, :focus-visible) { color: var(--ac-secondary) !important; }
+html.light .group:is(:hover, :focus-visible) .group-hover\:text-secondary-500 { color: var(--ac-secondary) !important; }
+html.light .group:is(:hover, :focus-visible) .group-hover\:bg-secondary-500\/15 { background-color: color-mix(in srgb, var(--color-secondary-500) 16%, transparent) !important; }
 
 /* ═══════════════════════════════════════════════════════════════════
    RESPONSIVE OVERRIDES
