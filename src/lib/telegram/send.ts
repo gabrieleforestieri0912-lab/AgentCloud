@@ -7,8 +7,11 @@ import { logAudit } from "@/lib/audit";
 
 const API = "https://api.telegram.org";
 
+/** shortcut: Telegram "prossimamente" nelle impostazioni, mettere true quando si apre agli utenti. */
+const TELEGRAM_ENABLED = false;
+
 export function telegramConfigured(): boolean {
-  return Boolean(process.env.TELEGRAM_BOT_TOKEN);
+  return TELEGRAM_ENABLED && Boolean(process.env.TELEGRAM_BOT_TOKEN);
 }
 
 async function call(method: string, body: object): Promise<{ ok: boolean; result?: unknown; description?: string }> {

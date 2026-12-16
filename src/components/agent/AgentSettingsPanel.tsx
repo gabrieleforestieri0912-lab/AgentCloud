@@ -328,7 +328,7 @@ export default function AgentSettingsPanel({
                   />
                 </label>
               ))}
-              {telegram?.configured && (
+              {telegram?.configured ? (
                 <label
                   className={`flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 ${
                     telegram.linked ? "cursor-pointer" : "opacity-60"
@@ -346,6 +346,8 @@ export default function AgentSettingsPanel({
                     className="h-4 w-4 accent-brand-500"
                   />
                 </label>
+              ) : (
+                <ComingSoonRow label={copy.notifyTelegram} badge={copy.comingSoon} />
               )}
               {sms?.configured ? (
                 <label
@@ -366,12 +368,7 @@ export default function AgentSettingsPanel({
                   />
                 </label>
               ) : (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 opacity-60">
-                  <span className="text-sm text-[var(--ink-emphasis)]">{copy.notifySms}</span>
-                  <span className="rounded-full surface-tint-soft px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
-                    {copy.comingSoon}
-                  </span>
-                </div>
+                <ComingSoonRow label={copy.notifySms} badge={copy.comingSoon} />
               )}
             </div>
             {telegram?.configured && <TelegramField state={telegram} onChange={setTelegram} />}
@@ -618,6 +615,18 @@ function TelegramField({ state, onChange }: { state: TelegramState; onChange: (n
           {copy.error}
         </p>
       )}
+    </div>
+  );
+}
+
+/** Canale non ancora disponibile: visibile ma spento. */
+function ComingSoonRow({ label, badge }: { label: string; badge: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 opacity-60">
+      <span className="text-sm text-[var(--ink-emphasis)]">{label}</span>
+      <span className="rounded-full surface-tint-soft px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+        {badge}
+      </span>
     </div>
   );
 }

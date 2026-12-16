@@ -16,19 +16,21 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { Bell } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 import { integrationStepsCopy } from "@/lib/i18n/integration-steps";
 import { t } from "@/lib/i18n/interpolate";
 
 const STEP_COUNT = 5;
+const ALERTS = "alerts";
 
-/** Le 23 integrazioni collegabili più Telegram (avvisi), in griglia 5×5 attorno alla nuvola (cella 12). */
+/** Le 23 integrazioni collegabili più gli avvisi in-app (campanella), in griglia 5×5 attorno alla nuvola (cella 12). */
 const GRID = [
   "gmail", "googlecalendar", "shopify", "slack", "notion",
   "mailchimp", "googlesheets", "googleanalytics", "trello", "microsoftoutlook",
   "hubspot", "googleforms", /* nuvola */ "github", "woocommerce",
-  "airtable", "telegram", "googledocs", "asana", "microsoftexcel",
+  "airtable", ALERTS, "googledocs", "asana", "microsoftexcel",
   "googledrive", "microsoftword", "clickup", "microsoftonenote", "microsoftpowerpoint",
 ] as const;
 
@@ -38,7 +40,7 @@ const STEP_APPS: readonly (readonly string[])[] = [
   ["gmail", "microsoftoutlook", "mailchimp", "hubspot"],
   ["googlecalendar", "googleforms", "microsoftoutlook"],
   ["googlesheets", "googledocs", "googledrive", "microsoftword", "microsoftexcel", "microsoftpowerpoint", "microsoftonenote", "notion", "airtable"],
-  ["slack", "trello", "asana", "clickup", "github", "telegram"],
+  ["slack", "trello", "asana", "clickup", "github", ALERTS],
 ];
 
 type TileState = "active" | "done" | "idle";
@@ -97,7 +99,7 @@ export default function IntegrationStepsSection() {
                           <div className="flex flex-wrap gap-2 pb-4 md:hidden">
                             {STEP_APPS[i].map((slug) => (
                               <span key={slug} className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFFFFF]">
-                                <BrandLogo slug={slug} size={18} className="h-[18px] w-[18px]" />
+                                <TileIcon slug={slug} size={18} className="h-[18px] w-[18px]" />
                               </span>
                             ))}
                           </div>
@@ -149,9 +151,14 @@ function AppTile({ slug, state }: { slug: string; state: TileState }) {
     <div
       className={`flex aspect-square w-12 items-center justify-center rounded-2xl transition-all duration-500 ease-out lg:w-[4.25rem] ${look}`}
     >
-      <BrandLogo slug={slug} size={32} className="h-6 w-6 lg:h-8 lg:w-8" />
+      <TileIcon slug={slug} size={32} className="h-6 w-6 lg:h-8 lg:w-8" />
     </div>
   );
+}
+
+function TileIcon({ slug, size, className }: { slug: string; size: number; className?: string }) {
+  if (slug === ALERTS) return <Bell size={size} className={`text-[#2F6BFF] ${className ?? ""}`} />;
+  return <BrandLogo slug={slug} size={size} className={className} />;
 }
 
 /** La nuvola AgentCloud su fondo nero, con l'alone legato allo scroll. */

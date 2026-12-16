@@ -8,18 +8,13 @@ export function isAuthMethod(value: unknown): value is AuthMethod {
 }
 
 /**
- * Reads the last used authentication method from localStorage or the
- * non-HttpOnly `ac_last_auth_method` cookie set by `/auth/callback`.
+ * Reads the last used authentication method. The `ac_last_auth_method`
+ * cookie wins: `/auth/callback` rewrites it on every sign-in (Google
+ * included), while localStorage is only written by this page and can still
+ * hold an older method. localStorage is the fallback when cookies are blocked.
  */
 export function getLastAuthMethod(): AuthMethod | null {
   if (typeof window === "undefined") return null;
-
-  try {
-    const stored = window.localStorage.getItem(LAST_AUTH_METHOD_KEY);
-    if (isAuthMethod(stored)) return stored;
-  } catch {
-    // Ignore storage access errors (e.g. private mode)
-  }
 
   try {
     const match = document.cookie.match(
@@ -36,6 +31,13 @@ export function getLastAuthMethod(): AuthMethod | null {
     }
   } catch {
     // Ignore cookie access errors
+  }
+
+  try {
+    const stored = window.localStorage.getItem(LAST_AUTH_METHOD_KEY);
+    if (isAuthMethod(stored)) return stored;
+  } catch {
+    // Ignore storage access errors (e.g. private mode)
   }
 
   return null;
