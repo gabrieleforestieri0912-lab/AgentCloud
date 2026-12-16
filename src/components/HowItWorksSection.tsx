@@ -6,7 +6,7 @@
  * sezione in vista e, finito, passa al successivo: i quattro insieme fanno la
  * demo di circa un minuto. Un clic su un passo salta lì.
  *
- * I video sono registrazioni del prodotto vero (dati di un negozio di prova)
+ * I video sono registrazioni del prodotto vero (dati di un'attività di prova, tema chiaro)
  * in `public/how-it-works/step-N.<it|en>.mp4`, con il fotogramma finale come
  * poster `.webp`. Le altre lingue usano la versione inglese. Con "riduci
  * movimento" nulla parte da solo: resta il poster e il video si avvia dai

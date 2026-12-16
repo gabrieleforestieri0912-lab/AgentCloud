@@ -1040,10 +1040,10 @@ export const AVAILABLE_AGENTS: Agent[] = AGENTS.filter((a) =>
 // gli agenti".
 
 export const FEATURED_AGENT_SLUGS = [
-  "shopify-agent",
-  "email-manager",
   "support-agent",
   "lead-capture",
+  "email-manager",
+  "calendar-booking",
 ] as const;
 
 /** Sottoinsieme in evidenza di una lista di agenti, nell'ordine curato. */

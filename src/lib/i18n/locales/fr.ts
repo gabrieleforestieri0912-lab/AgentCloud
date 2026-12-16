@@ -272,11 +272,11 @@ howItWorks: {
       },
       {
         title: "Connectez vos outils",
-        desc: "Shopify, Gmail, Calendar et les autres outils se connectent en 2 clics, avec un accès sécurisé. Aucune clé à copier, aucune configuration compliquée.",
+        desc: "Gmail, Calendar, WhatsApp, Shopify et les autres outils se connectent en 2 clics, avec un accès sécurisé. Aucune clé à copier, aucune configuration compliquée.",
       },
       {
         title: "L’agent travaille pour vous",
-        desc: "Demandez dans le chat et l’agent exécute : recherche de produits, liens panier, prise de rendez-vous, envoi d’e-mails. Essayez-le gratuitement pendant 14 jours, avec toutes les fonctionnalités.",
+        desc: "Demandez dans le chat et l’agent exécute : réponses aux clients, devis, prise de rendez-vous, envoi d’e-mails. Essayez-le gratuitement pendant 14 jours, avec toutes les fonctionnalités.",
       },
       {
         title: "Gérez tout au même endroit",
@@ -2286,7 +2286,7 @@ viewAllLink: "Tout voir →",
       youSave: "Vous économisez",
   },
   marketplaceGrid: {
-    featuredTitle: "Pour votre boutique en ligne",
+    featuredTitle: "Pour commencer",
     otherAgents: "Autres agents",
     searchPlaceholder: "Rechercher des agents par nom, catégorie ou fonctionnalité...",
     agentsFound: "agents trouvés",

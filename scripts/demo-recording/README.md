@@ -1,7 +1,7 @@
 # Registrazione demo della landing
 
 Video della demo "Come funziona" (`public/how-it-works/`), registrati sull'app vera con un Supabase finto e
-i dati di un negozio inventato ("Atelier Lume"). Nessun account reale.
+i dati di un'attività inventata ("Studio Ferri", consulenza e formazione), in tema chiaro. Nessun account reale.
 
 Servono Playwright con Chromium e ffmpeg.
 

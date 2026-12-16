@@ -17,7 +17,7 @@ import type { Agent } from "@/lib/agents";
 import { t } from "@/lib/i18n/interpolate";
 
 // Agenti per negozi online: in cima al catalogo, gli altri sotto "Altri agenti".
-const FEATURED_SLUGS = ["cart-recovery-agent", "support-agent", "order-shipping-manager", "shopify-agent"];
+const FEATURED_SLUGS = ["support-agent", "lead-capture", "calendar-booking", "email-manager"];
 
 type MarketplaceGridProps = {
  availableAgents: Agent[];
@@ -102,7 +102,7 @@ export default function MarketplaceGrid({
  [availableAgents],
  );
 
- // Senza ricerca né filtro: prima gli agenti e-commerce, poi gli altri.
+ // Senza ricerca né filtro: prima gli agenti per iniziare, poi gli altri.
  const browsing = !selectedCategory && !query.trim();
  const featured = browsing
  ? FEATURED_SLUGS.map((slug) => filteredAvailable.find((a) => a.slug === slug)).filter((a): a is Agent => Boolean(a))

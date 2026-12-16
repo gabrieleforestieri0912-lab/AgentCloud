@@ -7,13 +7,13 @@ const OUT = path.join(__dirname, "out");
 fs.mkdirSync(OUT, { recursive: true });
 
 const PROMPT = {
-  it: "Quali sono i 3 prodotti più venduti questa settimana? Prepara un link al carrello per il primo.",
-  en: "What were my 3 best sellers this week? Make a cart link for the top one.",
+  it: "Rispondi alle email dei clienti arrivate oggi e proponi un orario a chi chiede un appuntamento.",
+  en: "Answer today's customer emails and offer a time to anyone asking for a meeting.",
 };
-const FILTER = { it: "E-commerce e finanza", en: "E-commerce & finance" };
+const FILTER = { it: "Assistenza clienti", en: "Customer service" };
 
 const SCENES = {
-  // 1. Scegli l'agente: catalogo → filtro → agente Shopify.
+  // 1. Scegli l'agente: catalogo → filtro → Agente Supporto Clienti.
   async 1({ page, c }) {
     await state({ owned: false });
     await page.goto(`${BASE}/agents`, { waitUntil: "networkidle" });
@@ -28,7 +28,7 @@ const SCENES = {
       await page.waitForTimeout(900);
     }
     // Finisce sul catalogo: il fotogramma finale fa da locandina e non deve mostrare prezzi.
-    const card = page.locator('a[href="/agents/shopify-agent"]').first();
+    const card = page.locator('a[href="/agents/support-agent"]').first();
     await c.to(card, 900);
     await page.waitForTimeout(2200);
     return cap;
@@ -61,12 +61,12 @@ const SCENES = {
     return cap;
   },
 
-  // 3. L'agente lavora: domanda in chat, strumenti Shopify, link al carrello.
+  // 3. L'agente lavora: legge le email, controlla l'agenda, prepara le risposte.
   async 3({ page, c }) {
     await page.route("**/api/agent/run", (route) =>
       route.continue({ url: `http://localhost:54321/__sse/${page.__locale}` }),
     );
-    await page.goto(`${BASE}/chat?agent=shopify-agent`, { waitUntil: "networkidle" });
+    await page.goto(`${BASE}/chat?agent=support-agent`, { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
     const cap = await startCapture(page);
     const box = page.locator("textarea").first();
@@ -99,7 +99,7 @@ const SCENES = {
 
 (async () => {
   const [locale, ...steps] = process.argv.slice(2);
-  await state({ locale, shopify: true, google: true, slack: true });
+  await state({ locale, shopify: false, google: true, slack: true });
   for (const step of steps) {
     const { browser, page } = await setup(locale);
     page.__locale = locale;
@@ -110,6 +110,6 @@ const SCENES = {
     const n = await cap.stop(file);
     console.log(step, locale, n, "frames", (fs.statSync(file).size / 1024).toFixed(0) + "KB");
     await browser.close();
-    await state({ shopify: true, google: true, slack: true, owned: true });
+    await state({ shopify: false, google: true, slack: true, owned: true });
   }
 })();
