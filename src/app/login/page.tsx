@@ -2,9 +2,9 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import AuthShell from "@/components/AuthShell";
+import AuthShell, { authStyles } from "@/components/AuthShell";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, Mail, AlertCircle } from "lucide-react";
+import { Loader2, AlertCircle } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -31,7 +31,7 @@ function CallbackErrorNotice() {
  const searchParams = useSearchParams();
  if (searchParams.get("error") !== "auth_callback") return null;
  return (
- <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300 font-medium">
+ <p className={`${authStyles.error} mb-0`}>
  {dict.auth.errors.authCallbackFailed}
  </p>
  );
@@ -42,7 +42,7 @@ function CompleteAccountNotice() {
  const searchParams = useSearchParams();
  if (searchParams.get("reason") !== "complete_account") return null;
  return (
- <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200 font-medium">
+ <p className={authStyles.warning}>
  {dict.auth.login.completeAccount}
  </p>
  );
@@ -61,8 +61,8 @@ function ConnectIntentNotice() {
  if (intent !== "shopify" && intent !== "google") return null;
  const app = intent === "shopify" ? "Shopify" : dict.auth.login.googleAppsLabel;
  return (
- <p className="flex items-start gap-2 rounded-xl border border-brand-500/30 bg-brand-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-brand-200 font-medium">
- <AlertCircle size={15} className="mt-0.5 shrink-0 text-brand-400" />
+ <p className={authStyles.info}>
+ <AlertCircle size={15} className="mt-0.5 shrink-0" />
  {t(dict.auth.login.needSigninToConnect, { app })}
  </p>
  );
@@ -307,15 +307,10 @@ export default function LoginPage() {
 
  return (
  <AuthShell>
- <h1 className="mb-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
- {a.login.title}
- </h1>
- <p className="mb-6 text-xs text-[var(--ink-muted)] sm:text-sm">
- {a.login.subtitle}
- </p>
+ <h1 className={authStyles.title}>{a.login.title}</h1>
 
  <Suspense fallback={null}>
- <div className="space-y-2 mb-4">
+ <div className="mb-4 space-y-2 empty:hidden">
  <ConnectIntentNotice />
  <CallbackErrorNotice />
  <CompleteAccountNotice />
@@ -325,7 +320,7 @@ export default function LoginPage() {
               {/* Social login: Google */}
               <div className="relative">
                 {lastAuthMethod === "google" && (
-                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                  <span className={authStyles.lastUsed}>
                     {a.login.lastUsed}
                   </span>
                 )}
@@ -333,10 +328,10 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => handleOAuth("google")}
                   disabled={oauthLoading !== null}
-                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+                  className={authStyles.google}
                 >
                   {oauthLoading === "google" ? (
-                    <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                    <Loader2 size={16} className="animate-spin text-white/70" />
                   ) : (
                     <BrandLogo slug="google" size={17} />
                   )}
@@ -345,21 +340,16 @@ export default function LoginPage() {
               </div>
 
  {/* Divisore */}
- <div className="relative my-6 flex items-center justify-center">
- <div className="w-full border-t border-line" />
- <span className="absolute bg-secondary-950 px-3 text-xs font-semibold text-[var(--ink-muted)] rounded-full border border-line">
- {a.login.orSeparator}
- </span>
- </div>
+ <div className={authStyles.divider}>{a.login.orSeparator}</div>
 
  {/* Messaggi di errore o successo */}
  {error && (
- <div className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300 font-medium">
+ <div className={authStyles.error}>
  {error}
  </div>
  )}
  {resetSent && (
- <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 font-medium">
+ <div className={authStyles.success}>
  {resetSent}
  </div>
  )}
@@ -387,7 +377,7 @@ export default function LoginPage() {
  <div>
  <label
  htmlFor="email"
- className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
+ className={authStyles.label}
  >
  {a.login.email}
  </label>
@@ -399,15 +389,15 @@ export default function LoginPage() {
  value={email}
  onChange={(e) => setEmail(e.target.value)}
  placeholder={a.login.emailPlaceholder}
- className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors"
+ className={authStyles.input}
  />
  </div>
 
  <div>
- <div className="flex items-center justify-between mb-1.5">
+ <div className="mb-2 flex items-center justify-between">
  <label
  htmlFor="password"
- className="block text-xs font-semibold text-[var(--ink-quiet)] "
+ className={authStyles.label.replace("mb-2 ", "")}
  >
  {a.login.password}
  </label>
@@ -415,7 +405,7 @@ export default function LoginPage() {
  type="button"
  onClick={handleForgotPassword}
  disabled={resetting}
- className="inline-block py-1 text-xs font-semibold text-[var(--ink-muted)] hover:text-brand-300 transition-colors disabled:opacity-50"
+ className="inline-block py-1 text-sm font-medium text-[#4b5563] transition-colors hover:text-[#1d4ed8] disabled:opacity-50"
  >
  {resetting ? a.login.resetSending : a.login.forgot}
  </button>
@@ -428,29 +418,29 @@ export default function LoginPage() {
  value={password}
  onChange={(e) => setPassword(e.target.value)}
  placeholder="••••••••"
- className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-400 outline-none transition-colors"
+ className={authStyles.input}
  />
  </div>
 
                 <div className="relative">
                   {lastAuthMethod === "email" && (
-                    <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-400/50 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                    <span className={authStyles.lastUsed}>
                       {a.login.lastUsed}
                     </span>
                   )}
                   <button
                     type="submit"
                     disabled={loading || !email || !password}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                    className={authStyles.submit}
                   >
-                    {loading ? <Loader2 size={16} className="animate-spin" /> : <Mail size={16} />}
+                    {loading && <Loader2 size={16} className="animate-spin" />}
                     {a.login.submit}
                   </button>
                 </div>
 
  </form>
 
- <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
+ <p className={authStyles.prompt}>
  {a.login.prompt}{" "}
  <Link
  href={
@@ -458,32 +448,33 @@ export default function LoginPage() {
  ? `/signup?${new URLSearchParams({ next: authNextPath }).toString()}`
  : "/signup"
  }
- className="inline-block min-h-6 font-bold text-brand-400 transition-colors hover:text-brand-300"
+ className={authStyles.promptLink}
  >
  {a.login.link}
  </Link>
  </p>
 
  {/* Nota legale con i link ai documenti */}
- <p className="mt-8 text-center text-[11px] leading-relaxed text-[var(--ink-muted)] sm:text-xs">
+ <p className={authStyles.legal}>
  {a.login.legalPrefix}{" "}
  <Link
  href="/terms"
- className="inline-block min-h-6 py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className={authStyles.legalLink}
  >
  {a.login.legalTerms}
  </Link>{" "}
- {a.login.legalMid1}{" "}
+ {a.login.legalMid1}
+{a.login.legalMid1.endsWith("'") ? "" : " "}
  <Link
  href="/privacy"
- className="inline-block min-h-6 py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className={authStyles.legalLink}
  >
  {a.login.legalPrivacy}
  </Link>{" "}
  {a.login.legalMid2}{" "}
  <Link
  href="/refunds"
- className="inline-block min-h-6 py-0.5 font-semibold text-[var(--ink-quiet)] underline decoration-neutral-500 underline-offset-2 transition-colors hover:text-brand-300 hover:decoration-brand-400"
+ className={authStyles.legalLink}
  >
  {a.login.legalRefunds}
  </Link>

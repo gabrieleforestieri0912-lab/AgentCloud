@@ -1499,7 +1499,7 @@ agentsPage: {
 
   auth: {
     login: {
-      title: "Bienvenido de nuevo",
+      title: "Inicia sesión",
       hint: "Inicia sesión con email y contraseña o con Google",
       email: "Email",
       emailPlaceholder: "tu@empresa.com",

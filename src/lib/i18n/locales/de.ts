@@ -1499,7 +1499,7 @@ chat: {
 
   auth: {
     login: {
-      title: "Willkommen zurück",
+      title: "Anmelden",
       hint: "Melde dich mit E-Mail und Passwort oder mit Google an",
       email: "E-Mail",
       emailPlaceholder: "du@unternehmen.com",

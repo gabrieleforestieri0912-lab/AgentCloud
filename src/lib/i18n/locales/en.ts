@@ -1500,7 +1500,7 @@ chat: {
 
   auth: {
     login: {
-      title: "Welcome back",
+      title: "Sign in",
       hint: "Sign in with email and password or with Google",
       email: "Email",
       emailPlaceholder: "you@company.com",

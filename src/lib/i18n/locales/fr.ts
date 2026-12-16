@@ -1499,7 +1499,7 @@ viewAllLink: "Tout voir →",
 
   auth: {
     login: {
-      title: "Bon retour",
+      title: "Se connecter",
       hint: "Connectez-vous avec e-mail et mot de passe ou avec Google",
       email: "E-mail",
       emailPlaceholder: "vous@entreprise.com",

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import AuthShell from "@/components/AuthShell";
+import AuthShell, { authStyles } from "@/components/AuthShell";
 import { useRouter } from "next/navigation";
-import { Loader2, UserPlus } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -162,16 +162,11 @@ export default function SignupPage() {
 
   return (
     <AuthShell>
-            <h1 className="mb-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-              {a.signup.title}
-            </h1>
-            <p className="mb-6 text-xs text-[var(--ink-muted)] sm:text-sm">
-              Inizia in 5 minuti: crea il tuo account gratuito.
-            </p>
+            <h1 className={authStyles.title}>{a.signup.title}</h1>
 
             <div className="relative">
               {lastAuthMethod === "google" && (
-                <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-500/40 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                <span className={authStyles.lastUsed}>
                   {a.login.lastUsed}
                 </span>
               )}
@@ -179,10 +174,10 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => handleOAuth("google")}
                 disabled={oauthLoading !== null}
-                className="w-full flex items-center justify-center gap-3 rounded-xl border border-line surface-sunken hover:surface-hover-chip text-[var(--ink)] py-3 px-4 font-semibold text-sm shadow-md transition-colors active:scale-[0.98] disabled:opacity-50"
+                className={authStyles.google}
               >
                 {oauthLoading === "google" ? (
-                  <Loader2 size={16} className="animate-spin text-[var(--ink-muted)]" />
+                  <Loader2 size={16} className="animate-spin text-white/70" />
                 ) : (
                   <BrandLogo slug="google" size={17} />
                 )}
@@ -190,20 +185,15 @@ export default function SignupPage() {
               </button>
             </div>
 
-            <div className="relative my-6 flex items-center justify-center">
-              <div className="w-full border-t border-line" />
-              <span className="absolute bg-secondary-950 px-3 text-xs font-semibold text-[var(--ink-muted)] rounded-full border border-line">
-                oppure
-              </span>
-            </div>
+            <div className={authStyles.divider}>{a.login.orSeparator}</div>
 
             {error && (
-              <div className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300 font-medium">
+              <div className={authStyles.error}>
                 {error}
               </div>
             )}
             {success && (
-              <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 font-medium">
+              <div className={authStyles.success}>
                 {success}
               </div>
             )}
@@ -229,7 +219,7 @@ export default function SignupPage() {
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
+                  className={authStyles.label}
                 >
                   Nome completo
                 </label>
@@ -241,14 +231,14 @@ export default function SignupPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Gabriele Forestieri"
-                  className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors"
+                  className={authStyles.input}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
+                  className={authStyles.label}
                 >
                   {a.signup.email}
                 </label>
@@ -260,14 +250,14 @@ export default function SignupPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tu@azienda.it"
-                  className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors"
+                  className={authStyles.input}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="password"
-                  className="block text-xs font-semibold text-[var(--ink-quiet)] mb-1.5 "
+                  className={authStyles.label}
                 >
                   {a.signup.password}
                 </label>
@@ -279,35 +269,46 @@ export default function SignupPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimo 8 caratteri"
-                  className="o3d-field w-full rounded-xl border border-line px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none transition-colors"
+                  className={authStyles.input}
                 />
               </div>
 
               <div className="relative">
                 {lastAuthMethod === "email" && (
-                  <span className="pointer-events-none absolute -top-2.5 end-3 z-10 rounded-full border border-brand-400/50 bg-secondary-950 px-2 py-0.5 text-[10px] font-semibold leading-none text-brand-300 shadow-sm">
+                  <span className={authStyles.lastUsed}>
                     {a.login.lastUsed}
                   </span>
                 )}
                 <button
                   type="submit"
                   disabled={loading || !name || !email || !password}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  className={authStyles.submit}
                 >
-                  {loading ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
+                  {loading && <Loader2 size={16} className="animate-spin" />}
                   {a.signup.submit}
                 </button>
               </div>
             </form>
 
-            <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
+            <p className={authStyles.prompt}>
               {a.signup.prompt}{" "}
               <Link
                 href={`/login?${new URLSearchParams({ next: nextPath }).toString()}`}
-                className="inline-block min-h-6 py-0.5 font-bold text-brand-400 transition-colors hover:text-brand-300"
+                className={authStyles.promptLink}
               >
                 {a.signup.link}
               </Link>
+            </p>
+
+            <p className={authStyles.legal}>
+              {a.login.legalPrefix}{" "}
+              <Link href="/terms" className={authStyles.legalLink}>{a.login.legalTerms}</Link>{" "}
+              {a.login.legalMid1}
+{a.login.legalMid1.endsWith("'") ? "" : " "}
+              <Link href="/privacy" className={authStyles.legalLink}>{a.login.legalPrivacy}</Link>{" "}
+              {a.login.legalMid2}{" "}
+              <Link href="/refunds" className={authStyles.legalLink}>{a.login.legalRefunds}</Link>
+              {a.login.legalSuffix}
             </p>
     </AuthShell>
   );

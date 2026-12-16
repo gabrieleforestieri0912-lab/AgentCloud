@@ -1553,7 +1553,7 @@ chat: {
 
   auth: {
     login: {
-      title: "Bentornato",
+      title: "Accedi",
       hint: "Accedi con email e password o con Google",
       email: "Email",
       emailPlaceholder: "tu@azienda.com",
@@ -1569,7 +1569,7 @@ chat: {
       otpSent: "Ti abbiamo inviato un link di accesso. Controlla l'email (anche lo spam) e aprilo per entrare.",
       throttled: "Troppi tentativi falliti. Riprova tra {s} secondi.",
       emailLinkButton: "Ricevi un link di accesso via email",
-      orSeparator: "o",
+      orSeparator: "oppure",
       needSigninToConnect:
         "Per collegare {app} devi prima accedere con il tuo account.",
       completeAccount: "Per accedere alla piattaforma, effettua il login con Google o imposta una password.",
