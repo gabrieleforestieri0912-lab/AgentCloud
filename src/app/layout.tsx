@@ -134,7 +134,7 @@ export const viewport: Viewport = {
  // sovrapporsi: il composer della chat si solleva sopra la tastiera senza
  // JavaScript. (iOS lo fa già di suo: gestito lato chat con visualViewport.)
  interactiveWidget: "resizes-content",
- themeColor: THEME_COLOR.dark,
+ themeColor: THEME_COLOR.light,
 };
 
 export async function generateMetadata(): Promise<Metadata> {

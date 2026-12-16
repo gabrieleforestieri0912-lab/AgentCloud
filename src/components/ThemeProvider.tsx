@@ -33,63 +33,63 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
- // Fuori dall'app (sito pubblico, login, signup) il tema è sempre scuro.
- const forcedDark = !isAppPath(usePathname());
+ // Fuori dall'app (sito pubblico, login, signup) il tema è sempre chiaro; in app il default è chiaro.
+ const forced = !isAppPath(usePathname());
  const [theme, setThemeState] = useState<Theme>(() => {
  if (typeof window !== "undefined") {
  const s = localStorage.getItem(STORAGE_KEY) as Theme | null;
  if (s === "light" || s === "dark" || s === "system") return s;
  }
- return "dark";
+ return "light";
  });
  const [resolved, setResolved] = useState<"light" | "dark">(() => {
- if (forcedDark) return "dark";
+ if (forced) return "light";
  if (typeof window !== "undefined") {
- const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "dark";
+ const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
  if (s === "system") return getSystemTheme();
  if (s === "light" || s === "dark") return s;
  }
- return "dark";
+ return "light";
  });
 
  useEffect(() => {
- const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "dark";
- const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "dark";
+ const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
+ const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "light";
  // eslint-disable-next-line react-hooks/set-state-in-effect
  setThemeState(valid);
- const r = forcedDark ? "dark" : valid === "system" ? getSystemTheme() : valid;
+ const r = forced ? "light" : valid === "system" ? getSystemTheme() : valid;
  setResolved(r);
- applyTheme(forcedDark ? "dark" : valid);
+ applyTheme(forced ? "light" : valid);
  // Listen system changes when in system mode
  const mql = window.matchMedia("(prefers-color-scheme: light)");
  const onChange = () => {
  if (valid === "system" || localStorage.getItem(STORAGE_KEY) === "system") {
  const sys = mql.matches ? "light" : "dark";
- setResolved(forcedDark ? "dark" : sys);
- if (!forcedDark) applyTheme("system");
+ setResolved(forced ? "light" : sys);
+ if (!forced) applyTheme("system");
  }
  };
  mql.addEventListener("change", onChange);
  return () => mql.removeEventListener("change", onChange);
- }, [forcedDark]);
+ }, [forced]);
 
  const setTheme = useCallback((next: Theme) => {
  setThemeState(next);
  localStorage.setItem(STORAGE_KEY, next);
  const r = next === "system" ? getSystemTheme() : next;
- setResolved(forcedDark ? "dark" : r);
- applyTheme(forcedDark ? "dark" : next);
- }, [forcedDark]);
+ setResolved(forced ? "light" : r);
+ applyTheme(forced ? "light" : next);
+ }, [forced]);
 
  // Il sito pubblico resta scuro senza toccare la preferenza salvata.
  useEffect(() => {
- applyTheme(forcedDark ? "dark" : theme);
+ applyTheme(forced ? "light" : theme);
  // eslint-disable-next-line react-hooks/set-state-in-effect
- setResolved(forcedDark ? "dark" : theme === "system" ? getSystemTheme() : theme);
- }, [theme, forcedDark]);
+ setResolved(forced ? "light" : theme === "system" ? getSystemTheme() : theme);
+ }, [theme, forced]);
 
  return (
- <ThemeContext.Provider value={{ theme, resolvedTheme: forcedDark ? "dark" : resolved, setTheme }}>
+ <ThemeContext.Provider value={{ theme, resolvedTheme: forced ? "light" : resolved, setTheme }}>
  {/* Con "riduci movimento" attivo nel sistema, framer-motion salta gli spostamenti e lascia solo le dissolvenze. */}
  <MotionConfig reducedMotion="user">{children}</MotionConfig>
  </ThemeContext.Provider>

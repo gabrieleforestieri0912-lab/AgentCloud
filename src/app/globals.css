@@ -799,6 +799,13 @@ html.light {
   color-scheme: light;
   /* Token semantici in versione chiara: stessi nomi, valori diversi. */
   --surface:#ffffff;
+  /* Palette base in chiaro: chi la usa direttamente (var(--card), var(--bg)…) non resta scuro. */
+  --bg: #ffffff;
+  --bg-2: #f6f8fb;
+  --card: #ffffff;
+  --card-2: #f1f4f9;
+  --txt: #111111;
+  --muted: #4a4a4a;
   --surface-raised: linear-gradient(135deg, #fbfcfe 0%, #f4f6fa 100%);
   --surface-sunken: linear-gradient(135deg, #eef4fa 0%, #d5e2ee 100%);
   /* Superfici translucide: nel chiaro il vetro torna bianco e i veli
