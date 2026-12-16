@@ -192,6 +192,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     "/admin",
     "/cart",
     "/chat",
+    "/create",
     "/dashboard",
     "/onboarding",
     "/settings",

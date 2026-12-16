@@ -84,6 +84,7 @@ import {
   isValidAnonSessionId,
 } from "@/lib/memory/scope";
 import type { MemoryMessage } from "@/lib/memory/types";
+import { CREATE_MAX_TOKENS, CREATE_MODE_GUIDANCE } from "@/lib/agents/create-mode";
 
 const DEFAULT_MAX_TOKENS = Number(process.env.AGENT_MAX_TOKENS || 4096);
 const DEFAULT_MAX_ITERATIONS = 10;
@@ -164,6 +165,8 @@ export async function POST(req: Request) {
      * lo ignora.
      */
     anonSessionId?: string;
+    /** Pagina /create: istruzioni di design e budget di token più alto. */
+    createMode?: boolean;
   };
   try {
     body = await req.json();
@@ -174,7 +177,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId } = body;
+  const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId, createMode } = body;
   const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
     ? reasoningEffort
     : undefined;
@@ -245,7 +248,12 @@ export async function POST(req: Request) {
       isBeta = profile?.role === "beta_tester" || profile?.role === "internal_qa";
     }
   }
-  const MAX_TOKENS = isBeta ? BETA_MAX_TOKENS : DEFAULT_MAX_TOKENS;
+  // Modalità Crea solo per chi ha fatto login: gli anonimi restano al budget base.
+  const isCreateMode = createMode === true && Boolean(sessionUser);
+  const MAX_TOKENS = Math.max(
+    isBeta ? BETA_MAX_TOKENS : DEFAULT_MAX_TOKENS,
+    isCreateMode ? CREATE_MAX_TOKENS : 0,
+  );
   const MAX_ITERATIONS = isBeta ? BETA_MAX_ITERATIONS : DEFAULT_MAX_ITERATIONS;
 
   const tenantId = sessionUser?.id ?? undefined;
@@ -681,7 +689,8 @@ export async function POST(req: Request) {
 
           const response = await provider.chat(
             {
-              model: config.model,
+              // Modalità Crea: modello dedicato opzionale (id xKiro, es. anthropic/claude-sonnet-5).
+              model: (isCreateMode && process.env.CREATE_LLM_MODEL?.trim()) || config.model,
               // Il system prompt dell'agente è in inglese e non parla di lingua:
               // la direttiva (lingua del messaggio, altrimenti lingua della
               // piattaforma) è quella condivisa, uguale per tutti gli agenti.
@@ -693,7 +702,8 @@ export async function POST(req: Request) {
                 (repoContext ? `\n\n${repoContext}` : "") +
                 (folderContext ? `\n\n${folderContext}` : "") +
                 (memoryBlock ? `\n\n${memoryBlock}` : "") +
-                (summaryBlock ? `\n\n${summaryBlock}` : ""),
+                (summaryBlock ? `\n\n${summaryBlock}` : "") +
+                (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : ""),
               messages: conversationMessages,
               tools: enabledTools,
               maxTokens: MAX_TOKENS,
