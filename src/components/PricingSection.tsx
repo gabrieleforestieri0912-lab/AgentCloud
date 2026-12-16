@@ -125,6 +125,7 @@ export function PricingPlans({
   includeFaq = false,
   compareLink = false,
   heading = "h2",
+  finalCta = true,
 }: {
   className?: string;
   /** Tabella completa di confronto (pagina /plans). */
@@ -135,6 +136,8 @@ export function PricingPlans({
   compareLink?: boolean;
   /** h1 sulla pagina dedicata, h2 dentro la landing. */
   heading?: "h1" | "h2";
+  /** Riquadro finale "Inizia gratis" (non sulla landing). */
+  finalCta?: boolean;
 }) {
   const { locale } = useLanguage();
   const copy = pricingCopy(locale);
@@ -482,6 +485,7 @@ export function PricingPlans({
 
 
       {/* CTA finale */}
+      {finalCta && (
       <div className="mx-auto mt-20 max-w-3xl rounded-2xl border border-line surface-glass-60 p-8 text-center">
         <h3 className="text-2xl font-bold text-[var(--ink)]">{copy.finalCtaTitle}</h3>
         <p className="mt-3 text-base leading-7 text-[var(--ink-muted)]">
@@ -518,6 +522,7 @@ export function PricingPlans({
           </Link>
         </p>
       </div>
+      )}
     </div>
   );
 }
@@ -527,7 +532,7 @@ export default function PricingSection() {
   return (
     <section id="pricing" className="relative isolate overflow-hidden py-20 sm:py-24">
       <div className="relative z-content">
-        <PricingPlans compareLink />
+        <PricingPlans compareLink finalCta={false} />
       </div>
     </section>
   );

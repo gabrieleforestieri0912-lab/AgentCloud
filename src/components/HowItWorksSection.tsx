@@ -8,12 +8,12 @@
  *
  * I video sono registrazioni del prodotto vero (dati di un'attività di prova, tema chiaro)
  * in `public/how-it-works/step-N.<it|en>.mp4`, con il fotogramma finale come
- * poster `.webp`. Le altre lingue usano la versione inglese. Con "riduci
- * movimento" nulla parte da solo: resta il poster e il video si avvia dai
- * controlli.
+ * poster `.webp`. Le altre lingue usano la versione inglese. I video sono
+ * la demo, non un lettore: partono da soli anche con "riduci movimento" e
+ * non mostrano controlli.
  */
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useInView, useMotionValue } from "framer-motion";
 import { Lock } from "lucide-react";
 import { reveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageProvider";
@@ -36,7 +36,6 @@ export default function HowItWorksSection() {
 
   const frameRef = useRef<HTMLDivElement>(null);
   const inView = useInView(frameRef, { amount: 0.4 });
-  const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   // Avanzamento del video attivo: riempie la linea sotto la barra indirizzo.
@@ -52,10 +51,10 @@ export default function HowItWorksSection() {
     clipProgress.set(0);
   }, [active, clipProgress]);
 
-  // Il video attivo gira solo con la demo in vista e senza "riduci movimento".
+  // Il video attivo gira solo con la demo in vista.
   useEffect(() => {
     const video = videoRefs.current[active];
-    if (!video || reduceMotion) return;
+    if (!video) return;
     if (!inView) {
       video.pause();
       return;
@@ -68,7 +67,7 @@ export default function HowItWorksSection() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, inView, reduceMotion, clipProgress]);
+  }, [active, inView, clipProgress]);
 
   const activeStep = hw.steps[active];
   const activeDesc =
@@ -118,8 +117,9 @@ export default function HowItWorksSection() {
                   aria-hidden={!isActive}
                   muted
                   playsInline
+                  disablePictureInPicture
+                  disableRemotePlayback
                   preload={isActive ? "metadata" : "none"}
-                  controls={Boolean(reduceMotion) && isActive}
                   tabIndex={isActive ? undefined : -1}
                   onEnded={() => setActive((idx + 1) % total)}
                   style={{ objectPosition: `${STEP_FOCUS[idx]} top` }}
