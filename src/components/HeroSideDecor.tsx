@@ -203,7 +203,7 @@ function SideGrid({
       : "right-0 justify-start [mask-image:linear-gradient(to_left,transparent,black_35%)]";
   return (
     <div
-      className={`absolute top-1/2 flex w-[calc((100%-56rem)/2)] max-w-[22rem] -translate-y-1/2 overflow-hidden ${position}`}
+      className={`absolute top-[42%] flex w-[calc((100%-56rem)/2)] max-w-[22rem] -translate-y-1/2 overflow-hidden ${position}`}
     >
       <div className="grid shrink-0 grid-cols-4 gap-x-4 gap-y-5 px-8 py-8">
         {Array.from({ length: SLOTS }, (_, slot) => {

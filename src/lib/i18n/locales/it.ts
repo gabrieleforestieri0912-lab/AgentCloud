@@ -204,18 +204,18 @@ const it = {
   },
 
   hero: {
-    titleA: "Recupera i carrelli abbandonati del tuo store,",
+    titleA: "Fai girare il tuo business con",
     titleConnector: "",
-    titleB: "in automatico",
+    titleB: "agenti AI",
     subtitle:
-      "Agenti AI per negozi Shopify e WooCommerce: recuperano i carrelli abbandonati, rispondono ai clienti e seguono gli ordini. Tu approvi, loro eseguono.",
-    placeholderEmpty: "Chiedi qualcosa sul tuo store...",
+      "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
+    placeholderEmpty: "Dicci cosa vorresti automatizzare...",
     placeholderPrompts: [
-      "Mostrami i carrelli abbandonati di oggi",
-      "Dov'è l'ordine #1234?",
-      "Scrivi l'email di recupero per un carrello da 80 €",
-      "Quali prodotti stanno finendo in magazzino?",
-      "Rispondi a un cliente che chiede un reso",
+      "Come apro un negozio online di prodotti artigianali?",
+      "Quale business online posso avviare con poco budget?",
+      "Come trovo i primi clienti per la mia attività online?",
+      "Aiutami a creare un piano per vendere online",
+      "Come automatizzo ordini e assistenza clienti?",
     ],
     placeholderContinued: "Continua la conversazione...",
     sendMessage: "Invia messaggio",

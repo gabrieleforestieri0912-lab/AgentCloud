@@ -204,18 +204,18 @@ const fr: Dictionary = {
   },
 
   hero: {
-    titleA: "Récupérez les paniers abandonnés de votre boutique,",
+    titleA: "Pilotez votre entreprise avec",
     titleConnector: "",
-    titleB: "automatiquement",
+    titleB: "vos agents IA",
     subtitle:
-      "Des agents IA pour les boutiques Shopify et WooCommerce : ils récupèrent les paniers abandonnés, répondent aux clients et suivent les commandes. Vous validez, ils exécutent.",
-    placeholderEmpty: "Posez une question sur votre boutique...",
+      "Automatisez le service client, les commandes, le stock et le marketing. Vos agents IA travaillent pour vous, tout en gardant le contrôle.",
+    placeholderEmpty: "Dites-nous ce que vous souhaitez automatiser...",
     placeholderPrompts: [
-      "Montre-moi les paniers abandonnés du jour",
-      "Où en est la commande #1234 ?",
-      "Écris l'email de relance pour un panier de 80 €",
-      "Quels produits sont bientôt en rupture ?",
-      "Réponds à un client qui demande un retour",
+      "Comment lancer une boutique en ligne de produits artisanaux ?",
+      "Quel business en ligne lancer avec un petit budget ?",
+      "Comment trouver mes premiers clients sur internet ?",
+      "Aidez-moi à planifier une activité à vendre en ligne",
+      "Comment automatiser les commandes et le service client ?",
     ],
     placeholderContinued: "Continuer la conversation...",
     sendMessage: "Envoyer le message",

@@ -567,4 +567,16 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
       "Entrega el informe",
     ],
   },
+  "web-store-architect": {
+    name: "Arquitecto Web y Tienda",
+    shortName: "Web Architect",
+    category: "Diseño y contenido",
+    description:
+      "Crea tu landing page o tu tienda a partir del brief: diseño moderno, textos escritos para tus clientes, checkout y captación de contactos ya conectados.",
+    longDescription:
+      "El Arquitecto Web y Tienda convierte el brief del proyecto y tu kit de marca en un sitio que convierte. Compone las páginas con una biblioteca de secciones cuidadas (hero, beneficios, reseñas, productos, FAQ, captación de contactos), escribe los textos para tu cliente ideal y aplica tu paleta y tono. El checkout pasa por Shopify, WooCommerce o un enlace de pago y los nuevos contactos llegan a los demás agentes del proyecto. Pide cambios en el chat y exporta el sitio cuando quieras.",
+    industry: "Marcas, tiendas y negocios de servicios que necesitan un sitio que venda",
+    tasks: ["Landing pages y tiendas creadas desde tu brief", "Textos para hero, beneficios, fichas de producto y FAQ", "Checkout y captación de contactos conectados al proyecto", "Cambios en el chat, con todas las versiones guardadas"],
+    workflow: ["Describe el proyecto o parte de tu brief", "El agente propone estructura, textos y estilo", "Pide cambios en el chat y compara versiones", "Exporta el sitio o publícalo"],
+  },
 };

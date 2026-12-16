@@ -688,6 +688,37 @@ const SEEDS: AgentSeed[] = [
     accent: "bg-brand-500",
   },
   {
+    slug: "web-store-architect",
+    name: "Web & Store Architect",
+    shortName: "Web Architect",
+    category: "Design & Content",
+    industry: "Brands, shops and service businesses that need a site that sells",
+    icon: "globe",
+    price: "€9.99/mo",
+    priceCents: 999,
+    stripePriceId: "price_web_store_architect",
+    setupTime: "5 minutes",
+    badge: "New",
+    description:
+      "Builds your landing page or store from your brief: modern layout, copy written for your customers, checkout and lead capture wired in.",
+    longDescription:
+      "The Web & Store Architect turns your project brief and brand kit into a high-converting site. It composes pages from a curated library of sections (hero, benefits, social proof, products, FAQ, lead capture), writes the copy for your target customer and applies your palette and tone of voice. Checkout runs through Shopify, WooCommerce or a payment link, and new leads go straight to the other agents in your project. Ask for changes in chat (\"make it more minimal and add a reviews section\") and export the site whenever you want.",
+    tasks: [
+      "Landing pages and store fronts built from your brief",
+      "Copy for hero, benefits, product pages and FAQ",
+      "Checkout and lead capture connected to your project",
+      "Changes in chat, with every version kept",
+    ],
+    integrations: ["Shopify", "WooCommerce", "Stripe", "Gmail"],
+    workflow: [
+      "Describe the project or pick it from your brief",
+      "The agent proposes structure, copy and style",
+      "Ask for changes in chat and compare versions",
+      "Export the site or publish it",
+    ],
+    accent: "bg-brand-500",
+  },
+  {
     slug: "email-agent",
     name: "Email Agent",
     shortName: "Email Agent",

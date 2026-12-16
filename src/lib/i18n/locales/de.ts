@@ -204,18 +204,18 @@ const de: Dictionary = {
   },
 
   hero: {
-    titleA: "Hol dir die abgebrochenen Warenkörbe deines Shops zurück,",
+    titleA: "Führe dein Unternehmen mit",
     titleConnector: "",
-    titleB: "automatisch",
+    titleB: "KI-Agenten",
     subtitle:
-      "KI-Agenten für Shopify- und WooCommerce-Shops: Sie holen abgebrochene Warenkörbe zurück, antworten Kunden und verfolgen Bestellungen. Du gibst frei, sie erledigen den Rest.",
-    placeholderEmpty: "Frag etwas zu deinem Shop...",
+      "Automatisiere Kundenservice, Bestellungen, Lager und Marketing. Deine KI-Agenten arbeiten für dich, während du die Kontrolle behältst.",
+    placeholderEmpty: "Sag uns, was du automatisieren möchtest...",
     placeholderPrompts: [
-      "Zeig mir die heute abgebrochenen Warenkörbe",
-      "Wo ist Bestellung #1234?",
-      "Schreib eine Rückhol-E-Mail für einen Warenkorb über 80 €",
-      "Welche Produkte werden knapp?",
-      "Antworte einem Kunden, der eine Rücksendung möchte",
+      "Wie starte ich einen Onlineshop für handgemachte Produkte?",
+      "Welches Online-Business kann ich mit wenig Budget starten?",
+      "Wie finde ich meine ersten Kunden im Internet?",
+      "Hilf mir, ein Online-Business zu planen",
+      "Wie automatisiere ich Bestellungen und Kundenservice?",
     ],
     placeholderContinued: "Gespräch fortsetzen...",
     sendMessage: "Nachricht senden",

@@ -203,18 +203,18 @@ const en: Dictionary = {
   },
 
   hero: {
-    titleA: "Recover your store's abandoned carts,",
+    titleA: "Run your business with",
     titleConnector: "",
-    titleB: "automatically",
+    titleB: "AI execution",
     subtitle:
-      "AI agents for Shopify and WooCommerce stores: they win back abandoned carts, answer customers and track orders. You approve, they do the work.",
-    placeholderEmpty: "Ask anything about your store...",
+      "Automate customer care, orders, inventory, and marketing. Your AI agents work for you, while you stay in control.",
+    placeholderEmpty: "Tell us what you'd like to automate...",
     placeholderPrompts: [
-      "Show me today's abandoned carts",
-      "Where is order #1234?",
-      "Write a recovery email for an €80 cart",
-      "Which products are running low on stock?",
-      "Reply to a customer asking for a return",
+      "How do I start an online store for handmade goods?",
+      "What online business can I start on a small budget?",
+      "How can I find my first online customers?",
+      "Help me plan a business I can run online",
+      "How can I automate orders and customer support?",
     ],
     placeholderContinued: "Continue the conversation...",
     sendMessage: "Send message",

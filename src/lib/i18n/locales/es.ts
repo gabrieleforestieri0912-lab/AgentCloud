@@ -204,18 +204,18 @@ const es: Dictionary = {
   },
 
   hero: {
-    titleA: "Recupera los carritos abandonados de tu tienda,",
+    titleA: "Gestiona tu negocio con",
     titleConnector: "",
-    titleB: "en automático",
+    titleB: "agentes de IA",
     subtitle:
-      "Agentes de IA para tiendas Shopify y WooCommerce: recuperan carritos abandonados, responden a los clientes y siguen los pedidos. Tú apruebas, ellos ejecutan.",
-    placeholderEmpty: "Pregunta lo que quieras sobre tu tienda...",
+      "Automatiza atención al cliente, pedidos, inventario y marketing. Tus agentes IA trabajan para ti, mientras tú mantienes el control.",
+    placeholderEmpty: "Dinos qué te gustaría automatizar...",
     placeholderPrompts: [
-      "Muéstrame los carritos abandonados de hoy",
-      "¿Dónde está el pedido #1234?",
-      "Escribe el email de recuperación para un carrito de 80 €",
-      "¿Qué productos se están agotando?",
-      "Responde a un cliente que pide una devolución",
+      "¿Cómo empiezo una tienda online de productos artesanales?",
+      "¿Qué negocio online puedo empezar con poco presupuesto?",
+      "¿Cómo consigo mis primeros clientes por internet?",
+      "Ayúdame a planear un negocio que pueda vender online",
+      "¿Cómo automatizo los pedidos y la atención al cliente?",
     ],
     placeholderContinued: "Continúa la conversación...",
     sendMessage: "Enviar mensaje",
