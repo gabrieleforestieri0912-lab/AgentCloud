@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, Check, Gauge, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Bell, Check, Gauge, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
@@ -28,6 +28,8 @@ type Level = "L0" | "L1" | "L2" | "L3";
 const LEVELS: Level[] = ["L0", "L1", "L2", "L3"];
 /** Default del runner per le azioni con effetti senza riga esplicita. */
 const SIDE_EFFECT_DEFAULT: Level = "L1";
+
+type SmsState = { configured: boolean; phone: string | null; pending: string | null };
 
 type Loaded = {
   settings: AgentSettings;
@@ -58,6 +60,7 @@ export default function AgentSettingsPanel({
   const [draft, setDraft] = useState<AgentSettings | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [sms, setSms] = useState<SmsState | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -75,6 +78,10 @@ export default function AgentSettingsPanel({
     // Caricamento iniziale dal server: il setState arriva dopo il fetch.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
+    fetch("/api/notifications/sms", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<SmsState>) : null))
+      .then(setSms)
+      .catch(() => setSms(null));
   }, [load]);
 
   useEffect(() => {
@@ -315,7 +322,27 @@ export default function AgentSettingsPanel({
                   />
                 </label>
               ))}
+              {sms?.configured && (
+                <label
+                  className={`flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5 ${
+                    sms.phone ? "cursor-pointer" : "opacity-60"
+                  }`}
+                >
+                  <span className="text-sm text-[var(--ink-emphasis)]">
+                    {copy.notifySms}
+                    {!sms.phone && <span className="block text-xs text-[var(--ink-faint)]">{copy.smsNeedsPhone}</span>}
+                  </span>
+                  <input
+                    type="checkbox"
+                    disabled={!sms.phone}
+                    checked={draft.notifySms && Boolean(sms.phone)}
+                    onChange={(e) => setDraft({ ...draft, notifySms: e.target.checked })}
+                    className="h-4 w-4 accent-brand-500"
+                  />
+                </label>
+              )}
             </div>
+            {sms && <SmsPhoneField sms={sms} onChange={setSms} />}
 
             <div className="mt-5 flex justify-end">
               <button
@@ -330,6 +357,142 @@ export default function AgentSettingsPanel({
           </section>
           {extra}
         </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Numero per gli SMS, unico per l'account: si collega con un codice di
+ * verifica mandato via SMS (POST → codice, PUT → conferma, DELETE → rimuovi).
+ */
+function SmsPhoneField({ sms, onChange }: { sms: SmsState; onChange: (next: SmsState) => void }) {
+  const { locale } = useLanguage();
+  const copy = agentSettingsCopy(locale);
+  const [phone, setPhone] = useState("");
+  const [code, setCode] = useState("");
+  const [editing, setEditing] = useState(!sms.phone);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const errorText = (status: number, err?: string) =>
+    status === 429
+      ? copy.smsRateLimited
+      : err === "invalid_phone"
+        ? copy.smsInvalidPhone
+        : err === "invalid_code"
+          ? copy.smsInvalidCode
+          : copy.error;
+
+  async function call(method: "POST" | "PUT" | "DELETE", body?: object) {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/notifications/sms", {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const json = (await res.json().catch(() => ({}))) as { error?: string; pending?: string; phone?: string };
+      if (!res.ok) {
+        setError(errorText(res.status, json.error));
+        return;
+      }
+      if (method === "POST") onChange({ ...sms, pending: json.pending ?? null });
+      if (method === "PUT") {
+        onChange({ ...sms, phone: json.phone ?? null, pending: null });
+        setEditing(false);
+        setCode("");
+      }
+      if (method === "DELETE") {
+        onChange({ ...sms, phone: null, pending: null });
+        setEditing(true);
+      }
+    } catch {
+      setError(copy.error);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!sms.configured) return null;
+
+  const field =
+    "min-w-0 flex-1 rounded-xl border border-line surface-sunken px-3 py-2 text-base text-[var(--ink)] outline-none focus:border-brand-500 sm:text-sm";
+  const button =
+    "shrink-0 rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover disabled:opacity-50";
+
+  return (
+    <div className="mt-4 rounded-xl border border-line px-3 py-3">
+      <p className="flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
+        <Smartphone size={15} className="text-brand-400" /> {copy.smsPhoneTitle}
+      </p>
+      <p className="mt-1 text-xs text-[var(--ink-muted)]">{copy.smsPhoneHint}</p>
+
+      {sms.phone && !editing ? (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="me-auto text-sm font-semibold tabular-nums text-[var(--ink-emphasis)]">{sms.phone}</span>
+          <button type="button" className={button} disabled={busy} onClick={() => setEditing(true)}>
+            {copy.smsChange}
+          </button>
+          <button type="button" className={button} disabled={busy} onClick={() => void call("DELETE")}>
+            {copy.smsRemove}
+          </button>
+        </div>
+      ) : (
+        <>
+          <form
+            className="mt-3 flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void call("POST", { phone, locale });
+            }}
+          >
+            <input
+              type="tel"
+              autoComplete="tel"
+              aria-label={copy.smsPhoneTitle}
+              placeholder={copy.smsPhonePlaceholder}
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className={field}
+            />
+            <button type="submit" className={button} disabled={busy || !phone.trim()}>
+              {copy.smsSendCode}
+            </button>
+          </form>
+          {sms.pending && (
+            <form
+              className="mt-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void call("PUT", { code });
+              }}
+            >
+              <p className="text-xs text-[var(--ink-muted)]">{t(copy.smsCodeSent, { phone: sms.pending })}</p>
+              <div className="mt-2 flex gap-2">
+                <input
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  aria-label={copy.smsCodeLabel}
+                  placeholder={copy.smsCodeLabel}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                  className={`${field} tracking-[0.3em]`}
+                />
+                <button type="submit" className={button} disabled={busy || code.length !== 6}>
+                  {copy.smsConfirm}
+                </button>
+              </div>
+            </form>
+          )}
+        </>
+      )}
+      {error && (
+        <p role="alert" className="mt-2 text-xs text-red-400">
+          {error}
+        </p>
       )}
     </div>
   );

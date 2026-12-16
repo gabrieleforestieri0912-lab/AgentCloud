@@ -19,6 +19,8 @@ export type AgentSettings = {
   notifyApprovals: boolean;
   /** Notifica quando l'agente completa un'azione (email inviata, prodotto creato…). */
   notifyActions: boolean;
+  /** Le notifiche scelte sopra arrivano anche via SMS al numero verificato. */
+  notifySms: boolean;
 };
 
 /** Stessi default di `createBackgroundRun` quando nessuno li sceglie. */
@@ -27,6 +29,7 @@ export const AGENT_SETTINGS_DEFAULTS: AgentSettings = {
   maxStepsPerRun: 20,
   notifyApprovals: true,
   notifyActions: true,
+  notifySms: false,
 };
 
 export const AGENT_SETTINGS_LIMITS = {
@@ -55,6 +58,7 @@ export function sanitizeAgentSettings(raw: unknown): AgentSettings {
     maxStepsPerRun: clampInt(v.maxStepsPerRun, d.maxStepsPerRun, l.maxStepsPerRun.min, l.maxStepsPerRun.max),
     notifyApprovals: typeof v.notifyApprovals === "boolean" ? v.notifyApprovals : d.notifyApprovals,
     notifyActions: typeof v.notifyActions === "boolean" ? v.notifyActions : d.notifyActions,
+    notifySms: typeof v.notifySms === "boolean" ? v.notifySms : d.notifySms,
   };
 }
 

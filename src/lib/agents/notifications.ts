@@ -20,6 +20,14 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { categoryForKind, dedupeKeyFor } from "@/lib/notification-rules";
 import { readAgentSettings } from "@/lib/agents/agent-settings-store";
+import { AGENTS, localizeAgent } from "@/lib/agents";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { isLocale } from "@/lib/i18n/constants";
+import { t } from "@/lib/i18n/interpolate";
+import { rateLimit, RATE_LIMIT_WINDOWS } from "@/lib/rate-limit";
+import { verifiedPhone } from "@/lib/sms/phone";
+import { sendSms } from "@/lib/sms/send";
+import { readSmsRecord } from "@/lib/sms/store";
 
 export type AgentNotificationKind =
   | "approval_requested"
@@ -362,5 +370,33 @@ export async function createAgentNotification(input: {
     console.error("createAgentNotification fallita:", error, input);
     return false;
   }
+  // SMS solo per le righe nuove: un evento raggruppato non ne manda un altro.
+  if (agentSettings.notifySms) await sendNotificationSms(input);
   return true;
+}
+
+/** Best-effort: l'SMS non deve mai far fallire la notifica in-app. */
+async function sendNotificationSms(input: {
+  userId: string;
+  agentSlug: string;
+  kind: AgentNotificationKind;
+  params?: AgentNotificationParams;
+}): Promise<void> {
+  try {
+    const record = await readSmsRecord(input.userId);
+    const phone = verifiedPhone(input.userId, record);
+    if (!phone) return;
+    // Tetto ai costi: un agente in loop non deve svuotare il credito SMS.
+    const limit = await rateLimit("sms_notify", input.userId, { limit: 30, windowMs: RATE_LIMIT_WINDOWS.HOUR_MS });
+    if (!limit.allowed) return;
+    const locale = record?.locale && isLocale(record.locale) ? record.locale : "en";
+    const agent = AGENTS.find((a) => a.slug === input.agentSlug);
+    const name = agent ? localizeAgent(agent, locale).name : input.agentSlug;
+    const template = getDictionary(locale).notifications.agentActions[input.kind] ?? "{agent}";
+    const params = input.params ?? {};
+    const text = t(template, { ...params, agent: name, tool: params.label ?? params.tool ?? "" });
+    await sendSms(phone, `AgentCloud: ${text}`);
+  } catch (e) {
+    console.error("SMS notifica non inviato:", e);
+  }
 }

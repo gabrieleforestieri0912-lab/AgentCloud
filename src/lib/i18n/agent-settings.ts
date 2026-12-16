@@ -31,6 +31,20 @@ export type AgentSettingsCopy = {
   notifyTitle: string;
   notifyApprovals: string;
   notifyActions: string;
+  notifySms: string;
+  smsPhoneTitle: string;
+  smsPhoneHint: string;
+  smsPhonePlaceholder: string;
+  smsSendCode: string;
+  smsCodeSent: string;
+  smsCodeLabel: string;
+  smsConfirm: string;
+  smsChange: string;
+  smsRemove: string;
+  smsNeedsPhone: string;
+  smsInvalidPhone: string;
+  smsInvalidCode: string;
+  smsRateLimited: string;
   save: string;
   saving: string;
   saved: string;
@@ -80,6 +94,20 @@ const it: AgentSettingsCopy = {
   notifyTitle: "Notifiche",
   notifyApprovals: "Quando chiede un'approvazione (anche via email)",
   notifyActions: "Quando completa un'azione",
+  notifySms: "Anche via SMS al mio telefono",
+  smsPhoneTitle: "Telefono per gli SMS",
+  smsPhoneHint: "Un solo numero per tutti gli agenti. Ogni agente sceglie qui sopra se scriverti.",
+  smsPhonePlaceholder: "+39 333 123 4567",
+  smsSendCode: "Invia codice",
+  smsCodeSent: "Abbiamo mandato un codice di 6 cifre al {phone}.",
+  smsCodeLabel: "Codice",
+  smsConfirm: "Conferma",
+  smsChange: "Cambia numero",
+  smsRemove: "Rimuovi",
+  smsNeedsPhone: "Collega un numero qui sotto per ricevere gli SMS.",
+  smsInvalidPhone: "Scrivi il numero con il prefisso internazionale, es. +39.",
+  smsInvalidCode: "Codice errato o scaduto. Richiedine uno nuovo.",
+  smsRateLimited: "Troppi tentativi. Riprova tra un'ora.",
   save: "Salva",
   saving: "Salvataggio…",
   saved: "Salvato",
@@ -129,6 +157,20 @@ const en: AgentSettingsCopy = {
   notifyTitle: "Notifications",
   notifyApprovals: "When it asks for an approval (also by email)",
   notifyActions: "When it completes an action",
+  notifySms: "Also by text message to my phone",
+  smsPhoneTitle: "Phone for text messages",
+  smsPhoneHint: "One number for all your agents. Each agent chooses above whether to text you.",
+  smsPhonePlaceholder: "+1 555 123 4567",
+  smsSendCode: "Send code",
+  smsCodeSent: "We sent a 6-digit code to {phone}.",
+  smsCodeLabel: "Code",
+  smsConfirm: "Confirm",
+  smsChange: "Change number",
+  smsRemove: "Remove",
+  smsNeedsPhone: "Add a number below to get text messages.",
+  smsInvalidPhone: "Enter the number with its country code, e.g. +1.",
+  smsInvalidCode: "Wrong or expired code. Request a new one.",
+  smsRateLimited: "Too many attempts. Try again in an hour.",
   save: "Save",
   saving: "Saving…",
   saved: "Saved",
@@ -178,6 +220,20 @@ const es: AgentSettingsCopy = {
   notifyTitle: "Notificaciones",
   notifyApprovals: "Cuando pide una aprobación (también por correo)",
   notifyActions: "Cuando completa una acción",
+  notifySms: "También por SMS a mi teléfono",
+  smsPhoneTitle: "Teléfono para los SMS",
+  smsPhoneHint: "Un solo número para todos los agentes. Cada agente elige arriba si escribirte.",
+  smsPhonePlaceholder: "+34 612 345 678",
+  smsSendCode: "Enviar código",
+  smsCodeSent: "Hemos enviado un código de 6 cifras al {phone}.",
+  smsCodeLabel: "Código",
+  smsConfirm: "Confirmar",
+  smsChange: "Cambiar número",
+  smsRemove: "Quitar",
+  smsNeedsPhone: "Añade un número abajo para recibir SMS.",
+  smsInvalidPhone: "Escribe el número con el prefijo internacional, p. ej. +34.",
+  smsInvalidCode: "Código incorrecto o caducado. Pide uno nuevo.",
+  smsRateLimited: "Demasiados intentos. Vuelve a probar en una hora.",
   save: "Guardar",
   saving: "Guardando…",
   saved: "Guardado",
@@ -227,6 +283,20 @@ const de: AgentSettingsCopy = {
   notifyTitle: "Benachrichtigungen",
   notifyApprovals: "Wenn er eine Freigabe anfragt (auch per E-Mail)",
   notifyActions: "Wenn er eine Aktion abschließt",
+  notifySms: "Auch per SMS an mein Telefon",
+  smsPhoneTitle: "Telefon für SMS",
+  smsPhoneHint: "Eine Nummer für alle Agenten. Jeder Agent entscheidet oben, ob er dir schreibt.",
+  smsPhonePlaceholder: "+49 151 2345 6789",
+  smsSendCode: "Code senden",
+  smsCodeSent: "Wir haben einen 6-stelligen Code an {phone} gesendet.",
+  smsCodeLabel: "Code",
+  smsConfirm: "Bestätigen",
+  smsChange: "Nummer ändern",
+  smsRemove: "Entfernen",
+  smsNeedsPhone: "Füge unten eine Nummer hinzu, um SMS zu erhalten.",
+  smsInvalidPhone: "Gib die Nummer mit Ländervorwahl ein, z. B. +49.",
+  smsInvalidCode: "Falscher oder abgelaufener Code. Fordere einen neuen an.",
+  smsRateLimited: "Zu viele Versuche. Versuch es in einer Stunde erneut.",
   save: "Speichern",
   saving: "Wird gespeichert…",
   saved: "Gespeichert",
@@ -276,6 +346,20 @@ const fr: AgentSettingsCopy = {
   notifyTitle: "Notifications",
   notifyApprovals: "Quand il demande une approbation (aussi par e-mail)",
   notifyActions: "Quand il termine une action",
+  notifySms: "Aussi par SMS sur mon téléphone",
+  smsPhoneTitle: "Téléphone pour les SMS",
+  smsPhoneHint: "Un seul numéro pour tous les agents. Chaque agent choisit ci-dessus s'il t'écrit.",
+  smsPhonePlaceholder: "+33 6 12 34 56 78",
+  smsSendCode: "Envoyer le code",
+  smsCodeSent: "Nous avons envoyé un code à 6 chiffres au {phone}.",
+  smsCodeLabel: "Code",
+  smsConfirm: "Confirmer",
+  smsChange: "Changer de numéro",
+  smsRemove: "Retirer",
+  smsNeedsPhone: "Ajoute un numéro ci-dessous pour recevoir des SMS.",
+  smsInvalidPhone: "Saisis le numéro avec l'indicatif du pays, par ex. +33.",
+  smsInvalidCode: "Code erroné ou expiré. Demandes-en un nouveau.",
+  smsRateLimited: "Trop de tentatives. Réessaie dans une heure.",
   save: "Enregistrer",
   saving: "Enregistrement…",
   saved: "Enregistré",
