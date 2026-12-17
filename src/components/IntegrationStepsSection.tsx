@@ -145,13 +145,20 @@ function AppTile({ slug, state }: { slug: string; state: TileState }) {
     active:
       "bg-[#FFFFFF] opacity-100 scale-100 shadow-[0_0_0_1px_rgba(255,255,255,0.6),0_0_28px_color-mix(in_srgb,var(--accent-from)_70%,transparent)]",
     done: "bg-[#FFFFFF] opacity-90 scale-[0.96]",
-    idle: "bg-[#FFFFFF] opacity-[0.13] grayscale scale-[0.92]",
+    // Disattivati: vetro grigio chiaro quasi trasparente, logo in grigio chiaro (invertito: anche i loghi neri restano visibili).
+    idle: "bg-[#FFFFFF]/[0.10] ring-1 ring-[#FFFFFF]/[0.12] scale-[0.92]",
   }[state];
   return (
     <div
       className={`flex aspect-square w-12 items-center justify-center rounded-2xl transition-all duration-500 ease-out lg:w-[4.25rem] ${look}`}
     >
-      <TileIcon slug={slug} size={32} className="h-6 w-6 lg:h-8 lg:w-8" />
+      <TileIcon
+        slug={slug}
+        size={32}
+        className={`h-6 w-6 transition-[filter,opacity] duration-500 lg:h-8 lg:w-8 ${
+          state === "idle" ? "opacity-50 grayscale invert" : ""
+        }`}
+      />
     </div>
   );
 }

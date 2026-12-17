@@ -24,10 +24,6 @@ import { AVAILABLE_AGENTS } from "@/lib/agents";
 // nella barra dell'indirizzo della cornice.
 const STEP_PATHS = ["agents", "dashboard/connections", "chat", "dashboard"];
 
-// Sul telefono la cornice è 4:5 e il video 16:10 la copre ingrandito ~2×:
-// questo è il punto orizzontale dove succede l'azione di ogni video.
-const STEP_FOCUS = ["0%", "76%", "71%", "48%"];
-
 export default function HowItWorksSection() {
   const { dict, locale } = useLanguage();
   const hw = dict.howItWorks;
@@ -101,7 +97,7 @@ export default function HowItWorksSection() {
               style={{ scaleX: clipProgress }}
             />
           </div>
-          <div className="relative aspect-[4/5] w-full surface-base sm:aspect-[16/10]">
+          <div className="relative aspect-[16/10] w-full surface-base">
             {hw.steps.map((s, idx) => {
               const isActive = idx === active;
               const base = `/how-it-works/step-${idx + 1}.${media}`;
@@ -122,7 +118,6 @@ export default function HowItWorksSection() {
                   preload={isActive ? "metadata" : "none"}
                   tabIndex={isActive ? undefined : -1}
                   onEnded={() => setActive((idx + 1) % total)}
-                  style={{ objectPosition: `${STEP_FOCUS[idx]} top` }}
                   className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
                     isActive ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
