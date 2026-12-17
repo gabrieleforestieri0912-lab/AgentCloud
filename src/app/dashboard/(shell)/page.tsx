@@ -12,6 +12,7 @@ import {
  Power,
 } from "lucide-react";
 import DashboardShell from "@/components/DashboardShell";
+import { DashboardVisitorsCard } from "@/components/visitors/SiteVisitors";
 import SetupReminder from "@/components/SetupReminder";
 import DashboardCharts from "@/components/DashboardCharts";
 import DashboardExportBar from "@/components/DashboardExportBar";
@@ -823,6 +824,11 @@ export default async function DashboardPage({
  {dict.dashboard.billingError}
  </div>
  )}
+
+ {/* Visitatori dei siti pubblicati: globo e numeri della settimana. */}
+ <div className="mb-8">
+ <DashboardVisitorsCard />
+ </div>
 
  {/* Sezioni personalizzabili in ordine e visibilità: il server crea
  i nodi, il client decide il layout (preferenza salvata). */}

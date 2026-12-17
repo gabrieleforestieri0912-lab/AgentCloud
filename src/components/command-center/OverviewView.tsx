@@ -56,7 +56,7 @@ export default function OverviewView({ copy, project }: { copy: CommandCenterCop
         </Link>
       </section>
 
-      <VisitorsCard copy={copy} project={project} />
+      <VisitorsCard project={project} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <LiveFeed copy={copy} project={project} lang={lang} />

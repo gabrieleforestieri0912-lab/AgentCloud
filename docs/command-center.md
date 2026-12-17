@@ -85,16 +85,19 @@ attuale e per il Command Center.
 
 Su mobile il dock scorre in orizzontale, senza ingrandimento.
 
-### Visite dei siti (Fase 2)
+### Visite dei siti
 
-Oggi la sezione Visitatori usa dati dimostrativi (`lib/command-center/visitors.ts`).
-Quando i siti saranno ospitati davvero: uno script leggero nelle pagine pubblicate
-manda un evento per visualizzazione a `POST /api/sites/collect` (nessun cookie,
-visitatore = hash giornaliero di IP + user agent + sale, mai salvato in chiaro;
-paese dall'header di geolocalizzazione dell'hosting, città approssimata).
-Tabella `site_visits (id, project_id, at, path, referrer, country, city, lat, lon,
-device, visitor_hash)` con RLS per tenant; le stesse forme di `SiteAnalytics`
-escono da un'aggregazione per periodo.
+I siti pubblicati dalla pagina Crea (`published_sites`) contano le visite vere:
+ogni pagina servita porta in fondo un piccolo script che manda `POST /_ac/visit`
+al dominio del sito; il proxy lo gira a `/api/sites/serve/[slug]` (POST), che
+scrive in `site_visits` (schema in `supabase/schema-site-visits.sql`). Niente
+cookie né IP salvati: il visitatore è un hash giornaliero di IP + user agent +
+sito + data + sale (`SITE_VISITS_SALT`, se manca la chiave service-role). Paese,
+città e coordinate arrivano dagli header di geolocalizzazione di Vercel; bot e
+anteprime dei link sono scartati. `/api/sites/analytics?period=7|30` aggrega per
+l'utente (`lib/site-visits.ts`); la dashboard mostra la card in home e la pagina
+`/dashboard/visitors`. Il Command Center usa gli stessi pannelli
+(`components/visitors/`) con dati dimostrativi.
 
 ### Stati degli agenti (badge, ovunque uguali)
 

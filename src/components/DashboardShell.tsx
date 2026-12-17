@@ -19,6 +19,8 @@ import {
  Activity,
  Brain,
  Coins,
+ Earth,
+ PenLine,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { AccountIdentity } from "@/lib/account-identity";
@@ -27,6 +29,8 @@ import DashboardOnboarding from "./DashboardOnboarding";
 import { useLanguage } from "./LanguageProvider";
 import Dock, { type DockItem } from "./Dock";
 import { hydrateMissingPreferences } from "@/lib/preferences-sync";
+import { createCopy } from "@/lib/i18n/create";
+import { visitorsCopy } from "@/lib/i18n/visitors";
 
 type ShellProps = {
  children: React.ReactNode;
@@ -79,14 +83,18 @@ const TINT = {
  costs: ["#e2b765", "#a86b0c"],
  subscriptions: ["#9aa8bd", "#4d5a6f"],
  account: ["#b9bec7", "#6b7280"],
+ visitors: ["#56c8ff", "#0a74c9"],
+ create: ["#ffe066", "#f5b70a"],
 } as const;
 
 function ShellFrame({ children, email }: ShellProps) {
  const [showOnboarding, setShowOnboarding] = useState(false);
  const [pendingApprovals, setPendingApprovals] = useState(0);
  const pathname = usePathname();
- const { dict } = useLanguage();
+ const { dict, locale } = useLanguage();
  const ds = dict.dashboardShell;
+ const createLabel = createCopy(locale).title;
+ const visitorsLabel = visitorsCopy(locale).title;
 
  useEffect(() => {
  fetch("/api/user/onboarding")
@@ -130,6 +138,8 @@ function ShellFrame({ children, email }: ShellProps) {
  [
  item("/dashboard", ds.navDashboard, LayoutDashboard, "dashboard"),
  item("/chat", ds.navChat, MessageSquare, "chat"),
+ item("/create", createLabel, PenLine, "create"),
+ item("/dashboard/visitors", visitorsLabel, Earth, "visitors"),
  ],
  [
  item("/dashboard/schedules", ds.navSchedules, CalendarClock, "schedules"),

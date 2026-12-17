@@ -1,36 +1,23 @@
 /**
- * Analitiche dimostrative dei siti ospitati (Command Center, anteprima).
- * Stessa forma che in Fase 2 arriverà dall'API delle visite (vedi
- * docs/command-center.md, "Visite dei siti"): numeri deterministici per
- * progetto, date relative a `now`.
+ * Analitiche dimostrative dei siti dei progetti (Command Center, anteprima).
+ * Stessa forma (`VisitorsData`) che la dashboard riceve da /api/sites/analytics:
+ * numeri deterministici per progetto, date relative a `now`.
  */
 
-export type City = { name: string; country: string; lat: number; lon: number; weight: number };
-export type DayStat = { at: number; visits: number; pageviews: number };
-export type SiteAnalytics = {
+import type { City, Period, VisitorsData } from "@/lib/site-visits";
+
+type DayStat = { at: number; visits: number; pageviews: number };
+type SiteAnalytics = {
   domain: string;
-  /** Ultimi 30 giorni, dal più vecchio a oggi. */
+  /** 60 giorni, dal più vecchio a oggi. */
   daily: DayStat[];
   cities: City[];
   pages: { path: string; weight: number }[];
   sources: { name: string; weight: number }[];
-  devices: { kind: "mobile" | "desktop" | "tablet"; share: number }[];
+  devices: VisitorsData["devices"];
   avgSeconds: number;
   bounce: number;
-  /** Visitatori sul sito in questo momento, al caricamento. */
   live: number;
-};
-
-export type Period = 7 | 30;
-export type PeriodStats = {
-  visits: number;
-  pageviews: number;
-  /** Variazione rispetto al periodo precedente, in frazione (0.12 = +12%). */
-  change: number | null;
-  days: DayStat[];
-  countries: { code: string; visits: number }[];
-  pages: { path: string; views: number }[];
-  sources: { name: string; visits: number }[];
 };
 
 const DAY = 86_400_000;
@@ -139,7 +126,7 @@ const PROFILES: Record<string, Profile> = {
 
 const FALLBACK: Profile = { ...PROFILES["fisio-lab"], domain: "", base: 0 };
 
-export function siteAnalytics(projectId: string, now: number): SiteAnalytics {
+function siteAnalytics(projectId: string, now: number): SiteAnalytics {
   const p = PROFILES[projectId] ?? FALLBACK;
   const rand = rng(projectId);
   const today = new Date(now);
@@ -179,25 +166,37 @@ function split<T extends { weight: number }>(items: T[], total: number): (T & { 
   return out;
 }
 
-export function periodStats(a: SiteAnalytics, period: Period): PeriodStats {
+/** Dati della sezione Visitatori per un progetto; null se il progetto non ha un sito. */
+export function demoVisitors(projectId: string, now: number, period: Period): { domain: string; live: number; data: VisitorsData } | null {
+  const a = siteAnalytics(projectId, now);
+  if (!a.domain) return null;
   const days = a.daily.slice(-period);
   const before = a.daily.slice(-period * 2, -period);
   const visits = days.reduce((s, d) => s + d.visits, 0);
   const pageviews = days.reduce((s, d) => s + d.pageviews, 0);
   const prev = before.reduce((s, d) => s + d.visits, 0);
-
+  const cities = split(a.cities, visits);
   const byCountry = new Map<string, number>();
-  for (const c of split(a.cities, visits)) byCountry.set(c.country, (byCountry.get(c.country) ?? 0) + c.n);
-  const countries = [...byCountry].map(([code, v]) => ({ code, visits: v })).sort((x, y) => y.visits - x.visits);
-
+  for (const c of cities) byCountry.set(c.country, (byCountry.get(c.country) ?? 0) + c.n);
   return {
-    visits,
-    pageviews,
-    change: before.length === period && prev > 0 ? visits / prev - 1 : null,
-    days,
-    countries,
-    pages: split(a.pages, pageviews).map((x) => ({ path: x.path, views: x.n })),
-    sources: split(a.sources, visits).map((x) => ({ name: x.name, visits: x.n })),
+    domain: a.domain,
+    live: a.live,
+    data: {
+      period,
+      visits,
+      pageviews,
+      change: prev > 0 ? visits / prev - 1 : null,
+      live: a.live,
+      days: days.map((d) => ({ at: d.at, visits: d.visits })),
+      countries: [...byCountry].map(([code, v]) => ({ code, visits: v })).sort((x, y) => y.visits - x.visits),
+      cities: cities.map(({ n, ...c }) => ({ ...c, weight: n })),
+      pages: split(a.pages, pageviews).map((x) => ({ path: x.path, views: x.n })),
+      sources: split(a.sources, visits).map((x) => ({ name: x.name, visits: x.n })),
+      devices: a.devices,
+      bounce: a.bounce,
+      avgSeconds: a.avgSeconds,
+      recent: [],
+    },
   };
 }
 
