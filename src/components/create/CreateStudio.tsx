@@ -11,6 +11,7 @@ import Link from "next/link";
 import {
   ArrowUp,
   Download,
+  Globe,
   Hand,
   ImagePlus,
   LayoutGrid,
@@ -30,6 +31,7 @@ import {
   X,
 } from "lucide-react";
 import MarkdownText from "@/components/MarkdownText";
+import PublishDialog from "./PublishDialog";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createCopy } from "@/lib/i18n/create";
 import { t } from "@/lib/i18n/interpolate";
@@ -102,6 +104,8 @@ export default function CreateStudio() {
   const [loaded, setLoaded] = useState(false);
   /** Elemento aperto a schermo intero. */
   const [viewing, setViewing] = useState<BoardItem | null>(null);
+  /** Sito da pubblicare (finestra "Pubblica" aperta). */
+  const [publishing, setPublishing] = useState<BoardItem | null>(null);
   /** Immagini di riferimento non ancora mandate all'agente. */
   const [unsentRefs, setUnsentRefs] = useState<string[]>([]);
 
@@ -500,6 +504,10 @@ export default function CreateStudio() {
     setMenuFor(null);
   };
 
+  // Fuori dalla storia: annullare non ritira il sito, quindi non deve perdere il nome.
+  const markPublished = (id: string, slug: string) =>
+    setBoard((b) => ({ ...b, items: b.items.map((i) => (i.id === id ? { ...i, publishedSlug: slug } : i)) }));
+
   const zoomPct = Math.round(view.zoom * 100);
   const dot = 22 * view.zoom;
 
@@ -662,6 +670,7 @@ export default function CreateStudio() {
                 onMenu={() => setMenuFor((m) => (m === item.id ? null : item.id))}
                 onOpen={() => setViewing(item)}
                 onDownload={() => void downloadItem(item)}
+                onPublish={item.kind === "html" ? () => { setPublishing(item); setMenuFor(null); } : undefined}
                 onRemove={() => removeItem(item.id)}
               />
             ))}
@@ -765,7 +774,22 @@ export default function CreateStudio() {
       </section>
 
       {viewing && (
-        <Viewer item={viewing} copy={copy} onClose={() => setViewing(null)} onDownload={() => void downloadItem(viewing)} />
+        <Viewer
+          item={viewing}
+          copy={copy}
+          onClose={() => setViewing(null)}
+          onDownload={() => void downloadItem(viewing)}
+          onPublish={viewing.kind === "html" ? () => setPublishing(items.find((i) => i.id === viewing.id) ?? viewing) : undefined}
+        />
+      )}
+
+      {publishing && (
+        <PublishDialog
+          item={publishing}
+          copy={copy}
+          onClose={() => setPublishing(null)}
+          onPublished={(slug) => markPublished(publishing.id, slug)}
+        />
       )}
 
       <input ref={importRef} type="file" multiple hidden accept=".html,.htm,.md,.markdown,.txt,.svg,.csv,.json,image/*" onChange={(e) => { void readFiles(e.target.files, false); e.target.value = ""; }} />
@@ -785,6 +809,7 @@ function Card({
   onMenu,
   onOpen,
   onDownload,
+  onPublish,
   onRemove,
 }: {
   item: BoardItem;
@@ -796,6 +821,7 @@ function Card({
   onMenu: () => void;
   onOpen: () => void;
   onDownload: () => void;
+  onPublish?: () => void;
   onRemove: () => void;
 }) {
   // I bottoni non devono avviare il trascinamento della card.
@@ -811,6 +837,12 @@ function Card({
           </button>
           {menuOpen && (
             <div className="absolute right-0 top-8 z-10 w-40 rounded-xl border border-[var(--line)] bg-[var(--card)] p-1 shadow-2xl">
+              {onPublish && (
+                <MenuItem onClick={onPublish}>
+                  <Globe className="h-4 w-4" />
+                  {copy.publish.action}
+                </MenuItem>
+              )}
               <MenuItem onClick={onDownload}>
                 <Download className="h-4 w-4" />
                 {copy.download}
@@ -847,11 +879,13 @@ function Viewer({
   copy,
   onClose,
   onDownload,
+  onPublish,
 }: {
   item: BoardItem;
   copy: ReturnType<typeof createCopy>;
   onClose: () => void;
   onDownload: () => void;
+  onPublish?: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => closeRef.current?.focus(), []);
@@ -861,6 +895,12 @@ function Viewer({
         <span className="min-w-0 truncate text-sm font-semibold">{item.title}</span>
         <KindTag label={copy.kinds[item.kind]} />
         <div className="flex-1" />
+        {onPublish && (
+          <TextButton onClick={onPublish}>
+            <Globe className="h-4 w-4" />
+            {copy.publish.action}
+          </TextButton>
+        )}
         <TextButton onClick={onDownload}>
           <Download className="h-4 w-4" />
           {copy.download}

@@ -11,6 +11,8 @@ export type BoardItem = {
   /** Testo del contenuto, o data URL per le immagini. */
   content: string;
   filename: string;
+  /** Sottodominio del sito pubblicato (solo html): ripubblicare lo aggiorna. */
+  publishedSlug?: string;
   x: number;
   y: number;
   w: number;

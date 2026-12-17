@@ -78,6 +78,7 @@ export async function GET() {
     carts,
     shopifyConnections,
     googleConnections,
+    publishedSites,
   ] = await Promise.all([
     safeQuery(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -115,6 +116,15 @@ export async function GET() {
           .eq("user_id", userId) as unknown as PromiseLike<{ data: unknown[] | null; error: unknown }>,
       [] as unknown as unknown[]
     ),
+
+    safeQuery(
+      () =>
+        supabase
+          .from("published_sites")
+          .select("slug, title, html, created_at, updated_at")
+          .eq("user_id", userId) as unknown as PromiseLike<{ data: unknown[] | null; error: unknown }>,
+      [] as unknown as unknown[]
+    ),
   ]);
 
   // cart_items separati (join via carts.id) — se ci sono carrelli
@@ -147,6 +157,7 @@ export async function GET() {
     cart_items: cartItems,
     shopify_connections: shopifyConnections ?? [],
     google_connections: googleConnections ?? [],
+    published_sites: publishedSites ?? [],
     // conteggi utili per verifica rapida
     counts: {
       user_agents: Array.isArray(userAgents) ? userAgents.length : 0,
@@ -157,6 +168,7 @@ export async function GET() {
       cart_items: Array.isArray(cartItems) ? cartItems.length : 0,
       shopify_connections: Array.isArray(shopifyConnections) ? shopifyConnections.length : 0,
       google_connections: Array.isArray(googleConnections) ? googleConnections.length : 0,
+      published_sites: Array.isArray(publishedSites) ? publishedSites.length : 0,
     },
   };
 

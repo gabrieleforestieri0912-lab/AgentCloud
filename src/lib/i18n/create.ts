@@ -48,6 +48,22 @@ export type CreateCopy = {
   tooLarge: string;
   storageFull: string;
   kinds: Record<"html" | "svg" | "markdown" | "code" | "text" | "image", string>;
+  publish: {
+    action: string;
+    title: string;
+    intro: string;
+    nameLabel: string;
+    submit: string;
+    update: string;
+    working: string;
+    loading: string;
+    live: string;
+    copy: string;
+    copied: string;
+    openSite: string;
+    used: string;
+    errors: Record<"taken" | "limit" | "password_field" | "too_large" | "invalid_slug" | "not_configured" | "generic", string>;
+  };
 };
 
 const it: CreateCopy = {
@@ -100,6 +116,30 @@ const it: CreateCopy = {
   tooLarge: "File troppo grande (max 2 MB).",
   storageFull: "Spazio del browser pieno: la tela non è stata salvata.",
   kinds: { html: "Sito", svg: "Grafica", markdown: "Documento", code: "Codice", text: "Testo", image: "Immagine" },
+  publish: {
+    action: "Pubblica",
+    title: "Pubblica il sito",
+    intro: "Gratis, su un indirizzo di prova. Puoi aggiornarlo quando vuoi.",
+    nameLabel: "Indirizzo del sito",
+    submit: "Pubblica",
+    update: "Aggiorna il sito",
+    working: "Pubblico…",
+    loading: "Un attimo…",
+    live: "Il sito è online",
+    copy: "Copia link",
+    copied: "Copiato",
+    openSite: "Apri il sito",
+    used: "{n} di {limit} siti gratuiti usati",
+    errors: {
+      taken: "Questo indirizzo è già preso: scegline un altro.",
+      limit: "Hai già {limit} siti pubblicati: è il massimo gratuito.",
+      password_field: "Per sicurezza non pubblichiamo pagine con campi password.",
+      too_large: "Il sito è troppo grande (max 2 MB).",
+      invalid_slug: "Da 3 a 32 caratteri: lettere minuscole, numeri e trattini.",
+      not_configured: "La pubblicazione non è ancora attiva. Riprova più tardi.",
+      generic: "Pubblicazione non riuscita. Riprova.",
+    },
+  },
 };
 
 const en: CreateCopy = {
@@ -152,6 +192,30 @@ const en: CreateCopy = {
   tooLarge: "File too large (max 2 MB).",
   storageFull: "Browser storage is full: the canvas was not saved.",
   kinds: { html: "Site", svg: "Graphic", markdown: "Document", code: "Code", text: "Text", image: "Image" },
+  publish: {
+    action: "Publish",
+    title: "Publish the site",
+    intro: "Free, on a test address. You can update it any time.",
+    nameLabel: "Site address",
+    submit: "Publish",
+    update: "Update the site",
+    working: "Publishing…",
+    loading: "One moment…",
+    live: "The site is live",
+    copy: "Copy link",
+    copied: "Copied",
+    openSite: "Open the site",
+    used: "{n} of {limit} free sites used",
+    errors: {
+      taken: "This address is taken: pick another one.",
+      limit: "You already have {limit} published sites: that's the free maximum.",
+      password_field: "For safety we don't publish pages with password fields.",
+      too_large: "The site is too large (max 2 MB).",
+      invalid_slug: "3 to 32 characters: lowercase letters, numbers and hyphens.",
+      not_configured: "Publishing isn't available yet. Try again later.",
+      generic: "Publishing failed. Try again.",
+    },
+  },
 };
 
 // shortcut: es/de/fr ricadono sull'inglese, tradurre quando la pagina va nel menu.
