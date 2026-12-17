@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import HomeHero from "@/components/HomeHero";
-import CapabilitiesSection from "@/components/CapabilitiesSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import CoreAgentsSection from "@/components/CoreAgentsSection";
 import IntegrationStepsSection from "@/components/IntegrationStepsSection";
@@ -17,7 +16,6 @@ export default function Home() {
         <Navbar />
         <HomeHero />
         <HowItWorksSection />
-        <CapabilitiesSection />
         <CoreAgentsSection />
         <IntegrationStepsSection />
         <SecurityStrip />

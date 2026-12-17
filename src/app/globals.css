@@ -2672,13 +2672,6 @@ html.light .landing-page :is(input, textarea):focus {
 }
 
 
-/* Capitoli della landing: separati da spazio e da una linea sottile, mai da
-   fondi diversi. Le strisce senza id (loghi, sicurezza) restano attaccate
-   al capitolo sopra. */
-.landing-page main > section[id] {
-  border-top: 1px solid var(--line);
-}
-
 @keyframes pricing-value-enter {
   from {
     opacity: 0;
