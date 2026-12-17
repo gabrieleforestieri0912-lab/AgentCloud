@@ -1,7 +1,7 @@
 /**
  * Eventi di prodotto verso Plausible (niente cookie, quindi niente consenso).
- * Lo script si carica solo se NEXT_PUBLIC_PLAUSIBLE_DOMAIN è impostata: senza,
- * `track` non fa nulla. I nomi degli eventi vanno creati come "Goals" su Plausible.
+ * Lo script si carica in produzione (dominio da NEXT_PUBLIC_PLAUSIBLE_DOMAIN,
+ * altrimenti agentcloud.agency) e mai in sviluppo: lì `track` non fa nulla. I nomi degli eventi vanno creati come "Goals" su Plausible.
  */
 import type { NextResponse } from "next/server";
 

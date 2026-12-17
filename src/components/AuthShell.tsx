@@ -1,11 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { Check } from "lucide-react";
+import BrandLogo from "./BrandLogo";
+import { useLanguage } from "./LanguageProvider";
+
+const APPS = ["shopify", "gmail", "googlecalendar", "hubspot", "slack", "notion"];
 
 /**
- * Cornice di accesso e registrazione: a sinistra un pannello cielo con il logo
- * (solo da `lg`), a destra il form su fondo chiaro. Queste due pagine restano
- * chiare anche se il resto del sito pubblico è scuro: i colori sono scritti
- * qui e nelle classi sotto, non presi dai token del tema.
+ * Cornice di accesso e registrazione: a sinistra (da `lg`) cosa fa AgentCloud,
+ * con i testi della hero; a destra il form. Queste due pagine restano chiare
+ * anche col tema scuro: i colori sono scritti qui e nelle classi sotto, non
+ * presi dai token del tema.
  */
 export default function AuthShell({ children }: { children: React.ReactNode }) {
   const logo = (
@@ -17,23 +24,49 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
     </Link>
   );
   return (
-    <main className="grid min-h-dvh bg-[#e6eefa] text-[#1c2333] [color-scheme:light] lg:grid-cols-2">
-      <div
-        className="relative hidden lg:block"
-        style={{ background: "linear-gradient(180deg, #5f9de9 0%, #7fb3ef 45%, #a9cff5 100%)" }}
-      >
-        <div className="absolute left-10 top-6">{logo}</div>
-      </div>
-      <div
-        className="flex flex-col px-5 pb-10 pt-6 lg:pt-0"
-        style={{ background: "linear-gradient(180deg, #d3e3f8 0%, #eaf2fc 100%)" }}
-      >
+    <main className="grid min-h-dvh bg-[#f7f9fc] text-[#1c2333] [color-scheme:light] lg:grid-cols-2">
+      <AuthAside logo={logo} />
+      <div className="flex flex-col px-5 pb-10 pt-6 lg:pt-0">
         <div className="lg:hidden">{logo}</div>
         <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center py-10">
           {children}
         </div>
       </div>
     </main>
+  );
+}
+
+function AuthAside({ logo }: { logo: React.ReactNode }) {
+  const { dict } = useLanguage();
+  return (
+    <aside className="relative hidden flex-col border-r border-[#e3e9f2] bg-[#ffffff] px-10 py-6 lg:flex xl:px-16">
+      <div>{logo}</div>
+      <div className="flex max-w-[34rem] flex-1 flex-col justify-center py-12">
+        <h2 className="text-[44px] font-bold leading-[1.15] tracking-tight text-[#0f1623] xl:text-[52px]">
+          {dict.hero.titleA}{" "}
+          <span className="hero-title-badge mt-2 inline-block rounded-[20px] rounded-bl-sm px-5 py-2.5 leading-none text-fixed-white">
+            {dict.hero.titleB}
+          </span>
+        </h2>
+        <p className="mt-6 text-[17px] leading-7 text-[#4b5563]">{dict.hero.subtitle}</p>
+        <ul className="mt-10 flex flex-wrap gap-3" aria-hidden="true">
+          {APPS.map((slug) => (
+            <li
+              key={slug}
+              className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#e3e9f2] bg-[#ffffff] shadow-[0_6px_16px_rgba(15,22,35,0.06)]"
+            >
+              <BrandLogo slug={slug} size={28} className="h-7 w-7" />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 flex items-center gap-2 text-[15px] font-medium text-[#374151]">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#e8f5ff] text-[#1c86e0]">
+            <Check size={13} strokeWidth={3} aria-hidden="true" />
+          </span>
+          {dict.cta.note}
+        </p>
+      </div>
+    </aside>
   );
 }
 

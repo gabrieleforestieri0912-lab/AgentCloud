@@ -9,8 +9,6 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { CartProvider } from "@/components/CartProvider";
-import { ConsentProvider } from "@/lib/consent/store";
-import CookieConsent from "@/components/CookieConsent";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AppShortcuts from "@/components/AppShortcuts";
 import KeyboardShortcutsProvider from "@/components/KeyboardShortcutsProvider";
@@ -313,6 +311,11 @@ export default async function RootLayout({
 }>) {
  const locale = await getLocale();
  const structuredData = jsonLd(locale);
+ // In produzione il dominio c'è sempre: www.agentcloud.agency può essere
+ // servito da un progetto Vercel senza la variabile, e Plausible spariva.
+ const plausibleDomain =
+ process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ||
+ (process.env.NODE_ENV === "production" ? "agentcloud.agency" : "");
  return (
  // `suppressHydrationWarning` è necessario: `themeInitScript` scrive la
  // classe del tema su <html> prima dell'idratazione, quindi il DOM non
@@ -339,6 +342,20 @@ export default async function RootLayout({
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
  />
+ {/* Snippet Plausible nell'HTML iniziale (come da installazione
+ ufficiale): la verifica di Plausible lo cerca lì. La coda raccoglie
+ gli eventi inviati prima che lo script sia caricato. */}
+ {plausibleDomain && (
+ <>
+ <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" />
+ <script
+ dangerouslySetInnerHTML={{
+ __html:
+ "window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}",
+ }}
+ />
+ </>
+ )}
  </head>
  <body className="antialiased surface-base text-neutral-900">
  {/* Niente `key={locale}`: rimontare il provider a ogni cambio lingua
@@ -349,19 +366,13 @@ export default async function RootLayout({
  <ThemeProvider>
  <KeyboardShortcutsProvider>
  <CartProvider>
-<ConsentProvider>
 {children}
-{/* Banner cookie: montato una volta per tutto il sito. */}
-<CookieConsent />
-</ConsentProvider>
 </CartProvider>
  </KeyboardShortcutsProvider>
  </ThemeProvider>
  </LanguageProvider>
  <AppShortcuts />
- {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
- <Analytics domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} />
- )}
+ {plausibleDomain && <Analytics />}
  <HashRedirect />
  </body>
  </html>

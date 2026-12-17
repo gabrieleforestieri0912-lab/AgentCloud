@@ -21,8 +21,8 @@ describe("sanitizeAgentSettings", () => {
 
   it("keeps valid values", () => {
     expect(
-      sanitizeAgentSettings({ maxCreditsPerRun: "120", maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false }),
-    ).toEqual({ maxCreditsPerRun: 120, maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false });
+      sanitizeAgentSettings({ maxCreditsPerRun: "120", maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false, notifySms: true, notifyTelegram: true }),
+    ).toEqual({ maxCreditsPerRun: 120, maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false, notifySms: true, notifyTelegram: true });
   });
 });
 

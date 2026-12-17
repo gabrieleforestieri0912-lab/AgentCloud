@@ -714,18 +714,6 @@ previewMeta: "{count} agenti • {cats} categorie • da {price}/mese",
     browse: "Sfoglia gli agenti",
   },
 
-  capabilities: {
-    title: "Tutto ciò che serve al tuo business, gestito dagli agenti.",
-    gridLabel: "Le app che colleghi ad AgentCloud",
-    items: [
-      { title: "Clienti seguiti, giorno e notte", desc: "Smista email e messaggi, prepara le risposte con il tono del tuo brand e passa a te solo ciò che richiede una persona." },
-      { title: "Nuovi contatti, mai persi", desc: "Raccoglie le richieste dal sito e dai moduli, le qualifica e prepara preventivi e follow-up." },
-      { title: "Vendite, ordini e appuntamenti", desc: "Recupera i carrelli abbandonati su Shopify o WooCommerce, segue gli ordini e gestisce le prenotazioni in agenda." },
-      { title: "Niente parte senza il tuo OK", desc: "Ogni email o modifica aspetta la tua approvazione. Quando ti fidi, lasci all'agente più autonomia." },
-      { title: "Funziona con le app che usi", desc: "{count} integrazioni che colleghi in 2 click, da Shopify e Google Workspace a Slack, Notion e HubSpot." },
-      { title: "I tuoi dati restano tuoi", desc: "Token cifrati e chiavi solo sui nostri server. Puoi esportare o cancellare i tuoi dati quando vuoi." },
-    ],
-  },
 
   faq: {
     badge: "FAQ",

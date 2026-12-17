@@ -56,6 +56,9 @@ export async function POST() {
     // 4d. Preferenze dell'account (sidebar, togghe notifica, ...)
     await admin.from("user_preferences").delete().eq("user_id", userId);
 
+    // 4e. Siti pubblicati: escono subito dai loro sottodomini
+    await admin.from("published_sites").delete().eq("user_id", userId);
+
     // 5. Elimina l'utente Supabase Auth
     const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
     if (deleteError) {

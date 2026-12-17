@@ -3,18 +3,19 @@
 /**
  * Decorazioni ai lati dell'hero: due griglie di cerchi grigi chiari.
  * A sinistra alcuni cerchi mostrano le app collegabili, a destra gli agenti
- * con il loro nome in una pillola. Ogni poco un elemento sparisce e un altro
- * compare in un cerchio vuoto scelto a caso: la griglia "vive" senza mai
+ * con il loro nome in una pillola. Gli elementi restano fermi per un po',
+ * poi a intervalli casuali uno sparisce e, appena finito, un altro (app o
+ * agente diverso) spunta in un cerchio vuoto: la griglia "vive" senza mai
  * riempirsi.
  *
  * Solo decorative (aria-hidden, nessun puntatore) e solo su schermi larghi:
  * sotto `xl` non c'è spazio ai lati della colonna centrale. Lo stato
  * iniziale è fisso (uguale tra server e client, niente mismatch di
- * idratazione); la casualità parte dopo il montaggio, e non parte affatto
- * con "riduci movimento".
+ * idratazione); la casualità parte dopo il montaggio. Animata anche con
+ * "riduci movimento": è un cambio piccolo, scelto apposta.
  */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import BrandLogo from "./BrandLogo";
 import AgentIcon from "./AgentIcon";
 import { useLanguage } from "./LanguageProvider";
@@ -25,8 +26,13 @@ const ROWS = 6;
 const SLOTS = COLS * ROWS;
 /** Cerchi pieni contemporaneamente per lato. */
 const FILLED = 6;
-/** Ogni quanto un elemento cambia posto (alternando i due lati). */
-const TICK_MS = 1600;
+/** Meno agenti: con le pillole distanziate resta posto per farli muovere. */
+const FILLED_AGENTS = 4;
+/** Pausa casuale tra un cambio e il successivo (alternando i due lati). */
+const TICK_MIN_MS = 800;
+const TICK_MAX_MS = 1600;
+/** Durata dell'uscita: il nuovo elemento entra solo dopo. */
+const EXIT_S = 0.25;
 
 const APP_SLUGS = [
   "gmail", "googlesheets", "slack", "microsoftword", "googledocs", "whatsapp",
@@ -44,14 +50,14 @@ const AVATAR_BG = [
 
 /** Posizioni iniziali fisse: sparse, vicine alla colonna centrale. */
 const LEFT_START = [3, 6, 11, 14, 19, 22];
-const RIGHT_START = [0, 5, 8, 13, 16, 21];
+const RIGHT_START = [0, 8, 13, 21];
 
 /** Geometria della griglia (px): cerchio, passo tra colonne, margine interno. */
 const CIRCLE = 56;
 const PITCH = 72;
 const PAD = 32;
 /** Larghezza massima di una pillola col nome dell'agente (metà per lato). */
-const PILL_HALF = 58;
+const PILL_HALF = 70;
 
 type Side = "left" | "right";
 type Placement = Record<number, number>; // slot → indice dell'elemento
@@ -89,10 +95,23 @@ function visibleSlots(side: Side, viewport: number): number[] {
   return slots;
 }
 
-/** Due agenti affiancati nella stessa riga sovrapporrebbero le pillole. */
+/** Centro orizzontale del cerchio, con lo sfalsamento delle righe dispari. */
+function centerX(slot: number): number {
+  return (slot % COLS) * PITCH + (Math.floor(slot / COLS) % 2 === 1 ? CIRCLE / 2 : 0);
+}
+
+/**
+ * Due agenti troppo vicini: nella stessa riga le pillole si toccherebbero,
+ * nella riga sotto la pillola coprirebbe il cerchio dell'altro agente.
+ */
 function hasNeighbour(placement: Placement, slot: number): boolean {
-  const col = slot % COLS;
-  return (col > 0 && slot - 1 in placement) || (col < COLS - 1 && slot + 1 in placement);
+  const row = Math.floor(slot / COLS);
+  return Object.keys(placement).some((key) => {
+    const other = Number(key);
+    const dx = Math.abs(centerX(other) - centerX(slot));
+    const rows = Math.abs(Math.floor(other / COLS) - row);
+    return other !== slot && ((rows === 0 && dx < 2 * PILL_HALF) || (rows === 1 && dx < PILL_HALF + CIRCLE / 2));
+  });
 }
 
 function freeSlots(p: Placement, allowed: number[], spaced: boolean): number[] {
@@ -104,14 +123,14 @@ function unusedItems(p: Placement, itemCount: number): number[] {
   return Array.from({ length: itemCount }, (_, i) => i).filter((i) => !used.has(i));
 }
 
-/** Tiene solo i cerchi visibili e riempie fino a FILLED. */
+/** Tiene solo i cerchi visibili e riempie fino a FILLED (FILLED_AGENTS per gli agenti). */
 function fit(prev: Placement, allowed: number[], itemCount: number, spaced: boolean): Placement {
   const ok = new Set(allowed);
   const next: Placement = {};
   for (const [slot, item] of Object.entries(prev)) {
     if (ok.has(Number(slot))) next[Number(slot)] = item;
   }
-  while (Object.keys(next).length < FILLED) {
+  while (Object.keys(next).length < (spaced ? FILLED_AGENTS : FILLED)) {
     const empty = freeSlots(next, allowed, spaced);
     const unused = unusedItems(next, itemCount);
     if (!empty.length || !unused.length) break;
@@ -135,7 +154,6 @@ function shuffleOne(prev: Placement, allowed: number[], itemCount: number, space
 
 export default function HeroSideDecor() {
   const { locale } = useLanguage();
-  const reduceMotion = useReducedMotion();
   const agents = useMemo(
     () => AVAILABLE_AGENTS.map((a) => localizeAgent(a, locale)),
     [locale],
@@ -163,18 +181,24 @@ export default function HeroSideDecor() {
   }, [agentCount]);
 
   useEffect(() => {
-    if (reduceMotion || !allowed) return;
+    if (!allowed) return;
     let side = 0;
-    const id = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      if (side % 2 === 0) setLeft((p) => shuffleOne(p, allowed.left, APP_SLUGS.length, false));
-      else setRight((p) => shuffleOne(p, allowed.right, agentCount, true));
-      side += 1;
-    }, TICK_MS);
-    return () => window.clearInterval(id);
-  }, [reduceMotion, allowed, agentCount]);
+    let id = 0;
+    const tick = () => {
+      if (document.visibilityState === "visible") {
+        if (side % 2 === 0) setLeft((p) => shuffleOne(p, allowed.left, APP_SLUGS.length, false));
+        else setRight((p) => shuffleOne(p, allowed.right, agentCount, true));
+        side += 1;
+      }
+      id = window.setTimeout(tick, TICK_MIN_MS + Math.random() * (TICK_MAX_MS - TICK_MIN_MS));
+    };
+    id = window.setTimeout(tick, TICK_MAX_MS);
+    return () => window.clearTimeout(id);
+  }, [allowed, agentCount]);
 
   return (
+    // "never": il MotionConfig globale toglierebbe la scala con "riduci movimento".
+    <MotionConfig reducedMotion="never">
     <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
       <SideGrid side="left" placement={left} render={(i) => <AppBubble slug={APP_SLUGS[i]} />} />
       <SideGrid
@@ -183,6 +207,7 @@ export default function HeroSideDecor() {
         render={(i) => (agents[i] ? <AgentBubble agent={agents[i]} tone={i} /> : null)}
       />
     </div>
+    </MotionConfig>
   );
 }
 
@@ -222,10 +247,14 @@ function SideGrid({
                   <motion.div
                     key={`${slot}-${item}`}
                     className="absolute inset-0"
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.6 }}
-                    transition={{ duration: 0.45, ease: "easeOut" }}
+                    initial={{ opacity: 0, scale: 0.3 }}
+                    // Entra dopo l'uscita dell'altro, con un piccolo rimbalzo.
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      transition: { delay: EXIT_S + 0.05, duration: 0.4, ease: [0.34, 1.56, 0.64, 1] },
+                    }}
+                    exit={{ opacity: 0, scale: 0.3, transition: { duration: EXIT_S, ease: "easeIn" } }}
                   >
                     {render(item)}
                   </motion.div>

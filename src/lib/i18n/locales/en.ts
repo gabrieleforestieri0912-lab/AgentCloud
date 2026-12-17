@@ -674,18 +674,6 @@ viewAllLink: "View all →",
     browse: "Browse agents",
   },
 
-  capabilities: {
-    title: "Everything your business needs, run by agents.",
-    gridLabel: "Apps you connect to AgentCloud",
-    items: [
-      { title: "Customers looked after, day and night", desc: "Sorts your email and messages, drafts replies in your brand's voice, and hands you only what needs a person." },
-      { title: "New leads, never lost", desc: "Collects requests from your website and forms, qualifies them and drafts quotes and follow-ups." },
-      { title: "Sales, orders and bookings", desc: "Recovers abandoned carts on Shopify or WooCommerce, tracks orders and manages appointments in your calendar." },
-      { title: "Nothing goes out without your OK", desc: "Every email or change waits for your approval. Once you trust the agent, you give it more autonomy." },
-      { title: "Works with the apps you use", desc: "{count} integrations you connect in 2 clicks, from Shopify and Google Workspace to Slack, Notion and HubSpot." },
-      { title: "Your data stays yours", desc: "Encrypted tokens, keys only on our servers. Export or delete your data whenever you want." },
-    ],
-  },
 
   faq: {
     badge: "FAQ",

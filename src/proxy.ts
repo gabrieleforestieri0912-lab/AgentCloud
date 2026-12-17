@@ -6,6 +6,7 @@ import { DEFAULT_LOCALE, detectLocale, isLocale, LOCALE_COOKIE, type Locale } fr
 import { ensureAdminRole } from "@/lib/admin-access";
 import { ONBOARDING_DEFER_COOKIE } from "@/lib/onboarding/constants";
 import { SUPABASE_USER_HEADER } from "@/lib/supabase/session-header";
+import { siteLabelFromHost, sitesDomain } from "@/lib/sites";
 
 // getDictionary NON viene importato a livello di modulo: pullisce l'intero
 // modulo dei dizionari (~670 KB, 5 lingue) nella valutazione del proxy a ogni
@@ -116,6 +117,16 @@ async function resolveSession(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  // Siti pubblicati (<slug>.<SITES_DOMAIN>): ogni percorso va al sito, prima
+  // di auth, cookie e Agent Front: quel dominio non è l'app.
+  const siteLabel = siteLabelFromHost(request.headers.get("host"), sitesDomain());
+  if (siteLabel !== null) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/api/sites/serve/${siteLabel || "_"}`;
+    url.search = "";
+    return NextResponse.rewrite(url);
+  }
+
   // ora.ai Agent Front: riporta il traffico degli agenti e, in Autopilot,
   // serve robots.txt / llms.txt / agents.md / markdown / ask / mcp prima di
   // qualsiasi logica di auth. Restituisce null quando non ha nulla da servire.
@@ -192,6 +203,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     "/admin",
     "/cart",
     "/chat",
+    "/create",
     "/dashboard",
     "/onboarding",
     "/settings",

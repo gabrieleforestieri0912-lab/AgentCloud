@@ -135,20 +135,12 @@ export default function HeroSection() {
  }, [input]);
 
  // Alterna esempi di richieste per avviare un business online, simulando la
- // digitazione e la cancellazione con un cursore in coda al testo.
+ // digitazione e la cancellazione con un cursore in coda al testo. Gira
+ // anche con "riduci movimento", come la griglia della hero: scelta voluta.
  useEffect(() => {
  if (hasMessages || input) return;
 
  const prompts = dict.hero.placeholderPrompts;
- const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
- if (reducedMotion.matches) {
- // Init in microtask: niente setState sincrono dentro l'effetto.
- queueMicrotask(() => {
- setAnimatedPlaceholder(prompts[0] ?? dict.hero.placeholderEmpty);
- });
- return;
- }
-
  const characters = (text: string) => Array.from(text);
  let promptIndex = Math.floor(Math.random() * prompts.length);
  let characterIndex = 0;

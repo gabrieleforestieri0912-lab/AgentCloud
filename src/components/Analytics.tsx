@@ -1,14 +1,13 @@
 "use client";
 
 /**
- * Plausible: pagine viste ed eventi dell'imbuto (vedi src/lib/analytics.ts).
- * Montato solo se NEXT_PUBLIC_PLAUSIBLE_DOMAIN è impostata.
+ * Eventi dell'imbuto verso Plausible (vedi src/lib/analytics.ts). Lo script e
+ * la coda sono nell'<head> del layout; qui solo gli eventi.
  */
 import { useEffect } from "react";
-import Script from "next/script";
 import { EVENT_COOKIE, EVENTS, eventFromQuery, track } from "@/lib/analytics";
 
-export default function Analytics({ domain }: { domain: string }) {
+export default function Analytics() {
   useEffect(() => {
     // Eventi nati sul server: cookie impostato nel redirect (es. registrazione confermata).
     const match = document.cookie.match(new RegExp(`(?:^|; )${EVENT_COOKIE}=([^;]+)`));
@@ -28,13 +27,5 @@ export default function Analytics({ domain }: { domain: string }) {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  return (
-    <>
-      {/* Coda per gli eventi inviati prima che lo script sia caricato. */}
-      <Script id="plausible-queue">
-        {"window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}"}
-      </Script>
-      <Script src="https://plausible.io/js/script.js" data-domain={domain} strategy="afterInteractive" />
-    </>
-  );
+  return null;
 }

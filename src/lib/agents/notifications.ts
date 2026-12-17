@@ -20,6 +20,16 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { categoryForKind, dedupeKeyFor } from "@/lib/notification-rules";
 import { readAgentSettings } from "@/lib/agents/agent-settings-store";
+import { AGENTS, localizeAgent } from "@/lib/agents";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { isLocale } from "@/lib/i18n/constants";
+import { t } from "@/lib/i18n/interpolate";
+import { rateLimit, RATE_LIMIT_WINDOWS } from "@/lib/rate-limit";
+import { readChannelRecord } from "@/lib/channel-store";
+import { SMS_PHONE_KEY, verifiedPhone, type SmsPhoneRecord } from "@/lib/sms/phone";
+import { sendSms } from "@/lib/sms/send";
+import { TELEGRAM_CHAT_KEY, verifiedChat, type TelegramRecord } from "@/lib/telegram/link";
+import { sendTelegram } from "@/lib/telegram/send";
 
 export type AgentNotificationKind =
   | "approval_requested"
@@ -362,5 +372,52 @@ export async function createAgentNotification(input: {
     console.error("createAgentNotification fallita:", error, input);
     return false;
   }
+  // Telegram e SMS solo per le righe nuove: un evento raggruppato non ne manda altri.
+  if (agentSettings.notifyTelegram || agentSettings.notifySms) {
+    await sendOffAppNotification(input, { telegram: agentSettings.notifyTelegram, sms: agentSettings.notifySms });
+  }
   return true;
+}
+
+/** Testo della notifica fuori dall'app, nella lingua scelta dall'utente. */
+function offAppText(
+  input: { agentSlug: string; kind: AgentNotificationKind; params?: AgentNotificationParams },
+  rawLocale: string | undefined,
+): string {
+  const locale = rawLocale && isLocale(rawLocale) ? rawLocale : "en";
+  const agent = AGENTS.find((a) => a.slug === input.agentSlug);
+  const name = agent ? localizeAgent(agent, locale).name : input.agentSlug;
+  const template = getDictionary(locale).notifications.agentActions[input.kind] ?? "{agent}";
+  const params = input.params ?? {};
+  return `AgentCloud: ${t(template, { ...params, agent: name, tool: params.label ?? params.tool ?? "" })}`;
+}
+
+/** Best-effort: Telegram e SMS non devono mai far fallire la notifica in-app. */
+async function sendOffAppNotification(input: {
+  userId: string;
+  agentSlug: string;
+  kind: AgentNotificationKind;
+  params?: AgentNotificationParams;
+}, channels: { telegram: boolean; sms: boolean }): Promise<void> {
+  if (channels.telegram) {
+    try {
+      const record = await readChannelRecord<TelegramRecord>(input.userId, TELEGRAM_CHAT_KEY);
+      const chat = verifiedChat(input.userId, record);
+      if (chat) await sendTelegram(chat, offAppText(input, record?.locale));
+    } catch (e) {
+      console.error("Avviso Telegram non inviato:", e);
+    }
+  }
+  if (channels.sms) {
+    try {
+      const record = await readChannelRecord<SmsPhoneRecord>(input.userId, SMS_PHONE_KEY);
+      const phone = verifiedPhone(input.userId, record);
+      if (!phone) return;
+      // Tetto ai costi: un agente in loop non deve svuotare il credito SMS.
+      const limit = await rateLimit("sms_notify", input.userId, { limit: 30, windowMs: RATE_LIMIT_WINDOWS.HOUR_MS });
+      if (limit.allowed) await sendSms(phone, offAppText(input, record?.locale));
+    } catch (e) {
+      console.error("SMS notifica non inviato:", e);
+    }
+  }
 }

@@ -675,18 +675,6 @@ viewAllLink: "Tout voir →",
     browse: "Voir les agents",
   },
 
-  capabilities: {
-    title: "Tout ce dont votre activité a besoin, géré par des agents.",
-    gridLabel: "Les apps que vous connectez à AgentCloud",
-    items: [
-      { title: "Clients suivis, jour et nuit", desc: "Trie les emails et les messages, prépare les réponses avec le ton de votre marque et ne vous transmet que ce qui demande une personne." },
-      { title: "Nouveaux contacts, jamais perdus", desc: "Recueille les demandes de votre site et de vos formulaires, les qualifie et prépare devis et relances." },
-      { title: "Ventes, commandes et rendez-vous", desc: "Relance les paniers abandonnés sur Shopify ou WooCommerce, suit les commandes et gère les réservations dans votre agenda." },
-      { title: "Rien ne part sans votre accord", desc: "Chaque email ou modification attend votre validation. Quand vous avez confiance, vous donnez plus d'autonomie à l'agent." },
-      { title: "Fonctionne avec vos apps", desc: "{count} intégrations à connecter en 2 clics, de Shopify et Google Workspace à Slack, Notion et HubSpot." },
-      { title: "Vos données restent à vous", desc: "Jetons chiffrés, clés uniquement sur nos serveurs. Exportez ou supprimez vos données quand vous voulez." },
-    ],
-  },
 
   faq: {
     badge: "FAQ",
