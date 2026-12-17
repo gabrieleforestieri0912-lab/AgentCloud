@@ -15,15 +15,16 @@ import {
   Check,
   ChevronsUpDown,
   Coins,
+  Earth,
   Globe,
   Inbox,
   LayoutGrid,
-  Menu,
   Palette,
   Plus,
   Users,
   X,
 } from "lucide-react";
+import Dock, { type DockItem } from "@/components/Dock";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ccLang, commandCenterCopy, type CommandCenterCopy } from "@/lib/i18n/command-center";
 import { StoreProvider, useStore } from "./store";
@@ -31,11 +32,12 @@ import OverviewView from "./OverviewView";
 import InboxView from "./InboxView";
 import CalendarView from "./CalendarView";
 import SiteView from "./SiteView";
+import VisitorsView from "./VisitorsView";
 import AgentsView from "./AgentsView";
 import SettingsView from "./SettingsView";
 import NewProjectView from "./NewProjectView";
 
-const VIEWS = ["overview", "inbox", "calendar", "site", "agents", "settings"] as const;
+const VIEWS = ["overview", "inbox", "calendar", "site", "visitors", "agents", "settings"] as const;
 type View = (typeof VIEWS)[number];
 
 const noop = () => () => {};
@@ -61,42 +63,31 @@ function Frame({ copy }: { copy: CommandCenterCopy }) {
   const isNew = first === "new";
   const project = data.projects.find((p) => p.id === first) ?? data.projects[0];
   const view: View = (VIEWS as readonly string[]).includes(second ?? "") ? (second as View) : "overview";
-  const [drawer, setDrawer] = useState(false);
-
-  // Il menu mobile si chiude quando cambia pagina.
-  const [lastPath, setLastPath] = useState(pathname);
-  if (lastPath !== pathname) {
-    setLastPath(pathname);
-    setDrawer(false);
-  }
 
   return (
-    <div className="cc-root flex min-h-dvh bg-[#f7f8fa] text-zinc-900 antialiased">
+    <div className="cc-root min-h-dvh bg-[#f7f8fa] text-zinc-900 antialiased">
       <CcStyles />
-      {drawer && <button type="button" aria-label={copy.nav.closeMenu} className="fixed inset-0 z-40 bg-zinc-950/30 lg:hidden" onClick={() => setDrawer(false)} />}
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-zinc-200 bg-[#f7f8fa] transition-transform lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0 ${drawer ? "translate-x-0" : "-translate-x-full"}`}
-      >
-        <Sidebar copy={copy} projectId={isNew ? null : project.id} view={isNew ? null : view} />
-      </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-zinc-200 bg-white/90 px-4 backdrop-blur lg:px-8">
-          <button type="button" className="-ml-1 rounded-md p-1.5 text-zinc-600 hover:bg-zinc-100 lg:hidden" aria-label={copy.nav.openMenu} onClick={() => setDrawer(true)}>
-            <Menu size={18} />
-          </button>
-          {isNew ? (
-            <h1 className="text-sm font-semibold">{copy.create.title}</h1>
-          ) : (
-            <h1 className="flex min-w-0 items-center gap-2 text-sm">
-              <span className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ background: project.color }} aria-hidden />
-              <span className="truncate font-semibold">{project.name}</span>
+          <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-brand-500" aria-label="AgentCloud">
+            <Image src="/agentcloud.png" alt="" width={22} height={22} />
+            <span className="hidden text-[15px] font-semibold tracking-tight md:inline">AgentCloud</span>
+          </Link>
+          <span className="text-zinc-300" aria-hidden>/</span>
+          <div className="w-52 min-w-0 sm:w-60">
+            <ProjectSwitcher copy={copy} projectId={isNew ? null : project.id} />
+          </div>
+          {!isNew && (
+            <h1 className="hidden min-w-0 items-center gap-2 text-sm sm:flex">
               <span className="text-zinc-300" aria-hidden>/</span>
-              <span className="text-zinc-500">{copy.nav[view]}</span>
+              <span className="truncate text-zinc-500">{copy.nav[view]}</span>
             </h1>
           )}
-          <span className="ml-auto hidden rounded-full border border-dashed border-zinc-300 px-2.5 py-0.5 text-[11px] text-zinc-500 sm:inline">{copy.nav.preview}</span>
+          {isNew && <h1 className="hidden text-sm font-semibold sm:block">{copy.create.title}</h1>}
+          <span className="ml-auto hidden rounded-full border border-dashed border-zinc-300 px-2.5 py-0.5 text-[11px] text-zinc-500 lg:inline">{copy.nav.preview}</span>
         </header>
-        <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+        {/* Spazio in fondo per il dock, che resta sopra il contenuto. */}
+        <main className="flex-1 px-4 pb-32 pt-6 lg:px-8 lg:pt-8">
           {isNew ? (
             <NewProjectView copy={copy} />
           ) : (
@@ -105,77 +96,56 @@ function Frame({ copy }: { copy: CommandCenterCopy }) {
               {view === "inbox" && <InboxView copy={copy} project={project} />}
               {view === "calendar" && <CalendarView copy={copy} project={project} />}
               {view === "site" && <SiteView copy={copy} project={project} />}
+              {view === "visitors" && <VisitorsView copy={copy} project={project} />}
               {view === "agents" && <AgentsView copy={copy} project={project} />}
               {view === "settings" && <SettingsView copy={copy} project={project} />}
             </div>
           )}
         </main>
       </div>
+      <ProjectDock copy={copy} projectId={isNew ? null : project.id} view={isNew ? null : view} />
       <Toast copy={copy} />
     </div>
   );
 }
 
-function Sidebar({ copy, projectId, view }: { copy: CommandCenterCopy; projectId: string | null; view: View | null }) {
+/** Colori delle piastrelle: una per sezione, come le app nel Dock del Mac. */
+const TINT: Record<View | "runs" | "costs" | "new", readonly [string, string]> = {
+  overview: ["#5b9dff", "#1f5fe0"],
+  inbox: ["#a48bff", "#5b3fd6"],
+  calendar: ["#ff7a6b", "#e0352a"],
+  site: ["#3fe0c5", "#0c9488"],
+  visitors: ["#56c8ff", "#0a74c9"],
+  agents: ["#ffb35a", "#e5770b"],
+  settings: ["#ff7eb6", "#d9306f"],
+  runs: ["#6b7280", "#2f343d"],
+  costs: ["#e2b765", "#a86b0c"],
+  new: ["#b9bec7", "#6b7280"],
+};
+
+function ProjectDock({ copy, projectId, view }: { copy: CommandCenterCopy; projectId: string | null; view: View | null }) {
   const { data } = useStore();
-  const project = data.projects.find((p) => p.id === projectId);
-  const pending = (pid: string) => data.inbox.filter((m) => m.projectId === pid && ((m.draft && m.status === "pending") || !m.read)).length;
-  const items: { id: View; label: string; icon: typeof Inbox }[] = [
-    { id: "overview", label: copy.nav.overview, icon: LayoutGrid },
-    { id: "inbox", label: copy.nav.inbox, icon: Inbox },
-    { id: "calendar", label: copy.nav.calendar, icon: CalendarDays },
-    { id: "site", label: copy.nav.site, icon: Globe },
-    { id: "agents", label: copy.nav.agents, icon: Users },
-    { id: "settings", label: copy.nav.settings, icon: Palette },
+  const pathname = usePathname();
+  const pid = projectId ?? data.projects[0]?.id;
+  const pending = data.inbox.filter((m) => m.projectId === pid && ((m.draft && m.status === "pending") || !m.read)).length;
+  const at = (id: View, icon: DockItem["icon"], badge?: number): DockItem => ({
+    href: `/command-center/${pid}/${id}`,
+    label: copy.nav[id],
+    icon,
+    tint: TINT[id],
+    active: view === id,
+    badge,
+  });
+  const groups: DockItem[][] = [
+    [at("overview", LayoutGrid), at("inbox", Inbox, pending), at("calendar", CalendarDays)],
+    [at("site", Globe), at("visitors", Earth), at("agents", Users), at("settings", Palette)],
+    [
+      { href: "/dashboard/runs", label: copy.nav.runs, icon: ActivityIcon, tint: TINT.runs },
+      { href: "/dashboard/costs", label: copy.nav.costs, icon: Coins, tint: TINT.costs },
+    ],
+    [{ href: "/command-center/new", label: copy.nav.newProject, icon: Plus, tint: TINT.new, active: pathname === "/command-center/new" }],
   ];
-  const link = "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-brand-500";
-  return (
-    <>
-      <div className="flex h-14 items-center gap-2 px-4">
-        <Link href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-brand-500">
-          <Image src="/agentcloud.png" alt="" width={22} height={22} />
-          <span className="text-[15px] font-semibold tracking-tight">AgentCloud</span>
-        </Link>
-      </div>
-      <div className="px-3">
-        <ProjectSwitcher copy={copy} projectId={projectId} />
-      </div>
-      <nav className="mt-4 flex-1 space-y-0.5 overflow-y-auto px-3" aria-label={copy.nav.projects}>
-        {project &&
-          items.map(({ id, label, icon: Icon }) => {
-            const active = view === id;
-            const count = id === "inbox" ? pending(project.id) : 0;
-            return (
-              <Link
-                key={id}
-                href={`/command-center/${project.id}/${id}`}
-                aria-current={active ? "page" : undefined}
-                className={`${link} ${active ? "bg-white font-medium text-zinc-950 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]" : "text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-900"}`}
-              >
-                <Icon size={16} className={active ? "text-brand-500" : "text-zinc-400"} />
-                {label}
-                {count > 0 && <span className="ml-auto rounded-full bg-[#fef3c7] px-1.5 text-[11px] font-semibold tabular-nums text-[#92400e]">{count}</span>}
-              </Link>
-            );
-          })}
-        <div className="pt-5 pb-1 pl-2.5 text-[11px] font-medium text-zinc-400">{copy.nav.account}</div>
-        <Link href="/dashboard/runs" className={`${link} text-zinc-600 hover:bg-zinc-200/50`}>
-          <ActivityIcon size={16} className="text-zinc-400" />
-          {copy.nav.runs}
-        </Link>
-        <Link href="/dashboard/costs" className={`${link} text-zinc-600 hover:bg-zinc-200/50`}>
-          <Coins size={16} className="text-zinc-400" />
-          {copy.nav.costs}
-        </Link>
-      </nav>
-      <div className="border-t border-zinc-200 p-3">
-        <Link href="/command-center/new" className={`${link} font-medium text-zinc-700 hover:bg-zinc-200/50`}>
-          <Plus size={16} className="text-zinc-500" />
-          {copy.nav.newProject}
-        </Link>
-      </div>
-    </>
-  );
+  return <Dock groups={groups} label={copy.nav.projects} />;
 }
 
 function ProjectSwitcher({ copy, projectId }: { copy: CommandCenterCopy; projectId: string | null }) {
@@ -252,7 +222,7 @@ function Toast({ copy }: { copy: CommandCenterCopy }) {
     return () => clearTimeout(t);
   }, [toast, dismissToast]);
   return (
-    <div aria-live="polite" className="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2">
+    <div aria-live="polite" className="pointer-events-none fixed bottom-28 left-1/2 z-[60] lg:bottom-32 -translate-x-1/2">
       {toast && (
         <div key={toast.id} className="cc-toast pointer-events-auto flex items-center gap-3 rounded-lg bg-zinc-950 py-2 pl-3.5 pr-2 text-sm text-fixed-white shadow-xl shadow-zinc-950/20">
           <Check size={15} className="text-[#4ade80]" />

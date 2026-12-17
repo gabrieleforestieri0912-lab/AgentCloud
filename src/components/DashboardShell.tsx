@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect } from "react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -11,37 +12,26 @@ import {
  ShoppingCart,
  User,
  CreditCard,
- Menu,
- ChevronDown,
  Sparkles,
  Blocks,
  CalendarClock,
  ShieldCheck,
  Activity,
- PanelLeftClose,
  Brain,
  Coins,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import SidebarAccount from "./SidebarAccount";
 import type { AccountIdentity } from "@/lib/account-identity";
 import AppHeader from "./AppHeader";
 import DashboardOnboarding from "./DashboardOnboarding";
 import { useLanguage } from "./LanguageProvider";
-import {
- useResizableSidebar,
- SIDEBAR_MIN_WIDTH,
- SIDEBAR_MAX_WIDTH,
-} from "@/lib/useResizableSidebar";
+import Dock, { type DockItem } from "./Dock";
 import { hydrateMissingPreferences } from "@/lib/preferences-sync";
-
-/** Larghezza della sidebar del dashboard in px (preferenza, vedi il hook). */
-const SIDEBAR_WIDTH_KEY = "agentcloud_dashboard_sidebar_width";
 
 type ShellProps = {
  children: React.ReactNode;
  email: string;
- /** Identità risolta lato server, per la sidebar account. */
+ /** Identità risolta lato server (le pagine la passano ancora). */
  account?: AccountIdentity | null;
 };
 
@@ -73,8 +63,25 @@ export default function DashboardShell(props: ShellProps) {
  return <ShellFrame {...props} />;
 }
 
-function ShellFrame({ children, email, account = null }: ShellProps) {
- const [mobileOpen, setMobileOpen] = useState(false);
+/** Colori delle piastrelle del dock: uno per sezione, riconoscibile a colpo d'occhio. */
+const TINT = {
+ dashboard: ["#5b9dff", "#1f5fe0"],
+ chat: ["#5be07a", "#14a83a"],
+ schedules: ["#ff9f5a", "#ec5b13"],
+ runs: ["#6b7280", "#2f343d"],
+ approvals: ["#a48bff", "#5b3fd6"],
+ brain: ["#ff7eb6", "#d9306f"],
+ skills: ["#ffd25a", "#e59b0b"],
+ plugins: ["#3fe0c5", "#0c9488"],
+ connections: ["#56c8ff", "#0a84d6"],
+ marketplace: ["#ff6f61", "#d92d20"],
+ cart: ["#8f95ff", "#4b4fe0"],
+ costs: ["#e2b765", "#a86b0c"],
+ subscriptions: ["#9aa8bd", "#4d5a6f"],
+ account: ["#b9bec7", "#6b7280"],
+} as const;
+
+function ShellFrame({ children, email }: ShellProps) {
  const [showOnboarding, setShowOnboarding] = useState(false);
  const [pendingApprovals, setPendingApprovals] = useState(0);
  const pathname = usePathname();
@@ -102,223 +109,73 @@ function ShellFrame({ children, email, account = null }: ShellProps) {
  return () => clearInterval(id);
  }, []);
 
- // Scroll lock del body mentre il drawer laterale è aperto su mobile.
- useEffect(() => {
- if (!mobileOpen) return;
- const prev = document.body.style.overflow;
- document.body.style.overflow = "hidden";
- return () => {
- document.body.style.overflow = prev;
- };
- }, [mobileOpen]);
-
- const nav = [
- { href: "/dashboard", label: ds.navDashboard, icon: LayoutDashboard },
- { href: "/chat", label: ds.navChat, icon: MessageSquare },
- { href: "/dashboard/schedules", label: ds.navSchedules, icon: CalendarClock },
- { href: "/dashboard/runs", label: ds.navRuns, icon: Activity },
- { href: "/dashboard/approvals", label: ds.navApprovals, icon: ShieldCheck },
- { href: "/dashboard/brain", label: ds.navBrain, icon: Brain },
- { href: "/dashboard/costs", label: ds.navCosts, icon: Coins },
- { href: "/dashboard/connections", label: ds.navConnections, icon: Plug },
- { href: "/agents", label: ds.navMarketplace, icon: Store },
- { href: "/cart", label: ds.navCart, icon: ShoppingCart },
- { href: "/dashboard/subscriptions", label: ds.navSubscriptions, icon: CreditCard },
- { href: "/account", label: ds.navAccount, icon: User },
- ];
-
- // Gruppo Personalizzazione: competenze e plugin. Le connessioni (app,
- // integrazioni native e server MCP) hanno una voce propria nel menu.
- const personalization = [
- { href: "/skills", label: ds.navSkills, icon: Sparkles },
- { href: "/plugins", label: ds.navPlugins, icon: Blocks },
- ];
- const [personalizationOpen, setPersonalizationOpen] = useState(false);
- const personalizationActive = personalization.some(
- ({ href }) => pathname === href || pathname.startsWith(href + "/"),
- );
-
- // Larghezza della sidebar: regolabile trascinando il bordo destro
- const sidebarResize = useResizableSidebar(SIDEBAR_WIDTH_KEY, 288);
-
  useEffect(() => {
  void hydrateMissingPreferences();
  }, []);
 
+ const isActive = (href: string) =>
+ href === "/dashboard" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+ const item = (href: string, label: string, icon: LucideIcon, tint: keyof typeof TINT, extra?: Partial<DockItem>): DockItem => ({
+ href,
+ label,
+ icon,
+ tint: TINT[tint],
+ active: isActive(href),
+ ...extra,
+ });
+
+ // Gruppi del dock: lavoro quotidiano, operazioni, cosa sa e usa l'agente,
+ // acquisti, conto. I separatori tra i gruppi fanno da titoli.
+ const groups: DockItem[][] = [
+ [
+ item("/dashboard", ds.navDashboard, LayoutDashboard, "dashboard"),
+ item("/chat", ds.navChat, MessageSquare, "chat"),
+ ],
+ [
+ item("/dashboard/schedules", ds.navSchedules, CalendarClock, "schedules"),
+ item("/dashboard/runs", ds.navRuns, Activity, "runs"),
+ item("/dashboard/approvals", ds.navApprovals, ShieldCheck, "approvals", { badge: pendingApprovals }),
+ ],
+ [
+ item("/dashboard/brain", ds.navBrain, Brain, "brain"),
+ item("/skills", ds.navSkills, Sparkles, "skills", { onboard: "dashboard-dock-skills" }),
+ item("/plugins", ds.navPlugins, Blocks, "plugins"),
+ item("/dashboard/connections", ds.navConnections, Plug, "connections"),
+ ],
+ [
+ item("/agents", ds.navMarketplace, Store, "marketplace"),
+ item("/cart", ds.navCart, ShoppingCart, "cart"),
+ ],
+ [
+ item("/dashboard/costs", ds.navCosts, Coins, "costs"),
+ item("/dashboard/subscriptions", ds.navSubscriptions, CreditCard, "subscriptions"),
+ item("/account", ds.navAccount, User, "account"),
+ ],
+ ];
+
  return (
- <div className="flex h-dvh overflow-hidden surface-base">
+ <div className="relative flex h-dvh flex-col overflow-hidden surface-base">
  {showOnboarding && (
  <DashboardOnboarding onComplete={() => setShowOnboarding(false)} />
  )}
- {/* Mobile overlay */}
- {mobileOpen && (
- <div
- className="fixed inset-0 z-panel overlay-soft lg:hidden"
- onClick={() => setMobileOpen(false)}
- />
- )}
- {/* Sidebar — dark glassmorphic AgentCloud style */}
- <div className="relative shrink-0 lg:flex">
- <aside
- style={sidebarResize.isDesktop ? { width: sidebarResize.width } : undefined}
- className={`
- fixed lg:static inset-y-0 left-0 z-40 w-72 surface-veil-80 backdrop-blur-2xl border-r border-line-hair
- flex flex-col h-dvh shrink-0 transition-transform duration-300
- ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
- `}
- >
- {/* Header */}
- <div className="flex items-center justify-between p-4 border-b border-line-hair">
+ <div className="pointer-events-none absolute left-4 top-3 z-header sm:left-6">
  <Link
  href="/"
- className="flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80"
+ className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-line surface-glass-80 py-1 pe-3.5 ps-1 shadow-lg shadow-black/10 backdrop-blur-xl transition-opacity hover:opacity-90"
  aria-label="AgentCloud"
  >
- <span className="relative h-7 w-7 overflow-hidden rounded-lg">
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- fill
- className="object-cover"
- sizes="28px"
- />
+ <span className="relative h-7 w-7 overflow-hidden rounded-full">
+ <Image src="/agentcloud.png" alt="" fill className="object-cover" sizes="28px" />
  </span>
- <span className="text-sm font-bold tracking-tight text-[var(--ink)]">
- AgentCloud
- </span>
+ <span className="text-sm font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
  </Link>
- <button
- onClick={() => setMobileOpen(false)}
- aria-label={dict.chat.closeSidebar}
- title={dict.chat.closeSidebar}
- className="lg:hidden flex h-9 w-11 items-center justify-center rounded-full text-[var(--ink-faint)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
- >
- <PanelLeftClose size={16} />
- </button>
- </div>
-
- {/* Navigation */}
- <nav
- data-onboard="dashboard-nav"
- className="flex-1 overflow-y-auto px-3 pt-3 pb-2 space-y-1"
- >
- {nav.map(({ href, label, icon: Icon }) => {
- const active =
- pathname === href || (href !== "/" && pathname.startsWith(href));
- return (
- <Link
- key={href}
- href={href}
- onClick={() => setMobileOpen(false)}
- className={`flex h-9 items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- active
- ? "bg-white text-neutral-900 shadow-sm"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <Icon size={13} className="shrink-0" />
- {label}
- {href === "/dashboard/approvals" && pendingApprovals > 0 && (
- <span className="ms-auto inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500/20 px-1.5 text-[10px] font-bold text-amber-300">
- {pendingApprovals}
- </span>
- )}
- </Link>
- );
- })}
-
- {/* Personalizzazione Accordion */}
- <button
- type="button"
- onClick={() => setPersonalizationOpen((v) => !v)}
- aria-expanded={personalizationOpen || personalizationActive}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- personalizationActive
- ? "bg-white text-neutral-900 shadow-sm"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <Sparkles size={13} className="shrink-0" />
- <span className="flex-1 text-start">{ds.navPersonalization}</span>
- <ChevronDown
- size={13}
- className={`shrink-0 transition-transform duration-200 ${
- personalizationOpen || personalizationActive ? "rotate-180" : ""
- }`}
- />
- </button>
- {(personalizationOpen || personalizationActive) && (
- <div className="ms-5 space-y-1 border-s border-line-hair ps-2">
- {personalization.map(({ href, label, icon: Icon }) => {
- const active =
- pathname === href || pathname.startsWith(href + "/");
- return (
- <Link
- key={href}
- href={href}
- onClick={() => setMobileOpen(false)}
- className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
- active
- ? "text-white"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <Icon size={12} className="shrink-0" />
- {label}
- </Link>
- );
- })}
- </div>
- )}
- </nav>
-
- {/* Account */}
- <div
- data-onboard="dashboard-account"
- className="p-2 border-t border-line-hair"
- >
- <SidebarAccount
- account={account}
- sidebarWidth={sidebarResize.width}
- sidebarIsDesktop={sidebarResize.isDesktop}
- />
- </div>
- </aside>
-
- {/* Maniglia di ridimensionamento (solo desktop). */}
- <div
- role="separator"
- aria-orientation="vertical"
- aria-label={dict.chat.resizeSidebar}
- aria-valuenow={sidebarResize.width}
- aria-valuemin={SIDEBAR_MIN_WIDTH}
- aria-valuemax={SIDEBAR_MAX_WIDTH}
- tabIndex={0}
- onPointerDown={sidebarResize.startResize}
- onKeyDown={sidebarResize.onKeyDown}
- className={`absolute inset-y-0 end-0 z-header w-1.5 cursor-col-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 hidden lg:block ${
- sidebarResize.dragging ? "bg-brand-500/40" : "hover:bg-brand-500/20"
- }`}
- />
- </div>
-
- <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
- {/* Mobile menu button */}
- <div className="pointer-events-none sticky top-0 z-header -mb-[60px] flex items-start justify-start px-4 pt-3 lg:hidden">
- <button
- onClick={() => setMobileOpen(true)}
- data-onboard="dashboard-mobile-menu"
- aria-label={dict.navbar.menu}
- className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-line surface-glass-80 text-[var(--ink-muted)] backdrop-blur hover:text-[var(--ink)]"
- >
- <Menu size={16} />
- </button>
  </div>
  <AppHeader variant="dashboard" subtitle={email} />
- <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none surface-base">
+ {/* Spazio in fondo: il contenuto scorre sotto il dock senza restarne coperto. */}
+ <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none surface-base pb-28 lg:pb-32">
  {children}
  </div>
- </div>
+ <Dock groups={groups} label={ds.navDashboard} onboard="dashboard-nav" />
  </div>
  );
 }

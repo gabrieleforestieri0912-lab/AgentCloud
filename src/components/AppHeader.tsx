@@ -33,7 +33,7 @@ type AppHeaderProps = {
  quickSettings?: QuickSettings;
 };
 
-export default function AppHeader({ subtitle }: AppHeaderProps) {
+export default function AppHeader({ variant, subtitle }: AppHeaderProps) {
  const [email, setEmail] = useState<string>(subtitle || "");
  const [fullName, setFullName] = useState<string>("");
  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -57,7 +57,7 @@ export default function AppHeader({ subtitle }: AppHeaderProps) {
  // card mentre si scorreva la pagina.
  <header className="pointer-events-none sticky top-0 z-header flex h-14 shrink-0 items-start justify-end px-4 pt-3 sm:px-6">
  <div className="pointer-events-auto flex items-center gap-2">
- <div className="flex items-center gap-1.5 rounded-full border border-line surface-glass-80 backdrop-blur-xl px-2 py-1 shadow-lg shadow-black/40">
+ <div data-onboard={variant === "dashboard" ? "dashboard-account" : undefined} className="flex items-center gap-1.5 rounded-full border border-line surface-glass-80 backdrop-blur-xl px-2 py-1 shadow-lg shadow-black/40">
  <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
  <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
  <div className="h-4 w-px surface-tint-soft mx-0.5" />

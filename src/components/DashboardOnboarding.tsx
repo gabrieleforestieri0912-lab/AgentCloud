@@ -27,9 +27,8 @@ export default function DashboardOnboarding({ onComplete }: DashboardOnboardingP
  const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
  const tooltipRef = useRef<HTMLDivElement>(null);
  const { dict } = useLanguage();
- // Su schermo < lg la sidebar è un drawer chiuso: nav e account non sono
- // agganciabili. Il tour mobile segue il menu fluttuante e le sezioni della
- // pagina davvero visibili.
+ // Su schermo < lg il tour resta corto: dock e sezioni della pagina
+ // davvero visibili.
  const [isMobile, setIsMobile] = useState(false);
  useEffect(() => {
  const mq = window.matchMedia("(max-width: 1023px)");
@@ -42,10 +41,10 @@ export default function DashboardOnboarding({ onComplete }: DashboardOnboardingP
  const steps: StepConfig[] = isMobile
  ? [
  {
- target: "[data-onboard='dashboard-mobile-menu']",
- title: dict.dashboardOnboarding.mobileMenu,
- desc: dict.dashboardOnboarding.mobileMenuDesc,
- position: "bottom",
+ target: "[data-onboard='dashboard-nav']",
+ title: dict.dashboardOnboarding.navigation,
+ desc: dict.dashboardOnboarding.navigationDesc,
+ position: "top",
  },
  {
  target: "[data-onboard='dashboard-stats']",
@@ -71,7 +70,7 @@ export default function DashboardOnboarding({ onComplete }: DashboardOnboardingP
  target: "[data-onboard='dashboard-nav']",
  title: dict.dashboardOnboarding.navigation,
  desc: dict.dashboardOnboarding.navigationDesc,
- position: "right",
+ position: "top",
  },
  {
  target: "[data-onboard='dashboard-skills']",
@@ -89,7 +88,7 @@ export default function DashboardOnboarding({ onComplete }: DashboardOnboardingP
  target: "[data-onboard='dashboard-account']",
  title: dict.dashboardOnboarding.account,
  desc: dict.dashboardOnboarding.accountDesc,
- position: "right",
+ position: "bottom",
  },
  ];
 

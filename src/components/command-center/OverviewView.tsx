@@ -8,6 +8,7 @@ import type { CommandCenterCopy } from "@/lib/i18n/command-center";
 import type { Locale } from "@/lib/i18n/constants";
 import { liveActivityPool, type Activity, type Project } from "@/lib/command-center/mock";
 import { useStore } from "./store";
+import { VisitorsCard } from "./VisitorsView";
 import { AgentAvatar, AgentName, StatusBadge, panel, timeAgo } from "./ui";
 
 const FEED_EVERY_MS = 7000;
@@ -54,6 +55,8 @@ export default function OverviewView({ copy, project }: { copy: CommandCenterCop
           <div className="mt-1.5 text-xs text-zinc-400">{copy.overview.openInbox}</div>
         </Link>
       </section>
+
+      <VisitorsCard copy={copy} project={project} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <LiveFeed copy={copy} project={project} lang={lang} />

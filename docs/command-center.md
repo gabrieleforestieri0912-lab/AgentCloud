@@ -64,27 +64,37 @@ restano valide e reindirizzano alla sezione equivalente del progetto attivo.
 
 ### Struttura della dashboard
 
+Niente sidebar: le sezioni stanno in un **dock in basso**, come il Dock del Mac
+(piastrelle colorate che si ingrandiscono al passaggio del mouse, separatori tra
+i gruppi, punto sotto la sezione aperta, badge sulle code). Il selettore progetti
+sta nell'intestazione. Stesso componente (`components/Dock.tsx`) per la dashboard
+attuale e per il Command Center.
+
 ```
-┌───────────────┬──────────────────────────────────────────────┐
-│ ▾ Caffè Monte │  Panoramica                     [Autopilot]  │
-│   Store Moda  │  ┌────────┬────────┬────────┬────────┐       │
-│ + Nuovo       │  │Carrelli│Ticket  │Ore     │Da      │       │
-│               │  │recup.  │risolti │rispar. │approv. │       │
-│ Panoramica    │  └────────┴────────┴────────┴────────┘       │
-│ Inbox      3  │  Attività in tempo reale          Team       │
-│ Calendario    │  10:42 ● Cart Recovery …          ● Web      │
-│ Sito          │  10:31 ✓ Support …                ● Cart     │
-│ Agenti        │  09:15 ✓ Web Architect …          ◐ Support  │
-│ Brand kit     │  …                                ○ Orders   │
-│ Integrazioni  │                                              │
-│ Esecuzioni    │                                              │
-│ Costi         │                                              │
-│───────────────│                                              │
-│ Account       │                                              │
-└───────────────┴──────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│ AgentCloud / [Caffè Monte ▾] / Panoramica                    │
+│ ┌────────┬────────┬────────┬────────┐                        │
+│ │Carrelli│Ticket  │Ore     │Da      │                        │
+│ └────────┴────────┴────────┴────────┘                        │
+│ ┌ Visitatori ─────────────────────── globo ┐                 │
+│ Attività in tempo reale          Team                        │
+│                                                              │
+│   [▦][✉3][▤] | [◎][◍][☺][✎] | [∿][¤] | [+]   ← dock          │
+└──────────────────────────────────────────────────────────────┘
 ```
 
-Su mobile la sidebar diventa un cassetto; il selettore progetti resta in alto.
+Su mobile il dock scorre in orizzontale, senza ingrandimento.
+
+### Visite dei siti (Fase 2)
+
+Oggi la sezione Visitatori usa dati dimostrativi (`lib/command-center/visitors.ts`).
+Quando i siti saranno ospitati davvero: uno script leggero nelle pagine pubblicate
+manda un evento per visualizzazione a `POST /api/sites/collect` (nessun cookie,
+visitatore = hash giornaliero di IP + user agent + sale, mai salvato in chiaro;
+paese dall'header di geolocalizzazione dell'hosting, città approssimata).
+Tabella `site_visits (id, project_id, at, path, referrer, country, city, lat, lon,
+device, visitor_hash)` con RLS per tenant; le stesse forme di `SiteAnalytics`
+escono da un'aggregazione per periodo.
 
 ### Stati degli agenti (badge, ovunque uguali)
 

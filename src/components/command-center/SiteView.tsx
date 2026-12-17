@@ -48,7 +48,7 @@ export default function SiteView({ copy, project }: { copy: CommandCenterCopy; p
   };
 
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 lg:h-[calc(100dvh-8.5rem)] lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 lg:h-[calc(100dvh-14rem)] lg:grid-cols-[340px_minmax(0,1fr)]">
       {/* Chat con l'agente */}
       <section className={`${panel} flex min-h-[420px] flex-col overflow-hidden`} aria-label={copy.site.chatTitle}>
         <div className="flex items-center gap-2.5 border-b border-zinc-100 px-4 py-3">
