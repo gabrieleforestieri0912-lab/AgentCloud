@@ -12,7 +12,7 @@
  * sotto `xl` non c'è spazio ai lati della colonna centrale. Lo stato
  * iniziale è fisso (uguale tra server e client, niente mismatch di
  * idratazione); la casualità parte dopo il montaggio. Animata anche con
- * "riduci movimento": è un cambio lento e raro, scelto apposta.
+ * "riduci movimento": è un cambio piccolo, scelto apposta.
  */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
@@ -26,11 +26,13 @@ const ROWS = 6;
 const SLOTS = COLS * ROWS;
 /** Cerchi pieni contemporaneamente per lato. */
 const FILLED = 6;
+/** Meno agenti: con le pillole distanziate resta posto per farli muovere. */
+const FILLED_AGENTS = 4;
 /** Pausa casuale tra un cambio e il successivo (alternando i due lati). */
-const TICK_MIN_MS = 1400;
-const TICK_MAX_MS = 2800;
+const TICK_MIN_MS = 800;
+const TICK_MAX_MS = 1600;
 /** Durata dell'uscita: il nuovo elemento entra solo dopo. */
-const EXIT_S = 0.35;
+const EXIT_S = 0.25;
 
 const APP_SLUGS = [
   "gmail", "googlesheets", "slack", "microsoftword", "googledocs", "whatsapp",
@@ -48,14 +50,14 @@ const AVATAR_BG = [
 
 /** Posizioni iniziali fisse: sparse, vicine alla colonna centrale. */
 const LEFT_START = [3, 6, 11, 14, 19, 22];
-const RIGHT_START = [0, 5, 8, 13, 16, 21];
+const RIGHT_START = [0, 8, 13, 21];
 
 /** Geometria della griglia (px): cerchio, passo tra colonne, margine interno. */
 const CIRCLE = 56;
 const PITCH = 72;
 const PAD = 32;
 /** Larghezza massima di una pillola col nome dell'agente (metà per lato). */
-const PILL_HALF = 58;
+const PILL_HALF = 70;
 
 type Side = "left" | "right";
 type Placement = Record<number, number>; // slot → indice dell'elemento
@@ -93,10 +95,23 @@ function visibleSlots(side: Side, viewport: number): number[] {
   return slots;
 }
 
-/** Due agenti affiancati nella stessa riga sovrapporrebbero le pillole. */
+/** Centro orizzontale del cerchio, con lo sfalsamento delle righe dispari. */
+function centerX(slot: number): number {
+  return (slot % COLS) * PITCH + (Math.floor(slot / COLS) % 2 === 1 ? CIRCLE / 2 : 0);
+}
+
+/**
+ * Due agenti troppo vicini: nella stessa riga le pillole si toccherebbero,
+ * nella riga sotto la pillola coprirebbe il cerchio dell'altro agente.
+ */
 function hasNeighbour(placement: Placement, slot: number): boolean {
-  const col = slot % COLS;
-  return (col > 0 && slot - 1 in placement) || (col < COLS - 1 && slot + 1 in placement);
+  const row = Math.floor(slot / COLS);
+  return Object.keys(placement).some((key) => {
+    const other = Number(key);
+    const dx = Math.abs(centerX(other) - centerX(slot));
+    const rows = Math.abs(Math.floor(other / COLS) - row);
+    return other !== slot && ((rows === 0 && dx < 2 * PILL_HALF) || (rows === 1 && dx < PILL_HALF + CIRCLE / 2));
+  });
 }
 
 function freeSlots(p: Placement, allowed: number[], spaced: boolean): number[] {
@@ -108,14 +123,14 @@ function unusedItems(p: Placement, itemCount: number): number[] {
   return Array.from({ length: itemCount }, (_, i) => i).filter((i) => !used.has(i));
 }
 
-/** Tiene solo i cerchi visibili e riempie fino a FILLED. */
+/** Tiene solo i cerchi visibili e riempie fino a FILLED (FILLED_AGENTS per gli agenti). */
 function fit(prev: Placement, allowed: number[], itemCount: number, spaced: boolean): Placement {
   const ok = new Set(allowed);
   const next: Placement = {};
   for (const [slot, item] of Object.entries(prev)) {
     if (ok.has(Number(slot))) next[Number(slot)] = item;
   }
-  while (Object.keys(next).length < FILLED) {
+  while (Object.keys(next).length < (spaced ? FILLED_AGENTS : FILLED)) {
     const empty = freeSlots(next, allowed, spaced);
     const unused = unusedItems(next, itemCount);
     if (!empty.length || !unused.length) break;
@@ -237,7 +252,7 @@ function SideGrid({
                     animate={{
                       opacity: 1,
                       scale: 1,
-                      transition: { delay: EXIT_S + 0.1, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] },
+                      transition: { delay: EXIT_S + 0.05, duration: 0.4, ease: [0.34, 1.56, 0.64, 1] },
                     }}
                     exit={{ opacity: 0, scale: 0.3, transition: { duration: EXIT_S, ease: "easeIn" } }}
                   >

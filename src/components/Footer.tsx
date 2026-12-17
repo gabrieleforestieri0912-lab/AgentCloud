@@ -11,7 +11,6 @@ import Image from "next/image";
 import BrandIcon from "./BrandIcon";
 import { BRANDS } from "@/lib/brands";
 import { useLanguage } from "./LanguageProvider";
-import { CONSENT_MANAGE_EVENT } from "@/lib/consent/config";
 import LanguageToggle from "./LanguageToggle";
 import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
 
@@ -94,14 +93,6 @@ export default function Footer() {
  { label: dict.footer.refunds, href: "/refunds" },
  { label: dict.navbar.security, href: "/security" },
  { label: dict.footer.cookiePolicy, href: "/cookie-policy" },
- {
- label: dict.footer.manageCookies,
- href: "/cookie-policy",
- // Riapre il pannello del consenso senza navigare: il banner è
- // montato nel layout e ascolta l'evento.
- onClick: () =>
- window.dispatchEvent(new CustomEvent(CONSENT_MANAGE_EVENT)),
- },
  ],
  },
  ];

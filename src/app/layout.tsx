@@ -9,8 +9,6 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { CartProvider } from "@/components/CartProvider";
-import { ConsentProvider } from "@/lib/consent/store";
-import CookieConsent from "@/components/CookieConsent";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AppShortcuts from "@/components/AppShortcuts";
 import KeyboardShortcutsProvider from "@/components/KeyboardShortcutsProvider";
@@ -349,11 +347,7 @@ export default async function RootLayout({
  <ThemeProvider>
  <KeyboardShortcutsProvider>
  <CartProvider>
-<ConsentProvider>
 {children}
-{/* Banner cookie: montato una volta per tutto il sito. */}
-<CookieConsent />
-</ConsentProvider>
 </CartProvider>
  </KeyboardShortcutsProvider>
  </ThemeProvider>
