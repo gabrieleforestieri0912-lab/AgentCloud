@@ -23,10 +23,7 @@ export default function CTASection() {
   return (
     <section id="cta" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-[#e3ebf7] bg-[#f4f8fe] px-5 pb-14 pt-14 text-center sm:px-10 sm:pb-16 sm:pt-16">
-
-        <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#ffffff] shadow-[0_10px_30px_rgba(16,48,110,0.12)]">
-          <Image src="/agentcloud-transparent.png" alt="" width={44} height={44} />
-        </div>
+        <Image src="/agentcloud-transparent.png" alt="" width={64} height={64} className="relative mx-auto h-16 w-16 object-contain" />
 
         <h2 className="relative mt-8 text-4xl font-bold tracking-tight text-[#0a1838] sm:text-6xl">
           {dict.cta.title}
