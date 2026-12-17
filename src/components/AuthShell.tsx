@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * Cornice di accesso e registrazione: a sinistra un pannello cielo con il logo
- * (solo da `lg`), a destra il form su fondo chiaro. Queste due pagine restano
- * chiare anche se il resto del sito pubblico è scuro: i colori sono scritti
- * qui e nelle classi sotto, non presi dai token del tema.
+ * Cornice di accesso e registrazione: logo in alto e form centrato su fondo
+ * chiaro. Queste due pagine restano chiare anche col tema scuro: i colori sono
+ * scritti qui e nelle classi sotto, non presi dai token del tema.
  */
 export default function AuthShell({ children }: { children: React.ReactNode }) {
   const logo = (
@@ -17,21 +16,10 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
     </Link>
   );
   return (
-    <main className="grid min-h-dvh bg-[#e6eefa] text-[#1c2333] [color-scheme:light] lg:grid-cols-2">
-      <div
-        className="relative hidden lg:block"
-        style={{ background: "linear-gradient(180deg, #5f9de9 0%, #7fb3ef 45%, #a9cff5 100%)" }}
-      >
-        <div className="absolute left-10 top-6">{logo}</div>
-      </div>
-      <div
-        className="flex flex-col px-5 pb-10 pt-6 lg:pt-0"
-        style={{ background: "linear-gradient(180deg, #d3e3f8 0%, #eaf2fc 100%)" }}
-      >
-        <div className="lg:hidden">{logo}</div>
-        <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center py-10">
-          {children}
-        </div>
+    <main className="flex min-h-dvh flex-col bg-[#f7f9fc] px-5 pb-10 pt-6 text-[#1c2333] [color-scheme:light] lg:px-10">
+      <div>{logo}</div>
+      <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center py-10">
+        {children}
       </div>
     </main>
   );

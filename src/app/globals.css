@@ -174,14 +174,15 @@
     SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
 
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #d9e6ff;
-  --color-brand-200: #b9d2ff;
-  --color-brand-300: #8fb8ff;
-  --color-brand-400: var(--accent-from);
-  --color-brand-500: #2f6be0;
-  --color-brand-600: #2559c4;
-  --color-brand-700: #2f6be0;
+  /* Azzurro chiaro del marchio (#2e9bf7). */
+  --color-brand-50: #e8f5ff;
+  --color-brand-100: #b8e0ff;
+  --color-brand-200: #8accff;
+  --color-brand-300: #5cb8ff;
+  --color-brand-400: #4fb0fa;
+  --color-brand-500: #2e9bf7;
+  --color-brand-600: #1c86e0;
+  --color-brand-700: #2e9bf7;
   --color-brand-800: var(--card);
   --color-brand-900: var(--bg-2);
   --color-brand-950: var(--bg);
@@ -517,8 +518,7 @@
    `bg-brand-500` della landing: aggiunge il volume senza cambiare
    dimensioni (il padding extra compensa la parete). */
 .o3d-button {
-  /* Testo bianco sopra 4.5:1 su tutta la faccia. */
-  --o3d-button-face: linear-gradient(180deg, var(--color-brand-500) 0%, var(--color-brand-600) 100%);
+  --o3d-button-face: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 100%);
   --o3d-button-wall: var(--o3d-azure-wall);
   /* Bersaglio minimo di 44px: i CTA restano comodi anche su touch. */
   min-height: 2.75rem;
@@ -661,13 +661,13 @@ html.light .o3d-field:focus {
     inset 0 1px 5px -1px rgba(255, 255, 255, 0.28),
     0 22px 40px -18px rgba(0, 0, 0, 0.38) !important;
 }
-/* Facce delle card: il testo bianco resta sopra 4.5:1 su tutta la faccia. */
+/* Facce delle card. */
 .pricing-plan-card--neutral {
   --o3d-card-face: linear-gradient(180deg, var(--card-2) 0%, var(--card) 100%);
   --o3d-card-wall: var(--bg);
 }
 .pricing-plan-card--azure {
-  --o3d-card-face: linear-gradient(180deg, var(--color-brand-500) 0%, var(--color-brand-600) 100%);
+  --o3d-card-face: linear-gradient(180deg, var(--color-brand-400) 0%, var(--color-brand-500) 100%);
   --o3d-card-wall: var(--color-brand-600);
 }
 .pricing-plan-card--magenta {
@@ -739,6 +739,11 @@ tbody:last-of-type tr:last-child .pricing-comparison-column--pro {
 }
 html.light .pricing-plan-card .o3d-button.text-white {
   color: #ffffff !important;
+}
+/* Card chiare (Free, Basic): nel tema chiaro --card è bianco, il bottone resta scuro. */
+html.light .pricing-plan-card--neutral .o3d-button--black {
+  --o3d-button-face: linear-gradient(180deg, #303030 0%, #171717 100%);
+  --o3d-button-wall: #030303;
 }
 .pricing-plan-card--azure .o3d-button,
 .pricing-plan-card--magenta .o3d-button {
