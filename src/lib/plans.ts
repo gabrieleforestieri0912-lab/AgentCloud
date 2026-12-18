@@ -21,8 +21,8 @@ export type Plan = {
 export const STARTER: Plan = {
   id: "starter",
   name: "Basic",
-  priceMonthly: 19.99,
-  priceYearly: 15.99 * 12,
+  priceMonthly: 9.99,
+  priceYearly: 7.99 * 12,
   includedAgents: 3,
   credits: 1000,
   channels: ["Web Chat", "Email"],
@@ -36,8 +36,8 @@ export const STARTER: Plan = {
 export const GROWTH: Plan = {
   id: "growth",
   name: "Pro",
-  priceMonthly: 49.99,
-  priceYearly: 39.99 * 12,
+  priceMonthly: 24.99,
+  priceYearly: 19.99 * 12,
   includedAgents: "all-core",
   credits: 5000,
   channels: ["Web Chat", "Email", "WhatsApp", "Instagram"],
@@ -51,8 +51,8 @@ export const GROWTH: Plan = {
 export const SCALE: Plan = {
   id: "scale",
   name: "Max",
-  priceMonthly: 149.99,
-  priceYearly: 119.99 * 12,
+  priceMonthly: 69.99,
+  priceYearly: 55.99 * 12,
   includedAgents: "all-core",
   credits: 20000,
   channels: ["Web Chat", "Email", "WhatsApp", "Instagram", "Multi-store"],

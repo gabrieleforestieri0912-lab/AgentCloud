@@ -38,9 +38,9 @@ Quattro piani condivisi dai verticali. I prezzi pagati sono in EUR, IVA esclusa.
 | Piano | Mensile | Annuale (equivalente mensile) | Addebito annuo |
 | --- | --- | --- | --- |
 | **Free** | €0 | — | — |
-| **Basic** | €19,99/mese | €15,99/mese | €191,88 |
-| **Pro** | €49,99/mese | €39,99/mese | €479,88 |
-| **Max** | €149,99/mese | €119,99/mese | €1.439,88 |
+| **Basic** | €9,99/mese | €7,99/mese | €95,88 |
+| **Pro** | €24,99/mese | €19,99/mese | €239,88 |
+| **Max** | €69,99/mese | €55,99/mese | €671,88 |
 
 L'annuale mostrato nella pagina piani è l'equivalente mensile; il checkout
 addebita l'intero importo annuo.

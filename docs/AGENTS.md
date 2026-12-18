@@ -204,9 +204,9 @@ collegato dalla chat (menu "+" → Repository GitHub).
 | Piano | Mensile | Annuale (equivalente/mese) | Crediti/mese | Agenti e verticali | Canali | Negozi | Supporto |
 |---|---|---|---|---|---|---|---|
 | Free | €0 | — | 5 messaggi/giorno in totale | 1 agente | Web Chat | 1 | Community |
-| Basic | €19,99 | €15,99 (€191,88/anno) | 1.000 | 3 agenti, un verticale | Web Chat, Email | 1 | Email |
-| Pro | €49,99 | €39,99 (€479,88/anno) | 5.000 | Tutti gli agenti core di un verticale | Web Chat, Email, WhatsApp, Instagram | 1 | Prioritario |
-| Max | €149,99 | €119,99 (€1.439,88/anno) | 20.000 | Entrambi i verticali | Tutti i canali | Più negozi | SLA dedicato |
+| Basic | €9,99 | €7,99 (€95,88/anno) | 1.000 | 3 agenti, un verticale | Web Chat, Email | 1 | Email |
+| Pro | €24,99 | €19,99 (€239,88/anno) | 5.000 | Tutti gli agenti core di un verticale | Web Chat, Email, WhatsApp, Instagram | 1 | Prioritario |
+| Max | €69,99 | €55,99 (€671,88/anno) | 20.000 | Entrambi i verticali | Tutti i canali | Più negozi | SLA dedicato |
 
 I prezzi annuali sono equivalenti mensili; il checkout addebita il totale
 annuale indicato tra parentesi. I prezzi escludono l'IVA. La fonte aggiornata

@@ -1661,7 +1661,7 @@ chat: {
       },
       {
         q: "How much does it cost?",
-        a: "Free during waitlist. At launch plans from €19.99/mo (3 agents + 1,000 credits) and bundles. No commitment, cancel anytime.",
+        a: "Free during waitlist. At launch plans from €9.99/mo (3 agents + 1,000 credits) and bundles. No commitment, cancel anytime.",
       },
       {
         q: "When do invites arrive?",

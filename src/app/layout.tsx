@@ -269,7 +269,7 @@ const jsonLd = (locale: Locale) => {
  availableLanguage: [...LOCALES],
  offers: {
  "@type": "Offer",
- price: "19.99",
+ price: "9.99",
  priceCurrency: "EUR",
  url: `${BASE_URL}/agents`,
  availability: "https://schema.org/InStock",

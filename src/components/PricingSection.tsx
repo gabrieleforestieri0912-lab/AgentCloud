@@ -250,7 +250,12 @@ export function PricingPlans({
                 copy={copy}
                 className="mt-1 block text-xs text-[var(--ink-faint)]"
               />
-              <ul className="mt-6 flex-1 space-y-3">
+              {plan.includes && (
+                <p className="mt-6 text-sm font-semibold text-[var(--ink)]">
+                  {copy.everythingIn.replace("{plan}", copy.planNames[plan.includes])}
+                </p>
+              )}
+              <ul className={`${plan.includes ? "mt-3" : "mt-6"} flex-1 space-y-3`}>
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-[var(--ink-quiet)]">
                     <Check size={16} className="pricing-plan-feature-check mt-0.5 shrink-0" />

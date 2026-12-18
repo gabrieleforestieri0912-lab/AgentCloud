@@ -1716,7 +1716,7 @@ chat: {
       },
       {
         q: "Quanto costa?",
-        a: "Gratis in fase waitlist. Al lancio piani da €19.99/mese (3 agenti + 1.000 crediti) e pacchetti. Nessun vincolo, disdici quando vuoi.",
+        a: "Gratis in fase waitlist. Al lancio piani da €9.99/mese (3 agenti + 1.000 crediti) e pacchetti. Nessun vincolo, disdici quando vuoi.",
       },
       {
         q: "Quando arrivano gli inviti?",

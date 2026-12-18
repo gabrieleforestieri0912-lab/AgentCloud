@@ -1660,7 +1660,7 @@ viewAllLink: "Tout voir →",
       },
       {
         q: "Combien ça coûte ?",
-        a: "Gratuit en waitlist. Au lancement dès €19.99/mois (3 agents + 1 000 crédits) et bundles. Sans engagement.",
+        a: "Gratuit en waitlist. Au lancement dès €9.99/mois (3 agents + 1 000 crédits) et bundles. Sans engagement.",
       },
       {
         q: "Quand arrivent les invitations ?",

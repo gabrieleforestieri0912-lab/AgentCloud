@@ -1,7 +1,7 @@
 import { FREE_TIER, GROWTH, SCALE, STARTER, type Plan as BillingPlan } from "./plans";
 
 export type PlanId = "free" | "basic" | "pro" | "max";
-export type PlanBadge = "mostPopular" | "bestValue";
+export type PlanBadge = "recommended";
 export type ComparisonValue = boolean | number | string;
 
 export type Plan = {
@@ -12,6 +12,8 @@ export type Plan = {
   annualDiscount: number;
   highlighted?: boolean;
   badge?: PlanBadge;
+  /** Piano di cui questo include tutto: la card apre con "Tutto di X, più:". */
+  includes?: PlanId;
   ctaKey: "startFree" | "choosePlan";
   ctaHref: string;
   features: string[];
@@ -21,7 +23,7 @@ const checkoutPlan = (
   id: Exclude<PlanId, "free">,
   plan: BillingPlan,
   features: string[],
-  badge?: Plan["badge"],
+  extra: Pick<Plan, "badge" | "includes"> = {},
 ): Plan => ({
   id,
   billingPlanId: plan.id,
@@ -31,7 +33,7 @@ const checkoutPlan = (
     (1 - plan.priceYearly / (plan.priceMonthly * 12)) * 100,
   ),
   highlighted: plan.highlight,
-  badge,
+  ...extra,
   ctaKey: "choosePlan",
   ctaHref: `/api/billing/payment-link?planId=${plan.id}&vertical=store`,
   features,
@@ -45,43 +47,23 @@ export const PLANS: Plan[] = [
     annualDiscount: 0,
     ctaKey: "startFree",
     ctaHref: "/signup",
-    features: [
-      "trial14Days",
-      "freeMessages",
-      "allFeaturesIncluded",
-      "noCardRequired",
-      "cancelAnytime",
-    ],
+    features: ["trial14Days", "freeMessages", "allFeaturesIncluded", "noCardRequired"],
   },
-  checkoutPlan("basic", STARTER, [
-    "agents3",
-    "credits1000",
-    "webChat",
-    "emailChannel",
-    "oneStore",
-    "emailSupport",
-  ]),
-  checkoutPlan("pro", GROWTH, [
-    "allCoreAgents",
-    "credits5000",
-    "webChat",
-    "emailChannel",
-    "whatsapp",
-    "instagram",
-    "oneStore",
-    "prioritySupport",
-  ], "mostPopular"),
-  checkoutPlan("max", SCALE, [
-    "allCoreAgents",
-    "credits20000",
-    "multiStore",
-    "webChat",
-    "emailChannel",
-    "whatsapp",
-    "instagram",
-    "autonomousAgents",
-    "dedicatedSla",
-  ], "bestValue"),
+  // Quattro righe per card, sempre nello stesso ordine; Pro e Max elencano
+  // solo quello che aggiungono al piano sotto. Il dettaglio sta nel confronto.
+  checkoutPlan("basic", STARTER, ["agents3", "credits1000", "webChatAndEmail", "oneStore"]),
+  checkoutPlan(
+    "pro",
+    GROWTH,
+    ["allAgents", "credits5000", "whatsappAndInstagram", "prioritySupport"],
+    { badge: "recommended", includes: "basic" },
+  ),
+  checkoutPlan(
+    "max",
+    SCALE,
+    ["credits20000", "multiStore", "autonomousAgents", "dedicatedSupport"],
+    { includes: "pro" },
+  ),
 ];
 
 /** Sezioni della tabella di confronto, nell'ordine in cui appaiono. */

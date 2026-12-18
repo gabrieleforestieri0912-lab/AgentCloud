@@ -1660,7 +1660,7 @@ chat: {
       },
       {
         q: "Wie viel kostet es?",
-        a: "Kostenlos in der Warteliste. Zum Launch ab €19.99/Monat (3 Agenten + 1.000 Credits) und Bundles. Keine Bindung.",
+        a: "Kostenlos in der Warteliste. Zum Launch ab €9.99/Monat (3 Agenten + 1.000 Credits) und Bundles. Keine Bindung.",
       },
       {
         q: "Wann kommen die Einladungen?",

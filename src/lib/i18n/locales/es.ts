@@ -1660,7 +1660,7 @@ agentsPage: {
       },
       {
         q: "¿Cuánto cuesta?",
-        a: "Gratis en waitlist. En el lanzamiento desde €19.99/mes (3 agentes + 1.000 créditos) y bundles. Sin permanencia.",
+        a: "Gratis en waitlist. En el lanzamiento desde €9.99/mes (3 agentes + 1.000 créditos) y bundles. Sin permanencia.",
       },
       {
         q: "¿Cuándo llegan las invitaciones?",
