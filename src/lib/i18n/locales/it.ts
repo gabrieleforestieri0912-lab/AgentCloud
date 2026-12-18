@@ -2886,7 +2886,7 @@ reasons: [
       stats: "Le tue statistiche",
       statsDesc: "Qui vedi le metriche principali: agenti installati, run totali e token utilizzati.",
       navigation: "Navigazione rapida",
-      navigationDesc: "Usa la sidebar per accedere a Dashboard, Chat, Marketplace, Integrazioni e Account.",
+      navigationDesc: "Il dock in basso porta a ogni sezione: Dashboard, Chat, Crea, Visitatori, Marketplace, Connessioni e le altre.",
       skills: "Competenze installate",
       skillsDesc: "Attiva o disattiva le competenze dei tuoi agenti e segui usi e successo.",
       agents: "Agenti installati",

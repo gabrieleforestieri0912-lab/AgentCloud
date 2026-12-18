@@ -2818,7 +2818,7 @@ chat: {
       stats: "Deine Statistiken",
       statsDesc: "Hier siehst du die wichtigsten Kennzahlen: installierte Agenten, Gesamtläufe und genutzte Tokens.",
       navigation: "Schnelle Navigation",
-      navigationDesc: "Nutze die Seitenleiste für Dashboard, Chat, Marketplace, Integrationen und Konto.",
+      navigationDesc: "Das Dock unten führt zu jedem Bereich: Dashboard, Chat, Marktplatz, Verbindungen und mehr.",
       skills: "Installierte Skills",
       skillsDesc: "Aktiviere oder deaktiviere die Skills deiner Agenten und verfolge Nutzung und Erfolgsquote.",
       agents: "Installierte Agenten",

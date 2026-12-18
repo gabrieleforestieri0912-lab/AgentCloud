@@ -2819,7 +2819,7 @@ chat: {
       stats: "Your stats",
       statsDesc: "Here you see key metrics: installed agents, total runs and tokens used.",
       navigation: "Quick navigation",
-      navigationDesc: "Use the sidebar to access Dashboard, Chat, Marketplace, Integrations and Account.",
+      navigationDesc: "The dock at the bottom takes you to every section: Dashboard, Chat, Create, Visitors, Marketplace, Connections and more.",
       skills: "Installed skills",
       skillsDesc: "Toggle the skills your agents use and follow their usage and success rate.",
       agents: "Installed agents",
