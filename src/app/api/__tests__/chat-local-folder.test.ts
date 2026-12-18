@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LLMChatParams, LLMResponse } from "@/lib/llm";
 
 /**
@@ -51,8 +51,15 @@ vi.mock("@/lib/billing/usage-tracking", () => ({
 const usage = { inputTokens: 1, outputTokens: 1 };
 const FOLDER = { id: "abc123def456", name: "progetto", branch: "main" };
 
+// Il primo import della route carica mezzo progetto e richiede alcuni secondi:
+// fatto dentro un test, con la suite intera in parallelo sfora i 5 s di timeout,
+// e il test scaduto continua a girare sporcando `calls` di quello dopo.
+let POST: typeof import("../chat/route").POST;
+beforeAll(async () => {
+  ({ POST } = await import("../chat/route"));
+}, 60_000);
+
 async function post(body: Record<string, unknown>) {
-  const { POST } = await import("../chat/route");
   const res = await POST(
     new Request("http://localhost/api/chat", {
       method: "POST",

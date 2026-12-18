@@ -37,6 +37,8 @@
     "desktop",
     "dist-extension",
     "agentcloud-extension",
-    "tests"
+    "tests",
+    "claude-remotion-skill",
+    "Agent-Skills-for-Context-Engineering"
   ]
 }

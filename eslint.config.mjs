@@ -37,6 +37,11 @@ const eslintConfig = defineConfig([
     // Output compilato di Electron (build artifact, gitignored da
     // desktop/.gitignore): non è sorgente, va ignorato come gli altri.
     "desktop/out/**",
+    // Cartelle di terzi tenute in locale accanto al progetto (skill e
+    // librerie di stili): non sono codice dell'app e non vanno in deploy.
+    "lemo-opuscar/**",
+    "claude-remotion-skill/**",
+    "Agent-Skills-for-Context-Engineering/**",
     // Script usa-e-getta gitignorati (.tmp-g è in .gitignore).
     ".tmp-g/**",
   ]),
