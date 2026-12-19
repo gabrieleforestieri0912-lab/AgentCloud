@@ -6,6 +6,9 @@ import { PLANS } from "@/lib/plans";
 import Stripe from "stripe";
 import { getSessionUser } from "@/lib/supabase/server";
 import { getSiteUrl } from "@/lib/site-url";
+import { PAYMENTS_PAUSED_PATH, paymentsEnabled } from "@/lib/billing/payments-status";
+import { checkoutConsent } from "@/lib/billing/checkout-consent";
+import { getLocale } from "@/lib/i18n/locale";
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -39,6 +42,11 @@ export async function GET(req: Request) {
         { error: await apiErrorMessage("invalidEmail") },
         { status: 400 },
       );
+    }
+
+    // Acquisti in pausa: chi sceglie un piano arriva al form contatti.
+    if (!paymentsEnabled()) {
+      return NextResponse.redirect(new URL(PAYMENTS_PAUSED_PATH, req.url).toString());
     }
 
     // Prezzi basati su piano (nuovo sistema — dinamico, nessun Payment Link)
@@ -83,6 +91,7 @@ export async function GET(req: Request) {
         mode: "subscription",
         managed_payments: { enabled: false },
         payment_method_types: ["card", "klarna", "amazon_pay"],
+        ...checkoutConsent(baseUrl, await getLocale()),
         line_items: [
           {
             price_data: {

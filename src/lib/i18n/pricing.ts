@@ -200,11 +200,11 @@ const IT: PricingCopy = {
     },
     {
       q: "Offrite rimborsi?",
-      a: "I rimborsi sono previsti nei casi indicati nella politica di rimborso (addebiti errati, malfunzionamenti o difetti del Servizio). Dopo l'attivazione l'abbonamento non è rimborsabile per semplice cambio di idea.",
+      a: "Sì. Hai 14 giorni dal primo acquisto per ripensarci: ti rimborsiamo per intero, senza chiederti un motivo. Dopo, rimborsiamo addebiti errati, disservizi e difetti, come indicato nella politica di rimborso.",
     },
     {
       q: "Cosa succede se esaurisco i crediti?",
-      a: "Puoi passare a un piano con più crediti mensili.",
+      a: "Gli agenti si fermano fino al rinnovo: niente addebiti extra. Se ti servono prima, passa a un piano con più crediti mensili.",
     },
   ],
   finalCtaTitle: "Inizia a delegare oggi",
@@ -374,11 +374,11 @@ const EN: PricingCopy = {
     },
     {
       q: "Do you offer refunds?",
-      a: "Refunds are available in the cases described in the refund policy (incorrect charges, malfunctions or defects in the Service). Once activated, a subscription is not refundable for a simple change of mind.",
+      a: "Yes. You have 14 days from your first purchase to change your mind: we refund you in full, no questions asked. After that, we refund incorrect charges, outages and defects, as set out in the refund policy.",
     },
     {
       q: "What happens if I run out of credits?",
-      a: "You can move to a plan with more monthly credits.",
+      a: "The agents pause until your plan renews: no extra charges. If you need them sooner, move to a plan with more monthly credits.",
     },
   ],
   finalCtaTitle: "Start delegating today",

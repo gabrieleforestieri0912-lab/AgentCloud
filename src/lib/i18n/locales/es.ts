@@ -1778,6 +1778,9 @@ agentsPage: {
     close: "Cerrar",
     reasons: ["Consulta general", "Ventas", "Soporte", "Agente a medida", "Colaboración", "Otro"],
     customTopic: "Agente a medida",
+    // Avviso per chi arriva da un acquisto mentre i pagamenti sono in pausa
+    // (?topic=activate, vedi src/lib/billing/payments-status.ts).
+    paymentsPaused: "Las compras online abren pronto. Dinos qué plan o agente te interesa: lo activamos nosotros y te ayudamos a configurarlo.",
     selected: "Seleccionado: {subject}",
     somethingWrong: "Algo ha salido mal",
     failedSend: "No se pudo enviar el mensaje",

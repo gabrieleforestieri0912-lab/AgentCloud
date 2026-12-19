@@ -1780,6 +1780,9 @@ chat: {
     close: "Close",
     reasons: ["General inquiry", "Sales", "Support", "Custom agent", "Partnership", "Other"],
     customTopic: "Custom agent",
+    // Avviso per chi arriva da un acquisto mentre i pagamenti sono in pausa
+    // (?topic=activate, vedi src/lib/billing/payments-status.ts).
+    paymentsPaused: "Online purchases open soon. Tell us which plan or agent you want: we'll activate it for you and help you set it up.",
     selected: "Selected: {subject}",
     somethingWrong: "Something went wrong",
     failedSend: "Failed to send message",

@@ -1778,6 +1778,9 @@ viewAllLink: "Tout voir →",
     close: "Fermer",
     reasons: ["Demande générale", "Ventes", "Support", "Agent sur mesure", "Partenariat", "Autre"],
     customTopic: "Agent sur mesure",
+    // Avviso per chi arriva da un acquisto mentre i pagamenti sono in pausa
+    // (?topic=activate, vedi src/lib/billing/payments-status.ts).
+    paymentsPaused: "Les achats en ligne ouvrent bientôt. Dites-nous quel forfait ou agent vous intéresse : nous l'activons pour vous et vous aidons à le configurer.",
     selected: "Sélectionné : {subject}",
     somethingWrong: "Une erreur est survenue",
     failedSend: "Impossible d'envoyer le message",

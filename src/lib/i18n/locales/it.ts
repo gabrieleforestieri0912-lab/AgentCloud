@@ -1845,6 +1845,9 @@ reasons: [
     // su misura" per far arrivare l'utente al form con la casella giusta già
     // selezionata invece di doverla cercare nell'elenco.
     customTopic: "Agente su misura",
+    // Avviso per chi arriva da un acquisto mentre i pagamenti sono in pausa
+    // (?topic=activate, vedi src/lib/billing/payments-status.ts).
+    paymentsPaused: "Gli acquisti online aprono a breve. Scrivici quale piano o agente ti interessa: lo attiviamo noi e ti aiutiamo a configurarlo.",
     selected: "Selezionato: {subject}",
     somethingWrong: "Qualcosa è andato storto",
     failedSend: "Invio del messaggio non riuscito",

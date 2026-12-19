@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
  Check,
  AlertCircle,
@@ -16,6 +16,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
+
+// L'URL non cambia mentre la pagina è aperta: nessuna sottoscrizione.
+const subscribeToNothing = () => () => {};
+const readTopicParam = () => new URLSearchParams(window.location.search).get("topic");
 
 const CONTACT_REASON_ICONS = [MessageSquare, Sparkles, Mail, Puzzle, Sparkles, MessageSquare];
 
@@ -44,12 +48,24 @@ export default function ContactPage() {
  // solo URL, quindi impostarlo a parte aggiungerebbe un render con la casella
  // ancora vuota. `subjectOverride` (null finché l'utente non sceglie) ha la
  // precedenza, così un click manuale sovrascrive il tema precompilato.
- const presetTopic = useMemo(() => {
- if (typeof window === "undefined") return null;
- return new URLSearchParams(window.location.search).get("topic") === "custom"
+ //
+ // ?topic=activate arriva dai pulsanti di acquisto mentre i pagamenti sono in
+ // pausa: oggetto "Vendite" e avviso sopra il form.
+ // useSyncExternalStore e non una lettura diretta di `window`: in idratazione
+ // React usa lo snapshot server (null) e poi passa al valore dell'URL, senza
+ // differenze tra HTML del server e primo render del client.
+ const topicParam = useSyncExternalStore(
+ subscribeToNothing,
+ readTopicParam,
+ () => null,
+ );
+ const paymentsPaused = topicParam === "activate";
+ const presetTopic =
+ topicParam === "custom"
  ? dict.contact.customTopic
+ : paymentsPaused
+ ? (dict.contact.reasons[1] ?? null)
  : null;
- }, [dict.contact.customTopic]);
  const subject = subjectOverride ?? presetTopic ?? "";
 
  async function handleSubmit(e: React.FormEvent) {
@@ -104,6 +120,15 @@ export default function ContactPage() {
  <p className="mt-4 max-w-xl text-lg leading-8 text-[var(--ink-muted)]">
  {dict.contact.subtitle}
  </p>
+
+ {paymentsPaused && (
+ <p
+ role="status"
+ className="mt-6 max-w-xl rounded-2xl border border-brand-400/40 bg-brand-500/10 px-4 py-3 text-sm leading-6 text-[var(--ink)]"
+ >
+ {dict.contact.paymentsPaused}
+ </p>
+ )}
 
  <div className="mt-10 space-y-6">
  <div className="flex gap-4">

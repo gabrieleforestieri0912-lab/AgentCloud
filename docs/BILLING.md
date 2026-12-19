@@ -157,8 +157,13 @@ Gli importi addebitati sono il campo `priceCents` del catalogo.
 
 ## 6. Overage billing
 
-Quando il plafond token mensile è superato, il run non viene bloccato: i token
-extra sono addebitati via Stripe.
+> **Spento di default.** Senza `OVERAGE_BILLING_ENABLED=true` il run si ferma
+> al plafond (429 `LIMIT_EXCEEDED`), il webhook non aggancia il Price metered e
+> i testi pubblici promettono "nessun addebito extra". Riaccenderlo richiede
+> anche di aggiornare Termini, Politica di Rimborso e note prezzi degli agenti.
+
+Con l'interruttore acceso, quando il plafond token mensile è superato il run non
+viene bloccato: i token extra sono addebitati via Stripe.
 
 1. Il customer paga con Checkout Session dinamica (`/api/checkout` o
    `/api/cart/checkout`) → subscription ricorrente mensile.
@@ -195,6 +200,24 @@ await recordUsageAndReportOverage({
 ```
 
 ## 7. Configurazione Stripe
+
+### Interruttore degli acquisti
+
+`NEXT_PUBLIC_PAYMENTS_ENABLED=true` apre i checkout (Stripe e PayPal). Senza,
+le API di checkout rispondono 503 `payments_paused` (il GET dei piani reindirizza)
+e la UI porta a `/contact?topic=activate`, che mostra l'avviso e preseleziona
+l'oggetto "Vendite". Admin e beta tester restano esclusi dal checkout come prima.
+Codice: `src/lib/billing/payments-status.ts`. È una variabile `NEXT_PUBLIC_`:
+cambiarla richiede un nuovo deploy.
+
+Prima di accenderlo: dati del venditore (ragione sociale, indirizzo, P.IVA) nei
+testi legali e nel footer, e URL dei Termini impostato nella dashboard Stripe
+(Impostazioni → Dettagli pubblici). Ogni Checkout Session chiede il consenso ai
+Termini (`consent_collection`, testo in `src/lib/billing/checkout-consent.ts`) e
+Stripe rifiuta la sessione se quell'URL manca.
+
+Gli agenti "coming soon" (`isAvailable` falso) non si possono acquistare, né
+singolarmente né dal carrello.
 
 Il checkout degli agenti è dinamico (`price_data` con `unit_amount =
 priceCents`) in `src/app/api/checkout/route.ts` e

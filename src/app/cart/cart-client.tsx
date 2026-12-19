@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PAYMENTS_PAUSED_ERROR, PAYMENTS_PAUSED_PATH } from "@/lib/billing/payments-status";
 import { useState, useEffect, useMemo } from "react";
 import { Trash2, ShoppingCart, ArrowRight, Loader2, Package, Users, ShieldCheck, Sparkles, Check, Tag } from "lucide-react";
 import { useCart, type CartItem } from "@/components/CartProvider";
@@ -105,6 +106,8 @@ export default function CartPageClient() {
  window.location.href = "/login";
  } else if (data.error === "admin_no_checkout") {
  window.location.href = "/chat";
+ } else if (data.error === PAYMENTS_PAUSED_ERROR) {
+ window.location.href = PAYMENTS_PAUSED_PATH;
  } else {
  alert(data.error || dict.cartPage.checkoutError);
  }

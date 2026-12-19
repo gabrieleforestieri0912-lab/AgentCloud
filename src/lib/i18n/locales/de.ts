@@ -1778,6 +1778,9 @@ chat: {
     close: "Schließen",
     reasons: ["Allgemeine Anfrage", "Vertrieb", "Support", "Maßgeschneiderter Agent", "Partnerschaft", "Sonstiges"],
     customTopic: "Maßgeschneiderter Agent",
+    // Avviso per chi arriva da un acquisto mentre i pagamenti sono in pausa
+    // (?topic=activate, vedi src/lib/billing/payments-status.ts).
+    paymentsPaused: "Online-Käufe starten in Kürze. Schreib uns, welcher Tarif oder Agent dich interessiert: Wir aktivieren ihn für dich und helfen bei der Einrichtung.",
     selected: "Ausgewählt: {subject}",
     somethingWrong: "Etwas ist schiefgelaufen",
     failedSend: "Nachricht konnte nicht gesendet werden",

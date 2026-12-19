@@ -7,6 +7,9 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { resolveIsAdmin } from "@/lib/admin-access";
 import { getSiteUrl } from "@/lib/site-url";
 import { apiErrorMessage } from "@/lib/i18n/api-errors";
+import { PAYMENTS_PAUSED_ERROR, paymentsEnabled } from "@/lib/billing/payments-status";
+import { checkoutConsent } from "@/lib/billing/checkout-consent";
+import { getLocale } from "@/lib/i18n/locale";
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -84,10 +87,14 @@ export async function POST(req: Request) {
       }
     }
 
-    // La disponibilità vale per il pubblico: i possessori del codice (il
-    // cliente di test) possono configurare/comprare ogni agente, inclusi
-    // quelli "coming soon".
-    if (!isAvailable(agentId) && !true) {
+    // Acquisti in pausa: nessun checkout, la UI porta al form contatti.
+    if (!paymentsEnabled()) {
+      return NextResponse.json({ error: PAYMENTS_PAUSED_ERROR }, { status: 503 });
+    }
+
+    // Un agente "coming soon" non si vende: chi paga deve poterlo usare
+    // subito. Gli admin non arrivano qui (bypass sopra).
+    if (!isAvailable(agentId)) {
       return NextResponse.json(
         { error: await apiErrorMessage("notSubscribed") },
         { status: 400 },
@@ -137,6 +144,7 @@ export async function POST(req: Request) {
       managed_payments: { enabled: false },
       // Abilita Klarna e Amazon Pay oltre alla carta (richiesto per Stripe Checkout subscription)
       payment_method_types: ["card", "klarna", "amazon_pay"],
+      ...checkoutConsent(baseUrl, await getLocale()),
       // Prezzo dinamico — nessun prodotto pre-creato su Stripe.
       line_items: [
         {

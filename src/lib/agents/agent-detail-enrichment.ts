@@ -1006,7 +1006,7 @@ const PRICING_NOTES: Record<Locale, PricingNotes> =
     includes: "Cosa include",
     setupLabel: "Setup tipico",
     support: "Supporto dedicato all'avvio",
-    overage: "Oltre allowance: €0,30/1k token fino a cap 2×, poi pausa.",
+    overage: "Raggiunta l'allowance l'agente si ferma fino al rinnovo: nessun addebito extra.",
     bundleSave: "Risparmia con i bundle (sconto 12–35%)",
   },
   en: {
@@ -1015,7 +1015,7 @@ const PRICING_NOTES: Record<Locale, PricingNotes> =
     includes: "What's included",
     setupLabel: "Typical setup",
     support: "Dedicated onboarding support",
-    overage: "Beyond allowance: €0.30/1k tokens up to 2× cap, then paused.",
+    overage: "Once the allowance is used up the agent pauses until renewal: no extra charges.",
     bundleSave: "Save with bundles (12–35% off)",
   },
   es: {
@@ -1024,7 +1024,7 @@ const PRICING_NOTES: Record<Locale, PricingNotes> =
     includes: "Qué incluye",
     setupLabel: "Configuración habitual",
     support: "Soporte dedicado durante la puesta en marcha",
-    overage: "Más allá del límite: 0,30 €/1k tokens hasta un tope del 2× y después pausa.",
+    overage: "Al agotar el límite el agente se pausa hasta la renovación: sin cargos extra.",
     bundleSave: "Ahorra con los packs (12–35% de descuento)",
   },
   de: {
@@ -1033,7 +1033,7 @@ const PRICING_NOTES: Record<Locale, PricingNotes> =
     includes: "Enthalten ist",
     setupLabel: "Typische Einrichtung",
     support: "Persönliche Unterstützung bei der Einrichtung",
-    overage: "Über dem Kontingent: 0,30 €/1k Tokens bis zum 2-fachen Limit, danach Pause.",
+    overage: "Ist das Kontingent aufgebraucht, pausiert der Agent bis zur Verlängerung: keine Zusatzkosten.",
     bundleSave: "Mit Bundles sparen (12–35 % Rabatt)",
   },
   fr: {
@@ -1042,7 +1042,7 @@ const PRICING_NOTES: Record<Locale, PricingNotes> =
     includes: "Ce qui est inclus",
     setupLabel: "Configuration habituelle",
     support: "Accompagnement dédié au démarrage",
-    overage: "Au-delà du quota : 0,30 €/1k tokens jusqu’à 2× le plafond, puis mise en pause.",
+    overage: "Une fois le quota épuisé, l’agent se met en pause jusqu’au renouvellement : aucun frais supplémentaire.",
     bundleSave: "Économisez avec les packs (12–35 % de remise)",
   },
 });

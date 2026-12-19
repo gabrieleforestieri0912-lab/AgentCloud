@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PAYMENTS_PAUSED_ERROR, PAYMENTS_PAUSED_PATH } from "@/lib/billing/payments-status";
 import { notFound, useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
@@ -719,6 +720,8 @@ export default function DeployAgentClient({
  const data = await res.json();
  if (data.url) {
  window.location.href = data.url;
+ } else if (data.error === PAYMENTS_PAUSED_ERROR) {
+ window.location.href = PAYMENTS_PAUSED_PATH;
  }
  } catch {
  // in caso di errore l'utente resta sulla pagina

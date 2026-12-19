@@ -153,7 +153,7 @@ export default function Footer() {
  ))}
  </div>
 
- {/* Ragione sociale: P.IVA e indirizzo da aggiungere con dati reali. *}
+ {/* Ragione sociale: P.IVA e indirizzo da aggiungere con dati reali. */}
  <div className="py-4 text-center text-xs text-[var(--ink-faint)]">
  <p>AgentCloud di Gabriele Forestieri &middot; info@agentcloud.agency</p>
  </div>

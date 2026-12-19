@@ -6,6 +6,10 @@ import { getSiteUrl } from "@/lib/site-url";
 import { getEnrichedCart } from "@/lib/cart";
 import { couponDiscountCents, couponIsApplicable, couponRawDiscountCents, COUPON_CODE } from "@/lib/coupon";
 import { releaseCoupon, tryConsumeCoupon } from "@/lib/coupon-server";
+import { isAvailable } from "@/lib/agents";
+import { PAYMENTS_PAUSED_ERROR, paymentsEnabled } from "@/lib/billing/payments-status";
+import { checkoutConsent } from "@/lib/billing/checkout-consent";
+import { getLocale } from "@/lib/i18n/locale";
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -71,12 +75,22 @@ export async function POST(req: Request) {
     }
   }
 
+  // Acquisti in pausa: nessun checkout, la UI porta al form contatti.
+  if (!paymentsEnabled()) {
+    return NextResponse.json({ error: PAYMENTS_PAUSED_ERROR }, { status: 503 });
+  }
+
   const stripe = getStripe();
   if (!stripe) return NextResponse.json({ error: "Stripe not configured" }, { status: 500 });
 
   const { items, cart } = await getEnrichedCart(effectiveUserId);
   if (!cart || items.length === 0) {
     return NextResponse.json({ error: "cart_empty" }, { status: 400 });
+  }
+
+  // Un agente "coming soon" non si vende, nemmeno dentro il carrello.
+  if (items.some((i) => i.type === "agent" && !isAvailable(i.agent_slug))) {
+    return NextResponse.json({ error: "agent_unavailable" }, { status: 400 });
   }
 
   const body = await req.json().catch(() => ({}));
@@ -172,6 +186,7 @@ export async function POST(req: Request) {
     // card/klarna/amazon_pay e i prezzi dinamici senza tax code.
     managed_payments: { enabled: false },
     payment_method_types: ["card", "klarna", "amazon_pay"],
+    ...checkoutConsent(baseUrl, await getLocale()),
     line_items: lineItems,
     subscription_data: {
       metadata: {

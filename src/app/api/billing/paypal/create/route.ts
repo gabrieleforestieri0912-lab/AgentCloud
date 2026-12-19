@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { resolveIsAdmin } from "@/lib/admin-access";
 import { getSiteUrl } from "@/lib/site-url";
 import { apiErrorMessage } from "@/lib/i18n/api-errors";
+import { PAYMENTS_PAUSED_ERROR, paymentsEnabled } from "@/lib/billing/payments-status";
 import { isPayPalConfigured, createPayPalProduct, createPayPalBillingPlan, createPayPalSubscription } from "@/lib/paypal/client";
 
 /**
@@ -53,7 +54,11 @@ export async function POST(req: Request) {
       }
     }
 
-    if (!isAvailable(agentId) && !true) return NextResponse.json({ error: await apiErrorMessage("notSubscribed") }, { status: 400 });
+    // Acquisti in pausa: nessun checkout, la UI porta al form contatti.
+    if (!paymentsEnabled()) return NextResponse.json({ error: PAYMENTS_PAUSED_ERROR }, { status: 503 });
+
+    // Un agente "coming soon" non si vende.
+    if (!isAvailable(agentId)) return NextResponse.json({ error: await apiErrorMessage("notSubscribed") }, { status: 400 });
 
     if (!isPayPalConfigured()) return NextResponse.json({ error: "PayPal is not configured (PAYPAL_CLIENT_ID/SECRET)" }, { status: 500 });
 

@@ -32,10 +32,19 @@ function getStripe(): Stripe | null {
 }
 
 /**
- * True quando overage può fatturare: STRIPE_SECRET_KEY + STRIPE_OVERAGE_PRICE_ID configurati.
+ * True quando overage può fatturare: interruttore `OVERAGE_BILLING_ENABLED=true`
+ * più STRIPE_SECRET_KEY e STRIPE_OVERAGE_PRICE_ID configurati.
+ *
+ * Spento di default: al lancio il consumo si ferma al limite del piano (429
+ * `LIMIT_EXCEEDED`) invece di generare addebiti extra che il cliente non si
+ * aspetta. Con l'interruttore spento il webhook non aggancia nemmeno il prezzo
+ * metered alle nuove sottoscrizioni.
  */
 export function isOverageBillingEnabled(): boolean {
-  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_OVERAGE_PRICE_ID);
+  return (
+    process.env.OVERAGE_BILLING_ENABLED === "true" &&
+    Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_OVERAGE_PRICE_ID)
+  );
 }
 
 /**

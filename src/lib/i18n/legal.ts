@@ -31,7 +31,7 @@ type LegalTranslation = Omit<LegalDocument, "backHome">;
 const IT: Record<LegalDocumentKey, LegalTranslation> = {
   privacy: {
     title: "Informativa Privacy",
-    lastUpdated: "Ultimo aggiornamento: 15 settembre 2026",
+    lastUpdated: "Ultimo aggiornamento: 19 dicembre 2026",
     sections: [
       {
         heading: "1. Chi siamo e titolare del trattamento",
@@ -54,7 +54,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
           "Dati dell'account e del profilo: nome, indirizzo email, immagine del profilo (se accedi con Google), metodo di autenticazione, lingua e preferenze dell'interfaccia, data di creazione e stato dell'account.",
           "Dati di autenticazione: la registrazione e l'accesso sono gestiti da Supabase Auth. Se ti registri con email e password, la password è conservata dal fornitore di autenticazione solo come hash con salt: non la vediamo e non la memorizziamo mai in chiaro. Se accedi con Google riceviamo da Google nome, indirizzo email e immagine del profilo.",
           "Dati di fatturazione: piano e agenti sottoscritti, importi, valuta, fatture, stato del pagamento, paese di fatturazione e tipo di metodo di pagamento (per esempio carta, Klarna o Amazon Pay). I numeri di carta e le credenziali di pagamento complete sono raccolti e conservati direttamente dai nostri processori di pagamento (Stripe e PayPal): non transitano mai sui server di AgentCloud, che ricevono solo un token, il circuito della carta e le ultime cifre.",
-          "Dati delle conversazioni e di utilizzo: i messaggi che invii agli agenti, le risposte generate, gli strumenti o le integrazioni che l'agente usa per tuo conto, il numero di token consumati e le relative date. Questi dati servono a generare le risposte, applicare i limiti del piano e fatturare il consumo extra.",
+          "Dati delle conversazioni e di utilizzo: i messaggi che invii agli agenti, le risposte generate, gli strumenti o le integrazioni che l'agente usa per tuo conto, il numero di token consumati e le relative date. Questi dati servono a generare le risposte e ad applicare i limiti del piano.",
           "Dati delle integrazioni collegate: quando colleghi uno strumento di terze parti conserviamo i token OAuth di accesso e rinnovo che autorizzi (cifrati a riposo) e i pochi metadati necessari a identificare la connessione (per esempio il dominio dello shop per Shopify). Le azioni dell'agente vengono eseguite con quei token solo quando le avvii.",
           "Dati dei form e delle comunicazioni: nome, cognome, indirizzo email e contenuto del messaggio quando usi il modulo di contatto o ti iscrivi alla lista d'attesa.",
           "Dati tecnici e di sicurezza: indirizzo IP, user agent e metadati delle richieste, usati per il rate limiting, la prevenzione degli abusi, la diagnostica degli errori e i log di sicurezza.",
@@ -161,12 +161,12 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
   },
   terms: {
     title: "Termini di Servizio",
-    lastUpdated: "Ultimo aggiornamento: 15 settembre 2026",
+    lastUpdated: "Ultimo aggiornamento: 19 dicembre 2026",
     sections: [
       {
         heading: "1. Accettazione dei Termini",
         paragraphs: [
-          "Questi Termini di Servizio regolano l'accesso e l'uso di AgentCloud, il sito e la piattaforma disponibili su agentcloud.agency e nei relativi sottodomini (il Servizio), gestiti da AgentCloud (noi). Creando un account, sottoscrivendo un agente o utilizzando il Servizio accetti questi termini.",
+          "Questi Termini di Servizio regolano l'accesso e l'uso di AgentCloud, il sito e la piattaforma disponibili su agentcloud.agency e nei relativi sottodomini (il Servizio), gestiti da AgentCloud (noi). Creando un account, acquistando un piano o un agente o utilizzando il Servizio accetti questi termini.",
           "I termini sono completati dall'Informativa Privacy (come trattiamo i dati personali) e dalla Politica di Rimborso (fatturazione e rimborsi): se non li accetti, non utilizzare il Servizio.",
           "Se accetti per conto di un'azienda o di un'altra organizzazione, dichiari di avere il potere di vincolarla e l'organizzazione è responsabile del rispetto di questi termini.",
         ],
@@ -190,9 +190,12 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Abbonamenti, fatturazione e tasse",
         paragraphs: [
-          "Ogni agente è venduto come abbonamento mensile separato, al prezzo indicato nella pagina dell'agente. Tutti i prezzi sono in EUR e IVA esclusa; l'IVA viene applicata ove richiesta dalla legge. I pagamenti sono gestiti dai nostri fornitori Stripe e PayPal e possono essere effettuati con carta, Klarna, Amazon Pay o altri metodi da loro supportati. Il canone viene addebitato in anticipo ogni mese e l'abbonamento si rinnova automaticamente finché non viene annullato.",
+          "Vendiamo tre tipi di abbonamento: i piani della piattaforma (Basic, Pro e Max), i singoli agenti e i pacchetti di agenti (bundle). Prezzo, durata e contenuto di ciascuno sono indicati nella pagina prezzi o nella pagina del prodotto e vengono riepilogati nella pagina di pagamento prima che tu confermi.",
+          "Gli abbonamenti mensili si pagano in anticipo ogni mese. Quelli trimestrali e annuali si pagano in anticipo per l'intero periodo: l'annuale con un unico addebito per 12 mesi. Ogni abbonamento si rinnova automaticamente alla scadenza per un periodo della stessa durata, finché non lo annulli.",
+          "I prezzi sono in euro. Le eventuali imposte sono indicate nella pagina di pagamento prima della conferma. I pagamenti sono gestiti dai nostri fornitori Stripe e PayPal e possono essere effettuati con carta, Klarna, Amazon Pay o altri metodi da loro supportati.",
+          "La prova gratuita di 14 giorni non richiede un metodo di pagamento e non si trasforma da sola in un abbonamento a pagamento: alla fine della prova l'account resta accessibile, ma per continuare a usare gli agenti serve un piano.",
           "Puoi annullare in qualsiasi momento dalla dashboard o dal portale di fatturazione: la cancellazione ha effetto alla fine del periodo corrente, continui ad accedere all'agente fino a quella data e non vieni più addebitato.",
-          "Ogni piano include un'allowance mensile di token. Il consumo oltre l'allowance viene addebitato a consumo al costo di €0,30 per 1.000 token aggiuntivi, fino a un tetto di sicurezza pari a 2 volte l'allowance del piano, oltre il quale le esecuzioni vengono sospese.",
+          "Ogni piano e ogni agente include un consumo mensile massimo (token o crediti), indicato nella sua pagina. Quando lo raggiungi gli agenti si fermano fino al rinnovo successivo o fino al passaggio a un piano superiore: non addebitiamo consumi oltre quanto hai acquistato.",
           "Se un pagamento viene rifiutato o non va a buon fine, possiamo riprovare l'addebito sul metodo di pagamento in archivio. In caso di mancato pagamento possiamo sospendere l'accesso e, previa comunicazione, terminare l'abbonamento.",
           "Possiamo modificare prezzi e condizioni dei piani: le variazioni vengono comunicate in anticipo e si applicano dal rinnovo successivo. Prezzi, fatture e documenti fiscali sono conservati come descritto nell'Informativa Privacy.",
         ],
@@ -239,8 +242,8 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "10. Rimborsi e diritto di recesso",
         paragraphs: [
-          "AgentCloud fornisce servizi digitali: ai sensi della normativa europea sui diritti dei consumatori hai 14 giorni di diritto di recesso dall'acquisto, che però decade non appena il servizio inizia con il tuo consenso. Sottoscrivendo acconsenti all'avvio immediato del servizio: gli abbonamenti attivati non sono quindi rimborsabili, salvo i casi indicati nella Politica di Rimborso, che forma parte integrante di questi termini.",
-          "In sintesi: addebiti errati o duplicati vengono rimborsati integralmente; un'indisponibilità prolungata imputabile ad AgentCloud viene rimborsata in proporzione al periodo non usufruito; le allowance di token non utilizzate non vengono riportate né rimborsate e i consumi a eccedenza già addebitati non sono rimborsabili.",
+          "Hai 14 giorni dall'acquisto per ripensarci, senza dover dare spiegazioni: ti rimborsiamo per intero il primo periodo pagato, anche se hai già iniziato a usare il servizio. La garanzia vale sul primo acquisto di ogni piano, agente o bundle, sia per i consumatori sia per le aziende, e comprende il diritto di recesso previsto dalla normativa europea a tutela dei consumatori. La Politica di Rimborso forma parte integrante di questi termini.",
+          "In sintesi: entro 14 giorni dal primo acquisto rimborso completo; addebiti errati o duplicati rimborsati integralmente; un'indisponibilità prolungata imputabile ad AgentCloud rimborsata in proporzione al periodo non usufruito; il consumo mensile non utilizzato non viene riportato né rimborsato.",
           "Come richiederlo e tempi di lavorazione: vedi la Politica di Rimborso (scrivi a legal@agentcloud.agency).",
         ],
       },
@@ -292,19 +295,20 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
   },
   refunds: {
     title: "Politica di Rimborso",
-    lastUpdated: "Ultimo aggiornamento: 15 settembre 2026",
+    lastUpdated: "Ultimo aggiornamento: 19 dicembre 2026",
     sections: [
       {
-        heading: "1. Servizi digitali e diritto di recesso",
+        heading: "1. Garanzia di 14 giorni e diritto di recesso",
         paragraphs: [
-          "AgentCloud fornisce servizi digitali erogati immediatamente. Ai sensi della normativa europea sui diritti dei consumatori hai un diritto di recesso di 14 giorni dall'acquisto, che però decade non appena il servizio inizia con il tuo consenso espresso.",
-          "Sottoscrivendo un abbonamento richiedi l'avvio immediato del servizio e prendi atto che gli abbonamenti attivati non sono quindi rimborsabili, salvo i casi descritti in questa politica, che forma parte integrante dei Termini di Servizio.",
+          "Hai 14 giorni dall'acquisto per ripensarci, senza dover dare spiegazioni: ti rimborsiamo per intero il primo periodo pagato (il mese, il trimestre o l'anno), anche se hai già iniziato a usare il servizio.",
+          "La garanzia vale sul primo acquisto di ogni piano, agente o bundle, sia per i consumatori sia per le aziende. Per i consumatori comprende il diritto di recesso previsto dalla normativa europea: quando acquisti chiedi che il servizio parta subito, e recedendo entro 14 giorni non paghi nemmeno i giorni già usati.",
+          "Con il rimborso l'abbonamento termina subito. Questa politica forma parte integrante dei Termini di Servizio.",
         ],
       },
       {
         heading: "2. Casi in cui spetta il rimborso",
         paragraphs: [
-          "Rimborsiamo nei seguenti casi:",
+          "Oltre alla garanzia di 14 giorni, rimborsiamo nei seguenti casi:",
           "Addebiti errati o duplicati: l'importo contestato viene rimborsato integralmente, comprese le imposte applicate.",
           "Indisponibilità prolungata imputabile ad AgentCloud: se l'agente sottoscritto non è utilizzabile per cause che dipendono da noi, il rimborso è proporzionale al periodo non usufruito (per esempio 15 giorni di indisponibilità su un abbonamento mensile corrispondono al 50% del canone).",
           "Difetto non risolto: se un agente a pagamento non svolge la funzione descritta nella sua pagina prodotto e non riusciamo a correggere il problema entro 15 giorni dalla segnalazione, rimborsiamo la parte non usufruita del periodo.",
@@ -313,9 +317,8 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "3. Casi in cui il rimborso non spetta",
         paragraphs: [
-          "Le allowance di token non utilizzate non vengono riportate al mese successivo né rimborsate.",
-          "I consumi a eccedenza già addebitati non sono rimborsabili: corrispondono a elaborazioni che hai effettivamente usato, a €0,30 per 1.000 token aggiuntivi entro il tetto di sicurezza del piano.",
-          "Gli abbonamenti attivati e utilizzati non sono rimborsabili al di fuori dei casi precedenti, nemmeno se smetti semplicemente di usare l'agente o dimentichi di annullare prima del rinnovo.",
+          "Il consumo mensile non utilizzato (token o crediti) non viene riportato al mese successivo né rimborsato.",
+          "Passati i 14 giorni dal primo acquisto, gli abbonamenti e i loro rinnovi automatici non sono rimborsabili al di fuori dei casi precedenti, nemmeno se smetti di usare il servizio o dimentichi di annullare prima del rinnovo. Puoi annullare in qualsiasi momento per evitare il rinnovo successivo.",
           "Gli account sospesi per violazione dei Termini di Servizio (per esempio uso illecito o abuso dell'infrastruttura) non danno diritto a rimborso.",
           "Non rimborsiamo i corrispettivi per disservizi causati da servizi di terze parti che hai collegato o dai tuoi sistemi e credenziali.",
         ],
@@ -323,7 +326,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Come richiedere un rimborso",
         paragraphs: [
-          "Scrivi a legal@agentcloud.agency dall'indirizzo email del tuo account indicando: email dell'account, agente o abbonamento interessato, data e importo dell'addebito e motivo della richiesta (con eventuali prove, per esempio messaggi di errore o screenshot).",
+          "Scrivi a legal@agentcloud.agency dall'indirizzo email del tuo account indicando: email dell'account, agente o abbonamento interessato, data e importo dell'addebito e motivo della richiesta (con eventuali prove, per esempio messaggi di errore o screenshot). Per la garanzia di 14 giorni non serve un motivo: bastano l'email dell'account e l'acquisto.",
           "Valutiamo le richieste entro 5 giorni lavorativi dalla ricezione e rispondiamo con l'esito; se ci servono informazioni aggiuntive il termine decorre dalla tua risposta. Le richieste inviate oltre 60 giorni dall'addebito possono essere respinte, fatti salvi i diritti inderogabili di legge.",
         ],
       },
@@ -363,7 +366,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
 const EN: Record<LegalDocumentKey, LegalTranslation> = {
   privacy: {
     title: "Privacy Policy",
-    lastUpdated: "Last updated: September 15, 2026",
+    lastUpdated: "Last updated: December 19, 2026",
     sections: [
       {
         heading: "1. Who We Are and Data Controller",
@@ -386,7 +389,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
           "Account and profile data: name, email address, profile picture (when you sign in with Google), authentication method, language and interface preferences, account creation date and account status.",
           "Authentication data: sign-up and sign-in are handled by Supabase Auth. If you register with email and password, your password is stored by our authentication provider only as a salted hash \u2014 we never see it or store it in plain text. If you sign in with Google, we receive your name, email address and profile picture from Google.",
           "Billing data: the plan and agents you subscribe to, amounts, currency, invoices, payment status, billing country and the type of payment method used (for example card, Klarna or Amazon Pay). Card numbers and full payment credentials are collected and stored directly by our payment processors (Stripe and PayPal); they never pass through or are stored on AgentCloud servers, which only receive a token, the card brand and the last digits.",
-          "Conversation and usage data: the messages you send to agents, the responses generated, the tools or integrations the agent uses on your behalf, the number of tokens consumed, and timestamps. This data is needed to deliver responses, enforce plan limits and bill metered overage.",
+          "Conversation and usage data: the messages you send to agents, the responses generated, the tools or integrations the agent uses on your behalf, the number of tokens consumed, and timestamps. This data is needed to deliver responses and enforce plan limits.",
           "Connected integration data: when you connect a third-party tool we store the OAuth access and refresh tokens you authorise (encrypted at rest) and the small amount of metadata needed to identify the connection (for example the shop domain for Shopify). Agent actions run with those tokens only when you trigger them.",
           "Form and communication data: name, surname, email address and the content of your message when you use our contact form or join the waitlist.",
           "Technical and security data: IP address, user agent and request metadata used for rate limiting, abuse prevention, error diagnostics and security logging.",
@@ -493,12 +496,12 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
   },
   terms: {
     title: "Terms of Service",
-    lastUpdated: "Last updated: September 15, 2026",
+    lastUpdated: "Last updated: December 19, 2026",
     sections: [
       {
         heading: "1. Acceptance of Terms",
         paragraphs: [
-          "These Terms of Service govern your access to and use of AgentCloud, the website and platform available at agentcloud.agency and its subdomains (the Service), operated by AgentCloud (we, us). By creating an account, subscribing to an agent or using the Service you accept these terms.",
+          "These Terms of Service govern your access to and use of AgentCloud, the website and platform available at agentcloud.agency and its subdomains (the Service), operated by AgentCloud (we, us). By creating an account, buying a plan or an agent, or using the Service you accept these terms.",
           "These terms are completed by our Privacy Policy (how we process personal data) and Refund Policy (billing and refunds): if you do not accept them, do not use the Service.",
           "If you accept on behalf of a company or another organisation, you confirm you are authorised to bind it, and that organisation is responsible for complying with these terms.",
         ],
@@ -522,9 +525,12 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Subscriptions, Billing and Taxes",
         paragraphs: [
-          "Each agent is sold as a separate monthly subscription at the price shown on the agent page. All prices are in EUR and exclusive of applicable taxes; VAT is applied where required by law. Payments are processed by our providers Stripe and PayPal and can be made by card, Klarna, Amazon Pay or other methods they support. Fees are billed in advance each month and subscriptions renew automatically until cancelled.",
+          "We sell three kinds of subscription: platform plans (Basic, Pro and Max), individual agents and agent bundles. The price, term and contents of each are shown on the pricing page or the product page and summarised on the checkout page before you confirm.",
+          "Monthly subscriptions are paid in advance each month. Quarterly and annual subscriptions are paid in advance for the whole term: the annual one as a single charge covering 12 months. Every subscription renews automatically at the end of its term for a term of the same length until you cancel it.",
+          "Prices are in euros. Any applicable taxes are shown on the checkout page before you confirm. Payments are processed by our providers Stripe and PayPal and can be made by card, Klarna, Amazon Pay or other methods they support.",
+          "The 14-day free trial does not require a payment method and does not turn into a paid subscription on its own: when the trial ends your account stays accessible, but you need a plan to keep using the agents.",
           "You may cancel at any time from the dashboard or the billing portal: cancellation takes effect at the end of the current period, you keep access to the agent until that date and are not charged again.",
-          "Each plan includes a monthly token allowance. Usage beyond the allowance is billed on a metered basis at €0.30 per 1,000 extra tokens, up to a safety cap of 2x the plan allowance, beyond which executions are suspended.",
+          "Each plan and each agent includes a maximum monthly usage (tokens or credits), shown on its page. When you reach it, the agents stop until the next renewal or until you move to a higher plan: we never charge for usage beyond what you bought.",
           "If a payment is declined or fails, we may retry the charge on the payment method on file. In case of non-payment we may suspend access and, with prior notice, terminate the subscription.",
           "We may change prices and plan conditions: changes are communicated in advance and apply from the next renewal. Prices, invoices and tax records are retained as described in the Privacy Policy.",
         ],
@@ -571,8 +577,8 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "10. Refunds and Withdrawal Right",
         paragraphs: [
-          "AgentCloud provides digital services: under EU consumer law you have a 14-day withdrawal right from purchase, which lapses as soon as the service begins with your consent. By subscribing you consent to the immediate start of the service: activated subscriptions are therefore non-refundable, except in the cases listed in the Refund Policy, which forms an integral part of these terms.",
-          "In short: incorrect or duplicate charges are refunded in full; prolonged unavailability attributable to AgentCloud is refunded pro rata for the unused period; unused token allowances do not carry over and metered overage already billed is not refundable.",
+          "You have 14 days from purchase to change your mind, with no reason needed: we refund the first paid term in full, even if you have already started using the service. The guarantee applies to the first purchase of each plan, agent or bundle, for consumers and businesses alike, and includes the right of withdrawal granted by EU consumer law. The Refund Policy forms an integral part of these terms.",
+          "In short: a full refund within 14 days of the first purchase; incorrect or duplicate charges refunded in full; prolonged unavailability attributable to AgentCloud refunded pro rata for the unused period; unused monthly usage does not carry over and is not refunded.",
           "How to request a refund and processing times: see the Refund Policy (write to legal@agentcloud.agency).",
         ],
       },
@@ -624,19 +630,20 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
   },
   refunds: {
     title: "Refund Policy",
-    lastUpdated: "Last updated: September 15, 2026",
+    lastUpdated: "Last updated: December 19, 2026",
     sections: [
       {
-        heading: "1. Digital Services and Withdrawal Right",
+        heading: "1. 14-Day Guarantee and Right of Withdrawal",
         paragraphs: [
-          "AgentCloud provides digital services delivered immediately. Under EU consumer law you have a right of withdrawal within 14 days of purchase, which lapses as soon as the service begins with your express consent.",
-          "By subscribing you request the immediate start of the service and acknowledge that activated subscriptions are therefore non-refundable, except in the cases described in this policy, which forms an integral part of the Terms of Service.",
+          "You have 14 days from purchase to change your mind, with no reason needed: we refund the first paid term (the month, quarter or year) in full, even if you have already started using the service.",
+          "The guarantee applies to the first purchase of each plan, agent or bundle, for consumers and businesses alike. For consumers it includes the right of withdrawal granted by EU consumer law: when you buy you ask for the service to start right away, and if you withdraw within 14 days you do not pay even for the days already used.",
+          "Once refunded, the subscription ends immediately. This policy forms an integral part of the Terms of Service.",
         ],
       },
       {
         heading: "2. Cases Where a Refund Is Due",
         paragraphs: [
-          "We refund in the following cases:",
+          "In addition to the 14-day guarantee, we refund in the following cases:",
           "Incorrect or duplicate charges: the disputed amount is refunded in full, including any tax applied.",
           "Prolonged unavailability attributable to AgentCloud: if the agent you subscribed to cannot be used for reasons depending on us, the refund is prorated for the unused period (for example 15 days of downtime on a monthly subscription correspond to 50% of the fee).",
           "Defect not resolved: if a paid agent does not perform the function described on its product page and we cannot fix it within 15 days of your report, we refund the unused part of the period.",
@@ -645,9 +652,8 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "3. Cases Where a Refund Is Not Due",
         paragraphs: [
-          "Unused token allowances do not carry over to the following month and are not refunded.",
-          "Metered overage already billed is not refundable: it corresponds to processing you actually used, at €0.30 per 1,000 extra tokens within the plan safety cap.",
-          "Activated and used subscriptions are not refundable other than in the cases above, including if you simply stop using the agent or forget to cancel before renewal.",
+          "Unused monthly usage (tokens or credits) does not carry over to the following month and is not refunded.",
+          "After 14 days from the first purchase, subscriptions and their automatic renewals are not refundable other than in the cases above, including if you stop using the service or forget to cancel before renewal. You can cancel at any time to avoid the next renewal.",
           "Accounts suspended for breach of the Terms of Service (for example unlawful use or abuse of the infrastructure) are not entitled to a refund.",
           "We do not refund fees for problems caused by third-party services you connected, or by your own systems and credentials.",
         ],
@@ -655,7 +661,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. How to Request a Refund",
         paragraphs: [
-          "Write to legal@agentcloud.agency from the email address of your account, including: the account email, the agent or subscription concerned, the charge date and amount, and the reason for your request (with any evidence, for example error messages or screenshots).",
+          "Write to legal@agentcloud.agency from the email address of your account, including: the account email, the agent or subscription concerned, the charge date and amount, and the reason for your request (with any evidence, for example error messages or screenshots). For the 14-day guarantee no reason is needed: the account email and the purchase are enough.",
           "We review requests within 5 business days of receipt and reply with the outcome; if we need more information the deadline restarts from your reply. Requests sent more than 60 days after the charge may be declined, subject to mandatory legal rights.",
         ],
       },
@@ -695,7 +701,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
 const ES: Record<LegalDocumentKey, LegalTranslation> = {
   privacy: {
     title: "Política de privacidad",
-    lastUpdated: "Última actualización: 15 de septiembre de 2026",
+    lastUpdated: "Última actualización: 19 de diciembre de 2026",
     sections: [
       {
         heading: "1. Quiénes somos y responsable del tratamiento",
@@ -718,7 +724,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
           "Datos de la cuenta y del perfil: nombre, dirección de correo electrónico, imagen de perfil (cuando inicias sesión con Google), método de autenticación, idioma y preferencias de la interfaz, fecha de creación y estado de la cuenta.",
           "Datos de autenticación: el registro y el inicio de sesión los gestiona Supabase Auth. Si te registras con correo y contraseña, nuestro proveedor de autenticación guarda la contraseña únicamente como hash con salt: nunca la vemos ni la almacenamos en claro. Si inicias sesión con Google, recibimos de Google tu nombre, tu correo y tu imagen de perfil.",
           "Datos de facturación: el plan y los agentes suscritos, importes, divisa, facturas, estado del pago, país de facturación y tipo de método de pago utilizado (por ejemplo tarjeta, Klarna o Amazon Pay). Los números de tarjeta y las credenciales de pago completas los recogen y almacenan directamente nuestros procesadores de pago (Stripe y PayPal); nunca pasan por los servidores de AgentCloud, que solo reciben un token, la marca de la tarjeta y los últimos dígitos.",
-          "Datos de conversación y uso: los mensajes que envías a los agentes, las respuestas generadas, las herramientas o integraciones que el agente utiliza en tu nombre, el número de tokens consumidos y las marcas temporales. Estos datos son necesarios para generar las respuestas, aplicar los límites del plan y facturar el exceso.",
+          "Datos de conversación y uso: los mensajes que envías a los agentes, las respuestas generadas, las herramientas o integraciones que el agente utiliza en tu nombre, el número de tokens consumidos y las marcas temporales. Estos datos son necesarios para generar las respuestas y aplicar los límites del plan.",
           "Datos de las integraciones conectadas: cuando conectas una herramienta de terceros almacenamos los tokens OAuth de acceso y renovación que autorizas (cifrados en reposo) y los pocos metadatos necesarios para identificar la conexión (por ejemplo el dominio de la tienda en Shopify). Las acciones del agente se ejecutan con esos tokens solo cuando las inicias tú.",
           "Datos de formularios y comunicaciones: nombre, apellidos, correo electrónico y contenido del mensaje cuando usas el formulario de contacto o te apuntas a la lista de espera.",
           "Datos técnicos y de seguridad: dirección IP, user agent y metadatos de las solicitudes, utilizados para el rate limiting, la prevención de abusos, el diagnóstico de errores y los registros de seguridad.",
@@ -825,12 +831,12 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
   },
   terms: {
     title: "Términos de servicio",
-    lastUpdated: "Última actualización: 15 de septiembre de 2026",
+    lastUpdated: "Última actualización: 19 de diciembre de 2026",
     sections: [
       {
         heading: "1. Aceptación de los Términos",
         paragraphs: [
-          "Estos Términos de servicio rigen tu acceso y uso de AgentCloud, el sitio web y la plataforma disponibles en agentcloud.agency y sus subdominios (el Servicio), operados por AgentCloud (nosotros). Al crear una cuenta, suscribirte a un agente o usar el Servicio aceptas estos términos.",
+          "Estos Términos de servicio rigen tu acceso y uso de AgentCloud, el sitio web y la plataforma disponibles en agentcloud.agency y sus subdominios (el Servicio), operados por AgentCloud (nosotros). Al crear una cuenta, comprar un plan o un agente, o usar el Servicio aceptas estos términos.",
           "Estos términos se completan con nuestra Política de privacidad (cómo tratamos los datos personales) y nuestra Política de reembolsos (facturación y devoluciones): si no las aceptas, no utilices el Servicio.",
           "Si aceptas en nombre de una empresa u otra organización, confirmas que estás autorizado a vincularla y que esa organización es responsable de cumplir estos términos.",
         ],
@@ -854,9 +860,12 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Suscripciones, facturación e impuestos",
         paragraphs: [
-          "Cada agente se vende como una suscripción mensual independiente, al precio indicado en la página del agente. Todos los precios están en EUR y no incluyen impuestos; el IVA se aplica cuando la ley lo exige. Los pagos los procesan nuestros proveedores Stripe y PayPal y pueden realizarse con tarjeta, Klarna, Amazon Pay u otros métodos que admitan. El precio se factura por adelantado cada mes y la suscripción se renueva automáticamente hasta que se cancele.",
+          "Vendemos tres tipos de suscripción: los planes de la plataforma (Basic, Pro y Max), los agentes individuales y los paquetes de agentes (bundles). El precio, la duración y el contenido de cada uno se indican en la página de precios o en la página del producto y se resumen en la página de pago antes de que confirmes.",
+          "Las suscripciones mensuales se pagan por adelantado cada mes. Las trimestrales y anuales se pagan por adelantado por todo el periodo: la anual, con un único cargo que cubre 12 meses. Cada suscripción se renueva automáticamente al vencer por un periodo de la misma duración, hasta que la canceles.",
+          "Los precios están en euros. Los impuestos aplicables, si los hay, se muestran en la página de pago antes de que confirmes. Los pagos los procesan nuestros proveedores Stripe y PayPal y pueden realizarse con tarjeta, Klarna, Amazon Pay u otros métodos que admitan.",
+          "La prueba gratuita de 14 días no requiere un método de pago y no se convierte por sí sola en una suscripción de pago: al terminar la prueba tu cuenta sigue siendo accesible, pero necesitas un plan para seguir usando los agentes.",
           "Puedes cancelar en cualquier momento desde el panel o el portal de facturación: la cancelación surte efecto al final del periodo en curso, mantienes el acceso al agente hasta esa fecha y no se te vuelve a cobrar.",
-          "Cada plan incluye una asignación mensual de tokens. El consumo por encima de la asignación se factura por uso a 0,30 € por cada 1.000 tokens adicionales, hasta un límite de seguridad equivalente al doble de la asignación del plan, a partir del cual se suspenden las ejecuciones.",
+          "Cada plan y cada agente incluye un consumo mensual máximo (tokens o créditos), indicado en su página. Cuando lo alcanzas, los agentes se detienen hasta la siguiente renovación o hasta que pases a un plan superior: nunca cobramos consumos por encima de lo que has comprado.",
           "Si un pago es rechazado o falla, podemos reintentar el cargo en el método de pago registrado. En caso de impago podemos suspender el acceso y, con aviso previo, cancelar la suscripción.",
           "Podemos cambiar precios y condiciones de los planes: los cambios se comunican con antelación y se aplican desde la siguiente renovación. Los precios, las facturas y los registros fiscales se conservan como se describe en la Política de privacidad.",
         ],
@@ -903,8 +912,8 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "10. Reembolsos y derecho de desistimiento",
         paragraphs: [
-          "AgentCloud presta servicios digitales: conforme al Derecho de consumo de la UE dispones de 14 días de derecho de desistimiento desde la compra, que decae en cuanto el servicio comienza con tu consentimiento. Al suscribirte consientes el inicio inmediato del servicio: por tanto, las suscripciones activadas no son reembolsables, salvo en los casos indicados en la Política de reembolsos, que forma parte integrante de estos términos.",
-          "En resumen: los cargos incorrectos o duplicados se reembolsan íntegramente; una indisponibilidad prolongada atribuible a AgentCloud se reembolsa de forma proporcional al periodo no disfrutado; las asignaciones de tokens no consumidas no se acumulan y el consumo por exceso ya facturado no es reembolsable.",
+          "Tienes 14 días desde la compra para cambiar de opinión, sin necesidad de dar explicaciones: te reembolsamos íntegramente el primer periodo pagado, aunque ya hayas empezado a usar el servicio. La garantía se aplica a la primera compra de cada plan, agente o bundle, tanto para consumidores como para empresas, e incluye el derecho de desistimiento previsto por el Derecho de consumo de la UE. La Política de reembolsos forma parte integrante de estos términos.",
+          "En resumen: reembolso completo dentro de los 14 días siguientes a la primera compra; cargos incorrectos o duplicados reembolsados íntegramente; una indisponibilidad prolongada atribuible a AgentCloud reembolsada de forma proporcional al periodo no disfrutado; el consumo mensual no utilizado no se acumula ni se reembolsa.",
           "Cómo solicitarlo y plazos de tramitación: consulta la Política de reembolsos (escribe a legal@agentcloud.agency).",
         ],
       },
@@ -956,19 +965,20 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
   },
   refunds: {
     title: "Política de reembolsos",
-    lastUpdated: "Última actualización: 15 de septiembre de 2026",
+    lastUpdated: "Última actualización: 19 de diciembre de 2026",
     sections: [
       {
-        heading: "1. Servicios digitales y derecho de desistimiento",
+        heading: "1. Garantía de 14 días y derecho de desistimiento",
         paragraphs: [
-          "AgentCloud presta servicios digitales de entrega inmediata. Conforme al Derecho de consumo de la UE dispones de un derecho de desistimiento de 14 días desde la compra, que decae en cuanto el servicio comienza con tu consentimiento expreso.",
-          "Al suscribirte solicitas el inicio inmediato del servicio y reconoces que, por tanto, las suscripciones activadas no son reembolsables, salvo en los casos descritos en esta política, que forma parte integrante de los Términos de servicio.",
+          "Tienes 14 días desde la compra para cambiar de opinión, sin necesidad de dar explicaciones: te reembolsamos íntegramente el primer periodo pagado (el mes, el trimestre o el año), aunque ya hayas empezado a usar el servicio.",
+          "La garantía se aplica a la primera compra de cada plan, agente o bundle, tanto para consumidores como para empresas. Para los consumidores incluye el derecho de desistimiento previsto por el Derecho de consumo de la UE: al comprar pides que el servicio empiece de inmediato y, si desistes dentro de los 14 días, no pagas ni siquiera los días ya utilizados.",
+          "Con el reembolso, la suscripción termina de inmediato. Esta política forma parte integrante de los Términos de servicio.",
         ],
       },
       {
         heading: "2. Casos en los que procede el reembolso",
         paragraphs: [
-          "Reembolsamos en los siguientes casos:",
+          "Además de la garantía de 14 días, reembolsamos en los siguientes casos:",
           "Cargos incorrectos o duplicados: el importe reclamado se reembolsa íntegramente, incluidos los impuestos aplicados.",
           "Indisponibilidad prolongada atribuible a AgentCloud: si el agente suscrito no puede utilizarse por causas que dependen de nosotros, el reembolso es proporcional al periodo no disfrutado (por ejemplo 15 días de indisponibilidad en una suscripción mensual corresponden al 50 % del precio).",
           "Defecto no resuelto: si un agente de pago no realiza la función descrita en su página de producto y no podemos corregirlo en un plazo de 15 días desde tu aviso, reembolsamos la parte no disfrutada del periodo.",
@@ -977,9 +987,8 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "3. Casos en los que no procede el reembolso",
         paragraphs: [
-          "Las asignaciones de tokens no consumidas no se acumulan para el mes siguiente ni se reembolsan.",
-          "El consumo por exceso ya facturado no es reembolsable: corresponde a procesamiento que has utilizado realmente, a 0,30 € por cada 1.000 tokens adicionales dentro del límite de seguridad del plan.",
-          "Las suscripciones activadas y utilizadas no son reembolsables fuera de los casos anteriores, ni aunque simplemente dejes de usar el agente u olvides cancelar antes de la renovación.",
+          "El consumo mensual no utilizado (tokens o créditos) no se acumula para el mes siguiente ni se reembolsa.",
+          "Pasados 14 días desde la primera compra, las suscripciones y sus renovaciones automáticas no son reembolsables fuera de los casos anteriores, ni aunque dejes de usar el servicio u olvides cancelar antes de la renovación. Puedes cancelar en cualquier momento para evitar la siguiente renovación.",
           "Las cuentas suspendidas por incumplimiento de los Términos de servicio (por ejemplo uso ilícito o abuso de la infraestructura) no dan derecho a reembolso.",
           "No reembolsamos importes por problemas causados por servicios de terceros que hayas conectado ni por tus propios sistemas o credenciales.",
         ],
@@ -987,7 +996,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Cómo solicitar un reembolso",
         paragraphs: [
-          "Escribe a legal@agentcloud.agency desde la dirección de correo de tu cuenta indicando: correo de la cuenta, agente o suscripción afectada, fecha e importe del cargo y motivo de la solicitud (con pruebas si las tienes, por ejemplo mensajes de error o capturas de pantalla).",
+          "Escribe a legal@agentcloud.agency desde la dirección de correo de tu cuenta indicando: correo de la cuenta, agente o suscripción afectada, fecha e importe del cargo y motivo de la solicitud (con pruebas si las tienes, por ejemplo mensajes de error o capturas de pantalla). Para la garantía de 14 días no hace falta ningún motivo: basta con el correo de la cuenta y la compra.",
           "Revisamos las solicitudes en un plazo de 5 días laborables desde su recepción y respondemos con el resultado; si necesitamos más información, el plazo se reinicia desde tu respuesta. Las solicitudes enviadas más de 60 días después del cargo pueden rechazarse, sin perjuicio de los derechos legales imperativos.",
         ],
       },
@@ -1027,7 +1036,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
 const DE: Record<LegalDocumentKey, LegalTranslation> = {
   privacy: {
     title: "Datenschutzerklärung",
-    lastUpdated: "Letzte Aktualisierung: 15. September 2026",
+    lastUpdated: "Letzte Aktualisierung: 19. Dezember 2026",
     sections: [
       {
         heading: "1. Wer wir sind und Verantwortlicher",
@@ -1050,7 +1059,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
           "Konto- und Profildaten: Name, E-Mail-Adresse, Profilbild (bei Anmeldung mit Google), Authentifizierungsmethode, Sprache und Oberflächeneinstellungen, Erstellungsdatum und Status des Kontos.",
           "Authentifizierungsdaten: Anmeldung und Registrierung werden von Supabase Auth verwaltet. Registrierst du dich mit E-Mail und Passwort, speichert unser Authentifizierungsanbieter das Passwort ausschließlich als gesalzenen Hash - wir sehen es nie und speichern es nie im Klartext. Bei Anmeldung mit Google erhalten wir Name, E-Mail-Adresse und Profilbild von Google.",
           "Abrechnungsdaten: abonnierter Plan und Agenten, Beträge, Währung, Rechnungen, Zahlungsstatus, Rechnungsland und Art der verwendeten Zahlungsmethode (zum Beispiel Karte, Klarna oder Amazon Pay). Kartennummern und vollständige Zahlungsdaten werden direkt von unseren Zahlungsdienstleistern (Stripe und PayPal) erhoben und gespeichert; sie laufen nie über AgentCloud-Server, die nur ein Token, das Kartenschema und die letzten Ziffern erhalten.",
-          "Gesprächs- und Nutzungsdaten: die Nachrichten, die du an Agenten sendest, die erzeugten Antworten, die Tools oder Integrationen, die der Agent in deinem Namen nutzt, die Anzahl der verbrauchten Token und Zeitstempel. Diese Daten sind erforderlich, um Antworten zu liefern, Planlimits durchzusetzen und Mehrverbrauch abzurechnen.",
+          "Gesprächs- und Nutzungsdaten: die Nachrichten, die du an Agenten sendest, die erzeugten Antworten, die Tools oder Integrationen, die der Agent in deinem Namen nutzt, die Anzahl der verbrauchten Token und Zeitstempel. Diese Daten sind erforderlich, um Antworten zu liefern und Planlimits durchzusetzen.",
           "Daten verbundener Integrationen: wenn du ein Tool Dritter verbindest, speichern wir die von dir autorisierten OAuth-Zugriffs- und Refresh-Tokens (verschlüsselt im Ruhezustand) und die wenigen Metadaten, die zur Identifizierung der Verbindung nötig sind (zum Beispiel die Shop-Domain bei Shopify). Agentenaktionen laufen mit diesen Tokens nur, wenn du sie auslöst.",
           "Formular- und Kommunikationsdaten: Name, Nachname, E-Mail-Adresse und Inhalt deiner Nachricht, wenn du das Kontaktformular nutzt oder der Warteliste beitrittst.",
           "Technische Daten und Sicherheitsdaten: IP-Adresse, User Agent und Anfrage-Metadaten, die für Rate Limiting, Missbrauchsprävention, Fehlerdiagnose und Sicherheitsprotokolle verwendet werden.",
@@ -1157,12 +1166,12 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
   },
   terms: {
     title: "Nutzungsbedingungen",
-    lastUpdated: "Letzte Aktualisierung: 15. September 2026",
+    lastUpdated: "Letzte Aktualisierung: 19. Dezember 2026",
     sections: [
       {
         heading: "1. Annahme der Bedingungen",
         paragraphs: [
-          "Diese Nutzungsbedingungen regeln deinen Zugang zu und die Nutzung von AgentCloud, der Website und Plattform unter agentcloud.agency und deren Subdomains (der Dienst), betrieben von AgentCloud (wir, uns). Mit der Erstellung eines Kontos, dem Abschluss eines Agenten-Abos oder der Nutzung des Dienstes akzeptierst du diese Bedingungen.",
+          "Diese Nutzungsbedingungen regeln deinen Zugang zu und die Nutzung von AgentCloud, der Website und Plattform unter agentcloud.agency und deren Subdomains (der Dienst), betrieben von AgentCloud (wir, uns). Mit der Erstellung eines Kontos, dem Kauf eines Plans oder eines Agenten oder der Nutzung des Dienstes akzeptierst du diese Bedingungen.",
           "Ergänzt werden diese Bedingungen durch unsere Datenschutzerklärung (Verarbeitung personenbezogener Daten) und unsere Rückerstattungsrichtlinie (Abrechnung und Erstattungen): Wenn du sie nicht akzeptierst, nutze den Dienst nicht.",
           "Akzeptierst du im Namen eines Unternehmens oder einer anderen Organisation, bestätigst du, dass du sie binden darfst, und diese Organisation ist für die Einhaltung dieser Bedingungen verantwortlich.",
         ],
@@ -1186,9 +1195,12 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Abonnements, Abrechnung und Steuern",
         paragraphs: [
-          "Jeder Agent wird als separates Monatsabonnement zum auf der Agentenseite angegebenen Preis verkauft. Alle Preise sind in EUR und exklusive Steuern; Umsatzsteuer wird erhoben, wo dies gesetzlich vorgeschrieben ist. Zahlungen werden von unseren Anbietern Stripe und PayPal abgewickelt und können per Karte, Klarna, Amazon Pay oder andere von ihnen unterstützte Methoden erfolgen. Die Gebühr wird monatlich im Voraus abgerechnet und das Abonnement verlängert sich automatisch, bis es gekündigt wird.",
+          "Wir verkaufen drei Arten von Abonnements: Plattformpläne (Basic, Pro und Max), einzelne Agenten und Agentenpakete (Bundles). Preis, Laufzeit und Inhalt sind jeweils auf der Preisseite oder der Produktseite angegeben und werden auf der Bezahlseite zusammengefasst, bevor du bestätigst.",
+          "Monatliche Abonnements werden jeden Monat im Voraus bezahlt. Quartals- und Jahresabonnements werden für die gesamte Laufzeit im Voraus bezahlt, das Jahresabonnement mit einer einzigen Belastung für 12 Monate. Jedes Abonnement verlängert sich am Ende seiner Laufzeit automatisch um eine Laufzeit gleicher Länge, bis du es kündigst.",
+          "Die Preise sind in Euro angegeben. Gegebenenfalls anfallende Steuern werden vor der Bestätigung auf der Bezahlseite angezeigt. Zahlungen werden von unseren Anbietern Stripe und PayPal abgewickelt und können per Karte, Klarna, Amazon Pay oder andere von ihnen unterstützte Methoden erfolgen.",
+          "Die 14-tägige kostenlose Testphase erfordert keine Zahlungsmethode und wird nicht von selbst zu einem kostenpflichtigen Abonnement: Nach Ende der Testphase bleibt dein Konto zugänglich, aber um die Agenten weiter zu nutzen, brauchst du einen Plan.",
           "Du kannst jederzeit über das Dashboard oder das Abrechnungsportal kündigen: Die Kündigung wird zum Ende des laufenden Zeitraums wirksam, du behältst bis dahin Zugang zum Agenten und es wird nichts mehr abgebucht.",
-          "Jeder Plan enthält ein monatliches Token-Kontingent. Der Verbrauch über das Kontingent hinaus wird nutzungsabhängig mit 0,30 € pro 1.000 zusätzliche Token abgerechnet, bis zu einer Sicherheitsgrenze vom Zweifachen des Plan-Kontingents, ab der Ausführungen ausgesetzt werden.",
+          "Jeder Plan und jeder Agent enthält einen maximalen monatlichen Verbrauch (Token oder Credits), der auf seiner Seite angegeben ist. Wenn du ihn erreichst, halten die Agenten bis zur nächsten Verlängerung an oder bis du zu einem höheren Plan wechselst: Wir berechnen nie Verbrauch über das hinaus, was du gekauft hast.",
           "Wird eine Zahlung abgelehnt oder schlägt sie fehl, können wir die Belastung auf der hinterlegten Zahlungsmethode erneut versuchen. Bei Zahlungsverzug können wir den Zugang aussetzen und das Abonnement mit vorheriger Mitteilung beenden.",
           "Wir können Preise und Planbedingungen ändern: Änderungen werden im Voraus mitgeteilt und gelten ab der nächsten Verlängerung. Preise, Rechnungen und Steuerunterlagen werden wie in der Datenschutzerklärung beschrieben aufbewahrt.",
         ],
@@ -1235,8 +1247,8 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "10. Rückerstattungen und Widerrufsrecht",
         paragraphs: [
-          "AgentCloud erbringt digitale Dienste: Nach EU-Verbraucherrecht hast du 14 Tage Widerrufsrecht ab dem Kauf, das erlischt, sobald der Dienst mit deiner Zustimmung beginnt. Mit dem Abschluss eines Abos stimmst du dem sofortigen Beginn des Dienstes zu: Aktivierte Abonnements sind daher nicht erstattungsfähig, außer in den in der Rückerstattungsrichtlinie genannten Fällen, die integraler Bestandteil dieser Bedingungen ist.",
-          "Kurz gefasst: Falsche oder doppelte Belastungen werden vollständig erstattet; eine längere, AgentCloud zurechenbare Nichtverfügbarkeit wird anteilig für den nicht genutzten Zeitraum erstattet; nicht genutzte Token-Kontingente verfallen und bereits abgerechneter Mehrverbrauch ist nicht erstattungsfähig.",
+          "Du hast ab dem Kauf 14 Tage Zeit, es dir anders zu überlegen, ohne Angabe von Gründen: Wir erstatten den ersten bezahlten Zeitraum vollständig, auch wenn du den Dienst bereits nutzt. Die Garantie gilt für den ersten Kauf jedes Plans, Agenten oder Bundles, für Verbraucher wie für Unternehmen, und umfasst das Widerrufsrecht nach EU-Verbraucherrecht. Die Rückerstattungsrichtlinie ist integraler Bestandteil dieser Bedingungen.",
+          "Kurz gefasst: volle Rückerstattung innerhalb von 14 Tagen nach dem ersten Kauf; falsche oder doppelte Belastungen werden vollständig erstattet; eine längere, AgentCloud zurechenbare Nichtverfügbarkeit wird anteilig für den nicht genutzten Zeitraum erstattet; nicht genutzter monatlicher Verbrauch wird weder übertragen noch erstattet.",
           "Wie du eine Erstattung beantragst und Bearbeitungszeiten: siehe Rückerstattungsrichtlinie (schreibe an legal@agentcloud.agency).",
         ],
       },
@@ -1288,19 +1300,20 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
   },
   refunds: {
     title: "Rückerstattungsrichtlinie",
-    lastUpdated: "Letzte Aktualisierung: 15. September 2026",
+    lastUpdated: "Letzte Aktualisierung: 19. Dezember 2026",
     sections: [
       {
-        heading: "1. Digitale Dienste und Widerrufsrecht",
+        heading: "1. 14-Tage-Garantie und Widerrufsrecht",
         paragraphs: [
-          "AgentCloud erbringt sofort bereitgestellte digitale Dienste. Nach EU-Verbraucherrecht hast du ein Widerrufsrecht von 14 Tagen ab dem Kauf, das erlischt, sobald der Dienst mit deiner ausdrücklichen Zustimmung beginnt.",
-          "Mit dem Abschluss eines Abos verlangst du den sofortigen Beginn des Dienstes und erkennst an, dass aktivierte Abonnements daher nicht erstattungsfähig sind, außer in den in dieser Richtlinie beschriebenen Fällen, die integraler Bestandteil der Nutzungsbedingungen ist.",
+          "Du hast ab dem Kauf 14 Tage Zeit, es dir anders zu überlegen, ohne Angabe von Gründen: Wir erstatten den ersten bezahlten Zeitraum (den Monat, das Quartal oder das Jahr) vollständig, auch wenn du den Dienst bereits nutzt.",
+          "Die Garantie gilt für den ersten Kauf jedes Plans, Agenten oder Bundles, für Verbraucher wie für Unternehmen. Für Verbraucher umfasst sie das Widerrufsrecht nach EU-Verbraucherrecht: Beim Kauf verlangst du, dass der Dienst sofort beginnt, und wenn du innerhalb von 14 Tagen widerrufst, zahlst du nicht einmal für die bereits genutzten Tage.",
+          "Mit der Rückerstattung endet das Abonnement sofort. Diese Richtlinie ist integraler Bestandteil der Nutzungsbedingungen.",
         ],
       },
       {
         heading: "2. Fälle, in denen eine Rückerstattung fällig ist",
         paragraphs: [
-          "Wir erstatten in folgenden Fällen:",
+          "Zusätzlich zur 14-Tage-Garantie erstatten wir in folgenden Fällen:",
           "Falsche oder doppelte Belastungen: Der beanstandete Betrag wird vollständig erstattet, einschließlich angewandter Steuern.",
           "Längere Nichtverfügbarkeit, die AgentCloud zuzurechnen ist: Ist der abonnierte Agent aus von uns zu vertretenden Gründen nicht nutzbar, wird anteilig für den nicht genutzten Zeitraum erstattet (zum Beispiel entsprechen 15 Tage Ausfall bei einem Monatsabo 50 % der Gebühr).",
           "Nicht behobener Mangel: Erfüllt ein kostenpflichtiger Agent nicht die auf seiner Produktseite beschriebene Funktion und können wir dies nicht innerhalb von 15 Tagen nach deiner Meldung beheben, erstatten wir den nicht genutzten Teil des Zeitraums.",
@@ -1309,9 +1322,8 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "3. Fälle, in denen keine Rückerstattung fällig ist",
         paragraphs: [
-          "Nicht genutzte Token-Kontingente verfallen zum nächsten Monat und werden nicht erstattet.",
-          "Bereits abgerechneter Mehrverbrauch ist nicht erstattungsfähig: Er entspricht tatsächlich genutzter Verarbeitung, zu 0,30 € pro 1.000 zusätzliche Token innerhalb der Sicherheitsgrenze des Plans.",
-          "Aktivierte und genutzte Abonnements sind außerhalb der oben genannten Fälle nicht erstattungsfähig, auch nicht, wenn du den Agenten einfach nicht mehr nutzt oder die Kündigung vor der Verlängerung vergisst.",
+          "Nicht genutzter monatlicher Verbrauch (Token oder Credits) wird nicht auf den nächsten Monat übertragen und nicht erstattet.",
+          "Nach Ablauf von 14 Tagen ab dem ersten Kauf sind Abonnements und ihre automatischen Verlängerungen außerhalb der oben genannten Fälle nicht erstattungsfähig, auch nicht, wenn du den Dienst nicht mehr nutzt oder die Kündigung vor der Verlängerung vergisst. Du kannst jederzeit kündigen, um die nächste Verlängerung zu vermeiden.",
           "Konten, die wegen Verstoßes gegen die Nutzungsbedingungen gesperrt wurden (zum Beispiel rechtswidrige Nutzung oder Missbrauch der Infrastruktur), haben keinen Anspruch auf Rückerstattung.",
           "Für Störungen, die durch von dir verbundene Dienste Dritter oder durch deine eigenen Systeme und Zugangsdaten verursacht wurden, erstatten wir keine Gebühren.",
         ],
@@ -1319,7 +1331,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Wie du eine Rückerstattung beantragst",
         paragraphs: [
-          "Schreibe an legal@agentcloud.agency von der E-Mail-Adresse deines Kontos und gib an: Konto-E-Mail, betroffenen Agenten oder Abonnement, Datum und Betrag der Belastung sowie den Grund der Anfrage (mit Nachweisen, zum Beispiel Fehlermeldungen oder Screenshots).",
+          "Schreibe an legal@agentcloud.agency von der E-Mail-Adresse deines Kontos und gib an: Konto-E-Mail, betroffenen Agenten oder Abonnement, Datum und Betrag der Belastung sowie den Grund der Anfrage (mit Nachweisen, zum Beispiel Fehlermeldungen oder Screenshots). Für die 14-Tage-Garantie brauchst du keinen Grund: Die Konto-E-Mail und der Kauf genügen.",
           "Wir prüfen Anfragen innerhalb von 5 Werktagen nach Eingang und antworten mit dem Ergebnis; benötigen wir weitere Informationen, läuft die Frist ab deiner Antwort neu. Anfragen, die mehr als 60 Tage nach der Belastung eingehen, können abgelehnt werden, vorbehaltlich zwingender gesetzlicher Rechte.",
         ],
       },
@@ -1359,7 +1371,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
 const FR: Record<LegalDocumentKey, LegalTranslation> = {
   privacy: {
     title: "Politique de confidentialité",
-    lastUpdated: "Dernière mise à jour : 15 septembre 2026",
+    lastUpdated: "Dernière mise à jour : 19 décembre 2026",
     sections: [
       {
         heading: "1. Qui nous sommes et responsable du traitement",
@@ -1382,7 +1394,7 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
           "Données de compte et de profil : nom, adresse e-mail, photo de profil (si vous vous connectez avec Google), méthode d'authentification, langue et préférences d'interface, date de création et statut du compte.",
           "Données d'authentification : l'inscription et la connexion sont gérées par Supabase Auth. Si vous vous inscrivez avec e-mail et mot de passe, notre fournisseur d'authentification ne conserve le mot de passe que sous forme de hachage salé : nous ne le voyons jamais et ne le stockons jamais en clair. Si vous vous connectez avec Google, nous recevons de Google votre nom, votre adresse e-mail et votre photo de profil.",
           "Données de facturation : l'offre et les agents souscrits, les montants, la devise, les factures, l'état du paiement, le pays de facturation et le type de moyen de paiement utilisé (par exemple carte, Klarna ou Amazon Pay). Les numéros de carte et les identifiants de paiement complets sont collectés et conservés directement par nos prestataires de paiement (Stripe et PayPal) ; ils ne transitent jamais par les serveurs d'AgentCloud, qui reçoivent uniquement un jeton, le réseau de la carte et les derniers chiffres.",
-          "Données de conversation et d'usage : les messages que vous envoyez aux agents, les réponses générées, les outils ou intégrations que l'agent utilise pour votre compte, le nombre de jetons consommés et les horodatages. Ces données sont nécessaires pour produire les réponses, appliquer les limites de l'offre et facturer le dépassement.",
+          "Données de conversation et d'usage : les messages que vous envoyez aux agents, les réponses générées, les outils ou intégrations que l'agent utilise pour votre compte, le nombre de jetons consommés et les horodatages. Ces données sont nécessaires pour produire les réponses et appliquer les limites de l'offre.",
           "Données des intégrations connectées : lorsque vous connectez un outil tiers, nous conservons les jetons OAuth d'accès et de rafraîchissement que vous autorisez (chiffrés au repos) et les quelques métadonnées nécessaires pour identifier la connexion (par exemple le domaine de la boutique pour Shopify). Les actions de l'agent s'exécutent avec ces jetons uniquement lorsque vous les déclenchez.",
           "Données de formulaires et de communications : nom, prénom, adresse e-mail et contenu de votre message lorsque vous utilisez le formulaire de contact ou rejoignez la liste d'attente.",
           "Données techniques et de sécurité : adresse IP, user agent et métadonnées des requêtes, utilisés pour la limitation de débit, la prévention des abus, le diagnostic des erreurs et les journaux de sécurité.",
@@ -1489,12 +1501,12 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
   },
   terms: {
     title: "Conditions d'utilisation",
-    lastUpdated: "Dernière mise à jour : 15 septembre 2026",
+    lastUpdated: "Dernière mise à jour : 19 décembre 2026",
     sections: [
       {
         heading: "1. Acceptation des conditions",
         paragraphs: [
-          "Ces conditions d'utilisation régissent votre accès à AgentCloud et son utilisation, le site et la plateforme disponibles sur agentcloud.agency et ses sous-domaines (le Service), exploités par AgentCloud (nous). En créant un compte, en souscrivant à un agent ou en utilisant le Service, vous acceptez ces conditions.",
+          "Ces conditions d'utilisation régissent votre accès à AgentCloud et son utilisation, le site et la plateforme disponibles sur agentcloud.agency et ses sous-domaines (le Service), exploités par AgentCloud (nous). En créant un compte, en achetant une offre ou un agent, ou en utilisant le Service, vous acceptez ces conditions.",
           "Ces conditions sont complétées par notre Politique de confidentialité (traitement des données personnelles) et notre Politique de remboursement (facturation et remboursements) : si vous ne les acceptez pas, n'utilisez pas le Service.",
           "Si vous acceptez pour le compte d'une entreprise ou d'une autre organisation, vous confirmez être habilité à l'engager et cette organisation est responsable du respect de ces conditions.",
         ],
@@ -1518,9 +1530,12 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Abonnements, facturation et taxes",
         paragraphs: [
-          "Chaque agent est vendu comme un abonnement mensuel distinct, au prix indiqué sur la page de l'agent. Tous les prix sont en EUR et hors taxes applicables ; la TVA est appliquée lorsque la loi l'exige. Les paiements sont traités par nos prestataires Stripe et PayPal et peuvent être effectués par carte, Klarna, Amazon Pay ou d'autres moyens qu'ils prennent en charge. Les frais sont facturés d'avance chaque mois et l'abonnement se renouvelle automatiquement jusqu'à résiliation.",
+          "Nous vendons trois types d'abonnement : les offres de la plateforme (Basic, Pro et Max), les agents individuels et les packs d'agents (bundles). Le prix, la durée et le contenu de chacun sont indiqués sur la page des tarifs ou sur la page du produit, et récapitulés sur la page de paiement avant que vous ne confirmiez.",
+          "Les abonnements mensuels sont payés d'avance chaque mois. Les abonnements trimestriels et annuels sont payés d'avance pour toute la durée : l'annuel en un seul prélèvement couvrant 12 mois. Chaque abonnement se renouvelle automatiquement à son échéance pour une durée identique, jusqu'à ce que vous le résiliiez.",
+          "Les prix sont en euros. Les taxes éventuellement applicables sont indiquées sur la page de paiement avant que vous ne confirmiez. Les paiements sont traités par nos prestataires Stripe et PayPal et peuvent être effectués par carte, Klarna, Amazon Pay ou d'autres moyens qu'ils prennent en charge.",
+          "L'essai gratuit de 14 jours ne nécessite aucun moyen de paiement et ne se transforme pas tout seul en abonnement payant : à la fin de l'essai, votre compte reste accessible, mais il vous faut une offre pour continuer à utiliser les agents.",
           "Vous pouvez résilier à tout moment depuis le tableau de bord ou le portail de facturation : la résiliation prend effet à la fin de la période en cours, vous conservez l'accès à l'agent jusqu'à cette date et n'êtes plus débité.",
-          "Chaque offre comprend une allocation mensuelle de jetons. La consommation au-delà de l'allocation est facturée à l'usage à 0,30 € par 1 000 jetons supplémentaires, jusqu'à un plafond de sécurité égal au double de l'allocation de l'offre, au-delà duquel les exécutions sont suspendues.",
+          "Chaque offre et chaque agent comprend une consommation mensuelle maximale (jetons ou crédits), indiquée sur sa page. Lorsque vous l'atteignez, les agents s'arrêtent jusqu'au renouvellement suivant ou jusqu'à ce que vous passiez à une offre supérieure : nous ne facturons jamais de consommation au-delà de ce que vous avez acheté.",
           "Si un paiement est refusé ou échoue, nous pouvons réessayer le débit sur le moyen de paiement enregistré. En cas de défaut de paiement, nous pouvons suspendre l'accès et, avec préavis, résilier l'abonnement.",
           "Nous pouvons modifier les prix et les conditions des offres : les changements sont communiqués à l'avance et s'appliquent à partir du renouvellement suivant. Les prix, factures et pièces fiscales sont conservés comme décrit dans la Politique de confidentialité.",
         ],
@@ -1567,8 +1582,8 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "10. Remboursements et droit de rétractation",
         paragraphs: [
-          "AgentCloud fournit des services numériques : en vertu du droit de la consommation de l'UE, vous disposez d'un droit de rétractation de 14 jours à compter de l'achat, qui s'éteint dès que le service commence avec votre consentement. En vous abonnant, vous consentez au démarrage immédiat du service : les abonnements activés ne sont donc pas remboursables, sauf dans les cas énumérés dans la Politique de remboursement, qui fait partie intégrante des présentes conditions.",
-          "En résumé : les débits erronés ou en double sont remboursés intégralement ; une indisponibilité prolongée imputable à AgentCloud est remboursée au prorata de la période non utilisée ; les allocations de jetons non utilisées ne sont pas reportées et le dépassement déjà facturé n'est pas remboursable.",
+          "Vous avez 14 jours à compter de l'achat pour changer d'avis, sans avoir à vous justifier : nous vous remboursons intégralement la première période payée, même si vous avez déjà commencé à utiliser le service. La garantie s'applique au premier achat de chaque offre, agent ou bundle, pour les consommateurs comme pour les entreprises, et inclut le droit de rétractation prévu par le droit de la consommation de l'UE. La Politique de remboursement fait partie intégrante des présentes conditions.",
+          "En résumé : remboursement complet dans les 14 jours suivant le premier achat ; débits erronés ou en double remboursés intégralement ; une indisponibilité prolongée imputable à AgentCloud remboursée au prorata de la période non utilisée ; la consommation mensuelle non utilisée n'est ni reportée ni remboursée.",
           "Comment en faire la demande et délais de traitement : voir la Politique de remboursement (écrivez à legal@agentcloud.agency).",
         ],
       },
@@ -1620,19 +1635,20 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
   },
   refunds: {
     title: "Politique de remboursement",
-    lastUpdated: "Dernière mise à jour : 15 septembre 2026",
+    lastUpdated: "Dernière mise à jour : 19 décembre 2026",
     sections: [
       {
-        heading: "1. Services numériques et droit de rétractation",
+        heading: "1. Garantie de 14 jours et droit de rétractation",
         paragraphs: [
-          "AgentCloud fournit des services numériques à exécution immédiate. En vertu du droit de la consommation de l'UE, vous disposez d'un droit de rétractation de 14 jours à compter de l'achat, qui s'éteint dès que le service commence avec votre consentement exprès.",
-          "En vous abonnant, vous demandez le démarrage immédiat du service et reconnaissez que les abonnements activés ne sont donc pas remboursables, sauf dans les cas décrits dans cette politique, qui fait partie intégrante des Conditions d'utilisation.",
+          "Vous avez 14 jours à compter de l'achat pour changer d'avis, sans avoir à vous justifier : nous vous remboursons intégralement la première période payée (le mois, le trimestre ou l'année), même si vous avez déjà commencé à utiliser le service.",
+          "La garantie s'applique au premier achat de chaque offre, agent ou bundle, pour les consommateurs comme pour les entreprises. Pour les consommateurs, elle inclut le droit de rétractation prévu par le droit de la consommation de l'UE : lors de l'achat, vous demandez que le service démarre immédiatement, et si vous vous rétractez dans les 14 jours, vous ne payez même pas les jours déjà utilisés.",
+          "Une fois le remboursement effectué, l'abonnement prend fin immédiatement. Cette politique fait partie intégrante des Conditions d'utilisation.",
         ],
       },
       {
         heading: "2. Cas donnant droit à remboursement",
         paragraphs: [
-          "Nous remboursons dans les cas suivants :",
+          "En plus de la garantie de 14 jours, nous remboursons dans les cas suivants :",
           "Débits erronés ou en double : le montant contesté est remboursé intégralement, y compris les taxes appliquées.",
           "Indisponibilité prolongée imputable à AgentCloud : si l'agent souscrit n'est pas utilisable pour des raisons qui nous incombent, le remboursement est proportionnel à la période non utilisée (par exemple 15 jours d'indisponibilité sur un abonnement mensuel correspondent à 50 % des frais).",
           "Défaut non résolu : si un agent payant n'exécute pas la fonction décrite sur sa page produit et que nous ne pouvons pas corriger le problème dans les 15 jours suivant votre signalement, nous remboursons la partie non utilisée de la période.",
@@ -1641,9 +1657,8 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "3. Cas ne donnant pas droit à remboursement",
         paragraphs: [
-          "Les allocations de jetons non utilisées ne sont pas reportées sur le mois suivant et ne sont pas remboursées.",
-          "Le dépassement déjà facturé n'est pas remboursable : il correspond à un traitement que vous avez réellement utilisé, à 0,30 € par 1 000 jetons supplémentaires dans la limite du plafond de sécurité de l'offre.",
-          "Les abonnements activés et utilisés ne sont pas remboursables en dehors des cas ci-dessus, y compris si vous cessez simplement d'utiliser l'agent ou oubliez de résilier avant le renouvellement.",
+          "La consommation mensuelle non utilisée (jetons ou crédits) n'est pas reportée sur le mois suivant et n'est pas remboursée.",
+          "Passé 14 jours après le premier achat, les abonnements et leurs renouvellements automatiques ne sont pas remboursables en dehors des cas ci-dessus, y compris si vous cessez d'utiliser le service ou oubliez de résilier avant le renouvellement. Vous pouvez résilier à tout moment pour éviter le renouvellement suivant.",
           "Les comptes suspendus pour manquement aux Conditions d'utilisation (par exemple usage illicite ou abus de l'infrastructure) ne donnent pas droit à remboursement.",
           "Nous ne remboursons pas les frais pour des dysfonctionnements causés par des services tiers que vous avez connectés ou par vos propres systèmes et identifiants.",
         ],
@@ -1651,7 +1666,7 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "4. Comment demander un remboursement",
         paragraphs: [
-          "Écrivez à legal@agentcloud.agency depuis l'adresse e-mail de votre compte en précisant : l'e-mail du compte, l'agent ou l'abonnement concerné, la date et le montant du débit, ainsi que le motif de la demande (avec des preuves le cas échéant, par exemple messages d'erreur ou captures d'écran).",
+          "Écrivez à legal@agentcloud.agency depuis l'adresse e-mail de votre compte en précisant : l'e-mail du compte, l'agent ou l'abonnement concerné, la date et le montant du débit, ainsi que le motif de la demande (avec des preuves le cas échéant, par exemple messages d'erreur ou captures d'écran). Pour la garantie de 14 jours, aucun motif n'est nécessaire : l'e-mail du compte et l'achat suffisent.",
           "Nous examinons les demandes dans un délai de 5 jours ouvrés à compter de leur réception et répondons avec le résultat ; si nous avons besoin d'informations complémentaires, le délai repart de votre réponse. Les demandes envoyées plus de 60 jours après le débit peuvent être refusées, sous réserve des droits légaux impératifs.",
         ],
       },
