@@ -82,8 +82,10 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "6. Trattamento AI delle conversazioni",
         paragraphs: [
-          "Le risposte degli agenti sono generate da un modello linguistico di terze parti (Anthropic Claude). Il contenuto dei tuoi messaggi, il contesto pertinente della conversazione e i risultati degli strumenti collegati vengono trasmessi al fornitore del modello esclusivamente per generare la risposta che hai richiesto.",
-          "Né noi né il nostro fornitore del modello usiamo i contenuti delle conversazioni per addestrare modelli di intelligenza artificiale. Le conversazioni non vengono vendute e non sono usate per finalità pubblicitarie.",
+          "Le risposte degli agenti sono generate da modelli linguistici di terze parti, a cui accediamo tramite xKiro, un servizio che inoltra ogni richiesta al fornitore del modello in uso. Il contenuto dei tuoi messaggi, il contesto pertinente della conversazione e i risultati degli strumenti collegati vengono inviati a xKiro e al fornitore del modello esclusivamente per generare la risposta che hai richiesto.",
+          "Il modello in uso può cambiare nel tempo. Su richiesta a privacy@agentcloud.agency ti indichiamo il modello e il fornitore attuali.",
+          "Secondo la sua informativa, xKiro non conserva il contenuto delle richieste nel funzionamento normale: conserva i dati tecnici (modello, numero di token, orario, indirizzo IP) e, solo quando una richiesta non va a buon fine, una copia della richiesta per al massimo 12 ore, per diagnosticare l'errore. Il fornitore del modello tratta i contenuti secondo le proprie condizioni, che possono prevedere una conservazione temporanea.",
+          "Noi non usiamo i contenuti delle conversazioni per addestrare modelli di intelligenza artificiale, non li vendiamo e non li usiamo per finalità pubblicitarie. Non possiamo garantire le stesse condizioni per ogni fornitore di modelli: anche per questo valgono le indicazioni del paragrafo seguente.",
           "Non inviare agli agenti categorie particolari di dati (per esempio dati sulla salute) né dati che non sei autorizzato a condividere: gli agenti sono strumenti di automazione generalisti e non sono progettati per contenuti di questo tipo.",
         ],
       },
@@ -91,7 +93,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "7. Condivisione dei dati",
         paragraphs: [
           "Non vendiamo i tuoi dati personali e non li condividiamo con terze parti per finalità di marketing proprio di queste ultime.",
-          "Condividiamo i dati con i fornitori di servizi (responsabili del trattamento) che gestiscono il Servizio per nostro conto: Supabase (database e autenticazione); Stripe e PayPal (pagamenti, fatturazione e rimborsi); Resend (invio delle email transazionali); Anthropic (inferenza del modello AI); Google (accesso con account Google e, se li colleghi, Gmail, Google Calendar, Google Sheets, Google Docs, Google Forms e Google Analytics); Microsoft (se colleghi Microsoft 365 o Outlook: file, note, email e calendario); il fornitore dell'integrazione che scegli di collegare (per esempio Shopify, Slack, Notion, HubSpot, Mailchimp); Vercel (hosting e statistiche web aggregate).",
+          "Condividiamo i dati con i fornitori di servizi (responsabili del trattamento) che gestiscono il Servizio per nostro conto: Supabase (database e autenticazione); Stripe e PayPal (pagamenti, fatturazione e rimborsi); Resend (invio delle email transazionali); xKiro (inoltro delle richieste ai modelli AI) e il fornitore del modello linguistico in uso (generazione delle risposte); Google (accesso con account Google e, se li colleghi, Gmail, Google Calendar, Google Sheets, Google Docs, Google Forms e Google Analytics); Microsoft (se colleghi Microsoft 365 o Outlook: file, note, email e calendario); il fornitore dell'integrazione che scegli di collegare (per esempio Shopify, Slack, Notion, HubSpot, Mailchimp); Vercel (hosting e statistiche web aggregate).",
           "Questi fornitori possono accedere ai dati personali solo per erogare il servizio per nostro conto, in base a un contratto, e sono tenuti a proteggerli. L'elenco aggiornato dei responsabili è disponibile su richiesta a privacy@agentcloud.agency.",
           "Possiamo inoltre comunicare i dati quando è richiesto dalla legge, per adempiere a un obbligo legale o per tutelare i diritti, la sicurezza e l'incolumità di AgentCloud, dei nostri utenti o del pubblico.",
           "In caso di fusione, acquisizione o cessione di azienda o ramo d'azienda, i dati potrebbero essere trasferiti al soggetto subentrante; in quel caso te lo comunicheremo e questa informativa continuerà ad applicarsi ai tuoi dati fino al suo aggiornamento.",
@@ -108,7 +110,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "9. Trasferimenti internazionali di dati",
         paragraphs: [
-          "Alcuni dei nostri fornitori si trovano fuori dallo Spazio Economico Europeo, in particolare negli Stati Uniti (per esempio Vercel, Supabase, Anthropic e Stripe). Quando i dati personali sono trasferiti fuori dal SEE ci basiamo sulle Clausole Contrattuali Standard della Commissione europea e, ove applicabile, sulla certificazione del fornitore rispetto all'EU-US Data Privacy Framework, insieme a misure tecniche come la cifratura in transito e a riposo.",
+          "Alcuni dei nostri fornitori si trovano fuori dallo Spazio Economico Europeo: negli Stati Uniti (per esempio Vercel, Supabase e Stripe) e, per l'elaborazione AI, xKiro e i fornitori dei modelli, che possono trovarsi in altri paesi. Quando i dati personali sono trasferiti fuori dal SEE ci basiamo, dove il fornitore le offre, sulle Clausole Contrattuali Standard della Commissione europea o sulla sua certificazione rispetto all'EU-US Data Privacy Framework, insieme a misure tecniche come la cifratura in transito.",
         ],
       },
       {
@@ -203,8 +205,8 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "5. Output degli agenti AI",
         paragraphs: [
-          "Gli agenti generano le risposte con un modello linguistico di terze parti (Anthropic Claude). L'output dell'AI può essere inesatto, incompleto o non aggiornato: sei tu a doverlo verificare prima di usarlo e non può essere considerato consulenza legale, fiscale, medica o finanziaria.",
-          "Sei responsabile dei messaggi e dei dati che invii agli agenti e delle decisioni che prendi sulla base del loro output. Non inviare categorie particolari di dati personali (per esempio dati sulla salute) né dati che non sei autorizzato a condividere: come vengono trattate le conversazioni — e il fatto che non vengano usate per addestrare modelli — è descritto nell'Informativa Privacy (sezioni 6 e 13).",
+          "Gli agenti generano le risposte con modelli linguistici di terze parti, a cui accediamo tramite il servizio xKiro. L'output dell'AI può essere inesatto, incompleto o non aggiornato: sei tu a doverlo verificare prima di usarlo e non può essere considerato consulenza legale, fiscale, medica o finanziaria.",
+          "Sei responsabile dei messaggi e dei dati che invii agli agenti e delle decisioni che prendi sulla base del loro output. Non inviare categorie particolari di dati personali (per esempio dati sulla salute) né dati che non sei autorizzato a condividere: come vengono trattate le conversazioni e quali fornitori le ricevono è descritto nell'Informativa Privacy (sezioni 6 e 7).",
           "Le istruzioni che dai a un agente vengono eseguite con le credenziali che hai collegato: mantieni un controllo umano sulle azioni con effetti esterni (email, ordini, fatture, pubblicazioni).",
         ],
       },
@@ -213,7 +215,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Per usare un agente può essere necessario collegare servizi di terze parti. Collegando un'integrazione ci autorizzi ad agire su quell'account nei limiti dei permessi che approvi: i token OAuth sono cifrati a riposo e usati solo per eseguire le azioni che avvii.",
           "Dichiari di avere il diritto di collegare quegli account e accetti i termini del fornitore interessato (per esempio Shopify, Google, Slack, Notion, HubSpot, Meta/WhatsApp). I servizi di terze parti non dipendono da noi: disponibilità, prezzi e condizioni possono cambiare e la loro dismissione può limitare il Servizio.",
-          "Per Microsoft 365 (Word, Excel, PowerPoint, OneNote) accediamo ai file su cui scegli di lavorare e alle tue pagine OneNote tramite i permessi delegati che approvi (Files.ReadWrite, Notes.ReadWrite); i documenti sono trattati solo per eseguire le azioni che richiedi e non sono inviati a terzi oltre al fornitore del modello LLM già in uso. Per Microsoft Outlook (email e calendario) accediamo a messaggi, bozze ed eventi tramite i permessi delegati che approvi (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send): leggiamo solo ciò che serve alla richiesta, l'invio di email avviene solo dopo la tua approvazione esplicita in chat e i contenuti non sono usati per addestrare modelli. I token OAuth sono cifrati a riposo, conservati fino alla disconnessione, e cancellarli revoca il nostro accesso in qualsiasi momento.",
+          "Per Microsoft 365 (Word, Excel, PowerPoint, OneNote) accediamo ai file su cui scegli di lavorare e alle tue pagine OneNote tramite i permessi delegati che approvi (Files.ReadWrite, Notes.ReadWrite); i documenti sono trattati solo per eseguire le azioni che richiedi e non sono inviati a terzi oltre al fornitore del modello LLM già in uso. Per Microsoft Outlook (email e calendario) accediamo a messaggi, bozze ed eventi tramite i permessi delegati che approvi (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send): leggiamo solo ciò che serve alla richiesta, l'invio di email avviene solo dopo la tua approvazione esplicita in chat e noi non usiamo i contenuti per addestrare modelli. I token OAuth sono cifrati a riposo, conservati fino alla disconnessione, e cancellarli revoca il nostro accesso in qualsiasi momento.",
           "Puoi disconnettere un'integrazione in qualsiasi momento dalla dashboard, interrompendo l'accesso dell'agente.",
         ],
       },
@@ -259,7 +261,7 @@ const IT: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "12. Dati personali e privacy",
         paragraphs: [
           "AgentCloud è il titolare del trattamento dei dati personali trattati tramite il Servizio. Quali dati raccogliamo, perché, per quanto tempo li conserviamo, con chi li condividiamo e quali sono i tuoi diritti (accesso, rettifica, cancellazione, limitazione, opposizione, portabilità, revoca del consenso) è descritto nell'Informativa Privacy, che forma parte integrante di questi termini.",
-          "Se con gli agenti tratti dati personali dei tuoi clienti, il titolare di quei dati sei tu e noi agiamo come responsabile del trattamento: scrivi a privacy@agentcloud.agency per ricevere il nostro accordo sul trattamento dei dati (DPA).",
+          "Se con gli agenti tratti dati personali dei tuoi clienti, il titolare di quei dati sei tu e noi agiamo come responsabile del trattamento: scrivi a privacy@agentcloud.agency per ricevere il nostro accordo sul trattamento dei dati (DPA) con l'elenco dei sub-responsabili, compresi il servizio di inoltro e il fornitore del modello AI in uso. Prima di affidare agli agenti dati dei tuoi clienti, verifica che questi fornitori siano adatti al tuo caso.",
           "Per richieste e reclami in materia di privacy puoi rivolgerti anche all'autorità di controllo italiana, il Garante per la protezione dei dati personali.",
         ],
       },
@@ -417,8 +419,10 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "6. AI Processing of Your Conversations",
         paragraphs: [
-          "Agent responses are generated by a third-party large language model (Anthropic Claude). The content of your messages, the relevant conversation context and the results of connected tools are transmitted to the model provider solely to generate the response you requested.",
-          "Neither we nor our model provider use your conversation content to train AI models. Your conversations are never sold and are not used for advertising.",
+          "Agent responses are generated by third-party large language models, which we access through xKiro, a service that forwards each request to the provider of the model in use. The content of your messages, the relevant conversation context and the results of connected tools are sent to xKiro and to the model provider solely to generate the response you requested.",
+          "The model in use may change over time. On request at privacy@agentcloud.agency we will tell you the current model and provider.",
+          "According to its privacy policy, xKiro does not store the content of requests in normal operation: it keeps technical data (model, token counts, time, IP address) and, only when a request fails, a copy of that request for up to 12 hours to diagnose the error. The model provider processes the content under its own terms, which may include temporary retention.",
+          "We do not use your conversation content to train AI models, we never sell it and we do not use it for advertising. We cannot guarantee the same conditions for every model provider: this is another reason the guidance in the next paragraph applies.",
           "Do not send agents special categories of data (for example health data) or data you are not allowed to share: the agents are general-purpose automation tools and are not designed for such content.",
         ],
       },
@@ -426,7 +430,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "7. Sharing and Disclosure",
         paragraphs: [
           "We do not sell your personal data, and we do not share it with third parties for their own marketing purposes.",
-          "We share data with the service providers (processors) that operate the Service on our behalf: Supabase (database and authentication); Stripe and PayPal (payments, billing and refunds); Resend (transactional email delivery); Anthropic (AI model inference); Google (sign-in with Google and, when you connect them, Gmail, Google Calendar, Google Sheets, Google Docs, Google Forms and Google Analytics); Microsoft (when you connect Microsoft 365 or Outlook: files, notes, email and calendar); the integration provider you choose to connect (for example Shopify, Slack, Notion, HubSpot or Mailchimp); and Vercel (hosting and aggregate web analytics).",
+          "We share data with the service providers (processors) that operate the Service on our behalf: Supabase (database and authentication); Stripe and PayPal (payments, billing and refunds); Resend (transactional email delivery); xKiro (forwarding requests to AI models) and the provider of the large language model in use (generating responses); Google (sign-in with Google and, when you connect them, Gmail, Google Calendar, Google Sheets, Google Docs, Google Forms and Google Analytics); Microsoft (when you connect Microsoft 365 or Outlook: files, notes, email and calendar); the integration provider you choose to connect (for example Shopify, Slack, Notion, HubSpot or Mailchimp); and Vercel (hosting and aggregate web analytics).",
           "These providers may access personal data only to deliver the service for us, under contract, and are required to protect it. A current list of our processors is available on request at privacy@agentcloud.agency.",
           "We may also disclose data where required by law, to comply with a legal obligation, or to protect the rights, safety and security of AgentCloud, our users or the public.",
           "If AgentCloud is involved in a merger, acquisition or sale of assets, data may be transferred to the successor entity; we will notify you and this policy will continue to apply to your data until it is updated.",
@@ -443,7 +447,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "9. International Data Transfers",
         paragraphs: [
-          "Some of our providers are located outside the European Economic Area, in particular in the United States (for example Vercel, Supabase, Anthropic and Stripe). When personal data is transferred outside the EEA we rely on the European Commission's Standard Contractual Clauses and, where applicable, on the provider's EU-US Data Privacy Framework certification, together with technical measures such as encryption in transit and at rest.",
+          "Some of our providers are located outside the European Economic Area: in the United States (for example Vercel, Supabase and Stripe) and, for AI processing, xKiro and the model providers, which may be located in other countries. When personal data is transferred outside the EEA we rely, where the provider offers them, on the European Commission's Standard Contractual Clauses or on its EU-US Data Privacy Framework certification, together with technical measures such as encryption in transit.",
         ],
       },
       {
@@ -538,8 +542,8 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "5. AI Agent Output",
         paragraphs: [
-          "Agents generate their responses with a third-party large language model (Anthropic Claude). AI output can be inaccurate, incomplete or out of date: you are responsible for reviewing it before relying on it, and it cannot be considered legal, tax, medical or financial advice.",
-          "You are responsible for the messages and data you send to the agents and for the decisions you take based on their output. Do not send special categories of personal data (for example health data) or data you are not allowed to share: how conversations are processed - and the fact that they are not used to train models - is described in the Privacy Policy (sections 6 and 13).",
+          "Agents generate their responses with third-party large language models, which we access through the xKiro service. AI output can be inaccurate, incomplete or out of date: you are responsible for reviewing it before relying on it, and it cannot be considered legal, tax, medical or financial advice.",
+          "You are responsible for the messages and data you send to the agents and for the decisions you take based on their output. Do not send special categories of personal data (for example health data) or data you are not allowed to share: how conversations are processed and which providers receive them is described in the Privacy Policy (sections 6 and 7).",
           "The instructions you give an agent run with the credentials you have connected: keep human oversight over actions with external effects (emails, orders, invoices, publications).",
         ],
       },
@@ -548,7 +552,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Using an agent may require connecting third-party services. When you connect an integration you authorise us to act on that account within the permissions you approve: OAuth tokens are encrypted at rest and used only to run the actions you trigger.",
           "You confirm you are entitled to connect those accounts and you accept the terms of the relevant provider (for example Shopify, Google, Slack, Notion, HubSpot, Meta/WhatsApp). Third-party services are not controlled by us: their availability, prices and terms can change, and discontinuing an integration on their side may limit the Service.",
-          "For Microsoft 365 (Word, Excel, PowerPoint, OneNote) we access the files you choose to work on and your OneNote pages through the delegated permissions you approve (Files.ReadWrite, Notes.ReadWrite); documents are processed only to perform the actions you request and are never sent to third parties beyond the LLM provider already in use. For Microsoft Outlook (email and calendar) we access messages, drafts and events through the delegated permissions you approve (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send): we read only what the request needs, emails are sent only after your explicit approval in chat, and contents are never used to train models. OAuth tokens are encrypted at rest, kept until you disconnect, and deleting them revokes our access at any time.",
+          "For Microsoft 365 (Word, Excel, PowerPoint, OneNote) we access the files you choose to work on and your OneNote pages through the delegated permissions you approve (Files.ReadWrite, Notes.ReadWrite); documents are processed only to perform the actions you request and are never sent to third parties beyond the LLM provider already in use. For Microsoft Outlook (email and calendar) we access messages, drafts and events through the delegated permissions you approve (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send): we read only what the request needs, emails are sent only after your explicit approval in chat, and we never use the contents to train models. OAuth tokens are encrypted at rest, kept until you disconnect, and deleting them revokes our access at any time.",
           "You can disconnect an integration at any time from the dashboard, which stops the agent from accessing it.",
         ],
       },
@@ -594,7 +598,7 @@ const EN: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "12. Personal Data and Privacy",
         paragraphs: [
           "AgentCloud is the data controller for the personal data processed through the Service. Which data we collect, why, for how long we keep it, who we share it with and your rights (access, rectification, erasure, restriction, objection, portability, withdrawal of consent) are described in the Privacy Policy, which forms an integral part of these terms.",
-          "If you process your customers' personal data with the agents, you are the controller of that data and we act as your processor: write to privacy@agentcloud.agency to receive our data processing agreement (DPA).",
+          "If you process your customers' personal data with the agents, you are the controller of that data and we act as your processor: write to privacy@agentcloud.agency to receive our data processing agreement (DPA) with the list of sub-processors, including the forwarding service and the provider of the AI model in use. Before giving the agents your customers' data, check that these providers suit your case.",
           "For privacy requests and complaints you can also contact the Italian supervisory authority, the Garante per la protezione dei dati personali.",
         ],
       },
@@ -752,8 +756,10 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "6. Tratamiento con IA de tus conversaciones",
         paragraphs: [
-          "Las respuestas de los agentes las genera un modelo de lenguaje de terceros (Anthropic Claude). El contenido de tus mensajes, el contexto relevante de la conversación y los resultados de las herramientas conectadas se transmiten al proveedor del modelo únicamente para generar la respuesta que has solicitado.",
-          "Ni nosotros ni nuestro proveedor del modelo utilizamos el contenido de tus conversaciones para entrenar modelos de IA. Tus conversaciones no se venden ni se usan con fines publicitarios.",
+          "Las respuestas de los agentes las generan modelos de lenguaje de terceros, a los que accedemos a través de xKiro, un servicio que reenvía cada solicitud al proveedor del modelo en uso. El contenido de tus mensajes, el contexto relevante de la conversación y los resultados de las herramientas conectadas se envían a xKiro y al proveedor del modelo únicamente para generar la respuesta que has solicitado.",
+          "El modelo en uso puede cambiar con el tiempo. Si lo solicitas en privacy@agentcloud.agency, te indicamos el modelo y el proveedor actuales.",
+          "Según su política de privacidad, xKiro no conserva el contenido de las solicitudes en el funcionamiento normal: conserva los datos técnicos (modelo, número de tokens, hora, dirección IP) y, solo cuando una solicitud falla, una copia de esa solicitud durante un máximo de 12 horas para diagnosticar el error. El proveedor del modelo trata el contenido según sus propias condiciones, que pueden prever una conservación temporal.",
+          "Nosotros no utilizamos el contenido de tus conversaciones para entrenar modelos de IA, no lo vendemos y no lo usamos con fines publicitarios. No podemos garantizar las mismas condiciones para todos los proveedores de modelos: también por eso se aplican las indicaciones del párrafo siguiente.",
           "No envíes a los agentes categorías especiales de datos (por ejemplo datos de salud) ni datos que no puedas compartir: los agentes son herramientas de automatización generalistas y no están diseñados para ese tipo de contenido.",
         ],
       },
@@ -761,7 +767,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "7. Cesión de datos",
         paragraphs: [
           "No vendemos tus datos personales ni los compartimos con terceros para sus propias finalidades de marketing.",
-          "Compartimos datos con los proveedores de servicios (encargados del tratamiento) que operan el Servicio por nuestra cuenta: Supabase (base de datos y autenticación); Stripe y PayPal (pagos, facturación y reembolsos); Resend (envío de correos transaccionales); Anthropic (inferencia del modelo de IA); Google (inicio de sesión con Google y, si los conectas, Gmail, Google Calendar y Google Sheets); el proveedor de la integración que decidas conectar (por ejemplo Shopify, Slack, Notion o HubSpot); y Vercel (hosting y analítica web agregada).",
+          "Compartimos datos con los proveedores de servicios (encargados del tratamiento) que operan el Servicio por nuestra cuenta: Supabase (base de datos y autenticación); Stripe y PayPal (pagos, facturación y reembolsos); Resend (envío de correos transaccionales); xKiro (reenvío de las solicitudes a los modelos de IA) y el proveedor del modelo de lenguaje en uso (generación de las respuestas); Google (inicio de sesión con Google y, si los conectas, Gmail, Google Calendar y Google Sheets); el proveedor de la integración que decidas conectar (por ejemplo Shopify, Slack, Notion o HubSpot); y Vercel (hosting y analítica web agregada).",
           "Estos proveedores solo pueden acceder a los datos personales para prestar el servicio por nuestra cuenta, en virtud de un contrato, y están obligados a protegerlos. La lista actualizada de encargados está disponible si la solicitas en privacy@agentcloud.agency.",
           "También podemos comunicar datos cuando lo exija la ley, para cumplir una obligación legal o para proteger los derechos, la seguridad y la integridad de AgentCloud, de nuestros usuarios o del público.",
           "Si AgentCloud participa en una fusión, adquisición o venta de activos, los datos podrían transferirse a la entidad sucesora; te lo notificaremos y esta política seguirá aplicándose a tus datos hasta que se actualice.",
@@ -778,7 +784,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "9. Transferencias internacionales de datos",
         paragraphs: [
-          "Algunos de nuestros proveedores están fuera del Espacio Económico Europeo, en particular en Estados Unidos (por ejemplo Vercel, Supabase, Anthropic y Stripe). Cuando los datos personales se transfieren fuera del EEE nos basamos en las Cláusulas Contractuales Tipo de la Comisión Europea y, cuando procede, en la certificación del proveedor conforme al Marco de Privacidad de Datos UE-EE. UU., junto con medidas técnicas como el cifrado en tránsito y en reposo.",
+          "Algunos de nuestros proveedores están fuera del Espacio Económico Europeo: en Estados Unidos (por ejemplo Vercel, Supabase y Stripe) y, para el procesamiento con IA, xKiro y los proveedores de los modelos, que pueden encontrarse en otros países. Cuando los datos personales se transfieren fuera del EEE nos basamos, cuando el proveedor las ofrece, en las Cláusulas Contractuales Tipo de la Comisión Europea o en su certificación conforme al Marco de Privacidad de Datos UE-EE. UU., junto con medidas técnicas como el cifrado en tránsito.",
         ],
       },
       {
@@ -873,8 +879,8 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "5. Resultados de los agentes de IA",
         paragraphs: [
-          "Los agentes generan sus respuestas con un modelo de lenguaje de terceros (Anthropic Claude). El resultado de la IA puede ser inexacto, incompleto o estar desactualizado: eres responsable de revisarlo antes de confiar en él y no puede considerarse asesoramiento jurídico, fiscal, médico o financiero.",
-          "Eres responsable de los mensajes y datos que envías a los agentes y de las decisiones que tomas a partir de sus resultados. No envíes categorías especiales de datos personales (por ejemplo datos de salud) ni datos que no puedas compartir: cómo se tratan las conversaciones — y el hecho de que no se usan para entrenar modelos — se describe en la Política de privacidad (secciones 6 y 13).",
+          "Los agentes generan sus respuestas con modelos de lenguaje de terceros, a los que accedemos a través del servicio xKiro. El resultado de la IA puede ser inexacto, incompleto o estar desactualizado: eres responsable de revisarlo antes de confiar en él y no puede considerarse asesoramiento jurídico, fiscal, médico o financiero.",
+          "Eres responsable de los mensajes y datos que envías a los agentes y de las decisiones que tomas a partir de sus resultados. No envíes categorías especiales de datos personales (por ejemplo datos de salud) ni datos que no puedas compartir: cómo se tratan las conversaciones y qué proveedores las reciben se describe en la Política de privacidad (secciones 6 y 7).",
           "Las instrucciones que das a un agente se ejecutan con las credenciales que hayas conectado: mantén supervisión humana sobre las acciones con efectos externos (correos, pedidos, facturas, publicaciones).",
         ],
       },
@@ -883,7 +889,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Usar un agente puede requerir conectar servicios de terceros. Al conectar una integración nos autorizas a actuar sobre esa cuenta dentro de los permisos que apruebes: los tokens OAuth se cifran en reposo y se usan solo para ejecutar las acciones que inicias.",
           "Confirmas que tienes derecho a conectar esas cuentas y aceptas las condiciones del proveedor correspondiente (por ejemplo Shopify, Google, Slack, Notion, HubSpot, Meta/WhatsApp). Los servicios de terceros no dependen de nosotros: su disponibilidad, precios y condiciones pueden cambiar, y su descontinuación puede limitar el Servicio.",
-          "Para Microsoft 365 (Word, Excel, PowerPoint, OneNote) accedemos a los archivos en los que eliges trabajar y a tus páginas de OneNote mediante los permisos delegados que apruebas (Files.ReadWrite, Notes.ReadWrite); los documentos se tratan solo para ejecutar las acciones que solicitas y no se envían a terceros más allá del proveedor del modelo LLM ya en uso. Para Microsoft Outlook (correo y calendario) accedemos a mensajes, borradores y eventos mediante los permisos delegados que apruebas (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send): solo leemos lo necesario para la solicitud, los correos se envían únicamente tras tu aprobación explícita en el chat y los contenidos no se usan para entrenar modelos. Los tokens OAuth están cifrados en reposo, se conservan hasta que te desconectas, y borrarlos revoca nuestro acceso en cualquier momento.",
+          "Para Microsoft 365 (Word, Excel, PowerPoint, OneNote) accedemos a los archivos en los que eliges trabajar y a tus páginas de OneNote mediante los permisos delegados que apruebas (Files.ReadWrite, Notes.ReadWrite); los documentos se tratan solo para ejecutar las acciones que solicitas y no se envían a terceros más allá del proveedor del modelo LLM ya en uso. Para Microsoft Outlook (correo y calendario) accedemos a mensajes, borradores y eventos mediante los permisos delegados que apruebas (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send): solo leemos lo necesario para la solicitud, los correos se envían únicamente tras tu aprobación explícita en el chat y nunca usamos los contenidos para entrenar modelos. Los tokens OAuth están cifrados en reposo, se conservan hasta que te desconectas, y borrarlos revoca nuestro acceso en cualquier momento.",
           "Puedes desconectar una integración en cualquier momento desde el panel, lo que impide que el agente acceda a ella.",
         ],
       },
@@ -929,7 +935,7 @@ const ES: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "12. Datos personales y privacidad",
         paragraphs: [
           "AgentCloud es el responsable del tratamiento de los datos personales tratados a través del Servicio. Qué datos recopilamos, por qué, durante cuánto tiempo los conservamos, con quién los compartimos y cuáles son tus derechos (acceso, rectificación, supresión, limitación, oposición, portabilidad, retirada del consentimiento) se describe en la Política de privacidad, que forma parte integrante de estos términos.",
-          "Si con los agentes tratas datos personales de tus clientes, el responsable de esos datos eres tú y nosotros actuamos como encargado: escribe a privacy@agentcloud.agency para recibir nuestro acuerdo de tratamiento de datos (DPA).",
+          "Si con los agentes tratas datos personales de tus clientes, el responsable de esos datos eres tú y nosotros actuamos como encargado: escribe a privacy@agentcloud.agency para recibir nuestro acuerdo de tratamiento de datos (DPA) con la lista de subencargados, incluidos el servicio de reenvío y el proveedor del modelo de IA en uso. Antes de confiar a los agentes datos de tus clientes, comprueba que estos proveedores son adecuados para tu caso.",
           "Para solicitudes y reclamaciones en materia de privacidad también puedes dirigirte a la autoridad de control italiana, el Garante per la protezione dei dati personali.",
         ],
       },
@@ -1087,8 +1093,10 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "6. KI-Verarbeitung deiner Gespräche",
         paragraphs: [
-          "Agentenantworten werden von einem Sprachmodell Dritter erzeugt (Anthropic Claude). Der Inhalt deiner Nachrichten, der relevante Gesprächskontext und die Ergebnisse verbundener Tools werden ausschließlich zur Erzeugung der angeforderten Antwort an den Modellanbieter übermittelt.",
-          "Weder wir noch unser Modellanbieter verwenden deine Gesprächsinhalte zum Trainieren von KI-Modellen. Deine Gespräche werden nicht verkauft und nicht für Werbung genutzt.",
+          "Agentenantworten werden von Sprachmodellen Dritter erzeugt, auf die wir über xKiro zugreifen, einen Dienst, der jede Anfrage an den Anbieter des jeweils genutzten Modells weiterleitet. Der Inhalt deiner Nachrichten, der relevante Gesprächskontext und die Ergebnisse verbundener Tools werden ausschließlich zur Erzeugung der angeforderten Antwort an xKiro und an den Modellanbieter gesendet.",
+          "Das genutzte Modell kann sich mit der Zeit ändern. Auf Anfrage unter privacy@agentcloud.agency nennen wir dir das aktuelle Modell und den aktuellen Anbieter.",
+          "Laut seiner Datenschutzerklärung speichert xKiro den Inhalt von Anfragen im Normalbetrieb nicht: Es speichert technische Daten (Modell, Tokenanzahl, Uhrzeit, IP-Adresse) und, nur wenn eine Anfrage fehlschlägt, eine Kopie dieser Anfrage für höchstens 12 Stunden, um den Fehler zu analysieren. Der Modellanbieter verarbeitet die Inhalte nach seinen eigenen Bedingungen, die eine vorübergehende Speicherung vorsehen können.",
+          "Wir verwenden deine Gesprächsinhalte nicht zum Trainieren von KI-Modellen, verkaufen sie nie und nutzen sie nicht für Werbung. Wir können nicht für jeden Modellanbieter dieselben Bedingungen garantieren: Auch deshalb gelten die Hinweise im folgenden Absatz.",
           "Sende Agenten keine besonderen Kategorien personenbezogener Daten (zum Beispiel Gesundheitsdaten) und keine Daten, die du nicht teilen darfst: Agenten sind universelle Automatisierungswerkzeuge und nicht für solche Inhalte ausgelegt.",
         ],
       },
@@ -1096,7 +1104,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "7. Weitergabe von Daten",
         paragraphs: [
           "Wir verkaufen deine personenbezogenen Daten nicht und geben sie nicht für Marketingzwecke Dritter weiter.",
-          "Wir geben Daten an die Dienstleister (Auftragsverarbeiter) weiter, die den Dienst für uns betreiben: Supabase (Datenbank und Authentifizierung); Stripe und PayPal (Zahlungen, Abrechnung und Rückerstattungen); Resend (Versand transaktionaler E-Mails); Anthropic (KI-Modellinferenz); Google (Anmeldung mit Google und, sofern verbunden, Gmail, Google Calendar und Google Sheets); den Integrationsanbieter, den du verbindest (zum Beispiel Shopify, Slack, Notion oder HubSpot); und Vercel (Hosting und aggregierte Webanalyse).",
+          "Wir geben Daten an die Dienstleister (Auftragsverarbeiter) weiter, die den Dienst für uns betreiben: Supabase (Datenbank und Authentifizierung); Stripe und PayPal (Zahlungen, Abrechnung und Rückerstattungen); Resend (Versand transaktionaler E-Mails); xKiro (Weiterleitung von Anfragen an KI-Modelle) und den Anbieter des jeweils genutzten Sprachmodells (Erzeugung der Antworten); Google (Anmeldung mit Google und, sofern verbunden, Gmail, Google Calendar und Google Sheets); den Integrationsanbieter, den du verbindest (zum Beispiel Shopify, Slack, Notion oder HubSpot); und Vercel (Hosting und aggregierte Webanalyse).",
           "Diese Anbieter dürfen personenbezogene Daten nur zur Erbringung des Dienstes für uns und auf vertraglicher Grundlage verarbeiten und müssen sie schützen. Eine aktuelle Liste unserer Auftragsverarbeiter erhältst du auf Anfrage unter privacy@agentcloud.agency.",
           "Wir können Daten außerdem offenlegen, wenn dies gesetzlich vorgeschrieben ist, um eine rechtliche Verpflichtung zu erfüllen oder um Rechte, Sicherheit und Schutz von AgentCloud, unseren Nutzern oder der Öffentlichkeit zu wahren.",
           "Ist AgentCloud an einer Fusion, Übernahme oder einem Vermögensverkauf beteiligt, können Daten auf die Nachfolgegesellschaft übertragen werden; wir informieren dich und diese Erklärung gilt weiter für deine Daten, bis sie aktualisiert wird.",
@@ -1113,7 +1121,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "9. Internationale Datenübermittlungen",
         paragraphs: [
-          "Einige unserer Anbieter sitzen außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA (zum Beispiel Vercel, Supabase, Anthropic und Stripe). Bei Übermittlungen außerhalb des EWR stützen wir uns auf die Standardvertragsklauseln der Europäischen Kommission und, soweit anwendbar, auf die Zertifizierung des Anbieters nach dem EU-US Data Privacy Framework, zusammen mit technischen Maßnahmen wie Verschlüsselung bei Übertragung und Speicherung.",
+          "Einige unserer Anbieter sitzen außerhalb des Europäischen Wirtschaftsraums: in den USA (zum Beispiel Vercel, Supabase und Stripe) und, für die KI-Verarbeitung, xKiro und die Modellanbieter, die auch in anderen Ländern sitzen können. Bei Übermittlungen außerhalb des EWR stützen wir uns, soweit der Anbieter sie anbietet, auf die Standardvertragsklauseln der Europäischen Kommission oder auf seine Zertifizierung nach dem EU-US Data Privacy Framework, zusammen mit technischen Maßnahmen wie Verschlüsselung bei der Übertragung.",
         ],
       },
       {
@@ -1208,8 +1216,8 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "5. Ergebnisse der KI-Agenten",
         paragraphs: [
-          "Agenten erzeugen ihre Antworten mit einem Sprachmodell Dritter (Anthropic Claude). KI-Ergebnisse können ungenau, unvollständig oder veraltet sein: Du bist dafür verantwortlich, sie vor der Nutzung zu prüfen, und sie gelten nicht als rechtliche, steuerliche, medizinische oder finanzielle Beratung.",
-          "Du bist verantwortlich für die Nachrichten und Daten, die du an Agenten sendest, und für die Entscheidungen, die du auf Grundlage ihrer Ergebnisse triffst. Sende keine besonderen Kategorien personenbezogener Daten (zum Beispiel Gesundheitsdaten) und keine Daten, die du nicht teilen darfst: Wie Gespräche verarbeitet werden - und dass sie nicht zum Trainieren von Modellen verwendet werden - ist in der Datenschutzerklärung (Abschnitte 6 und 13) beschrieben.",
+          "Agenten erzeugen ihre Antworten mit Sprachmodellen Dritter, auf die wir über den Dienst xKiro zugreifen. KI-Ergebnisse können ungenau, unvollständig oder veraltet sein: Du bist dafür verantwortlich, sie vor der Nutzung zu prüfen, und sie gelten nicht als rechtliche, steuerliche, medizinische oder finanzielle Beratung.",
+          "Du bist verantwortlich für die Nachrichten und Daten, die du an Agenten sendest, und für die Entscheidungen, die du auf Grundlage ihrer Ergebnisse triffst. Sende keine besonderen Kategorien personenbezogener Daten (zum Beispiel Gesundheitsdaten) und keine Daten, die du nicht teilen darfst: Wie Gespräche verarbeitet werden und welche Anbieter sie erhalten, ist in der Datenschutzerklärung (Abschnitte 6 und 7) beschrieben.",
           "Anweisungen an einen Agenten werden mit den von dir verbundenen Zugangsdaten ausgeführt: Behalte die menschliche Kontrolle über Aktionen mit Außenwirkung (E-Mails, Bestellungen, Rechnungen, Veröffentlichungen).",
         ],
       },
@@ -1218,7 +1226,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "Die Nutzung eines Agenten kann das Verbinden von Diensten Dritter erfordern. Mit dem Verbinden einer Integration ermächtigst du uns, im Rahmen der von dir freigegebenen Berechtigungen auf diesem Konto zu handeln: OAuth-Tokens sind im Ruhezustand verschlüsselt und werden nur verwendet, um die von dir ausgelösten Aktionen auszuführen.",
           "Du bestätigst, dass du berechtigt bist, diese Konten zu verbinden, und akzeptierst die Bedingungen des jeweiligen Anbieters (zum Beispiel Shopify, Google, Slack, Notion, HubSpot, Meta/WhatsApp). Dienste Dritter stehen nicht unter unserer Kontrolle: Verfügbarkeit, Preise und Bedingungen können sich ändern, und deren Einstellung kann den Dienst einschränken.",
-          "Für Microsoft 365 (Word, Excel, PowerPoint, OneNote) greifen wir über die von dir genehmigten delegierten Berechtigungen (Files.ReadWrite, Notes.ReadWrite) auf die Dateien zu, an denen du arbeiten möchtest, und auf deine OneNote-Seiten; die Dokumente werden nur verarbeitet, um die von dir angeforderten Aktionen auszuführen, und nicht an Dritte außer den bereits genutzten LLM-Anbieter gesendet. Für Microsoft Outlook (E-Mail und Kalender) greifen wir über die von dir genehmigten delegierten Berechtigungen (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send) auf Nachrichten, Entwürfe und Termine zu: Wir lesen nur, was die Anfrage erfordert, E-Mails werden nur nach deiner ausdrücklichen Bestätigung im Chat gesendet, und Inhalte werden nicht zum Trainieren von Modellen verwendet. OAuth-Token werden at rest verschlüsselt, bis zur Trennung aufbewahrt, und ihr Löschen widerruft unseren Zugriff jederzeit.",
+          "Für Microsoft 365 (Word, Excel, PowerPoint, OneNote) greifen wir über die von dir genehmigten delegierten Berechtigungen (Files.ReadWrite, Notes.ReadWrite) auf die Dateien zu, an denen du arbeiten möchtest, und auf deine OneNote-Seiten; die Dokumente werden nur verarbeitet, um die von dir angeforderten Aktionen auszuführen, und nicht an Dritte außer den bereits genutzten LLM-Anbieter gesendet. Für Microsoft Outlook (E-Mail und Kalender) greifen wir über die von dir genehmigten delegierten Berechtigungen (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send) auf Nachrichten, Entwürfe und Termine zu: Wir lesen nur, was die Anfrage erfordert, E-Mails werden nur nach deiner ausdrücklichen Bestätigung im Chat gesendet, und wir verwenden die Inhalte nie zum Trainieren von Modellen. OAuth-Tokens werden im Ruhezustand verschlüsselt, bis zur Trennung aufbewahrt, und ihr Löschen widerruft unseren Zugriff jederzeit.",
           "Du kannst eine Integration jederzeit im Dashboard trennen; damit endet der Zugriff des Agenten.",
         ],
       },
@@ -1264,7 +1272,7 @@ const DE: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "12. Personenbezogene Daten und Datenschutz",
         paragraphs: [
           "AgentCloud ist Verantwortlicher für die über den Dienst verarbeiteten personenbezogenen Daten. Welche Daten wir erheben, warum, wie lange wir sie speichern, an wen wir sie weitergeben und welche Rechte du hast (Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit, Widerruf der Einwilligung), ist in der Datenschutzerklärung beschrieben, die integraler Bestandteil dieser Bedingungen ist.",
-          "Wenn du mit den Agenten personenbezogene Daten deiner Kunden verarbeitest, bist du deren Verantwortlicher und wir handeln als Auftragsverarbeiter: Schreibe an privacy@agentcloud.agency, um unseren Auftragsverarbeitungsvertrag (AVV) zu erhalten.",
+          "Wenn du mit den Agenten personenbezogene Daten deiner Kunden verarbeitest, bist du deren Verantwortlicher und wir handeln als Auftragsverarbeiter: Schreibe an privacy@agentcloud.agency, um unseren Auftragsverarbeitungsvertrag (AVV) mit der Liste der Unterauftragsverarbeiter zu erhalten, einschließlich des Weiterleitungsdienstes und des Anbieters des jeweils genutzten KI-Modells. Bevor du den Agenten Daten deiner Kunden anvertraust, prüfe, ob diese Anbieter für deinen Fall geeignet sind.",
           "Für Datenschutzanfragen und Beschwerden kannst du dich auch an die italienische Aufsichtsbehörde wenden, den Garante per la protezione dei dati personali.",
         ],
       },
@@ -1422,8 +1430,10 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "6. Traitement par IA de vos conversations",
         paragraphs: [
-          "Les réponses des agents sont générées par un grand modèle de langage tiers (Anthropic Claude). Le contenu de vos messages, le contexte pertinent de la conversation et les résultats des outils connectés sont transmis au fournisseur du modèle uniquement pour générer la réponse demandée.",
-          "Ni nous ni notre fournisseur de modèle n'utilisons le contenu de vos conversations pour entraîner des modèles d'IA. Vos conversations ne sont jamais vendues et ne servent pas à la publicité.",
+          "Les réponses des agents sont générées par de grands modèles de langage tiers, auxquels nous accédons via xKiro, un service qui transmet chaque requête au fournisseur du modèle utilisé. Le contenu de vos messages, le contexte pertinent de la conversation et les résultats des outils connectés sont envoyés à xKiro et au fournisseur du modèle uniquement pour générer la réponse demandée.",
+          "Le modèle utilisé peut changer au fil du temps. Sur demande à privacy@agentcloud.agency, nous vous indiquons le modèle et le fournisseur actuels.",
+          "Selon sa politique de confidentialité, xKiro ne conserve pas le contenu des requêtes en fonctionnement normal : il conserve des données techniques (modèle, nombre de jetons, heure, adresse IP) et, uniquement lorsqu'une requête échoue, une copie de cette requête pendant 12 heures au maximum afin de diagnostiquer l'erreur. Le fournisseur du modèle traite le contenu selon ses propres conditions, qui peuvent prévoir une conservation temporaire.",
+          "Nous n'utilisons pas le contenu de vos conversations pour entraîner des modèles d'IA, nous ne le vendons jamais et nous ne l'utilisons pas à des fins publicitaires. Nous ne pouvons pas garantir les mêmes conditions pour chaque fournisseur de modèle : c'est une raison de plus de suivre les indications du paragraphe suivant.",
           "N'envoyez pas aux agents de catégories particulières de données (par exemple des données de santé) ni de données que vous n'êtes pas autorisé à partager : les agents sont des outils d'automatisation généralistes et ne sont pas conçus pour ces contenus.",
         ],
       },
@@ -1431,7 +1441,7 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "7. Partage des données",
         paragraphs: [
           "Nous ne vendons pas vos données personnelles et ne les partageons pas avec des tiers pour leurs propres finalités marketing.",
-          "Nous partageons des données avec les prestataires (sous-traitants) qui exploitent le Service pour notre compte : Supabase (base de données et authentification) ; Stripe et PayPal (paiements, facturation et remboursements) ; Resend (envoi des e-mails transactionnels) ; Anthropic (inférence du modèle d'IA) ; Google (connexion avec Google et, si vous les connectez, Gmail, Google Calendar et Google Sheets) ; le fournisseur de l'intégration que vous choisissez de connecter (par exemple Shopify, Slack, Notion ou HubSpot) ; et Vercel (hébergement et analyse web agrégée).",
+          "Nous partageons des données avec les prestataires (sous-traitants) qui exploitent le Service pour notre compte : Supabase (base de données et authentification) ; Stripe et PayPal (paiements, facturation et remboursements) ; Resend (envoi des e-mails transactionnels) ; xKiro (transmission des requêtes aux modèles d'IA) et le fournisseur du grand modèle de langage utilisé (génération des réponses) ; Google (connexion avec Google et, si vous les connectez, Gmail, Google Calendar et Google Sheets) ; le fournisseur de l'intégration que vous choisissez de connecter (par exemple Shopify, Slack, Notion ou HubSpot) ; et Vercel (hébergement et analyse web agrégée).",
           "Ces prestataires ne peuvent accéder aux données personnelles que pour fournir le service pour notre compte, dans un cadre contractuel, et sont tenus de les protéger. La liste à jour de nos sous-traitants est disponible sur demande à privacy@agentcloud.agency.",
           "Nous pouvons également communiquer des données lorsque la loi l'exige, pour respecter une obligation légale ou pour protéger les droits, la sécurité et l'intégrité d'AgentCloud, de nos utilisateurs ou du public.",
           "Si AgentCloud participe à une fusion, une acquisition ou une cession d'actifs, les données peuvent être transférées à l'entité successeur ; nous vous en informerons et cette politique continuera de s'appliquer à vos données jusqu'à sa mise à jour.",
@@ -1448,7 +1458,7 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "9. Transferts internationaux de données",
         paragraphs: [
-          "Certains de nos prestataires sont situés hors de l'Espace économique européen, notamment aux États-Unis (par exemple Vercel, Supabase, Anthropic et Stripe). Lorsque des données personnelles sont transférées hors de l'EEE, nous nous appuyons sur les clauses contractuelles types de la Commission européenne et, le cas échéant, sur la certification du prestataire au titre du cadre de protection des données UE-États-Unis, ainsi que sur des mesures techniques telles que le chiffrement en transit et au repos.",
+          "Certains de nos prestataires sont situés hors de l'Espace économique européen : aux États-Unis (par exemple Vercel, Supabase et Stripe) et, pour le traitement par IA, xKiro et les fournisseurs de modèles, qui peuvent être situés dans d'autres pays. Lorsque des données personnelles sont transférées hors de l'EEE, nous nous appuyons, lorsque le prestataire les propose, sur les clauses contractuelles types de la Commission européenne ou sur sa certification au titre du cadre de protection des données UE-États-Unis, ainsi que sur des mesures techniques telles que le chiffrement en transit.",
         ],
       },
       {
@@ -1543,8 +1553,8 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
       {
         heading: "5. Résultats des agents IA",
         paragraphs: [
-          "Les agents génèrent leurs réponses avec un grand modèle de langage tiers (Anthropic Claude). Le résultat de l'IA peut être inexact, incomplet ou obsolète : il vous appartient de le vérifier avant de vous y fier, et il ne peut pas être considéré comme un conseil juridique, fiscal, médical ou financier.",
-          "Vous êtes responsable des messages et des données que vous envoyez aux agents ainsi que des décisions que vous prenez sur la base de leurs résultats. N'envoyez pas de catégories particulières de données personnelles (par exemple des données de santé) ni de données que vous n'êtes pas autorisé à partager : le traitement des conversations — et le fait qu'elles ne servent pas à entraîner des modèles — est décrit dans la Politique de confidentialité (sections 6 et 13).",
+          "Les agents génèrent leurs réponses avec de grands modèles de langage tiers, auxquels nous accédons via le service xKiro. Le résultat de l'IA peut être inexact, incomplet ou obsolète : il vous appartient de le vérifier avant de vous y fier, et il ne peut pas être considéré comme un conseil juridique, fiscal, médical ou financier.",
+          "Vous êtes responsable des messages et des données que vous envoyez aux agents ainsi que des décisions que vous prenez sur la base de leurs résultats. N'envoyez pas de catégories particulières de données personnelles (par exemple des données de santé) ni de données que vous n'êtes pas autorisé à partager : le traitement des conversations et les fournisseurs qui les reçoivent sont décrits dans la Politique de confidentialité (sections 6 et 7).",
           "Les instructions que vous donnez à un agent s'exécutent avec les identifiants que vous avez connectés : gardez un contrôle humain sur les actions ayant des effets externes (e-mails, commandes, factures, publications).",
         ],
       },
@@ -1553,7 +1563,7 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
         paragraphs: [
           "L'utilisation d'un agent peut nécessiter la connexion de services tiers. En connectant une intégration, vous nous autorisez à agir sur ce compte dans les limites des permissions que vous approuvez : les jetons OAuth sont chiffrés au repos et utilisés uniquement pour exécuter les actions que vous déclenchez.",
           "Vous confirmez être en droit de connecter ces comptes et acceptez les conditions du fournisseur concerné (par exemple Shopify, Google, Slack, Notion, HubSpot, Meta/WhatsApp). Les services tiers ne dépendent pas de nous : leur disponibilité, leurs prix et leurs conditions peuvent changer, et leur arrêt peut limiter le Service.",
-          "Pour Microsoft 365 (Word, Excel, PowerPoint, OneNote), nous accédons aux fichiers sur lesquels tu choisis de travailler et à tes pages OneNote via les permissions déléguées que tu approuves (Files.ReadWrite, Notes.ReadWrite) ; les documents ne sont traités que pour exécuter les actions que tu demandes et ne sont jamais envoyés à des tiers au-delà du fournisseur de LLM déjà utilisé. Pour Microsoft Outlook (e-mail et calendrier), nous accédons aux messages, brouillons et événements via les permissions déléguées que tu approuves (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send) : nous ne lisons que le nécessaire à la demande, les e-mails ne sont envoyés qu'après ton approbation explicite dans le chat, et les contenus ne servent jamais à entraîner des modèles. Les jetons OAuth sont chiffrés au repos, conservés jusqu’à la déconnexion, et leur suppression révoque notre accès à tout moment.",
+          "Pour Microsoft 365 (Word, Excel, PowerPoint, OneNote), nous accédons aux fichiers sur lesquels vous choisissez de travailler et à vos pages OneNote via les permissions déléguées que vous approuvez (Files.ReadWrite, Notes.ReadWrite) ; les documents ne sont traités que pour exécuter les actions que vous demandez et ne sont jamais envoyés à des tiers au-delà du fournisseur de LLM déjà utilisé. Pour Microsoft Outlook (e-mail et calendrier), nous accédons aux messages, brouillons et événements via les permissions déléguées que vous approuvez (Mail.Read, Mail.ReadWrite, Calendars.ReadWrite, Mail.Send) : nous ne lisons que le nécessaire à la demande, les e-mails ne sont envoyés qu'après votre approbation explicite dans le chat, et nous n'utilisons jamais les contenus pour entraîner des modèles. Les jetons OAuth sont chiffrés au repos, conservés jusqu’à la déconnexion, et leur suppression révoque notre accès à tout moment.",
           "Vous pouvez déconnecter une intégration à tout moment depuis le tableau de bord, ce qui met fin à l'accès de l'agent.",
         ],
       },
@@ -1599,7 +1609,7 @@ const FR: Record<LegalDocumentKey, LegalTranslation> = {
         heading: "12. Données personnelles et confidentialité",
         paragraphs: [
           "AgentCloud est responsable du traitement des données personnelles traitées via le Service. Quelles données nous collectons, pourquoi, combien de temps nous les conservons, avec qui nous les partageons et quels sont vos droits (accès, rectification, effacement, limitation, opposition, portabilité, retrait du consentement) sont décrits dans la Politique de confidentialité, qui fait partie intégrante des présentes conditions.",
-          "Si vous traitez les données personnelles de vos clients avec les agents, vous en êtes le responsable et nous agissons comme sous-traitant : écrivez à privacy@agentcloud.agency pour recevoir notre accord de traitement des données (DPA).",
+          "Si vous traitez les données personnelles de vos clients avec les agents, vous en êtes le responsable et nous agissons comme sous-traitant : écrivez à privacy@agentcloud.agency pour recevoir notre accord de traitement des données (DPA) avec la liste des sous-traitants ultérieurs, y compris le service de transmission et le fournisseur du modèle d'IA utilisé. Avant de confier aux agents des données de vos clients, vérifiez que ces prestataires conviennent à votre cas.",
           "Pour les demandes et réclamations en matière de confidentialité, vous pouvez également vous adresser à l'autorité de contrôle italienne, le Garante per la protezione dei dati personali.",
         ],
       },

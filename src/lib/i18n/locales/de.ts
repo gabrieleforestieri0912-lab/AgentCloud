@@ -487,7 +487,7 @@ howItWorks: {
     ],
     metaTitle: "Sicherheit und Datenschutz: so schützen wir deine Daten | AgentCloud",
     metaDescription:
-      "TLS- und AES-256-Verschlüsselung, getrennte Daten pro Konto, kein Training mit deinen Conversations, Auftragsverarbeiter aufgelistet. Alles erklärt.",
+      "TLS- und AES-256-Verschlüsselung, getrennte Daten pro Konto, Auftragsverarbeiter aufgelistet, und wir trainieren nie mit deinen Chats. Alles erklärt.",
     lead:
       "Diese Seite öffnet die Haube: was wir schützen, wie wir es tun und was du tun kannst. Die vollständigen rechtlichen Details stehen in der Datenschutzerklärung — hier erklären wir sie in einfacher Sprache.",
     deepTitle: "So schützen wir deine Daten",
@@ -513,8 +513,8 @@ howItWorks: {
         text: "Stripe und PayPal erheben deine Karten- und Zahlungsdaten direkt. Unsere Server erhalten nur ein Token, das Kartennetzwerk und die letzten Ziffern: wir sehen und speichern nie die vollständige Nummer.",
       },
       {
-        title: "Deine Conversations trainieren keine Modelle",
-        text: "Weder wir noch der Modellanbieter (Anthropic) nutzen Chat-Inhalte zum Training von KI-Modellen. Conversations werden nicht verkauft und nicht für Werbung verwendet.",
+        title: "Wir trainieren keine Modelle mit deinen Chats",
+        text: "Wir nutzen Chat-Inhalte nicht zum Training von KI-Modellen, verkaufen sie nie und verwenden sie nicht für Werbung. Die Antworten erzeugen Modelle Dritter über den Dienst xKiro: Was dort gespeichert wird, erklären wir in Abschnitt 6 der Datenschutzerklärung.",
       },
       {
         title: "DSGVO: exportieren, löschen, kontrollieren",
@@ -529,14 +529,15 @@ howItWorks: {
       { name: "Stripe", role: "Zahlungen und Abrechnung" },
       { name: "PayPal", role: "Zahlungen und Abrechnung" },
       { name: "Resend", role: "transaktionale E-Mails (Willkommen, Quittungen, Hinweise)" },
-      { name: "Anthropic", role: "KI-Modell-Inferenz" },
+      { name: "xKiro", role: "Weiterleitung von Anfragen an KI-Modelle" },
+      { name: "Anbieter des KI-Modells", role: "Erzeugung der Antworten (auf Anfrage sagen wir dir, welcher)" },
       { name: "Google", role: "Google-Anmeldung und verbundene Dienste" },
       { name: "Vercel", role: "Hosting und aggregierte Web-Statistiken" },
       { name: "Shopify, Slack, Notion, HubSpot…", role: "die Integrationen, die du verbindest" },
     ],
     transfersTitle: "Daten außerhalb Europas",
     transfersText:
-      "Einige Anbieter befinden sich außerhalb des Europäischen Wirtschaftsraums (Vercel, Supabase, Anthropic und Stripe in den Vereinigten Staaten). Für Übertragungen stützen wir uns auf die Standardvertragsklauseln der Europäischen Kommission und, wo anwendbar, auf die Zertifizierung EU-US Data Privacy Framework, zusammen mit der Verschlüsselung bei der Übertragung und im Ruhezustand.",
+      "Einige Anbieter befinden sich außerhalb des Europäischen Wirtschaftsraums: Vercel, Supabase und Stripe in den Vereinigten Staaten und, für die KI-Verarbeitung, xKiro und die Modellanbieter, die sich auch in anderen Ländern befinden können. Für Übertragungen stützen wir uns, soweit der Anbieter sie anbietet, auf die Standardvertragsklauseln der Europäischen Kommission oder auf die Zertifizierung EU-US Data Privacy Framework, zusammen mit der Verschlüsselung bei der Übertragung.",
     faqTitle: "Häufige Fragen zur Sicherheit",
     faq: [
       {
@@ -545,7 +546,7 @@ howItWorks: {
       },
       {
         q: "Nutzt ihr meine Daten zum Trainieren der KI?",
-        a: "Nein. Weder wir noch Anthropic nutzen Conversations-Inhalte zum Training von Modellen. Daten werden nicht verkauft und nicht für Werbung verwendet.",
+        a: "Wir nicht: Wir nutzen Gesprächsinhalte nie zum Training von Modellen, verkaufen sie nicht und verwenden sie nicht für Werbung. Die Antworten erzeugen Modelle Dritter über xKiro, das laut seiner Datenschutzerklärung im Normalbetrieb keine Inhalte speichert. Details stehen in der Datenschutzerklärung.",
       },
       {
         q: "Wo werden meine Daten gespeichert?",
@@ -690,7 +691,7 @@ viewAllLink: "Alle ansehen →",
       },
       {
         q: "Welches KI-Modell wird verwendet?",
-        a: "Die Agenten nutzen Claude-Modelle von Anthropic. Deine Prompts und Daten werden niemals zum Training öffentlicher Modelle verwendet.",
+        a: "Die Agenten nutzen Sprachmodelle Dritter, auf die wir über den Dienst xKiro zugreifen. Das Modell kann sich mit der Zeit ändern: Wenn du wissen musst, welches wir heute nutzen, schreib an privacy@agentcloud.agency.",
       },
       {
         q: "Wie funktionieren Credits?",
@@ -720,7 +721,7 @@ viewAllLink: "Alle ansehen →",
       },
       {
         q: "Wo werden Daten gespeichert und seid ihr DSGVO-konform?",
-        a: "Daten werden bei der Übertragung und im Ruhezustand bei DSGVO-konformen Anbietern (Vercel, Supabase, Anthropic, Stripe) unter EU-Standardvertragsklauseln verschlüsselt. Verbindungen sind mit einem Klick widerrufbar, Exporte/Löschung jederzeit möglich, DPA über privacy@agentcloud.agency.",
+        a: "Daten werden bei der Übertragung verschlüsselt, Integrations-Tokens auch im Ruhezustand. Hosting, Datenbank und Zahlungen (Vercel, Supabase, Stripe) laufen unter EU-Standardvertragsklauseln; für die KI-Verarbeitung nutzen wir xKiro und den Modellanbieter, wie in der Datenschutzerklärung beschrieben. Verbindungen sind mit einem Klick widerrufbar, Exporte/Löschung jederzeit möglich, DPA über privacy@agentcloud.agency.",
       },
     ],
   },
@@ -1694,7 +1695,7 @@ chat: {
     piattaformaF2Title: "Mit deinen Tools integriert",
     piattaformaF2Desc: "Shopify, Gmail, Calendar, Sheets, Slack, Notion, HubSpot — in 2 Minuten verbunden.",
     piattaformaF3Title: "Ohne Code, sicher",
-    piattaformaF3Desc: "Geführtes Setup, verschlüsselte Tokens, DSGVO-ready. Keine Daten für Training.",
+    piattaformaF3Desc: "Geführtes Setup, verschlüsselte Tokens, DSGVO-ready. Wir trainieren keine Modelle mit deinen Daten.",
     agentiBadge: "Agenten in Aktion",
     agentiTitle: "Wähle den Agenten, er erledigt den Rest",
     agentiCta: "Auf die Liste",

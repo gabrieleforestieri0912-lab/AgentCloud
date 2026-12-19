@@ -487,7 +487,7 @@ howItWorks: {
     ],
     metaTitle: "Seguridad y privacidad: cómo protegemos tus datos | AgentCloud",
     metaDescription:
-      "Cifrado TLS y AES-256-GCM, datos separados por cuenta, sin entrenamiento con tus conversaciones, responsables del tratamiento listados. Todo explicado.",
+      "Cifrado TLS y AES-256-GCM, datos separados por cuenta, proveedores del tratamiento listados y nunca entrenamos con tus chats. Todo explicado.",
     lead:
       "Esta página abre el capó: qué protegemos, cómo lo hacemos y qué puedes hacer tú. Los detalles legales completos están en la política de privacidad — aquí los explicamos en lenguaje sencillo.",
     deepTitle: "Cómo protegemos tus datos",
@@ -513,8 +513,8 @@ howItWorks: {
         text: "Stripe y PayPal recogen directamente tu tarjeta y tus credenciales de pago. Nuestros servidores solo reciben un token, la red de la tarjeta y las últimas cifras: no vemos ni guardamos el número completo.",
       },
       {
-        title: "Tus conversaciones no entrenan modelos",
-        text: "Ni nosotros ni el proveedor del modelo (Anthropic) usamos el contenido de los chats para entrenar modelos de IA. Las conversaciones no se venden ni se usan para publicidad.",
+        title: "No entrenamos modelos con tus chats",
+        text: "No usamos el contenido de los chats para entrenar modelos de IA, no lo vendemos y no lo usamos para publicidad. Las respuestas las generan modelos de terceros a través del servicio xKiro: qué conservan lo explicamos en la sección 6 de la política de privacidad.",
       },
       {
         title: "RGPD: exporta, borra, controla",
@@ -529,14 +529,15 @@ howItWorks: {
       { name: "Stripe", role: "pagos y facturación" },
       { name: "PayPal", role: "pagos y facturación" },
       { name: "Resend", role: "emails transaccionales (bienvenida, recibos, avisos)" },
-      { name: "Anthropic", role: "inferencia del modelo de IA" },
+      { name: "xKiro", role: "reenvío de las solicitudes a los modelos de IA" },
+      { name: "Proveedor del modelo de IA", role: "generación de las respuestas (te decimos cuál si lo solicitas)" },
       { name: "Google", role: "acceso con cuenta de Google y servicios conectados" },
       { name: "Vercel", role: "hosting y estadísticas web agregadas" },
       { name: "Shopify, Slack, Notion, HubSpot…", role: "las integraciones que conectas tú" },
     ],
     transfersTitle: "Datos fuera de Europa",
     transfersText:
-      "Algunos proveedores se encuentran fuera del Espacio Económico Europeo (Vercel, Supabase, Anthropic y Stripe en Estados Unidos). Para las transferencias nos basamos en las Cláusulas Contractuales Estándar de la Comisión Europea y, cuando corresponda, en la certificación EU-US Data Privacy Framework, junto con el cifrado en tránsito y en reposo.",
+      "Algunos proveedores se encuentran fuera del Espacio Económico Europeo: Vercel, Supabase y Stripe en Estados Unidos y, para el procesamiento con IA, xKiro y los proveedores de los modelos, que pueden encontrarse en otros países. Para las transferencias nos basamos, cuando el proveedor las ofrece, en las Cláusulas Contractuales Estándar de la Comisión Europea o en la certificación EU-US Data Privacy Framework, junto con el cifrado en tránsito.",
     faqTitle: "Preguntas frecuentes sobre seguridad",
     faq: [
       {
@@ -545,7 +546,7 @@ howItWorks: {
       },
       {
         q: "¿Usáis mis datos para entrenar la IA?",
-        a: "No. Ni nosotros ni Anthropic usamos el contenido de las conversaciones para entrenar modelos. Los datos no se venden ni se usan para publicidad.",
+        a: "Nosotros no: nunca usamos el contenido de las conversaciones para entrenar modelos, no lo vendemos y no lo usamos para publicidad. Las respuestas las generan modelos de terceros a través de xKiro, que según su política de privacidad no conserva el contenido en el funcionamiento normal. Los detalles están en la política de privacidad.",
       },
       {
         q: "¿Dónde se guardan mis datos?",
@@ -690,7 +691,7 @@ viewAllLink: "Ver todos →",
       },
       {
         q: "¿Qué modelo de IA se utiliza?",
-        a: "Los agentes utilizan los modelos Claude de Anthropic. Tus prompts y datos nunca se usan para entrenar modelos públicos.",
+        a: "Los agentes usan modelos de lenguaje de terceros, a los que accedemos a través del servicio xKiro. El modelo puede cambiar con el tiempo: si necesitas saber cuál usamos hoy, escribe a privacy@agentcloud.agency.",
       },
       {
         q: "¿Cómo funcionan los créditos?",
@@ -720,7 +721,7 @@ viewAllLink: "Ver todos →",
       },
       {
         q: "¿Dónde se almacenan los datos y cumplen con el RGPD?",
-        a: "Los datos están cifrados en tránsito y en reposo en proveedores compatibles con el RGPD (Vercel, Supabase, Anthropic, Stripe) bajo Cláusulas Contractuales Tipo de la UE. Revoca accesos en un clic, exporta o borra todo y solicita el DPA en privacy@agentcloud.agency.",
+        a: "Los datos están cifrados en tránsito, y los tokens de las integraciones también en reposo. Hosting, base de datos y pagos (Vercel, Supabase, Stripe) operan con Cláusulas Contractuales Tipo de la UE; para el procesamiento con IA usamos xKiro y el proveedor del modelo, como se describe en la política de privacidad. Revoca accesos en un clic, exporta o borra todo y solicita el DPA en privacy@agentcloud.agency.",
       },
     ],
   },
@@ -1694,7 +1695,7 @@ agentsPage: {
     piattaformaF2Title: "Integrado con tus herramientas",
     piattaformaF2Desc: "Shopify, Gmail, Calendar, Sheets, Slack, Notion, HubSpot — conéctalos en 2 minutos.",
     piattaformaF3Title: "Sin código, seguro",
-    piattaformaF3Desc: "Configuración guiada, tokens cifrados, listo para GDPR. Nada de datos para training.",
+    piattaformaF3Desc: "Configuración guiada, tokens cifrados, listo para GDPR. No entrenamos modelos con tus datos.",
     agentiBadge: "Agentes en acción",
     agentiTitle: "Elige el agente, él hace el resto",
     agentiCta: "Únete a la lista",

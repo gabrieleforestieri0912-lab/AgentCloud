@@ -196,7 +196,7 @@ const IT: PricingCopy = {
     },
     {
       q: "I dati dei miei clienti sono al sicuro?",
-      a: "I token delle integrazioni sono cifrati, i dati restano isolati per account e non vengono usati per addestrare modelli.",
+      a: "I token delle integrazioni sono cifrati, i dati restano isolati per account e non li usiamo per addestrare modelli.",
     },
     {
       q: "Offrite rimborsi?",
@@ -370,7 +370,7 @@ const EN: PricingCopy = {
     },
     {
       q: "Are my customers' data safe?",
-      a: "Integration tokens are encrypted, data stays isolated per account and is never used to train models.",
+      a: "Integration tokens are encrypted, data stays isolated per account and we never use it to train models.",
     },
     {
       q: "Do you offer refunds?",

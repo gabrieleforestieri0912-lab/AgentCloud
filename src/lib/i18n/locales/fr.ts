@@ -487,7 +487,7 @@ howItWorks: {
     ],
     metaTitle: "Sécurité et confidentialité : comment nous protégeons vos données | AgentCloud",
     metaDescription:
-      "Chiffrement TLS et AES-256-GCM, données séparées par compte, aucun entraînement sur vos conversations, sous-traitants listés. Tout expliqué.",
+      "Chiffrement TLS et AES-256-GCM, données séparées par compte, sous-traitants listés, et nous n'entraînons jamais de modèles sur vos chats. Tout expliqué.",
     lead:
       "Cette page ouvre le capot : ce que nous protégeons, comment nous le faisons et ce que vous pouvez faire vous-même. Les détails juridiques complets figurent dans la politique de confidentialité — ici nous les expliquons en langage clair.",
     deepTitle: "Comment nous protégeons vos données",
@@ -513,8 +513,8 @@ howItWorks: {
         text: "Stripe et PayPal collectent directement votre carte et vos identifiants de paiement. Nos serveurs ne reçoivent qu'un jeton, le réseau de la carte et les derniers chiffres : nous ne voyons ni ne stockons le numéro complet.",
       },
       {
-        title: "Vos conversations n'entraînent pas de modèles",
-        text: "Ni nous ni le fournisseur du modèle (Anthropic) n'utilisons le contenu des chats pour entraîner des modèles d'IA. Les conversations ne sont jamais vendues ni utilisées à des fins publicitaires.",
+        title: "Nous n'entraînons pas de modèles sur vos chats",
+        text: "Nous n'utilisons pas le contenu des chats pour entraîner des modèles d'IA, nous ne le vendons jamais et nous ne l'utilisons pas à des fins publicitaires. Les réponses sont générées par des modèles tiers via le service xKiro : ce qu'ils conservent est expliqué à la section 6 de la politique de confidentialité.",
       },
       {
         title: "RGPD : exportez, supprimez, contrôlez",
@@ -529,14 +529,15 @@ howItWorks: {
       { name: "Stripe", role: "paiements et facturation" },
       { name: "PayPal", role: "paiements et facturation" },
       { name: "Resend", role: "e-mails transactionnels (bienvenue, reçus, alertes)" },
-      { name: "Anthropic", role: "inférence du modèle d'IA" },
+      { name: "xKiro", role: "transmission des requêtes aux modèles d'IA" },
+      { name: "Fournisseur du modèle d'IA", role: "génération des réponses (nous vous indiquons lequel sur demande)" },
       { name: "Google", role: "connexion avec Google et services associés" },
       { name: "Vercel", role: "hébergement et statistiques web agrégées" },
       { name: "Shopify, Slack, Notion, HubSpot…", role: "les intégrations que vous connectez" },
     ],
     transfersTitle: "Données hors d'Europe",
     transfersText:
-      "Certains sous-traitants se trouvent hors de l'Espace économique européen (Vercel, Supabase, Anthropic et Stripe aux États-Unis). Pour les transferts, nous nous appuyons sur les clauses contractuelles types de la Commission européenne et, le cas échéant, sur la certification EU-US Data Privacy Framework, ainsi que sur le chiffrement en transit et au repos.",
+      "Certains sous-traitants se trouvent hors de l'Espace économique européen : Vercel, Supabase et Stripe aux États-Unis et, pour le traitement par IA, xKiro et les fournisseurs de modèles, qui peuvent se trouver dans d'autres pays. Pour les transferts, nous nous appuyons, lorsque le prestataire les propose, sur les clauses contractuelles types de la Commission européenne ou sur la certification EU-US Data Privacy Framework, ainsi que sur le chiffrement en transit.",
     faqTitle: "Questions fréquentes sur la sécurité",
     faq: [
       {
@@ -545,7 +546,7 @@ howItWorks: {
       },
       {
         q: "Utilisez-vous mes données pour entraîner l'IA ?",
-        a: "Non. Ni nous ni Anthropic n'utilisons le contenu des conversations pour entraîner des modèles. Les données ne sont jamais vendues ni utilisées pour de la publicité.",
+        a: "Pas nous : nous n'utilisons jamais le contenu des conversations pour entraîner des modèles, nous ne le vendons pas et ne l'utilisons pas pour de la publicité. Les réponses sont générées par des modèles tiers via xKiro, qui selon sa politique de confidentialité ne conserve pas les contenus en fonctionnement normal. Les détails figurent dans la politique de confidentialité.",
       },
       {
         q: "Où sont conservées mes données ?",
@@ -690,7 +691,7 @@ viewAllLink: "Tout voir →",
       },
       {
         q: "Quel modèle d'IA est utilisé ?",
-        a: "Les agents utilisent les modèles Claude d'Anthropic. Vos prompts et données ne sont jamais utilisés pour entraîner des modèles publics.",
+        a: "Les agents utilisent de grands modèles de langage tiers, auxquels nous accédons via le service xKiro. Le modèle peut changer au fil du temps : si vous avez besoin de savoir lequel nous utilisons aujourd'hui, écrivez à privacy@agentcloud.agency.",
       },
       {
         q: "Comment fonctionnent les crédits ?",
@@ -720,7 +721,7 @@ viewAllLink: "Tout voir →",
       },
       {
         q: "Où sont stockées les données et êtes-vous conformes au RGPD ?",
-        a: "Les données sont chiffrées en transit et au repos chez des prestataires conformes au RGPD (Vercel, Supabase, Anthropic, Stripe) sous Clauses Contractuelles Types de l'UE. Révocation en un clic, export/suppression à tout moment et DPA via privacy@agentcloud.agency.",
+        a: "Les données sont chiffrées en transit, et les jetons d'intégration également au repos. L'hébergement, la base de données et les paiements (Vercel, Supabase, Stripe) fonctionnent sous Clauses Contractuelles Types de l'UE ; pour le traitement par IA, nous utilisons xKiro et le fournisseur du modèle, comme décrit dans la politique de confidentialité. Révocation en un clic, export/suppression à tout moment et DPA via privacy@agentcloud.agency.",
       },
     ],
   },
@@ -1694,7 +1695,7 @@ viewAllLink: "Tout voir →",
     piattaformaF2Title: "Intégré à tes outils",
     piattaformaF2Desc: "Shopify, Gmail, Calendar, Sheets, Slack, Notion, HubSpot — connexion en 2 minutes.",
     piattaformaF3Title: "Sans code, sécurisé",
-    piattaformaF3Desc: "Configuration guidée, tokens chiffrés, conforme RGPD. Aucune donnée pour l'entraînement.",
+    piattaformaF3Desc: "Configuration guidée, tokens chiffrés, conforme RGPD. Nous n'entraînons pas de modèles sur vos données.",
     agentiBadge: "Agents en action",
     agentiTitle: "Choisis l'agent, il fait le reste",
     agentiCta: "Rejoindre la liste",

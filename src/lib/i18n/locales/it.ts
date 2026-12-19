@@ -526,7 +526,7 @@ howItWorks: {
     ],
     metaTitle: "Sicurezza e privacy: come proteggiamo i tuoi dati | AgentCloud",
     metaDescription:
-      "Cifratura TLS e AES-256-GCM, dati separati per account, nessun addestramento sulle tue conversazioni, responsabili del trattamento elencati. Tutto spiegato.",
+      "Cifratura TLS e AES-256-GCM, dati separati per account, fornitori del trattamento elencati, nessun addestramento da parte nostra sulle tue chat. Tutto spiegato.",
     lead:
       "Questa pagina apre il cofano: cosa proteggiamo, come lo facciamo e cosa puoi fare tu. I dettagli legali completi sono nell'informativa privacy — qui li spieghiamo in modo semplice.",
     deepTitle: "Come proteggiamo i tuoi dati",
@@ -552,8 +552,8 @@ howItWorks: {
         text: "Carta e credenziali di pagamento le raccolgono direttamente Stripe e PayPal. I nostri server ricevono solo un token, il circuito della carta e le ultime cifre: non vediamo né salviamo il numero completo.",
       },
       {
-        title: "Le tue conversazioni non addestrano modelli",
-        text: "Né noi né il fornitore del modello (Anthropic) usiamo i contenuti delle chat per addestrare modelli di intelligenza artificiale. Le conversazioni non vengono vendute e non sono usate per finalità pubblicitarie.",
+        title: "Non addestriamo modelli sulle tue chat",
+        text: "Non usiamo i contenuti delle chat per addestrare modelli di intelligenza artificiale, non li vendiamo e non li usiamo per pubblicità. Le risposte sono generate da modelli di terze parti tramite il servizio xKiro: cosa conservano lo spieghiamo nell'informativa privacy, sezione 6.",
       },
       {
         title: "GDPR: esporta, cancella, controlla",
@@ -568,14 +568,15 @@ howItWorks: {
       { name: "Stripe", role: "pagamenti e fatturazione" },
       { name: "PayPal", role: "pagamenti e fatturazione" },
       { name: "Resend", role: "email transazionali (benvenuto, ricevute, avvisi)" },
-      { name: "Anthropic", role: "inferenza del modello AI" },
+      { name: "xKiro", role: "inoltro delle richieste ai modelli AI" },
+      { name: "Fornitore del modello AI", role: "generazione delle risposte (su richiesta ti diciamo quale)" },
       { name: "Google", role: "accesso con account Google e servizi collegati" },
       { name: "Vercel", role: "hosting e statistiche web aggregate" },
       { name: "Shopify, Slack, Notion, HubSpot…", role: "le integrazioni che colleghi tu" },
     ],
     transfersTitle: "Dati fuori dall'Europa",
     transfersText:
-      "Alcuni fornitori si trovano fuori dallo Spazio Economico Europeo (Vercel, Supabase, Anthropic e Stripe negli Stati Uniti). Per i trasferimenti ci basiamo sulle Clausole Contrattuali Standard della Commissione europea e, dove applicabile, sulla certificazione EU-US Data Privacy Framework, insieme alla cifratura in transito e a riposo.",
+      "Alcuni fornitori si trovano fuori dallo Spazio Economico Europeo: Vercel, Supabase e Stripe negli Stati Uniti e, per l'elaborazione AI, xKiro e i fornitori dei modelli, che possono trovarsi in altri paesi. Per i trasferimenti ci basiamo, dove il fornitore le offre, sulle Clausole Contrattuali Standard della Commissione europea o sulla certificazione EU-US Data Privacy Framework, insieme alla cifratura in transito.",
     faqTitle: "Domande frequenti sulla sicurezza",
     faq: [
       {
@@ -584,7 +585,7 @@ howItWorks: {
       },
       {
         q: "Usate i miei dati per allenare l'IA?",
-        a: "No. Né noi né Anthropic usiamo i contenuti delle conversazioni per addestrare modelli. I dati non vengono venduti né usati per pubblicità.",
+        a: "Noi no: non usiamo i contenuti delle conversazioni per addestrare modelli, non li vendiamo e non li usiamo per pubblicità. Le risposte sono generate da modelli di terze parti tramite xKiro, che secondo la sua informativa non conserva i contenuti nel funzionamento normale. I dettagli sono nell'informativa privacy.",
       },
       {
         q: "Dove sono conservati i miei dati?",
@@ -729,7 +730,7 @@ previewMeta: "{count} agenti • {cats} categorie • da {price}/mese",
       },
       {
         q: "Quale modello AI viene usato?",
-        a: "Gli agenti utilizzano i modelli Claude di Anthropic. I tuoi prompt e i dati aziendali non vengono usati per addestrare modelli pubblici.",
+        a: "Gli agenti usano modelli linguistici di terze parti, a cui accediamo tramite il servizio xKiro. Il modello può cambiare nel tempo: se ti serve sapere quale usiamo oggi, scrivi a privacy@agentcloud.agency.",
       },
       {
         q: "Come funzionano i crediti?",
@@ -759,7 +760,7 @@ previewMeta: "{count} agenti • {cats} categorie • da {price}/mese",
       },
       {
         q: "Dove vengono conservati i dati e siete conformi al GDPR?",
-        a: "I dati sono cifrati in transito e a riposo su provider conformi al GDPR (Vercel, Supabase, Anthropic, Stripe) con Clausole Contrattuali Standard UE. Le connessioni sono revocabili in un click, puoi esportare o eliminare tutto dalle impostazioni e richiedere il DPA a privacy@agentcloud.agency.",
+        a: "I dati sono cifrati in transito e i token delle integrazioni anche a riposo. Hosting, database e pagamenti (Vercel, Supabase, Stripe) operano con le Clausole Contrattuali Standard UE; per l'elaborazione AI usiamo xKiro e il fornitore del modello, come descritto nell'informativa privacy. Le connessioni sono revocabili in un click, puoi esportare o eliminare tutto dalle impostazioni e richiedere il DPA a privacy@agentcloud.agency.",
       },
     ],
   },
@@ -1751,7 +1752,7 @@ chat: {
     piattaformaF2Title: "Integrato ai tuoi tool",
     piattaformaF2Desc: "Shopify, Gmail, Calendar, Sheets, Slack, Notion, HubSpot — colleghi in 2 minuti.",
     piattaformaF3Title: "Senza codice, sicuro",
-    piattaformaF3Desc: "Setup guidato, token cifrati, GDPR-ready. Nessun dato per training.",
+    piattaformaF3Desc: "Setup guidato, token cifrati, GDPR-ready. Non addestriamo modelli sui tuoi dati.",
     agentiBadge: "Agenti in azione",
     agentiTitle: "Scegli l’agente, lui fa il resto",
     agentiCta: "Entra nella lista",
