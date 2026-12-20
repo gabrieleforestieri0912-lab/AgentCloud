@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { handleAgentFront } from "./agent-front";
 import { isPublicPath } from "@/lib/public-paths";
+import { isDesktopAppUserAgent } from "@/lib/desktop-app";
 import { DEFAULT_LOCALE, detectLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/constants";
 import { ensureAdminRole } from "@/lib/admin-access";
 import { ONBOARDING_DEFER_COOKIE } from "@/lib/onboarding/constants";
@@ -186,6 +187,16 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
       if (resolved.user && (pathname === "/" || pathname === "/signup")) {
         const url = request.nextUrl.clone();
         url.pathname = "/dashboard";
+        url.search = "";
+        url.hash = "";
+        const redirectRes = NextResponse.redirect(url);
+        return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
+      }
+      // App desktop: niente landing dentro il programma. Chi non è ancora
+      // entrato va dritto all'accesso (chi è entrato è già andato in dashboard).
+      if (pathname === "/" && isDesktopAppUserAgent(request.headers.get("user-agent"))) {
+        const url = request.nextUrl.clone();
+        url.pathname = "/login";
         url.search = "";
         url.hash = "";
         const redirectRes = NextResponse.redirect(url);

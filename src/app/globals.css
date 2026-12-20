@@ -2794,3 +2794,17 @@ html.light .landing-page :is(input, textarea):focus {
 @keyframes cc-chip { from { opacity: 0; transform: translateY(3px) scale(.96); } to { opacity: 1; transform: none; } }
 .cc-chip { animation: cc-chip .22s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .cc-chip { animation: none; } }
+
+/* App desktop: pagine di accesso essenziali, solo il form al centro con il
+   logo sopra (la parte promozionale serve sul sito, non nel programma). */
+html[data-desktop-app] .auth-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-desktop-app] .auth-shell-aside {
+  display: none;
+}
+html[data-desktop-app] .auth-shell-logo {
+  display: flex;
+  justify-content: center;
+  padding-top: 2.5rem;
+}

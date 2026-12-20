@@ -24,10 +24,12 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
     </Link>
   );
   return (
-    <main className="grid min-h-dvh bg-[#f7f9fc] text-[#1c2333] [color-scheme:light] lg:grid-cols-2">
+    // Nell'app desktop (html[data-desktop-app], vedi layout e globals.css)
+    // la parte promozionale sparisce: solo il form al centro, col logo sopra.
+    <main className="auth-shell grid min-h-dvh bg-[#f7f9fc] text-[#1c2333] [color-scheme:light] lg:grid-cols-2">
       <AuthAside logo={logo} />
       <div className="flex flex-col px-5 pb-10 pt-6 lg:pt-0">
-        <div className="lg:hidden">{logo}</div>
+        <div className="auth-shell-logo lg:hidden">{logo}</div>
         <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center py-10">
           {children}
         </div>
@@ -39,7 +41,7 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
 function AuthAside({ logo }: { logo: React.ReactNode }) {
   const { dict } = useLanguage();
   return (
-    <aside className="relative hidden flex-col border-r border-[#e3e9f2] bg-[#ffffff] px-10 py-6 lg:flex xl:px-16">
+    <aside className="auth-shell-aside relative hidden flex-col border-r border-[#e3e9f2] bg-[#ffffff] px-10 py-6 lg:flex xl:px-16">
       <div>{logo}</div>
       <div className="flex max-w-[34rem] flex-1 flex-col justify-center py-12">
         <h2 className="text-[44px] font-bold leading-[1.15] tracking-tight text-[#0f1623] xl:text-[52px]">

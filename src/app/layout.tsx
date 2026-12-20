@@ -21,6 +21,8 @@ import {
   localeDirection,
 } from "@/lib/i18n/constants";
 import { getSiteUrl } from "@/lib/site-url";
+import { headers } from "next/headers";
+import { isDesktopAppUserAgent } from "@/lib/desktop-app";
 import HashRedirect from "@/components/HashRedirect";
 import Analytics from "@/components/Analytics";
 import { SUPPORT_EMAIL } from "@/lib/email-config";
@@ -310,6 +312,7 @@ export default async function RootLayout({
  children: React.ReactNode;
 }>) {
  const locale = await getLocale();
+ const desktopApp = isDesktopAppUserAgent((await headers()).get("user-agent"));
  const structuredData = jsonLd(locale);
  // In produzione il dominio c'è sempre: www.agentcloud.agency può essere
  // servito da un progetto Vercel senza la variabile, e Plausible spariva.
@@ -327,6 +330,9 @@ export default async function RootLayout({
  lang={locale}
  dir={localeDirection(locale)}
  data-scroll-behavior="smooth"
+ // App desktop: alcune pagine (accesso) si mostrano in versione
+ // essenziale, senza la parte promozionale (vedi globals.css).
+ data-desktop-app={desktopApp ? "" : undefined}
  suppressHydrationWarning
  className={FONT_VARIABLES}
  >
