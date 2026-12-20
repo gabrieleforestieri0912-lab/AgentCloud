@@ -13,13 +13,28 @@ const PAGES = {
   "/done": "<!doctype html><title>Done</title><p>ok</p>",
 };
 
+/** Ordine delle cartelle macOS: prima quella nativa per questo processore. */
+function macPreference(dir) {
+  const native = process.arch === "arm64" ? "mac-arm64" : "mac";
+  if (dir === native) return 0;
+  if (dir === "mac-universal") return 1;
+  return 2;
+}
+
 function findExecutable() {
   if (process.argv[2]) return process.argv[2];
   const dist = path.join(__dirname, "..", "dist");
   const candidates = [
     "linux-unpacked/agentcloud-desktop",
     "win-unpacked/AgentCloud.exe",
-    ...fs.readdirSync(dist).filter((d) => d.startsWith("mac")).map((d) => `${d}/AgentCloud.app/Contents/MacOS/AgentCloud`),
+    // Con più architetture electron-builder crea dist/mac (Intel) e
+    // dist/mac-arm64: si prova quella del processore del runner, perché
+    // l'altra non parte senza Rosetta.
+    ...fs
+      .readdirSync(dist)
+      .filter((d) => d.startsWith("mac"))
+      .sort((a, b) => macPreference(a) - macPreference(b))
+      .map((d) => `${d}/AgentCloud.app/Contents/MacOS/AgentCloud`),
   ].map((p) => path.join(dist, p));
   const found = candidates.find((p) => fs.existsSync(p));
   if (!found) throw new Error(`Packaged app not found in ${dist}`);
