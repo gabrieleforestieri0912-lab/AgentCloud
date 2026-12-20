@@ -193,6 +193,7 @@ import {
  shouldAutoCompact,
 } from "./chat/context-compaction";
 import type { ContextSnapshot } from "@/lib/llm/context-window";
+import { capCompactMessages } from "@/lib/chat/compaction";
 import { EVENTS, trackOnce } from "@/lib/analytics";
 import { instructionsFromConversation } from "@/lib/agents/schedule-draft";
 
@@ -1221,7 +1222,7 @@ export default function ChatInterface({
  */
  async function compactConversation(
  convId: string,
- { manual, excludeId }: { manual: boolean; excludeId?: string },
+ { manual, excludeId, signal }: { manual: boolean; excludeId?: string; signal?: AbortSignal },
  ): Promise<LocalMessage[] | null> {
  const conv = conversationsRef.current.find((c) => c.id === convId);
  if (!conv || compactingRef.current.has(convId)) return null;
@@ -1236,11 +1237,12 @@ export default function ChatInterface({
  try {
  const res = await fetch("/api/chat/compact", {
  method: "POST",
+ signal,
  headers: { "Content-Type": "application/json" },
  body: JSON.stringify(
  withEphemeralFlag(
  {
- messages: plan.toSummarize.map((m) => ({ role: m.role, content: m.content })),
+ messages: capCompactMessages(plan.toSummarize.map((m) => ({ role: m.role, content: m.content }))),
  previousSummary: plan.previousSummary ?? undefined,
  },
  isEphemeralConversation(conv),
@@ -1269,7 +1271,8 @@ export default function ChatInterface({
  setSlashNotice(null);
  return next;
  } catch {
- setSlashNotice(toolsCopy.context.failed);
+ // Stop dell'utente: nessun avviso, il messaggio non parte.
+ setSlashNotice(stopRequested.current.has(convId) ? null : toolsCopy.context.failed);
  return null;
  } finally {
  compactingRef.current.delete(convId);
@@ -2963,10 +2966,23 @@ export default function ChatInterface({
  // messaggi vecchi diventano un riepilogo prima dell'invio.
  const convBefore = conversationsRef.current.find((c) => c.id === convId);
  const beforeMessages = convBefore?.messages.filter((m) => m.id !== userMsg.id) ?? [];
- const compactedMessages =
- convBefore && shouldAutoCompact(contextUsage(beforeMessages, convBefore.context, apiText), convBefore.context)
- ? await compactConversation(convId, { manual: false, excludeId: userMsg.id })
- : null;
+ let compactedMessages: LocalMessage[] | null = null;
+ if (convBefore && shouldAutoCompact(contextUsage(beforeMessages, convBefore.context, apiText), convBefore.context)) {
+ // Stop ferma anche il riepilogo; oltre 45 secondi si invia la chat intera.
+ const compactAbort = new AbortController();
+ abortControllers.current.set(convId, compactAbort);
+ const timer = setTimeout(() => compactAbort.abort(), 45_000);
+ try {
+ compactedMessages = await compactConversation(convId, {
+ manual: false,
+ excludeId: userMsg.id,
+ signal: compactAbort.signal,
+ });
+ } finally {
+ clearTimeout(timer);
+ }
+ if (stopRequested.current.has(convId)) throw new Error("stopped during compaction");
+ }
  // Le API ricevono il riepilogo (campo contextSummary) e i messaggi dopo
  // l'ultimo divisore di compattazione.
  const compactView = apiView(

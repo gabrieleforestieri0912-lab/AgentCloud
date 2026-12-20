@@ -71,7 +71,9 @@ import {
   shortTermEntryFromLlmMessage,
 } from "@/lib/memory/short-term";
 import { createLlmConversationSummarizer } from "@/lib/memory/summarizer";
-import { contextSnapshot } from "@/lib/llm/context-window";
+import { contextSnapshot, contextWindowFor } from "@/lib/llm/context-window";
+import { serverShortTermMemoryNeeded } from "@/lib/chat/compaction";
+import { estimateTokens } from "@/lib/memory/similarity";
 import { resolveMemoryConfig } from "@/lib/memory/config";
 import { ingestConversationMemory } from "@/lib/memory/ingest";
 import { buildMemoryBlock } from "@/lib/memory/prompt";
@@ -186,7 +188,6 @@ export async function POST(req: Request) {
   }
 
   const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId, createMode, contextSummary, clientCompaction } = body;
-  const fromChatCompaction = typeof contextSummary === "string" || clientCompaction === true;
   const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
     ? reasoningEffort
     : undefined;
@@ -606,7 +607,18 @@ export async function POST(req: Request) {
         // marcato come dato (non come istruzioni).
         let summaryBlock: string | null =
           typeof contextSummary === "string" ? buildConversationSummaryBlock(contextSummary.slice(0, 12_000)) : null;
-        if (!fromChatCompaction && memoryConfig.enabled && initialMessages.length > 0) {
+        // La chat compatta nel browser: la memoria del server si salta solo per
+        // chi ha una sessione, e torna come rete di sicurezza oltre il 90%.
+        const serverMemory = serverShortTermMemoryNeeded({
+          fromChatCompaction: typeof contextSummary === "string" || clientCompaction === true,
+          signedIn: userId !== "anonymous",
+          historyTokens: initialMessages.reduce(
+            (total, message) => total + estimateTokens(shortTermEntryFromLlmMessage(message).text),
+            0,
+          ),
+          window: contextWindowFor(config.model),
+        });
+        if (serverMemory && memoryConfig.enabled && initialMessages.length > 0) {
           const shortTerm = new ShortTermMemory({
             tokenThreshold: memoryConfig.shortTermTokenThreshold,
             summarizer: createLlmConversationSummarizer({ model: config.model }),
@@ -620,7 +632,12 @@ export async function POST(req: Request) {
                 .map((entry) => entry.payload as LLMMessage)
                 .filter(Boolean);
               conversationMessages = kept;
-              summaryBlock = buildConversationSummaryBlock(shortTerm.getSummary());
+              // Rete di sicurezza sopra un riepilogo del browser: si tengono entrambi.
+              summaryBlock = buildConversationSummaryBlock(
+                [typeof contextSummary === "string" ? contextSummary.slice(0, 12_000) : "", shortTerm.getSummary() ?? ""]
+                  .filter((part) => part.trim())
+                  .join("\n\n"),
+              );
               logAudit("memory_summarize", {
                 userId,
                 agent: agentId,

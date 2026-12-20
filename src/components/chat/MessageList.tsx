@@ -104,17 +104,17 @@ export default function MessageList({
  const contextCopy = chatToolsCopy(locale).context;
  const count = contextCopy.compactedCount.replace("{count}", String(msg.compactedCount ?? 0));
  return (
- <div key={msg.id} className="py-1" role="separator" aria-label={`${contextCopy.compacted} · ${count}`}>
+ <div key={msg.id} className="py-1">
  <details className="group/compact">
  <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
- <span className="h-px flex-1 surface-tint-soft" />
+ <span className="h-px flex-1 surface-tint-soft" aria-hidden="true" />
  <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-line surface-tint-hair px-3 py-1.5 text-xs">
  <span className="font-bold text-[var(--ink)]">{contextCopy.compacted}</span>
  <span className="text-[11px] font-medium text-[var(--ink-faint)]">{count}</span>
  <span className="text-[11px] font-medium text-[var(--ink-muted)] underline-offset-2 group-open/compact:hidden hover:underline">{contextCopy.showSummary}</span>
  <span className="hidden text-[11px] font-medium text-[var(--ink-muted)] underline-offset-2 group-open/compact:inline hover:underline">{contextCopy.hideSummary}</span>
  </span>
- <span className="h-px flex-1 surface-tint-soft" />
+ <span className="h-px flex-1 surface-tint-soft" aria-hidden="true" />
  </summary>
  <p className="mx-auto mt-2 max-w-2xl whitespace-pre-wrap rounded-xl border border-line surface-tint-hair px-4 py-3 text-[13px] leading-relaxed text-[var(--ink-muted)]">
  {msg.summary}
