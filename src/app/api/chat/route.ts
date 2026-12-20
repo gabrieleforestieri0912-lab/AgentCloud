@@ -26,6 +26,12 @@ import {
   withLanguageDirective,
 } from "@/lib/agents/language";
 import { getLLMProvider } from "@/lib/llm";
+import {
+  ASK_USER_DIRECTIVE,
+  ASK_USER_TOOL,
+  askUserErrorResults,
+  findAskUser,
+} from "@/lib/agents/ask-user";
 import { isReasoningEffort } from "@/lib/llm/reasoning";
 import type { LLMMessage, LLMResponse, LLMTool, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
@@ -165,6 +171,8 @@ export async function POST(req: Request) {
       localMcpTools,
       clientToolResults,
       approval,
+      // La pagina mostra la card delle domande (strumento `ask_user`).
+      askUser,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
       // "chat" (la chat vera, con o senza agente).
       surface,
@@ -221,6 +229,9 @@ export async function POST(req: Request) {
     const effectiveTenant = userId;
     // Sotto-agenti solo con un account (consumano crediti) e mai annidati.
     const subagentsOn = !isDemoSurface && subagents === true && !isSubagent && userId !== "anonymous";
+    // Domande all'utente (card con opzioni): solo dove la pagina sa mostrare
+    // la card; mai nella demo della home né nei sotto-agenti.
+    const askUserOn = askUser === true && !isDemoSurface && !isSubagent;
 
     // Sandbox (Vercel) della conversazione: solo chat web, abbonati attivi o
     // admin, mai in Ghost/demo, mai sul desktop (lì c'è il terminale del PC).
@@ -537,6 +548,7 @@ export async function POST(req: Request) {
         const subagentContext = buildSubagentContext(subagentsOn);
         if (subagentContext) systemPrompt = `${systemPrompt}\n\n${subagentContext}`;
         if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
+        if (askUserOn) systemPrompt = `${systemPrompt}\n\n${ASK_USER_DIRECTIVE}`;
         if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
 
         // Re-emette i delta di testo del provider una parola alla volta così
@@ -603,6 +615,7 @@ export async function POST(req: Request) {
           if (sandboxOn) {
             chatTools.push(...Object.values(SANDBOX_TOOL_DEFINITIONS));
           }
+          if (askUserOn) chatTools.push(ASK_USER_TOOL);
 
           // Sandbox: riaperta (e ricontrollata) a ogni strumento, così una
           // sandbox spenta nel frattempo passa di nuovo dai limiti (una accesa
@@ -668,6 +681,8 @@ export async function POST(req: Request) {
 
           let chatMessages = conversationMessages;
           let response: LLMResponse | null = null;
+          // Il turno si è chiuso con le domande all'utente (card `ask_user`).
+          let askedUser = false;
 
           // Ripresa dopo una conferma: il token firmato porta il batch di
           // tool_use approvato. Lo eseguiamo e iniettiamo
@@ -730,6 +745,24 @@ export async function POST(req: Request) {
 
             if (response.stopReason !== "tool_use" || response.toolUses.length === 0) {
               break;
+            }
+
+            // Domande all'utente: la card chiude il turno e le risposte
+            // arrivano come nuovo messaggio. Input non valido: errore al
+            // modello, che riprova al giro dopo.
+            const asked = askUserOn ? findAskUser(response.toolUses) : null;
+            if (asked?.questions) {
+              send({ type: "ask_user", questions: asked.questions });
+              askedUser = true;
+              break;
+            }
+            if (asked) {
+              chatMessages = [
+                ...chatMessages,
+                { role: "assistant", content: response.toolUses },
+                { role: "user", content: askUserErrorResults(response.toolUses) },
+              ];
+              continue;
             }
 
             // Scritture (es. su un file del repository GitHub): prima di
@@ -918,8 +951,9 @@ export async function POST(req: Request) {
                 ip: ip ?? undefined,
                 guestUsed: guestUsed === null ? null : guestUsed + 1,
               });
-          // Salva in cache esatta per agenti del marketplace.
-          if (agentId) {
+          // Salva in cache esatta per agenti del marketplace (non le domande:
+          // dalla cache tornerebbe il testo senza la card).
+          if (agentId && !askedUser) {
             try {
               const { getManifest } = await import("@/lib/core/manifest-registry");
               const manifest = getManifest(agentId);
