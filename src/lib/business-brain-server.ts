@@ -8,6 +8,7 @@
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { brainContextBlock } from "@/lib/business-brain";
+import { activeBusinessId } from "@/lib/businesses-server";
 
 export const DEFAULT_BRAIN_PROJECT = "default";
 
@@ -15,11 +16,13 @@ export async function businessBrainBlockForTenant(tenantId: string): Promise<str
   const db = createAdminClient();
   if (!db) return "";
   try {
+    // Il profilo dell'attività attiva (selettore dell'header), altrimenti "default".
+    const projectId = (await activeBusinessId(tenantId).catch(() => null)) ?? DEFAULT_BRAIN_PROJECT;
     const { data } = await db
       .from("business_brains")
       .select("*")
       .eq("tenant_id", tenantId)
-      .eq("project_id", DEFAULT_BRAIN_PROJECT)
+      .eq("project_id", projectId)
       .maybeSingle();
     if (!data) return "";
     const row = data as {

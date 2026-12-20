@@ -3,7 +3,6 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import {
  LayoutDashboard,
  MessageSquare,
@@ -20,6 +19,7 @@ import {
  Brain,
  Coins,
  Earth,
+ Home,
  PenLine,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -28,6 +28,7 @@ import AppHeader from "./AppHeader";
 import DashboardOnboarding from "./DashboardOnboarding";
 import { useLanguage } from "./LanguageProvider";
 import Dock, { type DockItem } from "./Dock";
+import BusinessSwitcher from "./dashboard/BusinessSwitcher";
 import { hydrateMissingPreferences } from "@/lib/preferences-sync";
 import { createCopy } from "@/lib/i18n/create";
 import { visitorsCopy } from "@/lib/i18n/visitors";
@@ -94,6 +95,7 @@ function ShellFrame({ children, email }: ShellProps) {
  const { dict, locale } = useLanguage();
  const ds = dict.dashboardShell;
  const createLabel = createCopy(locale).title;
+ const homeLabel = "Home";
  const visitorsLabel = visitorsCopy(locale).title;
 
  useEffect(() => {
@@ -168,19 +170,41 @@ function ShellFrame({ children, email }: ShellProps) {
  {showOnboarding && (
  <DashboardOnboarding onComplete={() => setShowOnboarding(false)} />
  )}
- <div className="pointer-events-none absolute left-4 top-3 z-header sm:left-6">
- <Link
- href="/"
- className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-line surface-glass-80 py-1 pe-3.5 ps-1 shadow-lg shadow-black/10 backdrop-blur-xl transition-opacity hover:opacity-90"
- aria-label="AgentCloud"
- >
- <span className="relative h-7 w-7 overflow-hidden rounded-full">
- <Image src="/agentcloud.png" alt="" fill className="object-cover" sizes="28px" />
- </span>
- <span className="text-sm font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
- </Link>
+ {/* In alto a sinistra: l'attività attiva (si cambia e si aggiunge da
+ qui) e le due destinazioni principali, Home e Crea. */}
+ <div className="pointer-events-none absolute left-4 top-3 z-header flex items-center gap-2 sm:left-6">
+ <div className="pointer-events-auto">
+ <BusinessSwitcher />
  </div>
- <AppHeader variant="dashboard" subtitle={email} />
+ <nav
+ aria-label={ds.navDashboard}
+ className="pointer-events-auto hidden items-center gap-1 rounded-full border border-line surface-glass-80 p-1 shadow-lg shadow-black/10 backdrop-blur-xl md:flex"
+ >
+ {[
+ { href: "/dashboard", label: homeLabel, Icon: Home },
+ { href: "/create", label: createLabel, Icon: PenLine },
+ ].map(({ href, label, Icon }) => (
+ <Link
+ key={href}
+ href={href}
+ aria-current={isActive(href) ? "page" : undefined}
+ className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
+ isActive(href)
+ ? "surface-tint-soft-hover text-[var(--ink)]"
+ : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+ }`}
+ >
+ <Icon size={15} aria-hidden="true" />
+ {label}
+ </Link>
+ ))}
+ </nav>
+ </div>
+ <AppHeader
+ variant="dashboard"
+ subtitle={email}
+ searchItems={groups.flat().map((i) => ({ href: i.href, label: i.label }))}
+ />
  {/* Spazio in fondo: il contenuto scorre sotto il dock senza restarne coperto. */}
  <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none surface-base pb-28 lg:pb-32">
  {children}

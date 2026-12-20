@@ -136,6 +136,7 @@ import {
  type Project,
 } from "@/lib/projects";
 import { getBrain, brainContextBlock, fetchBrain } from "@/lib/business-brain";
+import { readActiveBusinessLocal, writeActiveBusinessLocal } from "@/lib/businesses";
 import {
  formatAskUserAnswers,
  readAskUserQuestions,
@@ -1204,8 +1205,17 @@ export default function ChatInterface({
 
  // Business Brain dell'account: copia locale aggiornata all'apertura, così
  // la chat usa la versione salvata anche da un altro dispositivo.
+ // Profilo dell'attività attiva (selettore dell'header della dashboard):
+ // l'id arriva dal server, così vale anche quello scelto su un altro dispositivo.
  useEffect(() => {
- if (isAuthenticated) void fetchBrain("default");
+ if (!isAuthenticated) return;
+ void fetch("/api/businesses", { cache: "no-store" })
+ .then((res) => (res.ok ? res.json() : null))
+ .then((data: { activeId?: string | null } | null) => {
+ if (data?.activeId) writeActiveBusinessLocal(data.activeId);
+ return fetchBrain(readActiveBusinessLocal());
+ })
+ .catch(() => fetchBrain(readActiveBusinessLocal()));
  }, [isAuthenticated]);
 
  // ── Comandi "/" ───────────────────────────────────────────────────────
@@ -2907,9 +2917,9 @@ export default function ChatInterface({
  ? projectsRef.current.find((p) => p.id === convForSend.projectId)
  : undefined;
  const projBlock = projectContextBlock(projForSend);
- // Brain del progetto se c'è, altrimenti quello dell'account ("default").
+ // Brain del progetto se c'è, altrimenti quello dell'attività attiva.
  const brainBlock = brainContextBlock(
- (projForSend ? getBrain(projForSend.id) : null) ?? getBrain("default"),
+ (projForSend ? getBrain(projForSend.id) : null) ?? getBrain(readActiveBusinessLocal()),
  );
  const combined = [projBlock, brainBlock].filter(Boolean).join("\n\n");
  const apiText = combined ? `${combined}\n\n${baseText}` : baseText;

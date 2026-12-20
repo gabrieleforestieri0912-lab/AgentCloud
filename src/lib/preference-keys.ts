@@ -20,6 +20,8 @@ export const PREFERENCE_KEYS = [
   "agentcloud_assistant_tone",
   "agentcloud_assistant_reply_language",
   "agentcloud_assistant_confirm",
+  // Attività attiva (vedi businesses.ts): chat e agenti usano il suo profilo.
+  "agentcloud_active_business",
 ] as const;
 
 export type PreferenceKey = (typeof PREFERENCE_KEYS)[number];
