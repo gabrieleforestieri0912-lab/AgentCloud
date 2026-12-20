@@ -7,14 +7,11 @@
  */
 
 import {
-  getPlan,
-} from "@/lib/billing/pricing";
-import {
   SERVICES_LAUNCH_CONFIG,
   SHOPIFY_LAUNCH_CONFIG,
 } from "@/lib/agents/feature-flags";
 import { getBundleBySlug } from "@/lib/bundles";
-import { PLANS } from "@/lib/plans";
+import { tierFromPlanId } from "@/lib/billing/plan-change";
 import { DEFAULT_BASIC_AGENTS, parseBasicAgents } from "@/lib/billing/basic-agents";
 
 export type Vertical = "shopify" | "services";
@@ -149,20 +146,11 @@ export function resolveCheckoutAgents(info: CheckoutMetadata): CheckoutResolutio
  */
 function resolvePlanCheckout(info: CheckoutMetadata): CheckoutResolution | null {
   if (!info.planId || !info.vertical) return null;
-  // plan_id arriva come `${vertical}-${tier}` (es. "shopify-growth");
-  // getPlan si aspetta solo il tier.
-  const tier = info.planId.startsWith(`${info.vertical}-`)
-    ? info.planId.slice(info.vertical.length + 1)
-    : info.planId;
-  // I piani in vendita sulla pagina prezzi (Basic/Pro/Max = starter/growth/
-  // scale, `lib/plans.ts`) e quelli del vecchio catalogo token
-  // (`billing/pricing.ts`, solo starter/growth): basta che il tier esista
-  // in uno dei due. Il budget arriva dallo snapshot `tokens` dei metadata.
-  const plan =
-    getPlan(info.vertical, tier as "starter" | "growth") ??
-    PLANS.find((p) => p.id === tier) ??
-    null;
-  if (!plan) return null;
+  // plan_id arriva come `${vertical}-${tier}` (es. "shopify-growth"): il
+  // tier è uno dei piani della pagina prezzi (Basic/Pro/Max = starter/growth/
+  // scale, `lib/plans.ts`). Il budget arriva dallo snapshot `tokens`.
+  const tier = tierFromPlanId(info.planId);
+  if (!tier) return null;
 
   const launchConfig =
     info.vertical === "shopify" ? SHOPIFY_LAUNCH_CONFIG : SERVICES_LAUNCH_CONFIG;

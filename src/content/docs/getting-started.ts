@@ -1,7 +1,7 @@
 import type { DocPage } from "@/lib/docs";
-import { PRICING_TIERS } from "@/lib/billing/pricing";
+import { TRIAL } from "@/lib/plans";
+import { TRIAL_CREDITS } from "@/lib/billing/trial";
 
-const trialTier = PRICING_TIERS.find((p) => p.id === "trial");
 
 export const GETTING_STARTED_PAGES: DocPage[] = [
   {
@@ -283,7 +283,7 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: `The dedicated trial period provides full access to ${trialTier?.agentLimitDisplay || "5 active agents"} and ${trialTier?.tokenDisplay || "100.000 tokens"} to run workflows and test automation schedules.`,
+        text: `The ${TRIAL.days}-day free trial gives full access to every agent and ${TRIAL_CREDITS.toLocaleString("en-US")} credits (1 credit = 1 agent message) to run workflows and test automation schedules, with no card required.`,
       },
       {
         type: "callout",

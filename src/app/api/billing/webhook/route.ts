@@ -6,7 +6,7 @@ import {
 } from "@/lib/stripe/webhook-helpers";
 import { getOrCreateMeterItem, isOverageBillingEnabled } from "@/lib/stripe/overage";
 import { isExpiringSoon } from "@/lib/billing/subscription-notifications";
-import { getPlan } from "@/lib/billing/pricing";
+import { planTokens, tierFromPlanId } from "@/lib/billing/plan-change";
 import { buildPoolConfig } from "@/lib/billing/token-pool";
 
 /**
@@ -154,19 +154,8 @@ async function activateSubscription(
   // vince sul valore corrente del catalogo, così un piano venduto a 300k resta
   // a 300k anche se il catalogo cambia dopo. Senza metadata si usa il
   // catalogo; senza niente, l'allowance di default.
-  const catalogTokens =
-    resolution.planId && resolution.vertical
-      ? (() => {
-          const tier = resolution.planId.startsWith(`${resolution.vertical}-`)
-            ? resolution.planId.slice(resolution.vertical.length + 1)
-            : resolution.planId;
-          const plan = getPlan(
-            resolution.vertical,
-            tier as "starter" | "growth",
-          );
-          return plan?.tokens ?? null;
-        })()
-      : null;
+  const catalogTier = tierFromPlanId(resolution.planId);
+  const catalogTokens = catalogTier ? planTokens(catalogTier) : null;
 
   const pool = buildPoolConfig({
     // Un pool = un abbonamento Stripe: gli agenti dello stesso piano

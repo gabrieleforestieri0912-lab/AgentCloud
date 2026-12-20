@@ -40,7 +40,7 @@ import DashboardSections, {
  type DashboardCustomizeLabels,
 } from "@/components/DashboardSections";
 import { getTokenPoolsForUser, type TokenPool } from "@/lib/billing/token-pool";
-import { getPlan } from "@/lib/billing/pricing";
+import { planByTier, tierFromPlanId } from "@/lib/billing/plan-change";
 import { formatTokens } from "@/lib/format-tokens";
 import { readPreferences } from "@/lib/user-preferences";
 import {
@@ -50,21 +50,14 @@ import {
 import type { ReactNode } from "react";
 
 /**
- * Nome leggibile del piano di un pool ("Growth", "Starter"…).
+ * Nome leggibile del piano di un pool ("Basic", "Pro", "Max").
  * Il pool sa solo il plan_id grezzo ("shopify-growth"): il nome vero viene
- * dal catalogo dei piani.
+ * dai piani della pagina prezzi (lib/plans.ts).
  */
 function poolPlanLabel(pool: Pick<TokenPool, "planId" | "vertical">): string {
  if (!pool.planId) return "—";
- if (!pool.vertical) return pool.planId;
- const tier = pool.planId.startsWith(`${pool.vertical}-`)
- ? pool.planId.slice(pool.vertical.length + 1)
- : pool.planId;
- const plan = getPlan(
- pool.vertical as "shopify" | "services",
- tier as "starter" | "growth",
- );
- return plan?.name ?? pool.planId;
+ const tier = tierFromPlanId(pool.planId);
+ return tier ? planByTier(tier).name : pool.planId;
 }
 
 type InstalledAgent = {
