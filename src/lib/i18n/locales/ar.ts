@@ -107,7 +107,7 @@ const ar: DeepPartial<Dictionary> = {
     subtitle:
       "تحدث مع وكلائك من الحاسوب أو الهاتف أو الطرفية أو مباشرة من المتصفح. نفس الجلسة، نفس الوكلاء، في كل مكان.",
     desktopTitle: "تطبيق سطح المكتب",
-    desktopDesc: "محادثة كاملة على macOS وWindows وLinux، مثل Claude Desktop.",
+    desktopDesc: "محادثة كاملة على macOS وWindows وLinux.",
     desktopCta: "تنزيل نسخة سطح المكتب",
     mobileTitle: "تطبيق الجوال",
     mobileDesc: "وكلاؤك معك دائماً على iOS وAndroid.",

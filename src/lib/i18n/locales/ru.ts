@@ -104,7 +104,7 @@ const ru: DeepPartial<Dictionary> = {
     subtitle:
       "Общайтесь с агентами с компьютера, телефона, терминала или прямо в браузере. Тот же сеанс, те же агенты — везде.",
     desktopTitle: "Приложение для компьютера",
-    desktopDesc: "Полный чат на macOS, Windows и Linux, как Claude Desktop.",
+    desktopDesc: "Полный чат на macOS, Windows и Linux.",
     desktopCta: "Скачать для компьютера",
     mobileTitle: "Мобильное приложение",
     mobileDesc: "Агенты всегда с вами на iOS и Android.",

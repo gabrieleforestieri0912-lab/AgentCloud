@@ -32,6 +32,20 @@ export type InstallStep = {
   code?: string;
 };
 
+/**
+ * Sito o app: una riga per argomento, con cosa succede da una parte e
+ * dall'altra. Solo capacità che esistono davvero nel client (vedi
+ * `desktop/README.md`): niente funzioni promesse e non costruite.
+ */
+export type ClientComparison = {
+  title: string;
+  subtitle: string;
+  webLabel: string;
+  clientLabel: string;
+  rows: { topic: string; web: string; client: string }[];
+  note: string;
+};
+
 export type ClientPageContent = {
   metaTitle: string;
   metaDescription: string;
@@ -48,6 +62,8 @@ export type ClientPageContent = {
   installTitle: string;
   installNote: string;
   installSteps: InstallStep[];
+  /** Confronto sito / client (solo desktop): perché scaricarlo. */
+  comparison?: ClientComparison;
   featuresTitle: string;
   features: { title: string; text: string }[];
   ctaTitle: string;
@@ -153,41 +169,74 @@ const extensionIt: ClientPageContent = {
 };
 
 const desktopIt: ClientPageContent = {
-  metaTitle: "App desktop AgentCloud: in arrivo",
+  metaTitle: "App desktop AgentCloud: perché scaricarla",
   metaDescription:
-    "L'app desktop di AgentCloud è in arrivo su macOS, Windows e Linux: chat in una finestra dedicata, notifiche di sistema e sessione persistente.",
+    "Con l'app desktop di AgentCloud l'agente lavora anche sul tuo computer: cartelle e terminale del PC, un browser tutto suo, server MCP locali e chiavi cifrate. In arrivo su macOS, Windows e Linux.",
   badge: "Desktop",
-  titleA: "Gli agenti in una",
-  titleB: "finestra dedicata",
+  titleA: "Il tuo team AI",
+  titleB: "dentro il tuo computer",
   subtitle:
-    "La chat completa su macOS, Windows e Linux, con notifiche di sistema: la comodità del browser senza le sue distrazioni.",
+    "Sul sito l'agente lavora nel cloud con i file che gli carichi. Con l'app desktop lavora anche sul tuo computer: apre le tue cartelle, usa il tuo terminale e naviga per te, chiedendoti il permesso.",
   available: false,
   statusLabel: "In arrivo",
   statusNote:
-    "In sviluppo: finché la build non è firmata non pubblichiamo nessun download. Qui trovi come arriverà.",
+    "In sviluppo: finché la build non è firmata non pubblichiamo nessun download. Intanto tutto il resto lo usi già dal sito, con lo stesso account.",
   backLabel: "App ed estensioni",
+  comparison: {
+    title: "Sito o app desktop: cosa cambia",
+    subtitle: "Stesso account, stessi agenti e stessa cronologia. Cambia dove l'agente può lavorare.",
+    webLabel: "Sul sito",
+    clientLabel: "Nell'app desktop",
+    rows: [
+      {
+        topic: "File e computer",
+        web: "Carichi i file a mano nella chat. Con un piano, i comandi girano in una macchina Linux nel cloud.",
+        client: "Colleghi una cartella del tuo computer: l'agente legge, cerca e modifica i file, e ogni modifica aspetta il tuo ok. Il terminale è quello del tuo PC.",
+      },
+      {
+        topic: "Come lavora l'agente",
+        web: "Chat, file e siti generati, progetti e automazioni programmate.",
+        client: "In più lavora sul tuo computer con tre livelli di autonomia: ti chiede tutto, modifica da solo i file o fa tutto in automatico. Nelle cartelle con git usa una copia separata che tu applichi o scarti.",
+      },
+      {
+        topic: "Strumenti collegati",
+        web: "Connettori online come Gmail, Shopify e Notion, più competenze e plugin.",
+        client: "In più i server MCP che girano sul tuo PC e le tue chiavi API, cifrate nel portachiavi del sistema e mai mostrate all'AI.",
+      },
+      {
+        topic: "Navigazione sul web",
+        web: "L'agente cerca e legge le pagine dal server, ma non apre siti al posto tuo.",
+        client: "Un browser integrato, separato dal tuo: l'agente apre siti e compila pagine, e chiede il permesso per siti nuovi, banche e azioni importanti.",
+      },
+      {
+        topic: "Quando conviene il sito",
+        web: "Nessuna installazione, da qualsiasi computer, e link alle chat da condividere. Le automazioni programmate girano nel cloud anche a PC spento.",
+        client: "Una finestra tutta per l'agente e l'accesso che resta attivo. Il lavoro sul computer si ferma quando chiudi l'app.",
+      },
+    ],
+    note: "Non devi scegliere: sito e app funzionano insieme, con lo stesso account.",
+  },
   installTitle: "Come si installerà",
-  installNote:
-    "Dai canali ufficiali e con aggiornamenti automatici: nessun archivio da estrarre a mano.",
+  installNote: "Con un download ufficiale da questa pagina, appena la build sarà firmata.",
   installSteps: [
     { label: "Scarica il pacchetto per il tuo sistema", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
     { label: "Linux", code: "Linux — .AppImage, .deb" },
     { label: "Accedi con lo stesso account e ritrovi i tuoi agenti" },
   ],
-  featuresTitle: "Cosa saprà fare",
+  featuresTitle: "Cosa fa l'app",
   features: [
     {
-      title: "Notifiche di sistema",
-      text: "Ti avvisa quando un agente finisce un task o aspetta la tua approvazione.",
+      title: "Le cartelle del tuo computer",
+      text: "L'agente lavora sui tuoi file senza che tu li carichi. File riservati come .env e chiavi private restano fuori.",
     },
     {
-      title: "Resti connesso",
-      text: "Tra un avvio e l'altro la sessione resta attiva: riapri e trovi la conversazione.",
+      title: "Il terminale del tuo PC",
+      text: "Fino a 8 terminali veri, che usate tu e l'agente insieme.",
     },
     {
-      title: "Finestra dedicata",
-      text: "Niente tab da chiudere per sbaglio: l'agente ha il suo spazio sullo schermo.",
+      title: "Permessi chiari",
+      text: "Approvi ogni azione importante, oppure decidi tu cosa l'agente può fare da solo e cosa mai.",
     },
     {
       title: "Stessa piattaforma",
@@ -196,7 +245,7 @@ const desktopIt: ClientPageContent = {
   ],
   ctaTitle: "Vuoi essere tra i primi?",
   ctaText:
-    "Puoi già lavorare con gli stessi agenti dal sito e dalla CLI, con lo stesso account.",
+    "Intanto puoi lavorare con gli stessi agenti dal sito, con lo stesso account.",
   ctaLabel: "Scrivici",
 };
 
@@ -298,51 +347,84 @@ const extensionEn: ClientPageContent = {
 };
 
 const desktopEn: ClientPageContent = {
-  metaTitle: "AgentCloud desktop app: coming soon",
+  metaTitle: "AgentCloud desktop app: why download it",
   metaDescription:
-    "The AgentCloud desktop app is coming to macOS, Windows and Linux: chat in a dedicated window, system notifications and a persistent session.",
+    "With the AgentCloud desktop app the agent also works on your computer: your folders and terminal, a browser of its own, local MCP servers and encrypted keys. Coming to macOS, Windows and Linux.",
   badge: "Desktop",
-  titleA: "Your agents in a",
-  titleB: "dedicated window",
+  titleA: "Your AI team",
+  titleB: "inside your computer",
   subtitle:
-    "The full chat on macOS, Windows and Linux, with system notifications: the convenience of the browser without its distractions.",
+    "On the website the agent works in the cloud with the files you upload. With the desktop app it also works on your computer: it opens your folders, uses your terminal and browses for you, asking your permission.",
   available: false,
   statusLabel: "Coming soon",
   statusNote:
-    "In development: until the build is signed we will not publish a download. Here is how it will arrive.",
+    "In development: we won't publish any download until the build is signed. Meanwhile you can already use everything else on the website, with the same account.",
   backLabel: "Apps & extensions",
+  comparison: {
+    title: "Website or desktop app: what changes",
+    subtitle: "Same account, same agents and same history. What changes is where the agent can work.",
+    webLabel: "On the website",
+    clientLabel: "In the desktop app",
+    rows: [
+      {
+        topic: "Files and computer",
+        web: "You upload files to the chat by hand. With a plan, commands run on a Linux machine in the cloud.",
+        client: "You connect a folder on your computer: the agent reads, searches and edits the files, and every change waits for your OK. The terminal is your PC's own.",
+      },
+      {
+        topic: "How the agent works",
+        web: "Chat, generated files and websites, projects and scheduled automations.",
+        client: "It also works on your computer with three levels of autonomy: it asks about everything, edits files on its own, or does everything automatically. In git folders it uses a separate copy you apply or discard.",
+      },
+      {
+        topic: "Connected tools",
+        web: "Online connectors like Gmail, Shopify and Notion, plus skills and plugins.",
+        client: "Also MCP servers running on your PC and your API keys, encrypted in the system keychain and never shown to the AI.",
+      },
+      {
+        topic: "Browsing the web",
+        web: "The agent searches and reads pages from the server, but doesn't open websites for you.",
+        client: "A built-in browser, separate from yours: the agent opens websites and fills in pages, and asks permission for new sites, banks and important actions.",
+      },
+      {
+        topic: "When the website is better",
+        web: "Nothing to install, from any computer, and chat links to share. Scheduled automations run in the cloud even with your PC off.",
+        client: "A window just for the agent and a session that stays signed in. Work on your computer stops when you close the app.",
+      },
+    ],
+    note: "You don't have to choose: the website and the app work together, with the same account.",
+  },
   installTitle: "How it will install",
-  installNote:
-    "From the official channels, with automatic updates: no archive to unpack by hand.",
+  installNote: "With an official download from this page, as soon as the build is signed.",
   installSteps: [
     { label: "Download the package for your system", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
     { label: "Linux", code: "Linux — .AppImage, .deb" },
-    { label: "Sign in with the same account and your agents are there" },
+    { label: "Sign in with the same account and find your agents" },
   ],
-  featuresTitle: "What it will do",
+  featuresTitle: "What the app does",
   features: [
     {
-      title: "System notifications",
-      text: "It tells you when an agent finishes a task or is waiting for your approval.",
+      title: "Your computer's folders",
+      text: "The agent works on your files without you uploading them. Sensitive files like .env and private keys stay off limits.",
     },
     {
-      title: "You stay signed in",
-      text: "The session survives restarts: reopen the app and your conversation is there.",
+      title: "Your PC's terminal",
+      text: "Up to 8 real terminals that you and the agent use together.",
     },
     {
-      title: "A dedicated window",
-      text: "No tab to close by mistake: your agent gets its own space on screen.",
+      title: "Clear permissions",
+      text: "Approve every important action, or decide yourself what the agent may do on its own and what never.",
     },
     {
       title: "Same platform",
-      text: "Same agents, same integrations and the same history you see on the website.",
+      text: "Same agents, same integrations and same history you see on the website.",
     },
   ],
   ctaTitle: "Want to be among the first?",
   ctaText:
-    "You can already work with the same agents from the website and the CLI, with the same account.",
-  ctaLabel: "Get in touch",
+    "Meanwhile you can work with the same agents on the website, with the same account.",
+  ctaLabel: "Contact us",
 };
 
 // ─── Español ─────────────────────────────────────────────────────────────────
@@ -443,50 +525,83 @@ const extensionEs: ClientPageContent = {
 };
 
 const desktopEs: ClientPageContent = {
-  metaTitle: "App de escritorio de AgentCloud: muy pronto",
+  metaTitle: "App de escritorio AgentCloud: por qué descargarla",
   metaDescription:
-    "La app de escritorio de AgentCloud llega a macOS, Windows y Linux: chat en una ventana propia, notificaciones del sistema y sesión persistente.",
+    "Con la app de escritorio de AgentCloud el agente también trabaja en tu ordenador: tus carpetas y tu terminal, un navegador propio, servidores MCP locales y claves cifradas. Pronto en macOS, Windows y Linux.",
   badge: "Escritorio",
-  titleA: "Tus agentes en una",
-  titleB: "ventana propia",
+  titleA: "Tu equipo de IA",
+  titleB: "dentro de tu ordenador",
   subtitle:
-    "El chat completo en macOS, Windows y Linux, con notificaciones del sistema: la comodidad del navegador sin sus distracciones.",
+    "En la web el agente trabaja en la nube con los archivos que le subes. Con la app de escritorio también trabaja en tu ordenador: abre tus carpetas, usa tu terminal y navega por ti, pidiéndote permiso.",
   available: false,
-  statusLabel: "Muy pronto",
+  statusLabel: "Próximamente",
   statusNote:
-    "En desarrollo: hasta que la build esté firmada no publicaremos ninguna descarga. Aquí tienes cómo llegará.",
+    "En desarrollo: no publicaremos ninguna descarga hasta que la versión esté firmada. Mientras tanto, todo lo demás ya lo usas desde la web, con la misma cuenta.",
   backLabel: "Apps y extensiones",
+  comparison: {
+    title: "Web o app de escritorio: qué cambia",
+    subtitle: "Misma cuenta, mismos agentes y mismo historial. Cambia dónde puede trabajar el agente.",
+    webLabel: "En la web",
+    clientLabel: "En la app de escritorio",
+    rows: [
+      {
+        topic: "Archivos y ordenador",
+        web: "Subes los archivos al chat a mano. Con un plan, los comandos se ejecutan en una máquina Linux en la nube.",
+        client: "Conectas una carpeta de tu ordenador: el agente lee, busca y modifica los archivos, y cada cambio espera tu visto bueno. El terminal es el de tu PC.",
+      },
+      {
+        topic: "Cómo trabaja el agente",
+        web: "Chat, archivos y webs generados, proyectos y automatizaciones programadas.",
+        client: "Además trabaja en tu ordenador con tres niveles de autonomía: te pregunta todo, modifica archivos por su cuenta o lo hace todo en automático. En carpetas con git usa una copia aparte que tú aplicas o descartas.",
+      },
+      {
+        topic: "Herramientas conectadas",
+        web: "Conectores online como Gmail, Shopify y Notion, más habilidades y plugins.",
+        client: "Además, servidores MCP que funcionan en tu PC y tus claves de API, cifradas en el llavero del sistema y nunca mostradas a la IA.",
+      },
+      {
+        topic: "Navegar por la web",
+        web: "El agente busca y lee páginas desde el servidor, pero no abre webs por ti.",
+        client: "Un navegador integrado, separado del tuyo: el agente abre webs y rellena páginas, y pide permiso para sitios nuevos, bancos y acciones importantes.",
+      },
+      {
+        topic: "Cuándo conviene la web",
+        web: "Nada que instalar, desde cualquier ordenador y con enlaces a los chats para compartir. Las automatizaciones programadas funcionan en la nube aunque tu PC esté apagado.",
+        client: "Una ventana solo para el agente y la sesión que sigue iniciada. El trabajo en el ordenador se detiene al cerrar la app.",
+      },
+    ],
+    note: "No tienes que elegir: la web y la app funcionan juntas, con la misma cuenta.",
+  },
   installTitle: "Cómo se instalará",
-  installNote:
-    "Desde los canales oficiales y con actualizaciones automáticas: ningún archivo que descomprimir a mano.",
+  installNote: "Con una descarga oficial desde esta página, en cuanto la versión esté firmada.",
   installSteps: [
     { label: "Descarga el paquete para tu sistema", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
     { label: "Linux", code: "Linux — .AppImage, .deb" },
-    { label: "Inicia sesión con la misma cuenta y tus agentes están ahí" },
+    { label: "Inicia sesión con la misma cuenta y encuentra tus agentes" },
   ],
-  featuresTitle: "Qué sabrá hacer",
+  featuresTitle: "Qué hace la app",
   features: [
     {
-      title: "Notificaciones del sistema",
-      text: "Te avisa cuando un agente termina una tarea o espera tu aprobación.",
+      title: "Las carpetas de tu ordenador",
+      text: "El agente trabaja con tus archivos sin que los subas. Archivos reservados como .env y claves privadas quedan fuera.",
     },
     {
-      title: "Sigues con la sesión abierta",
-      text: "La sesión sobrevive a los reinicios: vuelve a abrir y tu conversación está ahí.",
+      title: "El terminal de tu PC",
+      text: "Hasta 8 terminales reales que usáis tú y el agente juntos.",
     },
     {
-      title: "Ventana propia",
-      text: "Ninguna pestaña que cerrar por error: el agente tiene su espacio en pantalla.",
+      title: "Permisos claros",
+      text: "Apruebas cada acción importante, o decides tú qué puede hacer el agente solo y qué nunca.",
     },
     {
       title: "La misma plataforma",
-      text: "Mismos agentes, mismas integraciones y el mismo historial que ves en la web.",
+      text: "Los mismos agentes, integraciones e historial que ves en la web.",
     },
   ],
   ctaTitle: "¿Quieres estar entre los primeros?",
   ctaText:
-    "Ya puedes trabajar con los mismos agentes desde la web y la CLI, con la misma cuenta.",
+    "Mientras tanto puedes trabajar con los mismos agentes desde la web, con la misma cuenta.",
   ctaLabel: "Escríbenos",
 };
 
@@ -588,50 +703,83 @@ const extensionDe: ClientPageContent = {
 };
 
 const desktopDe: ClientPageContent = {
-  metaTitle: "AgentCloud Desktop-App: demnächst",
+  metaTitle: "AgentCloud Desktop-App: warum herunterladen",
   metaDescription:
-    "Die Desktop-App von AgentCloud kommt für macOS, Windows und Linux: Chat in einem eigenen Fenster, Systembenachrichtigungen und dauerhafte Sitzung.",
+    "Mit der AgentCloud Desktop-App arbeitet der Agent auch auf deinem Computer: deine Ordner und dein Terminal, ein eigener Browser, lokale MCP-Server und verschlüsselte Schlüssel. Bald für macOS, Windows und Linux.",
   badge: "Desktop",
-  titleA: "Deine Agenten in einem",
-  titleB: "eigenen Fenster",
+  titleA: "Dein KI-Team",
+  titleB: "auf deinem Computer",
   subtitle:
-    "Der vollständige Chat unter macOS, Windows und Linux, mit Systembenachrichtigungen: der Komfort des Browsers ohne dessen Ablenkungen.",
+    "Auf der Website arbeitet der Agent in der Cloud mit den Dateien, die du hochlädst. Mit der Desktop-App arbeitet er auch auf deinem Computer: Er öffnet deine Ordner, nutzt dein Terminal und surft für dich, immer mit deiner Erlaubnis.",
   available: false,
   statusLabel: "Demnächst",
   statusNote:
-    "In Entwicklung: solange der Build nicht signiert ist, veröffentlichen wir keinen Download. Hier steht, wie sie kommt.",
+    "In Entwicklung: Solange der Build nicht signiert ist, veröffentlichen wir keinen Download. Alles andere nutzt du schon jetzt auf der Website, mit demselben Konto.",
   backLabel: "Apps & Erweiterungen",
+  comparison: {
+    title: "Website oder Desktop-App: was sich ändert",
+    subtitle: "Gleiches Konto, gleiche Agenten, gleicher Verlauf. Es ändert sich, wo der Agent arbeiten kann.",
+    webLabel: "Auf der Website",
+    clientLabel: "In der Desktop-App",
+    rows: [
+      {
+        topic: "Dateien und Computer",
+        web: "Du lädst Dateien von Hand in den Chat. Mit einem Plan laufen Befehle auf einem Linux-Rechner in der Cloud.",
+        client: "Du verbindest einen Ordner deines Computers: Der Agent liest, durchsucht und bearbeitet die Dateien, und jede Änderung wartet auf dein OK. Das Terminal ist das deines PCs.",
+      },
+      {
+        topic: "Wie der Agent arbeitet",
+        web: "Chat, erstellte Dateien und Websites, Projekte und geplante Automationen.",
+        client: "Zusätzlich arbeitet er auf deinem Computer mit drei Autonomiestufen: Er fragt bei allem, bearbeitet Dateien selbst oder erledigt alles automatisch. In Git-Ordnern nutzt er eine separate Kopie, die du übernimmst oder verwirfst.",
+      },
+      {
+        topic: "Verbundene Tools",
+        web: "Online-Konnektoren wie Gmail, Shopify und Notion, dazu Skills und Plugins.",
+        client: "Zusätzlich MCP-Server, die auf deinem PC laufen, und deine API-Schlüssel, verschlüsselt im Schlüsselbund des Systems und nie für die KI sichtbar.",
+      },
+      {
+        topic: "Im Web surfen",
+        web: "Der Agent sucht und liest Seiten vom Server aus, öffnet aber keine Websites für dich.",
+        client: "Ein eingebauter Browser, getrennt von deinem: Der Agent öffnet Websites und füllt Seiten aus und fragt bei neuen Seiten, Banken und wichtigen Aktionen um Erlaubnis.",
+      },
+      {
+        topic: "Wann die Website besser ist",
+        web: "Nichts zu installieren, von jedem Computer aus, mit teilbaren Chat-Links. Geplante Automationen laufen in der Cloud, auch wenn dein PC aus ist.",
+        client: "Ein eigenes Fenster für den Agenten und eine Sitzung, die angemeldet bleibt. Die Arbeit am Computer stoppt, wenn du die App schließt.",
+      },
+    ],
+    note: "Du musst dich nicht entscheiden: Website und App arbeiten zusammen, mit demselben Konto.",
+  },
   installTitle: "So wird sie installiert",
-  installNote:
-    "Über die offiziellen Kanäle und mit automatischen Updates: kein Archiv, das man von Hand entpackt.",
+  installNote: "Mit einem offiziellen Download auf dieser Seite, sobald der Build signiert ist.",
   installSteps: [
     { label: "Lade das Paket für dein System herunter", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
     { label: "Linux", code: "Linux — .AppImage, .deb" },
-    { label: "Mit demselben Konto anmelden und deine Agenten sind da" },
+    { label: "Melde dich mit demselben Konto an und finde deine Agenten" },
   ],
-  featuresTitle: "Was sie können wird",
+  featuresTitle: "Was die App kann",
   features: [
     {
-      title: "Systembenachrichtigungen",
-      text: "Sie meldet sich, wenn ein Agent eine Aufgabe beendet hat oder auf deine Freigabe wartet.",
+      title: "Die Ordner deines Computers",
+      text: "Der Agent arbeitet mit deinen Dateien, ohne dass du sie hochlädst. Vertrauliche Dateien wie .env und private Schlüssel bleiben außen vor.",
     },
     {
-      title: "Angemeldet bleiben",
-      text: "Die Sitzung übersteht Neustarts: App öffnen und das Gespräch ist da.",
+      title: "Das Terminal deines PCs",
+      text: "Bis zu 8 echte Terminals, die du und der Agent gemeinsam nutzt.",
     },
     {
-      title: "Eigenes Fenster",
-      text: "Kein Tab, den man aus Versehen schließt: der Agent hat seinen Platz auf dem Bildschirm.",
+      title: "Klare Berechtigungen",
+      text: "Du gibst jede wichtige Aktion frei oder legst selbst fest, was der Agent allein darf und was nie.",
     },
     {
       title: "Gleiche Plattform",
-      text: "Gleiche Agenten, gleiche Integrationen und derselbe Verlauf wie auf der Website.",
+      text: "Gleiche Agenten, gleiche Integrationen und gleicher Verlauf wie auf der Website.",
     },
   ],
   ctaTitle: "Willst du zu den Ersten gehören?",
   ctaText:
-    "Du kannst schon heute über Website und CLI mit denselben Agenten arbeiten – mit demselben Konto.",
+    "Bis dahin arbeitest du mit denselben Agenten auf der Website, mit demselben Konto.",
   ctaLabel: "Schreib uns",
 };
 
@@ -733,50 +881,83 @@ const extensionFr: ClientPageContent = {
 };
 
 const desktopFr: ClientPageContent = {
-  metaTitle: "App de bureau AgentCloud: bientôt",
+  metaTitle: "Application de bureau AgentCloud : pourquoi la télécharger",
   metaDescription:
-    "L'app de bureau d'AgentCloud arrive sur macOS, Windows et Linux : chat dans une fenêtre dédiée, notifications système et session persistante.",
+    "Avec l'application de bureau AgentCloud, l'agent travaille aussi sur votre ordinateur : vos dossiers et votre terminal, un navigateur à lui, des serveurs MCP locaux et des clés chiffrées. Bientôt sur macOS, Windows et Linux.",
   badge: "Bureau",
-  titleA: "Vos agents dans une",
-  titleB: "fenêtre dédiée",
+  titleA: "Votre équipe IA",
+  titleB: "dans votre ordinateur",
   subtitle:
-    "Le chat complet sur macOS, Windows et Linux, avec notifications système : le confort du navigateur sans ses distractions.",
+    "Sur le site, l'agent travaille dans le cloud avec les fichiers que vous lui envoyez. Avec l'application de bureau, il travaille aussi sur votre ordinateur : il ouvre vos dossiers, utilise votre terminal et navigue pour vous, toujours avec votre accord.",
   available: false,
   statusLabel: "Bientôt",
   statusNote:
-    "En développement : tant que le build n'est pas signé, nous ne publions aucun téléchargement. Voici comment elle arrivera.",
+    "En développement : aucun téléchargement ne sera publié tant que la version n'est pas signée. En attendant, tout le reste fonctionne déjà sur le site, avec le même compte.",
   backLabel: "Apps et extensions",
+  comparison: {
+    title: "Site ou application de bureau : ce qui change",
+    subtitle: "Même compte, mêmes agents et même historique. Ce qui change, c'est où l'agent peut travailler.",
+    webLabel: "Sur le site",
+    clientLabel: "Dans l'application",
+    rows: [
+      {
+        topic: "Fichiers et ordinateur",
+        web: "Vous envoyez les fichiers dans le chat à la main. Avec un plan, les commandes tournent sur une machine Linux dans le cloud.",
+        client: "Vous reliez un dossier de votre ordinateur : l'agent lit, cherche et modifie les fichiers, et chaque modification attend votre accord. Le terminal est celui de votre PC.",
+      },
+      {
+        topic: "Comment l'agent travaille",
+        web: "Chat, fichiers et sites générés, projets et automatisations programmées.",
+        client: "En plus, il travaille sur votre ordinateur avec trois niveaux d'autonomie : il vous demande tout, modifie les fichiers seul ou fait tout automatiquement. Dans les dossiers git, il utilise une copie séparée que vous appliquez ou abandonnez.",
+      },
+      {
+        topic: "Outils connectés",
+        web: "Connecteurs en ligne comme Gmail, Shopify et Notion, plus compétences et plugins.",
+        client: "En plus, des serveurs MCP qui tournent sur votre PC et vos clés d'API, chiffrées dans le trousseau du système et jamais montrées à l'IA.",
+      },
+      {
+        topic: "Naviguer sur le web",
+        web: "L'agent cherche et lit des pages depuis le serveur, mais n'ouvre pas de sites à votre place.",
+        client: "Un navigateur intégré, séparé du vôtre : l'agent ouvre des sites et remplit des pages, et demande l'autorisation pour les nouveaux sites, les banques et les actions importantes.",
+      },
+      {
+        topic: "Quand le site est préférable",
+        web: "Rien à installer, depuis n'importe quel ordinateur, avec des liens de chat à partager. Les automatisations programmées tournent dans le cloud même PC éteint.",
+        client: "Une fenêtre rien que pour l'agent et une session qui reste connectée. Le travail sur l'ordinateur s'arrête quand vous fermez l'application.",
+      },
+    ],
+    note: "Pas besoin de choisir : le site et l'application fonctionnent ensemble, avec le même compte.",
+  },
   installTitle: "Comment elle s'installera",
-  installNote:
-    "Depuis les canaux officiels et avec des mises à jour automatiques : aucune archive à décompresser à la main.",
+  installNote: "Avec un téléchargement officiel depuis cette page, dès que la version sera signée.",
   installSteps: [
     { label: "Téléchargez le paquet pour votre système", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
     { label: "Linux", code: "Linux — .AppImage, .deb" },
-    { label: "Connectez-vous avec le même compte et vos agents sont là" },
+    { label: "Connectez-vous avec le même compte et retrouvez vos agents" },
   ],
-  featuresTitle: "Ce qu'elle saura faire",
+  featuresTitle: "Ce que fait l'application",
   features: [
     {
-      title: "Notifications système",
-      text: "Elle vous prévient quand un agent termine une tâche ou attend votre validation.",
+      title: "Les dossiers de votre ordinateur",
+      text: "L'agent travaille sur vos fichiers sans que vous les envoyiez. Les fichiers sensibles comme .env et les clés privées restent exclus.",
     },
     {
-      title: "Vous restez connecté",
-      text: "La session survit aux redémarrages : rouvrez l'app et votre conversation est là.",
+      title: "Le terminal de votre PC",
+      text: "Jusqu'à 8 vrais terminaux, que vous et l'agent utilisez ensemble.",
     },
     {
-      title: "Fenêtre dédiée",
-      text: "Aucun onglet à fermer par erreur : l'agent a son espace à l'écran.",
+      title: "Des autorisations claires",
+      text: "Vous approuvez chaque action importante, ou vous décidez ce que l'agent peut faire seul et ce qu'il ne doit jamais faire.",
     },
     {
       title: "La même plateforme",
       text: "Mêmes agents, mêmes intégrations et même historique que sur le site.",
     },
   ],
-  ctaTitle: "Vous voulez être parmi les premiers ?",
+  ctaTitle: "Envie d'être parmi les premiers ?",
   ctaText:
-    "Vous pouvez déjà travailler avec les mêmes agents depuis le site et la CLI, avec le même compte.",
+    "En attendant, vous pouvez travailler avec les mêmes agents sur le site, avec le même compte.",
   ctaLabel: "Écrivez-nous",
 };
 

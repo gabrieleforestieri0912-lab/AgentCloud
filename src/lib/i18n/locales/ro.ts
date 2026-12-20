@@ -104,7 +104,7 @@ const ro: DeepPartial<Dictionary> = {
     subtitle:
       "Discută cu agenții tăi de pe computer, telefon, terminal sau direct din browser. Aceeași sesiune, aceiași agenți, oriunde.",
     desktopTitle: "Aplicație desktop",
-    desktopDesc: "Chat complet pe macOS, Windows și Linux, ca Claude Desktop.",
+    desktopDesc: "Chat complet pe macOS, Windows și Linux.",
     desktopCta: "Descarcă pentru desktop",
     mobileTitle: "Aplicație mobilă",
     mobileDesc: "Agenții mereu cu tine pe iOS și Android.",

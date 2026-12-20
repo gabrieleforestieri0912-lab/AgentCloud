@@ -104,7 +104,7 @@ const fi: DeepPartial<Dictionary> = {
     subtitle:
       "Keskustele agenttien kanssa tietokoneelta, puhelimesta, terminaalista tai suoraan selaimesta. Sama istunto, samat agentit, kaikkialla.",
     desktopTitle: "Työpöytäsovellus",
-    desktopDesc: "Täysi keskustelu macOS:llä, Windowsilla ja Linuxilla, kuten Claude Desktop.",
+    desktopDesc: "Täysi keskustelu macOS:llä, Windowsilla ja Linuxilla.",
     desktopCta: "Lataa työpöydälle",
     mobileTitle: "Mobiilisovellus",
     mobileDesc: "Agentit aina mukanasi iOS:llä ja Androidilla.",

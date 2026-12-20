@@ -105,7 +105,7 @@ const sk: DeepPartial<Dictionary> = {
     subtitle:
       "Rozprávaj sa so svojimi agentmi z počítača, telefónu, terminálu alebo priamo z prehliadača. Rovnaká relácia, rovnakí agenti, všade.",
     desktopTitle: "Desktopová aplikácia",
-    desktopDesc: "Plný chat na macOS, Windows a Linux, ako Claude Desktop.",
+    desktopDesc: "Plný chat na macOS, Windows a Linux.",
     desktopCta: "Stiahnuť pre desktop",
     mobileTitle: "Mobilná aplikácia",
     mobileDesc: "Agenti vždy so sebou na iOS a Androide.",

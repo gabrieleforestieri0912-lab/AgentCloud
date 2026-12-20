@@ -106,7 +106,7 @@ const el: DeepPartial<Dictionary> = {
     subtitle:
       "Μίλησε με τους πράκτορές σου από υπολογιστή, κινητό, τερματικό ή απευθείας από το πρόγραμμα περιήγησης. Ίδια συνεδρία, ίδιοι πράκτορες, παντού.",
     desktopTitle: "Εφαρμογή υπολογιστή",
-    desktopDesc: "Πλήρης συνομιλία σε macOS, Windows και Linux, όπως το Claude Desktop.",
+    desktopDesc: "Πλήρης συνομιλία σε macOS, Windows και Linux.",
     desktopCta: "Λήψη για υπολογιστή",
     mobileTitle: "Εφαρμογή κινητού",
     mobileDesc: "Οι πράκτορές σου πάντα μαζί σου σε iOS και Android.",

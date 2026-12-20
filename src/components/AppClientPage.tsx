@@ -13,6 +13,7 @@ import {
  ArrowLeft,
  ArrowRight,
  Check,
+ Globe,
  MonitorDown,
  PanelRight,
  Terminal,
@@ -86,6 +87,41 @@ export default function AppClientPage({
  </h1>
  <p className="mt-4 max-w-2xl text-lg text-[var(--ink-quiet)]">{content.subtitle}</p>
  <p className="mt-3 max-w-2xl text-sm text-[var(--ink-faint)]">{content.statusNote}</p>
+
+ {/* Sito o app: perché scaricare il client. Su mobile ogni argomento
+ diventa una scheda con le due colonne una sotto l'altra. */}
+ {content.comparison && (
+ <section aria-labelledby="client-comparison-title" className="mt-10">
+ <h2 id="client-comparison-title" className="text-2xl font-bold text-[var(--ink)]">
+ {content.comparison.title}
+ </h2>
+ <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--ink-muted)]">{content.comparison.subtitle}</p>
+ <div className="mt-6 hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-6 border-b border-line-strong pb-3 text-xs font-bold text-[var(--ink-muted)] md:grid">
+ <span />
+ <span className="flex items-center gap-2"><Globe size={14} aria-hidden="true" />{content.comparison.webLabel}</span>
+ <span className="flex items-center gap-2 text-brand-300"><Icon size={14} aria-hidden="true" />{content.comparison.clientLabel}</span>
+ </div>
+ <dl className="mt-4 space-y-3 md:mt-0 md:space-y-0">
+ {content.comparison.rows.map((row) => (
+ <div
+ key={row.topic}
+ className="rounded-2xl border border-line-hair surface-tint-faint p-4 md:grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-x-6 md:rounded-none md:border-0 md:border-b md:border-line md:bg-transparent md:px-0 md:py-4"
+ >
+ <dt className="text-sm font-bold text-[var(--ink)]">{row.topic}</dt>
+ <dd className="mt-3 text-sm leading-6 text-[var(--ink-muted)] md:mt-0">
+ <span className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-faint)] md:hidden"><Globe size={12} aria-hidden="true" />{content.comparison!.webLabel}</span>
+ {row.web}
+ </dd>
+ <dd className="mt-3 text-sm leading-6 text-[var(--ink-quiet)] md:mt-0">
+ <span className="mb-1 flex items-center gap-1.5 text-xs font-bold text-brand-300 md:hidden"><Icon size={12} aria-hidden="true" />{content.comparison!.clientLabel}</span>
+ {row.client}
+ </dd>
+ </div>
+ ))}
+ </dl>
+ <p className="mt-4 text-sm font-semibold text-[var(--ink-quiet)]">{content.comparison.note}</p>
+ </section>
+ )}
 
  {/* Installazione: comandi veri dove esistono, passi descrittivi
  altrove (nessun percorso inventato per i client non pubblicati). */}

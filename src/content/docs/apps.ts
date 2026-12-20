@@ -32,7 +32,7 @@ export const APPS_PAGES: DocPage[] = [
           headers: ["Client", "Platform", "Release Status", "Dedicated Page"],
           rows: [
             ["Web App", "All modern browsers", "Available Now", "/chat"],
-            ["Desktop Client", "macOS & Windows", "Coming Soon", "/desktop"],
+            ["Desktop Client", "macOS, Windows & Linux", "Coming Soon", "/desktop"],
             ["CLI Tool", "Terminal (npm/curl)", "Coming Soon", "/cli"],
             ["Mobile Client", "iOS & Android", "Coming Soon", "/mobile"],
             ["Browser Extension", "Chrome & Brave", "Coming Soon", "/extension"],
@@ -49,8 +49,8 @@ export const APPS_PAGES: DocPage[] = [
         type: "callout",
         callout: {
           type: "tip",
-          title: "Coming Soon — macOS & Windows",
-          content: "The native desktop application will bring global hotkeys, background tray status indicators, and offline audio transcription. Visit /desktop to learn more.",
+          title: "Coming Soon — macOS, Windows & Linux",
+          content: "The desktop app lets the agent work on your computer too: folders you connect (with your approval for every change), your own terminal, a built-in browser for the agent, local MCP servers and API keys encrypted in the system keychain. Visit /desktop to see how it compares with the website.",
         },
       },
       {

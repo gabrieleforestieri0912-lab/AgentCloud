@@ -104,7 +104,7 @@ const zh: DeepPartial<Dictionary> = {
     subtitle:
       "从电脑、手机、终端或直接在浏览器中与你的智能体聊天。同一会话，同一批智能体，无处不在。",
     desktopTitle: "桌面应用",
-    desktopDesc: "在 macOS、Windows 和 Linux 上完整聊天，类似 Claude Desktop。",
+    desktopDesc: "在 macOS、Windows 和 Linux 上完整聊天。",
     desktopCta: "下载桌面版",
     mobileTitle: "移动应用",
     mobileDesc: "在 iOS 和 Android 上随身携带智能体。",

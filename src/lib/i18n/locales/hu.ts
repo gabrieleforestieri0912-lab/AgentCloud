@@ -106,7 +106,7 @@ const hu: DeepPartial<Dictionary> = {
     subtitle:
       "Beszélj az ügynökeiddel számítógépről, telefonról, terminálból vagy közvetlenül a böngészőből. Ugyanaz a munkamenet, ugyanazok az ügynökök, mindenhol.",
     desktopTitle: "Asztali alkalmazás",
-    desktopDesc: "Teljes csevegés macOS-en, Windows-on és Linuxon, mint a Claude Desktop.",
+    desktopDesc: "Teljes csevegés macOS-en, Windows-on és Linuxon.",
     desktopCta: "Asztali verzió letöltése",
     mobileTitle: "Mobilalkalmazás",
     mobileDesc: "Az ügynökök mindig veled vannak iOS-en és Androidon.",

@@ -104,7 +104,7 @@ const ja: DeepPartial<Dictionary> = {
     subtitle:
       "パソコン、スマートフォン、ターミナル、またはブラウザから直接エージェントとチャット。同じセッション、同じエージェントをどこでも。",
     desktopTitle: "デスクトップアプリ",
-    desktopDesc: "macOS、Windows、Linux で Claude Desktop のようなフルチャット。",
+    desktopDesc: "macOS、Windows、Linux でフルチャット。",
     desktopCta: "デスクトップ版をダウンロード",
     mobileTitle: "モバイルアプリ",
     mobileDesc: "iOS と Android でエージェントをいつでも持ち歩けます。",
