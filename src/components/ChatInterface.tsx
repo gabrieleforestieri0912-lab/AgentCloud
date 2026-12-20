@@ -74,7 +74,7 @@ import {
 import { buildVisionText, composeUserContent, toFilesMap, toVisionBlocks } from "@/lib/chat-attachments";
 import { diffLines } from "@/lib/chat-diff";
 import { clearSandboxCommands, isSandboxEvent, pushSandboxEvent } from "@/lib/workspace/sandbox-terminal";
-import { notifySandboxActivity, sandboxClient } from "@/lib/workspace/sandbox-client";
+import { notifySandboxActivity, sandboxClient, useSandboxStatus } from "@/lib/workspace/sandbox-client";
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import { createClient } from "@/lib/supabase/client";
 import CartButton from "./CartButton";
@@ -173,6 +173,8 @@ import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
 import WorkspacePanel, { type WorkspaceTab } from "./chat/workspace/WorkspacePanel";
+import { useSandboxChanges } from "./chat/workspace/ChangesView";
+import { useWorkspaceShortcuts } from "./chat/workspace/shortcuts";
 import ApprovalCard from "./chat/workspace/ApprovalCard";
 import { onDesktopApproval, subagentExecutor } from "@/lib/workspace/subagents";
 import { matchAgent } from "./chat/slash-commands";
@@ -472,7 +474,7 @@ export default function ChatInterface({
  const [terminalBridge, setTerminalBridge] = useState<ReturnType<typeof desktopTerminal>>(null);
  const [desktopBridge, setDesktopBridge] = useState<NonNullable<Window["agentcloud"]> | null>(null);
  const [workspaceOpen, setWorkspaceOpen] = useState(false);
- const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("browser");
+ const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>("launcher");
  const workspaceAvailable = Boolean(browserBridge || terminalBridge || isAuthenticated);
  useEffect(() => {
  setBrowserBridge(desktopBrowser());
@@ -1091,6 +1093,30 @@ export default function ChatInterface({
  const [schedulesReload, setSchedulesReload] = useState(0);
  // Chat secondaria aperta su un passaggio selezionato di una risposta.
  const [sideChat, setSideChat] = useState<SideChatSource | null>(null);
+
+ // Sandbox della conversazione (chat web): stato e modifiche, condivisi da
+ // pannello di lavoro e barra Riepilogo.
+ const sandboxStatus = useSandboxStatus(isAuthenticated && !terminalBridge ? activeId : null).status;
+ const sandboxChangesData = useSandboxChanges(activeId, Boolean(sandboxStatus?.allowed));
+ const workspaceSandbox = useMemo(
+ () => ({ status: sandboxStatus, changes: sandboxChangesData.changes, changesState: sandboxChangesData.state }),
+ [sandboxStatus, sandboxChangesData.changes, sandboxChangesData.state],
+ );
+ /** Chat laterale dal launcher: senza citazione, con l'ultima risposta come contesto. */
+ const openSideChatFromLauncher = useCallback(() => {
+ const lastAnswer = [...messages].reverse().find((m) => m.role === "assistant")?.content ?? "";
+ setSideChat({ source: lastAnswer, quote: "" });
+ }, [messages]);
+ useWorkspaceShortcuts(
+ {
+ changes: () => openWorkspace("changes"),
+ browser: () => browserBridge && openWorkspace("browser"),
+ files: () => openWorkspace("files"),
+ terminal: () => (workspaceOpen && workspaceTab === "terminal" ? setWorkspaceOpen(false) : openWorkspace("terminal")),
+ sideChat: () => (sideChat ? setSideChat(null) : openSideChatFromLauncher()),
+ },
+ workspaceAvailable,
+ );
  const closeSideChat = useCallback(() => setSideChat(null), []);
  // Solo gli agenti attivi sull'account possono eseguire da soli: è la
  // stessa regola che il server applica alla creazione.
@@ -3216,8 +3242,8 @@ export default function ChatInterface({
  const firstTool = pendingClientTools.uses[0]?.name ?? "";
  if (firstTool.startsWith("browser_")) openWorkspace("browser");
  else if (firstTool.startsWith("terminal_")) openWorkspace("terminal");
- else if (firstTool === "spawn_subagent") openWorkspace("sessions");
- else if (firstTool === "local_folder_write_file" || firstTool === "local_folder_apply_diff") openWorkspace("outputs");
+ else if (firstTool === "spawn_subagent") openWorkspace("background");
+ else if (firstTool === "local_folder_write_file" || firstTool === "local_folder_apply_diff") openWorkspace("files");
  const tools = {
  folders: desktopFolders(),
  folder: activeLocalFolder,
@@ -3760,7 +3786,10 @@ export default function ChatInterface({
  {workspaceAvailable && (
  <button
  type="button"
- onClick={() => setWorkspaceOpen((o) => !o)}
+ onClick={() => {
+ if (!workspaceOpen) setWorkspaceTab("launcher");
+ setWorkspaceOpen((o) => !o);
+ }}
  aria-label={toolsCopy.workspace.open}
  aria-pressed={workspaceOpen}
  title={toolsCopy.workspace.open}
@@ -4314,6 +4343,10 @@ export default function ChatInterface({
  desktop={desktopBridge}
  folder={activeLocalFolder}
  isAuthenticated={isAuthenticated}
+ conversationId={activeId}
+ sandbox={workspaceSandbox}
+ chatChanges={latestAssistantFileChanges}
+ onOpenSideChat={openSideChatFromLauncher}
  onAsk={(text) => {
  setInput(text);
  setTimeout(() => inputRef.current?.focus(), 0);

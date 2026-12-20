@@ -2,6 +2,17 @@ import { describe, expect, it } from "vitest";
 import { parseDataLine, readTextStream, sideChatMessages } from "./side-chat";
 
 describe("sideChatMessages", () => {
+  it("without a quote asks about the conversation, not a passage", () => {
+    const [first] = sideChatMessages("", "", [{ role: "user", content: "Riassumi" }]);
+    expect(first.content).toBe("Riassumi");
+  });
+
+  it("without a quote but with context keeps the context only", () => {
+    const [first] = sideChatMessages("Ultima risposta", "", [{ role: "user", content: "Perché?" }]);
+    expect(first.content).toContain("<answer>\nUltima risposta\n</answer>");
+    expect(first.content).not.toContain("passage");
+  });
+
   it("puts the answer and the quote in the first user turn", () => {
     const out = sideChatMessages("Full answer", "a passage\nsecond line", [
       { role: "user", content: "What does it mean?" },

@@ -20,6 +20,15 @@ export function sideChatMessages(
   turns: SideTurn[],
 ): SideTurn[] {
   if (turns.length === 0 || turns[0].role !== "user") return [];
+  // Aperta dal launcher: nessun passaggio citato, al più il contesto.
+  if (!quote.trim()) {
+    if (!source.trim()) return turns;
+    const ctx = source.length > MAX_SOURCE ? `${source.slice(0, MAX_SOURCE)}…` : source;
+    return [
+      { role: "user", content: `Context: earlier in our conversation you wrote this answer:\n\n<answer>\n${ctx}\n</answer>\n\n${turns[0].content}` },
+      ...turns.slice(1),
+    ];
+  }
   const src = source.length > MAX_SOURCE ? `${source.slice(0, MAX_SOURCE)}…` : source;
   const q = quote.slice(0, MAX_QUOTE);
   const quoted = q

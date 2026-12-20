@@ -120,6 +120,7 @@ export default function SideChatPanel({
       </header>
 
       <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+        {target.quote.trim() && (
         <figure className="rounded-xl border border-line-hair surface-tint-faint px-3 py-2">
           <figcaption className="mb-1 text-[11px] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
             {copy.quoted}
@@ -128,6 +129,7 @@ export default function SideChatPanel({
             {target.quote}
           </blockquote>
         </figure>
+        )}
 
         {turns.map((turn, i) => (
           <div key={i} className={turn.role === "user" ? "flex justify-end" : ""}>

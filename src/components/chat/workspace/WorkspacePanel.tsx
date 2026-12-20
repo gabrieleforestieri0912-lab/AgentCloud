@@ -1,28 +1,42 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Bot, FileStack, Globe, Maximize2, Minimize2, Settings2, SquareTerminal, X } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { LayoutGrid, Maximize2, Minimize2, X } from "lucide-react";
 
+import type { ChatFileChange } from "@/components/ChatFileChanges";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import { useSubagents } from "@/lib/workspace/subagents";
-import { useArtifacts } from "@/lib/workspace/artifacts";
+import type { SandboxChange, SandboxStatus } from "@/lib/workspace/sandbox-client";
+import { useSandboxCommands } from "@/lib/workspace/sandbox-terminal";
 import type { DesktopBridge, DesktopBrowserBridge, DesktopLinkedFolder, DesktopTerminalBridge } from "@/types/desktop";
+import BackgroundView, { liveCommands } from "./BackgroundView";
 import BrowserView from "./BrowserView";
+import ChangesView, { changeTotals, type SandboxChangesState } from "./ChangesView";
 import EnvironmentView, { PermissionModeSelect } from "./EnvironmentView";
+import FilesView from "./FilesView";
+import Launcher, { type LauncherItem } from "./Launcher";
 import OutputsView from "./OutputsView";
-import SessionsView from "./SessionsView";
+import SandboxTerminalView from "./SandboxTerminalView";
 import TerminalView from "./TerminalView";
 import { iconBtn } from "./shared";
+import { useIsMac, useLayoutKey } from "./shortcuts";
 
-export type WorkspaceTab = "browser" | "terminal" | "sessions" | "environment" | "outputs";
+export type WorkspaceTab = "launcher" | "changes" | "browser" | "files" | "terminal" | "background" | "environment";
+
+export type WorkspaceSandbox = {
+  status: SandboxStatus | null;
+  changes: SandboxChange[];
+  changesState: SandboxChangesState;
+};
 
 const MIN_WIDTH = 320;
 
 /**
- * Pannello a destra della chat: Browser, Terminale, Sessioni (sotto-agenti),
- * Ambiente & Connettori e Output in schede. Ridimensionabile (minimo 320px),
- * a schermo intero o chiuso. Browser e Terminale esistono solo nell'app
- * desktop; le altre schede ovunque. Nell'intestazione, la modalità dei permessi.
+ * Pannello a destra della chat. Si apre sul launcher (Modifiche, Browser,
+ * File, Terminale, Chat laterale, Attività in background); ogni pannello ha
+ * il ritorno al launcher. Ridimensionabile (minimo 320px), a schermo intero
+ * o chiuso. Browser e terminale PTY esistono solo nell'app desktop; sul web
+ * il Terminale è quello della sandbox della conversazione.
  */
 export default function WorkspacePanel({
   tab,
@@ -32,10 +46,14 @@ export default function WorkspacePanel({
   desktop,
   folder,
   isAuthenticated,
+  conversationId,
+  sandbox,
+  chatChanges,
   copy,
   agentRunning,
   onStopAgent,
   onAsk,
+  onOpenSideChat,
   onClose,
 }: {
   tab: WorkspaceTab;
@@ -45,26 +63,28 @@ export default function WorkspacePanel({
   desktop: DesktopBridge | null;
   folder: DesktopLinkedFolder | null;
   isAuthenticated: boolean;
+  conversationId: string | null;
+  sandbox: WorkspaceSandbox;
+  chatChanges: ChatFileChange[];
   copy: ChatToolsCopy;
   agentRunning: boolean;
   onStopAgent: () => void;
   /** "Chiedi modifica" dagli Output: testo da mettere nel composer. */
   onAsk: (text: string) => void;
+  onOpenSideChat: () => void;
   onClose: () => void;
 }) {
   const folderId = folder?.id ?? null;
-  const outputs = useArtifacts().length;
   const [width, setWidth] = useState<number | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [browserBusy, setBrowserBusy] = useState(false);
-  const [terminalBusy, setTerminalBusy] = useState(false);
+  const isMac = useIsMac();
+  const layoutKey = useLayoutKey("Semicolon");
   const panelRef = useRef<HTMLElement>(null);
   const subagentsActive = useSubagents().filter((s) => s.status === "running" || s.status === "waiting_approval").length;
-  const w = copy.workspace;
-
-  useEffect(() => browser?.onState((s) => setBrowserBusy(s.busy)), [browser]);
-  useEffect(() => terminal?.onState((s) => setTerminalBusy(s.sessions.some((x) => x.busy))), [terminal]);
+  const backgroundCount = subagentsActive + liveCommands(useSandboxCommands(conversationId)).length;
+  const sandboxAllowed = Boolean(sandbox.status?.allowed);
+  const totals = changeTotals(sandbox.changes, chatChanges);
 
   // Larghezza iniziale: metà dello spazio disponibile.
   useLayoutEffect(() => {
@@ -99,19 +119,27 @@ export default function WorkspacePanel({
     setWidth((v) => Math.min(max, Math.max(MIN_WIDTH, (v ?? MIN_WIDTH) + step)));
   }
 
-  const tabs: Array<{ id: WorkspaceTab; label: string; icon: typeof Globe; busy: boolean }> = [
-    ...(browser ? [{ id: "browser" as const, label: w.tabBrowser, icon: Globe, busy: browserBusy }] : []),
-    ...(terminal ? [{ id: "terminal" as const, label: w.tabTerminal, icon: SquareTerminal, busy: terminalBusy }] : []),
-    { id: "sessions", label: w.tabSessions, icon: Bot, busy: subagentsActive > 0 },
-    { id: "environment", label: copy.env.tabEnvironment, icon: Settings2, busy: false },
-    { id: "outputs", label: copy.env.tabOutputs, icon: FileStack, busy: false },
-  ];
-  const current = tabs.some((t) => t.id === tab) ? tab : "sessions";
+  function openItem(id: LauncherItem) {
+    if (id === "sideChat") onOpenSideChat();
+    else onTab(id);
+  }
+
+  // Il Browser senza app desktop non esiste: si torna al launcher.
+  const current: WorkspaceTab = tab === "browser" && !browser ? "launcher" : tab;
+  const titles: Record<WorkspaceTab, string> = {
+    launcher: copy.launcher.title,
+    changes: copy.launcher.changes,
+    browser: copy.launcher.browser,
+    files: copy.launcher.files,
+    terminal: copy.launcher.terminal,
+    background: copy.launcher.background,
+    environment: copy.summary.environment,
+  };
 
   return (
     <aside
       ref={panelRef}
-      aria-label={w.open}
+      aria-label={copy.workspace.open}
       style={fullscreen ? undefined : { width: width ?? "50%" }}
       className={`flex min-h-0 flex-col border-s border-line surface-raised ${
         // pt-16: l'header della chat è sovrapposto a tutta la colonna (h ~60px).
@@ -130,32 +158,26 @@ export default function WorkspacePanel({
         />
       )}
 
-      <div className="flex h-10 shrink-0 items-center gap-1 overflow-x-auto border-b border-line px-2" role="tablist" aria-label={w.open}>
-        {tabs.map(({ id, label, icon: Icon, busy }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={current === id}
-            onClick={() => onTab(id)}
-            className={`relative flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors ${
-              current === id ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)] hover:surface-tint-soft-hover"
-            }`}
-          >
-            <Icon size={13} aria-hidden="true" />
-            {label}
-            {id === "sessions" && subagentsActive > 0 && <span className="tabular-nums">{subagentsActive}</span>}
-            {id === "outputs" && outputs > 0 && <span className="tabular-nums text-[var(--ink-muted)]">{outputs}</span>}
-            {busy && <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />}
+      <div className="flex h-10 shrink-0 items-center gap-1 border-b border-line px-2">
+        {current !== "launcher" && (
+          <button type="button" onClick={() => onTab("launcher")} aria-label={copy.launcher.back} title={copy.launcher.back} className={iconBtn}>
+            <LayoutGrid size={14} />
           </button>
-        ))}
+        )}
+        <h2 className={`min-w-0 truncate text-xs font-semibold text-[var(--ink)] ${current === "launcher" ? "ps-2" : ""}`}>{titles[current]}</h2>
+        {current === "changes" && totals.files > 0 && (
+          <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-semibold tabular-nums">
+            <span className="text-emerald-400">+{totals.added}</span>
+            <span className="text-red-400">−{totals.removed}</span>
+          </span>
+        )}
         <div className="ms-auto flex shrink-0 items-center gap-0.5">
           {desktop?.permissions && <PermissionModeSelect bridge={desktop.permissions} copy={copy.env} compact />}
           <button
             type="button"
             onClick={() => setFullscreen((f) => !f)}
-            aria-label={fullscreen ? copy.browser.exitFullscreen : copy.browser.fullscreen}
-            title={fullscreen ? copy.browser.exitFullscreen : copy.browser.fullscreen}
+            aria-label={fullscreen ? copy.launcher.exitFullscreen : copy.launcher.fullscreen}
+            title={fullscreen ? copy.launcher.exitFullscreen : copy.launcher.fullscreen}
             className={iconBtn}
           >
             {fullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
@@ -166,17 +188,43 @@ export default function WorkspacePanel({
         </div>
       </div>
 
+      {current === "launcher" && (
+        <Launcher
+          copy={copy.launcher}
+          isMac={isMac}
+          layoutKey={layoutKey}
+          added={totals.added}
+          browserAvailable={Boolean(browser)}
+          backgroundCount={backgroundCount}
+          onOpen={openItem}
+        />
+      )}
       {current === "browser" && browser && (
         <BrowserView bridge={browser} copy={copy.browser} hidden={dragging} agentRunning={agentRunning} onStopAgent={onStopAgent} />
       )}
-      {current === "terminal" && terminal && (
-        <TerminalView bridge={terminal} copy={w} folderId={folderId} onStopAgent={onStopAgent} />
+      {current === "terminal" &&
+        (terminal ? (
+          <TerminalView bridge={terminal} copy={copy.workspace} folderId={folderId} onStopAgent={onStopAgent} />
+        ) : (
+          <SandboxTerminalView conversationId={conversationId} isAuthenticated={isAuthenticated} copy={copy.sandbox} />
+        ))}
+      {current === "changes" && (
+        <ChangesView
+          conversationId={conversationId}
+          sandboxEnabled={sandboxAllowed}
+          sandboxChanges={sandbox.changes}
+          sandboxState={sandbox.changesState}
+          chatChanges={chatChanges}
+          copy={copy.changes}
+        />
       )}
-      {current === "sessions" && <SessionsView copy={w} stopLabel={copy.browser.stop} />}
-      {current === "environment" && (
-        <EnvironmentView desktop={desktop} folder={folder} isAuthenticated={isAuthenticated} copy={copy.env} />
+      {current === "files" && (
+        <FilesView conversationId={conversationId} sandboxEnabled={sandboxAllowed} copy={copy.files}>
+          <OutputsView copy={{ ...copy.env, back: copy.workspace.back }} folders={desktop?.folders ?? null} onAsk={onAsk} />
+        </FilesView>
       )}
-      {current === "outputs" && <OutputsView copy={{ ...copy.env, back: copy.workspace.back }} folders={desktop?.folders ?? null} onAsk={onAsk} />}
+      {current === "background" && <BackgroundView conversationId={conversationId} copy={copy} onOpenTerminal={() => onTab("terminal")} />}
+      {current === "environment" && <EnvironmentView desktop={desktop} folder={folder} isAuthenticated={isAuthenticated} copy={copy.env} />}
     </aside>
   );
 }
