@@ -261,7 +261,7 @@ export default function ChatComposer({
  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 disabled:cursor-not-allowed ${
  canSend
  ? "bg-gradient-to-br from-brand-500 to-secondary-700 text-white active:scale-[0.98]"
- : "bg-neutral-700/70 text-neutral-400"
+ : "composer-send-idle"
  }`}
  >
  <ArrowUp size={18} strokeWidth={2.5} />

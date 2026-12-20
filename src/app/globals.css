@@ -2207,6 +2207,41 @@ html.light {
   fill: #ffe01b !important;
 }
 
+/* Chat: sfumature sopra e sotto il thread, verso lo sfondo della chat.
+   Non usano from-neutral-900, che nel tema chiaro è rimappato su un
+   gradiente pieno (finiva in grigio e disegnava una fascia attorno all'input). */
+:root {
+  --chat-fade: var(--card);
+  --composer-send-idle-bg: rgba(255, 255, 255, 0.08);
+  --composer-send-idle-ink: rgba(255, 255, 255, 0.38);
+}
+html.light {
+  --chat-fade: #f7f9fc;
+  --composer-send-idle-bg: rgba(47, 51, 64, 0.06);
+  --composer-send-idle-ink: rgba(47, 51, 64, 0.32);
+}
+.chat-fade-bottom {
+  background-image: linear-gradient(
+    to top,
+    var(--chat-fade) 0%,
+    color-mix(in srgb, var(--chat-fade) 80%, transparent) 45%,
+    transparent 100%
+  );
+}
+.chat-fade-top {
+  background-image: linear-gradient(
+    to bottom,
+    var(--chat-fade) 0%,
+    color-mix(in srgb, var(--chat-fade) 70%, transparent) 55%,
+    transparent 100%
+  );
+}
+/* Invio disattivato: velatura leggera, non un tasto pieno scuro. */
+.composer-send-idle {
+  background-color: var(--composer-send-idle-bg);
+  color: var(--composer-send-idle-ink);
+}
+
 /* Onboarding: schermo scuro in ogni tema, quindi le decorazioni leggono i
    token scuri (linee e nodi chiari) e non quelli del tema chiaro. */
 .onboard-surface {

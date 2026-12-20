@@ -3660,10 +3660,10 @@ export default function ChatInterface({
  In modalità Ghost il gradiente di sfondo diventa viola e il
  titolo è accompagnato dall'etichetta "non verrà salvata". */}
  <div
- className={`absolute inset-x-0 top-0 z-content flex items-center justify-between gap-1 bg-gradient-to-b ${
+ className={`absolute inset-x-0 top-0 z-content flex items-center justify-between gap-1 ${
  isGhostMode
- ? "from-[#12101c] via-[#12101c]/70 to-transparent"
- : "from-neutral-900 via-neutral-900/70 to-transparent"
+ ? "bg-gradient-to-b from-[#12101c] via-[#12101c]/70 to-transparent"
+ : "chat-fade-top"
  } px-3 pb-5 pt-2 sm:px-6`}
  >
  <div className={`flex min-w-0 items-center gap-1 sm:gap-2 ${!sidebarVisible ? "lg:pl-44" : ""}`}>
@@ -4139,7 +4139,7 @@ export default function ChatInterface({
  <div
  data-onboard="chat-input"
  ref={composerRef}
- className="absolute inset-x-0 bottom-0 z-content bg-gradient-to-t from-neutral-900 via-neutral-900/85 to-transparent px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-6"
+ className="chat-fade-bottom absolute inset-x-0 bottom-0 z-content px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-6"
  onDragEnter={attach.onDragEnter}
  onDragOver={attach.onDragOver}
  onDragLeave={attach.onDragLeave}
