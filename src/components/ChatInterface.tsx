@@ -73,6 +73,8 @@ import {
 } from "@/lib/local-folders";
 import { buildVisionText, composeUserContent, toFilesMap, toVisionBlocks } from "@/lib/chat-attachments";
 import { diffLines } from "@/lib/chat-diff";
+import { clearSandboxCommands, isSandboxEvent, pushSandboxEvent } from "@/lib/workspace/sandbox-terminal";
+import { notifySandboxActivity, sandboxClient } from "@/lib/workspace/sandbox-client";
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import { createClient } from "@/lib/supabase/client";
 import CartButton from "./CartButton";
@@ -483,6 +485,11 @@ export default function ChatInterface({
  setWorkspaceTab(tab);
  setWorkspaceOpen(true);
  }
+ // Letto dentro gli stream (closure vecchie): il pannello è già aperto?
+ const workspaceOpenRef = useRef(false);
+ useEffect(() => {
+ workspaceOpenRef.current = workspaceOpen;
+ }, [workspaceOpen]);
 
  // Cartelle collegate nell'app desktop: lette dal main a ogni apertura
  // (il branch git può essere cambiato nel frattempo).
@@ -2536,6 +2543,9 @@ export default function ChatInterface({
  delete draftsRef.current[id];
  delete queueRef.current[id];
  persistDrafts();
+ // La sandbox della chat (e il suo snapshot) se ne va con la chat.
+ if (isAuthenticated) void sandboxClient.remove(id).catch(() => {});
+ clearSandboxCommands(id);
  setConversations((prev) => prev.filter((c) => c.id !== id));
  if (id === activeId) {
  // La bozza live apparteneva alla conversazione eliminata: si ripulisce,
@@ -3035,6 +3045,18 @@ export default function ChatInterface({
  patchSteps(assistantId, (steps) => [...steps, step]);
  }
  }
+ // Sandbox della chat: comandi dell'AI e output in diretta per il
+ // pannello Terminale. Al primo comando, se il pannello è chiuso, si apre.
+ if (isSandboxEvent(json)) {
+ pushSandboxEvent(convId, json);
+ if (json.type === "sandbox_command") {
+ if (json.status === "running" && !workspaceOpenRef.current) {
+ workspaceOpenRef.current = true;
+ openWorkspace("terminal");
+ }
+ if (json.status !== "running") notifySandboxActivity();
+ }
+ }
  if (json.type === "tool_done") {
  const evt = json as unknown as { toolName?: string };
  patchSteps(assistantId, (steps) => {
@@ -3252,6 +3274,8 @@ export default function ChatInterface({
  browser: desktopBrowser() !== null,
  terminal: desktopTerminal() !== null,
  subagents: isAuthenticated,
+ // Sandbox della conversazione (solo web: sul desktop c'è il terminale del PC).
+ sandbox: isAuthenticated && desktopTerminal() === null ? { conversationId: convId } : undefined,
  localMcpTools: localMcpTools?.length ? localMcpTools : undefined,
  projectInstructions: projectInstructions || undefined,
  webSearch: webSearchEnabled,
