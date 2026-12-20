@@ -48,3 +48,9 @@ aggiorna i rispettivi modelli Dart tenendo identici slug, ordine, prezzi e stato
    # iOS (su macOS con Xcode)
    flutter build ipa --release
    ```
+
+## Pubblicazione
+
+- ID app: `agency.agentcloud.app` (Android e iOS). Non si cambia dopo la prima pubblicazione.
+- Build firmate per gli store: `codemagic.yaml` nella root del repo (workflow `android-release` e `ios-release`); keystore Android e API key App Store Connect si configurano nel pannello Codemagic.
+- Icone: sorgenti in `icon/`, si rigenerano con `dart pub global run flutter_launcher_icons`.
