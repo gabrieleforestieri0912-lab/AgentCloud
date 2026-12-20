@@ -67,12 +67,13 @@ export default function TypingDots({
  }
 
  // Sostituisce l'avatar: stesso ingombro (h-7 w-7 / h-9 w-9), quindi le righe
- // dei messaggi non saltano quando i puntini appaiono e spariscono.
+ // dei messaggi non saltano quando i puntini appaiono e spariscono. Solo i
+ // puntini, senza riquadro intorno.
  const box = size === "sm" ? "h-7 w-7" : "h-9 w-9";
  return (
  <span
  aria-hidden
- className={`flex shrink-0 items-center justify-center rounded-lg border border-brand-500/20 bg-brand-500/10 ${box} ${className}`}
+ className={`flex shrink-0 items-center justify-center ${box} ${className}`}
  >
  {row}
  </span>
