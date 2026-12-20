@@ -184,6 +184,15 @@ import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
+import { ContextRing } from "./chat/ContextMeter";
+import {
+ apiView,
+ compactionPlan,
+ contextUsage,
+ insertCompactDivider,
+ shouldAutoCompact,
+} from "./chat/context-compaction";
+import type { ContextSnapshot } from "@/lib/llm/context-window";
 import { EVENTS, trackOnce } from "@/lib/analytics";
 import { instructionsFromConversation } from "@/lib/agents/schedule-draft";
 
@@ -895,6 +904,14 @@ export default function ChatInterface({
 
  const activeConv = conversations.find((c) => c.id === activeId);
  const messages = useMemo(() => activeConv?.messages ?? [], [activeConv]);
+ // Compattazione del contesto (vedi chat/context-compaction.ts): stima del
+ // prossimo invio e conversazioni che stanno scrivendo il riepilogo.
+ const [compactingConvs, setCompactingConvs] = useState<string[]>([]);
+ const compactingRef = useRef<Set<string>>(new Set());
+ const activeContextUsage = useMemo(
+ () => (activeConv ? contextUsage(activeConv.messages, activeConv.context) : null),
+ [activeConv],
+ );
  const isStreamingActive = streamingConvs.includes(activeId ?? "");
  // La conversazione attiva è una chat fantasma? (titolo, salvataggio file e
  // richieste al backend dipendono da questo flag).
@@ -1195,6 +1212,71 @@ export default function ChatInterface({
  return () => clearTimeout(timer);
  }, [slashNotice]);
 
+ /**
+ * Compatta la conversazione: i messaggi vecchi diventano un riepilogo scritto
+ * dall'AI, salvato come divisore "compact" (in Ghost resta in memoria come il
+ * resto della chat). Restituisce i messaggi aggiornati, oppure null se non
+ * c'era niente da compattare o il riepilogo non è riuscito: in quel caso si
+ * continua con la conversazione intera.
+ */
+ async function compactConversation(
+ convId: string,
+ { manual, excludeId }: { manual: boolean; excludeId?: string },
+ ): Promise<LocalMessage[] | null> {
+ const conv = conversationsRef.current.find((c) => c.id === convId);
+ if (!conv || compactingRef.current.has(convId)) return null;
+ const plan = compactionPlan(conv.messages.filter((m) => m.id !== excludeId));
+ if (!plan) {
+ if (manual) setSlashNotice(toolsCopy.context.nothingToCompact);
+ return null;
+ }
+ compactingRef.current.add(convId);
+ setCompactingConvs((prev) => [...prev, convId]);
+ setSlashNotice(toolsCopy.context.compacting);
+ try {
+ const res = await fetch("/api/chat/compact", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify(
+ withEphemeralFlag(
+ {
+ messages: plan.toSummarize.map((m) => ({ role: m.role, content: m.content })),
+ previousSummary: plan.previousSummary ?? undefined,
+ },
+ isEphemeralConversation(conv),
+ ),
+ ),
+ });
+ const data = (await res.json().catch(() => null)) as { summary?: unknown } | null;
+ const summary = typeof data?.summary === "string" ? data.summary.trim() : "";
+ if (!res.ok || !summary) throw new Error("compaction failed");
+ const divider: LocalMessage = {
+ id: generateId(),
+ role: "system",
+ systemKind: "compact",
+ content: "",
+ summary,
+ compactedCount: plan.toSummarize.length,
+ created_at: new Date().toISOString(),
+ };
+ // Il ref va aggiornato subito: sendMessage costruisce la cronologia da lì.
+ const latest = conversationsRef.current.find((c) => c.id === convId)?.messages ?? conv.messages;
+ const next = insertCompactDivider(latest, plan.lastId, divider);
+ conversationsRef.current = conversationsRef.current.map((c) => (c.id === convId ? { ...c, messages: next } : c));
+ setConversations((prev) =>
+ prev.map((c) => (c.id === convId ? { ...c, messages: insertCompactDivider(c.messages, plan.lastId, divider) } : c)),
+ );
+ setSlashNotice(null);
+ return next;
+ } catch {
+ setSlashNotice(toolsCopy.context.failed);
+ return null;
+ } finally {
+ compactingRef.current.delete(convId);
+ setCompactingConvs((prev) => prev.filter((id) => id !== convId));
+ }
+ }
+
  function runSlashCommand(id: SlashCommandId, arg: string) {
  const copy = toolsCopy.slash;
  if (id === "plan") {
@@ -1214,6 +1296,7 @@ export default function ChatInterface({
  return;
  }
  if (id === "compact") {
+ if (activeId && !streamingRef.current.has(activeId)) void compactConversation(activeId, { manual: true });
  return;
  }
  if (id === "stop") {
@@ -2876,8 +2959,21 @@ export default function ChatInterface({
  // Invia l'intera cronologia della conversazione così l'AI resta coerente
  // nei messaggi successivi (e risponde sempre sui dati piattaforma più
  // recenti).
+ // Compattazione automatica: oltre l'80% della finestra del modello i
+ // messaggi vecchi diventano un riepilogo prima dell'invio.
+ const convBefore = conversationsRef.current.find((c) => c.id === convId);
+ const beforeMessages = convBefore?.messages.filter((m) => m.id !== userMsg.id) ?? [];
+ const compactedMessages =
+ convBefore && shouldAutoCompact(contextUsage(beforeMessages, convBefore.context, apiText), convBefore.context)
+ ? await compactConversation(convId, { manual: false, excludeId: userMsg.id })
+ : null;
+ // Le API ricevono il riepilogo (campo contextSummary) e i messaggi dopo
+ // l'ultimo divisore di compattazione.
+ const compactView = apiView(
+ compactedMessages ?? conversationsRef.current.find((c) => c.id === convId)?.messages ?? [],
+ );
  const history = (
- conversationsRef.current.find((c) => c.id === convId)?.messages ?? []
+ compactView.history
  // La bolla appena creata è aggiunta sotto come apiContent: toglierla
  // dalla cronologia evita di inviare due volte lo stesso messaggio.
  // I divisori di sistema (cambio agente) restano solo visivi: mai alle API.
@@ -3213,6 +3309,12 @@ export default function ChatInterface({
  // `done` chiude anche il while: prima usciva solo dal for e il
  // reader restava appeso fino alla chiusura del server.
  if (json.type === "done") {
+ // Contesto fisso del turno (finestra, prompt, strumenti): serve alla
+ // stima del contesto e alla compattazione automatica.
+ const context = (json as { context?: ContextSnapshot }).context;
+ if (context && typeof context.window === "number") {
+ setConversations((prev) => prev.map((c) => (c.id === convId ? { ...c, context } : c)));
+ }
  streamDone = true;
  break;
  }
@@ -3327,6 +3429,8 @@ export default function ChatInterface({
  withEphemeralFlag(
  {
  messages: apiMessages,
+ contextSummary: compactView.summary ?? undefined,
+ clientCompaction: true,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
  browser: desktopBrowser() !== null,
@@ -3349,6 +3453,8 @@ export default function ChatInterface({
  {
  agentId: targetSlugs[0],
  messages: apiMessages,
+ contextSummary: compactView.summary ?? undefined,
+ clientCompaction: true,
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
@@ -3369,6 +3475,8 @@ export default function ChatInterface({
  {
  agentId: slug,
  messages: apiMessages,
+ contextSummary: compactView.summary ?? undefined,
+ clientCompaction: true,
  files: Object.keys(filesMap).length > 0 ? filesMap : undefined,
  githubRepo: githubRepoPayload,
  localFolder: localFolderPayload(activeLocalFolder),
@@ -3831,6 +3939,17 @@ export default function ChatInterface({
  >
  <PanelRight size={15} />
  </button>
+ )}
+ {activeContextUsage && activeId && messages.length > 0 && (
+ <ContextRing
+ usage={activeContextUsage}
+ copy={toolsCopy.context}
+ locale={locale}
+ compacting={compactingConvs.includes(activeId)}
+ onCompact={() => {
+ if (!streamingRef.current.has(activeId)) void compactConversation(activeId, { manual: true });
+ }}
+ />
  )}
  {workspaceAvailable && (
  <button
@@ -4412,6 +4531,18 @@ export default function ChatInterface({
  totals={changeTotals(workspaceSandbox.changes, latestAssistantFileChanges)}
  folder={activeLocalFolder}
  onOpenPanel={openWorkspace}
+ context={
+ activeContextUsage && activeId
+ ? {
+ usage: activeContextUsage,
+ locale,
+ compacting: compactingConvs.includes(activeId),
+ onCompact: () => {
+ if (!streamingRef.current.has(activeId)) void compactConversation(activeId, { manual: true });
+ },
+ }
+ : undefined
+ }
  />
  )}
  <AnimatePresence>

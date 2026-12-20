@@ -22,6 +22,8 @@ import { sandboxClient, type SandboxStatus } from "@/lib/workspace/sandbox-clien
 import { useSandboxCommands } from "@/lib/workspace/sandbox-terminal";
 import { useSubagents } from "@/lib/workspace/subagents";
 import type { DesktopLinkedFolder } from "@/types/desktop";
+import { ContextBreakdown } from "../ContextMeter";
+import type { ContextUsage } from "../context-compaction";
 import { liveCommands } from "./BackgroundView";
 import { sandboxStateLabel } from "./SandboxTerminalView";
 import {
@@ -99,7 +101,7 @@ const providerName = (id: string) => id.replace(/[-_]/g, " ").replace(/^\w/, (c)
 
 /**
  * Barra "Riepilogo" a destra della chat (come la colonna della scheda Code di
- * Claude): Ambiente, Attività in background, Connettori, Modifiche. Le
+ * Claude): Contesto, Ambiente, Attività in background, Connettori, Modifiche. Le
  * sezioni si trascinano per riordinarle e si nascondono; l'ordine resta nel
  * browser.
  */
@@ -111,6 +113,7 @@ export default function SummarySidebar({
   totals,
   folder,
   onOpenPanel,
+  context,
 }: {
   copy: ChatToolsCopy;
   conversationId: string | null;
@@ -119,6 +122,8 @@ export default function SummarySidebar({
   totals: { added: number; removed: number; files: number };
   folder: DesktopLinkedFolder | null;
   onOpenPanel: (tab: WorkspaceTab) => void;
+  /** Contesto della conversazione aperta (assente senza conversazione). */
+  context?: { usage: ContextUsage; locale: string; compacting: boolean; onCompact: () => void };
 }) {
   const [layout, setLayout] = useSummaryLayout();
   const [dragging, setDragging] = useState<SummarySectionId | null>(null);
@@ -198,6 +203,18 @@ export default function SummarySidebar({
                 </SectionButton>
               </div>
             </header>
+            {id === "context" &&
+              (context ? (
+                <ContextBreakdown
+                  usage={context.usage}
+                  copy={copy.context}
+                  locale={context.locale}
+                  compacting={context.compacting}
+                  onCompact={context.onCompact}
+                />
+              ) : (
+                <p className="text-[13px] text-[var(--ink-muted)]">—</p>
+              ))}
             {id === "environment" && (
               <EnvironmentSection copy={copy} status={sandboxStatus} folder={folder} conversationId={conversationId} onDetails={() => onOpenPanel("environment")} />
             )}
