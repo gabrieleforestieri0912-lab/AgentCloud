@@ -1,9 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
-import { usePathname } from "next/navigation";
 import { MotionConfig } from "framer-motion";
-import { isAppPath, THEME_COLOR } from "@/lib/theme-script";
+import { THEME_COLOR, THEME_STORAGE_KEY } from "@/lib/theme-script";
 
 export type Theme = "light" | "dark" | "system";
 
@@ -15,15 +14,23 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const STORAGE_KEY = "agentcloud_theme";
-
 function getSystemTheme(): "light" | "dark" {
  if (typeof window === "undefined") return "dark";
  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
+function readStoredTheme(): Theme {
+ if (typeof window === "undefined") return "light";
+ const s = localStorage.getItem(THEME_STORAGE_KEY);
+ return s === "light" || s === "dark" || s === "system" ? s : "light";
+}
+
+function resolve(theme: Theme): "light" | "dark" {
+ return theme === "system" ? getSystemTheme() : theme;
+}
+
 function applyTheme(theme: Theme) {
- const resolved = theme === "system" ? getSystemTheme() : theme;
+ const resolved = resolve(theme);
  const root = document.documentElement;
  root.classList.remove("light", "dark");
  root.classList.add(resolved);
@@ -32,64 +39,46 @@ function applyTheme(theme: Theme) {
  if (meta) meta.setAttribute("content", THEME_COLOR[resolved]);
 }
 
+/**
+ * Tema dell'utente, uguale su tutte le pagine (sito pubblico, login, app):
+ * cambiare pagina non lo cambia. Senza una scelta salvata il sito è chiaro.
+ * Il primo disegno lo fa `themeInitScript` prima dell'idratazione.
+ */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
- // Fuori dall'app (sito pubblico, login, signup) il tema è sempre chiaro; in app il default è chiaro.
- const forced = !isAppPath(usePathname());
- const [theme, setThemeState] = useState<Theme>(() => {
- if (typeof window !== "undefined") {
- const s = localStorage.getItem(STORAGE_KEY) as Theme | null;
- if (s === "light" || s === "dark" || s === "system") return s;
- }
- return "light";
- });
- const [resolved, setResolved] = useState<"light" | "dark">(() => {
- if (forced) return "light";
- if (typeof window !== "undefined") {
- const s = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
- if (s === "system") return getSystemTheme();
- if (s === "light" || s === "dark") return s;
- }
- return "light";
- });
+ const [theme, setThemeState] = useState<Theme>(readStoredTheme);
+ const [resolved, setResolved] = useState<"light" | "dark">(() => resolve(readStoredTheme()));
 
  useEffect(() => {
- const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "light";
- const valid: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "light";
+ applyTheme(theme);
  // eslint-disable-next-line react-hooks/set-state-in-effect
- setThemeState(valid);
- const r = forced ? "light" : valid === "system" ? getSystemTheme() : valid;
- setResolved(r);
- applyTheme(forced ? "light" : valid);
- // Listen system changes when in system mode
+ setResolved(resolve(theme));
+ if (theme !== "system") return;
+ // In modalità "sistema" segue i cambi del sistema operativo.
  const mql = window.matchMedia("(prefers-color-scheme: light)");
  const onChange = () => {
- if (valid === "system" || localStorage.getItem(STORAGE_KEY) === "system") {
- const sys = mql.matches ? "light" : "dark";
- setResolved(forced ? "light" : sys);
- if (!forced) applyTheme("system");
- }
+ applyTheme("system");
+ setResolved(resolve("system"));
  };
  mql.addEventListener("change", onChange);
  return () => mql.removeEventListener("change", onChange);
- }, [forced]);
+ }, [theme]);
+
+ // Una scelta fatta in un'altra scheda vale anche qui.
+ useEffect(() => {
+ const onStorage = (e: StorageEvent) => {
+ if (e.key === THEME_STORAGE_KEY) setThemeState(readStoredTheme());
+ };
+ window.addEventListener("storage", onStorage);
+ return () => window.removeEventListener("storage", onStorage);
+ }, []);
 
  const setTheme = useCallback((next: Theme) => {
+ localStorage.setItem(THEME_STORAGE_KEY, next);
  setThemeState(next);
- localStorage.setItem(STORAGE_KEY, next);
- const r = next === "system" ? getSystemTheme() : next;
- setResolved(forced ? "light" : r);
- applyTheme(forced ? "light" : next);
- }, [forced]);
-
- // Il sito pubblico resta scuro senza toccare la preferenza salvata.
- useEffect(() => {
- applyTheme(forced ? "light" : theme);
- // eslint-disable-next-line react-hooks/set-state-in-effect
- setResolved(forced ? "light" : theme === "system" ? getSystemTheme() : theme);
- }, [theme, forced]);
+ }, []);
 
  return (
- <ThemeContext.Provider value={{ theme, resolvedTheme: forced ? "light" : resolved, setTheme }}>
+ <ThemeContext.Provider value={{ theme, resolvedTheme: resolved, setTheme }}>
  {/* Con "riduci movimento" attivo nel sistema, framer-motion salta gli spostamenti e lascia solo le dissolvenze. */}
  <MotionConfig reducedMotion="user">{children}</MotionConfig>
  </ThemeContext.Provider>
@@ -101,5 +90,3 @@ export function useTheme() {
  if (!ctx) throw new Error("useTheme must be used within ThemeProvider");
  return ctx;
 }
-
-

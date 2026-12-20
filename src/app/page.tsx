@@ -8,7 +8,7 @@ import PricingSection from "@/components/PricingSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
-// Il sito pubblico è sempre chiaro (vedi theme-script): la landing usa i token del tema.
+// La landing usa i token del tema: chiara o scura secondo la scelta dell'utente (vedi theme-script).
 export default function Home() {
   return (
     <div className="landing-page relative flex min-h-dvh flex-col overflow-x-clip surface-base">
