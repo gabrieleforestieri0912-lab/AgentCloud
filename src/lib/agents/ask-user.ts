@@ -93,6 +93,7 @@ export const ASK_USER_TOOL: LLMTool = {
 export const ASK_USER_DIRECTIVE = `Asking the user (ask_user tool):
 - When the request depends on key facts about the user's business that you do not have (industry, customers, goals, budget, timeline) and they are neither in the conversation nor in the business context above, do not guess: call ask_user with 1-4 multiple-choice questions, most important first.
 - Ask only what changes your answer. If you can give a useful answer with a sensible assumption, answer and state the assumption instead.
+- This is the one exception to "never end with only a question" in the Delivery rules: when the answer truly depends on those facts, a short sentence plus ask_user is a complete reply. Questions written as plain text still follow the Delivery rules.
 - One round of questions at most: once the user has answered (or answered in their own words), proceed with what you have and never ask the same thing again.
 - Write the questions in the user's language. Before the tool call write at most one short sentence on why you are asking; do not repeat the questions as text.
 - Call ask_user alone, as your last action: other tools in the same step are not run.`;
