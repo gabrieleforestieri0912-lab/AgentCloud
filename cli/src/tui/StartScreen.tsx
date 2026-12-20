@@ -1,91 +1,53 @@
 /**
- * Schermata iniziale della chat (prima del primo messaggio).
- *
- * - Banner "AgentCloud" a blocchi con ombra e gradiente brand: generato da
- *   `banner.ts` con funzioni PURE, qui solo la colorazione (runs fuse per
- *   colore, quindi pochi <Text> per riga e nessun costo di layout).
- * - Tagline attenuata + versione CLI.
- * - La larghezza arriva dal terminale a ogni render: al resize la stessa
- *   funzione pura ridisegna con la nuova misura (niente residui).
- * - Senza Unicode o sotto i 60 colonne: logo semplice su una riga.
- *
- * Palette e degradazione colore: solo `theme` + `colorLevel()`, mai hex
- * scritti a mano nei componenti.
+ * Schermata iniziale della chat (prima del primo messaggio): marchio a pixel
+ * da `banner.ts` (funzioni pure) colorato qui con `theme` + `colorLevel()`,
+ * mai hex scritti a mano. Al resize ridisegna con la nuova larghezza.
  */
 import React from "react";
 import { Box, Text } from "ink";
-import { localVersion } from "../update.js";
 import { theme, colorLevel, supportsUnicode } from "./theme.js";
-import { bannerVariant, bannerDesign, fillHexAt, type BannerDesign } from "./banner.js";
+import { bannerVariant, bannerDesign, fillHexAt } from "./banner.js";
 
-/** Merge di celle adiacenti con lo stesso colore in un solo span di testo. */
-type Run = { text: string; color?: string };
-
-function rowRuns(row: BannerDesign["rows"][number], design: BannerDesign): Run[] {
+/** Una riga del marchio in span di colore (celle adiacenti con lo stesso colore unite). */
+function rowRuns(row: string, width: number): Array<{ text: string; color?: string }> {
   const level = colorLevel();
-  const runs: Run[] = [];
-  let current: Run | null = null;
-  row.forEach((cell, x) => {
-    // Il fill prende il gradiente alla colonna x; ombra = tinta scura del
-    // tema. Con palette ridotta o NO_COLOR si torna al colore piatto.
-    let color: string | undefined;
-    if (cell.kind === "shadow") color = level > 0 ? theme.shadow : undefined;
-    else if (cell.kind === "fill" && cell.ch === "█") {
-      color = level >= 3 ? fillHexAt(x, design.width) : level > 0 ? theme.primary : undefined;
-    }
-    if (current && current.color === color) current.text += cell.ch;
-    else {
-      current = { text: cell.ch, color };
-      runs.push(current);
-    }
+  const runs: Array<{ text: string; color?: string }> = [];
+  [...row].forEach((ch, x) => {
+    const color = level >= 3 ? fillHexAt(x, width) : level > 0 ? theme.primary : undefined;
+    const last = runs[runs.length - 1];
+    if (last && last.color === color) last.text += ch;
+    else runs.push({ text: ch, color });
   });
   return runs;
 }
 
-export function StartBanner({ columns }: { columns: number }) {
-  const variant = bannerVariant(columns);
-  const design = variant === "plain" || !supportsUnicode() ? null : bannerDesign(variant);
-  if (!design) return null;
-  return (
-    <Box flexDirection="column" alignItems="flex-start">
-      {design.rows.map((row, y) => (
-        <Text key={y} wrap="truncate">
-          {rowRuns(row, design).map((run, i) => (
-            <Text key={i} color={run.color}>
-              {run.text}
-            </Text>
-          ))}
-        </Text>
-      ))}
-    </Box>
-  );
-}
-
 /**
- * Blocco di benvenuto della schermata iniziale: banner + tagline/versione.
- * Senza Unicode o sotto i 60 colonne il banner a blocchi sparisce e resta
- * il logo semplice (una sola riga, mai spezzato).
+ * Benvenuto della chat vuota: il marchio a pixel nel gradiente del sito e
+ * una riga che dice a cosa serve. Senza Unicode o sotto le 64 colonne resta
+ * il nome in grassetto, su una riga sola.
  */
 export function StartScreen({ columns }: { columns: number }) {
-  const useBlocks = supportsUnicode() && bannerVariant(columns) !== "plain";
-  const level = colorLevel();
-  const fillColor = level > 0 ? theme.primary : undefined;
+  const design = supportsUnicode() && bannerVariant(columns) === "pixel" ? bannerDesign() : null;
   return (
     <Box flexDirection="column" alignItems="center">
-      {useBlocks ? (
-        <StartBanner columns={columns} />
+      {design ? (
+        design.rows.map((row, y) => (
+          <Text key={y} wrap="truncate">
+            {rowRuns(row, design.width).map((run, i) => (
+              <Text key={i} color={run.color}>
+                {run.text}
+              </Text>
+            ))}
+          </Text>
+        ))
       ) : (
-        <Text bold color={fillColor}>
+        <Text bold color={colorLevel() > 0 ? theme.primary : undefined}>
           AgentCloud
         </Text>
       )}
       <Box marginTop={1}>
-        <Text wrap="truncate">
-          <Text color={theme.muted}>Gestisci agenti AI autonomi dal terminale</Text>
-          <Text color={theme.muted}> · </Text>
-          <Text bold color={fillColor}>
-            v{localVersion()}
-          </Text>
+        <Text color={theme.muted} wrap="truncate">
+          I tuoi agenti AI, dal terminale.
         </Text>
       </Box>
     </Box>
@@ -100,11 +62,11 @@ export function InputHints() {
   return (
     <Text wrap="truncate">
       <Text color={theme.accent}>Invio</Text>
-      <Text color={theme.muted}> invia · </Text>
+      <Text color={theme.muted}> invia   </Text>
       <Text color={theme.accent}>/</Text>
-      <Text color={theme.muted}> comandi · </Text>
+      <Text color={theme.muted}> comandi   </Text>
       <Text color={theme.accent}>Ctrl+C</Text>
-      <Text color={theme.muted}> esce</Text>
+      <Text color={theme.muted}> esci</Text>
     </Text>
   );
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { Command } from "commander";
+import { Command, Help } from "commander";
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -11,7 +11,7 @@ import { localVersion, maybeNotifyUpdate, runUpdate } from "./update.js";
 import { browserLoginWithFallback, deviceLoginFlow } from "./auth/flows.js";
 import { printLoginHint, printWelcome } from "./welcome.js";
 import { select } from "./tui/select.js";
-import { bold, cyan, dim, green, hr, red, yellow } from "./ui.js";
+import { bold, brand, cyan, dim, green, hr, red, yellow } from "./ui.js";
 import { adminRequest, ApiError, loginUser, loginWithToken, streamAgent, userRequest, userWhoAmI, validateAccessToken } from "./api.js";
 import { CATALOG } from "./catalog.js";
 
@@ -28,10 +28,26 @@ if (Number(process.versions.node.split(".")[0]) < 20) {
 
 const SITE = "https://www.agentcloud.agency";
 const program = new Command();
-const agents = program.command("agents").description("Gestisci agenti posseduti e catalogo");
+program
+  .name("agentcloud")
+  .description("I tuoi agenti AI AgentCloud, dal terminale. Senza comandi apre la chat.")
+  .version(localVersion(), "-V, --version", "Mostra la versione")
+  .helpOption("-h, --help", "Mostra l'aiuto")
+  .helpCommand("help [comando]", "Mostra l'aiuto di un comando")
+  .configureHelp({
+    // Aiuto in italiano con titoli in evidenza; la struttura resta quella di commander.
+    formatHelp: (cmd, helper) =>
+      Help.prototype.formatHelp
+        .call(helper, cmd, helper)
+        .replace(/^Usage:/m, bold(brand("Uso:")))
+        .replace(/^Options:/m, bold(brand("Opzioni:")))
+        .replace(/^Commands:/m, bold(brand("Comandi:")))
+        .replace(/^Arguments:/m, bold(brand("Argomenti:")))
+        .replace(/display help for command/g, "Mostra l'aiuto"),
+  });
+// Dopo configureHelp: i sottocomandi ereditano l'aiuto in italiano solo se creati dopo.
+const agents = program.command("agents").description("I tuoi agenti e il catalogo");
 const admin = program.command("admin").description("Operazioni amministrative (richiede AGENTCLOUD_ADMIN_TOKEN)");
-
-program.name("agentcloud").description("CLI AgentCloud per utenti e amministratori").version(localVersion());
 
 function printError(error: unknown): never {
   if (error instanceof ApiError) {
@@ -54,24 +70,26 @@ async function askSecret(prompt: string): Promise<string> {
   }
   return await new Promise((resolve) => {
     let value = "";
+    const finish = () => {
+      stdin.setRawMode?.(false);
+      stdin.pause();
+      stdin.off("data", onData);
+      output.write("\n");
+    };
+    // Carattere per carattere: un incolla arriva come blocco unico ("segreto\r").
     const onData = (chunk: Buffer) => {
-      const char = chunk.toString("utf8");
-      if (char === "\\n" || char === "\\r" || char === "\\u0004") {
-        stdin.setRawMode?.(false);
-        stdin.pause();
-        stdin.off("data", onData);
-        output.write("\\n");
-        resolve(value);
-      } else if (char === "\\u0003") {
-        stdin.setRawMode?.(false);
-        stdin.pause();
-        stdin.off("data", onData);
-        output.write("\\n");
-        resolve("");
-      } else if (char === "\\u007f") {
-        value = value.slice(0, -1);
-      } else {
-        value += char;
+      for (const char of chunk.toString("utf8")) {
+        if (char === "\n" || char === "\r" || char === "\u0004") {
+          finish();
+          resolve(value);
+          return;
+        }
+        if (char === "\u0003") {
+          finish();
+          process.exit(130); // Ctrl+C: annulla il login invece di inviare una password vuota
+        }
+        if (char === "\u007f" || char === "\b") value = value.slice(0, -1);
+        else if (char >= " ") value += char;
       }
     };
     stdin.setRawMode?.(true);
@@ -146,21 +164,22 @@ agents.command("list").description("Elenca gli agenti posseduti").action(async (
   try {
     const data = await userWhoAmI();
     if (!data.owned.length) { console.log("Nessun agente attivo. Vedi il catalogo con `agentcloud agents catalog`."); return; }
-    printTable([["NOME", "SLUG", "STATO"], ...data.owned.map((slug) => [slug, slug, "attivo"])]);
+    printTable([["NOME", "SLUG"], ...data.owned.map((slug) => [CATALOG.find((a) => a.slug === slug)?.name ?? slug, slug])]);
   } catch (error) { printError(error); }
 });
 
-agents.command("catalog").description("Mostra il catalogo e i prezzi; il checkout avviene sul web").action(() => {
-  printTable([
-    ["NOME", "CATEGORIA", "PREZZO", "STATO", "MARKETPLACE"],
-    ...CATALOG.map((agent) => [
-      agent.name,
-      agent.category,
-      agent.price,
-      agent.comingSoon ? "Prossimamente" : "Disponibile",
-      `${SITE}/agents/${agent.slug}`,
-    ]),
-  ]);
+agents.command("catalog").description("Agenti e prezzi; l'attivazione avviene sul sito").action(() => {
+  const nameW = Math.max(...CATALOG.map((a) => a.name.length)) + 2;
+  const slugW = Math.max(...CATALOG.map((a) => a.slug.length)) + 2;
+  const section = (title: string, list: typeof CATALOG) => {
+    console.log(`\n  ${bold(title)} ${dim(`(${list.length})`)}`);
+    for (const a of list) {
+      console.log(`    ${a.name.padEnd(nameW)}${dim(a.slug.padEnd(slugW))}${brand(a.price.padEnd(11))}${dim(a.category)}`);
+    }
+  };
+  section("Disponibili", CATALOG.filter((a) => !a.comingSoon));
+  section("In arrivo", CATALOG.filter((a) => a.comingSoon));
+  console.log(`\n  Attivane uno su ${brand(`${SITE.replace("https://www.", "")}/agents`)}, poi: ${bold("agentcloud chat <slug>")}\n`);
 });
 
 /**
@@ -288,7 +307,7 @@ program.command("chat").description("Avvia una chat interattiva (l'agente si sce
     const available = CATALOG.filter((a) => !a.comingSoon);
     slug = await select(
       "Con quale agente vuoi chattare?",
-      available.map((a) => ({ label: a.name, hint: `${a.category} · ${a.price}`, value: a.slug })),
+      available.map((a) => ({ label: a.name, hint: `${a.category}  ${a.price}`, value: a.slug })),
     );
   }
   const agentName = CATALOG.find((a) => a.slug === slug)?.name ?? slug;
@@ -366,7 +385,7 @@ program.command("chat").description("Avvia una chat interattiva (l'agente si sce
     }
     console.log(hr());
     console.log(`${bold(`Chat con ${agentName}`)} ${dim(`(${slug})`)}`);
-    console.log(dim('Scrivi e premi Invio · "exit" per uscire · all\'uscita ricevi il codice per riprendere'));
+    console.log(dim('Scrivi e premi Invio   "exit" per uscire   all\'uscita ricevi il codice per riprendere'));
     console.log(hr());
     while (true) {
       const raw = (await rl.question(bold(cyan("tu › ")))) as unknown as string | null;
@@ -432,8 +451,12 @@ admin.command("flags").description("Feature flags (sola lettura)").command("show
   console.log(`AGENTCLOUD_FEATURE_FLAGS=${process.env.AGENTCLOUD_FEATURE_FLAGS ? "(configurato; valore omesso)" : "(non disponibile nella CLI)"}`);
 });
 
-program.command("config").description("Mostra o aggiorna configurazione non sensibile").option("--url <url>").action((options: { url?: string }) => {
-  if (options.url) saveConfig({ apiUrl: options.url });
+program.command("config").description("Mostra o aggiorna configurazione non sensibile").option("--url <url>", "Indirizzo del sito/API").option("--agent <slug>", "Agente con cui si apre la chat").action((options: { url?: string; agent?: string }) => {
+  if (options.agent && !CATALOG.some((a) => a.slug === options.agent)) {
+    console.error(`Agente sconosciuto: ${options.agent}. Vedi gli slug con \`agentcloud agents catalog\`.`);
+    process.exit(1);
+  }
+  if (options.url || options.agent) saveConfig({ ...(options.url ? { apiUrl: options.url } : {}), ...(options.agent ? { defaultAgent: options.agent } : {}) });
   const config = loadConfig();
   console.log(`API URL: ${config.apiUrl}`);
   console.log(`Agente predefinito: ${config.defaultAgent}`);

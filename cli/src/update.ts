@@ -49,7 +49,7 @@ export async function latestVersion(): Promise<string> {
     ({ stdout } = await execFileAsync(NPM, ["view", PACKAGE, "version"]));
   } catch (error) {
     if ((error as NodeJS.ErrnoException)?.code === "ENOENT") {
-      throw new Error("npm non trovato: installa Node.js 18+ per aggiornare la CLI.");
+      throw new Error("npm non trovato: installa Node.js 20+ per aggiornare la CLI.");
     }
     throw new Error(
       `Registro npm non raggiungibile o pacchetto non pubblicato: ${PACKAGE}. ` +

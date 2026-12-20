@@ -1,68 +1,65 @@
 import React from "react";
 import { Box, Text } from "ink";
 import { theme } from "./theme.js";
-import type { SessionInfo } from "./App.js";
 import type { AgentLimit } from "../api.js";
 
 /**
- * Barra di stato footer: agente, cartella di lavoro, connessione, piano e
- * residuo di messaggi gratuiti (solo se l'API espone il campo), più le
- * scorciatoie chiave.
+ * Footer di una riga: a sinistra lo stato (connessione, agente, cartella,
+ * messaggi gratuiti), a destra le scorciatoie, che spariscono se non c'è
+ * spazio invece di essere troncate a metà.
  */
 export function StatusBar({
-  agent,
+  agentName,
   cwd,
   online,
-  session,
+  loggedIn,
   limit,
+  width,
 }: {
-  agent: string;
+  agentName: string;
   cwd: string;
+  /** null = nessuna risposta ancora: vale lo stato del login. */
   online: boolean | null;
-  session?: SessionInfo | null;
-  /** Budget freemium: la fonte autorevole dei messaggi gratuiti residui. */
+  loggedIn: boolean;
   limit?: AgentLimit | null;
+  width: number;
 }) {
-  // Stato della connessione: chip con sfondo pieno (stile OpenCode).
-  const conn =
-    online === null ? (
-      <Text backgroundColor={theme.chipBg} color={theme.muted}>
-        {" "}
-        connessione…
-        {" "}
-      </Text>
-    ) : online ? (
-      <Text backgroundColor={theme.chipBg} color={theme.success}>
-        {" "}
-        online
-        {" "}
-      </Text>
-    ) : (
-      <Text backgroundColor={theme.chipBg} color={theme.error}>
-        {" "}
-        offline
-        {" "}
-      </Text>
-    );
-  // Residuo: prima il dato dell'API, altrimenti il budget freemium.
-  const remaining =
-    typeof session?.messagesRemaining === "number"
-      ? session.messagesRemaining
-      : limit && limit.unlimited === false
-        ? limit.remaining
-        : null;
+  // Il login riuscito prova già che l'API risponde: "connessione…" restava
+  // a schermo finché non si mandava il primo messaggio.
+  const state = !loggedIn
+    ? { label: "non connesso", color: theme.warning }
+    : online === false
+      ? { label: "offline", color: theme.error }
+      : { label: "online", color: theme.success };
+  const remaining = limit && limit.unlimited === false ? limit.remaining : null;
+
+  const left = `● ${state.label}  ${agentName}  ${cwd}${remaining !== null ? `  ${remaining} msg gratuiti` : ""}`;
+  const shortcuts = "/ comandi  Ctrl+T scheda  Esc ferma  Ctrl+C esci";
+  const showShortcuts = left.length + shortcuts.length + 6 <= width;
+
   return (
-    <Box>
-      <Text color={theme.muted} wrap="truncate">
-        {agent ? <Text color={theme.muted}>{agent} · </Text> : null}
-        {cwd ? <>{cwd} · </> : null}
-        {conn}
-        {session?.plan ? <> · piano <Text color={theme.primary}>{session.plan}</Text></> : null}
+    <Box justifyContent="space-between" paddingX={1} width={width}>
+      <Text wrap="truncate">
+        <Text color={state.color}>● </Text>
+        <Text color={theme.muted}>{state.label}  </Text>
+        <Text color={theme.text}>{agentName}</Text>
+        <Text color={theme.muted}>  {cwd}</Text>
         {remaining !== null ? (
-          <> · msg gratuiti residui: <Text color={remaining > 0 ? theme.success : theme.error}>{remaining}</Text></>
+          <Text color={remaining > 0 ? theme.muted : theme.error}>  {remaining} msg gratuiti</Text>
         ) : null}
-        <> · Ctrl+C esci · Esc interrompe · / comandi · Ctrl+T nuova scheda</>
       </Text>
+      {showShortcuts ? (
+        <Text wrap="truncate">
+          <Text color={theme.accent}>/</Text>
+          <Text color={theme.muted}> comandi  </Text>
+          <Text color={theme.accent}>Ctrl+T</Text>
+          <Text color={theme.muted}> scheda  </Text>
+          <Text color={theme.accent}>Esc</Text>
+          <Text color={theme.muted}> ferma  </Text>
+          <Text color={theme.accent}>Ctrl+C</Text>
+          <Text color={theme.muted}> esci</Text>
+        </Text>
+      ) : null}
     </Box>
   );
 }

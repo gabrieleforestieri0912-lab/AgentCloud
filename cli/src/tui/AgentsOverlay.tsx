@@ -52,15 +52,15 @@ export function AgentsOverlay({
         flexGrow={1}
       >
         <Text bold>
-          I tuoi agenti <Text color={theme.muted}>(Esc chiudi — Invio cambia agente)</Text>
+          I tuoi agenti<Text color={theme.muted}>   Invio cambia agente   Esc chiudi</Text>
         </Text>
         {agents.length === 0 ? (
           <Text color={theme.muted}>
-            (nessun agente attivo — guarda il catalogo su www.agentcloud.agency/agents)
+            Non hai ancora agenti attivi: scegline uno su agentcloud.agency/agents
           </Text>
         ) : (
           agents.slice(0, Math.max(1, height - 4)).map((a, i) => {
-            const detail = `${a.slug === current ? "· attivo" : ""} ${a.category && a.price ? `· ${a.category} · ${a.price}` : a.category ? `· ${a.category}` : ""}`;
+            const detail = [a.slug === current ? "in uso" : "", a.price ?? "", a.category ?? ""].filter(Boolean).join("  ");
             return (
               <Text key={a.slug} wrap="truncate">
                 {i === index ? (

@@ -308,9 +308,7 @@ export function App({
 
   // Sidebar: visibile solo se aperta E il terminale è largo abbastanza.
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const sidebarVisible = sidebarOpen && columns >= 100;
   const [focus, setFocus] = useState<TuiFocus>("input");
-  const effectiveFocus: TuiFocus = sidebarVisible ? focus : "input";
 
   // Overlay: un solo livello alla volta (help > sessioni > diff > agents/login).
   const [helpOpen, setHelpOpen] = useState(false);
@@ -338,6 +336,10 @@ export function App({
   // passa di qui, così il resto del codice non cambia.
   const tab = tabsRef.current[Math.min(activeIndex, tabsRef.current.length - 1)];
   const tabs = tabsRef.current;
+  // Pannello modifiche: solo se aperto, con spazio e con almeno un file
+  // toccato dall'agente (vuoto occupava un terzo dello schermo per nulla).
+  const sidebarVisible = sidebarOpen && columns >= 100 && tab.files.some((f) => f.head >= 0);
+  const effectiveFocus: TuiFocus = sidebarVisible ? focus : "input";
   // L'agente è della scheda: due schede possono parlare con agenti diversi.
   const agent = tab.agent;
   const agentName = tab.agentName;
@@ -488,12 +490,11 @@ export function App({
     const list = tabsRef.current;
     openPopup({
       title: "Schede",
-      hint: "↑↓ · Invio",
-      items: [
+            items: [
         ...list.map((t, i) => ({
           key: t.id,
           label: `${i + 1}. ${t.title}`,
-          hint: `${t.agentName}${t.id === activeTab().id ? " · attiva" : ""}${t.streaming ? " · in corso" : ""}`,
+          hint: `${t.agentName}${t.id === activeTab().id ? "  aperta" : ""}${t.streaming ? "  sta rispondendo" : ""}`,
         })),
         { key: "__new__", label: "+ Nuova scheda", hint: "Ctrl+T" },
       ],
@@ -790,17 +791,18 @@ export function App({
     const catalogItems: PopupItem[] = CATALOG.filter((c) => !c.comingSoon).map((c) => ({
       key: c.slug,
       label: c.name,
-      hint: `${c.category} · ${c.price}${ownedSlugs.has(c.slug) ? "" : " · non attivato"}`,
+      // Prima prezzo e stato, poi la categoria: se la riga si taglia, si perde quella.
+      hint: `${c.price}  ${ownedSlugs.has(c.slug) ? "attivo" : "da attivare"}  ${c.category}`,
     }));
     const ownedItems: PopupItem[] = owned.map((c) => ({
       key: c.slug,
       label: c.name,
-      hint: `${c.category ?? ""}${c.price ? ` · ${c.price}` : ""}${c.slug === agent ? " · attivo" : ""}`,
+      hint: `${c.price ?? ""}  ${c.slug === agent ? "in uso" : "attivo"}  ${c.category ?? ""}`,
     }));
     const items = scope === "catalog" ? catalogItems : [...ownedItems, ...catalogItems.filter((c) => !ownedSlugs.has(c.key))];
     // Con una conversazione in corso il cambio agente compatta: meglio dirlo
     // nel footer del popup, dove l'utente sta guardando prima di confermare.
-    const hint = `↑↓ · Invio${activeTab().messages.some((m) => !m.system) ? " · la chat viene compattata" : ""}`;
+    const hint = activeTab().messages.some((m) => !m.system) ? "cambiando agente la chat viene riassunta" : undefined;
 
     openPopup({
       title: scope === "catalog" ? "Catalogo agenti" : "Scegli l'agente",
@@ -830,8 +832,7 @@ export function App({
     const sessions = listSessions().filter((s) => s.agent === t.agent);
     openPopup({
       title: "Chat precedenti",
-      hint: "↑↓ · Invio",
-      items: sessions.map((s) => ({
+            items: sessions.map((s) => ({
         key: s.code,
         label: s.title || s.preview || s.code,
         hint: s.code,
@@ -872,8 +873,7 @@ export function App({
     }
     openPopup({
       title: "Modifiche",
-      hint: "↑↓ · Invio",
-      items: [
+            items: [
         { key: "__all__", label: "Tutte le modifiche", hint: `${files.length} file` },
         ...files.map((f) => ({
           key: f.filename,
@@ -1362,25 +1362,28 @@ function formatDuration(ms: number): string {
   const trialLine =
     limit && limit.unlimited === false && tab.messages.length === 0
       ? {
-          label: `Prova ${limit.remaining}/${limit.limit}`,
-          url: `${SITE}/agents/${agent}`,
+          remaining: limit.remaining,
+          total: limit.limit,
+          url: `${SITE.replace(/^https:\/\/(www\.)?/, "")}/agents/${agent}`,
         }
       : null;
 
   // Header: logo(1) + separatore(1) + stato(1). Il margine interno è gestito
   // da paddingX senza righe extra.
-  const headerH = showHeader ? 3 : 0;
-  const chrome = headerH + 1 + 1 + (tab.notice ? 1 : 0) + (tab.activity ? 1 : 0) + inputHeight + (trialLine ? 1 : 0);
+  const headerH = showHeader ? 2 : 0;
+  // Barra schede solo con 2+ schede: con una sola ripeteva il nome dell'agente.
+  const tabBarH = tabs.length > 1 ? 1 : 0;
+  const chrome = headerH + tabBarH + 1 + (tab.notice ? 1 : 0) + (tab.activity ? 1 : 0) + inputHeight + (trialLine ? 1 : 0);
   // Il menu occupa righe fisse: va tolto dal budget della chat, altrimenti
   // il layout sfora e Ink taglia righe a caso.
   const menuRowsShown = tab.menuOpen
-    ? Math.min(menuList.length, MAX_MENU_ROWS) + (menuList.length > MAX_MENU_ROWS ? 1 : 0)
+    ? Math.min(menuList.length, MAX_MENU_ROWS) + (menuList.length > MAX_MENU_ROWS ? 2 : 0) // ↑ sopra + ↓ sotto
     : 0;
   const menuH = tab.menuOpen ? menuRowsShown + 2 : 0; // +2 bordi
   // Il popup di selezione sta sopra l'input, come il menu: le sue righe
   // escono dal budget della chat, altrimenti il layout sfora.
   const popupRowsShown = popup
-    ? Math.min(popup.items.length, MAX_POPUP_ROWS) + (popup.items.length > MAX_POPUP_ROWS ? 1 : 0)
+    ? Math.min(popup.items.length, MAX_POPUP_ROWS) + (popup.items.length > MAX_POPUP_ROWS ? 2 : 0) // ↑ sopra + ↓ sotto
     : 0;
   const popupH = popup ? popupRowsShown + 4 : 0; // +2 bordi, +1 titolo, +1 footer
   const chatHeight = Math.max(3, rows - chrome - menuH - popupH);
@@ -1418,8 +1421,7 @@ function formatDuration(ms: number): string {
       onInterrupt={() => tab.abort?.abort()}
       confirm={tab.confirm}
       onConfirm={answerConfirm}
-      placeholder="Chiedi qualsiasi cosa…"
-      example="riepiloga le modifiche non committate"
+      placeholder={`Scrivi a ${tab.agentName}…`}
       meta={{ label: tab.agentName }}
       onHeightChange={setInputHeight}
       // Con il popup aperto l'editor si spegne: i tasti sono del
@@ -1479,17 +1481,18 @@ function formatDuration(ms: number): string {
     <Box flexDirection="row" height={rows}>
       <Box flexDirection="column" flexGrow={1}>
         {showHeader ? (
-          <Header version={localVersion()} email={info?.email} plan={info?.plan} agentName={agentName} />
+          <Header version={localVersion()} email={info?.email} plan={info?.plan} authenticated={loggedIn} />
         ) : null}
-        <Box flexDirection="row">
-          <TabBar tabs={tabInfos} activeId={tab.id} width={chatWidth} />
-        </Box>
+        {tabBarH ? (
+          <Box flexDirection="row" paddingX={1}>
+            <TabBar tabs={tabInfos} activeId={tab.id} width={chatWidth - 2} />
+          </Box>
+        ) : null}
         {trialLine ? (
-          <Box>
-            <Text color={theme.muted}>
-              <Text color={theme.warning}>{trialLine.label}</Text>
-              {" · "}
-              <Text color={theme.primary}>{trialLine.url}</Text>
+          <Box paddingX={1}>
+            <Text color={theme.muted} wrap="truncate">
+              Prova gratuita: <Text color={trialLine.remaining > 0 ? theme.text : theme.error}>{trialLine.remaining} su {trialLine.total}</Text> messaggi
+              rimasti oggi   abbonati su <Text color={theme.accent}>{trialLine.url}</Text>
             </Text>
           </Box>
         ) : null}
@@ -1502,12 +1505,13 @@ function formatDuration(ms: number): string {
           // stretto dell'input, si centra da solo con alignSelf.
           <Box flexDirection="column" flexGrow={1} justifyContent="center" alignItems="center">
             <Box width={startInputWidth} flexDirection="column">
-              <Box alignSelf="center">
-                {/* La variante del banner dipende dalla larghezza della
-                    colonna di contenuto, non del terminale: con la sidebar
-                    aperta lo spazio è meno (altrimenti sfora il bordo). */}
-                <StartScreen columns={chatWidth} />
-              </Box>
+              {tab.menuOpen || popup ? null : (
+                // Con menu o popup aperti il marchio lascia il posto: insieme
+                // superavano l'altezza dello schermo e Ink tagliava l'header.
+                <Box alignSelf="center">
+                  <StartScreen columns={chatWidth} />
+                </Box>
+              )}
               {tab.menuOpen ? (
                 <Box width={startInputWidth} flexDirection="column" marginTop={1}>
                   <CommandMenu commands={menuList} selected={menuSel} width={startInputWidth} />
@@ -1587,7 +1591,15 @@ function formatDuration(ms: number): string {
             </Box>
           </>
         )}
-        <StatusBar agent={agent} cwd={path.basename(process.cwd()) || process.cwd()} online={tab.online} session={info} limit={limit} />
+        <StatusBar
+          agentName={tab.agentName}
+          cwd={path.basename(process.cwd()) || process.cwd()}
+          online={tab.online}
+          loggedIn={loggedIn}
+          // A chat vuota il residuo è già nella riga della prova gratuita.
+          limit={trialLine ? null : limit}
+          width={chatWidth}
+        />
       </Box>
       {sidebarVisible ? (
         <Sidebar

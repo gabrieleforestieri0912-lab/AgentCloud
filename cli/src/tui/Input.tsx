@@ -292,7 +292,7 @@ export function ChatInput({
           <Text color={theme.accent} bold>
             {meta.label}
           </Text>
-          {meta.hint ? <Text color={theme.muted}> · {meta.hint}</Text> : null}
+          {meta.hint ? <Text color={theme.muted}>  {meta.hint}</Text> : null}
         </Box>
       ) : null}
     </Box>

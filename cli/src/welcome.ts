@@ -1,33 +1,35 @@
-const SITE = "https://www.agentcloud.agency";
+import { bold, brand, dim } from "./ui.js";
 
 /**
- * Banner stile "welcome screen": solo ASCII sicuro su ogni terminale
- * (niente blocchi Unicode che su PowerShell si rompono).
+ * Benvenuto per terminali non interattivi e per `chat` senza login: solo
+ * ASCII e colori ANSI (che si spengono da soli in pipe o con NO_COLOR).
  */
 export function printWelcome(): void {
-  console.log(`
-  ==================================================
-    AgentCloud CLI — i tuoi agenti AI dal terminale
-  ==================================================
-
-  Inizia in 2 passi:
-    1. agentcloud login           si apre il browser, accedi, fatto
-    2. agentcloud chat <agente>   es. agentcloud chat support-agent
-
-  Comandi utili:
-    agentcloud agents catalog     cosa puoi usare e quanto costa
-    agentcloud run <agente> "..."   una risposta secca, senza chat
-    agentcloud usage              piano e consumi
-    agentcloud update             aggiorna la CLI
-
-  Aiuto completo: agentcloud --help
-  Web: ${SITE}
-`);
+  const row = (cmd: string, what: string) => `    ${cmd.padEnd(32)}${dim(what)}`;
+  console.log(
+    [
+      "",
+      `  ${bold(brand("AgentCloud"))}  ${dim("i tuoi agenti AI, dal terminale")}`,
+      "",
+      `  ${bold("Per iniziare")}`,
+      `    ${brand("1")}  agentcloud login             ${dim("accedi dal browser")}`,
+      `    ${brand("2")}  agentcloud                   ${dim("apri la chat con i tuoi agenti")}`,
+      "",
+      `  ${bold("Altri comandi")}`,
+      row("agentcloud agents catalog", "agenti e prezzi"),
+      row('agentcloud run <agente> "..."', "una risposta, senza aprire la chat"),
+      row("agentcloud usage", "piano e consumi"),
+      row("agentcloud update", "aggiorna la CLI"),
+      row("agentcloud --help", "tutti i comandi"),
+      "",
+      `  ${dim("agentcloud.agency")}`,
+      "",
+    ].join("\n"),
+  );
 }
 
 /** Istruzioni di accesso stampate quando serve autenticarsi. */
 export function printLoginHint(): void {
-  console.log("Per continuare accedi dal browser:");
-  console.log("  agentcloud login");
-  console.log("Si apre il browser: accedi sul sito e il terminale riceve il token da solo.");
+  console.log(`  Per continuare accedi: ${bold("agentcloud login")}`);
+  console.log(dim("  Si apre il browser: accedi sul sito e il terminale riceve l'accesso da solo.\n"));
 }

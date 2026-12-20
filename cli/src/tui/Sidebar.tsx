@@ -70,7 +70,7 @@ export function Sidebar({
       {/* riga di respiro tra il titolo e la sezione */}
       <Text> </Text>
       <Text bold color={focused ? theme.primary : theme.muted}>
-        MODIFICHE ({files.length})
+        File modificati ({files.length})
       </Text>
       {visible.length === 0 ? (
         <Text color={theme.muted}>(nessuna modifica)</Text>
@@ -111,8 +111,8 @@ export function Sidebar({
         <Text color={theme.error}>-{totals.removed}</Text>
       </Text>
       <Text> </Text>
-      <Text color={theme.muted}>Tab focus · Invio diff</Text>
-      <Text color={theme.muted}>u annulla · r ripristina</Text>
+      <Text color={theme.muted}>Tab seleziona   Invio diff</Text>
+      <Text color={theme.muted}>u annulla   r ripristina</Text>
     </Box>
   );
 }

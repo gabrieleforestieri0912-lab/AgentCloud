@@ -10,8 +10,11 @@ import { COMMANDS } from "./commands.js";
 export function HelpOverlay({ height, onClose }: { height: number; onClose: () => void }) {
   const [offset, setOffset] = useState(0);
 
-  // Righe utili: box con bordo (2) + titolo (1) + separatore (1) + voci.
-  const listHeight = Math.max(4, height - 12);
+  // Righe fisse: bordi (2) + titolo (1) + contatore (1) + le tre sezioni
+  // sotto (4 righe ciascuna) = 16. Con 12 l'overlay superava lo schermo e Ink
+  // perdeva una riga, lasciando pezzi di testo sovrapposti.
+  const listHeight = Math.max(4, height - 16);
+  const nameWidth = Math.max(...COMMANDS.map((c) => c.name.length)) + 2;
   const maxOffset = Math.max(0, COMMANDS.length - listHeight);
 
   useInput((_input, key) => {
@@ -36,31 +39,31 @@ export function HelpOverlay({ height, onClose }: { height: number; onClose: () =
         flexGrow={1}
       >
         <Text bold>
-          Comandi <Text color={theme.muted}>(Esc chiudi, ↑↓ scorri)</Text>
+          Comandi<Text color={theme.muted}>   ↑↓ scorri   Esc chiudi</Text>
         </Text>
         {visible.map((c) => (
           <Text key={c.name} wrap="truncate">
-            <Text color={theme.accent}>/{c.name}</Text>
-            <Text color={theme.muted}> — {c.description}</Text>
+            <Text color={theme.accent}>/{c.name.padEnd(nameWidth)}</Text>
+            <Text color={theme.muted}>{c.description}</Text>
           </Text>
         ))}
         {COMMANDS.length > listHeight ? (
-          <Text color={theme.border}>
+          <Text color={theme.muted}>
             {offset + 1}-{Math.min(COMMANDS.length, offset + listHeight)} di {COMMANDS.length}
           </Text>
         ) : null}
         <Text> </Text>
         <Text bold>Schede</Text>
-        <Text color={theme.muted}>Ctrl+T nuova · Ctrl+W chiudi · Alt+1…9 vai · Alt+←/→ scorri</Text>
-        <Text color={theme.muted}>/tabs elenco schede (Invio ne cambia)</Text>
+        <Text color={theme.muted}>Ctrl+T nuova   Ctrl+W chiudi   Alt+1…9 vai   Alt+←/→ scorri</Text>
+        <Text color={theme.muted}>/tabs elenca le schede, Invio apre quella scelta</Text>
         <Text> </Text>
         <Text bold>Scorciatoie</Text>
-        <Text color={theme.muted}>Invio invia — Maiusc+Invio / Ctrl+J a capo — Esc interrompe/pulisce</Text>
-        <Text color={theme.muted}>Tab menu-focus — Ctrl+B sidebar — Ctrl+C esce (salva tutto)</Text>
+        <Text color={theme.muted}>Invio invia   Maiusc+Invio o Ctrl+J va a capo   Esc ferma la risposta</Text>
+        <Text color={theme.muted}>Tab passa ai file modificati   Ctrl+B mostra/nasconde i file   Ctrl+C esce e salva</Text>
         <Text> </Text>
         <Text bold>Equivalenti dalla CLI</Text>
-        <Text color={theme.muted}>agentcloud --help · agentcloud --version · agentcloud login · agentcloud logout</Text>
-        <Text color={theme.muted}>agentcloud whoami · agentcloud usage · agentcloud agents catalog · agentcloud run</Text>
+        <Text color={theme.muted}>agentcloud --help   agentcloud login   agentcloud logout   agentcloud whoami</Text>
+        <Text color={theme.muted}>agentcloud usage   agentcloud agents catalog   agentcloud run &lt;agente&gt; &quot;…&quot;</Text>
       </Box>
     </Box>
   );

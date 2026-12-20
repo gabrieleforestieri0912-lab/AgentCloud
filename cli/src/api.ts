@@ -6,6 +6,13 @@ export class ApiError extends Error {
 
 function baseUrl() { return loadConfig().apiUrl.replace(/\/$/, ""); }
 
+// Progetto Supabase pubblico del sito (stessi valori dell'app mobile): la anon
+// key è pensata per stare nei client. Senza, login con password e rinnovo della
+// sessione del login dal browser fallivano per chi non aveva le variabili.
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://umnvmlfzclkuorwnevpu.supabase.co";
+const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVtbnZtbGZ6Y2xrdW9yd25ldnB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MzgyMjksImV4cCI6MjA5NzQxNDIyOX0.Q1PWWyocWG7I3hRJRyT_hxz_uY3P6QiXmE3_zMWopJg";
+
 /** URL del sito/API senza slash finale (per i flussi di login). */
 export function siteUrl(): string {
   return baseUrl();
@@ -67,16 +74,17 @@ export async function exchangeCliCode(apiUrl: string, code: string, codeVerifier
 
 async function parseError(response: Response): Promise<string> {
   try {
-    const body = await response.json() as { error?: string };
-    if (body.error) return body.error;
+    // Il sito risponde `{ error }`; Supabase Auth `{ error_description }` o `{ msg }`.
+    const body = await response.json() as { error?: string; error_description?: string; msg?: string };
+    const message = body.error_description || body.msg || body.error;
+    if (message) return message;
   } catch { /* non-json response */ }
   return `Richiesta fallita (${response.status})`;
 }
 
 async function supabasePasswordGrant(email: string, password: string) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) throw new Error("Configura NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY nell'ambiente CLI.");
+  const url = SUPABASE_URL;
+  const key = SUPABASE_ANON_KEY;
   const response = await fetch(`${url}/auth/v1/token?grant_type=password`, {
     method: "POST",
     headers: { apikey: key, "Content-Type": "application/json" },
@@ -87,9 +95,8 @@ async function supabasePasswordGrant(email: string, password: string) {
 }
 
 async function supabaseRefreshGrant(refreshToken: string) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) throw new Error("Configura NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY nell'ambiente CLI.");
+  const url = SUPABASE_URL;
+  const key = SUPABASE_ANON_KEY;
   const response = await fetch(`${url}/auth/v1/token?grant_type=refresh_token`, {
     method: "POST",
     headers: { apikey: key, "Content-Type": "application/json" },
@@ -119,7 +126,7 @@ export async function loginUser(email: string, password: string) {
  */
 export async function loginWithToken(token: string) {
   if (!token.startsWith("act_")) {
-    throw new Error("Token non valido: i token API iniziano con `act_` (generali in /account → Token API per la CLI).");
+    throw new Error("Token non valido: i token API iniziano con `act_` (lo crei su agentcloud.agency/account, sezione Token API).");
   }
   await validateAccessToken(token);
   const credentials: UserCredentials = {
@@ -224,7 +231,10 @@ export async function streamAgent(
     buffer = lines.pop() || "";
     for (const line of lines) {
       if (!line.startsWith("data: ")) continue;
-      try { onEvent(JSON.parse(line.slice(6)) as Record<string, unknown>); } catch { /* incomplete SSE line */ }
+      let event: Record<string, unknown>;
+      try { event = JSON.parse(line.slice(6)) as Record<string, unknown>; } catch { continue; /* incomplete SSE line */ }
+      // Fuori dal try: un errore del gestore (es. evento `error`) deve arrivare al chiamante.
+      onEvent(event);
     }
   }
 }

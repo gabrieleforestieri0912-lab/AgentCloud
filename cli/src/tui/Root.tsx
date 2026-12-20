@@ -177,7 +177,7 @@ function Root({ onResult }: { onResult: (r: TuiResult) => void }) {
         <Text bold color={theme.primary}>AgentCloud v{localVersion()}</Text>
         <Text color={theme.error}>Impossibile raggiungere l&apos;API.</Text>
         <Text color={theme.muted}>{offlineMessage}</Text>
-        <Text color={theme.muted}>[R] riprova · [Esc] esce</Text>
+        <Text color={theme.muted}>R riprova   Esc esci</Text>
         <OfflineKeys
           onRetry={() => {
             setPhase("boot");

@@ -14,7 +14,7 @@ type Block =
   | { type: "heading"; level: number; text: string }
   | { type: "paragraph"; text: string }
   | { type: "code"; lang: string; code: string }
-  | { type: "list"; items: string[] }
+  | { type: "list"; items: Array<{ marker: string; text: string }> }
   | { type: "quote"; text: string }
   | { type: "hr" };
 
@@ -57,9 +57,11 @@ function parseBlocks(src: string): Block[] {
       continue;
     }
     if (/^\s*(?:[-*]|\d+\.)\s+/.test(line)) {
-      const items: string[] = [];
+      const items: Array<{ marker: string; text: string }> = [];
       while (i < lines.length && /^\s*(?:[-*]|\d+\.)\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\s*(?:[-*]|\d+\.)\s+/, ""));
+        // Elenco numerato: si tiene il numero dell'agente, i puntati diventano "•".
+        const num = lines[i].match(/^\s*(\d+)\.\s+/);
+        items.push({ marker: num ? `${num[1]}.` : "•", text: lines[i].replace(/^\s*(?:[-*]|\d+\.)\s+/, "") });
         i++;
       }
       blocks.push({ type: "list", items });
@@ -211,8 +213,8 @@ function BlockView({ block }: { block: Block }) {
         <Box flexDirection="column">
           {block.items.map((item, i) => (
             <Text key={i}>
-              <Text color={theme.muted}>- </Text>
-              <Inline text={item} />
+              <Text color={theme.primary}>{item.marker} </Text>
+              <Inline text={item.text} />
             </Text>
           ))}
         </Box>

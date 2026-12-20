@@ -29,7 +29,7 @@ export function Popup({
   selected,
   width,
   emptyText = "(niente da scegliere)",
-  footer = "↑↓ scegli · Invio conferma · Esc annulla",
+  footer = "↑↓ scegli   Invio conferma   Esc annulla",
 }: {
   title: string;
   hint?: string;
@@ -63,7 +63,7 @@ export function Popup({
       flexDirection="column"
     >
       <Text bold color={theme.primary}>
-        {title} {hint ? <Text color={theme.muted}>({hint})</Text> : null}
+        {title}{hint ? <Text color={theme.muted}>   {hint}</Text> : null}
       </Text>
       {items.length === 0 ? (
         <Text color={theme.muted}>{emptyText}</Text>
@@ -99,7 +99,7 @@ export function Popup({
           {below > 0 ? <Text color={theme.muted}>↓ altri {below} sotto</Text> : null}
         </>
       )}
-      <Text color={theme.border}>{footer}</Text>
+      <Text color={theme.muted}>{footer}</Text>
     </Box>
   );
 }

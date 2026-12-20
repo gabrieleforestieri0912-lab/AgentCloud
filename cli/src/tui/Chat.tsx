@@ -81,7 +81,7 @@ function ToolCard({ step }: { step: ToolStep }) {
       <Text> </Text>
       <Text color={step.state === "running" ? theme.text : theme.muted}>{step.name}</Text>
       <Text color={theme.muted}>
-        {step.state === "running" ? " · in esecuzione" : step.state === "done" ? "" : " · errore"}
+        {step.state === "running" ? "  in esecuzione" : step.state === "done" ? "" : "  errore"}
       </Text>
     </Text>
   );
@@ -129,13 +129,16 @@ export function Chat({
         const isLast = i === lastIndex;
         const allowed = isLast ? budget - others : lengths[start + i];
         const fitted = isLast ? fitMessage(m, allowed, width) : m;
+        const gap = i === 0 ? 0 : 1;
         return fitted.system ? (
-          <SystemBlock key={start + i} title={fitted.system} content={fitted.content} />
+          <Box key={start + i} marginTop={gap}>
+            <SystemBlock title={fitted.system} content={fitted.content} />
+          </Box>
         ) : fitted.kind === "compaction" ? (
           // Blocco di compattazione (stile OpenCode al cambio modello):
           // separatore a tutta larghezza, chip con l'agente che ha lasciato
           // il posto e il riepilogo che entra nel nuovo contesto.
-          <Box key={start + i} flexDirection="column" marginBottom={0}>
+          <Box key={start + i} flexDirection="column" marginTop={gap}>
             <Text color={theme.border}>{compactionRule(width, " chat compattata ")}</Text>
             <Text>
               <Text backgroundColor={theme.chipBg} color={theme.chipFg}>
@@ -153,7 +156,7 @@ export function Chat({
           <Box
             key={start + i}
             flexDirection="column"
-            marginBottom={0}
+            marginTop={gap}
             borderStyle={MESSAGE_BAR}
             borderColor={theme.accent}
             borderTop={false}
@@ -164,14 +167,12 @@ export function Chat({
             <Text wrap="wrap">{fitted.content}</Text>
           </Box>
         ) : (
-          <Box key={start + i} flexDirection="column" marginBottom={0}>
+          <Box key={start + i} flexDirection="column" marginTop={gap}>
             <Text>
-              <Text backgroundColor={theme.chipBg} color={theme.chipFg}>
-                {" "}
-                ● {agentName}
-                {" "}
+              <Text bold color={theme.primary}>
+                {agentName}
               </Text>
-              {fitted.meta ? <Text color={theme.muted}> · {fitted.meta}</Text> : null}
+              {fitted.meta ? <Text color={theme.muted}>  {fitted.meta}</Text> : null}
             </Text>
             {fitted.tools && fitted.tools.length > 0 ? (
               <Box flexDirection="column" marginBottom={0}>
@@ -199,6 +200,10 @@ function compactionRule(width: number, label: string): string {
 
 /** Righe occupate da un messaggio (con blocchi di sistema e card tool). */
 function heightOf(m: ChatMessage, width: number): number {
+  return contentHeightOf(m, width) + 1; // +1: riga vuota che separa i messaggi
+}
+
+function contentHeightOf(m: ChatMessage, width: number): number {
   if (m.system) return estimateLines(m.content, Math.max(10, width - 6)) + 3;
   // Compattazione: separatore + chip sopra il testo del riepilogo.
   if (m.kind === "compaction") return estimateLines(m.content, Math.max(10, width - 2)) + 4;
@@ -219,7 +224,7 @@ function fitMessage(m: ChatMessage, allowed: number, width: number): ChatMessage
   if (heightOf(m, width) <= allowed) return m;
 
   if (m.system) {
-    const overhead = 3;
+    const overhead = 4; // bordi + titolo + riga di separazione
     const room = Math.max(1, allowed - overhead - 1); // -1: riga dell'avviso
     const lines = m.content.split("\n");
     const kept = lines.slice(0, room);
@@ -233,7 +238,7 @@ function fitMessage(m: ChatMessage, allowed: number, width: number): ChatMessage
   // Overhead del wrapper: chip+meta per l'agente, lo scarto di stima per
   // l'utente (la barra occupa colonne, non righe).
   const overhead =
-    (m.role === "user" ? 1 : 2) + (m.tools ? m.tools.length : 0) + (m.kind === "compaction" ? 4 : 0);
+    (m.role === "user" ? 2 : 3) + (m.tools ? m.tools.length : 0) + (m.kind === "compaction" ? 4 : 0);
   const room = Math.max(1, allowed - overhead);
   const lines = m.content.split("\n");
   const kept = lines.slice(Math.max(0, lines.length - room));

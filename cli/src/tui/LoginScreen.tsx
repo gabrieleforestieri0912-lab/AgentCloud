@@ -119,7 +119,7 @@ export function LoginScreen({ onDone, onExit }: { onDone: () => void; onExit: ()
         <Box flexDirection="column">
           {[
             { label: "Accedi con il browser", hint: "consigliato" },
-            { label: "Incolla un token di accesso", hint: "generali in /account → Token API" },
+            { label: "Incolla un token di accesso", hint: "lo crei su agentcloud.agency/account, Token API" },
             { label: "Esci", hint: "Ctrl+C" },
           ].map((o, i) => (
             <Text key={o.label}>
@@ -133,7 +133,7 @@ export function LoginScreen({ onDone, onExit }: { onDone: () => void; onExit: ()
                 <>
                   <Text>  </Text>
                   <Text color={theme.muted}>{o.label}</Text>
-                  {o.hint ? <Text color={theme.border}> — {o.hint}</Text> : null}
+                  {o.hint ? <Text color={theme.muted}>   {o.hint}</Text> : null}
                 </>
               )}
             </Text>
@@ -158,7 +158,7 @@ export function LoginScreen({ onDone, onExit }: { onDone: () => void; onExit: ()
       {error ? (
         <Box flexDirection="column">
           <Text color={theme.error}>{error}</Text>
-          <Text color={theme.muted}>[R] riprova browser · [T] incolla token · [Esc] menu</Text>
+          <Text color={theme.muted}>R riprova col browser   T incolla un token   Esc torna al menu</Text>
         </Box>
       ) : null}
     </Box>

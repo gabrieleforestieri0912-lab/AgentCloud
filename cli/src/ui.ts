@@ -23,6 +23,9 @@ export const yellow = (t: string): string => paint("33", t);
 export const blue = (t: string): string => paint("34", t);
 export const magenta = (t: string): string => paint("35", t);
 export const cyan = (t: string): string => paint("36", t);
+/** Blu del sito (#2e9bf7): truecolor se il terminale lo dichiara, altrimenti il più vicino a 256 colori. */
+export const brand = (t: string): string =>
+  paint(/truecolor|24bit/i.test(process.env.COLORTERM || "") ? "38;2;46;155;247" : "38;5;33", t);
 
 /** Riga divisoria tenue. */
 export function hr(width = 56): string {

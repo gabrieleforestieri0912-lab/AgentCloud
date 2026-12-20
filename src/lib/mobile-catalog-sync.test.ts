@@ -4,9 +4,10 @@ import { describe, expect, it } from "vitest";
 import { AGENTS, agentPriceCents, isAvailable, localizeAgent } from "./agents";
 import { BUNDLES } from "./bundles";
 import { CONNECTABLE_INTEGRATIONS } from "./integrations";
+import { CATALOG as CLI_CATALOG } from "../../cli/src/catalog";
 
-// L'app Flutter (mobile/) copia a mano i cataloghi del web: questo test
-// fallisce quando le due copie divergono, invece di scoprirlo dagli utenti.
+// L'app Flutter (mobile/) e la CLI (cli/) copiano a mano i cataloghi del web:
+// questo test fallisce quando le copie divergono, invece di scoprirlo dagli utenti.
 const dart = (file: string) =>
   readFileSync(path.join(process.cwd(), "mobile/lib/src/models", file), "utf8");
 const str = (block: string, field: string) =>
@@ -89,6 +90,20 @@ describe("catalogo app mobile allineato al web", () => {
         category: i.category,
         available: Boolean(i.available),
         agentSlug: i.agentSlug,
+      })),
+    );
+  });
+
+  it("CLI: agenti, prezzi e stato", () => {
+    // La CLI elenca prima i disponibili e poi i "prossimamente", con i nomi canonici.
+    const web = [...AGENTS.filter((a) => isAvailable(a.slug)), ...AGENTS.filter((a) => !isAvailable(a.slug))];
+    expect(CLI_CATALOG).toEqual(
+      web.map((a) => ({
+        slug: a.slug,
+        name: a.name,
+        category: a.category,
+        price: a.price,
+        comingSoon: !isAvailable(a.slug),
       })),
     );
   });

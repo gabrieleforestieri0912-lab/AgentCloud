@@ -44,7 +44,7 @@ export function DiffOverlay({
         flexGrow={1}
       >
         <Text bold>
-          {title} <Text color={theme.muted}>(Esc chiudi · ↑↓ scorri)</Text>
+          {title}<Text color={theme.muted}>   ↑↓ scorri   Esc chiudi</Text>
         </Text>
         {visible.length === 0 ? (
           <Text color={theme.muted}>(nessuna differenza)</Text>
