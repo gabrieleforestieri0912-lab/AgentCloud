@@ -6,8 +6,8 @@
  * Il contenitore esterno è alto più schermi e il pannello resta fermo
  * (`sticky`) mentre si scorre: l'avanzamento (0 → 1) si divide in cinque
  * tratti, uno per passo, e la barra sotto il passo si riempie con lo scroll.
- * A destra la griglia 5×5 con la nuvola AgentCloud al centro: le app del
- * passo attivo si accendono con un alone, quelle dei passi completati restano
+ * A destra la griglia 5×5 di tessere scure con la nuvola AgentCloud al centro:
+ * le app del passo attivo si accendono con un alone, quelle dei passi completati restano
  * accese, così in fondo è tutto collegato.
  *
  * Sotto `md` la griglia non entra nello schermo bloccato: i loghi del passo
@@ -65,7 +65,7 @@ export default function IntegrationStepsSection() {
   const glow = useTransform(scrollYProgress, [0, 1], [0.35, 1]);
 
   return (
-    <section id="integrations" aria-labelledby="integration-steps-title" className="relative">
+    <section id="integrations" aria-labelledby="integration-steps-title" className="integration-steps-dark relative">
       <div ref={targetRef} className="relative h-[420vh] md:h-[500vh]">
         <div className="sticky top-0 flex h-dvh items-center px-3 pb-3 pt-[4.75rem] sm:px-6 sm:pb-5 sm:pt-[5.25rem]">
           <div className="mx-auto grid h-full max-h-[46rem] w-full max-w-[var(--container-page)] grid-cols-1 items-center gap-10 overflow-hidden rounded-[2rem] bg-[#070A12] px-6 py-8 text-[#E9EEF8] sm:px-10 md:grid-cols-[1fr_auto] lg:gap-16 lg:px-16">
@@ -98,7 +98,7 @@ export default function IntegrationStepsSection() {
                           <p className="pb-4 text-sm leading-relaxed text-[#B4BDD0] sm:text-[15px]">{step.desc}</p>
                           <div className="flex flex-wrap gap-2 pb-4 md:hidden">
                             {STEP_APPS[i].map((slug) => (
-                              <span key={slug} className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFFFFF]">
+                              <span key={slug} className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#16203A] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_0_1px_rgba(255,255,255,0.08)]">
                                 <TileIcon slug={slug} size={18} className="h-[18px] w-[18px]" />
                               </span>
                             ))}
@@ -137,16 +137,16 @@ export default function IntegrationStepsSection() {
 // text-white, bg-white e bg-black verso l'inchiostro, e qui il fondo è scuro.
 
 /**
- * Spenta: tessera chiara quasi trasparente sul fondo scuro, così anche i
- * loghi neri (GitHub, Notion) restano un'ombra leggibile. Accesa: piena.
+ * Tessere scure su fondo scuro, con il logo a colori. Spenta: logo in grigio
+ * e smorzato. Accesa: bordo e alone del colore d'accento. Collegata: resta a
+ * colori con un bordo d'accento leggero.
  */
 function AppTile({ slug, state }: { slug: string; state: TileState }) {
   const look = {
     active:
-      "bg-[#FFFFFF] opacity-100 scale-100 shadow-[0_0_0_1px_rgba(255,255,255,0.6),0_0_28px_color-mix(in_srgb,var(--accent-from)_70%,transparent)]",
-    done: "bg-[#FFFFFF] opacity-90 scale-[0.96]",
-    // Disattivati: vetro grigio chiaro quasi trasparente, logo in grigio chiaro (invertito: anche i loghi neri restano visibili).
-    idle: "bg-[#FFFFFF]/[0.10] ring-1 ring-[#FFFFFF]/[0.12] scale-[0.92]",
+      "bg-[#16203A] scale-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_0_0_1px_color-mix(in_srgb,var(--accent-from)_80%,transparent),0_0_32px_color-mix(in_srgb,var(--accent-from)_55%,transparent)]",
+    done: "bg-[#111829] scale-[0.96] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_0_0_1px_color-mix(in_srgb,var(--accent-from)_30%,transparent)]",
+    idle: "bg-[#0E1322] scale-[0.92] shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_0_0_1px_rgba(255,255,255,0.06)]",
   }[state];
   return (
     <div
@@ -156,7 +156,7 @@ function AppTile({ slug, state }: { slug: string; state: TileState }) {
         slug={slug}
         size={32}
         className={`h-6 w-6 transition-[filter,opacity] duration-500 lg:h-8 lg:w-8 ${
-          state === "idle" ? "opacity-50 grayscale invert" : ""
+          state === "idle" ? "opacity-45 grayscale" : state === "done" ? "opacity-90" : ""
         }`}
       />
     </div>
@@ -164,8 +164,10 @@ function AppTile({ slug, state }: { slug: string; state: TileState }) {
 }
 
 function TileIcon({ slug, size, className }: { slug: string; size: number; className?: string }) {
-  if (slug === ALERTS) return <Bell size={size} className={`text-[#2F6BFF] ${className ?? ""}`} />;
-  return <BrandLogo slug={slug} size={size} className={className} />;
+  if (slug === ALERTS) return <Bell size={size} className={`text-[#5B8CFF] ${className ?? ""}`} />;
+  // Il glifo di WooCommerce è una scritta larga: a parità di riquadro sembra minuscolo.
+  const wide = slug === "woocommerce" ? "scale-[1.35]" : "";
+  return <BrandLogo slug={slug} size={size} className={`${wide} ${className ?? ""}`} />;
 }
 
 /** La nuvola AgentCloud su fondo nero, con l'alone legato allo scroll. */

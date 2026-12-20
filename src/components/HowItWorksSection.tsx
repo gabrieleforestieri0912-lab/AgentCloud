@@ -2,18 +2,31 @@
 /**
  * Come funziona: demo del prodotto in un solo riquadro, subito sotto la hero.
  *
- * Quattro passi a schede sotto il video. Il video del passo attivo parte con la
- * sezione in vista e, finito, passa al successivo: i quattro insieme fanno la
- * demo di circa un minuto. Un clic su un passo salta lì.
+ * Sopra il video una barra orizzontale con i quattro passi: si riempie da
+ * sinistra a destra mentre i video scorrono, e un clic su un passo salta lì.
+ * Il video del passo attivo parte con la sezione in vista e, finito, passa al
+ * successivo: i quattro insieme fanno la demo di circa un minuto.
  *
- * I video sono registrazioni del prodotto vero (dati di un'attività di prova, tema chiaro)
- * in `public/how-it-works/step-N.<it|en>.mp4`, con il fotogramma finale come
- * poster `.webp`. Le altre lingue usano la versione inglese. I video sono
- * la demo, non un lettore: partono da soli anche con "riduci movimento" e
- * non mostrano controlli.
+ * Regia: i video sono registrazioni a schermo intero (1920×1200), quindi una
+ * "camera" virtuale li inquadra da vicino seguendo l'azione (CAMERA, legata al
+ * tempo del video), il cambio di passo è una dissolvenza sfocata e il
+ * riquadro entra in scena con una leggera prospettiva. Come i video, la regia
+ * gira anche con "riduci movimento": è la demo, non decorazione.
+ *
+ * Il blocco barra + video + testo è dimensionato sull'altezza dello schermo,
+ * così su un portatile sta tutto nella vista.
+ *
+ * I video sono in `public/how-it-works/step-N.<it|en>.mp4`, con il fotogramma
+ * finale come poster `.webp`. Le altre lingue usano la versione inglese.
  */
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Lock } from "lucide-react";
 import { reveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageProvider";
@@ -23,6 +36,79 @@ import { AVAILABLE_AGENTS } from "@/lib/agents";
 // Pagina del prodotto mostrata in ogni video, nell'ordine dei passi: compare
 // nella barra dell'indirizzo della cornice.
 const STEP_PATHS = ["agents", "dashboard/connections", "chat", "dashboard"];
+
+/** Inquadratura: secondo del video, punto messo a fuoco (% del fotogramma), zoom. */
+type Shot = readonly [t: number, x: number, y: number, zoom: number];
+
+/**
+ * Piano di ripresa di ogni video, ricavato dai fotogrammi: tra un'inquadratura
+ * e la successiva la camera si muove con un'accelerazione morbida.
+ */
+const CAMERA: readonly (readonly Shot[])[] = [
+  // 1. Catalogo agenti: titolo, filtro "Assistenza clienti", "Vedi agente".
+  [
+    [0, 20, 30, 1.08],
+    [1.4, 28, 28, 1.3],
+    [2.6, 50, 50, 1.12],
+    [3.4, 16, 38, 1.5],
+    [4.6, 16, 38, 1.5],
+    [5.8, 30, 62, 1.28],
+    [6.8, 27, 94, 1.62],
+    [8.8, 27, 94, 1.62],
+  ],
+  // 2. Connessioni: passi di Google, "Collega", conferma e contatore.
+  [
+    [0, 30, 22, 1.12],
+    [1.6, 55, 45, 1.2],
+    [3.2, 58, 62, 1.38],
+    [4.2, 61, 96, 1.62],
+    [5.1, 50, 50, 1.04],
+    [6.1, 45, 32, 1.45],
+    [7.8, 60, 46, 1.4],
+    [9.2, 70, 78, 1.3],
+    [10.7, 70, 78, 1.3],
+  ],
+  // 3. Chat: si scrive la richiesta, l'agente lavora, arriva la tabella.
+  [
+    [0, 55, 32, 1.05],
+    [1.2, 50, 54, 1.6],
+    [6.4, 50, 54, 1.6],
+    [7.2, 55, 40, 1.08],
+    [8.6, 42, 27, 1.45],
+    [10.4, 58, 44, 1.42],
+    [12.8, 56, 66, 1.38],
+    [15, 52, 50, 1.18],
+    [16.3, 52, 50, 1.18],
+  ],
+  // 4. Dashboard: tempo risparmiato, prossime esecuzioni, grafici.
+  [
+    [0, 30, 40, 1.05],
+    [1.4, 36, 46, 1.55],
+    [3.2, 96, 42, 1.5],
+    [4.8, 50, 86, 1.3],
+    [6, 50, 55, 1.05],
+    [7.4, 46, 52, 1.36],
+    [8.8, 94, 50, 1.55],
+    [10.3, 50, 92, 1.32],
+    [11.6, 50, 92, 1.32],
+  ],
+];
+
+const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+function cameraAt(shots: readonly Shot[], time: number) {
+  const next = shots.findIndex(([at]) => at > time);
+  if (next === -1) return shots[shots.length - 1];
+  if (next === 0) return shots[0];
+  const a = shots[next - 1];
+  const b = shots[next];
+  const k = ease((time - a[0]) / (b[0] - a[0]));
+  return [time, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k] as const;
+}
+
+// Barra del passo (3.5rem), spazi, barra indirizzo, testo e navbar: il resto
+// dell'altezza dello schermo va al video 16:10.
+const FRAME_WIDTH = "min(100%, calc((100svh - 17rem) * 1.6))";
 
 export default function HowItWorksSection() {
   const { dict, locale } = useLanguage();
@@ -34,8 +120,14 @@ export default function HowItWorksSection() {
   const inView = useInView(frameRef, { amount: 0.4 });
   const [active, setActive] = useState(0);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  // Avanzamento del video attivo: riempie la linea sotto la barra indirizzo.
-  const clipProgress = useMotionValue(0);
+  const cameraRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // Avanzamento complessivo della demo (0 → 1): riempie la barra dei passi.
+  const demoProgress = useMotionValue(0);
+
+  // Entrata in scena: il riquadro arriva inclinato e si raddrizza con lo scroll.
+  const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "start 55%"] });
+  const tilt = useTransform(scrollYProgress, [0, 1], [14, 0]);
+  const lift = useTransform(scrollYProgress, [0, 1], [0.93, 1]);
 
   // Cambio passo: i video non attivi si fermano e ripartono da capo.
   useEffect(() => {
@@ -44,13 +136,23 @@ export default function HowItWorksSection() {
       video.pause();
       video.currentTime = 0;
     });
-    clipProgress.set(0);
-  }, [active, clipProgress]);
+    demoProgress.set(active / total);
+  }, [active, total, demoProgress]);
 
-  // Il video attivo gira solo con la demo in vista.
+  // Il video attivo gira solo con la demo in vista; la camera lo segue.
   useEffect(() => {
     const video = videoRefs.current[active];
+    const camera = cameraRefs.current[active];
     if (!video) return;
+    const frame = () => {
+      const clip = video.duration ? video.currentTime / video.duration : 0;
+      demoProgress.set((active + clip) / total);
+      if (!camera) return;
+      const [, x, y, zoom] = cameraAt(CAMERA[active], video.currentTime);
+      camera.style.transformOrigin = `${x}% ${y}%`;
+      camera.style.transform = `scale(${zoom})`;
+    };
+    frame();
     if (!inView) {
       video.pause();
       return;
@@ -58,12 +160,12 @@ export default function HowItWorksSection() {
     video.play().catch(() => {});
     let raf = 0;
     const tick = () => {
-      if (video.duration) clipProgress.set(video.currentTime / video.duration);
+      frame();
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, inView, clipProgress]);
+  }, [active, inView, total, demoProgress]);
 
   const activeStep = hw.steps[active];
   const activeDesc =
@@ -71,103 +173,132 @@ export default function HowItWorksSection() {
 
   return (
     <section id="how-it-works" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <motion.div {...reveal(16, 0.5)}>
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          className="grid gap-3 lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-end lg:gap-10"
+          {...reveal(16, 0.5)}
+        >
           <h2 className="text-balance text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
             {hw.titleA} {hw.titleB}
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-base leading-7 text-[var(--ink-muted)]">
-            {hw.subtitle}
-          </p>
+          <p className="text-pretty text-base leading-7 text-[var(--ink-muted)]">{hw.subtitle}</p>
         </motion.div>
 
-        <figure
-          ref={frameRef}
-          className="mt-8 overflow-hidden rounded-xl border border-line bg-[var(--surface-raised)] shadow-xl shadow-black/10"
-        >
-          <div className="relative flex h-9 items-center gap-2 border-b border-line px-3.5 text-xs">
-            <Lock size={12} aria-hidden className="shrink-0 text-[var(--ink-faint)]" />
-            <p className="truncate">
-              <span className="text-[var(--ink-faint)]">agentcloud.agency/</span>
-              <span className="font-medium text-[var(--ink)]">{STEP_PATHS[active]}</span>
-            </p>
-            <motion.span
+        <div className="mx-auto mt-8 scroll-mt-20 sm:mt-10" style={{ width: FRAME_WIDTH }}>
+          {/* Barra dei passi: una linea sola che si riempie con la demo. */}
+          <div className="relative">
+            <div aria-hidden className="absolute inset-x-0 top-[5px] h-0.5 rounded-full bg-[color-mix(in_srgb,var(--ink)_12%,transparent)]" />
+            <motion.div
               aria-hidden
-              className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brand-500"
-              style={{ scaleX: clipProgress }}
+              className="absolute inset-x-0 top-[5px] h-0.5 origin-left rounded-full bg-brand-500"
+              style={{ scaleX: demoProgress }}
             />
+            <ol className="relative grid grid-cols-4" role="tablist">
+              {hw.steps.map((s, idx) => {
+                const isActive = idx === active;
+                const reached = idx <= active;
+                return (
+                  <li key={s.title} role="presentation">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActive(idx)}
+                      className="group flex w-full flex-col items-start rounded-md pe-2 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70"
+                    >
+                      <span
+                        aria-hidden
+                        className={`h-3 w-3 rounded-full border-2 transition-[background-color,border-color,box-shadow] duration-300 ${
+                          reached ? "border-brand-500 bg-brand-500" : "border-line surface-base group-hover:border-brand-400"
+                        } ${isActive ? "shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand-500)_20%,transparent)]" : ""}`}
+                      />
+                      <span className="mt-2.5 flex items-baseline gap-1.5 text-sm leading-5">
+                        <span
+                          className={`font-semibold tabular-nums ${isActive ? "text-brand-500" : "text-[var(--ink-faint)]"}`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span
+                          className={`hidden font-semibold tracking-tight transition-colors sm:inline ${
+                            isActive ? "text-[var(--ink)]" : "text-[var(--ink-faint)] group-hover:text-[var(--ink-muted)]"
+                          }`}
+                        >
+                          {s.title}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
-          <div className="relative aspect-[16/10] w-full surface-base">
-            {hw.steps.map((s, idx) => {
-              const isActive = idx === active;
-              const base = `/how-it-works/step-${idx + 1}.${media}`;
-              return (
-                <video
-                  key={s.title}
-                  ref={(el) => {
-                    videoRefs.current[idx] = el;
-                  }}
-                  src={`${base}.mp4`}
-                  poster={`${base}.webp`}
-                  aria-label={s.title}
-                  aria-hidden={!isActive}
-                  muted
-                  playsInline
-                  disablePictureInPicture
-                  disableRemotePlayback
-                  preload={isActive ? "metadata" : "none"}
-                  tabIndex={isActive ? undefined : -1}
-                  onEnded={() => setActive((idx + 1) % total)}
-                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-                    isActive ? "opacity-100" : "pointer-events-none opacity-0"
-                  }`}
-                />
-              );
-            })}
-          </div>
-        </figure>
 
-        {/* Passi: schede sotto il video, il testo del passo attivo sotto. */}
-        <ol className="mt-5 grid grid-cols-4 gap-2" role="tablist">
-          {hw.steps.map((s, idx) => {
-            const isActive = idx === active;
-            return (
-              <li key={s.title} role="presentation">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActive(idx)}
-                  className={`w-full border-t-2 pt-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70 ${
-                    isActive ? "border-brand-400" : "border-line hover:border-line-soft"
-                  }`}
-                >
-                  <span
-                    className={`block text-xs font-semibold tabular-nums ${
-                      isActive ? "text-brand-400" : "text-[var(--ink-faint)]"
-                    }`}
-                  >
-                    {idx + 1}
-                  </span>
-                  <span
-                    className={`hidden text-sm font-semibold tracking-tight sm:block ${
-                      isActive ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"
-                    }`}
-                  >
-                    {s.title}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="mt-4 min-h-[5.5rem]">
-          <h3 className="text-lg font-semibold tracking-tight text-[var(--ink)] sm:hidden">
-            {activeStep.title}
-          </h3>
-          <p className="mt-1 text-sm leading-6 text-[var(--ink-quiet)] sm:mt-0 sm:text-base sm:leading-7">
-            {activeDesc}
-          </p>
+          <div className="mt-5 [perspective:1600px]">
+            <motion.figure
+              ref={frameRef}
+              style={{ rotateX: tilt, scale: lift, transformOrigin: "50% 100%" }}
+              className="overflow-hidden rounded-xl border border-line bg-[var(--surface-raised)] shadow-[0_40px_80px_-32px_rgba(10,20,40,0.35),0_12px_24px_-12px_rgba(10,20,40,0.18)]"
+            >
+              <div className="flex h-9 items-center gap-2 border-b border-line px-3.5 text-xs">
+                <Lock size={12} aria-hidden className="shrink-0 text-[var(--ink-faint)]" />
+                <p className="truncate">
+                  <span className="text-[var(--ink-faint)]">agentcloud.agency/</span>
+                  <span className="font-medium text-[var(--ink)]">{STEP_PATHS[active]}</span>
+                </p>
+              </div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden surface-base">
+                {hw.steps.map((s, idx) => {
+                  const isActive = idx === active;
+                  const base = `/how-it-works/step-${idx + 1}.${media}`;
+                  return (
+                    <div
+                      key={s.title}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 transition-[opacity,filter,transform] duration-700 ease-out ${
+                        isActive ? "opacity-100 blur-0" : "pointer-events-none scale-[1.03] opacity-0 blur-md"
+                      }`}
+                    >
+                      <div
+                        ref={(el) => {
+                          cameraRefs.current[idx] = el;
+                        }}
+                        className="h-full w-full will-change-transform"
+                      >
+                        <video
+                          ref={(el) => {
+                            videoRefs.current[idx] = el;
+                          }}
+                          src={`${base}.mp4`}
+                          poster={`${base}.webp`}
+                          aria-label={s.title}
+                          muted
+                          playsInline
+                          disablePictureInPicture
+                          disableRemotePlayback
+                          preload={isActive ? "auto" : "metadata"}
+                          tabIndex={isActive ? undefined : -1}
+                          onEnded={() => setActive((idx + 1) % total)}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+                {/* Vignettatura leggera: porta l'occhio al centro dell'inquadratura. */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_62%,rgba(10,20,40,0.10)_100%)]"
+                />
+              </div>
+            </motion.figure>
+          </div>
+
+          <div className="mt-4 min-h-[3.5rem]">
+            <h3 className="text-lg font-semibold tracking-tight text-[var(--ink)] sm:hidden">
+              {activeStep.title}
+            </h3>
+            <p className="mt-1 text-pretty text-sm leading-6 text-[var(--ink-quiet)] sm:mt-0">{activeDesc}</p>
+          </div>
         </div>
       </div>
     </section>

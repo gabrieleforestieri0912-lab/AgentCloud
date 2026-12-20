@@ -2198,6 +2198,15 @@ html.light {
   fill: #111111 !important;
 }
 
+/* Sezione integrazioni della home: tessere scure anche in tema chiaro, quindi
+   i loghi quasi neri (GitHub, Notion) tornano bianchi e MailChimp giallo. */
+:root .integration-steps-dark .brand-mark-themed {
+  fill: #ffffff !important;
+}
+:root .integration-steps-dark .brand-mark-themed[aria-label="MailChimp"] {
+  fill: #ffe01b !important;
+}
+
 /* Onboarding: schermo scuro in ogni tema, quindi le decorazioni leggono i
    token scuri (linee e nodi chiari) e non quelli del tema chiaro. */
 .onboard-surface {
