@@ -66,7 +66,7 @@ export async function GET(request: Request) {
         lastAuthMethod = user.app_metadata.provider;
       }
       // Referral: referred_by va scritto PRIMA del flip, perché è il passaggio
-      // a completed=true che accredita i 3 messaggi extra al referrer (trigger
+      // a completed=true che accredita i messaggi extra al referrer (trigger
       // nel DB). Solo per chi non ha ancora completato (altrimenti questo è un
       // semplice re-login: nessun premio a posteriori) e mai col proprio codice.
       const { data: profile } = await supabase
@@ -115,7 +115,11 @@ export async function GET(request: Request) {
   }
 
   // Consenti solo destinazioni relative same-origin per evitare open redirect.
-  const safeNext = isSafeRedirectPath(next) ? next : "/dashboard";
+  // Primo accesso senza una destinazione precisa: si entra in chat (il setup
+  // guidato resta disponibile dopo, non si frappone alla prima risposta).
+  const defaultNext = firstSignIn ? "/chat" : "/dashboard";
+  const requestedNext = firstSignIn && next === "/dashboard" ? defaultNext : next;
+  const safeNext = isSafeRedirectPath(requestedNext) ? requestedNext : defaultNext;
   const response = NextResponse.redirect(`${origin}${safeNext}`);
   if (firstSignIn && userId) {
     setEventCookie(response, EVENTS.signup);

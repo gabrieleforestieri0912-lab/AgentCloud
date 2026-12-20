@@ -14,6 +14,7 @@ import {
   SHOPIFY_LAUNCH_CONFIG,
 } from "@/lib/agents/feature-flags";
 import { getBundleBySlug } from "@/lib/bundles";
+import { PLANS } from "@/lib/plans";
 
 export type Vertical = "shopify" | "services";
 
@@ -132,7 +133,14 @@ export function resolveCheckoutAgents(info: CheckoutMetadata): CheckoutResolutio
     const tier = info.planId.startsWith(`${info.vertical}-`)
       ? info.planId.slice(info.vertical.length + 1)
       : info.planId;
-    const plan = getPlan(info.vertical, tier as "starter" | "growth");
+    // I piani in vendita sulla pagina prezzi (Basic/Pro/Max = starter/growth/
+    // scale, `lib/plans.ts`) e quelli del vecchio catalogo token
+    // (`billing/pricing.ts`, solo starter/growth): basta che il tier esista
+    // in uno dei due. Il budget arriva dallo snapshot `tokens` dei metadata.
+    const plan =
+      getPlan(info.vertical, tier as "starter" | "growth") ??
+      PLANS.find((p) => p.id === tier) ??
+      null;
     if (plan) {
       const launchConfig =
         info.vertical === "shopify"

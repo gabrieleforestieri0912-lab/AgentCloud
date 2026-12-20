@@ -100,9 +100,7 @@ export default function ChatComposer({
  handleSend,
  input,
  inputRef,
- isAuthenticated,
  isTyping,
- landingStart,
  latestAssistantFileChanges,
  linkGithubRepo,
  localFolders,
@@ -231,7 +229,6 @@ export default function ChatComposer({
  <LinkAwareTextarea
  inputRef={inputRef}
  value={input}
- readOnly={landingStart && !isAuthenticated}
  onChange={handleInputChange}
  onKeyDown={handleKeyDown}
  onPaste={attach.makePaste(attachLabels)}

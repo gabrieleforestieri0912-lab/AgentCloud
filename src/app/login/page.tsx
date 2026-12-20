@@ -192,7 +192,10 @@ export default function LoginPage() {
       const next = getNextParam();
       const oauthOptions = {
         scopes: "email profile",
-        queryParams: { access_type: "offline", prompt: "consent" },
+        // Solo identità: niente refresh token Google (le integrazioni hanno
+        // il loro consenso). `select_account` fa scegliere l'account senza
+        // ripresentare la schermata dei permessi a ogni accesso.
+        queryParams: { prompt: "select_account" },
       };
 
       if (desktop) {

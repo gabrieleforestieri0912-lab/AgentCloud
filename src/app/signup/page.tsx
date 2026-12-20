@@ -32,7 +32,8 @@ function readReferralCode(): string | null {
 
 function getNextPath(): string {
   const next = new URLSearchParams(window.location.search).get("next");
-  return next && isSafeRedirectPath(next) ? next : "/dashboard";
+  // Chi si registra entra in chat: il primo risultato prima del setup.
+  return next && isSafeRedirectPath(next) ? next : "/chat";
 }
 
 export default function SignupPage() {
@@ -119,11 +120,6 @@ export default function SignupPage() {
 
       if (data.session) {
         track(EVENTS.signup);
-        try {
-          await fetch("/api/waitlist/complete-referral", { method: "POST" });
-        } catch {
-          // non-blocking
-        }
         router.push(next);
         router.refresh();
       } else {
@@ -149,7 +145,10 @@ export default function SignupPage() {
         options: {
           redirectTo: `${window.location.origin}/auth/callback?${callbackParams.toString()}`,
           scopes: "email profile",
-          queryParams: { access_type: "offline", prompt: "consent" },
+          // Solo identità: niente refresh token Google (le integrazioni hanno
+          // il loro consenso). `select_account` fa scegliere l'account senza
+          // ripresentare la schermata dei permessi a ogni accesso.
+          queryParams: { prompt: "select_account" },
         },
       });
       if (error) setError(a.errors.googleFailed);

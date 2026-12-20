@@ -10,6 +10,9 @@ import { PAYMENTS_PAUSED_PATH, paymentsEnabled } from "@/lib/billing/payments-st
 import { checkoutConsent } from "@/lib/billing/checkout-consent";
 import { getLocale } from "@/lib/i18n/locale";
 
+/** Token per credito: lo stesso rapporto di `agents/background/runner.ts`. */
+const TOKENS_PER_CREDIT = 1_000;
+
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return null;
@@ -87,6 +90,22 @@ export async function GET(req: Request) {
       const unitAmount = Math.round(intervalPrice * 100);
       const recurringInterval = interval === "year" ? "year" : "month";
 
+      // Metadata letti dal webhook per attivare il piano: il webhook accetta
+      // solo i verticali di lancio (shopify | services) e un `plan_id` nella
+      // forma `${verticale}-${tier}`. `vertical` della query (store/resell)
+      // descrive la pagina di provenienza, non il verticale di lancio.
+      const launchVertical =
+        process.env.AGENTCLOUD_VERTICAL?.toLowerCase() === "services" ? "services" : "shopify";
+      const planMetadata = {
+        plan_id: `${launchVertical}-${plan.id}`,
+        vertical: launchVertical,
+        // Budget venduto: i crediti del piano in token, con lo stesso
+        // rapporto delle esecuzioni in background (1 credito = 1.000 token).
+        tokens: String(plan.credits * TOKENS_PER_CREDIT),
+        page_vertical: vertical,
+        source: "agentcloud",
+      };
+
       const session = await stripe.checkout.sessions.create({
         mode: "subscription",
         managed_payments: { enabled: false },
@@ -106,18 +125,8 @@ export async function GET(req: Request) {
             quantity: 1,
           },
         ],
-        subscription_data: {
-          metadata: {
-            plan_id: plan.id,
-            vertical,
-            source: "agentcloud",
-          },
-        },
-        metadata: {
-          plan_id: plan.id,
-          vertical,
-          source: "agentcloud",
-        },
+        subscription_data: { metadata: planMetadata },
+        metadata: planMetadata,
         ...(resolvedUserId ? { client_reference_id: resolvedUserId } : {}),
         ...(resolvedEmail ? { customer_email: resolvedEmail } : {}),
         success_url: `${baseUrl}/dashboard?checkout=success`,

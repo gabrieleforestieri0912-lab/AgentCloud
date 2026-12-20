@@ -246,6 +246,9 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
       "/account",
       "/dashboard/connections",
       "/dashboard/integrations",
+      // La chat: chi si è appena registrato arriva qui e deve ricevere subito
+      // una risposta; il setup glielo proponiamo dopo, non prima.
+      "/chat",
     ];
     const setupExempt = SETUP_EXEMPT_PATHS.some(
       (prefix) => pathname === prefix || pathname.startsWith(prefix + "/"),

@@ -92,7 +92,6 @@ import {
 } from "./HeroSection";
 import SubscribePaywallModal from "./SubscribePaywallModal";
 import DemoLimitModal from "./DemoLimitModal";
-import { landingChatUrl } from "@/lib/landing-chat";
 import {
  completeStep,
  createConnectionStep,
@@ -267,9 +266,9 @@ export default function ChatInterface({
  const [selectedAgentSlugs, setSelectedAgentSlugs] = useState<string[]>(agentId ? [agentId] : []);
  const [activeId, setActiveId] = useState<string | null>(null);
  const [input, setInput] = useState(initialQuery || "");
- const [showLandingAuthPrompt, setShowLandingAuthPrompt] = useState(
- landingStart && !isAuthenticated,
- );
+ // Invito ad accedere per l'ospite arrivato dalla landing: si apre solo
+ // quando ha finito i messaggi gratuiti della demo, non prima della risposta.
+ const [showLandingAuthPrompt, setShowLandingAuthPrompt] = useState(false);
  // Conversazioni che stanno attualmente generando (una per conv; più conv
  // possono streamare in parallelo dopo uno switch). isTyping / hasPartialReply
  // sono DERIVATI dalla conversazione attiva: così uno switch a metà
@@ -2232,25 +2231,22 @@ export default function ChatInterface({
  if (!initialQuery || initializedRef.current) return;
  if (!chatAccountReady) {
  if (!landingStart || isAuthenticated) return;
+ // Ospite dalla landing: la domanda parte subito e riceve una risposta
+ // vera dalla demo (messaggi gratuiti del giorno, contati dal server).
+ // L'invito ad accedere arriva solo a messaggi finiti.
  initializedRef.current = true;
- const createdAt = new Date().toISOString();
- const userMessage: LocalMessage = {
- id: generateId(),
- role: "user",
- content: initialQuery.trim(),
- created_at: createdAt,
- };
  const conv: LocalConversation = {
  id: generateId(),
- title: getConvTitle([userMessage], dict.chat.newChat),
- messages: [userMessage],
- created_at: createdAt,
+ title: dict.chat.newChat,
+ messages: [],
+ created_at: new Date().toISOString(),
  };
  conversationsRef.current = [conv];
  setConversations([conv]);
  setActiveId(conv.id);
  setInput("");
  setInputCentered(false);
+ setTimeout(() => handleSendWithText(initialQuery, conv.id), 100);
  return;
  }
  initializedRef.current = true;
@@ -2806,6 +2802,25 @@ export default function ChatInterface({
  void sendMessage(previousUser.content, conv.id, [], previousUser.id);
  }
 
+ // L'ospite che finisce i messaggi della demo ritrova la conversazione dopo
+ // l'accesso: la si scrive nella chiave che la chat importa al primo
+ // caricamento con l'account (la stessa della demo nell'hero).
+ function saveGuestConversationForSignup(convId: string) {
+ const conv = conversationsRef.current.find((c) => c.id === convId);
+ const messages = (conv?.messages ?? []).filter((m) => m.content?.trim() && !m.error);
+ if (messages.length === 0) return;
+ try {
+ localStorage.setItem(
+ HERO_CONVERSATION_STORAGE_KEY,
+ JSON.stringify(
+ messages.map((m) => ({ id: m.id, role: m.role, content: m.content, created_at: m.created_at })),
+ ),
+ );
+ } catch {
+ // Storage pieno o non disponibile: l'invito ad accedere resta comunque.
+ }
+ }
+
  async function handleSendWithText(text: string, convId: string) {
  if (!text.trim() || !convId) return;
  await sendMessage(text, convId, []);
@@ -3129,7 +3144,14 @@ export default function ChatInterface({
  code === "TRIAL_ENDED" ||
  code === "TRIAL_CREDITS_USED"
  ) {
+ if (!isAuthenticated && code === "FREE_LIMIT_REACHED") {
+ // Ospite senza più messaggi: la conversazione va dove la chat
+ // la importa dopo l'accesso, poi l'invito a registrarsi.
+ saveGuestConversationForSignup(convId);
+ setShowLandingAuthPrompt(true);
+ } else {
  setPaywallSlug(agent?.slug ?? targetSlugs[0] ?? null);
+ }
  // Il limite è davvero finito: ricarica i numeri del budget
  // giornaliero. Senza questo tick il banner resterebbe con i
  // valori del caricamento pagina e, una volta chiuso il modale,
@@ -3636,7 +3658,6 @@ export default function ChatInterface({
  }
 
  async function handleSend() {
- if (landingStart && !isAuthenticated) return;
  const text = input.trim();
  if ((!text && attach.attachments.length === 0) || !activeId) return;
  // Il messaggio viene SEMPRE consumato dall'input: se la chat sta già
@@ -3823,12 +3844,15 @@ export default function ChatInterface({
  <DemoLimitModal
  open={showLandingAuthPrompt}
  onClose={() => setShowLandingAuthPrompt(false)}
- description={dict.demoLimitModal.signInToSend}
- contextText={initialQuery}
+ description={dict.demoLimitModal.demoLimitDesc}
  showGuestOption={false}
  showRedirectNote={false}
- authNextPath={initialQuery ? landingChatUrl(initialQuery) : "/chat"}
- dismissible={false}
+ // Solo /chat: la conversazione è già salvata e viene importata;
+ // riaprire l'URL della landing rimanderebbe la stessa domanda.
+ authNextPath="/chat"
+ // Chiudibile: l'ospite può rileggere le risposte; ogni nuovo invio
+ // oltre il limite riapre l'invito.
+ dismissible
  />
  {/* Chat onboarding tour */}
  {showOnboarding && (

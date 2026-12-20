@@ -4,7 +4,7 @@
  * REGOLA
  * ------
  * Ogni persona che si registra completando l'auth dal link di invito
- * (/signup?ref=<codice>) aggiunge 3 messaggi ai crediti della prova gratuita
+ * (/signup?ref=<codice>) aggiunge 100 messaggi ai crediti della prova gratuita
  * di 14 giorni di chi l'ha invitata. I messaggi extra:
  *   - si sommano al tetto della prova e si consumano dopo i suoi crediti;
  *   - valgono solo durante la prova: finita la prova serve un piano;
@@ -16,7 +16,7 @@
  * risponde "posso ancora scrivere?" per /api/chat, /api/agent/run e
  * /api/v1/run. La UI legge lo stesso calcolo via /api/agent/limit.
  *
- * Da qui serve solo `earned` (3 × referral validi, con tetto) e il codice
+ * Da qui serve solo `earned` (100 × referral validi, con tetto) e il codice
  * invito: la RPC `referral_bonus_state` (supabase/schema-referral-message-bonus.sql)
  * calcola anche uno `spent` giornaliero che appartiene al vecchio modello e
  * che free-usage ricalcola sulla prova.
@@ -29,19 +29,19 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 /** Messaggi extra concessi per ogni referral valido. */
-export const REFERRAL_MESSAGES_PER_REFERRAL = 3;
+export const REFERRAL_MESSAGES_PER_REFERRAL = 100;
 /**
  * Tetto di sicurezza sul bonus maturato: anche con moltissimi inviti validi il
  * pool non supera questo numero di messaggi. È un numero di righe, non un env
  * var: serve a impedire che un bug a monte trasformi gli inviti in run
  * illimitate, non è un parametro di business da tarare.
  */
-export const REFERRAL_BONUS_CAP = 300;
+export const REFERRAL_BONUS_CAP = 1000;
 
 export type ReferralBonusState = {
   /** Messaggi extra ancora disponibili. */
   available: number;
-  /** Messaggi extra totali maturati (3 × referral validi, tetto applicato). */
+  /** Messaggi extra totali maturati (100 × referral validi, tetto applicato). */
   earned: number;
   /** Messaggi extra già consumati. */
   spent: number;
