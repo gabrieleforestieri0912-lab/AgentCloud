@@ -163,7 +163,9 @@ jobs:
             exit 1
           fi
           ls -la files
-          signed="$(ls signed 2>/dev/null | sort | paste -sd, -)"
+          # Nessun sistema firmato = nessuna cartella `signed`: lista vuota, non errore.
+          signed=""
+          if [ -d signed ]; then signed="$(ls signed | sort | paste -sd, -)"; fi
           echo "Sistemi firmati: ${signed:-nessuno}"
           # La riga `signed:` la legge il sito (lib/desktop-release.ts).
           notes="App desktop di AgentCloud $VERSION. Scaricala da https://www.agentcloud.agency/desktop
