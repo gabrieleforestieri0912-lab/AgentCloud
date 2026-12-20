@@ -1135,7 +1135,11 @@ export default function ChatInterface({
  useWorkspaceShortcuts(
  {
  changes: () => openWorkspace("changes"),
- browser: () => browserBridge && openWorkspace("browser"),
+ // Senza app desktop il Browser non c'è: il tasto resta al browser.
+ browser: () => {
+ if (!browserBridge) return false;
+ openWorkspace("browser");
+ },
  files: () => openWorkspace("files"),
  terminal: () => (workspaceOpen && workspaceTab === "terminal" ? setWorkspaceOpen(false) : openWorkspace("terminal")),
  sideChat: () => (sideChat ? setSideChat(null) : openSideChatFromLauncher()),

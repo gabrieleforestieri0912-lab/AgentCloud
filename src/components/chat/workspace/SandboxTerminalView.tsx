@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { CornerDownLeft, Lock, Power, Square } from "lucide-react";
 import Link from "next/link";
 
@@ -46,7 +46,7 @@ export function sandboxStateLabel(status: SandboxStatus | null, copy: Copy): str
   return status.state === "stopped" ? copy.stateStopped : copy.stateNone;
 }
 
-function CommandBlock({ cmd, copy, onStop }: { cmd: TerminalCommand; copy: Copy; onStop: () => void }) {
+const CommandBlock = memo(function CommandBlock({ cmd, copy, onStop }: { cmd: TerminalCommand; copy: Copy; onStop: (id: string) => void }) {
   const live = cmd.status === "running" || cmd.status === "background";
   const lines = cmd.partial ? [...cmd.lines, cmd.partial] : cmd.lines;
   return (
@@ -70,7 +70,7 @@ function CommandBlock({ cmd, copy, onStop }: { cmd: TerminalCommand; copy: Copy;
         {live && (
           <button
             type="button"
-            onClick={onStop}
+            onClick={() => onStop(cmd.id)}
             className="flex h-5 shrink-0 items-center gap-1 rounded-full bg-red-600 px-2 text-[10px] font-bold text-[#fff] hover:bg-red-700"
           >
             <Square size={8} fill="currentColor" aria-hidden="true" />
@@ -90,7 +90,7 @@ function CommandBlock({ cmd, copy, onStop }: { cmd: TerminalCommand; copy: Copy;
       )}
     </article>
   );
-}
+});
 
 /**
  * Terminale della sandbox (chat web): comandi dell'AI e dell'utente in
@@ -115,9 +115,14 @@ export default function SandboxTerminalView({
   const [sending, setSending] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const stickRef = useRef(true);
-  const abortRef = useRef<AbortController | null>(null);
-
-  useEffect(() => () => abortRef.current?.abort(), []);
+  const stopCommand = useCallback(
+    (id: string) => {
+      if (conversationId) void sandboxClient.kill(conversationId, id).catch(() => {});
+    },
+    [conversationId],
+  );
+  // Il comando dell'utente continua anche se si cambia pannello: l'output
+  // arriva comunque nello store del terminale.
 
   // Segue l'output solo se l'utente è già in fondo.
   useLayoutEffect(() => {
@@ -154,9 +159,7 @@ export default function SandboxTerminalView({
     setError(null);
     setSending(true);
     stickRef.current = true;
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const code = await sandboxClient.exec(conversationId, command, controller.signal);
+    const code = await sandboxClient.exec(conversationId, command);
     setSending(false);
     if (code) setError(code);
     refresh();
@@ -222,7 +225,7 @@ export default function SandboxTerminalView({
           </div>
         ) : (
           commands.map((cmd) => (
-            <CommandBlock key={cmd.id} cmd={cmd} copy={copy} onStop={() => void sandboxClient.kill(conversationId, cmd.id).catch(() => {})} />
+            <CommandBlock key={cmd.id} cmd={cmd} copy={copy} onStop={stopCommand} />
           ))
         )}
       </div>

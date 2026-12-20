@@ -33,6 +33,12 @@ export type TerminalCommand = {
 export type TerminalState = Record<string, TerminalCommand[]>;
 
 export const MAX_LINES = 2000;
+/** Righe più lunghe (minificati, base64) vengono tagliate: un solo nodo enorme bloccherebbe la pagina. */
+export const MAX_LINE_CHARS = 4000;
+
+function clip(text: string): string {
+  return text.length > MAX_LINE_CHARS ? `${text.slice(0, MAX_LINE_CHARS)}…` : text;
+}
 
 function appendOutput(cmd: TerminalCommand, stream: TerminalLine["stream"], data: string): TerminalCommand {
   const parts = data.replace(/\r\n/g, "\n").split("\n");
@@ -40,7 +46,9 @@ function appendOutput(cmd: TerminalCommand, stream: TerminalLine["stream"], data
   let partial = cmd.partial;
   parts.forEach((part, i) => {
     const last = i === parts.length - 1;
-    const text = partial && partial.stream === stream ? partial.text + part : part;
+    const joined = partial && partial.stream === stream ? partial.text + part : part;
+    // Una riga già tagliata non cresce più.
+    const text = partial && partial.stream === stream && partial.text.endsWith("…") && partial.text.length > MAX_LINE_CHARS ? partial.text : clip(joined);
     if (partial && partial.stream !== stream) lines.push(partial);
     partial = null;
     if (last) {
@@ -88,11 +96,31 @@ function publish(next: TerminalState): void {
   for (const l of listeners) l();
 }
 
+// Molti piccoli pezzi di output al secondo: lo stato si aggiorna subito, ma
+// i componenti vengono avvisati al massimo una volta per fotogramma.
+let pending: TerminalState | null = null;
+let frame = 0;
+
 export function pushSandboxEvent(conversationId: string, e: SandboxEvent): void {
-  publish(applySandboxEvent(state, conversationId, e));
+  pending = applySandboxEvent(pending ?? state, conversationId, e);
+  if (typeof requestAnimationFrame !== "function") {
+    publish(pending);
+    pending = null;
+    return;
+  }
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    if (pending) publish(pending);
+    pending = null;
+  });
 }
 
 export function clearSandboxCommands(conversationId: string): void {
+  if (pending) {
+    state = pending;
+    pending = null;
+  }
   if (!state[conversationId]) return;
   const next = { ...state };
   delete next[conversationId];

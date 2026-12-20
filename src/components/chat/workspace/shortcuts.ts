@@ -52,7 +52,7 @@ function inTextField(target: EventTarget | null): boolean {
  * Ascolta le scorciatoie dei pannelli. Dentro un campo di testo valgono solo
  * quelle con Shift (Ctrl+\ e Ctrl+ò restano al campo).
  */
-export function useWorkspaceShortcuts(handlers: Record<PanelShortcut, () => void>, enabled: boolean): void {
+export function useWorkspaceShortcuts(handlers: Record<PanelShortcut, () => boolean | void>, enabled: boolean): void {
   const ref = useRef(handlers);
   useEffect(() => {
     ref.current = handlers;
@@ -64,8 +64,8 @@ export function useWorkspaceShortcuts(handlers: Record<PanelShortcut, () => void
       const id = matchPanelShortcut(e, mac);
       if (!id) return;
       if (!e.shiftKey && inTextField(e.target)) return;
-      e.preventDefault();
-      ref.current[id]();
+      // Un gestore che risponde `false` lascia il tasto al browser.
+      if (ref.current[id]() !== false) e.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

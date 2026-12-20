@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { MAX_LINES, applySandboxEvent, type TerminalState } from "./sandbox-terminal";
+import { MAX_LINE_CHARS, MAX_LINES, applySandboxEvent, type TerminalState } from "./sandbox-terminal";
 
 const run = (id = "c1") =>
   ({ type: "sandbox_command", id, command: "ls", origin: "agent", status: "running" }) as const;
@@ -39,6 +39,18 @@ describe("applySandboxEvent", () => {
     expect(s.conv[0].lines).toHaveLength(MAX_LINES);
     expect(s.conv[0].hidden).toBe(500);
     expect(s.conv[0].lines[0].text).toBe("l500");
+  });
+
+  it("taglia le righe lunghissime senza a capo (anche quella in corso)", () => {
+    let s: TerminalState = applySandboxEvent({}, "conv", run(), 1);
+    for (let i = 0; i < 50; i++) {
+      s = applySandboxEvent(s, "conv", { type: "sandbox_output", id: "c1", stream: "stdout", data: "z".repeat(10_000) });
+    }
+    expect(MAX_LINE_CHARS).toBe(4000);
+    expect(s.conv[0].partial?.text.length).toBeLessThanOrEqual(MAX_LINE_CHARS + 1);
+    s = applySandboxEvent(s, "conv", { type: "sandbox_output", id: "c1", stream: "stdout", data: "\n" + "y".repeat(9000) + "\n" });
+    expect(s.conv[0].lines.every((l) => l.text.length <= MAX_LINE_CHARS + 1)).toBe(true);
+    expect(s.conv[0].lines[0].text.endsWith("…")).toBe(true);
   });
 
   it("tiene separate le conversazioni", () => {
