@@ -84,7 +84,7 @@ export function ContextBreakdown({
           type="button"
           onClick={onCompact}
           disabled={compacting}
-          className="rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover disabled:opacity-50"
+          className="shrink-0 whitespace-nowrap rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover disabled:opacity-50"
         >
           {compacting ? copy.compacting : copy.compactNow}
         </button>

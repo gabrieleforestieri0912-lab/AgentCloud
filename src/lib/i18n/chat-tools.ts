@@ -526,7 +526,7 @@ const it: ChatToolsCopy = {
     errorGeneric: "Non è stato possibile creare l'automazione. Riprova.",
   },
   context: {
-    usage: "Uso pari al {percent}%",
+    usage: "Utilizzo pari a {percent}%",
     tokens: "{used} / {limit}",
     messages: "Messaggi",
     summary: "Riepilogo",
