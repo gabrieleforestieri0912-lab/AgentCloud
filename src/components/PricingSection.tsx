@@ -8,6 +8,7 @@ import { reveal } from "@/lib/motion";
 import { COMPARISON, COMPARISON_GROUPS, PLANS, type ComparisonRow, type PlanId } from "@/lib/pricing";
 import { pricingCopy, type PricingCopy } from "@/lib/i18n/pricing";
 import { useLanguage } from "./LanguageProvider";
+import BasicAgentPicker from "./BasicAgentPicker";
 
 function formatPrice(
   plan: (typeof PLANS)[number],
@@ -145,6 +146,14 @@ export function PricingPlans({
   const [comparisonPlanId, setComparisonPlanId] = useState<PlanId>("free");
   const selectedComparisonPlan =
     PLANS.find((plan) => plan.id === comparisonPlanId) ?? PLANS[0];
+  // Basic: prima del checkout si scelgono i 3 agenti inclusi.
+  const [basicPickerOpen, setBasicPickerOpen] = useState(false);
+  const basicPlan = PLANS.find((plan) => plan.id === "basic");
+  const basicCheckoutHref = basicPlan
+    ? annual
+      ? `${basicPlan.ctaHref}&interval=year`
+      : basicPlan.ctaHref
+    : "";
 
   return (
     <div className={`mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8 ${className}`}>
@@ -263,20 +272,37 @@ export function PricingPlans({
                   </li>
                 ))}
               </ul>
-              <Link
-                href={
-                  plan.billingPlanId && annual
-                    ? `${plan.ctaHref}&interval=year`
-                    : plan.ctaHref
-                }
-                className={`mt-6 inline-flex items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-bold o3d-button o3d-button--${color === "neutral" ? "black" : color}`}
-              >
-                {copy.cta[plan.ctaKey]}
-              </Link>
+              {plan.id === "basic" ? (
+                <button
+                  type="button"
+                  onClick={() => setBasicPickerOpen(true)}
+                  className={`mt-6 inline-flex items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-bold o3d-button o3d-button--${color === "neutral" ? "black" : color}`}
+                >
+                  {copy.cta[plan.ctaKey]}
+                </button>
+              ) : (
+                <Link
+                  href={
+                    plan.billingPlanId && annual
+                      ? `${plan.ctaHref}&interval=year`
+                      : plan.ctaHref
+                  }
+                  className={`mt-6 inline-flex items-center justify-center rounded-full border border-line-strong px-4 py-2.5 text-sm font-bold o3d-button o3d-button--${color === "neutral" ? "black" : color}`}
+                >
+                  {copy.cta[plan.ctaKey]}
+                </Link>
+              )}
             </div>
           );
         })}
       </div>
+
+      <BasicAgentPicker
+        open={basicPickerOpen}
+        onClose={() => setBasicPickerOpen(false)}
+        checkoutHref={basicCheckoutHref}
+        copy={copy.basicPicker}
+      />
 
       {/* Link rimborsi + disdetta in 1 click sotto le card */}
       <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[var(--ink-muted)]">
@@ -418,16 +444,26 @@ export function PricingPlans({
                       />{" "}
                       {copy.perMonth}
                     </span>
-                    <Link
-                      href={plan.billingPlanId && annual ? `${plan.ctaHref}&interval=year` : plan.ctaHref}
-                      className={`mt-3 inline-flex w-full items-center justify-center rounded-full px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
-                        plan.highlighted
-                          ? "bg-brand-500 text-white hover:bg-brand-600"
-                          : "border border-line-strong text-[var(--ink)] hover:border-brand-400"
-                      }`}
-                    >
-                      {copy.cta[plan.ctaKey]}
-                    </Link>
+                    {plan.id === "basic" ? (
+                      <button
+                        type="button"
+                        onClick={() => setBasicPickerOpen(true)}
+                        className="mt-3 inline-flex w-full items-center justify-center rounded-full border border-line-strong px-3 py-2 text-xs font-bold text-[var(--ink)] transition-colors hover:border-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                      >
+                        {copy.cta[plan.ctaKey]}
+                      </button>
+                    ) : (
+                      <Link
+                        href={plan.billingPlanId && annual ? `${plan.ctaHref}&interval=year` : plan.ctaHref}
+                        className={`mt-3 inline-flex w-full items-center justify-center rounded-full px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+                          plan.highlighted
+                            ? "bg-brand-500 text-white hover:bg-brand-600"
+                            : "border border-line-strong text-[var(--ink)] hover:border-brand-400"
+                        }`}
+                      >
+                        {copy.cta[plan.ctaKey]}
+                      </Link>
+                    )}
                   </th>
                 ))}
               </tr>

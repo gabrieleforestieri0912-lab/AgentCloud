@@ -8,6 +8,7 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { getSiteUrl } from "@/lib/site-url";
 import { PAYMENTS_PAUSED_PATH, paymentsEnabled } from "@/lib/billing/payments-status";
 import { checkoutConsent } from "@/lib/billing/checkout-consent";
+import { DEFAULT_BASIC_AGENTS, parseBasicAgents } from "@/lib/billing/basic-agents";
 import { getLocale } from "@/lib/i18n/locale";
 
 /** Token per credito: lo stesso rapporto di `agents/background/runner.ts`. */
@@ -96,7 +97,18 @@ export async function GET(req: Request) {
       // descrive la pagina di provenienza, non il verticale di lancio.
       const launchVertical =
         process.env.AGENTCLOUD_VERTICAL?.toLowerCase() === "services" ? "services" : "shopify";
+      // Basic: i 3 agenti scelti sulla pagina prezzi. Una scelta presente ma
+      // non valida è un errore; un link senza scelta riceve i tre di default.
+      let basicAgents: string[] | null = null;
+      if (plan.id === "starter") {
+        const rawAgents = url.searchParams.get("agents");
+        basicAgents = rawAgents ? parseBasicAgents(rawAgents) : DEFAULT_BASIC_AGENTS;
+        if (!basicAgents) {
+          return NextResponse.json({ error: "invalid_agents" }, { status: 400 });
+        }
+      }
       const planMetadata = {
+        ...(basicAgents ? { agent_ids: basicAgents.join(",") } : {}),
         plan_id: `${launchVertical}-${plan.id}`,
         vertical: launchVertical,
         // Budget venduto: i crediti del piano in token, con lo stesso

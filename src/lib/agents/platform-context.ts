@@ -2,7 +2,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { Locale } from "@/lib/i18n/constants";
 import { fillLocales } from "@/lib/i18n/fallback";
 import { createClient } from "@/lib/supabase/server";
-import { SHOPIFY_PRICING } from "@/lib/billing/pricing";
+import { PLANS, TRIAL, type Plan } from "@/lib/plans";
+import { TRIAL_CREDITS } from "@/lib/billing/trial";
 import { AGENT_RUNTIME } from "./registry";
 import { getFeatureFlags } from "./feature-flags";
 import { languageDirective } from "./language";
@@ -180,6 +181,13 @@ const CENTS_TO_DISPLAY = (cents: number): string =>
  */
 type PromptWords = {
   perMonth: string;
+  /** Riga del piano: prezzo, agenti inclusi, crediti al mese. */
+  planLine: (name: string, price: string, agents: string, credits: string) => string;
+  chooseAgents: (n: number) => string;
+  allAgents: string;
+  trialLine: (days: number, credits: string) => string;
+  /** Regola: gli agenti stanno nei piani, non si vendono uno per uno. */
+  plansRule: string;
   available: string;
   comingSoon: string;
   verticalFull: string;
@@ -193,6 +201,11 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
   fillLocales<PromptWords>({
   it: {
     perMonth: "mese",
+    planLine: (name, price, agents, credits) => `- **${name}** — ${price}/mese: ${agents}, ${credits} crediti al mese`,
+    chooseAgents: (n) => `${n} agenti a scelta`,
+    allAgents: "tutti gli agenti",
+    trialLine: (days, credits) => `- **Free** — prova gratuita di ${days} giorni con tutte le funzioni e ${credits} crediti, senza carta`,
+    plansRule: "- Gli agenti sono inclusi nei piani: non esistono prezzi per singolo agente. Quando consigli un agente, indica il piano che lo include (Basic: 3 agenti a scelta; Pro e Max: tutti). 1 credito = 1 messaggio.",
     available: "disponibili",
     comingSoon: "in arrivo",
     verticalFull: "piattaforma completa",
@@ -208,6 +221,11 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
   },
   en: {
     perMonth: "month",
+    planLine: (name, price, agents, credits) => `- **${name}** — ${price}/month: ${agents}, ${credits} credits per month`,
+    chooseAgents: (n) => `${n} agents of your choice`,
+    allAgents: "all agents",
+    trialLine: (days, credits) => `- **Free** — ${days}-day free trial with every feature and ${credits} credits, no card`,
+    plansRule: "- Agents are included in the plans: there are no per-agent prices. When you recommend an agent, name the plan that includes it (Basic: 3 agents of your choice; Pro and Max: all). 1 credit = 1 message.",
     available: "available",
     comingSoon: "coming soon",
     verticalFull: "full platform",
@@ -223,6 +241,11 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
   },
   es: {
     perMonth: "mes",
+    planLine: (name, price, agents, credits) => `- **${name}** — ${price}/mes: ${agents}, ${credits} créditos al mes`,
+    chooseAgents: (n) => `${n} agentes a elegir`,
+    allAgents: "todos los agentes",
+    trialLine: (days, credits) => `- **Free** — prueba gratuita de ${days} días con todas las funciones y ${credits} créditos, sin tarjeta`,
+    plansRule: "- Los agentes están incluidos en los planes: no hay precios por agente. Cuando recomiendes un agente, indica el plan que lo incluye (Basic: 3 agentes a elegir; Pro y Max: todos). 1 crédito = 1 mensaje.",
     available: "disponibles",
     comingSoon: "próximamente",
     verticalFull: "plataforma completa",
@@ -238,6 +261,11 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
   },
   de: {
     perMonth: "Monat",
+    planLine: (name, price, agents, credits) => `- **${name}** — ${price}/Monat: ${agents}, ${credits} Credits pro Monat`,
+    chooseAgents: (n) => `${n} Agenten nach Wahl`,
+    allAgents: "alle Agenten",
+    trialLine: (days, credits) => `- **Free** — ${days} Tage kostenlos testen, alle Funktionen und ${credits} Credits, ohne Karte`,
+    plansRule: "- Agenten sind in den Plänen enthalten: es gibt keine Preise pro Agent. Wenn du einen Agenten empfiehlst, nenne den Plan, der ihn enthält (Basic: 3 Agenten nach Wahl; Pro und Max: alle). 1 Credit = 1 Nachricht.",
     available: "verfügbar",
     comingSoon: "demnächst",
     verticalFull: "vollständige Plattform",
@@ -253,6 +281,11 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
   },
   fr: {
     perMonth: "mois",
+    planLine: (name, price, agents, credits) => `- **${name}** — ${price}/mois : ${agents}, ${credits} crédits par mois`,
+    chooseAgents: (n) => `${n} agents au choix`,
+    allAgents: "tous les agents",
+    trialLine: (days, credits) => `- **Free** — essai gratuit de ${days} jours avec toutes les fonctions et ${credits} crédits, sans carte`,
+    plansRule: "- Les agents sont inclus dans les plans : il n'existe pas de prix par agent. Quand vous recommandez un agent, indiquez le plan qui l'inclut (Basic : 3 agents au choix ; Pro et Max : tous). 1 crédit = 1 message.",
     available: "disponibles",
     comingSoon: "bientôt disponibles",
     verticalFull: "plateforme complète",
@@ -300,20 +333,25 @@ function activeVerticalLabel(locale: Locale): string {
   return w.verticalShopify;
 }
 
-/** Righe prezzi + add-on generate dalla configurazione prezzi Shopify. */
+/**
+ * Righe prezzi: i piani in vendita sulla pagina prezzi (`lib/plans.ts`), gli
+ * stessi del checkout. Gli agenti non hanno un prezzo proprio: stanno nei
+ * piani, e la regola in coda lo dice al modello.
+ */
 function pricingLines(locale: Locale): string[] {
-  const { plans } = SHOPIFY_PRICING;
-  const perMonth = PROMPT_WORDS[locale].perMonth;
-  const lines = [plans.starter, plans.growth].map(
-    (plan) => `- **${plan.name}** — ${plan.priceDisplay}`,
-  );
-  const addon = plans.starter.addons?.webSearch;
-  if (addon) {
-    lines.push(
-      `- **Web Search** — ${addon.priceDisplay} — ${addon.description} (${perMonth})`,
-    );
-  }
-  return lines;
+  const w = PROMPT_WORDS[locale];
+  const number = new Intl.NumberFormat(locale);
+  const euro = (value: number) =>
+    `€${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)}`;
+  const agents = (plan: Plan) =>
+    typeof plan.includedAgents === "number" ? w.chooseAgents(plan.includedAgents) : w.allAgents;
+  return [
+    w.trialLine(TRIAL.days, number.format(TRIAL_CREDITS)),
+    ...PLANS.map((plan) =>
+      w.planLine(plan.name, euro(plan.priceMonthly), agents(plan), number.format(plan.credits)),
+    ),
+    w.plansRule,
+  ];
 }
 
 /**
@@ -357,9 +395,10 @@ export async function buildPlatformSystemPrompt(
 
   const describe = (a: AgentRow) => {
     const runtime = AGENT_RUNTIME[a.slug];
-    const price = a.display_price ? ` · ${a.display_price}` : "";
+    // Niente prezzo per agente: gli agenti sono inclusi nei piani (vedi
+    // pricingLines). `display_price` del database è il vecchio listino.
     const description = runtime?.description ? ` — ${runtime.description}` : "";
-    return `- **${a.name}** (\`${a.slug}\`)${price}${description}`;
+    return `- **${a.name}** (\`${a.slug}\`)${description}`;
   };
 
   const words = PROMPT_WORDS[locale];

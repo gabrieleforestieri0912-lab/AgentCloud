@@ -41,6 +41,15 @@ export type PricingCopy = {
   refundLink: string;
   cancelAnytimeOneClick: string;
   reassurance: string[];
+  /** Selettore dei 3 agenti del Basic, prima del checkout. */
+  basicPicker: {
+    title: string;
+    subtitle: string;
+    /** {n} scelti su {max}. */
+    selected: string;
+    continue: string;
+    cancel: string;
+  };
 };
 
 const IT: PricingCopy = {
@@ -215,6 +224,13 @@ const IT: PricingCopy = {
   refundLink: "Leggi la politica di rimborso",
   cancelAnytimeOneClick: "Disdici quando vuoi in 1 click",
   reassurance: ["Nessuna carta richiesta", "Disdici quando vuoi", "Supporto in italiano"],
+  basicPicker: {
+    title: "Scegli i tuoi 3 agenti",
+    subtitle: "Il piano Basic include 3 agenti a scelta. Puoi passare a Pro quando vuoi per averli tutti.",
+    selected: "{n} di {max} scelti",
+    continue: "Continua al pagamento",
+    cancel: "Annulla",
+  },
 };
 
 const EN: PricingCopy = {
@@ -389,6 +405,13 @@ const EN: PricingCopy = {
   refundLink: "Refund policy",
   cancelAnytimeOneClick: "Cancel anytime in 1 click",
   reassurance: ["No card required", "Cancel anytime", "Support in English"],
+  basicPicker: {
+    title: "Pick your 3 agents",
+    subtitle: "The Basic plan includes 3 agents of your choice. Move to Pro anytime to get them all.",
+    selected: "{n} of {max} selected",
+    continue: "Continue to payment",
+    cancel: "Cancel",
+  },
 };
 
 export function pricingCopy(locale: string): PricingCopy {
