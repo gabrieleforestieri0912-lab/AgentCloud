@@ -3,9 +3,9 @@
  * dall'utente e salvati nel browser.
  */
 
-export type SummarySectionId = "environment" | "background" | "connectors" | "changes";
+export type SummarySectionId = "context" | "environment" | "background" | "connectors" | "changes";
 
-export const DEFAULT_SECTIONS: SummarySectionId[] = ["environment", "background", "connectors", "changes"];
+export const DEFAULT_SECTIONS: SummarySectionId[] = ["context", "environment", "background", "connectors", "changes"];
 
 export type SummaryLayout = { order: SummarySectionId[]; hidden: SummarySectionId[] };
 

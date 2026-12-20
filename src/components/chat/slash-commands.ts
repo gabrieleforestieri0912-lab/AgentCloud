@@ -19,6 +19,7 @@ export const SLASH_COMMAND_ORDER: SlashCommandId[] = [
   "connect",
   "brain",
   "approvals",
+  "compact",
   "stop",
 ];
 

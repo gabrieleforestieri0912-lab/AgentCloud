@@ -127,6 +127,7 @@ export default function SummarySidebar({
 
   const visible = layout.order.filter((id) => !layout.hidden.includes(id));
   const titles: Record<SummarySectionId, string> = {
+    context: s.context,
     environment: s.environment,
     background: s.background,
     connectors: s.connectors,

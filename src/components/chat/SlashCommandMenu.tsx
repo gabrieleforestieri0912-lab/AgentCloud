@@ -11,7 +11,7 @@
  */
 
 import { useMemo, useState } from "react";
-import { Bot, CalendarClock, Brain, CheckSquare, Plug, Square } from "lucide-react";
+import { Bot, CalendarClock, Brain, CheckSquare, Minimize2, Plug, Square } from "lucide-react";
 import type { ChatToolsCopy, SlashCommandId } from "@/lib/i18n/chat-tools";
 import {
   filterSlashCommands,
@@ -26,6 +26,7 @@ const ICONS: Record<SlashCommandId, React.ReactNode> = {
   connect: <Plug size={15} />,
   brain: <Brain size={15} />,
   approvals: <CheckSquare size={15} />,
+  compact: <Minimize2 size={15} />,
   stop: <Square size={13} />,
 };
 

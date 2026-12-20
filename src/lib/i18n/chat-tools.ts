@@ -8,7 +8,7 @@
  * (stessa regola dei dizionari parziali).
  */
 
-export type SlashCommandId = "plan" | "agent" | "connect" | "brain" | "approvals" | "stop";
+export type SlashCommandId = "plan" | "agent" | "connect" | "brain" | "approvals" | "compact" | "stop";
 
 export type ChatToolsCopy = {
   launcher: {
@@ -86,6 +86,7 @@ export type ChatToolsCopy = {
   };
   summary: {
     title: string;
+    context: string;
     toggle: string;
     environment: string;
     background: string;
@@ -173,6 +174,27 @@ export type ChatToolsCopy = {
     errorName: string;
     errorLimit: string;
     errorGeneric: string;
+  };
+  /** Contesto della conversazione e compattazione. */
+  context: {
+    usage: string;
+    tokens: string;
+    messages: string;
+    summary: string;
+    system: string;
+    tools: string;
+    free: string;
+    autoAt: string;
+    compactNow: string;
+    compacting: string;
+    compacted: string;
+    compactedCount: string;
+    showSummary: string;
+    hideSummary: string;
+    nothingToCompact: string;
+    failed: string;
+    estimate: string;
+    indicator: string;
   };
   slash: {
     title: string;
@@ -414,6 +436,7 @@ const it: ChatToolsCopy = {
   },
   summary: {
     title: "Riepilogo",
+    context: "Contesto",
     toggle: "Mostra o nascondi il riepilogo",
     environment: "Ambiente",
     background: "Attività in background",
@@ -502,6 +525,26 @@ const it: ChatToolsCopy = {
     errorLimit: "Hai raggiunto il numero massimo di automazioni.",
     errorGeneric: "Non è stato possibile creare l'automazione. Riprova.",
   },
+  context: {
+    usage: "Uso pari al {percent}%",
+    tokens: "{used} / {limit}",
+    messages: "Messaggi",
+    summary: "Riepilogo",
+    system: "Prompt di sistema",
+    tools: "Strumenti",
+    free: "Spazio libero",
+    autoAt: "Compattazione automatica all'{percent}%",
+    compactNow: "Compatta ora",
+    compacting: "Compattazione in corso…",
+    compacted: "Conversazione compattata",
+    compactedCount: "{count} messaggi riassunti",
+    showSummary: "Mostra riepilogo",
+    hideSummary: "Nascondi riepilogo",
+    nothingToCompact: "La conversazione è ancora corta: niente da compattare.",
+    failed: "Compattazione non riuscita: invio la conversazione intera.",
+    estimate: "Stima: i token sono calcolati in modo approssimato.",
+    indicator: "Contesto usato: {percent}%",
+  },
   slash: {
     title: "Comandi",
     hint: "↑↓ per scegliere · Invio per eseguire · Esc per chiudere",
@@ -511,6 +554,7 @@ const it: ChatToolsCopy = {
       connect: "collega",
       brain: "brain",
       approvals: "approvazioni",
+      compact: "compatta",
       stop: "stop",
     },
     descriptions: {
@@ -519,6 +563,7 @@ const it: ChatToolsCopy = {
       connect: "Collega un'app ai tuoi agenti",
       brain: "Apri il contesto aziendale che gli agenti usano",
       approvals: "Vedi le azioni in attesa della tua conferma",
+      compact: "Riassumi i messaggi più vecchi per liberare contesto",
       stop: "Ferma la risposta in corso",
     },
     args: { plan: "<cosa ripetere>", agent: "<nome>", connect: "<app>" },
@@ -754,6 +799,7 @@ const en: ChatToolsCopy = {
   },
   summary: {
     title: "Summary",
+    context: "Context",
     toggle: "Show or hide the summary",
     environment: "Environment",
     background: "Background tasks",
@@ -842,6 +888,26 @@ const en: ChatToolsCopy = {
     errorLimit: "You've reached the maximum number of automations.",
     errorGeneric: "The automation couldn't be created. Please try again.",
   },
+  context: {
+    usage: "{percent}% used",
+    tokens: "{used} / {limit}",
+    messages: "Messages",
+    summary: "Summary",
+    system: "System prompt",
+    tools: "Tools",
+    free: "Free space",
+    autoAt: "Auto-compact at {percent}%",
+    compactNow: "Compact now",
+    compacting: "Compacting…",
+    compacted: "Conversation compacted",
+    compactedCount: "{count} messages summarized",
+    showSummary: "Show summary",
+    hideSummary: "Hide summary",
+    nothingToCompact: "This conversation is still short: nothing to compact.",
+    failed: "Couldn't compact: sending the full conversation.",
+    estimate: "Estimate: token counts are approximate.",
+    indicator: "Context used: {percent}%",
+  },
   slash: {
     title: "Commands",
     hint: "↑↓ to choose · Enter to run · Esc to close",
@@ -851,6 +917,7 @@ const en: ChatToolsCopy = {
       connect: "connect",
       brain: "brain",
       approvals: "approvals",
+      compact: "compact",
       stop: "stop",
     },
     descriptions: {
@@ -859,6 +926,7 @@ const en: ChatToolsCopy = {
       connect: "Connect an app to your agents",
       brain: "Open the business context your agents use",
       approvals: "See actions waiting for your confirmation",
+      compact: "Summarize older messages to free up context",
       stop: "Stop the current reply",
     },
     args: { plan: "<what to repeat>", agent: "<name>", connect: "<app>" },
@@ -1094,6 +1162,7 @@ const es: ChatToolsCopy = {
   },
   summary: {
     title: "Resumen",
+    context: "Contexto",
     toggle: "Mostrar u ocultar el resumen",
     environment: "Entorno",
     background: "Tareas en segundo plano",
@@ -1182,6 +1251,26 @@ const es: ChatToolsCopy = {
     errorLimit: "Has alcanzado el número máximo de automatizaciones.",
     errorGeneric: "No se pudo crear la automatización. Inténtalo de nuevo.",
   },
+  context: {
+    usage: "Uso del {percent}%",
+    tokens: "{used} / {limit}",
+    messages: "Mensajes",
+    summary: "Resumen",
+    system: "Prompt del sistema",
+    tools: "Herramientas",
+    free: "Espacio libre",
+    autoAt: "Compactación automática al {percent}%",
+    compactNow: "Compactar ahora",
+    compacting: "Compactando…",
+    compacted: "Conversación compactada",
+    compactedCount: "{count} mensajes resumidos",
+    showSummary: "Mostrar resumen",
+    hideSummary: "Ocultar resumen",
+    nothingToCompact: "La conversación aún es corta: no hay nada que compactar.",
+    failed: "No se pudo compactar: envío la conversación completa.",
+    estimate: "Estimación: los tokens se calculan de forma aproximada.",
+    indicator: "Contexto usado: {percent}%",
+  },
   slash: {
     title: "Comandos",
     hint: "↑↓ para elegir · Intro para ejecutar · Esc para cerrar",
@@ -1191,6 +1280,7 @@ const es: ChatToolsCopy = {
       connect: "conectar",
       brain: "brain",
       approvals: "aprobaciones",
+      compact: "compactar",
       stop: "stop",
     },
     descriptions: {
@@ -1199,6 +1289,7 @@ const es: ChatToolsCopy = {
       connect: "Conecta una app a tus agentes",
       brain: "Abre el contexto de empresa que usan los agentes",
       approvals: "Ve las acciones que esperan tu confirmación",
+      compact: "Resume los mensajes más antiguos para liberar contexto",
       stop: "Detiene la respuesta en curso",
     },
     args: { plan: "<qué repetir>", agent: "<nombre>", connect: "<app>" },
@@ -1434,6 +1525,7 @@ const de: ChatToolsCopy = {
   },
   summary: {
     title: "Übersicht",
+    context: "Kontext",
     toggle: "Übersicht ein- oder ausblenden",
     environment: "Umgebung",
     background: "Hintergrundaufgaben",
@@ -1522,6 +1614,26 @@ const de: ChatToolsCopy = {
     errorLimit: "Du hast die maximale Anzahl an Automatisierungen erreicht.",
     errorGeneric: "Die Automatisierung konnte nicht erstellt werden. Bitte erneut versuchen.",
   },
+  context: {
+    usage: "{percent}% genutzt",
+    tokens: "{used} / {limit}",
+    messages: "Nachrichten",
+    summary: "Zusammenfassung",
+    system: "System-Prompt",
+    tools: "Werkzeuge",
+    free: "Freier Platz",
+    autoAt: "Automatisch kompaktieren bei {percent}%",
+    compactNow: "Jetzt kompaktieren",
+    compacting: "Wird kompaktiert…",
+    compacted: "Unterhaltung kompaktiert",
+    compactedCount: "{count} Nachrichten zusammengefasst",
+    showSummary: "Zusammenfassung anzeigen",
+    hideSummary: "Zusammenfassung ausblenden",
+    nothingToCompact: "Die Unterhaltung ist noch kurz: nichts zu kompaktieren.",
+    failed: "Kompaktieren fehlgeschlagen: die ganze Unterhaltung wird gesendet.",
+    estimate: "Schätzung: Token werden näherungsweise berechnet.",
+    indicator: "Genutzter Kontext: {percent}%",
+  },
   slash: {
     title: "Befehle",
     hint: "↑↓ zum Auswählen · Enter zum Ausführen · Esc zum Schließen",
@@ -1531,6 +1643,7 @@ const de: ChatToolsCopy = {
       connect: "verbinden",
       brain: "brain",
       approvals: "freigaben",
+      compact: "kompaktieren",
       stop: "stop",
     },
     descriptions: {
@@ -1539,6 +1652,7 @@ const de: ChatToolsCopy = {
       connect: "Eine App mit deinen Agenten verbinden",
       brain: "Den Unternehmenskontext öffnen, den die Agenten nutzen",
       approvals: "Aktionen sehen, die auf deine Bestätigung warten",
+      compact: "Ältere Nachrichten zusammenfassen, um Kontext freizugeben",
       stop: "Die laufende Antwort stoppen",
     },
     args: { plan: "<was wiederholen>", agent: "<Name>", connect: "<App>" },
@@ -1774,6 +1888,7 @@ const fr: ChatToolsCopy = {
   },
   summary: {
     title: "Résumé",
+    context: "Contexte",
     toggle: "Afficher ou masquer le résumé",
     environment: "Environnement",
     background: "Tâches en arrière-plan",
@@ -1862,6 +1977,26 @@ const fr: ChatToolsCopy = {
     errorLimit: "Vous avez atteint le nombre maximal d'automatisations.",
     errorGeneric: "Impossible de créer l'automatisation. Réessayez.",
   },
+  context: {
+    usage: "{percent} % utilisé",
+    tokens: "{used} / {limit}",
+    messages: "Messages",
+    summary: "Résumé",
+    system: "Prompt système",
+    tools: "Outils",
+    free: "Espace libre",
+    autoAt: "Compactage automatique à {percent} %",
+    compactNow: "Compacter maintenant",
+    compacting: "Compactage en cours…",
+    compacted: "Conversation compactée",
+    compactedCount: "{count} messages résumés",
+    showSummary: "Afficher le résumé",
+    hideSummary: "Masquer le résumé",
+    nothingToCompact: "La conversation est encore courte : rien à compacter.",
+    failed: "Compactage impossible : j'envoie la conversation entière.",
+    estimate: "Estimation : les tokens sont calculés de façon approximative.",
+    indicator: "Contexte utilisé : {percent} %",
+  },
   slash: {
     title: "Commandes",
     hint: "↑↓ pour choisir · Entrée pour exécuter · Échap pour fermer",
@@ -1871,6 +2006,7 @@ const fr: ChatToolsCopy = {
       connect: "connecter",
       brain: "brain",
       approvals: "approbations",
+      compact: "compacter",
       stop: "stop",
     },
     descriptions: {
@@ -1879,6 +2015,7 @@ const fr: ChatToolsCopy = {
       connect: "Connecter une app à vos agents",
       brain: "Ouvrir le contexte d'entreprise utilisé par les agents",
       approvals: "Voir les actions en attente de votre confirmation",
+      compact: "Résumer les messages les plus anciens pour libérer du contexte",
       stop: "Arrêter la réponse en cours",
     },
     args: { plan: "<quoi répéter>", agent: "<nom>", connect: "<app>" },

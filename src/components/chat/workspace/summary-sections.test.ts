@@ -4,14 +4,14 @@ import { DEFAULT_SECTIONS, moveSection, parseLayout, resetLayout, toggleHidden }
 
 describe("summary layout", () => {
   it("parte dall'ordine predefinito", () => {
-    expect(DEFAULT_SECTIONS).toEqual(["environment", "background", "connectors", "changes"]);
+    expect(DEFAULT_SECTIONS).toEqual(["context", "environment", "background", "connectors", "changes"]);
     expect(parseLayout(null)).toEqual({ order: DEFAULT_SECTIONS, hidden: [] });
     expect(resetLayout()).toEqual({ order: DEFAULT_SECTIONS, hidden: [] });
   });
 
   it("scarta id sconosciuti e aggiunge in coda i mancanti", () => {
     expect(parseLayout('{"order":["changes","x"],"hidden":["x"]}')).toEqual({
-      order: ["changes", "environment", "background", "connectors"],
+      order: ["changes", "context", "environment", "background", "connectors"],
       hidden: [],
     });
   });
@@ -22,8 +22,8 @@ describe("summary layout", () => {
   });
 
   it("sposta una sezione nella posizione indicata", () => {
-    expect(moveSection(resetLayout(), "changes", 0).order).toEqual(["changes", "environment", "background", "connectors"]);
-    expect(moveSection(resetLayout(), "environment", 99).order).toEqual(["background", "connectors", "changes", "environment"]);
+    expect(moveSection(resetLayout(), "changes", 0).order).toEqual(["changes", "context", "environment", "background", "connectors"]);
+    expect(moveSection(resetLayout(), "environment", 99).order).toEqual(["context", "background", "connectors", "changes", "environment"]);
     expect(moveSection(resetLayout(), "background", -3).order[0]).toBe("background");
   });
 
@@ -31,5 +31,14 @@ describe("summary layout", () => {
     const hidden = toggleHidden(resetLayout(), "connectors");
     expect(hidden.hidden).toEqual(["connectors"]);
     expect(toggleHidden(hidden, "connectors")).toEqual(resetLayout());
+  });
+});
+
+describe("sezione Contesto", () => {
+  it("compare anche nei layout salvati prima che esistesse", () => {
+    const { order } = parseLayout('{"order":["changes"],"hidden":[]}');
+    expect(order).toContain("context");
+    expect([...order].sort()).toEqual([...DEFAULT_SECTIONS].sort());
+    expect(new Set(order).size).toBe(order.length);
   });
 });

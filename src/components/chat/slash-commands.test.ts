@@ -37,7 +37,7 @@ describe("filterSlashCommands", () => {
   it("matches local and English names", () => {
     expect(filterSlashCommands("pia", it_).map((c) => c.id)).toEqual(["plan"]);
     expect(filterSlashCommands("sch", it_).map((c) => c.id)).toEqual(["plan"]);
-    expect(filterSlashCommands("", it_)).toHaveLength(6);
+    expect(filterSlashCommands("", it_)).toHaveLength(7);
     expect(filterSlashCommands("zzz", it_)).toHaveLength(0);
   });
 });
@@ -68,5 +68,13 @@ describe("matchAgent", () => {
     expect(matchAgent("ssist", agents)?.slug).toBe("email-agent");
     expect(matchAgent("nessuno", agents)).toBeNull();
     expect(matchAgent(" ", agents)).toBeNull();
+  });
+});
+
+describe("/compatta", () => {
+  it("si scrive in italiano o in inglese", () => {
+    const commands = slashCommands(chatToolsCopy("it").slash);
+    expect(parseSlashCommand("/compatta", commands)).toEqual({ id: "compact", arg: "" });
+    expect(parseSlashCommand("/compact", commands)).toEqual({ id: "compact", arg: "" });
   });
 });

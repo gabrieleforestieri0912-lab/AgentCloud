@@ -1213,6 +1213,9 @@ export default function ChatInterface({
  if (!already) toggleAgent(slug);
  return;
  }
+ if (id === "compact") {
+ return;
+ }
  if (id === "stop") {
  if (activeId && isTyping) {
  stopStreaming(activeId);
