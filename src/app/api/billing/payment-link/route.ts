@@ -11,6 +11,7 @@ import { checkoutConsent } from "@/lib/billing/checkout-consent";
 import { DEFAULT_BASIC_AGENTS, parseBasicAgents } from "@/lib/billing/basic-agents";
 import { TOKENS_PER_CREDIT, currentPlan, type UserAgentRow } from "@/lib/billing/plan-change";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isSpeculativeRequest } from "@/lib/billing/checkout-guard";
 import { getLocale } from "@/lib/i18n/locale";
 
 function getStripe(): Stripe | null {
@@ -28,6 +29,10 @@ function getStripe(): Stripe | null {
  * pre-creato necessario). Per gli agenti: comportamento legacy via env var.
  */
 export async function GET(req: Request) {
+  // Precaricamenti e bot: nessuna sessione Stripe, solo un clic vero la apre.
+  if (isSpeculativeRequest(req.headers)) {
+    return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
   try {
     const url = new URL(req.url);
     const agentId = url.searchParams.get("agentId");
