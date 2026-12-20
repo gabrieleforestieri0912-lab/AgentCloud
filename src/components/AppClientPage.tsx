@@ -13,6 +13,7 @@ import {
  ArrowLeft,
  ArrowRight,
  Check,
+ Download,
  Globe,
  MonitorDown,
  PanelRight,
@@ -24,7 +25,9 @@ import CommandCopy from "./CommandCopy";
 import type {
  ClientPageContent,
  DocumentedClientSlug,
+ DownloadKey,
 } from "@/lib/i18n/appClients";
+import type { DesktopRelease } from "@/lib/desktop-release";
 
 const ICONS = {
  cli: Terminal,
@@ -35,15 +38,28 @@ const ICONS = {
 export default function AppClientPage({
  slug,
  content,
+ release = null,
 }: {
  slug: DocumentedClientSlug;
  content: ClientPageContent;
+ /** Release pubblicata (solo desktop): se c'è, la pagina offre il download. */
+ release?: DesktopRelease | null;
 }) {
  const Icon = ICONS[slug];
- // Un client non ancora sugli store non deve promettere un download: il
+ const published = release && content.release ? { release, copy: content.release } : null;
+ const available = content.available || Boolean(published);
+ // macOS e Windows escono solo firmati (vedi desktop-release.yml).
+ const hasSigned = Boolean(published?.release.assets.some((a) => a.platform !== "linux"));
+ const statusLabel = published ? published.copy.statusLabel : content.statusLabel;
+ const statusNote = published
+ ? [published.copy.statusNote.replace("{version}", published.release.version), hasSigned ? published.copy.signedNote : ""]
+ .filter(Boolean)
+ .join(" ")
+ : content.statusNote;
+ // Un client non ancora pubblicato non deve promettere un download: il
  // pulsante principale porta alla piattaforma web o a un contatto, mai a un
  // file inesistente.
- const primaryHref = content.available ? "/signup" : "/contact";
+ const primaryHref = available ? "/signup" : "/contact";
 
  return (
  <main className="relative min-h-dvh overflow-x-hidden surface-base">
@@ -70,12 +86,12 @@ export default function AppClientPage({
  </span>
  <span
  className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${
- content.available
+ available
  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
  : "border-amber-500/30 bg-amber-500/10 text-amber-300"
  }`}
  >
- {content.statusLabel}
+ {statusLabel}
  </span>
  </div>
 
@@ -86,7 +102,48 @@ export default function AppClientPage({
  </span>
  </h1>
  <p className="mt-4 max-w-2xl text-lg text-[var(--ink-quiet)]">{content.subtitle}</p>
- <p className="mt-3 max-w-2xl text-sm text-[var(--ink-faint)]">{content.statusNote}</p>
+ <p className="mt-3 max-w-2xl text-sm text-[var(--ink-faint)]">{statusNote}</p>
+
+ {published && (
+ <section
+ id="download"
+ aria-labelledby="client-download-title"
+ className="mt-8 rounded-3xl border border-line surface-glass-70 p-6 backdrop-blur-xl sm:p-8"
+ >
+ <h2 id="client-download-title" className="text-2xl font-bold text-[var(--ink)]">
+ {published.copy.downloadTitle}
+ </h2>
+ <p className="mt-2 text-sm text-[var(--ink-muted)]">{published.copy.downloadNote}</p>
+ <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+ {published.release.assets.map((asset) => {
+ const key = (asset.platform === "linux" ? `linux-${asset.kind}` : `${asset.platform}-${asset.arch}`) as DownloadKey;
+ return (
+ <li key={`${asset.platform}-${asset.arch}-${asset.kind}`}>
+ <a
+ href={asset.url}
+ className="flex items-center gap-3 rounded-2xl border border-line surface-raised px-4 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:border-brand-400"
+ >
+ <Download size={16} aria-hidden="true" className="shrink-0 text-brand-300" />
+ <span className="min-w-0 flex-1">{published.copy.labels[key] ?? asset.kind}</span>
+ <span className="shrink-0 text-xs font-semibold tabular-nums text-[var(--ink-faint)]">
+ .{asset.kind}
+ {asset.size > 0 ? ` · ${Math.round(asset.size / 1_000_000)} MB` : ""}
+ </span>
+ </a>
+ </li>
+ );
+ })}
+ </ul>
+ {published.release.pageUrl && (
+ <a
+ href={published.release.pageUrl}
+ className="mt-4 inline-flex text-xs font-semibold text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink)]"
+ >
+ {published.copy.allFiles}
+ </a>
+ )}
+ </section>
+ )}
 
  {/* Sito o app: perché scaricare il client. Su mobile ogni argomento
  diventa una scheda con le due colonne una sotto l'altra. */}
@@ -124,7 +181,9 @@ export default function AppClientPage({
  )}
 
  {/* Installazione: comandi veri dove esistono, passi descrittivi
- altrove (nessun percorso inventato per i client non pubblicati). */}
+ altrove (nessun percorso inventato per i client non pubblicati).
+ Con una release pubblicata il download sta già in alto. */}
+ {!published && (
  <div className="mt-10 rounded-3xl border border-line surface-glass-70 p-6 backdrop-blur-xl sm:p-8">
  <div className="flex items-center gap-3">
  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
@@ -154,6 +213,7 @@ export default function AppClientPage({
  ))}
  </ol>
  </div>
+ )}
 
  {/* Cosa saprà fare */}
  <div className="mt-14">
@@ -183,7 +243,7 @@ export default function AppClientPage({
  href={primaryHref}
  className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
  >
- {content.ctaLabel}
+ {published ? published.copy.ctaLabel : content.ctaLabel}
  <ArrowRight size={14} />
  </Link>
  <Link

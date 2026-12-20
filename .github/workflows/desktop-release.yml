@@ -1,0 +1,143 @@
+name: desktop-release
+
+# Pubblica l'app desktop come release di GitHub, scaricabile dalla pagina
+# /desktop del sito. Parte con un tag `desktop-v<versione>` (es. desktop-v0.5.0)
+# uguale alla versione di desktop/package.json.
+#
+# Regola: niente download non firmati su macOS e Windows. Ogni sistema viene
+# pubblicato solo se i suoi secret di firma esistono (Settings → Secrets →
+# Actions, vedi docs/desktop-release.md); Linux non si firma e parte sempre.
+# Se nessun sistema è pronto, la release non viene creata.
+on:
+  push:
+    tags: ["desktop-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    name: check version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME#desktop-v}"
+          pkg="$(node -p "require('./desktop/package.json').version")"
+          if [ "$tag" != "$pkg" ]; then
+            echo "::error::Il tag ($tag) non coincide con desktop/package.json ($pkg)"
+            exit 1
+          fi
+          echo "version=$pkg" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: build (${{ matrix.platform }})
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: mac
+            os: macos-latest
+          - platform: win
+            os: windows-latest
+          - platform: linux
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    env:
+      CSC_LINK: ${{ matrix.platform == 'mac' && secrets.MAC_CSC_LINK || '' }}
+      CSC_KEY_PASSWORD: ${{ matrix.platform == 'mac' && secrets.MAC_CSC_KEY_PASSWORD || '' }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+      WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Firma pronta per questo sistema? Senza, il sistema viene saltato (non
+      # si pubblica mai un'app non firmata per macOS o Windows).
+      - id: signing
+        run: |
+          missing=""
+          case "${{ matrix.platform }}" in
+            mac) for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do [ -n "${!v}" ] || missing="$missing $v"; done ;;
+            win) for v in WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; do [ -n "${!v}" ] || missing="$missing $v"; done ;;
+          esac
+          if [ -n "$missing" ]; then
+            echo "::warning::${{ matrix.platform }} saltato: mancano i secret di firma:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.signing.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - if: steps.signing.outputs.ready == 'true'
+        run: npm ci
+      - if: steps.signing.outputs.ready == 'true'
+        run: npm run typecheck
+      # Variabili vuote tolte: electron-builder leggerebbe "" come percorso.
+      - if: steps.signing.outputs.ready == 'true'
+        run: |
+          for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; do
+            [ -n "${!v}" ] || unset "$v"
+          done
+          npm run dist -- --${{ matrix.platform }}
+      # L'app pacchettizzata parte davvero prima di essere pubblicata.
+      - if: steps.signing.outputs.ready == 'true'
+        run: npm install --no-save playwright
+      - if: steps.signing.outputs.ready == 'true'
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a ' || '' }}node scripts/smoke.cjs
+      - if: steps.signing.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.platform }}
+          path: |
+            desktop/dist/AgentCloud-*.dmg
+            desktop/dist/AgentCloud-*.exe
+            desktop/dist/AgentCloud-*.AppImage
+            desktop/dist/AgentCloud-*.deb
+          if-no-files-found: error
+
+  release:
+    name: publish release
+    needs: [version, build]
+    # Un sistema senza firma viene saltato; una build fallita invece blocca
+    # tutta la release, così non esce mai una versione a metà.
+    if: always() && needs.version.result == 'success' && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: files
+          merge-multiple: true
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          shopt -s nullglob
+          assets=(files/AgentCloud-*)
+          if [ ${#assets[@]} -eq 0 ]; then
+            echo "::error::Nessun sistema pronto (firma mancante o build fallita): release non creata."
+            exit 1
+          fi
+          ls -la files
+          gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "AgentCloud Desktop $VERSION" \
+            --notes "App desktop di AgentCloud $VERSION. Scaricala da https://www.agentcloud.agency/desktop"

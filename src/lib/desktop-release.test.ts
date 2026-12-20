@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { pickDesktopRelease } from "./desktop-release";
+
+const asset = (name: string) => ({ name, browser_download_url: `https://example.test/${name}`, size: 100 });
+
+describe("pickDesktopRelease", () => {
+  it("prende la release desktop più recente con file dal nome giusto", () => {
+    const r = pickDesktopRelease([
+      {
+        tag_name: "desktop-v0.5.0",
+        html_url: "https://github.com/x/y/releases/tag/desktop-v0.5.0",
+        assets: [
+          asset("AgentCloud-0.5.0-linux-x64.deb"),
+          asset("AgentCloud-0.5.0-mac-x64.dmg"),
+          asset("AgentCloud-0.5.0-linux-x64.AppImage"),
+          asset("AgentCloud-0.5.0-mac-arm64.dmg"),
+          asset("AgentCloud-0.5.0-win-x64.exe"),
+          asset("latest.yml"),
+        ],
+      },
+    ]);
+    expect(r?.version).toBe("0.5.0");
+    expect(r?.assets.map((a) => `${a.platform}-${a.arch}.${a.kind}`)).toEqual([
+      "mac-arm64.dmg",
+      "mac-x64.dmg",
+      "win-x64.exe",
+      "linux-x64.AppImage",
+      "linux-x64.deb",
+    ]);
+  });
+
+  it("ignora bozze, pre-release, altri tag e vecchie build con nomi diversi", () => {
+    expect(
+      pickDesktopRelease([
+        { tag_name: "desktop-v0.6.0", draft: true, assets: [asset("AgentCloud-0.6.0-win-x64.exe")] },
+        { tag_name: "desktop-v0.6.0-beta", prerelease: true, assets: [asset("AgentCloud-0.6.0-beta-win-x64.exe")] },
+        { tag_name: "v1.0.0", assets: [asset("AgentCloud-1.0.0-win-x64.exe")] },
+        { tag_name: "desktop-v0.1.0", assets: [asset("AgentCloud Setup 0.1.0.exe")] },
+      ]),
+    ).toBeNull();
+  });
+
+  it("i file di un'altra versione non contano", () => {
+    expect(pickDesktopRelease([{ tag_name: "desktop-v0.5.0", assets: [asset("AgentCloud-0.4.0-win-x64.exe")] }])).toBeNull();
+  });
+});

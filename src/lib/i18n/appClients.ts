@@ -46,6 +46,22 @@ export type ClientComparison = {
   note: string;
 };
 
+/** Chiave di un file scaricabile: `mac-arm64`, `win-x64`, `linux-AppImage`… */
+export type DownloadKey = "mac-arm64" | "mac-x64" | "mac-universal" | "win-x64" | "linux-AppImage" | "linux-deb";
+
+export type ClientReleaseCopy = {
+  statusLabel: string;
+  /** {version} = versione pubblicata. */
+  statusNote: string;
+  /** Solo se la release contiene macOS o Windows (pubblicati solo se firmati). */
+  signedNote: string;
+  downloadTitle: string;
+  downloadNote: string;
+  labels: Record<DownloadKey, string>;
+  allFiles: string;
+  ctaLabel: string;
+};
+
 export type ClientPageContent = {
   metaTitle: string;
   metaDescription: string;
@@ -64,6 +80,8 @@ export type ClientPageContent = {
   installSteps: InstallStep[];
   /** Confronto sito / client (solo desktop): perché scaricarlo. */
   comparison?: ClientComparison;
+  /** Testi quando una release è pubblicata (solo desktop, vedi lib/desktop-release.ts). */
+  release?: ClientReleaseCopy;
   featuresTitle: string;
   features: { title: string; text: string }[];
   ctaTitle: string;
@@ -182,7 +200,23 @@ const desktopIt: ClientPageContent = {
   statusNote:
     "In sviluppo: finché la build non è firmata non pubblichiamo nessun download. Intanto tutto il resto lo usi già dal sito, con lo stesso account.",
   backLabel: "App ed estensioni",
-  comparison: {
+  release: {
+    statusLabel: "Disponibile",
+    statusNote: "Versione {version}.",
+    signedNote: "Su macOS e Windows è firmata: il sistema la riconosce come app sicura.",
+    downloadTitle: "Scarica l'app",
+    downloadNote: "Scegli il file per il tuo sistema, installalo e accedi con il tuo account AgentCloud.",
+    labels: {
+      "mac-arm64": "macOS (Apple Silicon, M1 e successivi)",
+      "mac-x64": "macOS (Intel)",
+      "mac-universal": "macOS",
+      "win-x64": "Windows 10 e 11",
+      "linux-AppImage": "Linux (.AppImage)",
+      "linux-deb": "Linux (.deb, Ubuntu e Debian)",
+    },
+    allFiles: "Tutte le versioni su GitHub",
+    ctaLabel: "Crea un account",
+  },  comparison: {
     title: "Sito o app desktop: cosa cambia",
     subtitle: "Stesso account, stessi agenti e stessa cronologia. Cambia dove l'agente può lavorare.",
     webLabel: "Sul sito",
@@ -360,7 +394,23 @@ const desktopEn: ClientPageContent = {
   statusNote:
     "In development: we won't publish any download until the build is signed. Meanwhile you can already use everything else on the website, with the same account.",
   backLabel: "Apps & extensions",
-  comparison: {
+  release: {
+    statusLabel: "Available",
+    statusNote: "Version {version}.",
+    signedNote: "On macOS and Windows it's signed, so your system recognises it as a safe app.",
+    downloadTitle: "Download the app",
+    downloadNote: "Pick the file for your system, install it and sign in with your AgentCloud account.",
+    labels: {
+      "mac-arm64": "macOS (Apple Silicon, M1 and later)",
+      "mac-x64": "macOS (Intel)",
+      "mac-universal": "macOS",
+      "win-x64": "Windows 10 and 11",
+      "linux-AppImage": "Linux (.AppImage)",
+      "linux-deb": "Linux (.deb, Ubuntu and Debian)",
+    },
+    allFiles: "All versions on GitHub",
+    ctaLabel: "Create an account",
+  },  comparison: {
     title: "Website or desktop app: what changes",
     subtitle: "Same account, same agents and same history. What changes is where the agent can work.",
     webLabel: "On the website",
@@ -538,7 +588,23 @@ const desktopEs: ClientPageContent = {
   statusNote:
     "En desarrollo: no publicaremos ninguna descarga hasta que la versión esté firmada. Mientras tanto, todo lo demás ya lo usas desde la web, con la misma cuenta.",
   backLabel: "Apps y extensiones",
-  comparison: {
+  release: {
+    statusLabel: "Disponible",
+    statusNote: "Versión {version}.",
+    signedNote: "En macOS y Windows está firmada: el sistema la reconoce como app segura.",
+    downloadTitle: "Descarga la app",
+    downloadNote: "Elige el archivo para tu sistema, instálalo e inicia sesión con tu cuenta de AgentCloud.",
+    labels: {
+      "mac-arm64": "macOS (Apple Silicon, M1 y posteriores)",
+      "mac-x64": "macOS (Intel)",
+      "mac-universal": "macOS",
+      "win-x64": "Windows 10 y 11",
+      "linux-AppImage": "Linux (.AppImage)",
+      "linux-deb": "Linux (.deb, Ubuntu y Debian)",
+    },
+    allFiles: "Todas las versiones en GitHub",
+    ctaLabel: "Crea una cuenta",
+  },  comparison: {
     title: "Web o app de escritorio: qué cambia",
     subtitle: "Misma cuenta, mismos agentes y mismo historial. Cambia dónde puede trabajar el agente.",
     webLabel: "En la web",
@@ -716,7 +782,23 @@ const desktopDe: ClientPageContent = {
   statusNote:
     "In Entwicklung: Solange der Build nicht signiert ist, veröffentlichen wir keinen Download. Alles andere nutzt du schon jetzt auf der Website, mit demselben Konto.",
   backLabel: "Apps & Erweiterungen",
-  comparison: {
+  release: {
+    statusLabel: "Verfügbar",
+    statusNote: "Version {version}.",
+    signedNote: "Unter macOS und Windows ist sie signiert: Dein System erkennt sie als sichere App.",
+    downloadTitle: "App herunterladen",
+    downloadNote: "Wähle die Datei für dein System, installiere sie und melde dich mit deinem AgentCloud-Konto an.",
+    labels: {
+      "mac-arm64": "macOS (Apple Silicon, M1 und neuer)",
+      "mac-x64": "macOS (Intel)",
+      "mac-universal": "macOS",
+      "win-x64": "Windows 10 und 11",
+      "linux-AppImage": "Linux (.AppImage)",
+      "linux-deb": "Linux (.deb, Ubuntu und Debian)",
+    },
+    allFiles: "Alle Versionen auf GitHub",
+    ctaLabel: "Konto erstellen",
+  },  comparison: {
     title: "Website oder Desktop-App: was sich ändert",
     subtitle: "Gleiches Konto, gleiche Agenten, gleicher Verlauf. Es ändert sich, wo der Agent arbeiten kann.",
     webLabel: "Auf der Website",
@@ -894,7 +976,23 @@ const desktopFr: ClientPageContent = {
   statusNote:
     "En développement : aucun téléchargement ne sera publié tant que la version n'est pas signée. En attendant, tout le reste fonctionne déjà sur le site, avec le même compte.",
   backLabel: "Apps et extensions",
-  comparison: {
+  release: {
+    statusLabel: "Disponible",
+    statusNote: "Version {version}.",
+    signedNote: "Sur macOS et Windows, elle est signée : votre système la reconnaît comme une app sûre.",
+    downloadTitle: "Télécharger l'application",
+    downloadNote: "Choisissez le fichier pour votre système, installez-le et connectez-vous avec votre compte AgentCloud.",
+    labels: {
+      "mac-arm64": "macOS (Apple Silicon, M1 et suivants)",
+      "mac-x64": "macOS (Intel)",
+      "mac-universal": "macOS",
+      "win-x64": "Windows 10 et 11",
+      "linux-AppImage": "Linux (.AppImage)",
+      "linux-deb": "Linux (.deb, Ubuntu et Debian)",
+    },
+    allFiles: "Toutes les versions sur GitHub",
+    ctaLabel: "Créer un compte",
+  },  comparison: {
     title: "Site ou application de bureau : ce qui change",
     subtitle: "Même compte, mêmes agents et même historique. Ce qui change, c'est où l'agent peut travailler.",
     webLabel: "Sur le site",

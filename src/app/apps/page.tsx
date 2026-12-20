@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageSeo } from "@/lib/seo";
+import { getDesktopRelease } from "@/lib/desktop-release";
 import { MonitorDown, Smartphone, TerminalSquare, PanelRight, ArrowRight, ArrowLeft } from "lucide-react";
 
 /**
@@ -36,6 +37,7 @@ export default async function AppsPage() {
  const locale = await getLocale();
  const dict = getDictionary(locale);
  const a = dict.apps;
+ const desktopRelease = await getDesktopRelease();
  const cards = [
  {
  id: "desktop",
@@ -44,7 +46,8 @@ export default async function AppsPage() {
  desc: a.desktopDesc,
  cta: a.desktopCta,
  href: "/desktop",
- live: false,
+ // Disponibile appena esiste una release firmata (lib/desktop-release.ts).
+ live: Boolean(desktopRelease),
  },
  {
  id: "mobile",
