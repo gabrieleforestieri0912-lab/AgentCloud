@@ -2,6 +2,8 @@
 
 import InlineCartCard from "@/components/InlineCartCard";
 import InlineConnectCard from "@/components/InlineConnectCard";
+import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
+import AskUserCard from "./AskUserCard";
 import { type Agent } from "@/lib/agents";
 import {
 parseChatFiles,
@@ -68,6 +70,10 @@ export type MessageListProps = {
  streamingConvs: string[];
  streamingMsgIds: string[];
  toggleMessageFeedback: (id: string, value: "up" | "down") => void;
+ /** Testi della card delle domande dell'AI (`ask_user`). */
+ askUserCopy: ChatToolsCopy["askUser"];
+ /** Risposte inviate dalla card delle domande di un messaggio. */
+ answerQuestions: (msg: LocalMessage, answers: string[][]) => void;
 };
 
 export default function MessageList({
@@ -95,6 +101,8 @@ export default function MessageList({
  streamingConvs,
  streamingMsgIds,
  toggleMessageFeedback,
+ askUserCopy,
+ answerQuestions,
 }: MessageListProps) {
  return (
  messages.map((msg, msgIndex) => {
@@ -259,6 +267,20 @@ export default function MessageList({
   {msg.reauthProvider && <ConnectorReauthBanner provider={msg.reauthProvider} />}
  {steps.length > 0 && <ActivityFeed steps={steps} />}
  {parsedFiles.text && <MarkdownText text={parsedFiles.text} onReply={handleReplyToPhrase} onAskAside={handleAskAside ? (phrase) => handleAskAside(parsedFiles.text, phrase) : undefined} selectionLabels={selectionLabels} onCodeComment={handleCodeComment} />}
+ {msg.questions && msg.questions.length > 0 && (
+ <AskUserCard
+ questions={msg.questions}
+ answers={msg.questionAnswers}
+ // Si risponde solo all'ultima card, a generazione finita: dopo
+ // un altro messaggio le domande sono superate.
+ interactive={
+ !isTyping &&
+ !messages.slice(msgIndex + 1).some((m) => m.role !== "system")
+ }
+ copy={askUserCopy}
+ onSubmit={(answers) => answerQuestions(msg, answers)}
+ />
+ )}
  {cardProvider && (
  <InlineConnectCard provider={cardProvider} />
  )}

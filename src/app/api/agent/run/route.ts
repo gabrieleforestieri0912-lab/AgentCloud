@@ -1,6 +1,12 @@
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { getEnabledToolsForAgent } from "@/lib/agents/feature-flags";
 import {
+  ASK_USER_DIRECTIVE,
+  ASK_USER_TOOL,
+  askUserErrorResults,
+  findAskUser,
+} from "@/lib/agents/ask-user";
+import {
   TOOL_DEFINITIONS,
   executeTool,
   normalizeConnectProvider,
@@ -177,6 +183,8 @@ export async function POST(req: Request) {
      */
     contextSummary?: string;
     clientCompaction?: boolean;
+    /** La pagina mostra la card delle domande (strumento `ask_user`). */
+    askUser?: boolean;
   };
   try {
     body = await req.json();
@@ -188,6 +196,8 @@ export async function POST(req: Request) {
   }
 
   const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId, createMode, contextSummary, clientCompaction } = body;
+  // Domande all'utente: solo dalla chat che sa mostrare la card.
+  const askUserOn = body.askUser === true;
   const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
     ? reasoningEffort
     : undefined;
@@ -528,6 +538,7 @@ export async function POST(req: Request) {
   // le liste statiche.
   const mcpCatalog = await loadMcpToolsForTenant(effectiveTenant);
   enabledTools.push(...toLlmTools(mcpCatalog));
+  if (askUserOn) enabledTools.push(ASK_USER_TOOL);
 
   // Un tool che scrive chiede la conferma dell'utente. Per i tool nativi la
   // lista è statica; per i tool MCP dipende da cosa dichiara il server
@@ -731,7 +742,8 @@ export async function POST(req: Request) {
               (folderContext ? `\n\n${folderContext}` : "") +
               (memoryBlock ? `\n\n${memoryBlock}` : "") +
               (summaryBlock ? `\n\n${summaryBlock}` : "") +
-              (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : ""),
+              (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : "") +
+              (askUserOn ? `\n\n${ASK_USER_DIRECTIVE}` : ""),
             messages: conversationMessages,
             tools: enabledTools,
             maxTokens: MAX_TOKENS,
@@ -787,6 +799,25 @@ export async function POST(req: Request) {
           }
 
           if (response.stopReason === "tool_use" && response.toolUses.length > 0) {
+            // Domande all'utente: la card chiude il turno, le risposte
+            // arrivano come nuovo messaggio. Input non valido: errore al
+            // modello, che riprova al giro dopo.
+            const asked = askUserOn ? findAskUser(response.toolUses) : null;
+            if (asked?.questions) {
+              if (response.text) assistantAnswers.push(response.text);
+              send({ type: "ask_user", questions: asked.questions });
+              send({ type: "done" });
+              break;
+            }
+            if (asked) {
+              conversationMessages = [
+                ...conversationMessages,
+                { role: "assistant", content: response.toolUses },
+                { role: "user", content: askUserErrorResults(response.toolUses) },
+              ];
+              continue;
+            }
+
             // Conferma umana (Open Decision 14): se il batch contiene un tool che
             // modifica contenuto esistente, non eseguiamo NULLA e mettiamo in
             // pausa. Eseguire i tool "sicuri" dello stesso batch e fermarsi dopo

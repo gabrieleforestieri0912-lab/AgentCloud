@@ -282,6 +282,20 @@ export type ChatToolsCopy = {
     unavailable: string;
     signIn: string;
   };
+  askUser: {
+    /** Titolo della card con le domande dell'AI. */
+    title: string;
+    /** Sotto il titolo: si può anche rispondere a parole nel messaggio. */
+    hint: string;
+    /** Sotto una domanda a scelta multipla. */
+    multiHint: string;
+    other: string;
+    otherPlaceholder: string;
+    submit: string;
+    answered: string;
+    /** Avanzamento: "{done} di {total}". */
+    progress: string;
+  };
   env: {
     tabEnvironment: string;
     tabOutputs: string;
@@ -644,6 +658,16 @@ const it: ChatToolsCopy = {
     failed: "Trascrizione non riuscita. Riprova.",
     unavailable: "Dettatura non disponibile al momento.",
     signIn: "Accedi per usare la dettatura.",
+  },
+  askUser: {
+    title: "Qualche domanda per capire meglio",
+    hint: "Scegli un'opzione o scrivi la tua risposta. Puoi anche rispondere nel messaggio.",
+    multiHint: "Puoi sceglierne più di una",
+    other: "Altro",
+    otherPlaceholder: "Scrivi la tua risposta",
+    submit: "Invia risposte",
+    answered: "Risposte inviate",
+    progress: "{done} di {total}",
   },
   env: {
     tabEnvironment: "Ambiente",
@@ -1008,6 +1032,16 @@ const en: ChatToolsCopy = {
     unavailable: "Dictation is unavailable right now.",
     signIn: "Sign in to use dictation.",
   },
+  askUser: {
+    title: "A few questions to get this right",
+    hint: "Pick an option or write your own answer. You can also reply in the message box.",
+    multiHint: "You can pick more than one",
+    other: "Other",
+    otherPlaceholder: "Write your answer",
+    submit: "Send answers",
+    answered: "Answers sent",
+    progress: "{done} of {total}",
+  },
   env: {
     tabEnvironment: "Environment",
     tabOutputs: "Outputs",
@@ -1370,6 +1404,16 @@ const es: ChatToolsCopy = {
     failed: "No se pudo transcribir. Inténtalo de nuevo.",
     unavailable: "El dictado no está disponible ahora.",
     signIn: "Inicia sesión para usar el dictado.",
+  },
+  askUser: {
+    title: "Algunas preguntas para entenderte mejor",
+    hint: "Elige una opción o escribe tu respuesta. También puedes responder en el mensaje.",
+    multiHint: "Puedes elegir más de una",
+    other: "Otro",
+    otherPlaceholder: "Escribe tu respuesta",
+    submit: "Enviar respuestas",
+    answered: "Respuestas enviadas",
+    progress: "{done} de {total}",
   },
   env: {
     tabEnvironment: "Entorno",
@@ -1734,6 +1778,16 @@ const de: ChatToolsCopy = {
     unavailable: "Diktieren ist gerade nicht verfügbar.",
     signIn: "Melde dich an, um zu diktieren.",
   },
+  askUser: {
+    title: "Ein paar Fragen, damit es passt",
+    hint: "Wähle eine Option oder schreib deine eigene Antwort. Du kannst auch im Nachrichtenfeld antworten.",
+    multiHint: "Mehrfachauswahl möglich",
+    other: "Andere",
+    otherPlaceholder: "Deine Antwort",
+    submit: "Antworten senden",
+    answered: "Antworten gesendet",
+    progress: "{done} von {total}",
+  },
   env: {
     tabEnvironment: "Umgebung",
     tabOutputs: "Ausgaben",
@@ -2096,6 +2150,16 @@ const fr: ChatToolsCopy = {
     failed: "Échec de la transcription. Réessayez.",
     unavailable: "La dictée n'est pas disponible pour le moment.",
     signIn: "Connectez-vous pour utiliser la dictée.",
+  },
+  askUser: {
+    title: "Quelques questions pour bien comprendre",
+    hint: "Choisis une option ou écris ta réponse. Tu peux aussi répondre dans le message.",
+    multiHint: "Tu peux en choisir plusieurs",
+    other: "Autre",
+    otherPlaceholder: "Écris ta réponse",
+    submit: "Envoyer les réponses",
+    answered: "Réponses envoyées",
+    progress: "{done} sur {total}",
   },
   env: {
     tabEnvironment: "Environnement",

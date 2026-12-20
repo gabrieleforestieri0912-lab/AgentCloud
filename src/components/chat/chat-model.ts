@@ -8,6 +8,7 @@
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import type { AgentStep } from "@/lib/agent-activity";
 import type { ChatFileRecord } from "@/lib/chat-files";
+import type { AskUserQuestion } from "@/lib/agents/ask-user";
 import type { ContextSnapshot } from "@/lib/llm/context-window";
 
 export type LocalMessage = {
@@ -48,6 +49,11 @@ export type LocalMessage = {
  // Traccia operativa dell'esecuzione (task, strumenti, approvazioni):
  // deriva dagli eventi SSE, mai dal ragionamento del modello.
  activity?: AgentStep[];
+ // Domande dell'AI all'utente (strumento `ask_user`): la card vive qui, così
+ // resta anche dopo un ricaricamento. `questionAnswers` = risposte inviate
+ // dalla card, una lista per domanda.
+ questions?: AskUserQuestion[];
+ questionAnswers?: string[][];
 };
 
 export type LocalConversation = {
