@@ -4,15 +4,16 @@ import { pickDesktopRelease } from "./desktop-release";
 const asset = (name: string) => ({ name, browser_download_url: `https://example.test/${name}`, size: 100 });
 
 describe("pickDesktopRelease", () => {
+  // Nomi reali prodotti dalla CI (run del 20/12/2026).
   it("prende la release desktop più recente con file dal nome giusto", () => {
     const r = pickDesktopRelease([
       {
         tag_name: "desktop-v0.5.0",
         html_url: "https://github.com/x/y/releases/tag/desktop-v0.5.0",
         assets: [
-          asset("AgentCloud-0.5.0-linux-x64.deb"),
+          asset("AgentCloud-0.5.0-linux-amd64.deb"),
           asset("AgentCloud-0.5.0-mac-x64.dmg"),
-          asset("AgentCloud-0.5.0-linux-x64.AppImage"),
+          asset("AgentCloud-0.5.0-linux-x86_64.AppImage"),
           asset("AgentCloud-0.5.0-mac-arm64.dmg"),
           asset("AgentCloud-0.5.0-win-x64.exe"),
           asset("latest.yml"),
@@ -24,8 +25,8 @@ describe("pickDesktopRelease", () => {
       "mac-arm64.dmg",
       "mac-x64.dmg",
       "win-x64.exe",
-      "linux-x64.AppImage",
-      "linux-x64.deb",
+      "linux-x86_64.AppImage",
+      "linux-amd64.deb",
     ]);
   });
 

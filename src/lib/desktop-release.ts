@@ -27,7 +27,9 @@ export type DesktopRelease = {
 };
 
 const REPO = process.env.DESKTOP_RELEASES_REPO || "gabrieleforestieri0912-lab/AgentCloud";
-const ASSET = /^AgentCloud-(\d+\.\d+\.\d+(?:-[\w.]+)?)-(mac|win|linux)-(arm64|x64|ia32|universal)\.(dmg|exe|AppImage|deb)$/;
+// Su Linux electron-builder scrive l'architettura alla maniera del formato:
+// `x86_64` per AppImage, `amd64` per deb (e `aarch64` / `arm64` su ARM).
+const ASSET = /^AgentCloud-(\d+\.\d+\.\d+(?:-[\w.]+)?)-(mac|win|linux)-(arm64|x64|ia32|universal|x86_64|amd64|aarch64)\.(dmg|exe|AppImage|deb)$/;
 const KIND_ORDER = ["dmg", "exe", "AppImage", "deb"];
 
 type GitHubRelease = {
