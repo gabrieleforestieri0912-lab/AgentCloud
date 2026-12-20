@@ -1,145 +1,146 @@
 /**
  * Chip di suggerimento della chat vuota (/chat e sotto l'input della hero):
  * etichetta corta nel bottone, frase estesa e specifica nell'input al click.
- * La hero mostra la stessa raccolta: richieste operative concrete che l'utente
- * può chiedere da subito, invece di etichette di prodotto.
+ * Mostrano le cose che la piattaforma fa per qualsiasi business online: crea
+ * il sito, revisiona quello che c'è, dà idee su misura, lavora negli strumenti
+ * dell'utente. Le parti tra [quadre] le completa l'utente prima di inviare.
  */
 export type ChatChip = { label: string; prompt: string };
 
 const CHAT_CHIPS: Record<string, ChatChip[]> = {
   it: [
     {
-      label: "Riassunto riunione",
+      label: "Crea il mio sito",
       prompt:
-        "Ti incollo nel prossimo messaggio gli appunti di una riunione: riassumili in un testo breve con decisioni prese, assegnatari e scadenze.",
+        "Creami una landing page per la mia attività: [cosa fai, a chi ti rivolgi, città o online]. Voglio una sezione servizi, prezzi indicativi e un modulo di contatto.",
     },
     {
-      label: "Email di preventivo",
+      label: "Revisiona il mio sito",
       prompt:
-        "Scrivi un'email professionale per inviare un preventivo a un nuovo cliente: evidenzia i vantaggi, proponi una call di 20 minuti e resta sotto le 150 parole.",
+        "Revisiona il mio sito [indirizzo del sito]: dimmi cosa non è chiaro per chi arriva la prima volta, cosa manca per farmi contattare e le 5 modifiche più utili da fare subito.",
+    },
+    {
+      label: "Idee per la mia attività",
+      prompt:
+        "Ho [tipo di attività] e lavoro soprattutto online. Dammi 5 idee concrete per trovare nuovi clienti questo mese, con il primo passo da fare per ognuna.",
+    },
+    {
+      label: "Rispondi ai clienti",
+      prompt:
+        "Aiutami a rispondere più in fretta ai clienti: prepara le risposte alle 5 domande che mi fanno più spesso su [la tua attività], con un tono cordiale e diretto.",
     },
     {
       label: "Piano marketing 30 giorni",
       prompt:
-        "Crea un piano marketing di 30 giorni per il lancio di una nuova collezione di un brand di abbigliamento, con canali, obiettivi settimanali e budget indicativo.",
-    },
-    {
-      label: "Risposta a reclamo",
-      prompt:
-        "Scrivi la risposta a un cliente insoddisfatto per un ritardo di consegna: si scusi senza giri di parole, spieghi la causa e proponga un risarcimento concreto.",
-    },
-    {
-      label: "Report vendite settimanale",
-      prompt:
-        "Imposta il template di un report settimanale per il team vendite: KPI principali, confronto con la settimana precedente dove metto i miei dati, e note operative finali.",
+        "Crea un piano marketing di 30 giorni per [la tua attività], con canali, obiettivi settimanali e budget indicativo.",
     },
   ],
   en: [
     {
-      label: "Meeting summary",
+      label: "Build my website",
       prompt:
-        "I'll paste my meeting notes in the next message: turn them into a short summary with decisions made, owners and deadlines.",
+        "Build me a landing page for my business: [what you do, who it's for, city or online]. I want a services section, indicative prices and a contact form.",
     },
     {
-      label: "Quote email",
+      label: "Review my website",
       prompt:
-        "Write a professional email to send a quote to a new customer: highlight the benefits, propose a 20-minute call and keep it under 150 words.",
+        "Review my website [site address]: tell me what's unclear to a first-time visitor, what's missing to get people to contact me, and the 5 most useful changes to make now.",
+    },
+    {
+      label: "Ideas for my business",
+      prompt:
+        "I run [type of business], mostly online. Give me 5 concrete ideas to find new customers this month, with the first step for each.",
+    },
+    {
+      label: "Reply to customers",
+      prompt:
+        "Help me answer customers faster: write replies to the 5 questions I get most often about [your business], in a friendly, direct tone.",
     },
     {
       label: "30-day marketing plan",
       prompt:
-        "Create a 30-day marketing plan for launching a new clothing collection, with channels, weekly goals and an indicative budget.",
-    },
-    {
-      label: "Complaint reply",
-      prompt:
-        "Write the reply to a customer unhappy about a delivery delay: apologize without beating around the bush, explain the cause and offer a concrete remedy.",
-    },
-    {
-      label: "Weekly sales report",
-      prompt:
-        "Set up the template of a weekly report for the sales team: main KPIs, week-over-week comparison where I'll paste my data, and closing action notes.",
+        "Create a 30-day marketing plan for [your business], with channels, weekly goals and an indicative budget.",
     },
   ],
   es: [
     {
-      label: "Resumen de reunión",
+      label: "Crea mi web",
       prompt:
-        "Te pego en el siguiente mensaje las notas de una reunión: resúmelas en un texto breve con decisiones, responsables y plazos.",
+        "Créame una landing page para mi negocio: [qué haces, a quién te diriges, ciudad u online]. Quiero una sección de servicios, precios orientativos y un formulario de contacto.",
     },
     {
-      label: "Email de presupuesto",
+      label: "Revisa mi web",
       prompt:
-        "Escribe un email profesional para enviar un presupuesto a un cliente nuevo: destaca las ventajas, propone una llamada de 20 minutos y no supera las 150 palabras.",
+        "Revisa mi web [dirección de la web]: dime qué no queda claro a quien llega por primera vez, qué falta para que me contacten y los 5 cambios más útiles que hacer ya.",
+    },
+    {
+      label: "Ideas para mi negocio",
+      prompt:
+        "Tengo [tipo de negocio] y trabajo sobre todo online. Dame 5 ideas concretas para conseguir clientes nuevos este mes, con el primer paso de cada una.",
+    },
+    {
+      label: "Responde a clientes",
+      prompt:
+        "Ayúdame a responder más rápido a los clientes: prepara las respuestas a las 5 preguntas que más me hacen sobre [tu negocio], con un tono cercano y directo.",
     },
     {
       label: "Plan de marketing 30 días",
       prompt:
-        "Crea un plan de marketing de 30 días para el lanzamiento de una nueva colección de ropa, con canales, objetivos semanales y presupuesto orientativo.",
-    },
-    {
-      label: "Respuesta a reclamo",
-      prompt:
-        "Escribe la respuesta a un cliente insatisfecho por un retraso de entrega: discúlpese sin rodeos, explique la causa y ofrezca una solución concreta.",
-    },
-    {
-      label: "Informe de ventas semanal",
-      prompt:
-        "Prepara la plantilla de un informe semanal para el equipo de ventas: KPI principales, comparación con la semana anterior donde pondré mis datos, y notas finales de acción.",
+        "Crea un plan de marketing de 30 días para [tu negocio], con canales, objetivos semanales y presupuesto orientativo.",
     },
   ],
   de: [
     {
-      label: "Meeting-Zusammenfassung",
+      label: "Erstelle meine Website",
       prompt:
-        "Ich füge im nächsten Beitrag meine Meeting-Notizen ein: fasse sie in einem kurzen Text mit Entscheidungen, Verantwortlichen und Deadlines zusammen.",
+        "Erstelle mir eine Landingpage für mein Business: [was du machst, für wen, Stadt oder online]. Ich möchte einen Leistungsbereich, Richtpreise und ein Kontaktformular.",
     },
     {
-      label: "Angebots-E-Mail",
+      label: "Prüfe meine Website",
       prompt:
-        "Schreibe eine professionelle E-Mail, um einem Neukunden ein Angebot zu senden: hebe die Vorteile hervor, schlage ein 20-minütiges Gespräch vor und bleibe unter 150 Wörtern.",
+        "Prüfe meine Website [Adresse der Website]: Sag mir, was für Erstbesucher unklar ist, was fehlt, damit man mich kontaktiert, und die 5 nützlichsten Änderungen für jetzt.",
+    },
+    {
+      label: "Ideen für mein Business",
+      prompt:
+        "Ich habe [Art des Business] und arbeite vor allem online. Gib mir 5 konkrete Ideen, um diesen Monat neue Kunden zu finden, mit dem ersten Schritt für jede.",
+    },
+    {
+      label: "Kunden antworten",
+      prompt:
+        "Hilf mir, Kunden schneller zu antworten: Schreibe Antworten auf die 5 Fragen, die ich am häufigsten zu [deinem Business] bekomme, freundlich und direkt.",
     },
     {
       label: "30-Tage-Marketingplan",
       prompt:
-        "Erstelle einen 30-Tage-Marketingplan für den Launch einer neuen Modekollektion, mit Kanälen, Wochenzielen und einem Richtwert-Budget.",
-    },
-    {
-      label: "Antwort auf Reklamation",
-      prompt:
-        "Schreibe die Antwort an einen Kunden, der wegen einer Lieferverzögerung unzufrieden ist: entschuldige dich ohne Umwege, erkläre die Ursache und biete eine konkrete Lösung an.",
-    },
-    {
-      label: "Wöchentlicher Vertriebsbericht",
-      prompt:
-        "Erstelle die Vorlage eines Wochenberichts für das Vertriebsteam: wichtigste KPIs, Vergleich mit der Vorwoche (meine Zahlen reiche ich nach) und konkrete Maßnahmen zum Schluss.",
+        "Erstelle einen 30-Tage-Marketingplan für [dein Business], mit Kanälen, Wochenzielen und einem Richtwert-Budget.",
     },
   ],
   fr: [
     {
-      label: "Résumé de réunion",
+      label: "Crée mon site",
       prompt:
-        "Je te colle au prochain message mes notes de réunion : résume-les en un texte court avec les décisions, les responsables et les échéances.",
+        "Crée-moi une landing page pour mon activité : [ce que tu fais, pour qui, ville ou en ligne]. Je veux une section services, des prix indicatifs et un formulaire de contact.",
     },
     {
-      label: "Email de devis",
+      label: "Revois mon site",
       prompt:
-        "Rédige un email professionnel pour envoyer un devis à un nouveau client : mets en avant les avantages, propose un appel de 20 minutes et reste sous les 150 mots.",
+        "Revois mon site [adresse du site] : dis-moi ce qui n'est pas clair pour un premier visiteur, ce qui manque pour qu'on me contacte et les 5 changements les plus utiles à faire maintenant.",
+    },
+    {
+      label: "Idées pour mon activité",
+      prompt:
+        "J'ai [type d'activité] et je travaille surtout en ligne. Donne-moi 5 idées concrètes pour trouver de nouveaux clients ce mois-ci, avec la première étape pour chacune.",
+    },
+    {
+      label: "Réponds aux clients",
+      prompt:
+        "Aide-moi à répondre plus vite aux clients : prépare les réponses aux 5 questions qu'on me pose le plus sur [ton activité], avec un ton chaleureux et direct.",
     },
     {
       label: "Plan marketing 30 jours",
       prompt:
-        "Crée un plan marketing de 30 jours pour le lancement d'une nouvelle collection de vêtements, avec les canaux, des objectifs hebdomadaires et un budget indicatif.",
-    },
-    {
-      label: "Réponse à une réclamation",
-      prompt:
-        "Rédige la réponse à un client mécontent d'un retard de livraison : excuse-toi sans détour, explique la cause et propose une compensation concrète.",
-    },
-    {
-      label: "Rapport de ventes hebdomadaire",
-      prompt:
-        "Prépare le modèle d'un rapport hebdomadaire pour l'équipe commerciale : KPI principaux, comparaison avec la semaine précédente (j'ajouterai mes données) et actions à la fin.",
+        "Crée un plan marketing de 30 jours pour [ton activité], avec les canaux, des objectifs hebdomadaires et un budget indicatif.",
     },
   ],
 };

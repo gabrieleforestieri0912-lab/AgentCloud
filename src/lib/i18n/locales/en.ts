@@ -203,18 +203,18 @@ const en: Dictionary = {
   },
 
   hero: {
-    titleA: "Run your business with",
+    titleA: "Your online business",
     titleConnector: "",
-    titleB: "AI execution",
+    titleB: "with an AI team",
     subtitle:
-      "Automate customer care, orders, inventory, and marketing. Your AI agents work for you, while you stay in control.",
+      "It builds your website, reviews the one you have, gives you ideas made for your kind of business and works inside the tools you already use. You decide, it does the work.",
     placeholderEmpty: "Tell us what you'd like to automate...",
     placeholderPrompts: [
-      "How do I start an online store for handmade goods?",
-      "What online business can I start on a small budget?",
-      "How can I find my first online customers?",
-      "Help me plan a business I can run online",
-      "How can I automate orders and customer support?",
+      "Build me a landing page for my yoga studio",
+      "Review my website: www.mysite.com",
+      "What ideas do I have to grow an online travel agency?",
+      "Reply to customer emails from my Gmail",
+      "Draft this week's posts for my restaurant",
     ],
     placeholderContinued: "Continue the conversation...",
     sendMessage: "Send message",

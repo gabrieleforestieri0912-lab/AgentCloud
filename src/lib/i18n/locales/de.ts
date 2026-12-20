@@ -204,18 +204,18 @@ const de: Dictionary = {
   },
 
   hero: {
-    titleA: "Führe dein Unternehmen mit",
+    titleA: "Dein Online-Business",
     titleConnector: "",
-    titleB: "KI-Agenten",
+    titleB: "mit einem KI-Team",
     subtitle:
-      "Automatisiere Kundenservice, Bestellungen, Lager und Marketing. Deine KI-Agenten arbeiten für dich, während du die Kontrolle behältst.",
+      "Es baut deine Website, prüft die, die du schon hast, gibt dir Ideen für deine Art von Business und arbeitet in den Tools, die du schon nutzt. Du entscheidest, es erledigt es.",
     placeholderEmpty: "Sag uns, was du automatisieren möchtest...",
     placeholderPrompts: [
-      "Wie starte ich einen Onlineshop für handgemachte Produkte?",
-      "Welches Online-Business kann ich mit wenig Budget starten?",
-      "Wie finde ich meine ersten Kunden im Internet?",
-      "Hilf mir, ein Online-Business zu planen",
-      "Wie automatisiere ich Bestellungen und Kundenservice?",
+      "Erstelle mir eine Landingpage für mein Yogastudio",
+      "Prüfe meine Website: www.meineseite.de",
+      "Welche Ideen habe ich, um ein Online-Reisebüro wachsen zu lassen?",
+      "Beantworte Kunden-E-Mails aus meinem Gmail",
+      "Bereite die Posts der Woche für mein Restaurant vor",
     ],
     placeholderContinued: "Gespräch fortsetzen...",
     sendMessage: "Nachricht senden",

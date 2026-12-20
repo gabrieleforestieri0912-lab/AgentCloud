@@ -46,27 +46,27 @@ const META: Record<Locale, { title: string; description: string }> = {
  it: {
  title: "AgentCloud | Agenti AI per il tuo business",
  description:
- "Fai girare il tuo business con agenti AI: assistenza clienti, contatti, vendite, ordini, appuntamenti e marketing, sugli strumenti che già usi. Tu approvi, loro eseguono. 14 giorni gratis.",
+ "Il tuo business online con un team AI: ti crea il sito, revisiona quello che hai, ti dà idee su misura e lavora negli strumenti che usi già. Tu decidi, lui esegue. 14 giorni gratis.",
  },
  en: {
  title: "AgentCloud | AI agents for your business",
  description:
- "Run your business with AI agents: customer support, leads, sales, orders, bookings and marketing, on the tools you already use. You approve, they do the work. 14 days free.",
+ "Your online business with an AI team: it builds your website, reviews the one you have, gives you ideas made for you and works in the tools you already use. You decide, it does the work. 14 days free.",
  },
  es: {
  title: "AgentCloud | Agentes IA para tu negocio",
  description:
- "Haz funcionar tu negocio con agentes IA: atención al cliente, contactos, ventas, pedidos, citas y marketing, con las herramientas que ya usas. Tú apruebas, ellos ejecutan. 14 días gratis.",
+ "Tu negocio online con un equipo de IA: te crea la web, revisa la que tienes, te da ideas a medida y trabaja en las herramientas que ya usas. Tú decides, él lo hace. 14 días gratis.",
  },
  de: {
  title: "AgentCloud | KI-Agenten für dein Business",
  description:
- "Führe dein Business mit KI-Agenten: Kundenservice, Kontakte, Verkauf, Bestellungen, Termine und Marketing, in den Tools, die du schon nutzt. Du gibst frei, sie erledigen es. 14 Tage gratis.",
+ "Dein Online-Business mit einem KI-Team: Es baut deine Website, prüft die bestehende, gibt dir passende Ideen und arbeitet in den Tools, die du schon nutzt. Du entscheidest, es erledigt es. 14 Tage gratis.",
  },
  fr: {
  title: "AgentCloud | Agents IA pour votre activité",
  description:
- "Faites tourner votre activité avec des agents IA : service client, contacts, ventes, commandes, rendez-vous et marketing, avec vos outils habituels. Vous validez, ils exécutent. 14 jours gratuits.",
+ "Votre activité en ligne avec une équipe IA : elle crée votre site, revoit celui que vous avez, vous donne des idées adaptées et travaille dans vos outils habituels. Vous décidez, elle s'en charge. 14 jours gratuits.",
  },
  zh: {
  title: "AgentCloud | 面向企业的 AI 智能体",

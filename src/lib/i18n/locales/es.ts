@@ -204,18 +204,18 @@ const es: Dictionary = {
   },
 
   hero: {
-    titleA: "Gestiona tu negocio con",
+    titleA: "Tu negocio online",
     titleConnector: "",
-    titleB: "agentes de IA",
+    titleB: "con un equipo de IA",
     subtitle:
-      "Automatiza atención al cliente, pedidos, inventario y marketing. Tus agentes IA trabajan para ti, mientras tú mantienes el control.",
+      "Te crea la web, revisa la que ya tienes, te da ideas a medida para tu actividad y trabaja dentro de las herramientas que ya usas. Tú decides, él lo hace.",
     placeholderEmpty: "Dinos qué te gustaría automatizar...",
     placeholderPrompts: [
-      "¿Cómo empiezo una tienda online de productos artesanales?",
-      "¿Qué negocio online puedo empezar con poco presupuesto?",
-      "¿Cómo consigo mis primeros clientes por internet?",
-      "Ayúdame a planear un negocio que pueda vender online",
-      "¿Cómo automatizo los pedidos y la atención al cliente?",
+      "Créame una landing page para mi estudio de yoga",
+      "Revisa mi web: www.miweb.es",
+      "¿Qué ideas tengo para hacer crecer una agencia de viajes online?",
+      "Responde a los emails de clientes desde mi Gmail",
+      "Prepara las publicaciones de la semana para mi restaurante",
     ],
     placeholderContinued: "Continúa la conversación...",
     sendMessage: "Enviar mensaje",

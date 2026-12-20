@@ -204,18 +204,18 @@ const it = {
   },
 
   hero: {
-    titleA: "Fai girare il tuo business con",
+    titleA: "Il tuo business online",
     titleConnector: "",
-    titleB: "agenti AI",
+    titleB: "con un team AI",
     subtitle:
-      "Automatizza customer care, ordini, magazzino e marketing. I tuoi agenti AI lavorano per te, mentre mantieni sempre il controllo.",
+      "Ti crea il sito, revisiona quello che hai, ti dà idee su misura per la tua attività e lavora dentro gli strumenti che usi già. Tu decidi, lui esegue.",
     placeholderEmpty: "Dicci cosa vorresti automatizzare...",
     placeholderPrompts: [
-      "Come apro un negozio online di prodotti artigianali?",
-      "Quale business online posso avviare con poco budget?",
-      "Come trovo i primi clienti per la mia attività online?",
-      "Aiutami a creare un piano per vendere online",
-      "Come automatizzo ordini e assistenza clienti?",
+      "Creami una landing page per il mio studio di yoga",
+      "Revisiona il mio sito: www.miosito.it",
+      "Che idee ho per far crescere un'agenzia di viaggi online?",
+      "Rispondi alle email dei clienti dal mio Gmail",
+      "Prepara i post della settimana per il mio ristorante",
     ],
     placeholderContinued: "Continua la conversazione...",
     sendMessage: "Invia messaggio",

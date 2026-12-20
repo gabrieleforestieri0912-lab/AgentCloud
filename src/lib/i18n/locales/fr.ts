@@ -204,18 +204,18 @@ const fr: Dictionary = {
   },
 
   hero: {
-    titleA: "Pilotez votre entreprise avec",
+    titleA: "Votre activité en ligne",
     titleConnector: "",
-    titleB: "vos agents IA",
+    titleB: "avec une équipe IA",
     subtitle:
-      "Automatisez le service client, les commandes, le stock et le marketing. Vos agents IA travaillent pour vous, tout en gardant le contrôle.",
+      "Elle crée votre site, revoit celui que vous avez, vous donne des idées adaptées à votre activité et travaille dans les outils que vous utilisez déjà. Vous décidez, elle s'en charge.",
     placeholderEmpty: "Dites-nous ce que vous souhaitez automatiser...",
     placeholderPrompts: [
-      "Comment lancer une boutique en ligne de produits artisanaux ?",
-      "Quel business en ligne lancer avec un petit budget ?",
-      "Comment trouver mes premiers clients sur internet ?",
-      "Aidez-moi à planifier une activité à vendre en ligne",
-      "Comment automatiser les commandes et le service client ?",
+      "Créez-moi une landing page pour mon studio de yoga",
+      "Revoyez mon site : www.monsite.fr",
+      "Quelles idées pour développer une agence de voyages en ligne ?",
+      "Répondez aux emails clients depuis mon Gmail",
+      "Préparez les posts de la semaine pour mon restaurant",
     ],
     placeholderContinued: "Continuer la conversation...",
     sendMessage: "Envoyer le message",

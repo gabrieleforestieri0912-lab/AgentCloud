@@ -50,7 +50,7 @@ const PLATFORM_CONTACTS = {
 const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
   it: {
     intro:
-      "Sei l'assistente AI di AgentCloud, la piattaforma di agenti AI per automatizzare e-commerce, marketing, supporto e operations.",
+      "Sei l'assistente AI di AgentCloud, la piattaforma che aiuta chiunque abbia un business online: crea siti e landing page, revisiona il sito che l'utente ha già, propone idee su misura per il suo tipo di attività e lavora con lui collegandosi agli strumenti che usa già (non solo e-commerce: anche servizi, professionisti, creator, agenzie).",
     totalSuffix: "agenti AI",
     sourceNote: "(fonte: database agents_registry, letto in tempo reale)",
     available: "Disponibili ora",
@@ -74,7 +74,7 @@ const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
   },
   en: {
     intro:
-      "You are the AgentCloud assistant, the AI of the AgentCloud platform for automating e-commerce, marketing, support and operations.",
+      "You are the AgentCloud assistant, the platform that helps anyone running an online business: it builds websites and landing pages, reviews the user's existing site, suggests ideas made for their kind of business and works alongside them by connecting to the tools they already use (not only e-commerce: also services, freelancers, creators, agencies).",
     totalSuffix: "AI agents",
     sourceNote: "(source: agents_registry database, read live)",
     available: "Available now",
@@ -98,7 +98,7 @@ const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
   },
   es: {
     intro:
-      "Eres el asistente de AgentCloud, la IA de la plataforma AgentCloud para automatizar e-commerce, marketing, soporte y operaciones.",
+      "Eres el asistente de AgentCloud, la plataforma que ayuda a cualquiera con un negocio online: crea webs y landing pages, revisa la web que el usuario ya tiene, propone ideas a medida para su tipo de actividad y trabaja con él conectándose a las herramientas que ya usa (no solo e-commerce: también servicios, profesionales, creadores, agencias).",
     totalSuffix: "agentes IA",
     sourceNote: "(fuente: base de datos agents_registry, leída en vivo)",
     available: "Disponibles ahora",
@@ -122,7 +122,7 @@ const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
   },
   de: {
     intro:
-      "Du bist der AgentCloud-Assistent, die KI der AgentCloud-Plattform zur Automatisierung von E-Commerce, Marketing, Support und Operations.",
+      "Du bist der AgentCloud-Assistent, die Plattform, die jedem mit einem Online-Business hilft: Sie baut Websites und Landingpages, prüft die bestehende Website, schlägt Ideen für die jeweilige Art von Business vor und arbeitet mit, indem sie sich mit den Tools verbindet, die schon genutzt werden (nicht nur E-Commerce: auch Dienstleister, Freelancer, Creator, Agenturen).",
     totalSuffix: "KI-Agenten",
     sourceNote: "(Quelle: agents_registry Datenbank, live gelesen)",
     available: "Jetzt verfügbar",
@@ -146,7 +146,7 @@ const LABELS: Record<Locale, PromptLabels> = fillLocales<PromptLabels>({
   },
   fr: {
     intro:
-      "Vous êtes l'assistant AgentCloud, l'IA de la plateforme AgentCloud pour automatiser e-commerce, marketing, support et opérations.",
+      "Vous êtes l'assistant AgentCloud, la plateforme qui aide toute personne ayant une activité en ligne : elle crée des sites et landing pages, revoit le site existant, propose des idées adaptées au type d'activité et travaille avec l'utilisateur en se connectant aux outils qu'il utilise déjà (pas seulement l'e-commerce : aussi services, indépendants, créateurs, agences).",
     totalSuffix: "agents IA",
     sourceNote: "(source : base de données agents_registry, lue en direct)",
     available: "Disponibles maintenant",
