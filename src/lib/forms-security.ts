@@ -1,5 +1,5 @@
 /**
- * Modulo di sicurezza e validazione per i Form di Autenticazione e la Waitlist.
+ * Modulo di sicurezza e validazione per i form di autenticazione.
  *
  * Questo modulo implementa difese in profondità (Defense in Depth) contro:
  * 1. Bot automatici e scraper (tramite campi trappola Honeypot).
@@ -10,10 +10,6 @@
  */
 
 import { sanitizeHtml, detectPromptInjection } from "@/lib/security";
-// Importato dal modulo client-safe (NON da access-code.ts, che legge
-// next/headers e deve restare fuori dai bundle client): questo file è
-// condiviso tra route server e componenti client (form login/signup/waitlist).
-import { isValidAccessCode } from "@/lib/access-code-validation";
 
 /** Lunghezza massima consentita per un indirizzo email secondo la specifica RFC 5321 */
 export const MAX_EMAIL_LENGTH = 254;
@@ -48,7 +44,7 @@ export function hasControlCharsOrNullBytes(text: string): boolean {
 }
 
 /**
- * Valida e sanitizza un indirizzo email o codice di accesso.
+ * Valida e sanitizza un indirizzo email.
  *
  * Protegge da:
  * - Email smisurate (buffer overflow/DoS).
@@ -56,13 +52,11 @@ export function hasControlCharsOrNullBytes(text: string): boolean {
  * - Script injection e tag HTML.
  *
  * @param rawEmail L'input grezzo fornito dall'utente o client
- * @param allowAccessCode Se true, accetta anche codici di accesso validi (es. per la waitlist)
  * @returns Esito della validazione con stringa pulita o messaggio d'errore
  */
 export function validateAndSanitizeEmail(
   rawEmail: unknown,
-  allowAccessCode: boolean = false,
-): { valid: boolean; email?: string; isAccessCode?: boolean; error?: string } {
+): { valid: boolean; email?: string; error?: string } {
   if (typeof rawEmail !== "string") {
     return { valid: false, error: "Formato email non valido." };
   }
@@ -72,11 +66,6 @@ export function validateAndSanitizeEmail(
   // Controllo presenza valore
   if (!trimmed) {
     return { valid: false, error: "L'indirizzo email è obbligatorio." };
-  }
-
-  // Verifica immediata codice di accesso (se consentito)
-  if (allowAccessCode && isValidAccessCode(trimmed)) {
-    return { valid: true, email: trimmed, isAccessCode: true };
   }
 
   // Controllo lunghezza massima secondo standard RFC 5321
@@ -123,7 +112,6 @@ export function validateAndSanitizeEmail(
   return {
     valid: true,
     email: trimmed.toLowerCase(),
-    isAccessCode: false,
   };
 }
 

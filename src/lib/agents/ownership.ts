@@ -12,8 +12,9 @@ import { getAgentRuntimeConfig, AGENT_RUNTIME } from "./registry";
  * restituito l'intero catalogo runtime, così la UI mostra "Apri in chat"
  * invece delle CTA di acquisto.
  *
- * BETA BYPASS: se l'utente ha ruolo beta_tester/internal_qa e
- * ENABLE_WAITLIST_BETA_BYPASS=true, restituisce TUTTI gli agenti.
+ * TESTER: se l'utente ha ruolo beta_tester/internal_qa e
+ * ENABLE_WAITLIST_BETA_BYPASS=true (nome storico della variabile),
+ * restituisce TUTTI gli agenti.
  *
  * Perché il filtro: la tabella potrebbe contenere slug di agenti rimossi dal
  * catalogo; mostrarli romperebbe la chat. È usata per popolare il selettore
@@ -33,8 +34,9 @@ export async function getOwnedAgentSlugs(
     );
   }
 
-  // BETA BYPASS: beta_tester/internal_qa see all agents
-  // Remove/disable via ENABLE_WAITLIST_BETA_BYPASS=false before Stripe goes live.
+  // Tester (ruolo beta_tester/internal_qa, assegnato a mano): vedono tutti
+  // gli agenti per provarli. Non tocca i pagamenti, che da quando Stripe è
+  // attivo non hanno più scorciatoie per nessun ruolo tranne gli admin.
   if (process.env.ENABLE_WAITLIST_BETA_BYPASS === "true") {
     const { data: profile } = await admin
       .from("profiles")

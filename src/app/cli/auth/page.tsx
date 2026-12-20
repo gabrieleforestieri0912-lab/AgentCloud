@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
  * Pagina di autorizzazione CLI — `/cli/auth?port=1234&state=abc`
  * Richiede autenticazione web e reindirizza il token Supabase al server locale della CLI
  * su `http://127.0.0.1:port/callback?token=...&state=...`
- * Stesso DB del web/mobile (Supabase), nessun waitlist gate qui (gestito dal proxy).
+ * Stesso DB del web/mobile (Supabase); l'accesso è aperto, nessun cancello.
  */
 export default function CliAuthPage() {
  return (

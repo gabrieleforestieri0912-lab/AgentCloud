@@ -277,8 +277,8 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
         if (profile && (profile as { auth_method_completed?: boolean }).auth_method_completed === false) {
           const url = request.nextUrl.clone();
           url.pathname = "/login";
-          // Precompila l'email del waitlist-user: deve poter richiedere in un
-          // clic il link di accesso (non conosce la password provvisoria).
+          // Registrazione con email non ancora confermata: precompila l'email
+          // così può richiedere in un clic il link di accesso.
           url.search = `reason=complete_account&email=${encodeURIComponent(user.email ?? "")}`;
           url.hash = "";
           const redirectRes = NextResponse.redirect(url);

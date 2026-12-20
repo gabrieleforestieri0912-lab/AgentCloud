@@ -18,11 +18,10 @@ import { sourceFromUserAgent } from "@/lib/attribution";
  * `code` monouso e a breve scadenza (flusso PKCE). Il codice va scambiato con
  * una sessione prima che l'utente possa accedere alle pagine protette.
  *
- * Se l'accesso proviene dalla waitlist (o se la piattaforma è in fase pre-lancio),
- * l'utente viene iscritto automaticamente alla waitlist e reindirizzato a /waitlist
- * con i cookie di stato coda valorizzati — ECCETTO admin (ADMIN_EMAILS) e chi
- * ha già un bypass via codice di accesso (cookie `waitlist_session` firmato
- * nel formato server `wl_…`).
+ * Poi: segna la registrazione come completa (con l'eventuale invito), manda
+ * l'email di benvenuto al primo accesso e reindirizza. Al primo accesso senza
+ * destinazione si entra in chat; gli admin (ADMIN_EMAILS) ricevono il ruolo.
+ * Nessuna waitlist: l'accesso è aperto a tutti.
  */
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);

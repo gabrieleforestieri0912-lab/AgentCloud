@@ -2,7 +2,7 @@
 
 /**
  * Pagina di reset: pulisce tutti i cookie del browser (sessioni Supabase
- * vecchie, ac_access, ecc.) e reindirizza alla waitlist.
+ * vecchie, ac_access, ecc.) e riporta al login.
  *
  * Usata quando il proxy è in confusione per cookie stale.
  */
@@ -31,9 +31,9 @@ export default function ResetPage() {
  sessionStorage.clear();
  } catch {}
 
- // Redirect a /waitlist dopo un breve delay
+ // Poi al login (la waitlist non esiste più: /waitlist è una 404)
  setTimeout(() => {
- router.replace("/waitlist");
+ router.replace("/login");
  }, 500);
  }, [router]);
 

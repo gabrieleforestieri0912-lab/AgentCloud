@@ -40,41 +40,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "admin_no_checkout" }, { status: 403 });
   }
 
-  // BETA BYPASS: beta_tester/internal_qa skip cart checkout entirely
-  // Remove/disable via ENABLE_WAITLIST_BETA_BYPASS=false before Stripe goes live.
-  if (process.env.ENABLE_WAITLIST_BETA_BYPASS === "true" && user) {
-    const { createAdminClient } = await import("@/lib/supabase/admin");
-    const admin = createAdminClient();
-    if (admin) {
-      const { data: profile } = await admin
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .maybeSingle();
-      if (profile?.role === "beta_tester" || profile?.role === "internal_qa") {
-        // Beta users: clear cart and go to chat with all agents
-        const { items: cartItems } = await getEnrichedCart(effectiveUserId);
-        if (cartItems.length > 0) {
-          const slugs = cartItems.map((i) => i.agent_slug).join(",");
-          // Clear the cart (fix: cancella via cart_id, non user_id inesistente su cart_items)
-          const db = createAdminClient();
-          if (db && user && cartItems[0]) {
-            const { data: cart } = await db.from("carts").select("id").eq("user_id", user.id).eq("status", "active").maybeSingle();
-            if (cart) await db.from("cart_items").delete().eq("cart_id", cart.id);
-          }
-          return NextResponse.json({
-            url: `${process.env.NEXT_PUBLIC_SITE_URL || ""}/chat${slugs ? `?agent=${slugs.split(",")[0]}` : ""}`,
-            beta_bypass: true,
-          });
-        }
-        return NextResponse.json({
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || ""}/chat`,
-          beta_bypass: true,
-        });
-      }
-    }
-  }
-
   // Acquisti in pausa: nessun checkout, la UI porta al form contatti.
   if (!paymentsEnabled()) {
     return NextResponse.json({ error: PAYMENTS_PAUSED_ERROR }, { status: 503 });
