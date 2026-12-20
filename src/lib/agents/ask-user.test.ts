@@ -7,6 +7,7 @@ import {
   formatAskUserAnswers,
   parseAskUserInput,
   readAskUserQuestions,
+  withAskedQuestions,
 } from "./ask-user";
 
 const question = (over: Record<string, unknown> = {}) => ({
@@ -126,4 +127,18 @@ describe("readAskUserQuestions", () => {
 it("exposes a tool definition the providers can send", () => {
   expect(ASK_USER_TOOL.name).toBe(ASK_USER_TOOL_NAME);
   expect(ASK_USER_TOOL.input_schema.required).toEqual(["questions"]);
+});
+
+describe("withAskedQuestions", () => {
+  it("appends the questions so the next turn sees what was asked", () => {
+    const text = withAskedQuestions("Per proporti un piano mi servono due dati.", [question()]);
+    expect(text).toBe(
+      "Per proporti un piano mi servono due dati.\n\n[Questions asked to the user with ask_user]\n- Settore: In che settore opera il tuo business? (Ristorazione / E-commerce)",
+    );
+  });
+
+  it("keeps the content as is without questions and never sends an empty message", () => {
+    expect(withAskedQuestions("Ciao", undefined)).toBe("Ciao");
+    expect(withAskedQuestions("", [question()])).toMatch(/^\[Questions asked/);
+  });
 });

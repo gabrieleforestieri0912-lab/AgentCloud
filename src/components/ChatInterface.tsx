@@ -137,6 +137,11 @@ import {
  type Project,
 } from "@/lib/projects";
 import { getBrain, brainContextBlock, fetchBrain } from "@/lib/business-brain";
+import {
+ formatAskUserAnswers,
+ readAskUserQuestions,
+ withAskedQuestions,
+} from "@/lib/agents/ask-user";
 // Modalità Ghost (chat incognito): helper puri che decidono COSA si persiste.
 import {
  ephemeralConversationIds,
@@ -2717,6 +2722,22 @@ export default function ChatInterface({
  await sendMessage(text, convId, []);
  }
 
+ /** Risposte dalla card delle domande dell'AI: restano sulla card e partono come messaggio. */
+ function answerQuestions(msg: LocalMessage, answers: string[][]) {
+ const convId = activeId;
+ if (!convId || !msg.questions || isStreamingActive) return;
+ const text = formatAskUserAnswers(msg.questions, answers);
+ if (!text) return;
+ setConversations((prev) =>
+ prev.map((c) =>
+ c.id === convId
+ ? { ...c, messages: c.messages.map((m) => (m.id === msg.id ? { ...m, questionAnswers: answers } : m)) }
+ : c,
+ ),
+ );
+ void handleSendWithText(text, convId);
+ }
+
  // Mostra subito la bolla del messaggio utente (con il titolo aggiornato).
  // Usata sia dall'invio immediato sia dalla coda, così un messaggio premuto
  // durante la generazione è visibile da subito e non sembra mai perduto.
@@ -2880,7 +2901,8 @@ export default function ChatInterface({
  // I divisori di sistema (cambio agente) restano solo visivi: mai alle API.
  ).filter((m) => m.id !== userMsg.id && m.role !== "system");
  const apiMessages = [
- ...history.map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
+ // Le domande della card (`ask_user`) vanno al modello come testo.
+ ...history.map((m) => ({ role: m.role as "user" | "assistant", content: withAskedQuestions(m.content, m.questions) })),
  { role: "user" as const, content: apiContent },
  ];
  const filesMap = toFilesMap(pending.filter((a) => a.kind !== "image"));
@@ -3138,6 +3160,24 @@ export default function ChatInterface({
  clientToolMessageId = assistantId;
  }
  }
+ // Domande dell'AI all'utente: la card vive nel messaggio, il turno è
+ // finito e le risposte partono come nuovo messaggio.
+ if (json.type === "ask_user") {
+ const questions = readAskUserQuestions(json);
+ if (questions) {
+ convActivityProduced = true;
+ ensureAssistant();
+ patchAssistant(assistantId, prefix + localText, false, agent);
+ const questionsMsgId = assistantId;
+ setConversations((prev) =>
+ prev.map((c) =>
+ c.id === convId
+ ? { ...c, messages: c.messages.map((m) => (m.id === questionsMsgId ? { ...m, questions } : m)) }
+ : c,
+ ),
+ );
+ }
+ }
  if (json.type === "tool_confirm") {
  const evt = json as unknown as { toolName?: string; token?: string; toolInput?: unknown };
  if (typeof evt.token === "string") {
@@ -3335,6 +3375,7 @@ export default function ChatInterface({
  projectInstructions: projectInstructions || undefined,
  webSearch: webSearchEnabled,
  reasoningEffort,
+ askUser: true,
  },
  sendIsEphemeral,
  ),
@@ -3352,6 +3393,8 @@ export default function ChatInterface({
  browser: desktopBrowser() !== null,
  webSearch: webSearchEnabled,
  reasoningEffort,
+ // Un solo agente: può fare domande con la card (con più agenti no).
+ askUser: true,
  },
  sendIsEphemeral,
  ),
@@ -4210,6 +4253,8 @@ export default function ChatInterface({
   streamingConvs={streamingConvs}
   streamingMsgIds={streamingMsgIds}
   toggleMessageFeedback={toggleMessageFeedback}
+ askUserCopy={toolsCopy.askUser}
+ answerQuestions={answerQuestions}
  />
 )}
 

@@ -197,3 +197,18 @@ export function formatAskUserAnswers(questions: AskUserQuestion[], answers: stri
     .filter(Boolean)
     .join("\n");
 }
+
+/**
+ * Contenuto da mandare al modello per un messaggio con la card: la cronologia
+ * porta solo testo, quindi le domande vanno scritte in chiaro, altrimenti la
+ * risposta dell'utente ("Settore: Ristorazione") arriva senza la domanda.
+ */
+export function withAskedQuestions(content: string, questions: AskUserQuestion[] | undefined): string {
+  if (!questions || questions.length === 0) return content;
+  const lines = questions.map(
+    (q) => `- ${q.header}: ${q.question} (${q.options.map((o) => o.label).join(" / ")})`,
+  );
+  return [content.trim(), `[Questions asked to the user with ask_user]\n${lines.join("\n")}`]
+    .filter(Boolean)
+    .join("\n\n");
+}
