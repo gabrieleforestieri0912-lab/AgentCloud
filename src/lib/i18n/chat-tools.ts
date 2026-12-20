@@ -11,6 +11,101 @@
 export type SlashCommandId = "plan" | "agent" | "connect" | "brain" | "approvals" | "stop";
 
 export type ChatToolsCopy = {
+  launcher: {
+    title: string;
+    changes: string;
+    browser: string;
+    files: string;
+    terminal: string;
+    sideChat: string;
+    background: string;
+    desktopOnly: string;
+    back: string;
+    fullscreen: string;
+    exitFullscreen: string;
+  };
+  sandbox: {
+    title: string;
+    linux: string;
+    placeholder: string;
+    run: string;
+    stop: string;
+    you: string;
+    agent: string;
+    exitCode: string;
+    running: string;
+    done: string;
+    failed: string;
+    interrupted: string;
+    killed: string;
+    background: string;
+    hiddenLines: string;
+    stateRunning: string;
+    stateStopped: string;
+    stateNone: string;
+    startHint: string;
+    emptyHint: string;
+    upgradeTitle: string;
+    upgradeBody: string;
+    upgradeCta: string;
+    disabled: string;
+    loginRequired: string;
+    busy: string;
+    limit: string;
+    rate: string;
+    error: string;
+    turnOff: string;
+    expiresIn: string;
+  };
+  changes: {
+    title: string;
+    empty: string;
+    sandbox: string;
+    chatFiles: string;
+    binary: string;
+    loading: string;
+    added: string;
+    modified: string;
+    deleted: string;
+    renamed: string;
+    untracked: string;
+    stoppedHint: string;
+    back: string;
+    error: string;
+  };
+  files: {
+    title: string;
+    empty: string;
+    stopped: string;
+    truncated: string;
+    binary: string;
+    outputs: string;
+    loading: string;
+    error: string;
+    back: string;
+  };
+  summary: {
+    title: string;
+    toggle: string;
+    environment: string;
+    background: string;
+    connectors: string;
+    changes: string;
+    customize: string;
+    hide: string;
+    show: string;
+    moveUp: string;
+    moveDown: string;
+    reset: string;
+    dragHandle: string;
+    details: string;
+    noBackground: string;
+    openPanel: string;
+    sandboxLabel: string;
+    desktopFolder: string;
+    noChanges: string;
+    hiddenSections: string;
+  };
   scheduled: {
     title: string;
     subtitle: string;
@@ -244,6 +339,101 @@ export type ChatToolsCopy = {
 };
 
 const it: ChatToolsCopy = {
+  launcher: {
+    title: "Pannelli",
+    changes: "Modifiche",
+    browser: "Browser",
+    files: "File",
+    terminal: "Terminale",
+    sideChat: "Chat laterale",
+    background: "Attività in background",
+    desktopOnly: "Solo app desktop",
+    back: "Tutti i pannelli",
+    fullscreen: "Schermo intero",
+    exitFullscreen: "Esci da schermo intero",
+  },
+  sandbox: {
+    title: "Terminale",
+    linux: "Linux isolato di questa chat",
+    placeholder: "Scrivi un comando…",
+    run: "Esegui",
+    stop: "Stop",
+    you: "Tu",
+    agent: "AI",
+    exitCode: "exit {code}",
+    running: "in corso",
+    done: "completato",
+    failed: "errore",
+    interrupted: "interrotto: la macchina si è spenta",
+    killed: "fermato",
+    background: "in background",
+    hiddenLines: "{n} righe precedenti nascoste",
+    stateRunning: "Accesa",
+    stateStopped: "Spenta",
+    stateNone: "Non ancora creata",
+    startHint: "Si accende da sola al primo comando, tuo o dell'AI.",
+    emptyHint: "Chiedi all'AI di eseguire qualcosa, o scrivi tu un comando qui sotto.",
+    upgradeTitle: "Il terminale è incluso nei piani a pagamento",
+    upgradeBody: "Con un abbonamento l'AI può eseguire codice, installare pacchetti e modificare file in una macchina isolata solo per questa chat.",
+    upgradeCta: "Scegli un piano",
+    disabled: "Il terminale non è disponibile al momento.",
+    loginRequired: "Accedi per usare il terminale.",
+    busy: "Ambiente occupato, riprova tra poco.",
+    limit: "Hai raggiunto il limite giornaliero di accensioni. Riprova domani.",
+    rate: "Troppi comandi in poco tempo: aspetta qualche secondo.",
+    error: "Il comando non è partito. Riprova.",
+    turnOff: "Spegni",
+    expiresIn: "si spegne tra {min} min",
+  },
+  changes: {
+    title: "Modifiche",
+    empty: "Nessuna modifica per ora.",
+    sandbox: "Sandbox",
+    chatFiles: "File della chat",
+    binary: "binario",
+    loading: "Carico le modifiche…",
+    added: "aggiunto",
+    modified: "modificato",
+    deleted: "eliminato",
+    renamed: "rinominato",
+    untracked: "nuovo",
+    stoppedHint: "La sandbox è spenta: le modifiche compaiono quando si riaccende.",
+    back: "Torna all'elenco",
+    error: "Impossibile leggere le modifiche.",
+  },
+  files: {
+    title: "File",
+    empty: "Cartella vuota.",
+    stopped: "La sandbox è spenta: i file compaiono quando si riaccende.",
+    truncated: "Anteprima troncata a 200 KB.",
+    binary: "File binario: anteprima non disponibile.",
+    outputs: "Output della chat",
+    loading: "Carico…",
+    error: "Impossibile leggere il file.",
+    back: "Indietro",
+  },
+  summary: {
+    title: "Riepilogo",
+    toggle: "Mostra o nascondi il riepilogo",
+    environment: "Ambiente",
+    background: "Attività in background",
+    connectors: "Connettori",
+    changes: "Modifiche",
+    customize: "Personalizza",
+    hide: "Nascondi",
+    show: "Mostra",
+    moveUp: "Sposta su",
+    moveDown: "Sposta giù",
+    reset: "Ripristina ordine",
+    dragHandle: "Trascina per riordinare",
+    details: "Dettagli",
+    noBackground: "Nessuna attività in corso.",
+    openPanel: "Apri pannello",
+    sandboxLabel: "Sandbox",
+    desktopFolder: "Cartella collegata",
+    noChanges: "Nessuna modifica.",
+    hiddenSections: "Sezioni nascoste",
+  },
   scheduled: {
     title: "Azioni pianificate",
     subtitle: "Lavori che gli agenti ripetono da soli. Ogni esecuzione è una sessione che puoi ripercorrere passo per passo.",
@@ -489,6 +679,101 @@ const it: ChatToolsCopy = {
 };
 
 const en: ChatToolsCopy = {
+  launcher: {
+    title: "Panels",
+    changes: "Changes",
+    browser: "Browser",
+    files: "Files",
+    terminal: "Terminal",
+    sideChat: "Side chat",
+    background: "Background tasks",
+    desktopOnly: "Desktop app only",
+    back: "All panels",
+    fullscreen: "Full screen",
+    exitFullscreen: "Exit full screen",
+  },
+  sandbox: {
+    title: "Terminal",
+    linux: "This chat's isolated Linux",
+    placeholder: "Type a command…",
+    run: "Run",
+    stop: "Stop",
+    you: "You",
+    agent: "AI",
+    exitCode: "exit {code}",
+    running: "running",
+    done: "done",
+    failed: "error",
+    interrupted: "interrupted: the machine stopped",
+    killed: "stopped",
+    background: "in background",
+    hiddenLines: "{n} earlier lines hidden",
+    stateRunning: "On",
+    stateStopped: "Off",
+    stateNone: "Not created yet",
+    startHint: "It starts by itself on the first command, yours or the AI's.",
+    emptyHint: "Ask the AI to run something, or type a command below.",
+    upgradeTitle: "The terminal is included in paid plans",
+    upgradeBody: "With a subscription the AI can run code, install packages and edit files in a machine isolated for this chat.",
+    upgradeCta: "Choose a plan",
+    disabled: "The terminal isn't available right now.",
+    loginRequired: "Sign in to use the terminal.",
+    busy: "The environment is busy, try again shortly.",
+    limit: "You reached today's start limit. Try again tomorrow.",
+    rate: "Too many commands at once: wait a few seconds.",
+    error: "The command didn't start. Try again.",
+    turnOff: "Turn off",
+    expiresIn: "turns off in {min} min",
+  },
+  changes: {
+    title: "Changes",
+    empty: "No changes yet.",
+    sandbox: "Sandbox",
+    chatFiles: "Chat files",
+    binary: "binary",
+    loading: "Loading changes…",
+    added: "added",
+    modified: "modified",
+    deleted: "deleted",
+    renamed: "renamed",
+    untracked: "new",
+    stoppedHint: "The sandbox is off: changes show up when it starts again.",
+    back: "Back to the list",
+    error: "Couldn't read the changes.",
+  },
+  files: {
+    title: "Files",
+    empty: "Empty folder.",
+    stopped: "The sandbox is off: files show up when it starts again.",
+    truncated: "Preview cut at 200 KB.",
+    binary: "Binary file: no preview.",
+    outputs: "Chat outputs",
+    loading: "Loading…",
+    error: "Couldn't read the file.",
+    back: "Back",
+  },
+  summary: {
+    title: "Summary",
+    toggle: "Show or hide the summary",
+    environment: "Environment",
+    background: "Background tasks",
+    connectors: "Connectors",
+    changes: "Changes",
+    customize: "Customize",
+    hide: "Hide",
+    show: "Show",
+    moveUp: "Move up",
+    moveDown: "Move down",
+    reset: "Reset order",
+    dragHandle: "Drag to reorder",
+    details: "Details",
+    noBackground: "Nothing running.",
+    openPanel: "Open panel",
+    sandboxLabel: "Sandbox",
+    desktopFolder: "Linked folder",
+    noChanges: "No changes.",
+    hiddenSections: "Hidden sections",
+  },
   scheduled: {
     title: "Scheduled actions",
     subtitle: "Work your agents repeat on their own. Each run is a session you can replay step by step.",
@@ -734,6 +1019,101 @@ const en: ChatToolsCopy = {
 };
 
 const es: ChatToolsCopy = {
+  launcher: {
+    title: "Paneles",
+    changes: "Cambios",
+    browser: "Navegador",
+    files: "Archivos",
+    terminal: "Terminal",
+    sideChat: "Chat lateral",
+    background: "Tareas en segundo plano",
+    desktopOnly: "Solo app de escritorio",
+    back: "Todos los paneles",
+    fullscreen: "Pantalla completa",
+    exitFullscreen: "Salir de pantalla completa",
+  },
+  sandbox: {
+    title: "Terminal",
+    linux: "Linux aislado de este chat",
+    placeholder: "Escribe un comando…",
+    run: "Ejecutar",
+    stop: "Detener",
+    you: "Tú",
+    agent: "IA",
+    exitCode: "salida {code}",
+    running: "en curso",
+    done: "completado",
+    failed: "error",
+    interrupted: "interrumpido: la máquina se apagó",
+    killed: "detenido",
+    background: "en segundo plano",
+    hiddenLines: "{n} líneas anteriores ocultas",
+    stateRunning: "Encendida",
+    stateStopped: "Apagada",
+    stateNone: "Aún no creada",
+    startHint: "Se enciende sola con el primer comando, tuyo o de la IA.",
+    emptyHint: "Pide a la IA que ejecute algo o escribe un comando abajo.",
+    upgradeTitle: "El terminal está incluido en los planes de pago",
+    upgradeBody: "Con una suscripción la IA puede ejecutar código, instalar paquetes y editar archivos en una máquina aislada solo para este chat.",
+    upgradeCta: "Elegir un plan",
+    disabled: "El terminal no está disponible ahora.",
+    loginRequired: "Inicia sesión para usar el terminal.",
+    busy: "Entorno ocupado, inténtalo en un momento.",
+    limit: "Has alcanzado el límite diario de encendidos. Vuelve mañana.",
+    rate: "Demasiados comandos seguidos: espera unos segundos.",
+    error: "El comando no se inició. Inténtalo de nuevo.",
+    turnOff: "Apagar",
+    expiresIn: "se apaga en {min} min",
+  },
+  changes: {
+    title: "Cambios",
+    empty: "Aún no hay cambios.",
+    sandbox: "Sandbox",
+    chatFiles: "Archivos del chat",
+    binary: "binario",
+    loading: "Cargando cambios…",
+    added: "añadido",
+    modified: "modificado",
+    deleted: "eliminado",
+    renamed: "renombrado",
+    untracked: "nuevo",
+    stoppedHint: "El sandbox está apagado: los cambios aparecen cuando se enciende.",
+    back: "Volver a la lista",
+    error: "No se pudieron leer los cambios.",
+  },
+  files: {
+    title: "Archivos",
+    empty: "Carpeta vacía.",
+    stopped: "El sandbox está apagado: los archivos aparecen cuando se enciende.",
+    truncated: "Vista previa cortada a 200 KB.",
+    binary: "Archivo binario: sin vista previa.",
+    outputs: "Resultados del chat",
+    loading: "Cargando…",
+    error: "No se pudo leer el archivo.",
+    back: "Atrás",
+  },
+  summary: {
+    title: "Resumen",
+    toggle: "Mostrar u ocultar el resumen",
+    environment: "Entorno",
+    background: "Tareas en segundo plano",
+    connectors: "Conectores",
+    changes: "Cambios",
+    customize: "Personalizar",
+    hide: "Ocultar",
+    show: "Mostrar",
+    moveUp: "Subir",
+    moveDown: "Bajar",
+    reset: "Restablecer orden",
+    dragHandle: "Arrastra para reordenar",
+    details: "Detalles",
+    noBackground: "Nada en curso.",
+    openPanel: "Abrir panel",
+    sandboxLabel: "Sandbox",
+    desktopFolder: "Carpeta vinculada",
+    noChanges: "Sin cambios.",
+    hiddenSections: "Secciones ocultas",
+  },
   scheduled: {
     title: "Acciones programadas",
     subtitle: "Tareas que los agentes repiten solos. Cada ejecución es una sesión que puedes revisar paso a paso.",
@@ -979,6 +1359,101 @@ const es: ChatToolsCopy = {
 };
 
 const de: ChatToolsCopy = {
+  launcher: {
+    title: "Bereiche",
+    changes: "Änderungen",
+    browser: "Browser",
+    files: "Dateien",
+    terminal: "Terminal",
+    sideChat: "Seitenchat",
+    background: "Hintergrundaufgaben",
+    desktopOnly: "Nur Desktop-App",
+    back: "Alle Bereiche",
+    fullscreen: "Vollbild",
+    exitFullscreen: "Vollbild beenden",
+  },
+  sandbox: {
+    title: "Terminal",
+    linux: "Isoliertes Linux dieses Chats",
+    placeholder: "Befehl eingeben…",
+    run: "Ausführen",
+    stop: "Stopp",
+    you: "Du",
+    agent: "KI",
+    exitCode: "Exit {code}",
+    running: "läuft",
+    done: "fertig",
+    failed: "Fehler",
+    interrupted: "unterbrochen: die Maschine wurde gestoppt",
+    killed: "gestoppt",
+    background: "im Hintergrund",
+    hiddenLines: "{n} frühere Zeilen ausgeblendet",
+    stateRunning: "An",
+    stateStopped: "Aus",
+    stateNone: "Noch nicht erstellt",
+    startHint: "Startet von selbst beim ersten Befehl, deinem oder dem der KI.",
+    emptyHint: "Bitte die KI, etwas auszuführen, oder gib unten einen Befehl ein.",
+    upgradeTitle: "Das Terminal ist in den kostenpflichtigen Plänen enthalten",
+    upgradeBody: "Mit einem Abo kann die KI Code ausführen, Pakete installieren und Dateien bearbeiten – in einer Maschine nur für diesen Chat.",
+    upgradeCta: "Plan wählen",
+    disabled: "Das Terminal ist gerade nicht verfügbar.",
+    loginRequired: "Melde dich an, um das Terminal zu nutzen.",
+    busy: "Die Umgebung ist ausgelastet, versuch es gleich noch einmal.",
+    limit: "Tageslimit für Starts erreicht. Versuch es morgen wieder.",
+    rate: "Zu viele Befehle auf einmal: warte ein paar Sekunden.",
+    error: "Der Befehl wurde nicht gestartet. Versuch es noch einmal.",
+    turnOff: "Ausschalten",
+    expiresIn: "schaltet sich in {min} Min. ab",
+  },
+  changes: {
+    title: "Änderungen",
+    empty: "Noch keine Änderungen.",
+    sandbox: "Sandbox",
+    chatFiles: "Dateien des Chats",
+    binary: "binär",
+    loading: "Änderungen werden geladen…",
+    added: "hinzugefügt",
+    modified: "geändert",
+    deleted: "gelöscht",
+    renamed: "umbenannt",
+    untracked: "neu",
+    stoppedHint: "Die Sandbox ist aus: Änderungen erscheinen, sobald sie wieder läuft.",
+    back: "Zurück zur Liste",
+    error: "Änderungen konnten nicht gelesen werden.",
+  },
+  files: {
+    title: "Dateien",
+    empty: "Leerer Ordner.",
+    stopped: "Die Sandbox ist aus: Dateien erscheinen, sobald sie wieder läuft.",
+    truncated: "Vorschau bei 200 KB abgeschnitten.",
+    binary: "Binärdatei: keine Vorschau.",
+    outputs: "Ergebnisse des Chats",
+    loading: "Wird geladen…",
+    error: "Datei konnte nicht gelesen werden.",
+    back: "Zurück",
+  },
+  summary: {
+    title: "Übersicht",
+    toggle: "Übersicht ein- oder ausblenden",
+    environment: "Umgebung",
+    background: "Hintergrundaufgaben",
+    connectors: "Konnektoren",
+    changes: "Änderungen",
+    customize: "Anpassen",
+    hide: "Ausblenden",
+    show: "Einblenden",
+    moveUp: "Nach oben",
+    moveDown: "Nach unten",
+    reset: "Reihenfolge zurücksetzen",
+    dragHandle: "Zum Sortieren ziehen",
+    details: "Details",
+    noBackground: "Nichts läuft.",
+    openPanel: "Bereich öffnen",
+    sandboxLabel: "Sandbox",
+    desktopFolder: "Verknüpfter Ordner",
+    noChanges: "Keine Änderungen.",
+    hiddenSections: "Ausgeblendete Bereiche",
+  },
   scheduled: {
     title: "Geplante Aktionen",
     subtitle: "Aufgaben, die deine Agenten selbst wiederholen. Jede Ausführung ist eine Sitzung, die du Schritt für Schritt nachverfolgen kannst.",
@@ -1224,6 +1699,101 @@ const de: ChatToolsCopy = {
 };
 
 const fr: ChatToolsCopy = {
+  launcher: {
+    title: "Panneaux",
+    changes: "Modifications",
+    browser: "Navigateur",
+    files: "Fichiers",
+    terminal: "Terminal",
+    sideChat: "Chat latéral",
+    background: "Tâches en arrière-plan",
+    desktopOnly: "App de bureau uniquement",
+    back: "Tous les panneaux",
+    fullscreen: "Plein écran",
+    exitFullscreen: "Quitter le plein écran",
+  },
+  sandbox: {
+    title: "Terminal",
+    linux: "Linux isolé de ce chat",
+    placeholder: "Saisis une commande…",
+    run: "Exécuter",
+    stop: "Arrêter",
+    you: "Toi",
+    agent: "IA",
+    exitCode: "sortie {code}",
+    running: "en cours",
+    done: "terminé",
+    failed: "erreur",
+    interrupted: "interrompu : la machine s'est arrêtée",
+    killed: "arrêté",
+    background: "en arrière-plan",
+    hiddenLines: "{n} lignes précédentes masquées",
+    stateRunning: "Allumée",
+    stateStopped: "Éteinte",
+    stateNone: "Pas encore créée",
+    startHint: "Elle démarre seule à la première commande, la tienne ou celle de l'IA.",
+    emptyHint: "Demande à l'IA d'exécuter quelque chose, ou saisis une commande ci-dessous.",
+    upgradeTitle: "Le terminal est inclus dans les offres payantes",
+    upgradeBody: "Avec un abonnement, l'IA peut exécuter du code, installer des paquets et modifier des fichiers dans une machine isolée pour ce chat.",
+    upgradeCta: "Choisir une offre",
+    disabled: "Le terminal n'est pas disponible pour le moment.",
+    loginRequired: "Connecte-toi pour utiliser le terminal.",
+    busy: "Environnement occupé, réessaie dans un instant.",
+    limit: "Limite quotidienne de démarrages atteinte. Réessaie demain.",
+    rate: "Trop de commandes à la suite : attends quelques secondes.",
+    error: "La commande n'a pas démarré. Réessaie.",
+    turnOff: "Éteindre",
+    expiresIn: "s'éteint dans {min} min",
+  },
+  changes: {
+    title: "Modifications",
+    empty: "Aucune modification pour l'instant.",
+    sandbox: "Sandbox",
+    chatFiles: "Fichiers du chat",
+    binary: "binaire",
+    loading: "Chargement des modifications…",
+    added: "ajouté",
+    modified: "modifié",
+    deleted: "supprimé",
+    renamed: "renommé",
+    untracked: "nouveau",
+    stoppedHint: "La sandbox est éteinte : les modifications apparaissent à son redémarrage.",
+    back: "Retour à la liste",
+    error: "Impossible de lire les modifications.",
+  },
+  files: {
+    title: "Fichiers",
+    empty: "Dossier vide.",
+    stopped: "La sandbox est éteinte : les fichiers apparaissent à son redémarrage.",
+    truncated: "Aperçu coupé à 200 Ko.",
+    binary: "Fichier binaire : pas d'aperçu.",
+    outputs: "Résultats du chat",
+    loading: "Chargement…",
+    error: "Impossible de lire le fichier.",
+    back: "Retour",
+  },
+  summary: {
+    title: "Résumé",
+    toggle: "Afficher ou masquer le résumé",
+    environment: "Environnement",
+    background: "Tâches en arrière-plan",
+    connectors: "Connecteurs",
+    changes: "Modifications",
+    customize: "Personnaliser",
+    hide: "Masquer",
+    show: "Afficher",
+    moveUp: "Monter",
+    moveDown: "Descendre",
+    reset: "Rétablir l'ordre",
+    dragHandle: "Glisser pour réordonner",
+    details: "Détails",
+    noBackground: "Rien en cours.",
+    openPanel: "Ouvrir le panneau",
+    sandboxLabel: "Sandbox",
+    desktopFolder: "Dossier lié",
+    noChanges: "Aucune modification.",
+    hiddenSections: "Sections masquées",
+  },
   scheduled: {
     title: "Actions planifiées",
     subtitle: "Des tâches que vos agents répètent seuls. Chaque exécution est une session que vous pouvez revoir étape par étape.",
