@@ -16,6 +16,8 @@ export type BillingManageCopy = {
     resumed: string;
     cancel_error: string;
     cancel_unsupported: string;
+    has_plan: string;
+    plan_changed: string;
   };
 };
 
@@ -31,6 +33,8 @@ const it: BillingManageCopy = {
     resumed: "Rinnovo riattivato. L'abbonamento continua normalmente.",
     cancel_error: "La disdetta non è andata a buon fine. Riprova tra qualche minuto o scrivi al supporto.",
     cancel_unsupported: "Questo abbonamento si gestisce dal tuo account PayPal.",
+    has_plan: "Hai già un piano attivo: per cambiarlo usa i pulsanti qui sotto, così non paghi due abbonamenti.",
+    plan_changed: "Piano aggiornato. Gli agenti inclusi sono già attivi.",
   },
 };
 
@@ -46,6 +50,8 @@ const en: BillingManageCopy = {
     resumed: "Renewal turned back on. Your subscription continues as normal.",
     cancel_error: "The cancellation didn't go through. Try again in a few minutes or contact support.",
     cancel_unsupported: "This subscription is managed from your PayPal account.",
+    has_plan: "You already have an active plan: change it with the buttons below so you never pay for two subscriptions.",
+    plan_changed: "Plan updated. The included agents are already active.",
   },
 };
 
@@ -61,6 +67,8 @@ const es: BillingManageCopy = {
     resumed: "Renovación reactivada. Tu suscripción continúa con normalidad.",
     cancel_error: "La cancelación no se ha completado. Inténtalo de nuevo en unos minutos o escribe a soporte.",
     cancel_unsupported: "Esta suscripción se gestiona desde tu cuenta de PayPal.",
+    has_plan: "Ya tienes un plan activo: cámbialo con los botones de abajo para no pagar dos suscripciones.",
+    plan_changed: "Plan actualizado. Los agentes incluidos ya están activos.",
   },
 };
 
@@ -76,6 +84,8 @@ const de: BillingManageCopy = {
     resumed: "Verlängerung wieder aktiviert. Dein Abo läuft normal weiter.",
     cancel_error: "Die Kündigung hat nicht geklappt. Versuche es in ein paar Minuten erneut oder schreib dem Support.",
     cancel_unsupported: "Dieses Abo verwaltest du in deinem PayPal-Konto.",
+    has_plan: "Du hast bereits einen aktiven Plan: Ändere ihn mit den Schaltflächen unten, damit du nie zwei Abos bezahlst.",
+    plan_changed: "Plan aktualisiert. Die enthaltenen Agenten sind bereits aktiv.",
   },
 };
 
@@ -91,6 +101,8 @@ const fr: BillingManageCopy = {
     resumed: "Renouvellement réactivé. Ton abonnement continue normalement.",
     cancel_error: "La résiliation n'a pas abouti. Réessaie dans quelques minutes ou contacte le support.",
     cancel_unsupported: "Cet abonnement se gère depuis ton compte PayPal.",
+    has_plan: "Vous avez déjà un plan actif : changez-le avec les boutons ci-dessous pour ne jamais payer deux abonnements.",
+    plan_changed: "Plan mis à jour. Les agents inclus sont déjà actifs.",
   },
 };
 

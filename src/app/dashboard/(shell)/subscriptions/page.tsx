@@ -11,6 +11,8 @@ import { DATE_LOCALES } from "@/lib/i18n/constants";
 import { CreditCard, Calendar, CheckCircle2, XCircle, Clock, Receipt, ExternalLink, ShieldCheck, AlertCircle } from "lucide-react";
 import { billingManageCopy, isBillingNotice } from "@/lib/i18n/billing-manage";
 import { t } from "@/lib/i18n/interpolate";
+import { currentPlan, type UserAgentRow } from "@/lib/billing/plan-change";
+import PlanControls from "@/components/PlanControls";
 
 export default async function SubscriptionsPage({
  searchParams,
@@ -46,6 +48,8 @@ export default async function SubscriptionsPage({
  allSubs = (subs ?? []) as Array<{ agent_id: string; status: string; stripe_subscription_id: string | null; created_at: string }>;
  }
 
+ const plan = currentPlan(active as UserAgentRow[]);
+
  const formatDate = (iso: string | null) => {
  if (!iso) return "—";
  try {
@@ -75,6 +79,9 @@ export default async function SubscriptionsPage({
  {manage.notices[notice]}
  </div>
  )}
+
+ {/* Piano attivo: cambio piano / agenti sull'abbonamento esistente. */}
+ {plan && !isAdmin && <PlanControls tier={plan.tier} agents={plan.agents} />}
 
  {/* Billing actions — nascoste agli admin: nessun checkout Stripe/PayPal. */}
  {!isAdmin && (

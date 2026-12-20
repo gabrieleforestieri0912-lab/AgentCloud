@@ -9,10 +9,9 @@ import { getSiteUrl } from "@/lib/site-url";
 import { PAYMENTS_PAUSED_PATH, paymentsEnabled } from "@/lib/billing/payments-status";
 import { checkoutConsent } from "@/lib/billing/checkout-consent";
 import { DEFAULT_BASIC_AGENTS, parseBasicAgents } from "@/lib/billing/basic-agents";
+import { TOKENS_PER_CREDIT, currentPlan, type UserAgentRow } from "@/lib/billing/plan-change";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { getLocale } from "@/lib/i18n/locale";
-
-/** Token per credito: lo stesso rapporto di `agents/background/runner.ts`. */
-const TOKENS_PER_CREDIT = 1_000;
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -83,6 +82,18 @@ export async function GET(req: Request) {
       }
 
       const user = await getSessionUser();
+      // Ha già un piano: il cambio si fa sull'abbonamento esistente (pagina
+      // Abbonamenti), mai con un secondo checkout che addebiterebbe due piani.
+      const db = user ? createAdminClient() : null;
+      if (user && db) {
+        const { data: rows } = await db
+          .from("user_agents")
+          .select("agent_slug, status, stripe_subscription_id, config")
+          .eq("user_id", user.id);
+        if (currentPlan((rows ?? []) as UserAgentRow[])) {
+          return NextResponse.redirect(new URL("/dashboard/subscriptions?billing=has_plan", req.url));
+        }
+      }
       const resolvedUserId = userId || user?.id || null;
       const resolvedEmail = email || user?.email || null;
 

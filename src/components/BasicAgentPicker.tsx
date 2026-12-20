@@ -19,16 +19,23 @@ export default function BasicAgentPicker({
   open,
   onClose,
   checkoutHref,
+  onConfirm,
+  initialSelection = DEFAULT_BASIC_AGENTS,
+  busy = false,
   copy,
 }: {
   open: boolean;
   onClose: () => void;
   /** Link di checkout del Basic (mensile o annuale), senza la scelta. */
-  checkoutHref: string;
+  checkoutHref?: string;
+  /** In alternativa al checkout: conferma la scelta (cambio agenti o piano). */
+  onConfirm?: (agents: string[]) => void;
+  initialSelection?: string[];
+  busy?: boolean;
   copy: PricingCopy["basicPicker"];
 }) {
   const { locale } = useLanguage();
-  const [selected, setSelected] = useState<string[]>(DEFAULT_BASIC_AGENTS);
+  const [selected, setSelected] = useState<string[]>(initialSelection);
 
   const agents = useMemo(
     () =>
@@ -118,7 +125,16 @@ export default function BasicAgentPicker({
           >
             {copy.cancel}
           </button>
-          {ready ? (
+          {ready && onConfirm ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => onConfirm(selected)}
+              className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-600 disabled:opacity-60"
+            >
+              {copy.continue}
+            </button>
+          ) : ready ? (
             <a
               href={href}
               className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-600"
