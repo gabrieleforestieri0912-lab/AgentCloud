@@ -490,7 +490,8 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <button
  onClick={async () => {
  try { await createClient().auth.signOut(); } catch {}
- try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
+ // Il tema scelto resta anche dopo l'uscita: vale su tutto il sito.
+ try { localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/login");
  }}
  className="flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-3 text-sm font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"

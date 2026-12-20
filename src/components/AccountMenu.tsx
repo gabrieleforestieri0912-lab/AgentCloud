@@ -8,7 +8,7 @@
  * - Box "Crediti disponibili" con numero in evidenza e tasto "Fai l'upgrade"
  * - Impostazioni (icona ingranaggio)
  * - Lingua (icona globo con lingua attiva e freccia)
- * - Aspetto: toggle [Sole | Luna | Monitor] + anteprime schede [Semplice | Nuvole]
+ * - Aspetto: due anteprime, tema Chiaro o Scuro (vale su tutto il sito)
  * - Aiuto (icona punto di domanda con link a /help)
  * - Esci (icona logout)
  *
@@ -24,8 +24,6 @@ import {
  CircleHelp,
  Globe,
  LogOut,
- Monitor,
- Moon,
  Settings,
  Sun,
  Zap,
@@ -84,24 +82,7 @@ export default function AccountMenu({
  const triggerRef = useRef<HTMLButtonElement>(null);
  const [credits, setCredits] = useState<number>(50);
  const { dict, locale, setLocale } = useLanguage();
- const { theme, setTheme } = useTheme();
-
- // Background style: "nuvole" (default) o "semplice"
- const [bgStyle, setBgStyle] = useState<"nuvole" | "semplice">(() => {
- if (typeof window !== "undefined") {
- const stored = localStorage.getItem("agentcloud_bg_style");
- if (stored === "semplice" || stored === "nuvole") return stored;
- }
- return "nuvole";
- });
-
- const changeBgStyle = (style: "nuvole" | "semplice") => {
- setBgStyle(style);
- if (typeof window !== "undefined") {
- localStorage.setItem("agentcloud_bg_style", style);
- window.dispatchEvent(new Event("agentcloud_bg_style_change"));
- }
- };
+ const { theme, resolvedTheme, setTheme } = useTheme();
 
  // Caricamento crediti utente (se disponibili dall'API)
  useEffect(() => {
@@ -350,104 +331,38 @@ export default function AccountMenu({
  <Sun size={18} className={iconBase} />
  <span className="text-sm font-semibold text-[var(--ink-emphasis)]">Aspetto</span>
  </div>
-
- {/* Controlli modalità tema (Sole / Luna / Schermo) */}
- <div className="flex items-center rounded-full bg-secondary-900 p-1 border border-line-hair">
- <button
- type="button"
- onClick={() => setTheme("light")}
- aria-label="Modalità Chiara"
- className={`p-1.5 rounded-full transition-colors ${
- theme === "light"
- ? "surface-tint-bold text-white shadow-sm"
- : "text-neutral-400 hover:text-white"
- }`}
- title="Chiaro"
- >
- <Sun size={14} />
- </button>
- <button
- type="button"
- onClick={() => setTheme("dark")}
- aria-label="Modalità Scura"
- className={`p-1.5 rounded-full transition-colors ${
- theme === "dark"
- ? "surface-tint-bold text-white shadow-sm"
- : "text-neutral-400 hover:text-white"
- }`}
- title="Scuro"
- >
- <Moon size={14} />
- </button>
- <button
- type="button"
- onClick={() => setTheme("system")}
- aria-label="Modalità Sistema"
- className={`p-1.5 rounded-full transition-colors ${
- theme === "system"
- ? "surface-tint-bold text-white shadow-sm"
- : "text-neutral-400 hover:text-white"
- }`}
- title="Sistema"
- >
- <Monitor size={14} />
- </button>
- </div>
  </div>
 
- {/* Schede anteprima Sfondo: Semplice vs Nuvole */}
- <div className="grid grid-cols-2 gap-2.5 px-1 pt-2">
- {/* Opzione Semplice */}
+ {/* Anteprime tema: Chiaro / Scuro. "Sistema" (vecchia scelta) mostra il tema in uso. */}
+ <div className="grid grid-cols-2 gap-2.5 px-1 pt-2" role="radiogroup" aria-label="Aspetto">
+ {([
+ { value: "light", label: dict.chat.settingsLight, face: "bg-[#eef0f5]", panel: "bg-[#ffffff] border border-[#dde1ea]" },
+ { value: "dark", label: dict.chat.settingsDark, face: "bg-[#0b0d13]", panel: "bg-[#1c2030] border border-[#262b3b]" },
+ ] as const).map((option) => {
+ const selected = (theme === "system" ? resolvedTheme : theme) === option.value;
+ return (
  <button
+ key={option.value}
  type="button"
- onClick={() => changeBgStyle("semplice")}
- className="group flex flex-col items-center gap-1.5 cursor-pointer text-start"
+ role="radio"
+ aria-checked={selected}
+ onClick={() => setTheme(option.value)}
+ className="group flex flex-col items-center gap-1.5 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70"
  >
- <div
- className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-[#181a20] transition-colors overflow-hidden ${
- bgStyle === "semplice"
- ? "border-secondary-500 ring-2 ring-secondary-500/40"
- : "border-line hover:border-line-strong-hover"
- }`}
- >
- <div className="w-5 h-11 rounded-md bg-[#252834]" />
- <div className="w-12 h-11 rounded-md bg-[#252834]" />
- </div>
  <span
- className={`text-xs font-semibold ${
- bgStyle === "semplice" ? "text-white" : "text-neutral-400"
+ className={`flex h-16 w-full items-center justify-center gap-1.5 rounded-xl border p-2 transition-colors ${option.face} ${
+ selected ? "border-brand-500 ring-2 ring-brand-500/40" : "border-line hover:border-line-strong-hover"
  }`}
  >
- Semplice
+ <span className={`h-11 w-5 rounded-md ${option.panel}`} />
+ <span className={`h-11 w-12 rounded-md ${option.panel}`} />
+ </span>
+ <span className={`text-xs font-semibold ${selected ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
+ {option.label}
  </span>
  </button>
-
- {/* Opzione Nuvole */}
- <button
- type="button"
- onClick={() => changeBgStyle("nuvole")}
- className="group flex flex-col items-center gap-1.5 cursor-pointer text-start"
- >
- <div
- className={`relative w-full h-16 rounded-xl border p-2 flex items-center justify-center gap-1.5 bg-gradient-to-br from-secondary-900 to-secondary-950 transition-colors overflow-hidden ${
- bgStyle === "nuvole"
- ? "border-secondary-500 ring-2 ring-secondary-500/40"
- : "border-line hover:border-line-strong-hover"
- }`}
- >
- {/* Effetto nuvole soffuse in miniatura */}
- <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.15),transparent_70%)] pointer-events-none" />
- <div className="w-5 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-line" />
- <div className="w-12 h-11 rounded-md surface-tint-strong backdrop-blur-[2px] border border-line" />
- </div>
- <span
- className={`text-xs font-semibold ${
- bgStyle === "nuvole" ? "text-white" : "text-neutral-400"
- }`}
- >
- Nuvole
- </span>
- </button>
+ );
+ })}
  </div>
  </div>
 
@@ -475,8 +390,8 @@ export default function AccountMenu({
  try {
  await createClient().auth.signOut();
  } catch {}
+ // Il tema scelto resta anche dopo l'uscita: vale su tutto il sito.
  try {
- localStorage.removeItem("agentcloud_theme");
  localStorage.removeItem("agentcloud_bg_style");
  } catch {}
  window.location.replace("/login");

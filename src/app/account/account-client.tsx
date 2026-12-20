@@ -80,7 +80,8 @@ export default function AccountClient({
 
  async function handleSignOut() {
  try { await createClient().auth.signOut(); } catch {}
- try { localStorage.removeItem("agentcloud_theme"); localStorage.removeItem("agentcloud_bg_style"); } catch {}
+ // Il tema scelto resta anche dopo l'uscita: vale su tutto il sito.
+ try { localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/");
  }
 
