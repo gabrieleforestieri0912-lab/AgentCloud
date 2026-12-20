@@ -12,8 +12,8 @@ export function printWelcome(): void {
       `  ${bold(brand("AgentCloud"))}  ${dim("i tuoi agenti AI, dal terminale")}`,
       "",
       `  ${bold("Per iniziare")}`,
-      `    ${brand("1")}  agentcloud login             ${dim("accedi dal browser")}`,
-      `    ${brand("2")}  agentcloud                   ${dim("apri la chat con i tuoi agenti")}`,
+      row("agentcloud", "apri la chat, anche senza account (5 messaggi al giorno)"),
+      row("agentcloud login", "accedi dal browser: 14 giorni di prova gratuita"),
       "",
       `  ${bold("Altri comandi")}`,
       row("agentcloud agents catalog", "agenti e prezzi"),
@@ -26,10 +26,4 @@ export function printWelcome(): void {
       "",
     ].join("\n"),
   );
-}
-
-/** Istruzioni di accesso stampate quando serve autenticarsi. */
-export function printLoginHint(): void {
-  console.log(`  Per continuare accedi: ${bold("agentcloud login")}`);
-  console.log(dim("  Si apre il browser: accedi sul sito e il terminale riceve l'accesso da solo.\n"));
 }

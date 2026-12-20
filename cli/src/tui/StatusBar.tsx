@@ -27,7 +27,7 @@ export function StatusBar({
   // Il login riuscito prova già che l'API risponde: "connessione…" restava
   // a schermo finché non si mandava il primo messaggio.
   const state = !loggedIn
-    ? { label: "non connesso", color: theme.warning }
+    ? { label: "ospite", color: theme.warning }
     : online === false
       ? { label: "offline", color: theme.error }
       : { label: "online", color: theme.success };

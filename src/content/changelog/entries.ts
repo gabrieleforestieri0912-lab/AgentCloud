@@ -2,6 +2,42 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-20-terminal-app-redesign",
+    date: "December 20, 2026",
+    isoDate: "2026-12-20",
+    title: "A Redesigned Terminal App, Now Free to Try",
+    summary:
+      "Chat with your agents from the terminal without an account, in a cleaner interface that matches the website's catalog and prices.",
+    tags: ["New", "Improved", "Fixed"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Try the terminal app without an account: 5 free messages a day, just like on the website. Sign in to start your 14-day free trial.",
+        tag: "New",
+      },
+      {
+        text: "The terminal chat is redesigned and easier to read, with your account, plan and remaining free messages always in view.",
+        tag: "Improved",
+      },
+      {
+        text: "The terminal app now lists the same agents and prices as the website, split into available and coming soon, with clearer help in Italian.",
+        tag: "Improved",
+      },
+      {
+        text: "Signing in with email and password works again: pressing Enter now confirms the password.",
+        tag: "Fixed",
+      },
+      {
+        text: "You stay signed in instead of being asked to log in again when your session renews.",
+        tag: "Fixed",
+      },
+      {
+        text: "Errors such as running out of free messages are now shown instead of being silently dropped.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-12-07-free-trial-automations-and-dashboard",
     date: "December 7, 2026",
     isoDate: "2026-12-07",

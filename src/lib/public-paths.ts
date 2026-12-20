@@ -126,6 +126,10 @@ export const PUBLIC_PATHS = [
   "/api/embed",
   "/api/chat",
   "/api/agent/run",
+  // Contatore della demo per gli ospiti (chat web e CLI senza account): la
+  // route risponde con i messaggi gratuiti del proprio IP o del proprio
+  // account, mai di altri. Senza questa voce gli ospiti ricevevano 401.
+  "/api/agent/limit",
   // API pubblica per integratori: si autentica SOLO via header
   // `Authorization: Bearer ack_…` (o `act_…`) dentro il route handler. Se il
   // proxy la trattasse come rotta protetta, ogni chiamata esterna (che non ha

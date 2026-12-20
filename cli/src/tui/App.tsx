@@ -237,7 +237,10 @@ function upsertTool(tools: ToolStep[] | undefined, step: ToolStep): ToolStep[] {
 }
 
 /** Messaggi d'errore API gentili: cosa fare, non solo il codice. */
-export function friendlyApiError(status: number, message: string): string {
+export function friendlyApiError(status: number, message: string, guest = false): string {
+  if (status === 402 && guest) {
+    return `${message} Scrivi /login: con un account hai 14 giorni di prova gratuita.`;
+  }
   if (status === 401) {
     return `401 — ${message}. Rilancia /login per autenticarti di nuovo.`;
   }
@@ -1247,13 +1250,6 @@ function formatDuration(ms: number): string {
       touch();
       return;
     }
-    // Nessuna sessione: non parte nessuna run, si spiega come entrare.
-    if (!loggedIn) {
-      t.notice =
-        "Non sei autenticato: usa /login per accedere col browser (consigliato) o incolla un token. Poi riprova il messaggio.";
-      touch();
-      return;
-    }
     t.messages = [...t.messages, { role: "user", content: text }];
     t.messages = [...t.messages, { role: "assistant", content: "", streaming: true }];
     t.streaming = true;
@@ -1296,7 +1292,7 @@ function formatDuration(ms: number): string {
         // messaggio utente e si mostra l'avviso. Il server ha risposto:
         // la connessione c'è.
         dropLastOf(t);
-        t.notice = friendlyApiError(error.status, error.message);
+        t.notice = friendlyApiError(error.status, error.message, !loggedIn);
         t.online = true;
         // Titolo automatico dopo il primo scambio riuscito (max ~6 parole dal
         // primo messaggio). Una sola volta: /rename (passo 4) lo cambia a mano.
@@ -1364,6 +1360,7 @@ function formatDuration(ms: number): string {
       ? {
           remaining: limit.remaining,
           total: limit.limit,
+          guest: !loggedIn,
           url: `${SITE.replace(/^https:\/\/(www\.)?/, "")}/agents/${agent}`,
         }
       : null;
@@ -1491,8 +1488,13 @@ function formatDuration(ms: number): string {
         {trialLine ? (
           <Box paddingX={1}>
             <Text color={theme.muted} wrap="truncate">
-              Prova gratuita: <Text color={trialLine.remaining > 0 ? theme.text : theme.error}>{trialLine.remaining} su {trialLine.total}</Text> messaggi
-              rimasti oggi   abbonati su <Text color={theme.accent}>{trialLine.url}</Text>
+              {trialLine.guest ? "Demo senza account: " : "Prova gratuita: "}
+              <Text color={trialLine.remaining > 0 ? theme.text : theme.error}>{trialLine.remaining} su {trialLine.total}</Text> messaggi
+              rimasti oggi   {trialLine.guest ? (
+                <>scrivi <Text color={theme.accent}>/login</Text> per la prova di 14 giorni</>
+              ) : (
+                <>abbonati su <Text color={theme.accent}>{trialLine.url}</Text></>
+              )}
             </Text>
           </Box>
         ) : null}

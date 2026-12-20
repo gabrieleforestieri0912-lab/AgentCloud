@@ -172,6 +172,16 @@ async function getValidUserToken() {
   return next.accessToken;
 }
 
+/**
+ * Header di autenticazione per le chiamate che il sito permette anche agli
+ * ospiti (run e limite): senza credenziali si va come ospite, con la demo
+ * giornaliera che il server conta per IP.
+ */
+async function optionalAuth(): Promise<Record<string, string>> {
+  if (!(process.env.AGENTCLOUD_TOKEN || "").trim() && !loadCredentials()) return {};
+  return { Authorization: `Bearer ${await getValidUserToken()}` };
+}
+
 export async function userRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = await getValidUserToken();
   const headers = new Headers(init.headers);
@@ -208,13 +218,13 @@ export async function streamAgent(
   onEvent: (event: Record<string, unknown>) => void,
   options: { approvalToken?: string; signal?: AbortSignal; ephemeral?: boolean } = {},
 ) {
-  const token = await getValidUserToken();
+  const auth = await optionalAuth();
   const body: Record<string, unknown> = { agentId, messages };
   if (options.approvalToken) body.approval = { token: options.approvalToken };
   if (options.ephemeral) body.ephemeral = true;
   const response = await fetch(`${baseUrl()}/api/agent/run`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Accept: "text/event-stream" },
+    headers: { ...auth, "Content-Type": "application/json", Accept: "text/event-stream" },
     body: JSON.stringify(body),
     signal: options.signal,
   });
@@ -256,11 +266,11 @@ export type AgentLimit =
   | { unlimited: false; used: number; remaining: number; limit: number; resetAt: string };
 
 export async function agentLimit(agentSlug: string): Promise<AgentLimit> {
-  const token = await getValidUserToken();
+  const auth = await optionalAuth();
   let response: Response;
   try {
     response = await fetch(`${baseUrl()}/api/agent/limit?agent=${encodeURIComponent(agentSlug)}`, {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+      headers: { ...auth, Accept: "application/json" },
     });
   } catch {
     throw new ApiError(0, "Rete non raggiungibile: controlla la connessione e riprova.");

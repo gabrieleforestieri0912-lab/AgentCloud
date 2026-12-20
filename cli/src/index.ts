@@ -9,7 +9,7 @@ import { clearCredentials, loadConfig, loadCredentials, saveConfig } from "./con
 import { loadChatSession, resumeHint, saveChatSession, type ChatSession } from "./sessions.js";
 import { localVersion, maybeNotifyUpdate, runUpdate } from "./update.js";
 import { browserLoginWithFallback, deviceLoginFlow } from "./auth/flows.js";
-import { printLoginHint, printWelcome } from "./welcome.js";
+import { printWelcome } from "./welcome.js";
 import { select } from "./tui/select.js";
 import { bold, brand, cyan, dim, green, hr, red, yellow } from "./ui.js";
 import { adminRequest, ApiError, loginUser, loginWithToken, streamAgent, userRequest, userWhoAmI, validateAccessToken } from "./api.js";
@@ -53,7 +53,8 @@ function printError(error: unknown): never {
   if (error instanceof ApiError) {
     console.error(`Errore ${error.status}: ${error.message}`);
     if (error.status === 401) console.error("Suggerimento: esegui `agentcloud login`.");
-    if (error.status === 402 || error.status === 429) console.error(`Gestisci il piano: ${SITE}/dashboard/subscriptions`);
+    if (error.status === 402 && !loadCredentials()) console.error("Con un account hai 14 giorni di prova gratuita: `agentcloud login`.");
+    else if (error.status === 402 || error.status === 429) console.error(`Gestisci il piano: ${SITE}/dashboard/subscriptions`);
   } else console.error(`Errore: ${error instanceof Error ? error.message : String(error)}`);
   process.exit(1);
 }
@@ -263,7 +264,7 @@ async function runWithApproval(
   return state.answer;
 }
 
-program.command("run").description("Esegui un prompt con un agente posseduto").argument("<agent-slug>").argument("<messaggio>").option("--yes", "Approva automaticamente le azioni che richiedono conferma").option("--json", "Risposta in JSON (per script e pipeline)").action(async (agent: string, message: string, options: { yes?: boolean; json?: boolean }) => {
+program.command("run").description("Fai una domanda a un agente (senza account: demo di 5 messaggi al giorno)").argument("<agent-slug>").argument("<messaggio>").option("--yes", "Approva automaticamente le azioni che richiedono conferma").option("--json", "Risposta in JSON (per script e pipeline)").action(async (agent: string, message: string, options: { yes?: boolean; json?: boolean }) => {
   try {
     const answer = await runWithApproval(agent, [{ role: "user", content: message }], { autoApprove: Boolean(options.yes) });
     if (options.json) {
@@ -282,14 +283,6 @@ program.command("run").description("Esegui un prompt con un agente posseduto").a
 });
 
 program.command("chat").description("Avvia una chat interattiva (l'agente si sceglie dentro la chat)").argument("[agent-slug]").option("--resume <codice>", "Riprendi una chat salvata in precedenza").action(async (agent: string | undefined, options: { resume?: string }) => {
-  // Senza login la chat non può partire: logo + istruzioni invece di un
-  // secco "non autenticato".
-  if (!loadCredentials()) {
-    printWelcome();
-    printLoginHint();
-    process.exit(1);
-  }
-
   // Senza slug si sceglie dentro la chat (picker con frecce). Senza
   // terminale interattivo non si può scegliere: serve lo slug esplicito.
   let slug = agent;
