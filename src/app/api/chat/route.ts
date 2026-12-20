@@ -7,6 +7,18 @@ import {
   filterToolsByGroups,
 } from "@/lib/agents/subagent-tools";
 import { BROWSER_TOOL_DEFINITIONS, buildBrowserContext } from "@/lib/agents/browser-tools";
+import {
+  SANDBOX_TOOL_DEFINITIONS,
+  buildSandboxContext,
+  executeSandboxTool,
+  isSandboxTool,
+} from "@/lib/agents/sandbox-tools";
+import { sandboxAccess, sandboxEnabled } from "@/lib/sandbox/access";
+import { isValidConversationId } from "@/lib/sandbox/naming";
+import { openSandbox } from "@/lib/sandbox/runtime";
+import { hasActiveSubscription } from "@/lib/sandbox/subscription";
+import { resolveIsAdmin } from "@/lib/admin-access";
+import type { Sandbox } from "@vercel/sandbox";
 import { buildPlatformSystemPrompt } from "@/lib/agents/platform-context";
 import { getLocale } from "@/lib/i18n/locale";
 import {
@@ -120,6 +132,9 @@ import {
  * Stream SSE: chunk `data: { type: "text", content }`, poi
  * `data: { type: "done" }` (oppure `type: "error"` in caso di errore).
  */
+// Con la sandbox l'AI può lavorare a lungo (più giri di comandi da 2 minuti).
+export const maxDuration = 300;
+
 export async function POST(req: Request) {
   try {
     const {
@@ -140,6 +155,8 @@ export async function POST(req: Request) {
       terminal,
       // La pagina sa orchestrare sotto-agenti (tool `spawn_subagent`).
       subagents,
+      // Sandbox della conversazione (chat web): `{ conversationId }`.
+      sandbox,
       // Questa richiesta È un sotto-agente: niente spawn, gruppi di tool ammessi.
       subagent,
       toolsAllowed,
@@ -205,6 +222,33 @@ export async function POST(req: Request) {
     const effectiveTenant = userId;
     // Sotto-agenti solo con un account (consumano crediti) e mai annidati.
     const subagentsOn = !isDemoSurface && subagents === true && !isSubagent && userId !== "anonymous";
+
+    // Sandbox (Vercel) della conversazione: solo chat web, abbonati attivi o
+    // admin, mai in Ghost/demo, mai sul desktop (lì c'è il terminale del PC).
+    const sandboxConversationId =
+      sandbox && typeof sandbox === "object" ? (sandbox as { conversationId?: unknown }).conversationId : undefined;
+    let sandboxOn = false;
+    if (
+      sandboxEnabled() &&
+      sessionUser &&
+      !terminalOn &&
+      !isSubagent &&
+      !agentId &&
+      isValidConversationId(sandboxConversationId)
+    ) {
+      const [isAdmin, activeSubscription] = await Promise.all([
+        resolveIsAdmin(sessionUser),
+        hasActiveSubscription(sessionUser.id),
+      ]);
+      sandboxOn = sandboxAccess({
+        enabled: true,
+        userId: sessionUser.id,
+        ephemeral: isEphemeral,
+        demo: isDemoSurface,
+        isAdmin,
+        activeSubscription,
+      }).allowed;
+    }
 
     // Modello dal registry degli agenti quando è indicato un agente. I client
     // possono inviare un nome modello (es. dalla config di un agente). Se non
@@ -486,6 +530,8 @@ export async function POST(req: Request) {
         if (browserContext) systemPrompt = `${systemPrompt}\n\n${browserContext}`;
         const terminalContext = buildTerminalContext(terminalOn);
         if (terminalContext) systemPrompt = `${systemPrompt}\n\n${terminalContext}`;
+        const sandboxContext = buildSandboxContext(sandboxOn);
+        if (sandboxContext) systemPrompt = `${systemPrompt}\n\n${sandboxContext}`;
         const subagentContext = buildSubagentContext(subagentsOn);
         if (subagentContext) systemPrompt = `${systemPrompt}\n\n${subagentContext}`;
         if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
@@ -530,7 +576,8 @@ export async function POST(req: Request) {
           // Con il menu "+" l'utente può accendere la ricerca web e
           // collegare un repository GitHub: in quel caso i tool corrispondenti
           // vengono esposti (le scritture sul repository chiedono conferma).
-          const MAX_TOOL_ITERATIONS = 3;
+          // Con la sandbox l'AI esegue, legge l'errore e corregge: servono più giri.
+          const MAX_TOOL_ITERATIONS = sandboxOn ? 12 : 3;
           let chatTools: LLMTool[] = [TOOL_DEFINITIONS.scrape_page].filter(Boolean);
           if (webSearch === true) {
             const webTool = TOOL_DEFINITIONS.web_search;
@@ -551,6 +598,24 @@ export async function POST(req: Request) {
           if (subagentsOn) {
             chatTools.push(...Object.values(SUBAGENT_TOOL_DEFINITIONS));
           }
+          if (sandboxOn) {
+            chatTools.push(...Object.values(SANDBOX_TOOL_DEFINITIONS));
+          }
+
+          // Sandbox aperta al primo strumento che la usa, una volta per richiesta.
+          let sandboxPromise: Promise<Sandbox> | null = null;
+          const runSandboxTool = (name: string, input: Record<string, unknown>) =>
+            executeSandboxTool(name, input, {
+              open: () => {
+                sandboxPromise ??= openSandbox(userId, sandboxConversationId as string);
+                sandboxPromise.catch(() => {
+                  sandboxPromise = null;
+                });
+                return sandboxPromise;
+              },
+              emit: send,
+              signal: req.signal,
+            });
           chatTools.push(...localMcp, ...remoteMcpTools);
           // Un sotto-agente può solo restringere i tool, mai aggiungerne.
           if (isSubagent) chatTools = filterToolsByGroups(chatTools, toolsAllowed);
@@ -612,7 +677,9 @@ export async function POST(req: Request) {
               needsConfirmation,
               execute: async (use) => {
                 const startedAt = Date.now();
-                const content = await executeTool(
+                const content = sandboxOn && isSandboxTool(use.name)
+                  ? await runSandboxTool(use.name, use.input as Record<string, unknown>)
+                  : await executeTool(
                   use.name,
                   use.input as Record<string, string>,
                   {
@@ -703,6 +770,30 @@ export async function POST(req: Request) {
 
             const results: LLMToolResult[] = [];
             for (const use of response.toolUses) {
+              // Strumenti della sandbox: girano su Vercel Sandbox, con un loro
+              // tetto di comandi al minuto per utente.
+              if (sandboxOn && isSandboxTool(use.name)) {
+                const startedAt = Date.now();
+                const limited =
+                  use.name === "sandbox_exec"
+                    ? await rateLimit("sandbox-exec", userId, { limit: 30, windowMs: RATE_LIMIT_WINDOWS.MINUTE_MS })
+                    : null;
+                const content =
+                  limited && !limited.allowed
+                    ? `Error: too many commands in a minute. Wait ${limited.retryAfterSeconds} seconds before the next one.`
+                    : await runSandboxTool(use.name, use.input as Record<string, unknown>);
+                results.push({ id: use.id, content });
+                tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
+                if (!isEphemeral) {
+                  logAudit("tool_exec", {
+                    tool: use.name,
+                    durationMs: Date.now() - startedAt,
+                    resultBytes: content.length,
+                    surface: "chat",
+                  });
+                }
+                continue;
+              }
               // Le letture di pagina costano banda e tempo di server: un tetto
               // per IP evita che la chat diventi un proxy per siti terzi. Superato
               // il tetto, il tool risponde con un messaggio e la chat va avanti.
