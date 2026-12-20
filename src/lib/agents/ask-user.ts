@@ -42,7 +42,7 @@ export type AskUserQuestion = {
 export const ASK_USER_TOOL: LLMTool = {
   name: ASK_USER_TOOL_NAME,
   description:
-    "Ask the user 1-4 multiple-choice questions when the answer depends on key facts about their business that you do not have (industry, customers, goals, budget, timeline, constraints). The chat shows a card with clickable options plus a free-text 'Other' field, and your turn ends: the user's answers arrive as their next message. Call it alone, as the last step of your reply.",
+    "Ask the user 1-4 multiple-choice questions when the answer depends on key facts about their business that you do not have (industry, customers, goals, budget, timeline, constraints). The chat shows a card with clickable options plus a free-text 'Other' field, and your turn ends: the user's answers arrive as their next message. Call it alone, as the last step of your reply. Write all texts in the user's language.",
   input_schema: {
     type: "object",
     properties: {
@@ -95,7 +95,7 @@ export const ASK_USER_DIRECTIVE = `Asking the user (ask_user tool):
 - Ask only what changes your answer. If you can give a useful answer with a sensible assumption, answer and state the assumption instead.
 - This is the one exception to "never end with only a question" in the Delivery rules: when the answer truly depends on those facts, a short sentence plus ask_user is a complete reply. Questions written as plain text still follow the Delivery rules.
 - One round of questions at most: once the user has answered (or answered in their own words), proceed with what you have and never ask the same thing again.
-- Write the questions in the user's language. Before the tool call write at most one short sentence on why you are asking; do not repeat the questions as text.
+- Write every header, question, option label and description in the language of your reply (the user's language), not in English unless the user writes in English. Before the tool call write at most one short sentence on why you are asking; do not repeat the questions as text.
 - Call ask_user alone, as your last action: other tools in the same step are not run.`;
 
 const OTHER_LABELS = new Set(["altro", "other", "otro", "andere", "anderes", "sonstiges", "autre"]);

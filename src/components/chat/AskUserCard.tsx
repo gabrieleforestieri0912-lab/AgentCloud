@@ -100,7 +100,7 @@ export default function AskUserCard({ questions, answers, interactive, copy, onS
           </h3>
           {editable && <p className="mt-0.5 text-xs text-[var(--ink-muted)]">{copy.hint}</p>}
         </div>
-        {questions.length > 1 && (
+        {editable && questions.length > 1 && (
           <span className="shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-faint)]">
             {t(copy.progress, { done: String(doneCount), total: String(questions.length) })}
           </span>
