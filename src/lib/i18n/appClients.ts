@@ -58,6 +58,9 @@ export type ClientReleaseCopy = {
   downloadTitle: string;
   downloadNote: string;
   labels: Record<DownloadKey, string>;
+  /** Windows non firmato: come superare l'avviso di SmartScreen. */
+  unsignedWinTitle: string;
+  unsignedWinText: string;
   allFiles: string;
   ctaLabel: string;
 };
@@ -198,7 +201,7 @@ const desktopIt: ClientPageContent = {
   available: false,
   statusLabel: "In arrivo",
   statusNote:
-    "In sviluppo: finché la build non è firmata non pubblichiamo nessun download. Intanto tutto il resto lo usi già dal sito, con lo stesso account.",
+    "Il download comparirà qui appena pubblicato. Intanto tutto il resto lo usi già dal sito, con lo stesso account.",
   backLabel: "App ed estensioni",
   release: {
     statusLabel: "Disponibile",
@@ -214,6 +217,9 @@ const desktopIt: ClientPageContent = {
       "linux-AppImage": "Linux (.AppImage)",
       "linux-deb": "Linux (.deb, Ubuntu e Debian)",
     },
+    unsignedWinTitle: "Se Windows mostra «Windows ha protetto il PC»",
+    unsignedWinText:
+      "L'app non è ancora firmata con un certificato, quindi Windows avvisa al primo avvio. Clicca «Ulteriori informazioni» e poi «Esegui comunque»: succede solo la prima volta.",
     allFiles: "Tutte le versioni su GitHub",
     ctaLabel: "Crea un account",
   },  comparison: {
@@ -251,7 +257,7 @@ const desktopIt: ClientPageContent = {
     note: "Non devi scegliere: sito e app funzionano insieme, con lo stesso account.",
   },
   installTitle: "Come si installerà",
-  installNote: "Con un download ufficiale da questa pagina, appena la build sarà firmata.",
+  installNote: "Con un download ufficiale da questa pagina.",
   installSteps: [
     { label: "Scarica il pacchetto per il tuo sistema", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
@@ -392,7 +398,7 @@ const desktopEn: ClientPageContent = {
   available: false,
   statusLabel: "Coming soon",
   statusNote:
-    "In development: we won't publish any download until the build is signed. Meanwhile you can already use everything else on the website, with the same account.",
+    "The download will appear here as soon as it's published. Meanwhile you can already use everything else on the website, with the same account.",
   backLabel: "Apps & extensions",
   release: {
     statusLabel: "Available",
@@ -408,6 +414,9 @@ const desktopEn: ClientPageContent = {
       "linux-AppImage": "Linux (.AppImage)",
       "linux-deb": "Linux (.deb, Ubuntu and Debian)",
     },
+    unsignedWinTitle: "If Windows shows \"Windows protected your PC\"",
+    unsignedWinText:
+      "The app isn't signed with a certificate yet, so Windows warns you the first time. Click \"More info\", then \"Run anyway\": it only happens once.",
     allFiles: "All versions on GitHub",
     ctaLabel: "Create an account",
   },  comparison: {
@@ -445,7 +454,7 @@ const desktopEn: ClientPageContent = {
     note: "You don't have to choose: the website and the app work together, with the same account.",
   },
   installTitle: "How it will install",
-  installNote: "With an official download from this page, as soon as the build is signed.",
+  installNote: "With an official download from this page.",
   installSteps: [
     { label: "Download the package for your system", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
@@ -586,7 +595,7 @@ const desktopEs: ClientPageContent = {
   available: false,
   statusLabel: "Próximamente",
   statusNote:
-    "En desarrollo: no publicaremos ninguna descarga hasta que la versión esté firmada. Mientras tanto, todo lo demás ya lo usas desde la web, con la misma cuenta.",
+    "La descarga aparecerá aquí en cuanto esté publicada. Mientras tanto, todo lo demás ya lo usas desde la web, con la misma cuenta.",
   backLabel: "Apps y extensiones",
   release: {
     statusLabel: "Disponible",
@@ -602,6 +611,9 @@ const desktopEs: ClientPageContent = {
       "linux-AppImage": "Linux (.AppImage)",
       "linux-deb": "Linux (.deb, Ubuntu y Debian)",
     },
+    unsignedWinTitle: "Si Windows muestra «Windows protegió su PC»",
+    unsignedWinText:
+      "La app aún no está firmada con un certificado, por eso Windows avisa la primera vez. Haz clic en «Más información» y luego en «Ejecutar de todas formas»: solo ocurre una vez.",
     allFiles: "Todas las versiones en GitHub",
     ctaLabel: "Crea una cuenta",
   },  comparison: {
@@ -639,7 +651,7 @@ const desktopEs: ClientPageContent = {
     note: "No tienes que elegir: la web y la app funcionan juntas, con la misma cuenta.",
   },
   installTitle: "Cómo se instalará",
-  installNote: "Con una descarga oficial desde esta página, en cuanto la versión esté firmada.",
+  installNote: "Con una descarga oficial desde esta página.",
   installSteps: [
     { label: "Descarga el paquete para tu sistema", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
@@ -780,7 +792,7 @@ const desktopDe: ClientPageContent = {
   available: false,
   statusLabel: "Demnächst",
   statusNote:
-    "In Entwicklung: Solange der Build nicht signiert ist, veröffentlichen wir keinen Download. Alles andere nutzt du schon jetzt auf der Website, mit demselben Konto.",
+    "Der Download erscheint hier, sobald er veröffentlicht ist. Alles andere nutzt du schon jetzt auf der Website, mit demselben Konto.",
   backLabel: "Apps & Erweiterungen",
   release: {
     statusLabel: "Verfügbar",
@@ -796,6 +808,9 @@ const desktopDe: ClientPageContent = {
       "linux-AppImage": "Linux (.AppImage)",
       "linux-deb": "Linux (.deb, Ubuntu und Debian)",
     },
+    unsignedWinTitle: "Wenn Windows „Der Computer wurde durch Windows geschützt“ anzeigt",
+    unsignedWinText:
+      "Die App ist noch nicht mit einem Zertifikat signiert, deshalb warnt Windows beim ersten Start. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“: Das passiert nur einmal.",
     allFiles: "Alle Versionen auf GitHub",
     ctaLabel: "Konto erstellen",
   },  comparison: {
@@ -833,7 +848,7 @@ const desktopDe: ClientPageContent = {
     note: "Du musst dich nicht entscheiden: Website und App arbeiten zusammen, mit demselben Konto.",
   },
   installTitle: "So wird sie installiert",
-  installNote: "Mit einem offiziellen Download auf dieser Seite, sobald der Build signiert ist.",
+  installNote: "Mit einem offiziellen Download auf dieser Seite.",
   installSteps: [
     { label: "Lade das Paket für dein System herunter", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },
@@ -974,7 +989,7 @@ const desktopFr: ClientPageContent = {
   available: false,
   statusLabel: "Bientôt",
   statusNote:
-    "En développement : aucun téléchargement ne sera publié tant que la version n'est pas signée. En attendant, tout le reste fonctionne déjà sur le site, avec le même compte.",
+    "Le téléchargement apparaîtra ici dès sa publication. En attendant, tout le reste fonctionne déjà sur le site, avec le même compte.",
   backLabel: "Apps et extensions",
   release: {
     statusLabel: "Disponible",
@@ -990,6 +1005,9 @@ const desktopFr: ClientPageContent = {
       "linux-AppImage": "Linux (.AppImage)",
       "linux-deb": "Linux (.deb, Ubuntu et Debian)",
     },
+    unsignedWinTitle: "Si Windows affiche « Windows a protégé votre ordinateur »",
+    unsignedWinText:
+      "L'application n'est pas encore signée avec un certificat, donc Windows prévient au premier lancement. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même » : cela n'arrive qu'une fois.",
     allFiles: "Toutes les versions sur GitHub",
     ctaLabel: "Créer un compte",
   },  comparison: {
@@ -1027,7 +1045,7 @@ const desktopFr: ClientPageContent = {
     note: "Pas besoin de choisir : le site et l'application fonctionnent ensemble, avec le même compte.",
   },
   installTitle: "Comment elle s'installera",
-  installNote: "Avec un téléchargement officiel depuis cette page, dès que la version sera signée.",
+  installNote: "Avec un téléchargement officiel depuis cette page.",
   installSteps: [
     { label: "Téléchargez le paquet pour votre système", code: "macOS — .dmg" },
     { label: "Windows", code: "Windows — .exe" },

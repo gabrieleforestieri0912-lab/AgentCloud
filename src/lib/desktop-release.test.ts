@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickDesktopRelease } from "./desktop-release";
+import { parseSignedPlatforms, pickDesktopRelease } from "./desktop-release";
 
 const asset = (name: string) => ({ name, browser_download_url: `https://example.test/${name}`, size: 100 });
 
@@ -43,5 +43,21 @@ describe("pickDesktopRelease", () => {
 
   it("i file di un'altra versione non contano", () => {
     expect(pickDesktopRelease([{ tag_name: "desktop-v0.5.0", assets: [asset("AgentCloud-0.4.0-win-x64.exe")] }])).toBeNull();
+  });
+});
+
+describe("parseSignedPlatforms", () => {
+  it("legge la riga signed delle note", () => {
+    expect(parseSignedPlatforms("App desktop di AgentCloud 0.5.0.\n\nsigned: mac,win")).toEqual(["mac", "win"]);
+    expect(parseSignedPlatforms("signed: none")).toEqual([]);
+    expect(parseSignedPlatforms("note senza riga")).toEqual([]);
+    expect(parseSignedPlatforms(null)).toEqual([]);
+  });
+
+  it("la release riporta i sistemi firmati", () => {
+    const r = pickDesktopRelease([
+      { tag_name: "desktop-v0.5.0", body: "x\n\nsigned: mac", assets: [{ name: "AgentCloud-0.5.0-win-x64.exe", browser_download_url: "https://e.test/a.exe", size: 1 }] },
+    ]);
+    expect(r?.signed).toEqual(["mac"]);
   });
 });

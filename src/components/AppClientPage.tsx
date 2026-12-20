@@ -48,8 +48,15 @@ export default function AppClientPage({
  const Icon = ICONS[slug];
  const published = release && content.release ? { release, copy: content.release } : null;
  const available = content.available || Boolean(published);
- // macOS e Windows escono solo firmati (vedi desktop-release.yml).
- const hasSigned = Boolean(published?.release.assets.some((a) => a.platform !== "linux"));
+ // Firma: la release dice quali sistemi sono firmati (desktop-release.yml).
+ // La frase "è firmata" solo se lo sono tutti i file macOS e Windows; un
+ // Windows non firmato porta le istruzioni per l'avviso di SmartScreen.
+ const signedPlatforms = new Set(published?.release.signed ?? []);
+ const nativeAssets = published?.release.assets.filter((a) => a.platform !== "linux") ?? [];
+ const hasSigned = nativeAssets.length > 0 && nativeAssets.every((a) => signedPlatforms.has(a.platform));
+ const unsignedWindows = Boolean(
+ published?.release.assets.some((a) => a.platform === "win") && !signedPlatforms.has("win"),
+ );
  const statusLabel = published ? published.copy.statusLabel : content.statusLabel;
  const statusNote = published
  ? [published.copy.statusNote.replace("{version}", published.release.version), hasSigned ? published.copy.signedNote : ""]
@@ -134,6 +141,12 @@ export default function AppClientPage({
  );
  })}
  </ul>
+ {unsignedWindows && (
+ <div className="mt-4 rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm">
+ <p className="font-semibold text-[var(--ink)]">{published.copy.unsignedWinTitle}</p>
+ <p className="mt-1 leading-6 text-[var(--ink-muted)]">{published.copy.unsignedWinText}</p>
+ </div>
+ )}
  {published.release.pageUrl && (
  <a
  href={published.release.pageUrl}

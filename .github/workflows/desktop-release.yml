@@ -4,10 +4,14 @@ name: desktop-release
 # /desktop del sito. Parte con un tag `desktop-v<versione>` (es. desktop-v0.5.0)
 # uguale alla versione di desktop/package.json.
 #
-# Regola: niente download non firmati su macOS e Windows. Ogni sistema viene
-# pubblicato solo se i suoi secret di firma esistono (Settings → Secrets →
-# Actions, vedi docs/desktop-release.md); Linux non si firma e parte sempre.
-# Se nessun sistema è pronto, la release non viene creata.
+# Regole di firma (Settings → Secrets → Actions, vedi docs/desktop-release.md):
+# - macOS esce solo firmato e notarizzato: senza i suoi secret viene saltato,
+#   perché un'app non firmata su macOS si apre solo con un comando a mano.
+# - Windows esce sempre: firmato se i suoi secret ci sono, altrimenti senza
+#   firma (Windows mostra un avviso, spiegato sulla pagina /desktop).
+# - Linux non si firma e parte sempre.
+# Le note della release dicono quali sistemi sono firmati (riga `signed:`),
+# e la pagina /desktop le legge per mostrare l'avviso giusto.
 on:
   push:
     tags: ["desktop-v*"]
@@ -63,8 +67,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Firma pronta per questo sistema? Senza, il sistema viene saltato (non
-      # si pubblica mai un'app non firmata per macOS o Windows).
+      # Firma pronta per questo sistema? macOS senza firma viene saltato;
+      # Windows senza firma esce lo stesso (signed=false nelle note).
       - id: signing
         run: |
           missing=""
@@ -72,12 +76,20 @@ jobs:
             mac) for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do [ -n "${!v}" ] || missing="$missing $v"; done ;;
             win) for v in WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; do [ -n "${!v}" ] || missing="$missing $v"; done ;;
           esac
-          if [ -n "$missing" ]; then
-            echo "::warning::${{ matrix.platform }} saltato: mancano i secret di firma:$missing"
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
+          signed=true
+          [ -z "$missing" ] || signed=false
+          [ "${{ matrix.platform }}" = linux ] && signed=false
+          ready=true
+          if [ "${{ matrix.platform }}" = mac ] && [ -n "$missing" ]; then
+            echo "::warning::mac saltato: mancano i secret di firma:$missing"
+            ready=false
+          elif [ "${{ matrix.platform }}" = win ] && [ -n "$missing" ]; then
+            echo "::warning::win pubblicato senza firma: mancano i secret:$missing"
           fi
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/signed"
+          [ "$ready" = true ] && [ "$signed" = true ] && echo "${{ matrix.platform }}" > "$RUNNER_TEMP/signed/${{ matrix.platform }}"
+          true
 
       - if: steps.signing.outputs.ready == 'true'
         uses: actions/setup-node@v4
@@ -111,6 +123,13 @@ jobs:
             desktop/dist/AgentCloud-*.AppImage
             desktop/dist/AgentCloud-*.deb
           if-no-files-found: error
+      # Quali sistemi sono firmati: raccolti dal job di pubblicazione.
+      - if: steps.signing.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-${{ matrix.platform }}
+          path: ${{ runner.temp }}/signed
+          if-no-files-found: ignore
 
   release:
     name: publish release
@@ -125,6 +144,13 @@ jobs:
           pattern: release-*
           path: files
           merge-multiple: true
+      # Nessun sistema firmato = nessun artifact: non è un errore.
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: signed-*
+          path: signed
+          merge-multiple: true
       - shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,7 +163,13 @@ jobs:
             exit 1
           fi
           ls -la files
+          signed="$(ls signed 2>/dev/null | sort | paste -sd, -)"
+          echo "Sistemi firmati: ${signed:-nessuno}"
+          # La riga `signed:` la legge il sito (lib/desktop-release.ts).
+          notes="App desktop di AgentCloud $VERSION. Scaricala da https://www.agentcloud.agency/desktop
+
+          signed: ${signed:-none}"
           gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
             --repo "$GITHUB_REPOSITORY" \
             --title "AgentCloud Desktop $VERSION" \
-            --notes "App desktop di AgentCloud $VERSION. Scaricala da https://www.agentcloud.agency/desktop"
+            --notes "$notes"

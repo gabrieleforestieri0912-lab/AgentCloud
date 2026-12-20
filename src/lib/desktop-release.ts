@@ -24,7 +24,19 @@ export type DesktopRelease = {
   pageUrl: string;
   publishedAt: string | null;
   assets: DesktopAsset[];
+  /** Sistemi firmati, dalla riga `signed:` delle note (vedi desktop-release.yml). */
+  signed: DesktopPlatform[];
 };
+
+/** Puro: la riga `signed: mac,win` (o `none`) delle note della release. */
+export function parseSignedPlatforms(body: string | null | undefined): DesktopPlatform[] {
+  const m = /^signed:\s*(.+)$/m.exec(body ?? "");
+  if (!m) return [];
+  return m[1]
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is DesktopPlatform => s === "mac" || s === "win" || s === "linux");
+}
 
 const REPO = process.env.DESKTOP_RELEASES_REPO || "gabrieleforestieri0912-lab/AgentCloud";
 // Su Linux electron-builder scrive l'architettura alla maniera del formato:
@@ -38,6 +50,7 @@ type GitHubRelease = {
   prerelease?: boolean;
   html_url?: string;
   published_at?: string | null;
+  body?: string | null;
   assets?: { name?: string; browser_download_url?: string; size?: number }[];
 };
 
@@ -65,7 +78,13 @@ export function pickDesktopRelease(releases: GitHubRelease[]): DesktopRelease | 
         KIND_ORDER.indexOf(x.kind) - KIND_ORDER.indexOf(y.kind) ||
         (x.arch === "arm64" ? -1 : y.arch === "arm64" ? 1 : 0),
     );
-    return { version, pageUrl: r.html_url ?? "", publishedAt: r.published_at ?? null, assets };
+    return {
+      version,
+      pageUrl: r.html_url ?? "",
+      publishedAt: r.published_at ?? null,
+      assets,
+      signed: parseSignedPlatforms(r.body),
+    };
   }
   return null;
 }
