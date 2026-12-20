@@ -32,6 +32,7 @@ import {
  Search,
  X,
  PanelRight,
+ PanelRightDashed,
 } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
@@ -173,7 +174,9 @@ import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
 import WorkspacePanel, { type WorkspaceTab } from "./chat/workspace/WorkspacePanel";
-import { useSandboxChanges } from "./chat/workspace/ChangesView";
+import { changeTotals, useSandboxChanges } from "./chat/workspace/ChangesView";
+import SummarySidebar from "./chat/workspace/SummarySidebar";
+import { SUMMARY_OPEN_KEY } from "./chat/workspace/summary-sections";
 import { useWorkspaceShortcuts } from "./chat/workspace/shortcuts";
 import ApprovalCard from "./chat/workspace/ApprovalCard";
 import { onDesktopApproval, subagentExecutor } from "@/lib/workspace/subagents";
@@ -1102,6 +1105,26 @@ export default function ChatInterface({
  () => ({ status: sandboxStatus, changes: sandboxChangesData.changes, changesState: sandboxChangesData.state }),
  [sandboxStatus, sandboxChangesData.changes, sandboxChangesData.state],
  );
+ // Barra Riepilogo (solo schermi larghi): aperta/chiusa, ricordata nel browser.
+ const [summaryOpen, setSummaryOpen] = useState(false);
+ useEffect(() => {
+ try {
+ // eslint-disable-next-line react-hooks/set-state-in-effect
+ setSummaryOpen(window.localStorage.getItem(SUMMARY_OPEN_KEY) === "1");
+ } catch {
+ // archiviazione negata: resta chiusa
+ }
+ }, []);
+ const toggleSummary = useCallback(() => {
+ setSummaryOpen((open) => {
+ try {
+ window.localStorage.setItem(SUMMARY_OPEN_KEY, open ? "0" : "1");
+ } catch {
+ // archiviazione negata
+ }
+ return !open;
+ });
+ }, []);
  /** Chat laterale dal launcher: senza citazione, con l'ultima risposta come contesto. */
  const openSideChatFromLauncher = useCallback(() => {
  const lastAnswer = [...messages].reverse().find((m) => m.role === "assistant")?.content ?? "";
@@ -3800,6 +3823,20 @@ export default function ChatInterface({
  <PanelRight size={15} />
  </button>
  )}
+ {workspaceAvailable && (
+ <button
+ type="button"
+ onClick={toggleSummary}
+ aria-label={toolsCopy.summary.toggle}
+ aria-pressed={summaryOpen}
+ title={toolsCopy.summary.toggle}
+ className={`touch-target hidden h-8 w-8 items-center justify-center rounded-full transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] lg:flex ${
+ summaryOpen ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)]"
+ }`}
+ >
+ <PanelRightDashed size={15} />
+ </button>
+ )}
  <button
  type="button"
  onClick={() => setSettingsOpen(true)}
@@ -4355,6 +4392,17 @@ export default function ChatInterface({
  agentRunning={isTyping}
  onClose={() => setWorkspaceOpen(false)}
  onStopAgent={() => activeId && stopStreaming(activeId)}
+ />
+ )}
+ {summaryOpen && workspaceAvailable && (
+ <SummarySidebar
+ copy={toolsCopy}
+ conversationId={activeId}
+ isAuthenticated={isAuthenticated}
+ sandboxStatus={sandboxStatus}
+ totals={changeTotals(workspaceSandbox.changes, latestAssistantFileChanges)}
+ folder={activeLocalFolder}
+ onOpenPanel={openWorkspace}
  />
  )}
  <AnimatePresence>
