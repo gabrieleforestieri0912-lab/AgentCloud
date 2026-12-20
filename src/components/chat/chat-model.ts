@@ -8,6 +8,7 @@
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import type { AgentStep } from "@/lib/agent-activity";
 import type { ChatFileRecord } from "@/lib/chat-files";
+import type { ContextSnapshot } from "@/lib/llm/context-window";
 
 export type LocalMessage = {
  id: string;
@@ -29,7 +30,12 @@ export type LocalMessage = {
  agentName?: string;
  // Divisore di sistema dentro la stessa conversazione (es. cambio agente):
  // non va mai inviato alle API, solo renderizzato come avviso visivo.
- systemKind?: "agent-switch";
+ systemKind?: "agent-switch" | "compact";
+ // Divisore di compattazione: riepilogo dei messaggi sopra di lui, che da
+ // qui in poi l'AI riceve al posto loro (vedi context-compaction.ts).
+ summary?: string;
+ // Quanti messaggi il riepilogo sostituisce.
+ compactedCount?: number;
  // Cambio agente: da dove si proviene (per il testo "da X a Y").
  switchFromSlug?: string;
   // Connettore che richiede riautenticazione (token OAuth scaduto/revocato):
@@ -64,6 +70,9 @@ export type LocalConversation = {
  // memoria. NON viene mai scritta in localStorage, non viene inviata al
  // backend per essere conservata e non genera notifiche né log.
  ephemeral?: boolean;
+ // Ultima misura del contesto fisso mandata dal server (finestra del
+ // modello, prompt di sistema, strumenti): serve alla stima del contesto.
+ context?: ContextSnapshot;
 };
 
 /**
