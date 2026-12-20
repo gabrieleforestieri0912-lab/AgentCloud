@@ -2,7 +2,8 @@ name: cli
 
 # La CLI deve funzionare identica su Linux, macOS e Windows: build TypeScript
 # + smoke test (--help e --version) su tutti e tre, con le Node supportate
-# (engines: >=18). Gira solo quando cambia qualcosa sotto cli/.
+# (engines: >=20). Se la versione in cli/package.json non è ancora su npm,
+# dopo i test su main la pubblica (serve il secret NPM_TOKEN nel repo). Gira solo quando cambia qualcosa sotto cli/.
 on:
   push:
     branches: [main]
@@ -18,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        node: [18, 20, 22]
+        node: [20, 22]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -38,3 +39,32 @@ jobs:
       # Lo script di installazione macOS/Linux deve almeno essere sintatticamente valido (POSIX sh).
       - run: sh -n install.sh
         if: runner.os != 'Windows'
+
+  publish:
+    needs: build-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # provenance npm
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Pubblica se la versione è nuova
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "agentcloud-cli@$VERSION" version >/dev/null 2>&1; then
+            echo "agentcloud-cli@$VERSION è già su npm, niente da pubblicare"; exit 0
+          fi
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::Manca il secret NPM_TOKEN: aggiungilo in Settings > Secrets and variables > Actions"; exit 1
+          fi
+          npm ci && npm run build && npm publish --provenance
