@@ -281,6 +281,33 @@ class AgentCloudClient {
     );
   }
 
+  /// Provider collegati (GET /api/integrations/status, righe con
+  /// `status: connected`). Vuoto se non loggato o in errore: la griglia
+  /// mostra tutto "da collegare" invece di bloccarsi.
+  Future<Set<String>> fetchConnectedProviders() async {
+    final token = await getToken();
+    if (token == null || token.isEmpty) return {};
+    try {
+      final res = await http.get(
+        Uri.parse('$baseUrl/api/integrations/status'),
+        headers: _headers(token),
+      );
+      if (res.statusCode < 200 || res.statusCode >= 300) return {};
+      return connectedProvidersFrom(jsonDecode(res.body));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  static Set<String> connectedProvidersFrom(Object? json) {
+    final providers = json is Map ? json['providers'] : null;
+    if (providers is! List) return {};
+    return {
+      for (final p in providers.whereType<Map>())
+        if (p['status'] == 'connected' && p['provider'] is String) p['provider'] as String,
+    };
+  }
+
   /// Agenti posseduti dall'utente (GET /api/user/owned, stesso contratto usato
   /// dal web per badge "Acquistato"/"Apri in chat"). Empty quando non loggato.
   Future<List<String>> fetchOwnedAgents() async {

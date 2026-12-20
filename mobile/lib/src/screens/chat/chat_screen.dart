@@ -3,12 +3,18 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../theme/theme.dart';
 import '../../api/agentcloud_client.dart';
 import '../../chat/chat_files.dart';
+import '../../models/agent.dart';
 import '../../models/github_repo.dart';
+import '../../models/integration.dart';
+import '../../services/cart_service.dart';
+import '../../services/integrations_service.dart';
+import '../cart/cart_screen.dart';
 import '../../services/github_repo_service.dart';
 import '../../services/conversation_service.dart';
 import '../../widgets/surface_3d.dart';
@@ -294,7 +300,32 @@ class _ChatScreenState extends State<ChatScreen> {
       // La connessione OAuth si completa nel browser: banner con deep-link,
       // come la card inline della chat web.
       setState(() => _pendingProvider = event['provider'] as String);
+    } else if (type == 'cart_updated' && event['agent_slug'] is String) {
+      // L'agente ha già messo l'agente nel carrello server: qui solo badge e avviso.
+      final slug = event['agent_slug'] as String;
+      context.read<CartService>().add(slug, syncServer: false);
+      _notice(
+        '${Agent.bySlug(slug)?.name ?? slug} aggiunto al carrello',
+        action: SnackBarAction(
+          label: 'Vedi',
+          onPressed: () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const CartScreen())),
+        ),
+      );
+    } else if (type == 'integration_disconnected' && event['provider'] is String) {
+      final provider = event['provider'] as String;
+      context.read<IntegrationsService>().markDisconnected(provider);
+      final name = Integration.all
+          .where((i) => i.provider == provider)
+          .map((i) => i.name)
+          .firstOrNull;
+      _notice('${name ?? provider} scollegato');
     }
+  }
+
+  void _notice(String text, {SnackBarAction? action}) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(text), action: action));
   }
 
   /// Approva il tool in attesa e riprende la run con il token firmato.

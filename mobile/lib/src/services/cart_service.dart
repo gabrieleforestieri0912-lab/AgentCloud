@@ -12,12 +12,13 @@ class CartService extends ChangeNotifier {
   String get totalDisplay => '€${(totalCents / 100).toStringAsFixed(2)}';
   bool get isEmpty => _items.isEmpty;
 
-  void add(String slug) {
+  /// `syncServer: false` quando l'agente in chat l'ha già aggiunto al server.
+  void add(String slug, {bool syncServer = true}) {
     if (_items.any((it) => it.agentSlug == slug)) return;
     _items.add(CartItem(agentSlug: slug));
     notifyListeners();
     // Best effort: il carrello server è quello che il checkout web legge.
-    _client.addToCart(slug);
+    if (syncServer) _client.addToCart(slug);
   }
 
   void remove(String slug) {

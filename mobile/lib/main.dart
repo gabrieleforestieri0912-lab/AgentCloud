@@ -8,6 +8,7 @@ import 'src/theme/theme.dart';
 import 'src/config/app_config.dart';
 import 'src/services/auth_service.dart';
 import 'src/services/cart_service.dart';
+import 'src/services/integrations_service.dart';
 import 'src/providers/auth_provider.dart';
 import 'src/screens/splash_screen.dart';
 
@@ -34,6 +35,7 @@ class AgentCloudApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CartService()),
+        ChangeNotifierProvider(create: (_) => IntegrationsService()),
         ChangeNotifierProvider(create: (_) => AuthProvider(AuthService())),
       ],
       child: MaterialApp(
