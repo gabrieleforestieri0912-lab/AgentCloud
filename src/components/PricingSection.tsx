@@ -282,6 +282,9 @@ export function PricingPlans({
                 </button>
               ) : (
                 <Link
+                  // Niente precaricamento: il link di un piano crea una sessione di
+                  // pagamento Stripe, e il prefetch ne aprirebbe una per ogni visita.
+                  prefetch={plan.billingPlanId ? false : undefined}
                   href={
                     plan.billingPlanId && annual
                       ? `${plan.ctaHref}&interval=year`
@@ -454,6 +457,7 @@ export function PricingPlans({
                       </button>
                     ) : (
                       <Link
+                        prefetch={plan.billingPlanId ? false : undefined}
                         href={plan.billingPlanId && annual ? `${plan.ctaHref}&interval=year` : plan.ctaHref}
                         className={`mt-3 inline-flex w-full items-center justify-center rounded-full px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                           plan.highlighted
