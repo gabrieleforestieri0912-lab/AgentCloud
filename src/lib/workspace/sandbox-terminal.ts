@@ -101,8 +101,36 @@ function publish(next: TerminalState): void {
 let pending: TerminalState | null = null;
 let frame = 0;
 
+/**
+ * Chi controlla i comandi rimasti "in background" (lo registra
+ * sandbox-client): senza, un server spento o un comando finito resterebbe
+ * segnato come acceso per sempre.
+ */
+let backgroundWatcher: ((conversationId: string) => void) | null = null;
+
+export function setBackgroundWatcher(fn: (conversationId: string) => void): void {
+  backgroundWatcher = fn;
+}
+
+/** Comandi ancora segnati "in background" in una conversazione. */
+export function backgroundCommands(conversationId: string): TerminalCommand[] {
+  return ((pending ?? state)[conversationId] ?? []).filter((c) => c.status === "background");
+}
+
+/**
+ * Comando scritto nel Terminale: una `&` finale (come in bash) lo lancia in
+ * background, per server e processi che restano accesi oltre i 2 minuti.
+ */
+export function parseUserCommand(raw: string): { command: string; background: boolean } {
+  const trimmed = raw.trim();
+  const match = /^([\s\S]*[^&])\s*&$/.exec(trimmed);
+  if (match && match[1].trim()) return { command: match[1].trim(), background: true };
+  return { command: trimmed, background: false };
+}
+
 export function pushSandboxEvent(conversationId: string, e: SandboxEvent): void {
   pending = applySandboxEvent(pending ?? state, conversationId, e);
+  if (e.type === "sandbox_command" && e.status === "background") backgroundWatcher?.(conversationId);
   if (typeof requestAnimationFrame !== "function") {
     publish(pending);
     pending = null;

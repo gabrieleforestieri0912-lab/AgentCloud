@@ -35,6 +35,46 @@ export function isSandboxTool(name: string): name is SandboxToolName {
 
 const PATH = { type: "string", description: `Path relative to ${WORKSPACE_DIR} (e.g. "src/app.py").` };
 
+/** Quanto di un file arriva all'AI per lettura: il resto si chiede con offset. */
+export const MODEL_READ_LINES = 400;
+export const MODEL_READ_CHARS = 24_000;
+
+/**
+ * La parte di file da mandare all'AI: righe numerate da `offset`, al massimo
+ * `limit` righe e MODEL_READ_CHARS caratteri, con l'indicazione di come
+ * continuare. Così un file grande non riempie il contesto a ogni lettura.
+ */
+export function fileSliceForModel(
+  path: string,
+  content: string,
+  opts: { offset?: unknown; limit?: unknown; truncatedAtSource?: boolean },
+): string {
+  const lines = content.split("\n");
+  if (lines.length > 1 && lines[lines.length - 1] === "") lines.pop();
+  const total = lines.length;
+  const start = Math.max(1, Math.floor(typeof opts.offset === "number" ? opts.offset : 1));
+  const max = Math.min(MODEL_READ_LINES, Math.max(1, Math.floor(typeof opts.limit === "number" ? opts.limit : MODEL_READ_LINES)));
+  if (total === 0 || (total === 1 && lines[0] === "")) return `${path} is empty.`;
+  if (start > total) return `${path} has ${total} lines: offset ${start} is past the end.`;
+
+  const out: string[] = [];
+  let chars = 0;
+  let end = start - 1;
+  for (let i = start - 1; i < total && out.length < max; i++) {
+    const line = `${i + 1}\t${lines[i]}`;
+    if (chars + line.length > MODEL_READ_CHARS && out.length > 0) break;
+    out.push(line.length > MODEL_READ_CHARS ? `${line.slice(0, MODEL_READ_CHARS)}…` : line);
+    chars += line.length + 1;
+    end = i + 1;
+  }
+  const more = end < total
+    ? `\n…(lines ${start}-${end} of ${total}${opts.truncatedAtSource ? "+, file larger than 200 KB" : ""}; continue with offset ${end + 1})`
+    : opts.truncatedAtSource
+      ? "\n…(file larger than 200 KB: the rest is not readable with this tool, use sandbox_exec with head/tail/grep)"
+      : "";
+  return out.join("\n") + more;
+}
+
 export const SANDBOX_TOOL_DEFINITIONS: Record<SandboxToolName, LLMTool> = {
   sandbox_exec: {
     name: "sandbox_exec",
@@ -75,8 +115,16 @@ export const SANDBOX_TOOL_DEFINITIONS: Record<SandboxToolName, LLMTool> = {
   },
   sandbox_read_file: {
     name: "sandbox_read_file",
-    description: "Read a text file from the sandbox workspace (first 200 KB).",
-    input_schema: { type: "object", properties: { path: PATH }, required: ["path"] },
+    description: `Read part of a text file from the sandbox workspace: up to ${MODEL_READ_LINES} lines (about ${Math.round(MODEL_READ_CHARS / 1000)} KB) per call, with line numbers. For a long file read only the part you need, then continue with offset.`,
+    input_schema: {
+      type: "object",
+      properties: {
+        path: PATH,
+        offset: { type: "integer", description: "First line to read, starting at 1 (default 1)." },
+        limit: { type: "integer", description: `How many lines, 1-${MODEL_READ_LINES} (default ${MODEL_READ_LINES}).` },
+      },
+      required: ["path"],
+    },
   },
   sandbox_list_files: {
     name: "sandbox_list_files",
@@ -159,7 +207,11 @@ export async function executeSandboxTool(
         const sb = await ctx.open();
         const f = await readTextFile(sb, path);
         if (f.binary) return `${path} is a binary file.`;
-        return f.truncated ? `${f.content}\n…(truncated at 200 KB)` : f.content;
+        return fileSliceForModel(path, f.content, {
+          offset: input.offset,
+          limit: input.limit,
+          truncatedAtSource: f.truncated,
+        });
       }
       case "sandbox_list_files": {
         const dir = str(input.path) ?? ".";

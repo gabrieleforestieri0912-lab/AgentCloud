@@ -6,7 +6,8 @@
  * - Connessioni Shopify
  * - Connessioni Google
  * - Abbonamenti e agenti
- * - Dati waitlist
+ * - Token API, chiavi API, preferenze e siti pubblicati
+ * - Sandbox della chat (macchine e file su Vercel Sandbox)
  *
  * Richiede sessione Supabase valida. L'utente viene disconnesso dopo
  * la cancellazione.
@@ -14,6 +15,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { deleteAllUserSandboxes } from "@/lib/sandbox/runtime";
 
 export async function POST() {
   try {
@@ -58,6 +60,15 @@ export async function POST() {
 
     // 4e. Siti pubblicati: escono subito dai loro sottodomini
     await admin.from("published_sites").delete().eq("user_id", userId);
+
+    // 4f. Sandbox della chat (Vercel Sandbox): macchine e file dell'utente.
+    // Best-effort: senza sandbox attive (o con la funzione spenta) non c'è
+    // nulla da eliminare, e la cancellazione dell'account non si blocca.
+    try {
+      await deleteAllUserSandboxes(userId);
+    } catch (err) {
+      console.error("Failed to delete user sandboxes:", err);
+    }
 
     // 5. Elimina l'utente Supabase Auth
     const { error: deleteError } = await admin.auth.admin.deleteUser(userId);

@@ -18,7 +18,7 @@ vi.mock("@/lib/sandbox/runtime", async () => {
 });
 
 import { SandboxBusyError } from "@/lib/sandbox/runtime";
-import { SANDBOX_TOOL_DEFINITIONS, executeSandboxTool, isSandboxTool } from "./sandbox-tools";
+import { MODEL_READ_CHARS, SANDBOX_TOOL_DEFINITIONS, executeSandboxTool, fileSliceForModel, isSandboxTool } from "./sandbox-tools";
 
 const ctx = () => ({ open: vi.fn(async () => ({}) as never), emit: vi.fn() });
 
@@ -57,5 +57,36 @@ describe("sandbox tools", () => {
     c.open.mockRejectedValueOnce(new SandboxBusyError("full"));
     const result = await executeSandboxTool("sandbox_exec", { command: "ls" }, c);
     expect(result).toMatch(/busy/i);
+  });
+});
+
+describe("fileSliceForModel", () => {
+  const file = Array.from({ length: 1000 }, (_, i) => `line ${i + 1}`).join("\n") + "\n";
+
+  it("manda all'AI le prime 400 righe numerate e dice come continuare", () => {
+    const out = fileSliceForModel("a.txt", file, {});
+    expect(out.startsWith("1\tline 1\n2\tline 2")).toBe(true);
+    expect(out).toContain("400\tline 400");
+    expect(out).not.toContain("401\tline 401");
+    expect(out).toContain("lines 1-400 of 1000; continue with offset 401");
+  });
+
+  it("legge da un punto preciso e si ferma alla fine del file", () => {
+    const out = fileSliceForModel("a.txt", file, { offset: 990, limit: 50 });
+    expect(out.split("\n")[0]).toBe("990\tline 990");
+    expect(out.trim().endsWith("1000\tline 1000")).toBe(true);
+    expect(fileSliceForModel("a.txt", file, { offset: 2000 })).toContain("past the end");
+  });
+
+  it("non supera il tetto di caratteri anche con righe lunghe", () => {
+    const wide = Array.from({ length: 100 }, () => "x".repeat(1000)).join("\n");
+    const out = fileSliceForModel("wide.txt", wide, {});
+    expect(out.length).toBeLessThan(MODEL_READ_CHARS + 200);
+    expect(out).toContain("continue with offset");
+  });
+
+  it("segnala un file oltre i 200 KB e un file vuoto", () => {
+    expect(fileSliceForModel("big.txt", "a\nb\n", { truncatedAtSource: true })).toContain("larger than 200 KB");
+    expect(fileSliceForModel("empty.txt", "", {})).toBe("empty.txt is empty.");
   });
 });

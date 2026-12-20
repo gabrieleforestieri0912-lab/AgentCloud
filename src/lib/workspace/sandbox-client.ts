@@ -8,8 +8,15 @@ import { useCallback, useEffect, useState } from "react";
 
 import type { SandboxDenyReason } from "@/lib/sandbox/access";
 import type { SandboxChange } from "@/lib/sandbox/git-changes";
-import type { SandboxEntry, SandboxState } from "@/lib/sandbox/runtime";
-import { isSandboxEvent, pushSandboxEvent, type SandboxEvent } from "./sandbox-terminal";
+import type { CommandCheck, SandboxEntry, SandboxState } from "@/lib/sandbox/runtime";
+import {
+  backgroundCommands,
+  isSandboxEvent,
+  parseUserCommand,
+  pushSandboxEvent,
+  setBackgroundWatcher,
+  type SandboxEvent,
+} from "./sandbox-terminal";
 
 export type { SandboxChange, SandboxEntry, SandboxState };
 
@@ -47,6 +54,54 @@ export function notifySandboxActivity(): void {
   for (const l of changeListeners) l();
 }
 
+// ── Comandi in background ────────────────────────────────────────────────────
+// Finché una conversazione ha comandi "in background", ogni 10 secondi si
+// chiede al server se sono ancora accesi; quelli finiti passano a fatto /
+// fallito / fermato, e il controllo si ferma quando non ne resta nessuno.
+
+const BACKGROUND_POLL_MS = 10_000;
+const backgroundTimers = new Map<string, ReturnType<typeof setInterval>>();
+
+async function checkBackground(conversationId: string): Promise<void> {
+  const open = backgroundCommands(conversationId);
+  if (open.length === 0) {
+    clearInterval(backgroundTimers.get(conversationId));
+    backgroundTimers.delete(conversationId);
+    return;
+  }
+  let checks: CommandCheck[];
+  try {
+    ({ commands: checks } = await getJson<{ commands: CommandCheck[] }>(
+      `/api/sandbox/commands?${q(conversationId, { ids: open.map((c) => c.id).join(",") })}`,
+    ));
+  } catch {
+    return; // rete o sandbox non disponibile: si riprova al giro dopo
+  }
+  let changed = false;
+  for (const check of checks) {
+    const cmd = open.find((c) => c.id === check.id);
+    if (!cmd || check.status === "background") continue;
+    pushSandboxEvent(conversationId, {
+      type: "sandbox_command",
+      id: cmd.id,
+      command: cmd.command,
+      origin: cmd.origin,
+      status: check.status,
+      exitCode: check.exitCode,
+    });
+    changed = true;
+  }
+  if (changed) notifySandboxActivity();
+}
+
+setBackgroundWatcher((conversationId) => {
+  if (typeof window === "undefined" || backgroundTimers.has(conversationId)) return;
+  backgroundTimers.set(
+    conversationId,
+    setInterval(() => void checkBackground(conversationId), BACKGROUND_POLL_MS),
+  );
+});
+
 export const sandboxClient = {
   status: (id: string) => getJson<SandboxStatus>(`/api/sandbox/status?${q(id)}`),
   changes: (id: string) => getJson<{ state: SandboxState; changes: SandboxChange[] }>(`/api/sandbox/changes?${q(id)}`),
@@ -62,13 +117,15 @@ export const sandboxClient = {
    * Comando scritto dall'utente: gli eventi finiscono nello store del
    * terminale. Restituisce il codice d'errore, se c'è.
    */
-  async exec(id: string, command: string, signal?: AbortSignal): Promise<SandboxErrorCode | null> {
+  async exec(id: string, raw: string, signal?: AbortSignal): Promise<SandboxErrorCode | null> {
+    // `comando &` come in bash: resta acceso in background oltre i 2 minuti.
+    const { command, background } = parseUserCommand(raw);
     let res: Response;
     try {
       res = await fetch("/api/sandbox/exec", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ conversationId: id, command }),
+        body: JSON.stringify({ conversationId: id, command, background }),
         signal,
       });
     } catch {

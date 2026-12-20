@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { MAX_LINE_CHARS, MAX_LINES, applySandboxEvent, type TerminalState } from "./sandbox-terminal";
+import { MAX_LINE_CHARS, MAX_LINES, applySandboxEvent, parseUserCommand, type TerminalState } from "./sandbox-terminal";
 
 const run = (id = "c1") =>
   ({ type: "sandbox_command", id, command: "ls", origin: "agent", status: "running" }) as const;
@@ -58,5 +58,19 @@ describe("applySandboxEvent", () => {
     s = applySandboxEvent(s, "b", run("y"), 1);
     expect(s.a.map((c) => c.id)).toEqual(["x"]);
     expect(s.b.map((c) => c.id)).toEqual(["y"]);
+  });
+});
+
+describe("parseUserCommand", () => {
+  it("una & finale lancia il comando in background", () => {
+    expect(parseUserCommand("npm run dev &")).toEqual({ command: "npm run dev", background: true });
+    expect(parseUserCommand("  python3 -m http.server 8000&  ")).toEqual({ command: "python3 -m http.server 8000", background: true });
+  });
+
+  it("&& e comandi normali restano in primo piano", () => {
+    expect(parseUserCommand("npm i && npm test")).toEqual({ command: "npm i && npm test", background: false });
+    expect(parseUserCommand("ls -la")).toEqual({ command: "ls -la", background: false });
+    expect(parseUserCommand("echo a &&")).toEqual({ command: "echo a &&", background: false });
+    expect(parseUserCommand("&")).toEqual({ command: "&", background: false });
   });
 });

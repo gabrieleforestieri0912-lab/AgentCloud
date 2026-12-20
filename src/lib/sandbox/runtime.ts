@@ -281,6 +281,47 @@ export async function readCommandOutput(sb: Sandbox, commandId: string, lines: n
   return out.split("\n").slice(-n).join("\n");
 }
 
+export type CommandCheck = { id: string; status: "background" | "done" | "failed" | "killed" | "interrupted"; exitCode: number | null };
+
+/**
+ * Stato attuale di comandi lanciati in background: ancora accesi, finiti
+ * (con il loro exit code) o persi. Serve al pannello per non lasciare un
+ * comando "in background" quando è già terminato.
+ */
+export async function checkCommands(sb: Sandbox, ids: string[]): Promise<CommandCheck[]> {
+  return Promise.all(
+    ids.map(async (id): Promise<CommandCheck> => {
+      try {
+        const cmd = await sb.getCommand(id);
+        const code = cmd.exitCode;
+        if (code === null) return { id, status: "background", exitCode: null };
+        return { id, status: code === 0 ? "done" : code === 137 ? "killed" : "failed", exitCode: code };
+      } catch {
+        return { id, status: "interrupted", exitCode: null };
+      }
+    }),
+  );
+}
+
+/**
+ * Elimina tutte le sandbox di un utente (accese o spente): alla cancellazione
+ * dell'account non deve restare nessuna sua macchina né i suoi file.
+ */
+export async function deleteAllUserSandboxes(userId: string): Promise<number> {
+  const list = await Sandbox.list({ tags: { acu: userHash(userId) } }).catch(() => null);
+  if (!list) return 0;
+  const all = await list.toArray().catch(() => []);
+  const results = await Promise.all(
+    all.map((s) =>
+      Sandbox.get({ name: s.name, resume: false })
+        .then((sb) => sb.delete())
+        .then(() => true)
+        .catch((e) => isNotFound(e)),
+    ),
+  );
+  return results.filter(Boolean).length;
+}
+
 export async function killCommand(sb: Sandbox, commandId: string): Promise<void> {
   const cmd = await sb.getCommand(commandId);
   await cmd.kill("SIGKILL");
