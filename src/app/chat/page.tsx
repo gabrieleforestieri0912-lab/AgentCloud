@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ChatInterface from "@/components/ChatInterface";
+import SignupSourceQuestion from "@/components/SignupSourceQuestion";
+import { shouldAskSignupSource } from "@/lib/attribution";
 import { GhostModeProvider } from "@/components/GhostModeProvider";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -108,6 +110,8 @@ export default async function ChatPage(props: {
 				 trialAgentSlugs={trialAgentSlugs}
  />
  </GhostModeProvider>
+ {/* Account nuovi: "Come ci hai conosciuto?" (lib/attribution.ts). */}
+ {user && shouldAskSignupSource(user) && <SignupSourceQuestion />}
  </main>
  );
 }

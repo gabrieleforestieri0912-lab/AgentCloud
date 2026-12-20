@@ -6,6 +6,8 @@ import { isAuthMethod, LAST_AUTH_METHOD_KEY, type AuthMethod } from "@/lib/auth-
 import { createAdminClient } from "@/lib/supabase/admin";
 import { EVENTS, setEventCookie } from "@/lib/analytics";
 import { sendWelcomeEmail } from "@/lib/lifecycle-emails";
+import { saveInAppSignupSource } from "@/lib/attribution-server";
+import { sourceFromUserAgent } from "@/lib/attribution";
 
 
 
@@ -126,6 +128,10 @@ export async function GET(request: Request) {
     const admin = createAdminClient();
     const id = userId;
     if (admin) after(() => sendWelcomeEmail(admin, id));
+    // Registrazione dal browser interno di un social: la provenienza è già
+    // nota dall'user agent, senza bisogno di chiederla (lib/attribution.ts).
+    const inApp = sourceFromUserAgent(request.headers.get("user-agent"));
+    if (admin && inApp) after(() => saveInAppSignupSource(admin, id, inApp));
   }
   setLastAuthMethodCookie(response, lastAuthMethod);
   clearReferralCookie(response, cookieHeader);

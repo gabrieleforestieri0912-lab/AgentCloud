@@ -6,6 +6,7 @@ import AuthShell, { authStyles } from "@/components/AuthShell";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, AlertCircle } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
 import { t } from "@/lib/i18n/interpolate";
@@ -319,6 +320,8 @@ export default function LoginPage() {
  <CompleteAccountNotice />
  </div>
  </Suspense>
+
+ <InAppBrowserNotice />
 
               {/* Social login: Google */}
               <div className="relative">

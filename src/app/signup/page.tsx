@@ -10,6 +10,8 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { createClient } from "@/lib/supabase/client";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 import { EVENTS, track } from "@/lib/analytics";
+import { sourceFromUserAgent } from "@/lib/attribution";
+import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import {
   getLastAuthMethod,
   setLastAuthMethod,
@@ -105,7 +107,12 @@ export default function SignupPage() {
         email: emailCheck.email,
         password,
         options: {
-          data: { full_name: nameCheck.name || undefined },
+          data: {
+            full_name: nameCheck.name || undefined,
+            // Registrazione dal browser interno di un social: indizio di
+            // provenienza, promosso sull'account dal server (lib/attribution.ts).
+            signup_in_app: sourceFromUserAgent(navigator.userAgent) ?? undefined,
+          },
           emailRedirectTo: `${window.location.origin}/auth/callback?${new URLSearchParams({ next })}`,
         },
       });
@@ -162,6 +169,8 @@ export default function SignupPage() {
   return (
     <AuthShell>
             <h1 className={authStyles.title}>{a.signup.title}</h1>
+
+            <InAppBrowserNotice />
 
             <div className="relative">
               {lastAuthMethod === "google" && (
