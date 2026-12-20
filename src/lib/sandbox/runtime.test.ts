@@ -25,7 +25,7 @@ vi.mock("@/lib/rate-limit", () => ({
 }));
 
 import type { Sandbox } from "@vercel/sandbox";
-import { SandboxBusyError, openSandbox, runCommand, type SandboxEvent } from "./runtime";
+import { MAX_FORWARD_BYTES, SandboxBusyError, openSandbox, readCommandOutput, readTextFile, runCommand, type SandboxEvent } from "./runtime";
 
 type Log = { stream: "stdout" | "stderr"; data: string };
 
@@ -87,6 +87,41 @@ describe("runCommand", () => {
     expect(events.at(-1)).toMatchObject({ type: "sandbox_command", status: "interrupted" });
   });
 
+  it("se wait() fallisce (sessione fermata) chiude il comando come interrupted", async () => {
+    const cmd = fakeCommand([{ stream: "stdout", data: "x" }], 0);
+    cmd.wait.mockRejectedValueOnce(new sdk.APIError(410, "session stopped"));
+    const sb = fakeSandbox(cmd);
+    const result = await runCommand(sb, "sleep 5", { origin: "agent", emit });
+    expect(result.status).toBe("interrupted");
+    expect(events.at(-1)).toMatchObject({ type: "sandbox_command", status: "interrupted" });
+  });
+
+  it("se i log falliscono per un errore qualsiasi il comando non resta running", async () => {
+    const sb = fakeSandbox(fakeCommand([], 0, { throwAfterLogs: new Error("connection reset") }));
+    const result = await runCommand(sb, "ls", { origin: "agent", emit });
+    expect(result.status).toBe("interrupted");
+    expect(events.at(-1)).toMatchObject({ type: "sandbox_command", status: "interrupted" });
+  });
+
+  it("smette di inoltrare l'output al pannello oltre il tetto, con un avviso", async () => {
+    const chunk = "x".repeat(500_000);
+    const sb = fakeSandbox(fakeCommand(Array.from({ length: 8 }, () => ({ stream: "stdout" as const, data: chunk })), 0));
+    const result = await runCommand(sb, "yes", { origin: "agent", emit });
+    const forwarded = events.filter((e) => e.type === "sandbox_output").reduce((n, e) => n + (e.type === "sandbox_output" ? e.data.length : 0), 0);
+    expect(MAX_FORWARD_BYTES).toBe(2_000_000);
+    expect(forwarded).toBeLessThanOrEqual(MAX_FORWARD_BYTES + 200);
+    expect(events.some((e) => e.type === "sandbox_output" && e.data.includes("truncated"))).toBe(true);
+    expect(result.tail.length).toBe(8000);
+  });
+
+  it("limita il timeout del comando al tempo rimasto", async () => {
+    const sb = fakeSandbox(fakeCommand([], 0));
+    await runCommand(sb, "ls", { origin: "agent", emit, timeoutMs: 30_000 });
+    expect((sb.runCommand as unknown as { mock: { calls: Array<[{ timeoutMs?: number }]> } }).mock.calls[0][0].timeoutMs).toBe(30_000);
+    await runCommand(sb, "ls", { origin: "agent", emit, timeoutMs: 999_000 });
+    expect((sb.runCommand as unknown as { mock: { calls: Array<[{ timeoutMs?: number }]> } }).mock.calls[1][0].timeoutMs).toBe(120_000);
+  });
+
   it("in background ritorna senza aspettare la fine", async () => {
     vi.useFakeTimers();
     const cmd = fakeCommand([{ stream: "stdout", data: "listening\n" }], 0, { neverEnds: true });
@@ -98,6 +133,26 @@ describe("runCommand", () => {
     expect(result.status).toBe("background");
     expect(cmd.wait).not.toHaveBeenCalled();
     expect(result.tail).toContain("listening");
+  });
+});
+
+describe("letture", () => {
+  it("readCommandOutput legge la coda del file di log del comando", async () => {
+    const runCommandFn = vi.fn(async () => ({ exitCode: 0, stdout: async () => "ultima riga\n" }));
+    const sb = { runCommand: runCommandFn } as unknown as Sandbox;
+    expect(await readCommandOutput(sb, "cmd_7", 50)).toBe("ultima riga\n");
+    const script = (runCommandFn.mock.calls[0] as unknown as [{ args: string[] }])[0].args.join(" ");
+    expect(script).toContain("tail -n 50");
+    expect(script).toContain("cmd_7");
+  });
+
+  it("readTextFile non carica file enormi in memoria", async () => {
+    const runCommandFn = vi.fn(async () => ({ exitCode: 0, stdout: async () => "5000000000\nhello" }));
+    const readFileToBuffer = vi.fn();
+    const sb = { runCommand: runCommandFn, readFileToBuffer } as unknown as Sandbox;
+    const f = await readTextFile(sb, "big.log");
+    expect(readFileToBuffer).not.toHaveBeenCalled();
+    expect(f).toEqual({ content: "hello", truncated: true, binary: false });
   });
 });
 

@@ -1,10 +1,10 @@
-import { readJson, requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
+import { ephemeralFrom, readJson, requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
 import { killCommand, openSandbox, peekSandbox } from "@/lib/sandbox/runtime";
 
 /** POST /api/sandbox/kill { conversationId, commandId } — ferma un comando. */
 export async function POST(req: Request) {
   const body = await readJson(req);
-  const guard = await requireSandbox(body.conversationId);
+  const guard = await requireSandbox(body.conversationId, { ephemeral: ephemeralFrom(req, body) });
   if (!guard.ok) return guard.response;
   if (typeof body.commandId !== "string" || !/^[\w-]{1,128}$/.test(body.commandId)) {
     return Response.json({ error: "invalid commandId" }, { status: 400 });

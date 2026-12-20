@@ -1099,8 +1099,10 @@ export default function ChatInterface({
 
  // Sandbox della conversazione (chat web): stato e modifiche, condivisi da
  // pannello di lavoro e barra Riepilogo.
- const sandboxStatus = useSandboxStatus(isAuthenticated && !terminalBridge ? activeId : null).status;
- const sandboxChangesData = useSandboxChanges(activeId, Boolean(sandboxStatus?.allowed));
+ // Ghost: nessuna sandbox (la chat non deve lasciare tracce, nemmeno file).
+ const sandboxConversationId = isAuthenticated && !terminalBridge && !isGhostMode ? activeId : null;
+ const sandboxStatus = useSandboxStatus(sandboxConversationId).status;
+ const sandboxChangesData = useSandboxChanges(sandboxConversationId, Boolean(sandboxStatus?.allowed));
  const workspaceSandbox = useMemo(
  () => ({ status: sandboxStatus, changes: sandboxChangesData.changes, changesState: sandboxChangesData.state }),
  [sandboxStatus, sandboxChangesData.changes, sandboxChangesData.state],
@@ -4380,7 +4382,7 @@ export default function ChatInterface({
  desktop={desktopBridge}
  folder={activeLocalFolder}
  isAuthenticated={isAuthenticated}
- conversationId={activeId}
+ conversationId={sandboxConversationId}
  sandbox={workspaceSandbox}
  chatChanges={latestAssistantFileChanges}
  onOpenSideChat={openSideChatFromLauncher}
@@ -4397,7 +4399,7 @@ export default function ChatInterface({
  {summaryOpen && workspaceAvailable && (
  <SummarySidebar
  copy={toolsCopy}
- conversationId={activeId}
+ conversationId={sandboxConversationId}
  isAuthenticated={isAuthenticated}
  sandboxStatus={sandboxStatus}
  totals={changeTotals(workspaceSandbox.changes, latestAssistantFileChanges)}

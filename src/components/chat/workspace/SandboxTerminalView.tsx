@@ -125,9 +125,9 @@ export default function SandboxTerminalView({
     if (el && stickRef.current) el.scrollTop = el.scrollHeight;
   }, [commands]);
 
-  if (!isAuthenticated || !conversationId) {
-    return <Notice icon={<Lock size={16} />} title={copy.loginRequired} />;
-  }
+  if (!isAuthenticated) return <Notice icon={<Lock size={16} />} title={copy.loginRequired} />;
+  // Nessuna conversazione utilizzabile (nuova chat vuota o modalità Ghost).
+  if (!conversationId) return <Notice icon={<Power size={16} />} title={copy.disabled} />;
   if (status && !status.enabled) return <Notice icon={<Power size={16} />} title={copy.disabled} />;
   if (status && !status.allowed) {
     if (status.reason === "plan") {

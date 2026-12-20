@@ -100,6 +100,8 @@ export type SandboxToolContext = {
   open: () => Promise<Sandbox>;
   emit: (e: SandboxEvent) => void;
   signal?: AbortSignal;
+  /** Tempo rimasto alla richiesta per un comando (ms). */
+  timeoutMs?: number;
 };
 
 function str(v: unknown): string | null {
@@ -121,6 +123,7 @@ export async function executeSandboxTool(
           origin: "agent",
           background: input.background === true,
           signal: ctx.signal,
+          timeoutMs: ctx.timeoutMs,
           emit: ctx.emit,
         });
         const head =

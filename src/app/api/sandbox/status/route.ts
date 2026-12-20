@@ -1,5 +1,5 @@
 import { sandboxEnabled } from "@/lib/sandbox/access";
-import { requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
+import { ephemeralFrom, requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
 import { peekSandbox } from "@/lib/sandbox/runtime";
 
 /**
@@ -8,7 +8,7 @@ import { peekSandbox } from "@/lib/sandbox/runtime";
  */
 export async function GET(req: Request) {
   if (!sandboxEnabled()) return Response.json({ enabled: false, allowed: false, state: "none", expiresAt: null });
-  const guard = await requireSandbox(new URL(req.url).searchParams.get("conversationId"));
+  const guard = await requireSandbox(new URL(req.url).searchParams.get("conversationId"), { ephemeral: ephemeralFrom(req) });
   if (!guard.ok) {
     if (guard.reason) return Response.json({ enabled: true, allowed: false, reason: guard.reason, state: "none", expiresAt: null });
     return guard.response;

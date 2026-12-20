@@ -15,7 +15,14 @@ export type SandboxGuard =
   | { ok: true; userId: string; conversationId: string }
   | { ok: false; response: Response; reason?: SandboxDenyReason };
 
-export async function sandboxAccessFor(): Promise<
+export type SandboxRequestOptions = { ephemeral?: boolean };
+
+/** `ephemeral` dal body (`true`) o dalla query (`ephemeral=1`): chat Ghost. */
+export function ephemeralFrom(req: Request, body?: Record<string, unknown>): boolean {
+  return body?.ephemeral === true || new URL(req.url).searchParams.get("ephemeral") === "1";
+}
+
+export async function sandboxAccessFor(opts: SandboxRequestOptions = {}): Promise<
   { allowed: true; userId: string } | { allowed: false; reason: SandboxDenyReason }
 > {
   const enabled = sandboxEnabled();
@@ -23,12 +30,12 @@ export async function sandboxAccessFor(): Promise<
   const [isAdmin, activeSubscription] = user
     ? await Promise.all([resolveIsAdmin(user), hasActiveSubscription(user.id)])
     : [false, false];
-  const access = sandboxAccess({ enabled, userId: user?.id ?? null, ephemeral: false, demo: false, isAdmin, activeSubscription });
+  const access = sandboxAccess({ enabled, userId: user?.id ?? null, ephemeral: opts.ephemeral === true, demo: false, isAdmin, activeSubscription });
   return access.allowed && user ? { allowed: true, userId: user.id } : { allowed: false, reason: access.allowed ? "anonymous" : access.reason };
 }
 
-export async function requireSandbox(conversationId: unknown): Promise<SandboxGuard> {
-  const access = await sandboxAccessFor();
+export async function requireSandbox(conversationId: unknown, opts: SandboxRequestOptions = {}): Promise<SandboxGuard> {
+  const access = await sandboxAccessFor(opts);
   if (!access.allowed) {
     const status = access.reason === "disabled" ? 404 : access.reason === "anonymous" ? 401 : 403;
     return { ok: false, reason: access.reason, response: Response.json({ error: access.reason, reason: access.reason }, { status }) };

@@ -1,9 +1,9 @@
-import { requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
+import { ephemeralFrom, requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
 import { listChanges, openSandbox, peekSandbox } from "@/lib/sandbox/runtime";
 
 /** GET /api/sandbox/changes?conversationId= — file cambiati rispetto alla base. */
 export async function GET(req: Request) {
-  const guard = await requireSandbox(new URL(req.url).searchParams.get("conversationId"));
+  const guard = await requireSandbox(new URL(req.url).searchParams.get("conversationId"), { ephemeral: ephemeralFrom(req) });
   if (!guard.ok) return guard.response;
   try {
     const { state } = await peekSandbox(guard.userId, guard.conversationId);

@@ -51,6 +51,13 @@ describe("requireSandbox", () => {
     expect(r.response.status).toBe(400);
   });
 
+  it("403 ghost se la chat è in modalità Ghost", async () => {
+    const r = await requireSandbox("c1", { ephemeral: true });
+    if (r.ok) throw new Error("expected denial");
+    expect(r.response.status).toBe(403);
+    expect(await r.response.json()).toMatchObject({ reason: "ghost" });
+  });
+
   it("ammette un admin senza abbonamento", async () => {
     deps.subscribed = false;
     deps.admin = true;

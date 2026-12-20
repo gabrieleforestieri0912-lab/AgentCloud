@@ -123,7 +123,7 @@ async function prepareWorkspace(sb: Sandbox): Promise<void> {
   await sb.writeFiles([{ path: `${WORKSPACE_DIR}/.gitignore`, content: Buffer.from(GITIGNORE) }]);
   await shell(
     sb,
-    "git init -q && git config user.email sandbox@agentcloud.agency && git config user.name AgentCloud && git add -A && git commit -q --allow-empty -m base",
+    "git init -q && git config user.email sandbox@agentcloud.agency && git config user.name AgentCloud && git add -A && git commit -q --allow-empty -m base && git tag agentcloud-base",
   );
 }
 
@@ -174,23 +174,52 @@ export async function deleteSandbox(userId: string, conversationId: string): Pro
 
 // ── Comandi ──────────────────────────────────────────────────────────────────
 
+/** Oltre questa quantità l'output non va più al pannello (resta nel log). */
+export const MAX_FORWARD_BYTES = 2_000_000;
+const LOG_DIR = "/tmp/agentcloud-logs";
+
+function safeCommandId(id: string): string {
+  return id.replace(/[^\w-]/g, "").slice(0, 128);
+}
+
 export async function runCommand(
   sb: Sandbox,
   command: string,
-  opts: { origin: "agent" | "user"; background?: boolean; signal?: AbortSignal; emit: (e: SandboxEvent) => void },
+  opts: {
+    origin: "agent" | "user";
+    background?: boolean;
+    signal?: AbortSignal;
+    /** Tempo massimo (ms), ridotto a quello rimasto alla richiesta; tetto 2 minuti. */
+    timeoutMs?: number;
+    emit: (e: SandboxEvent) => void;
+  },
 ): Promise<{ id: string; exitCode: number | null; status: SandboxFinalStatus; tail: string }> {
   await keepAlive(sb);
+  // I comandi in background scrivono anche su un file di log, da cui
+  // sandbox_read_output legge le ultime righe.
+  const token = `bg${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const script = opts.background
+    ? `mkdir -p ${LOG_DIR} && { ${command}\n} 2>&1 | tee -a ${LOG_DIR}/${token}.log`
+    : command;
+  const timeoutMs = Math.min(COMMAND_TIMEOUT_MS, Math.max(5_000, opts.timeoutMs ?? COMMAND_TIMEOUT_MS));
   const cmd = await sb.runCommand({
     cmd: "bash",
-    args: ["-lc", command],
+    args: ["-lc", script],
     cwd: WORKSPACE_DIR,
     detached: true,
-    ...(opts.background ? {} : { timeoutMs: COMMAND_TIMEOUT_MS }),
+    ...(opts.background ? {} : { timeoutMs }),
   });
   const id = cmd.cmdId;
   opts.emit({ type: "sandbox_command", id, command, origin: opts.origin, status: "running" });
+  if (opts.background) {
+    await sb
+      .runCommand({ cmd: "ln", args: ["-sf", `${LOG_DIR}/${token}.log`, `${LOG_DIR}/${safeCommandId(id)}.log`] })
+      .catch(() => {});
+  }
 
   let tail = "";
+  let forwarded = 0;
+  let capped = false;
   const finish = (status: SandboxFinalStatus, exitCode: number | null) => {
     opts.emit({ type: "sandbox_command", id, command, origin: opts.origin, status, exitCode });
     return { id, exitCode, status, tail };
@@ -199,10 +228,23 @@ export async function runCommand(
   // Lo Stop della chat (richiesta chiusa) ferma anche il comando.
   const onAbort = () => void cmd.kill("SIGKILL").catch(() => {});
   opts.signal?.addEventListener("abort", onAbort, { once: true });
+  const logsAbort = new AbortController();
 
   const pump = async () => {
-    for await (const log of cmd.logs()) {
+    for await (const log of cmd.logs({ signal: logsAbort.signal })) {
       tail = (tail + log.data).slice(-MODEL_TAIL_CHARS);
+      if (capped) continue;
+      if (forwarded + log.data.length > MAX_FORWARD_BYTES) {
+        capped = true;
+        opts.emit({
+          type: "sandbox_output",
+          id,
+          stream: "stderr",
+          data: "\n… output truncated in this panel (the command keeps running)\n",
+        });
+        continue;
+      }
+      forwarded += log.data.length;
       opts.emit({ type: "sandbox_output", id, stream: log.stream, data: log.data });
     }
   };
@@ -211,37 +253,32 @@ export async function runCommand(
     if (opts.background) {
       // Il server resta acceso: raccogliamo i primi secondi di output e torniamo.
       await Promise.race([pump(), new Promise((r) => setTimeout(r, BACKGROUND_WARMUP_MS))]).catch(() => {});
+      logsAbort.abort();
       return finish("background", null);
     }
     await pump();
     const done = await cmd.wait();
     if (opts.signal?.aborted) return finish("killed", done.exitCode);
-    // 137 = SIGKILL (timeout di 2 minuti o Stop).
+    // 137 = SIGKILL (timeout o Stop).
     if (done.exitCode === 137) return finish("killed", done.exitCode);
     return finish(done.exitCode === 0 ? "done" : "failed", done.exitCode);
-  } catch (e) {
-    if (e instanceof StreamError) return finish("interrupted", null);
-    if (opts.signal?.aborted) return finish("killed", null);
-    throw e;
+  } catch {
+    // Flusso chiuso, sessione fermata o rete: il comando non resta mai "in corso".
+    return finish(opts.signal?.aborted ? "killed" : "interrupted", null);
   } finally {
     opts.signal?.removeEventListener("abort", onAbort);
   }
 }
 
-/** Ultime righe di un comando (anche in background). */
+/** Ultime righe di un comando: dal suo file di log (comandi in background) o dall'output finale. */
 export async function readCommandOutput(sb: Sandbox, commandId: string, lines: number): Promise<string> {
-  const cmd = await sb.getCommand(commandId);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1_500);
-  let out = "";
-  try {
-    for await (const log of cmd.logs({ signal: controller.signal })) out += log.data;
-  } catch {
-    // fine della finestra di lettura o comando finito
-  } finally {
-    clearTimeout(timer);
-  }
-  return out.split("\n").slice(-Math.max(1, Math.min(500, lines))).join("\n");
+  const id = safeCommandId(commandId);
+  const n = Math.max(1, Math.min(500, Math.floor(lines) || 100));
+  const { stdout } = await shell(sb, `f=${LOG_DIR}/${id}.log; if [ -e "$f" ]; then tail -n ${n} "$f"; else echo __NOLOG__; fi`);
+  if (!stdout.startsWith("__NOLOG__")) return stdout;
+  const cmd = await sb.getCommand(id);
+  const out = await cmd.output("both");
+  return out.split("\n").slice(-n).join("\n");
 }
 
 export async function killCommand(sb: Sandbox, commandId: string): Promise<void> {
@@ -252,19 +289,21 @@ export async function killCommand(sb: Sandbox, commandId: string): Promise<void>
 // ── Modifiche (git) ──────────────────────────────────────────────────────────
 
 const SPLIT = "@@AGENTCLOUD@@";
+/** Commit di partenza: le modifiche restano visibili anche se l'AI fa commit. */
+const BASE = "$(git rev-parse -q --verify agentcloud-base || echo HEAD)";
 
 export async function listChanges(sb: Sandbox): Promise<SandboxChange[]> {
   const { stdout } = await shell(
     sb,
-    `git add -N . >/dev/null 2>&1; git -c core.quotepath=off diff --numstat HEAD; echo ${SPLIT}; git -c core.quotepath=off status --porcelain`,
+    `git add -N . >/dev/null 2>&1; b=${BASE}; git -c core.quotepath=off diff -M --numstat "$b"; echo ${SPLIT}; git -c core.quotepath=off diff -M --name-status "$b"`,
   );
-  const [numstat = "", porcelain = ""] = stdout.split(`${SPLIT}\n`);
-  return parseGitChanges(numstat, porcelain);
+  const [numstat = "", nameStatus = ""] = stdout.split(`${SPLIT}\n`);
+  return parseGitChanges(numstat, nameStatus);
 }
 
 export async function fileDiff(sb: Sandbox, path: string): Promise<string> {
   const rel = workspaceRelative(resolveWorkspacePath(path));
-  const { stdout } = await shell(sb, `git add -N . >/dev/null 2>&1; git -c core.quotepath=off diff HEAD -- ${quote(rel)}`);
+  const { stdout } = await shell(sb, `git add -N . >/dev/null 2>&1; git -c core.quotepath=off diff -M ${BASE} -- ${quote(rel)}`);
   return stdout.slice(0, 400_000);
 }
 
@@ -296,11 +335,14 @@ export async function readTextFile(
   path: string,
 ): Promise<{ content: string; truncated: boolean; binary: boolean }> {
   const abs = resolveWorkspacePath(path);
-  const buf = await sb.readFileToBuffer({ path: abs });
-  if (!buf) throw new Error(`File not found: ${workspaceRelative(abs)}`);
-  const slice = buf.subarray(0, MAX_READ);
-  if (slice.includes(0)) return { content: "", truncated: false, binary: true };
-  return { content: slice.toString("utf8"), truncated: buf.length > MAX_READ, binary: false };
+  // Dimensione e primi 200 KB in un colpo: un file enorme non entra in memoria.
+  const { exitCode, stdout } = await shell(sb, `stat -c %s -- ${quote(abs)} && head -c ${MAX_READ} -- ${quote(abs)}`);
+  if (exitCode !== 0) throw new Error(`File not found: ${workspaceRelative(abs)}`);
+  const nl = stdout.indexOf("\n");
+  const size = Number(stdout.slice(0, nl));
+  const content = stdout.slice(nl + 1);
+  if (content.includes("\u0000")) return { content: "", truncated: false, binary: true };
+  return { content, truncated: size > MAX_READ, binary: false };
 }
 
 export async function writeTextFile(sb: Sandbox, path: string, content: string): Promise<void> {

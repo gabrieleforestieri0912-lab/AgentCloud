@@ -40,21 +40,21 @@ describe("resolveWorkspacePath", () => {
 });
 
 describe("parseGitChanges", () => {
-  it("unisce numstat e porcelain", () => {
+  it("unisce numstat e name-status rispetto alla base", () => {
     const changes = parseGitChanges(
-      "3\t1\tsrc/a.ts\n-\t-\timg.png\n0\t0\tnew.txt\n",
-      " M src/a.ts\nA  img.png\n?? new.txt\n D old.txt\n",
+      "3\t1\tsrc/a.ts\n-\t-\timg.png\n2\t0\tnew.txt\n0\t4\told.txt\n",
+      "M\tsrc/a.ts\nA\timg.png\nA\tnew.txt\nD\told.txt\n",
     );
     expect(changes).toEqual([
       { path: "img.png", status: "added", added: null, removed: null, binary: true },
-      { path: "new.txt", status: "untracked", added: 0, removed: 0, binary: false },
-      { path: "old.txt", status: "deleted", added: null, removed: null, binary: false },
+      { path: "new.txt", status: "added", added: 2, removed: 0, binary: false },
+      { path: "old.txt", status: "deleted", added: 0, removed: 4, binary: false },
       { path: "src/a.ts", status: "modified", added: 3, removed: 1, binary: false },
     ]);
   });
 
   it("riconosce le rinomine", () => {
-    const changes = parseGitChanges("2\t0\told => new\n", "R  old -> new\n");
+    const changes = parseGitChanges("2\t0\told => new\n", "R100\told\tnew\n");
     expect(changes).toEqual([{ path: "new", status: "renamed", added: 2, removed: 0, binary: false }]);
   });
 

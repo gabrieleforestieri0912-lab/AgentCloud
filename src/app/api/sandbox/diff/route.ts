@@ -1,10 +1,10 @@
-import { requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
+import { ephemeralFrom, requireSandbox, sandboxErrorResponse } from "@/lib/sandbox/guard";
 import { fileDiff, openSandbox, peekSandbox } from "@/lib/sandbox/runtime";
 
 /** GET /api/sandbox/diff?conversationId=&path= — diff unificato di un file. */
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
-  const guard = await requireSandbox(params.get("conversationId"));
+  const guard = await requireSandbox(params.get("conversationId"), { ephemeral: ephemeralFrom(req) });
   if (!guard.ok) return guard.response;
   const path = params.get("path");
   if (!path) return Response.json({ error: "missing path" }, { status: 400 });

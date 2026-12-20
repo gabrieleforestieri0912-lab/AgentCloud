@@ -18,7 +18,6 @@ import { isValidConversationId } from "@/lib/sandbox/naming";
 import { openSandbox } from "@/lib/sandbox/runtime";
 import { hasActiveSubscription } from "@/lib/sandbox/subscription";
 import { resolveIsAdmin } from "@/lib/admin-access";
-import type { Sandbox } from "@vercel/sandbox";
 import { buildPlatformSystemPrompt } from "@/lib/agents/platform-context";
 import { getLocale } from "@/lib/i18n/locale";
 import {
@@ -363,7 +362,10 @@ export async function POST(req: Request) {
         : null;
     const remoteMcpTools = mcpCatalog ? toLlmTools(mcpCatalog) : [];
     const localMcp = isDemoSurface ? [] : parseLocalMcpTools(localMcpTools);
+    // Con la sandbox (internet aperto) i dati dei connettori potrebbero
+    // uscire con un comando: ogni strumento MCP chiede conferma.
     const needsConfirmation = (toolName: string): boolean =>
+      (sandboxOn && remoteMcpTools.some((t) => t.name === toolName)) ||
       toolRequiresConfirmation(toolName) ||
       Boolean(mcpCatalog?.writeToolNames.has(toolName)) ||
       ruleRequiresConfirmation(toolName, assistantPrefs.confirm);
@@ -602,25 +604,38 @@ export async function POST(req: Request) {
             chatTools.push(...Object.values(SANDBOX_TOOL_DEFINITIONS));
           }
 
-          // Sandbox aperta al primo strumento che la usa, una volta per richiesta.
-          let sandboxPromise: Promise<Sandbox> | null = null;
-          const runSandboxTool = (name: string, input: Record<string, unknown>) =>
-            executeSandboxTool(name, input, {
-              open: () => {
-                sandboxPromise ??= openSandbox(userId, sandboxConversationId as string);
-                sandboxPromise.catch(() => {
-                  sandboxPromise = null;
-                });
-                return sandboxPromise;
-              },
+          // Sandbox: riaperta (e ricontrollata) a ogni strumento, così una
+          // sandbox spenta nel frattempo passa di nuovo dai limiti (una accesa
+          // per utente, accensioni giornaliere) invece di riaccendersi da sola.
+          // I comandi non superano il tempo rimasto alla richiesta.
+          const sandboxDeadline = Date.now() + (maxDuration - 30) * 1000;
+          const runSandboxTool = (name: string, input: Record<string, unknown>) => {
+            const left = sandboxDeadline - Date.now();
+            if (left < 20_000) {
+              return Promise.resolve(
+                "Error: no time left in this reply for more sandbox work. Summarize what you did and tell the user to send a message to continue.",
+              );
+            }
+            return executeSandboxTool(name, input, {
+              open: () => openSandbox(userId, sandboxConversationId as string),
               emit: send,
               signal: req.signal,
+              timeoutMs: left - 15_000,
             });
+          };
           chatTools.push(...localMcp, ...remoteMcpTools);
           // Un sotto-agente può solo restringere i tool, mai aggiungerne.
           if (isSubagent) chatTools = filterToolsByGroups(chatTools, toolsAllowed);
 
+          // Con la sandbox i giri sono tanti: l'uso registrato li somma tutti.
+          const usageTotal = { inputTokens: 0, outputTokens: 0 };
           const chatWithTools = async (messages: LLMMessage[]) => {
+            const r = await chatWithToolsOnce(messages);
+            usageTotal.inputTokens += r.usage.inputTokens;
+            usageTotal.outputTokens += r.usage.outputTokens;
+            return r;
+          };
+          const chatWithToolsOnce = async (messages: LLMMessage[]) => {
             try {
               return await provider.chat(
                 {
@@ -871,8 +886,8 @@ export async function POST(req: Request) {
           // contatore del piano gratuito (utenti autenticati: conta le run
           // di oggi) e consuma il pool (abbonati: la chat generica pesa sul
           // pool principale).
-          const inputTokens = response.usage.inputTokens;
-          const outputTokens = response.usage.outputTokens;
+          const inputTokens = sandboxOn ? usageTotal.inputTokens : response.usage.inputTokens;
+          const outputTokens = sandboxOn ? usageTotal.outputTokens : response.usage.outputTokens;
           tracer?.span("llm", {
             model: finalModel,
             inputTokens,

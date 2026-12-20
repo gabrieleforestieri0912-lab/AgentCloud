@@ -1,5 +1,5 @@
 import { RATE_LIMIT_WINDOWS, rateLimit } from "@/lib/rate-limit";
-import { readJson, requireSandbox } from "@/lib/sandbox/guard";
+import { ephemeralFrom, readJson, requireSandbox } from "@/lib/sandbox/guard";
 import { SandboxBusyError, SandboxLimitError, openSandbox, runCommand } from "@/lib/sandbox/runtime";
 
 export const maxDuration = 300;
@@ -11,7 +11,7 @@ export const maxDuration = 300;
  */
 export async function POST(req: Request) {
   const body = await readJson(req);
-  const guard = await requireSandbox(body.conversationId);
+  const guard = await requireSandbox(body.conversationId, { ephemeral: ephemeralFrom(req, body) });
   if (!guard.ok) return guard.response;
   const command = typeof body.command === "string" ? body.command.trim() : "";
   if (!command || command.length > 8_000) return Response.json({ error: "invalid command" }, { status: 400 });

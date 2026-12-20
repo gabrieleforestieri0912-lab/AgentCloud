@@ -1,6 +1,8 @@
 /**
- * Modifiche della sandbox lette da git: `git diff --numstat HEAD` (righe
- * aggiunte/tolte) più `git status --porcelain` (stato di ogni file).
+ * Modifiche della sandbox lette da git rispetto al commit di partenza (tag
+ * `agentcloud-base`): `git diff --numstat` (righe aggiunte/tolte) più
+ * `git diff --name-status` (stato di ogni file). I file nuovi sono già
+ * visibili perché prima si esegue `git add -N .`.
  */
 
 export type SandboxChangeStatus = "added" | "modified" | "deleted" | "renamed" | "untracked";
@@ -22,14 +24,19 @@ function renamedTarget(path: string): string {
 }
 
 function statusFrom(code: string): SandboxChangeStatus {
-  if (code === "??") return "untracked";
-  if (code.includes("R")) return "renamed";
-  if (code.includes("D")) return "deleted";
-  if (code.includes("A")) return "added";
-  return "modified";
+  switch (code[0]) {
+    case "A":
+      return "added";
+    case "D":
+      return "deleted";
+    case "R":
+      return "renamed";
+    default:
+      return "modified";
+  }
 }
 
-export function parseGitChanges(numstat: string, porcelain: string): SandboxChange[] {
+export function parseGitChanges(numstat: string, nameStatus: string): SandboxChange[] {
   const counts = new Map<string, { added: number | null; removed: number | null; binary: boolean }>();
   for (const line of numstat.split("\n")) {
     const parts = line.split("\t");
@@ -44,22 +51,13 @@ export function parseGitChanges(numstat: string, porcelain: string): SandboxChan
   }
 
   const changes: SandboxChange[] = [];
-  for (const line of porcelain.split("\n")) {
-    if (line.length < 4) continue;
-    const code = line.slice(0, 2);
-    let path = line.slice(3);
-    const arrow = path.indexOf(" -> ");
-    if (arrow >= 0) path = path.slice(arrow + 4);
-    path = path.replace(/^"(.*)"$/, "$1");
-    const status = statusFrom(code);
+  for (const line of nameStatus.split("\n")) {
+    const parts = line.split("\t");
+    if (parts.length < 2 || !parts[0]) continue;
+    const status = statusFrom(parts[0]);
+    const path = (status === "renamed" ? parts[2] : parts[1]) ?? parts[1];
     const count = counts.get(path);
-    changes.push({
-      path,
-      status,
-      added: status === "deleted" && !count ? null : (count?.added ?? (status === "untracked" ? 0 : null)),
-      removed: status === "deleted" && !count ? null : (count?.removed ?? (status === "untracked" ? 0 : null)),
-      binary: count?.binary ?? false,
-    });
+    changes.push({ path, status, added: count?.added ?? null, removed: count?.removed ?? null, binary: count?.binary ?? false });
   }
   return changes.sort((a, b) => a.path.localeCompare(b.path));
 }
