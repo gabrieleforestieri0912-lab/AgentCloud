@@ -18,11 +18,12 @@ Contratti e cataloghi seguono la fonte di verità web (`src/`):
 - contratti SSE e conferma umana → `src/app/api/agent/run/route.ts`, client in `lib/src/api/agentcloud_client.dart`;
 - catalogo agenti → `src/lib/agents.ts`, modello in `lib/src/models/agent.dart`;
 - catalogo integrazioni → `CONNECTABLE_INTEGRATIONS` di `src/lib/integrations.ts` (una voce per brand), modello in `lib/src/models/integration.dart`;
+- bundle → `src/lib/bundles.ts`, modello in `lib/src/models/bundle.dart`;
 - repository collegati → `src/lib/github-repos.ts` (stesso parser), modello in `lib/src/models/github_repo.dart`.
 
-Non esiste un test automatico di allineamento: dopo ogni modifica al catalogo
-web (`src/lib/agents.ts`, `src/lib/i18n/agentCatalog.it.ts`, `src/lib/integrations.ts`)
-aggiorna i rispettivi modelli Dart tenendo identici slug, ordine, prezzi e stato `active`/`available`.
+Il test web `src/lib/mobile-catalog-sync.test.ts` (in `npm test`) fallisce se
+agenti, bundle o integrazioni dell'app divergono dal web: dopo ogni modifica ai
+cataloghi web aggiorna i modelli Dart finché torna verde.
 
 ## Requisiti
 - Flutter SDK `>=3.10.0`

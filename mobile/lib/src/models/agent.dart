@@ -5,11 +5,11 @@ import 'package:material_ui/material_ui.dart';
 /// Catalogo agenti dell'app, specchio di `src/lib/agents.ts` (fonte web).
 ///
 /// SYNC WITH web: slugs, ordine, prezzi/pricesCents e stato `active` devono
-/// restare identici al catalogo canonico (18 attivi + 8 "prossimamente").
+/// restare identici al catalogo canonico (18 attivi + 9 "prossimamente").
 /// I testi sono quelli dell'overlay italiano `src/lib/i18n/agentCatalog.it.ts`,
 /// così l'app parla come la pagina web in italiano; `capabilities` è la lista
-/// `tasks` del web e `setupTime` è `setupTime` tradotto ("Same day" →
-/// "In giornata", "1 day" → "1 giorno"). Le voci con `active: false` non
+/// `tasks` del web e `setupTime` è `setupTime` tradotto ("5 minutes" →
+/// "5 minuti"). Le voci con `active: false` non
 /// sono acquistabili e compaiono nella sezione "Prossimamente".
 class Agent {
   final String slug;
@@ -37,7 +37,7 @@ class Agent {
     required this.priceCents,
     required this.displayPrice,
     this.active = true,
-    this.setupTime = 'In giornata',
+    this.setupTime = '5 minuti',
     this.capabilities = const [],
     required this.accent,
   });
@@ -55,8 +55,8 @@ class Agent {
       icon: Icons.shopping_cart_rounded,
       brand: 'shopify',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF22C55E),
       capabilities: [
         'Ricerca prodotti',
@@ -74,8 +74,8 @@ class Agent {
       icon: Icons.mail_rounded,
       brand: 'slack',
       priceCents: 499,
-      displayPrice: '€4,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€4.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFFF97316),
       capabilities: [
         'Cattura lead',
@@ -89,12 +89,12 @@ class Agent {
       name: 'Agente Supporto Clienti',
       shortName: 'Supporto Clienti',
       category: 'Assistenza clienti',
-      description: 'Rispondi a ogni ticket 24/7 ed escalada solo ciò che richiede un umano.',
+      description: 'Rispondi a ogni ticket 24/7 e passa a te solo ciò che richiede una persona.',
       icon: Icons.headphones_rounded,
       brand: 'zendesk',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFFA855F7),
       capabilities: [
         'Risposte 24/7',
@@ -112,8 +112,8 @@ class Agent {
       icon: Icons.calendar_month_rounded,
       brand: 'googlecalendar',
       priceCents: 499,
-      displayPrice: '€4,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€4.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF06B6D4),
       capabilities: [
         'Cerca disponibilità',
@@ -131,8 +131,8 @@ class Agent {
       icon: Icons.receipt_long_rounded,
       brand: 'stripe',
       priceCents: 799,
-      displayPrice: '€7,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€7.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF059669),
       capabilities: [
         'Raccolta specifiche del progetto',
@@ -150,8 +150,8 @@ class Agent {
       icon: Icons.rate_review_rounded,
       brand: 'google',
       priceCents: 499,
-      displayPrice: '€4,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€4.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFFF59E0B),
       capabilities: [
         'Monitoraggio recensioni Google Business',
@@ -169,8 +169,8 @@ class Agent {
       icon: Icons.search_rounded,
       brand: 'google',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFFF97316),
       capabilities: [
         'Ricerca keyword',
@@ -188,8 +188,8 @@ class Agent {
       icon: Icons.mail_rounded,
       brand: 'gmail',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF10B981),
       capabilities: [
         'Smistamento casella',
@@ -207,8 +207,8 @@ class Agent {
       icon: Icons.edit_note_rounded,
       brand: 'mailchimp',
       priceCents: 799,
-      displayPrice: '€7,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€7.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFFEC4899),
       capabilities: [
         'Copy landing',
@@ -226,8 +226,8 @@ class Agent {
       icon: Icons.bar_chart_rounded,
       brand: 'googlesheets',
       priceCents: 899,
-      displayPrice: '€8,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€8.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF6366F1),
       capabilities: [
         'Report dirigenziali',
@@ -245,8 +245,8 @@ class Agent {
       icon: Icons.receipt_long_rounded,
       brand: 'stripe',
       priceCents: 899,
-      displayPrice: '€8,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€8.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF2e9bf7),
       capabilities: [
         'Fatture e pagamenti',
@@ -264,8 +264,8 @@ class Agent {
       icon: Icons.person_rounded,
       brand: 'googlecalendar',
       priceCents: 799,
-      displayPrice: '€7,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€7.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF3B9DFF),
       capabilities: [
         'Pianificazione giornata',
@@ -283,8 +283,8 @@ class Agent {
       icon: Icons.groups_rounded,
       brand: 'gmail',
       priceCents: 899,
-      displayPrice: '€8,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€8.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF3B82F6),
       capabilities: [
         'Screening automatico dei CV',
@@ -302,8 +302,8 @@ class Agent {
       icon: Icons.campaign_rounded,
       brand: 'instagram',
       priceCents: 799,
-      displayPrice: '€7,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€7.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFFF43F5E),
       capabilities: [
         'Piani editoriali settimanali',
@@ -321,8 +321,8 @@ class Agent {
       icon: Icons.inventory_2_rounded,
       brand: 'shopify',
       priceCents: 899,
-      displayPrice: '€8,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€8.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFFD97706),
       capabilities: [
         'Controllo livelli scorte magazzino',
@@ -332,26 +332,6 @@ class Agent {
       ],
     ),
     Agent(
-      slug: 'network-marketing',
-      name: 'Agente Network Marketing',
-      shortName: 'Network Marketing',
-      category: 'Marketing e vendite',
-      description: 'Il tuo assistente per lista contatti, follow-up, presentazioni e team: più conversazioni vere, zero spam, tutto in regola.',
-      icon: Icons.diversity_3_rounded,
-      brand: 'hubspot',
-      priceCents: 1499,
-      displayPrice: '€14,99/mo',
-      setupTime: '1-2 giorni',
-      accent: Color(0xFFC026D3),
-      capabilities: [
-        'Lista contatti e pipeline con promemoria follow-up',
-        'Messaggi di approccio e follow-up personalizzati (su tua approvazione)',
-        'Inviti e prenotazione presentazioni',
-        'Onboarding e coaching per i nuovi incaricati',
-      ],
-    ),
-
-    Agent(
       slug: 'order-shipping-manager',
       name: 'Controllo Ordini e Spedizioni',
       shortName: 'Ordini e Spedizioni',
@@ -360,8 +340,8 @@ class Agent {
       icon: Icons.local_shipping_rounded,
       brand: 'shopify',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF2E9BF7),
       capabilities: [
         'Stato di ordini ed evasione a colpo d\'occhio',
@@ -379,8 +359,8 @@ class Agent {
       icon: Icons.remove_shopping_cart_rounded,
       brand: 'shopify',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       accent: Color(0xFF059669),
       capabilities: [
         'Checkout abbandonati letti dal tuo store Shopify',
@@ -392,6 +372,26 @@ class Agent {
 
     // ─── Prossimamente (stesso ordine di src/lib/agents.ts) ───
     Agent(
+      slug: 'network-marketing',
+      name: 'Agente Network Marketing',
+      shortName: 'Network Marketing',
+      category: 'Marketing e vendite',
+      description: 'Il tuo assistente per lista contatti, follow-up, presentazioni e team: più conversazioni vere, zero spam, tutto in regola.',
+      icon: Icons.diversity_3_rounded,
+      brand: 'hubspot',
+      priceCents: 1499,
+      displayPrice: '€14.99/mo',
+      setupTime: '5 minuti',
+      accent: Color(0xFFC026D3),
+      capabilities: [
+        'Lista contatti e pipeline con promemoria follow-up',
+        'Messaggi di approccio e follow-up personalizzati (su tua approvazione)',
+        'Inviti e prenotazione presentazioni',
+        'Onboarding e coaching per i nuovi incaricati',
+      ],
+    ),
+
+    Agent(
       slug: 'webdev-agent',
       name: 'Agente Sviluppo Web',
       shortName: 'Sviluppo Web',
@@ -400,8 +400,8 @@ class Agent {
       icon: Icons.code_rounded,
       brand: 'github',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFF64748B),
       capabilities: [
@@ -412,23 +412,43 @@ class Agent {
       ],
     ),
     Agent(
+      slug: 'web-store-architect',
+      name: 'Architetto Web & Store',
+      shortName: 'Web Architect',
+      category: 'Design e contenuti',
+      description: 'Costruisce la tua landing page o il tuo store dal brief: layout moderno, testi scritti per i tuoi clienti, checkout e raccolta contatti già collegati.',
+      icon: Icons.language_rounded,
+      brand: '',
+      priceCents: 999,
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
+      active: false,
+      accent: Color(0xFF0EA5E9),
+      capabilities: [
+        'Landing page e store costruiti dal tuo brief',
+        'Testi per hero, benefici, schede prodotto e FAQ',
+        'Checkout e raccolta contatti collegati al progetto',
+        'Modifiche in chat, con tutte le versioni salvate',
+      ],
+    ),
+    Agent(
       slug: 'email-agent',
       name: 'Agente Email',
       shortName: 'Agente Email',
       category: 'Business e operazioni',
-      description: 'Legge, classifica e gestisce le email operative: risposte AI, bozze ed escalation di ciò che conta.',
+      description: 'Legge, classifica e gestisce le email operative: risposte AI, bozze e inoltro a te di ciò che conta.',
       icon: Icons.email_rounded,
       brand: 'gmail',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFF0EA5E9),
       capabilities: [
         'Classificazione automatica email',
         'Risposte generate dall\'AI',
         'Estrazione richieste e task',
-        'Bozze ed escalation intelligente',
+        'Bozze e inoltro a te dei casi importanti',
       ],
     ),
     Agent(
@@ -440,8 +460,8 @@ class Agent {
       icon: Icons.chat_rounded,
       brand: 'whatsapp',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFF16A34A),
       capabilities: [
@@ -460,8 +480,8 @@ class Agent {
       icon: Icons.receipt_rounded,
       brand: 'stripe',
       priceCents: 799,
-      displayPrice: '€7,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€7.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFF14B8A6),
       capabilities: [
@@ -480,8 +500,8 @@ class Agent {
       icon: Icons.analytics_rounded,
       brand: 'google',
       priceCents: 899,
-      displayPrice: '€8,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€8.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFF8B5CF6),
       capabilities: [
@@ -500,8 +520,8 @@ class Agent {
       icon: Icons.contacts_rounded,
       brand: 'hubspot',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFFEF4444),
       capabilities: [
@@ -520,8 +540,8 @@ class Agent {
       icon: Icons.description_rounded,
       brand: 'googledrive',
       priceCents: 799,
-      displayPrice: '€7,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€7.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFF78716C),
       capabilities: [
@@ -540,8 +560,8 @@ class Agent {
       icon: Icons.science_rounded,
       brand: 'google',
       priceCents: 999,
-      displayPrice: '€9,99/mo',
-      setupTime: '1-2 giorni',
+      displayPrice: '€9.99/mo',
+      setupTime: '5 minuti',
       active: false,
       accent: Color(0xFF84CC16),
       capabilities: [

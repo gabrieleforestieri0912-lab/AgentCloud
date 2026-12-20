@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../chat/chat_files.dart';
 import '../config/app_config.dart';
 import '../models/github_repo.dart';
 
@@ -151,6 +152,8 @@ class AgentCloudClient {
       final type = data['type'] as String?;
       if (type == 'text' && data['content'] is String) {
         buffer.write(data['content'] as String);
+      } else if (type == 'file') {
+        buffer.write(fileEventBlock(data) ?? '');
       } else if (type == 'tool_confirm') {
         final t = data['token'];
         if (t is String && t.isNotEmpty) {

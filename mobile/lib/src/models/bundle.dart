@@ -1,5 +1,7 @@
 import 'agent.dart';
 
+/// Specchio di `BUNDLES` in `src/lib/bundles.ts`: slug, agenti, prezzi al mese
+/// (mensile, trimestrale, annuale) e badge identici al web.
 class Bundle {
   final String slug;
   final String name;
@@ -31,32 +33,52 @@ class Bundle {
     Bundle(
       slug: 'ecommerce-starter',
       name: 'E-commerce Starter',
-      description: 'Shopify + Support per vendere senza attrito.',
-      agentSlugs: ['shopify-agent', 'support-agent'],
-      monthlyCents: 1998,
-      quarterlyCents: 1558,
-      yearlyCents: 1279,
-      badge: 'Starter',
+      description: 'Gestisci store, prodotti, ordini e reputazione con 4 agenti pensati per il tuo e-commerce.',
+      agentSlugs: ['shopify-agent', 'inventory-logistics', 'reviews-agent', 'finance-manager'],
+      monthlyCents: 2900,
+      quarterlyCents: 2571,
+      yearlyCents: 2142,
+      badge: 'Most popular',
     ),
     Bundle(
       slug: 'marketing-power',
       name: 'Marketing Power',
-      description: 'Lead Capture + SEO + Copywriter per acquisire.',
-      agentSlugs: ['lead-capture', 'seo-agent', 'copywriter'],
-      monthlyCents: 2297,
-      quarterlyCents: 1780,
-      yearlyCents: 1493,
-      badge: 'Growth',
+      description: 'Cattura lead, crea contenuti SEO, gestisci social e scrivi copy ad alta conversione.',
+      agentSlugs: ['lead-capture', 'seo-agent', 'social-media-agent', 'copywriter'],
+      monthlyCents: 2724,
+      quarterlyCents: 2415,
+      yearlyCents: 2012,
+      badge: 'Best value',
     ),
     Bundle(
       slug: 'operations-hub',
       name: 'Operations Hub',
-      description: 'Email + Calendar + Finance per operations fluide.',
-      agentSlugs: ['email-manager', 'calendar-booking', 'finance-manager'],
-      monthlyCents: 2997,
-      quarterlyCents: 2323,
-      yearlyCents: 1948,
-      badge: 'Ops',
+      description: 'Supporto clienti, prenotazioni, email e assistente personale: automatizza le operazioni quotidiane.',
+      agentSlugs: ['support-agent', 'calendar-booking', 'email-manager', 'personal-assistant'],
+      monthlyCents: 2900,
+      quarterlyCents: 2571,
+      yearlyCents: 2142,
+      badge: 'Save more',
+    ),
+    Bundle(
+      slug: 'all-in-one',
+      name: 'All-in-One Bundle',
+      description: 'Tutti gli 11 agenti disponibili: la massima automazione per la tua azienda.',
+      agentSlugs: ['shopify-agent', 'inventory-logistics', 'reviews-agent', 'finance-manager', 'lead-capture', 'seo-agent', 'social-media-agent', 'copywriter', 'support-agent', 'calendar-booking', 'email-manager', 'personal-assistant'],
+      monthlyCents: 8525,
+      quarterlyCents: 7557,
+      yearlyCents: 6297,
+      badge: 'Best value',
+    ),
+    Bundle(
+      slug: 'network-marketing-pro',
+      name: 'Network Marketing Pro',
+      description: 'Lista contatti, follow-up, presentazioni e team: 4 agenti per vendere in modo etico e conforme.',
+      agentSlugs: ['network-marketing', 'lead-capture', 'social-media-agent', 'calendar-booking'],
+      monthlyCents: 2900,
+      quarterlyCents: 2571,
+      yearlyCents: 2142,
+      badge: 'Most popular',
     ),
   ];
 }

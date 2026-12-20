@@ -90,6 +90,29 @@ Map<String, String> _readAttributes(String raw) {
   return attrs;
 }
 
+/// Evento SSE `file` (write_file, quiz, artifact...) → blocco `<agentcloud_file>`
+/// da accodare al testo della risposta, come fa la chat web
+/// (`src/components/ChatInterface.tsx`). `null` se l'evento non ha contenuto.
+String? fileEventBlock(Map<String, dynamic> event) {
+  final content = event['content'];
+  if (content is! String) return null;
+  final rawName = event['filename'];
+  final filename = rawName is String && rawName.isNotEmpty ? rawName : 'file.txt';
+  final art = event['artifact'] is Map ? event['artifact'] as Map : const {};
+  String attr(String key, String label, [int? max]) {
+    final v = art[key];
+    if (v is! String || v.isEmpty) return '';
+    final cut = max != null && v.length > max ? v.substring(0, max) : v;
+    return ' $label="${cut.replaceAll('"', '')}"';
+  }
+
+  final id = _slugify((art['id'] ?? filename).toString());
+  final safe = content.replaceAll(
+      RegExp(r'</agentcloud_file>', caseSensitive: false), '&lt;/agentcloud_file&gt;');
+  return '\n\n<agentcloud_file id="$id" name="$filename"${attr('fileType', 'type')}'
+      '${attr('title', 'title', 200)}${attr('language', 'language', 40)}>$safe</agentcloud_file>';
+}
+
 /// Rimuove i marker di connessione `[[CONNECT:x]]` (la card è separata).
 String stripConnectMarkers(String text) {
   return text.replaceAll(RegExp(r'\[\[CONNECT:[a-zA-Z0-9_\-]+\]\]'), '').trim();

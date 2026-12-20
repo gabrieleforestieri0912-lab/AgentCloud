@@ -47,4 +47,21 @@ void main() {
     final r = parseChatFiles('<agentcloud_file name="Report SEO 2026!.md">x</agentcloud_file>');
     expect(r.files.first.id, 'report-seo-2026-md');
   });
+
+  test('evento file: blocco come sul web, riletto come card', () {
+    final block = fileEventBlock({
+      'type': 'file',
+      'filename': 'report.md',
+      'content': '# Titolo\nesempio </agentcloud_file> escapato',
+      'artifact': {'id': 'Report Q4', 'fileType': 'markdown', 'title': 'Report "Q4"'},
+    })!;
+    final r = parseChatFiles('Fatto.$block');
+    expect(r.text, 'Fatto.');
+    expect(r.files.single.id, 'report-q4');
+    expect(r.files.single.name, 'report.md');
+    expect(r.files.single.type, 'markdown');
+    expect(r.files.single.title, 'Report Q4');
+    expect(r.files.single.content, '# Titolo\nesempio </agentcloud_file> escapato');
+    expect(fileEventBlock({'type': 'file'}), isNull);
+  });
 }
