@@ -16,6 +16,24 @@ import {
  type Highlighter,
 } from "@/lib/code-highlight";
 import YouTubeLink, { isYouTubePreviewUrl } from "./YouTubeLink";
+import { splitWords } from "@/lib/stream-words";
+
+/**
+ * Testo che entra parola per parola in dissolvenza (risposta in arrivo).
+ * Le chiavi sono gli indici: le parole già mostrate restano gli stessi nodi,
+ * solo quelle nuove montano e quindi si animano.
+ */
+function AnimatedWords({ text }: { text: string }) {
+ return (
+ <>
+ {splitWords(text).map((word, i) => (
+ <span key={i} className="ac-word-in">
+ {word}
+ </span>
+ ))}
+ </>
+ );
+}
 
 /**
  * Renderizza il markdown leggero prodotto dall'AI (grassetto, corsivo, codice
@@ -28,7 +46,8 @@ import YouTubeLink, { isYouTubePreviewUrl } from "./YouTubeLink";
  * testi singola-riga (label e detail dell'attività agente) che devono
  * rispettare lo stesso cargo di `**grassetto**` e `` `codice` ``.
  */
-export function Inline({ segments }: { segments: InlineSegment[] }) {
+export function Inline({ segments, animate = false }: { segments: InlineSegment[]; animate?: boolean }) {
+ const words = (value: string) => (animate ? <AnimatedWords text={value} /> : value);
  return (
  <>
  {segments.map((seg, i) => {
@@ -36,11 +55,11 @@ export function Inline({ segments }: { segments: InlineSegment[] }) {
  case "bold":
  return (
  <strong key={i} className="font-semibold text-[var(--ink)]">
- {seg.value}
+ {words(seg.value)}
  </strong>
  );
  case "italic":
- return <em key={i}>{seg.value}</em>;
+ return <em key={i}>{words(seg.value)}</em>;
  case "link": {
  // I link YouTube diventano una card con titolo e anteprima reali
  // del video: il server (/api/youtube) risolve sia i link diretti
@@ -72,7 +91,7 @@ export function Inline({ segments }: { segments: InlineSegment[] }) {
  </code>
  );
  default:
- return <span key={i}>{seg.value}</span>;
+ return <span key={i}>{words(seg.value)}</span>;
  }
  })}
  </>
@@ -395,9 +414,12 @@ function CodeBlock({
 function Block({
  block,
  onCodeComment,
+ animate = false,
 }: {
  block: MarkdownBlock;
  onCodeComment?: (payload: CodeCommentPayload) => void;
+ /** Risposta in arrivo: le parole nuove entrano in dissolvenza. */
+ animate?: boolean;
 }) {
  if (block.type === "code") {
  return <CodeBlock lang={block.lang} value={block.value} onCodeComment={onCodeComment} />;
@@ -447,7 +469,7 @@ function Block({
  const Tag = `h${block.level}` as "h1" | "h2" | "h3";
  return (
  <Tag className="mt-2 mb-1 font-bold text-[var(--ink)] first:mt-0">
- <Inline segments={block.segments} />
+ <Inline segments={block.segments} animate={animate} />
  </Tag>
  );
  }
@@ -461,7 +483,7 @@ function Block({
  {item.marker}
  </span>
  <span className="min-w-0 flex-1">
- <Inline segments={item.segments} />
+ <Inline segments={item.segments} animate={animate} />
  </span>
  </div>
  ))}
@@ -471,7 +493,7 @@ function Block({
 
  return (
  <p className="min-w-0 last:mb-0">
- <Inline segments={block.segments} />
+ <Inline segments={block.segments} animate={animate} />
  </p>
  );
 }
@@ -482,8 +504,15 @@ export default function MarkdownText({
  onAskAside,
  selectionLabels,
  onCodeComment,
+ animate = false,
 }: {
  text: string;
+ /**
+ * Risposta ancora in arrivo: le parole nuove compaiono in dissolvenza
+ * invece che di colpo. Solo negli ultimi blocchi (quelli che crescono),
+ * così una risposta lunga non diventa migliaia di span.
+ */
+ animate?: boolean;
  onReply?: (phrase: string) => void;
  /** Apre la chat secondaria sul passaggio selezionato. */
  onAskAside?: (phrase: string) => void;
@@ -559,7 +588,7 @@ export default function MarkdownText({
  onMouseDown={clearSel}
  >
  {blocks.map((block, i) => (
- <Block key={i} block={block} onCodeComment={onCodeComment} />
+ <Block key={i} block={block} onCodeComment={onCodeComment} animate={animate && i >= blocks.length - 2} />
  ))}
  {sel && (onReply || onAskAside) && (
  <div

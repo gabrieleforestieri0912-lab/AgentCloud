@@ -266,7 +266,7 @@ export default function MessageList({
  {isLive && <WorkingIndicator label={runningStep.label} />}
   {msg.reauthProvider && <ConnectorReauthBanner provider={msg.reauthProvider} />}
  {steps.length > 0 && <ActivityFeed steps={steps} />}
- {parsedFiles.text && <MarkdownText text={parsedFiles.text} onReply={handleReplyToPhrase} onAskAside={handleAskAside ? (phrase) => handleAskAside(parsedFiles.text, phrase) : undefined} selectionLabels={selectionLabels} onCodeComment={handleCodeComment} />}
+ {parsedFiles.text && <MarkdownText text={parsedFiles.text} animate={msg.role === "assistant" && streamingMsgIds.includes(msg.id)} onReply={handleReplyToPhrase} onAskAside={handleAskAside ? (phrase) => handleAskAside(parsedFiles.text, phrase) : undefined} selectionLabels={selectionLabels} onCodeComment={handleCodeComment} />}
  {msg.questions && msg.questions.length > 0 && (
  <AskUserCard
  questions={msg.questions}
