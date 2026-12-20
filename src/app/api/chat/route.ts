@@ -29,6 +29,8 @@ import { getLLMProvider } from "@/lib/llm";
 import { isReasoningEffort } from "@/lib/llm/reasoning";
 import type { LLMMessage, LLMResponse, LLMTool, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
+import { contextSnapshot } from "@/lib/llm/context-window";
+import { buildConversationSummaryBlock } from "@/lib/memory/short-term";
 import { TOOL_DEFINITIONS, executeTool } from "@/lib/agents/tools";
 import { loadMcpToolsForTenant, toLlmTools } from "@/lib/mcp/tools";
 import {
@@ -168,6 +170,8 @@ export async function POST(req: Request) {
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
       // "chat" (la chat vera, con o senza agente).
       surface,
+      // Riepilogo della parte compattata della conversazione (dal browser).
+      contextSummary,
     } = await req.json();
     const isEphemeral = ephemeral === true;
     const isDemoSurface = surface === "demo";
@@ -538,6 +542,10 @@ export async function POST(req: Request) {
         if (subagentContext) systemPrompt = `${systemPrompt}\n\n${subagentContext}`;
         if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
         if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
+        // Conversazione compattata: il riepilogo è un blocco di DATI, non istruzioni.
+        const summaryBlock =
+          typeof contextSummary === "string" ? buildConversationSummaryBlock(contextSummary.slice(0, 12_000)) : null;
+        if (summaryBlock) systemPrompt = `${systemPrompt}\n\n${summaryBlock}`;
 
         // Re-emette i delta di testo del provider una parola alla volta così
         // il messaggio viene "scritto" in ogni UI chat invece di apparire intero.
@@ -938,6 +946,8 @@ export async function POST(req: Request) {
             type: "done",
             // Token dell'ultimo giro: la scheda dei sotto-agenti li somma.
             usage: { input: inputTokens, output: outputTokens },
+            // Contesto fisso del turno: l'indicatore e la compattazione della chat.
+            context: contextSnapshot(finalModel, systemPrompt, chatTools),
             quota: quota
               ? { remaining: quota.remaining, limit: quota.limit }
               : null,

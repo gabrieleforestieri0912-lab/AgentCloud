@@ -71,6 +71,7 @@ import {
   shortTermEntryFromLlmMessage,
 } from "@/lib/memory/short-term";
 import { createLlmConversationSummarizer } from "@/lib/memory/summarizer";
+import { contextSnapshot } from "@/lib/llm/context-window";
 import { resolveMemoryConfig } from "@/lib/memory/config";
 import { ingestConversationMemory } from "@/lib/memory/ingest";
 import { buildMemoryBlock } from "@/lib/memory/prompt";
@@ -167,6 +168,13 @@ export async function POST(req: Request) {
     anonSessionId?: string;
     /** Pagina /create: istruzioni di design e budget di token più alto. */
     createMode?: boolean;
+    /**
+     * Chat di AgentCloud: il browser compatta da sé la conversazione e manda
+     * il riepilogo della parte compattata. Con uno dei due la memoria a breve
+     * termine del server non si usa (rifarebbe il riepilogo a ogni messaggio).
+     */
+    contextSummary?: string;
+    clientCompaction?: boolean;
   };
   try {
     body = await req.json();
@@ -177,7 +185,8 @@ export async function POST(req: Request) {
     );
   }
 
-  const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId, createMode } = body;
+  const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId, createMode, contextSummary, clientCompaction } = body;
+  const fromChatCompaction = typeof contextSummary === "string" || clientCompaction === true;
   const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
     ? reasoningEffort
     : undefined;
@@ -595,8 +604,9 @@ export async function POST(req: Request) {
         //
         // Il riassunto entra nel system prompt come blocco delimitato e
         // marcato come dato (non come istruzioni).
-        let summaryBlock: string | null = null;
-        if (memoryConfig.enabled && initialMessages.length > 0) {
+        let summaryBlock: string | null =
+          typeof contextSummary === "string" ? buildConversationSummaryBlock(contextSummary.slice(0, 12_000)) : null;
+        if (!fromChatCompaction && memoryConfig.enabled && initialMessages.length > 0) {
           const shortTerm = new ShortTermMemory({
             tokenThreshold: memoryConfig.shortTermTokenThreshold,
             summarizer: createLlmConversationSummarizer({ model: config.model }),
@@ -754,7 +764,8 @@ export async function POST(req: Request) {
                 tokens: inputTokens + outputTokens,
               });
             }
-            send({ type: "done" });
+            // Contesto fisso del turno: l'indicatore e la compattazione della chat.
+            send({ type: "done", context: contextSnapshot(chatParams.model, chatParams.system, chatParams.tools) });
             break;
           }
 
@@ -949,7 +960,8 @@ export async function POST(req: Request) {
             for (const provider of extractConnectMarkers(response.text)) {
               emitConnectCard(provider);
             }
-            send({ type: "done" });
+            // Contesto fisso del turno: l'indicatore e la compattazione della chat.
+            send({ type: "done", context: contextSnapshot(chatParams.model, chatParams.system, chatParams.tools) });
             break;
           }
         }
