@@ -65,7 +65,7 @@ body { display:flex; flex-direction:column; margin:0; min-width:260px; height:10
 .quick-links { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid #292d39; }
 .quick-links a { color:#91a3bb; font-size:11px; text-decoration:none; }
 .quick-links a:hover { color:#73c0ff; }
-.notice { margin-bottom:10px; border:1px solid #724040; border-radius:8px; padding:9px; background:#351d1d; color:#ffb1b1; font-size:12px; line-height:1.4; }
+.notice { margin-bottom:10px; border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:9px 10px; background:#0e1118; color:#c9d1de; font-size:12px; line-height:1.45; }
 .messages { flex:1; min-height:0; overflow-y:auto; padding:4px 1px 12px; }
 .message { max-width:92%; margin:0 0 10px; border-radius:12px; padding:10px 11px; white-space:pre-wrap; font-size:13px; line-height:1.5; }
 .message.user { margin-left:auto; background:#2e9bf7; color:#fff; }
@@ -87,6 +87,14 @@ textarea::placeholder { color:#738096; }
 .secondary-btn { border:1px solid #37465a; background:#202b39; color:#a9c8e7; }
 .send-btn { border:0; background:#2e9bf7; color:#fff; }
 .send-btn:disabled, .secondary-btn:disabled { cursor:wait; opacity:.5; }
+.ask-card { margin:0 0 10px; border:1px solid rgba(46,155,247,.35); border-radius:12px; padding:10px 11px; background:#0e1118; }
+.ask-card p { margin:0 0 4px; color:#f4f6fb; font-size:12px; line-height:1.45; }
+.ask-card .ask-head { color:#98a1b3; font-size:11px; }
+.ask-options { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+.ask-options button { border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:6px 9px; background:#161a24; color:#f4f6fb; font-size:12px; cursor:pointer; }
+.ask-options button:hover { border-color:#2e9bf7; }
+.ask-options button.picked { border-color:#2e9bf7; background:#123050; }
+.message.tool a { color:#7cc4ff; }
 .privacy-note { margin:9px 2px 0; color:#657389; font-size:10px; line-height:1.35; }
 
 /* ——— Auth view che replica src/app/login/page.tsx ——— */

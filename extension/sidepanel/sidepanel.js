@@ -46,6 +46,13 @@ let scanning = false;
 let pendingApproval = null;
 let lastRequest = null;
 let extMode = "login";
+// Demo senza account: come sul sito, 5 messaggi al giorno contati dal server.
+let guest = false;
+const GUEST_DEFAULT_AGENT = "personal-assistant";
+const PENDING_ASK_KEY = "ac_pending_ask";
+// Domande dell'agente (`ask_user`) in attesa di risposta, e quelle dell'ultima
+// risposta: vanno nella cronologia come testo, come fa la chat web.
+let askedQuestions = null;
 // Modalità "code" (accesso senza password): "email" = invio del codice,
 // "code" = conferma del codice ricevuto. Per login/signup non è usata.
 let extCodeStep = "email";
@@ -408,6 +415,14 @@ function renderCatalog() {
     card.className = "catalog-card";
     if (agent.comingSoon) card.classList.add("soon");
     card.innerHTML = `${agent.comingSoon ? '<span class="soon-tag">In arrivo</span>' : ""}<a href="${SITE}/agents/${encodeURIComponent(agent.slug)}" target="_blank" rel="noreferrer"><strong>${escapeHtml(agent.name)}</strong></a><small>${escapeHtml(agent.description)}</small><span class="price">${escapeHtml(agent.price)}</span>`;
+    if (guest && !agent.comingSoon) {
+      const tryBtn = document.createElement("button");
+      tryBtn.type = "button";
+      tryBtn.className = "open-agent";
+      tryBtn.textContent = "Prova";
+      tryBtn.addEventListener("click", () => startGuestChat(agent.slug));
+      card.appendChild(tryBtn);
+    }
     catalog.appendChild(card);
   });
 }
@@ -415,7 +430,13 @@ function renderCatalog() {
 function showAgents() {
   changeAgentBtn.classList.add("hidden");
   agentNameEl.textContent = agentId ? getAgentName() : "Seleziona un agente";
-  setStatus("Connesso", "ok");
+  if (guest) {
+    setStatus("Ospite", "warn");
+    accountName.textContent = "Demo senza account";
+    ownedBlock.classList.add("hidden");
+    emptyBlock.classList.remove("hidden");
+    renderCatalog();
+  } else setStatus("Connesso", "ok");
   setComposerEnabled(false);
   showOnly("agents");
 }
@@ -423,7 +444,8 @@ function showAgents() {
 function openChat() {
   changeAgentBtn.classList.remove("hidden");
   agentNameEl.textContent = getAgentName();
-  setStatus("Connesso", "ok");
+  if (guest) setStatus("Ospite", "warn");
+  else setStatus("Connesso", "ok");
   setNotice("");
   setComposerEnabled(true);
   resetContext();
@@ -434,6 +456,48 @@ function openChat() {
   if (approvalCard) approvalCard.classList.add("hidden");
   renderWelcome();
   showOnly("chat");
+  if (guest) refreshGuestLimit();
+  applyPendingAsk();
+}
+
+/** Entra nella chat come ospite, senza aprire la pagina operativa. */
+async function startGuestChat(slug) {
+  guest = true;
+  agentId = slug || agentId || GUEST_DEFAULT_AGENT;
+  await api.storage.local.set({ [SELECTED_AGENT_KEY]: agentId });
+  openChat();
+}
+
+/** Messaggi della demo rimasti oggi (stessa fonte del sito). */
+async function refreshGuestLimit() {
+  if (!guest || !agentId) return;
+  try {
+    const res = await fetch(`${SITE}/api/agent/limit?agent=${encodeURIComponent(agentId)}`, { credentials: "include" });
+    const data = await res.json();
+    if (data && data.unlimited === false) {
+      setNotice(
+        data.remaining > 0
+          ? `Demo senza account: ${data.remaining} su ${data.limit} messaggi rimasti oggi. Accedi per la prova gratuita di 14 giorni.`
+          : "Hai usato i messaggi della demo di oggi. Accedi per la prova gratuita di 14 giorni.",
+      );
+    }
+  } catch { /* il contatore è un extra: la chat funziona comunque */ }
+}
+
+/**
+ * Testo scelto col tasto destro ("Chiedi ad AgentCloud"): diventa il contesto
+ * del prossimo messaggio. Se la chat non è ancora aperta resta in attesa.
+ */
+async function applyPendingAsk() {
+  if (views.chat.classList.contains("hidden")) return;
+  const stored = await api.storage.local.get(PENDING_ASK_KEY);
+  const ask = stored?.[PENDING_ASK_KEY];
+  if (!ask) return;
+  await api.storage.local.remove(PENDING_ASK_KEY);
+  if (Date.now() - (ask.at || 0) > 10 * 60 * 1000) return;
+  renderContext({ title: ask.title, url: ask.url, selection: ask.selection });
+  promptEl.placeholder = "Cosa vuoi sapere su questo testo?";
+  promptEl.focus();
 }
 
 async function selectAgent(slug) {
@@ -474,6 +538,7 @@ async function loadSession(force = false) {
   session = response.data;
 
   if (session.status === "loggedOut") {
+    if (guest) { if (agentId) openChat(); else showAgents(); return; }
     setStatus("Da collegare", "warn");
     agentNameEl.textContent = "Accedi per iniziare";
     showOnly("loggedOut");
@@ -485,6 +550,7 @@ async function loadSession(force = false) {
     return;
   }
 
+  guest = false;
   accountName.textContent = session.name || session.email || "Account AgentCloud";
   const owned = Array.isArray(session.owned) ? session.owned : [];
   const stored = await api.storage.local.get(SELECTED_AGENT_KEY);
@@ -508,6 +574,7 @@ function setBusy(busy) {
 safeOn("loginBtn", "click", () => send({ action: "OPEN_LOGIN" }));
 safeOn("signupBtn", "click", () => send({ action: "OPEN_SIGNUP" }));
 safeOn("refreshLoggedOutBtn", "click", () => loadSession(true));
+safeOn("guestBtn", "click", () => startGuestChat());
 safeOn("retryBtn", "click", () => loadSession(true));
 safeOn("refreshBtn", "click", () => loadSession(true));
 if (changeAgentBtn) changeAgentBtn.addEventListener("click", () => showAgents());
@@ -611,6 +678,7 @@ if (composerEl) composerEl.addEventListener("submit", async (event) => {
   if (!text || !agentId || requestId) return;
 
   promptEl.value = "";
+  promptEl.placeholder = "Chiedi al tuo agente…";
   const history = [...messages, { role: "user", content: text }];
   messages.push({ role: "user", content: text });
   addMessage("user", text);
@@ -663,12 +731,23 @@ async function startRun(request) {
       await loadSession(true);
       return;
     }
-    if (response?.status === 402 || response?.status === 429) {
-      setNotice(`${response.error} Gestisci il piano dalla dashboard.`);
+    if (response?.status === 402 && guest) {
+      setNotice("Hai usato i messaggi della demo di oggi. Accedi per la prova gratuita di 14 giorni.");
+    } else if (response?.status === 402 || response?.status === 429) {
+      setNotice(`${response.error} Gestisci il piano su agentcloud.agency/dashboard/subscriptions.`);
     }
   }
 
-  messages.push({ role: "assistant", content: bubble.textContent });
+  // I segnaposto di collegamento ([[CONNECT:gmail]]) sul sito diventano card:
+  // qui si tolgono dal testo e resta l'avviso con dove collegare.
+  const providers = [...bubble.textContent.matchAll(/\[\[CONNECT:([\w-]+)\]\]/g)].map((m) => m[1]);
+  if (providers.length) {
+    bubble.textContent = bubble.textContent.replace(/\[\[CONNECT:[\w-]+\]\]/g, "").trim();
+    addMessage("tool", `Collega ${[...new Set(providers)].join(", ")} su agentcloud.agency/dashboard/integrations per sbloccare le azioni reali.`);
+  }
+  messages.push({ role: "assistant", content: withAskedQuestions(bubble.textContent, askedQuestions) });
+  askedQuestions = null;
+  if (guest) refreshGuestLimit();
   requestId = null;
   setBusy(false);
   resetContext();
@@ -695,9 +774,61 @@ function denyPendingRun() {
 if (approveBtn) approveBtn.addEventListener("click", () => { approvePendingRun(); });
 if (denyBtn) denyBtn.addEventListener("click", denyPendingRun);
 
+// ─── Domande dell'agente (ask_user) ─────────────────────────────────────────
+
+/** Stesso formato della chat web: le domande viaggiano nella cronologia come testo. */
+function withAskedQuestions(content, questions) {
+  if (!questions || !questions.length) return content;
+  const lines = questions.map((q) => `- ${q.header}: ${q.question} (${(q.options || []).map((o) => o.label).join(" / ")})`);
+  return [String(content || "").trim(), `[Questions asked to the user with ask_user]\n${lines.join("\n")}`].filter(Boolean).join("\n\n");
+}
+
+/** Card con le opzioni: quando ogni domanda ha una risposta, le invia come messaggio. */
+function renderAskCard(questions) {
+  if (!messagesEl) return;
+  const card = document.createElement("div");
+  card.className = "ask-card";
+  const answers = new Array(questions.length).fill(null);
+  questions.forEach((q, i) => {
+    const head = document.createElement("p");
+    head.className = "ask-head";
+    head.textContent = q.header || "";
+    const text = document.createElement("p");
+    text.textContent = q.question || "";
+    const opts = document.createElement("div");
+    opts.className = "ask-options";
+    (q.options || []).forEach((o) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o.label;
+      if (o.description) b.title = o.description;
+      b.addEventListener("click", () => {
+        if (card.dataset.sent) return;
+        answers[i] = o.label;
+        opts.querySelectorAll("button").forEach((x) => x.classList.toggle("picked", x === b));
+        if (answers.every(Boolean)) {
+          card.dataset.sent = "1";
+          const reply = questions.map((qq, j) => `${qq.header || qq.question}: ${answers[j]}`).join("\n");
+          promptEl.value = reply;
+          askedQuestions = null;
+          composerEl.requestSubmit();
+        }
+      });
+      opts.appendChild(b);
+    });
+    card.append(head, text, opts);
+  });
+  messagesEl.appendChild(card);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
 // ─── Messaggi dal service worker ───────────────────────────────────────────
 
 api.runtime.onMessage.addListener((message) => {
+  if (message.action === "ASK_SELECTION") {
+    applyPendingAsk();
+    return;
+  }
   if (message.action === "SESSION_UPDATED") {
     if (!requestId) loadSession(true);
     return;
@@ -714,6 +845,15 @@ api.runtime.onMessage.addListener((message) => {
     addMessage("tool", `Uso ${message.toolName || "uno strumento"}…`);
   } else if (message.type === "tool_done") {
     addMessage("tool", `Completato ${message.toolName || "strumento"}.`);
+  } else if (message.type === "cart_updated" && message.agentSlug) {
+    addMessage("tool", `Aggiunto al carrello: ${getAgent(message.agentSlug)?.name || message.agentSlug}. Completa l'acquisto su agentcloud.agency/cart.`);
+  } else if (message.type === "integration_disconnected" && message.provider) {
+    addMessage("tool", `${message.provider} è stato scollegato.`);
+  } else if (message.type === "file" && message.filename) {
+    addMessage("tool", `File creato: ${message.filename}. Lo trovi nella chat sul sito.`);
+  } else if (message.type === "ask_user" && Array.isArray(message.questions)) {
+    askedQuestions = message.questions;
+    renderAskCard(message.questions);
   } else if (message.type === "connection" && message.provider) {
     // La connessione OAuth si completa sul sito: qui solo l'avviso operativo.
     addMessage("tool", `Connessione richiesta (${message.provider}): completala dal sito per sbloccare le azioni reali.`);

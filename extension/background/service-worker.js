@@ -21,10 +21,40 @@ const PANEL_PAGE = "sidepanel/sidepanel.html";
 api.runtime.onInstalled.addListener(() => {
   api.storage.local.set({ [SESSION_KEY]: { status: "unknown", checkedAt: 0 } });
   configureSidePanel();
+  createContextMenu();
 });
 
 api.runtime.onStartup?.addListener?.(() => {
   configureSidePanel();
+  createContextMenu();
+});
+
+// ─── Tasto destro su un testo selezionato: "Chiedi ad AgentCloud" ───────────
+const ASK_MENU_ID = "ac-ask-selection";
+const PENDING_ASK_KEY = "ac_pending_ask";
+
+function createContextMenu() {
+  if (!api.contextMenus) return;
+  api.contextMenus.removeAll(() => {
+    api.contextMenus.create({ id: ASK_MENU_ID, title: "Chiedi ad AgentCloud", contexts: ["selection"] });
+  });
+}
+
+api.contextMenus?.onClicked?.addListener((info, tab) => {
+  if (info.menuItemId !== ASK_MENU_ID || !info.selectionText) return;
+  // Il pannello va aperto subito, dentro il gesto dell'utente: Chrome rifiuta
+  // sidePanel.open() dopo un'attesa. Il testo lo ritira il pannello dallo storage.
+  openSidePanel(tab);
+  const ask = {
+    selection: String(info.selectionText).slice(0, 4000),
+    title: tab?.title || "",
+    url: info.pageUrl || tab?.url || "",
+    at: Date.now(),
+  };
+  api.storage.local.set({ [PENDING_ASK_KEY]: ask }).then(() => {
+    // Pannello già aperto: lo avvisa; se si sta aprendo, lo legge all'avvio.
+    api.runtime.sendMessage({ action: "ASK_SELECTION" }).catch(() => {});
+  });
 });
 
 /**
@@ -1486,6 +1516,15 @@ async function runAgent({ agentId, messages, context, requestId, tabId: requeste
             if (target) operateOnTarget(cursorTabId, target, "Operazione completata").catch(() => {});
           }
         } else if (data.type === "file") emit({ type: "file", filename: data.filename });
+        else if (data.type === "cart_updated" && typeof data.agent_slug === "string") {
+          emit({ type: "cart_updated", agentSlug: data.agent_slug });
+        }
+        else if (data.type === "integration_disconnected" && typeof data.provider === "string") {
+          emit({ type: "integration_disconnected", provider: data.provider });
+        }
+        else if (data.type === "ask_user" && Array.isArray(data.questions)) {
+          emit({ type: "ask_user", questions: data.questions });
+        }
         else if (data.type === "connection" && typeof data.provider === "string") {
           emit({ type: "connection", provider: data.provider });
         }
@@ -1511,7 +1550,7 @@ async function runAgent({ agentId, messages, context, requestId, tabId: requeste
         if (error instanceof SyntaxError) continue;
         // inoltra anche al pannello prima di propagare
         emit({ type: "error", message: error?.message || String(error) });
-        if (cursorTabId != null) sendCursor(cursorTabId, "AC_CURSOR_LABEL", { label: "Errore — riprovo…" }).catch(() => {});
+        if (cursorTabId != null) sendCursor(cursorTabId, "AC_CURSOR_LABEL", { label: "Operazione non riuscita" }).catch(() => {});
         throw error;
       }
     }
@@ -1525,7 +1564,7 @@ async function runAgent({ agentId, messages, context, requestId, tabId: requeste
   return { output: answer };
   } catch (err) {
     if (cursorTabId != null) {
-      sendCursor(cursorTabId, "AC_CURSOR_LABEL", { label: "Errore — riprovo…" }).catch(() => {});
+      sendCursor(cursorTabId, "AC_CURSOR_LABEL", { label: "Operazione non riuscita" }).catch(() => {});
       setTimeout(() => sendCursor(cursorTabId, "AC_CURSOR_HIDE", {}).catch(() => {}), 1600);
     }
     throw err;
