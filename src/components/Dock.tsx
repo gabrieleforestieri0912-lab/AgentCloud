@@ -137,18 +137,23 @@ function DockIcon({
       className="dock-item group relative flex flex-col items-center rounded-2xl outline-none"
     >
       <motion.span
-        style={{ width: size, height: size, background: `linear-gradient(180deg, ${item.tint[0]}, ${item.tint[1]})` }}
-        className="dock-tile relative flex items-center justify-center rounded-[26%] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(0,0,0,0.12),0_4px_10px_-4px_rgba(15,23,42,0.5)] transition-[filter] group-active:brightness-90"
+        style={{
+          width: size,
+          height: size,
+          ["--dock-face-top" as string]: item.tint[0],
+          ["--dock-face-bottom" as string]: item.tint[1],
+        }}
+        className="dock-tile relative flex items-center justify-center rounded-[26%]"
       >
         {Icon ? (
           <motion.span style={{ width: magnify ? glyph : 24, height: magnify ? glyph : 24 }} className="flex items-center justify-center">
-            <Icon className="h-full w-full drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]" strokeWidth={2} aria-hidden />
+            <Icon className="dock-glyph h-full w-full" strokeWidth={2.25} aria-hidden />
           </motion.span>
         ) : (
           item.art
         )}
         {!!item.badge && (
-          <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#ef3b30] px-1 text-[11px] font-bold tabular-nums text-white shadow-[0_0_0_2px_var(--surface-glass-80)]">
+          <span className="dock-badge absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-bold tabular-nums">
             {item.badge > 99 ? "99+" : item.badge}
           </span>
         )}

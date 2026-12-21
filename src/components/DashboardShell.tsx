@@ -76,7 +76,7 @@ const TINT = {
  runs: ["#6b7280", "#2f343d"],
  approvals: ["#a48bff", "#5b3fd6"],
  brain: ["#ff7eb6", "#d9306f"],
- skills: ["#ffd25a", "#e59b0b"],
+ skills: ["#f6b53a", "#cf7e00"],
  plugins: ["#3fe0c5", "#0c9488"],
  connections: ["#56c8ff", "#0a84d6"],
  marketplace: ["#ff6f61", "#d92d20"],
@@ -85,7 +85,7 @@ const TINT = {
  subscriptions: ["#9aa8bd", "#4d5a6f"],
  account: ["#b9bec7", "#6b7280"],
  visitors: ["#56c8ff", "#0a74c9"],
- create: ["#ffe066", "#f5b70a"],
+ create: ["#f7c334", "#dd8d00"],
 } as const;
 
 function ShellFrame({ children, email }: ShellProps) {
