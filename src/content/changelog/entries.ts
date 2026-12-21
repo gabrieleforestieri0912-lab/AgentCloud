@@ -2,6 +2,22 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-21-help-center-competitors-and-customers",
+    date: "December 21, 2026",
+    isoDate: "2026-12-21",
+    title: "Find Out How to Research Competitors and New Customers",
+    summary:
+      "The Help Center now explains how your agents can study the competitors in your niche and find potential customers and small businesses to work with.",
+    tags: ["Improved"],
+    showPopup: false,
+    changes: [
+      {
+        text: "The Help Center now answers how to research the competitors in your niche, and how to find potential customers and small businesses to work with, with sources for every result.",
+        tag: "Improved",
+      },
+    ],
+  },
+  {
     id: "2026-12-20-terminal-app-redesign",
     date: "December 20, 2026",
     isoDate: "2026-12-20",
