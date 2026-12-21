@@ -899,7 +899,7 @@ html.light {
   --surface-hover-raised: #f7fafd;
   --surface-hover-glass: #f2f4fa;
   --surface-hover-glass-strong: #f2f4fa;
-  --surface-hover-glass-soft: rgba(14, 14, 14, 0.90);
+  --surface-hover-glass-soft: #f2f4fa;
   --surface-hover-dot: #d5dae8;
   --surface-raised-hover: #f2f4fa;
   /* Velature: sul chiaro la tinta bianca diventa inchiostro tenue. */
@@ -960,7 +960,7 @@ html.light {
   --line-hover: rgba(47, 51, 64, 0.12);
   --line-fine-hover: rgba(47, 51, 64, 0.16);
   --line-strong-hover: rgba(47, 51, 64, 0.16);
-  --line-bold-hover: rgba(255, 255, 255, 0.30);
+  --line-bold-hover: rgba(47, 51, 64, 0.22);
   --accent: #2e9bf7;
   --accent-ink: #ffffff;
   --ac-ink: #111111;

@@ -119,6 +119,11 @@ const IT: HelpCopy = {
       a: "Dalla pagina dell'agente e dalle impostazioni puoi definire istruzioni, tono e livello di autonomia. Le azioni che modificano dati possono richiedere la tua approvazione prima di essere eseguite.",
     },
     {
+      category: "agents",
+      q: "Può analizzare i miei competitor e trovarmi nuovi clienti?",
+      a: "Sì. L'Agente Ricerche studia i competitor della tua nicchia sul web: prezzi, servizi e recensioni, con le fonti di ogni dato. Può anche cercare clienti potenziali e piccole attività della stessa nicchia con cui collaborare, e ti consegna l'elenco con le fonti. Il contatto con loro lo decidi e lo invii tu.",
+    },
+    {
       category: "integrations",
       q: "Come collego Shopify o il mio account Google?",
       a: "Vai su Integrazioni, scegli il provider e autorizza l'accesso con OAuth. Ogni connessione è cifrata e revocabile in un click. L'elenco aggiornato con lo stato di ogni integrazione è nella pagina Integrazioni.",
@@ -200,6 +205,11 @@ const EN: HelpCopy = {
       category: "agents",
       q: "How do I customize instructions and autonomy?",
       a: "From the agent page and settings you can define instructions, tone and autonomy. Actions that change data can require your approval before they run.",
+    },
+    {
+      category: "agents",
+      q: "Can it analyze my competitors and find me new customers?",
+      a: "Yes. The Research Agent studies the competitors in your niche on the web: prices, services and reviews, with the source for every figure. It can also look for potential customers and small businesses in the same niche to work with, and hands you the list with sources. You decide who to contact and you send the message yourself.",
     },
     {
       category: "integrations",

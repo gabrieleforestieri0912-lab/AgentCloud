@@ -144,12 +144,10 @@ export default function DashboardSection() {
  className="mx-auto w-full max-w-5xl 3xl:max-w-[var(--container-page)] overflow-x-auto rounded-2xl border border-line-hair surface-raised p-3 shadow-2xl shadow-brand-500/10"
  {...reveal(50, 0.7)}
  >
- {/* Browser chrome */}
- <div className="flex items-center gap-2 border-b border-line-hair px-2 pb-3">
- <span className="h-3 w-3 rounded-full bg-red-400" />
- <span className="h-3 w-3 rounded-full bg-yellow-400" />
- <span className="h-3 w-3 rounded-full bg-purple-500" />
- <span className="ms-3 max-w-[45vw] truncate text-xs font-semibold text-[var(--ink-faint)]">
+ {/* Indirizzo della pagina mostrata. Niente pallini rosso/giallo/verde:
+ su macOS si sommerebbero ai controlli finestra veri del sistema. */}
+ <div className="flex items-center border-b border-line-hair px-2 pb-3">
+ <span className="max-w-[70vw] truncate rounded-full border border-line-hair surface-tint-quiet px-3 py-1 text-xs font-semibold text-[var(--ink-faint)]">
  agentcloud.agency/dashboard
  </span>
  </div>
