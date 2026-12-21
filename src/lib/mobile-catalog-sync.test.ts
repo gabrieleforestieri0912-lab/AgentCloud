@@ -94,6 +94,22 @@ describe("catalogo app mobile allineato al web", () => {
     );
   });
 
+  it("Estensione: agenti, prezzi e stato", () => {
+    // Il catalogo dell'estensione è uno script classico con una costante globale.
+    const src = readFileSync(path.join(process.cwd(), "extension/shared/catalog.js"), "utf8");
+    const catalog = new Function(`${src}; return AGENT_CATALOG;`)() as Array<Record<string, unknown>>;
+    const web = [...AGENTS.filter((a) => isAvailable(a.slug)), ...AGENTS.filter((a) => !isAvailable(a.slug))];
+    expect(catalog.map(({ description: _d, ...rest }) => rest)).toEqual(
+      web.map((a) => ({
+        slug: a.slug,
+        name: a.name,
+        category: a.category,
+        price: a.price,
+        comingSoon: !isAvailable(a.slug),
+      })),
+    );
+  });
+
   it("CLI: agenti, prezzi e stato", () => {
     // La CLI elenca prima i disponibili e poi i "prossimamente", con i nomi canonici.
     const web = [...AGENTS.filter((a) => isAvailable(a.slug)), ...AGENTS.filter((a) => !isAvailable(a.slug))];

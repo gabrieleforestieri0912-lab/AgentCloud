@@ -314,9 +314,11 @@ function showOnly(viewName) {
   Object.entries(views).forEach(([name, element]) => element.classList.toggle("hidden", name !== viewName));
 }
 
-function setStatus(label, isError = false) {
+/** kind: "ok" | "warn" | "error" | undefined (neutro, durante i controlli). */
+function setStatus(label, kind) {
   statusBadge.textContent = label;
-  statusBadge.classList.toggle("is-error", isError);
+  statusBadge.classList.remove("is-ok", "is-warn", "is-error");
+  if (kind) statusBadge.classList.add(`is-${kind}`);
 }
 
 function setNotice(text) {
@@ -349,9 +351,9 @@ function renderContext(value) {
     else if (s.limited) parts.push(`ferma prima del fondo (${s.limited})`);
     if (s.warnings?.length) parts.push(`${s.warnings.length} contenuti non raggiungibili`);
     if (value.selection) parts.push(`selezione: ${value.selection.slice(0, 100)}`);
-    contextCard.textContent = parts.join(" · ");
+    contextCard.textContent = parts.join(". ");
   } else {
-    contextCard.textContent = `Selezione inclusa: ${value.selection ? value.selection.slice(0, 150) : "nessuna selezione"} · ${value.title || value.url}`;
+    contextCard.textContent = `${value.title || value.url}. Selezione: ${value.selection ? value.selection.slice(0, 150) : "nessuna"}`;
   }
   contextCard.classList.remove("hidden");
 }
@@ -375,7 +377,8 @@ function setComposerEnabled(enabled) {
 
 function showError(message) {
   errorMessage.textContent = message;
-  setStatus("Errore", true);
+  setStatus("Errore", "error");
+  agentNameEl.textContent = "Connessione non riuscita";
   changeAgentBtn.classList.add("hidden");
   setComposerEnabled(false);
   showOnly("error");
@@ -388,7 +391,7 @@ function renderAgents(state) {
     const agent = getAgent(slug) || { slug, name: slug, category: "Agent", description: "Agente AgentCloud" };
     const item = document.createElement("article");
     item.className = "agent-card";
-    item.innerHTML = `<div><strong>${escapeHtml(agent.name)}</strong><small>${escapeHtml(agent.category)} · Attivo</small></div><button class="open-agent">Usa</button>`;
+    item.innerHTML = `<div><strong>${escapeHtml(agent.name)}</strong><small>${escapeHtml(agent.category)}</small></div><button class="open-agent">Usa</button>`;
     item.querySelector(".open-agent").addEventListener("click", () => selectAgent(slug));
     ownedAgents.appendChild(item);
   });
@@ -403,8 +406,8 @@ function renderCatalog() {
   AGENT_CATALOG.forEach((agent) => {
     const card = document.createElement("article");
     card.className = "catalog-card";
-    const priceLabel = agent.comingSoon ? `${agent.price} · Prossimamente` : agent.price;
-    card.innerHTML = `<a href="${SITE}/agents/${encodeURIComponent(agent.slug)}" target="_blank" rel="noreferrer"><strong>${escapeHtml(agent.name)}</strong></a><small>${escapeHtml(agent.category)}<br>${escapeHtml(agent.description)}</small><span class="price">${escapeHtml(priceLabel)}</span>`;
+    if (agent.comingSoon) card.classList.add("soon");
+    card.innerHTML = `${agent.comingSoon ? '<span class="soon-tag">In arrivo</span>' : ""}<a href="${SITE}/agents/${encodeURIComponent(agent.slug)}" target="_blank" rel="noreferrer"><strong>${escapeHtml(agent.name)}</strong></a><small>${escapeHtml(agent.description)}</small><span class="price">${escapeHtml(agent.price)}</span>`;
     catalog.appendChild(card);
   });
 }
@@ -412,7 +415,7 @@ function renderCatalog() {
 function showAgents() {
   changeAgentBtn.classList.add("hidden");
   agentNameEl.textContent = agentId ? getAgentName() : "Seleziona un agente";
-  setStatus("Online");
+  setStatus("Connesso", "ok");
   setComposerEnabled(false);
   showOnly("agents");
 }
@@ -420,7 +423,7 @@ function showAgents() {
 function openChat() {
   changeAgentBtn.classList.remove("hidden");
   agentNameEl.textContent = getAgentName();
-  setStatus("Online");
+  setStatus("Connesso", "ok");
   setNotice("");
   setComposerEnabled(true);
   resetContext();
@@ -471,7 +474,8 @@ async function loadSession(force = false) {
   session = response.data;
 
   if (session.status === "loggedOut") {
-    setStatus("Non autenticato");
+    setStatus("Da collegare", "warn");
+    agentNameEl.textContent = "Accedi per iniziare";
     showOnly("loggedOut");
     initExtAuth();
     return;
@@ -551,7 +555,7 @@ async function scanCurrentPage() {
     if (scan.aborted) parts.push("interrotta prima del fondo");
     else if (scan.limited) parts.push(`ferma prima del fondo (${scan.limited})`);
     if (scan.warnings?.length) parts.push(`${scan.warnings.length} contenuti non raggiungibili`);
-    setNotice(parts.join(" · "));
+    setNotice(parts.join(". "));
     return scan;
   } finally {
     setScanning(false);

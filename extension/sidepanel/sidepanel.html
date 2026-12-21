@@ -9,11 +9,11 @@
 <body>
   <header class="topbar">
     <div class="topbar-main">
-      <span class="eyebrow">AgentCloud Copilot</span>
+      <span class="brand">AgentCloud</span>
       <strong id="agentName">Caricamento…</strong>
     </div>
     <div class="topbar-actions">
-      <span id="statusBadge" class="status-badge">Controllo</span>
+      <span id="statusBadge" class="status-badge" role="status">Controllo</span>
       <button id="changeAgentBtn" class="ghost-btn hidden">Cambia</button>
     </div>
   </header>
@@ -25,20 +25,7 @@
     </section>
 
     <section id="loggedOutView" class="state-view ext-auth-view hidden">
-      <div class="ext-auth-bg" aria-hidden="true">
-        <div class="ext-auth-hairline"></div>
-        <div class="ext-auth-radials"></div>
-        <div class="ext-auth-bubbles">
-          <span class="ext-bubble b1"></span>
-          <span class="ext-bubble b2"></span>
-          <span class="ext-bubble b3"></span>
-          <span class="ext-bubble b4"></span>
-        </div>
-      </div>
       <div class="ext-auth-inner">
-        <a href="https://www.agentcloud.agency" target="_blank" rel="noreferrer" class="ext-home-pill">
-          <span class="ext-home-dot">⌂</span> Torna alla home
-        </a>
         <div class="ext-title-block">
           <h1 id="extTitle">Bentornato</h1>
           <p id="extHint">Accedi con email e password o con Google</p>
@@ -77,7 +64,7 @@
             </div>
             <div id="extCodeLinks" class="ext-forgot hidden">
               <button id="extResendCodeBtn" type="button" class="ext-link-btn">Rinvia codice</button>
-              <span aria-hidden="true"> · </span>
+              <span aria-hidden="true">   </span>
               <button id="extChangeEmailBtn" type="button" class="ext-link-btn">Cambia email</button>
             </div>
             <button id="extCodeModeBtn" type="button" class="ext-refresh-link">Accedi con un codice via email</button>
@@ -90,9 +77,9 @@
             <span id="extSwitchPrompt">Non hai ancora un account?</span>
             <button id="extSwitchBtn" type="button" class="ext-switch-link">Registrati</button>
           </p>
-          <button id="refreshLoggedOutBtn" class="ext-refresh-link">Ho già effettuato l'accesso — aggiorna</button>
+          <button id="refreshLoggedOutBtn" class="ext-refresh-link">Hai già fatto l'accesso sul sito? Aggiorna</button>
         </div>
-        <p class="ext-muted">L’estensione verifica automaticamente se sei già entrato: se hai già effettuato l’accesso il pannello si sblocca da solo.</p>
+        <p class="ext-muted">Se accedi sul sito, il pannello si sblocca da solo.</p>
       </div>
     </section>
 
@@ -111,13 +98,13 @@
       </div>
 
       <div id="ownedBlock" class="hidden">
-        <div class="section-heading"><span class="eyebrow">I tuoi agenti</span><h1>Pronti all’azione</h1></div>
+        <div class="section-heading"><h1>I tuoi agenti</h1></div>
         <div id="ownedAgents" class="agent-list"></div>
       </div>
 
       <div id="emptyBlock" class="hidden">
-        <div class="section-heading"><span class="eyebrow">Marketplace</span><h1>Scegli il tuo primo agente</h1></div>
-        <p class="muted">Il checkout resta sempre sul marketplace web: qui puoi esplorare il catalogo e attivare gli agenti in sicurezza.</p>
+        <div class="section-heading"><h1>Scegli il tuo primo agente</h1></div>
+        <p class="muted">Tocca un agente per attivarlo sul sito: il pagamento avviene solo lì.</p>
         <div id="catalog" class="catalog-grid"></div>
       </div>
 

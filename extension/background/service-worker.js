@@ -577,8 +577,9 @@ function pickTargetForTool(targets, toolName, toolInput) {
 // dell'elemento, scrolla e clicca (il content script fa el.click()).
 async function operateOnTarget(tabId, target, label) {
   if (tabId == null || !target) return false;
-  await sendCursor(tabId, "AC_CURSOR_HIGHLIGHT", { selector: target.selector }).catch(() => {});
-  await sendCursor(tabId, "AC_CURSOR_MOVE", { x: target.x, y: target.y, label }).catch(() => {});
+  // Il cursore porta in vista l'elemento e ci arriva da solo: niente MOVE
+  // con coordinate calcolate prima dello scorrimento.
+  await sendCursor(tabId, "AC_CURSOR_HIGHLIGHT", { selector: target.selector, label }).catch(() => {});
   await new Promise((r) => setTimeout(r, 350));
   await sendCursor(tabId, "AC_CURSOR_CLICK", { x: target.x, y: target.y, selector: target.selector, label }).catch(() => {});
   return true;
@@ -588,8 +589,7 @@ async function operateOnTarget(tabId, target, label) {
 async function typeIntoTarget(tabId, target, text, label) {
   if (tabId == null || !target || !text) return false;
   const clean = String(text).slice(0, 300);
-  await sendCursor(tabId, "AC_CURSOR_HIGHLIGHT", { selector: target.selector }).catch(() => {});
-  await sendCursor(tabId, "AC_CURSOR_MOVE", { x: target.x, y: target.y, label }).catch(() => {});
+  await sendCursor(tabId, "AC_CURSOR_HIGHLIGHT", { selector: target.selector, label }).catch(() => {});
   await new Promise((r) => setTimeout(r, 300));
   await sendCursor(tabId, "AC_CURSOR_TYPE", { selector: target.selector, text: clean }).catch(() => {});
   return true;

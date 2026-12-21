@@ -1,460 +1,333 @@
-// AgentCloud — Cursore reattivo personalizzato per operazioni agente sulla pagina affianco.
-// Viene iniettato programmaticamente dal background quando l'agente inizia a operare.
-// Mostra un cursore branded (gradiente AgentCloud) che si muove, clicca, evidenzia e digita
-// sulla pagina attiva. La pagina viene aperta se non è presente (gestito dal background).
+// AgentCloud — cursore dell'agente sulla pagina.
+// Iniettato dal background quando l'agente inizia a operare. Disegna un
+// puntatore a freccia nel blu AgentCloud con l'etichetta dell'azione in corso,
+// che si muove lungo curve morbide, clicca, evidenzia, digita e scorre.
+// Cursore, barra e badge vivono in uno shadow DOM: il CSS della pagina non li
+// può rompere. Solo l'evidenziazione degli elementi usa una classe nella pagina.
 (function () {
   if (window.__acCursorInjected) return;
   window.__acCursorInjected = true;
 
-  const STYLE_ID = "ac-cursor-style";
-  const CURSOR_ID = "ac-agent-cursor";
+  const BLUE = "#2e9bf7";
   const HIGHLIGHT_CLASS = "ac-cursor-highlight";
+  const reduceMq = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const reducedMotion = () => !!(reduceMq && reduceMq.matches);
 
-  // ——— Stili ———
-  if (!document.getElementById(STYLE_ID)) {
+  // ——— Stile dell'evidenziazione (sugli elementi della pagina) ———
+  if (!document.getElementById("ac-cursor-style")) {
     const style = document.createElement("style");
-    style.id = STYLE_ID;
-    style.textContent = `
-      #${CURSOR_ID} {
-        position: fixed;
-        left: 0; top: 0;
-        width: 36px; height: 36px;
-        pointer-events: none;
-        z-index: 2147483647;
-        transform: translate(-50%, -50%);
-        transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-        opacity: 0;
-        will-change: transform, opacity;
-      }
-      #${CURSOR_ID}.ac-visible { opacity: 1; }
-      #${CURSOR_ID} .ac-cursor-dot {
-        width: 36px; height: 36px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #2e9bf7 0%, #8b5cf6 100%);
-        box-shadow: 0 4px 18px rgba(46, 155, 247,0.45), 0 0 0 4px rgba(139,92,246,0.18);
-        display: grid; place-items: center;
-        color: #fff; font-size: 16px; font-weight: 800;
-        transition: transform 0.18s ease, box-shadow 0.18s ease;
-      }
-      #${CURSOR_ID}.ac-clicking .ac-cursor-dot {
-        transform: scale(0.82);
-        box-shadow: 0 2px 10px rgba(46, 155, 247,0.5), 0 0 0 7px rgba(139,92,246,0.28);
-      }
-      #${CURSOR_ID} .ac-cursor-ring {
-        position: absolute; inset: -6px;
-        border-radius: 50%;
-        border: 2px solid rgba(46, 155, 247,0.35);
-        animation: ac-ring-pulse 1.6s ease-in-out infinite;
-      }
-      @keyframes ac-ring-pulse {
-        0% { transform: scale(0.92); opacity: 0.9; }
-        50% { transform: scale(1.08); opacity: 0.45; }
-        100% { transform: scale(0.92); opacity: 0.9; }
-      }
-      #${CURSOR_ID} .ac-cursor-label {
-        position: absolute;
-        left: 42px; top: 50%;
-        transform: translateY(-50%);
-        background: #10131a;
-        color: #e4ebf5;
-        border: 1px solid #2b3140;
-        border-radius: 8px;
-        padding: 5px 9px;
-        font-size: 11px; font-weight: 700; line-height: 1;
-        white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.35);
-        opacity: 0; transition: opacity 0.2s ease;
-        pointer-events: none;
-      }
-      #${CURSOR_ID}.ac-has-label .ac-cursor-label { opacity: 1; }
-      #${CURSOR_ID} .ac-cursor-ripple {
-        position: absolute; inset: 0;
-        border-radius: 50%;
-        border: 2px solid rgba(46, 155, 247,0.9);
-        animation: ac-ripple 0.55s ease-out forwards;
-        pointer-events: none;
-      }
-      @keyframes ac-ripple {
-        0% { transform: scale(0.7); opacity: 1; }
-        100% { transform: scale(2.2); opacity: 0; }
-      }
-      .${HIGHLIGHT_CLASS} {
-        outline: 2px solid #2e9bf7 !important;
-        outline-offset: 2px !important;
-        box-shadow: 0 0 0 4px rgba(46, 155, 247,0.18) !important;
-        transition: outline 0.2s ease, box-shadow 0.2s ease !important;
-      }
-      .ac-typing-caret {
-        display: inline-block;
-        width: 2px; height: 1em;
-        background: #2e9bf7;
-        margin-left: 1px;
-        vertical-align: text-bottom;
-        animation: ac-caret-blink 0.9s step-end infinite;
-      }
-      @keyframes ac-caret-blink { 50% { opacity: 0; } }
-      /* Barra di avanzamento della scansione pagina */
-      #ac-scan-progress {
-        position: fixed;
-        left: 0; top: 0; right: 0;
-        height: 3px;
-        background: rgba(255,255,255,0.08);
-        z-index: 2147483646;
-        display: none;
-        pointer-events: none;
-      }
-      #ac-scan-progress.ac-on { display: block; }
-      #ac-scan-progress .ac-scan-fill {
-        height: 100%; width: 0%;
-        background: linear-gradient(90deg, #2e9bf7, #8b5cf6);
-        transition: width 0.25s ease;
-      }
-      /* Badge percentuale: sempre leggibile anche se la barra è sottile */
-      #ac-scan-badge {
-        position: fixed;
-        top: 12px; right: 12px;
-        z-index: 2147483646;
-        display: none;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 10px;
-        border-radius: 999px;
-        border: 1px solid rgba(139,92,246,0.5);
-        background: rgba(16,19,26,0.92);
-        color: #e4ebf5;
-        font: 700 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.35);
-        pointer-events: none;
-      }
-      #ac-scan-badge.ac-on { display: inline-flex; }
-      #ac-scan-badge .ac-scan-dot {
-        width: 7px; height: 7px; border-radius: 50%;
-        background: #2e9bf7;
-        box-shadow: 0 0 0 3px rgba(46, 155, 247,0.18);
-      }
-      /* prefers-reduced-motion: niente animazioni del cursore, della barra e del badge */
-      #${CURSOR_ID}.ac-reduce { transition: none !important; }
-      #${CURSOR_ID}.ac-reduce .ac-cursor-dot { transition: none !important; }
-      #ac-scan-progress.ac-reduce .ac-scan-fill { transition: none !important; }
-      #ac-scan-badge.ac-reduce .ac-scan-dot { animation: none !important; }
-    `;
+    style.id = "ac-cursor-style";
+    style.textContent = `.${HIGHLIGHT_CLASS}{outline:2px solid ${BLUE}!important;outline-offset:3px!important;border-radius:4px;box-shadow:0 0 0 6px rgba(46,155,247,.16)!important;}`;
     (document.head || document.documentElement).appendChild(style);
   }
 
-  // ——— DOM cursore ———
-  function ensureCursor() {
-    let el = document.getElementById(CURSOR_ID);
-    if (el) return el;
-    el = document.createElement("div");
-    el.id = CURSOR_ID;
-    el.innerHTML = `
-      <div class="ac-cursor-ring"></div>
-      <div class="ac-cursor-dot"></div>
-      <div class="ac-cursor-label">AgentCloud</div>
-    `;
-    document.documentElement.appendChild(el);
-    return el;
+  // ——— Shadow DOM con cursore, barra di analisi e badge ———
+  const host = document.createElement("ac-agent-cursor");
+  host.style.cssText = "all:initial;position:fixed;inset:0;pointer-events:none;z-index:2147483647;";
+  const root = host.attachShadow({ mode: "closed" });
+  root.innerHTML = `
+    <style>
+      :host { all: initial; }
+      * { box-sizing: border-box; }
+      .cursor { position: fixed; left: 0; top: 0; opacity: 0; transition: opacity .25s ease; will-change: transform; }
+      .cursor.on { opacity: 1; }
+      .arrow { display: block; filter: drop-shadow(0 2px 4px rgba(6,7,11,.35)); transform-origin: 3px 2px; transition: transform .12s ease; }
+      .cursor.press .arrow { transform: scale(.86); }
+      .label {
+        position: absolute; left: 20px; top: 24px; max-width: 260px;
+        padding: 5px 10px 6px; border-radius: 4px 10px 10px 10px;
+        background: ${BLUE}; color: #fff;
+        font: 600 12px/1.2 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        box-shadow: 0 4px 14px rgba(6,7,11,.28);
+      }
+      .cursor.flip .label { left: auto; right: 22px; top: 14px; border-radius: 10px 4px 10px 10px; }
+      .ripple {
+        position: absolute; left: -14px; top: -14px; width: 32px; height: 32px; border-radius: 50%;
+        border: 2px solid ${BLUE}; animation: ripple .5s ease-out forwards;
+      }
+      @keyframes ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+      .bar { position: fixed; left: 0; top: 0; right: 0; height: 3px; display: none; background: rgba(46,155,247,.15); }
+      .bar.on { display: block; }
+      .fill { height: 100%; width: 0; background: linear-gradient(90deg, #4f8cff, #22d3ee); transition: width .25s ease; }
+      .badge {
+        position: fixed; top: 12px; right: 12px; display: none; align-items: center; gap: 7px;
+        padding: 6px 11px; border-radius: 999px; background: rgba(11,13,20,.94); color: #f4f6fb;
+        border: 1px solid rgba(255,255,255,.1); box-shadow: 0 6px 18px rgba(6,7,11,.35);
+        font: 600 12px/1 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .badge.on { display: inline-flex; }
+      .badge i { width: 7px; height: 7px; border-radius: 50%; background: ${BLUE}; }
+      .badge small { color: #98a1b3; font: inherit; font-weight: 500; }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .fill, .arrow { transition: none; }
+        .ripple { animation-duration: .01s; }
+      }
+    </style>
+    <div class="bar"><div class="fill"></div></div>
+    <div class="badge"><i></i><span class="pct">Analisi 0%</span><small>Esc per fermare</small></div>
+    <div class="cursor">
+      <svg class="arrow" width="25" height="27" viewBox="0 0 22 24" aria-hidden="true">
+        <path d="M3 2 L3 19.5 L7.6 15.4 L10.6 22.2 L13.9 20.7 L10.9 14 L17.2 13.6 Z"
+              fill="${BLUE}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <div class="label">AgentCloud</div>
+    </div>`;
+  document.documentElement.appendChild(host);
+
+  const cursor = root.querySelector(".cursor");
+  const labelEl = root.querySelector(".label");
+  const bar = root.querySelector(".bar");
+  const fill = root.querySelector(".fill");
+  const badge = root.querySelector(".badge");
+  const pct = root.querySelector(".pct");
+
+  // ——— Posizione e movimento ———
+  // La punta della freccia è il punto attivo: (x, y) è dove l'agente "clicca".
+  let pos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4 };
+  let visible = false;
+  let frame = 0;
+  let arrival = Promise.resolve();
+  let highlightEl = null;
+  let scanActive = false;
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  function paint(x, y) {
+    pos = { x, y };
+    cursor.style.transform = `translate(${x - 3}px, ${y - 2}px)`;
+    // Vicino al bordo destro l'etichetta passa a sinistra della freccia.
+    cursor.classList.toggle("flip", x > window.innerWidth - 280);
   }
 
-  const cursor = ensureCursor();
-  let lastX = window.innerWidth / 2;
-  let lastY = window.innerHeight / 2;
-  let visible = false;
-  let highlightEl = null;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  function setPosition(x, y, immediate) {
-    lastX = Math.max(18, Math.min(window.innerWidth - 18, x));
-    lastY = Math.max(18, Math.min(window.innerHeight - 50, y));
-    if (immediate) {
-      cursor.style.transition = "none";
-      cursor.style.transform = `translate(${lastX}px, ${lastY}px) translate(-50%, -50%)`;
-      // force reflow
-      void cursor.offsetHeight;
-      cursor.style.transition = "";
+  /** Sposta il cursore lungo una curva leggera; la promessa si risolve all'arrivo. */
+  function glide(x, y) {
+    const to = { x: clamp(x, 4, window.innerWidth - 8), y: clamp(y, 4, window.innerHeight - 8) };
+    cancelAnimationFrame(frame);
+    const from = { ...pos };
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    if (reducedMotion() || dist < 2) {
+      paint(to.x, to.y);
+      arrival = Promise.resolve();
+      return arrival;
     }
-    cursor.style.transform = `translate(${lastX}px, ${lastY}px) translate(-50%, -50%)`;
+    // Punto di controllo spostato di lato: la traiettoria è un arco, non una retta.
+    const bend = Math.min(80, dist * 0.18);
+    const ctrl = {
+      x: (from.x + to.x) / 2 - ((to.y - from.y) / dist) * bend,
+      y: (from.y + to.y) / 2 + ((to.x - from.x) / dist) * bend,
+    };
+    const duration = clamp(260 + dist * 0.55, 320, 900);
+    const start = performance.now();
+    arrival = new Promise((resolve) => {
+      const step = (now) => {
+        const t = easeInOut(Math.min(1, (now - start) / duration));
+        const u = 1 - t;
+        paint(
+          u * u * from.x + 2 * u * t * ctrl.x + t * t * to.x,
+          u * u * from.y + 2 * u * t * ctrl.y + t * t * to.y,
+        );
+        if (t < 1) frame = requestAnimationFrame(step);
+        else resolve();
+      };
+      frame = requestAnimationFrame(step);
+    });
+    return arrival;
+  }
+
+  function setLabel(text) {
+    if (text) labelEl.textContent = text;
   }
 
   function show(label) {
-    ensureCursor();
-    visible = true;
-    cursor.classList.add("ac-visible");
-    if (label) {
-      cursor.querySelector(".ac-cursor-label").textContent = label;
-      cursor.classList.add("ac-has-label");
+    // Senza etichetta nuova si tiene quella attuale (nome dell'agente o azione).
+    if (label) setLabel(label);
+    else if (!visible) setLabel("AgentCloud");
+    if (!visible) {
+      visible = true;
+      // Entra dal centro della pagina, già fermo: il primo movimento è quello vero.
+      paint(window.innerWidth * 0.5, window.innerHeight * 0.4);
+      cursor.classList.add("on");
     }
-    // posizione iniziale al centro
-    setPosition(window.innerWidth * 0.52, window.innerHeight * 0.42, true);
-    // piccolo movimento dimostrativo
-    setTimeout(() => setPosition(window.innerWidth * 0.55, window.innerHeight * 0.45), 180);
   }
 
   function hide() {
     visible = false;
-    cursor.classList.remove("ac-visible", "ac-has-label");
+    cursor.classList.remove("on");
     clearHighlight();
-    // Se l'analisi viene interrotta, non lasciare barra/badge orfani.
-    const bar = document.getElementById("ac-scan-progress");
-    if (bar) bar.classList.remove("ac-on");
-    const badge = document.getElementById("ac-scan-badge");
-    if (badge) badge.classList.remove("ac-on");
+    bar.classList.remove("on");
+    badge.classList.remove("on");
   }
 
   function moveTo(x, y, label) {
-    if (!visible) show(label);
-    if (label) {
-      cursor.querySelector(".ac-cursor-label").textContent = label;
-      cursor.classList.add("ac-has-label");
-    }
-    setPosition(x, y);
+    show(label);
+    return glide(typeof x === "number" ? x : pos.x, typeof y === "number" ? y : pos.y);
   }
 
   function clickEffect() {
-    cursor.classList.add("ac-clicking");
+    cursor.classList.add("press");
     const ripple = document.createElement("div");
-    ripple.className = "ac-cursor-ripple";
+    ripple.className = "ripple";
     cursor.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 600);
-    setTimeout(() => cursor.classList.remove("ac-clicking"), 180);
-    // feedback aptico visivo: breve vibrazione (se supportata dall'elemento sotto)
+    setTimeout(() => ripple.remove(), 520);
+    setTimeout(() => cursor.classList.remove("press"), 160);
   }
 
-  function highlight(selectorOrEl) {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function findElement(selectorOrText) {
+    if (selectorOrText instanceof Element) return selectorOrText;
+    if (typeof selectorOrText !== "string" || !selectorOrText) return null;
+    try {
+      const el = document.querySelector(selectorOrText);
+      if (el) return el;
+    } catch { /* non è un selettore: si cerca per testo */ }
+    const needle = selectorOrText.toLowerCase().slice(0, 40);
+    for (const n of document.querySelectorAll("button, a, input, textarea, select, label, [role='button'], [data-testid]")) {
+      const text = (n.textContent || n.getAttribute("aria-label") || n.getAttribute("placeholder") || "").toLowerCase();
+      if (text.includes(needle)) return n;
+    }
+    return null;
+  }
+
+  /** Porta l'elemento in vista, aspetta che lo scorrimento finisca, poi ci va sopra. */
+  async function reach(el, label) {
+    const r0 = el.getBoundingClientRect();
+    const inView = r0.top >= 0 && r0.bottom <= window.innerHeight;
+    if (!inView) {
+      el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+      await wait(reducedMotion() ? 0 : 420);
+    }
+    const r = el.getBoundingClientRect();
+    await moveTo(r.left + Math.min(r.width / 2, 40), r.top + r.height / 2, label);
+    return r;
+  }
+
+  async function highlight(selectorOrEl, label) {
     clearHighlight();
-    let el = null;
-    if (typeof selectorOrEl === "string") {
-      try { el = document.querySelector(selectorOrEl); } catch {}
-      if (!el) {
-        // fallback: cerca per testo visibile
-        const all = document.querySelectorAll("button, a, input, [role='button'], [data-testid]");
-        for (const n of all) {
-          if (n.textContent && n.textContent.toLowerCase().includes(selectorOrEl.toLowerCase().slice(0, 20))) { el = n; break; }
-        }
-      }
-    } else if (selectorOrEl instanceof Element) el = selectorOrEl;
-    if (!el) return;
+    const el = findElement(selectorOrEl);
+    if (!el) return null;
     el.classList.add(HIGHLIGHT_CLASS);
     highlightEl = el;
-    const r = el.getBoundingClientRect();
-    moveTo(r.left + r.width / 2, r.top + r.height / 2);
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    await reach(el, label);
+    return el;
   }
 
   function clearHighlight() {
-    if (highlightEl) {
-      highlightEl.classList.remove(HIGHLIGHT_CLASS);
-      highlightEl = null;
-    }
+    if (highlightEl) highlightEl.classList.remove(HIGHLIGHT_CLASS);
+    highlightEl = null;
   }
 
-  // ——— Modalità analisi pagina (scansione completa dall'alto al basso) ———
-  // Lo scan è pilotato dal service worker step per step: qui il cursore mostra
-  // la barra di avanzamento, segue la posizione di lettura e sospende il drift
-  // casuale. Esc notifica al background la richiesta di interruzione.
-  const BAR_ID = "ac-scan-progress";
-  const BADGE_ID = "ac-scan-badge";
-  let scanActive = false;
-  const reduceMq = (typeof window.matchMedia === "function") ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  const prefersReducedMotion = () => !!(reduceMq && reduceMq.matches);
-
-  function ensureProgressBar() {
-    let bar = document.getElementById(BAR_ID);
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = BAR_ID;
-      bar.innerHTML = `<div class="ac-scan-fill"></div>`;
-      document.documentElement.appendChild(bar);
-    }
-    return bar.querySelector(".ac-scan-fill");
-  }
-
-  function ensureScanBadge() {
-    let badge = document.getElementById(BADGE_ID);
-    if (!badge) {
-      badge = document.createElement("div");
-      badge.id = BADGE_ID;
-      badge.innerHTML = `<span class="ac-scan-dot"></span><span class="ac-scan-text">Analisi 0%</span>`;
-      document.documentElement.appendChild(badge);
-    }
-    return badge;
-  }
-
-  function setScanPercent(percent) {
-    const value = Math.max(0, Math.min(100, Math.round(percent || 0)));
-    const bar = document.getElementById(BAR_ID);
-    const fill = bar && bar.querySelector(".ac-scan-fill");
-    if (fill) fill.style.width = `${value}%`;
-    const badge = ensureScanBadge();
-    const text = badge.querySelector(".ac-scan-text");
-    if (text) text.textContent = `Analisi ${value}%`;
-    return value;
-  }
-
-  function scanStart() {
-    ensureCursor();
-    ensureProgressBar();
-    const bar = document.getElementById(BAR_ID);
-    const badge = ensureScanBadge();
-    bar.classList.add("ac-on");
-    badge.classList.add("ac-on");
-    if (prefersReducedMotion()) {
-      bar.classList.add("ac-reduce");
-      badge.classList.add("ac-reduce");
-      cursor.classList.add("ac-reduce");
-    }
-    setScanPercent(0);
-    scanActive = true;
-    show("Analisi della pagina…");
-  }
-
-  function scanProgress(payload) {
-    const percent = setScanPercent(payload.percent);
-    moveTo(
-      typeof payload.x === "number" ? payload.x : lastX,
-      typeof payload.y === "number" ? payload.y : lastY,
-      payload.label || `Analisi: ${percent}%`,
-    );
-  }
-
-  function scanEnd(payload = {}) {
-    scanActive = false;
-    const bar = document.getElementById(BAR_ID);
-    if (bar) bar.classList.remove("ac-on", "ac-reduce");
-    const badge = document.getElementById(BADGE_ID);
-    if (badge) badge.classList.remove("ac-on", "ac-reduce");
-    setScanPercent(0);
-    cursor.classList.remove("ac-reduce");
-    const label = payload.label || "Analisi completata";
-    cursor.querySelector(".ac-cursor-label").textContent = label;
-    cursor.classList.add("ac-has-label");
-    // Al termine torna allo stato normale: cursore nascosto.
-    setTimeout(() => { if (!scanActive) hide(); }, 1200);
-  }
-
-  function typeInto(selector, text) {
-    let el = null;
-    try { el = document.querySelector(selector); } catch {}
-    if (!el) {
-      // prova a trovare input visibile
-      el = document.querySelector("input:not([type='hidden']), textarea, [contenteditable='true']");
-    }
+  async function click(selector, x, y, label) {
+    const el = selector ? findElement(selector) : null;
+    if (el) await reach(el, label);
+    else await moveTo(x, y, label);
+    await arrival;
+    clickEffect();
+    await wait(140);
     if (el) {
-      try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch {}
-      highlight(el);
-      el.focus();
-      // simula digitazione
-      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
-        el.value = "";
-        let i = 0;
-        const iv = setInterval(() => {
-          if (i >= text.length) { clearInterval(iv); el.dispatchEvent(new Event("change", { bubbles: true })); return; }
-          el.value += text[i++];
-          el.dispatchEvent(new Event("input", { bubbles: true }));
-          // cursore resta vicino all'input
-          const r = el.getBoundingClientRect();
-          setPosition(r.left + 12 + (el.value.length * 5), r.top + r.height / 2);
-        }, 38);
-      } else {
-        el.textContent = text;
+      try { el.focus({ preventScroll: true }); } catch { /* elemento non focalizzabile */ }
+      try { el.click(); } catch { /* la pagina può rifiutare il click */ }
+    }
+  }
+
+  // Scrive come farebbe una persona; il setter nativo fa sì che anche i form
+  // React/Vue vedano il nuovo valore (assegnare .value non basta).
+  async function typeInto(selector, text) {
+    const el = findElement(selector) || document.querySelector("input:not([type='hidden']):not([disabled]), textarea, [contenteditable='true']");
+    if (!el) return;
+    await highlight(el);
+    try { el.focus({ preventScroll: true }); } catch { /* ignora */ }
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+      const proto = el.tagName === "INPUT" ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
+      const setValue = Object.getOwnPropertyDescriptor(proto, "value").set;
+      const r = el.getBoundingClientRect();
+      const perChar = Math.min(8, (r.width - 24) / Math.max(1, text.length));
+      setValue.call(el, "");
+      for (let i = 0; i < text.length; i++) {
+        setValue.call(el, text.slice(0, i + 1));
         el.dispatchEvent(new Event("input", { bubbles: true }));
+        paint(r.left + 12 + (i + 1) * perChar, r.top + r.height / 2);
+        if (!reducedMotion()) await wait(32);
       }
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      el.textContent = text;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
     }
   }
 
   function scrollTo(y) {
-    window.scrollTo({ top: y, behavior: "smooth" });
+    window.scrollTo({ top: y, behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+
+  // ——— Analisi della pagina: barra in alto, badge e cursore che segue la lettura ———
+  function setScanPercent(value) {
+    const p = clamp(Math.round(value || 0), 0, 100);
+    fill.style.width = `${p}%`;
+    pct.textContent = `Analisi ${p}%`;
+    return p;
+  }
+
+  function scanStart() {
+    scanActive = true;
+    bar.classList.add("on");
+    badge.classList.add("on");
+    setScanPercent(0);
+    show("Leggo la pagina");
+  }
+
+  function scanProgress(payload) {
+    const p = setScanPercent(payload.percent);
+    moveTo(payload.x, payload.y, payload.label || `Leggo la pagina  ${p}%`);
+  }
+
+  function scanEnd(payload = {}) {
+    scanActive = false;
+    bar.classList.remove("on");
+    badge.classList.remove("on");
+    setScanPercent(0);
+    setLabel(payload.label || "Analisi completata");
+    setTimeout(() => { if (!scanActive) hide(); }, 1200);
   }
 
   // ——— Messaggi dal background ———
-  const api = (typeof chrome !== "undefined" ? chrome : (typeof browser !== "undefined" ? browser : null));
+  const api = typeof chrome !== "undefined" ? chrome : typeof browser !== "undefined" ? browser : null;
   if (api && api.runtime && api.runtime.onMessage) {
-    api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       if (!msg || !msg.action || !msg.action.startsWith("AC_CURSOR_")) return;
       try {
         switch (msg.action) {
-          case "AC_CURSOR_SHOW":
-            show(msg.label || "AgentCloud sta operando…");
-            break;
-          case "AC_CURSOR_HIDE":
-            hide();
-            break;
-          case "AC_CURSOR_MOVE":
-            moveTo(msg.x ?? lastX, msg.y ?? lastY, msg.label);
-            break;
-          case "AC_CURSOR_CLICK":
-            if (typeof msg.x === "number" && typeof msg.y === "number") moveTo(msg.x, msg.y, msg.label);
-            clickEffect();
-            // se c'è un selettore, clicca davvero dopo l'animazione
-            if (msg.selector) {
-              setTimeout(() => {
-                let target = null;
-                try { target = document.querySelector(msg.selector); } catch {}
-                if (target) {
-                  try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch {}
-                  setTimeout(() => { try { target.focus({ preventScroll: true }); } catch {} try { target.click(); } catch {} }, 250);
-                }
-              }, 220);
-            }
-            break;
-          case "AC_CURSOR_HIGHLIGHT":
-            highlight(msg.selector || msg.text);
-            break;
-          case "AC_CURSOR_TYPE":
-            typeInto(msg.selector, msg.text || "");
-            break;
-          case "AC_CURSOR_SCROLL":
-            scrollTo(msg.y ?? 0);
-            break;
-          case "AC_CURSOR_LABEL":
-            cursor.querySelector(".ac-cursor-label").textContent = msg.label || "AgentCloud";
-            cursor.classList.add("ac-has-label");
-            break;
-          case "AC_CURSOR_CLEAR":
-            clearHighlight();
-            break;
-          case "AC_CURSOR_SCAN_START":
-            scanStart();
-            break;
-          case "AC_CURSOR_SCAN_STEP":
-            scanProgress(msg);
-            break;
-          case "AC_CURSOR_SCAN_END":
-            scanEnd(msg);
-            break;
+          case "AC_CURSOR_SHOW": show(msg.label || "AgentCloud sta operando"); break;
+          case "AC_CURSOR_HIDE": hide(); break;
+          case "AC_CURSOR_MOVE": moveTo(msg.x, msg.y, msg.label); break;
+          case "AC_CURSOR_CLICK": click(msg.selector, msg.x, msg.y, msg.label); break;
+          case "AC_CURSOR_HIGHLIGHT": highlight(msg.selector || msg.text, msg.label); break;
+          case "AC_CURSOR_TYPE": typeInto(msg.selector, msg.text || ""); break;
+          case "AC_CURSOR_SCROLL": scrollTo(msg.y ?? 0); break;
+          case "AC_CURSOR_LABEL": show(msg.label); break;
+          case "AC_CURSOR_CLEAR": clearHighlight(); break;
+          case "AC_CURSOR_SCAN_START": scanStart(); break;
+          case "AC_CURSOR_SCAN_STEP": scanProgress(msg); break;
+          case "AC_CURSOR_SCAN_END": scanEnd(msg); break;
         }
-      } catch (e) {
-        // ignora errori di DOM su pagine non standard
-      }
+      } catch { /* pagine non standard: il cursore è un extra, mai un blocco */ }
       if (sendResponse) sendResponse({ success: true });
       return true;
     });
   }
 
-  // ——— Esc durante la scansione: interruzione verso il background ———
+  // Esc durante l'analisi: chiede al background di fermarsi.
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && scanActive) {
-      try { api?.runtime?.sendMessage?.({ action: "AC_SCAN_ABORT" }); } catch {}
+      try { api?.runtime?.sendMessage?.({ action: "AC_SCAN_ABORT" }); } catch { /* ignora */ }
     }
   }, true);
 
-  // ——— Auto-demo quando mostrato senza comandi: movimento dolce a onda ———
-  let idleTimer = null;
-  function startIdleMotion() {
-    if (idleTimer) clearInterval(idleTimer);
-    idleTimer = setInterval(() => {
-      // Durante la scansione il cursore segue la lettura: niente drift casuale.
-      if (!visible || scanActive) return;
-      // piccolo drift casuale attorno alla posizione attuale
-      const dx = (Math.random() - 0.5) * 40;
-      const dy = (Math.random() - 0.5) * 24;
-      setPosition(lastX + dx, lastY + dy);
-    }, 1100);
-  }
-  startIdleMotion();
+  // API globale: la usa il fallback executeScript del background (e il debug).
+  window.__acCursor = { show, hide, moveTo, clickEffect, click, highlight, clearHighlight, typeInto, scrollTo, setPosition: paint, scanStart, scanProgress, scanEnd };
 
-  // Esponi API globale per debug / fallback executeScript
-  window.__acCursor = { show, hide, moveTo, clickEffect, highlight, clearHighlight, typeInto, scrollTo, setPosition, scanStart, scanProgress, scanEnd };
-
-  // Notifica background che il cursore è pronto
-  try { api?.runtime?.sendMessage?.({ action: "AC_CURSOR_READY" }); } catch {}
+  try { api?.runtime?.sendMessage?.({ action: "AC_CURSOR_READY" }); } catch { /* ignora */ }
 })();
