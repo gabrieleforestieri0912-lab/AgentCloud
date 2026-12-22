@@ -3,6 +3,20 @@
  * dei siti pubblicati), usati da dashboard e Command Center.
  * shortcut: solo it/en, le altre lingue ricadono sull'inglese; tradurre insieme alla pagina Crea.
  */
+
+import es from "./translations/es/visitors";
+import de from "./translations/de/visitors";
+import fr from "./translations/fr/visitors";
+import zh from "./translations/zh/visitors";
+import ja from "./translations/ja/visitors";
+import ru from "./translations/ru/visitors";
+import fi from "./translations/fi/visitors";
+import ro from "./translations/ro/visitors";
+import hu from "./translations/hu/visitors";
+import ar from "./translations/ar/visitors";
+import sk from "./translations/sk/visitors";
+import pl from "./translations/pl/visitors";
+import el from "./translations/el/visitors";
 const it = {
   title: "Visitatori",
   period7: "Ultimi 7 giorni",
@@ -87,7 +101,23 @@ const en: VisitorsCopy = {
   retry: "Try again",
 };
 
-const COPY: Record<string, VisitorsCopy> = { it, en };
+const COPY: Record<string, VisitorsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function visitorsCopy(locale: string): VisitorsCopy {
   return COPY[locale] ?? en;

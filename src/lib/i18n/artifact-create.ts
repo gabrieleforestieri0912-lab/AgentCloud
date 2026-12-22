@@ -3,6 +3,17 @@
  * apre una chat nuova con il prompt già pronto. Come per i chip della chat,
  * etichette e prompt vivono qui e non nel dizionario generale.
  */
+
+import zh from "./translations/zh/artifact-create";
+import ja from "./translations/ja/artifact-create";
+import ru from "./translations/ru/artifact-create";
+import fi from "./translations/fi/artifact-create";
+import ro from "./translations/ro/artifact-create";
+import hu from "./translations/hu/artifact-create";
+import ar from "./translations/ar/artifact-create";
+import sk from "./translations/sk/artifact-create";
+import pl from "./translations/pl/artifact-create";
+import el from "./translations/el/artifact-create";
 export type ArtifactCreateKind = "document" | "presentation" | "design";
 
 export type ArtifactCreateItem = {
@@ -132,6 +143,16 @@ const ARTIFACT_CREATE: Record<string, ArtifactCreate> = {
       },
     ],
   },
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
 };
 
 export function artifactCreateFor(locale: string): ArtifactCreate {

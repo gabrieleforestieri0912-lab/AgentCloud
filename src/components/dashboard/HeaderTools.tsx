@@ -9,47 +9,17 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Copy, CornerDownLeft, Gift, MessageCircleQuestion, Search, X } from "lucide-react";
+import { t as fill } from "@/lib/i18n/interpolate";
 import { useLanguage } from "../LanguageProvider";
 
 export type SearchItem = { href: string; label: string };
-
-const COPY = {
-  it: {
-    search: "Cerca",
-    searchPlaceholder: "Cerca una pagina o un'azione…",
-    noResults: "Nessun risultato",
-    newChat: "Nuova chat",
-    help: "Serve aiuto?",
-    helpCenter: "Centro assistenza",
-    contact: "Contattaci",
-    invite: "Invita un amico",
-    inviteText: (n: number) => `Per ogni amico che si registra con il tuo link ricevi ${n} crediti in più durante la prova.`,
-    inviteNoCode: "Condividi AgentCloud con chi ha un'attività online.",
-    copy: "Copia link",
-    copied: "Copiato",
-  },
-  en: {
-    search: "Search",
-    searchPlaceholder: "Search a page or an action…",
-    noResults: "No results",
-    newChat: "New chat",
-    help: "Need help?",
-    helpCenter: "Help center",
-    contact: "Contact us",
-    invite: "Invite a friend",
-    inviteText: (n: number) => `For every friend who signs up with your link you get ${n} extra credits during the trial.`,
-    inviteNoCode: "Share AgentCloud with anyone who runs an online business.",
-    copy: "Copy link",
-    copied: "Copied",
-  },
-};
 
 const iconButton =
   "touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]";
 
 export function HeaderSearch({ items }: { items: SearchItem[] }) {
-  const { locale } = useLanguage();
-  const t = locale === "it" ? COPY.it : COPY.en;
+  const { dict } = useLanguage();
+  const t = dict.headerTools;
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -153,8 +123,8 @@ export function HeaderSearch({ items }: { items: SearchItem[] }) {
 }
 
 export function InviteButton() {
-  const { locale } = useLanguage();
-  const t = locale === "it" ? COPY.it : COPY.en;
+  const { dict } = useLanguage();
+  const t = dict.headerTools;
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState<string | null>(null);
   const [perReferral, setPerReferral] = useState(100);
@@ -191,7 +161,7 @@ export function InviteButton() {
       {open && (
         <div className="menu-panel absolute end-0 top-[calc(100%+8px)] z-modal w-[300px] p-4 text-[var(--ink)]">
           <p className="text-sm font-bold">{t.invite}</p>
-          <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">{code ? t.inviteText(perReferral) : t.inviteNoCode}</p>
+          <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">{code ? fill(t.inviteText, { n: perReferral }) : t.inviteNoCode}</p>
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-line surface-tint px-3 py-2">
             <span className="min-w-0 flex-1 truncate text-xs text-[var(--ink-quiet)]">{link}</span>
             <button
@@ -212,8 +182,8 @@ export function InviteButton() {
 }
 
 export function HelpLink() {
-  const { locale } = useLanguage();
-  const t = locale === "it" ? COPY.it : COPY.en;
+  const { dict } = useLanguage();
+  const t = dict.headerTools;
   return (
     <Link
       href="/help"

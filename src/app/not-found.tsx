@@ -79,6 +79,116 @@ export default function NotFound() {
  pricingBtn: "Plans & Tarifs",
  quickLinks: "Liens rapides",
  },
+ zh: {
+ badge: "404 错误",
+ title: "页面不存在",
+ description:
+ "你访问的页面不存在、已被移动，或链接有误。",
+ homeBtn: "返回首页",
+ chatBtn: "打开 AI 聊天",
+ agentsBtn: "智能体目录",
+ pricingBtn: "方案与价格",
+ quickLinks: "快速链接",
+ },
+ ja: {
+ badge: "404 エラー",
+ title: "ページが見つかりません",
+ description:
+ "お探しのページは存在しないか、移動したか、リンクが正しくありません。",
+ homeBtn: "ホームに戻る",
+ chatBtn: "AI チャットを開く",
+ agentsBtn: "エージェント一覧",
+ pricingBtn: "プランと料金",
+ quickLinks: "クイックリンク",
+ },
+ ru: {
+ badge: "Ошибка 404",
+ title: "Страница не найдена",
+ description:
+ "Такой страницы нет, она перемещена или ссылка неверна.",
+ homeBtn: "На главную",
+ chatBtn: "Открыть AI-чат",
+ agentsBtn: "Каталог агентов",
+ pricingBtn: "Тарифы и цены",
+ quickLinks: "Быстрые ссылки",
+ },
+ fi: {
+ badge: "Virhe 404",
+ title: "Sivua ei löytynyt",
+ description:
+ "Etsimääsi sivua ei ole, se on siirretty tai linkki on virheellinen.",
+ homeBtn: "Takaisin etusivulle",
+ chatBtn: "Avaa AI-chat",
+ agentsBtn: "Agenttiluettelo",
+ pricingBtn: "Paketit ja hinnat",
+ quickLinks: "Pikalinkit",
+ },
+ ro: {
+ badge: "Eroare 404",
+ title: "Pagina nu a fost găsită",
+ description:
+ "Pagina pe care o cauți nu există, a fost mutată sau linkul este greșit.",
+ homeBtn: "Înapoi la pagina principală",
+ chatBtn: "Deschide chatul AI",
+ agentsBtn: "Catalog de agenți",
+ pricingBtn: "Planuri și prețuri",
+ quickLinks: "Linkuri rapide",
+ },
+ hu: {
+ badge: "404-es hiba",
+ title: "Az oldal nem található",
+ description:
+ "A keresett oldal nem létezik, áthelyeztük, vagy hibás a link.",
+ homeBtn: "Vissza a főoldalra",
+ chatBtn: "AI-chat megnyitása",
+ agentsBtn: "Ügynökkatalógus",
+ pricingBtn: "Csomagok és árak",
+ quickLinks: "Gyorslinkek",
+ },
+ ar: {
+ badge: "خطأ 404",
+ title: "الصفحة غير موجودة",
+ description:
+ "الصفحة التي تبحث عنها غير موجودة أو نُقلت أو أن الرابط غير صحيح.",
+ homeBtn: "العودة إلى الرئيسية",
+ chatBtn: "افتح دردشة AI",
+ agentsBtn: "كتالوج الوكلاء",
+ pricingBtn: "الخطط والأسعار",
+ quickLinks: "روابط سريعة",
+ },
+ sk: {
+ badge: "Chyba 404",
+ title: "Stránka sa nenašla",
+ description:
+ "Stránka, ktorú hľadáš, neexistuje, bola presunutá alebo je odkaz nesprávny.",
+ homeBtn: "Späť na úvod",
+ chatBtn: "Otvoriť AI chat",
+ agentsBtn: "Katalóg agentov",
+ pricingBtn: "Plány a ceny",
+ quickLinks: "Rýchle odkazy",
+ },
+ pl: {
+ badge: "Błąd 404",
+ title: "Nie znaleziono strony",
+ description:
+ "Strona, której szukasz, nie istnieje, została przeniesiona albo link jest nieprawidłowy.",
+ homeBtn: "Wróć na stronę główną",
+ chatBtn: "Otwórz czat AI",
+ agentsBtn: "Katalog agentów",
+ pricingBtn: "Plany i ceny",
+ quickLinks: "Szybkie linki",
+ },
+ el: {
+ badge: "Σφάλμα 404",
+ title: "Η σελίδα δεν βρέθηκε",
+ description:
+ "Η σελίδα που ψάχνεις δεν υπάρχει, έχει μετακινηθεί ή ο σύνδεσμος είναι λανθασμένος.",
+ homeBtn: "Πίσω στην αρχική",
+ chatBtn: "Άνοιξε το AI chat",
+ agentsBtn: "Κατάλογος πρακτόρων",
+ pricingBtn: "Πλάνα και τιμές",
+ quickLinks: "Γρήγοροι σύνδεσμοι",
+ },
  });
  const copy = COPY[locale];
 

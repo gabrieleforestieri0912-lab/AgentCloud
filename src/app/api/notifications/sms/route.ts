@@ -31,6 +31,16 @@ const CODE_TEXT: Record<string, string> = {
   es: "AgentCloud: tu código es {code}. Caduca en 10 minutos.",
   de: "AgentCloud: dein Code ist {code}. Er läuft in 10 Minuten ab.",
   fr: "AgentCloud : ton code est {code}. Il expire dans 10 minutes.",
+  zh: "AgentCloud：你的验证码是 {code}，10 分钟内有效。",
+  ja: "AgentCloud: 認証コードは {code} です。有効期限は10分です。",
+  ru: "AgentCloud: ваш код — {code}. Действует 10 минут.",
+  fi: "AgentCloud: koodisi on {code}. Se vanhenee 10 minuutissa.",
+  ro: "AgentCloud: codul tău este {code}. Expiră în 10 minute.",
+  hu: "AgentCloud: a kódod {code}. 10 perc múlva lejár.",
+  ar: "AgentCloud: رمزك هو {code}. تنتهي صلاحيته خلال 10 دقائق.",
+  sk: "AgentCloud: tvoj kód je {code}. Platí 10 minút.",
+  pl: "AgentCloud: Twój kod to {code}. Wygaśnie za 10 minut.",
+  el: "AgentCloud: ο κωδικός σου είναι {code}. Λήγει σε 10 λεπτά.",
 };
 
 async function body(req: Request): Promise<Record<string, unknown> | null> {

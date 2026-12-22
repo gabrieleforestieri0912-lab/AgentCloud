@@ -9,6 +9,16 @@
 
 import type { Locale } from "./constants";
 import { fillLocales } from "./fallback";
+import zh from "./translations/zh/skills";
+import ja from "./translations/ja/skills";
+import ru from "./translations/ru/skills";
+import fi from "./translations/fi/skills";
+import ro from "./translations/ro/skills";
+import hu from "./translations/hu/skills";
+import ar from "./translations/ar/skills";
+import sk from "./translations/sk/skills";
+import pl from "./translations/pl/skills";
+import el from "./translations/el/skills";
 
 export type SkillsDictionary = {
   label: string;
@@ -1134,6 +1144,16 @@ const BY_LOCALE: Record<Locale, SkillsDictionary> =
   es: ES,
   de: DE,
   fr: FR,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
 });
 
 /** Dizionario delle pagine Competenze per la lingua attiva. */

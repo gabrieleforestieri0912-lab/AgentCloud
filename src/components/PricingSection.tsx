@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { reveal } from "@/lib/motion";
 import { COMPARISON, COMPARISON_GROUPS, PLANS, type ComparisonRow, type PlanId } from "@/lib/pricing";
 import { pricingCopy, type PricingCopy } from "@/lib/i18n/pricing";
+import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";
 import { useLanguage } from "./LanguageProvider";
 import BasicAgentPicker from "./BasicAgentPicker";
 
@@ -99,7 +100,7 @@ function ComparisonValueDisplay({
   return (
     <span className="font-medium tabular-nums">
       {typeof value === "number"
-        ? `${new Intl.NumberFormat(locale === "it" ? "it-IT" : "en-US").format(value)} ${
+        ? `${new Intl.NumberFormat(DATE_LOCALES[locale as Locale] ?? "en-US").format(value)} ${
             row.id === "usage"
               ? planId === "free"
                 ? copy.comparisonValues.daily

@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/ja/dict-chat";
+import dashboard from "../translations/ja/dict-dashboard";
+import site from "../translations/ja/dict-site";
 
 /**
  * Giapponese — interfaccia principale.
@@ -104,8 +108,8 @@ const ja: DeepPartial<Dictionary> = {
     subtitle:
       "パソコン、スマートフォン、ターミナル、またはブラウザから直接エージェントとチャット。同じセッション、同じエージェントをどこでも。",
     desktopTitle: "デスクトップアプリ",
-    desktopDesc: "macOS、Windows、Linux でフルチャット。",
-    desktopCta: "デスクトップ版をダウンロード",
+    desktopDesc: "エージェントがあなたのパソコンでも働きます。フォルダ、ターミナル、専用ブラウザに対応。",
+    desktopCta: "ダウンロードする理由",
     mobileTitle: "モバイルアプリ",
     mobileDesc: "iOS と Android でエージェントをいつでも持ち歩けます。",
     mobileCta: "モバイルアプリ",
@@ -137,11 +141,11 @@ const ja: DeepPartial<Dictionary> = {
     bundles: "バンドル",
   },
   hero: {
-    titleA: "あなたのビジネスを",
+    titleA: "あなたのオンラインビジネスに",
     titleConnector: "",
-    titleB: "AI エージェント",
+    titleB: "AI チームを",
     subtitle:
-      "カスタマーサポート、注文、在庫、マーケティングを自動化。AI エージェントがあなたのために働き、あなたは常に主導権を握ります。",
+      "サイトを制作し、今あるサイトをレビューし、あなたの業種に合ったアイデアを提案し、すでにお使いのツールの中で働きます。決めるのはあなた、作業は AI チームが進めます。",
     placeholderEmpty: "自動化したいことを教えてください...",
     placeholderContinued: "会話を続ける...",
     sendMessage: "メッセージを送信",
@@ -168,11 +172,11 @@ const ja: DeepPartial<Dictionary> = {
     demoRemaining: "本日の無料メッセージ残り {remaining} / {limit} 件",
     demoLimitReached: "本日の無料メッセージを使い切りました - 続けるにはログインしてください",
     freeTrialNote: "14 日間無料トライアル - すべて込み、カード不要",
-    freeTrialCaption: "カード不要 · その後 Free にダウングレード · いつでもアップグレード",
+    freeTrialCaption: "カード不要 · 14 日間フル機能トライアル · いつでも解約可能",
   },
   auth: {
     login: {
-      title: "おかえりなさい",
+      title: "ログイン",
       hint: "メールとパスワード、または Google でログイン",
       email: "メール",
       emailPlaceholder: "you@company.com",
@@ -303,4 +307,11 @@ const ja: DeepPartial<Dictionary> = {
   },
 };
 
-export default ja;
+// Chat, dashboard e sito pubblico stanno in ../translations/ja/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  ja,
+);
+
+export default full;

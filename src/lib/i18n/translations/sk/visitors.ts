@@ -1,0 +1,46 @@
+import type { VisitorsCopy } from "../../visitors";
+
+const copy: VisitorsCopy = {
+  title: "Návštevníci",
+  period7: "Posledných 7 dní",
+  period30: "Posledných 30 dní",
+  periodLabel: "Obdobie",
+  visits: "Návštevy",
+  pageviews: "Zobrazenia stránok",
+  live: "Práve na webe",
+  topCountry: "Hlavná krajina",
+  avgTime: "Priemerný čas",
+  bounce: "Odídu po jednej stránke",
+  vsPrevious: "oproti predchádzajúcemu obdobiu (dni: {n})",
+  openAll: "Analytika všetkých webov",
+  globeLabel: "Glóbus návštevníkov: {countries}",
+  globeEmpty: "Glóbus návštevníkov: zatiaľ žiadne návštevy",
+  dragHint: "Potiahnutím glóbus otočíš",
+  countries: "Krajiny",
+  pages: "Najzobrazovanejšie stránky",
+  sources: "Odkiaľ prichádzajú",
+  direct: "Priamy prístup",
+  devices: "Zariadenia",
+  mobile: "Telefón",
+  desktop: "Počítač",
+  tablet: "Tablet",
+  daily: "Návštevy za deň",
+  recent: "Posledné návštevy",
+  justNow: "práve teraz",
+  minutesAgo: "pred {n} min",
+  noSite:
+    "Zatiaľ nemáš publikovaný web. Vytvor si ho a zadarmo publikuj na stránke Vytvoriť: tu uvidíš, kto ho navštevuje a odkiaľ.",
+  noSiteProject:
+    "Web tohto projektu ešte nie je publikovaný. Publikuj ho v sekcii Web a uvidíš, kto ho navštevuje a odkiaľ.",
+  createSite: "Vytvoriť web",
+  openSite: "Prejsť na web",
+  noVisits: "V tomto období zatiaľ žiadne návštevy. Zdieľaj odkaz na web: návštevy sa tu zobrazia hneď, ako prídu.",
+  none: "Žiadne údaje",
+  allSites: "Všetky weby",
+  siteLabel: "Web",
+  sitesCount: "Weby: {n}",
+  loadError: "Návštevy sa nepodarilo načítať. Skús to znova o chvíľu.",
+  retry: "Skúsiť znova",
+};
+
+export default copy;

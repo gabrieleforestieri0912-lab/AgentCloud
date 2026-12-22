@@ -5,6 +5,17 @@
  * il sito, revisiona quello che c'è, dà idee su misura, lavora negli strumenti
  * dell'utente. Le parti tra [quadre] le completa l'utente prima di inviare.
  */
+
+import zh from "./translations/zh/chat-chips";
+import ja from "./translations/ja/chat-chips";
+import ru from "./translations/ru/chat-chips";
+import fi from "./translations/fi/chat-chips";
+import ro from "./translations/ro/chat-chips";
+import hu from "./translations/hu/chat-chips";
+import ar from "./translations/ar/chat-chips";
+import sk from "./translations/sk/chat-chips";
+import pl from "./translations/pl/chat-chips";
+import el from "./translations/el/chat-chips";
 export type ChatChip = { label: string; prompt: string };
 
 const CHAT_CHIPS: Record<string, ChatChip[]> = {
@@ -143,6 +154,16 @@ const CHAT_CHIPS: Record<string, ChatChip[]> = {
         "Crée un plan marketing de 30 jours pour [ton activité], avec les canaux, des objectifs hebdomadaires et un budget indicatif.",
     },
   ],
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
 };
 
 export function chatChipsFor(locale: string): ChatChip[] {

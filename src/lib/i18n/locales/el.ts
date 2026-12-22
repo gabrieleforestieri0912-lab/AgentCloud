@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/el/dict-chat";
+import dashboard from "../translations/el/dict-dashboard";
+import site from "../translations/el/dict-site";
 
 /**
  * Greco — interfaccia principale.
@@ -106,8 +110,8 @@ const el: DeepPartial<Dictionary> = {
     subtitle:
       "Μίλησε με τους πράκτορές σου από υπολογιστή, κινητό, τερματικό ή απευθείας από το πρόγραμμα περιήγησης. Ίδια συνεδρία, ίδιοι πράκτορες, παντού.",
     desktopTitle: "Εφαρμογή υπολογιστή",
-    desktopDesc: "Πλήρης συνομιλία σε macOS, Windows και Linux.",
-    desktopCta: "Λήψη για υπολογιστή",
+    desktopDesc: "Ο πράκτορας εργάζεται και στον υπολογιστή σου: φάκελοι, τερματικό και δικό του πρόγραμμα περιήγησης.",
+    desktopCta: "Γιατί να την κατεβάσεις",
     mobileTitle: "Εφαρμογή κινητού",
     mobileDesc: "Οι πράκτορές σου πάντα μαζί σου σε iOS και Android.",
     mobileCta: "Εφαρμογή κινητού",
@@ -139,11 +143,11 @@ const el: DeepPartial<Dictionary> = {
     bundles: "Πακέτα",
   },
   hero: {
-    titleA: "Διοίκησε την επιχείρησή σου με",
+    titleA: "Η online επιχείρησή σου",
     titleConnector: "",
-    titleB: "πράκτορες AI",
+    titleB: "με μια ομάδα AI",
     subtitle:
-      "Αυτοματοποίησε την εξυπηρέτηση πελατών, τις παραγγελίες, το απόθεμα και το μάρκετινγκ. Οι πράκτορές σου εργάζονται για σένα και εσύ κρατάς πάντα τον έλεγχο.",
+      "Φτιάχνει τον ιστότοπό σου, αξιολογεί αυτόν που ήδη έχεις, σου δίνει ιδέες στα μέτρα της επιχείρησής σου και δουλεύει μέσα στα εργαλεία που ήδη χρησιμοποιείς. Εσύ αποφασίζεις, εκείνη κάνει τη δουλειά.",
     placeholderEmpty: "Πες μας τι θέλεις να αυτοματοποιήσεις...",
     placeholderContinued: "Συνέχισε τη συνομιλία...",
     sendMessage: "Αποστολή μηνύματος",
@@ -172,11 +176,11 @@ const el: DeepPartial<Dictionary> = {
       "Χρησιμοποίησες τα δωρεάν μηνύματα της ημέρας - συνδέσου για να συνεχίσεις",
     freeTrialNote: "Δωρεάν δοκιμή 14 ημερών - όλα περιλαμβάνονται, χωρίς κάρτα",
     freeTrialCaption:
-      "Χωρίς κάρτα · μετά μετάβαση στο Free · αναβάθμιση όποτε θέλεις",
+      "Χωρίς κάρτα · πλήρης δοκιμή 14 ημερών · ακύρωση όποτε θέλεις",
   },
   auth: {
     login: {
-      title: "Καλώς όρισες ξανά",
+      title: "Σύνδεση",
       hint: "Συνδέσου με email και κωδικό ή με Google",
       email: "Email",
       emailPlaceholder: "you@company.com",
@@ -291,7 +295,7 @@ const el: DeepPartial<Dictionary> = {
         description: "Αναπτύξτε και ρυθμίστε τον πρώτο σας αυτόνομο πράκτορα.",
       },
       {
-        title: "Αγορά πράκτορων",
+        title: "Αγορά πρακτόρων",
         description: "Ανακαλύψτε προεκπαιδευμένους ειδικούς και κανόνες εκτέλεσης.",
       },
       {
@@ -312,4 +316,11 @@ const el: DeepPartial<Dictionary> = {
   },
 };
 
-export default el;
+// Chat, dashboard e sito pubblico stanno in ../translations/el/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  el,
+);
+
+export default full;

@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/pl/dict-chat";
+import dashboard from "../translations/pl/dict-dashboard";
+import site from "../translations/pl/dict-site";
 
 /**
  * Polacco — interfaccia principale.
@@ -105,8 +109,8 @@ const pl: DeepPartial<Dictionary> = {
     subtitle:
       "Rozmawiaj ze swoimi agentami z komputera, telefonu, terminala lub bezpośrednio w przeglądarce. Ta sama sesja, ci sami agenci, wszędzie.",
     desktopTitle: "Aplikacja desktopowa",
-    desktopDesc: "Pełny czat na macOS, Windows i Linux.",
-    desktopCta: "Pobierz na komputer",
+    desktopDesc: "Agent pracuje też na Twoim komputerze: foldery, terminal i własna przeglądarka.",
+    desktopCta: "Dlaczego warto ją pobrać",
     mobileTitle: "Aplikacja mobilna",
     mobileDesc: "Agenci zawsze przy Tobie na iOS i Androidzie.",
     mobileCta: "Aplikacja mobilna",
@@ -138,11 +142,11 @@ const pl: DeepPartial<Dictionary> = {
     bundles: "Pakiety",
   },
   hero: {
-    titleA: "Prowadź swój biznes z",
+    titleA: "Twój biznes online",
     titleConnector: "",
-    titleB: "agentami AI",
+    titleB: "z zespołem AI",
     subtitle:
-      "Automatyzuj obsługę klienta, zamówienia, magazyn i marketing. Twoi agenci AI pracują dla Ciebie, a Ty zawsze zachowujesz kontrolę.",
+      "Tworzy Ci stronę, sprawdza tę, którą już masz, podsuwa pomysły dopasowane do Twojego rodzaju działalności i pracuje w narzędziach, których już używasz. Ty decydujesz, on wykonuje pracę.",
     placeholderEmpty: "Powiedz nam, co chcesz zautomatyzować...",
     placeholderContinued: "Kontynuuj rozmowę...",
     sendMessage: "Wyślij wiadomość",
@@ -171,11 +175,11 @@ const pl: DeepPartial<Dictionary> = {
       "Wykorzystałeś dzisiejsze bezpłatne wiadomości - zaloguj się, aby kontynuować",
     freeTrialNote: "14-dniowy bezpłatny okres próbny - wszystko w cenie, bez karty",
     freeTrialCaption:
-      "Bez karty · potem przejście na Free · aktualizacja w dowolnym momencie",
+      "Bez karty · 14 dni pełnego dostępu · rezygnacja w dowolnym momencie",
   },
   auth: {
     login: {
-      title: "Witaj ponownie",
+      title: "Logowanie",
       hint: "Zaloguj się e-mailem i hasłem lub przez Google",
       email: "E-mail",
       emailPlaceholder: "ty@firma.pl",
@@ -310,4 +314,11 @@ const pl: DeepPartial<Dictionary> = {
   },
 };
 
-export default pl;
+// Chat, dashboard e sito pubblico stanno in ../translations/pl/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  pl,
+);
+
+export default full;

@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/hu/dict-chat";
+import dashboard from "../translations/hu/dict-dashboard";
+import site from "../translations/hu/dict-site";
 
 /**
  * Ungherese — interfaccia principale.
@@ -46,7 +50,7 @@ const hu: DeepPartial<Dictionary> = {
     skills: "Készségek",
     plugins: "Bővítmények",
     customization: "Testreszabás",
-    customizationSkillsDesc: "Egyedi készségek az ügynökeidnek",
+    customizationSkillsDesc: "Különálló készségek az ügynökeidnek",
     customizationPluginsDesc: "Telepítésre kész csomagok",
     browseAllAgents: "Összes ügynök böngészése",
     logOut: "Kijelentkezés",
@@ -106,8 +110,8 @@ const hu: DeepPartial<Dictionary> = {
     subtitle:
       "Beszélj az ügynökeiddel számítógépről, telefonról, terminálból vagy közvetlenül a böngészőből. Ugyanaz a munkamenet, ugyanazok az ügynökök, mindenhol.",
     desktopTitle: "Asztali alkalmazás",
-    desktopDesc: "Teljes csevegés macOS-en, Windows-on és Linuxon.",
-    desktopCta: "Asztali verzió letöltése",
+    desktopDesc: "Az ügynök a számítógépeden is dolgozik: mappák, terminál és saját böngésző.",
+    desktopCta: "Miért érdemes letölteni",
     mobileTitle: "Mobilalkalmazás",
     mobileDesc: "Az ügynökök mindig veled vannak iOS-en és Androidon.",
     mobileCta: "Mobilalkalmazás",
@@ -139,11 +143,11 @@ const hu: DeepPartial<Dictionary> = {
     bundles: "Csomagok",
   },
   hero: {
-    titleA: "Vezesd a vállalkozásodat",
+    titleA: "Az online vállalkozásod",
     titleConnector: "",
-    titleB: "AI-ügynökökkel",
+    titleB: "AI-csapattal",
     subtitle:
-      "Automatizáld az ügyfélszolgálatot, a rendeléseket, a készletet és a marketinget. Az AI-ügynökeid dolgoznak érted, te pedig mindig kézben tartod az irányítást.",
+      "Elkészíti a weboldaladat, átnézi a meglévőt, a vállalkozásodra szabott ötleteket ad, és azokban az eszközökben dolgozik, amelyeket már használsz. Te döntesz, ő elvégzi a munkát.",
     placeholderEmpty: "Mondd el, mit szeretnél automatizálni...",
     placeholderContinued: "Folytasd a beszélgetést...",
     sendMessage: "Üzenet küldése",
@@ -162,7 +166,7 @@ const hu: DeepPartial<Dictionary> = {
       "Ügyfélsiker",
       "Közösségvezető",
       "Pénzügy",
-      "Operációk",
+      "Operatív működés",
       "Kurzus készítője",
     ],
     askAboutChip: "Szeretnék többet megtudni erről: {chip}",
@@ -172,11 +176,11 @@ const hu: DeepPartial<Dictionary> = {
       "Elhasználtad a mai ingyenes üzeneteket - jelentkezz be a folytatáshoz",
     freeTrialNote: "14 napos ingyenes próba - minden benne, kártya nélkül",
     freeTrialCaption:
-      "Kártya nélkül · utána visszaválthatsz Free-re · bármikor frissíthetsz",
+      "Kártya nélkül · 14 napos teljes próba · bármikor lemondható",
   },
   auth: {
     login: {
-      title: "Üdv újra itt",
+      title: "Bejelentkezés",
       hint: "Jelentkezz be e-maillel és jelszóval vagy Google-fiókkal",
       email: "E-mail",
       emailPlaceholder: "te@ceg.hu",
@@ -284,7 +288,7 @@ const hu: DeepPartial<Dictionary> = {
     metaDescription:
       "Ismerd meg az AgentCloud teljes dokumentációját: percek alatt elindulhatsz, konfigurálhatsz autonóm AI-ügynököket, csatlakoztathatsz eszközöket és skálázhatod a folyamataidat.",
     breadcrumb: "AgentCloud dokumentáció",
-    titleLead: "Építsd és skáld",
+    titleLead: "Építs és skálázz",
     titleAccent: "autonóm AI-ügynökökkel",
     intro:
       "Minden, amire az üzleti folyamatok automatizálásához, az emberi jóváhagyások kezeléséhez és az üzleti alkalmazások kódolás nélküli összekapcsolásához szükséged van.",
@@ -315,4 +319,11 @@ const hu: DeepPartial<Dictionary> = {
   },
 };
 
-export default hu;
+// Chat, dashboard e sito pubblico stanno in ../translations/hu/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  hu,
+);
+
+export default full;

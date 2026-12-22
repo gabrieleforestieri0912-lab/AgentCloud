@@ -1,0 +1,63 @@
+import type { McpAppsCopy } from "../../mcpApps";
+
+const copy: McpAppsCopy = {
+  metaTitle: "Σύνδεση εφαρμογών · AgentCloud",
+  metaDescription:
+    "Σύνδεσε Notion, Linear, GitHub και άλλες εφαρμογές: ο πράκτοράς σου τις χρησιμοποιεί για λογαριασμό σου, με τη συγκατάθεσή σου.",
+  title: "Σύνδεση εφαρμογών",
+  subtitle:
+    "Σύνδεσε τις εφαρμογές που θέλεις να χρησιμοποιείς. Ο πράκτορας ζητά επιβεβαίωση κάθε φορά που μια ενέργεια αλλάζει κάτι.",
+  searchLabel: "Αναζήτηση εφαρμογής",
+  searchPlaceholder: "Αναζήτηση στις διαθέσιμες εφαρμογές",
+  allCategories: "Όλες",
+  empty: "Καμία εφαρμογή δεν ταιριάζει με την αναζήτησή σου.",
+  availableTitle: "Διαθέσιμες εφαρμογές",
+  connectedTitle: "Συνδεδεμένες εφαρμογές",
+  connectedEmpty: "Δεν έχεις συνδέσει ακόμη καμία εφαρμογή.",
+  connect: "Σύνδεση",
+  connecting: "Σύνδεση…",
+  disconnect: "Αποσύνδεση",
+  disconnecting: "Αποσύνδεση…",
+  reconnect: "Επανασύνδεση",
+  statusNotConnected: "Μη συνδεδεμένη",
+  statusConnected: "Συνδεδεμένη",
+  statusPending: "Σε αναμονή",
+  statusError: "Σφάλμα",
+  statusReconnect: "Χρειάζεται επανασύνδεση",
+  toolsTitle: "Διαθέσιμα εργαλεία",
+  toolsEmpty: "Αυτή η εφαρμογή δεν παρέχει εργαλεία.",
+  toolsHint:
+    "Απενεργοποίησε τα εργαλεία που δεν θέλεις να χρησιμοποιείς. Όσα γράφουν δεδομένα ζητούν πάντα πρώτα επιβεβαίωση.",
+  toolWriteBadge: "γράφει",
+  toolReadBadge: "διαβάζει",
+  toggleEnable: "Ενεργοποίηση",
+  toggleDisable: "Απενεργοποίηση",
+  customTitle: "Προσθήκη διακομιστή MCP",
+  customWarning:
+    "Μόνο HTTPS και μόνο προς δημόσιες διευθύνσεις: οι εσωτερικές διευθύνσεις και τα τοπικά δίκτυα απορρίπτονται. Το κλειδί που εισάγεις κρυπτογραφείται και δεν φεύγει ποτέ από τον διακομιστή.",
+  customName: "Όνομα",
+  customNamePlaceholder: "Ο διακομιστής MCP μου",
+  customUrl: "URL διακομιστή",
+  customUrlPlaceholder: "https://mcp.example.com/mcp",
+  customTransport: "Πρωτόκολλο μεταφοράς",
+  customTransportHttp: "Streamable HTTP",
+  customTransportSse: "SSE",
+  customAuth: "Έλεγχος ταυτότητας",
+  customAuthNone: "Κανένας",
+  customAuthApiKey: "Κλειδί API",
+  customAuthOAuth: "OAuth 2.1",
+  customApiKey: "Κλειδί API",
+  customApiKeyPlaceholder: "Το κλειδί του διακομιστή σου",
+  customSubmit: "Προσθήκη",
+  customSubmitting: "Προσθήκη…",
+  errorGeneric: "Κάτι πήγε στραβά. Δοκίμασε ξανά.",
+  errorUnknownApp: "Άγνωστη εφαρμογή.",
+  errorReachable: "Δεν είναι δυνατή η πρόσβαση στον διακομιστή.",
+  successConnected: "Η εφαρμογή συνδέθηκε.",
+  successDisconnected: "Η εφαρμογή αποσυνδέθηκε.",
+  successToolsUpdated: "Τα εργαλεία ενημερώθηκαν.",
+  apiKeyNotice:
+    "Το κλειδί κρυπτογραφείται πριν αποθηκευτεί και δεν εμφανίζεται ποτέ ξανά.",
+};
+
+export default copy;

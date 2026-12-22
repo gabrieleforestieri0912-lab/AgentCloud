@@ -14,6 +14,16 @@ const LABEL: Record<string, string> = {
   es: "Cargando…",
   de: "Wird geladen…",
   fr: "Chargement…",
+  zh: "加载中…",
+  ja: "読み込み中…",
+  ru: "Загрузка…",
+  fi: "Ladataan…",
+  ro: "Se încarcă…",
+  hu: "Betöltés…",
+  ar: "جارٍ التحميل…",
+  sk: "Načítava sa…",
+  pl: "Wczytywanie…",
+  el: "Φόρτωση…",
 };
 
 const block = "rounded-lg surface-tint animate-pulse motion-reduce:animate-none";

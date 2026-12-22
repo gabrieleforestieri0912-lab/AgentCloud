@@ -13,6 +13,20 @@
  * schermata 2, così nessuno si sente fuori posto.
  */
 
+import es from "./translations/es/onboarding";
+import de from "./translations/de/onboarding";
+import fr from "./translations/fr/onboarding";
+import zh from "./translations/zh/onboarding";
+import ja from "./translations/ja/onboarding";
+import ru from "./translations/ru/onboarding";
+import fi from "./translations/fi/onboarding";
+import ro from "./translations/ro/onboarding";
+import hu from "./translations/hu/onboarding";
+import ar from "./translations/ar/onboarding";
+import sk from "./translations/sk/onboarding";
+import pl from "./translations/pl/onboarding";
+import el from "./translations/el/onboarding";
+
 const it = {
   meta: {
     title: "Setup · AgentCloud",
@@ -507,7 +521,23 @@ const en: OnboardingCopy = {
   },
 };
 
-const COPY: Record<string, OnboardingCopy> = { it, en };
+const COPY: Record<string, OnboardingCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function getOnboardingCopy(locale: string): OnboardingCopy {
   return COPY[locale] ?? en;

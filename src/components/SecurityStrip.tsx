@@ -5,25 +5,18 @@ import { Lock, ShieldCheck, KeyRound, Eye } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 export default function SecurityStrip() {
-  const { locale } = useLanguage();
-  const isIt = locale === "it";
+  const { dict } = useLanguage();
+  const t = dict.securityStrip;
 
-  const items = isIt
-    ? [
-        { icon: ShieldCheck, label: "OAuth ufficiale, zero password salvate" },
-        { icon: Lock, label: "Infrastruttura conforme al GDPR (UE)" },
-        { icon: KeyRound, label: "Permessi granulari revocabili in 1 click" },
-        { icon: Eye, label: "Log completo di ogni azione degli agenti" },
-      ]
-    : [
-        { icon: ShieldCheck, label: "Official OAuth — no stored passwords" },
-        { icon: Lock, label: "GDPR-ready EU infrastructure" },
-        { icon: KeyRound, label: "Granular permissions, revoke in 1 click" },
-        { icon: Eye, label: "Full audit log for every agent action" },
-      ];
+  const items = [
+    { icon: ShieldCheck, label: t.oauth },
+    { icon: Lock, label: t.gdpr },
+    { icon: KeyRound, label: t.permissions },
+    { icon: Eye, label: t.auditLog },
+  ];
 
   return (
-    <section aria-label={isIt ? "Sicurezza" : "Security"} className="py-8">
+    <section aria-label={t.aria} className="py-8">
       <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -44,7 +37,7 @@ export default function SecurityStrip() {
             href="/security"
             className="text-xs font-semibold text-brand-400 hover:text-brand-300 transition-colors"
           >
-            {isIt ? "Dettagli sicurezza →" : "Security details →"}
+            {t.details}
           </Link>
         </div>
       </div>

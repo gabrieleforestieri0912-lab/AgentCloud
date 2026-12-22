@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/sk/dict-chat";
+import dashboard from "../translations/sk/dict-dashboard";
+import site from "../translations/sk/dict-site";
 
 /**
  * Slovacco — interfaccia principale.
@@ -105,8 +109,8 @@ const sk: DeepPartial<Dictionary> = {
     subtitle:
       "Rozprávaj sa so svojimi agentmi z počítača, telefónu, terminálu alebo priamo z prehliadača. Rovnaká relácia, rovnakí agenti, všade.",
     desktopTitle: "Desktopová aplikácia",
-    desktopDesc: "Plný chat na macOS, Windows a Linux.",
-    desktopCta: "Stiahnuť pre desktop",
+    desktopDesc: "Agent pracuje aj na tvojom počítači: priečinky, terminál a vlastný prehliadač.",
+    desktopCta: "Prečo ju stiahnuť",
     mobileTitle: "Mobilná aplikácia",
     mobileDesc: "Agenti vždy so sebou na iOS a Androide.",
     mobileCta: "Mobilná aplikácia",
@@ -138,11 +142,11 @@ const sk: DeepPartial<Dictionary> = {
     bundles: "Balíky",
   },
   hero: {
-    titleA: "Riadi svoj biznis pomocou",
+    titleA: "Tvoj online biznis",
     titleConnector: "",
-    titleB: "AI agentov",
+    titleB: "s AI tímom",
     subtitle:
-      "Automatizuj zákaznícku podporu, objednávky, sklad a marketing. Tvoji AI agenti pracujú za teba a ty máš vždy kontrolu.",
+      "Vytvorí ti web, skontroluje ten, ktorý už máš, prinesie nápady na mieru pre tvoj typ podnikania a pracuje priamo v nástrojoch, ktoré už používaš. Ty rozhoduješ, on robí.",
     placeholderEmpty: "Povedz nám, čo chceš automatizovať...",
     placeholderContinued: "Pokračuj v konverzácii...",
     sendMessage: "Odoslať správu",
@@ -171,11 +175,11 @@ const sk: DeepPartial<Dictionary> = {
       "Využil si dnešné bezplatné správy - prihlás sa, aby si pokračoval",
     freeTrialNote: "14-dňová bezplatná skúška - všetko zahrnuté, bez karty",
     freeTrialCaption:
-      "Bez karty · potom prechod na Free · kedykoľvek upgrade",
+      "Bez karty · 14 dní plného prístupu · zrušíš kedykoľvek",
   },
   auth: {
     login: {
-      title: "Vitaj späť",
+      title: "Prihlásenie",
       hint: "Prihlás sa e-mailom a heslom alebo cez Google",
       email: "E-mail",
       emailPlaceholder: "ty@firma.sk",
@@ -277,24 +281,24 @@ const sk: DeepPartial<Dictionary> = {
   docsIndex: {
     metaTitle: "Dokumentácia — sprievodcovia, architektúra a referenčná príručka API",
     metaDescription:
-      "Spoznajte kompletnú dokumentáciu AgentCloud: začnite za pár minút, nakonfigurujte autonómnych agentov AI, pripojte nástroje a škálujte svoje pracovné postupy.",
+      "Spoznaj kompletnú dokumentáciu AgentCloud: začni za pár minút, nakonfiguruj autonómnych agentov AI, pripoj nástroje a škáluj svoje pracovné postupy.",
     breadcrumb: "Dokumentácia AgentCloud",
-    titleLead: "Vytvárajte a škálujte s",
+    titleLead: "Vytváraj a škáluj s",
     titleAccent: "autonómnymi agentmi AI",
     intro:
-      "Všetko, čo potrebujete na automatizáciu operácií vašej spoločnosti, riadenie schvaľovaní s ľudským dohľadom a pripojenie firemných aplikácií bez písania kódu.",
+      "Všetko, čo potrebuješ na automatizáciu operácií svojej spoločnosti, riadenie schvaľovaní s ľudským dohľadom a pripojenie firemných aplikácií bez písania kódu.",
     quickLinks: [
       {
-        title: "Začnite za 5 minút",
-        description: "Nasaďte a nakonfigurujte svojho prvého autonómneho agenta.",
+        title: "Začni za 5 minút",
+        description: "Nasaď a nakonfiguruj svojho prvého autonómneho agenta.",
       },
       {
         title: "Trh s agentmi",
-        description: "Objavte vopred vyškolených špecialistov a pravidlá vykonávania.",
+        description: "Objav vopred vyškolených špecialistov a pravidlá vykonávania.",
       },
       {
-        title: "Pripojte integrácie",
-        description: "Prepojte Shopify, Gmail, Slack a Google Workspace.",
+        title: "Pripoj integrácie",
+        description: "Prepoj Shopify, Gmail, Slack a Google Workspace.",
       },
     ],
     explore: "Preskúmať",
@@ -303,11 +307,18 @@ const sk: DeepPartial<Dictionary> = {
     pageCountOther: "{count} str.",
     viewSection: "Zobraziť sekciu",
     updatesBadge: "Novinky produktu",
-    updatesTitle: "Hľadáte najnovšie funkcie?",
+    updatesTitle: "Hľadáš najnovšie funkcie?",
     updatesText:
-      "Pozrite si časovú os týždenných vydaní agentov, vylepšení modelov a opráv chýb.",
+      "Pozri si časovú os týždenných vydaní agentov, vylepšení modelov a opráv chýb.",
     viewChangelog: "Zobraziť zmeny",
   },
 };
 
-export default sk;
+// Chat, dashboard e sito pubblico stanno in ../translations/sk/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  sk,
+);
+
+export default full;

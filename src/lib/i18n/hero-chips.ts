@@ -5,6 +5,17 @@
  * (pillola → frase completa nell'input); avere la mappa qui evita di
  * duplicare le frasi in due componenti client.
  */
+
+import zh from "./translations/zh/hero-chips";
+import ja from "./translations/ja/hero-chips";
+import ru from "./translations/ru/hero-chips";
+import fi from "./translations/fi/hero-chips";
+import ro from "./translations/ro/hero-chips";
+import hu from "./translations/hu/hero-chips";
+import ar from "./translations/ar/hero-chips";
+import sk from "./translations/sk/hero-chips";
+import pl from "./translations/pl/hero-chips";
+import el from "./translations/el/hero-chips";
 export const CHIP_EXPANDED: Record<string, string[]> = {
   it: [
     "Vorrei automatizzare il mio e-commerce: puoi mostrarmi come gestire prodotti, ordini e link al carrello con AgentCloud?",
@@ -41,6 +52,16 @@ export const CHIP_EXPANDED: Record<string, string[]> = {
     "Je suis intéressé par la capture automatique de leads : pouvez-vous montrer comment collecter les données de formulaire et enrichir les contacts ?",
     "Mes clients demandent souvent le statut de leur commande : pouvez-vous le vérifier en temps réel avec numéro de commande et e-mail ?",
   ],
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
 };
 
 /**
@@ -58,4 +79,9 @@ export function expandedHeroChip(
   const idx = chips.indexOf(chip);
   if (idx >= 0 && prompts[idx]) return prompts[idx];
   return fallbackTemplate.replace(/\{chip\}/g, chip);
+}
+
+/** Tutte le frasi estese di una lingua, nell'ordine dei chip (inglese se la lingua manca). */
+export function expandedHeroChips(locale: string): string[] {
+  return CHIP_EXPANDED[locale] ?? CHIP_EXPANDED.en;
 }

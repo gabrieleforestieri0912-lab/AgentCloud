@@ -3,6 +3,17 @@
  * Lingue core complete, le altre ricadono sull'inglese.
  */
 
+import zh from "./translations/zh/connections";
+import ja from "./translations/ja/connections";
+import ru from "./translations/ru/connections";
+import fi from "./translations/fi/connections";
+import ro from "./translations/ro/connections";
+import hu from "./translations/hu/connections";
+import ar from "./translations/ar/connections";
+import sk from "./translations/sk/connections";
+import pl from "./translations/pl/connections";
+import el from "./translations/el/connections";
+
 export type ConnectionsCopy = {
   metaTitle: string;
   title: string;
@@ -123,7 +134,23 @@ const fr: ConnectionsCopy = {
   statusError: "La connexion n'a pas abouti.",
 };
 
-const COPY: Record<string, ConnectionsCopy> = { it, en, es, de, fr };
+const COPY: Record<string, ConnectionsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function connectionsCopy(locale: string): ConnectionsCopy {
   return COPY[locale] ?? en;

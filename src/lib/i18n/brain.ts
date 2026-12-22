@@ -2,6 +2,17 @@
  * Testi della pagina Business Brain. Lingue core complete, le altre in inglese.
  */
 
+import zh from "./translations/zh/brain";
+import ja from "./translations/ja/brain";
+import ru from "./translations/ru/brain";
+import fi from "./translations/fi/brain";
+import ro from "./translations/ro/brain";
+import hu from "./translations/hu/brain";
+import ar from "./translations/ar/brain";
+import sk from "./translations/sk/brain";
+import pl from "./translations/pl/brain";
+import el from "./translations/el/brain";
+
 export type BrainCopy = {
   title: string;
   subtitle: string;
@@ -140,7 +151,23 @@ const fr: BrainCopy = {
   loading: "Chargement…",
 };
 
-const COPY: Record<string, BrainCopy> = { it, en, es, de, fr };
+const COPY: Record<string, BrainCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function brainCopy(locale: string): BrainCopy {
   return COPY[locale] ?? en;

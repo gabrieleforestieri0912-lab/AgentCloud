@@ -4,6 +4,19 @@
  * Ogni provider ha 3 passi: Prepara -> Collega -> Prova.
  */
 import { INTEGRATION_GUIDES_EN } from "./guides.en";
+import es from "../i18n/translations/es/guides";
+import de from "../i18n/translations/de/guides";
+import fr from "../i18n/translations/fr/guides";
+import zh from "../i18n/translations/zh/guides";
+import ja from "../i18n/translations/ja/guides";
+import ru from "../i18n/translations/ru/guides";
+import fi from "../i18n/translations/fi/guides";
+import ro from "../i18n/translations/ro/guides";
+import hu from "../i18n/translations/hu/guides";
+import ar from "../i18n/translations/ar/guides";
+import sk from "../i18n/translations/sk/guides";
+import pl from "../i18n/translations/pl/guides";
+import el from "../i18n/translations/el/guides";
 
 export type GuideStep = {
   title: string;
@@ -233,9 +246,31 @@ export const INTEGRATION_GUIDES: Record<string, IntegrationGuide> = {
   },
 };
 
-/** Guida nella lingua richiesta: italiano per "it", inglese per tutte le altre. */
+/** Guide per lingua: l'italiano è qui sopra, l'inglese in ./guides.en. */
+const BY_LOCALE: Record<string, Record<string, IntegrationGuide>> = {
+  it: INTEGRATION_GUIDES,
+  en: INTEGRATION_GUIDES_EN,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
+
+/** Tutte le guide di una lingua (inglese se la lingua manca). */
+export function integrationGuides(locale: string): Record<string, IntegrationGuide> {
+  return BY_LOCALE[locale] ?? INTEGRATION_GUIDES_EN;
+}
+
+/** Guida nella lingua richiesta; una lingua senza guide usa l'inglese. */
 export function getGuideForBrand(brand: string, locale: string): IntegrationGuide | null {
-  const key = brand.toLowerCase();
-  if (locale === "it") return INTEGRATION_GUIDES[key] ?? null;
-  return INTEGRATION_GUIDES_EN[key] ?? null;
+  return integrationGuides(locale)[brand.toLowerCase()] ?? null;
 }

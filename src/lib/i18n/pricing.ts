@@ -1,4 +1,17 @@
 import type { ComparisonGroup, PlanBadge, PlanId } from "../pricing";
+import es from "./translations/es/pricing";
+import de from "./translations/de/pricing";
+import fr from "./translations/fr/pricing";
+import zh from "./translations/zh/pricing";
+import ja from "./translations/ja/pricing";
+import ru from "./translations/ru/pricing";
+import fi from "./translations/fi/pricing";
+import ro from "./translations/ro/pricing";
+import hu from "./translations/hu/pricing";
+import ar from "./translations/ar/pricing";
+import sk from "./translations/sk/pricing";
+import pl from "./translations/pl/pricing";
+import el from "./translations/el/pricing";
 
 export type PricingCopy = {
   badge: string;
@@ -414,7 +427,24 @@ const EN: PricingCopy = {
   },
 };
 
+const COPY: Record<string, PricingCopy> = {
+  it: IT,
+  en: EN,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
+
 export function pricingCopy(locale: string): PricingCopy {
-  if (locale === "it") return IT;
-  return EN;
+  return COPY[locale] ?? EN;
 }

@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/ru/dict-chat";
+import dashboard from "../translations/ru/dict-dashboard";
+import site from "../translations/ru/dict-site";
 
 /**
  * Russo — interfaccia principale.
@@ -104,8 +108,8 @@ const ru: DeepPartial<Dictionary> = {
     subtitle:
       "Общайтесь с агентами с компьютера, телефона, терминала или прямо в браузере. Тот же сеанс, те же агенты — везде.",
     desktopTitle: "Приложение для компьютера",
-    desktopDesc: "Полный чат на macOS, Windows и Linux.",
-    desktopCta: "Скачать для компьютера",
+    desktopDesc: "Агент работает и на вашем компьютере: папки, терминал и собственный браузер.",
+    desktopCta: "Зачем скачивать",
     mobileTitle: "Мобильное приложение",
     mobileDesc: "Агенты всегда с вами на iOS и Android.",
     mobileCta: "Мобильное приложение",
@@ -137,11 +141,11 @@ const ru: DeepPartial<Dictionary> = {
     bundles: "Пакеты",
   },
   hero: {
-    titleA: "Управляйте бизнесом с помощью",
+    titleA: "Ваш онлайн-бизнес",
     titleConnector: "",
-    titleB: "AI-агентов",
+    titleB: "с AI-командой",
     subtitle:
-      "Автоматизируйте поддержку клиентов, заказы, склад и маркетинг. Ваши AI-агенты работают на вас, а контроль остаётся у вас.",
+      "Она создаёт вам сайт, проверяет уже существующий, предлагает идеи именно для вашего вида бизнеса и работает прямо в инструментах, которыми вы уже пользуетесь. Вы решаете, она выполняет.",
     placeholderEmpty: "Расскажите, что хотите автоматизировать...",
     placeholderContinued: "Продолжите разговор...",
     sendMessage: "Отправить сообщение",
@@ -168,11 +172,11 @@ const ru: DeepPartial<Dictionary> = {
     demoRemaining: "Осталось {remaining} / {limit} бесплатных сообщений на сегодня",
     demoLimitReached: "Бесплатные сообщения на сегодня закончились — войдите, чтобы продолжить",
     freeTrialNote: "14 дней бесплатно — всё включено, карта не нужна",
-    freeTrialCaption: "Карта не нужна · затем переход на Free · обновление в любой момент",
+    freeTrialCaption: "Карта не нужна · 14 дней полного доступа · отмена в любой момент",
   },
   auth: {
     login: {
-      title: "С возвращением",
+      title: "Вход",
       hint: "Войдите по электронной почте и паролю или через Google",
       email: "Электронная почта",
       emailPlaceholder: "you@company.com",
@@ -273,7 +277,7 @@ const ru: DeepPartial<Dictionary> = {
       "Изучите полную документацию AgentCloud: начните за минуты, настройте автономных AI-агентов, подключите инструменты и масштабируйте рабочие процессы.",
     breadcrumb: "Документация AgentCloud",
     titleLead: "Создавайте и масштабируйте с",
-    titleAccent: "AI-агентами",
+    titleAccent: "автономными агентами",
     intro:
       "Всё необходимое для автоматизации операций компании, согласований с участием человека и подключения рабочих приложений без написания кода.",
     quickLinks: [
@@ -303,4 +307,11 @@ const ru: DeepPartial<Dictionary> = {
   },
 };
 
-export default ru;
+// Chat, dashboard e sito pubblico stanno in ../translations/ru/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  ru,
+);
+
+export default full;

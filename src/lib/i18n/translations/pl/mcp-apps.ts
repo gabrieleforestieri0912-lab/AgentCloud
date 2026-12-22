@@ -1,0 +1,63 @@
+import type { McpAppsCopy } from "../../mcpApps";
+
+const copy: McpAppsCopy = {
+  metaTitle: "Połącz aplikacje · AgentCloud",
+  metaDescription:
+    "Połącz Notion, Linear, GitHub i inne aplikacje: agent korzysta z nich w Twoim imieniu i za Twoją zgodą.",
+  title: "Połącz aplikacje",
+  subtitle:
+    "Połącz aplikacje, z których chcesz korzystać. Agent poprosi o potwierdzenie za każdym razem, gdy działanie coś zmienia.",
+  searchLabel: "Szukaj aplikacji",
+  searchPlaceholder: "Szukaj wśród dostępnych aplikacji",
+  allCategories: "Wszystkie",
+  empty: "Żadna aplikacja nie pasuje do wyszukiwania.",
+  availableTitle: "Dostępne aplikacje",
+  connectedTitle: "Połączone aplikacje",
+  connectedEmpty: "Nie masz jeszcze połączonych aplikacji.",
+  connect: "Połącz",
+  connecting: "Łączenie…",
+  disconnect: "Rozłącz",
+  disconnecting: "Rozłączanie…",
+  reconnect: "Połącz ponownie",
+  statusNotConnected: "Niepołączona",
+  statusConnected: "Połączona",
+  statusPending: "Oczekuje",
+  statusError: "Błąd",
+  statusReconnect: "Wymaga ponownego połączenia",
+  toolsTitle: "Dostępne narzędzia",
+  toolsEmpty: "Ta aplikacja nie udostępnia żadnych narzędzi.",
+  toolsHint:
+    "Wyłącz narzędzia, z których nie chcesz korzystać. Te, które zapisują dane, zawsze najpierw proszą o potwierdzenie.",
+  toolWriteBadge: "zapis",
+  toolReadBadge: "odczyt",
+  toggleEnable: "Włącz",
+  toggleDisable: "Wyłącz",
+  customTitle: "Dodaj serwer MCP",
+  customWarning:
+    "Tylko HTTPS i tylko adresy publiczne: adresy wewnętrzne i sieci lokalne są odrzucane. Wpisany klucz jest szyfrowany i nigdy nie opuszcza serwera.",
+  customName: "Nazwa",
+  customNamePlaceholder: "Mój serwer MCP",
+  customUrl: "URL serwera",
+  customUrlPlaceholder: "https://mcp.example.com/mcp",
+  customTransport: "Transport",
+  customTransportHttp: "Streamable HTTP",
+  customTransportSse: "SSE",
+  customAuth: "Uwierzytelnianie",
+  customAuthNone: "Brak",
+  customAuthApiKey: "Klucz API",
+  customAuthOAuth: "OAuth 2.1",
+  customApiKey: "Klucz API",
+  customApiKeyPlaceholder: "Klucz Twojego serwera",
+  customSubmit: "Dodaj",
+  customSubmitting: "Dodawanie…",
+  errorGeneric: "Coś poszło nie tak. Spróbuj ponownie.",
+  errorUnknownApp: "Nieznana aplikacja.",
+  errorReachable: "Serwer jest nieosiągalny.",
+  successConnected: "Aplikacja połączona.",
+  successDisconnected: "Aplikacja rozłączona.",
+  successToolsUpdated: "Narzędzia zaktualizowane.",
+  apiKeyNotice:
+    "Klucz jest szyfrowany przed zapisaniem i nigdy więcej nie zostanie wyświetlony.",
+};
+
+export default copy;

@@ -4,6 +4,16 @@
  */
 
 import type { ActionGroupId } from "@/lib/agents/agent-settings";
+import zh from "./translations/zh/agent-settings";
+import ja from "./translations/ja/agent-settings";
+import ru from "./translations/ru/agent-settings";
+import fi from "./translations/fi/agent-settings";
+import ro from "./translations/ro/agent-settings";
+import hu from "./translations/hu/agent-settings";
+import ar from "./translations/ar/agent-settings";
+import sk from "./translations/sk/agent-settings";
+import pl from "./translations/pl/agent-settings";
+import el from "./translations/el/agent-settings";
 
 type Level = { name: string; desc: string };
 
@@ -424,7 +434,23 @@ const fr: AgentSettingsCopy = {
   settingsLink: "Réglages",
 };
 
-const COPY: Record<string, AgentSettingsCopy> = { it, en, es, de, fr };
+const COPY: Record<string, AgentSettingsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function agentSettingsCopy(locale: string): AgentSettingsCopy {
   return COPY[locale] ?? en;

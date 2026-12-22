@@ -1,0 +1,63 @@
+import type { McpAppsCopy } from "../../mcpApps";
+
+const copy: McpAppsCopy = {
+  metaTitle: "Alkalmazások csatlakoztatása · AgentCloud",
+  metaDescription:
+    "Csatlakoztasd a Notiont, a Lineart, a GitHubot és más alkalmazásokat: az ügynököd a hozzájárulásoddal, a nevedben használja őket.",
+  title: "Alkalmazások csatlakoztatása",
+  subtitle:
+    "Csatlakoztasd azokat az alkalmazásokat, amelyeket használni szeretnél. Az ügynök minden módosító művelet előtt megerősítést kér.",
+  searchLabel: "Alkalmazás keresése",
+  searchPlaceholder: "Keresés az elérhető alkalmazások között",
+  allCategories: "Összes",
+  empty: "Nincs a keresésnek megfelelő alkalmazás.",
+  availableTitle: "Elérhető alkalmazások",
+  connectedTitle: "Csatlakoztatott alkalmazások",
+  connectedEmpty: "Még nem csatlakoztattál alkalmazást.",
+  connect: "Csatlakoztatás",
+  connecting: "Csatlakoztatás…",
+  disconnect: "Leválasztás",
+  disconnecting: "Leválasztás…",
+  reconnect: "Újracsatlakoztatás",
+  statusNotConnected: "Nincs csatlakoztatva",
+  statusConnected: "Csatlakoztatva",
+  statusPending: "Függőben",
+  statusError: "Hiba",
+  statusReconnect: "Újra kell csatlakoztatni",
+  toolsTitle: "Elérhető eszközök",
+  toolsEmpty: "Ez az alkalmazás nem kínál eszközöket.",
+  toolsHint:
+    "Kapcsold ki azokat az eszközöket, amelyeket nem szeretnél használni. Az adatokat módosító eszközök mindig megerősítést kérnek.",
+  toolWriteBadge: "ír",
+  toolReadBadge: "olvas",
+  toggleEnable: "Bekapcsolás",
+  toggleDisable: "Kikapcsolás",
+  customTitle: "MCP-szerver hozzáadása",
+  customWarning:
+    "Csak HTTPS, és csak nyilvános címek: a belső címeket és a helyi hálózatokat elutasítjuk. A megadott kulcsot titkosítjuk, és soha nem hagyja el a szervert.",
+  customName: "Név",
+  customNamePlaceholder: "Saját MCP-szerver",
+  customUrl: "Szerver URL-je",
+  customUrlPlaceholder: "https://mcp.example.com/mcp",
+  customTransport: "Átvitel",
+  customTransportHttp: "Streamable HTTP",
+  customTransportSse: "SSE",
+  customAuth: "Hitelesítés",
+  customAuthNone: "Nincs",
+  customAuthApiKey: "API-kulcs",
+  customAuthOAuth: "OAuth 2.1",
+  customApiKey: "API-kulcs",
+  customApiKeyPlaceholder: "A szervered kulcsa",
+  customSubmit: "Hozzáadás",
+  customSubmitting: "Hozzáadás…",
+  errorGeneric: "Valami hiba történt. Próbáld újra.",
+  errorUnknownApp: "Ismeretlen alkalmazás.",
+  errorReachable: "A szerver nem érhető el.",
+  successConnected: "Alkalmazás csatlakoztatva.",
+  successDisconnected: "Alkalmazás leválasztva.",
+  successToolsUpdated: "Eszközök frissítve.",
+  apiKeyNotice:
+    "A kulcsot tárolás előtt titkosítjuk, és soha többé nem jelenítjük meg.",
+};
+
+export default copy;

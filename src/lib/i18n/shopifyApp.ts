@@ -9,6 +9,16 @@
 
 import type { Locale } from "./constants";
 import { fillLocales } from "./fallback";
+import zh from "./translations/zh/shopify-app";
+import ja from "./translations/ja/shopify-app";
+import ru from "./translations/ru/shopify-app";
+import fi from "./translations/fi/shopify-app";
+import ro from "./translations/ro/shopify-app";
+import hu from "./translations/hu/shopify-app";
+import ar from "./translations/ar/shopify-app";
+import sk from "./translations/sk/shopify-app";
+import pl from "./translations/pl/shopify-app";
+import el from "./translations/el/shopify-app";
 
 export type ShopifyAppContent = {
   metaTitle: string;
@@ -205,7 +215,23 @@ const fr: ShopifyAppContent = {
 };
 
 const CONTENT: Record<Locale, ShopifyAppContent> =
-  fillLocales<ShopifyAppContent>({ it, en, es, de, fr });
+  fillLocales<ShopifyAppContent>({
+    it,
+    en,
+    es,
+    de,
+    fr,
+    zh,
+    ja,
+    ru,
+    fi,
+    ro,
+    hu,
+    ar,
+    sk,
+    pl,
+    el,
+  });
 
 export function getShopifyAppContent(locale: Locale): ShopifyAppContent {
   return CONTENT[locale];

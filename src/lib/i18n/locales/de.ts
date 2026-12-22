@@ -2903,6 +2903,102 @@ chat: {
       "Sieh dir unsere Zeitlinie mit wöchentlichen Agenten-Releases, Modell-Verbesserungen und Bugfixes an.",
     viewChangelog: "Änderungen ansehen",
   },
+  securityStrip: {
+    aria: "Sicherheit",
+    oauth: "Offizielles OAuth — keine gespeicherten Passwörter",
+    gdpr: "DSGVO-konforme EU-Infrastruktur",
+    permissions: "Granulare Berechtigungen, mit 1 Klick widerrufbar",
+    auditLog: "Vollständiges Audit-Log für jede Agenten-Aktion",
+    details: "Details zur Sicherheit →",
+  },
+  coreAgents: {
+    title: "3 Agenten für den Start",
+    subtitle:
+      "Betreute Kunden, neue Leads, zurückgewonnene Verkäufe. Die Agenten sind in deinem Plan enthalten: Basic umfasst 3 beliebige, Pro und Max alle. Teste sie 14 Tage kostenlos, ohne Karte.",
+    more: "Alle Agenten",
+  },
+  marketplaceCustom: {
+    systems: "Integration mit deinen Systemen",
+    workflows: "Workflows, zugeschnitten auf dein Team",
+    support: "Persönlicher Support von Anfang bis Ende",
+  },
+  planControls: {
+    title: "Dein Plan",
+    agentsOne: "1 Agent enthalten",
+    agentsOther: "{n} Agenten enthalten",
+    switchTo: "Zu {name} wechseln",
+    changeAgents: "Deine 3 Agenten ändern",
+    upgradeNote:
+      "Du wechselst zu {name} ({price}/Monat). Heute zahlst du nur die Differenz für den Rest des aktuellen Zeitraums.",
+    downgradeNote:
+      "Du wechselst zu {name} ({price}/Monat). Die Differenz wird dir auf der nächsten Rechnung gutgeschrieben.",
+    confirm: "Bestätigen",
+    cancel: "Abbrechen",
+    error: "Die Änderung hat nicht geklappt. Versuche es noch einmal oder kontaktiere den Support.",
+  },
+  inAppBrowser: {
+    title: "Du nutzt den Browser von {app}",
+    body: "Google erlaubt hier keine Anmeldung mit deinem Konto. Öffne diese Seite in Chrome oder Safari oder registriere dich unten mit deiner E-Mail.",
+    ios: "Tippe oben auf ··· und wähle „Im Browser öffnen“.",
+    openChrome: "In Chrome öffnen",
+    copy: "Link kopieren",
+    copied: "Link kopiert",
+  },
+  signupSource: {
+    title: "Wie hast du von uns erfahren?",
+    skip: "Möchte ich nicht sagen",
+    thanks: "Danke!",
+    options: {
+      youtube: "YouTube",
+      tiktok: "TikTok",
+      instagram: "Instagram",
+      x: "X / Twitter",
+      reddit: "Reddit",
+      facebook: "Facebook",
+      linkedin: "LinkedIn",
+      google: "Google-Suche",
+      ai_assistant: "ChatGPT oder eine andere KI",
+      friend: "Persönliche Empfehlung",
+      other: "Sonstiges",
+    },
+  },
+  headerTools: {
+    search: "Suchen",
+    searchPlaceholder: "Seite oder Aktion suchen…",
+    noResults: "Keine Ergebnisse",
+    newChat: "Neuer Chat",
+    help: "Brauchst du Hilfe?",
+    helpCenter: "Hilfe-Center",
+    contact: "Kontaktiere uns",
+    invite: "Freunde einladen",
+    inviteText:
+      "Für jeden Freund, der sich über deinen Link registriert, bekommst du {n} zusätzliche Credits während der Testphase.",
+    inviteNoCode: "Teile AgentCloud mit allen, die ein Online-Business führen.",
+    copy: "Link kopieren",
+    copied: "Kopiert",
+  },
+  businessSwitcher: {
+    add: "Füge dein Business hinzu",
+    addAnother: "Business hinzufügen",
+    proNeeded: "Mit dem Pro-Plan kannst du mehrere Businesses verwalten",
+    upgrade: "Auf Pro upgraden",
+    edit: "Profil bearbeiten",
+    name: "Name des Business",
+    namePlaceholder: "z. B. Yogastudio Luna",
+    website: "Website (optional)",
+    websitePlaceholder: "www.deineseite.de",
+    save: "Hinzufügen",
+    cancel: "Abbrechen",
+    error: "Speichern fehlgeschlagen. Versuche es noch einmal.",
+    menu: "Deine Businesses",
+  },
+  telegramBot: {
+    linked:
+      "✅ Telegram ist mit AgentCloud verbunden. Du bekommst hier Benachrichtigungen von den Agenten, für die du sie aktivierst.",
+    expired:
+      "Dieser Link ist abgelaufen oder ungültig. Geh zurück zu AgentCloud und klicke erneut auf „Telegram verbinden“.",
+    help: "So bekommst du Benachrichtigungen: Öffne auf AgentCloud die Einstellungen eines Agenten und klicke auf „Telegram verbinden“.",
+  },
 };
 
 export default de;

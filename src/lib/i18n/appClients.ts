@@ -21,6 +21,16 @@
 
 import type { Locale } from "./constants";
 import { fillLocales } from "./fallback";
+import zh from "./translations/zh/app-clients";
+import ja from "./translations/ja/app-clients";
+import ru from "./translations/ru/app-clients";
+import fi from "./translations/fi/app-clients";
+import ro from "./translations/ro/app-clients";
+import hu from "./translations/hu/app-clients";
+import ar from "./translations/ar/app-clients";
+import sk from "./translations/sk/app-clients";
+import pl from "./translations/pl/app-clients";
+import el from "./translations/el/app-clients";
 
 /** I client con una pagina dedicata propria (mobile vive in `dict.mobile`). */
 export type DocumentedClientSlug = "cli" | "extension" | "desktop";
@@ -1085,6 +1095,16 @@ const CLIENTS: Record<Locale, Record<DocumentedClientSlug, ClientPageContent>> =
   es: { cli: cliEs, extension: extensionEs, desktop: desktopEs },
   de: { cli: cliDe, extension: extensionDe, desktop: desktopDe },
   fr: { cli: cliFr, extension: extensionFr, desktop: desktopFr },
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
 });
 
 export function getClientPage(

@@ -2904,6 +2904,102 @@ chat: {
       "Check out our timeline of weekly agent releases, model enhancements, and bug fixes.",
     viewChangelog: "View Changelog",
   },
+  securityStrip: {
+    aria: "Security",
+    oauth: "Official OAuth — no stored passwords",
+    gdpr: "GDPR-ready EU infrastructure",
+    permissions: "Granular permissions, revoke in 1 click",
+    auditLog: "Full audit log for every agent action",
+    details: "Security details →",
+  },
+  coreAgents: {
+    title: "3 agents to get started",
+    subtitle:
+      "Customers looked after, new leads, recovered sales. Agents are included in your plan: Basic covers any 3, Pro and Max cover them all. Try them free for 14 days, no card needed.",
+    more: "All agents",
+  },
+  marketplaceCustom: {
+    systems: "Integration with your systems",
+    workflows: "Workflows tailored to your team",
+    support: "Dedicated end-to-end support",
+  },
+  planControls: {
+    title: "Your plan",
+    agentsOne: "1 agent included",
+    agentsOther: "{n} agents included",
+    switchTo: "Switch to {name}",
+    changeAgents: "Change your 3 agents",
+    upgradeNote:
+      "You're moving to {name} ({price}/month). Today you only pay the difference for the rest of the current period.",
+    downgradeNote:
+      "You're moving to {name} ({price}/month). The difference becomes credit on your next invoice.",
+    confirm: "Confirm",
+    cancel: "Cancel",
+    error: "The change didn't go through. Try again or contact support.",
+  },
+  inAppBrowser: {
+    title: "You're using {app}'s browser",
+    body: "Google doesn't allow signing in with your account here. Open this page in Chrome or Safari, or sign up with your email below.",
+    ios: "Tap ··· at the top and choose “Open in browser”.",
+    openChrome: "Open in Chrome",
+    copy: "Copy link",
+    copied: "Link copied",
+  },
+  signupSource: {
+    title: "How did you hear about us?",
+    skip: "I'd rather not say",
+    thanks: "Thanks!",
+    options: {
+      youtube: "YouTube",
+      tiktok: "TikTok",
+      instagram: "Instagram",
+      x: "X / Twitter",
+      reddit: "Reddit",
+      facebook: "Facebook",
+      linkedin: "LinkedIn",
+      google: "Google search",
+      ai_assistant: "ChatGPT or another AI",
+      friend: "Word of mouth",
+      other: "Other",
+    },
+  },
+  headerTools: {
+    search: "Search",
+    searchPlaceholder: "Search a page or an action…",
+    noResults: "No results",
+    newChat: "New chat",
+    help: "Need help?",
+    helpCenter: "Help center",
+    contact: "Contact us",
+    invite: "Invite a friend",
+    inviteText:
+      "For every friend who signs up with your link you get {n} extra credits during the trial.",
+    inviteNoCode: "Share AgentCloud with anyone who runs an online business.",
+    copy: "Copy link",
+    copied: "Copied",
+  },
+  businessSwitcher: {
+    add: "Add your business",
+    addAnother: "Add business",
+    proNeeded: "With the Pro plan you can manage several businesses",
+    upgrade: "Upgrade to Pro",
+    edit: "Edit profile",
+    name: "Business name",
+    namePlaceholder: "e.g. Luna Yoga Studio",
+    website: "Website (optional)",
+    websitePlaceholder: "www.yoursite.com",
+    save: "Add",
+    cancel: "Cancel",
+    error: "Couldn't save it. Try again.",
+    menu: "Your businesses",
+  },
+  telegramBot: {
+    linked:
+      "✅ Telegram is connected to AgentCloud. You'll get alerts here from the agents you turn it on for.",
+    expired:
+      "This link has expired or isn't valid. Go back to AgentCloud and press “Connect Telegram” again.",
+    help: "To get alerts: on AgentCloud, open an agent's settings and press “Connect Telegram”.",
+  },
 };
 
 export default en;

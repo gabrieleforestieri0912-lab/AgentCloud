@@ -11,6 +11,16 @@
 
 import { DEFAULT_LOCALE, type Locale } from "./constants";
 import { fillLocales } from "./fallback";
+import zh from "./translations/zh/mcp-apps";
+import ja from "./translations/ja/mcp-apps";
+import ru from "./translations/ru/mcp-apps";
+import fi from "./translations/fi/mcp-apps";
+import ro from "./translations/ro/mcp-apps";
+import hu from "./translations/hu/mcp-apps";
+import ar from "./translations/ar/mcp-apps";
+import sk from "./translations/sk/mcp-apps";
+import pl from "./translations/pl/mcp-apps";
+import el from "./translations/el/mcp-apps";
 
 export type McpAppsCopy = {
   metaTitle: string;
@@ -380,6 +390,16 @@ const BY_LOCALE: Record<Locale, McpAppsCopy> = fillLocales<McpAppsCopy>({
   es,
   de,
   fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
 });
 
 /** Testi della pagina "Connetti app" per la lingua richiesta. */

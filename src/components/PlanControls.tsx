@@ -9,44 +9,16 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { PLANS } from "@/lib/plans";
 import type { PlanTier } from "@/lib/billing/plan-change";
+import { t as fill } from "@/lib/i18n/interpolate";
 import { pricingCopy } from "@/lib/i18n/pricing";
 import BasicAgentPicker from "./BasicAgentPicker";
 import { useLanguage } from "./LanguageProvider";
 
 const TIERS: PlanTier[] = ["starter", "growth", "scale"];
 
-const COPY = {
-  it: {
-    title: "Il tuo piano",
-    agents: (n: number) => (n === 1 ? "1 agente incluso" : `${n} agenti inclusi`),
-    switchTo: (name: string) => `Passa a ${name}`,
-    changeAgents: "Cambia i 3 agenti",
-    upgradeNote: (name: string, price: string) =>
-      `Passi a ${name} (${price}/mese). Oggi paghi solo la differenza per i giorni che restano del periodo in corso.`,
-    downgradeNote: (name: string, price: string) =>
-      `Passi a ${name} (${price}/mese). La differenza diventa credito sulla prossima fattura.`,
-    confirm: "Conferma",
-    cancel: "Annulla",
-    error: "Il cambio non è andato a buon fine. Riprova o scrivi al supporto.",
-  },
-  en: {
-    title: "Your plan",
-    agents: (n: number) => (n === 1 ? "1 agent included" : `${n} agents included`),
-    switchTo: (name: string) => `Switch to ${name}`,
-    changeAgents: "Change your 3 agents",
-    upgradeNote: (name: string, price: string) =>
-      `You're moving to ${name} (${price}/month). Today you only pay the difference for the rest of the current period.`,
-    downgradeNote: (name: string, price: string) =>
-      `You're moving to ${name} (${price}/month). The difference becomes credit on your next invoice.`,
-    confirm: "Confirm",
-    cancel: "Cancel",
-    error: "The change didn't go through. Try again or contact support.",
-  },
-};
-
 export default function PlanControls({ tier, agents }: { tier: PlanTier; agents: string[] }) {
-  const { locale } = useLanguage();
-  const t = locale === "it" ? COPY.it : COPY.en;
+  const { locale, dict } = useLanguage();
+  const t = dict.planControls;
   const pricing = pricingCopy(locale);
   const [pending, setPending] = useState<PlanTier | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -84,7 +56,7 @@ export default function PlanControls({ tier, agents }: { tier: PlanTier; agents:
       </h2>
       <p className="mt-1 text-sm text-[var(--ink-muted)]">
         {price(plan.priceMonthly)}
-        {pricing.perMonth} · {t.agents(agents.length)}
+        {pricing.perMonth} · {agents.length === 1 ? t.agentsOne : fill(t.agentsOther, { n: agents.length })}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -96,7 +68,7 @@ export default function PlanControls({ tier, agents }: { tier: PlanTier; agents:
             onClick={() => (id === "starter" ? setPickerOpen(true) : setPending(id))}
             className="rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink)] transition-colors hover:border-brand-400 disabled:opacity-60"
           >
-            {t.switchTo(name(id))}
+            {fill(t.switchTo, { name: name(id) })}
           </button>
         ))}
         {tier === "starter" && (
@@ -114,7 +86,10 @@ export default function PlanControls({ tier, agents }: { tier: PlanTier; agents:
       {pendingPlan && (
         <div className="mt-4 rounded-xl border border-line surface-tint p-4 text-sm">
           <p className="leading-6 text-[var(--ink-quiet)]">
-            {(isUpgrade ? t.upgradeNote : t.downgradeNote)(pendingPlan.name, price(pendingPlan.priceMonthly))}
+            {fill(isUpgrade ? t.upgradeNote : t.downgradeNote, {
+              name: pendingPlan.name,
+              price: price(pendingPlan.priceMonthly),
+            })}
           </p>
           <div className="mt-3 flex gap-2">
             <button

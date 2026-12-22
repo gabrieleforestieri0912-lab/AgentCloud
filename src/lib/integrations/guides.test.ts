@@ -11,10 +11,11 @@ describe("getGuideForBrand", () => {
     }
   });
 
-  it("serves Italian only to it and English to every other locale", () => {
+  it("serves each locale its own guide and English to an unknown one", () => {
     expect(getGuideForBrand("Shopify", "it")?.steps[0].title).toBe("Prepara");
     expect(getGuideForBrand("shopify", "en")?.steps[0].title).toBe("Prepare");
-    expect(getGuideForBrand("shopify", "ja")?.steps[0].title).toBe("Prepare");
+    expect(getGuideForBrand("shopify", "ja")?.steps[0].title).toBe("準備");
+    expect(getGuideForBrand("shopify", "xx")?.steps[0].title).toBe("Prepare");
     expect(getGuideForBrand("unknown", "en")).toBeNull();
   });
 });

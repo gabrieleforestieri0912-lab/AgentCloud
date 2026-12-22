@@ -123,9 +123,9 @@ export default function MarketplaceSection({
   {dict.marketplace.customText}
   </p>
   <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-[var(--ink-muted)] sm:text-sm">
-  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{locale === "it" ? "Integrazione con i tuoi sistemi" : "Integration with your systems"}</li>
-  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{locale === "it" ? "Flussi su misura per il tuo team" : "Workflows tailored to your team"}</li>
-  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{locale === "it" ? "Supporto dedicato end-to-end" : "Dedicated end-to-end support"}</li>
+  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{dict.marketplaceCustom.systems}</li>
+  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{dict.marketplaceCustom.workflows}</li>
+  <li className="inline-flex items-center gap-1.5"><Zap size={12} className="text-brand-400" />{dict.marketplaceCustom.support}</li>
   </ul>
   </div>
   </div>

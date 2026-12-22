@@ -4,6 +4,17 @@
  * Modulo a parte come ./chat-tools: lingue core complete, le altre in inglese.
  */
 
+import zh from "./translations/zh/billing-manage";
+import ja from "./translations/ja/billing-manage";
+import ru from "./translations/ru/billing-manage";
+import fi from "./translations/fi/billing-manage";
+import ro from "./translations/ro/billing-manage";
+import hu from "./translations/hu/billing-manage";
+import ar from "./translations/ar/billing-manage";
+import sk from "./translations/sk/billing-manage";
+import pl from "./translations/pl/billing-manage";
+import el from "./translations/el/billing-manage";
+
 export type BillingManageCopy = {
   cancel: string;
   cancelConfirmHint: string;
@@ -118,7 +129,23 @@ const fr: BillingManageCopy = {
   },
 };
 
-const COPY: Record<string, BillingManageCopy> = { it, en, es, de, fr };
+const COPY: Record<string, BillingManageCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function billingManageCopy(locale: string): BillingManageCopy {
   return COPY[locale] ?? en;

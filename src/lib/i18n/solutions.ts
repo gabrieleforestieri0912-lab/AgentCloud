@@ -1,5 +1,15 @@
 import type { Locale } from "@/lib/i18n/constants";
 import { fillLocales } from "@/lib/i18n/fallback";
+import zh from "./translations/zh/solutions";
+import ja from "./translations/ja/solutions";
+import ru from "./translations/ru/solutions";
+import fi from "./translations/fi/solutions";
+import ro from "./translations/ro/solutions";
+import hu from "./translations/hu/solutions";
+import ar from "./translations/ar/solutions";
+import sk from "./translations/sk/solutions";
+import pl from "./translations/pl/solutions";
+import el from "./translations/el/solutions";
 
 /**
  * Pagine dedicate delle SOLUZIONI (voce dropdown della navbar).
@@ -2111,6 +2121,16 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Parlons-en",
     },
   },
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
 });
 
 /** Copia completa della soluzione per la lingua attiva (null se slug ignoto). */

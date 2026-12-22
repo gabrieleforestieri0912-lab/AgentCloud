@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/zh/dict-chat";
+import dashboard from "../translations/zh/dict-dashboard";
+import site from "../translations/zh/dict-site";
 
 /**
  * Cinese semplificato — interfaccia principale.
@@ -100,12 +104,12 @@ const zh: DeepPartial<Dictionary> = {
   },
   apps: {
     badge: "无论你在哪里工作",
-    title: "AgentCloud 随时随地",
+    title: "在每台设备上使用 AgentCloud",
     subtitle:
       "从电脑、手机、终端或直接在浏览器中与你的智能体聊天。同一会话，同一批智能体，无处不在。",
     desktopTitle: "桌面应用",
-    desktopDesc: "在 macOS、Windows 和 Linux 上完整聊天。",
-    desktopCta: "下载桌面版",
+    desktopDesc: "智能体也能在你的电脑上工作：文件夹、终端，还有它专用的浏览器。",
+    desktopCta: "为什么要下载",
     mobileTitle: "移动应用",
     mobileDesc: "在 iOS 和 Android 上随身携带智能体。",
     mobileCta: "移动应用",
@@ -113,7 +117,7 @@ const zh: DeepPartial<Dictionary> = {
     cliDesc: "在脚本、cron 和 CI/CD 中使用智能体。一条命令即可。",
     cliCta: "了解 CLI",
     extTitle: "浏览器扩展",
-    extDesc: "在活动页面上工作的侧边面板。",
+    extDesc: "在当前页面上工作的侧边面板。",
     extCta: "添加到浏览器",
     soon: "即将推出",
     metaTitle: "应用与扩展",
@@ -137,11 +141,11 @@ const zh: DeepPartial<Dictionary> = {
     bundles: "套餐",
   },
   hero: {
-    titleA: "用",
+    titleA: "你的线上业务",
     titleConnector: "",
-    titleB: "AI 智能体",
+    titleB: "有 AI 团队相助",
     subtitle:
-      "自动化客户服务、订单、库存和营销。你的 AI 智能体为你工作，而你始终掌控全局。",
+      "它为你搭建网站，点评你现有的网站，针对你的业务类型提供点子，并直接在你已在使用的工具中工作。你来决定，它来执行。",
     placeholderEmpty: "告诉我们你想自动化什么...",
     placeholderContinued: "继续对话...",
     sendMessage: "发送消息",
@@ -168,11 +172,11 @@ const zh: DeepPartial<Dictionary> = {
     demoRemaining: "今天还剩 {remaining} / {limit} 条免费消息",
     demoLimitReached: "你已用完今天的免费消息 - 登录以继续",
     freeTrialNote: "14 天免费试用 - 全部包含，无需信用卡",
-    freeTrialCaption: "无需信用卡 · 之后可降级到免费版 · 随时升级",
+    freeTrialCaption: "无需信用卡 · 14 天完整试用 · 随时取消",
   },
   auth: {
     login: {
-      title: "欢迎回来",
+      title: "登录",
       hint: "使用电子邮件和密码或 Google 登录",
       email: "电子邮件",
       emailPlaceholder: "you@company.com",
@@ -302,4 +306,11 @@ const zh: DeepPartial<Dictionary> = {
   },
 };
 
-export default zh;
+// Chat, dashboard e sito pubblico stanno in ../translations/zh/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  zh,
+);
+
+export default full;

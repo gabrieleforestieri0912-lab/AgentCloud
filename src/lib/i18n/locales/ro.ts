@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/ro/dict-chat";
+import dashboard from "../translations/ro/dict-dashboard";
+import site from "../translations/ro/dict-site";
 
 /**
  * Rumeno — interfaccia principale.
@@ -104,8 +108,8 @@ const ro: DeepPartial<Dictionary> = {
     subtitle:
       "Discută cu agenții tăi de pe computer, telefon, terminal sau direct din browser. Aceeași sesiune, aceiași agenți, oriunde.",
     desktopTitle: "Aplicație desktop",
-    desktopDesc: "Chat complet pe macOS, Windows și Linux.",
-    desktopCta: "Descarcă pentru desktop",
+    desktopDesc: "Agentul lucrează și pe calculatorul tău: foldere, terminal și un browser propriu.",
+    desktopCta: "De ce să o descarci",
     mobileTitle: "Aplicație mobilă",
     mobileDesc: "Agenții mereu cu tine pe iOS și Android.",
     mobileCta: "Aplicație mobilă",
@@ -137,11 +141,11 @@ const ro: DeepPartial<Dictionary> = {
     bundles: "Pachete",
   },
   hero: {
-    titleA: "Condu-ți afacerea cu",
+    titleA: "Afacerea ta online",
     titleConnector: "",
-    titleB: "agenți AI",
+    titleB: "cu o echipă AI",
     subtitle:
-      "Automatizează relațiile cu clienții, comenzile, stocul și marketingul. Agenții tăi AI lucrează pentru tine, iar tu rămâi la control.",
+      "Îți creează site-ul, îl analizează pe cel pe care îl ai deja, îți dă idei potrivite pentru tipul tău de afacere și lucrează în instrumentele pe care le folosești deja. Tu decizi, ea face treaba.",
     placeholderEmpty: "Spune-ne ce ai vrea să automatizezi...",
     placeholderContinued: "Continuă conversația...",
     sendMessage: "Trimite mesajul",
@@ -167,12 +171,12 @@ const ro: DeepPartial<Dictionary> = {
     badge: "{count} agenți gata de folosit · {n} integrări",
     demoRemaining: "{remaining} / {limit} mesaje gratuite rămase azi",
     demoLimitReached: "Ai folosit mesajele gratuite de azi - autentifică-te pentru a continua",
-    freeTrialNote: "Probe gratuită de 14 zile - totul inclus, fără card",
-    freeTrialCaption: "Fără card · apoi treci la Free · upgrade oricând",
+    freeTrialNote: "Probă gratuită de 14 zile - totul inclus, fără card",
+    freeTrialCaption: "Fără card · probă completă de 14 zile · anulezi oricând",
   },
   auth: {
     login: {
-      title: "Bine ai revenit",
+      title: "Autentificare",
       hint: "Autentifică-te cu e-mail și parolă sau cu Google",
       email: "E-mail",
       emailPlaceholder: "tu@companie.com",
@@ -303,4 +307,11 @@ const ro: DeepPartial<Dictionary> = {
   },
 };
 
-export default ro;
+// Chat, dashboard e sito pubblico stanno in ../translations/ro/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  ro,
+);
+
+export default full;

@@ -2971,6 +2971,102 @@ reasons: [
       "Guarda la timeline dei rilasci settimanali degli agenti, dei miglioramenti ai modelli e delle correzioni di bug.",
     viewChangelog: "Vedi le novità",
   },
+  securityStrip: {
+    aria: "Sicurezza",
+    oauth: "OAuth ufficiale, zero password salvate",
+    gdpr: "Infrastruttura conforme al GDPR (UE)",
+    permissions: "Permessi granulari revocabili in 1 click",
+    auditLog: "Log completo di ogni azione degli agenti",
+    details: "Dettagli sicurezza →",
+  },
+  coreAgents: {
+    title: "3 agenti per iniziare",
+    subtitle:
+      "Clienti seguiti, nuovi contatti, vendite recuperate. Gli agenti sono inclusi nel piano: Basic ne comprende 3 a scelta, Pro e Max tutti. Li provi gratis per 14 giorni, senza carta.",
+    more: "Tutti gli agenti",
+  },
+  marketplaceCustom: {
+    systems: "Integrazione con i tuoi sistemi",
+    workflows: "Flussi su misura per il tuo team",
+    support: "Supporto dedicato end-to-end",
+  },
+  planControls: {
+    title: "Il tuo piano",
+    agentsOne: "1 agente incluso",
+    agentsOther: "{n} agenti inclusi",
+    switchTo: "Passa a {name}",
+    changeAgents: "Cambia i 3 agenti",
+    upgradeNote:
+      "Passi a {name} ({price}/mese). Oggi paghi solo la differenza per i giorni che restano del periodo in corso.",
+    downgradeNote:
+      "Passi a {name} ({price}/mese). La differenza diventa credito sulla prossima fattura.",
+    confirm: "Conferma",
+    cancel: "Annulla",
+    error: "Il cambio non è andato a buon fine. Riprova o scrivi al supporto.",
+  },
+  inAppBrowser: {
+    title: "Stai usando il browser di {app}",
+    body: "Qui Google non permette di accedere con il tuo account. Apri questa pagina in Chrome o Safari, oppure registrati con la tua email qui sotto.",
+    ios: "Tocca ··· in alto e scegli «Apri nel browser».",
+    openChrome: "Apri in Chrome",
+    copy: "Copia link",
+    copied: "Link copiato",
+  },
+  signupSource: {
+    title: "Come ci hai conosciuto?",
+    skip: "Preferisco non dirlo",
+    thanks: "Grazie!",
+    options: {
+      youtube: "YouTube",
+      tiktok: "TikTok",
+      instagram: "Instagram",
+      x: "X / Twitter",
+      reddit: "Reddit",
+      facebook: "Facebook",
+      linkedin: "LinkedIn",
+      google: "Ricerca Google",
+      ai_assistant: "ChatGPT o altra AI",
+      friend: "Passaparola",
+      other: "Altro",
+    },
+  },
+  headerTools: {
+    search: "Cerca",
+    searchPlaceholder: "Cerca una pagina o un'azione…",
+    noResults: "Nessun risultato",
+    newChat: "Nuova chat",
+    help: "Serve aiuto?",
+    helpCenter: "Centro assistenza",
+    contact: "Contattaci",
+    invite: "Invita un amico",
+    inviteText:
+      "Per ogni amico che si registra con il tuo link ricevi {n} crediti in più durante la prova.",
+    inviteNoCode: "Condividi AgentCloud con chi ha un'attività online.",
+    copy: "Copia link",
+    copied: "Copiato",
+  },
+  businessSwitcher: {
+    add: "Aggiungi la tua attività",
+    addAnother: "Aggiungi attività",
+    proNeeded: "Con il piano Pro puoi gestire più attività",
+    upgrade: "Passa a Pro",
+    edit: "Modifica profilo",
+    name: "Nome dell'attività",
+    namePlaceholder: "Es. Studio Yoga Luna",
+    website: "Sito (facoltativo)",
+    websitePlaceholder: "www.tuosito.it",
+    save: "Aggiungi",
+    cancel: "Annulla",
+    error: "Non sono riuscito a salvarla. Riprova.",
+    menu: "Le tue attività",
+  },
+  telegramBot: {
+    linked:
+      "✅ Telegram collegato ad AgentCloud. Qui riceverai gli avvisi degli agenti per cui lo attivi.",
+    expired:
+      "Il link è scaduto o non è valido. Torna su AgentCloud e premi di nuovo «Collega Telegram».",
+    help: "Per ricevere gli avvisi: su AgentCloud apri le impostazioni di un agente e premi «Collega Telegram».",
+  },
 };
 
 export default it;

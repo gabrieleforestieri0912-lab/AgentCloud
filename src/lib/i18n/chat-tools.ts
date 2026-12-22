@@ -8,6 +8,17 @@
  * (stessa regola dei dizionari parziali).
  */
 
+import zh from "./translations/zh/chat-tools";
+import ja from "./translations/ja/chat-tools";
+import ru from "./translations/ru/chat-tools";
+import fi from "./translations/fi/chat-tools";
+import ro from "./translations/ro/chat-tools";
+import hu from "./translations/hu/chat-tools";
+import ar from "./translations/ar/chat-tools";
+import sk from "./translations/sk/chat-tools";
+import pl from "./translations/pl/chat-tools";
+import el from "./translations/el/chat-tools";
+
 export type SlashCommandId = "plan" | "agent" | "connect" | "brain" | "approvals" | "compact" | "stop";
 
 export type ChatToolsCopy = {
@@ -2239,7 +2250,23 @@ const fr: ChatToolsCopy = {
   },
 };
 
-const COPY: Record<string, ChatToolsCopy> = { it, en, es, de, fr };
+const COPY: Record<string, ChatToolsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function chatToolsCopy(locale: string): ChatToolsCopy {
   return COPY[locale] ?? en;

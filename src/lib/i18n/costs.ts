@@ -2,6 +2,17 @@
  * Testi della pagina Costi e consumi. Lingue core complete, le altre in inglese.
  */
 
+import zh from "./translations/zh/costs";
+import ja from "./translations/ja/costs";
+import ru from "./translations/ru/costs";
+import fi from "./translations/fi/costs";
+import ro from "./translations/ro/costs";
+import hu from "./translations/hu/costs";
+import ar from "./translations/ar/costs";
+import sk from "./translations/sk/costs";
+import pl from "./translations/pl/costs";
+import el from "./translations/el/costs";
+
 export type CostsCopy = {
   title: string;
   subtitle: string;
@@ -152,7 +163,23 @@ const fr: CostsCopy = {
   open: "Ouvrir",
 };
 
-const COPY: Record<string, CostsCopy> = { it, en, es, de, fr };
+const COPY: Record<string, CostsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function costsCopy(locale: string): CostsCopy {
   return COPY[locale] ?? en;

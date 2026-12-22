@@ -11,9 +11,21 @@
  * anche quando il brand si ripete (es. WhatsApp compare due volte con
  * descrizioni diverse).
  */
-export type IntegrationLocale = "it" | "en" | "es" | "de" | "fr";
 
-const EN: Record<string, string> = {
+import es from "./translations/es/integrations";
+import de from "./translations/de/integrations";
+import fr from "./translations/fr/integrations";
+import zh from "./translations/zh/integrations";
+import ja from "./translations/ja/integrations";
+import ru from "./translations/ru/integrations";
+import fi from "./translations/fi/integrations";
+import ro from "./translations/ro/integrations";
+import hu from "./translations/hu/integrations";
+import ar from "./translations/ar/integrations";
+import sk from "./translations/sk/integrations";
+import pl from "./translations/pl/integrations";
+import el from "./translations/el/integrations";
+export const INTEGRATION_DESCRIPTIONS_EN: Record<string, string> = {
   "Sincronizza prodotti, ordini e carrello": "Sync products, orders and cart",
   "Smistamento e bozze email": "Sort and draft emails",
   "Prenotazioni e disponibilità": "Bookings and availability",
@@ -113,17 +125,48 @@ const EN: Record<string, string> = {
   "Luoghi, percorsi e recensioni": "Places, routes and reviews",
 };
 
+/** Descrizioni per lingua, indicizzate dalla descrizione italiana (vedi sopra). */
+const BY_LOCALE: Record<string, Record<string, string>> = {
+  en: INTEGRATION_DESCRIPTIONS_EN,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
+
+/**
+ * Tutte le descrizioni di una lingua, indicizzate dalla descrizione italiana.
+ * Per l'italiano ogni voce è se stessa; una lingua non coperta usa l'inglese.
+ */
+export function integrationDescriptions(locale: string): Record<string, string> {
+  if (locale === "it") {
+    return Object.fromEntries(Object.keys(INTEGRATION_DESCRIPTIONS_EN).map((key) => [key, key]));
+  }
+  return BY_LOCALE[locale] ?? INTEGRATION_DESCRIPTIONS_EN;
+}
+
 /**
  * Restituisce la descrizione dell'integrazione nella lingua richiesta.
- * Le lingue non coperte ricadono sull'inglese, mai sull'italiano originale.
+ * Le lingue non coperte ricadono sull'inglese, mai sull'italiano originale;
+ * una descrizione senza traduzione resta in italiano.
  */
 export function getIntegrationDescription(
   italianDescription: string,
   locale: string,
 ): string {
   if (locale === "it") return italianDescription;
-  const english = EN[italianDescription];
-  if (!english) return italianDescription;
-  // es/de/fr: per ora ricadono sull'inglese (traduzioni dedicate da aggiungere)
-  return english;
+  return (
+    BY_LOCALE[locale]?.[italianDescription] ??
+    INTEGRATION_DESCRIPTIONS_EN[italianDescription] ??
+    italianDescription
+  );
 }

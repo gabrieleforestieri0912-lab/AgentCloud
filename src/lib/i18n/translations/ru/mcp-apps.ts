@@ -1,0 +1,63 @@
+import type { McpAppsCopy } from "../../mcpApps";
+
+const copy: McpAppsCopy = {
+  metaTitle: "Подключение приложений · AgentCloud",
+  metaDescription:
+    "Подключите Notion, Linear, GitHub и другие приложения: агент работает в них от вашего имени и с вашего согласия.",
+  title: "Подключение приложений",
+  subtitle:
+    "Подключите приложения, которыми хотите пользоваться. Агент запросит подтверждение перед каждым действием, которое что-то меняет.",
+  searchLabel: "Найти приложение",
+  searchPlaceholder: "Поиск среди доступных приложений",
+  allCategories: "Все",
+  empty: "По вашему запросу приложений не найдено.",
+  availableTitle: "Доступные приложения",
+  connectedTitle: "Подключённые приложения",
+  connectedEmpty: "Вы пока не подключили ни одного приложения.",
+  connect: "Подключить",
+  connecting: "Подключение…",
+  disconnect: "Отключить",
+  disconnecting: "Отключение…",
+  reconnect: "Подключить заново",
+  statusNotConnected: "Не подключено",
+  statusConnected: "Подключено",
+  statusPending: "Ожидание",
+  statusError: "Ошибка",
+  statusReconnect: "Нужно подключить заново",
+  toolsTitle: "Доступные инструменты",
+  toolsEmpty: "У этого приложения нет инструментов.",
+  toolsHint:
+    "Выключите инструменты, которые вам не нужны. Те, что изменяют данные, всегда сначала запрашивают подтверждение.",
+  toolWriteBadge: "запись",
+  toolReadBadge: "чтение",
+  toggleEnable: "Включить",
+  toggleDisable: "Выключить",
+  customTitle: "Добавить MCP-сервер",
+  customWarning:
+    "Только HTTPS и только публичные адреса: внутренние адреса и локальные сети отклоняются. Введённый ключ шифруется и никогда не покидает сервер.",
+  customName: "Название",
+  customNamePlaceholder: "Мой MCP-сервер",
+  customUrl: "URL сервера",
+  customUrlPlaceholder: "https://mcp.example.com/mcp",
+  customTransport: "Транспорт",
+  customTransportHttp: "Streamable HTTP",
+  customTransportSse: "SSE",
+  customAuth: "Аутентификация",
+  customAuthNone: "Нет",
+  customAuthApiKey: "API-ключ",
+  customAuthOAuth: "OAuth 2.1",
+  customApiKey: "API-ключ",
+  customApiKeyPlaceholder: "Ключ вашего сервера",
+  customSubmit: "Добавить",
+  customSubmitting: "Добавление…",
+  errorGeneric: "Что-то пошло не так. Повторите попытку.",
+  errorUnknownApp: "Неизвестное приложение.",
+  errorReachable: "Сервер недоступен.",
+  successConnected: "Приложение подключено.",
+  successDisconnected: "Приложение отключено.",
+  successToolsUpdated: "Инструменты обновлены.",
+  apiKeyNotice:
+    "Ключ шифруется перед сохранением и больше никогда не показывается.",
+};
+
+export default copy;

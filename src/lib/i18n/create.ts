@@ -2,6 +2,20 @@
  * Testi della pagina Crea (`CreateStudio`): chat a sinistra, tela a destra.
  * Modulo a parte come ./integration-steps: testi usati da un solo componente.
  */
+
+import es from "./translations/es/create";
+import de from "./translations/de/create";
+import fr from "./translations/fr/create";
+import zh from "./translations/zh/create";
+import ja from "./translations/ja/create";
+import ru from "./translations/ru/create";
+import fi from "./translations/fi/create";
+import ro from "./translations/ro/create";
+import hu from "./translations/hu/create";
+import ar from "./translations/ar/create";
+import sk from "./translations/sk/create";
+import pl from "./translations/pl/create";
+import el from "./translations/el/create";
 export type CreateCopy = {
   metaTitle: string;
   metaDescription: string;
@@ -219,7 +233,23 @@ const en: CreateCopy = {
 };
 
 // shortcut: es/de/fr ricadono sull'inglese, tradurre quando la pagina va nel menu.
-const COPY: Record<string, CreateCopy> = { it, en };
+const COPY: Record<string, CreateCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function createCopy(locale: string): CreateCopy {
   return COPY[locale] ?? en;

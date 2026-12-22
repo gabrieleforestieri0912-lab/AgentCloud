@@ -10,48 +10,9 @@ import { X } from "lucide-react";
 import { SIGNUP_SOURCES, type SignupSourceId } from "@/lib/attribution";
 import { useLanguage } from "./LanguageProvider";
 
-const LABELS: Record<"it" | "en", { title: string; skip: string; thanks: string; options: Record<SignupSourceId, string> }> = {
-  it: {
-    title: "Come ci hai conosciuto?",
-    skip: "Preferisco non dirlo",
-    thanks: "Grazie!",
-    options: {
-      youtube: "YouTube",
-      tiktok: "TikTok",
-      instagram: "Instagram",
-      x: "X / Twitter",
-      reddit: "Reddit",
-      facebook: "Facebook",
-      linkedin: "LinkedIn",
-      google: "Ricerca Google",
-      ai_assistant: "ChatGPT o altra AI",
-      friend: "Passaparola",
-      other: "Altro",
-    },
-  },
-  en: {
-    title: "How did you hear about us?",
-    skip: "I'd rather not say",
-    thanks: "Thanks!",
-    options: {
-      youtube: "YouTube",
-      tiktok: "TikTok",
-      instagram: "Instagram",
-      x: "X / Twitter",
-      reddit: "Reddit",
-      facebook: "Facebook",
-      linkedin: "LinkedIn",
-      google: "Google search",
-      ai_assistant: "ChatGPT or another AI",
-      friend: "Word of mouth",
-      other: "Other",
-    },
-  },
-};
-
 export default function SignupSourceQuestion() {
-  const { locale } = useLanguage();
-  const t = locale === "it" ? LABELS.it : LABELS.en;
+  const { dict } = useLanguage();
+  const t = dict.signupSource;
   const [state, setState] = useState<"hidden" | "open" | "thanks">("hidden");
 
   // Il server conferma se chiedere: una registrazione da un'app social ha

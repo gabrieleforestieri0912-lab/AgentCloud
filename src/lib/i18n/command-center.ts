@@ -4,6 +4,20 @@
  * solo, usato da un'area sola (stessa scelta di `how-it-works-demo.ts`).
  * shortcut: solo it/en, le altre lingue ricadono sull'inglese; tradurre prima di aprire il flag a tutti.
  */
+
+import es from "./translations/es/command-center";
+import de from "./translations/de/command-center";
+import fr from "./translations/fr/command-center";
+import zh from "./translations/zh/command-center";
+import ja from "./translations/ja/command-center";
+import ru from "./translations/ru/command-center";
+import fi from "./translations/fi/command-center";
+import ro from "./translations/ro/command-center";
+import hu from "./translations/hu/command-center";
+import ar from "./translations/ar/command-center";
+import sk from "./translations/sk/command-center";
+import pl from "./translations/pl/command-center";
+import el from "./translations/el/command-center";
 const it = {
   hero: {
     placeholder: "Descrivi il tuo progetto o il tuo obiettivo…",
@@ -374,13 +388,29 @@ const en: CommandCenterCopy = {
   toastClose: "Close notification",
 };
 
-const COPY: Record<string, CommandCenterCopy> = { it, en };
+const COPY: Record<string, CommandCenterCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
-/** Lingua dei testi e dei dati dimostrativi: italiano o inglese (fallback). */
+/** Lingua dei dati dimostrativi (progetti e attività di esempio): italiano o inglese. */
 export function ccLang(locale: string): "it" | "en" {
   return locale === "it" ? "it" : "en";
 }
 
 export function commandCenterCopy(locale: string): CommandCenterCopy {
-  return COPY[ccLang(locale)];
+  return COPY[locale] ?? en;
 }

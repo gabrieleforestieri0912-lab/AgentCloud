@@ -12,44 +12,11 @@ import { businessInitials, writeActiveBusinessLocal, type Business } from "@/lib
 import { fetchBrain } from "@/lib/business-brain";
 import { useLanguage } from "../LanguageProvider";
 
-const COPY = {
-  it: {
-    add: "Aggiungi la tua attività",
-    addAnother: "Aggiungi attività",
-    proNeeded: "Con il piano Pro puoi gestire più attività",
-    upgrade: "Passa a Pro",
-    edit: "Modifica profilo",
-    name: "Nome dell'attività",
-    namePlaceholder: "Es. Studio Yoga Luna",
-    website: "Sito (facoltativo)",
-    websitePlaceholder: "www.tuosito.it",
-    save: "Aggiungi",
-    cancel: "Annulla",
-    error: "Non sono riuscito a salvarla. Riprova.",
-    menu: "Le tue attività",
-  },
-  en: {
-    add: "Add your business",
-    addAnother: "Add business",
-    proNeeded: "With the Pro plan you can manage several businesses",
-    upgrade: "Upgrade to Pro",
-    edit: "Edit profile",
-    name: "Business name",
-    namePlaceholder: "e.g. Luna Yoga Studio",
-    website: "Website (optional)",
-    websitePlaceholder: "www.yoursite.com",
-    save: "Add",
-    cancel: "Cancel",
-    error: "Couldn't save it. Try again.",
-    menu: "Your businesses",
-  },
-};
-
 type State = { businesses: Business[]; activeId: string | null; canAdd: boolean };
 
 export default function BusinessSwitcher() {
-  const { locale } = useLanguage();
-  const t = locale === "it" ? COPY.it : COPY.en;
+  const { dict } = useLanguage();
+  const t = dict.businessSwitcher;
   const [state, setState] = useState<State | null>(null);
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);

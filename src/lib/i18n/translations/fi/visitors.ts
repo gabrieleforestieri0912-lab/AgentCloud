@@ -1,0 +1,46 @@
+import type { VisitorsCopy } from "../../visitors";
+
+const copy: VisitorsCopy = {
+  title: "Kävijät",
+  period7: "Viimeiset 7 päivää",
+  period30: "Viimeiset 30 päivää",
+  periodLabel: "Ajanjakso",
+  visits: "Käynnit",
+  pageviews: "Sivunkatselut",
+  live: "Sivustolla nyt",
+  topCountry: "Yleisin maa",
+  avgTime: "Keskimääräinen aika",
+  bounce: "Poistuu yhden sivun jälkeen",
+  vsPrevious: "verrattuna edeltäviin {n} päivään",
+  openAll: "Sivuston koko analytiikka",
+  globeLabel: "Kävijät maapallolla: {countries}",
+  globeEmpty: "Kävijät maapallolla: ei vielä käyntejä",
+  dragHint: "Käännä maapalloa vetämällä",
+  countries: "Maat",
+  pages: "Katsotuimmat sivut",
+  sources: "Mistä kävijät tulevat",
+  direct: "Suora",
+  devices: "Laitteet",
+  mobile: "Puhelin",
+  desktop: "Tietokone",
+  tablet: "Tabletti",
+  daily: "Käynnit päivittäin",
+  recent: "Viimeisimmät käynnit",
+  justNow: "juuri nyt",
+  minutesAgo: "{n} min sitten",
+  noSite:
+    "Et ole vielä julkaissut sivustoa. Luo sivusto ja julkaise se ilmaiseksi Luo-sivulla: näet, ketkä siellä käyvät ja mistä he tulevat.",
+  noSiteProject:
+    "Tämän projektin sivustoa ei ole vielä julkaistu. Julkaise se Verkkosivusto-osiossa, niin näet, ketkä siellä käyvät ja mistä he tulevat.",
+  createSite: "Luo sivusto",
+  openSite: "Siirry sivustolle",
+  noVisits: "Tällä ajanjaksolla ei ole vielä käyntejä. Jaa sivuston linkki: käynnit näkyvät tässä sitä mukaa kuin niitä tulee.",
+  none: "Ei tietoja",
+  allSites: "Kaikki sivustot",
+  siteLabel: "Sivusto",
+  sitesCount: "Sivustoja: {n}",
+  loadError: "Käyntejä ei voitu ladata. Yritä hetken päästä uudelleen.",
+  retry: "Yritä uudelleen",
+};
+
+export default copy;

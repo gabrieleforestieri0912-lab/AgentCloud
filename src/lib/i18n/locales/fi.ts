@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/fi/dict-chat";
+import dashboard from "../translations/fi/dict-dashboard";
+import site from "../translations/fi/dict-site";
 
 /**
  * Finlandese — interfaccia principale.
@@ -104,8 +108,8 @@ const fi: DeepPartial<Dictionary> = {
     subtitle:
       "Keskustele agenttien kanssa tietokoneelta, puhelimesta, terminaalista tai suoraan selaimesta. Sama istunto, samat agentit, kaikkialla.",
     desktopTitle: "Työpöytäsovellus",
-    desktopDesc: "Täysi keskustelu macOS:llä, Windowsilla ja Linuxilla.",
-    desktopCta: "Lataa työpöydälle",
+    desktopDesc: "Agentti työskentelee myös tietokoneellasi: kansiot, pääte ja oma selain.",
+    desktopCta: "Miksi ladata se",
     mobileTitle: "Mobiilisovellus",
     mobileDesc: "Agentit aina mukanasi iOS:llä ja Androidilla.",
     mobileCta: "Mobiilisovellus",
@@ -137,11 +141,11 @@ const fi: DeepPartial<Dictionary> = {
     bundles: "Paketit",
   },
   hero: {
-    titleA: "Pyöritä liiketoimintaasi",
+    titleA: "Verkkoliiketoimintasi",
     titleConnector: "",
-    titleB: "AI-agenteilla",
+    titleB: "AI-tiimin voimin",
     subtitle:
-      "Automatisoi asiakaspalvelu, tilaukset, varasto ja markkinointi. AI-agenttisi työskentelevät puolestasi, ja sinä pidät ohjat käsissäsi.",
+      "Se rakentaa sinulle verkkosivuston, arvioi nykyisen sivustosi, antaa juuri sinun alallesi sopivia ideoita ja toimii työkaluissa, joita jo käytät. Sinä päätät, se tekee työn.",
     placeholderEmpty: "Kerro, mitä haluaisit automatisoida...",
     placeholderContinued: "Jatka keskustelua...",
     sendMessage: "Lähetä viesti",
@@ -168,11 +172,11 @@ const fi: DeepPartial<Dictionary> = {
     demoRemaining: "{remaining} / {limit} ilmaista viestiä jäljellä tänään",
     demoLimitReached: "Olet käyttänyt tämän päivän ilmaiset viestit - kirjaudu jatkaaksesi",
     freeTrialNote: "14 päivän ilmainen kokeilu - kaikki mukana, ei korttia",
-    freeTrialCaption: "Ei korttia · sitten alas Free-pakettiin · päivitä milloin tahansa",
+    freeTrialCaption: "Ei korttia · 14 päivän täysi kokeilu · peruuta milloin tahansa",
   },
   auth: {
     login: {
-      title: "Tervetuloa takaisin",
+      title: "Kirjaudu sisään",
       hint: "Kirjaudu sisään sähköpostilla ja salasanalla tai Googlella",
       email: "Sähköposti",
       emailPlaceholder: "you@company.com",
@@ -273,17 +277,17 @@ const fi: DeepPartial<Dictionary> = {
       "Tutustu AgentCloudin kattavaan dokumentaatioon: aloita minuutissa, määritä itsenäiset AI-agentit, yhdistä työkalut ja kasvata työnkulkuja.",
     breadcrumb: "AgentCloudin dokumentaatio",
     titleLead: "Rakenna ja skaalaa",
-    titleAccent: "autonomien agenttien avulla",
+    titleAccent: "autonomisten agenttien avulla",
     intro:
-      "Kaikki tarvittava yritystoiminnon automatisointiin, ihmisen hyväksyntäprosessien ohjaamiseen ja liiketoimintapohjusten yhdistämiseen ilman koodin kirjoittamista.",
+      "Kaikki tarvittava yritystoiminnan automatisointiin, ihmisen hyväksyntäprosessien ohjaamiseen ja liiketoimintasovellusten yhdistämiseen ilman koodin kirjoittamista.",
     quickLinks: [
       {
         title: "Aloita 5 minuutissa",
-        description: "Asenna ja määritä ensimmäinen autonomisi agenttisi.",
+        description: "Asenna ja määritä ensimmäinen autonominen agenttisi.",
       },
       {
         title: "Agenttien markkinapaikka",
-        description: "Löydä valmiiksi koulutettuja asiantuntijoita ja suoritusääntöjä.",
+        description: "Löydä valmiiksi koulutettuja asiantuntijoita ja suoritussääntöjä.",
       },
       {
         title: "Yhdistä integraatiot",
@@ -298,9 +302,16 @@ const fi: DeepPartial<Dictionary> = {
     updatesBadge: "Tuotepäivitykset",
     updatesTitle: "Etsitkö uusimpia ominaisuuksia?",
     updatesText:
-      "Katso aikajana viikoittaisista agenttijulkaisista, malliparannuksista ja virhekorjauksista.",
+      "Katso aikajana viikoittaisista agenttijulkaisuista, malliparannuksista ja virhekorjauksista.",
     viewChangelog: "Näytä muutosloki",
   },
 };
 
-export default fi;
+// Chat, dashboard e sito pubblico stanno in ../translations/fi/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  fi,
+);
+
+export default full;

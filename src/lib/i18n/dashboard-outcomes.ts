@@ -3,6 +3,17 @@
  * Modulo a parte come ./chat-tools: lingue core complete, le altre in inglese.
  */
 
+import zh from "./translations/zh/dashboard-outcomes";
+import ja from "./translations/ja/dashboard-outcomes";
+import ru from "./translations/ru/dashboard-outcomes";
+import fi from "./translations/fi/dashboard-outcomes";
+import ro from "./translations/ro/dashboard-outcomes";
+import hu from "./translations/hu/dashboard-outcomes";
+import ar from "./translations/ar/dashboard-outcomes";
+import sk from "./translations/sk/dashboard-outcomes";
+import pl from "./translations/pl/dashboard-outcomes";
+import el from "./translations/el/dashboard-outcomes";
+
 export type DashboardOutcomesCopy = {
   sectionLabel: string;
   /** Frase intorno al numero: "Questo mese gli agenti ti hanno fatto risparmiare circa" … */
@@ -180,7 +191,23 @@ const fr: DashboardOutcomesCopy = {
   fixRunCta: "Voir l'erreur",
 };
 
-const COPY: Record<string, DashboardOutcomesCopy> = { it, en, es, de, fr };
+const COPY: Record<string, DashboardOutcomesCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function dashboardOutcomesCopy(locale: string): DashboardOutcomesCopy {
   return COPY[locale] ?? en;

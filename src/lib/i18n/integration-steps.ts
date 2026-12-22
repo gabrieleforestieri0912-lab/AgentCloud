@@ -3,6 +3,17 @@
  * (`IntegrationStepsSection`): un titolo e cinque passi che si attivano
  * scorrendo. Modulo a parte come ./pricing: testi usati da un solo componente.
  */
+
+import zh from "./translations/zh/integration-steps";
+import ja from "./translations/ja/integration-steps";
+import ru from "./translations/ru/integration-steps";
+import fi from "./translations/fi/integration-steps";
+import ro from "./translations/ro/integration-steps";
+import hu from "./translations/hu/integration-steps";
+import ar from "./translations/ar/integration-steps";
+import sk from "./translations/sk/integration-steps";
+import pl from "./translations/pl/integration-steps";
+import el from "./translations/el/integration-steps";
 export type IntegrationStep = { title: string; desc: string };
 
 export type IntegrationStepsCopy = {
@@ -72,7 +83,23 @@ const fr: IntegrationStepsCopy = {
   progress: "Étape {n} sur 5",
 };
 
-const COPY: Record<string, IntegrationStepsCopy> = { it, en, es, de, fr };
+const COPY: Record<string, IntegrationStepsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function integrationStepsCopy(locale: string): IntegrationStepsCopy {
   return COPY[locale] ?? en;

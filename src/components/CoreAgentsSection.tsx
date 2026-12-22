@@ -16,25 +16,14 @@ const CORE_AGENT_SLUGS = [
 ];
 
 export default function CoreAgentsSection() {
-  const { locale } = useLanguage();
+  const { locale, dict } = useLanguage();
 
   const coreAgents = CORE_AGENT_SLUGS.map((slug) => {
     const a = AGENTS.find((agent) => agent.slug === slug);
     return a ? localizeAgent(a, locale) : null;
   }).filter((a): a is NonNullable<typeof a> => Boolean(a));
 
-  const title =
-    locale === "it"
-      ? "3 agenti per iniziare"
-      : "3 agents to get started";
-
-  const subtitle =
-    locale === "it"
-      ? "Clienti seguiti, nuovi contatti, vendite recuperate. Gli agenti sono inclusi nel piano: Basic ne comprende 3 a scelta, Pro e Max tutti. Li provi gratis per 14 giorni, senza carta."
-      : "Customers looked after, new leads, recovered sales. Agents are included in your plan: Basic covers any 3, Pro and Max cover them all. Try them free for 14 days, no card needed.";
-
-  const moreLabel =
-    locale === "it" ? "Tutti gli agenti" : "All agents";
+  const { title, subtitle, more: moreLabel } = dict.coreAgents;
 
   return (
     <section id="agent-store" className="py-20 sm:py-24">

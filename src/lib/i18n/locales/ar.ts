@@ -1,5 +1,9 @@
 import type { Dictionary } from "../dictionaries";
 import type { DeepPartial } from "../fallback";
+import { mergeDeep } from "../merge-deep";
+import chat from "../translations/ar/dict-chat";
+import dashboard from "../translations/ar/dict-dashboard";
+import site from "../translations/ar/dict-site";
 
 /**
  * Arabo standard — interfaccia principale.
@@ -107,8 +111,8 @@ const ar: DeepPartial<Dictionary> = {
     subtitle:
       "تحدث مع وكلائك من الحاسوب أو الهاتف أو الطرفية أو مباشرة من المتصفح. نفس الجلسة، نفس الوكلاء، في كل مكان.",
     desktopTitle: "تطبيق سطح المكتب",
-    desktopDesc: "محادثة كاملة على macOS وWindows وLinux.",
-    desktopCta: "تنزيل نسخة سطح المكتب",
+    desktopDesc: "يعمل الوكيل على حاسوبك أيضاً: المجلدات والطرفية ومتصفح خاص به.",
+    desktopCta: "لماذا تنزّله؟",
     mobileTitle: "تطبيق الجوال",
     mobileDesc: "وكلاؤك معك دائماً على iOS وAndroid.",
     mobileCta: "تطبيق الجوال",
@@ -140,11 +144,11 @@ const ar: DeepPartial<Dictionary> = {
     bundles: "الحزم",
   },
   hero: {
-    titleA: "أدر أعمالك بواسطة",
+    titleA: "أعمالك على الإنترنت",
     titleConnector: "",
-    titleB: "وكلاء الذكاء الاصطناعي",
+    titleB: "مع فريق ذكاء اصطناعي",
     subtitle:
-      "أتمت خدمة العملاء والطلبات والمخزون والتسويق. وكلاؤك يعملون من أجلك، وتبقى أنت المتحكم دائماً.",
+      "يبني موقعك، ويراجع موقعك الحالي، ويقدّم لك أفكاراً تناسب نوع نشاطك، ويعمل داخل الأدوات التي تستخدمها بالفعل. أنت تقرر، وهو ينفّذ.",
     placeholderEmpty: "أخبرنا بما تريد أتمتته...",
     placeholderContinued: "تابع المحادثة...",
     sendMessage: "إرسال الرسالة",
@@ -172,11 +176,11 @@ const ar: DeepPartial<Dictionary> = {
     demoLimitReached: "لقد استخدمت رسائل اليوم المجانية - سجّل الدخول للمتابعة",
     freeTrialNote: "تجربة مجانية 14 يوماً - كل شيء مشمول، دون بطاقة",
     freeTrialCaption:
-      "دون بطاقة · ثم الانتقال إلى Free · الترقية في أي وقت",
+      "دون بطاقة · تجربة كاملة 14 يوماً · إلغاء في أي وقت",
   },
   auth: {
     login: {
-      title: "مرحباً بعودتك",
+      title: "تسجيل الدخول",
       hint: "سجّل الدخول بالبريد الإلكتروني وكلمة المرور أو بحساب Google",
       email: "البريد الإلكتروني",
       emailPlaceholder: "you@company.com",
@@ -276,9 +280,9 @@ const ar: DeepPartial<Dictionary> = {
     signOut: "تسجيل الخروج",
   },
   docsIndex: {
-    metaTitle: "التوثيق — أدلة وبنية معموية ومراجع API",
+    metaTitle: "التوثيق — أدلة وبنية معمارية ومراجع API",
     metaDescription:
-      "استكشف توثيق AgentCloud الكامل: ابدأ في دقائق، وعِدّ وكلاء الذكاء الاصطناعي الذاتيين، واربط أدواتك، ووسّع مسارات عملك.",
+      "استكشف توثيق AgentCloud الكامل: ابدأ في دقائق، وأعِدّ وكلاء الذكاء الاصطناعي الذاتيين، واربط أدواتك، ووسّع مسارات عملك.",
     breadcrumb: "توثيق AgentCloud",
     titleLead: "ابنِ ووسّع أعمالك مع",
     titleAccent: "الوكلاء الذاتيين",
@@ -311,4 +315,11 @@ const ar: DeepPartial<Dictionary> = {
   },
 };
 
-export default ar;
+// Chat, dashboard e sito pubblico stanno in ../translations/ar/dict-*.ts:
+// si fondono sopra le sezioni scritte qui.
+const full: DeepPartial<Dictionary> = [chat, dashboard, site].reduce(
+  (merged, part) => mergeDeep(merged, part),
+  ar,
+);
+
+export default full;

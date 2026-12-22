@@ -4,6 +4,16 @@
  */
 
 import type { AssistantConfirmRule, AssistantTone } from "@/lib/assistant-preferences";
+import zh from "./translations/zh/assistant-settings";
+import ja from "./translations/ja/assistant-settings";
+import ru from "./translations/ru/assistant-settings";
+import fi from "./translations/fi/assistant-settings";
+import ro from "./translations/ro/assistant-settings";
+import hu from "./translations/hu/assistant-settings";
+import ar from "./translations/ar/assistant-settings";
+import sk from "./translations/sk/assistant-settings";
+import pl from "./translations/pl/assistant-settings";
+import el from "./translations/el/assistant-settings";
 
 type Option = { name: string; desc: string };
 
@@ -207,7 +217,23 @@ const fr: AssistantSettingsCopy = {
   signInHint: "Connecte-toi pour enregistrer ces préférences sur ton compte.",
 };
 
-const COPY: Record<string, AssistantSettingsCopy> = { it, en, es, de, fr };
+const COPY: Record<string, AssistantSettingsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function assistantSettingsCopy(locale: string): AssistantSettingsCopy {
   return COPY[locale] ?? en;

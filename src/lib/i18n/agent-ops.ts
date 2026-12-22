@@ -5,6 +5,17 @@
  * Modulo a parte come ./chat-tools: lingue core complete, le altre in inglese.
  */
 
+import zh from "./translations/zh/agent-ops";
+import ja from "./translations/ja/agent-ops";
+import ru from "./translations/ru/agent-ops";
+import fi from "./translations/fi/agent-ops";
+import ro from "./translations/ro/agent-ops";
+import hu from "./translations/hu/agent-ops";
+import ar from "./translations/ar/agent-ops";
+import sk from "./translations/sk/agent-ops";
+import pl from "./translations/pl/agent-ops";
+import el from "./translations/el/agent-ops";
+
 export type AgentOpsCopy = {
   approvals: {
     /** "{n} azioni in attesa" */
@@ -277,7 +288,23 @@ const fr: AgentOpsCopy = {
   },
 };
 
-const COPY: Record<string, AgentOpsCopy> = { it, en, es, de, fr };
+const COPY: Record<string, AgentOpsCopy> = {
+  it,
+  en,
+  es,
+  de,
+  fr,
+  zh,
+  ja,
+  ru,
+  fi,
+  ro,
+  hu,
+  ar,
+  sk,
+  pl,
+  el,
+};
 
 export function agentOpsCopy(locale: string): AgentOpsCopy {
   return COPY[locale] ?? en;

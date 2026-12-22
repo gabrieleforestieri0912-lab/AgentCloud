@@ -17,6 +17,16 @@
 
 import type { Locale } from "./constants";
 import { fillLocales } from "./fallback";
+import zh from "./translations/zh/feature-details";
+import ja from "./translations/ja/feature-details";
+import ru from "./translations/ru/feature-details";
+import fi from "./translations/fi/feature-details";
+import ro from "./translations/ro/feature-details";
+import hu from "./translations/hu/feature-details";
+import ar from "./translations/ar/feature-details";
+import sk from "./translations/sk/feature-details";
+import pl from "./translations/pl/feature-details";
+import el from "./translations/el/feature-details";
 
 export type FeatureSlug =
   | "agents"
@@ -1450,6 +1460,16 @@ const CONTENT: Record<Locale, Record<FeatureSlug, FeatureDetailContent>> =
     es,
     de,
     fr,
+    zh,
+    ja,
+    ru,
+    fi,
+    ro,
+    hu,
+    ar,
+    sk,
+    pl,
+    el,
   });
 
 export function getFeatureDetail(
