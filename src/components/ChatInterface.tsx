@@ -22,7 +22,6 @@ import {
  Plus,
  PanelLeftOpen,
  Menu,
- Folder,
  Bot,
  ArrowDown,
  Pin,
@@ -84,7 +83,6 @@ import AgentSubscribeCard from "./AgentSubscribeCard";
 import TypingDots from "./TypingDots";
 import { avatarThumbnail } from "@/lib/avatar";
 import type { AccountIdentity } from "@/lib/account-identity";
-import AgentIcon from "./AgentIcon";
 import { AGENTS, localizeAgent, type Agent } from "@/lib/agents";
 import {
  HERO_CONVERSATION_STORAGE_KEY,
@@ -161,7 +159,7 @@ import {
  formatTime,
  generateId,
  getConvTitle,
- lastAgentSlugFor,
+ hasAutoTitle,
  type LocalConversation,
  type LocalMessage,
 } from "./chat/chat-model";
@@ -1484,6 +1482,34 @@ export default function ChatInterface({
  .sort((a, b) => Number(!!b.c.pinned) - Number(!!a.c.pinned) || a.i - b.i)
  .map(({ c }) => c);
  }, [conversations, showArchived, selectedProjectId]);
+
+ // Titolo dell'argomento al posto del primo messaggio copiato: si chiede una volta
+ // per conversazione, comprese quelle vecchie che si vedono nella sidebar.
+ const titledRef = useRef<Set<string>>(new Set());
+ useEffect(() => {
+ if (!isAuthenticated) return;
+ for (const conv of visibleConversations.slice(0, SIDEBAR_CONV_LIMIT)) {
+ const { id } = conv;
+ const message = conv.messages.find((m) => m.role === "user")?.content.trim();
+ if (!message || conv.ephemeral || titledRef.current.has(id) || !hasAutoTitle(conv, dict.chat.newChat)) continue;
+ titledRef.current.add(id);
+ void fetch("/api/chat/title", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({ message: message.slice(0, 2000) }),
+ })
+ .then((r) => (r.ok ? r.json() : null))
+ .then((data: { title?: string } | null) => {
+ const title = data?.title;
+ if (!title) return;
+ // Nel frattempo l'utente può averla rinominata: vince il suo nome.
+ setConversations((prev) =>
+ prev.map((c) => (c.id === id && hasAutoTitle(c, dict.chat.newChat) ? { ...c, title } : c)),
+ );
+ })
+ .catch(() => {});
+ }
+ }, [visibleConversations, isAuthenticated, dict.chat.newChat]);
 
  /** Elenco della vista "Chat e attivita": tutte le chat non eliminate,
   *  filtrate per stato/filtro attivo e per ricerca sul titolo, con le
@@ -2908,12 +2934,13 @@ export default function ChatInterface({
  ? {
  ...c,
  messages: [...c.messages, userMsg],
- // Modalità Ghost: nessuna generazione automatica del titolo (non
- // deve "indovinare" il contenuto della chat). Le chat normali
- // prendono il titolo dal primo messaggio.
+ // Provvisorio: il titolo vero arriva dall'effect di /api/chat/title. Un nome
+ // scelto a mano non si tocca, e una chat Ghost non deve rivelare di cosa parla.
  title: c.ephemeral
  ? dict.chat.ghost.title
- : getConvTitle([...c.messages, userMsg], dict.chat.newChat),
+ : hasAutoTitle(c, dict.chat.newChat)
+ ? getConvTitle([...c.messages, userMsg], dict.chat.newChat)
+ : c.title,
  }
  : c,
  ),
@@ -3836,37 +3863,6 @@ export default function ChatInterface({
  * chat ne appartiene a uno) e un solo chip con l'ultimo agente usato. Prima
  * veniva mappato `conv.agentSlugs` per intero e una chat che aveva usato
  * più agenti si riempiva di pill tutte insieme. */
- function conversationChips(conv: LocalConversation) {
- const slug = lastAgentSlugFor(conv);
- const proj = conv.projectId ? projects.find((p) => p.id === conv.projectId) : undefined;
- if (!proj && !slug) return null;
- const ag = slug ? agentsBySlug.get(slug) : undefined;
- return (
- <div className="ms-7 flex flex-wrap gap-1">
- {proj && (
- <span className="inline-flex items-center gap-1 rounded-full surface-tint-muted px-2 py-0.5 text-[10px] font-bold text-[var(--ink-quiet)]">
- <Folder size={8} />
- {proj.name}
- </span>
- )}
- {slug && (
- <span
- className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-[var(--ink)] ${
- ag?.accent ?? "bg-brand-500/10 text-brand-300"
- }`}
- >
- {ag ? (
- <AgentIcon icon={ag.icon} brand={ag.brand} size={10} className="text-[var(--ink)]" />
- ) : (
- <Bot size={8} />
- )}
- {ag?.name ?? slug}
- </span>
- )}
- </div>
- );
- }
-
  return (
  // data-streaming: stato di generazione della chat attiva, usato dagli E2E
  // per attendere la fine dello stream senza dipendere dal testo localizzato.
@@ -3926,7 +3922,7 @@ export default function ChatInterface({
   accountTooltip={accountTooltip}
   activeId={activeId}
   confirmRename={confirmRename}
-  conversationChips={conversationChips}
+  agentsBySlug={agentsBySlug}
   conversationFiles={conversationFiles}
   conversationMenuId={conversationMenuId}
   conversations={conversations}

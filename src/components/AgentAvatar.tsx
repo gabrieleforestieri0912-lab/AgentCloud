@@ -11,15 +11,16 @@
 import AgentIcon from "./AgentIcon";
 import type { Agent } from "@/lib/agents";
 
-type Size = "sm" | "md" | "lg";
+type Size = "xs" | "sm" | "md" | "lg";
 
 const BOX: Record<Size, string> = {
+ xs: "h-5 w-5 rounded-md",
  sm: "h-7 w-7 rounded-lg",
  md: "h-9 w-9 rounded-xl",
  lg: "h-11 w-11 rounded-xl",
 };
 
-const ICON_SIZE: Record<Size, number> = { sm: 15, md: 18, lg: 22 };
+const ICON_SIZE: Record<Size, number> = { xs: 12, sm: 15, md: 18, lg: 22 };
 
 export default function AgentAvatar({
  agent,

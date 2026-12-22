@@ -177,6 +177,11 @@ export function getConvTitle(messages: LocalMessage[], fallback: string): string
  : first.content;
 }
 
+/** Il titolo è ancora quello provvisorio, cioè né generato né scelto dall'utente. */
+export function hasAutoTitle(conv: Pick<LocalConversation, "title" | "messages">, fallback: string): boolean {
+ return conv.title === fallback || conv.title === getConvTitle(conv.messages, fallback);
+}
+
 export function generateId() {
  return Math.random().toString(36).substring(2, 15);
 }

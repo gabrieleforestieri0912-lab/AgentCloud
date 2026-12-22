@@ -6,6 +6,7 @@ import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import {
 type ChatFileRecord
 } from "@/lib/chat-files";
+import type { Agent } from "@/lib/agents";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import {
 type Project
@@ -14,30 +15,26 @@ import { SIDEBAR_MAX_WIDTH,SIDEBAR_MIN_WIDTH } from "@/lib/useResizableSidebar";
 import {
 Archive,
 CalendarClock,
-Check,
 FileText,
 Folder,
 List,
-MessageSquare,
-MoreVertical,
 PanelLeftClose,
-Pencil,
-Pin,
 Plus,
-RotateCcw,
 Search,
-Share2,
-Sparkles,
-Trash2
+Sparkles
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-type LocalConversation
-} from "./chat-model";
+import { lastAgentSlugFor, type LocalConversation } from "./chat-model";
+import ConversationRow from "./ConversationRow";
 import UsageMeter, { type UsageLimits } from "./UsageMeter";
 
+/** Pulsanti accanto al titolo dell'elenco. */
+const LIST_ACTION =
+ "touch-target flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]";
+
 export type ChatSidebarProps = {
+ agentsBySlug: Map<string, Agent>;
  SIDEBAR_CONV_LIMIT: 8;
  accountAvatarUrl: string | null;
  accountEmail: string;
@@ -46,7 +43,6 @@ export type ChatSidebarProps = {
  accountTooltip: string | null;
  activeId: string | null;
  confirmRename: (id: string) => void;
- conversationChips: (conv: LocalConversation) => React.JSX.Element | null;
  conversationFiles: { record: ChatFileRecord; messageId: string; agentSlug?: string; }[];
  conversationMenuId: string | null;
  conversations: LocalConversation[];
@@ -92,6 +88,7 @@ export type ChatSidebarProps = {
 };
 
 export default function ChatSidebar({
+ agentsBySlug,
  SIDEBAR_CONV_LIMIT,
  accountAvatarUrl,
  accountEmail,
@@ -100,7 +97,6 @@ export default function ChatSidebar({
  accountTooltip,
  activeId,
  confirmRename,
- conversationChips,
  conversationFiles,
  conversationMenuId,
  conversations,
@@ -277,7 +273,7 @@ export default function ChatSidebar({
  attivo cancella il filtro. È solo un promemoria compatto: gestione
  completa nella vista "Progetti". */}
  {projects.length > 0 && (
- <div className="px-2.5 pb-1">
+ <div className="px-3 pb-1">
  <div className="max-h-40 overflow-y-auto space-y-0.5">
  {projects.map((p) => (
  <button
@@ -288,13 +284,13 @@ export default function ChatSidebar({
  if (turningOn) setSidebarView("chat");
  setMobileSidebarOpen(false);
  }}
- className={`flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-xs font-medium transition-colors ${
+ className={`flex h-8 w-full items-center gap-2 rounded-xl px-3 text-xs font-medium transition-colors ${
  selectedProjectId === p.id
  ? "bg-brand-500/15 text-brand-300"
  : "text-neutral-400 hover:text-white hover:surface-tint-hover"
  }`}
  >
- <Folder size={12} className="shrink-0" />
+ <Folder size={13} className="shrink-0" />
  <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
  <span className="shrink-0 text-[10px] text-neutral-600">
  {conversations.filter((c) => c.projectId === p.id && !c.deleted_at).length}
@@ -306,198 +302,69 @@ export default function ChatSidebar({
  )}
 
  {/* Conversations list */}
- <div data-onboard="conversations" className="flex-1 overflow-y-auto px-2.5 py-2 space-y-0.5">
- <div className="flex items-center justify-between px-3 py-2">
- <p className="text-[10px] font-bold text-neutral-600 ">
+ <div data-onboard="conversations" className="flex-1 overflow-y-auto px-3 py-2 space-y-0.5">
+ <div className="flex items-center gap-1 ps-3 pb-1">
+ <p className="flex-1 text-xs font-semibold text-[var(--ink-muted)]">
  {showArchived ? dict.chat.archived : dict.chat.conversations}
  </p>
- <div className="flex items-center gap-2">
  <button
+ type="button"
  onClick={() => {
  setChatSearchQuery("");
  setChatSearchOpen(true);
  }}
  aria-label={dict.chat.searchChats}
  title={dict.chat.searchChats}
- className="text-[10px] font-bold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
+ className={LIST_ACTION}
  >
- <Search size={12} />
+ <Search size={14} />
  </button>
  <button
+ type="button"
  onClick={() => setShowArchived((v) => !v)}
- className="text-[10px] font-bold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
+ aria-pressed={showArchived}
+ aria-label={dict.chat.archived}
+ title={showArchived ? dict.chat.activeTab : dict.chat.archived}
+ className={`${LIST_ACTION} ${showArchived ? "surface-tint-soft text-brand-400" : ""}`}
  >
- {showArchived ? dict.chat.activeTab : dict.chat.archived}
+ <Archive size={14} />
  </button>
  </div>
- </div>
  {visibleConversations.length === 0 ? (
- <p className="text-xs text-neutral-600 px-3 py-6 text-center">
+ <p className="px-3 py-6 text-center text-xs text-[var(--ink-muted)]">
  {showArchived ? dict.chat.noArchivedConversations : dict.chat.noConversations}
  </p>
  ) : (
- visibleConversations
- .slice(0, SIDEBAR_CONV_LIMIT)
- .map((conv) => (
- <div
+ visibleConversations.slice(0, SIDEBAR_CONV_LIMIT).map((conv) => (
+ <ConversationRow
  key={conv.id}
- role="button"
- tabIndex={0}
- onClick={() => switchConversation(conv.id)}
- onKeyDown={(e) => {
- if (e.key === "Enter" || e.key === " ") {
- e.preventDefault();
- switchConversation(conv.id);
+ conv={conv}
+ agent={agentsBySlug.get(lastAgentSlugFor(conv) ?? "")}
+ active={conv.id === activeId}
+ dict={dict}
+ projects={projects}
+ sidebarWidth={sidebarResize.isDesktop ? sidebarResize.width : undefined}
+ onOpen={() => switchConversation(conv.id)}
+ menuOpen={conversationMenuId === conv.id}
+ onToggleMenu={() => setConversationMenuId((v) => (v === conv.id ? null : conv.id))}
+ onClose={() => setConversationMenuId(null)}
+ onPin={() => toggleConversationPin(conv.id)}
+ onRename={() => startRename(conv.id, conv.title)}
+ onShare={() => openShare(conv.id)}
+ onArchive={() => handleArchive(conv.id)}
+ onDelete={() => handleDelete(conv.id)}
+ onMove={(projectId) => moveConversationToProject(conv.id, projectId)}
+ rename={
+ renamingId === conv.id
+ ? {
+ value: renameValue,
+ onChange: setRenameValue,
+ onConfirm: () => confirmRename(conv.id),
+ onCancel: () => setRenamingId(null),
  }
- }}
- className={`group flex w-full cursor-pointer flex-col gap-1 px-2.5 py-2 rounded-lg text-[13px] text-start transition-colors ${
- conv.id === activeId
- ? "surface-tint-muted text-white border border-line"
- : "text-neutral-400 hover:text-white hover:surface-tint-quiet-hover"
- }`}
- >
- <div className="flex w-full items-center gap-2.5">
- <div className={`flex h-5 w-5 items-center justify-center rounded-md shrink-0 ${
- conv.id === activeId ? "bg-brand-500/15" : "surface-tint"
- }`}>
- <MessageSquare
- size={12}
- className={`${conv.id === activeId ? "text-brand-400" : "text-[var(--ink-faint)]"}`}
+ : undefined
+ }
  />
- </div>
- {renamingId === conv.id ? (
- <input
- autoFocus
- value={renameValue}
- onChange={(e) => setRenameValue(e.target.value)}
- onKeyDown={(e) => {
- if (e.key === "Enter") confirmRename(conv.id);
- if (e.key === "Escape") setRenamingId(null);
- }}
- onBlur={() => confirmRename(conv.id)}
- className="flex-1 min-w-0 bg-transparent border-b border-brand-500 text-[var(--ink)] text-base outline-none px-0 py-0"
- onClick={(e) => e.stopPropagation()}
- />
- ) : (
- <span className="truncate flex-1 font-medium">{conv.title}</span>
- )}
- {conv.pinned && (
- <Pin size={10} className="shrink-0 text-brand-400" fill="currentColor" aria-label={dict.chat.pinToTop} />
- )}
- <div className="relative shrink-0">
- <button
- onClick={(e) => {
- e.stopPropagation();
- setConversationMenuId((v) => (v === conv.id ? null : conv.id));
- }}
- aria-haspopup="menu"
- aria-expanded={conversationMenuId === conv.id}
- aria-label={dict.chat.conversationOptions}
- className={`p-1.5 min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 flex items-center justify-center rounded-lg text-[var(--ink-faint)] hover:text-[var(--ink)] hover:surface-tint-soft-hover transition-colors ${
- conversationMenuId === conv.id
- ? "opacity-100 surface-tint-soft text-white"
- : conv.id === activeId
- ? "opacity-100"
- : "opacity-40 group-hover:opacity-100"
- }`}
- title={dict.chat.conversationOptions}
- >
- <MoreVertical size={14} />
- </button>
- {conversationMenuId === conv.id && (
- <>
- <button
- aria-label={dict.chat.close}
- className="fixed inset-0 z-header cursor-default"
- onClick={(e) => { e.stopPropagation(); setConversationMenuId(null); }}
- />
- <div
- role="menu"
- className="menu-panel absolute end-0 top-full z-modal mt-1 w-44 p-1"
- >
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); toggleConversationPin(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Pin size={12} className={conv.pinned ? "text-brand-400" : ""} fill={conv.pinned ? "currentColor" : "none"} />
- {conv.pinned ? dict.chat.unpinFromTop : dict.chat.pinToTop}
- </button>
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); startRename(conv.id, conv.title); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Pencil size={12} />
- {dict.chat.rename}
- </button>
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); handleArchive(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- {conv.archived_at ? <RotateCcw size={12} /> : <Archive size={12} />}
- {conv.archived_at ? dict.chat.restore : dict.chat.archiveAction}
- </button>
- {/* Come il bottone nell'intestazione: si può condividere
- solo una chat già iniziata. */}
- {conv.messages.length > 0 && (
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); openShare(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Share2 size={12} />
- {dict.chat.shareConversation}
- </button>
- )}
- {projects.length > 0 && (
- <>
- <div className="mx-2 my-1 border-t border-line-hair" />
- <p className="px-2.5 pb-1 text-[10px] font-bold text-neutral-600">
- {dict.chat.moveToProject}
- </p>
- <div className="max-h-36 overflow-y-auto">
- {projects.map((p) => (
- <button
- key={p.id}
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, conv.projectId === p.id ? undefined : p.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Folder size={12} className={conv.projectId === p.id ? "text-brand-400" : ""} />
- <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
- {conv.projectId === p.id && <Check size={12} className="shrink-0 text-emerald-400" />}
- </button>
- ))}
- </div>
- {conv.projectId && (
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); moveConversationToProject(conv.id, undefined); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
- >
- <Folder size={12} />
- {dict.chat.removeFromProject}
- </button>
- )}
- </>
- )}
- <button
- role="menuitem"
- onClick={(e) => { e.stopPropagation(); handleDelete(conv.id); }}
- className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-400 hover:bg-red-500/15 hover:text-red-300 transition-colors"
- >
- <Trash2 size={12} />
- {dict.chat.deleteConversation}
- </button>
- </div>
- </>
- )}
- </div>
- </div>
- {conversationChips(conv)}
- </div>
  ))
  )}
 
@@ -507,9 +374,9 @@ export default function ChatSidebar({
  <button
  type="button"
  onClick={() => setSidebarView("chats")}
- className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-line-hair px-3 py-2 text-xs font-bold text-[var(--ink-muted)] transition-colors hover:surface-tint-hair-hover hover:text-[var(--ink)]"
+ className="flex h-9 w-full items-center gap-2.5 rounded-xl px-2 text-[13px] font-medium text-[var(--ink-muted)] transition-colors hover:surface-tint-quiet-hover hover:text-[var(--ink)] max-lg:h-11"
  >
- <List size={13} className="shrink-0" />
+ <span className="flex w-5 shrink-0 justify-center"><List size={14} /></span>
  {dict.chat.showAllChats}
  </button>
  )}

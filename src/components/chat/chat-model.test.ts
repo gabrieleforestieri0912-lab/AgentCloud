@@ -3,6 +3,7 @@ import {
   extractCartSlugs,
   extractDisconnectedProviders,
   getConvTitle,
+  hasAutoTitle,
   lastAgentSlugFor,
   stripCartMarkers,
   stripDisconnectedMarkers,
@@ -51,6 +52,15 @@ describe("getConvTitle", () => {
 
   it("ricade sul fallback senza messaggi utente", () => {
     expect(getConvTitle([], "Nuova chat")).toBe("Nuova chat");
+  });
+});
+
+describe("hasAutoTitle", () => {
+  it("distingue il titolo provvisorio da uno generato o scelto a mano", () => {
+    const messages = [msg({ content: "ciao vorrei capire come aumentare le vendite a gennaio" })];
+    expect(hasAutoTitle({ title: "Nuova chat", messages }, "Nuova chat")).toBe(true);
+    expect(hasAutoTitle({ title: getConvTitle(messages, "Nuova chat"), messages }, "Nuova chat")).toBe(true);
+    expect(hasAutoTitle({ title: "Vendite di gennaio", messages }, "Nuova chat")).toBe(false);
   });
 });
 
