@@ -2,6 +2,34 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-22-sub-agents-in-chat",
+    date: "December 22, 2026",
+    isoDate: "2026-12-22",
+    title: "Your Agent Can Now Split Big Tasks Among Sub-Agents",
+    summary:
+      "When a request is large, the agent you are chatting with can hand parts of it to sub-agents that work in parallel, then use what they found to answer you.",
+    tags: ["New"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Your agent can split a big task among sub-agents that work in parallel and bring their findings back into its answer.",
+        tag: "New",
+      },
+      {
+        text: "Follow each sub-agent in the side panel: its task, status, steps, credits and result, on mobile too.",
+        tag: "New",
+      },
+      {
+        text: "Sub-agents ask for your approval before any action that needs it, and Stop halts them all.",
+        tag: "New",
+      },
+      {
+        text: "Each sub-agent is capped at 50 credits, and its usage counts toward your plan like any other run.",
+        tag: "New",
+      },
+    ],
+  },
+  {
     id: "2026-12-21-help-center-competitors-and-customers",
     date: "December 21, 2026",
     isoDate: "2026-12-21",
