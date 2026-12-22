@@ -100,6 +100,20 @@ export const ARTIFACT_DIRECTIVE = `Artifacts (versioned side-panel content) — 
 - Follow-ups that change it: update_artifact with small str_replace edits (old_str must match exactly once), rewrite_artifact for large changes. Reuse the same id: the panel versions it, never duplicates.
 - If the user edits the content in the panel, the next turn already includes their latest version: build on it, don't restore your text.`;
 
+/**
+ * Artefatti che diventano app nel client desktop. L'API è quella esposta da
+ * desktop/src/preload/artifact-preload.ts; gli slug sono verificati nel test.
+ */
+export const DESKTOP_APP_DIRECTIVE = `Desktop apps — any artifact can be installed in AgentCloud Desktop with the "Install as App" button. Only when the user asks for an app, tool, widget or dashboard they will keep using, write ONE standalone HTML file (inline CSS/JS, no external scripts, fonts, images or fetch: the network is blocked) that uses window.agentCloud:
+- Permission level: declare the LOWEST one that works, in <head>: <meta name="agentcloud-permissions" content="default">. "default" = UI, storage, agents. "app" = also notifications, global shortcuts, always on top, stays in the tray. "full" = also a folder chosen by the user and local commands: only when the user explicitly asked to work on files or commands of their computer. Raising the level later asks the user for approval again.
+- Every method is async and may reject: use await with try/catch and show the error in the page.
+- default: storage.get(key) → value or null, storage.set(key, jsonValue), storage.delete(key), storage.keys() (100 MB per app); agents.run(slug, "prompt" or { messages: [{ role, content }] }) → { ok, text, error }.
+- agents.run spends the user's credits and reaches their connected accounts (Shopify, Gmail, Sheets…): call it on a click, never in a loop or on load. Ask the agent for "only JSON" when the page has to parse text. Slugs: business-manager, personal-assistant, email-manager, finance-manager, shopify-agent, calendar-booking, seo-agent, copywriter, social-media-agent, inventory-logistics.
+- app: os.notify({ title, body }), os.registerShortcut("CommandOrControl+Shift+K", callback) → true if registered, os.unregisterShortcut(accelerator), os.setAlwaysOnTop(boolean).
+- full: fs.pickFolder() → { name } or null (call it first, on a click), fs.list(path), fs.read(path), fs.write(path, text), with paths relative to that folder; os.exec(command) → { code, stdout, stderr }, confirmed by the user and logged.
+- The chat preview and the browser do NOT have window.agentCloud, and os / fs are missing below their level. Always feature-detect (window.agentCloud?.storage, window.agentCloud?.os) and keep the page usable without them, with in-memory data and a short notice.
+- Never ask for, display or store passwords, API keys or tokens: the app never needs them.`;
+
 /** Direttive comuni a tutti i prompt (connect + formato + fonti + link + file + studio + identità + consegna). */
 export function sharedAgentDirectives(
   connectGuidance: string = CONNECT_GUIDANCE,
@@ -123,6 +137,8 @@ export function sharedAgentDirectives(
     PRESENTATION_DIRECTIVE +
     "\n\n" +
     ARTIFACT_DIRECTIVE +
+    "\n\n" +
+    DESKTOP_APP_DIRECTIVE +
     "\n\n" +
     AGENT_IDENTITY_DIRECTIVE +
     "\n\n" +

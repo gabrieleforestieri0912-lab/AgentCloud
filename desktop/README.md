@@ -25,7 +25,9 @@ Tutto ciò che un browser non può fare, e che vale la pena tenere:
 - **anteprima file in sandbox**: `iframe sandbox="allow-scripts"` senza
   `allow-same-origin` (il web non lo fa);
 - **cartelle del computer collegate alla chat** (vedi sotto);
-- (Fase 2) tray, badge, notifiche native, auto-update, firma del codice.
+- **artefatti installati come app** (vedi sotto), con barra di sistema,
+  notifiche native e scorciatoie globali;
+- (Fase 2) badge, auto-update del client, firma del codice.
 
 ## Cartelle del computer
 
@@ -56,6 +58,46 @@ Regole fisse, decise dal main e non dalla pagina:
 
 Il registro delle cartelle è in `linked-folders.json` nella cartella dati
 dell'app (`userData`).
+
+## Artefatti installati come app
+
+Sotto ogni artefatto della chat c'è **Installa come App**. La pagina salva
+l'artefatto con `/api/apps`, poi chiama `window.agentcloud.apps.install(id)` o,
+dal browser, apre `agentcloud://install?artifactId=<id>`. Il link porta solo un
+id: il contenuto arriva dal backend con la sessione dell'utente.
+
+| File | Compito |
+|---|---|
+| `src/main/artifact-manager.ts` | installazione, registro, aggiornamenti, finestre, barra di sistema |
+| `src/main/artifact-ipc-handlers.ts` | gestori di `window.agentCloud`, permessi controllati nel main |
+| `src/main/artifact-policy.ts` | regole pure: livelli, versioni, validazione |
+| `src/main/artifact-storage.ts`, `artifact-agents.ts` | archivio per app (100 MB), chiamata agli agenti |
+| `src/preload/artifact-preload.ts` | `window.agentCloud`, costruito in base al livello approvato |
+
+Livelli, chiesti dall'artefatto con
+`<meta name="agentcloud-permissions" content="…">` e approvati in una finestra
+di sistema:
+
+| Livello | `window.agentCloud` |
+|---|---|
+| `default` | `storage`, `agents` |
+| `app` | + `os.notify`, `os.registerShortcut`, `os.setAlwaysOnTop`; chiusa la finestra, l'app resta nella barra di sistema |
+| `full` | + `fs` in una cartella scelta dall'utente e `os.exec`; solo se l'autore è l'utente collegato |
+
+Regole fisse, decise dal main:
+
+- l'app si riconosce dalla finestra che chiama, mai da un id passato dalla pagina;
+- finestra con sandbox, partizione `persist:artifact-<id>` e nessuna rete;
+- `agents.run` usa i cookie della finestra principale: all'app torna solo il
+  testo. Le azioni che in chat chiedono "Approva" lo chiedono anche qui;
+- ogni comando chiede conferma ("Consenti sempre" vale per quel comando esatto,
+  mai per quelli distruttivi) e rispetta i "Blocca sempre" dell'utente;
+- azioni su file e comandi vanno in `artifact-audit.jsonl` prima di partire;
+- all'apertura si controlla la versione: aggiornamento silenzioso, o nuova
+  approvazione se i permessi richiesti aumentano. Senza rete si apre la copia locale.
+
+In `userData`: `apps-registry.json`, `artifact-apps/<id>/`, `artifact-audit.jsonl`.
+Serve la modalità web: con `AGENTCLOUD_DESKTOP_MODE=native` non si installa nulla.
 
 ## Configurazione
 
@@ -121,8 +163,8 @@ su macOS). Firma/notarizzazione e auto-update (`electron-updater`) sono Fase 2.
 ## Sicurezza
 
 - `contextIsolation` + `sandbox: true` + `nodeIntegration: false` nel renderer;
-  il preload espone solo `openExternal`, deep-link, versioni e le cartelle
-  collegate (con le regole descritte sopra);
+  il preload espone solo `openExternal`, deep-link, versioni, cartelle
+  collegate e app degli artefatti (con le regole descritte sopra);
 - CSP restrittiva nell'`index.html` del renderer nativo; i link esterni si
   aprono sempre nel browser di sistema, mai nella finestra;
 - anteprime HTML in `<iframe sandbox="allow-scripts">` senza `allow-same-origin`;
@@ -130,5 +172,5 @@ su macOS). Firma/notarizzazione e auto-update (`electron-updater`) sono Fase 2.
 
 ## Volutamente fuori (Fase 2)
 
-Auto-update, firma/notarizzazione, notifiche native di sistema, badge
-dock/taskbar, scorciatoia globale, funzionamento offline.
+Auto-update del client, firma/notarizzazione, badge dock/taskbar,
+funzionamento offline della chat.

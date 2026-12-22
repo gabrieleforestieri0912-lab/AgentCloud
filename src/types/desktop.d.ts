@@ -155,6 +155,12 @@ export type DesktopTerminalBridge = {
   run: (tool: string, input: Record<string, unknown>, agent?: string, folderId?: string | null) => Promise<string>;
 };
 
+/** Artefatti installati come app: il client chiede i permessi e apre la finestra. */
+export type DesktopAppsBridge = {
+  /** Installa (o apre, se già installata) l'app salvata con /api/apps. */
+  install: (artifactId: string) => Promise<{ ok: boolean }>;
+};
+
 export type DesktopBridge = {
   /** true: la pagina gira dentro l'app desktop. */
   isDesktop: true;
@@ -177,6 +183,8 @@ export type DesktopBridge = {
   permissions?: DesktopPermissionsBridge;
   env?: DesktopEnvBridge;
   mcp?: DesktopMcpBridge;
+  /** App dagli artefatti: dal desktop 0.6. */
+  apps?: DesktopAppsBridge;
   versions: { app: string; electron: string; platform: string };
 };
 

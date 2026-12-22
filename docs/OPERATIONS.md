@@ -364,6 +364,7 @@ Catena principale:
 | 18 | `supabase/schema-skills.sql` → `schema-skills-separation.sql` → `schema-skills-agent-target.sql` | Competenze: tabelle, poi colonne `scope`/`body_md`/`status`/`created_by`, poi `agent_target` |
 | 19 | `supabase/schema-coupon-uses.sql` | Contatore usi dei coupon condiviso tra le istanze (`coupon_uses`, funzioni `consume_coupon`/`release_coupon`). Senza, in produzione il coupon risulta esaurito |
 | 20 | `supabase/schema-credit-ledger.sql` | Registro crediti, in sola lettura per gli utenti (scrive solo il server). `schema-credit-ledger-readonly.sql` serve solo a correggere database creati con la versione precedente; se la tabella non esiste non fa nulla |
+| 21 | `supabase/schema-artifact-apps.sql` | Artefatti installati come app desktop (`artifact_apps`), con versione incrementata dal trigger. Senza, "Installa come App" risponde con un errore |
 
 Moduli aggiuntivi, ognuno con la propria documentazione: waitlist e referral
 (`schema-waitlist*.sql`, `schema-referral-message-bonus.sql`), network

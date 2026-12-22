@@ -14,7 +14,9 @@ import {
  Loader2,
  RefreshCw,
 } from "lucide-react";
+import InstallAppButton from "./InstallAppButton";
 import { useLanguage } from "./LanguageProvider";
+import { isInstallable } from "@/lib/artifact-apps-client";
 import { downloadTextFile } from "@/lib/chat-files-client";
 import {
  MAX_FILE_BYTES,
@@ -61,9 +63,11 @@ export interface FileCardProps {
  /** Riprova: chiede al modello di rigenerare il file interrotto. */
  onRetry?: (record: ChatFileRecord) => void;
  disabled?: boolean;
+ /** Chiave dell'app installabile; assente = niente "Installa come App". */
+ appKey?: string;
 }
 
-function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: FileCardProps) {
+function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey }: FileCardProps) {
  const { dict } = useLanguage();
  const labels = dict.chat.files;
  const [downloaded, setDownloaded] = useState(false);
@@ -194,6 +198,9 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled }: File
  </button>
  )}
  </div>
+ {appKey && !streaming && !incomplete && isInstallable(record) && (
+ <InstallAppButton sourceKey={appKey} record={record} />
+ )}
  </div>
  );
 }

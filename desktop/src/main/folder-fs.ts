@@ -72,7 +72,7 @@ export function normalizeRelPath(raw: unknown): string {
   return value.replace(/^\.\/+/, "").replace(/^\/+/, "").replace(/\/+$/, "");
 }
 
-function isInside(root: string, target: string): boolean {
+export function isInside(root: string, target: string): boolean {
   const rel = relative(root, target);
   return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
 }

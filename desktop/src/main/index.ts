@@ -7,6 +7,8 @@ import { attachTerminalWindow, registerTerminalIpc } from "./terminal";
 import { registerApprovalIpc, setApprovalWindow } from "./approvals";
 import { registerEnvVaultIpc } from "./env-vault";
 import { attachMcpWindow, registerMcpIpc } from "./mcp-local";
+import { handleInstallLink, registerAppScheme, startArtifactApps } from "./artifact-manager";
+import { registerArtifactIpc } from "./artifact-ipc-handlers";
 
 /**
  * Processo main: una finestra, navigazione esterna nel browser di sistema,
@@ -23,6 +25,9 @@ import { attachMcpWindow, registerMcpIpc } from "./mcp-local";
 
 const PROTOCOL = "agentcloud";
 let mainWindow: BrowserWindow | null = null;
+/** Deep link arrivato prima che l'app fosse pronta (avviata dal link stesso). */
+let earlyLink: string | null = null;
+let ready = false;
 
 /** L'URL da caricare: il web app, o null per il renderer nativo. */
 function targetUrl(): string | null {
@@ -48,6 +53,11 @@ function createWindow(): void {
       nodeIntegration: false,
       sandbox: true,
     },
+  });
+
+  // Le app degli artefatti possono restare aperte senza la finestra principale.
+  mainWindow.on("closed", () => {
+    mainWindow = null;
   });
 
   setApprovalWindow(mainWindow);
@@ -88,14 +98,28 @@ function createWindow(): void {
   }
 }
 
-/** Inoltra agentcloud://auth?... al renderer (ritorno OAuth Google). */
+function showMainWindow(): void {
+  if (!mainWindow) return createWindow();
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+}
+
+const deepLinkIn = (argv: string[]) => argv.find((a) => a.startsWith(`${PROTOCOL}://`));
+
+/**
+ * agentcloud://install?artifactId=… installa un artefatto (artifact-manager);
+ * il resto, cioè agentcloud://auth?... (ritorno OAuth), va al renderer.
+ */
 function handleDeepLink(url: string): void {
   if (!url.startsWith(`${PROTOCOL}://`)) return;
-  if (mainWindow) {
-    mainWindow.webContents.send("agentcloud:deep-link", url);
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.focus();
+  if (!ready) {
+    earlyLink = url;
+    return;
   }
+  if (handleInstallLink(url)) return;
+  showMainWindow();
+  mainWindow?.webContents.send("agentcloud:deep-link", url);
 }
 
 const gotLock = app.requestSingleInstanceLock();
@@ -103,8 +127,9 @@ if (!gotLock) {
   app.quit();
 } else {
   app.on("second-instance", (_event, argv) => {
-    const url = argv.find((a) => a.startsWith(`${PROTOCOL}://`));
+    const url = deepLinkIn(argv);
     if (url) handleDeepLink(url);
+    else if (ready) showMainWindow();
   });
   // macOS: protocollo invocato da app già aperto.
   app.on("open-url", (event, url) => {
@@ -112,7 +137,8 @@ if (!gotLock) {
     handleDeepLink(url);
   });
 
-  void app.whenReady().then(() => {
+  registerAppScheme();
+  void app.whenReady().then(async () => {
     // Registra agentcloud:// come protocollo dell'app (login Google).
     if (!app.isDefaultProtocolClient(PROTOCOL)) {
       app.setAsDefaultProtocolClient(PROTOCOL);
@@ -130,10 +156,17 @@ if (!gotLock) {
     registerApprovalIpc(trusted);
     registerEnvVaultIpc(trusted);
     registerMcpIpc(trusted);
+    // Artefatti installati come app: finestre isolate, permessi e barra di sistema.
+    registerArtifactIpc();
+    await startArtifactApps({ webUrl: web, showMainWindow }, trusted).catch((error: unknown) =>
+      console.error("App degli artefatti non disponibili:", error),
+    );
     createWindow();
-    app.on("activate", () => {
-      if (BrowserWindow.getAllWindows().length === 0) createWindow();
-    });
+    ready = true;
+    // Windows e Linux: il link che ha avviato l'app è fra gli argomenti.
+    const link = earlyLink ?? deepLinkIn(process.argv);
+    if (link) handleDeepLink(link);
+    app.on("activate", showMainWindow);
   });
 
   app.on("window-all-closed", () => {

@@ -180,6 +180,8 @@ export type DesktopApi = {
   mcp: DesktopMcpApi;
   /** Una finestra di approvazione è aperta (o chiusa) per un agente ("main" o un sotto-agente). */
   onApproval: (cb: (event: { agent: string; pending: boolean }) => void) => () => void;
+  /** Artefatti installati come app: il main chiede i permessi e apre la finestra. */
+  apps: { install: (artifactId: string) => Promise<{ ok: boolean }> };
   versions: { app: string; electron: string; platform: string };
 };
 
@@ -290,6 +292,9 @@ const api: DesktopApi = {
       ipcRenderer.invoke("agentcloud:terminal:run", tool, input, agent, folderId ?? null) as Promise<string>,
   },
   onApproval: (cb) => listen("agentcloud:approval", cb),
+  apps: {
+    install: (artifactId) => ipcRenderer.invoke("agentcloud:apps:install", artifactId) as Promise<{ ok: boolean }>,
+  },
   versions: {
     app: __APP_VERSION__,
     electron: process.versions.electron ?? "",

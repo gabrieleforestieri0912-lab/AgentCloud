@@ -572,7 +572,17 @@ comprese le modifiche dell'utente.
 - `ARTIFACT_DIRECTIVE` nel prompt stabilisce quando e quando non creare un
   artefatto e vieta di duplicarne il contenuto in chat.
 
-### 4.4 Limiti e sicurezza
+### 4.4 Installa come App (client desktop)
+
+Sotto l'ultima versione di ogni artefatto con anteprima c'è "Installa come App"
+(solo con un account e fuori dalla modalità Ghost). L'artefatto viene salvato in
+`artifact_apps` (`/api/apps`) come documento HTML e installato dal client
+desktop, dal ponte o con `agentcloud://install?artifactId=…`. Le modifiche fatte
+dopo in chat aggiornano la riga e il client le scarica all'apertura. Livelli di
+permesso, isolamento e API `window.agentCloud` sono in `desktop/README.md`;
+`DESKTOP_APP_DIRECTIVE` insegna agli agenti a usarla.
+
+### 4.5 Limiti e sicurezza
 
 - Cap di 2 MB per file, con troncamento e stato incompleto (sezione 3.2).
 - Cap di 100k caratteri per i contenuti inviati nella run.

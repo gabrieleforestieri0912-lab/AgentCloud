@@ -123,11 +123,13 @@ import FileCard from "./FileCard";
 import { type ChatFileChange } from "./ChatFileChanges";
 import PreviewPanel from "./PreviewPanel";
 import {
+ currentVersion,
  mergeFileRecords,
  parseChatFiles,
  replaceFileBlockContent,
  type ChatFileRecord,
 } from "@/lib/chat-files";
+import { isInstallable, updateSavedApp } from "@/lib/artifact-apps-client";
 import {
  createProject,
  projectContextBlock,
@@ -953,6 +955,26 @@ export default function ChatInterface({
  }
  return out.reverse();
  }, [messages, isStreamingActive, filesOfMessage]);
+
+ // Artefatti installati come app desktop: ogni modifica fatta in chat arriva
+ // al server, da cui il client si aggiorna all'apertura. Il contenuto visto
+ // per primo fa solo da riferimento: aprire una vecchia chat non riscrive nulla.
+ const canInstallApps = isAuthenticated && Boolean(activeId) && !activeIsEphemeral;
+ const appContents = useRef(new Map<string, string>());
+ useEffect(() => {
+ if (!canInstallApps || isStreamingActive) return;
+ const done = new Set<string>();
+ for (const { record } of conversationFiles) {
+ const key = `${activeId}:${record.slug}`;
+ // conversationFiles parte dal messaggio più recente: vale la prima occorrenza.
+ if (done.has(key) || !isInstallable(record)) continue;
+ done.add(key);
+ const content = currentVersion(record).content;
+ const seen = appContents.current.get(key);
+ appContents.current.set(key, content);
+ if (seen !== undefined && seen !== content) void updateSavedApp(key, record).catch(() => undefined);
+ }
+ }, [canInstallApps, isStreamingActive, conversationFiles, activeId]);
 
  const latestAssistantFileChanges = useMemo<ChatFileChange[]>(() => {
  let lastUserIndex = -1;
@@ -4401,6 +4423,7 @@ export default function ChatInterface({
  <div ref={contentRef} className="space-y-6 mx-auto max-w-3xl">
  {(
 <MessageList
+  canInstallApps={canInstallApps}
   accountAvatarUrl={accountAvatarUrl}
   accountTooltip={accountTooltip}
   activeId={activeId}
