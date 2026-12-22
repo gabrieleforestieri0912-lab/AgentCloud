@@ -63,7 +63,7 @@ export const BILLING_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "Within the monthly credits, paid plans have two rolling limits shared by all your agents: a 5-hour limit (one eighth of the monthly credits, starting with your first message) and a weekly limit (one quarter of the monthly credits). The ring next to your account in the chat sidebar shows how much of each you have used and when it resets.",
+        text: "Within the monthly credits, paid plans have two rolling limits shared by all your agents: a 5-hour limit (one eighth of the monthly credits, starting with your first message) and a weekly limit (one quarter of the monthly credits). The cloud next to your account in the chat sidebar empties as you use credits: open it to see how many you have left and when they refill.",
       },
       {
         type: "heading",

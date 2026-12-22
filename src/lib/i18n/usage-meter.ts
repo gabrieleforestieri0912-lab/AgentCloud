@@ -1,39 +1,51 @@
 /**
- * Testi del pannello dei limiti accanto all'account nella chat.
+ * Testi del serbatoio dei crediti accanto all'account nella chat.
  * shortcut: solo it/en, le altre lingue ricadono sull'inglese; tradurre insieme a Visitatori e Crea.
  */
 const it = {
-  title: "Limiti di utilizzo del piano",
-  trialTitle: "Prova gratuita",
-  seeAll: "Vedi tutti",
-  session: "Limite di 5 ore",
-  weekly: "Settimanale · tutti gli agenti",
+  left: "Ti restano {count} crediti",
+  empty: "Crediti finiti per ora",
+  unlimited: "Crediti senza limiti",
+  plan: "Piano {name}",
+  subscription: "Il tuo abbonamento",
+  unenforced: "Il tuo account non viene mai bloccato.",
+  session: "In queste 5 ore",
+  weekly: "In questa settimana",
+  amount: "{left} di {limit}",
+  refillsAt: "Ricarica alle {date}",
+  refillsOn: "Ricarica {date}",
+  notStarted: "Le 5 ore partono dal prossimo messaggio",
+  trial: "Prova gratuita",
   trialCredits: "Crediti della prova",
-  resetsAt: "Si azzera alle {date}",
-  resetsOn: "Si azzera {date}",
-  notStarted: "Parte dal prossimo messaggio",
   trialEnds: "Scade il {date}",
   trialEnded: "Prova terminata",
-  unenforced: "Il tuo account non ha limiti: non viene bloccato.",
-  button: "Limiti di utilizzo: {percent}%",
+  trialEndedHint: "Scegli un piano per continuare a scrivere agli agenti.",
+  usage: "Vedi i consumi",
+  plans: "Scegli un piano",
 };
 
 export type UsageMeterCopy = typeof it;
 
 const en: UsageMeterCopy = {
-  title: "Plan usage limits",
-  trialTitle: "Free trial",
-  seeAll: "View all",
-  session: "5-hour limit",
-  weekly: "Weekly · all agents",
+  left: "{count} credits left",
+  empty: "Out of credits for now",
+  unlimited: "Unlimited credits",
+  plan: "{name} plan",
+  subscription: "Your subscription",
+  unenforced: "Your account is never blocked.",
+  session: "In these 5 hours",
+  weekly: "This week",
+  amount: "{left} of {limit}",
+  refillsAt: "Refills at {date}",
+  refillsOn: "Refills {date}",
+  notStarted: "The 5 hours start with your next message",
+  trial: "Free trial",
   trialCredits: "Trial credits",
-  resetsAt: "Resets at {date}",
-  resetsOn: "Resets {date}",
-  notStarted: "Starts with your next message",
   trialEnds: "Ends {date}",
   trialEnded: "Trial ended",
-  unenforced: "Your account has no limits: it is never blocked.",
-  button: "Usage limits: {percent}%",
+  trialEndedHint: "Choose a plan to keep messaging your agents.",
+  usage: "See usage",
+  plans: "Choose a plan",
 };
 
 export function usageMeterCopy(locale: string): UsageMeterCopy {

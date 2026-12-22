@@ -57,8 +57,8 @@ const en: Dictionary = {
     subscriptionExpired: "Your subscription has expired. Renew to continue using the agent.",
     overageCapReached:
       "You've reached the monthly safety cap of {cap} tokens ({multiplier}x your plan allowance). Contact us to raise your limit.",
-    sessionLimitReached: "You've reached your plan's 5-hour limit. It resets in {wait}.",
-    weeklyLimitReached: "You've reached your plan's weekly limit. It resets in {wait}.",
+    sessionLimitReached: "You've used your credits for these 5 hours. They refill in {wait}.",
+    weeklyLimitReached: "You've used your credits for this week. They refill in {wait}.",
     limitExceeded:
       "You've used the {limit} token monthly budget of your plan. Upgrade your plan to continue.",
     invalidEmail: "Invalid email",

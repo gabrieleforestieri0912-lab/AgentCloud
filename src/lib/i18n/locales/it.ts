@@ -58,8 +58,8 @@ const it = {
     subscriptionExpired: "Il tuo abbonamento è scaduto. Rinnova per continuare a usare l'agente.",
     overageCapReached:
       "Hai raggiunto il tetto di sicurezza mensile di {cap} token ({multiplier}x l'allowance del tuo piano). Contattaci per aumentare il limite.",
-    sessionLimitReached: "Hai raggiunto il limite di 5 ore del tuo piano. Si azzera tra {wait}.",
-    weeklyLimitReached: "Hai raggiunto il limite settimanale del tuo piano. Si azzera tra {wait}.",
+    sessionLimitReached: "Hai finito i crediti di queste 5 ore. Si ricaricano tra {wait}.",
+    weeklyLimitReached: "Hai finito i crediti di questa settimana. Si ricaricano tra {wait}.",
     limitExceeded:
       "Hai esaurito il budget mensile di {limit} token del tuo piano. Aggiorna il piano per continuare.",
     invalidEmail: "Email non valida",

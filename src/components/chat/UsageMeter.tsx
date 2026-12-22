@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { TOKENS_PER_CREDIT } from "@/lib/billing/plan-change";
 import type { UsageWindow, UsageWindows } from "@/lib/billing/usage-windows";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 import { usageMeterCopy } from "@/lib/i18n/usage-meter";
@@ -17,38 +17,97 @@ export type UsageLimits = {
   unenforced: boolean;
 };
 
-const RADIUS = 7;
-const LENGTH = 2 * Math.PI * RADIUS;
-const percentOf = (ratio: number) => Math.min(100, Math.floor(ratio * 100));
+/** Crediti rimasti in una finestra: `level` va da 1 (pieno) a 0. */
+type Tank = { left: number; limit: number; level: number };
 
-function LimitRow({ label, detail, ratio }: { label: string; detail: string; ratio: number }) {
-  const percent = percentOf(ratio);
-  const tone = ratio >= 1 ? "bg-red-500" : ratio >= 0.8 ? "bg-amber-500" : "bg-brand-500";
+const tank = (used: number, limit: number): Tank => {
+  const left = Math.max(0, Math.floor(limit - used));
+  return { left, limit, level: limit > 0 ? left / limit : 0 };
+};
+const windowTank = (w: UsageWindow) => tank(w.used / TOKENS_PER_CREDIT, w.limit / TOKENS_PER_CREDIT);
+
+/** Sotto un quinto avvisa, a zero è rosso; altrimenti null = colori del marchio. */
+const alertColor = (level: number) =>
+  level <= 0 ? "var(--color-red-500)" : level <= 0.2 ? "var(--color-amber-500)" : null;
+
+/** Sagoma del logo: la nuvola con la "A" scavata sotto. */
+const LOGO_CLOUD =
+  "M134 178A84 84 0 1 0 122 330L232 186Q254 162 276 186L380 328A84 84 0 1 0 372 168A128 128 0 0 0 134 178Z";
+const TOP = 92;
+const HEIGHT = 246;
+
+/** Il logo come serbatoio: si svuota man mano che si usano crediti. */
+function CloudTank({ level, className }: { level: number; className: string }) {
+  const id = useId();
+  const alert = alertColor(level);
+  return (
+    <svg viewBox="-8 76 512 276" fill="none" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={`${id}g`} x1="0" y1="1" x2="1" y2="0">
+          <stop stopColor={alert ?? "var(--accent-from)"} />
+          <stop offset="1" stopColor={alert ?? "var(--accent-to)"} />
+        </linearGradient>
+        <clipPath id={`${id}c`}>
+          <path d={LOGO_CLOUD} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id}c)`}>
+        <rect
+          x="0"
+          y={TOP + HEIGHT * (1 - level)}
+          width="496"
+          height={HEIGHT * level}
+          fill={`url(#${id}g)`}
+          fillOpacity="0.5"
+          className="transition-[translate] duration-500 ease-out [transform-box:fill-box] starting:translate-y-full motion-reduce:transition-none"
+        />
+      </g>
+      <path d={LOGO_CLOUD} stroke={`url(#${id}g)`} strokeWidth="26" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Riga di una finestra: la traccia con il nodo in punta è quella del logo. */
+function TankRow({ label, amount, detail, level }: { label: string; amount: string; detail: string; level: number }) {
+  const color = alertColor(level) ?? "var(--accent-from)";
+  const percent = Math.round(level * 100);
   return (
     <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-[13px]">
-        <span className="text-[var(--ink)]">{label}</span>
-        <span className="ms-auto text-[var(--ink-muted)]">
-          {detail}
-          <span className="ms-2 tabular-nums">{percent}%</span>
-        </span>
+      <div className="flex items-baseline justify-between gap-3 text-[13px]">
+        <span className="font-semibold text-[var(--ink)]">{label}</span>
+        <span className="tabular-nums text-[var(--ink-quiet)]">{amount}</span>
       </div>
       <div
-        role="progressbar"
+        role="meter"
         aria-label={label}
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="mt-1.5 h-1 overflow-hidden rounded-full surface-tint-soft"
+        aria-valuetext={amount}
+        className="relative my-2 me-2 h-0.5 rounded-full bg-[var(--line-strong)]"
       >
-        <div className={`h-full rounded-full ${tone}`} style={{ width: `${percent}%` }} />
+        <span className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${percent}%`, background: color }} />
+        <span
+          className="absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border-2 bg-[var(--card)]"
+          style={{ insetInlineStart: `${percent}%`, borderColor: color }}
+        />
       </div>
+      <p className="text-xs text-[var(--ink-muted)]">{detail}</p>
     </div>
   );
 }
 
-/** Anello accanto all'account; al clic apre i limiti del piano, come su Claude. */
-export default function UsageMeter({ limits, onOpen }: { limits: UsageLimits | null; onOpen: () => void }) {
+/** Nuvola accanto all'account: quanti crediti restano adesso e quando si ricaricano. */
+export default function UsageMeter({
+  limits,
+  onOpen,
+  sidebarWidth,
+}: {
+  limits: UsageLimits | null;
+  onOpen: () => void;
+  /** Solo desktop: il pannello si apre di fianco alla sidebar, come il menu account. */
+  sidebarWidth?: number;
+}) {
   const { locale } = useLanguage();
   const copy = usageMeterCopy(locale);
   const [open, setOpen] = useState(false);
@@ -65,24 +124,65 @@ export default function UsageMeter({ limits, onOpen }: { limits: UsageLimits | n
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // Ospiti: nessun account, nessun limite da mostrare qui.
+  // Ospiti: nessun account, nessun credito da mostrare qui.
   if (!limits || (!limits.windows && !limits.trial && !limits.unenforced)) return null;
   const { windows, trial, unenforced } = limits;
 
-  const ratio = windows
-    ? Math.max(windows.session.ratio, windows.weekly.ratio)
-    : trial
-      ? trial.used / trial.limit
-      : 0;
-  const label = copy.button.replace("{percent}", String(percentOf(ratio)));
-  const tone = ratio >= 1 ? "text-red-500" : ratio >= 0.8 ? "text-amber-500" : "text-brand-500";
-
-  const format = (template: string, iso: string, options: Intl.DateTimeFormatOptions) =>
-    template.replace("{date}", new Date(iso).toLocaleString(DATE_LOCALES[locale], options));
-  const resetText = (window: UsageWindow, template: string, options: Intl.DateTimeFormatOptions) =>
-    window.resetAt ? format(template, window.resetAt, options) : copy.notStarted;
+  const dateLocale = DATE_LOCALES[locale];
+  const number = (value: number) => Math.floor(value).toLocaleString(dateLocale);
+  const date = (template: string, iso: string, options: Intl.DateTimeFormatOptions) =>
+    template.replace("{date}", new Date(iso).toLocaleString(dateLocale, options));
+  const amount = (t: Tank) => copy.amount.replace("{left}", number(t.left)).replace("{limit}", number(t.limit));
   const time = { hour: "2-digit", minute: "2-digit" } as const;
-  const title = trial ? copy.trialTitle : windows?.planName ? `${copy.title} · ${windows.planName}` : copy.title;
+
+  const rows: { label: string; detail: string; tank: Tank }[] = [];
+  if (windows) {
+    const { session, weekly } = windows;
+    rows.push(
+      {
+        label: copy.session,
+        tank: windowTank(session),
+        detail: session.resetAt ? date(copy.refillsAt, session.resetAt, time) : copy.notStarted,
+      },
+      {
+        label: copy.weekly,
+        tank: windowTank(weekly),
+        detail: weekly.resetAt ? date(copy.refillsOn, weekly.resetAt, { weekday: "long", ...time }) : "",
+      },
+    );
+  } else if (trial && !trial.expired) {
+    rows.push({
+      label: copy.trialCredits,
+      tank: tank(trial.used, trial.limit),
+      detail: date(copy.trialEnds, trial.endsAt, { day: "numeric", month: "long" }),
+    });
+  }
+  // Conta la finestra che finisce prima: a parità di crediti, quella che si ricarica più tardi.
+  const current = rows.reduce<(typeof rows)[number] | null>(
+    (min, row) => (min && min.tank.left < row.tank.left ? min : row),
+    null,
+  );
+
+  const ended = Boolean(trial?.expired);
+  const level = current ? current.tank.level : ended ? 0 : 1;
+  const headline = ended
+    ? copy.trialEnded
+    : !current
+      ? copy.unlimited
+      : current.tank.left > 0
+        ? copy.left.replace("{count}", number(current.tank.left))
+        : copy.empty;
+  const subline = ended
+    ? copy.trialEndedHint
+    : unenforced
+      ? copy.unenforced
+      : current && current.tank.left <= 0
+        ? current.detail
+        : windows
+          ? windows.planName
+            ? copy.plan.replace("{name}", windows.planName)
+            : copy.subscription
+          : copy.trial;
 
   return (
     <>
@@ -93,28 +193,13 @@ export default function UsageMeter({ limits, onOpen }: { limits: UsageLimits | n
           if (!open) onOpen();
           setOpen(!open);
         }}
-        aria-label={label}
+        aria-label={headline}
         aria-expanded={open}
         aria-haspopup="dialog"
-        title={label}
-        className={`touch-target flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover ${open ? "surface-tint-soft" : ""}`}
+        title={headline}
+        className={`touch-target flex h-9 w-10 shrink-0 items-center justify-center rounded-xl transition-colors hover:surface-tint-muted-hover ${open ? "surface-tint-muted" : ""}`}
       >
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" className={tone}>
-          <circle cx="9" cy="9" r={RADIUS} fill="none" stroke="var(--ink-faint)" strokeOpacity="0.4" strokeWidth="2" />
-          {ratio > 0 && (
-            <circle
-              cx="9"
-              cy="9"
-              r={RADIUS}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeDasharray={`${Math.min(1, ratio) * LENGTH} ${LENGTH}`}
-              transform="rotate(-90 9 9)"
-            />
-          )}
-        </svg>
+        <CloudTank level={level} className="w-6" />
       </button>
       {open &&
         createPortal(
@@ -122,42 +207,36 @@ export default function UsageMeter({ limits, onOpen }: { limits: UsageLimits | n
             <div className="fixed inset-0 z-header" onClick={() => setOpen(false)} />
             <div
               role="dialog"
-              aria-label={title}
-              className="menu-panel fixed bottom-[68px] start-2 z-modal w-[380px] max-w-[calc(100vw-1rem)] space-y-4 p-4"
+              aria-label={headline}
+              style={sidebarWidth ? { insetInlineStart: sidebarWidth + 12 } : undefined}
+              className="o3d-panel fixed bottom-4 z-modal w-[310px] rounded-3xl border p-5 max-lg:inset-x-4 max-lg:bottom-24 max-lg:w-auto"
             >
-              <div className="flex items-center justify-between gap-3 text-[13px]">
-                <span className="text-[var(--ink-muted)]">{title}</span>
-                <Link href="/dashboard" className="flex shrink-0 items-center gap-1 text-[var(--ink)] hover:underline">
-                  {copy.seeAll}
-                  <ArrowRight size={14} aria-hidden="true" className="rtl:rotate-180" />
-                </Link>
+              <div className="flex items-center gap-4">
+                <CloudTank level={level} className="w-16 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-base font-bold leading-snug text-[var(--ink)]">{headline}</p>
+                  <p className="mt-0.5 text-[13px] text-[var(--ink-muted)]">{subline}</p>
+                </div>
               </div>
-              {windows && (
-                <>
-                  <LimitRow
-                    label={copy.session}
-                    detail={resetText(windows.session, copy.resetsAt, time)}
-                    ratio={windows.session.ratio}
-                  />
-                  <LimitRow
-                    label={copy.weekly}
-                    detail={resetText(windows.weekly, copy.resetsOn, { weekday: "short", ...time })}
-                    ratio={windows.weekly.ratio}
-                  />
-                </>
+              {rows.length > 0 && (
+                <div className="mt-5 space-y-4">
+                  {rows.map((row) => (
+                    <TankRow
+                      key={row.label}
+                      label={row.label}
+                      amount={amount(row.tank)}
+                      detail={row.detail}
+                      level={row.tank.level}
+                    />
+                  ))}
+                </div>
               )}
-              {trial && (
-                <LimitRow
-                  label={copy.trialCredits}
-                  detail={
-                    trial.expired
-                      ? copy.trialEnded
-                      : format(copy.trialEnds, trial.endsAt, { day: "numeric", month: "short" })
-                  }
-                  ratio={trial.used / trial.limit}
-                />
-              )}
-              {unenforced && <p className="text-[12px] text-[var(--ink-muted)]">{copy.unenforced}</p>}
+              <Link
+                href={ended ? "/plans" : "/dashboard/costs"}
+                className="mt-5 flex h-10 items-center justify-center rounded-xl surface-tint text-[13px] font-semibold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+              >
+                {ended ? copy.plans : copy.usage}
+              </Link>
             </div>
           </>,
           document.body,

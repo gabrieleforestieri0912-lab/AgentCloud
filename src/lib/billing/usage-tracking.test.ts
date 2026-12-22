@@ -64,14 +64,14 @@ describe("limiti di 5 ore e settimanale", () => {
     runs = [run(1.5, 60), run(1, 40, "assistant")];
     for (const check of [await assertRunAllowed("u", "a", "it"), await assertPrimaryPoolAllowed("u", "it")]) {
       expect(check).toMatchObject({ allowed: false, status: 429, code: "WINDOW_LIMIT_REACHED" });
-      expect(check).toHaveProperty("message", expect.stringMatching(/limite di 5 ore .* tra 4 ore\.$/));
+      expect(check).toHaveProperty("message", expect.stringMatching(/queste 5 ore\. Si ricaricano tra 4 ore\.$/));
     }
   });
 
   it("settimana piena anche con le 5 ore libere", async () => {
     runs = [run(40, 100), run(20, 100)];
     const check = await assertRunAllowed("u", "a", "it");
-    expect(check).toHaveProperty("message", expect.stringContaining("limite settimanale"));
+    expect(check).toHaveProperty("message", expect.stringContaining("questa settimana"));
   });
 
   it("la demo della home e gli admin non contano", async () => {

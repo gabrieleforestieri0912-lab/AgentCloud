@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Menu dei comandi "/" sopra la casella della chat.
+ * Menu "/" sopra la casella della chat: comandi, skill dell'utente e plugin.
  *
  * `useSlashCommands` legge l'input, calcola le voci e intercetta i tasti
  * (frecce, Invio, Tab, Esc) solo quando il menu è aperto; il componente
@@ -10,8 +10,8 @@
  * risposta.
  */
 
-import { useMemo, useState } from "react";
-import { Bot, CalendarClock, Brain, CheckSquare, Minimize2, Plug, Square } from "lucide-react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Blocks, Bot, CalendarClock, Brain, CheckSquare, Minimize2, Plug, Sparkles, Square } from "lucide-react";
 import type { ChatToolsCopy, SlashCommandId } from "@/lib/i18n/chat-tools";
 import {
   filterSlashCommands,
@@ -19,6 +19,7 @@ import {
   slashCommands,
   type SlashCommand,
 } from "./slash-commands";
+import { useSkillCatalog } from "./useSkillCatalog";
 
 const ICONS: Record<SlashCommandId, React.ReactNode> = {
   plan: <CalendarClock size={15} />,
@@ -30,12 +31,20 @@ const ICONS: Record<SlashCommandId, React.ReactNode> = {
   stop: <Square size={13} />,
 };
 
+const NAMED_ICONS = {
+  agent: <Bot size={15} />,
+  skill: <Sparkles size={15} />,
+  plugin: <Blocks size={15} />,
+};
+
 type MenuItem =
   | { kind: "command"; command: SlashCommand }
   /** Agente proposto da /agente: slug "" = assistente generale. */
   | { kind: "agent"; slug: string; name: string }
   /** Comando completo con argomento, pronto da eseguire. */
-  | { kind: "run"; command: SlashCommand; arg: string };
+  | { kind: "run"; command: SlashCommand; arg: string }
+  | { kind: "skill"; slug: string; name: string }
+  | { kind: "plugin"; slug: string; name: string };
 
 type Options = {
   input: string;
@@ -43,11 +52,14 @@ type Options = {
   copy: ChatToolsCopy["slash"];
   agents: { slug: string; name: string }[];
   onRun: (id: SlashCommandId, arg: string) => void;
+  onUseSkill: (name: string) => void;
+  onOpenPlugin: (slug: string) => void;
 };
 
-export function useSlashCommands({ input, setInput, copy, agents, onRun }: Options) {
+export function useSlashCommands({ input, setInput, copy, agents, onRun, onUseSkill, onOpenPlugin }: Options) {
   const commands = useMemo(() => slashCommands(copy), [copy]);
   const state = useMemo(() => readSlashInput(input, commands), [input, commands]);
+  const { skills, plugins } = useSkillCatalog(state.kind === "name");
   const [highlight, setHighlight] = useState(0);
   // Esc chiude il menu per il testo attuale; riapre appena il testo cambia.
   const [dismissedFor, setDismissedFor] = useState<string | null>(null);
@@ -60,7 +72,13 @@ export function useSlashCommands({ input, setInput, copy, agents, onRun }: Optio
 
   const items: MenuItem[] = useMemo(() => {
     if (state.kind === "name") {
-      return filterSlashCommands(state.query, commands).map((command) => ({ kind: "command" as const, command }));
+      const matches = (e: { slug: string; name: string }) =>
+        e.name.toLowerCase().includes(state.query) || e.slug.includes(state.query);
+      return [
+        ...filterSlashCommands(state.query, commands).map((command) => ({ kind: "command" as const, command })),
+        ...(skills ?? []).filter(matches).map((s) => ({ kind: "skill" as const, ...s })),
+        ...(plugins ?? []).filter(matches).map((p) => ({ kind: "plugin" as const, ...p })),
+      ];
     }
     if (state.kind === "arg") {
       if (state.command.id === "agent") {
@@ -74,7 +92,7 @@ export function useSlashCommands({ input, setInput, copy, agents, onRun }: Optio
       return [{ kind: "run" as const, command: state.command, arg: state.arg }];
     }
     return [];
-  }, [state, commands, agents, copy.generalAssistant]);
+  }, [state, commands, agents, copy.generalAssistant, skills, plugins]);
 
   const open = state.kind !== "none" && dismissedFor !== input;
   const active = Math.min(highlight, Math.max(0, items.length - 1));
@@ -83,6 +101,15 @@ export function useSlashCommands({ input, setInput, copy, agents, onRun }: Optio
     if (item.kind === "agent") {
       setInput("");
       onRun("agent", item.slug);
+      return;
+    }
+    if (item.kind === "skill") {
+      onUseSkill(item.name);
+      return;
+    }
+    if (item.kind === "plugin") {
+      setInput("");
+      onOpenPlugin(item.slug);
       return;
     }
     if (item.kind === "run") {
@@ -133,39 +160,60 @@ export function useSlashCommands({ input, setInput, copy, agents, onRun }: Optio
 export default function SlashCommandMenu({
   menu,
   copy,
+  skillsLabel,
+  pluginsLabel,
 }: {
   menu: ReturnType<typeof useSlashCommands>;
   copy: ChatToolsCopy["slash"];
+  skillsLabel: string;
+  pluginsLabel: string;
 }) {
+  const activeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: "nearest" });
+  }, [menu.active]);
   if (!menu.open) return null;
+  const headings = {
+    command: copy.title,
+    run: copy.title,
+    agent: copy.pickAgent,
+    skill: skillsLabel,
+    plugin: pluginsLabel,
+  };
   return (
     <div className="absolute inset-x-0 bottom-full z-header mb-2" role="listbox" aria-label={copy.title}>
       <div className="menu-panel overflow-hidden py-1">
-        <p className="px-3 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
-          {menu.items[0]?.kind === "agent" ? copy.pickAgent : copy.title}
-        </p>
+        <div className="max-h-[min(22rem,32dvh)] overflow-y-auto">
         {menu.isEmpty && <p className="px-3 py-2 text-[13px] text-[var(--ink-muted)]">{copy.noMatches}</p>}
         {menu.items.map((item, index) => {
           const selected = index === menu.active;
-          const key = item.kind === "agent" ? `agent-${item.slug}` : `${item.kind}-${item.command.id}`;
+          const named = "name" in item;
+          const key = `${item.kind}-${named ? item.slug : item.command.id}`;
           return (
+            <Fragment key={key}>
+            {item.kind !== menu.items[index - 1]?.kind && (
+              <p className="px-3 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
+                {headings[item.kind]}
+              </p>
+            )}
             <button
-              key={key}
+              ref={selected ? activeRef : undefined}
               type="button"
               role="option"
               aria-selected={selected}
               // mousedown: il click non deve togliere il focus all'input.
               onMouseDown={(e) => e.preventDefault()}
-              onMouseEnter={() => menu.setHighlight(index)}
+              // mousemove: lo scorrimento da tastiera non deve spostare la scelta.
+              onMouseMove={() => menu.setHighlight(index)}
               onClick={() => menu.choose(item)}
               className={`flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] transition-colors ${
                 selected ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-emphasis)]"
               }`}
             >
               <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
-                {item.kind === "agent" ? <Bot size={15} /> : ICONS[item.command.id]}
+                {named ? NAMED_ICONS[item.kind] : ICONS[item.command.id]}
               </span>
-              {item.kind === "agent" ? (
+              {named ? (
                 <span className="min-w-0 flex-1 truncate font-semibold">{item.name}</span>
               ) : (
                 <>
@@ -180,8 +228,10 @@ export default function SlashCommandMenu({
                 </>
               )}
             </button>
+            </Fragment>
           );
         })}
+        </div>
         <p className="border-t border-line px-3 pb-1 pt-1.5 text-[11px] text-[var(--ink-faint)]">{copy.hint}</p>
       </div>
     </div>

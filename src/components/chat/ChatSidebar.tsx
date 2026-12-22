@@ -561,7 +561,11 @@ export default function ChatSidebar({
  onOpenSettings={() => setSettingsOpen(true)}
  />
  </div>
- <UsageMeter limits={usageLimits} onOpen={refreshUsageLimits} />
+ <UsageMeter
+ limits={usageLimits}
+ onOpen={refreshUsageLimits}
+ sidebarWidth={sidebarResize.isDesktop ? sidebarResize.width : undefined}
+ />
  </div>
  </aside>
  {/* Maniglia di ridimensionamento: si trascina il bordo destro (solo

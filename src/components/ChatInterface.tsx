@@ -1369,6 +1369,8 @@ export default function ChatInterface({
  copy: toolsCopy.slash,
  agents: effectiveAvailableAgents,
  onRun: runSlashCommand,
+ onUseSkill: (name) => handleInputChange(plusLabels.useSkill.replace("{name}", name)),
+ onOpenPlugin: (slug) => window.location.assign(`/plugins/${slug}`),
  });
 
  // Catalogo localizzato per slug: serve agli avatar dei messaggi, alla pill
@@ -3761,10 +3763,14 @@ export default function ChatInterface({
   onAutomate={(choice) => openAutomation(choice)}
   canAutomateChat={messages.some((m) => m.role === "user")}
   compact={messages.length > 0}
-  commandsLabel={toolsCopy.slash.title}
   aboveInput={
   <>
-  <SlashCommandMenu menu={slash} copy={toolsCopy.slash} />
+  <SlashCommandMenu
+  menu={slash}
+  copy={toolsCopy.slash}
+  skillsLabel={plusLabels.skills}
+  pluginsLabel={plusLabels.plugins}
+  />
   {slashNotice && !slash.open && (
   <p role="status" className="absolute inset-x-0 bottom-full mb-2 text-center text-xs text-[var(--ink-muted)]">
   <span className="inline-block rounded-full border border-line surface-raised px-3 py-1">{slashNotice}</span>
