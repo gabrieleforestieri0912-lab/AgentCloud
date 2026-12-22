@@ -42,6 +42,7 @@ import type { GithubRepoLink } from "@/lib/github-repos";
 import { cleanBranchName, parseGithubRepoInput } from "@/lib/github-repos";
 import type { LinkedFolder } from "@/lib/local-folders";
 import { CHAT_ATTACH_ACCEPT } from "@/lib/chat-attachments";
+import { useSkillCatalog } from "./chat/useSkillCatalog";
 import ChatAttachPopup, { type AttachPopupLabels, type RecentAttachFile } from "./ChatAttachPopup";
 
 export type PlusMenuLabels = {
@@ -123,8 +124,6 @@ export type PlusMenuItem = | {
  items: PlusMenuItem[];
  };
 
-type SkillSummary = { slug: string; name: string };
-type PluginSummary = { slug: string; name: string };
 type ConnectorSummary = { provider: string; label: string };
 
 /** Cosa automatizzare, scelto dal ramo "Automatizza" del menu. */
@@ -339,8 +338,7 @@ export default function ChatPlusMenu({
  // Il popup allegati sostituisce il menu dentro lo stesso contenitore.
  const [attachOpen, setAttachOpen] = useState(false);
  const [notice, setNotice] = useState<string | null>(null);
- const [skills, setSkills] = useState<SkillSummary[] | null>(null);
- const [plugins, setPlugins] = useState<PluginSummary[] | null>(null);
+ const { skills, plugins } = useSkillCatalog(open);
  const [connectors, setConnectors] = useState<ConnectorSummary[] | null>(null);
  const [repoInput, setRepoInput] = useState("");
  const [repoFormOpen, setRepoFormOpen] = useState(false);
@@ -407,22 +405,6 @@ export default function ChatPlusMenu({
  // Dati caricati pigramente: solo quando il ramo del menu viene aperto.
  useEffect(() => {
  if (!open) return;
- if (skills === null) {
- fetch("/api/skills?owner=user")
- .then((r) => (r.ok ? r.json() : { skills: [] }))
- .then((data: { skills?: { slug: string; name: string }[] }) =>
- setSkills((data.skills ?? []).slice(0, 20).map((s) => ({ slug: s.slug, name: s.name }))),
- )
- .catch(() => setSkills([]));
- }
- if (plugins === null) {
- fetch("/api/plugins")
- .then((r) => (r.ok ? r.json() : { plugins: [] }))
- .then((data: { plugins?: { slug: string; name: string }[] }) =>
- setPlugins((data.plugins ?? []).slice(0, 20).map((p) => ({ slug: p.slug, name: p.name }))),
- )
- .catch(() => setPlugins([]));
- }
  if (connectors === null) {
  fetch("/api/integrations/status")
  .then((r) => (r.ok ? r.json() : { providers: [] }))
@@ -438,7 +420,7 @@ export default function ChatPlusMenu({
  )
  .catch(() => setConnectors([]));
  }
- }, [open, skills, plugins, connectors]);
+ }, [open, connectors]);
 
  const handleScreenshot = useCallback(async () => {
  try {

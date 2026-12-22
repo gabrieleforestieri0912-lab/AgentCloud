@@ -22,7 +22,6 @@ import {
  Plus,
  PanelLeftOpen,
  Menu,
- Folder,
  Bot,
  ArrowDown,
  Pin,
@@ -84,7 +83,6 @@ import AgentSubscribeCard from "./AgentSubscribeCard";
 import TypingDots from "./TypingDots";
 import { avatarThumbnail } from "@/lib/avatar";
 import type { AccountIdentity } from "@/lib/account-identity";
-import AgentIcon from "./AgentIcon";
 import { AGENTS, localizeAgent, type Agent } from "@/lib/agents";
 import {
  HERO_CONVERSATION_STORAGE_KEY,
@@ -123,11 +121,13 @@ import FileCard from "./FileCard";
 import { type ChatFileChange } from "./ChatFileChanges";
 import PreviewPanel from "./PreviewPanel";
 import {
+ currentVersion,
  mergeFileRecords,
  parseChatFiles,
  replaceFileBlockContent,
  type ChatFileRecord,
 } from "@/lib/chat-files";
+import { isInstallable, updateSavedApp } from "@/lib/artifact-apps-client";
 import {
  createProject,
  projectContextBlock,
@@ -159,7 +159,7 @@ import {
  formatTime,
  generateId,
  getConvTitle,
- lastAgentSlugFor,
+ hasAutoTitle,
  type LocalConversation,
  type LocalMessage,
 } from "./chat/chat-model";
@@ -198,6 +198,7 @@ import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { ContextRing } from "./chat/ContextMeter";
+import type { UsageLimits } from "./chat/UsageMeter";
 import {
  apiView,
  compactionPlan,
@@ -674,6 +675,8 @@ export default function ChatInterface({
  inviteCode: string | null;
  };
  const [dailyLimit, setDailyLimit] = useState<DailyLimitInfo | null>(null);
+ // Limiti mostrati accanto all'account nella sidebar.
+ const [usageLimits, setUsageLimits] = useState<UsageLimits | null>(null);
  // Bump per ricaricare il contatore dopo ogni risposta completata.
  const [limitTick, setLimitTick] = useState(0);
  const limitSlug = selectedAgentSlugs.length === 1 && selectedAgentSlugs[0] ? selectedAgentSlugs[0] : null;
@@ -718,6 +721,11 @@ export default function ChatInterface({
  .then((r) => (r.ok ? r.json() : null))
  .then((data) => {
  if (cancelled || !data) return;
+ setUsageLimits({
+ windows: data.windows ?? null,
+ trial: data.trial ? { used: data.used, limit: data.limit, endsAt: data.trial.endsAt, expired: Boolean(data.trial.expired) } : null,
+ unenforced: Boolean(data.unenforced),
+ });
  if (data.unlimited) {
  // Abbonato: nessun limite di messaggi, ma c'è il budget di token.
  const p = data.pool;
@@ -963,6 +971,26 @@ export default function ChatInterface({
  }
  return out.reverse();
  }, [messages, isStreamingActive, filesOfMessage]);
+
+ // Artefatti installati come app desktop: ogni modifica fatta in chat arriva
+ // al server, da cui il client si aggiorna all'apertura. Il contenuto visto
+ // per primo fa solo da riferimento: aprire una vecchia chat non riscrive nulla.
+ const canInstallApps = isAuthenticated && Boolean(activeId) && !activeIsEphemeral;
+ const appContents = useRef(new Map<string, string>());
+ useEffect(() => {
+ if (!canInstallApps || isStreamingActive) return;
+ const done = new Set<string>();
+ for (const { record } of conversationFiles) {
+ const key = `${activeId}:${record.slug}`;
+ // conversationFiles parte dal messaggio più recente: vale la prima occorrenza.
+ if (done.has(key) || !isInstallable(record)) continue;
+ done.add(key);
+ const content = currentVersion(record).content;
+ const seen = appContents.current.get(key);
+ appContents.current.set(key, content);
+ if (seen !== undefined && seen !== content) void updateSavedApp(key, record).catch(() => undefined);
+ }
+ }, [canInstallApps, isStreamingActive, conversationFiles, activeId]);
 
  const latestAssistantFileChanges = useMemo<ChatFileChange[]>(() => {
  let lastUserIndex = -1;
@@ -1349,6 +1377,8 @@ export default function ChatInterface({
  copy: toolsCopy.slash,
  agents: effectiveAvailableAgents,
  onRun: runSlashCommand,
+ onUseSkill: (name) => handleInputChange(plusLabels.useSkill.replace("{name}", name)),
+ onOpenPlugin: (slug) => window.location.assign(`/plugins/${slug}`),
  });
 
  // Catalogo localizzato per slug: serve agli avatar dei messaggi, alla pill
@@ -1462,6 +1492,34 @@ export default function ChatInterface({
  .sort((a, b) => Number(!!b.c.pinned) - Number(!!a.c.pinned) || a.i - b.i)
  .map(({ c }) => c);
  }, [conversations, showArchived, selectedProjectId]);
+
+ // Titolo dell'argomento al posto del primo messaggio copiato: si chiede una volta
+ // per conversazione, comprese quelle vecchie che si vedono nella sidebar.
+ const titledRef = useRef<Set<string>>(new Set());
+ useEffect(() => {
+ if (!isAuthenticated) return;
+ for (const conv of visibleConversations.slice(0, SIDEBAR_CONV_LIMIT)) {
+ const { id } = conv;
+ const message = conv.messages.find((m) => m.role === "user")?.content.trim();
+ if (!message || conv.ephemeral || titledRef.current.has(id) || !hasAutoTitle(conv, dict.chat.newChat)) continue;
+ titledRef.current.add(id);
+ void fetch("/api/chat/title", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({ message: message.slice(0, 2000) }),
+ })
+ .then((r) => (r.ok ? r.json() : null))
+ .then((data: { title?: string } | null) => {
+ const title = data?.title;
+ if (!title) return;
+ // Nel frattempo l'utente può averla rinominata: vince il suo nome.
+ setConversations((prev) =>
+ prev.map((c) => (c.id === id && hasAutoTitle(c, dict.chat.newChat) ? { ...c, title } : c)),
+ );
+ })
+ .catch(() => {});
+ }
+ }, [visibleConversations, isAuthenticated, dict.chat.newChat]);
 
  /** Elenco della vista "Chat e attivita": tutte le chat non eliminate,
   *  filtrate per stato/filtro attivo e per ricerca sul titolo, con le
@@ -2890,12 +2948,13 @@ export default function ChatInterface({
  ? {
  ...c,
  messages: [...c.messages, userMsg],
- // Modalità Ghost: nessuna generazione automatica del titolo (non
- // deve "indovinare" il contenuto della chat). Le chat normali
- // prendono il titolo dal primo messaggio.
+ // Provvisorio: il titolo vero arriva dall'effect di /api/chat/title. Un nome
+ // scelto a mano non si tocca, e una chat Ghost non deve rivelare di cosa parla.
  title: c.ephemeral
  ? dict.chat.ghost.title
- : getConvTitle([...c.messages, userMsg], dict.chat.newChat),
+ : hasAutoTitle(c, dict.chat.newChat)
+ ? getConvTitle([...c.messages, userMsg], dict.chat.newChat)
+ : c.title,
  }
  : c,
  ),
@@ -3766,10 +3825,14 @@ export default function ChatInterface({
   onAutomate={(choice) => openAutomation(choice)}
   canAutomateChat={messages.some((m) => m.role === "user")}
   compact={messages.length > 0}
-  commandsLabel={toolsCopy.slash.title}
   aboveInput={
   <>
-  <SlashCommandMenu menu={slash} copy={toolsCopy.slash} />
+  <SlashCommandMenu
+  menu={slash}
+  copy={toolsCopy.slash}
+  skillsLabel={plusLabels.skills}
+  pluginsLabel={plusLabels.plugins}
+  />
   {slashNotice && !slash.open && (
   <p role="status" className="absolute inset-x-0 bottom-full mb-2 text-center text-xs text-[var(--ink-muted)]">
   <span className="inline-block rounded-full border border-line surface-raised px-3 py-1">{slashNotice}</span>
@@ -3835,37 +3898,6 @@ export default function ChatInterface({
  * chat ne appartiene a uno) e un solo chip con l'ultimo agente usato. Prima
  * veniva mappato `conv.agentSlugs` per intero e una chat che aveva usato
  * più agenti si riempiva di pill tutte insieme. */
- function conversationChips(conv: LocalConversation) {
- const slug = lastAgentSlugFor(conv);
- const proj = conv.projectId ? projects.find((p) => p.id === conv.projectId) : undefined;
- if (!proj && !slug) return null;
- const ag = slug ? agentsBySlug.get(slug) : undefined;
- return (
- <div className="ms-7 flex flex-wrap gap-1">
- {proj && (
- <span className="inline-flex items-center gap-1 rounded-full surface-tint-muted px-2 py-0.5 text-[10px] font-bold text-[var(--ink-quiet)]">
- <Folder size={8} />
- {proj.name}
- </span>
- )}
- {slug && (
- <span
- className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-[var(--ink)] ${
- ag?.accent ?? "bg-brand-500/10 text-brand-300"
- }`}
- >
- {ag ? (
- <AgentIcon icon={ag.icon} brand={ag.brand} size={10} className="text-[var(--ink)]" />
- ) : (
- <Bot size={8} />
- )}
- {ag?.name ?? slug}
- </span>
- )}
- </div>
- );
- }
-
  return (
  // data-streaming: stato di generazione della chat attiva, usato dagli E2E
  // per attendere la fine dello stream senza dipendere dal testo localizzato.
@@ -3925,7 +3957,7 @@ export default function ChatInterface({
   accountTooltip={accountTooltip}
   activeId={activeId}
   confirmRename={confirmRename}
-  conversationChips={conversationChips}
+  agentsBySlug={agentsBySlug}
   conversationFiles={conversationFiles}
   conversationMenuId={conversationMenuId}
   conversations={conversations}
@@ -3966,6 +3998,8 @@ export default function ChatInterface({
   switchConversation={switchConversation}
   toggleConversationPin={toggleConversationPin}
   visibleConversations={visibleConversations}
+  usageLimits={usageLimits}
+  refreshUsageLimits={() => setLimitTick((n) => n + 1)}
  />
 
  <div className="relative flex flex-1 flex-col min-w-0 overflow-hidden">
@@ -4436,6 +4470,7 @@ export default function ChatInterface({
  <div ref={contentRef} className="space-y-6 mx-auto max-w-3xl">
  {(
 <MessageList
+  canInstallApps={canInstallApps}
   accountAvatarUrl={accountAvatarUrl}
   accountTooltip={accountTooltip}
   activeId={activeId}

@@ -58,6 +58,8 @@ const de: Dictionary = {
     subscriptionExpired: "Dein Abonnement ist abgelaufen. Verlängere es, um den Agenten weiter zu nutzen.",
     overageCapReached:
       "Du hast das monatliche Sicherheitslimit von {cap} Tokens ({multiplier}x dein Kontingent) erreicht. Kontaktiere uns zur Erhöhung.",
+    sessionLimitReached: "Du hast das 5-Stunden-Limit deines Plans erreicht. Zurückgesetzt wird es in: {wait}.",
+    weeklyLimitReached: "Du hast das Wochenlimit deines Plans erreicht. Zurückgesetzt wird es in: {wait}.",
     limitExceeded:
       "Du hast das monatliche Budget von {limit} Tokens deines Plans verbraucht. Upgrade deinen Plan.",
     invalidEmail: "Ungültige E-Mail",

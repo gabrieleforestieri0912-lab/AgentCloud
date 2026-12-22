@@ -41,6 +41,14 @@
   "build": {
     "appId": "agency.agentcloud.desktop",
     "productName": "AgentCloud",
+    "protocols": [
+      {
+        "name": "AgentCloud",
+        "schemes": [
+          "agentcloud"
+        ]
+      }
+    ],
     "files": [
       "out/**/*",
       "package.json"

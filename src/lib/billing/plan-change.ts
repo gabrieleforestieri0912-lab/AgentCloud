@@ -8,6 +8,7 @@
  * crearne un secondo: qui si riconosce il piano attuale e si decide il cambio.
  */
 
+import { isActiveSubscriptionRow } from "@/lib/sandbox/access";
 import { PLANS, type Plan } from "@/lib/plans";
 import { SHOPIFY_LAUNCH_CONFIG, SERVICES_LAUNCH_CONFIG } from "@/lib/agents/feature-flags";
 import { parseBasicAgents } from "./basic-agents";
@@ -79,6 +80,23 @@ export function currentPlan(rows: UserAgentRow[]): CurrentPlan | null {
     vertical: cfg.vertical === "services" ? "services" : "shopify",
     agents: planRows.filter((r) => r.stripe_subscription_id === subscriptionId).map((r) => r.agent_slug),
   };
+}
+
+/**
+ * Come mostrare un abbonamento. "unrenewed": scaduto da noi ma mai disdetto,
+ * quindi Stripe potrebbe averlo rinnovato senza che l'avviso arrivasse; deve
+ * restare disdicibile. "ended": concluso, va solo nello storico.
+ */
+export function subscriptionState(
+  row: UserAgentRow & { current_period_end: string | null },
+  now: Date = new Date(),
+): "active" | "unrenewed" | "ended" {
+  if (isActiveSubscriptionRow(row, now)) return "active";
+  const open =
+    row.status === "active" &&
+    row.stripe_subscription_id?.startsWith("sub_") &&
+    row.config?.cancelAtPeriodEnd !== true;
+  return open ? "unrenewed" : "ended";
 }
 
 export type PlanChange =

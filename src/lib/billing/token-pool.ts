@@ -34,6 +34,7 @@
  * Il periodo è quello dell'ABBONAMENTO (Stripe `current_period_start/end`),
  * non il mese di calendario: chi si abbona il 28 non deve perdere il budget
  * il 1° del mese. Il consumo si misura solo dentro [periodStart, periodEnd].
+ * Chi paga l'anno riceve comunque i crediti ogni mese (`creditMonth`).
  *
  * I ROWS LEGACY (abbonamenti attivati prima di questo modello) non hanno
  * `tokenLimit` né il periodo: per loro si mantiene il comportamento
@@ -53,6 +54,7 @@ import {
   type PoolUserAgentRow,
   type TokenPool,
 } from "@/lib/billing/pool-config";
+import { computeUsageWindows, weekStart, type UsageWindows } from "@/lib/billing/usage-windows";
 
 export type {
   TokenPool,
@@ -205,6 +207,54 @@ export async function getTokenPoolsForUser(
     pools.push({ ...config, agents, ...computePoolUsage(config.tokenLimit, used) });
   }
   return pools;
+}
+
+/**
+ * Limiti di 5 ore e settimanale dell'abbonato, o `null` senza abbonamento.
+ *
+ * Valgono per tutto l'account (somma dei pool, tutti gli agenti): è lo stesso
+ * calcolo per il blocco delle run e per il pannello accanto all'account.
+ */
+export async function getUsageWindows(
+  userId: string,
+  now = new Date(),
+): Promise<(UsageWindows & { planId: string | null }) | null> {
+  if (!userId || userId === "anonymous") return null;
+  const db = await getDb();
+  if (!db) return null;
+  const pools = new Map(
+    (await fetchUserAgents(userId))
+      .filter((row) => row.status !== "canceled")
+      .map((row) => poolConfigFromUserAgent(row, now))
+      .map((config) => [config.poolId, config]),
+  );
+  if (pools.size === 0) return null;
+  const configs = [...pools.values()].sort(
+    (a, b) => b.tokenLimit - a.tokenLimit || a.poolId.localeCompare(b.poolId),
+  );
+  const { periodStart, periodEnd, planId } = configs[0];
+
+  // Supabase restituisce al massimo 1000 righe per volta.
+  const PAGE = 1000;
+  const runs: { at: string; tokens: number }[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data } = await db
+      .from("agent_runs")
+      .select("started_at, input_tokens, output_tokens")
+      .eq("user_id", userId)
+      .neq("agent_slug", DEMO_AGENT_SLUG)
+      .gte("started_at", weekStart(periodStart, now).toISOString())
+      .order("started_at")
+      .order("id")
+      .range(from, from + PAGE - 1);
+    for (const row of data ?? []) {
+      runs.push({ at: row.started_at, tokens: (row.input_tokens || 0) + (row.output_tokens || 0) });
+    }
+    if ((data?.length ?? 0) < PAGE) break;
+  }
+
+  const monthlyLimit = configs.reduce((sum, c) => sum + c.tokenLimit, 0);
+  return { ...computeUsageWindows({ monthlyLimit, periodStart, periodEnd, runs, now }), planId };
 }
 
 /**

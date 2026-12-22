@@ -177,6 +177,12 @@ export async function decide(
   return { allowed: answer.decision !== "deny", feedback: answer.feedback };
 }
 
+/** Una regola "Blocca sempre" dell'utente ferma questa azione? */
+export async function isBlockedByRule(action: PolicyAction): Promise<boolean> {
+  const s = await load();
+  return evaluate(action, s.mode, s.rules).decision === "deny";
+}
+
 /** Testo per il modello quando l'utente rifiuta. */
 export function deniedMessage(what: string, feedback: string): string {
   return `The user blocked this action (${what}).${feedback ? ` Their feedback: ${feedback}` : ""} Do not retry it unchanged.`;

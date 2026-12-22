@@ -1,4 +1,6 @@
 import type { DocPage } from "@/lib/docs";
+import { SLASH_COMMAND_ORDER } from "@/components/chat/slash-commands";
+import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 
 export const CHAT_PAGES: DocPage[] = [
   {
@@ -10,6 +12,7 @@ export const CHAT_PAGES: DocPage[] = [
     headings: [
       { id: "workspace-layout", title: "Chat Workspace Overview", level: 2 },
       { id: "agent-switching", title: "Selecting and Switching Agents", level: 2 },
+      { id: "commands-skills-plugins", title: "Commands, Skills, and Plugins", level: 2 },
       { id: "attachments-and-voice", title: "Attachments and Voice Commands", level: 2 },
       { id: "next-steps", title: "Next Steps", level: 3 },
     ],
@@ -49,6 +52,34 @@ export const CHAT_PAGES: DocPage[] = [
             title: "Context Retention",
             body: "The selected specialist inherits the relevant workspace context while applying its specific tools.",
           },
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "Commands, Skills, and Plugins",
+        id: "commands-skills-plugins",
+      },
+      {
+        type: "paragraph",
+        text: "Type / as the first character in the message box to open the menu with commands, your own skills, and plugins. Keep typing to filter it, move with the arrow keys, and press Enter to choose or Esc to close.",
+      },
+      {
+        type: "table",
+        table: {
+          headers: ["Command", "What it does"],
+          rows: SLASH_COMMAND_ORDER.map((id) => [
+            `/${chatToolsCopy("en").slash.names[id]}`,
+            chatToolsCopy("en").slash.descriptions[id],
+          ]),
+        },
+      },
+      {
+        type: "list",
+        items: [
+          "Skills: Choosing one adds a request to use it to your message, so you can edit it before sending. The menu lists the skills you created or uploaded.",
+          "Plugins: Choosing one opens its page, where you can see the skills it includes.",
+          "Command names follow your language, and the English names always work.",
         ],
       },
       {
@@ -273,7 +304,7 @@ export const CHAT_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "You can check your current credit and token status at any time via the Account Menu in the top header or in Dashboard > Subscriptions.",
+        text: "Open the cloud next to your account in the chat sidebar to see how many credits you have left and when they refill. For the full breakdown by agent, open Dashboard > Costs and usage.",
       },
       {
         type: "heading",

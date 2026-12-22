@@ -11,7 +11,8 @@ import { getOrCreateMeterItem, isOverageBillingEnabled, reportOverageUsage } fro
 import { apiErrorMessageForLocale } from "@/lib/i18n/api-errors";
 import { DATE_LOCALES, DEFAULT_LOCALE, type Locale } from "@/lib/i18n/constants";
 import { DEFAULT_TOKEN_LIMIT, OVERAGE_HARD_CAP_MULTIPLIER } from "./pricing";
-import { getPrimaryTokenPool, getTokenPoolForAgent } from "./token-pool";
+import { getPrimaryTokenPool, getTokenPoolForAgent, getUsageWindows } from "./token-pool";
+import { exhaustedWindow, formatWait } from "./usage-windows";
 
 export type UsageRecord = {
   id?: string;
@@ -174,7 +175,27 @@ export async function assertRunAllowed(
     };
   }
 
-  return { allowed: true, overage: false };
+  return assertWindowsAllowed(userId, locale);
+}
+
+/**
+ * Limiti di 5 ore e settimanale. Si controllano solo finché c'è budget
+ * mensile: oltre, decide l'overage (che l'utente paga a consumo).
+ */
+async function assertWindowsAllowed(userId: string, locale: Locale): Promise<RunCheck> {
+  const windows = await getUsageWindows(userId);
+  const blocked = windows && exhaustedWindow(windows);
+  if (!blocked) return { allowed: true, overage: false };
+  return {
+    allowed: false,
+    status: 429,
+    code: "WINDOW_LIMIT_REACHED",
+    message: apiErrorMessageForLocale(
+      locale,
+      blocked === "weekly" ? "weeklyLimitReached" : "sessionLimitReached",
+      { wait: formatWait(windows[blocked].resetAt!, DATE_LOCALES[locale], new Date()) },
+    ),
+  };
 }
 
 /**
@@ -228,7 +249,7 @@ export async function assertPrimaryPoolAllowed(
     };
   }
 
-  return { allowed: true, overage: false };
+  return assertWindowsAllowed(userId, locale);
 }
 
 export async function recordUsage(usage: UsageRecord): Promise<void> {

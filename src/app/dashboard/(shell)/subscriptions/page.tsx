@@ -11,7 +11,7 @@ import { DATE_LOCALES } from "@/lib/i18n/constants";
 import { CreditCard, Calendar, CheckCircle2, XCircle, Clock, Receipt, ExternalLink, ShieldCheck, AlertCircle } from "lucide-react";
 import { billingManageCopy, isBillingNotice } from "@/lib/i18n/billing-manage";
 import { t } from "@/lib/i18n/interpolate";
-import { currentPlan, type UserAgentRow } from "@/lib/billing/plan-change";
+import { currentPlan, subscriptionState, type UserAgentRow } from "@/lib/billing/plan-change";
 import PlanControls from "@/components/PlanControls";
 
 export default async function SubscriptionsPage({
@@ -43,12 +43,19 @@ export default async function SubscriptionsPage({
  db.from("subscriptions").select("agent_id, status, stripe_subscription_id, created_at").eq("user_id", effectiveId).order("created_at", { ascending: false }).limit(20),
  ]);
  const rows = (ua ?? []) as Array<{ agent_slug: string; status: string; activated_at: string | null; current_period_end: string | null; cancelled_at: string | null; stripe_subscription_id: string | null; config: Record<string, unknown> | null }>;
- active = rows.filter((r) => r.status === "active") as typeof active;
- history = rows as typeof history;
- allSubs = (subs ?? []) as Array<{ agent_id: string; status: string; stripe_subscription_id: string | null; created_at: string }>;
+ active = rows.filter((r) => subscriptionState(r) !== "ended");
+ // Stripe può non averci avvisato della chiusura: qui conta la scadenza, non lo stato salvato.
+ const expired = rows.filter((r) => r.status === "active" && subscriptionState(r) !== "active");
+ history = rows.map((r) => (expired.includes(r) ? { ...r, status: manage.expired } : r));
+ allSubs = ((subs ?? []) as typeof allSubs).map((s) =>
+ s.status === "active" && expired.some((r) => r.stripe_subscription_id === s.stripe_subscription_id && r.agent_slug === s.agent_id)
+ ? { ...s, status: manage.expired }
+ : s,
+ );
  }
 
- const plan = currentPlan(active as UserAgentRow[]);
+ const current = active.filter((r) => subscriptionState(r) === "active");
+ const plan = currentPlan(current as UserAgentRow[]);
 
  const formatDate = (iso: string | null) => {
  if (!iso) return "—";
@@ -117,7 +124,7 @@ export default async function SubscriptionsPage({
 
  {/* Attivi */}
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
- <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2"><CheckCircle2 size={18} className="text-emerald-400" /> {`${dict.subscriptionsPage.active} (${active.length})`}</h2>
+ <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2"><CheckCircle2 size={18} className="text-emerald-400" /> {`${dict.subscriptionsPage.active} (${current.length})`}</h2>
  {active.length === 0 ? (
  <p className="mt-4 text-sm text-[var(--ink-faint)]">{dict.subscriptionsPage.noActiveSubscriptions} <Link href="/agents" className="font-bold text-brand-400 hover:underline">{dict.subscriptionsPage.browseAgents}</Link></p>
  ) : (
@@ -127,12 +134,13 @@ export default async function SubscriptionsPage({
  const isPaypal = Boolean(cfg.paypal);
  const isStripe = !isPaypal && Boolean(s.stripe_subscription_id?.startsWith("sub_"));
  const cancelling = cfg.cancelAtPeriodEnd === true;
+ const unrenewed = subscriptionState(s) === "unrenewed";
  return (
- <div key={s.agent_slug} className={`flex flex-col rounded-xl border p-4 ${cancelling ? "border-amber-500/25 bg-amber-500/5" : "border-emerald-500/20 bg-emerald-500/5"}`}>
+ <div key={s.agent_slug} className={`flex flex-col rounded-xl border p-4 ${cancelling || unrenewed ? "border-amber-500/25 bg-amber-500/5" : "border-emerald-500/20 bg-emerald-500/5"}`}>
  <p className="text-sm font-bold text-[var(--ink)]">{s.agent_slug}</p>
- <p className={`flex items-center gap-1 text-xs ${cancelling ? "text-amber-200" : "text-emerald-300"}`}>
+ <p className={`flex items-center gap-1 text-xs ${cancelling || unrenewed ? "text-amber-200" : "text-emerald-300"}`}>
  <Calendar size={12} aria-hidden />
- {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)} · {t(cancelling ? manage.endsOn : manage.renewsOn, { date: formatDate(s.current_period_end) })}
+ {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)} · {t(unrenewed ? manage.expiredOn : cancelling ? manage.endsOn : manage.renewsOn, { date: formatDate(s.current_period_end) })}
  </p>
  <div className="mt-1 flex flex-wrap gap-1">
  {isPaypal && <span className="inline-flex rounded-full bg-secondary-500/15 px-2 py-0.5 text-xs font-bold text-secondary-500">PayPal</span>}
@@ -148,7 +156,7 @@ export default async function SubscriptionsPage({
  >
  {cancelling ? manage.resume : manage.cancel}
  </button>
- {!cancelling && <p className="mt-1.5 text-[11px] leading-4 text-[var(--ink-faint)]">{manage.cancelConfirmHint}</p>}
+ {!cancelling && !unrenewed && <p className="mt-1.5 text-[11px] leading-4 text-[var(--ink-faint)]">{manage.cancelConfirmHint}</p>}
  </form>
  )}
  </div>

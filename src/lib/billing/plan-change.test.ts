@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SHOPIFY_LAUNCH_CONFIG } from "@/lib/agents/feature-flags";
-import { currentPlan, planChange, planTokens, tierFromPlanId, type UserAgentRow } from "./plan-change";
+import { currentPlan, planChange, planTokens, subscriptionState, tierFromPlanId, type UserAgentRow } from "./plan-change";
 
 const planRow = (slug: string, planId = "shopify-starter", sub = "sub_1"): UserAgentRow => ({
   agent_slug: slug,
@@ -73,5 +73,26 @@ describe("helper", () => {
     expect(tierFromPlanId("shopify-platinum")).toBeNull();
     expect(planTokens("starter")).toBe(1_000_000);
     expect(planTokens("scale")).toBe(20_000_000);
+  });
+});
+
+describe("subscriptionState", () => {
+  const now = new Date("2026-12-22T12:00:00Z");
+  const row = (end: string | null, extra: Partial<UserAgentRow> = {}) => ({
+    ...planRow("lead-capture"),
+    current_period_end: end,
+    ...extra,
+  });
+
+  it("scaduto e disdetto è concluso anche se lo stato salvato è active", () => {
+    const cancelled = { config: { cancelAtPeriodEnd: true } };
+    expect(subscriptionState(row("2026-12-07T15:41:37Z", cancelled), now)).toBe("ended");
+    expect(subscriptionState(row("2027-01-07T15:41:37Z", cancelled), now)).toBe("active");
+  });
+
+  it("scaduto ma mai disdetto resta disdicibile, solo su Stripe", () => {
+    expect(subscriptionState(row("2026-12-07T15:41:37Z"), now)).toBe("unrenewed");
+    expect(subscriptionState(row("2026-12-07T15:41:37Z", { stripe_subscription_id: "I-PAYPAL" }), now)).toBe("ended");
+    expect(subscriptionState(row(null, { status: "canceled" }), now)).toBe("ended");
   });
 });

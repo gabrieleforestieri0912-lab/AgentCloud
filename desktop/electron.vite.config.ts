@@ -17,7 +17,13 @@ export default defineConfig({
     define: { __APP_VERSION__: JSON.stringify(version) },
     build: {
       outDir: "out/preload",
-      rollupOptions: { input: { index: resolve(__dirname, "src/preload/index.ts") } },
+      rollupOptions: {
+        input: {
+          index: resolve(__dirname, "src/preload/index.ts"),
+          // Finestre degli artefatti. File a sé: in sandbox un preload non può importarne altri.
+          artifact: resolve(__dirname, "src/preload/artifact-preload.ts"),
+        },
+      },
     },
   },
   renderer: {

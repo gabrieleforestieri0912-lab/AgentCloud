@@ -16,13 +16,15 @@ import { buildPoolConfig } from "@/lib/billing/token-pool";
 type WebhookSubscription = {
   id: string;
   status?: string;
-  // Nelle versioni API recenti (basil+) current_period_end è stato spostato a
-  // livello di subscription item; teniamo entrambe le posizioni per coprire
+  // Nelle versioni API recenti (basil+) current_period_start/end sono stati
+  // spostati a livello di subscription item; teniamo entrambe le posizioni per coprire
   // anche payload legacy.
   current_period_end?: number | null;
   current_period_start?: number | null;
   cancel_at_period_end?: boolean | null;
-  items?: { data?: Array<{ current_period_end?: number | null }> };
+  items?: {
+    data?: Array<{ current_period_start?: number | null; current_period_end?: number | null }>;
+  };
 };
 
 function subscriptionPeriodEndIso(sub: WebhookSubscription): string | null {
@@ -32,14 +34,15 @@ function subscriptionPeriodEndIso(sub: WebhookSubscription): string | null {
 }
 
 function subscriptionPeriodStartIso(sub: WebhookSubscription): string | null {
-  const ts = sub.current_period_start ?? null;
+  const ts =
+    sub.current_period_start ?? sub.items?.data?.[0]?.current_period_start ?? null;
   return ts ? new Date(ts * 1000).toISOString() : null;
 }
 
+/** L'id dell'abbonamento di una fattura: `parent` da basil in poi, prima `subscription`. */
 type WebhookInvoice = {
   subscription?: string | null;
-  period_end?: number | null;
-  period_start?: number | null;
+  parent?: { subscription_details?: { subscription?: string | null } | null } | null;
 };
 
 function getStripe() {
@@ -64,31 +67,45 @@ function resolveUserId(session: Stripe.Checkout.Session, metadataUserId: string 
 }
 
 /**
- * Allinea il PERIODO DEL POOL di tutte le righe `user_agents` di un
- * abbonamento.
+ * Allinea le righe `user_agents` allo stato dell'abbonamento: stato, scadenza
+ * e PERIODO DEL POOL (il budget si misura dentro quel periodo, quindi a ogni
+ * rinnovo la finestra deve scorrere).
  *
- * Serve al rinnovo: il budget si misura dentro il periodo di abbonamento,
- * quindi a ogni rinnovo la finestra di consumo deve scorrere. La `config` va
- * riletta e riscritta campo per campo: `config` è un jsonb con dentro anche
- * planId, poolId e gli altri metadati, e sovrascriverla perderebbe tutto.
+ * La `config` va riletta e riscritta campo per campo: è un jsonb con dentro
+ * anche planId, poolId e gli altri metadati. Gli agenti già `canceled` (tolti
+ * con un cambio di piano) restano tali.
  */
-async function syncPoolPeriod(
+async function syncSubscription(
   db: NonNullable<ReturnType<typeof createAdminClient>>,
-  subscriptionId: string,
-  periodStart: string | null,
-  periodEnd: string | null,
+  subscription: WebhookSubscription,
 ) {
-  if (!periodStart && !periodEnd) return;
-  const { data } = await db
+  const periodEnd = subscriptionPeriodEndIso(subscription);
+  const periodStart = subscriptionPeriodStartIso(subscription);
+
+  const { data: agents } = await db
     .from("user_agents")
     .select("id, config")
-    .eq("stripe_subscription_id", subscriptionId);
-  for (const row of data ?? []) {
-    const config = (row.config ?? {}) as Record<string, unknown>;
-    const next: Record<string, unknown> = { ...config };
-    if (periodStart) next.periodStart = periodStart;
-    if (periodEnd) next.periodEnd = periodEnd;
-    await db.from("user_agents").update({ config: next }).eq("id", row.id);
+    .eq("stripe_subscription_id", subscription.id)
+    .neq("status", "canceled");
+
+  for (const agent of agents ?? []) {
+    const config: Record<string, unknown> = {
+      ...((agent.config ?? {}) as Record<string, unknown>),
+      // La dashboard lo mostra come chip "Annulla a fine periodo".
+      cancelAtPeriodEnd: subscription.cancel_at_period_end === true,
+    };
+    if (periodStart) config.periodStart = periodStart;
+    if (periodEnd) config.periodEnd = periodEnd;
+    // Un periodo rinnovato/prolungato è un nuovo ciclo di fatturazione,
+    // quindi la notifica di scadenza può scattare di nuovo alla prossima
+    // finestra.
+    if (!periodEnd || !isExpiringSoon(periodEnd, Date.now())) {
+      delete config.renewalNotifiedAt;
+    }
+    await db
+      .from("user_agents")
+      .update({ status: subscription.status, current_period_end: periodEnd, config })
+      .eq("id", agent.id);
   }
 }
 
@@ -282,81 +299,26 @@ export async function POST(req: Request) {
     }
 
     case "invoice.paid": {
-      // Abbonamento rinnovato — mantieni il diritto attivo e aggiorna il periodo.
-      // Il periodo è anche la finestra di consumo del pool di token: senza
-      // questo allineamento il budget continuerebbe a contare i token del
-      // periodo precedente.
+      // Le date della fattura riguardano il periodo già chiuso: quelle del
+      // rinnovo si leggono dall'abbonamento.
       const invoice = event.data.object as unknown as WebhookInvoice;
       const subscriptionId =
-        typeof invoice.subscription === "string"
-          ? invoice.subscription
-          : null;
+        invoice.parent?.subscription_details?.subscription ?? invoice.subscription;
       if (subscriptionId) {
-        const periodEnd = invoice.period_end
-          ? new Date(invoice.period_end * 1000).toISOString()
-          : null;
-        const periodStart = invoice.period_start
-          ? new Date(invoice.period_start * 1000).toISOString()
-          : null;
-        await db
-          .from("user_agents")
-          .update({
-            status: "active",
-            current_period_end: periodEnd,
-            cancelled_at: null,
-          })
-          .eq("stripe_subscription_id", subscriptionId);
-        await syncPoolPeriod(db, subscriptionId, periodStart, periodEnd);
-        console.log(`Invoice paid for subscription ${subscriptionId}`);
+        const subscription = await getStripe().subscriptions.retrieve(subscriptionId);
+        await syncSubscription(db, subscription as unknown as WebhookSubscription);
       }
       break;
     }
 
     case "customer.subscription.updated": {
       const subscription = event.data.object as unknown as WebhookSubscription;
-      const periodEnd = subscriptionPeriodEndIso(subscription);
-      const periodStart = subscriptionPeriodStartIso(subscription);
-      const cancelAtPeriodEnd = subscription.cancel_at_period_end === true;
-
       await db
         .from("subscriptions")
         .update({ status: subscription.status })
-        .eq("stripe_subscription_id", subscription.id);
-
-      // Aggiorna ogni agente dell'abbonamento singolarmente così possiamo
-      // registrare `cancel_at_period_end` nella config (la dashboard lo mostra
-      // come chip "Annulla a fine periodo") senza sovrascrivere le altre chiavi.
-      const { data: agents } = await db
-        .from("user_agents")
-        .select("id, config")
-        .eq("stripe_subscription_id", subscription.id);
-
-      for (const agent of agents ?? []) {
-        const existing = (agent.config ?? {}) as Record<string, unknown>;
-        const config: Record<string, unknown> = {
-          ...existing,
-          cancelAtPeriodEnd,
-        };
-        // Il periodo del pool segue il periodo dell'abbonamento: se Stripe
-        // sposta la fine periodo (prova, cambio di fatturazione) la finestra
-        // di consumo del budget deve spostarsi con lei.
-        if (periodStart) config.periodStart = periodStart;
-        if (periodEnd) config.periodEnd = periodEnd;
-        // Un periodo rinnovato/prolungato è un nuovo ciclo di fatturazione,
-        // quindi la notifica di scadenza può scattare di nuovo alla prossima
-        // finestra.
-        if (!periodEnd || !isExpiringSoon(periodEnd, Date.now())) {
-          delete config.renewalNotifiedAt;
-        }
-        await db
-          .from("user_agents")
-          .update({
-            status: subscription.status,
-            current_period_end: periodEnd,
-            config,
-          })
-          .eq("id", agent.id);
-      }
+        .eq("stripe_subscription_id", subscription.id)
+        .neq("status", "canceled");
+      await syncSubscription(db, subscription);
       break;
     }
 

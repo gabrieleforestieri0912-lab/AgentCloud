@@ -396,23 +396,22 @@ export function replaceFileBlockContent(
 
 export const HTML_PREVIEW_CSP =
   "default-src 'none'; img-src data: blob:; media-src data: blob:; " +
-  "style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:;";
+  "style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; form-action 'none';";
 
 /**
  * Inietta una CSP restrittiva nel documento prima di mostrarlo in iframe.
  * `sandbox="allow-scripts"` (senza `allow-same-origin`) dà origine opaca:
  * nessun accesso a cookie, storage o sessione di AgentCloud.
+ *
+ * La CSP va PRIMA di tutto il documento, non dopo il suo `<head>`: un
+ * `<head>` dentro un commento o uno script prima di `<head>` la
+ * scavalcherebbero. Il parser HTML ignora il secondo doctype e fonde i tag
+ * `<html>`/`<head>` originali con quelli impliciti.
  */
 export function hardenHtmlDocument(html: string): string {
   const meta = `<meta http-equiv="Content-Security-Policy" content="${HTML_PREVIEW_CSP}">`;
   const base = /<base\s/i.test(html) ? "" : `<base target="_blank">`;
-  if (/<head[^>]*>/i.test(html)) {
-    return html.replace(/<head[^>]*>/i, (m) => `${m}${meta}${base}`);
-  }
-  if (/<html[^>]*>/i.test(html)) {
-    return html.replace(/<html[^>]*>/i, (m) => `${m}<head>${meta}${base}</head>`);
-  }
-  return `<!doctype html><html><head><meta charset="utf-8">${meta}${base}</head><body>${html}</body></html>`;
+  return `<!doctype html><meta charset="utf-8">${meta}${base}${html}`;
 }
 
 /* ── Sicurezza: SVG ───────────────────────────────────────────────────── */

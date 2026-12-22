@@ -74,6 +74,8 @@ export type MessageListProps = {
  askUserCopy: ChatToolsCopy["askUser"];
  /** Risposte inviate dalla card delle domande di un messaggio. */
  answerQuestions: (msg: LocalMessage, answers: string[][]) => void;
+ /** Artefatti installabili come app: solo con un account e fuori dalla modalità Ghost. */
+ canInstallApps: boolean;
 };
 
 export default function MessageList({
@@ -103,6 +105,7 @@ export default function MessageList({
  toggleMessageFeedback,
  askUserCopy,
  answerQuestions,
+ canInstallApps,
 }: MessageListProps) {
  return (
  messages.map((msg, msgIndex) => {
@@ -301,6 +304,13 @@ export default function MessageList({
  onOpen={setPreviewSlug}
  onRetry={retryFile}
  disabled={isTyping && !isLiveFileMessage}
+ // Solo sull'ultima versione: una card vecchia installerebbe contenuto superato.
+ appKey={
+ canInstallApps &&
+ !messages.slice(msgIndex + 1).some((m) => m.files?.some((f) => f.slug === record.slug))
+ ? `${activeId}:${record.slug}`
+ : undefined
+ }
  />
  ))}
  </>

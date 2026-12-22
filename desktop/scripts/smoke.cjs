@@ -1,8 +1,10 @@
 // Smoke test dell'app PACCHETTIZZATA (dist/*-unpacked o .app): si avvia, espone
 // browser e terminale dell'agente e li usa (pagina locale, comandi innocui),
-// con le regole di sicurezza. Uso: node scripts/smoke.cjs [percorso dell'eseguibile]
+// con le regole di sicurezza. Poi installa un artefatto come app e ne prova
+// isolamento, permessi e aggiornamento. Uso: node scripts/smoke.cjs [percorso dell'eseguibile]
 const http = require("node:http");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { _electron } = require("playwright");
 
@@ -12,6 +14,39 @@ const PAGES = {
     <form action="/done"><input type="password" placeholder="Password"><button>Acquista ora</button></form>`,
   "/done": "<!doctype html><title>Done</title><p>ok</p>",
 };
+
+const APP_ID = "3f2b8c1e-0000-4000-8000-1234567890ab";
+const USER = "user-1";
+/** L'artefatto come lo restituisce /api/apps/<id>; i test lo cambiano. */
+const artifact = { version: 1, requestedPermissions: "default", mark: "v1" };
+const agentCalls = [];
+
+function api(req, res) {
+  const json = (status, data) => {
+    res.writeHead(status, { "content-type": "application/json" });
+    res.end(JSON.stringify(data));
+  };
+  if (!/session=secret/.test(req.headers.cookie ?? "")) return json(401, {});
+  if (req.url === `/api/apps/${APP_ID}`) {
+    const { mark, ...rest } = artifact;
+    const content = `<!doctype html><title>Falso</title><script>window.mark="${mark}"</script><h1>App</h1>`;
+    return json(200, { id: APP_ID, title: "Demo", authorId: USER, currentUserId: USER, content, ...rest });
+  }
+  if (req.url === "/api/agent/run") {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    return req.on("end", () => {
+      const call = JSON.parse(body);
+      agentCalls.push(call);
+      const events = call.approval
+        ? [{ type: "text", content: " inviata" }, { type: "done" }]
+        : [{ type: "text", content: "email" }, { type: "tool_confirm", toolName: "gmail_send", toolInput: { to: "a@b.c" }, token: "t0k" }];
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      res.end(events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join(""));
+    });
+  }
+  return json(404, {});
+}
 
 /** Ordine delle cartelle macOS: prima quella nativa per questo processore. */
 function macPreference(dir) {
@@ -46,25 +81,106 @@ function expect(label, text, pattern) {
   console.log(`ok  ${label}`);
 }
 
+/** Artefatti installati come app: dal ponte della pagina alla finestra isolata. */
+async function artifactApps(app, win, temp) {
+  const folder = path.join(temp, "project");
+  fs.mkdirSync(folder);
+  const install = () => win.evaluate((id) => window.agentcloud.apps.install(id), APP_ID);
+  const dialogs = () => app.evaluate(() => globalThis.dialogs.splice(0));
+  const answer = (index) => app.evaluate((_e, i) => { globalThis.answer = i; }, index);
+  const page = async () => {
+    for (let i = 0; i < 50; i++) {
+      const found = app.windows().find((w) => !w.isClosed() && w.url().startsWith("agentcloud-app:"));
+      if (found) return found;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    throw new Error("App window not found");
+  };
+  /** Esegue codice nella pagina dell'app; gli errori tornano come testo. */
+  const js = async (code) =>
+    String(JSON.stringify(await (await page()).evaluate(`(async () => { try { return await (${code}) } catch (e) { return "ERR " + e.message } })()`)));
+  await dialogs();
+
+  await answer(1);
+  expect("app: install refused", JSON.stringify(await install()), /"ok":false/);
+  await answer(0);
+  expect("app: installed", JSON.stringify(await install()), /"ok":true/);
+  expect("app: permissions asked", JSON.stringify(await dialogs()), /Demo[\s\S]*100 MB/);
+
+  expect("app: default bridge", await js("Object.keys(window.agentCloud).sort().join()"), /^"agents,artifactId,permissions,storage"$/);
+  expect("app: no node", await js("[typeof require, typeof process, typeof window.agentcloud].join()"), /^"undefined,undefined,undefined"$/);
+  expect("app: network blocked", await js(`fetch("${new URL(win.url()).origin}/shop").then(() => "open")`), /ERR/);
+  await js(`agentCloud.storage.set("k", { n: 1 })`);
+  expect("app: storage", await js(`agentCloud.storage.get("k")`), /\{"n":1\}/);
+  expect("app: agent run with approval", await js(`agentCloud.agents.run("email-manager", "ciao")`), /^\{"ok":true,"text":"email inviata"\}$/);
+  expect("app: approval is native", JSON.stringify(await dialogs()), /gmail_send[\s\S]*a@b\.c/);
+  expect("app: only the prompt is sent", JSON.stringify(agentCalls[0]), /^\{"agentId":"email-manager","messages":\[\{"role":"user","content":"ciao"\}\]\}$/);
+
+  Object.assign(artifact, { version: 2, mark: "v2" });
+  await install();
+  expect("app: silent update", (await js("window.mark")) + JSON.stringify(await dialogs()), /^"v2"\[\]$/);
+
+  Object.assign(artifact, { version: 3, mark: "v3", requestedPermissions: "full" });
+  await answer(1);
+  await install();
+  expect("app: update refused keeps version", await js(`[window.mark, "os" in agentCloud].join()`), /^"v2,false"$/);
+  expect("app: more permissions are asked", JSON.stringify(await dialogs()), /new permissions|nuovi permessi/);
+  await install();
+  expect("app: refusal is remembered", JSON.stringify(await dialogs()), /^\[\]$/);
+
+  Object.assign(artifact, { version: 4, mark: "v4" });
+  await answer(0);
+  await install();
+  expect("app: full bridge", await js(`[window.mark, Object.keys(agentCloud.os), Object.keys(agentCloud.fs)].join()`), /^"v4,notify,setAlwaysOnTop,registerShortcut,unregisterShortcut,exec,pickFolder,list,read,write"$/);
+  expect("app: storage kept", await js(`agentCloud.storage.get("k")`), /\{"n":1\}/);
+  expect("app: folder needed", await js(`agentCloud.fs.read("a.txt")`), /pickFolder/);
+  await app.evaluate(({ dialog }, dir) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [dir] }); }, folder);
+  await js("agentCloud.fs.pickFolder()");
+  await js(`agentCloud.fs.write("a.txt", "ok")`);
+  expect("app: file round trip", await js(`agentCloud.fs.read("a.txt")`), /^"ok"$/);
+  expect("app: folder is the limit", await js(`agentCloud.fs.read("../../x")`), /outside/);
+  expect("app: secrets refused", await js(`agentCloud.fs.write(".env", "x")`), /secrets/);
+  expect("app: weak shortcut refused", await js(`agentCloud.os.registerShortcut("CommandOrControl+C", () => {})`), /two modifiers/);
+  await dialogs();
+  expect("app: exec", await js(`agentCloud.os.exec("echo smoke-app")`), /"code":0,"stdout":"smoke-app/);
+  expect("app: exec asks", JSON.stringify(await dialogs()), /echo smoke-app/);
+  await answer(2);
+  expect("app: exec blocked", await js(`agentCloud.os.exec("echo no")`), /blocked/);
+  expect(
+    "app: audit log",
+    fs.readFileSync(path.join(temp, "profile", "artifact-audit.jsonl"), "utf8"),
+    /fs\.write[\s\S]*echo smoke-app[\s\S]*exit 0[\s\S]*echo no[\s\S]*denied/,
+  );
+}
+
 (async () => {
   const server = http.createServer((req, res) => {
+    if (req.url?.startsWith("/api/")) return api(req, res);
     const page = PAGES[(req.url ?? "/").split("?")[0]];
-    res.writeHead(page ? 200 : 404, { "content-type": "text/html" });
+    res.writeHead(page ? 200 : 404, { "content-type": "text/html", "set-cookie": "session=secret; HttpOnly; SameSite=Lax; Path=/" });
     res.end(page ?? "");
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${server.address().port}`;
 
+  // Profilo e cartella usa e getta: il test non tocca i dati dell'app installata.
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "agentcloud-smoke-"));
   const app = await _electron.launch({
     executablePath: findExecutable(),
-    args: process.platform === "linux" ? ["--no-sandbox"] : [],
+    args: [`--user-data-dir=${path.join(temp, "profile")}`, ...(process.platform === "linux" ? ["--no-sandbox"] : [])],
     env: { ...process.env, AGENTCLOUD_WEB_URL: `${base}/` },
     timeout: 60000,
   });
   try {
     // Dialoghi nativi: consenti il dominio, blocca le azioni rischiose.
     await app.evaluate(({ dialog }) => {
-      dialog.showMessageBox = async (...args) => ({ response: /^(Allow the agent|Consentire)/.test(args.at(-1).message) ? 0 : 1 });
+      globalThis.dialogs = [];
+      globalThis.answer = null;
+      dialog.showMessageBox = async (...args) => {
+        const { message, detail } = args.at(-1);
+        globalThis.dialogs.push(`${message}\n${detail}`);
+        return { response: globalThis.answer ?? (/^(Allow the agent|Consentire)/.test(message) ? 0 : 1) };
+      };
     });
     const win = await app.firstWindow();
     await win.waitForLoadState("load");
@@ -83,9 +199,12 @@ function expect(label, text, pattern) {
     expect("terminal state kept", await term("terminal_exec", { command: "pwd" }), /Exit code: 0/);
     expect("terminal risky blocked", await term("terminal_exec", { command: "rm -rf smoke-nothing" }), /blocked this action/);
     expect("terminal read", await term("terminal_read_output", { lines: 20 }), /smoke-ok/);
+
+    await artifactApps(app, win, temp);
   } finally {
     await app.close();
     server.close();
+    fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5 });
   }
 })().catch((err) => {
   console.error(err);
