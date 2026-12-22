@@ -3,6 +3,8 @@
 import { Square, SquareTerminal } from "lucide-react";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
+import type { Locale } from "@/lib/i18n/constants";
+import { subagentsCopy } from "@/lib/i18n/subagents";
 import { sandboxClient } from "@/lib/workspace/sandbox-client";
 import { useSandboxCommands, type TerminalCommand } from "@/lib/workspace/sandbox-terminal";
 import SessionsView from "./SessionsView";
@@ -14,14 +16,20 @@ export function liveCommands(commands: TerminalCommand[]): TerminalCommand[] {
 
 /**
  * Attività in background: comandi della sandbox che restano accesi (server,
- * watcher) e i sotto-agenti (vista Sessioni esistente).
+ * watcher) e i subagenti della conversazione.
  */
 export default function BackgroundView({
   conversationId,
+  chatId,
+  locale,
   copy,
   onOpenTerminal,
 }: {
+  /** Conversazione della sandbox (solo chat web con account). */
   conversationId: string | null;
+  /** Conversazione aperta: i subagenti si mostrano per conversazione. */
+  chatId: string | null;
+  locale: Locale;
   copy: ChatToolsCopy;
   onOpenTerminal: () => void;
 }) {
@@ -54,7 +62,8 @@ export default function BackgroundView({
           </ul>
         </section>
       )}
-      <SessionsView copy={copy.workspace} stopLabel={copy.browser.stop} />
+      <h3 className="shrink-0 px-4 pb-1 pt-3 text-xs font-semibold text-[var(--ink-muted)]">{subagentsCopy(locale).title}</h3>
+      <SessionsView conversationId={chatId} locale={locale} />
     </div>
   );
 }

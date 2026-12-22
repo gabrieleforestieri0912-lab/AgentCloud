@@ -726,7 +726,7 @@ const it: ChatToolsCopy = {
     tools: "{n} tool",
     desktopOnly: "Disponibile nell'app desktop.",
     noRemote: "Nessun servizio collegato.",
-    outputsEmpty: "Qui compaiono i file scritti dall'agente e i report dei sotto-agenti.",
+    outputsEmpty: "Qui compaiono i file scritti dall'agente e i report dei subagenti.",
     view: "Contenuto",
     diff: "Differenze",
     applyToFolder: "Applica alla cartella",

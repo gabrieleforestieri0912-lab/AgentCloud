@@ -85,6 +85,12 @@ export type PendingBatch = {
    * dall'app desktop, vedi `local-folder-tools.ts`).
    */
   k?: "client";
+  /**
+   * Solo per le run di un subagente: token e giri di strumenti consumati
+   * prima della pausa (vedi `subagent-limits.ts`). Stanno nel token firmato
+   * perché alla ripresa il conteggio continui e il client non possa azzerarlo.
+   */
+  x?: { i: number; o: number; s: number };
   /** scadenza epoch ms */
   e: number;
 };
@@ -124,6 +130,14 @@ function validShape(p: unknown): p is PendingBatch {
   if (!Array.isArray(v.u) || v.u.length === 0) return false;
   if (v.c < 0 || v.c >= v.u.length) return false;
   if (v.k !== undefined && v.k !== "client") return false;
+  if (v.x !== undefined) {
+    const x = v.x as Record<string, unknown> | null;
+    if (!x || typeof x !== "object") return false;
+    for (const key of ["i", "o", "s"]) {
+      const n = x[key];
+      if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return false;
+    }
+  }
   for (const use of v.u) {
     if (!use || typeof use !== "object") return false;
     const u = use as Record<string, unknown>;
@@ -132,8 +146,12 @@ function validShape(p: unknown): p is PendingBatch {
   return true;
 }
 
-/** Verifica firma, forma e scadenza. `null` se il token non è valido. */
-export function verifyApprovalToken(token: string): PendingBatch | null {
+/**
+ * Verifica firma, forma e scadenza. `null` se il token non è valido.
+ * `allowExpired` serve solo a leggere il consumo di un subagente chiuso
+ * durante una pausa: non autorizza mai l'esecuzione di uno strumento.
+ */
+export function verifyApprovalToken(token: string, options: { allowExpired?: boolean } = {}): PendingBatch | null {
   if (!token) return null;
   const [b64, sig] = token.split(".");
   if (!b64 || !sig) return null;
@@ -148,7 +166,7 @@ export function verifyApprovalToken(token: string): PendingBatch | null {
   try {
     const payload: unknown = JSON.parse(Buffer.from(b64, "base64url").toString("utf8"));
     if (!validShape(payload)) return null;
-    if (Date.now() > payload.e) return null;
+    if (!options.allowExpired && Date.now() > payload.e) return null;
     return payload;
   } catch {
     return null;

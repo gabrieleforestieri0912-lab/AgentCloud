@@ -184,7 +184,15 @@ import SummarySidebar from "./chat/workspace/SummarySidebar";
 import { SUMMARY_OPEN_KEY } from "./chat/workspace/summary-sections";
 import { useWorkspaceShortcuts } from "./chat/workspace/shortcuts";
 import ApprovalCard from "./chat/workspace/ApprovalCard";
-import { onDesktopApproval, subagentExecutor } from "@/lib/workspace/subagents";
+import {
+ SUBAGENTS_STORAGE_KEY,
+ clearAllSubagents,
+ onDesktopApproval,
+ removeConversationSubagents,
+ stopConversationSubagents,
+ subagentExecutor,
+} from "@/lib/workspace/subagents";
+import SubagentsBar from "./chat/workspace/SubagentsBar";
 import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
@@ -859,6 +867,8 @@ export default function ChatInterface({
  /** Ferma la generazione in corso senza errori e senza perdere il parziale. */
  function stopStreaming(convId: string) {
  stopRequested.current.add(convId);
+ // Lo Stop vale per tutto il turno: anche i subagenti della conversazione.
+ stopConversationSubagents(convId);
  // Le richieste di permesso ancora aperte vengono negate.
  window.agentcloud?.approvals?.cancel();
  try {
@@ -1947,7 +1957,8 @@ export default function ChatInterface({
  chatOwnerPreparedRef.current = chatAccount;
  const owner = readChatAccountOwner();
  if (owner && owner !== chatAccount) {
- clearChatAccountData([CHAT_HISTORY_KEY]);
+ clearChatAccountData([CHAT_HISTORY_KEY, SUBAGENTS_STORAGE_KEY]);
+ clearAllSubagents();
  // Stato in memoria: non deve sopravvivere nemmeno un giro prima del
  // re-render — la hydrate parte da storage pulito.
  setConversations([]);
@@ -2542,6 +2553,8 @@ export default function ChatInterface({
  setPartialConvs((prev) => prev.filter((id) => id !== gid));
  delete draftsRef.current[gid];
  delete queueRef.current[gid];
+ // La chat fantasma non lascia nulla: nemmeno i suoi subagenti.
+ removeConversationSubagents(gid);
  setConversations((prev) => prev.filter((c) => c.id !== gid));
  setActiveId((prev) => (prev === gid ? null : prev));
  }
@@ -2701,6 +2714,7 @@ export default function ChatInterface({
  // La sandbox della chat (e il suo snapshot) se ne va con la chat.
  if (isAuthenticated) void sandboxClient.remove(id).catch(() => {});
  clearSandboxCommands(id);
+ removeConversationSubagents(id);
  setConversations((prev) => prev.filter((c) => c.id !== id));
  if (id === activeId) {
  // La bozza live apparteneva alla conversazione eliminata: si ripulisce,
@@ -3081,6 +3095,10 @@ export default function ChatInterface({
  AGENTS.find((a) => a.slug === slug)?.name ??
  slug,
  });
+
+ // I subagenti avviati per questo messaggio: il limite per messaggio e
+ // l'attesa dei report guardano questo id.
+ const subagentTurnId = crypto.randomUUID();
 
  async function streamOne(
  url: string,
@@ -3464,7 +3482,11 @@ export default function ChatInterface({
  const firstTool = pendingClientTools.uses[0]?.name ?? "";
  if (firstTool.startsWith("browser_")) openWorkspace("browser");
  else if (firstTool.startsWith("terminal_")) openWorkspace("terminal");
- else if (firstTool === "spawn_subagent") openWorkspace("background");
+ // Subagenti: su schermi stretti il pannello coprirebbe la chat, lì
+ // basta la riga sopra il campo del messaggio.
+ else if (firstTool === "spawn_subagent") {
+ if (window.matchMedia("(min-width: 640px)").matches) openWorkspace("background");
+ }
  else if (firstTool === "local_folder_write_file" || firstTool === "local_folder_apply_diff") openWorkspace("files");
  const tools = {
  folders: desktopFolders(),
@@ -3474,12 +3496,23 @@ export default function ChatInterface({
  mcp: desktopMcp(),
  };
  const mainStopped = () => stopRequested.current.has(convId);
- // I sotto-agenti ereditano flag, cartella e ponti della chat principale.
+ // I subagenti sono copie dello stesso agente: stessa route, stesso
+ // agente, stessi flag, cartella, file e ponti della chat principale.
+ // Non ereditano la cronologia né il suo riepilogo: vedono solo il compito.
  const baseBody: Record<string, unknown> = { ...body };
- for (const key of ["messages", "approval", "clientToolResults", "agentId"]) delete baseBody[key];
+ for (const key of ["messages", "approval", "clientToolResults", "contextSummary", "sandbox"]) delete baseBody[key];
  const results = await runClientTools(pendingClientTools.uses, {
  ...tools,
- subagents: subagentExecutor({ url, baseBody, tools, mainStopped }),
+ subagents: subagentExecutor({
+ url,
+ baseBody,
+ tools,
+ mainStopped,
+ conversationId: convId,
+ turnId: subagentTurnId,
+ agentName: agent?.name ?? null,
+ ephemeral: sendIsEphemeral,
+ }),
  agent: "main",
  shouldStop: mainStopped,
  });
@@ -3550,8 +3583,10 @@ export default function ChatInterface({
  browser: desktopBrowser() !== null,
  webSearch: webSearchEnabled,
  reasoningEffort,
- // Un solo agente: può fare domande con la card (con più agenti no).
+ // Un solo agente: può fare domande con la card (con più agenti no)
+ // e delegare a subagenti, copie di sé.
  askUser: true,
+ subagents: isAuthenticated,
  },
  sendIsEphemeral,
  ),
@@ -4564,6 +4599,12 @@ export default function ChatInterface({
  />
  ) : null}
  {desktopBridge?.approvals && <ApprovalCard bridge={desktopBridge.approvals} copy={toolsCopy.env} />}
+ <SubagentsBar
+ conversationId={activeId}
+ locale={locale}
+ panelOpen={workspaceOpen && workspaceTab === "background"}
+ onOpen={() => openWorkspace("background")}
+ />
  {renderChatInput()}
  {/* Torna in fondo: visibile solo se il thread è più alto della
  view e la coda è coperta. Un messaggio corto tutto a schermo
@@ -4604,6 +4645,8 @@ export default function ChatInterface({
  folder={activeLocalFolder}
  isAuthenticated={isAuthenticated}
  conversationId={sandboxConversationId}
+ chatId={activeId}
+ locale={locale}
  sandbox={workspaceSandbox}
  chatChanges={latestAssistantFileChanges}
  onOpenSideChat={openSideChatFromLauncher}
@@ -4621,6 +4664,7 @@ export default function ChatInterface({
  <SummarySidebar
  copy={toolsCopy}
  conversationId={sandboxConversationId}
+ chatId={activeId}
  isAuthenticated={isAuthenticated}
  sandboxStatus={sandboxStatus}
  totals={changeTotals(workspaceSandbox.changes, latestAssistantFileChanges)}

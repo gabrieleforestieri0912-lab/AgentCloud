@@ -54,6 +54,17 @@ import {
   verifyApprovalToken,
 } from "@/lib/agents/tool-confirmation";
 import { logAudit } from "@/lib/audit";
+import {
+  buildSubagentContext,
+  buildSubagentRoleDirective,
+  subagentToolsForAgent,
+} from "@/lib/agents/subagent-tools";
+import {
+  SUBAGENT_MAX_STEPS,
+  createSubagentMeter,
+  parseSubagentCarry,
+  subagentWrapUpResults,
+} from "@/lib/agents/subagent-limits";
 import { logSkillActivations, prepareSkillsForRun } from "@/lib/skills/installed";
 import { loadMcpToolsForTenant, toLlmTools } from "@/lib/mcp/tools";
 import {
@@ -185,6 +196,10 @@ export async function POST(req: Request) {
     clientCompaction?: boolean;
     /** La pagina mostra la card delle domande (strumento `ask_user`). */
     askUser?: boolean;
+    /** La pagina sa orchestrare i subagenti (strumento `spawn_subagent`). */
+    subagents?: boolean;
+    /** Questa richiesta È un subagente: copia dello stesso agente, con limiti. */
+    subagent?: boolean;
   };
   try {
     body = await req.json();
@@ -196,8 +211,11 @@ export async function POST(req: Request) {
   }
 
   const { agentId, messages, files, approval, ephemeral, githubRepo, localFolder, clientToolResults, webSearch, reasoningEffort, anonSessionId, createMode, contextSummary, clientCompaction } = body;
-  // Domande all'utente: solo dalla chat che sa mostrare la card.
-  const askUserOn = body.askUser === true;
+  // Subagente: una copia dello stesso agente avviata dall'agente principale.
+  const isSubagent = body.subagent === true;
+  // Domande all'utente: solo dalla chat che sa mostrare la card, mai da un
+  // subagente (lavora in background, nessuno gli risponderebbe).
+  const askUserOn = body.askUser === true && !isSubagent;
   const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
     ? reasoningEffort
     : undefined;
@@ -246,6 +264,12 @@ export async function POST(req: Request) {
     }
   }
   const userId = sessionUser?.id ?? "anonymous";
+  // Subagenti solo con un account: consumano i crediti di chi li avvia.
+  if (isSubagent && userId === "anonymous") {
+    return Response.json({ error: "sign in required", code: "SUBAGENT_AUTH" }, { status: 401 });
+  }
+  // L'agente principale può delegare; un subagente non ne crea altri.
+  const subagentsOn = body.subagents === true && !isSubagent && userId !== "anonymous";
 
   // Stato admin: email di sessione in whitelist OPPURE `profiles.role = 'admin'`.
   // Deriva sempre dalla sessione verificata dal server e mai dal body, quindi
@@ -274,7 +298,13 @@ export async function POST(req: Request) {
     isBeta ? BETA_MAX_TOKENS : DEFAULT_MAX_TOKENS,
     isCreateMode ? CREATE_MAX_TOKENS : 0,
   );
-  const MAX_ITERATIONS = isBeta ? BETA_MAX_ITERATIONS : DEFAULT_MAX_ITERATIONS;
+  // Un subagente ha un tetto suo: i passi del compito, più il giro in cui
+  // gli si chiede di chiudere e quello del report (vedi subagent-limits.ts).
+  const MAX_ITERATIONS = isSubagent
+    ? SUBAGENT_MAX_STEPS + 2
+    : isBeta
+      ? BETA_MAX_ITERATIONS
+      : DEFAULT_MAX_ITERATIONS;
 
   const tenantId = sessionUser?.id ?? undefined;
 
@@ -539,6 +569,9 @@ export async function POST(req: Request) {
   const mcpCatalog = await loadMcpToolsForTenant(effectiveTenant);
   enabledTools.push(...toLlmTools(mcpCatalog));
   if (askUserOn) enabledTools.push(ASK_USER_TOOL);
+  // Delega: li esegue la pagina, che avvia run parallele di questa route.
+  if (subagentsOn) enabledTools.push(...subagentToolsForAgent());
+  const subagentBlock = isSubagent ? buildSubagentRoleDirective() : buildSubagentContext(subagentsOn);
 
   // Un tool che scrive chiede la conferma dell'utente. Per i tool nativi la
   // lista è statica; per i tool MCP dipende da cosa dichiara il server
@@ -569,6 +602,8 @@ export async function POST(req: Request) {
   // Chiamate ai tool della run: contate per il billing (tool_calls in agent_runs)
   // e loggate in modo strutturato, senza mai il contenuto dei documenti.
   let toolCalls = 0;
+  // Subagente: token e passi del compito, anche attraverso le pause.
+  let subagentMeter = isSubagent ? createSubagentMeter() : null;
 
   const stream = new ReadableStream({
     async start(controller) {
@@ -603,6 +638,17 @@ export async function POST(req: Request) {
         if (sentConnections.has(provider)) return;
         sentConnections.add(provider);
         send({ type: "connection", provider });
+      };
+      const sendSubagentMeter = () => {
+        if (!subagentMeter) return;
+        const spent = subagentMeter.tokens();
+        send({
+          type: "subagent_meter",
+          input: spent.input,
+          output: spent.output,
+          steps: subagentMeter.steps(),
+          limit: subagentMeter.limit(),
+        });
       };
 
       try {
@@ -682,9 +728,11 @@ export async function POST(req: Request) {
             !isValidResumeTarget(pending, needsConfirmation)
           ) {
             emitter.stop();
-            send({ type: "error", message: executionErrorMessage });
+            send({ type: "error", message: executionErrorMessage, code: "approval_invalid" });
             return;
           }
+          // Subagente: il conteggio riprende dal consumo portato nel token.
+          if (isSubagent) subagentMeter = createSubagentMeter(parseSubagentCarry(pending.x));
           // Conferma: si eseguono i tool approvati. Pausa per il client: i
           // tool locali prendono il risultato rimandato dall'app desktop.
           const results: LLMToolResult[] = await resolveResumedBatch({
@@ -726,6 +774,9 @@ export async function POST(req: Request) {
         let createModel = isCreateMode ? process.env.CREATE_LLM_MODEL?.trim() || undefined : undefined;
 
         while (iterations < MAX_ITERATIONS) {
+          // Subagente fermato dall'utente (la pagina ha chiuso la richiesta):
+          // niente altri giri; il consumo fatto fin qui viene registrato sotto.
+          if (isSubagent && req.signal.aborted) break;
           iterations++;
 
           const chatParams: Parameters<typeof provider.chat>[0] = {
@@ -743,6 +794,7 @@ export async function POST(req: Request) {
               (memoryBlock ? `\n\n${memoryBlock}` : "") +
               (summaryBlock ? `\n\n${summaryBlock}` : "") +
               (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : "") +
+              (subagentBlock ? `\n\n${subagentBlock}` : "") +
               (askUserOn ? `\n\n${ASK_USER_DIRECTIVE}` : ""),
             messages: conversationMessages,
             tools: enabledTools,
@@ -768,6 +820,7 @@ export async function POST(req: Request) {
 
           inputTokens += response.usage.inputTokens;
           outputTokens += response.usage.outputTokens;
+          subagentMeter?.addUsage(response.usage);
 
           // Lascia finire le parole in coda prima degli eventi tool / del turno
           // successivo, così lo stream resta leggibile e ordinato.
@@ -793,12 +846,31 @@ export async function POST(req: Request) {
                 tokens: inputTokens + outputTokens,
               });
             }
+            sendSubagentMeter();
             // Contesto fisso del turno: l'indicatore e la compattazione della chat.
             send({ type: "done", context: contextSnapshot(chatParams.model, chatParams.system, chatParams.tools) });
             break;
           }
 
           if (response.stopReason === "tool_use" && response.toolUses.length > 0) {
+            // Subagente al limite di passi o di crediti: gli strumenti chiesti
+            // non partono. Una sola volta riceve l'invito a chiudere con il
+            // report; se insiste, la run finisce con quello che ha scritto.
+            const subagentLimit = subagentMeter?.limit() ?? null;
+            if (subagentMeter && subagentLimit) {
+              sendSubagentMeter();
+              if (subagentMeter.wrappedUp) {
+                send({ type: "done" });
+                break;
+              }
+              subagentMeter.wrappedUp = true;
+              conversationMessages = [
+                ...conversationMessages,
+                { role: "assistant", content: response.toolUses },
+                { role: "user", content: subagentWrapUpResults(response.toolUses, subagentLimit) },
+              ];
+              continue;
+            }
             // Domande all'utente: la card chiude il turno, le risposte
             // arrivano come nuovo messaggio. Input non valido: errore al
             // modello, che riprova al giro dopo.
@@ -829,9 +901,11 @@ export async function POST(req: Request) {
             // precedenza sulla conferma: un tool del server che chiede
             // conferma nello stesso batch non viene eseguito alla ripresa e
             // il modello lo richiama da solo (vedi `resolveResumedBatch`).
-            const localIndex = folderRef ? clientToolIndex(response.toolUses) : -1;
+            const localIndex = folderRef || subagentsOn ? clientToolIndex(response.toolUses) : -1;
             if (localIndex >= 0) {
               await emitter.flush();
+              subagentMeter?.addStep();
+              sendSubagentMeter();
               const uses = response.toolUses.map((u) => ({ id: u.id, name: u.name, input: u.input }));
               const token = buildApprovalToken({
                 t: effectiveTenant,
@@ -839,6 +913,7 @@ export async function POST(req: Request) {
                 u: uses,
                 c: localIndex,
                 k: "client",
+                ...(subagentMeter ? { x: subagentMeter.carry() } : {}),
               });
               send({ type: "client_tool", token, uses: clientToolRequests(uses) });
               send({ type: "awaiting_client_tool" });
@@ -850,11 +925,14 @@ export async function POST(req: Request) {
             );
             if (confirmIndex >= 0) {
               await emitter.flush();
+              subagentMeter?.addStep();
+              sendSubagentMeter();
               const token = buildApprovalToken({
                 t: effectiveTenant,
                 a: agentId,
                 u: response.toolUses.map((u) => ({ id: u.id, name: u.name, input: u.input })),
                 c: confirmIndex,
+                ...(subagentMeter ? { x: subagentMeter.carry() } : {}),
               });
               const pendingUse = response.toolUses[confirmIndex];
               send({
@@ -869,6 +947,8 @@ export async function POST(req: Request) {
             }
 
             const toolResults: LLMToolResult[] = [];
+            subagentMeter?.addStep();
+            sendSubagentMeter();
 
             for (const use of response.toolUses) {
               send({
@@ -1008,6 +1088,7 @@ export async function POST(req: Request) {
             for (const provider of extractConnectMarkers(response.text)) {
               emitConnectCard(provider);
             }
+            sendSubagentMeter();
             // Contesto fisso del turno: l'indicatore e la compattazione della chat.
             send({ type: "done", context: contextSnapshot(chatParams.model, chatParams.system, chatParams.tools) });
             break;
@@ -1028,7 +1109,9 @@ export async function POST(req: Request) {
         // Modalità Ghost: niente memoria, niente tracce.
         // Fall-safe: se l'estrazione fallisce l'agente ha già risposto e la
         // run è già finita.
-        if (!isEphemeral && memoryConfig.enabled && memoryScope) {
+        // Subagente: il suo scambio è lavoro interno (istruzioni dell'agente
+        // principale e report), non una conversazione dell'utente da ricordare.
+        if (!isEphemeral && !isSubagent && memoryConfig.enabled && memoryScope) {
           try {
             const memoryMessages: MemoryMessage[] = [];
             for (const message of conversationMessages) {

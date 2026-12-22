@@ -5,7 +5,8 @@ import { LayoutGrid, Maximize2, Minimize2, X } from "lucide-react";
 
 import type { ChatFileChange } from "@/components/ChatFileChanges";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
-import { useSubagents } from "@/lib/workspace/subagents";
+import type { Locale } from "@/lib/i18n/constants";
+import { isSubagentActive, useConversationSubagents } from "@/lib/workspace/subagents";
 import type { SandboxChange, SandboxStatus } from "@/lib/workspace/sandbox-client";
 import { useSandboxCommands } from "@/lib/workspace/sandbox-terminal";
 import type { DesktopBridge, DesktopBrowserBridge, DesktopLinkedFolder, DesktopTerminalBridge } from "@/types/desktop";
@@ -36,7 +37,8 @@ const MIN_WIDTH = 320;
  * File, Terminale, Chat laterale, Attività in background); ogni pannello ha
  * il ritorno al launcher. Ridimensionabile (minimo 320px), a schermo intero
  * o chiuso. Browser e terminale PTY esistono solo nell'app desktop; sul web
- * il Terminale è quello della sandbox della conversazione.
+ * il Terminale è quello della sandbox della conversazione. Sotto i 640px non
+ * c'è spazio accanto alla chat: il pannello copre lo schermo e si chiude con X.
  */
 export default function WorkspacePanel({
   tab,
@@ -47,6 +49,8 @@ export default function WorkspacePanel({
   folder,
   isAuthenticated,
   conversationId,
+  chatId,
+  locale,
   sandbox,
   chatChanges,
   copy,
@@ -64,6 +68,9 @@ export default function WorkspacePanel({
   folder: DesktopLinkedFolder | null;
   isAuthenticated: boolean;
   conversationId: string | null;
+  /** Conversazione aperta (anche Ghost e desktop): i subagenti sono i suoi. */
+  chatId: string | null;
+  locale: Locale;
   sandbox: WorkspaceSandbox;
   chatChanges: ChatFileChange[];
   copy: ChatToolsCopy;
@@ -81,7 +88,7 @@ export default function WorkspacePanel({
   const isMac = useIsMac();
   const layoutKey = useLayoutKey("Semicolon");
   const panelRef = useRef<HTMLElement>(null);
-  const subagentsActive = useSubagents().filter((s) => s.status === "running" || s.status === "waiting_approval").length;
+  const subagentsActive = useConversationSubagents(chatId).filter(isSubagentActive).length;
   const backgroundCount = subagentsActive + liveCommands(useSandboxCommands(conversationId)).length;
   const sandboxAllowed = Boolean(sandbox.status?.allowed);
   const totals = changeTotals(sandbox.changes, chatChanges);
@@ -143,7 +150,10 @@ export default function WorkspacePanel({
       style={fullscreen ? undefined : { width: width ?? "50%" }}
       className={`flex min-h-0 flex-col border-s border-line surface-raised ${
         // pt-16: l'header della chat è sovrapposto a tutta la colonna (h ~60px).
-        fullscreen ? "fixed inset-0 z-modal" : "relative shrink-0 pt-16"
+        // Sotto sm il pannello copre lo schermo (la larghezza in linea non vale).
+        fullscreen
+          ? "fixed inset-0 z-modal"
+          : "relative shrink-0 pt-16 max-sm:fixed max-sm:inset-0 max-sm:z-modal max-sm:!w-auto max-sm:border-s-0 max-sm:pt-0"
       }`}
     >
       {!fullscreen && (
@@ -154,7 +164,7 @@ export default function WorkspacePanel({
           tabIndex={0}
           onPointerDown={startResize}
           onKeyDown={resizeByKey}
-          className="absolute -start-1.5 top-0 z-content h-full w-3 cursor-col-resize outline-none after:absolute after:inset-y-0 after:start-1/2 after:w-px after:bg-transparent hover:after:bg-[var(--brand)] focus-visible:after:bg-[var(--brand)]"
+          className="absolute -start-1.5 top-0 z-content h-full w-3 cursor-col-resize outline-none max-sm:hidden after:absolute after:inset-y-0 after:start-1/2 after:w-px after:bg-transparent hover:after:bg-[var(--brand)] focus-visible:after:bg-[var(--brand)]"
         />
       )}
 
@@ -178,7 +188,7 @@ export default function WorkspacePanel({
             onClick={() => setFullscreen((f) => !f)}
             aria-label={fullscreen ? copy.launcher.exitFullscreen : copy.launcher.fullscreen}
             title={fullscreen ? copy.launcher.exitFullscreen : copy.launcher.fullscreen}
-            className={iconBtn}
+            className={`${iconBtn} max-sm:hidden`}
           >
             {fullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
           </button>
@@ -223,7 +233,9 @@ export default function WorkspacePanel({
           <OutputsView copy={{ ...copy.env, back: copy.workspace.back }} folders={desktop?.folders ?? null} onAsk={onAsk} />
         </FilesView>
       )}
-      {current === "background" && <BackgroundView conversationId={conversationId} copy={copy} onOpenTerminal={() => onTab("terminal")} />}
+      {current === "background" && (
+        <BackgroundView conversationId={conversationId} chatId={chatId} locale={locale} copy={copy} onOpenTerminal={() => onTab("terminal")} />
+      )}
       {current === "environment" && <EnvironmentView desktop={desktop} folder={folder} isAuthenticated={isAuthenticated} copy={copy.env} />}
     </aside>
   );

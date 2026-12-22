@@ -20,7 +20,7 @@ import {
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import { sandboxClient, type SandboxStatus } from "@/lib/workspace/sandbox-client";
 import { useSandboxCommands } from "@/lib/workspace/sandbox-terminal";
-import { useSubagents } from "@/lib/workspace/subagents";
+import { isSubagentActive, useConversationSubagents } from "@/lib/workspace/subagents";
 import type { DesktopLinkedFolder } from "@/types/desktop";
 import { ContextBreakdown } from "../ContextMeter";
 import type { ContextUsage } from "../context-compaction";
@@ -108,6 +108,7 @@ const providerName = (id: string) => id.replace(/[-_]/g, " ").replace(/^\w/, (c)
 export default function SummarySidebar({
   copy,
   conversationId,
+  chatId,
   isAuthenticated,
   sandboxStatus,
   totals,
@@ -117,6 +118,8 @@ export default function SummarySidebar({
 }: {
   copy: ChatToolsCopy;
   conversationId: string | null;
+  /** Conversazione aperta: i subagenti mostrati sono i suoi. */
+  chatId: string | null;
   isAuthenticated: boolean;
   sandboxStatus: SandboxStatus | null;
   totals: { added: number; removed: number; files: number };
@@ -218,7 +221,9 @@ export default function SummarySidebar({
             {id === "environment" && (
               <EnvironmentSection copy={copy} status={sandboxStatus} folder={folder} conversationId={conversationId} onDetails={() => onOpenPanel("environment")} />
             )}
-            {id === "background" && <BackgroundSection copy={copy} conversationId={conversationId} onOpen={() => onOpenPanel("background")} />}
+            {id === "background" && (
+              <BackgroundSection copy={copy} conversationId={conversationId} chatId={chatId} onOpen={() => onOpenPanel("background")} />
+            )}
             {id === "connectors" && <ConnectorsSection copy={copy} isAuthenticated={isAuthenticated} />}
             {id === "changes" && <ChangesSection copy={copy} totals={totals} onOpen={() => onOpenPanel("changes")} />}
           </section>
@@ -333,9 +338,19 @@ function EnvironmentSection({
   );
 }
 
-function BackgroundSection({ copy, conversationId, onOpen }: { copy: ChatToolsCopy; conversationId: string | null; onOpen: () => void }) {
+function BackgroundSection({
+  copy,
+  conversationId,
+  chatId,
+  onOpen,
+}: {
+  copy: ChatToolsCopy;
+  conversationId: string | null;
+  chatId: string | null;
+  onOpen: () => void;
+}) {
   const commands = liveCommands(useSandboxCommands(conversationId));
-  const agents = useSubagents().filter((a) => a.status === "running" || a.status === "waiting_approval");
+  const agents = useConversationSubagents(chatId).filter(isSubagentActive);
   if (commands.length === 0 && agents.length === 0) return <p className="text-xs text-[var(--ink-muted)]">{copy.summary.noBackground}</p>;
   return (
     <button type="button" onClick={onOpen} className="block w-full space-y-0.5 rounded-md text-start hover:surface-tint-faint">

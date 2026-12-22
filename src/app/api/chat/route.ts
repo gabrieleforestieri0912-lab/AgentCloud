@@ -6,6 +6,12 @@ import {
   buildSubagentRoleDirective,
   filterToolsByGroups,
 } from "@/lib/agents/subagent-tools";
+import {
+  SUBAGENT_MAX_STEPS,
+  createSubagentMeter,
+  parseSubagentCarry,
+  subagentWrapUpResults,
+} from "@/lib/agents/subagent-limits";
 import { BROWSER_TOOL_DEFINITIONS, buildBrowserContext } from "@/lib/agents/browser-tools";
 import {
   SANDBOX_TOOL_DEFINITIONS,
@@ -167,6 +173,9 @@ export async function POST(req: Request) {
       // Questa richiesta È un sotto-agente: niente spawn, gruppi di tool ammessi.
       subagent,
       toolsAllowed,
+      // Un subagente chiuso mentre era in pausa: registra il consumo fatto
+      // prima della pausa (sta nel token firmato) e non esegue nulla.
+      settle,
       // Cartella collegata: AGENTS.md/CLAUDE.md letto dal desktop, e tool dei
       // server MCP locali (stdio) dell'app.
       projectInstructions,
@@ -231,6 +240,26 @@ export async function POST(req: Request) {
     // ha una sessione), altrimenti il token firmato non supererebbe la
     // validazione della forma e la conferma non potrebbe mai riprendersi.
     const effectiveTenant = userId;
+    // Subagenti solo con un account: consumano crediti di chi li avvia.
+    if (isSubagent && userId === "anonymous") {
+      return Response.json({ error: "sign in required", code: "SUBAGENT_AUTH" }, { status: 401 });
+    }
+    if (isSubagent && settle === true) {
+      const pending =
+        typeof approval?.token === "string" ? verifyApprovalToken(approval.token, { allowExpired: true }) : null;
+      const carried = pending && pending.t === userId ? parseSubagentCarry(pending.x) : null;
+      if (carried && carried.i + carried.o > 0) {
+        await recordUsage({
+          user_id: userId,
+          agent_slug: GENERIC_AGENT_SLUG,
+          conversation_id: isEphemeral ? undefined : crypto.randomUUID(),
+          tokens_input: carried.i,
+          tokens_output: carried.o,
+          ephemeral: isEphemeral,
+        });
+      }
+      return Response.json({ ok: true });
+    }
     // Sotto-agenti solo con un account (consumano crediti) e mai annidati.
     const subagentsOn = !isDemoSurface && subagents === true && !isSubagent && userId !== "anonymous";
     // Domande all'utente (card con opzioni): solo dove la pagina sa mostrare
@@ -590,6 +619,23 @@ export async function POST(req: Request) {
           }
         }
 
+        // Subagente: contatore di token e passi del compito (vedi
+        // subagent-limits.ts). `null` per l'agente principale.
+        let subagentMeter = isSubagent ? createSubagentMeter() : null;
+        let subagentRecorded = false;
+        let subagentPaused = false;
+        const sendSubagentMeter = () => {
+          if (!subagentMeter) return;
+          const spent = subagentMeter.tokens();
+          send({
+            type: "subagent_meter",
+            input: spent.input,
+            output: spent.output,
+            steps: subagentMeter.steps(),
+            limit: subagentMeter.limit(),
+          });
+        };
+
         try {
           // Loop dei tool il modello può chiedere di LEGGERE una pagina
           // (scrape_page) prima di rispondere — è quello che rende possibile
@@ -599,7 +645,9 @@ export async function POST(req: Request) {
           // collegare un repository GitHub: in quel caso i tool corrispondenti
           // vengono esposti (le scritture sul repository chiedono conferma).
           // Con la sandbox l'AI esegue, legge l'errore e corregge: servono più giri.
-          const MAX_TOOL_ITERATIONS = sandboxOn ? 12 : 3;
+          // Un subagente ha i suoi limiti di passi e crediti, contati dal
+          // contatore qui sotto anche attraverso le pause.
+          const MAX_TOOL_ITERATIONS = isSubagent ? SUBAGENT_MAX_STEPS + 1 : sandboxOn ? 12 : 3;
           let chatTools: LLMTool[] = [TOOL_DEFINITIONS.scrape_page].filter(Boolean);
           if (webSearch === true) {
             const webTool = TOOL_DEFINITIONS.web_search;
@@ -654,6 +702,7 @@ export async function POST(req: Request) {
             const r = await chatWithToolsOnce(messages);
             usageTotal.inputTokens += r.usage.inputTokens;
             usageTotal.outputTokens += r.usage.outputTokens;
+            subagentMeter?.addUsage(r.usage);
             return r;
           };
           const chatWithToolsOnce = async (messages: LLMMessage[]) => {
@@ -704,9 +753,11 @@ export async function POST(req: Request) {
               !isValidResumeTarget(pending, needsConfirmation)
             ) {
               emitter.stop();
-              send({ type: "error", message: streamErrorMessage });
+              send({ type: "error", message: streamErrorMessage, code: "approval_invalid" });
               return;
             }
+            // Subagente: il conteggio riprende dal consumo portato nel token.
+            if (isSubagent) subagentMeter = createSubagentMeter(parseSubagentCarry(pending.x));
             // Conferma: si eseguono i tool approvati. Pausa per il client: i
             // tool locali prendono il risultato rimandato dall'app desktop.
             const results: LLMToolResult[] = await resolveResumedBatch({
@@ -748,12 +799,34 @@ export async function POST(req: Request) {
           }
 
           for (let iteration = 0; iteration <= MAX_TOOL_ITERATIONS; iteration++) {
+            // Subagente fermato dall'utente (la pagina ha chiuso la richiesta):
+            // niente altri giri, il consumo fatto fin qui viene registrato.
+            if (isSubagent && req.signal.aborted) break;
             response = await chatWithTools(chatMessages);
             await emitter.flush();
 
             if (response.stopReason !== "tool_use" || response.toolUses.length === 0) {
+              sendSubagentMeter();
               break;
             }
+
+            // Subagente al limite di passi o di crediti: gli strumenti chiesti
+            // non partono. Una sola volta riceve l'invito a chiudere con il
+            // report; se insiste, la run finisce con quello che ha scritto.
+            const subagentLimit = subagentMeter?.limit() ?? null;
+            if (subagentMeter && subagentLimit) {
+              sendSubagentMeter();
+              if (subagentMeter.wrappedUp) break;
+              subagentMeter.wrappedUp = true;
+              chatMessages = [
+                ...chatMessages,
+                { role: "assistant", content: response.toolUses },
+                { role: "user", content: subagentWrapUpResults(response.toolUses, subagentLimit) },
+              ];
+              continue;
+            }
+            subagentMeter?.addStep();
+            sendSubagentMeter();
 
             // Domande all'utente: la card chiude il turno e le risposte
             // arrivano come nuovo messaggio. Input non valido: errore al
@@ -790,9 +863,11 @@ export async function POST(req: Request) {
                 u: uses,
                 c: localIndex,
                 k: "client",
+                ...(subagentMeter ? { x: subagentMeter.carry() } : {}),
               });
               send({ type: "client_tool", token, uses: clientToolRequests(uses) });
               send({ type: "awaiting_client_tool" });
+              subagentPaused = true;
               emitter.stop();
               return;
             }
@@ -811,6 +886,7 @@ export async function POST(req: Request) {
                   input: u.input,
                 })),
                 c: confirmIndex,
+                ...(subagentMeter ? { x: subagentMeter.carry() } : {}),
               });
               send({
                 type: "tool_confirm",
@@ -820,12 +896,15 @@ export async function POST(req: Request) {
                 token,
               });
               send({ type: "awaiting_confirmation" });
+              subagentPaused = true;
               emitter.stop();
               return;
             }
 
             const results: LLMToolResult[] = [];
             for (const use of response.toolUses) {
+              // Il pannello dei subagenti mostra lo strumento in corso.
+              if (isSubagent) send({ type: "tool_start", toolName: use.name, toolInput: use.input });
               // Strumenti della sandbox: girano su Vercel Sandbox, con un loro
               // tetto di comandi al minuto per utente.
               if (sandboxOn && isSandboxTool(use.name)) {
@@ -927,13 +1006,25 @@ export async function POST(req: Request) {
           // contatore del piano gratuito (utenti autenticati: conta le run
           // di oggi) e consuma il pool (abbonati: la chat generica pesa sul
           // pool principale).
-          const inputTokens = sandboxOn ? usageTotal.inputTokens : response.usage.inputTokens;
-          const outputTokens = sandboxOn ? usageTotal.outputTokens : response.usage.outputTokens;
+          // Subagente: tutti i giri del compito, compresi quelli fatti prima
+          // di una pausa (portati nel token firmato).
+          const subagentTokens = subagentMeter?.tokens();
+          const inputTokens = subagentTokens
+            ? subagentTokens.input
+            : sandboxOn
+              ? usageTotal.inputTokens
+              : response.usage.inputTokens;
+          const outputTokens = subagentTokens
+            ? subagentTokens.output
+            : sandboxOn
+              ? usageTotal.outputTokens
+              : response.usage.outputTokens;
           tracer?.span("llm", {
             model: finalModel,
             inputTokens,
             outputTokens,
           }).end();
+          subagentRecorded = true;
           await recordUsage({
             user_id: userId,
             agent_slug: isDemoSurface ? DEMO_AGENT_SLUG : GENERIC_AGENT_SLUG,
@@ -993,6 +1084,21 @@ export async function POST(req: Request) {
           emitter.stop();
           send({ type: "error", message: streamErrorMessage });
         } finally {
+          // Subagente finito male (errore a metà): i token già consumati
+          // vanno registrati comunque. In pausa no: li porta il token.
+          if (subagentMeter && !subagentRecorded && !subagentPaused) {
+            const spent = subagentMeter.tokens();
+            if (spent.input + spent.output > 0) {
+              await recordUsage({
+                user_id: userId,
+                agent_slug: GENERIC_AGENT_SLUG,
+                conversation_id: isEphemeral ? undefined : crypto.randomUUID(),
+                tokens_input: spent.input,
+                tokens_output: spent.output,
+                ephemeral: isEphemeral,
+              }).catch(() => {});
+            }
+          }
           await finishTrace();
           try {
             controller.close();
