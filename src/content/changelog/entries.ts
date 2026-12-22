@@ -5,10 +5,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     id: "2026-12-22-sub-agents-in-chat",
     date: "December 22, 2026",
     isoDate: "2026-12-22",
-    title: "Your Agent Can Now Split Big Tasks Among Sub-Agents",
+    title: "Sub-Agents for Big Tasks, and the App in All 15 Languages",
     summary:
-      "When a request is large, the agent you are chatting with can hand parts of it to sub-agents that work in parallel, then use what they found to answer you.",
-    tags: ["New"],
+      "When a request is large, the agent you are chatting with can hand parts of it to sub-agents that work in parallel, then use what they found to answer you. The chat, dashboard, pricing, onboarding and Help Center now speak all 15 languages instead of falling back to English.",
+    tags: ["New", "Improved", "Fixed"],
     showPopup: false,
     changes: [
       {
@@ -26,6 +26,18 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       {
         text: "Each sub-agent is capped at 50 credits, and its usage counts toward your plan like any other run.",
         tag: "New",
+      },
+      {
+        text: "Chat, dashboard, pricing, onboarding, the Help Center and the integration guides are now translated in all 15 languages, along with verification codes and Telegram bot replies. Agent and skill catalogs and legal pages are still in English.",
+        tag: "Improved",
+      },
+      {
+        text: "Public pages load less text: your browser now downloads only the language you are reading.",
+        tag: "Improved",
+      },
+      {
+        text: "The home page headline was out of date in ten languages, and the step-by-step hints on the Integrations page showed in Italian whatever language you chose. Both now follow your language.",
+        tag: "Fixed",
       },
     ],
   },
