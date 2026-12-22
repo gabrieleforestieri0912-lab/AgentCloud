@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
+import { CLOUD_PATH } from "@/components/decor/CloudOutline";
 import { TOKENS_PER_CREDIT } from "@/lib/billing/plan-change";
 import type { UsageWindow, UsageWindows } from "@/lib/billing/usage-windows";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
@@ -30,39 +31,37 @@ const windowTank = (w: UsageWindow) => tank(w.used / TOKENS_PER_CREDIT, w.limit 
 const alertColor = (level: number) =>
   level <= 0 ? "var(--color-red-500)" : level <= 0.2 ? "var(--color-amber-500)" : null;
 
-/** Sagoma del logo: la nuvola con la "A" scavata sotto. */
-const LOGO_CLOUD =
-  "M134 178A84 84 0 1 0 122 330L232 186Q254 162 276 186L380 328A84 84 0 1 0 372 168A128 128 0 0 0 134 178Z";
-const TOP = 92;
-const HEIGHT = 246;
+/** Bordo alto e altezza della nuvola nel suo disegno. */
+const TOP = -4;
+const HEIGHT = 172;
 
-/** Il logo come serbatoio: si svuota man mano che si usano crediti. */
+/** La nuvola come serbatoio: si svuota man mano che si usano crediti. */
 function CloudTank({ level, className }: { level: number; className: string }) {
   const id = useId();
   const alert = alertColor(level);
   return (
-    <svg viewBox="-8 76 512 276" fill="none" aria-hidden="true" className={className}>
+    <svg viewBox="44 -14 324 192" fill="none" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id={`${id}g`} x1="0" y1="1" x2="1" y2="0">
           <stop stopColor={alert ?? "var(--accent-from)"} />
           <stop offset="1" stopColor={alert ?? "var(--accent-to)"} />
         </linearGradient>
         <clipPath id={`${id}c`}>
-          <path d={LOGO_CLOUD} />
+          <path d={CLOUD_PATH} />
         </clipPath>
       </defs>
       <g clipPath={`url(#${id}c)`}>
         <rect
-          x="0"
+          x="44"
           y={TOP + HEIGHT * (1 - level)}
-          width="496"
+          width="324"
           height={HEIGHT * level}
           fill={`url(#${id}g)`}
           fillOpacity="0.5"
           className="transition-[translate] duration-500 ease-out [transform-box:fill-box] starting:translate-y-full motion-reduce:transition-none"
         />
       </g>
-      <path d={LOGO_CLOUD} stroke={`url(#${id}g)`} strokeWidth="26" strokeLinejoin="round" />
+      <path d={CLOUD_PATH} stroke={`url(#${id}g)`} strokeWidth="16" strokeLinejoin="round" />
     </svg>
   );
 }

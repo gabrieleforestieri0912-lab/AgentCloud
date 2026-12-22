@@ -6,6 +6,9 @@
  * Colore solo da token (`--decor-cloud`): bianco al 6% in scuro, inchiostro
  * al 5% in chiaro.
  */
+/** Sagoma della nuvola, usata anche come serbatoio dei crediti in chat. */
+export const CLOUD_PATH = "M108 168h186a54 54 0 0 0 8-107 74 74 0 0 0-139-22 52 52 0 0 0-55 129Z";
+
 export default function CloudOutline({
   className = "",
 }: {
@@ -19,7 +22,7 @@ export default function CloudOutline({
       className={`pointer-events-none absolute ${className}`}
     >
       <path
-        d="M108 168h186a54 54 0 0 0 8-107 74 74 0 0 0-139-22 52 52 0 0 0-55 129Z"
+        d={CLOUD_PATH}
         stroke="var(--decor-cloud)"
         strokeWidth="1.6"
         strokeLinejoin="round"
