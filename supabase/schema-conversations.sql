@@ -82,6 +82,7 @@ create policy "Users can view own conversation_agents"
 drop policy if exists "Service role can manage conversation_agents" on public.conversation_agents;
 create policy "Service role can manage conversation_agents"
   on public.conversation_agents for all
+  to service_role
   using (true)
   with check (true);
 

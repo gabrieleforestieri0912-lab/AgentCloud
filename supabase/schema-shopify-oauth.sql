@@ -41,6 +41,7 @@ create policy "Users can update own shopify connections"
 drop policy if exists "Service role can manage shopify connections" on public.shopify_connections;
 create policy "Service role can manage shopify connections"
   on public.shopify_connections for all
+  to service_role
   using (true)
   with check (true);
 

@@ -69,6 +69,7 @@ create policy "Users can delete own google connection"
 drop policy if exists "Service role can manage google connections" on public.google_connections;
 create policy "Service role can manage google connections"
   on public.google_connections for all
+  to service_role
   using (true)
   with check (true);
 

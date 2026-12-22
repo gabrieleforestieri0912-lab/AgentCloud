@@ -20,12 +20,18 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import {
   formatForLookerStudio,
   generateLookerStudioCsv,
+  aggregateRunsByDay,
   generateLookerStudioJson,
   getLookerStudioSchema,
+  type UsageRun,
 } from "@/lib/tools/looker-studio";
 import { getAgentBySlug } from "@/lib/agents";
 
 export const dynamic = "force-dynamic";
+
+const PAGE_SIZE = 1000;
+/** Tetto di sicurezza: 20.000 run in 30 giorni per un solo agente. */
+const MAX_PAGES = 20;
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -59,36 +65,34 @@ export async function GET(request: Request) {
     );
   }
 
-  const { data: usageRows } = await db
-    .from("agent_usage_daily")
-    .select("date, runs, tokens")
-    .eq("user_id", user.id)
-    .eq("agent_slug", agentSlug)
-    .gte("date", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0])
-    .order("date", { ascending: true });
+  // I consumi si leggono dalle run reali (`agent_runs`), a pagine: prima la
+  // route interrogava `agent_usage_daily`, che nel database non è mai esistita.
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const runs: UsageRun[] = [];
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const { data, error } = await db
+      .from("agent_runs")
+      .select("started_at, input_tokens, output_tokens")
+      .eq("user_id", user.id)
+      .eq("agent_slug", agentSlug)
+      .gte("started_at", since)
+      .order("started_at", { ascending: true })
+      .order("id", { ascending: true })
+      .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
+    if (error) {
+      console.error("[looker-studio] usage query failed:", error.message);
+      return NextResponse.json({ error: "Usage data not available" }, { status: 503 });
+    }
+    runs.push(...((data ?? []) as UsageRun[]));
+    if (!data || data.length < PAGE_SIZE) break;
+  }
 
   const agent = getAgentBySlug(agentSlug);
   const agentName = agent?.name || agentSlug;
 
-  const daily = (usageRows ?? []).map((r: { date: string; runs: number; tokens: number }) => ({
-    date: r.date,
-    runs: r.runs ?? 0,
-    tokens: r.tokens ?? 0,
-  }));
-
-  // Se non ci sono dati, genera dati di esempio per test
-  if (daily.length === 0) {
-    const now = new Date();
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(now);
-      d.setDate(d.getDate() - i);
-      daily.push({
-        date: d.toISOString().split("T")[0],
-        runs: Math.floor(Math.random() * 20) + 1,
-        tokens: Math.floor(Math.random() * 5000) + 500,
-      });
-    }
-  }
+  // Nessuna run nel periodo: il report esce vuoto. Mai numeri di esempio in
+  // un'esportazione che l'utente legge come dati reali.
+  const daily = aggregateRunsByDay(runs);
 
   const dataset = formatForLookerStudio(daily, agentName, agentSlug);
 

@@ -15,6 +15,8 @@
  * preventiva reale richiederebbe pausa/ripresa del loop agentico (fase 2).
  */
 
+import { TOOL_LABELS, type ToolLabelLocale } from "./i18n/tool-labels";
+
 export type AgentStatus =
   | "pending"
   | "running"
@@ -179,7 +181,15 @@ function humanizeToolName(tool: string): string {
 export function getToolLabel(tool: string, locale: string): string {
   const meta = TOOL_META[tool];
   if (!meta) return humanizeToolName(tool);
-  return locale === "it" ? meta.labelIt : meta.labelEn;
+  if (locale === "it") return meta.labelIt;
+  if (locale === "en") return meta.labelEn;
+  // Le altre lingue stanno in i18n/tool-labels.ts; se manca, vale l'inglese.
+  return TOOL_LABELS[locale as ToolLabelLocale]?.[tool] ?? meta.labelEn;
+}
+
+/** Nomi degli strumenti che hanno un'etichetta: serve al test delle traduzioni. */
+export function listLabelledTools(): string[] {
+  return Object.keys(TOOL_META);
 }
 
 export function getToolImpact(tool: string): ToolImpact {

@@ -70,6 +70,7 @@ create policy "Users can update own profile"
 drop policy if exists "Service role can manage profiles" on public.profiles;
 create policy "Service role can manage profiles"
   on public.profiles for all
+  to service_role
   using (true)
   with check (true);
 

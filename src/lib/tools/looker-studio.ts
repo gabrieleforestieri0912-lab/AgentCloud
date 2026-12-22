@@ -35,6 +35,35 @@ export type LookerStudioDataset = {
   rows: LookerStudioRow[];
 };
 
+export type UsageRun = {
+  started_at: string | null;
+  input_tokens: number | null;
+  output_tokens: number | null;
+};
+
+/**
+ * Raggruppa le run per giorno (UTC): quante sono e quanti token hanno usato,
+ * in ordine di data. Le run senza data d'inizio non si contano.
+ */
+export function aggregateRunsByDay(
+  runs: UsageRun[],
+): Array<{ date: string; runs: number; tokens: number }> {
+  const days = new Map<string, { runs: number; tokens: number }>();
+  for (const run of runs) {
+    if (!run.started_at) continue;
+    const time = new Date(run.started_at);
+    if (Number.isNaN(time.getTime())) continue;
+    const date = time.toISOString().slice(0, 10);
+    const day = days.get(date) ?? { runs: 0, tokens: 0 };
+    day.runs += 1;
+    day.tokens += (run.input_tokens ?? 0) + (run.output_tokens ?? 0);
+    days.set(date, day);
+  }
+  return [...days.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, day]) => ({ date, ...day }));
+}
+
 /**
  * Converte i dati dashboard in formato Looker Studio.
  */

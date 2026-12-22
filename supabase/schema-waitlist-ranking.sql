@@ -20,6 +20,7 @@ create policy "Users can view own referral code"
 drop policy if exists "Service role can manage referral codes" on public.waitlist_referral_codes;
 create policy "Service role can manage referral codes"
   on public.waitlist_referral_codes for all
+  to service_role
   using (true) with check (true);
 
 create index if not exists idx_waitlist_referral_codes_code on public.waitlist_referral_codes(code);
@@ -70,6 +71,7 @@ create policy "Users can view own referrals"
 drop policy if exists "Service role can manage referrals" on public.waitlist_referrals;
 create policy "Service role can manage referrals"
   on public.waitlist_referrals for all
+  to service_role
   using (true) with check (true);
 
 create index if not exists idx_waitlist_referrals_referrer on public.waitlist_referrals(referrer_user_id);
@@ -139,6 +141,7 @@ create policy "Users can insert own social actions"
 drop policy if exists "Service role can manage social actions" on public.waitlist_social_actions;
 create policy "Service role can manage social actions"
   on public.waitlist_social_actions for all
+  to service_role
   using (true) with check (true);
 
 create index if not exists idx_waitlist_social_actions_user on public.waitlist_social_actions(user_id);

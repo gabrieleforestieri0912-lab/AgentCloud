@@ -139,6 +139,7 @@ create policy "Users can delete own tenant integrations"
 drop policy if exists "Service role can manage tenant integrations" on public.tenant_integrations;
 create policy "Service role can manage tenant integrations"
   on public.tenant_integrations for all
+  to service_role
   using (true)
   with check (true);
 

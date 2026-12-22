@@ -50,6 +50,7 @@ create policy "Users can view own oauth connections"
 drop policy if exists "Service role manages oauth connections" on public.oauth_connections;
 create policy "Service role manages oauth connections"
   on public.oauth_connections for all
+  to service_role
   using (true) with check (true);
 
 -- ---------------------------------------------------------------------------
@@ -87,6 +88,7 @@ create policy "Users can delete own documents"
 drop policy if exists "Service role manages documents" on public.documents;
 create policy "Service role manages documents"
   on public.documents for all
+  to service_role
   using (true) with check (true);
 
 -- ---------------------------------------------------------------------------
@@ -119,6 +121,7 @@ create policy "Users can view own document chunks"
 drop policy if exists "Service role manages document chunks" on public.document_chunks;
 create policy "Service role manages document chunks"
   on public.document_chunks for all
+  to service_role
   using (true) with check (true);
 
 -- ---------------------------------------------------------------------------
@@ -146,6 +149,7 @@ create policy "Users can view own agent traces"
 drop policy if exists "Service role manages agent traces" on public.agent_traces;
 create policy "Service role manages agent traces"
   on public.agent_traces for all
+  to service_role
   using (true) with check (true);
 
 -- ---------------------------------------------------------------------------

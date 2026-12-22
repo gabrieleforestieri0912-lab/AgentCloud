@@ -61,6 +61,7 @@ create policy "Users can delete own connector connections"
 drop policy if exists "Service role can manage connector connections" on public.connector_connections;
 create policy "Service role can manage connector connections"
   on public.connector_connections for all
+  to service_role
   using (true)
   with check (true);
 
@@ -98,5 +99,6 @@ create policy "Users can view own connector audit log"
 drop policy if exists "Service role can manage connector audit log" on public.connector_audit_log;
 create policy "Service role can manage connector audit log"
   on public.connector_audit_log for all
+  to service_role
   using (true)
   with check (true);

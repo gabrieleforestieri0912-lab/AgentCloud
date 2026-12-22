@@ -13,5 +13,6 @@ alter table public.connector_locks enable row level security;
 drop policy if exists "Service role manages connector locks" on public.connector_locks;
 create policy "Service role manages connector locks"
   on public.connector_locks for all
+  to service_role
   using (true)
   with check (true);
