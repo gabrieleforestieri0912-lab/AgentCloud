@@ -8,7 +8,7 @@
  *
  * Il modello: un abbonamento è un contenitore che porta un DIRITTO (quali
  * agenti) e un BUDGET (quanti token). Il budget è un pool condiviso dagli
- * agenti dello stesso abbonamento e si misura nel periodo di abbonamento.
+ * agenti dello stesso abbonamento e si misura nel mese dell'abbonamento.
  */
 
 import { DEFAULT_TOKEN_LIMIT } from "./pricing";
@@ -23,9 +23,11 @@ export type PoolConfig = {
   vertical: string | null;
   /** Budget di token del pool per il periodo. */
   tokenLimit: number;
-  /** Inizio del periodo di abbonamento (ISO). */
+  /**
+   * Inizio e fine del periodo (ISO). In `user_agents.config` è quello di
+   * Stripe, anche annuale; letto da `poolConfigFromUserAgent` è il mese in corso.
+   */
   periodStart: string;
-  /** Fine del periodo di abbonamento (ISO), se nota. */
   periodEnd: string | null;
 };
 
@@ -64,6 +66,42 @@ export function calendarMonthBounds(now: Date): { start: string; end: string } {
   return { start: start.toISOString(), end: end.toISOString() };
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Somma mesi in UTC; il 31 diventa l'ultimo giorno dei mesi più corti, come fa Stripe. */
+function addMonths(date: Date, months: number): Date {
+  const result = new Date(date);
+  result.setUTCDate(1);
+  result.setUTCMonth(result.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)).getUTCDate();
+  result.setUTCDate(Math.min(date.getUTCDate(), lastDay));
+  return result;
+}
+
+/**
+ * Il mese in corso dentro il periodo di abbonamento. I crediti venduti sono
+ * mensili anche per chi paga l'anno: il budget riparte ogni mese, nel giorno
+ * dell'abbonamento. Un periodo già mensile resta com'è.
+ */
+export function creditMonth(
+  periodStart: string,
+  periodEnd: string,
+  now: Date,
+): { start: string; end: string } {
+  const start = new Date(periodStart);
+  const end = Date.parse(periodEnd);
+  if (end - start.getTime() <= 32 * DAY_MS) return { start: periodStart, end: periodEnd };
+
+  // A periodo scaduto (rinnovo non ancora arrivato) resta l'ultimo mese.
+  const at = Math.min(now.getTime(), end - 1);
+  let month = 0;
+  while (addMonths(start, month + 1).getTime() <= at) month += 1;
+  return {
+    start: addMonths(start, month).toISOString(),
+    end: new Date(Math.min(addMonths(start, month + 1).getTime(), end)).toISOString(),
+  };
+}
+
 function isIsoDate(value: unknown): value is string {
   return typeof value === "string" && !Number.isNaN(Date.parse(value));
 }
@@ -90,16 +128,19 @@ export function poolConfigFromUserAgent(
       ? config.tokenLimit
       : DEFAULT_TOKEN_LIMIT;
 
-  const periodStart = isIsoDate(config.periodStart) ? config.periodStart : month.start;
-  const periodEnd = isIsoDate(config.periodEnd) ? config.periodEnd : month.end;
+  const period = creditMonth(
+    isIsoDate(config.periodStart) ? config.periodStart : month.start,
+    isIsoDate(config.periodEnd) ? config.periodEnd : month.end,
+    now,
+  );
 
   return {
     poolId,
     planId: typeof config.planId === "string" ? config.planId : null,
     vertical: typeof config.vertical === "string" ? config.vertical : null,
     tokenLimit,
-    periodStart,
-    periodEnd,
+    periodStart: period.start,
+    periodEnd: period.end,
   };
 }
 

@@ -34,6 +34,7 @@
  * Il periodo è quello dell'ABBONAMENTO (Stripe `current_period_start/end`),
  * non il mese di calendario: chi si abbona il 28 non deve perdere il budget
  * il 1° del mese. Il consumo si misura solo dentro [periodStart, periodEnd].
+ * Chi paga l'anno riceve comunque i crediti ogni mese (`creditMonth`).
  *
  * I ROWS LEGACY (abbonamenti attivati prima di questo modello) non hanno
  * `tokenLimit` né il periodo: per loro si mantiene il comportamento
