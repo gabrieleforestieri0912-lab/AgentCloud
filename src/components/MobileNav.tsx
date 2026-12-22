@@ -14,7 +14,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, User, LogOut } from "lucide-react";
 import Image from "next/image";
 import { AVAILABLE_AGENTS, localizeAgent, type Agent } from "@/lib/agents";
-import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
+import { SOLUTION_PATHS, solutionNavItems } from "@/lib/i18n/solution-paths";
 import { useLanguage } from "./LanguageProvider";
 import { useCart } from "./CartProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -168,10 +168,10 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  id: "solutions",
  label: dict.navbar.solutions,
  href: SOLUTION_PATHS.ecommerce,
- children: getSolutionNavItems(locale).map((item) => ({
+ children: solutionNavItems(dict.solutionsNav).map((item) => ({
  label: item.title,
  text: item.text,
- href: SOLUTION_PATHS[item.slug],
+ href: item.href,
  })),
  },
  {

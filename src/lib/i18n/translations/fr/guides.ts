@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "Si Google affiche « application non validée » : cliquez sur Paramètres avancés → Accéder à AgentCloud pour continuer en toute sécurité.";
+const GOOGLE_UNVERIFIED = "Si Google affiche « application non validée » : cliquez sur Paramètres avancés → Accéder à AgentCloud (Advanced → Go to AgentCloud) pour continuer en toute sécurité.";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -127,7 +127,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Connecter", desc: "Cliquez sur Connecter → autorisez sur Airtable → choisissez les bases à partager." },
       { title: "Essayer", desc: "Connecté. Demandez : combien de tables contient ma base CRM ? Puis : liste les enregistrements avec Statut : Ouvert." },
     ],
-    needHelp: "Si une base n'apparaît pas, n'oubliez pas qu'elle doit être partagée avec l'intégration : ouvrez la base → Partager → ajoutez l'intégration.",
+    needHelp: "Si une base n'apparaît pas, n'oubliez pas qu'elle doit être partagée avec l'intégration : ouvrez la base → Partager (Share) → ajoutez l'intégration.",
   },
   trello: {
     provider: "trello",
@@ -135,7 +135,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 min",
     steps: [
       { title: "Préparer", desc: "Un compte Trello. Rien à préparer : il suffit d'autoriser." },
-      { title: "Connecter", desc: "Cliquez sur Connecter → autorisez sur Trello → Autoriser. La connexion dure 30 jours." },
+      { title: "Connecter", desc: "Cliquez sur Connecter → autorisez sur Trello → Autoriser (Allow). La connexion dure 30 jours." },
       { title: "Essayer", desc: "Connecté. Demandez : quels tableaux ai-je ? Puis : liste les cartes à échéance cette semaine." },
     ],
     needHelp: "Le jeton Trello expire après 30 jours et ne se renouvelle pas tout seul : quand l'agent vous signale que la connexion a expiré, cliquez de nouveau sur Connecter.",
@@ -147,15 +147,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Préparer",
-        desc: "Deux vérifications, sinon rien ne démarre. 1) Réglages → Permaliens : choisissez tout sauf « Simple », sinon l'adresse d'autorisation n'existe pas et WooCommerce répond 404. 2) Approuvez en tant qu'Administrateur ou Gestionnaire de boutique : avec un rôle inférieur, WooCommerce indique que vous n'avez pas l'autorisation et n'affiche rien.",
+        desc: "Deux vérifications, sinon rien ne démarre. 1) Réglages → Permaliens (Settings → Permalinks) : choisissez tout sauf « Simple » (Plain), sinon l'adresse d'autorisation n'existe pas et WooCommerce répond 404. 2) Approuvez en tant qu'Administrateur ou Gestionnaire de boutique : avec un rôle inférieur, WooCommerce indique que vous n'avez pas l'autorisation et n'affiche rien.",
       },
       {
         title: "Connecter",
-        desc: "Collez UNIQUEMENT le domaine de votre boutique ci-dessous (https://votre-boutique.com, sans /wp-admin) et appuyez sur le bouton. Vous arriverez sur WooCommerce, qui vous indiquera qu'AgentCloud souhaite se connecter à votre boutique, avec des autorisations en lecture seule : vérifiez que le domaine www.agentcloud.agency apparaît en dessous et appuyez sur Approuver. Vous ne saisissez aucune clé ici : WooCommerce génère les identifiants et nous les envoie après l'approbation.",
+        desc: "Collez UNIQUEMENT le domaine de votre boutique ci-dessous (https://votre-boutique.com, sans /wp-admin) et appuyez sur le bouton. Vous arriverez sur WooCommerce, qui vous indiquera qu'AgentCloud souhaite se connecter à votre boutique, avec des autorisations en lecture seule : vérifiez que le domaine www.agentcloud.agency apparaît en dessous et appuyez sur Approuver (Approve). Vous ne saisissez aucune clé ici : WooCommerce génère les identifiants et nous les envoie après l'approbation.",
       },
       { title: "Essayer", desc: "Connecté. Demandez : quelles commandes sont en cours ? Puis : liste les produits en rupture de stock. Si la carte reste sur « Approbation reçue », rechargez la page : les identifiants arrivent par une requête séparée." },
     ],
-    needHelp: "Si l'écran d'autorisation n'apparaît pas : vérifiez les permaliens (Réglages → Permaliens, pas « Simple ») et le rôle de la personne qui approuve (Administrateur ou Gestionnaire de boutique requis). Si l'approbation passe mais que la carte reste en attente, les identifiants ne sont pas encore arrivés : rechargez la page.",
+    needHelp: "Si l'écran d'autorisation n'apparaît pas : vérifiez les permaliens (Réglages → Permaliens (Settings → Permalinks), pas « Simple » (Plain)) et le rôle de la personne qui approuve (Administrateur ou Gestionnaire de boutique requis). Si l'approbation passe mais que la carte reste en attente, les identifiants ne sont pas encore arrivés : rechargez la page.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -169,7 +169,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Connecter", desc: "Cliquez sur Connecter → autorisez sur Mailchimp. Aucun forfait payant requis." },
       { title: "Essayer", desc: "Connecté. Demandez : combien de personnes compte mon audience ? Puis : quels sont les résultats de la dernière campagne ?" },
     ],
-    needHelp: "Si une audience n'apparaît pas, l'intégration OAuth2 a besoin des autorisations de lecture et d'écriture. Contacts uniquement avec consentement explicite ; la planification et l'envoi de campagnes demandent toujours votre approbation dans le chat et sont bloqués si le contrôle de conformité est au rouge.",
+    needHelp: "Si une audience n'apparaît pas, l'intégration OAuth2 a besoin des autorisations de lecture et d'écriture (Read-Write). Contacts uniquement avec consentement explicite ; la planification et l'envoi de campagnes demandent toujours votre approbation dans le chat et sont bloqués si le contrôle de conformité est au rouge.",
   },
   googledocs: {
     provider: "googledocs",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Connecter", desc: "Cliquez sur Connecter → autorisez la lecture des données Analytics (lecture seule, aucune modification)." },
       { title: "Essayer", desc: "Connecté. Demandez : quelles propriétés vois-tu ? Puis : comment a évolué le trafic sur les 28 derniers jours ?" },
     ],
-    needHelp: "Si vous ne voyez aucune propriété, le compte Google connecté doit avoir accès à la propriété dans GA4 (Administration → Gestion des accès). Seules des données agrégées sont affichées.",
+    needHelp: "Si vous ne voyez aucune propriété, le compte Google connecté doit avoir accès à la propriété dans GA4 (Administration → Gestion des accès (Admin → Access management)). Seules des données agrégées sont affichées.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

@@ -1,5 +1,6 @@
 "use client";
 
+import { t as fill } from "@/lib/i18n/interpolate";
 import {
  useCallback,
  useEffect,
@@ -568,7 +569,7 @@ export default function PreviewPanel({
  <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-[var(--ink-faint)]">
  <span className="truncate">{record.name}</span>
  <span aria-hidden="true">·</span>
- <span>{countLines(content)} {labels.lines}</span>
+ <span>{fill(labels.lines, { n: countLines(content) })}</span>
  <span aria-hidden="true">·</span>
  <span className="rounded surface-tint px-1 py-0.5 font-mono text-[10px]">{typeLabel[record.type]}</span>
  </p>

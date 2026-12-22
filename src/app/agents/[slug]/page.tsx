@@ -399,11 +399,13 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {dict.agentDetail.whatAutomates}
  </h2>
  <span className="rounded-full surface-tint px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">
- {agent.tasks.length}{" "}
- {agent.tasks.length === 1
+ {t(
+ agent.tasks.length === 1
  ? dict.agentDetail.capabilitiesLabel
- : dict.agentDetail.capabilitiesLabelPlural}{" "}
- · {agent.integrations.length} {dict.agentDetail.integrationsLabel}
+ : dict.agentDetail.capabilitiesLabelPlural,
+ { n: agent.tasks.length },
+ )}{" "}
+ · {t(dict.agentDetail.integrationsLabel, { n: agent.integrations.length })}
  </span>
  </div>
  <div className="mt-6 grid gap-3 sm:grid-cols-2">

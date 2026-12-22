@@ -125,7 +125,7 @@ const copy: Record<DocumentedClientSlug, ClientPageContent> = {
       },
       unsignedWinTitle: "Dacă Windows afișează „Windows v-a protejat PC-ul”",
       unsignedWinText:
-        "Aplicația nu este încă semnată cu un certificat, așa că Windows te avertizează prima dată. Apasă „Mai multe informații”, apoi „Rulează oricum”: se întâmplă o singură dată.",
+        "Aplicația nu este încă semnată cu un certificat, așa că Windows te avertizează prima dată. Apasă „Mai multe informații” (More info), apoi „Rulează oricum” (Run anyway): se întâmplă o singură dată.",
       allFiles: "Toate versiunile pe GitHub",
       ctaLabel: "Creează un cont",
     },

@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify 与电商",
-    navText: "查找产品、生成购物车链接、查询订单状态。",
     metaTitle: "Shopify 与电商：为你的店铺打造的 AI 智能体 | AgentCloud",
     metaDescription:
       "产品搜索、购物车链接、订单状态、弃购挽回和库存，全部自动处理。智能体与 Shopify 相连，几分钟即可就绪。",
@@ -96,8 +94,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "联系我们",
   },
   "lead-capture": {
-    navTitle: "获取潜在客户",
-    navText: "自动收集来自表单和网站的联系人。",
     metaTitle: "获取潜在客户：联系人直接来自你的表单 | AgentCloud",
     metaDescription:
       "把表单、聊天和社交媒体变成经过筛选、井井有条的联系人：自动收集、补充信息并通知销售。",
@@ -190,8 +186,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "联系我们",
   },
   "product-support": {
-    navTitle: "产品与订单支持",
-    navText: "全天候回答产品和订单问题。",
     metaTitle: "全天候产品与订单支持 | AgentCloud",
     metaDescription:
       "自动回答产品、物流、退货和订单问题：始终依据你店铺的真实数据，关键时刻由人工接手。",
@@ -285,8 +279,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "联系我们",
   },
   "lead-qualification": {
-    navTitle: "筛选潜在客户",
-    navText: "补充联系人信息，并将相关背景通知销售。",
     metaTitle: "筛选潜在客户：为销售备好联系人 | AgentCloud",
     metaDescription:
       "联系人按优先级排好，附带背景信息和下一步建议：销售只需跟进已准备好沟通的潜在客户。",

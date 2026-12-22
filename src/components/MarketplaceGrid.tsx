@@ -160,7 +160,7 @@ export default function MarketplaceGrid({
 
  {/* Conteggio risultati */}
  <div className="mb-4 text-sm font-semibold text-[var(--ink-faint)]">
- {`${filteredAvailable.length} ${dict.marketplaceGrid.agentsFound}`}
+ {t(dict.marketplaceGrid.agentsFound, { n: filteredAvailable.length })}
  </div>
 
  {/* Filtri per categoria */}

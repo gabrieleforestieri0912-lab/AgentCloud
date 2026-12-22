@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "Ak Google zobrazí „neoverenú aplikáciu“, klikni na Rozšírené → Prejsť na AgentCloud a bezpečne pokračuj.";
+const GOOGLE_UNVERIFIED = "Ak Google zobrazí „neoverenú aplikáciu“, klikni na Rozšírené → Prejsť na AgentCloud (Advanced → Go to AgentCloud) a bezpečne pokračuj.";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -135,7 +135,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 min",
     steps: [
       { title: "Príprava", desc: "Účet Trello. Netreba nič pripravovať, stačí autorizovať." },
-      { title: "Pripojenie", desc: "Klikni na Pripojiť → autorizuj v Trelle → Povoliť. Pripojenie platí 30 dní." },
+      { title: "Pripojenie", desc: "Klikni na Pripojiť → autorizuj v Trelle → Povoliť (Allow). Pripojenie platí 30 dní." },
       { title: "Vyskúšanie", desc: "Pripojené. Opýtaj sa: aké mám nástenky? Potom: vypíš karty s termínom tento týždeň." },
     ],
     needHelp: "Token Trello vyprší po 30 dňoch a sám sa neobnoví: keď ti agent oznámi, že pripojenie vypršalo, znova klikni na Pripojiť.",
@@ -147,15 +147,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Príprava",
-        desc: "Skontroluj dve veci, inak sa pripojenie nespustí. 1) Nastavenia → Trvalé odkazy: vyber čokoľvek okrem možnosti „Obyčajný“ (Plain), inak autorizačná adresa neexistuje a WooCommerce vráti chybu 404. 2) Schvaľuj ako Administrátor alebo Manažér obchodu: s nižšou rolou WooCommerce oznámi, že nemáš povolenie, a nič nezobrazí.",
+        desc: "Skontroluj dve veci, inak sa pripojenie nespustí. 1) Nastavenia → Trvalé odkazy (Settings → Permalinks): vyber čokoľvek okrem možnosti „Obyčajný“ (Plain), inak autorizačná adresa neexistuje a WooCommerce vráti chybu 404. 2) Schvaľuj ako Administrátor (Administrator) alebo Manažér obchodu (Shop Manager): s nižšou rolou WooCommerce oznámi, že nemáš povolenie, a nič nezobrazí.",
       },
       {
         title: "Pripojenie",
-        desc: "Nižšie vlož LEN doménu svojho obchodu (https://tvoj-obchod.sk, bez /wp-admin) a stlač tlačidlo. Prejdeš do WooCommerce, kde uvidíš, že AgentCloud sa chce pripojiť k tvojmu obchodu s oprávneniami len na čítanie: skontroluj, či je pod tým doména www.agentcloud.agency, a stlač Schváliť. Žiadny kľúč sem nepíšeš: prístupové údaje vygeneruje WooCommerce a po schválení nám ich pošle.",
+        desc: "Nižšie vlož LEN doménu svojho obchodu (https://tvoj-obchod.sk, bez /wp-admin) a stlač tlačidlo. Prejdeš do WooCommerce, kde uvidíš, že AgentCloud sa chce pripojiť k tvojmu obchodu s oprávneniami len na čítanie: skontroluj, či je pod tým doména www.agentcloud.agency, a stlač Schváliť (Approve). Žiadny kľúč sem nepíšeš: prístupové údaje vygeneruje WooCommerce a po schválení nám ich pošle.",
       },
       { title: "Vyskúšanie", desc: "Pripojené. Opýtaj sa: ktoré objednávky sa spracúvajú? Potom: vypíš vypredané produkty. Ak na karte zostáva „Schválenie prijaté“, obnov stránku: prístupové údaje prídu samostatnou požiadavkou." },
     ],
-    needHelp: "Ak sa autorizačná obrazovka nezobrazí, skontroluj trvalé odkazy (Nastavenia → Trvalé odkazy, nie „Obyčajný“) a rolu schvaľujúceho (musí to byť Administrátor alebo Manažér obchodu). Ak schválenie prebehne, ale karta stále čaká, prístupové údaje ešte neprišli: obnov stránku.",
+    needHelp: "Ak sa autorizačná obrazovka nezobrazí, skontroluj trvalé odkazy (Nastavenia → Trvalé odkazy (Settings → Permalinks), nie „Obyčajný“ (Plain)) a rolu schvaľujúceho (musí to byť Administrátor (Administrator) alebo Manažér obchodu (Shop Manager)). Ak schválenie prebehne, ale karta stále čaká, prístupové údaje ešte neprišli: obnov stránku.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Pripojenie", desc: "Klikni na Pripojiť → povoľ čítanie údajov Analytics (len na čítanie, žiadne zmeny)." },
       { title: "Vyskúšanie", desc: "Pripojené. Opýtaj sa: ktoré služby GA4 vidíš? Potom: aká bola návštevnosť za posledných 28 dní?" },
     ],
-    needHelp: "Ak nevidíš žiadne služby, pripojený účet Google potrebuje prístup k službe v GA4 (Správca → Správa prístupu). Zobrazujú sa len súhrnné údaje.",
+    needHelp: "Ak nevidíš žiadne služby, pripojený účet Google potrebuje prístup k službe v GA4 (Správca → Správa prístupu (Admin → Access management)). Zobrazujú sa len súhrnné údaje.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

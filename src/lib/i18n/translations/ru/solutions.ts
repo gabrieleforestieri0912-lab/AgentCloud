@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify и e-commerce",
-    navText: "Поиск товаров, ссылки на корзину и статус заказов.",
     metaTitle: "Shopify и e-commerce: AI-агенты для вашего магазина | AgentCloud",
     metaDescription:
       "Поиск товаров, ссылки на корзину, статус заказов, брошенные корзины и склад на автопилоте. Агенты подключаются к Shopify и готовы к работе за несколько минут.",
@@ -106,8 +104,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Поговорить с нами",
   },
   "lead-capture": {
-    navTitle: "Сбор лидов",
-    navText: "Контакты из форм и с сайта собираются автоматически.",
     metaTitle: "Сбор лидов: контакты прямо из ваших форм | AgentCloud",
     metaDescription:
       "Формы, чат и соцсети превращаются в упорядоченную базу целевых контактов: автоматический сбор, дополнение данных и уведомления для отдела продаж.",
@@ -210,8 +206,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Поговорить с нами",
   },
   "product-support": {
-    navTitle: "Поддержка по товарам и заказам",
-    navText: "Ответы на вопросы о товарах и заказах 24/7.",
     metaTitle: "Поддержка по товарам и заказам 24/7 | AgentCloud",
     metaDescription:
       "Автоматические ответы на вопросы о товарах, доставке, возвратах и заказах: всегда по реальным данным магазина, а в важных случаях подключается человек.",
@@ -307,8 +301,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Поговорить с нами",
   },
   "lead-qualification": {
-    navTitle: "Квалификация лидов",
-    navText: "Полные карточки контактов и уведомления для отдела продаж.",
     metaTitle: "Квалификация лидов: контакты, готовые к продаже | AgentCloud",
     metaDescription:
       "Контакты приходят уже с приоритетом, нужными сведениями и следующим шагом: отдел продаж занимается только теми, кто готов к разговору.",

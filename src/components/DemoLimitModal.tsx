@@ -6,6 +6,7 @@
  * Mostrata quando un utente anonimo in anteprima supera il tetto di messaggi
  * gratuiti: spiega il limite e indirizza verso la registrazione/login.
  */
+import { t as fill } from "@/lib/i18n/interpolate";
 import Link from "next/link";
 import { X, Sparkles, Lock } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
@@ -82,7 +83,7 @@ export default function DemoLimitModal({
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{desc}</p>
  {typeof remainingMessages === "number" && (
  <p className="mt-2 text-xs font-semibold text-brand-400">
- {`${remainingMessages} ${dict.demoLimitModal.messagesLeft}`}
+ {fill(dict.demoLimitModal.messagesLeft, { n: remainingMessages })}
  </p>
  )}
  <div className="mt-6 flex flex-col gap-3">

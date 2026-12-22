@@ -59,7 +59,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "Hiányos",
       retry: "Újra",
       updated: "Frissítve",
-      lines: "sor",
+      lines: "{n} sor",
       writing: "Írás…",
       preview: "Előnézet",
       code: "Kód",
@@ -152,7 +152,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Teljes hozzáférés a Gmailhez és a Google Calendarhoz: e-mailek küldése és törlése, események kezelése emlékeztetőkkel (biztonságos OAuth-hozzájárulás).",
     googleVerifyNote:
-      "Ha a Google „nem ellenőrzött alkalmazás” figyelmeztetést mutat, kattints a „Speciális” → „Tovább az AgentCloud oldalára” lehetőségre: ez a Google szokásos képernyője, biztonságosan folytathatod.",
+      "Ha a Google „nem ellenőrzött alkalmazás” figyelmeztetést mutat, kattints a „Speciális” → „Tovább az AgentCloud oldalára” (Advanced → Go to AgentCloud) lehetőségre: ez a Google szokásos képernyője, biztonságosan folytathatod.",
     home: "Főoldal",
     chat: "Csevegés",
     tools: "Eszközök",
@@ -413,7 +413,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "Nem sikerült létrehozni a linket. Próbáld újra.",
     shareEmpty: "A beszélgetés üres: nincs mit megosztani.",
     shareReadOnly: "Csak olvasható",
-    shareMessageCount: "üzenet",
+    shareMessageCount: "{n} üzenet",
     shareSharedTitle: "Megosztott beszélgetés",
     shareSharedSubtitle: "Ezt a beszélgetést csak olvasásra osztották meg: megtekinthető, de nem szerkeszthető.",
     shareCta: "Próbáld ki az AgentCloudot",

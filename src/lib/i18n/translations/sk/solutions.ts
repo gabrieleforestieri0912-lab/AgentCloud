@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify a e-commerce",
-    navText: "Hľadaj produkty, vytváraj odkazy na košík a sleduj stav objednávok.",
     metaTitle: "Shopify a e-commerce: AI agenti pre tvoj obchod | AgentCloud",
     metaDescription:
       "Vyhľadávanie produktov, odkazy na košík, stav objednávok, opustené košíky a sklad bez ručnej práce. Agenti prepojení so Shopify, pripravení za pár minút.",
@@ -106,8 +104,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Kontaktuj nás",
   },
   "lead-capture": {
-    navTitle: "Získavanie leadov",
-    navText: "Automaticky zbieraj kontakty z formulárov a webu.",
     metaTitle: "Získavanie leadov: kontakty priamo z formulárov | AgentCloud",
     metaDescription:
       "Z formulárov, chatu a sociálnych sietí vznikajú kvalifikované a usporiadané kontakty: automatický zber, doplnenie údajov a upozornenia pre obchodníkov.",
@@ -210,8 +206,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Kontaktuj nás",
   },
   "product-support": {
-    navTitle: "Podpora k produktom a objednávkam",
-    navText: "Odpovedaj na otázky o produktoch a objednávkach 24/7.",
     metaTitle: "Podpora k produktom a objednávkam 24/7 | AgentCloud",
     metaDescription:
       "Automatické odpovede na otázky o produktoch, doprave, vráteniach a objednávkach: vždy so skutočnými údajmi z tvojho obchodu a s človekom, keď na tom záleží.",
@@ -307,8 +301,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Kontaktuj nás",
   },
   "lead-qualification": {
-    navTitle: "Kvalifikácia leadov",
-    navText: "Doplň kontakty a upozorni obchodníkov so správnym kontextom.",
     metaTitle: "Kvalifikácia leadov: kontakty pripravené na predaj | AgentCloud",
     metaDescription:
       "Kontakty prichádzajú zoradené podľa priority, s kontextom a ďalším krokom: obchodníci sa venujú len leadom, ktoré sú pripravené hovoriť.",

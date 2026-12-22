@@ -141,7 +141,7 @@ export default function CartPageClient() {
  <h1 className="text-2xl font-bold text-[var(--ink)]">{dict.cartPage.cartTitle}</h1>
  <p className="text-sm text-[var(--ink-faint)]"> {items.length === 0
  ? dict.cartPage.noAgentsInCart
- : `${items.length} ${dict.cartPage.agentsLabel} — ${totalDisplay}`}
+ : `${interpolate(dict.cartPage.agentsLabel, { n: items.length })} — ${totalDisplay}`}
  </p>
  </div>
  </div>
@@ -211,7 +211,7 @@ export default function CartPageClient() {
  {isBundle && (
  <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-300">
  <Users size={10} />
- {item.agentSlugs?.length} {dict.cartPage.bundleLabel}
+ {interpolate(dict.cartPage.bundleLabel, { n: item.agentSlugs?.length ?? 0 })}
  </span>
  )}
  {savings !== null && savings > 0 && (

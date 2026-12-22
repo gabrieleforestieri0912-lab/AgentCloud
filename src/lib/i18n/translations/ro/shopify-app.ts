@@ -20,12 +20,12 @@ const copy: ShopifyAppContent = {
     "Magazinul nu a putut fi verificat. Reîncarcă pagina din administrarea Shopify; dacă problema persistă, verifică dacă aplicația este instalată.",
   notEmbeddedTitle: "Această pagină se deschide în Shopify",
   notEmbeddedText:
-    "Deschide-o din administrarea Shopify (Teme → Personalizează → Integrări de aplicații → AgentCloud) ca să vezi starea magazinului tău.",
+    "Deschide-o din administrarea Shopify (Teme → Personalizează → Integrări de aplicații (Themes → Customize → App embeds) → AgentCloud) ca să vezi starea magazinului tău.",
   openSite: "Mergi la site",
   stepsTitle: "Activează integrarea în tema ta",
   steps: [
-    "Deschide Magazin online → Teme → Personalizează",
-    "La „Integrări de aplicații”, alege AgentCloud și activează blocul",
+    "Deschide Magazin online → Teme → Personalizează (Online Store → Themes → Customize)",
+    "La „Integrări de aplicații” (App embeds), alege AgentCloud și activează blocul",
     "Salvează tema: widgetul apare în magazin",
   ],
   ctaConnect: "Conectează-ți contul AgentCloud",

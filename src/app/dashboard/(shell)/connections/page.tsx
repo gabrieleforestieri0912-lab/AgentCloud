@@ -168,7 +168,6 @@ export default async function ConnectionsPage({
             </div>
             <IntegrationsGrid
               rows={rows}
-              locale={locale}
               shopifyConnections={shopifyConnections}
               googleConnection={googleConnection}
               initialQuery={initialQuery}

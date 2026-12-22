@@ -123,7 +123,7 @@ const desktop: ClientPageContent = {
     },
     unsignedWinTitle: "Ak Windows zobrazí „Systém Windows ochránil váš počítač“",
     unsignedWinText:
-      "Aplikácia zatiaľ nie je podpísaná certifikátom, preto ťa Windows pri prvom spustení upozorní. Klikni na „Ďalšie informácie“ a potom na „Spustiť aj tak“: stane sa to len raz.",
+      "Aplikácia zatiaľ nie je podpísaná certifikátom, preto ťa Windows pri prvom spustení upozorní. Klikni na „Ďalšie informácie“ (More info) a potom na „Spustiť aj tak“ (Run anyway): stane sa to len raz.",
     allFiles: "Všetky verzie na GitHube",
     ctaLabel: "Vytvoriť účet",
   },

@@ -65,7 +65,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "Ελλιπές",
       retry: "Νέα προσπάθεια",
       updated: "Ενημερώθηκε",
-      lines: "γραμμές",
+      lines: "{n} γραμμές",
       writing: "Σύνταξη…",
       preview: "Προεπισκόπηση",
       code: "Κώδικας",
@@ -160,7 +160,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Πλήρης πρόσβαση σε Gmail και Google Calendar: αποστολή και διαγραφή email, διαχείριση συμβάντων με υπενθυμίσεις (ασφαλής συγκατάθεση OAuth).",
     googleVerifyNote:
-      "Αν η Google εμφανίσει προειδοποίηση για «μη επαληθευμένη εφαρμογή», κάνε κλικ στο «Σύνθετες ρυθμίσεις» → «Μετάβαση στο AgentCloud»: είναι η τυπική οθόνη της Google και μπορείς να συνεχίσεις με ασφάλεια.",
+      "Αν η Google εμφανίσει προειδοποίηση για «μη επαληθευμένη εφαρμογή», κάνε κλικ στο «Σύνθετες ρυθμίσεις» → «Μετάβαση στο AgentCloud» (Advanced → Go to AgentCloud): είναι η τυπική οθόνη της Google και μπορείς να συνεχίσεις με ασφάλεια.",
     home: "Αρχική",
     chat: "Συνομιλία",
     tools: "Εργαλεία",
@@ -457,7 +457,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "Δεν ήταν δυνατή η δημιουργία του συνδέσμου. Δοκίμασε ξανά.",
     shareEmpty: "Η συνομιλία είναι κενή: δεν υπάρχει κάτι για κοινοποίηση.",
     shareReadOnly: "Μόνο για ανάγνωση",
-    shareMessageCount: "μηνύματα",
+    shareMessageCount: "{n} μηνύματα",
     shareSharedTitle: "Κοινόχρηστη συνομιλία",
     shareSharedSubtitle:
       "Αυτή η συνομιλία κοινοποιείται μόνο για ανάγνωση: τη βλέπεις, αλλά δεν μπορείς να την επεξεργαστείς.",

@@ -1,3 +1,4 @@
+import { t as fill } from "@/lib/i18n/interpolate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -98,7 +99,7 @@ export default async function SharedChatPage({
  <h1 className="text-2xl font-bold text-[var(--ink)]">{title}</h1>
  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1 text-xs font-bold text-[var(--ink-quiet)]">
  <Eye size={12} />
- {dict.chat.shareReadOnly} · {messages.length} {dict.chat.shareMessageCount}
+ {dict.chat.shareReadOnly} · {fill(dict.chat.shareMessageCount, { n: messages.length })}
  </p>
  </div>
 

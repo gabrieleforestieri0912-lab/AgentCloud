@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "「このアプリは Google で確認されていません」と表示されたら、「詳細」→「AgentCloud に移動」をクリックすると安全に続行できます。";
+const GOOGLE_UNVERIFIED = "「このアプリは Google で確認されていません」と表示されたら、「詳細」→「AgentCloud に移動」（Advanced → Go to AgentCloud）をクリックすると安全に続行できます。";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -127,7 +127,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "接続", desc: "「接続」をクリック → Airtable で許可 → 共有するベースを選択。" },
       { title: "試す", desc: "接続済みです。頼んでみましょう：CRM ベースにはテーブルがいくつある？続けて：Status が Open のレコードを一覧にして。" },
     ],
-    needHelp: "ベースが表示されない場合は、インテグレーションへの共有が必要です。ベースを開く → 共有 → インテグレーションを追加してください。",
+    needHelp: "ベースが表示されない場合は、インテグレーションへの共有が必要です。ベースを開く → 共有（Share）→ インテグレーションを追加してください。",
   },
   trello: {
     provider: "trello",
@@ -135,7 +135,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 分",
     steps: [
       { title: "準備", desc: "Trello アカウントが必要です。事前の準備は不要で、許可するだけです。" },
-      { title: "接続", desc: "「接続」をクリック → Trello で認証 → 許可。接続の有効期間は 30 日です。" },
+      { title: "接続", desc: "「接続」をクリック → Trello で認証 → 許可（Allow）。接続の有効期間は 30 日です。" },
       { title: "試す", desc: "接続済みです。頼んでみましょう：どんなボードがある？続けて：今週が期限のカードを一覧にして。" },
     ],
     needHelp: "Trello のトークンは 30 日で期限が切れ、自動では更新されません。接続の期限切れをエージェントが知らせたら、もう一度「接続」をクリックしてください。",
@@ -147,15 +147,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "準備",
-        desc: "開始する前に 2 点を確認してください。1) 設定 → パーマリンク：「基本」以外を選択してください。「基本」のままだと認証用のアドレスが存在せず、WooCommerce が 404 を返します。2) ストアの管理者またはショップ運営者として承認してください。それより低い権限では、WooCommerce に「権限がありません」と表示され、何も表示されません。",
+        desc: "開始する前に 2 点を確認してください。1) 設定 → パーマリンク（Settings → Permalinks）：「基本」（Plain）以外を選択してください。「基本」のままだと認証用のアドレスが存在せず、WooCommerce が 404 を返します。2) ストアの管理者またはショップ運営者として承認してください。それより低い権限では、WooCommerce に「権限がありません」と表示され、何も表示されません。",
       },
       {
         title: "接続",
-        desc: "下にストアのドメインだけを貼り付けて（https://your-store.com、/wp-admin は不要）、ボタンを押してください。WooCommerce に移動し、AgentCloud がストアへの接続を求める画面が読み取り専用の権限とともに表示されます。その下にドメイン www.agentcloud.agency が表示されていることを確認し、「承認」を押してください。ここでキーを入力する必要はありません。承認後に WooCommerce が認証情報を生成し、AgentCloud に送信します。",
+        desc: "下にストアのドメインだけを貼り付けて（https://your-store.com、/wp-admin は不要）、ボタンを押してください。WooCommerce に移動し、AgentCloud がストアへの接続を求める画面が読み取り専用の権限とともに表示されます。その下にドメイン www.agentcloud.agency が表示されていることを確認し、「承認」（Approve）を押してください。ここでキーを入力する必要はありません。承認後に WooCommerce が認証情報を生成し、AgentCloud に送信します。",
       },
       { title: "試す", desc: "接続済みです。頼んでみましょう：処理中の注文はどれ？続けて：在庫切れの商品を一覧にして。カードが「承認を受け付けました」のままの場合は、再読み込みしてください。認証情報は別のリクエストで届きます。" },
     ],
-    needHelp: "認証画面が表示されない場合は、パーマリンク（設定 → パーマリンク、「基本」以外）と承認者の権限（管理者またはショップ運営者が必要）を確認してください。承認が完了してもカードが保留中のままの場合は、認証情報がまだ届いていません。ページを再読み込みしてください。",
+    needHelp: "認証画面が表示されない場合は、パーマリンク（設定 → パーマリンク（Settings → Permalinks）、「基本」（Plain）以外）と承認者の権限（管理者またはショップ運営者が必要）を確認してください。承認が完了してもカードが保留中のままの場合は、認証情報がまだ届いていません。ページを再読み込みしてください。",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "接続", desc: "「接続」をクリック → Analytics データの読み取りを許可（読み取り専用、変更はしません）。" },
       { title: "試す", desc: "接続済みです。頼んでみましょう：どのプロパティが見える？続けて：過去 28 日間のトラフィックはどうだった？" },
     ],
-    needHelp: "プロパティが表示されない場合は、接続した Google アカウントに GA4 のプロパティへのアクセス権が必要です（管理 → アクセス管理）。表示されるのは集計データのみです。",
+    needHelp: "プロパティが表示されない場合は、接続した Google アカウントに GA4 のプロパティへのアクセス権が必要です（管理 → アクセス管理（Admin → Access management））。表示されるのは集計データのみです。",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

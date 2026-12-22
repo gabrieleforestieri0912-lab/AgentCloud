@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify と EC",
-    navText: "商品を探し、カートリンクを作り、注文状況を確認します。",
     metaTitle: "Shopify と EC：ストアのための AI エージェント | AgentCloud",
     metaDescription:
       "商品検索、カートリンク、注文状況、カゴ落ち、在庫管理を自動化。Shopify とつながるエージェントを、数分で使い始められます。",
@@ -106,8 +104,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "相談する",
   },
   "lead-capture": {
-    navTitle: "リード獲得",
-    navText: "フォームやサイトからの連絡先を自動で集めます。",
     metaTitle: "リード獲得：フォームからそのまま連絡先へ | AgentCloud",
     metaDescription:
       "フォーム、チャット、SNS からの問い合わせを、整理された質の高い連絡先に。収集、情報の補完、営業への通知まで自動で行います。",
@@ -210,8 +206,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "相談する",
   },
   "product-support": {
-    navTitle: "商品と注文のサポート",
-    navText: "商品や注文に関する質問に 24 時間 365 日答えます。",
     metaTitle: "24 時間 365 日の商品・注文サポート | AgentCloud",
     metaDescription:
       "商品、配送、返品、注文に関する質問に自動で回答。常にストアの実際のデータを使い、大事な場面では人が対応します。",
@@ -307,8 +301,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "相談する",
   },
   "lead-qualification": {
-    navTitle: "リードの選別",
-    navText: "連絡先の情報を補い、必要な背景とともに営業へ通知します。",
     metaTitle: "リードの選別：すぐに商談できる連絡先 | AgentCloud",
     metaDescription:
       "優先度順に並んだ連絡先が、背景情報と次のステップ付きで届きます。営業は、話す準備ができたリードだけに集中できます。",

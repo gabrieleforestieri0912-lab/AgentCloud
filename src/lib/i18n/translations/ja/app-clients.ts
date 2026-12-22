@@ -124,7 +124,7 @@ const desktop: ClientPageContent = {
     },
     unsignedWinTitle: "「Windows によって PC が保護されました」と表示された場合",
     unsignedWinText:
-      "アプリにはまだ証明書による署名がないため、初回のみ Windows の警告が表示されます。「詳細情報」をクリックし、「実行」を選んでください。表示されるのは一度だけです。",
+      "アプリにはまだ証明書による署名がないため、初回のみ Windows の警告が表示されます。「詳細情報」（More info）をクリックし、「実行」（Run anyway）を選んでください。表示されるのは一度だけです。",
     allFiles: "GitHub ですべてのバージョンを見る",
     ctaLabel: "アカウントを作成",
   },

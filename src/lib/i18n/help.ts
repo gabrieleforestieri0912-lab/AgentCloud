@@ -195,7 +195,7 @@ const EN: HelpCopy = {
     {
       category: "getting-started",
       q: "How do I activate my first agent?",
-      a: "Create an account, pick an agent from the catalog, connect the integrations you need and complete the guided setup. No code is required: typical setup time is 1-2 business days.",
+      a: "Create an account, pick an agent from the catalog, connect the integrations you need and complete the guided setup. No code is required: you connect your store in about 5 minutes and the agent is live right away.",
     },
     {
       category: "agents",

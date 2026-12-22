@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import type { Locale } from "@/lib/i18n/constants";
 import { CONNECTABLE_INTEGRATIONS as INTEGRATIONS, BRAND_TO_PROVIDER } from "@/lib/integrations";
 import { getIntegrationDescription } from "@/lib/i18n/integrations";
 import { getCatalogEntry, INTEGRATION_CATEGORIES } from "@/lib/integrations/catalog";
@@ -47,7 +46,6 @@ function metaLabel(row: Row | undefined): string | null {
 
 export default function IntegrationsGrid({
  rows,
- locale,
  shopifyConnections = [],
  googleConnection = null,
  initialQuery = "",
@@ -55,7 +53,6 @@ export default function IntegrationsGrid({
  rows: Row[];
  /** Filtro iniziale della ricerca, es. da `/collega shopify` in chat. */
  initialQuery?: string;
- locale: Locale;
  shopifyConnections?: ShopifyConn[];
  googleConnection?: GoogleConn;
 }) {
@@ -109,7 +106,7 @@ export default function IntegrationsGrid({
  const l = q.toLowerCase();
  return (
  app.name.toLowerCase().includes(l) ||
- getIntegrationDescription(app.description, locale).toLowerCase().includes(l) ||
+ getIntegrationDescription(app.description, dict.integrationDescriptions).toLowerCase().includes(l) ||
  app.category.toLowerCase().includes(l)
  );
  };
@@ -284,7 +281,7 @@ export default function IntegrationsGrid({
  brand={app.brand}
  name={app.name}
  category={app.category}
- description={getIntegrationDescription(app.description, locale)}
+ description={getIntegrationDescription(app.description, dict.integrationDescriptions)}
  connected={connected}
  pending={pending}
  error={error}
@@ -325,7 +322,7 @@ export default function IntegrationsGrid({
  <p className="text-xs text-[var(--ink-faint)]">{app.category}</p>
  </div>
  </div>
- <p className="mt-2 text-xs leading-5 text-[var(--ink-faint)] line-clamp-2">{getIntegrationDescription(app.description, locale)}</p>
+ <p className="mt-2 text-xs leading-5 text-[var(--ink-faint)] line-clamp-2">{getIntegrationDescription(app.description, dict.integrationDescriptions)}</p>
  <span className="mt-3 inline-flex rounded-full surface-tint px-2 py-1 text-[10px] font-bold text-[var(--ink-faint)]">
  {ig.comingSoon}
  </span>

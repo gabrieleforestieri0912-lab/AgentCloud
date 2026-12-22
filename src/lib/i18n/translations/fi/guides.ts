@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "Jos Google varoittaa vahvistamattomasta sovelluksesta, valitse ”Lisäasetukset” → ”Siirry: AgentCloud”, niin voit jatkaa turvallisesti.";
+const GOOGLE_UNVERIFIED = "Jos Google varoittaa vahvistamattomasta sovelluksesta, valitse ”Lisäasetukset” → ”Siirry: AgentCloud” (Advanced → Go to AgentCloud), niin voit jatkaa turvallisesti.";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -135,7 +135,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 min",
     steps: [
       { title: "Valmistele", desc: "Trello-tili. Mitään ei tarvitse valmistella: pelkkä valtuutus riittää." },
-      { title: "Yhdistä", desc: "Napsauta Yhdistä → valtuuta Trellossa → Salli. Yhteys on voimassa 30 päivää." },
+      { title: "Yhdistä", desc: "Napsauta Yhdistä → valtuuta Trellossa → Salli (Allow). Yhteys on voimassa 30 päivää." },
       { title: "Kokeile", desc: "Yhdistetty. Kysy: mitä tauluja minulla on? Sitten: listaa kortit, joiden määräaika on tällä viikolla." },
     ],
     needHelp: "Trellon token vanhenee 30 päivän kuluttua eikä uusiudu itsestään: kun agentti kertoo yhteyden vanhentuneen, napsauta Yhdistä uudelleen.",
@@ -147,7 +147,7 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Valmistele",
-        desc: "Kaksi tarkistusta, muuten yhdistäminen ei käynnisty. 1) Asetukset → Osoiterakenne (Permalinks): valitse mikä tahansa muu kuin ”Plain”, muuten valtuutusosoitetta ei ole olemassa ja WooCommerce vastaa 404. 2) Hyväksy kaupan pääkäyttäjänä (Administrator) tai myymäläpäällikkönä (Shop Manager): alemmalla roolilla WooCommerce ilmoittaa, ettei sinulla ole oikeuksia, eikä näytä mitään.",
+        desc: "Kaksi tarkistusta, muuten yhdistäminen ei käynnisty. 1) Asetukset → Osoiterakenne (Settings → Permalinks): valitse mikä tahansa muu kuin ”Plain”, muuten valtuutusosoitetta ei ole olemassa ja WooCommerce vastaa 404. 2) Hyväksy kaupan pääkäyttäjänä (Administrator) tai myymäläpäällikkönä (Shop Manager): alemmalla roolilla WooCommerce ilmoittaa, ettei sinulla ole oikeuksia, eikä näytä mitään.",
       },
       {
         title: "Yhdistä",
@@ -155,7 +155,7 @@ const copy: Record<string, IntegrationGuide> = {
       },
       { title: "Kokeile", desc: "Yhdistetty. Kysy: mitkä tilaukset ovat käsittelyssä? Sitten: listaa loppuunmyydyt tuotteet. Jos kortissa lukee edelleen ”Hyväksyntä vastaanotettu”, lataa sivu uudelleen: tunnukset saapuvat erillisellä pyynnöllä." },
     ],
-    needHelp: "Jos valtuutusnäkymä ei avaudu, tarkista osoiterakenne (Asetukset → Osoiterakenne, ei ”Plain”) ja hyväksyjän rooli (vaaditaan Administrator tai Shop Manager). Jos hyväksyntä onnistuu mutta kortti jää odottamaan, tunnukset eivät ole vielä saapuneet: lataa sivu uudelleen.",
+    needHelp: "Jos valtuutusnäkymä ei avaudu, tarkista osoiterakenne (Asetukset → Osoiterakenne (Settings → Permalinks), ei ”Plain”) ja hyväksyjän rooli (vaaditaan Administrator tai Shop Manager). Jos hyväksyntä onnistuu mutta kortti jää odottamaan, tunnukset eivät ole vielä saapuneet: lataa sivu uudelleen.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Yhdistä", desc: "Napsauta Yhdistä → salli Analytics-tietojen lukeminen (vain luku, ei muutoksia)." },
       { title: "Kokeile", desc: "Yhdistetty. Kysy: mitkä omaisuudet näet? Sitten: millaista liikenne oli viimeisten 28 päivän aikana?" },
     ],
-    needHelp: "Jos et näe omaisuuksia, yhdistetyllä Google-tilillä on oltava pääsy omaisuuteen GA4:ssä (Järjestelmänvalvoja → Käyttöoikeuksien hallinta). Vain koostetut tiedot näytetään.",
+    needHelp: "Jos et näe omaisuuksia, yhdistetyllä Google-tilillä on oltava pääsy omaisuuteen GA4:ssä (Järjestelmänvalvoja → Käyttöoikeuksien hallinta (Admin → Access management)). Vain koostetut tiedot näytetään.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

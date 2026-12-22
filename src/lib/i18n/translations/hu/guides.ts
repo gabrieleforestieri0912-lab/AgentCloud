@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "Ha a Google „nem ellenőrzött alkalmazás” figyelmeztetést mutat: a biztonságos folytatáshoz kattints a Speciális → Tovább az AgentCloud oldalára lehetőségre.";
+const GOOGLE_UNVERIFIED = "Ha a Google „nem ellenőrzött alkalmazás” figyelmeztetést mutat: a biztonságos folytatáshoz kattints a Speciális → Tovább az AgentCloud oldalára (Advanced → Go to AgentCloud) lehetőségre.";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -147,15 +147,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Előkészítés",
-        desc: "Két ellenőrzés, különben nem indul el. 1) Beállítások → Közvetlen hivatkozások: válassz bármit az „Egyszerű” kivételével, különben az engedélyezési cím nem létezik, és a WooCommerce 404-es hibát ad. 2) Az áruház Adminisztrátoraként vagy Boltvezetőjeként hagyd jóvá: alacsonyabb szerepkörrel a WooCommerce azt írja, hogy nincs jogosultságod, és semmit sem mutat.",
+        desc: "Két ellenőrzés, különben nem indul el. 1) Beállítások → Közvetlen hivatkozások (Settings → Permalinks): válassz bármit az „Egyszerű” (Plain) kivételével, különben az engedélyezési cím nem létezik, és a WooCommerce 404-es hibát ad. 2) Az áruház Adminisztrátoraként (Administrator) vagy Boltvezetőjeként (Shop Manager) hagyd jóvá: alacsonyabb szerepkörrel a WooCommerce azt írja, hogy nincs jogosultságod, és semmit sem mutat.",
       },
       {
         title: "Csatlakoztatás",
-        desc: "Illeszd be alább CSAK az áruházad domainjét (https://your-store.com, /wp-admin nélkül), és nyomd meg a gombot. A WooCommerce-be kerülsz, ahol azt látod, hogy az AgentCloud csatlakozni szeretne az áruházadhoz, csak olvasási jogosultsággal: ellenőrizd, hogy alatta a www.agentcloud.agency domain szerepel-e, majd nyomd meg a Jóváhagyás gombot. Itt semmilyen kulcsot nem kell beírnod: a hozzáférési adatokat a WooCommerce hozza létre, és a jóváhagyás után küldi el nekünk.",
+        desc: "Illeszd be alább CSAK az áruházad domainjét (https://your-store.com, /wp-admin nélkül), és nyomd meg a gombot. A WooCommerce-be kerülsz, ahol azt látod, hogy az AgentCloud csatlakozni szeretne az áruházadhoz, csak olvasási jogosultsággal: ellenőrizd, hogy alatta a www.agentcloud.agency domain szerepel-e, majd nyomd meg a Jóváhagyás (Approve) gombot. Itt semmilyen kulcsot nem kell beírnod: a hozzáférési adatokat a WooCommerce hozza létre, és a jóváhagyás után küldi el nekünk.",
       },
       { title: "Próbáld ki", desc: "Csatlakoztatva. Kérd: mely rendelések vannak feldolgozás alatt? Majd: listázd az elfogyott termékeket. Ha a kártyán továbbra is „A jóváhagyás megérkezett” látszik, töltsd újra az oldalt: a hozzáférési adatok külön kérésben érkeznek." },
     ],
-    needHelp: "Ha nem jelenik meg az engedélyezési képernyő: ellenőrizd a közvetlen hivatkozásokat (Beállítások → Közvetlen hivatkozások, ne „Egyszerű” legyen) és a jóváhagyó szerepkörét (Adminisztrátor vagy Boltvezető szükséges). Ha a jóváhagyás sikerül, de a kártya függőben marad, a hozzáférési adatok még nem érkeztek meg: töltsd újra az oldalt.",
+    needHelp: "Ha nem jelenik meg az engedélyezési képernyő: ellenőrizd a közvetlen hivatkozásokat (Beállítások → Közvetlen hivatkozások (Settings → Permalinks), ne „Egyszerű” (Plain) legyen) és a jóváhagyó szerepkörét (Adminisztrátor (Administrator) vagy Boltvezető (Shop Manager) szükséges). Ha a jóváhagyás sikerül, de a kártya függőben marad, a hozzáférési adatok még nem érkeztek meg: töltsd újra az oldalt.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Csatlakoztatás", desc: "Kattints a Csatlakoztatás gombra → engedélyezd az Analytics-adatok olvasását (csak olvasás, módosítás nélkül)." },
       { title: "Próbáld ki", desc: "Csatlakoztatva. Kérd: mely tulajdonokat látod? Majd: hogyan alakult a forgalom az elmúlt 28 napban?" },
     ],
-    needHelp: "Ha nem látsz tulajdonokat, a csatlakoztatott Google-fióknak hozzáférésre van szüksége a tulajdonhoz a GA4-ben (Adminisztrálás → Hozzáférés-kezelés). Csak összesített adatok jelennek meg.",
+    needHelp: "Ha nem látsz tulajdonokat, a csatlakoztatott Google-fióknak hozzáférésre van szüksége a tulajdonhoz a GA4-ben (Adminisztrálás → Hozzáférés-kezelés (Admin → Access management)). Csak összesített adatok jelennek meg.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

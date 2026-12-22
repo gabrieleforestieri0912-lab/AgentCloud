@@ -124,7 +124,7 @@ const desktop: ClientPageContent = {
     },
     unsignedWinTitle: "Ha a Windows azt jelzi, hogy megvédte a számítógépedet",
     unsignedWinText:
-      "Az alkalmazás még nincs tanúsítvánnyal aláírva, ezért a Windows első alkalommal figyelmeztet. Kattints a „További információ”, majd a „Futtatás mindenképpen” lehetőségre: ez csak egyszer fordul elő.",
+      "Az alkalmazás még nincs tanúsítvánnyal aláírva, ezért a Windows első alkalommal figyelmeztet. Kattints a „További információ” (More info), majd a „Futtatás mindenképpen” (Run anyway) lehetőségre: ez csak egyszer fordul elő.",
     allFiles: "Minden verzió a GitHubon",
     ctaLabel: "Fiók létrehozása",
   },

@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "Si Google muestra «aplicación no verificada»: haz clic en Configuración avanzada → Ir a AgentCloud para continuar de forma segura.";
+const GOOGLE_UNVERIFIED = "Si Google muestra «aplicación no verificada»: haz clic en Configuración avanzada → Ir a AgentCloud (Advanced → Go to AgentCloud) para continuar de forma segura.";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -127,7 +127,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Conecta", desc: "Haz clic en Conectar → autoriza en Airtable → elige las bases que quieres compartir." },
       { title: "Pruébalo", desc: "Conectado. Pide: ¿cuántas tablas tiene mi base CRM? Y luego: muéstrame los registros con Estado: Abierto." },
     ],
-    needHelp: "Si una base no aparece, recuerda que debe estar compartida con la integración: abre la base → Compartir → añade la integración.",
+    needHelp: "Si una base no aparece, recuerda que debe estar compartida con la integración: abre la base → Compartir (Share) → añade la integración.",
   },
   trello: {
     provider: "trello",
@@ -135,7 +135,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 min",
     steps: [
       { title: "Prepara", desc: "Una cuenta de Trello. No hay nada que preparar: solo autorizar." },
-      { title: "Conecta", desc: "Haz clic en Conectar → autoriza en Trello → Permitir. La conexión dura 30 días." },
+      { title: "Conecta", desc: "Haz clic en Conectar → autoriza en Trello → Permitir (Allow). La conexión dura 30 días." },
       { title: "Pruébalo", desc: "Conectado. Pide: ¿qué tableros tengo? Y luego: muéstrame las tarjetas que vencen esta semana." },
     ],
     needHelp: "El token de Trello caduca a los 30 días y no se renueva solo: cuando el agente te avise de que la conexión ha caducado, vuelve a hacer clic en Conectar.",
@@ -147,15 +147,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Prepara",
-        desc: "Dos comprobaciones; sin ellas no arranca. 1) Ajustes → Enlaces permanentes: elige cualquier opción que no sea «Simple»; de lo contrario, la dirección de autorización no existe y WooCommerce responde 404. 2) Aprueba como Administrador o Gestor de la tienda: con un rol inferior, WooCommerce dice «no tienes permiso» y no muestra nada.",
+        desc: "Dos comprobaciones; sin ellas no arranca. 1) Ajustes → Enlaces permanentes (Settings → Permalinks): elige cualquier opción que no sea «Simple» (Plain); de lo contrario, la dirección de autorización no existe y WooCommerce responde 404. 2) Aprueba como Administrador o Gestor de la tienda: con un rol inferior, WooCommerce dice «no tienes permiso» y no muestra nada.",
       },
       {
         title: "Conecta",
-        desc: "Pega abajo SOLO el dominio de tu tienda (https://tu-tienda.com, sin /wp-admin) y pulsa el botón. Irás a WooCommerce, donde verás «AgentCloud quiere conectarse a tu tienda» con permisos de solo lectura: comprueba que debajo aparece el dominio www.agentcloud.agency y pulsa Aprobar. Aquí no escribes ninguna clave: WooCommerce genera las credenciales y nos las envía después de la aprobación.",
+        desc: "Pega abajo SOLO el dominio de tu tienda (https://tu-tienda.com, sin /wp-admin) y pulsa el botón. Irás a WooCommerce, donde verás «AgentCloud quiere conectarse a tu tienda» con permisos de solo lectura: comprueba que debajo aparece el dominio www.agentcloud.agency y pulsa Aprobar (Approve). Aquí no escribes ninguna clave: WooCommerce genera las credenciales y nos las envía después de la aprobación.",
       },
       { title: "Pruébalo", desc: "Conectado. Pide: ¿qué pedidos se están procesando? Y luego: muéstrame los productos agotados. Si la tarjeta se queda en «Aprobación recibida», recarga: las credenciales llegan en una petición aparte." },
     ],
-    needHelp: "Si no aparece la pantalla de autorización: comprueba los enlaces permanentes (Ajustes → Enlaces permanentes, no «Simple») y el rol de quien aprueba (hace falta Administrador o Gestor de la tienda). Si la aprobación se completa pero la tarjeta sigue pendiente, las credenciales aún no han llegado: recarga la página.",
+    needHelp: "Si no aparece la pantalla de autorización: comprueba los enlaces permanentes (Ajustes → Enlaces permanentes (Settings → Permalinks), no «Simple» (Plain)) y el rol de quien aprueba (hace falta Administrador o Gestor de la tienda). Si la aprobación se completa pero la tarjeta sigue pendiente, las credenciales aún no han llegado: recarga la página.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Conecta", desc: "Haz clic en Conectar → permite la lectura de los datos de Analytics (solo lectura, sin cambios)." },
       { title: "Pruébalo", desc: "Conectado. Pide: ¿qué propiedades puedes ver? Y luego: ¿cómo ha ido el tráfico en los últimos 28 días?" },
     ],
-    needHelp: "Si no ves ninguna propiedad, la cuenta de Google conectada necesita acceso a la propiedad en GA4 (Administrar → Gestión de accesos). Solo se muestran datos agregados.",
+    needHelp: "Si no ves ninguna propiedad, la cuenta de Google conectada necesita acceso a la propiedad en GA4 (Administrar → Gestión de accesos (Admin → Access management)). Solo se muestran datos agregados.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

@@ -28,7 +28,6 @@ import { FEATURE_SLUGS, getFeatureDetail } from "../featureDetails";
 import { helpCopy } from "../help";
 import { expandedHeroChips } from "../hero-chips";
 import { integrationStepsCopy } from "../integration-steps";
-import { integrationDescriptions } from "../integrations";
 import { getMcpAppsCopy } from "../mcpApps";
 import { getOnboardingCopy } from "../onboarding";
 import { pricingCopy } from "../pricing";
@@ -76,7 +75,6 @@ export const TRANSLATED_MODULES: TranslatedModule[] = [
   { name: "integration-steps", inline: FIVE, get: integrationStepsCopy },
   { name: "onboarding", inline: TWO, get: getOnboardingCopy },
   { name: "create", inline: TWO, get: createCopy },
-  { name: "integrations", inline: TWO, get: integrationDescriptions },
   { name: "guides", inline: TWO, get: integrationGuides },
   { name: "help", inline: TWO, get: helpCopy },
   // Sito pubblico
@@ -140,6 +138,8 @@ export const DICTIONARY_PARTS = {
   ],
   site: [
     "navbar",
+    "solutionsNav",
+    "integrationDescriptions",
     "footer",
     "hero",
     "auth",

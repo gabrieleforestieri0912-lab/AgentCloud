@@ -1,9 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import HeroSection from "./HeroSection";
-import CreateHero from "./CreateHero";
 import { hasPreviewCookie } from "@/lib/command-center/flag";
+
+// Solo chi ha il cookie di anteprima vede questa hero: caricata a parte, così i
+// suoi testi (tutte le lingue) non pesano sulla home di ogni visitatore. Il
+// server non la disegna mai (vedi lo snapshot `false` qui sotto).
+const CreateHero = dynamic(() => import("./CreateHero"), { ssr: false });
 
 const noop = () => () => {};
 

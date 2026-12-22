@@ -59,7 +59,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "Не завершено",
       retry: "Повторить",
       updated: "Обновлено",
-      lines: "строк",
+      lines: "Строк: {n}",
       writing: "Запись…",
       preview: "Предпросмотр",
       code: "Код",
@@ -152,7 +152,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Полный доступ к Gmail и Google Calendar: отправка и удаление писем, управление событиями и напоминаниями (защищённое согласие OAuth).",
     googleVerifyNote:
-      "Если Google покажет предупреждение о непроверенном приложении, нажмите «Дополнительные настройки» → «Перейти на AgentCloud»: это стандартный экран Google, можно спокойно продолжать.",
+      "Если Google покажет предупреждение о непроверенном приложении, нажмите «Дополнительные настройки» → «Перейти в AgentCloud» (Advanced → Go to AgentCloud): это стандартный экран Google, можно спокойно продолжать.",
     home: "Главная",
     chat: "Чат",
     tools: "Инструменты",
@@ -413,7 +413,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "Не удалось создать ссылку. Повторите попытку.",
     shareEmpty: "Разговор пуст: делиться нечем.",
     shareReadOnly: "Только чтение",
-    shareMessageCount: "сообщ.",
+    shareMessageCount: "Сообщения: {n}",
     shareSharedTitle: "Общий разговор",
     shareSharedSubtitle: "Этот разговор доступен только для чтения: его можно просматривать, но не изменять.",
     shareCta: "Попробовать AgentCloud",

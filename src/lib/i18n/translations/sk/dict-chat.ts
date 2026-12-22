@@ -58,7 +58,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "Neúplné",
       retry: "Skúsiť znova",
       updated: "Aktualizované",
-      lines: "riadkov",
+      lines: "Riadky: {n}",
       writing: "Píše sa…",
       preview: "Náhľad",
       code: "Kód",
@@ -152,7 +152,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Plný prístup ku Gmailu a Google Calendar: odosielanie a odstraňovanie e-mailov, správa udalostí s pripomienkami (zabezpečený súhlas cez OAuth).",
     googleVerifyNote:
-      "Ak Google zobrazí upozornenie na „neoverenú aplikáciu“, klikni na „Rozšírené“ → „Prejsť na AgentCloud“: je to štandardná obrazovka Googlu a môžeš bezpečne pokračovať.",
+      "Ak Google zobrazí upozornenie na „neoverenú aplikáciu“, klikni na „Rozšírené“ → „Prejsť na AgentCloud“ (Advanced → Go to AgentCloud): je to štandardná obrazovka Googlu a môžeš bezpečne pokračovať.",
     home: "Domov",
     chat: "Chat",
     tools: "Nástroje",
@@ -443,7 +443,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "Odkaz sa nepodarilo vytvoriť. Skús to znova.",
     shareEmpty: "Konverzácia je prázdna: nie je čo zdieľať.",
     shareReadOnly: "Len na čítanie",
-    shareMessageCount: "správ",
+    shareMessageCount: "Správy: {n}",
     shareSharedTitle: "Zdieľaná konverzácia",
     shareSharedSubtitle: "Táto konverzácia je zdieľaná len na čítanie: dá sa zobraziť, nie upraviť.",
     shareCta: "Vyskúšať AgentCloud",

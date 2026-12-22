@@ -31,7 +31,7 @@ import {
 } from "@/lib/agents";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
-import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
+import { solutionNavItems } from "@/lib/i18n/solution-paths";
 
 type MenuKey =
  | "marketplace"
@@ -195,11 +195,11 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  { key: "integrations", label: dict.navbar.integrations, href: "/integrations" },
  ];
  // Le soluzioni NON puntano più a sezioni della home: ogni voce apre la sua
- // pagina dedicata e completa (vedi lib/i18n/solutions.ts + /solutions/[slug]).
- const solutions = getSolutionNavItems(locale).map((item) => ({
+ // pagina dedicata e completa (vedi lib/i18n/solution-paths.ts + /solutions/[slug]).
+ const solutions = solutionNavItems(dict.solutionsNav).map((item) => ({
  title: item.title,
  text: item.text,
- href: SOLUTION_PATHS[item.slug],
+ href: item.href,
  }));
 
  // Gruppo "Entrare in contatto" del dropdown "Soluzioni": pagine reali
@@ -412,7 +412,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  const integrationItems: MenuItem[] = INTEGRATIONS.map((integration) => ({
  key: integration.name,
  label: integration.name,
- text: getIntegrationDescription(integration.description, locale),
+ text: getIntegrationDescription(integration.description, dict.integrationDescriptions),
  href:
  integration.available && integration.agentSlug
  ? `/agents/${integration.agentSlug}`

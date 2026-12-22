@@ -81,7 +81,7 @@ const copy: SkillsDictionary = {
   outputTitle: "Očakávaný výstup",
   whenNotTitle: "Kedy ju nepoužívať",
   dashboardTitle: "Nainštalované zručnosti",
-  dashboardUses: "použití",
+  dashboardUses: "Použitia: {n}",
   dashboardEmptyTitle: "Žiadna nainštalovaná zručnosť",
   dashboardEmptyBody:
     "Nainštaluj si doplnok z katalógu: keď to bude zodpovedať požiadavke, agent si správnu zručnosť vyberie sám.",
@@ -113,7 +113,7 @@ const copy: SkillsDictionary = {
   degradedMode: "Ručný režim",
   degradedModeBody:
     "Integrácia ešte nie je dostupná: agent prácu aj tak pripraví a vyexportuje, len ju nezapíše priamo do aplikácie.",
-  enabledSkills: "Aktívne zručnosti",
+  enabledSkills: "Aktívne zručnosti: {n}",
   noRecommended: "Žiadna odporúčaná zručnosť",
   noRecommendedBody: "V katalógu zatiaľ nie sú žiadne doplnky pre tohto agenta.",
   installSkill: "Nainštalovať",

@@ -9,6 +9,7 @@
  * `/api/agents/[id]/skills`).
  */
 
+import { t as fill } from "@/lib/i18n/interpolate";
 import { useState } from "react";
 import Link from "next/link";
 import { Sparkles, TrendingUp, Activity, CheckCircle2, Power } from "lucide-react";
@@ -92,7 +93,7 @@ export default function DashboardSkills({
  <div className="flex items-center gap-4">
  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-muted)]">
  <Activity size={12} />
- {summary.totals.uses} {dict.dashboardUses}
+ {fill(dict.dashboardUses, { n: summary.totals.uses })}
  </span>
  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-muted)]">
  <TrendingUp size={12} />
@@ -154,7 +155,7 @@ export default function DashboardSkills({
 
  <div>
  <p className="text-sm font-bold text-[var(--ink)]">
- {skill.uses} {dict.dashboardUses.toLowerCase()}
+ {fill(dict.dashboardUses, { n: skill.uses })}
  </p>
  {skill.lastUsedAt && (
  <p className="text-xs text-[var(--ink-faint)]">

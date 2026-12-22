@@ -57,7 +57,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "Niekompletny",
       retry: "Ponów",
       updated: "Zaktualizowano",
-      lines: "wierszy",
+      lines: "Wiersze: {n}",
       writing: "Pisanie…",
       preview: "Podgląd",
       code: "Kod",
@@ -150,7 +150,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Pełny dostęp do Gmaila i Google Calendar: wysyłanie i usuwanie e-maili oraz zarządzanie wydarzeniami z przypomnieniami (bezpieczna zgoda OAuth).",
     googleVerifyNote:
-      "Jeśli Google wyświetli ostrzeżenie o „niezweryfikowanej aplikacji”, kliknij „Zaawansowane” → „Otwórz AgentCloud”: to standardowy ekran Google i możesz bezpiecznie kontynuować.",
+      "Jeśli Google wyświetli ostrzeżenie o „niezweryfikowanej aplikacji”, kliknij „Zaawansowane” → „Otwórz AgentCloud” (Advanced → Go to AgentCloud): to standardowy ekran Google i możesz bezpiecznie kontynuować.",
     home: "Strona główna",
     chat: "Czat",
     tools: "Narzędzia",
@@ -411,7 +411,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "Nie udało się utworzyć linku. Spróbuj ponownie.",
     shareEmpty: "Rozmowa jest pusta: nie ma czego udostępnić.",
     shareReadOnly: "Tylko do odczytu",
-    shareMessageCount: "wiadomości",
+    shareMessageCount: "Wiadomości: {n}",
     shareSharedTitle: "Udostępniona rozmowa",
     shareSharedSubtitle: "Ta rozmowa jest udostępniona tylko do odczytu: można ją zobaczyć, ale nie edytować.",
     shareCta: "Wypróbuj AgentCloud",

@@ -12,10 +12,10 @@ import BrandIcon from "./BrandIcon";
 import { BRANDS } from "@/lib/brands";
 import { useLanguage } from "./LanguageProvider";
 import LanguageToggle from "./LanguageToggle";
-import { getSolutionNavItems, SOLUTION_PATHS } from "@/lib/i18n/solutions";
+import { solutionNavItems } from "@/lib/i18n/solution-paths";
 
 export default function Footer() {
- const { dict, locale } = useLanguage();
+ const { dict } = useLanguage();
 
  // Profili social reali, mostrati con i loro marchi ufficiali (X, Instagram,
  // LinkedIn) e link alle URL verificate.
@@ -48,9 +48,9 @@ export default function Footer() {
 
  // Le soluzioni usano le stesse voci corte della navbar: una colonna per
  // ogni soluzione, verso la sua pagina dedicata.
- const solutionLinks = getSolutionNavItems(locale).map((item) => ({
+ const solutionLinks = solutionNavItems(dict.solutionsNav).map((item) => ({
  label: item.title,
- href: SOLUTION_PATHS[item.slug],
+ href: item.href,
  }));
 
  const columns: Array<{

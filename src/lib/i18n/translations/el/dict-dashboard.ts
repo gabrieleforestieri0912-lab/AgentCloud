@@ -436,7 +436,7 @@ const part: DeepPartial<Dictionary> = {
     l3: "L3 αυτόνομος",
     perAction: "Για συγκεκριμένη ενέργεια",
     default: "Προεπιλογή πράκτορα",
-    consecutive: "διαδοχικές εγκρίσεις",
+    consecutive: "{n} διαδοχικές εγκρίσεις",
     promotionSuggested:
       "Αυτός ο πράκτορας είχε 10 διαδοχικές εγκρίσεις χωρίς αλλαγές: θέλεις να ενεργεί και απλώς να σε ειδοποιεί;",
     promoteActionButton: "Μετάβαση στο L2 (με ειδοποίηση)",
@@ -572,7 +572,7 @@ const part: DeepPartial<Dictionary> = {
     createAccount: "Δημιουργία λογαριασμού",
     continueAsGuest: "Συνέχεια ως επισκέπτης",
     exploreDemo: "δες την επίδειξη",
-    messagesLeft: "μηνύματα απομένουν",
+    messagesLeft: "Απομένουν {n} μηνύματα",
     redirectNote:
       "Μετά τη σύνδεση θα μεταφερθείς στο /chat με αποθηκευμένη τη συνομιλία σου.",
     usedFreeMessages:
@@ -703,10 +703,10 @@ const part: DeepPartial<Dictionary> = {
     metaTitle: "Καλάθι - AgentCloud",
     metaDesc: "Το καλάθι σου στο AgentCloud",
     noAgentsInCart: "Κανένας πράκτορας στο καλάθι",
-    agentsLabel: "πράκτορες",
+    agentsLabel: "{n} πράκτορες",
     emptyCartDesc: "Το καλάθι σου είναι άδειο. Πρόσθεσε πράκτορες από την Αγορά.",
     browseAgents: "Περιήγηση στους πράκτορες",
-    bundleLabel: "πράκτορες",
+    bundleLabel: "{n} πράκτορες",
     monthlyLabel: "Μηνιαία",
     quarterlyLabel: "Τριμηνιαία",
     yearlyLabel: "Ετήσια",

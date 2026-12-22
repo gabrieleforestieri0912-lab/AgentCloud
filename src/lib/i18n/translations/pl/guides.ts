@@ -1,7 +1,7 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
 const GOOGLE_UNVERIFIED =
-  "Jeśli Google wyświetli „niezweryfikowana aplikacja”: kliknij Zaawansowane → Otwórz AgentCloud, aby bezpiecznie kontynuować.";
+  "Jeśli Google wyświetli „niezweryfikowana aplikacja”: kliknij Zaawansowane → Otwórz AgentCloud (Advanced → Go to AgentCloud), aby bezpiecznie kontynuować.";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -136,7 +136,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 min",
     steps: [
       { title: "Przygotuj", desc: "Konto Trello. Nie trzeba nic przygotowywać: wystarczy autoryzacja." },
-      { title: "Połącz", desc: "Kliknij „Połącz” → autoryzuj w Trello → Zezwól. Połączenie jest ważne 30 dni." },
+      { title: "Połącz", desc: "Kliknij „Połącz” → autoryzuj w Trello → Zezwól (Allow). Połączenie jest ważne 30 dni." },
       { title: "Wypróbuj", desc: "Połączono. Zapytaj: jakie mam tablice? Potem: pokaż karty z terminem w tym tygodniu." },
     ],
     needHelp: "Token Trello wygasa po 30 dniach i nie odnawia się sam: gdy agent poinformuje Cię, że połączenie wygasło, kliknij „Połącz” ponownie.",
@@ -148,15 +148,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Przygotuj",
-        desc: "Sprawdź dwie rzeczy, inaczej połączenie się nie rozpocznie. 1) Ustawienia → Bezpośrednie odnośniki: wybierz dowolną opcję poza „Prosty”, w przeciwnym razie adres autoryzacji nie istnieje i WooCommerce zwraca błąd 404. 2) Zatwierdź jako Administrator lub Menedżer sklepu: przy niższej roli WooCommerce poinformuje o braku uprawnień i nic nie pokaże.",
+        desc: "Sprawdź dwie rzeczy, inaczej połączenie się nie rozpocznie. 1) Ustawienia → Bezpośrednie odnośniki (Settings → Permalinks): wybierz dowolną opcję poza „Prosty” (Plain), w przeciwnym razie adres autoryzacji nie istnieje i WooCommerce zwraca błąd 404. 2) Zatwierdź jako Administrator lub Menedżer sklepu (Shop Manager): przy niższej roli WooCommerce poinformuje o braku uprawnień i nic nie pokaże.",
       },
       {
         title: "Połącz",
-        desc: "Wklej poniżej TYLKO domenę sklepu (https://twoj-sklep.com, bez /wp-admin) i naciśnij przycisk. Przejdziesz do WooCommerce, gdzie zobaczysz komunikat, że AgentCloud chce połączyć się z Twoim sklepem, z uprawnieniami tylko do odczytu: sprawdź, czy poniżej widnieje domena www.agentcloud.agency, i naciśnij „Zatwierdź”. Nie wpisujesz tu żadnego klucza: WooCommerce generuje dane dostępowe i wysyła je do nas po zatwierdzeniu.",
+        desc: "Wklej poniżej TYLKO domenę sklepu (https://twoj-sklep.com, bez /wp-admin) i naciśnij przycisk. Przejdziesz do WooCommerce, gdzie zobaczysz komunikat, że AgentCloud chce połączyć się z Twoim sklepem, z uprawnieniami tylko do odczytu: sprawdź, czy poniżej widnieje domena www.agentcloud.agency, i naciśnij „Zatwierdź” (Approve). Nie wpisujesz tu żadnego klucza: WooCommerce generuje dane dostępowe i wysyła je do nas po zatwierdzeniu.",
       },
       { title: "Wypróbuj", desc: "Połączono. Zapytaj: które zamówienia są w trakcie realizacji? Potem: pokaż produkty, których brakuje w magazynie. Jeśli na karcie nadal widać „Zgoda otrzymana”, odśwież stronę: dane dostępowe przychodzą w osobnym żądaniu." },
     ],
-    needHelp: "Jeśli ekran autoryzacji się nie pojawia: sprawdź bezpośrednie odnośniki (Ustawienia → Bezpośrednie odnośniki, nie „Prosty”) i rolę osoby zatwierdzającej (wymagany Administrator lub Menedżer sklepu). Jeśli zatwierdzenie się powiodło, ale karta nadal czeka, dane dostępowe jeszcze nie dotarły: odśwież stronę.",
+    needHelp: "Jeśli ekran autoryzacji się nie pojawia: sprawdź bezpośrednie odnośniki (Ustawienia → Bezpośrednie odnośniki (Settings → Permalinks), nie „Prosty” (Plain)) i rolę osoby zatwierdzającej (wymagany Administrator lub Menedżer sklepu (Shop Manager)). Jeśli zatwierdzenie się powiodło, ale karta nadal czeka, dane dostępowe jeszcze nie dotarły: odśwież stronę.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -203,7 +203,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Połącz", desc: "Kliknij „Połącz” → zezwól na odczyt danych Analytics (tylko odczyt, bez zmian)." },
       { title: "Wypróbuj", desc: "Połączono. Zapytaj: jakie usługi Analytics widzisz? Potem: jak wyglądał ruch w ciągu ostatnich 28 dni?" },
     ],
-    needHelp: "Jeśli nie widzisz żadnych usług, połączone konto Google musi mieć dostęp do usługi w GA4 (Administracja → Zarządzanie dostępem). Wyświetlane są tylko dane zbiorcze.",
+    needHelp: "Jeśli nie widzisz żadnych usług, połączone konto Google musi mieć dostęp do usługi w GA4 (Administracja → Zarządzanie dostępem (Admin → Access management)). Wyświetlane są tylko dane zbiorcze.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

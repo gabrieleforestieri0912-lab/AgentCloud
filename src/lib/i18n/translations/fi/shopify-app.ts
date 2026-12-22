@@ -19,12 +19,12 @@ const copy: ShopifyAppContent = {
     "Kauppaa ei voitu vahvistaa. Lataa sivu uudelleen Shopifyn hallinnasta. Jos ongelma jatkuu, tarkista, että sovellus on asennettu.",
   notEmbeddedTitle: "Tämä sivu toimii Shopifyn sisällä",
   notEmbeddedText:
-    "Avaa se Shopifyn hallinnasta (Teemat → Mukauta → Sovellusupotukset → AgentCloud), niin näet kauppasi tilan.",
+    "Avaa se Shopifyn hallinnasta (Teemat → Mukauta → Sovellusupotukset (Themes → Customize → App embeds) → AgentCloud), niin näet kauppasi tilan.",
   openSite: "Siirry sivustolle",
   stepsTitle: "Ota upotus käyttöön teemassasi",
   steps: [
-    "Avaa Verkkokauppa → Teemat → Mukauta",
-    "Valitse ”Sovellusupotukset”-kohdasta AgentCloud ja ota lohko käyttöön",
+    "Avaa Verkkokauppa → Teemat → Mukauta (Online Store → Themes → Customize)",
+    "Valitse ”Sovellusupotukset”-kohdasta (App embeds) AgentCloud ja ota lohko käyttöön",
     "Tallenna teema: widget ilmestyy kauppaan",
   ],
   ctaConnect: "Yhdistä AgentCloud-tilisi",

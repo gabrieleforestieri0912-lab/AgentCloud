@@ -124,7 +124,7 @@ const desktop: ClientPageContent = {
     },
     unsignedWinTitle: "Jeśli Windows wyświetli „System Windows ochronił ten komputer”",
     unsignedWinText:
-      "Aplikacja nie jest jeszcze podpisana certyfikatem, dlatego Windows ostrzega przy pierwszym uruchomieniu. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”: zobaczysz to tylko raz.",
+      "Aplikacja nie jest jeszcze podpisana certyfikatem, dlatego Windows ostrzega przy pierwszym uruchomieniu. Kliknij „Więcej informacji” (More info), a potem „Uruchom mimo to” (Run anyway): zobaczysz to tylko raz.",
     allFiles: "Wszystkie wersje na GitHub",
     ctaLabel: "Utwórz konto",
   },

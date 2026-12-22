@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify ja verkkokauppa",
-    navText: "Etsi tuotteita, luo ostoskorilinkkejä ja tarkista tilausten tila.",
     metaTitle: "Shopify ja verkkokauppa: AI-agentit kaupallesi | AgentCloud",
     metaDescription:
       "Tuotehaku, ostoskorilinkit, tilausten tila, hylätyt ostoskorit ja varasto hoituvat itsestään. Shopifyhin yhdistetyt agentit ovat valmiina minuuteissa.",
@@ -106,8 +104,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Keskustele kanssamme",
   },
   "lead-capture": {
-    navTitle: "Liidien keruu",
-    navText: "Kerää yhteystiedot lomakkeilta ja sivustoltasi automaattisesti.",
     metaTitle: "Liidien keruu: yhteystiedot suoraan lomakkeiltasi | AgentCloud",
     metaDescription:
       "Lomakkeista, chatista ja somesta syntyy kvalifioituja, järjestettyjä kontakteja: automaattinen keruu, tietojen täydennys ja ilmoitukset myynnille.",
@@ -210,8 +206,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Keskustele kanssamme",
   },
   "product-support": {
-    navTitle: "Tuote- ja tilaustuki",
-    navText: "Vastaa tuotteita ja tilauksia koskeviin kysymyksiin 24/7.",
     metaTitle: "Tuote- ja tilaustuki 24/7 | AgentCloud",
     metaDescription:
       "Tuotteita, toimituksia, palautuksia ja tilauksia koskevat kysymykset saavat vastauksen automaattisesti, aina kauppasi todellisilla tiedoilla ja ihmisen avulla silloin, kun sillä on väliä.",
@@ -307,8 +301,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Keskustele kanssamme",
   },
   "lead-qualification": {
-    navTitle: "Liidien kvalifiointi",
-    navText: "Täydennä kontaktien tiedot ja ilmoita myynnille oikeine taustoineen.",
     metaTitle: "Liidien kvalifiointi: kontaktit valmiina myynnille | AgentCloud",
     metaDescription:
       "Kontaktit saapuvat tärkeysjärjestyksessä taustatietoineen ja seuraavine askelineen: myynti keskittyy vain liideihin, jotka ovat valmiita keskustelemaan.",

@@ -11,6 +11,7 @@
  * conferma è sempre l'utente (bottone dedicato).
  */
 
+import { t as fill } from "@/lib/i18n/interpolate";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -314,7 +315,7 @@ export default function ApprovalsManager({
  <span className="text-xs text-[var(--ink-faint)]">{t.default}:</span>
  <span className="text-xs text-[var(--ink-quiet)]">{levelLabel(row.livello, t)}</span>
  <span className="text-xs text-[var(--ink-faint)]">
- ·{" "}{row.approvazioni_consecutive_ok} {t.consecutive}
+ ·{" "}{fill(t.consecutive, { n: row.approvazioni_consecutive_ok })}
  </span>
  <span className="ms-auto flex gap-1">
  {LEVELS.map((level) => (

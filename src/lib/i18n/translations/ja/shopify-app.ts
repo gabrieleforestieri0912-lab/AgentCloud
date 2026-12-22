@@ -20,12 +20,12 @@ const copy: ShopifyAppContent = {
     "ストアを確認できませんでした。Shopify 管理画面からページを再読み込みしてください。解決しない場合は、アプリがインストールされているかご確認ください。",
   notEmbeddedTitle: "このページは Shopify の中で開きます",
   notEmbeddedText:
-    "ストアの状態を確認するには、Shopify 管理画面（テーマ → カスタマイズ → アプリを埋め込む → AgentCloud）から開いてください。",
+    "ストアの状態を確認するには、Shopify 管理画面（テーマ → カスタマイズ → アプリを埋め込む（Themes → Customize → App embeds）→ AgentCloud）から開いてください。",
   openSite: "サイトへ移動",
   stepsTitle: "テーマで埋め込みを有効にする",
   steps: [
-    "「オンラインストア」→「テーマ」→「カスタマイズ」を開く",
-    "「アプリを埋め込む」で AgentCloud を選び、ブロックをオンにする",
+    "「オンラインストア」→「テーマ」→「カスタマイズ」（Online Store → Themes → Customize）を開く",
+    "「アプリを埋め込む」（App embeds）で AgentCloud を選び、ブロックをオンにする",
     "テーマを保存すると、ストアにウィジェットが表示されます",
   ],
   ctaConnect: "AgentCloud アカウントを接続",

@@ -15,6 +15,7 @@
  * lingua senza mappare id di sessione.
  */
 
+import { t as fill } from "@/lib/i18n/interpolate";
 import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -295,7 +296,7 @@ export default function AgentSkillsTab({
  </p>
  </div>
  <span className="rounded-full surface-tint px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">
- {installedCount} {dict.enabledSkills.toLowerCase()}
+ {fill(dict.enabledSkills, { n: installedCount })}
  </span>
  </div>
 

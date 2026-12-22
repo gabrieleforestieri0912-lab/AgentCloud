@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "Dacă Google afișează „aplicație neverificată”: apasă Avansat → Accesează AgentCloud ca să continui în siguranță.";
+const GOOGLE_UNVERIFIED = "Dacă Google afișează „aplicație neverificată”: apasă Avansat → Accesează AgentCloud (Advanced → Go to AgentCloud) ca să continui în siguranță.";
 
 const guides: Record<string, IntegrationGuide> = {
   shopify: {
@@ -135,7 +135,7 @@ const guides: Record<string, IntegrationGuide> = {
     time: "1 min",
     steps: [
       { title: "Pregătește", desc: "Un cont Trello. Nimic de pregătit: doar autorizezi." },
-      { title: "Conectează", desc: "Apasă Conectează → autorizează pe Trello → Permite. Conexiunea durează 30 de zile." },
+      { title: "Conectează", desc: "Apasă Conectează → autorizează pe Trello → Permite (Allow). Conexiunea durează 30 de zile." },
       { title: "Încearcă", desc: "Conectat. Cere: ce panouri am? Apoi: arată cardurile cu termen săptămâna aceasta." },
     ],
     needHelp: "Tokenul Trello expiră după 30 de zile și nu se reînnoiește singur: când agentul îți spune că a expirat conexiunea, apasă din nou Conectează.",
@@ -147,15 +147,15 @@ const guides: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Pregătește",
-        desc: "Două verificări, altfel nu pornește. 1) Setări → Legături permanente: alege orice în afară de „Simplu”, altfel adresa de autorizare nu există și WooCommerce răspunde cu 404. 2) Aprobă ca Administrator sau Manager al magazinului: cu un rol inferior, WooCommerce spune că nu ai permisiunea și nu afișează nimic.",
+        desc: "Două verificări, altfel nu pornește. 1) Setări → Legături permanente (Settings → Permalinks): alege orice în afară de „Simplu” (Plain), altfel adresa de autorizare nu există și WooCommerce răspunde cu 404. 2) Aprobă ca Administrator sau Manager al magazinului (Shop Manager): cu un rol inferior, WooCommerce spune că nu ai permisiunea și nu afișează nimic.",
       },
       {
         title: "Conectează",
-        desc: "Lipește mai jos DOAR domeniul magazinului tău (https://magazinul-tau.com, fără /wp-admin) și apasă butonul. Vei ajunge în WooCommerce, unde vei vedea că AgentCloud dorește să se conecteze la magazinul tău, cu permisiuni doar de citire: verifică să apară dedesubt domeniul www.agentcloud.agency și apasă Aprobă. Nu introduci nicio cheie aici: WooCommerce generează datele de acces și ni le trimite după aprobare.",
+        desc: "Lipește mai jos DOAR domeniul magazinului tău (https://magazinul-tau.com, fără /wp-admin) și apasă butonul. Vei ajunge în WooCommerce, unde vei vedea că AgentCloud dorește să se conecteze la magazinul tău, cu permisiuni doar de citire: verifică să apară dedesubt domeniul www.agentcloud.agency și apasă Aprobă (Approve). Nu introduci nicio cheie aici: WooCommerce generează datele de acces și ni le trimite după aprobare.",
       },
       { title: "Încearcă", desc: "Conectat. Cere: ce comenzi sunt în procesare? Apoi: arată produsele fără stoc. Dacă pe card rămâne „Aprobare primită”, reîncarcă pagina: datele de acces sosesc printr-o cerere separată." },
     ],
-    needHelp: "Dacă ecranul de autorizare nu apare: verifică legăturile permanente (Setări → Legături permanente, nu „Simplu”) și rolul celui care aprobă (este necesar Administrator sau Manager al magazinului). Dacă aprobarea reușește, dar cardul rămâne în așteptare, datele de acces nu au sosit încă: reîncarcă pagina.",
+    needHelp: "Dacă ecranul de autorizare nu apare: verifică legăturile permanente (Setări → Legături permanente (Settings → Permalinks), nu „Simplu” (Plain)) și rolul celui care aprobă (este necesar Administrator sau Manager al magazinului (Shop Manager)). Dacă aprobarea reușește, dar cardul rămâne în așteptare, datele de acces nu au sosit încă: reîncarcă pagina.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const guides: Record<string, IntegrationGuide> = {
       { title: "Conectează", desc: "Apasă Conectează → permite citirea datelor Analytics (doar citire, fără modificări)." },
       { title: "Încearcă", desc: "Conectat. Cere: ce proprietăți poți vedea? Apoi: cum a fost traficul în ultimele 28 de zile?" },
     ],
-    needHelp: "Dacă nu vezi nicio proprietate, contul Google conectat trebuie să aibă acces la proprietate în GA4 (Administrator → Gestionarea accesului). Se afișează doar date agregate.",
+    needHelp: "Dacă nu vezi nicio proprietate, contul Google conectat trebuie să aibă acces la proprietate în GA4 (Administrator → Gestionarea accesului (Admin → Access management)). Se afișează doar date agregate.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

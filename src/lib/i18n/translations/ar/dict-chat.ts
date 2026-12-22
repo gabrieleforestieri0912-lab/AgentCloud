@@ -57,7 +57,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "غير مكتمل",
       retry: "إعادة المحاولة",
       updated: "تم التحديث",
-      lines: "سطر",
+      lines: "الأسطر: {n}",
       writing: "جارٍ الكتابة…",
       preview: "معاينة",
       code: "الكود",
@@ -150,7 +150,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "وصول كامل إلى Gmail وGoogle Calendar: إرسال رسائل البريد وحذفها وإدارة الأحداث مع التذكيرات (موافقة OAuth آمنة).",
     googleVerifyNote:
-      "إذا عرض Google تحذيراً بأن «التطبيق لم يتم التحقق منه»، فانقر على «إعدادات متقدمة» ← «الانتقال إلى AgentCloud»: هذه شاشة Google المعتادة ويمكنك المتابعة بأمان.",
+      "إذا عرض Google تحذيراً بأن «التطبيق لم يتم التحقق منه»، فانقر على «إعدادات متقدمة» ← «الانتقال إلى AgentCloud» (Advanced → Go to AgentCloud): هذه شاشة Google المعتادة ويمكنك المتابعة بأمان.",
     home: "الرئيسية",
     chat: "الدردشة",
     tools: "الأدوات",
@@ -411,7 +411,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "تعذّر إنشاء الرابط. حاول مرة أخرى.",
     shareEmpty: "المحادثة فارغة: لا يوجد ما يمكن مشاركته.",
     shareReadOnly: "للقراءة فقط",
-    shareMessageCount: "رسالة",
+    shareMessageCount: "الرسائل: {n}",
     shareSharedTitle: "محادثة مشتركة",
     shareSharedSubtitle: "هذه المحادثة مشتركة للقراءة فقط: يمكن عرضها ولا يمكن تعديلها.",
     shareCta: "جرّب AgentCloud",

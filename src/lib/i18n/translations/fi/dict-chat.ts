@@ -59,7 +59,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "Keskeneräinen",
       retry: "Yritä uudelleen",
       updated: "Päivitetty",
-      lines: "riviä",
+      lines: "Rivejä: {n}",
       writing: "Kirjoitetaan…",
       preview: "Esikatselu",
       code: "Koodi",
@@ -153,7 +153,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Täysi pääsy Gmailiin ja Google Calendariin: lähetä ja poista sähköposteja ja hallitse tapahtumia muistutuksineen (suojattu OAuth-suostumus).",
     googleVerifyNote:
-      "Jos Google varoittaa vahvistamattomasta sovelluksesta, valitse ”Lisäasetukset” → ”Siirry: AgentCloud”. Kyseessä on Googlen vakionäkymä, ja voit jatkaa turvallisesti.",
+      "Jos Google varoittaa vahvistamattomasta sovelluksesta, valitse ”Lisäasetukset” → ”Siirry: AgentCloud” (Advanced → Go to AgentCloud). Kyseessä on Googlen vakionäkymä, ja voit jatkaa turvallisesti.",
     home: "Etusivu",
     chat: "Keskustelu",
     tools: "Työkalut",
@@ -416,7 +416,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "Linkkiä ei voitu luoda. Yritä uudelleen.",
     shareEmpty: "Keskustelu on tyhjä: ei mitään jaettavaa.",
     shareReadOnly: "Vain luku",
-    shareMessageCount: "viestiä",
+    shareMessageCount: "Viestejä: {n}",
     shareSharedTitle: "Jaettu keskustelu",
     shareSharedSubtitle: "Tämä keskustelu on jaettu vain luku -tilassa: sitä voi katsoa mutta ei muokata.",
     shareCta: "Kokeile AgentCloudia",

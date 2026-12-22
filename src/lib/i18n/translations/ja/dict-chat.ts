@@ -57,7 +57,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "未完了",
       retry: "再試行",
       updated: "更新済み",
-      lines: "行",
+      lines: "{n} 行",
       writing: "書き込み中…",
       preview: "プレビュー",
       code: "コード",
@@ -150,7 +150,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Gmail と Google カレンダーへのフルアクセス：メールの送信と削除、リマインダー付きの予定の管理（安全な OAuth 同意）。",
     googleVerifyNote:
-      "「このアプリは Google で確認されていません」と表示されたら、「詳細」→「AgentCloud に移動」をクリックしてください。Google の標準画面なので、安全に続行できます。",
+      "「このアプリは Google で確認されていません」と表示されたら、「詳細」→「AgentCloud に移動」（Advanced → Go to AgentCloud）をクリックしてください。Google の標準画面なので、安全に続行できます。",
     home: "ホーム",
     chat: "チャット",
     tools: "ツール",
@@ -411,7 +411,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "リンクを作成できませんでした。再試行してください。",
     shareEmpty: "会話が空のため、共有するものがありません。",
     shareReadOnly: "読み取り専用",
-    shareMessageCount: "件のメッセージ",
+    shareMessageCount: "{n} 件のメッセージ",
     shareSharedTitle: "共有された会話",
     shareSharedSubtitle: "この会話は読み取り専用で共有されています。閲覧のみ可能で、編集はできません。",
     shareCta: "AgentCloud を試す",

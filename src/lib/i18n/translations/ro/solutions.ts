@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify și e-commerce",
-    navText: "Găsește produse, creează linkuri de coș și verifică starea comenzilor.",
     metaTitle: "Shopify și e-commerce: agenți AI pentru magazinul tău | AgentCloud",
     metaDescription:
       "Căutare de produse, linkuri de coș, starea comenzilor, coșuri abandonate și stoc, pe pilot automat. Agenți conectați la Shopify, gata în câteva minute.",
@@ -99,8 +97,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Vorbește cu noi",
   },
   "lead-capture": {
-    navTitle: "Captare de leaduri",
-    navText: "Adună automat contactele din formulare și de pe site.",
     metaTitle: "Captare de leaduri: contacte direct din formularele tale | AgentCloud",
     metaDescription:
       "Formularele, chatul și rețelele sociale devin contacte calificate și ordonate: colectare automată, date completate și notificări pentru vânzări.",
@@ -196,8 +192,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Vorbește cu noi",
   },
   "product-support": {
-    navTitle: "Asistență pentru produse și comenzi",
-    navText: "Răspunde non-stop la întrebările despre produse și comenzi.",
     metaTitle: "Asistență non-stop pentru produse și comenzi | AgentCloud",
     metaDescription:
       "Răspunsuri automate la întrebările despre produse, livrări, retururi și comenzi — mereu cu datele reale ale magazinului și cu un om alături când contează.",
@@ -293,8 +287,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Vorbește cu noi",
   },
   "lead-qualification": {
-    navTitle: "Calificarea leadurilor",
-    navText: "Completează datele contactelor și anunță vânzările cu contextul potrivit.",
     metaTitle: "Calificarea leadurilor: contacte pregătite pentru vânzări | AgentCloud",
     metaDescription:
       "Contactele sosesc ordonate după prioritate, cu context și pasul următor: vânzările lucrează doar cu leadurile pregătite de discuție.",

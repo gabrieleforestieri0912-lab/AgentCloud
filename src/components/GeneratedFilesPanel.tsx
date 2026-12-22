@@ -1,5 +1,6 @@
 "use client";
 
+import { t as fill } from "@/lib/i18n/interpolate";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
  ArrowDownUp,
@@ -430,7 +431,7 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  {row.title || row.name}
  </span>
  <span className="block truncate text-[11px] text-[var(--ink-faint)]">
- {row.name} · {countLines(currentVersion(row).content)} {labels.lines} ·{" "}
+ {row.name} · {fill(labels.lines, { n: countLines(currentVersion(row).content) })} ·{" "}
  {formatBytes(byteLength(currentVersion(row).content))}
  {row.agentSlug ? ` · ${row.agentSlug}` : ""}
  </span>

@@ -114,7 +114,7 @@ const copy: Record<DocumentedClientSlug, ClientPageContent> = {
       },
       unsignedWinTitle: "如果 Windows 显示“Windows 已保护你的电脑”",
       unsignedWinText:
-        "应用尚未使用证书签名，因此首次打开时 Windows 会发出警告。点击“更多信息”，再点击“仍要运行”：只会出现这一次。",
+        "应用尚未使用证书签名，因此首次打开时 Windows 会发出警告。点击“更多信息”（More info），再点击“仍要运行”（Run anyway）：只会出现这一次。",
       allFiles: "在 GitHub 上查看所有版本",
       ctaLabel: "创建账户",
     },

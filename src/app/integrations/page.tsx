@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import PageTitle from "@/components/ui/PageTitle";
 import BrandLogo from "@/components/BrandLogo";
 import { getLocale } from "@/lib/i18n/locale";
-import { getDictionary } from "@/lib/i18n/dictionaries";
+import { DATE_LOCALES } from "@/lib/i18n/constants";
+import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { pageSeo } from "@/lib/seo";
 import { INTEGRATIONS } from "@/lib/integrations";
 import { getIntegrationDescription } from "@/lib/i18n/integrations";
@@ -24,6 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function IntegrationsPage() {
  const locale = await getLocale();
  const dict = getDictionary(locale);
+ // "2 min" / "2 minuti" scritti come vuole la lingua, per i passi di ogni scheda.
+ const minutes = (unitDisplay: "short" | "long") =>
+ new Intl.NumberFormat(DATE_LOCALES[locale], { style: "unit", unit: "minute", unitDisplay }).format(2);
 
  // Check real connection status
  const user = await getSessionUser();
@@ -121,7 +125,7 @@ export default async function IntegrationsPage() {
  <Sparkles size={14} /> {dict.integrationsPage.requestDemo}
  </Link>
  </div>
- <p className="mx-auto mt-3 max-w-2xl text-xs text-[var(--ink-faint)]">Scorri sotto: ogni card ti guida in 3 passi — scegli, clicca Connetti, usa l’agente. Nessun bottone guida a parte.</p>
+ <p className="mx-auto mt-3 max-w-2xl text-xs text-[var(--ink-faint)]">{dict.integrationsPage.guideIntro}</p>
  </div>
 
  <div className="mb-8 flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
@@ -168,18 +172,18 @@ export default async function IntegrationsPage() {
  </span>
  )}
  </p>
- <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, locale)}</p>
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, dict.integrationDescriptions)}</p>
  {/* Guida integrata nel flusso — 3 passi sempre visibili, non un bottone a parte */}
  <ol className="mt-3 space-y-1.5 rounded-xl border border-line-hair surface-tint-faint p-3">
- <li className="flex gap-2 text-xs leading-5 text-[var(--ink-quiet)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-neutral-900">1</span><span>Scegli {app.name}</span></li>
- <li className="flex gap-2 text-xs leading-5 text-[var(--ink-quiet)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-[var(--ink)]">2</span><span>Clicca sotto e autorizza (2 min)</span></li>
- <li className="flex gap-2 text-xs leading-5 text-[var(--ink-muted)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line surface-sunken text-[10px] font-bold">3</span><span>Torna qui: usa l’agente</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-[var(--ink-quiet)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-neutral-900">1</span><span>{t(dict.integrationsPage.stepChoose, { name: app.name })}</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-[var(--ink-quiet)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-[var(--ink)]">2</span><span>{t(dict.integrationsPage.stepAuth, { time: minutes("short") })}</span></li>
+ <li className="flex gap-2 text-xs leading-5 text-[var(--ink-muted)]"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line surface-sunken text-[10px] font-bold">3</span><span>{dict.integrationsPage.stepUse}</span></li>
  </ol>
  <Link
  href={user ? "/dashboard/connections" : (app.agentSlug ? `/agents/${app.agentSlug}` : "/agents")}
  className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
- {isConnected ? "Gestisci" : "Connetti in 2 minuti"} <ArrowRight size={14} />
+ {isConnected ? dict.integrationsPage.manageButton : t(dict.integrationsPage.connectButton, { time: minutes("long") })} <ArrowRight size={14} />
  </Link>
  </div>
  );
@@ -202,7 +206,7 @@ export default async function IntegrationsPage() {
  </div>
  <h3 className="font-bold text-[var(--ink)]">{app.name}</h3>
  <p className="text-xs font-semibold text-[var(--ink-faint)]">{app.category}</p>
- <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, locale)}</p>
+ <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{getIntegrationDescription(app.description, dict.integrationDescriptions)}</p>
  <span className="mt-3 inline-flex rounded-full bg-amber-500/15 px-2 py-1 text-xs font-bold text-amber-300">
  {dict.integrationsPage.comingSoon}
  </span>

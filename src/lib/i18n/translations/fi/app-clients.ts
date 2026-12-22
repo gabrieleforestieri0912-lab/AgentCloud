@@ -122,7 +122,7 @@ const copy: Record<DocumentedClientSlug, ClientPageContent> = {
       },
       unsignedWinTitle: "Jos näet ilmoituksen ”Windows suojasi tietokoneesi”",
       unsignedWinText:
-        "Sovellusta ei ole vielä allekirjoitettu varmenteella, joten Windows varoittaa siitä ensimmäisellä kerralla. Valitse ”Lisätietoja” ja sitten ”Suorita joka tapauksessa”: näin käy vain kerran.",
+        "Sovellusta ei ole vielä allekirjoitettu varmenteella, joten Windows varoittaa siitä ensimmäisellä kerralla. Valitse ”Lisätietoja” (More info) ja sitten ”Suorita joka tapauksessa” (Run anyway): näin käy vain kerran.",
       allFiles: "Kaikki versiot GitHubissa",
       ctaLabel: "Luo tili",
     },

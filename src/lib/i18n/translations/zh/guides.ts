@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "如果 Google 显示“未经验证的应用”：点击“高级”→“转至 AgentCloud”，即可安全继续。";
+const GOOGLE_UNVERIFIED = "如果 Google 显示“未经验证的应用”：点击“高级”→“转至 AgentCloud”（Advanced → Go to AgentCloud），即可安全继续。";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -135,7 +135,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 分钟",
     steps: [
       { title: "准备", desc: "一个 Trello 账户。无需任何准备：只要授权即可。" },
-      { title: "连接", desc: "点击“连接”→ 在 Trello 上授权 → 允许。连接有效期为 30 天。" },
+      { title: "连接", desc: "点击“连接”→ 在 Trello 上授权 → 允许（Allow）。连接有效期为 30 天。" },
       { title: "试用", desc: "已连接。试着问：我有哪些看板？然后说：列出本周到期的卡片。" },
     ],
     needHelp: "Trello 令牌会在 30 天后过期，且不会自动续期：当智能体提示连接已过期时，请再次点击“连接”。",
@@ -147,15 +147,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "准备",
-        desc: "请先检查两项，否则无法开始。1) 设置 → 固定链接：选择“朴素”以外的任意选项，否则授权地址不存在，WooCommerce 会返回 404。2) 以店铺管理员（Administrator）或店铺经理（Shop Manager）身份批准：角色权限较低时，WooCommerce 会提示“你没有权限”，且不显示任何内容。",
+        desc: "请先检查两项，否则无法开始。1) 设置 → 固定链接（Settings → Permalinks）：选择“朴素”（Plain）以外的任意选项，否则授权地址不存在，WooCommerce 会返回 404。2) 以店铺管理员（Administrator）或店铺经理（Shop Manager）身份批准：角色权限较低时，WooCommerce 会提示“你没有权限”，且不显示任何内容。",
       },
       {
         title: "连接",
-        desc: "在下方仅粘贴你的店铺域名（https://your-store.com，不含 /wp-admin），然后点击按钮。你会转到 WooCommerce，并看到“AgentCloud 想要连接到你的店铺”以及只读权限：请确认下方显示的域名是 www.agentcloud.agency，然后点击“批准”。你无需在这里输入任何密钥：批准后，WooCommerce 会生成凭据并发送给我们。",
+        desc: "在下方仅粘贴你的店铺域名（https://your-store.com，不含 /wp-admin），然后点击按钮。你会转到 WooCommerce，并看到“AgentCloud 想要连接到你的店铺”以及只读权限：请确认下方显示的域名是 www.agentcloud.agency，然后点击“批准”（Approve）。你无需在这里输入任何密钥：批准后，WooCommerce 会生成凭据并发送给我们。",
       },
       { title: "试用", desc: "已连接。试着问：哪些订单正在处理中？然后说：列出缺货的产品。如果卡片一直显示“已收到授权”，请重新加载：凭据是通过单独的请求送达的。" },
     ],
-    needHelp: "如果授权页面没有出现：请检查固定链接（设置 → 固定链接，不能是“朴素”）以及批准者的角色（需要管理员或店铺经理）。如果批准已完成但卡片仍在等待，说明凭据尚未送达：请重新加载页面。",
+    needHelp: "如果授权页面没有出现：请检查固定链接（设置 → 固定链接（Settings → Permalinks），不能是“朴素”（Plain））以及批准者的角色（需要管理员或店铺经理）。如果批准已完成但卡片仍在等待，说明凭据尚未送达：请重新加载页面。",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "连接", desc: "点击“连接”→ 允许读取 Analytics 数据（只读，不会更改）。" },
       { title: "试用", desc: "已连接。试着问：你能看到哪些媒体资源？然后问：过去 28 天的流量怎么样？" },
     ],
-    needHelp: "如果看不到任何媒体资源，说明已连接的 Google 账户需要在 GA4 中获得该媒体资源的访问权限（管理 → 访问权限管理）。仅显示汇总数据。",
+    needHelp: "如果看不到任何媒体资源，说明已连接的 Google 账户需要在 GA4 中获得该媒体资源的访问权限（管理 → 访问权限管理（Admin → Access management））。仅显示汇总数据。",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

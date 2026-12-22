@@ -16,11 +16,11 @@ const copy: ShopifyAppContent = {
   errorText: "تعذّر التحقق من المتجر. أعد تحميل الصفحة من لوحة إدارة Shopify، وإذا استمرت المشكلة فتأكد من تثبيت التطبيق.",
   notEmbeddedTitle: "تعمل هذه الصفحة داخل Shopify",
   notEmbeddedText:
-    "افتحها من لوحة إدارة Shopify (Themes ← Customize ← App embeds ← AgentCloud) لترى حالة متجرك.",
+    "افتحها من لوحة إدارة Shopify (Themes → Customize → App embeds → AgentCloud) لترى حالة متجرك.",
   openSite: "الانتقال إلى الموقع",
   stepsTitle: "فعّل التضمين في قالبك",
   steps: [
-    "افتح Online Store ← Themes ← Customize",
+    "افتح Online Store → Themes → Customize",
     "في «App embeds» اختر AgentCloud وفعّل المكوّن",
     "احفظ القالب: تظهر الأداة المصغّرة في المتجر",
   ],

@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify والتجارة الإلكترونية",
-    navText: "ابحث عن المنتجات وأنشئ روابط السلة وتحقق من حالة الطلبات.",
     metaTitle: "Shopify والتجارة الإلكترونية: وكلاء ذكاء اصطناعي لمتجرك | AgentCloud",
     metaDescription:
       "البحث عن المنتجات وروابط السلة وحالة الطلبات والسلات المتروكة والمخزون، كلها تلقائياً. وكلاء متصلون بـ Shopify وجاهزون في دقائق.",
@@ -106,8 +104,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "تحدث معنا",
   },
   "lead-capture": {
-    navTitle: "جمع العملاء المحتملين",
-    navText: "اجمع جهات الاتصال من النماذج وموقعك تلقائياً.",
     metaTitle: "جمع العملاء المحتملين: من نماذجك مباشرة | AgentCloud",
     metaDescription:
       "تتحول النماذج والدردشة وشبكات التواصل إلى جهات اتصال مؤهلة ومنظمة: جمع تلقائي وإثراء للبيانات وإشعارات لفريق المبيعات.",
@@ -210,8 +206,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "تحدث معنا",
   },
   "product-support": {
-    navTitle: "دعم المنتجات والطلبات",
-    navText: "أجب عن أسئلة المنتجات والطلبات على مدار الساعة.",
     metaTitle: "دعم المنتجات والطلبات على مدار الساعة | AgentCloud",
     metaDescription:
       "إجابات تلقائية عن أسئلة المنتجات والشحن والمرتجعات والطلبات، دائماً ببيانات متجرك الحقيقية، ومع تدخل بشري حين يلزم الأمر.",
@@ -307,8 +301,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "تحدث معنا",
   },
   "lead-qualification": {
-    navTitle: "تأهيل العملاء المحتملين",
-    navText: "أثرِ بيانات جهات الاتصال وأشعر فريق المبيعات بالسياق المناسب.",
     metaTitle: "تأهيل العملاء المحتملين: جاهزون لفريق المبيعات | AgentCloud",
     metaDescription:
       "تصل جهات الاتصال مرتبة حسب الأولوية مع السياق والخطوة التالية: لا يعمل فريق المبيعات إلا مع المستعدين للحديث.",

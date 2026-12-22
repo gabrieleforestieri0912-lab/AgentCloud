@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify és e-kereskedelem",
-    navText: "Termékkeresés, kosárlinkek és rendelések állapota.",
     metaTitle: "Shopify és e-kereskedelem: AI-ügynökök az áruházadnak | AgentCloud",
     metaDescription:
       "Termékkeresés, kosárlinkek, rendelési állapot, elhagyott kosarak és készlet, automatikusan. Shopifyhoz csatlakozó ügynökök, percek alatt munkára készen.",
@@ -106,8 +104,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Beszélj velünk",
   },
   "lead-capture": {
-    navTitle: "Érdeklődőszerzés",
-    navText: "Űrlapok és webhely érdeklődői, automatikusan összegyűjtve.",
     metaTitle: "Érdeklődőszerzés: kapcsolatok közvetlenül az űrlapjaidról | AgentCloud",
     metaDescription:
       "Az űrlapokból, csevegésekből és közösségi üzenetekből minősített, rendezett kapcsolatok lesznek: automatikus gyűjtés, adatkiegészítés és értesítés az értékesítőknek.",
@@ -210,8 +206,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Beszélj velünk",
   },
   "product-support": {
-    navTitle: "Termék- és rendeléstámogatás",
-    navText: "Válasz a termékekről és rendelésekről a nap 24 órájában.",
     metaTitle: "Termék- és rendeléstámogatás a nap 24 órájában | AgentCloud",
     metaDescription:
       "Automatikus válaszok a termékekkel, szállítással, visszaküldéssel és rendelésekkel kapcsolatos kérdésekre – mindig az áruházad valós adataival, és emberrel, amikor számít.",
@@ -307,8 +301,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Beszélj velünk",
   },
   "lead-qualification": {
-    navTitle: "Érdeklődők minősítése",
-    navText: "Kiegészített kapcsolatok, kellő háttérrel az értékesítőknek.",
     metaTitle: "Érdeklődők minősítése: tárgyalásra kész kapcsolatok | AgentCloud",
     metaDescription:
       "A kapcsolatok fontossági sorrendben érkeznek, háttér-információval és következő lépéssel: az értékesítők csak azokkal foglalkoznak, akik készen állnak a beszélgetésre.",

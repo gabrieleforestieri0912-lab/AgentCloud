@@ -2,8 +2,6 @@ import type { SolutionCopy, SolutionSlug } from "../../solutions";
 
 const copy: Record<SolutionSlug, SolutionCopy> = {
   ecommerce: {
-    navTitle: "Shopify i e-commerce",
-    navText: "Wyszukuj produkty, twórz linki do koszyka i sprawdzaj status zamówień.",
     metaTitle: "Shopify i e-commerce: agenci AI dla Twojego sklepu | AgentCloud",
     metaDescription:
       "Wyszukiwanie produktów, linki do koszyka, status zamówień, porzucone koszyki i magazyn bez ręcznej pracy. Agenci połączeni z Shopify, gotowi w kilka minut.",
@@ -106,8 +104,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Porozmawiaj z nami",
   },
   "lead-capture": {
-    navTitle: "Pozyskiwanie leadów",
-    navText: "Automatycznie zbieraj kontakty z formularzy i swojej strony.",
     metaTitle: "Pozyskiwanie leadów: kontakty prosto z formularzy | AgentCloud",
     metaDescription:
       "Formularze, czat i media społecznościowe zamieniają się w uporządkowane, zakwalifikowane kontakty: automatyczne zbieranie, uzupełnianie danych i powiadomienia dla sprzedaży.",
@@ -210,8 +206,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Porozmawiaj z nami",
   },
   "product-support": {
-    navTitle: "Pomoc w sprawie produktów i zamówień",
-    navText: "Odpowiadaj na pytania o produkty i zamówienia 24/7.",
     metaTitle: "Pomoc w sprawie produktów i zamówień 24/7 | AgentCloud",
     metaDescription:
       "Automatyczne odpowiedzi na pytania o produkty, wysyłkę, zwroty i zamówienia — zawsze na podstawie prawdziwych danych sklepu, a w ważnych sprawach z pomocą człowieka.",
@@ -307,8 +301,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ctaSecondary: "Porozmawiaj z nami",
   },
   "lead-qualification": {
-    navTitle: "Kwalifikacja leadów",
-    navText: "Uzupełniaj dane kontaktów i powiadamiaj sprzedaż z właściwym kontekstem.",
     metaTitle: "Kwalifikacja leadów: kontakty gotowe dla sprzedaży | AgentCloud",
     metaDescription:
       "Kontakty uporządkowane według priorytetu, z kontekstem i następnym krokiem: sprzedaż zajmuje się tylko leadami gotowymi do rozmowy.",

@@ -54,7 +54,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "未完成",
       retry: "重试",
       updated: "已更新",
-      lines: "行",
+      lines: "{n} 行",
       writing: "撰写中…",
       preview: "预览",
       code: "代码",
@@ -147,7 +147,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "完整访问 Gmail 和 Google 日历：发送、删除邮件，管理日程和提醒（安全的 OAuth 授权）。",
     googleVerifyNote:
-      "如果 Google 显示“未经验证的应用”警告，请点击“高级”→“转至 AgentCloud”：这是 Google 的标准页面，你可以放心继续。",
+      "如果 Google 显示“未经验证的应用”警告，请点击“高级”→“转至 AgentCloud”（Advanced → Go to AgentCloud）：这是 Google 的标准页面，你可以放心继续。",
     home: "首页",
     chat: "聊天",
     tools: "工具",
@@ -408,7 +408,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "无法创建链接。请重试。",
     shareEmpty: "对话是空的：没有可分享的内容。",
     shareReadOnly: "只读",
-    shareMessageCount: "条消息",
+    shareMessageCount: "{n} 条消息",
     shareSharedTitle: "分享的对话",
     shareSharedSubtitle: "此对话以只读方式分享：可以查看，不能编辑。",
     shareCta: "试用 AgentCloud",

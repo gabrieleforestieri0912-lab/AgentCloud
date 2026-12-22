@@ -1,6 +1,6 @@
 import type { IntegrationGuide } from "../../../integrations/guides";
 
-const GOOGLE_UNVERIFIED = "Wenn Google „nicht überprüfte App“ anzeigt: Klicke auf „Erweitert“ → „AgentCloud öffnen“, um sicher fortzufahren.";
+const GOOGLE_UNVERIFIED = "Wenn Google „nicht überprüfte App“ anzeigt: Klicke auf „Erweitert“ → „AgentCloud öffnen“ (Advanced → Go to AgentCloud), um sicher fortzufahren.";
 
 const copy: Record<string, IntegrationGuide> = {
   shopify: {
@@ -135,7 +135,7 @@ const copy: Record<string, IntegrationGuide> = {
     time: "1 Min.",
     steps: [
       { title: "Vorbereiten", desc: "Ein Trello-Konto. Du musst nichts vorbereiten: einfach autorisieren." },
-      { title: "Verbinden", desc: "Klicke auf „Verbinden“ → autorisiere auf Trello → „Erlauben“. Die Verbindung gilt 30 Tage." },
+      { title: "Verbinden", desc: "Klicke auf „Verbinden“ → autorisiere auf Trello → „Erlauben“ (Allow). Die Verbindung gilt 30 Tage." },
       { title: "Ausprobieren", desc: "Verbunden. Frag: Welche Boards habe ich? Dann: Liste die Karten auf, die diese Woche fällig sind." },
     ],
     needHelp: "Das Trello-Token läuft nach 30 Tagen ab und verlängert sich nicht von selbst: Wenn der Agent dir sagt, dass die Verbindung abgelaufen ist, klicke erneut auf „Verbinden“.",
@@ -147,15 +147,15 @@ const copy: Record<string, IntegrationGuide> = {
     steps: [
       {
         title: "Vorbereiten",
-        desc: "Prüfe zwei Dinge, sonst startet es nicht. 1) Einstellungen → Permalinks: Wähle etwas anderes als „Einfach“, sonst existiert die Autorisierungsadresse nicht und WooCommerce antwortet mit 404. 2) Genehmige als Administrator oder Shop-Manager des Shops: Mit einer niedrigeren Rolle meldet WooCommerce, dass dir die Berechtigung fehlt, und zeigt nichts an.",
+        desc: "Prüfe zwei Dinge, sonst startet es nicht. 1) Einstellungen → Permalinks (Settings → Permalinks): Wähle etwas anderes als „Einfach“ (Plain), sonst existiert die Autorisierungsadresse nicht und WooCommerce antwortet mit 404. 2) Genehmige als Administrator oder Shop-Manager des Shops: Mit einer niedrigeren Rolle meldet WooCommerce, dass dir die Berechtigung fehlt, und zeigt nichts an.",
       },
       {
         title: "Verbinden",
-        desc: "Füge unten NUR die Domain deines Shops ein (https://dein-shop.de, ohne /wp-admin) und klicke auf den Button. Du wirst zu WooCommerce weitergeleitet und siehst dort, dass AgentCloud sich mit deinem Shop verbinden möchte, nur mit Leserechten: Prüfe, dass darunter die Domain www.agentcloud.agency steht, und klicke auf „Genehmigen“. Du gibst hier keinen Schlüssel ein: WooCommerce erzeugt die Zugangsdaten und sendet sie uns nach der Genehmigung.",
+        desc: "Füge unten NUR die Domain deines Shops ein (https://dein-shop.de, ohne /wp-admin) und klicke auf den Button. Du wirst zu WooCommerce weitergeleitet und siehst dort, dass AgentCloud sich mit deinem Shop verbinden möchte, nur mit Leserechten: Prüfe, dass darunter die Domain www.agentcloud.agency steht, und klicke auf „Genehmigen“ (Approve). Du gibst hier keinen Schlüssel ein: WooCommerce erzeugt die Zugangsdaten und sendet sie uns nach der Genehmigung.",
       },
       { title: "Ausprobieren", desc: "Verbunden. Frag: Welche Bestellungen sind in Bearbeitung? Dann: Liste die ausverkauften Produkte auf. Wenn die Karte bei „Freigabe erhalten“ stehen bleibt, lade die Seite neu: Die Zugangsdaten kommen mit einer separaten Anfrage." },
     ],
-    needHelp: "Wenn das Autorisierungsfenster nicht erscheint: Prüfe die Permalinks (Einstellungen → Permalinks, nicht „Einfach“) und die Rolle der genehmigenden Person (Administrator oder Shop-Manager erforderlich). Wenn die Genehmigung klappt, die Karte aber wartet, sind die Zugangsdaten noch nicht angekommen: Lade die Seite neu.",
+    needHelp: "Wenn das Autorisierungsfenster nicht erscheint: Prüfe die Permalinks (Einstellungen → Permalinks (Settings → Permalinks), nicht „Einfach“ (Plain)) und die Rolle der genehmigenden Person (Administrator oder Shop-Manager erforderlich). Wenn die Genehmigung klappt, die Karte aber wartet, sind die Zugangsdaten noch nicht angekommen: Lade die Seite neu.",
   },
   mailchimp: {
     provider: "mailchimp",
@@ -202,7 +202,7 @@ const copy: Record<string, IntegrationGuide> = {
       { title: "Verbinden", desc: "Klicke auf „Verbinden“ → erlaube das Lesen der Analytics-Daten (nur lesend, keine Änderungen)." },
       { title: "Ausprobieren", desc: "Verbunden. Frag: Welche Properties siehst du? Dann: Wie war der Traffic in den letzten 28 Tagen?" },
     ],
-    needHelp: "Wenn du keine Properties siehst, braucht das verbundene Google-Konto Zugriff auf die Property in GA4 (Verwaltung → Zugriffsverwaltung). Es werden nur aggregierte Daten angezeigt.",
+    needHelp: "Wenn du keine Properties siehst, braucht das verbundene Google-Konto Zugriff auf die Property in GA4 (Verwaltung → Zugriffsverwaltung (Admin → Access management)). Es werden nur aggregierte Daten angezeigt.",
   },
   microsoftoutlook: {
     provider: "microsoftoutlook",

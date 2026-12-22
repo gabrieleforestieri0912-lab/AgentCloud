@@ -1,5 +1,6 @@
 "use client";
 
+import { t as fill } from "@/lib/i18n/interpolate";
 import { memo, useMemo, useState } from "react";
 import {
  AlertTriangle,
@@ -134,7 +135,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  <>
  <span aria-hidden="true">·</span>
  <span>
- {lines} {labels.lines}
+ {fill(labels.lines, { n: lines })}
  </span>
  </>
  )}

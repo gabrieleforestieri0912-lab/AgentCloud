@@ -59,7 +59,7 @@ const part: DeepPartial<Dictionary> = {
       incomplete: "Incomplet",
       retry: "Reîncearcă",
       updated: "Actualizat",
-      lines: "linii",
+      lines: "Linii: {n}",
       writing: "Se scrie…",
       preview: "Previzualizare",
       code: "Cod",
@@ -152,7 +152,7 @@ const part: DeepPartial<Dictionary> = {
     googleReadOnlyHint:
       "Acces complet la Gmail și Google Calendar: trimite și șterge e-mailuri, gestionează evenimente cu mementouri (consimțământ OAuth securizat).",
     googleVerifyNote:
-      "Dacă Google afișează avertismentul „aplicație neverificată”, apasă „Avansat” → „Accesează AgentCloud”: este ecranul standard Google și poți continua în siguranță.",
+      "Dacă Google afișează avertismentul „aplicație neverificată”, apasă „Avansat” → „Accesează AgentCloud” (Advanced → Go to AgentCloud): este ecranul standard Google și poți continua în siguranță.",
     home: "Acasă",
     chat: "Chat",
     tools: "Instrumente",
@@ -413,7 +413,7 @@ const part: DeepPartial<Dictionary> = {
     shareError: "Linkul nu a putut fi creat. Încearcă din nou.",
     shareEmpty: "Conversația este goală: nu ai ce partaja.",
     shareReadOnly: "Doar citire",
-    shareMessageCount: "mesaje",
+    shareMessageCount: "Mesaje: {n}",
     shareSharedTitle: "Conversație partajată",
     shareSharedSubtitle: "Această conversație este partajată doar pentru citire: o poți vedea, dar nu o poți modifica.",
     shareCta: "Încearcă AgentCloud",

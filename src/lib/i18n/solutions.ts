@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n/constants";
 import { fillLocales } from "@/lib/i18n/fallback";
+import { SOLUTION_PATHS, SOLUTION_SLUGS, isSolutionSlug, type SolutionSlug } from "./solution-paths";
 import zh from "./translations/zh/solutions";
 import ja from "./translations/ja/solutions";
 import ru from "./translations/ru/solutions";
@@ -20,33 +21,14 @@ import el from "./translations/el/solutions";
  * sezione della home: la landing resta un riassunto, la pagina dettagliata è
  * il posto dove si convince l'utente.
  *
- * Fonte unica per due consumatori:
- *   - la navbar (etichette corte del dropdown, via `getSolutionNavItems`);
- *   - la pagina `/solutions/[slug]` (copy completo, via `getSolution`).
- * Sono key-ate per slug così non possono andare fuori sincronia fra lingue.
+ * Qui c'è il copy completo della pagina `/solutions/[slug]` (via
+ * `getSolution`), key-ato per slug così non può andare fuori sincronia fra
+ * lingue. Le etichette corte del menu NON stanno qui ma nel dizionario
+ * (`dict.solutionsNav`), e slug e indirizzi in `solution-paths.ts`: navbar e
+ * footer sono su ogni pagina e non devono trascinarsi dietro questo file.
  */
 
-export const SOLUTION_SLUGS = [
-  "ecommerce",
-  "lead-capture",
-  "product-support",
-  "lead-qualification",
-] as const;
-
-export type SolutionSlug = (typeof SOLUTION_SLUGS)[number];
-
-export function isSolutionSlug(value: unknown): value is SolutionSlug {
-  return (
-    typeof value === "string" && (SOLUTION_SLUGS as readonly string[]).includes(value)
-  );
-}
-
-export const SOLUTION_PATHS: Record<SolutionSlug, string> = {
-  ecommerce: "/solutions/ecommerce",
-  "lead-capture": "/solutions/lead-capture",
-  "product-support": "/solutions/product-support",
-  "lead-qualification": "/solutions/lead-qualification",
-};
+export { SOLUTION_PATHS, SOLUTION_SLUGS, isSolutionSlug, type SolutionSlug };
 
 /** Agenti del marketplace collegati a ciascuna soluzione (card in pagina). */
 export const SOLUTION_AGENTS: Record<SolutionSlug, string[]> = {
@@ -68,10 +50,6 @@ export const SOLUTION_AGENTS: Record<SolutionSlug, string[]> = {
 };
 
 export type SolutionCopy = {
-  /** Titolo corto nel dropdown della navbar. */
-  navTitle: string;
-  /** Descrizione corta nel dropdown della navbar. */
-  navText: string;
   metaTitle: string;
   metaDescription: string;
   badge: string;
@@ -103,8 +81,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
   fillLocales<Record<SolutionSlug, SolutionCopy>>({
   it: {
     ecommerce: {
-      navTitle: "E-commerce & Shopify",
-      navText: "Trova prodotti, crea link al carrello e controlla gli ordini.",
       metaTitle: "E-commerce & Shopify: agenti AI per il tuo negozio | AgentCloud",
       metaDescription:
         "Ricerca prodotti, link al carrello, stato ordini, carrelli abbandonati e magazzino in automatico. Agenti collegati a Shopify, pronti in pochi minuti.",
@@ -207,8 +183,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Parla con noi",
     },
     "lead-capture": {
-      navTitle: "Acquisizione lead",
-      navText: "Cattura i contatti dai moduli e dal sito in automatico.",
       metaTitle: "Acquisizione lead: contatti automatici dai tuoi moduli | AgentCloud",
       metaDescription:
         "Moduli, chat e social diventano contatti qualificati e ordinati: raccolta automatica, arricchimento e notifiche al team vendite.",
@@ -311,8 +285,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Parla con noi",
     },
     "product-support": {
-      navTitle: "Assistenza prodotti e ordini",
-      navText: "Rispondi alle domande su prodotti e ordini 24/7.",
       metaTitle: "Assistenza clienti 24/7 su prodotti e ordini | AgentCloud",
       metaDescription:
         "Domande su prodotti, spedizioni, resi e ordini risposte in automatico, sempre con i dati reali del tuo negozio e l'intervento umano quando serve.",
@@ -408,8 +380,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Parla con noi",
     },
     "lead-qualification": {
-      navTitle: "Qualificazione lead",
-      navText: "Arricchisci i contatti e notifica le vendite con il giusto contesto.",
       metaTitle: "Qualificazione lead: contatti pronti per il vendite | AgentCloud",
       metaDescription:
         "I contatti arrivano ordinati per priorità, con contesto e prossima azione: il team vendite lavora solo sui lead pronti a parlare.",
@@ -507,8 +477,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
   },
   en: {
     ecommerce: {
-      navTitle: "Shopify & E-commerce",
-      navText: "Find products, build cart links, and check order status.",
       metaTitle: "Shopify & E-commerce: AI agents for your store | AgentCloud",
       metaDescription:
         "Product search, cart links, order status, abandoned carts and inventory on autopilot. Shopify-connected agents, ready in minutes.",
@@ -611,8 +579,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Talk to us",
     },
     "lead-capture": {
-      navTitle: "Lead Capture",
-      navText: "Capture contacts from forms and your site automatically.",
       metaTitle: "Lead capture: contacts straight from your forms | AgentCloud",
       metaDescription:
         "Forms, chat and social become qualified, organised contacts: automatic collection, enrichment and sales notifications.",
@@ -715,8 +681,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Talk to us",
     },
     "product-support": {
-      navTitle: "Product & Order Support",
-      navText: "Answer product and order questions 24/7.",
       metaTitle: "24/7 product and order support | AgentCloud",
       metaDescription:
         "Product, shipping, returns and order questions answered automatically — always with your store's real data, and a human when it matters.",
@@ -812,8 +776,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Talk to us",
     },
     "lead-qualification": {
-      navTitle: "Lead Qualification",
-      navText: "Enrich contacts and notify sales with the right context.",
       metaTitle: "Lead qualification: contacts ready for sales | AgentCloud",
       metaDescription:
         "Contacts arrive sorted by priority with context and a next step: sales only works the leads that are ready to talk.",
@@ -911,8 +873,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
   },
   es: {
     ecommerce: {
-      navTitle: "Shopify y E-commerce",
-      navText: "Busca productos, crea enlaces al carrito y consulta el estado de los pedidos.",
       metaTitle: "Shopify y E-commerce: agentes IA para tu tienda | AgentCloud",
       metaDescription:
         "Búsqueda de productos, enlaces al carrito, estado de pedidos, carritos abandonados e inventario en automático. Agentes conectados a Shopify, listos en minutos.",
@@ -1015,8 +975,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Hablemos",
     },
     "lead-capture": {
-      navTitle: "Captura de leads",
-      navText: "Captura contactos de formularios y tu sitio automáticamente.",
       metaTitle: "Captura de leads: contactos automáticos desde tus formularios | AgentCloud",
       metaDescription:
         "Formularios, chat y redes se convierten en contactos cualificados y ordenados: recogida automática, enriquecimiento y avisos al equipo de ventas.",
@@ -1119,8 +1077,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Hablemos",
     },
     "product-support": {
-      navTitle: "Soporte de productos y pedidos",
-      navText: "Responde preguntas sobre productos y pedidos 24/7.",
       metaTitle: "Soporte al cliente 24/7 en productos y pedidos | AgentCloud",
       metaDescription:
         "Preguntas sobre productos, envíos, devoluciones y pedidos respondidas en automático, siempre con los datos reales de tu tienda y con intervención humana cuando hace falta.",
@@ -1216,8 +1172,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Hablemos",
     },
     "lead-qualification": {
-      navTitle: "Cualificación de leads",
-      navText: "Enriquece los contactos y avisa a ventas con el contexto adecuado.",
       metaTitle: "Cualificación de leads: contactos listos para ventas | AgentCloud",
       metaDescription:
         "Los contactos llegan ordenados por prioridad, con contexto y siguiente acción: ventas trabaja solo los leads dispuestos a hablar.",
@@ -1315,8 +1269,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
   },
   de: {
     ecommerce: {
-      navTitle: "Shopify & E-Commerce",
-      navText: "Produkte finden, Warenkorb-Links erstellen und Bestellstatus prüfen.",
       metaTitle: "Shopify & E-Commerce: KI-Agenten für deinen Shop | AgentCloud",
       metaDescription:
         "Produktsuche, Warenkorb-Links, Bestellstatus, verlassene Warenkörbe und Lager auf Autopilot. Shopify-Agenten, in Minuten einsatzbereit.",
@@ -1419,8 +1371,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Sprich mit uns",
     },
     "lead-capture": {
-      navTitle: "Lead-Erfassung",
-      navText: "Kontakte aus Formularen und deiner Website automatisch erfassen.",
       metaTitle: "Lead-Erfassung: Kontakte direkt aus deinen Formularen | AgentCloud",
       metaDescription:
         "Formulare, Chat und Social Media werden zu qualifizierten, geordneten Kontakten: automatische Erfassung, Anreicherung und Vertriebs-Benachrichtigungen.",
@@ -1523,8 +1473,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Sprich mit uns",
     },
     "product-support": {
-      navTitle: "Produkt- & Bestellsupport",
-      navText: "Produkt- und Bestellfragen rund um die Uhr beantworten.",
       metaTitle: "24/7-Support für Produkte und Bestellungen | AgentCloud",
       metaDescription:
         "Fragen zu Produkten, Versand, Retouren und Bestellungen automatisch beantwortet — immer mit den echten Daten deines Shops und mit menschlicher Hilfe, wenn es zählt.",
@@ -1620,8 +1568,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Sprich mit uns",
     },
     "lead-qualification": {
-      navTitle: "Lead-Qualifizierung",
-      navText: "Kontakte anreichern und den Vertrieb mit dem richtigen Kontext informieren.",
       metaTitle: "Lead-Qualifizierung: Kontakte, die für den Vertrieb bereit sind | AgentCloud",
       metaDescription:
         "Kontakte kommen nach Priorität sortiert, mit Kontext und nächstem Schritt: Der Vertrieb arbeitet nur die Leads, die zum Sprechen bereit sind.",
@@ -1719,8 +1665,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
   },
   fr: {
     ecommerce: {
-      navTitle: "Shopify & E-commerce",
-      navText: "Trouvez des produits, créez des liens panier et vérifiez le statut des commandes.",
       metaTitle: "Shopify & E-commerce : des agents IA pour votre boutique | AgentCloud",
       metaDescription:
         "Recherche de produits, liens panier, suivi de commandes, paniers abandonnés et stock en mode automatique. Agents connectés à Shopify, prêts en quelques minutes.",
@@ -1823,8 +1767,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Parlons-en",
     },
     "lead-capture": {
-      navTitle: "Capture de leads",
-      navText: "Capturez automatiquement les contacts depuis les formulaires et votre site.",
       metaTitle: "Capture de leads : des contacts automatiques depuis vos formulaires | AgentCloud",
       metaDescription:
         "Formulaires, chat et réseaux deviennent des contacts qualifiés et rangés : collecte automatique, enrichissement et notifications à l'équipe commerciale.",
@@ -1927,8 +1869,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Parlons-en",
     },
     "product-support": {
-      navTitle: "Support produits & commandes",
-      navText: "Répondez aux questions produits et commandes 24/7.",
       metaTitle: "Support client 24/7 sur les produits et les commandes | AgentCloud",
       metaDescription:
         "Questions produits, livraisons, retours et commandes répondues automatiquement — toujours avec les vraies données de votre boutique, et un humain quand il le faut.",
@@ -2024,8 +1964,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       ctaSecondary: "Parlons-en",
     },
     "lead-qualification": {
-      navTitle: "Qualification de leads",
-      navText: "Enrichissez les contacts et prévenez les ventes avec le bon contexte.",
       metaTitle: "Qualification de leads : des contacts prêts pour les ventes | AgentCloud",
       metaDescription:
         "Les contacts arrivent triés par priorité, avec contexte et prochaine action : l'équipe commerciale ne traite que les leads prêts à parler.",
@@ -2139,14 +2077,4 @@ export function getSolution(
   slug: string,
 ): SolutionCopy | null {
   return isSolutionSlug(slug) ? SOLUTIONS[locale][slug] : null;
-}
-
-/** Voci corte del dropdown navbar, una per soluzione, nell'ordine degli slug. */
-export function getSolutionNavItems(
-  locale: Locale,
-): Array<{ slug: SolutionSlug; title: string; text: string }> {
-  return SOLUTION_SLUGS.map((slug) => {
-    const copy = SOLUTIONS[locale][slug];
-    return { slug, title: copy.navTitle, text: copy.navText };
-  });
 }
