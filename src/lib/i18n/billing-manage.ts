@@ -10,6 +10,8 @@ export type BillingManageCopy = {
   resume: string;
   endsOn: string;
   renewsOn: string;
+  expired: string;
+  expiredOn: string;
   notices: {
     portal_unavailable: string;
     cancelled: string;
@@ -27,6 +29,8 @@ const it: BillingManageCopy = {
   resume: "Riattiva il rinnovo",
   endsOn: "Disdetto: attivo fino al {date}",
   renewsOn: "Si rinnova il {date}",
+  expired: "Scaduto",
+  expiredOn: "Scaduto il {date}, rinnovo non confermato",
   notices: {
     portal_unavailable: "Il portale di pagamento non è disponibile per il tuo account in questo momento. Puoi comunque disdire qui sotto: l'agente resta attivo fino alla fine del periodo pagato.",
     cancelled: "Disdetta registrata. L'agente resta attivo fino alla fine del periodo pagato e non verrà rinnovato.",
@@ -44,6 +48,8 @@ const en: BillingManageCopy = {
   resume: "Turn renewal back on",
   endsOn: "Cancelled: active until {date}",
   renewsOn: "Renews on {date}",
+  expired: "Expired",
+  expiredOn: "Expired on {date}, renewal not confirmed",
   notices: {
     portal_unavailable: "The payment portal isn't available for your account right now. You can still cancel below: the agent stays active until the end of the paid period.",
     cancelled: "Cancellation saved. The agent stays active until the end of the paid period and won't renew.",
@@ -61,6 +67,8 @@ const es: BillingManageCopy = {
   resume: "Reactivar la renovación",
   endsOn: "Cancelado: activo hasta el {date}",
   renewsOn: "Se renueva el {date}",
+  expired: "Caducado",
+  expiredOn: "Caducó el {date}, renovación sin confirmar",
   notices: {
     portal_unavailable: "El portal de pago no está disponible para tu cuenta en este momento. Puedes cancelar aquí abajo: el agente sigue activo hasta el final del periodo pagado.",
     cancelled: "Cancelación registrada. El agente sigue activo hasta el final del periodo pagado y no se renovará.",
@@ -78,6 +86,8 @@ const de: BillingManageCopy = {
   resume: "Verlängerung wieder aktivieren",
   endsOn: "Gekündigt: aktiv bis {date}",
   renewsOn: "Verlängert sich am {date}",
+  expired: "Abgelaufen",
+  expiredOn: "Abgelaufen am {date}, Verlängerung nicht bestätigt",
   notices: {
     portal_unavailable: "Das Zahlungsportal ist für dein Konto gerade nicht verfügbar. Du kannst unten trotzdem kündigen: Der Agent bleibt bis zum Ende des bezahlten Zeitraums aktiv.",
     cancelled: "Kündigung gespeichert. Der Agent bleibt bis zum Ende des bezahlten Zeitraums aktiv und verlängert sich nicht.",
@@ -95,6 +105,8 @@ const fr: BillingManageCopy = {
   resume: "Réactiver le renouvellement",
   endsOn: "Résilié : actif jusqu'au {date}",
   renewsOn: "Se renouvelle le {date}",
+  expired: "Expiré",
+  expiredOn: "Expiré le {date}, renouvellement non confirmé",
   notices: {
     portal_unavailable: "Le portail de paiement n'est pas disponible pour ton compte pour le moment. Tu peux quand même résilier ci-dessous : l'agent reste actif jusqu'à la fin de la période payée.",
     cancelled: "Résiliation enregistrée. L'agent reste actif jusqu'à la fin de la période payée et ne sera pas renouvelé.",
