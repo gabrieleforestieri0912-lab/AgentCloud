@@ -35,6 +35,7 @@ import Link from "next/link";
 import {
 type LocalConversation
 } from "./chat-model";
+import UsageMeter, { type UsageLimits } from "./UsageMeter";
 
 export type ChatSidebarProps = {
  SIDEBAR_CONV_LIMIT: 8;
@@ -85,6 +86,8 @@ export type ChatSidebarProps = {
  startRename: (id: string, currentTitle: string) => void;
  switchConversation: (id: string) => void;
  toggleConversationPin: (convId: string) => void;
+ usageLimits: UsageLimits | null;
+ refreshUsageLimits: () => void;
  visibleConversations: LocalConversation[];
 };
 
@@ -137,6 +140,8 @@ export default function ChatSidebar({
  startRename,
  switchConversation,
  toggleConversationPin,
+ usageLimits,
+ refreshUsageLimits,
  visibleConversations,
 }: ChatSidebarProps) {
  const { locale } = useLanguage();
@@ -542,7 +547,8 @@ export default function ChatSidebar({
  </div>
 
  {/* Account: il click apre il menu account di fianco alla sidebar */}
- <div data-onboard="account" className="relative p-2 border-t border-line-hair">
+ <div data-onboard="account" className="relative flex items-center gap-1 p-2 border-t border-line-hair">
+ <div className="min-w-0 flex-1">
  <AccountMenu
  email={accountEmail}
  avatarUrl={accountAvatarUrl}
@@ -554,6 +560,8 @@ export default function ChatSidebar({
  onOpenChange={setAccountMenuOpen}
  onOpenSettings={() => setSettingsOpen(true)}
  />
+ </div>
+ <UsageMeter limits={usageLimits} onOpen={refreshUsageLimits} />
  </div>
  </aside>
  {/* Maniglia di ridimensionamento: si trascina il bordo destro (solo

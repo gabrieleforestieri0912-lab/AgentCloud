@@ -192,6 +192,7 @@ import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { ContextRing } from "./chat/ContextMeter";
+import type { UsageLimits } from "./chat/UsageMeter";
 import {
  apiView,
  compactionPlan,
@@ -668,6 +669,8 @@ export default function ChatInterface({
  inviteCode: string | null;
  };
  const [dailyLimit, setDailyLimit] = useState<DailyLimitInfo | null>(null);
+ // Limiti mostrati accanto all'account nella sidebar.
+ const [usageLimits, setUsageLimits] = useState<UsageLimits | null>(null);
  // Bump per ricaricare il contatore dopo ogni risposta completata.
  const [limitTick, setLimitTick] = useState(0);
  const limitSlug = selectedAgentSlugs.length === 1 && selectedAgentSlugs[0] ? selectedAgentSlugs[0] : null;
@@ -712,6 +715,11 @@ export default function ChatInterface({
  .then((r) => (r.ok ? r.json() : null))
  .then((data) => {
  if (cancelled || !data) return;
+ setUsageLimits({
+ windows: data.windows ?? null,
+ trial: data.trial ? { used: data.used, limit: data.limit, endsAt: data.trial.endsAt, expired: Boolean(data.trial.expired) } : null,
+ unenforced: Boolean(data.unenforced),
+ });
  if (data.unlimited) {
  // Abbonato: nessun limite di messaggi, ma c'è il budget di token.
  const p = data.pool;
@@ -3953,6 +3961,8 @@ export default function ChatInterface({
   switchConversation={switchConversation}
   toggleConversationPin={toggleConversationPin}
   visibleConversations={visibleConversations}
+  usageLimits={usageLimits}
+  refreshUsageLimits={() => setLimitTick((n) => n + 1)}
  />
 
  <div className="relative flex flex-1 flex-col min-w-0 overflow-hidden">

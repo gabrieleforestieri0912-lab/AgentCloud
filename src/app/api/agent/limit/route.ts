@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { assertRunAllowed } from "@/lib/billing/usage-tracking";
-import { getTokenPoolForAgent, getTokenPoolsForUser, poolWarningLevel } from "@/lib/billing/token-pool";
+import {
+  getTokenPoolForAgent,
+  getTokenPoolsForUser,
+  getUsageWindows,
+  poolWarningLevel,
+} from "@/lib/billing/token-pool";
+import { planByTier, tierFromPlanId } from "@/lib/billing/plan-change";
 import { getNextResetAt } from "@/lib/billing/free-limit";
 import { checkFreeUsage } from "@/lib/billing/free-usage";
 import { REFERRAL_MESSAGES_PER_REFERRAL } from "@/lib/billing/referral-bonus";
@@ -27,7 +33,10 @@ import { resolveIsAdmin } from "@/lib/admin-access";
  *   - abbonato con budget finito: { unlimited: true, pool, exhausted: true, code }
  *   - non abbonato: { unlimited: false, used, remaining, limit, resetAt, trial, code }
  *     (`trial` è null per gli ospiti; `resetAt` vale solo per la demo)
- *   - admin/beta:  { unlimited: true }
+ *   - admin/beta:  { unlimited: true, unenforced: true }
+ *
+ * Con un abbonamento c'è anche `windows`: i limiti di 5 ore e settimanale
+ * mostrati accanto all'account nella sidebar della chat.
  */
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -58,9 +67,17 @@ export async function GET(req: Request) {
     }
   }
 
+  const usageWindows = await getUsageWindows(userId);
+  const tier = tierFromPlanId(usageWindows?.planId);
+  const windows = usageWindows && {
+    planName: tier ? planByTier(tier).name : null,
+    session: usageWindows.session,
+    weekly: usageWindows.weekly,
+  };
+
   if (isAdmin || isBeta) {
     return NextResponse.json(
-      { unlimited: true },
+      { unlimited: true, unenforced: true, windows },
       { headers: { "Cache-Control": "no-store" } },
     );
   }
@@ -78,7 +95,9 @@ export async function GET(req: Request) {
     return NextResponse.json(
       {
         unlimited: true,
-        exhausted: !check.allowed,
+        // Budget del mese: una finestra di 5 ore piena non lo esaurisce.
+        exhausted: !check.allowed && check.code !== "WINDOW_LIMIT_REACHED",
+        windows,
         code: check.allowed ? null : check.code,
         pool: {
           planId: pool.planId,

@@ -62,6 +62,10 @@ export const BILLING_PAGES: DocPage[] = [
         text: "The Free plan is a 14-day trial with every feature and 1,000 credits (1 credit = 1 message to an agent). When the trial ends your account, chats and settings stay available, and you need a plan to keep messaging agents. Basic, Pro, and Max include monthly credits; the available agents, channels, and store limits vary by plan.",
       },
       {
+        type: "paragraph",
+        text: "Within the monthly credits, paid plans have two rolling limits shared by all your agents: a 5-hour limit (one eighth of the monthly credits, starting with your first message) and a weekly limit (one quarter of the monthly credits). The ring next to your account in the chat sidebar shows how much of each you have used and when it resets.",
+      },
+      {
         type: "heading",
         level: 2,
         title: "Upgrading or Changing Plans",
