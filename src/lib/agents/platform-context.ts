@@ -2,7 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { Locale } from "@/lib/i18n/constants";
 import { fillLocales } from "@/lib/i18n/fallback";
 import { createClient } from "@/lib/supabase/server";
-import { FREE_MESSAGES_PER_DAY } from "@/lib/billing/free-window";
+import { FREE_CREDITS_PER_DAY } from "@/lib/billing/free-window";
 import { PLANS, TRIAL, type Plan } from "@/lib/plans";
 import { TRIAL_CREDITS } from "@/lib/billing/trial";
 import { AGENT_RUNTIME } from "./registry";
@@ -205,7 +205,7 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
     planLine: (name, price, agents, credits) => `- **${name}** — ${price}/mese: ${agents}, ${credits} crediti al mese`,
     chooseAgents: (n) => `${n} agenti a scelta`,
     allAgents: "tutti gli agenti",
-    trialLine: (days, credits, daily) => `- **Free** — prova gratuita di ${days} giorni con tutti gli agenti e ${credits} crediti, senza carta; poi solo l'assistente, ${daily} messaggi al giorno`,
+    trialLine: (days, credits, daily) => `- **Free** — prova gratuita di ${days} giorni con tutti gli agenti e ${credits} crediti, senza carta; poi solo l'assistente, ${daily} crediti al giorno`,
     plansRule: "- Gli agenti sono inclusi nei piani: non esistono prezzi per singolo agente. Quando consigli un agente, indica il piano che lo include (Basic: 3 agenti a scelta; Pro e Max: tutti). 1 credito = 1 messaggio.",
     available: "disponibili",
     comingSoon: "in arrivo",
@@ -225,7 +225,7 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
     planLine: (name, price, agents, credits) => `- **${name}** — ${price}/month: ${agents}, ${credits} credits per month`,
     chooseAgents: (n) => `${n} agents of your choice`,
     allAgents: "all agents",
-    trialLine: (days, credits, daily) => `- **Free** — ${days}-day free trial with every agent and ${credits} credits, no card; then only the assistant, ${daily} messages a day`,
+    trialLine: (days, credits, daily) => `- **Free** — ${days}-day free trial with every agent and ${credits} credits, no card; then only the assistant, ${daily} credits a day`,
     plansRule: "- Agents are included in the plans: there are no per-agent prices. When you recommend an agent, name the plan that includes it (Basic: 3 agents of your choice; Pro and Max: all). 1 credit = 1 message.",
     available: "available",
     comingSoon: "coming soon",
@@ -245,7 +245,7 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
     planLine: (name, price, agents, credits) => `- **${name}** — ${price}/mes: ${agents}, ${credits} créditos al mes`,
     chooseAgents: (n) => `${n} agentes a elegir`,
     allAgents: "todos los agentes",
-    trialLine: (days, credits, daily) => `- **Free** — prueba gratuita de ${days} días con todos los agentes y ${credits} créditos, sin tarjeta; después solo el asistente, ${daily} mensajes al día`,
+    trialLine: (days, credits, daily) => `- **Free** — prueba gratuita de ${days} días con todos los agentes y ${credits} créditos, sin tarjeta; después solo el asistente, ${daily} créditos al día`,
     plansRule: "- Los agentes están incluidos en los planes: no hay precios por agente. Cuando recomiendes un agente, indica el plan que lo incluye (Basic: 3 agentes a elegir; Pro y Max: todos). 1 crédito = 1 mensaje.",
     available: "disponibles",
     comingSoon: "próximamente",
@@ -265,7 +265,7 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
     planLine: (name, price, agents, credits) => `- **${name}** — ${price}/Monat: ${agents}, ${credits} Credits pro Monat`,
     chooseAgents: (n) => `${n} Agenten nach Wahl`,
     allAgents: "alle Agenten",
-    trialLine: (days, credits, daily) => `- **Free** — ${days} Tage kostenlos testen, alle Agenten und ${credits} Credits, ohne Karte; danach nur der Assistent, ${daily} Nachrichten pro Tag`,
+    trialLine: (days, credits, daily) => `- **Free** — ${days} Tage kostenlos testen, alle Agenten und ${credits} Credits, ohne Karte; danach nur der Assistent, ${daily} Credits pro Tag`,
     plansRule: "- Agenten sind in den Plänen enthalten: es gibt keine Preise pro Agent. Wenn du einen Agenten empfiehlst, nenne den Plan, der ihn enthält (Basic: 3 Agenten nach Wahl; Pro und Max: alle). 1 Credit = 1 Nachricht.",
     available: "verfügbar",
     comingSoon: "demnächst",
@@ -285,7 +285,7 @@ const PROMPT_WORDS: Record<Locale, PromptWords> =
     planLine: (name, price, agents, credits) => `- **${name}** — ${price}/mois : ${agents}, ${credits} crédits par mois`,
     chooseAgents: (n) => `${n} agents au choix`,
     allAgents: "tous les agents",
-    trialLine: (days, credits, daily) => `- **Free** — essai gratuit de ${days} jours avec tous les agents et ${credits} crédits, sans carte ; ensuite uniquement l'assistant, ${daily} messages par jour`,
+    trialLine: (days, credits, daily) => `- **Free** — essai gratuit de ${days} jours avec tous les agents et ${credits} crédits, sans carte ; ensuite uniquement l'assistant, ${daily} crédits par jour`,
     plansRule: "- Les agents sont inclus dans les plans : il n'existe pas de prix par agent. Quand vous recommandez un agent, indiquez le plan qui l'inclut (Basic : 3 agents au choix ; Pro et Max : tous). 1 crédit = 1 message.",
     available: "disponibles",
     comingSoon: "bientôt disponibles",
@@ -347,7 +347,7 @@ function pricingLines(locale: Locale): string[] {
   const agents = (plan: Plan) =>
     typeof plan.includedAgents === "number" ? w.chooseAgents(plan.includedAgents) : w.allAgents;
   return [
-    w.trialLine(TRIAL.days, number.format(TRIAL_CREDITS), FREE_MESSAGES_PER_DAY),
+    w.trialLine(TRIAL.days, number.format(TRIAL_CREDITS), FREE_CREDITS_PER_DAY),
     ...PLANS.map((plan) =>
       w.planLine(plan.name, euro(plan.priceMonthly), agents(plan), number.format(plan.credits)),
     ),

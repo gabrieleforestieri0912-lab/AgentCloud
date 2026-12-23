@@ -44,9 +44,9 @@ const part: DeepPartial<Dictionary> = {
     internalServerError: "Interná chyba servera",
     freeLimitReached:
       "Dnešných 5 bezplatných demo správ sa minulo. Vytvor si bezplatný účet a začni 7-dňovú skúšku so všetkými funkciami, bez karty.",
-    freePlanLimitReached: "Dnešné správy plánu Free sa minuli ({limit}). Zajtra budú opäť k dispozícii; ak chceš pokračovať hneď, vyber si plán.",
-    trialEnded: "Tvoja bezplatná skúška Pro sa skončila. V pláne Free môžeš ďalej písať asistentovi, {limit} správ denne. Ak chceš používať ostatných agentov, vyber si plán.",
-    trialCreditsUsed: "Všetky kredity bezplatnej skúšky sa minuli. V pláne Free môžeš ďalej písať asistentovi, {limit} správ denne. Ak chceš používať ostatných agentov, vyber si plán.",
+    freePlanLimitReached: "Dnešné kredity plánu Free sa minuli ({limit}). Zajtra budú opäť k dispozícii; ak chceš pokračovať hneď, vyber si plán.",
+    trialEnded: "Tvoja bezplatná skúška Pro sa skončila. V pláne Free môžeš ďalej písať asistentovi, {limit} kreditov denne. Ak chceš používať ostatných agentov, vyber si plán.",
+    trialCreditsUsed: "Všetky kredity bezplatnej skúšky sa minuli. V pláne Free môžeš ďalej písať asistentovi, {limit} kreditov denne. Ak chceš používať ostatných agentov, vyber si plán.",
   },
   chat: {
     files: {

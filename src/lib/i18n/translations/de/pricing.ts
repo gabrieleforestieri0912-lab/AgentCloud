@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "7 Tage Testphase",
-    freeAfterTrial: "Danach der Assistent gratis, 5 Nachrichten pro Tag",
+    freeAfterTrial: "Danach der Assistent gratis, 50 Credits pro Tag",
     allFeaturesIncluded: "Alle Funktionen",
     noCardRequired: "Keine Karte nötig",
     cancelAnytime: "Jederzeit mit 1 Klick kündbar",
@@ -142,7 +142,7 @@ const copy: PricingCopy = {
     },
     {
       q: "Was passiert, wenn die Testphase endet?",
-      a: "Dein Konto wechselt in den Free-Plan und bleibt aktiv: Chats, Daten und Einstellungen bleiben verfügbar und du kannst dem Assistenten weiter schreiben, 5 Nachrichten pro Tag. Für die anderen Agenten wähle einen Plan. Es gibt keine automatischen Abbuchungen, denn für die Testphase brauchst du keine Karte.",
+      a: "Dein Konto wechselt in den Free-Plan und bleibt aktiv: Chats, Daten und Einstellungen bleiben verfügbar und du kannst dem Assistenten weiter schreiben, 50 Credits pro Tag. Für die anderen Agenten wähle einen Plan. Es gibt keine automatischen Abbuchungen, denn für die Testphase brauchst du keine Karte.",
     },
     {
       q: "Wie funktioniert ein Planwechsel?",

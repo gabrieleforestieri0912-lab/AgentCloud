@@ -258,8 +258,8 @@ export async function userWhoAmI() {
  *
  * `unlimited: true` = abbonato attivo (o admin): niente paywall.
  * Altrimenti `{ used, remaining, limit, resetAt }`: la prova gratuita è
- * ancora attiva e restano `remaining` messaggi gratuiti (5 al giorno in
- * totale, reset a mezzanotte UTC). È la stessa fonte usata dalla chat web.
+ * ancora attiva e restano `remaining` crediti della prova o del giorno (piano
+ * Free), oppure messaggi della demo per gli ospiti (reset a mezzanotte UTC). È la stessa fonte usata dalla chat web.
  */
 export type AgentLimit =
   | { unlimited: true }

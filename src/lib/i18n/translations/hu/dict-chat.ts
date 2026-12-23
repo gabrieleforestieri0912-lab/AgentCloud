@@ -46,9 +46,9 @@ const part: DeepPartial<Dictionary> = {
       "Nem sikerült elérni az AI-szolgáltatást. Próbáld újra később.",
     internalServerError: "Belső szerverhiba",
     freeLimitReached: "Elhasználtad a mai 5 ingyenes demóüzenetet. Hozz létre ingyenes fiókot, és indítsd el a 7 napos próbát minden funkcióval, kártya nélkül.",
-    freePlanLimitReached: "Elhasználtad a Free csomag mai {limit} üzenetét. Holnap újra elérhetők; ha most folytatnád, válassz csomagot.",
-    trialEnded: "Az ingyenes Pro próbád véget ért. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} üzenetet. A többi ügynökhöz válassz csomagot.",
-    trialCreditsUsed: "Elhasználtad az ingyenes próba összes kreditjét. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} üzenetet. A többi ügynökhöz válassz csomagot.",
+    freePlanLimitReached: "Elhasználtad a Free csomag mai {limit} kreditjét. Holnap újra elérhetők; ha most folytatnád, válassz csomagot.",
+    trialEnded: "Az ingyenes Pro próbád véget ért. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} kredittel. A többi ügynökhöz válassz csomagot.",
+    trialCreditsUsed: "Elhasználtad az ingyenes próba összes kreditjét. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} kredittel. A többi ügynökhöz válassz csomagot.",
   },
 
   chat: {

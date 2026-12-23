@@ -63,7 +63,7 @@ export type ChatSidebarProps = {
  setChatSearchQuery: React.Dispatch<React.SetStateAction<string>>;
  setConversationMenuId: React.Dispatch<React.SetStateAction<string | null>>;
  setMobileSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
- setPreviewSlug: React.Dispatch<React.SetStateAction<string | null>>;
+ setPreviewSlug: (slug: string | null) => void;
  setRenameValue: React.Dispatch<React.SetStateAction<string>>;
  setRenamingId: React.Dispatch<React.SetStateAction<string | null>>;
  setSelectedProjectId: React.Dispatch<React.SetStateAction<string | null>>;

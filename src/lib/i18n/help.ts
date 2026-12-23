@@ -127,7 +127,7 @@ const IT: HelpCopy = {
     {
       category: "credits",
       q: "Come funzionano i crediti?",
-      a: "I piani a pagamento includono un monte crediti mensile; il piano Free è una prova di 7 giorni con 1.000 crediti condivisi tra tutti gli agenti. Finita la prova resti sul piano Free con l'assistente, 5 messaggi al giorno. Dal menu account vedi i crediti residui e puoi passare a un piano superiore o acquistare un pacchetto.",
+      a: "I piani a pagamento includono un monte crediti mensile; il piano Free è una prova di 7 giorni con 1.000 crediti condivisi tra tutti gli agenti. Finita la prova resti sul piano Free con l'assistente, 50 crediti al giorno. Dal menu account vedi i crediti residui e puoi passare a un piano superiore o acquistare un pacchetto.",
     },
     {
       category: "security",
@@ -215,7 +215,7 @@ const EN: HelpCopy = {
     {
       category: "credits",
       q: "How do credits work?",
-      a: "Paid plans include a monthly credit allowance; the Free plan is a 7-day trial with 1,000 credits shared across all agents. After the trial you stay on the Free plan with the assistant, 5 messages a day. From the account menu you can see remaining credits and move to a higher plan or buy a pack.",
+      a: "Paid plans include a monthly credit allowance; the Free plan is a 7-day trial with 1,000 credits shared across all agents. After the trial you stay on the Free plan with the assistant, 50 credits a day. From the account menu you can see remaining credits and move to a higher plan or buy a pack.",
     },
     {
       category: "security",

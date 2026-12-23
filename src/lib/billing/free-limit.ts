@@ -3,8 +3,9 @@
  *
  * Chi è abbonato (user_agents.status = 'active') non passa da qui.
  * Admin e beta_tester/internal_qa bypassano.
- *  - Utente autenticato: prova (vedi trial.ts), poi piano Free; il consumo è
- *    il numero di `agent_runs` da una certa data (getMessagesUsedSince).
+ *  - Utente autenticato: prova (vedi trial.ts), dove il consumo è il numero di
+ *    `agent_runs` (getMessagesUsedSince); poi piano Free, dove sono i loro
+ *    token (getFreeCreditsUsedSince).
  *  - Ospite (demo): 5 messaggi al giorno, reset alla mezzanotte UTC.
  *    Al superamento il server risponde 402 FREE_LIMIT_REACHED.
  *  - Anonimo: conteggio distribuito su `rate_limits` con bucket `free-chat`
@@ -15,6 +16,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { dayStartUTC } from "@/lib/billing/free-window";
+import { TOKENS_PER_CREDIT } from "@/lib/billing/plan-change";
 
 export { FREE_MESSAGES_PER_DAY, FREE_MESSAGES_PER_AGENT } from "@/lib/billing/free-window";
 export {
@@ -90,6 +92,31 @@ export async function getMessagesUsedSince(userId: string, since: Date): Promise
     .eq("user_id", userId)
     .gte("started_at", since.toISOString());
   return count ?? 0;
+}
+
+/**
+ * Crediti del piano Free consumati da `since` in poi. `lastRuns` limita il
+ * conto alle run più recenti: quelle prima erano ancora coperte dalla prova.
+ */
+export async function getFreeCreditsUsedSince(
+  userId: string,
+  since: Date,
+  lastRuns = Infinity,
+): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  const { data } = await db
+    .from("agent_runs")
+    .select("input_tokens, output_tokens")
+    .eq("user_id", userId)
+    .gte("started_at", since.toISOString())
+    .order("started_at", { ascending: false });
+  // Almeno 1 credito a run: senza i token dal provider resterebbe gratis.
+  return (data ?? []).slice(0, lastRuns).reduce(
+    (sum, run) =>
+      sum + Math.max(1, Math.ceil(((run.input_tokens || 0) + (run.output_tokens || 0)) / TOKENS_PER_CREDIT)),
+    0,
+  );
 }
 
 /** Data di registrazione dell'utente (profiles.created_at), o null. */

@@ -1,7 +1,7 @@
 /**
- * Finestra e soglie dei messaggi gratuiti (pure, senza DB): 5 al giorno, con
- * reset alla mezzanotte UTC. Valgono per la demo degli ospiti e per il piano
- * Free degli account a prova finita (vedi trial.ts e free-usage.ts).
+ * Finestra e soglie gratuite (pure, senza DB), con reset alla mezzanotte UTC:
+ * 5 messaggi al giorno per la demo degli ospiti, FREE_CREDITS_PER_DAY crediti
+ * per il piano Free degli account a prova finita (vedi trial.ts e free-usage.ts).
  * Testabile con `node --experimental-strip-types` (vedi tests/free-limit).
  *
  * IL NUMERO È CONFIGURABILE (`FREE_MESSAGES_PER_DAY`): il free tier è una
@@ -19,6 +19,9 @@ const configured = Number(process.env.FREE_MESSAGES_PER_DAY);
 
 export const FREE_MESSAGES_PER_DAY =
   Number.isFinite(configured) && configured > 0 ? Math.floor(configured) : 5;
+
+/** Piano Free: crediti al giorno, 1 credito = 1.000 token come nei piani a pagamento. */
+export const FREE_CREDITS_PER_DAY = 50;
 /** Alias storico, tenuto per compatibilità: il limite è giornaliero totale. */
 export const FREE_MESSAGES_PER_AGENT = FREE_MESSAGES_PER_DAY;
 

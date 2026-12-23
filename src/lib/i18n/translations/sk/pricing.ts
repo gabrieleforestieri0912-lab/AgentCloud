@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "7-dňová skúška",
-    freeAfterTrial: "Potom asistent zadarmo, 5 správ denne",
+    freeAfterTrial: "Potom asistent zadarmo, 50 kreditov denne",
     allFeaturesIncluded: "Všetky funkcie",
     noCardRequired: "Bez karty",
     cancelAnytime: "Zrušenie kedykoľvek 1 kliknutím",
@@ -141,7 +141,7 @@ const copy: PricingCopy = {
     },
     {
       q: "Čo sa stane, keď sa skúška skončí?",
-      a: "Tvoj účet prejde na plán Free a zostane aktívny: chaty, údaje aj nastavenia sú naďalej dostupné a asistentovi môžeš písať ďalej, 5 správ denne. Ak chceš používať ostatných agentov, vyber si plán. Nič sa neúčtuje automaticky, pretože skúška nevyžaduje kartu.",
+      a: "Tvoj účet prejde na plán Free a zostane aktívny: chaty, údaje aj nastavenia sú naďalej dostupné a asistentovi môžeš písať ďalej, 50 kreditov denne. Ak chceš používať ostatných agentov, vyber si plán. Nič sa neúčtuje automaticky, pretože skúška nevyžaduje kartu.",
     },
     {
       q: "Ako funguje zmena plánu?",

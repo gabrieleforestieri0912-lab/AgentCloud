@@ -9,8 +9,8 @@
  * messaggi alla prova, non la allungano.
  *
  * Finita la prova (per tempo o per crediti) → piano Free, senza scadenza:
- * solo l'assistente, con FREE_MESSAGES_PER_DAY messaggi al giorno e reset a
- * mezzanotte UTC. Per gli altri agenti serve un piano.
+ * solo l'assistente, con FREE_CREDITS_PER_DAY crediti al giorno (a token, come
+ * nei piani a pagamento) e reset a mezzanotte UTC. Nessun limite di messaggi. Per gli altri agenti serve un piano.
  *
  * OSPITI (demo senza account) → 5 messaggi al giorno, reset a mezzanotte UTC:
  *   - con il contatore del DISPOSITIVO (cookie firmato dal server) vale
@@ -22,12 +22,13 @@
 
 import {
   FREE_MESSAGES_PER_DAY,
+  getFreeCreditsUsedSince,
   getFreeMessagesUsed,
   getMessagesUsedSince,
   getSignupDate,
   incrementAnonymousFreeCount,
 } from "./free-limit";
-import { dayStartUTC } from "./free-window";
+import { FREE_CREDITS_PER_DAY, dayStartUTC } from "./free-window";
 import { TRIAL_CREDITS, trialStatus, trialWindow } from "./trial";
 import { GENERIC_AGENT_SLUG } from "./token-pool";
 import { apiErrorMessageForLocale } from "@/lib/i18n/api-errors";
@@ -57,13 +58,13 @@ export type FreeUsage = {
   code: FreeUsageCode | null;
   /** Solo per gli utenti con account: la loro prova. */
   trial: FreeTrialInfo | null;
-  /** true per gli account a prova finita: solo l'assistente, limite giornaliero. */
+  /** true per gli account a prova finita: solo l'assistente, crediti giornalieri. */
   onFreePlan: boolean;
-  /** Messaggi già consumati (dal metro "vero": dispositivo o IP). */
+  /** Già consumati: crediti (account) o messaggi (ospiti: dispositivo o IP). */
   used: number;
-  /** Messaggi ancora disponibili. */
+  /** Ancora disponibili, nella stessa unità. */
   remaining: number;
-  /** Massimo: crediti della prova (+ inviti) o messaggi del giorno (piano Free e ospiti). */
+  /** Massimo: crediti della prova (+ inviti), crediti del giorno (piano Free) o messaggi del giorno (ospiti). */
   limit: number;
   /** Bonus referral (zero per gli ospiti e per chi non ha inviti validi). */
   bonus: ReferralBonusState;
@@ -122,14 +123,17 @@ export async function checkFreeUsage(
     };
 
     if (trial.remaining <= 0) {
-      // Piano Free. I messaggi fatti durante la prova non consumano quelli
+      // Piano Free. I messaggi fatti durante la prova non consumano i crediti
       // del giorno, nemmeno il giorno in cui la prova finisce.
       const today = dayStartUTC(now);
       const since = trial.expired && trial.endsAt > today ? trial.endsAt : today;
-      const sinceReset = await getMessagesUsedSince(userId, since);
-      const freeUsed = trial.expired ? sinceReset : Math.min(sinceReset, trial.used - trial.limit);
+      const freeUsed = await getFreeCreditsUsedSince(
+        userId,
+        since,
+        trial.expired ? undefined : trial.used - trial.limit,
+      );
       const included = !opts.agentSlug || opts.agentSlug === GENERIC_AGENT_SLUG;
-      const remaining = included ? Math.max(0, base - freeUsed) : 0;
+      const remaining = included ? Math.max(0, FREE_CREDITS_PER_DAY - freeUsed) : 0;
       return {
         allowed: remaining > 0,
         code: !included
@@ -139,7 +143,7 @@ export async function checkFreeUsage(
         onFreePlan: true,
         used: freeUsed,
         remaining,
-        limit: base,
+        limit: FREE_CREDITS_PER_DAY,
         bonus,
       };
     }

@@ -97,7 +97,7 @@ agente attivo; area messaggi scrollabile con markdown, syntax highlight nei
 blocchi di codice, streaming token per token con cursore animato e card
 compatte per le azioni dell'agente (Shopify, Gmail, Calendar…); input
 multilinea centrato (Invio invia, Maiusc+Invio a capo, ↑↓ cronologia);
-footer con scorciatoie e residuo di messaggi gratuiti quando l'API lo espone.
+footer con scorciatoie e residuo gratuito (crediti, o messaggi senza account) quando l'API lo espone.
 
 Se non sei autenticato la chat si apre comunque: il messaggio di invio ti
 ricorda di usare `/login` (basta digitare `/` per il menu dei comandi).
@@ -112,9 +112,9 @@ gratuita:
 Prova 3/5 · https://www.agentcloud.agency/agents/support-agent
 ```
 
-`3/5` sono i messaggi gratuiti rimasti (5 al giorno in totale, reset a
-mezzanotte UTC). Con un abbonamento attivo la riga non compare e il
-contatore dei messaggi gratuiti sparisce dal footer. I dati arrivano da
+`3/5` sono i messaggi della demo rimasti (5 al giorno senza account, reset a
+mezzanotte UTC); con un account sono i crediti della prova o del piano Free. Con un abbonamento attivo la riga non compare e il
+contatore gratuito sparisce dal footer. I dati arrivano da
 `GET /api/agent/limit` (la stessa fonte della chat web) e si aggiornano a ogni
 risposta.
 
@@ -143,7 +143,7 @@ evidenziata. Ogni comando della CLI ha il suo equivalente slash:
 | `/catalog` | `agentcloud agents catalog` | popup: catalogo agenti e prezzi, scegli con le frecce |
 | `/run <agente> <prompt>` | `agentcloud run <agente> "<prompt>"` | run isolata: non entra in cronologia |
 | `/whoami` | `agentcloud whoami` | utente autenticato e suoi agenti |
-| `/usage` | `agentcloud usage` | piano, consumi, messaggi gratuiti residui e link di abbonamento |
+| `/usage` | `agentcloud usage` | piano, consumi, uso gratuito residuo e link di abbonamento |
 | `/config` | `agentcloud config` | URL API, agente predefinito, credenziali |
 | `/update` | `agentcloud update` | controlla se c'è una versione nuova |
 | `/login` | `agentcloud login` | accedi col browser o incolla un token |

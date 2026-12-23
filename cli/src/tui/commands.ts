@@ -305,14 +305,14 @@ export const COMMANDS: CommandDef[] = [
       } catch (error) {
         rows.push(`Uso non disponibile: ${errText(error)}`);
       }
-      // Messaggi gratuiti residui: stessa fonte del banner in chat.
+      // Uso gratuito residuo (crediti, o messaggi per gli ospiti): stessa fonte del banner in chat.
       try {
         const limit = await agentLimit(ctx.agent);
         if (limit.unlimited) {
-          rows.push("Messaggi gratuiti: nessun limite (abbonamento attivo)");
+          rows.push("Uso gratuito: nessun limite (abbonamento attivo)");
         } else {
           rows.push(
-            `Messaggi gratuiti residui: ${limit.remaining} su ${limit.limit} al giorno` +
+            `Uso gratuito residuo: ${limit.remaining} su ${limit.limit}` +
               (limit.resetAt ? ` (reset ${new Date(limit.resetAt).toLocaleTimeString()})` : ""),
           );
           rows.push(`Abbonati: ${SITE}/agents/${ctx.agent}`);

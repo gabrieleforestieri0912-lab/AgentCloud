@@ -78,9 +78,9 @@ const de: Dictionary = {
       "KI-Backend nicht erreichbar. Bitte versuche es später erneut.",
     internalServerError: "Interner Serverfehler",
     freeLimitReached: "Du hast die 5 kostenlosen Demo-Nachrichten von heute verbraucht. Erstelle ein kostenloses Konto, um die 7-tägige Testphase mit allen Funktionen zu starten – ohne Karte.",
-    freePlanLimitReached: "Du hast die {limit} Nachrichten des Free-Plans für heute verbraucht. Morgen sind sie wieder da; um sofort weiterzumachen, wähle einen Plan.",
-    trialEnded: "Deine kostenlose Pro-Testphase ist beendet. Im Free-Plan kannst du dem Assistenten weiter schreiben, {limit} Nachrichten pro Tag. Für die anderen Agenten wähle einen Plan.",
-    trialCreditsUsed: "Du hast alle Credits deiner kostenlosen Testphase verbraucht. Im Free-Plan kannst du dem Assistenten weiter schreiben, {limit} Nachrichten pro Tag. Für die anderen Agenten wähle einen Plan.",
+    freePlanLimitReached: "Du hast die {limit} Credits des Free-Plans für heute verbraucht. Morgen sind sie wieder da; um sofort weiterzumachen, wähle einen Plan.",
+    trialEnded: "Deine kostenlose Pro-Testphase ist beendet. Im Free-Plan kannst du dem Assistenten weiter schreiben, {limit} Credits pro Tag. Für die anderen Agenten wähle einen Plan.",
+    trialCreditsUsed: "Du hast alle Credits deiner kostenlosen Testphase verbraucht. Im Free-Plan kannst du dem Assistenten weiter schreiben, {limit} Credits pro Tag. Für die anderen Agenten wähle einen Plan.",
   },
 
   navbar: {

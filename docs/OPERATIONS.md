@@ -202,7 +202,7 @@ Il checkout usa `price_data` dinamico (`priceCents`), quindi non serve un
 | `ADMIN_EMAILS` | sì | sì | Email separate da virgola: chi compare riceve `profiles.role = 'admin'` al primo accesso |
 | `ACCESS_CODE` | no | sì | Codice della fase waitlist che sblocca piattaforma e agenti (tenant condiviso `__tenant__`) |
 | `GUEST_COUNTER_SECRET` | no | sì | Firma il cookie del contatore dei messaggi gratuiti per gli ospiti; fallback su `INTEGRATIONS_STATE_SECRET` / `TENANT_STORE_KEY` |
-| `FREE_MESSAGES_PER_DAY` | no | sì | Messaggi gratuiti al giorno per utente (default `5`); vale per demo, chat generica e agenti |
+| `FREE_MESSAGES_PER_DAY` | no | sì | Messaggi al giorno della demo senza account (default `5`); il piano Free usa crediti, non messaggi |
 | `AGENTCLOUD_CLI_SECRET` | no | sì | Firma HMAC dei code usa-e-getta del login CLI (`/api/cli/authorize` → `/api/cli/token`); fallback su `INTEGRATIONS_STATE_SECRET` |
 
 ### 2.6 Cifratura e firma

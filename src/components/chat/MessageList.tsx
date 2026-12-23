@@ -66,7 +66,7 @@ export type MessageListProps = {
  msgFeedback: Record<string, "up" | "down">;
  regenerateMessage: (msg: LocalMessage) => void;
  retryFile: (record: ChatFileRecord) => void;
- setPreviewSlug: React.Dispatch<React.SetStateAction<string | null>>;
+ setPreviewSlug: (slug: string | null) => void;
  streamingConvs: string[];
  streamingMsgIds: string[];
  toggleMessageFeedback: (id: string, value: "up" | "down") => void;

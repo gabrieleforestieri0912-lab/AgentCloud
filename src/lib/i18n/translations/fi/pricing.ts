@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "7 päivän kokeilu",
-    freeAfterTrial: "Sen jälkeen avustaja ilmaiseksi, 5 viestiä päivässä",
+    freeAfterTrial: "Sen jälkeen avustaja ilmaiseksi, 50 krediittiä päivässä",
     allFeaturesIncluded: "Kaikki ominaisuudet",
     noCardRequired: "Korttia ei tarvita",
     cancelAnytime: "Peruuta milloin tahansa yhdellä napsautuksella",
@@ -141,7 +141,7 @@ const copy: PricingCopy = {
     },
     {
       q: "Mitä tapahtuu, kun kokeilu päättyy?",
-      a: "Tilisi siirtyy Free-pakettiin ja pysyy aktiivisena: keskustelut, tiedot ja asetukset säilyvät, ja voit jatkaa viestittelyä avustajan kanssa, 5 viestiä päivässä. Muiden agenttien käyttöön valitse paketti. Automaattisia veloituksia ei ole, koska kokeilu ei vaadi korttia.",
+      a: "Tilisi siirtyy Free-pakettiin ja pysyy aktiivisena: keskustelut, tiedot ja asetukset säilyvät, ja voit jatkaa viestittelyä avustajan kanssa, 50 krediittiä päivässä. Muiden agenttien käyttöön valitse paketti. Automaattisia veloituksia ei ole, koska kokeilu ei vaadi korttia.",
     },
     {
       q: "Miten paketin vaihtaminen toimii?",

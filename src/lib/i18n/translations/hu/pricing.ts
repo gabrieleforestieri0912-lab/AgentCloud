@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "7 napos próba",
-    freeAfterTrial: "Utána ingyenes asszisztens, napi 5 üzenet",
+    freeAfterTrial: "Utána ingyenes asszisztens, napi 50 kredit",
     allFeaturesIncluded: "Minden funkció",
     noCardRequired: "Kártya nélkül",
     cancelAnytime: "Bármikor lemondható 1 kattintással",
@@ -142,7 +142,7 @@ const copy: PricingCopy = {
     },
     {
       q: "Mi történik, amikor véget ér a próba?",
-      a: "A fiókod a Free csomagra vált és aktív marad: a csevegések, az adatok és a beállítások továbbra is elérhetők, és napi 5 üzenetet írhatsz az asszisztensnek. A többi ügynökhöz válassz csomagot. Nincs automatikus terhelés, mert a próbához nem kell kártya.",
+      a: "A fiókod a Free csomagra vált és aktív marad: a csevegések, az adatok és a beállítások továbbra is elérhetők, és napi 50 kredittel írhatsz az asszisztensnek. A többi ügynökhöz válassz csomagot. Nincs automatikus terhelés, mert a próbához nem kell kártya.",
     },
     {
       q: "Hogyan válthatok csomagot?",

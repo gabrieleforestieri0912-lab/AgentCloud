@@ -101,7 +101,7 @@ const IT: PricingCopy = {
   },
   features: {
     trial7Days: "7 giorni di prova",
-    freeAfterTrial: "Poi l'assistente gratis, 5 messaggi al giorno",
+    freeAfterTrial: "Poi l'assistente gratis, 50 crediti al giorno",
     allFeaturesIncluded: "Tutte le funzioni",
     noCardRequired: "Nessuna carta richiesta",
     cancelAnytime: "Disdici quando vuoi in 1 click",
@@ -207,7 +207,7 @@ const IT: PricingCopy = {
     },
     {
       q: "Cosa succede quando finisce la prova?",
-      a: "Il tuo account passa al piano Free e resta attivo: chat, dati e impostazioni restano disponibili e continui a scrivere all'assistente, 5 messaggi al giorno. Per usare gli altri agenti scegli un piano. Non ci sono addebiti automatici, perché la prova non chiede la carta.",
+      a: "Il tuo account passa al piano Free e resta attivo: chat, dati e impostazioni restano disponibili e continui a scrivere all'assistente, 50 crediti al giorno. Per usare gli altri agenti scegli un piano. Non ci sono addebiti automatici, perché la prova non chiede la carta.",
     },
     {
       q: "Come funziona il cambio di piano?",
@@ -283,7 +283,7 @@ const EN: PricingCopy = {
   },
   features: {
     trial7Days: "7-day trial",
-    freeAfterTrial: "Then the assistant for free, 5 messages a day",
+    freeAfterTrial: "Then the assistant for free, 50 credits a day",
     allFeaturesIncluded: "Every feature",
     noCardRequired: "No card required",
     cancelAnytime: "Cancel anytime in 1 click",
@@ -389,7 +389,7 @@ const EN: PricingCopy = {
     },
     {
       q: "What happens when the trial ends?",
-      a: "Your account moves to the Free plan and stays active: chats, data and settings remain available and you can keep messaging the assistant, 5 messages a day. To use the other agents, choose a plan. There are no automatic charges, because the trial doesn't ask for a card.",
+      a: "Your account moves to the Free plan and stays active: chats, data and settings remain available and you can keep messaging the assistant, 50 credits a day. To use the other agents, choose a plan. There are no automatic charges, because the trial doesn't ask for a card.",
     },
     {
       q: "How does changing plans work?",

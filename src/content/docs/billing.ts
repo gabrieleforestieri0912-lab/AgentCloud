@@ -6,7 +6,7 @@ const pricingRows = [
     FREE_TIER.name,
     `€${FREE_TIER.priceMonthly}/month`,
     String(FREE_TIER.includedAgents),
-    "7-day trial with 1,000 credits, then 5 messages a day",
+    "7-day trial with 1,000 credits, then 50 credits a day",
     `${FREE_TIER.stores} store · ${FREE_TIER.channels.join(", ")}`,
   ],
   ...BILLING_PLANS.map((plan) => [
@@ -59,7 +59,7 @@ export const BILLING_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "The Free plan starts with a 7-day trial: every agent and 1,000 credits (1 credit = 1 message to an agent). When the trial ends you keep the Free plan with the assistant only, 5 messages a day, and your chats and settings stay available. To use the other agents you need a paid plan. Basic, Pro, and Max include monthly credits, renewed every month with annual billing too; the available agents, channels, and store limits vary by plan.",
+        text: "The Free plan starts with a 7-day trial: every agent and 1,000 credits (1 credit = 1 message to an agent). When the trial ends you keep the Free plan with the assistant only and 50 credits a day (1 credit = 1,000 tokens, as on paid plans), and your chats and settings stay available. To use the other agents you need a paid plan. Basic, Pro, and Max include monthly credits, renewed every month with annual billing too; the available agents, channels, and store limits vary by plan.",
       },
       {
         type: "paragraph",

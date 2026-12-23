@@ -1488,9 +1488,8 @@ function formatDuration(ms: number): string {
         {trialLine ? (
           <Box paddingX={1}>
             <Text color={theme.muted} wrap="truncate">
-              {trialLine.guest ? "Demo senza account: " : "Prova gratuita: "}
-              <Text color={trialLine.remaining > 0 ? theme.text : theme.error}>{trialLine.remaining} su {trialLine.total}</Text> messaggi
-              rimasti oggi   {trialLine.guest ? (
+              {trialLine.guest ? "Demo senza account: " : "Uso gratuito: "}
+              <Text color={trialLine.remaining > 0 ? theme.text : theme.error}>{trialLine.remaining} su {trialLine.total}</Text> {trialLine.guest ? "messaggi rimasti oggi" : "crediti rimasti"}   {trialLine.guest ? (
                 <>scrivi <Text color={theme.accent}>/login</Text> per la prova di 7 giorni</>
               ) : (
                 <>abbonati su <Text color={theme.accent}>{trialLine.url}</Text></>

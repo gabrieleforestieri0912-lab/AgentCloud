@@ -107,6 +107,10 @@ import {
  readChatAccountOwner,
  readChatDrafts,
  readChatTextSize,
+ readPanel,
+ rememberPanel,
+ PREVIEW_PANEL_KEY,
+ WORKSPACE_PANEL_KEY,
  readDefaultAgent,
  readSidebarOpen,
  saveActiveConversation,
@@ -198,6 +202,7 @@ import { matchAgent } from "./chat/slash-commands";
 import type { SlashCommandId } from "@/lib/i18n/chat-tools";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
+import { usageMeterCopy } from "@/lib/i18n/usage-meter";
 import { ContextRing } from "./chat/ContextMeter";
 import type { UsageLimits } from "./chat/UsageMeter";
 import {
@@ -507,12 +512,23 @@ export default function ChatInterface({
  setBrowserBridge(desktopBrowser());
  setTerminalBridge(desktopTerminal());
  setDesktopBridge(window.agentcloud ?? null);
+ // Il pannello lasciato aperto torna com'era dopo un aggiornamento della pagina.
+ const savedTab = readPanel(WORKSPACE_PANEL_KEY);
+ if (savedTab) {
+ setWorkspaceTab(savedTab as WorkspaceTab);
+ setWorkspaceOpen(true);
+ }
  // Le finestre di permesso del desktop dicono quale sotto-agente aspetta.
  return window.agentcloud?.onApproval?.(onDesktopApproval);
  }, []);
  function openWorkspace(tab: WorkspaceTab) {
  setWorkspaceTab(tab);
  setWorkspaceOpen(true);
+ rememberPanel(WORKSPACE_PANEL_KEY, tab);
+ }
+ function closeWorkspace() {
+ setWorkspaceOpen(false);
+ rememberPanel(WORKSPACE_PANEL_KEY, null);
  }
  // Letto dentro gli stream (closure vecchie): il pannello è già aperto?
  const workspaceOpenRef = useRef(false);
@@ -660,13 +676,13 @@ export default function ChatInterface({
  | {
  unlimited: false;
  remaining: number;
- /** Crediti della prova (+ inviti) o messaggi del giorno (piano Free e ospiti). */
+ /** Crediti della prova (+ inviti), crediti del giorno (piano Free) o messaggi del giorno (ospiti). */
  limit: number;
  /** Piano Free e demo ospiti: prossimo reset a mezzanotte UTC. */
  resetAt: string | null;
  /** Prova gratuita (null per gli ospiti). */
  trial: { endsAt: string; expired: boolean } | null;
- /** Prova finita: solo l'assistente, con il limite giornaliero. */
+ /** Prova finita: solo l'assistente, con i crediti giornalieri. */
  onFreePlan: boolean;
  /** Crediti extra ancora disponibili (0 = niente inviti validi). */
  bonusAvailable: number;
@@ -769,6 +785,11 @@ export default function ChatInterface({
  cancelled = true;
  };
  }, [limitSlug, limitTick]);
+ const creditsCopy = usageMeterCopy(locale);
+ const dailyResetTime =
+ dailyLimit && !dailyLimit.unlimited && dailyLimit.resetAt
+ ? new Date(dailyLimit.resetAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+ : "—";
  // Piano Free con un agente selezionato: solo l'assistente è incluso.
  const freeAgentLocked = Boolean(dailyLimit && !dailyLimit.unlimited && dailyLimit.onFreePlan && selectedAgentSlugs.some(Boolean));
  // null = chiuso; "" = limite dell'assistente, senza un agente da sbloccare.
@@ -852,7 +873,15 @@ export default function ChatInterface({
  } | null>(null);
  // File attualmente aperto nel pannello di anteprima (slug del blocco
  // <agentcloud_file>). Nullo = pannello chiuso.
- const [previewSlug, setPreviewSlug] = useState<string | null>(null);
+ const [previewSlug, setPreviewSlugState] = useState<string | null>(null);
+ const setPreviewSlug = useCallback((slug: string | null) => {
+ setPreviewSlugState(slug);
+ rememberPanel(PREVIEW_PANEL_KEY, slug);
+ }, []);
+ useEffect(() => {
+ // eslint-disable-next-line react-hooks/set-state-in-effect
+ setPreviewSlugState(readPanel(PREVIEW_PANEL_KEY));
+ }, []);
  // Contatore per il reset del pannello dopo restore/edit dell'utente.
  const [panelEpoch, setPanelEpoch] = useState(0);
  // Ultimo file sincronizzato col DB: evita di ripostare a ogni token.
@@ -1226,7 +1255,7 @@ export default function ChatInterface({
  openWorkspace("browser");
  },
  files: () => openWorkspace("files"),
- terminal: () => (workspaceOpen && workspaceTab === "terminal" ? setWorkspaceOpen(false) : openWorkspace("terminal")),
+ terminal: () => (workspaceOpen && workspaceTab === "terminal" ? closeWorkspace() : openWorkspace("terminal")),
  sideChat: () => (sideChat ? setSideChat(null) : openSideChatFromLauncher()),
  },
  workspaceAvailable,
@@ -4120,10 +4149,7 @@ export default function ChatInterface({
  {workspaceAvailable && (
  <button
  type="button"
- onClick={() => {
- if (!workspaceOpen) setWorkspaceTab("launcher");
- setWorkspaceOpen((o) => !o);
- }}
+ onClick={() => (workspaceOpen ? closeWorkspace() : openWorkspace("launcher"))}
  aria-label={toolsCopy.workspace.open}
  aria-pressed={workspaceOpen}
  title={toolsCopy.workspace.open}
@@ -4564,7 +4590,7 @@ export default function ChatInterface({
  >
  <div ref={composerDockRef} className="relative mx-auto max-w-3xl">
  {/* Piano gratuito sopra l'input: crediti e scadenza della prova,
- o messaggi del giorno con l'ora del reset (piano Free e ospiti). */}
+ crediti del giorno (piano Free) o messaggi (ospiti) con l'ora del reset. */}
  {dailyLimit && !dailyLimit.unlimited && limitSlug && dailyLimit.trial && !dailyLimit.onFreePlan && (
  <p className="mb-2 text-center text-[11px] font-semibold text-[var(--ink-faint)]">
  {t(dict.chat.trialCounter, {
@@ -4579,16 +4605,18 @@ export default function ChatInterface({
  )}
  {dailyLimit && !dailyLimit.unlimited && (dailyLimit.onFreePlan ? !freeAgentLocked : limitSlug && !dailyLimit.trial) && (
  <p className="mb-2 text-center text-[11px] font-semibold text-[var(--ink-faint)]">
- {t(dict.chat.dailyLimit, {
+ {t(
+ dailyLimit.onFreePlan
+ ? `${creditsCopy.today}: ${creditsCopy.amount} · ${creditsCopy.refillsAt}`
+ : dict.chat.dailyLimit,
+ {
  remaining: dailyLimit.remaining,
+ left: dailyLimit.remaining,
  limit: dailyLimit.limit,
- time: dailyLimit.resetAt
- ? new Date(dailyLimit.resetAt).toLocaleTimeString([], {
- hour: "2-digit",
- minute: "2-digit",
- })
- : "—",
- })}
+ time: dailyResetTime,
+ date: dailyResetTime,
+ },
+ )}
  </p>
  )}
  {/* Banner paywall: visibile quando il limite è finito, NON quando
@@ -4716,7 +4744,7 @@ export default function ChatInterface({
  {workspaceOpen && workspaceAvailable && (
  <WorkspacePanel
  tab={workspaceTab}
- onTab={setWorkspaceTab}
+ onTab={openWorkspace}
  browser={browserBridge}
  terminal={terminalBridge}
  desktop={desktopBridge}
@@ -4734,7 +4762,7 @@ export default function ChatInterface({
  }}
  copy={toolsCopy}
  agentRunning={isTyping}
- onClose={() => setWorkspaceOpen(false)}
+ onClose={closeWorkspace}
  onStopAgent={() => activeId && stopStreaming(activeId)}
  />
  )}

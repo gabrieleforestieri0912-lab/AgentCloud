@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "7-dniowy okres próbny",
-    freeAfterTrial: "Potem asystent za darmo, 5 wiadomości dziennie",
+    freeAfterTrial: "Potem asystent za darmo, 50 kredytów dziennie",
     allFeaturesIncluded: "Wszystkie funkcje",
     noCardRequired: "Bez karty",
     cancelAnytime: "Anulujesz w każdej chwili jednym kliknięciem",
@@ -142,7 +142,7 @@ const copy: PricingCopy = {
     },
     {
       q: "Co się dzieje po zakończeniu okresu próbnego?",
-      a: "Twoje konto przechodzi na plan Free i pozostaje aktywne: czaty, dane i ustawienia są nadal dostępne, a do asystenta możesz dalej pisać, 5 wiadomości dziennie. Aby korzystać z innych agentów, wybierz plan. Nie ma automatycznych opłat, bo okres próbny nie wymaga karty.",
+      a: "Twoje konto przechodzi na plan Free i pozostaje aktywne: czaty, dane i ustawienia są nadal dostępne, a do asystenta możesz dalej pisać, 50 kredytów dziennie. Aby korzystać z innych agentów, wybierz plan. Nie ma automatycznych opłat, bo okres próbny nie wymaga karty.",
     },
     {
       q: "Jak działa zmiana planu?",

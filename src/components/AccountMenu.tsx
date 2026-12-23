@@ -94,7 +94,7 @@ export default function AccountMenu({
  setCredits(remaining);
  return;
  }
- // Senza abbonamento: crediti della prova o messaggi di oggi del piano Free.
+ // Senza abbonamento: crediti della prova o di oggi del piano Free.
  return fetch("/api/agent/limit")
  .then((r) => (r.ok ? r.json() : null))
  .then((limit) => {

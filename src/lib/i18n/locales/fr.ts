@@ -78,9 +78,9 @@ const fr: Dictionary = {
       "Impossible de joindre le backend IA. Réessayez plus tard.",
     internalServerError: "Erreur interne du serveur",
     freeLimitReached: "Vous avez utilisé les 5 messages gratuits de la démo aujourd'hui. Créez un compte gratuit pour commencer l'essai de 7 jours avec toutes les fonctionnalités, sans carte.",
-    freePlanLimitReached: "Vous avez utilisé les {limit} messages du jour du forfait Free. Ils reviennent demain ; pour continuer tout de suite, choisissez un forfait.",
-    trialEnded: "Votre essai gratuit de Pro est terminé. Avec le forfait Free, vous pouvez continuer à écrire à l'assistant, {limit} messages par jour. Pour utiliser les autres agents, choisissez un forfait.",
-    trialCreditsUsed: "Vous avez utilisé tous les crédits de votre essai gratuit. Avec le forfait Free, vous pouvez continuer à écrire à l'assistant, {limit} messages par jour. Pour utiliser les autres agents, choisissez un forfait.",
+    freePlanLimitReached: "Vous avez utilisé les {limit} crédits du jour du forfait Free. Ils reviennent demain ; pour continuer tout de suite, choisissez un forfait.",
+    trialEnded: "Votre essai gratuit de Pro est terminé. Avec le forfait Free, vous pouvez continuer à écrire à l'assistant, {limit} crédits par jour. Pour utiliser les autres agents, choisissez un forfait.",
+    trialCreditsUsed: "Vous avez utilisé tous les crédits de votre essai gratuit. Avec le forfait Free, vous pouvez continuer à écrire à l'assistant, {limit} crédits par jour. Pour utiliser les autres agents, choisissez un forfait.",
   },
 
   navbar: {

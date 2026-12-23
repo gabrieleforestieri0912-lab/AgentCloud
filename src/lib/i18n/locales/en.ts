@@ -77,9 +77,9 @@ const en: Dictionary = {
       "Could not reach the AI backend. Please try again later.",
     internalServerError: "Internal server error",
     freeLimitReached: "You've used today's 5 free demo messages. Create a free account to start your 7-day trial with every feature, no card needed.",
-    freePlanLimitReached: "You've used today's {limit} Free plan messages. They come back tomorrow; to continue now, choose a plan.",
-    trialEnded: "Your free Pro trial has ended. On the Free plan you can keep messaging the assistant, {limit} messages a day. To use the other agents, choose a plan.",
-    trialCreditsUsed: "You've used all the credits in your free trial. On the Free plan you can keep messaging the assistant, {limit} messages a day. To use the other agents, choose a plan.",
+    freePlanLimitReached: "You've used today's {limit} Free plan credits. They come back tomorrow; to continue now, choose a plan.",
+    trialEnded: "Your free Pro trial has ended. On the Free plan you can keep messaging the assistant, {limit} credits a day. To use the other agents, choose a plan.",
+    trialCreditsUsed: "You've used all the credits in your free trial. On the Free plan you can keep messaging the assistant, {limit} credits a day. To use the other agents, choose a plan.",
   },
 
   navbar: {
