@@ -205,7 +205,7 @@ export default function MessageList({
  // La bolla utente abbraccia il contenuto (senza w-full):
  // i messaggi corti non si allargano per tutta la riga.
  ? "order-1 max-w-[80%] sm:max-w-[55%]"
- : "max-w-[85%] sm:max-w-[75%] w-full"
+ : "max-w-[88%] sm:max-w-[90%] w-full"
  }`}
  >
  {/* Chi sta parlando: nome dell'agente sopra la bolla */}

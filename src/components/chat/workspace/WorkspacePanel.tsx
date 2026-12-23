@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { LayoutGrid, Maximize2, Minimize2, X } from "lucide-react";
 
 import type { ChatFileChange } from "@/components/ChatFileChanges";
@@ -59,6 +59,7 @@ export default function WorkspacePanel({
   onAsk,
   onOpenSideChat,
   onClose,
+  besideSummary,
 }: {
   tab: WorkspaceTab;
   onTab: (tab: WorkspaceTab) => void;
@@ -80,6 +81,8 @@ export default function WorkspacePanel({
   onAsk: (text: string) => void;
   onOpenSideChat: () => void;
   onClose: () => void;
+  /** Accanto c'è la barra Riepilogo: metà dello spazio che resta. */
+  besideSummary: boolean;
 }) {
   const folderId = folder?.id ?? null;
   const [width, setWidth] = useState<number | null>(null);
@@ -93,20 +96,20 @@ export default function WorkspacePanel({
   const sandboxAllowed = Boolean(sandbox.status?.allowed);
   const totals = changeTotals(sandbox.changes, chatChanges);
 
-  // Larghezza iniziale: metà dello spazio disponibile.
-  useLayoutEffect(() => {
-    const parent = panelRef.current?.parentElement;
-    if (parent && width === null) setWidth(Math.max(MIN_WIDTH, Math.round(parent.clientWidth / 2)));
-  }, [width]);
+  /** Pannello e chat si dividono lo spazio: la chat non scende sotto il minimo. */
+  function maxWidth(panel: HTMLElement) {
+    const chat = panel.previousElementSibling as HTMLElement | null;
+    return Math.max(MIN_WIDTH, panel.offsetWidth + (chat?.offsetWidth ?? 0) - MIN_WIDTH);
+  }
 
   function startResize(e: React.PointerEvent<HTMLDivElement>) {
-    const parent = panelRef.current?.parentElement;
-    if (!parent) return;
+    const panel = panelRef.current;
+    if (!panel) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
-    const right = parent.getBoundingClientRect().right;
-    const max = Math.max(MIN_WIDTH, parent.clientWidth - MIN_WIDTH);
+    const right = panel.getBoundingClientRect().right;
+    const max = maxWidth(panel);
     const move = (ev: PointerEvent) => setWidth(Math.min(max, Math.max(MIN_WIDTH, right - ev.clientX)));
     const up = () => {
       setDragging(false);
@@ -121,9 +124,9 @@ export default function WorkspacePanel({
     const step = e.key === "ArrowLeft" ? 40 : e.key === "ArrowRight" ? -40 : 0;
     if (!step) return;
     e.preventDefault();
-    const parent = panelRef.current?.parentElement;
-    const max = parent ? Math.max(MIN_WIDTH, parent.clientWidth - MIN_WIDTH) : Infinity;
-    setWidth((v) => Math.min(max, Math.max(MIN_WIDTH, (v ?? MIN_WIDTH) + step)));
+    const panel = panelRef.current;
+    if (!panel) return;
+    setWidth(Math.min(maxWidth(panel), Math.max(MIN_WIDTH, panel.offsetWidth + step)));
   }
 
   function openItem(id: LauncherItem) {
@@ -147,13 +150,13 @@ export default function WorkspacePanel({
     <aside
       ref={panelRef}
       aria-label={copy.workspace.open}
-      style={fullscreen ? undefined : { width: width ?? "50%" }}
+      style={fullscreen || width === null ? undefined : { width }}
       className={`flex min-h-0 flex-col border-s border-line surface-raised ${
         // pt-16: l'header della chat è sovrapposto a tutta la colonna (h ~60px).
         // Sotto sm il pannello copre lo schermo (la larghezza in linea non vale).
         fullscreen
           ? "fixed inset-0 z-modal"
-          : "relative shrink-0 pt-16 max-sm:fixed max-sm:inset-0 max-sm:z-50 max-sm:!w-auto max-sm:border-s-0 max-sm:pt-0"
+          : `relative w-1/2 min-w-80 shrink-0 ${besideSummary ? "xl:w-[calc(50%-9.25rem)]" : ""} pt-16 max-sm:fixed max-sm:inset-0 max-sm:z-50 max-sm:!w-auto max-sm:border-s-0 max-sm:min-w-0 max-sm:pt-0`
       }`}
     >
       {!fullscreen && (

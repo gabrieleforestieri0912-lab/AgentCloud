@@ -98,7 +98,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "Súhrn",
     context: "Kontext",
-    toggle: "Zobraziť alebo skryť súhrn",
     environment: "Prostredie",
     background: "Úlohy na pozadí",
     connectors: "Konektory",
@@ -310,6 +309,7 @@ const copy: ChatToolsCopy = {
     signIn: "Ak chceš diktovať, prihlás sa.",
   },
   askUser: {
+    waiting: "Potrebujeme tvoju odpoveď",
     title: "Pár otázok, aby bol výsledok presný",
     hint: "Vyber možnosť alebo napíš vlastnú odpoveď. Odpovedať môžeš aj v poli na správu.",
     multiHint: "Môžeš vybrať viac možností",

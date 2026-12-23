@@ -115,6 +115,7 @@ export default function SummarySidebar({
   folder,
   onOpenPanel,
   context,
+  showClass,
 }: {
   copy: ChatToolsCopy;
   conversationId: string | null;
@@ -127,6 +128,8 @@ export default function SummarySidebar({
   onOpenPanel: (tab: WorkspaceTab) => void;
   /** Contesto della conversazione aperta (assente senza conversazione). */
   context?: { usage: ContextUsage; locale: string; compacting: boolean; onCompact: () => void };
+  /** Da che larghezza c'è posto: di più se accanto è aperto un altro pannello. */
+  showClass: string;
 }) {
   const [layout, setLayout] = useSummaryLayout();
   const [dragging, setDragging] = useState<SummarySectionId | null>(null);
@@ -149,7 +152,7 @@ export default function SummarySidebar({
   }
 
   return (
-    <aside aria-label={s.title} className="hidden w-[18.5rem] shrink-0 flex-col overflow-y-auto border-s border-line pt-16 lg:flex">
+    <aside aria-label={s.title} className={`hidden w-[18.5rem] shrink-0 flex-col overflow-y-auto border-s border-line pt-16 ${showClass}`}>
       <div className="flex-1 px-3 pb-4">
         {visible.map((id, index) => (
           <section

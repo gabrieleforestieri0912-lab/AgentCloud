@@ -97,7 +97,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "Podsumowanie",
     context: "Kontekst",
-    toggle: "Pokaż lub ukryj podsumowanie",
     environment: "Środowisko",
     background: "Zadania w tle",
     connectors: "Konektory",
@@ -306,6 +305,7 @@ const copy: ChatToolsCopy = {
     signIn: "Zaloguj się, aby korzystać z dyktowania.",
   },
   askUser: {
+    waiting: "Potrzebna jest Twoja odpowiedź",
     title: "Kilka pytań, żeby zrobić to dobrze",
     hint: "Wybierz opcję lub wpisz własną odpowiedź. Możesz też odpowiedzieć w polu wiadomości.",
     multiHint: "Możesz wybrać więcej niż jedną",
