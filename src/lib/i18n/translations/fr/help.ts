@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "Comment fonctionnent les crédits ?",
-      a: "Les forfaits payants comprennent un quota mensuel de crédits ; le forfait Free est un essai de 7 jours avec 1 000 crédits partagés entre tous les agents. Après l'essai, vous restez sur le forfait Free avec l'assistant, 5 messages par jour. Depuis le menu du compte, vous pouvez voir les crédits restants, passer à un forfait supérieur ou acheter un pack.",
+      a: "Les forfaits payants comprennent un quota mensuel de crédits ; le forfait Free est un essai de 7 jours avec 1 000 crédits partagés entre tous les agents. Après l'essai, vous restez sur le forfait Free avec l'assistant, 50 crédits par jour. Depuis le menu du compte, vous pouvez voir les crédits restants, passer à un forfait supérieur ou acheter un pack.",
     },
     {
       category: "security",

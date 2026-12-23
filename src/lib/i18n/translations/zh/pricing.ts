@@ -34,7 +34,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "7 天试用",
-    freeAfterTrial: "之后助手免费，每天 5 条消息",
+    freeAfterTrial: "之后助手免费，每天 50 积分",
     allFeaturesIncluded: "全部功能",
     noCardRequired: "无需信用卡",
     cancelAnytime: "随时一键取消",
@@ -138,7 +138,7 @@ const copy: PricingCopy = {
     },
     {
       q: "试用结束后会怎样？",
-      a: "你的账户会转为 Free 套餐并保持有效：聊天、数据和设置仍可使用，你还可以继续向助手发送消息，每天 5 条。如需使用其他智能体，请选择套餐。试用不需要银行卡，因此不会自动扣费。",
+      a: "你的账户会转为 Free 套餐并保持有效：聊天、数据和设置仍可使用，你还可以继续向助手发送消息，每天 50 积分。如需使用其他智能体，请选择套餐。试用不需要银行卡，因此不会自动扣费。",
     },
     {
       q: "如何更改套餐？",

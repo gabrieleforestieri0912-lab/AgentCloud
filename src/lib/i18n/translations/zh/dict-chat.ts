@@ -42,9 +42,9 @@ const part: DeepPartial<Dictionary> = {
     internalServerError: "服务器内部错误",
     freeLimitReached:
       "你已用完今天的 5 条免费演示消息。创建免费账户，即可开始 7 天全功能试用，无需信用卡。",
-    freePlanLimitReached: "你已用完 Free 套餐今天的 {limit} 条消息。明天会恢复；如需立即继续，请选择套餐。",
-    trialEnded: "你的 Pro 免费试用已结束。使用 Free 套餐，你可以继续向助手发送消息，每天 {limit} 条。如需使用其他智能体，请选择套餐。",
-    trialCreditsUsed: "你已用完免费试用的全部积分。使用 Free 套餐，你可以继续向助手发送消息，每天 {limit} 条。如需使用其他智能体，请选择套餐。",
+    freePlanLimitReached: "你已用完 Free 套餐今天的 {limit} 积分。明天会恢复；如需立即继续，请选择套餐。",
+    trialEnded: "你的 Pro 免费试用已结束。使用 Free 套餐，你可以继续向助手发送消息，每天 {limit} 积分。如需使用其他智能体，请选择套餐。",
+    trialCreditsUsed: "你已用完免费试用的全部积分。使用 Free 套餐，你可以继续向助手发送消息，每天 {limit} 积分。如需使用其他智能体，请选择套餐。",
   },
   chat: {
     files: {

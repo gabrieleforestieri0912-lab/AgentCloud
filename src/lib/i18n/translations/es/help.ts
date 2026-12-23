@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "¿Cómo funcionan los créditos?",
-      a: "Los planes de pago incluyen una cantidad mensual de créditos; el plan Free es una prueba de 7 días con 1.000 créditos compartidos entre todos los agentes. Al terminar la prueba sigues en el plan Free con el asistente, 5 mensajes al día. Desde el menú de la cuenta puedes ver los créditos restantes y pasar a un plan superior o comprar un paquete.",
+      a: "Los planes de pago incluyen una cantidad mensual de créditos; el plan Free es una prueba de 7 días con 1.000 créditos compartidos entre todos los agentes. Al terminar la prueba sigues en el plan Free con el asistente, 50 créditos al día. Desde el menú de la cuenta puedes ver los créditos restantes y pasar a un plan superior o comprar un paquete.",
     },
     {
       category: "security",

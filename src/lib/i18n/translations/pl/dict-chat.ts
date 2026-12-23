@@ -45,9 +45,9 @@ const part: DeepPartial<Dictionary> = {
       "Nie udało się połączyć z usługą AI. Spróbuj ponownie później.",
     internalServerError: "Wewnętrzny błąd serwera",
     freeLimitReached: "Wykorzystano 5 dzisiejszych bezpłatnych wiadomości demo. Utwórz bezpłatne konto, aby rozpocząć 7-dniowy okres próbny ze wszystkimi funkcjami, bez karty.",
-    freePlanLimitReached: "Wykorzystano dzisiejsze wiadomości planu Free ({limit}). Jutro będą znów dostępne; aby kontynuować od razu, wybierz plan.",
-    trialEnded: "Twój bezpłatny okres próbny Pro dobiegł końca. W planie Free możesz dalej pisać do asystenta, {limit} wiadomości dziennie. Aby korzystać z innych agentów, wybierz plan.",
-    trialCreditsUsed: "Wykorzystano wszystkie kredyty bezpłatnego okresu próbnego. W planie Free możesz dalej pisać do asystenta, {limit} wiadomości dziennie. Aby korzystać z innych agentów, wybierz plan.",
+    freePlanLimitReached: "Wykorzystano dzisiejsze kredyty planu Free ({limit}). Jutro będą znów dostępne; aby kontynuować od razu, wybierz plan.",
+    trialEnded: "Twój bezpłatny okres próbny Pro dobiegł końca. W planie Free możesz dalej pisać do asystenta, {limit} kredytów dziennie. Aby korzystać z innych agentów, wybierz plan.",
+    trialCreditsUsed: "Wykorzystano wszystkie kredyty bezpłatnego okresu próbnego. W planie Free możesz dalej pisać do asystenta, {limit} kredytów dziennie. Aby korzystać z innych agentów, wybierz plan.",
   },
   chat: {
     files: {

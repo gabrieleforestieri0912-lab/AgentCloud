@@ -22,7 +22,7 @@ codice divergono, vince il codice.
 ## 1. Il modello in una riga
 
 > **Un account nuovo ha 7 giorni di prova con tutti gli agenti; poi resta sul
-> piano Free, con il solo assistente e 5 messaggi al giorno.**
+> piano Free, con il solo assistente e 50 crediti al giorno.**
 
 Due modelli di ricavo, separati:
 
@@ -47,7 +47,7 @@ addebita l'intero importo annuo.
 
 | Piano | Agenti | Consumo mensile | Canali | Store | Supporto |
 | --- | --- | --- | --- | --- | --- |
-| **Free** | Tutti nei 7 giorni di prova, poi solo l'assistente | 1.000 crediti in prova, poi 5 messaggi al giorno | Web chat | 1 | Community |
+| **Free** | Tutti nei 7 giorni di prova, poi solo l'assistente | 1.000 crediti in prova, poi 50 crediti al giorno | Web chat | 1 | Community |
 | **Basic** | 3 agenti di un verticale | 1.000 crediti/mese | Web chat, email | 1 | Email |
 | **Pro** | Tutti gli agenti core di un verticale | 5.000 crediti/mese | Web chat, email, WhatsApp, Instagram | 1 | Prioritario |
 | **Max** | Entrambi i verticali | 20.000 crediti/mese | Web chat, email, WhatsApp, Instagram | Multipli | SLA dedicato |
@@ -76,14 +76,16 @@ piano (`src/lib/billing/token-pool.ts`).
   `SEVEN_DAY_TRIAL_DATE` tiene i 14 giorni che gli erano stati promessi.
 - **Dopo la prova** (per tempo o per crediti) l'account passa al piano Free,
   senza scadenza: solo l'assistente (slug `assistant`), con
-  `FREE_MESSAGES_PER_DAY` messaggi al giorno. Gli altri agenti rispondono 402
+  `FREE_CREDITS_PER_DAY` crediti al giorno e nessun limite di messaggi. 1 credito
+  = 1.000 token (ingresso + uscita), minimo 1 a messaggio; l'ultimo messaggio
+  può superare di poco il tetto. Gli altri agenti rispondono 402
   `TRIAL_ENDED` o `TRIAL_CREDITS_USED`.
 
 ### Regole
 
-- **Soglia configurabile**: `FREE_MESSAGES_PER_DAY` (default 5). Cambia per
-  tutte le superfici senza deploy. Con 5, il costo massimo teorico è ~85k
-  token/giorno per utente.
+- **Soglie**: piano Free `FREE_CREDITS_PER_DAY` = 50, cioè ~50k token/giorno per
+  utente (a dicembre 2026 un messaggio all'assistente ne usa in media 9k); demo
+  senza account `FREE_MESSAGES_PER_DAY` (variabile d'ambiente, default 5).
 - **Contatore server-side**: un refresh non lo azzera, un'altra scheda non lo
   aggira. Reset a mezzanotte UTC.
 - **La chat generica consuma**: usa il provider vero, quindi è dentro lo stesso
@@ -266,7 +268,7 @@ flusso attuale.
 | `src/lib/billing/pricing.ts` | tariffe, mirror dell'overage |
 | `src/lib/billing/token-pool.ts` | pool token dei piani |
 | `src/lib/billing/usage-tracking.ts` | enforcement diritto → pool → overage |
-| `src/lib/billing/free-window.ts` | soglia `FREE_MESSAGES_PER_DAY` e finestra giornaliera |
+| `src/lib/billing/free-window.ts` | soglie `FREE_CREDITS_PER_DAY` e `FREE_MESSAGES_PER_DAY`, finestra giornaliera |
 | `src/lib/billing/free-limit.ts` | contatore run/IP |
 | `src/lib/billing/free-usage.ts` | decisione "posso scrivere?" e residuo |
 | `src/lib/billing/guest-counter.ts` | cookie firmato del contatore dispositivo |

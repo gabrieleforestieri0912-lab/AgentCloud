@@ -4,7 +4,7 @@
  * Chi non ha un abbonamento ha UNA prova: 7 giorni con tutti gli agenti
  * del piano Pro e un tetto di crediti (1 credito = 1 messaggio a un agente).
  * Finita la prova (per tempo o per crediti) l'account passa al piano Free:
- * solo l'assistente, con un tetto di messaggi al giorno (vedi free-usage.ts).
+ * solo l'assistente, con un tetto di crediti al giorno (vedi free-usage.ts).
  *
  * INIZIO DELLA PROVA
  * ------------------

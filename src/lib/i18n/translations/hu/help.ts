@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "Hogyan működnek a kreditek?",
-      a: "A fizetős csomagok havi kreditkeretet tartalmaznak; a Free csomag 7 napos próba 1000 kredittel, amelyen az összes ügynök osztozik. A próba után a Free csomagban maradsz az asszisztenssel, napi 5 üzenettel. A fiókmenüben láthatod a megmaradt krediteket, nagyobb csomagra válthatsz, vagy kreditcsomagot vásárolhatsz.",
+      a: "A fizetős csomagok havi kreditkeretet tartalmaznak; a Free csomag 7 napos próba 1000 kredittel, amelyen az összes ügynök osztozik. A próba után a Free csomagban maradsz az asszisztenssel, napi 50 kredittel. A fiókmenüben láthatod a megmaradt krediteket, nagyobb csomagra válthatsz, vagy kreditcsomagot vásárolhatsz.",
     },
     {
       category: "security",

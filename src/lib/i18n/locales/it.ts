@@ -78,9 +78,9 @@ const it = {
       "Impossibile contattare il backend AI. Riprova più tardi.",
     internalServerError: "Errore interno del server",
     freeLimitReached: "Hai usato i 5 messaggi gratuiti della demo di oggi. Crea un account gratuito per iniziare la prova di 7 giorni con tutte le funzioni, senza carta.",
-    freePlanLimitReached: "Hai usato i {limit} messaggi di oggi del piano Free. Domani tornano disponibili; per continuare subito scegli un piano.",
-    trialEnded: "La prova gratuita di Pro è finita. Con il piano Free puoi continuare a scrivere all'assistente, {limit} messaggi al giorno. Per usare gli altri agenti scegli un piano.",
-    trialCreditsUsed: "Hai usato tutti i crediti della prova gratuita. Con il piano Free puoi continuare a scrivere all'assistente, {limit} messaggi al giorno. Per usare gli altri agenti scegli un piano.",
+    freePlanLimitReached: "Hai usato i {limit} crediti di oggi del piano Free. Domani tornano disponibili; per continuare subito scegli un piano.",
+    trialEnded: "La prova gratuita di Pro è finita. Con il piano Free puoi continuare a scrivere all'assistente, {limit} crediti al giorno. Per usare gli altri agenti scegli un piano.",
+    trialCreditsUsed: "Hai usato tutti i crediti della prova gratuita. Con il piano Free puoi continuare a scrivere all'assistente, {limit} crediti al giorno. Per usare gli altri agenti scegli un piano.",
   },
 
   navbar: {

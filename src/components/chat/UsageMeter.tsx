@@ -13,7 +13,7 @@ import { usageMeterCopy } from "@/lib/i18n/usage-meter";
 /** Risposta di /api/agent/limit, ridotta a quello che serve al pannello. */
 export type UsageLimits = {
   windows: (UsageWindows & { planName: string | null }) | null;
-  /** `freeResetAt`: prova finita, i numeri sono i messaggi di oggi del piano Free. */
+  /** `freeResetAt`: prova finita, i numeri sono i crediti di oggi del piano Free. */
   trial: { used: number; limit: number; endsAt: string; freeResetAt: string | null } | null;
   /** Admin e beta: i limiti si vedono ma non bloccano. */
   unenforced: boolean;

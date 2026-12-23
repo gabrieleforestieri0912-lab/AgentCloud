@@ -56,6 +56,7 @@ describe("trialStatus", () => {
 
 const signupDate = vi.fn<() => Promise<Date | null>>();
 const usedSince = vi.fn<(since: Date) => Promise<number>>();
+const freeCredits = vi.fn<(since: Date, lastRuns?: number) => Promise<number>>();
 const referral = vi.fn();
 
 vi.mock("./free-limit", () => ({
@@ -64,6 +65,7 @@ vi.mock("./free-limit", () => ({
   incrementAnonymousFreeCount: vi.fn(),
   getSignupDate: () => signupDate(),
   getMessagesUsedSince: (_id: string, since: Date) => usedSince(since),
+  getFreeCreditsUsedSince: (_id: string, since: Date, lastRuns?: number) => freeCredits(since, lastRuns),
 }));
 vi.mock("./referral-bonus", () => ({ getReferralBonusState: () => referral() }));
 vi.mock("@/lib/i18n/api-errors", () => ({
@@ -76,6 +78,7 @@ describe("checkFreeUsage (utente con account)", () => {
   beforeEach(() => {
     signupDate.mockResolvedValue(null);
     usedSince.mockReset().mockResolvedValue(0);
+    freeCredits.mockReset().mockResolvedValue(0);
     referral.mockResolvedValue({ available: 0, earned: 0, spent: 0, referrals: 0, code: "abc" });
   });
 
@@ -89,10 +92,11 @@ describe("checkFreeUsage (utente con account)", () => {
   it("a crediti finiti passa al piano Free: assistente sì, altri agenti no", async () => {
     usedSince.mockResolvedValue(TRIAL_CREDITS);
     const { checkFreeUsage, freeUsageDeniedBody } = await import("./free-usage");
-    // L'ultimo credito della prova non consuma i messaggi del piano Free.
+    // L'ultimo credito della prova non consuma i crediti del piano Free.
     expect(await checkFreeUsage("user-1", { now: during })).toMatchObject({
-      allowed: true, code: null, onFreePlan: true, limit: 5, remaining: 5,
+      allowed: true, code: null, onFreePlan: true, limit: 50, remaining: 50,
     });
+    expect(freeCredits).toHaveBeenLastCalledWith(expect.any(Date), 0);
     const agent = await checkFreeUsage("user-1", { now: during, agentSlug: "seo-agent" });
     expect(agent).toMatchObject({ allowed: false, code: "TRIAL_CREDITS_USED", remaining: 0 });
     expect(freeUsageDeniedBody(agent, "it")).toMatchObject({ code: "TRIAL_CREDITS_USED", error: "trialCreditsUsed" });
@@ -110,13 +114,14 @@ describe("checkFreeUsage (utente con account)", () => {
   describe("a prova scaduta (piano Free)", () => {
     const after = new Date(TRIAL_LAUNCH_DATE.getTime() + 15.5 * DAY);
 
-    it("l'assistente resta utilizzabile, contando solo i messaggi di oggi", async () => {
+    it("l'assistente resta utilizzabile, contando solo i crediti di oggi", async () => {
       const today = new Date(TRIAL_LAUNCH_DATE.getTime() + 15 * DAY);
-      usedSince.mockImplementation(async (since) => (since.getTime() === today.getTime() ? 2 : 400));
+      usedSince.mockResolvedValue(400);
+      freeCredits.mockImplementation(async (since) => (since.getTime() === today.getTime() ? 12 : 400));
       const { checkFreeUsage } = await import("./free-usage");
       for (const agentSlug of [undefined, "assistant"]) {
         expect(await checkFreeUsage("user-1", { now: after, agentSlug })).toMatchObject({
-          allowed: true, code: null, onFreePlan: true, used: 2, limit: 5, remaining: 3,
+          allowed: true, code: null, onFreePlan: true, used: 12, limit: 50, remaining: 38,
         });
       }
     });
@@ -125,14 +130,14 @@ describe("checkFreeUsage (utente con account)", () => {
       const signup = new Date(SEVEN_DAY_TRIAL_DATE.getTime() + DAY / 2);
       const end = signup.getTime() + 7 * DAY;
       signupDate.mockResolvedValue(signup);
-      usedSince.mockImplementation(async (since) => (since.getTime() === end ? 1 : 90));
+      freeCredits.mockImplementation(async (since) => (since.getTime() === end ? 9 : 900));
       const { checkFreeUsage } = await import("./free-usage");
       const u = await checkFreeUsage("user-1", { now: new Date(end + 1000) });
-      expect(u).toMatchObject({ allowed: true, used: 1, remaining: 4 });
+      expect(u).toMatchObject({ allowed: true, used: 9, remaining: 41 });
     });
 
-    it("finiti i messaggi del giorno blocca fino al reset", async () => {
-      usedSince.mockResolvedValue(5);
+    it("finiti i crediti del giorno blocca fino al reset", async () => {
+      freeCredits.mockResolvedValue(57);
       const { checkFreeUsage, freeUsageDeniedBody } = await import("./free-usage");
       const u = await checkFreeUsage("user-1", { now: after });
       expect(u).toMatchObject({ allowed: false, code: "FREE_LIMIT_REACHED", remaining: 0 });

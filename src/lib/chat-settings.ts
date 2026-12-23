@@ -140,6 +140,27 @@ export function saveActiveConversation(id: string): void {
   }
 }
 
+/** Pannelli a destra della chat: cosa era aperto (scheda o file), per riaprirlo al reload. */
+export const WORKSPACE_PANEL_KEY = "agentcloud_chat_workspace_tab";
+export const PREVIEW_PANEL_KEY = "agentcloud_chat_preview_slug";
+
+export function readPanel(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function rememberPanel(key: string, open: string | null): void {
+  try {
+    if (open === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, open);
+  } catch {
+    // Storage non disponibile: al reload il pannello resta chiuso.
+  }
+}
+
 /**
  * Proprietario dei dati locali della chat (cronologia, bozze, progetti,
  * repo GitHub): l'id dell'ultimo utente che ha usato la chat in QUESTO
@@ -186,6 +207,7 @@ export function clearChatAccountData(extraKeys: string[] = []): void {
     const keys = [
       CHAT_DRAFTS_KEY,
       CHAT_ACTIVE_CONV_KEY,
+      PREVIEW_PANEL_KEY,
       "agentcloud_projects_v1", // vedi PROJECTS_KEY in lib/projects.ts
       "agentcloud_github_repos_v1", // vedi REPOS_KEY in lib/github-repos.ts
       "agentcloud_github_active_repo_v1", // vedi ACTIVE_KEY in lib/github-repos.ts

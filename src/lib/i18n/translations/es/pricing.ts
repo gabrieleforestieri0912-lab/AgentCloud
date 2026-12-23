@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "Prueba de 7 días",
-    freeAfterTrial: "Después, el asistente gratis: 5 mensajes al día",
+    freeAfterTrial: "Después, el asistente gratis: 50 créditos al día",
     allFeaturesIncluded: "Todas las funciones",
     noCardRequired: "Sin tarjeta",
     cancelAnytime: "Cancela cuando quieras en 1 clic",
@@ -142,7 +142,7 @@ const copy: PricingCopy = {
     },
     {
       q: "¿Qué pasa cuando termina la prueba?",
-      a: "Tu cuenta pasa al plan Free y sigue activa: los chats, los datos y los ajustes siguen disponibles y puedes seguir escribiendo al asistente, 5 mensajes al día. Para usar los demás agentes, elige un plan. No hay cargos automáticos, porque la prueba no pide tarjeta.",
+      a: "Tu cuenta pasa al plan Free y sigue activa: los chats, los datos y los ajustes siguen disponibles y puedes seguir escribiendo al asistente, 50 créditos al día. Para usar los demás agentes, elige un plan. No hay cargos automáticos, porque la prueba no pide tarjeta.",
     },
     {
       q: "¿Cómo funciona el cambio de plan?",

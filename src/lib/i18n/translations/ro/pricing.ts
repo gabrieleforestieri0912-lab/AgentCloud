@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "Probă de 7 zile",
-    freeAfterTrial: "Apoi asistentul gratuit, 5 mesaje pe zi",
+    freeAfterTrial: "Apoi asistentul gratuit, 50 de credite pe zi",
     allFeaturesIncluded: "Toate funcțiile",
     noCardRequired: "Fără card",
     cancelAnytime: "Anulezi oricând, cu 1 clic",
@@ -142,7 +142,7 @@ const copy: PricingCopy = {
     },
     {
       q: "Ce se întâmplă când se încheie proba?",
-      a: "Contul tău trece la planul Free și rămâne activ: chaturile, datele și setările rămân disponibile și îi poți scrie în continuare asistentului, 5 mesaje pe zi. Pentru ceilalți agenți, alege un plan. Nu există plăți automate, pentru că proba nu cere card.",
+      a: "Contul tău trece la planul Free și rămâne activ: chaturile, datele și setările rămân disponibile și îi poți scrie în continuare asistentului, 50 de credite pe zi. Pentru ceilalți agenți, alege un plan. Nu există plăți automate, pentru că proba nu cere card.",
     },
     {
       q: "Cum schimb planul?",

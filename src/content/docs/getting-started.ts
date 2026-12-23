@@ -273,7 +273,7 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "Every new account starts a 7-day free trial with every feature and 1,000 credits (1 credit = 1 message to an agent). Credits are shared across all agents and no payment method is required. When the trial ends, your account moves to the Free plan: you can keep messaging the assistant, 5 messages a day. To use the other agents, choose a plan.",
+        text: "Every new account starts a 7-day free trial with every feature and 1,000 credits (1 credit = 1 message to an agent). Credits are shared across all agents and no payment method is required. When the trial ends, your account moves to the Free plan: you can keep messaging the assistant, with 50 credits a day. To use the other agents, choose a plan.",
       },
       {
         type: "heading",
@@ -290,7 +290,7 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
         callout: {
           type: "warning",
           title: "Trial Expiration",
-          content: "When the 7-day trial ends there are no charges. The assistant stays available with 5 messages a day; upgrade to Basic, Pro, or Max to use the other agents again.",
+          content: "When the 7-day trial ends there are no charges. The assistant stays available with 50 credits a day; upgrade to Basic, Pro, or Max to use the other agents again.",
         },
       },
       {

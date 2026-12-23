@@ -36,7 +36,7 @@ const copy: PricingCopy = {
   },
   features: {
     trial7Days: "7 jours d'essai",
-    freeAfterTrial: "Puis l'assistant gratuit, 5 messages par jour",
+    freeAfterTrial: "Puis l'assistant gratuit, 50 crédits par jour",
     allFeaturesIncluded: "Toutes les fonctionnalités",
     noCardRequired: "Sans carte",
     cancelAnytime: "Annulez à tout moment en 1 clic",
@@ -142,7 +142,7 @@ const copy: PricingCopy = {
     },
     {
       q: "Que se passe-t-il à la fin de l'essai ?",
-      a: "Votre compte passe au forfait Free et reste actif : chats, données et réglages restent disponibles et vous pouvez continuer à écrire à l'assistant, 5 messages par jour. Pour utiliser les autres agents, choisissez un forfait. Il n'y a aucun prélèvement automatique, car l'essai ne demande pas de carte.",
+      a: "Votre compte passe au forfait Free et reste actif : chats, données et réglages restent disponibles et vous pouvez continuer à écrire à l'assistant, 50 crédits par jour. Pour utiliser les autres agents, choisissez un forfait. Il n'y a aucun prélèvement automatique, car l'essai ne demande pas de carte.",
     },
     {
       q: "Comment changer de forfait ?",

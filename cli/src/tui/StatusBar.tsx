@@ -33,7 +33,9 @@ export function StatusBar({
       : { label: "online", color: theme.success };
   const remaining = limit && limit.unlimited === false ? limit.remaining : null;
 
-  const left = `● ${state.label}  ${agentName}  ${cwd}${remaining !== null ? `  ${remaining} msg gratuiti` : ""}`;
+  const unit = loggedIn ? "crediti" : "msg gratuiti";
+
+  const left = `● ${state.label}  ${agentName}  ${cwd}${remaining !== null ? `  ${remaining} ${unit}` : ""}`;
   const shortcuts = "/ comandi  Ctrl+T scheda  Esc ferma  Ctrl+C esci";
   const showShortcuts = left.length + shortcuts.length + 6 <= width;
 
@@ -45,7 +47,7 @@ export function StatusBar({
         <Text color={theme.text}>{agentName}</Text>
         <Text color={theme.muted}>  {cwd}</Text>
         {remaining !== null ? (
-          <Text color={remaining > 0 ? theme.muted : theme.error}>  {remaining} msg gratuiti</Text>
+          <Text color={remaining > 0 ? theme.muted : theme.error}>  {remaining} {unit}</Text>
         ) : null}
       </Text>
       {showShortcuts ? (
