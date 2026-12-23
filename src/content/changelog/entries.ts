@@ -52,6 +52,14 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "Improved",
       },
       {
+        text: "The Free plan includes 50 credits a day with the assistant, with no message limit.",
+        tag: "Improved",
+      },
+      {
+        text: "Side panels in chat stay open when you refresh the page.",
+        tag: "Improved",
+      },
+      {
         text: "Chat no longer stops working when your trial ends.",
         tag: "Fixed",
       },
