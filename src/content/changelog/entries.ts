@@ -2,13 +2,13 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
-    id: "2026-12-23-video-editing-in-chat",
-    date: "December 23, 2026",
-    isoDate: "2026-12-23",
-    title: "Create and Edit Videos in Chat",
+    id: "2026-12-24-video-editing-and-desktop-0-6",
+    date: "December 24, 2026",
+    isoDate: "2026-12-24",
+    title: "Create and Edit Videos in Chat, and Desktop App 0.6",
     summary:
-      "Describe the video you want or add your own clips, and your agent delivers a finished video you can watch, revise and download in chat.",
-    tags: ["New", "Improved", "Fixed"],
+      "Describe the video you want or add your own clips, and your agent delivers a finished video you can watch, revise and download in chat. The new desktop app saves it to your folder.",
+    tags: ["New", "Improved", "Security"],
     showPopup: false,
     changes: [
       {
@@ -16,11 +16,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "Add video and audio files up to 200 MB from the + menu.",
-        tag: "New",
-      },
-      {
-        text: "Watch, download and revise each video in chat, with earlier versions kept.",
+        text: "Add video and audio files up to 200 MB from the + menu, then watch, download and revise each video in chat.",
         tag: "New",
       },
       {
@@ -32,8 +28,16 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "Improved",
       },
       {
-        text: "The file preview now fits the screen on phones.",
-        tag: "Fixed",
+        text: "Desktop app 0.6: install the apps and dashboards your agents build in chat, and open them from your computer.",
+        tag: "New",
+      },
+      {
+        text: "Desktop app 0.6: save finished videos straight to the folder linked to your chat.",
+        tag: "New",
+      },
+      {
+        text: "Desktop app 0.6: stronger protection for your files when you link a folder. Download it from the desktop page to update.",
+        tag: "Security",
       },
     ],
   },
