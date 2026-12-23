@@ -1995,4 +1995,131 @@ export const SKILL_LOCALIZATIONS_FR: Record<string, PluginLocalization> = {
       },
     },
   },
+  video: {
+    name: "Vidéo",
+    tagline: "Créez et montez des vidéos pour les réseaux, dans le chat",
+    description: "Suite vidéo : Reels et TikTok, publicités produit, sous-titres animés et montage de clips. L'agent utilise les photos, les vidéos et la musique que vous importez et livre un MP4 prêt à publier.",
+    category: "Marketing",
+    agents: {
+      "social-media-agent": "Social Media crée des Reels, des stories et des vidéos pour vos canaux",
+      "seo-agent": "SEO Content transforme articles et guides en vidéos courtes",
+    },
+    integrations: {},
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-23",
+        changes: [
+          "Première version : Reels et TikTok, vidéos produit, sous-titres animés et montage de clips.",
+          "Nécessite un abonnement actif. Ne génère ni images filmées, ni voix, ni musique : travaille avec votre matériel et des graphismes animés.",
+        ],
+      },
+    ],
+    skills: {
+      "video-reel-tiktok": {
+        name: "Reels et TikTok",
+        description:
+          "Crée une vidéo verticale courte pour Instagram Reels, TikTok, stories ou YouTube Shorts avec titres animés, photos et musique. À utiliser quand l'utilisateur demande un Reel, un TikTok, une story ou une vidéo pour les réseaux.",
+        whenNot: [
+          "L'utilisateur veut seulement le script ou la légende (utiliser Génération de légendes)",
+          "L'utilisateur veut des images réalistes générées de zéro : expliquer que ce n'est pas disponible et proposer des graphismes animés ou ses photos",
+        ],
+        procedure: [
+          "Choisir UN message et le public ; s'ils manquent, les déduire de la demande et le dire",
+          "Regarder les photos et clips importés avant d'écrire la scène : y prendre les couleurs et les points forts",
+          "Écrire l'accroche (7 mots maximum) : un problème, une question, un résultat ou un contraste",
+          "Structure : accroche 1,5-2,5 s, 3-5 scènes de 1,5-3 s avec une idée chacune, fin avec une action claire",
+          "Format 9:16, 12 à 25 secondes sauf indication contraire",
+          "Donner du mouvement à chaque scène : zoom lent sur les photos, mots en séquence, autre transition seulement quand le sujet change",
+          "Regarder les images de chaque scène, corriger, puis livrer",
+          "Proposer une légende avec hashtags seulement si l'utilisateur n'en a pas",
+        ],
+        rules: [
+          "L'accroche se lit en une demi-seconde et n'est ni un salut ni le logo",
+          "Textes et logo dans la zone sûre : les boutons des applis couvrent le bas et le côté droit",
+          "2 polices et 3 couleurs au maximum dans toute la vidéo",
+          "Jamais de chiffres, d'avis ou de promesses que l'utilisateur n'a pas donnés",
+        ],
+        output: "Vidéo MP4 verticale prête à publier + une ligne sur ce qui peut changer",
+        example: "Fais-moi un Reel de 15 secondes avec ces photos pour le lancement de samedi",
+      },
+      "video-product-ad": {
+        name: "Vidéo produit ou publicité",
+        description:
+          "Crée une vidéo publicitaire pour un produit, un service ou une offre avec photos, prix et appel à l'action. À utiliser pour les annonces, promotions, lancements et fiches produit.",
+        whenNot: [
+          "Le nom du produit et l'offre manquent : les demander en une seule question",
+          "L'utilisateur veut publier la campagne : préparer la vidéo, la publication reste à sa charge",
+        ],
+        procedure: [
+          "Réunir nom, bénéfice principal, prix ou offre, échéance et lien ; n'utiliser que des données confirmées",
+          "Regarder les photos : choisir la meilleure pour l'ouverture et garder le produit entier et net",
+          "Structure : problème ou envie, produit en gros plan, 2-3 bénéfices concrets, preuve réelle si elle existe, offre avec action",
+          "Un bénéfice par scène, écrit comme un résultat pour l'acheteur et non comme une caractéristique",
+          "Format selon l'usage : 9:16 pour Reels et TikTok, 4:5 ou 1:1 pour le fil, 16:9 pour le site et YouTube",
+          "Garder prix et action à l'écran au moins 2 secondes",
+          "Regarder les images, vérifier prix et nom lettre par lettre, puis livrer",
+        ],
+        rules: [
+          "Prix, remises et échéances identiques à ceux fournis : s'ils manquent, ils n'apparaissent pas",
+          "Aucune fausse rareté (dernières pièces, aujourd'hui seulement) sans confirmation",
+          "Aucun avis ni certification inventés",
+          "Le produit est visible dans les 3 premières secondes",
+        ],
+        output: "Vidéo MP4 au format demandé + liste des données utilisées à revérifier",
+        example: "Crée une publicité pour les bougies au santal, 24 euros, livraison gratuite jusqu'à dimanche",
+      },
+      "video-captions": {
+        name: "Sous-titres animés",
+        description:
+          "Ajoute des sous-titres animés mot par mot à une vidéo parlée, à partir de la transcription automatique ou d'un texte. À utiliser quand l'utilisateur demande des sous-titres ou la transcription d'une vidéo.",
+        whenNot: [
+          "La vidéo n'a pas de parole : proposer des titres animés",
+          "L'utilisateur veut un doublage : pas disponible, proposer des sous-titres traduits",
+        ],
+        procedure: [
+          "Regarder la vidéo : position du visage, textes déjà présents, format",
+          "Transcrire dans la langue parlée ; si l'utilisateur a donné un texte ou un .srt, l'utiliser",
+          "Corriger noms propres, marques et chiffres ; demander seulement si un nom reste douteux",
+          "Blocs de 2-4 mots en vertical, jusqu'à 7 en horizontal",
+          "Placer les sous-titres sous le visage et au-dessus des boutons de l'appli, avec contour ou cadre pour le contraste",
+          "Garder l'audio d'origine et la durée de la vidéo",
+          "Regarder au moins 5 images à des moments différents et vérifier que rien ne couvre le visage",
+        ],
+        rules: [
+          "Le texte reprend ce qui est dit : pas de résumé",
+          "Un seul mot mis en évidence à la fois, dans une couleur lisible sur la vidéo",
+          "Pour une traduction, garder les mêmes temps et préciser qu'elle est traduite",
+        ],
+        output: "Vidéo MP4 avec sous-titres incrustés + mots douteux à vérifier",
+        example: "Ajoute des sous-titres à cette vidéo, style TikTok",
+      },
+      "video-clip-edit": {
+        name: "Montage de clips",
+        description:
+          "Monte les vidéos importées : coupe pauses et passages inutiles, assemble des clips, change format et vitesse, ajoute musique, logo et titres. À utiliser quand l'utilisateur importe des images et demande de couper, raccourcir, assembler ou passer en vertical.",
+        whenNot: [
+          "Aucune vidéo importée : demander de l'ajouter depuis le +",
+          "L'utilisateur demande d'effacer une personne ou de changer la scène : pas disponible",
+        ],
+        procedure: [
+          "Regarder tous les clips et noter ce qu'on voit et quand",
+          "S'il y a de la parole, transcrire : cela sert à couper pauses, répétitions et erreurs aux bons endroits",
+          "Décider l'ordre : ouvrir avec le moment le plus fort, même s'il arrive plus tard",
+          "Couper selon le sens de la phrase et laisser un souffle d'un dixième de seconde",
+          "De l'horizontal au vertical : recadrer sur le sujet, ou utiliser le fond flou si quelque chose se perd",
+          "Musique basse sous la voix, avec fondu final ; logo petit et fixe",
+          "Regarder les images près de chaque coupe, livrer et dire combien a été retiré",
+        ],
+        rules: [
+          "Ne jamais changer le sens de ce qu'une personne dit avec les coupes",
+          "L'audio reste synchronisé avec l'image après chaque coupe",
+          "N'utiliser que la musique importée par l'utilisateur et rappeler qu'il faut les droits",
+          "Les fichiers d'origine restent intacts : une nouvelle version est toujours créée",
+        ],
+        output: "Vidéo MP4 montée + durée avant et après + ce qui a été coupé",
+        example: "Coupe les pauses, passe-la en vertical et ajoute le logo",
+      },
+    },
+  },
 };

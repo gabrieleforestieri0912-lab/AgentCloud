@@ -19,6 +19,15 @@ import {
   executeSandboxTool,
   isSandboxTool,
 } from "@/lib/agents/sandbox-tools";
+import {
+  VIDEO_MAX_ITERATIONS,
+  VIDEO_MAX_TOKENS,
+  VIDEO_TOOL_DEFINITIONS,
+  buildVideoContext,
+  isVideoTool,
+  videoRunner,
+  videoToolInput,
+} from "@/lib/agents/video-tools";
 import { sandboxAccess, sandboxEnabled } from "@/lib/sandbox/access";
 import { isValidConversationId } from "@/lib/sandbox/naming";
 import { openSandbox } from "@/lib/sandbox/runtime";
@@ -149,6 +158,7 @@ import {
 export const maxDuration = 300;
 
 export async function POST(req: Request) {
+  const requestStartedAt = Date.now();
   try {
     const {
       messages,
@@ -267,14 +277,16 @@ export async function POST(req: Request) {
     const askUserOn = askUser === true && !isDemoSurface && !isSubagent;
 
     // Sandbox (Vercel) della conversazione: solo chat web, abbonati attivi o
-    // admin, mai in Ghost/demo, mai sul desktop (lì c'è il terminale del PC).
+    // admin, mai in Ghost/demo. Sul desktop resta solo per i video: per il
+    // resto c'è il terminale del PC.
     const sandboxConversationId =
       sandbox && typeof sandbox === "object" ? (sandbox as { conversationId?: unknown }).conversationId : undefined;
     let sandboxOn = false;
+    // I video si montano sempre nella sandbox, anche dall'app desktop.
+    let videoOn = false;
     if (
       sandboxEnabled() &&
       sessionUser &&
-      !terminalOn &&
       !isSubagent &&
       !agentId &&
       isValidConversationId(sandboxConversationId)
@@ -283,7 +295,7 @@ export async function POST(req: Request) {
         resolveIsAdmin(sessionUser),
         hasActiveSubscription(sessionUser.id),
       ]);
-      sandboxOn = sandboxAccess({
+      videoOn = sandboxAccess({
         enabled: true,
         userId: sessionUser.id,
         ephemeral: isEphemeral,
@@ -291,6 +303,7 @@ export async function POST(req: Request) {
         isAdmin,
         activeSubscription,
       }).allowed;
+      sandboxOn = videoOn && !terminalOn;
     }
 
     // Modello dal registry degli agenti quando è indicato un agente. I client
@@ -579,6 +592,8 @@ export async function POST(req: Request) {
         if (terminalContext) systemPrompt = `${systemPrompt}\n\n${terminalContext}`;
         const sandboxContext = buildSandboxContext(sandboxOn);
         if (sandboxContext) systemPrompt = `${systemPrompt}\n\n${sandboxContext}`;
+        const videoContext = buildVideoContext(videoOn);
+        if (videoContext) systemPrompt = `${systemPrompt}\n\n${videoContext}`;
         const subagentContext = buildSubagentContext(subagentsOn);
         if (subagentContext) systemPrompt = `${systemPrompt}\n\n${subagentContext}`;
         if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
@@ -648,7 +663,8 @@ export async function POST(req: Request) {
           // Con la sandbox l'AI esegue, legge l'errore e corregge: servono più giri.
           // Un subagente ha i suoi limiti di passi e crediti, contati dal
           // contatore qui sotto anche attraverso le pause.
-          const MAX_TOOL_ITERATIONS = isSubagent ? SUBAGENT_MAX_STEPS + 1 : sandboxOn ? 12 : 3;
+          const MAX_TOOL_ITERATIONS = isSubagent ? SUBAGENT_MAX_STEPS + 1 : videoOn ? VIDEO_MAX_ITERATIONS : 3;
+          const maxTokens = Math.max(Number(process.env.AGENT_MAX_TOKENS || 2048), videoOn ? VIDEO_MAX_TOKENS : 0);
           let chatTools: LLMTool[] = [TOOL_DEFINITIONS.scrape_page].filter(Boolean);
           if (webSearch === true) {
             const webTool = TOOL_DEFINITIONS.web_search;
@@ -672,6 +688,7 @@ export async function POST(req: Request) {
           if (sandboxOn) {
             chatTools.push(...Object.values(SANDBOX_TOOL_DEFINITIONS));
           }
+          if (videoOn) chatTools.push(...Object.values(VIDEO_TOOL_DEFINITIONS));
           if (askUserOn) chatTools.push(ASK_USER_TOOL);
 
           // Sandbox: riaperta (e ricontrollata) a ogni strumento, così una
@@ -693,6 +710,14 @@ export async function POST(req: Request) {
               timeoutMs: left - 15_000,
             });
           };
+          const runVideo = videoRunner({
+            userId,
+            conversationId: sandboxConversationId as string,
+            messages: conversationMessages,
+            emit: send,
+            signal: req.signal,
+            endsAt: requestStartedAt + maxDuration * 1000,
+          });
           chatTools.push(...localMcp, ...remoteMcpTools);
           // Un sotto-agente può solo restringere i tool, mai aggiungerne.
           if (isSubagent) chatTools = filterToolsByGroups(chatTools, toolsAllowed);
@@ -714,7 +739,7 @@ export async function POST(req: Request) {
                   system: systemPrompt,
                   messages,
                   tools: chatTools,
-                  maxTokens: Number(process.env.AGENT_MAX_TOKENS || 2048),
+                  maxTokens,
                   reasoningEffort: selectedReasoningEffort,
                 },
                 (delta) => emitter.push(delta),
@@ -729,7 +754,7 @@ export async function POST(req: Request) {
                   system: systemPrompt,
                   messages,
                   tools: [],
-                  maxTokens: Number(process.env.AGENT_MAX_TOKENS || 2048),
+                  maxTokens,
                   reasoningEffort: selectedReasoningEffort,
                 },
                 (delta) => emitter.push(delta),
@@ -767,6 +792,7 @@ export async function POST(req: Request) {
               needsConfirmation,
               execute: async (use) => {
                 const startedAt = Date.now();
+                if (videoOn && isVideoTool(use.name)) return (await runVideo(use.name, use.input as Record<string, unknown>)).content;
                 const content = sandboxOn && isSandboxTool(use.name)
                   ? await runSandboxTool(use.name, use.input as Record<string, unknown>)
                   : await executeTool(
@@ -906,6 +932,23 @@ export async function POST(req: Request) {
             for (const use of response.toolUses) {
               // Il pannello dei subagenti mostra lo strumento in corso.
               if (isSubagent) send({ type: "tool_start", toolName: use.name, toolInput: use.input });
+              if (videoOn && isVideoTool(use.name)) {
+                const startedAt = Date.now();
+                send({ type: "tool_start", toolName: use.name, toolInput: videoToolInput(use.input) });
+                const result = await runVideo(use.name, use.input as Record<string, unknown>);
+                results.push({ id: use.id, ...result });
+                send({ type: "tool_done", toolName: use.name });
+                tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
+                if (!isEphemeral) {
+                  logAudit("tool_exec", {
+                    tool: use.name,
+                    durationMs: Date.now() - startedAt,
+                    resultBytes: result.content.length,
+                    surface: "chat",
+                  });
+                }
+                continue;
+              }
               // Strumenti della sandbox: girano su Vercel Sandbox, con un loro
               // tetto di comandi al minuto per utente.
               if (sandboxOn && isSandboxTool(use.name)) {

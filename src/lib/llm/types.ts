@@ -40,6 +40,8 @@ export type LLMToolUse = {
 export type LLMToolResult = {
   id: string;
   content: string;
+  /** Immagini che il modello deve guardare (JPEG in base64), es. i fotogrammi di un video. */
+  images?: string[];
 };
 
 export type LLMContentBlock =

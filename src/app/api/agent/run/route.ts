@@ -105,6 +105,22 @@ import {
 } from "@/lib/memory/scope";
 import type { MemoryMessage } from "@/lib/memory/types";
 import { CREATE_MAX_TOKENS, CREATE_MODE_GUIDANCE } from "@/lib/agents/create-mode";
+import {
+  VIDEO_AGENTS,
+  VIDEO_MAX_ITERATIONS,
+  VIDEO_MAX_TOKENS,
+  VIDEO_TOOL_DEFINITIONS,
+  buildVideoContext,
+  isVideoTool,
+  videoRunner,
+  videoToolInput,
+} from "@/lib/agents/video-tools";
+import { sandboxAccess, sandboxEnabled } from "@/lib/sandbox/access";
+import { isValidConversationId } from "@/lib/sandbox/naming";
+import { hasActiveSubscription } from "@/lib/sandbox/subscription";
+
+/** Il render di un video può occupare quasi tutta la risposta. */
+export const maxDuration = 300;
 
 const DEFAULT_MAX_TOKENS = Number(process.env.AGENT_MAX_TOKENS || 4096);
 const DEFAULT_MAX_ITERATIONS = 10;
@@ -148,6 +164,7 @@ function isAnonRateLimited(ip: string): boolean {
  * o quando è presente una chiave xKiro, Anthropic (Claude) altrimenti.
  */
 export async function POST(req: Request) {
+  const requestStartedAt = Date.now();
   const locale = await getLocale();
 
   let body: {
@@ -200,6 +217,8 @@ export async function POST(req: Request) {
     subagents?: boolean;
     /** Questa richiesta È un subagente: copia dello stesso agente, con limiti. */
     subagent?: boolean;
+    /** Conversazione con la sandbox: serve agli agenti che montano video. */
+    sandbox?: { conversationId?: unknown };
   };
   try {
     body = await req.json();
@@ -294,9 +313,27 @@ export async function POST(req: Request) {
   }
   // Modalità Crea solo per chi ha fatto login: gli anonimi restano al budget base.
   const isCreateMode = createMode === true && Boolean(sessionUser);
+  // Video: gli agenti di marketing li montano nella sandbox della chat, con le
+  // stesse regole d'accesso (abbonati attivi o admin, mai in Ghost).
+  const videoChat = body.sandbox?.conversationId;
+  const videoOn =
+    sandboxEnabled() &&
+    Boolean(sessionUser) &&
+    !isSubagent &&
+    VIDEO_AGENTS.includes(agentId) &&
+    isValidConversationId(videoChat) &&
+    sandboxAccess({
+      enabled: true,
+      userId,
+      ephemeral: isEphemeral,
+      demo: false,
+      isAdmin,
+      activeSubscription: await hasActiveSubscription(userId),
+    }).allowed;
   const MAX_TOKENS = Math.max(
     isBeta ? BETA_MAX_TOKENS : DEFAULT_MAX_TOKENS,
     isCreateMode ? CREATE_MAX_TOKENS : 0,
+    videoOn ? VIDEO_MAX_TOKENS : 0,
   );
   // Un subagente ha un tetto suo: i passi del compito, più il giro in cui
   // gli si chiede di chiudere e quello del report (vedi subagent-limits.ts).
@@ -304,7 +341,9 @@ export async function POST(req: Request) {
     ? SUBAGENT_MAX_STEPS + 2
     : isBeta
       ? BETA_MAX_ITERATIONS
-      : DEFAULT_MAX_ITERATIONS;
+      : videoOn
+        ? VIDEO_MAX_ITERATIONS
+        : DEFAULT_MAX_ITERATIONS;
 
   const tenantId = sessionUser?.id ?? undefined;
 
@@ -569,6 +608,7 @@ export async function POST(req: Request) {
   // le liste statiche.
   const mcpCatalog = await loadMcpToolsForTenant(effectiveTenant);
   enabledTools.push(...toLlmTools(mcpCatalog));
+  if (videoOn) enabledTools.push(...Object.values(VIDEO_TOOL_DEFINITIONS));
   if (askUserOn) enabledTools.push(ASK_USER_TOOL);
   // Delega: li esegue la pagina, che avvia run parallele di questa route.
   if (subagentsOn) enabledTools.push(...subagentToolsForAgent());
@@ -654,6 +694,14 @@ export async function POST(req: Request) {
 
       try {
         let conversationMessages = [...initialMessages];
+        const runVideo = videoRunner({
+          userId,
+          conversationId: videoChat as string,
+          messages: initialMessages,
+          emit: send,
+          signal: req.signal,
+          endsAt: requestStartedAt + maxDuration * 1000,
+        });
 
         // Memoria a breve termine: quando la cronologia della conversazione
         // supera la soglia di token, i messaggi più vecchi vengono compressi
@@ -742,6 +790,7 @@ export async function POST(req: Request) {
             needsConfirmation,
             execute: async (use) => {
               const startedAt = Date.now();
+              if (videoOn && isVideoTool(use.name)) return (await runVideo(use.name, use.input as Record<string, unknown>)).content;
               const result = await executeTool(
                 use.name,
                 use.input as Record<string, string>,
@@ -792,6 +841,7 @@ export async function POST(req: Request) {
               (toneBlock ? `\n\n${toneBlock}` : "") +
               (repoContext ? `\n\n${repoContext}` : "") +
               (folderContext ? `\n\n${folderContext}` : "") +
+              (videoOn ? `\n\n${buildVideoContext(true)}` : "") +
               (memoryBlock ? `\n\n${memoryBlock}` : "") +
               (summaryBlock ? `\n\n${summaryBlock}` : "") +
               (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : "") +
@@ -955,9 +1005,24 @@ export async function POST(req: Request) {
               send({
                 type: "tool_start",
                 toolName: use.name,
-                toolInput: use.input,
+                toolInput: isVideoTool(use.name) ? videoToolInput(use.input) : use.input,
               });
               const toolStartedAt = Date.now();
+
+              if (videoOn && isVideoTool(use.name)) {
+                const video = await runVideo(use.name, use.input as Record<string, unknown>);
+                toolCalls++;
+                logAudit("tool_exec", {
+                  userId,
+                  agent: agentId,
+                  tool: use.name,
+                  durationMs: Date.now() - toolStartedAt,
+                  resultBytes: video.content.length,
+                });
+                send({ type: "tool_done", toolName: use.name });
+                toolResults.push({ id: use.id, ...video });
+                continue;
+              }
 
               // Inline connect card: emit immediately so UI can render without waiting
               // for the next LLM turn. Solo per provider supportati: la card punta a

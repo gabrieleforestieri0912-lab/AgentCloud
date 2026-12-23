@@ -1,4 +1,4 @@
-import type { LLMChatParams, LLMMessage, LLMProvider, LLMResponse, LLMTool } from "./types";
+import type { LLMChatParams, LLMMessage, LLMProvider, LLMResponse, LLMTool, LLMToolResult } from "./types";
 import { openAIReasoningEffortFor, withReasoningGuidance } from "./reasoning";
 
 /**
@@ -138,9 +138,17 @@ function llmMessagesToOpenAI(system: string, messages: LLMMessage[]): unknown[] 
         continue;
       } else {
         // user tool results -> role tool
-        const results = m.content as unknown as { id: string; content: string }[];
+        const results = m.content as LLMToolResult[];
         for (const r of results) {
           out.push({ role: "tool", tool_call_id: r.id, content: r.content });
+        }
+        // Un messaggio "tool" qui è solo testo: le immagini seguono come utente.
+        const images = results.flatMap((r) => r.images ?? []);
+        if (images.length) {
+          out.push({
+            role: "user",
+            content: images.map((data) => ({ type: "image_url", image_url: { url: `data:image/jpeg;base64,${data}` } })),
+          });
         }
         continue;
       }

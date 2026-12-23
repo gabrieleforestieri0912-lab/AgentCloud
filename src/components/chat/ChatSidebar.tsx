@@ -388,7 +388,8 @@ export default function ChatSidebar({
  {dict.chat.files.conversationFiles}
  </p>
  <div className="space-y-0.5">
- {conversationFiles.slice(0, 12).map(({ record }) => (
+ {/* Dal più recente: un file aggiornato in più messaggi compare una volta. */}
+ {conversationFiles.filter(({ record }, i, all) => all.findIndex((f) => f.record.slug === record.slug) === i).slice(0, 12).map(({ record }) => (
  <button
  key={record.slug}
  type="button"

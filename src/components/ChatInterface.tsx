@@ -71,6 +71,7 @@ import {
  type ClientToolRequest,
  type LinkedFolder,
 } from "@/lib/local-folders";
+import { withAllVideoVersions } from "@/lib/video/artifact";
 import { buildVisionText, composeUserContent, toFilesMap, toVisionBlocks } from "@/lib/chat-attachments";
 import { diffLines } from "@/lib/chat-diff";
 import { clearSandboxCommands, isSandboxEvent, pushSandboxEvent } from "@/lib/workspace/sandbox-terminal";
@@ -255,7 +256,6 @@ export default function ChatInterface({
  const attachLabels = chatAttachLabels(dict);
  const plusLabels = useMemo(() => chatPlusMenuLabels(dict), [dict]);
  const attachPopupLbl = useMemo(() => chatAttachPopupLabels(dict), [dict]);
- const attach = useChatAttachments();
  // ── Modalità Ghost (chat incognito) ──────────────────────────────────────
  // `isGhostMode` è lo stato globale (volatile) della modalità; la conversazione
  // fantasma è marcata `ephemeral: true` e questa è la fonte di verità per la
@@ -425,7 +425,7 @@ export default function ChatInterface({
  for (const m of c.messages) {
  if (m.role !== "assistant" || !m.files) continue;
  for (const f of m.files) {
- if (!f.versions || f.versions.length === 0 || seen.has(f.slug)) continue;
+ if (!f.versions || f.versions.length === 0 || f.type === "video" || seen.has(f.slug)) continue;
  seen.add(f.slug);
  out.push({
  slug: f.slug,
@@ -1048,6 +1048,7 @@ export default function ChatInterface({
  }
  }
 
+ if (record.type === "video") return [];
  const lines = diffLines(previousContent, currentContent);
  return lines.length > 0 ? [{ slug: record.slug, name: record.name, lines }] : [];
  });
@@ -1056,7 +1057,7 @@ export default function ChatInterface({
  const activePreviewFile = useMemo(() => {
  if (!previewSlug) return null;
  for (const entry of conversationFiles) {
- if (entry.record.slug === previewSlug) return entry.record;
+ if (entry.record.slug === previewSlug) return withAllVideoVersions(entry.record, conversationFiles.map((f) => f.record));
  }
  return null;
  }, [previewSlug, conversationFiles]);
@@ -1167,8 +1168,25 @@ export default function ChatInterface({
  // Sandbox della conversazione (chat web): stato e modifiche, condivisi da
  // pannello di lavoro e barra Riepilogo.
  // Ghost: nessuna sandbox (la chat non deve lasciare tracce, nemmeno file).
- const sandboxConversationId = isAuthenticated && !terminalBridge && !isGhostMode ? activeId : null;
- const sandboxStatus = useSandboxStatus(sandboxConversationId).status;
+ // I video usano la stessa sandbox anche nell'app desktop, dove per il resto
+ // c'è il terminale del computer.
+ const videoConversationId = isAuthenticated && !isGhostMode ? activeId : null;
+ const videoStatus = useSandboxStatus(videoConversationId).status;
+ const sandboxConversationId = terminalBridge ? null : videoConversationId;
+ const sandboxStatus = terminalBridge ? null : videoStatus;
+ const attach = useChatAttachments(
+ videoConversationId && videoStatus?.enabled
+ ? { conversationId: videoConversationId, allowed: videoStatus.allowed, copy: toolsCopy.video }
+ : null,
+ );
+ const saveVideo = desktopFolders()?.saveVideo;
+ const videoFolder =
+ activeLocalFolder && saveVideo
+ ? {
+ name: activeLocalFolder.name,
+ save: (fileName: string, data: ArrayBuffer) => saveVideo(activeLocalFolder.id, fileName, data),
+ }
+ : null;
  const sandboxChangesData = useSandboxChanges(sandboxConversationId, Boolean(sandboxStatus?.allowed));
  const workspaceSandbox = useMemo(
  () => ({ status: sandboxStatus, changes: sandboxChangesData.changes, changesState: sandboxChangesData.state }),
@@ -3131,7 +3149,8 @@ export default function ChatInterface({
  // i 100k caratteri si tronca con avviso (vedi artifact-edits).
  for (const { record } of conversationFiles) {
  const last = record.versions[record.versions.length - 1];
- if (!last || filesMap[record.slug] !== undefined) continue;
+ // Un video non è testo da riscrivere: si corregge con i suoi strumenti.
+ if (!last || record.type === "video" || filesMap[record.slug] !== undefined) continue;
  const text =
  last.content.length > 100_000
  ? last.content.slice(0, 100_000) + "\n\n[...contenuto troncato a 100.000 caratteri per il contesto: chiedi all'utente la sezione da modificare o usa rewrite_artifact.]"
@@ -3622,8 +3641,8 @@ export default function ChatInterface({
  browser: desktopBrowser() !== null,
  terminal: desktopTerminal() !== null,
  subagents: isAuthenticated,
- // Sandbox della conversazione (solo web: sul desktop c'è il terminale del PC).
- sandbox: isAuthenticated && desktopTerminal() === null ? { conversationId: convId } : undefined,
+ // Sandbox della conversazione: sul desktop il server la usa solo per i video.
+ sandbox: isAuthenticated ? { conversationId: convId } : undefined,
  localMcpTools: localMcpTools?.length ? localMcpTools : undefined,
  projectInstructions: projectInstructions || undefined,
  webSearch: webSearchEnabled,
@@ -3648,6 +3667,8 @@ export default function ChatInterface({
  browser: desktopBrowser() !== null,
  webSearch: webSearchEnabled,
  reasoningEffort,
+ // Dove gli agenti di marketing montano i video.
+ sandbox: isAuthenticated ? { conversationId: convId } : undefined,
  // Un solo agente: può fare domande con la card (con più agenti no)
  // e delegare a subagenti, copie di sé.
  askUser: true,
@@ -3674,6 +3695,7 @@ export default function ChatInterface({
  browser: desktopBrowser() !== null,
  webSearch: webSearchEnabled,
  reasoningEffort,
+ sandbox: isAuthenticated ? { conversationId: convId } : undefined,
  },
  sendIsEphemeral,
  ),
@@ -3769,7 +3791,7 @@ export default function ChatInterface({
 
  async function handleSend() {
  const text = input.trim();
- if ((!text && attach.attachments.length === 0) || !activeId) return;
+ if ((!text && attach.attachments.length === 0) || !activeId || attach.uploading) return;
  // Il messaggio viene SEMPRE consumato dall'input: se la chat sta già
  // generando va in coda (bolla subito visibile, invio appena la risposta in
  // corso finisce) invece di sparire silenziosamente. Il bottone invio è
@@ -3824,7 +3846,7 @@ export default function ChatInterface({
  disclaimer sotto la casella. Stesso blocco in chat vuota, progetto e thread. */
  const renderChatInput = () => {
  const canSend =
- (input.trim().length > 0 || attach.attachments.length > 0) && !isTyping && !!activeId;
+ (input.trim().length > 0 || attach.attachments.length > 0) && !attach.uploading && !isTyping && !!activeId;
  return (
  <ChatComposer
   automationLabels={toolsCopy.automation}
@@ -3853,6 +3875,7 @@ export default function ChatInterface({
   addAgentToChat={addAgentToChat}
   addToProject={addToProject}
   attach={attach}
+  videoCopy={toolsCopy.video}
   attachLabels={attachLabels}
   attachPopupLbl={attachPopupLbl}
   attachRecentFiles={attachRecentFiles}
@@ -4751,6 +4774,7 @@ export default function ChatInterface({
  onSaveToIntegration={saveFileToIntegration}
  onRestore={handleRestoreFile}
  onEdit={handleEditFile}
+ videoFolder={videoFolder}
  />
  )}
  </AnimatePresence>

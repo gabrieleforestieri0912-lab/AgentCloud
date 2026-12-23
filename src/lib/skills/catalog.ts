@@ -2744,6 +2744,153 @@ const NETWORK_MARKETING: SkillPlugin = {
   ],
 };
 
+/* ------------------------------------------------------------------ *
+ * 7.15 Video
+ * ------------------------------------------------------------------ */
+export const VIDEO: SkillPlugin = {
+  slug: "video",
+  name: "Video",
+  tagline: "Crea e monta video per i social, in chat",
+  description: "Suite video: Reel e TikTok, annunci di prodotto, sottotitoli animati e montaggio di clip. L'agente usa le foto, i video e la musica che carichi e consegna un MP4 pronto da pubblicare.",
+  category: "marketing",
+  icon: "clapperboard",
+  priceTier: "included",
+  version: "1.0.0",
+  changelog: [
+    {
+      version: "1.0.0",
+      date: "2026-12-23",
+      changes: [
+        "Prima versione: Reel e TikTok, video prodotto, sottotitoli animati e montaggio di clip.",
+        "Richiede un abbonamento attivo. Non genera filmati, voci o musica: lavora sul materiale caricato e sulla grafica animata.",
+      ],
+    },
+  ],
+  skills: [
+    {
+      slug: "video-reel-tiktok",
+      name: "Reel e TikTok",
+      description:
+        "Crea un video verticale breve per Instagram Reels, TikTok, storie o YouTube Shorts con titoli animati, foto e musica. Usare quando l'utente chiede un Reel, un TikTok, una storia o un video per i social.",
+      risk: "low",
+      permissions: ["create:content"],
+      whenNot: [
+        "L'utente vuole solo il copione o la caption (usa Generazione Caption)",
+        "L'utente vuole un filmato realistico generato da zero: spiega che non è disponibile e proponi grafica animata o le sue foto",
+      ],
+      procedure: [
+        "Scegli UN messaggio e il pubblico; se mancano, deducili dalla richiesta e dichiarali",
+        "Guarda foto e clip caricate prima di scrivere la scena: prendi da lì colori e punti forti",
+        "Scrivi il gancio (massimo 7 parole): un problema, una domanda, un risultato o un contrasto",
+        "Struttura: gancio 1,5-2,5 s, 3-5 scene da 1,5-3 s con un'idea ciascuna, chiusura con un'azione chiara",
+        "Formato 9:16, durata 12-25 secondi se l'utente non dice altro",
+        "Dai movimento a ogni scena: zoom lento sulle foto, parole in sequenza, transizioni diverse solo quando cambia argomento",
+        "Guarda i fotogrammi di ogni scena, correggi, poi consegna",
+        "Proponi una caption con hashtag solo se l'utente non ce l'ha già",
+      ],
+      rules: [
+        "Il gancio è leggibile nel primo mezzo secondo e non è un saluto né il logo",
+        "Testi e logo dentro l'area sicura: i pulsanti delle app coprono fondo e lato destro",
+        "Massimo 2 font e 3 colori in tutto il video",
+        "Mai numeri, recensioni o promesse che l'utente non ha dato",
+      ],
+      output: "Video MP4 verticale pronto da pubblicare + una riga su cosa si può cambiare",
+      example: "Fammi un Reel di 15 secondi con queste foto per il lancio di sabato",
+    },
+    {
+      slug: "video-product-ad",
+      name: "Video Prodotto o Annuncio",
+      description:
+        "Crea un video pubblicitario di un prodotto, un servizio o un'offerta con foto, prezzo e invito all'azione. Usare per annunci, promozioni, lanci e schede prodotto.",
+      risk: "low",
+      permissions: ["create:content"],
+      whenNot: [
+        "Mancano nome del prodotto e offerta: chiedili in una sola domanda",
+        "L'utente vuole pubblicare la campagna: prepara il video, la pubblicazione resta a lui",
+      ],
+      procedure: [
+        "Raccogli nome, beneficio principale, prezzo o offerta, scadenza e link; usa solo dati confermati",
+        "Guarda le foto: scegli la migliore per l'apertura e tieni il prodotto intero e nitido",
+        "Struttura: problema o desiderio, prodotto in primo piano, 2-3 benefici concreti, prova reale se esiste, offerta con azione",
+        "Un beneficio per scena, scritto come risultato per chi compra e non come caratteristica",
+        "Formato in base all'uso: 9:16 per Reel e TikTok, 4:5 o 1:1 per il feed, 16:9 per sito e YouTube",
+        "Tieni prezzo e azione a schermo almeno 2 secondi",
+        "Guarda i fotogrammi, controlla prezzo e nome lettera per lettera, poi consegna",
+      ],
+      rules: [
+        "Prezzi, sconti e scadenze identici a quelli forniti: se mancano, non compaiono",
+        "Nessuna scarsità finta (ultimi pezzi, solo oggi) se l'utente non l'ha confermata",
+        "Nessuna recensione o certificazione inventata",
+        "Il prodotto si vede entro i primi 3 secondi",
+      ],
+      output: "Video MP4 nel formato richiesto + elenco dei dati usati da ricontrollare",
+      example: "Crea un annuncio per le candele al sandalo, 24 euro, spedizione gratis fino a domenica",
+    },
+    {
+      slug: "video-captions",
+      name: "Sottotitoli Animati",
+      description:
+        "Aggiunge sottotitoli animati parola per parola a un video parlato, dalla trascrizione automatica o da un testo. Usare quando l'utente chiede sottotitoli, trascrizione di un video o didascalie parlate.",
+      risk: "low",
+      permissions: ["create:content"],
+      whenNot: [
+        "Il video non ha parlato: proponi titoli animati",
+        "L'utente vuole la traduzione a voce: non è disponibile, proponi sottotitoli tradotti",
+      ],
+      procedure: [
+        "Guarda il video: posizione del volto, scritte già presenti, formato",
+        "Trascrivi nella lingua parlata; se l'utente ha dato un testo o un .srt usa quello",
+        "Correggi nomi propri, marchi e numeri; chiedi solo se un nome resta dubbio",
+        "Blocchi da 2-4 parole nei video verticali, fino a 7 in quelli orizzontali",
+        "Metti i sottotitoli sotto il volto e sopra i pulsanti dell'app, con contorno o riquadro per il contrasto",
+        "Mantieni l'audio originale e la durata del video",
+        "Guarda almeno 5 fotogrammi in punti diversi e controlla che nulla copra il volto",
+      ],
+      rules: [
+        "Il testo riporta quello che viene detto: niente riassunti",
+        "Una sola parola evidenziata alla volta, con un colore leggibile sul video",
+        "Per una traduzione, tieni gli stessi tempi e dichiara che è tradotta",
+      ],
+      output: "Video MP4 con sottotitoli incorporati + parole dubbie da verificare",
+      example: "Metti i sottotitoli a questo video, stile TikTok",
+    },
+    {
+      slug: "video-clip-edit",
+      name: "Montaggio di Clip",
+      description:
+        "Monta i video caricati: taglia pause e parti inutili, unisce clip, cambia formato e velocità, aggiunge musica, logo e titoli. Usare quando l'utente carica filmati e chiede di tagliare, accorciare, unire o mettere in verticale.",
+      risk: "low",
+      permissions: ["create:content"],
+      whenNot: [
+        "Non è stato caricato nessun filmato: chiedi di aggiungerlo dal +",
+        "L'utente chiede di togliere una persona o cambiare la scena: non è disponibile",
+      ],
+      procedure: [
+        "Guarda tutte le clip e segna cosa si vede e quando",
+        "Se c'è parlato, trascrivi: serve per tagliare pause, ripetizioni ed errori sui punti giusti",
+        "Decidi l'ordine: apri con il momento più forte, anche se nel girato arriva dopo",
+        "Taglia sul senso della frase e lascia un respiro di circa un decimo di secondo",
+        "Da orizzontale a verticale: ritaglia sul soggetto, o usa lo sfondo sfocato se si perde qualcosa",
+        "Musica sotto la voce bassa, con sfumata finale; logo piccolo e fermo",
+        "Guarda i fotogrammi vicino a ogni taglio, poi consegna e di' quanto è stato tolto",
+      ],
+      rules: [
+        "Mai cambiare il senso di quello che una persona dice con i tagli",
+        "L'audio resta agganciato alle immagini dopo ogni taglio",
+        "Usa solo musica caricata dall'utente e ricordagli che servono i diritti",
+        "I file originali non si toccano: si crea sempre una nuova versione",
+      ],
+      output: "Video MP4 montato + durata prima e dopo + cosa è stato tagliato",
+      example: "Taglia le pause, mettilo in verticale e aggiungi il logo",
+    },
+  ],
+  agents: [
+    { slug: "social-media-agent", fit: "primary", rationale: "Social Media crea Reel, storie e video per i canali" },
+    { slug: "seo-agent", fit: "secondary", rationale: "SEO Content trasforma articoli e guide in video brevi" },
+  ],
+  integrations: [],
+};
+
 /** Catalogo completo dei plugin ufficiali. */
 export const SKILL_PLUGINS: SkillPlugin[] = [
   ECOMMERCE,
@@ -2760,6 +2907,7 @@ export const SKILL_PLUGINS: SkillPlugin[] = [
   RESEARCH,
   PROJECTS,
   NETWORK_MARKETING,
+  VIDEO,
 ];
 
 /** Tutte le skill del catalogo, con il plugin di appartenenza. */

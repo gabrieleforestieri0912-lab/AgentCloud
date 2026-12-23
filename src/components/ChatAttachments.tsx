@@ -12,13 +12,26 @@
  * - `DropHint`: overlay "Rilascia qui..." mostrato durante il trascinamento.
  */
 import { useCallback, useRef, useState } from "react";
-import { Plus, FileText, X } from "lucide-react";
+import { AlertTriangle, Clapperboard, Plus, FileText, X } from "lucide-react";
 import {
  CHAT_ATTACH_ACCEPT,
+ CHAT_ATTACH_MAX_FILES,
  type ChatAttachment,
  readDroppedFiles,
  revokeAttachmentPreview,
 } from "@/lib/chat-attachments";
+import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
+import { t as fill } from "@/lib/i18n/interpolate";
+import { MEDIA_ACCEPT, MEDIA_MAX_BYTES, mediaType, uploadPath } from "@/lib/sandbox/media-types";
+import { MediaError, uploadMedia } from "@/lib/workspace/media-client";
+
+/** Video e audio: solo nelle chat che hanno lo studio video. */
+export type MediaUploads = {
+ conversationId: string;
+ /** false: la funzione c'è ma serve un abbonamento. */
+ allowed: boolean;
+ copy: ChatToolsCopy["video"];
+};
 
 export type Labels = {
  attachAria: string;
@@ -29,7 +42,10 @@ export type Labels = {
  unsupportedFile: (name: string) => string;
 };
 
-export function useChatAttachments() {
+export function useChatAttachments(media?: MediaUploads | null) {
+ // Caricamenti in corso per id: da 0 a 1; `null` se non è riuscito.
+ const [uploads, setUploads] = useState<Record<string, number | null>>({});
+ const uploadStops = useRef(new Map<string, AbortController>());
  const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
  const [dragOver, setDragOver] = useState(false);
  const [notice, setNotice] = useState<string | null>(null);
@@ -38,8 +54,46 @@ export function useChatAttachments() {
  // eslint-disable-next-line react-hooks/refs
  attachmentsRef.current = attachments;
 
- const addFiles = useCallback(async (list: FileList | File[] | null, labels: Labels) => {
- if (!list || list.length === 0) return;
+ /** Avvia il caricamento dei video e degli audio; torna l'avviso da mostrare. */
+ const addMedia = (files: File[], { conversationId, allowed, copy }: MediaUploads, labels: Labels): string | null => {
+ if (!allowed) return copy.needsPlan;
+ let warning: string | null = null;
+ for (const file of files) {
+ if (attachmentsRef.current.length >= CHAT_ATTACH_MAX_FILES) return labels.tooManyFiles;
+ if (file.size > MEDIA_MAX_BYTES || file.size === 0) {
+ warning = file.size ? fill(copy.tooLarge, { name: file.name }) : labels.unsupportedFile(file.name);
+ continue;
+ }
+ const id = crypto.randomUUID().slice(0, 8);
+ const stop = new AbortController();
+ uploadStops.current.set(id, stop);
+ attachmentsRef.current = [
+ ...attachmentsRef.current,
+ {
+ id,
+ name: file.name,
+ kind: "file",
+ mime: mediaType(file.name) as string,
+ size: file.size,
+ content: `[${mediaType(file.name)?.split("/")[0]} file "${file.name.replace(/["\n]/g, "")}" saved as ${uploadPath(file.name, id)}: only the video_* tools can open it, start with video_open]`,
+ },
+ ];
+ setAttachments(attachmentsRef.current);
+ setUploads((u) => ({ ...u, [id]: 0 }));
+ uploadMedia(conversationId, id, file, (n) => setUploads((u) => ({ ...u, [id]: n })), stop.signal).catch((e) => {
+ if (stop.signal.aborted) return;
+ setUploads((u) => ({ ...u, [id]: null }));
+ const code = e instanceof MediaError ? e.code : "failed";
+ setNotice(code === "limit" || code === "busy" ? copy.errors[code] : code === "plan" ? copy.needsPlan : `${copy.uploadFailed}: ${file.name}`);
+ });
+ }
+ return warning;
+ };
+
+ const addFiles = async (all: FileList | File[] | null, labels: Labels) => {
+ if (!all || all.length === 0) return;
+ const clips = media ? Array.from(all).filter((f) => mediaType(f.name)) : [];
+ const list = clips.length ? Array.from(all).filter((f) => !mediaType(f.name)) : all;
  const { attachments: next, errors } = await readDroppedFiles(
  list,
  attachmentsRef.current.length,
@@ -64,11 +118,14 @@ export function useChatAttachments() {
  attachmentsRef.current = [...attachmentsRef.current, ...next];
  setAttachments(attachmentsRef.current);
  }
- }, []);
+ const warning = media && clips.length ? addMedia(clips, media, labels) : null;
+ if (warning) setNotice(warning);
+ };
 
  const remove = useCallback((id: string) => {
  const item = attachmentsRef.current.find((a) => a.id === id);
  if (item) revokeAttachmentPreview(item);
+ uploadStops.current.get(id)?.abort();
  attachmentsRef.current = attachmentsRef.current.filter((a) => a.id !== id);
  setAttachments(attachmentsRef.current);
  }, []);
@@ -151,6 +208,10 @@ export function useChatAttachments() {
 
  return {
  attachments,
+ uploads,
+ /** Finché un file non è arrivato il messaggio non parte. */
+ uploading: attachments.some((a) => a.id in uploads && uploads[a.id] !== 1),
+ accept: media ? `${CHAT_ATTACH_ACCEPT},${MEDIA_ACCEPT}` : CHAT_ATTACH_ACCEPT,
  dragOver,
  notice,
  addFiles,
@@ -206,11 +267,16 @@ export function AttachPlusButton({
 
 export function AttachmentChips({
  items,
+ uploads,
+ uploadCopy,
  onRemove,
  removeLabel,
  imageAlt,
 }: {
  items: ChatAttachment[];
+ /** Avanzamento di video e audio (vedi `useChatAttachments`). */
+ uploads?: Record<string, number | null>;
+ uploadCopy?: ChatToolsCopy["video"];
  onRemove: (id: string) => void;
  removeLabel: (name: string) => string;
  imageAlt: string;
@@ -233,10 +299,23 @@ export function AttachmentChips({
  />
  ) : (
  <span className="flex h-8 w-8 items-center justify-center rounded-lg surface-sunken text-brand-400 shrink-0">
+ {uploads?.[item.id] === null ? (
+ <AlertTriangle size={14} className="text-amber-400" />
+ ) : mediaType(item.name) ? (
+ <Clapperboard size={14} />
+ ) : (
  <FileText size={14} />
+ )}
  </span>
  )}
- <span className="truncate">{item.name}</span>
+ <span className="min-w-0">
+ <span className="block truncate">{item.name}</span>
+ {uploadCopy && uploads && item.id in uploads && uploads[item.id] !== 1 && (
+ <span className={`block text-[10px] tabular-nums ${uploads[item.id] === null ? "text-amber-400" : "text-[var(--ink-faint)]"}`}>
+ {uploads[item.id] === null ? uploadCopy.uploadFailed : fill(uploadCopy.uploading, { n: Math.round((uploads[item.id] ?? 0) * 100) })}
+ </span>
+ )}
+ </span>
  <button
  type="button"
  onClick={() => onRemove(item.id)}

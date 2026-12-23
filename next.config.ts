@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
+  // Il motore video è letto da disco e copiato nella sandbox: nessun import lo
+  // collega alle route, quindi va incluso a mano.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./src/lib/video/kit/**/*"],
+    "/api/agent/run": ["./src/lib/video/kit/**/*"],
+  },
   // Adozione sicura dei default durante gli upgrade guidati di Next.js
   // (impostato dal flusso `next upgrade --agent=security`).
   experimental: {

@@ -13,6 +13,7 @@ sottotitoli" e ricevere un video pronto, come Claude Code fa con il codice.
 - **Caricamento:** dal "+" anche video e audio, fino a 200 MB l'uno. Le foto allegate si possono usare nel video.
 - **Operazioni:** tagliare, unire, cambiare formato (9:16, 1:1, 4:5, 16:9), velocità, testi, sottotitoli, logo, transizioni, musica caricata dall'utente, volume.
 - **Risultato:** il video si guarda e si scarica in chat. Si corregge scrivendo; ogni versione resta.
+- **Artefatto:** il video è un artefatto della chat (richiesta dell'utente durante il lavoro): card, pannello, versioni, elenco dei file. Se la chat è collegata a una cartella del computer si salva lì con un pulsante, dall'app desktop 0.6.
 - **Quattro skill:** Reel e TikTok, video prodotto o annuncio, sottotitoli animati, montaggio di clip. Attive su Social Media, SEO Content e sull'assistente.
 - **Controllo qualità:** l'agente guarda alcuni fotogrammi e corregge prima di consegnare.
 - **Accesso:** abbonati attivi e admin, come la sandbox. Massimo 3 minuti, 1080p.

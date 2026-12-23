@@ -16,6 +16,7 @@
 import {
  BarChart3,
  CalendarDays,
+ Clapperboard,
  FileText,
  ListChecks,
  Mail,
@@ -66,6 +67,7 @@ const ICONS: Record<string, LucideIcon> = {
  "file-text": FileText,
  search: Search,
  "list-checks": ListChecks,
+ clapperboard: Clapperboard,
  package: Package,
 };
 

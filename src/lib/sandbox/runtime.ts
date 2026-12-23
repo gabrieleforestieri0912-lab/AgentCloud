@@ -50,7 +50,7 @@ const BACKGROUND_WARMUP_MS = 3_000;
 export const MODEL_TAIL_CHARS = 8_000;
 const DAILY_STARTS = 20;
 
-const GITIGNORE = ["node_modules/", ".venv/", "__pycache__/", "dist/", ".next/", "build/", ""].join("\n");
+const GITIGNORE = ["node_modules/", ".venv/", "__pycache__/", "dist/", ".next/", "build/", ".video/", "uploads/", "videos/", ""].join("\n");
 
 function isNotFound(e: unknown): boolean {
   return e instanceof APIError && (e as { response?: { status?: number } }).response?.status === 404;
@@ -76,13 +76,13 @@ async function keepAlive(sb: Sandbox): Promise<void> {
   await sb.extendTimeout(missing).catch(() => {});
 }
 
-function quote(s: string): string {
+export function quote(s: string): string {
   return `'${s.replace(/'/g, `'\\''`)}'`;
 }
 
 /** Comando breve interno (git, ls, cat): stdout come stringa. */
-async function shell(sb: Sandbox, script: string): Promise<{ exitCode: number; stdout: string }> {
-  const done = await sb.runCommand({ cmd: "bash", args: ["-lc", script], cwd: WORKSPACE_DIR, timeoutMs: 30_000 });
+export async function shell(sb: Sandbox, script: string, timeoutMs = 30_000): Promise<{ exitCode: number; stdout: string }> {
+  const done = await sb.runCommand({ cmd: "bash", args: ["-lc", script], cwd: WORKSPACE_DIR, timeoutMs });
   return { exitCode: done.exitCode, stdout: await done.stdout() };
 }
 
@@ -356,7 +356,7 @@ export async function listFiles(sb: Sandbox, dir: string): Promise<SandboxEntry[
   const abs = resolveWorkspacePath(dir);
   const { stdout } = await shell(
     sb,
-    `find ${quote(abs)} -mindepth 1 -maxdepth 1 -not -name .git -not -name node_modules -printf '%y\\t%s\\t%f\\n' 2>/dev/null | head -n 500`,
+    `find ${quote(abs)} -mindepth 1 -maxdepth 1 -not -name .git -not -name node_modules -not -name .video -printf '%y\\t%s\\t%f\\n' 2>/dev/null | head -n 500`,
   );
   return stdout
     .split("\n")

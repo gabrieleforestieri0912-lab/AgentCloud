@@ -159,6 +159,7 @@ variabili che non devono mai essere esposte al client.
 | `XT_MODEL` / `XKIRO_MODEL` | no | sì | Modello del gateway (default `gpt-4o-mini`, formato `vendor/model`) |
 | `AGENT_LLM_MODEL` | no | sì | Modello Claude quando non è specificato per richiesta (default `claude-sonnet-5`) |
 | `AGENT_MAX_TOKENS` | no | sì | `max_tokens` per chiamata LLM (default `4096`) |
+| `AGENT_SANDBOX` | no | sì | `on` accende la sandbox della chat e i video (Vercel Sandbox, a consumo). Assente: spente |
 | `AGENT_ANON_RATE_LIMIT` | no | sì | Richieste/minuto per IP sui preview anonimi (default `30`) |
 | `AGENTCLOUD_VERTICAL` | no | sì | Verticale del marketplace e dei tool: `shopify` \| `services` \| `full` (default `shopify`) |
 | `PERPLEXITY_API_KEY` | no | sì | `web_search`/`scrape_page` nei run in background |

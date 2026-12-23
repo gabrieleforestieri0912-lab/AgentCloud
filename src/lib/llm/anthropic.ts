@@ -12,6 +12,7 @@ import type {
   LLMProvider,
   LLMResponse,
   LLMTool,
+  LLMToolResult,
 } from "./types";
 import {
  anthropicEffortFor,
@@ -111,11 +112,19 @@ function normalizeMessages(messages: LLMMessage[]): MessageParam[] {
     }
 
     // User tool results → tool_result blocks.
-    const results = message.content as { id: string; content: string }[];
+    const results = message.content as LLMToolResult[];
     const content: ContentBlockParam[] = results.map((r) => ({
       type: "tool_result",
       tool_use_id: r.id,
-      content: r.content,
+      content: r.images?.length
+        ? [
+            { type: "text" as const, text: r.content },
+            ...r.images.map((data) => ({
+              type: "image" as const,
+              source: { type: "base64" as const, media_type: "image/jpeg" as const, data },
+            })),
+          ]
+        : r.content,
     }));
     return { role: "user", content };
   });

@@ -24,10 +24,12 @@ import {
  X,
  WrapText,
 } from "lucide-react";
+import VideoView, { type VideoFolder } from "./chat/VideoView";
 import MarkdownText from "./MarkdownText";
 import { useLanguage } from "./LanguageProvider";
 import { INTEGRATIONS } from "@/lib/integrations";
 import { copyToClipboard, downloadTextFile } from "@/lib/chat-files-client";
+import { parseVideoArtifact, videoDetails } from "@/lib/video/artifact";
 import {
  compareCells,
  countLines,
@@ -62,6 +64,7 @@ const PREVIEW_TABS: Record<ChatFileType, { preview: boolean }> = {
  csv: { preview: true },
  svg: { preview: true },
  mermaid: { preview: true },
+ video: { preview: false },
  text: { preview: false },
 };
 
@@ -319,6 +322,8 @@ export interface PreviewPanelProps {
  onRestore?: (record: ChatFileRecord, version: number) => void;
  /** Salva una modifica dell'utente come nuova versione (created_by=user). */
  onEdit?: (record: ChatFileRecord, content: string) => void;
+ /** Cartella collegata dove salvare i video (app desktop). */
+ videoFolder?: VideoFolder | null;
  /**
  * Contatore che cambia solo su restore/edit dell'utente: il pannello torna
  * all'ultima versione. Le nuove versioni da streaming NON lo toccano (il
@@ -335,6 +340,7 @@ export default function PreviewPanel({
  onSaveToIntegration,
  onRestore,
  onEdit,
+ videoFolder,
  epoch = 0,
 }: PreviewPanelProps) {
  const { dict } = useLanguage();
@@ -480,10 +486,16 @@ export default function PreviewPanel({
  csv: "CSV",
  svg: "SVG",
  mermaid: "MMD",
+ video: "MP4",
  text: "TXT",
  };
 
+ const isVideo = record.type === "video";
+ const video = isVideo ? parseVideoArtifact(content) : null;
+
  const renderBody = (): ReactNode => {
+ // `key`: ogni versione è un file diverso, il lettore riparte da capo.
+ if (video) return <VideoView key={video.path} video={video} folder={videoFolder} />;
  if (!content.trim()) {
  return <p className="p-4 text-sm text-[var(--ink-faint)]">{labels.empty}</p>;
  }
@@ -531,11 +543,12 @@ export default function PreviewPanel({
  exit={reduceMotion ? { opacity: 0 } : { x: 40, opacity: 0 }}
  transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
  style={{ width: `${effectiveWidth}px` }}
+ // Sul telefono copre tutta la pagina: la larghezza in linea vale solo da lg in su.
  // z-20: l'overlay in alto a destra della chat (share + dashboard) è
  // `inset-x-0 z-10` e coprirebbe i pulsanti di questo pannello; inoltre su
  // desktop il pannello scende sotto la barra della chat (lg:mt-14) così
  // l'intestazione non si confonde con i pulsanti in alto.
- className="relative z-sticky flex w-full shrink-0 flex-col border-s border-line surface-base max-lg:h-full max-lg:w-full max-lg:border-l-0 lg:mt-14"
+ className="relative z-sticky flex w-full shrink-0 flex-col border-s border-line surface-base max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:w-full! max-lg:border-s-0 lg:mt-14"
  >
  {/* Maniglia di ridimensionamento (solo desktop). */}
  <div
@@ -569,7 +582,7 @@ export default function PreviewPanel({
  <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-[var(--ink-faint)]">
  <span className="truncate">{record.name}</span>
  <span aria-hidden="true">·</span>
- <span>{fill(labels.lines, { n: countLines(content) })}</span>
+ <span>{video ? videoDetails(video) : fill(labels.lines, { n: countLines(content) })}</span>
  <span aria-hidden="true">·</span>
  <span className="rounded surface-tint px-1 py-0.5 font-mono text-[10px]">{typeLabel[record.type]}</span>
  </p>
@@ -598,6 +611,9 @@ export default function PreviewPanel({
  </label>
  )}
 
+ {/* Un video ha i suoi pulsanti sotto il lettore. */}
+ {!isVideo && (
+ <>
  <button
  type="button"
  onClick={() => void copy()}
@@ -715,6 +731,8 @@ export default function PreviewPanel({
  </>
  )}
  </div>
+ </>
+ )}
 
  <button
  type="button"

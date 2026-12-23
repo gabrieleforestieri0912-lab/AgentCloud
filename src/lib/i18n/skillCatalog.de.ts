@@ -1867,4 +1867,131 @@ export const SKILL_LOCALIZATIONS_DE: Record<string, PluginLocalization> = {
       },
     },
   },
+  video: {
+    name: "Video",
+    tagline: "Social-Videos im Chat erstellen und schneiden",
+    description: "Video-Suite: Reels und TikToks, Produktanzeigen, animierte Untertitel und Clip-Schnitt. Der Agent nutzt deine hochgeladenen Fotos, Videos und Musik und liefert ein fertiges MP4.",
+    category: "Marketing",
+    agents: {
+      "social-media-agent": "Social Media erstellt Reels, Stories und Videos für die Kanäle",
+      "seo-agent": "SEO Content macht aus Artikeln und Anleitungen kurze Videos",
+    },
+    integrations: {},
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-23",
+        changes: [
+          "Erste Version: Reels und TikToks, Produktvideos, animierte Untertitel und Clip-Schnitt.",
+          "Erfordert ein aktives Abo. Es werden keine Filmaufnahmen, Stimmen oder Musik generiert: gearbeitet wird mit deinem Material und animierter Grafik.",
+        ],
+      },
+    ],
+    skills: {
+      "video-reel-tiktok": {
+        name: "Reels und TikTok",
+        description:
+          "Erstellt ein kurzes Hochformat-Video für Instagram Reels, TikTok, Stories oder YouTube Shorts mit animierten Titeln, Fotos und Musik. Verwenden, wenn ein Reel, ein TikTok, eine Story oder ein Social-Video gewünscht wird.",
+        whenNot: [
+          "Es wird nur das Skript oder die Caption gewünscht (Caption-Erstellung verwenden)",
+          "Es werden realistische, neu generierte Aufnahmen gewünscht: erklären, dass das nicht verfügbar ist, und animierte Grafik oder eigene Fotos anbieten",
+        ],
+        procedure: [
+          "EINE Botschaft und die Zielgruppe wählen; fehlen sie, aus der Anfrage ableiten und nennen",
+          "Hochgeladene Fotos und Clips ansehen, bevor die Szene geschrieben wird: Farben und Stärken daraus übernehmen",
+          "Den Hook schreiben (höchstens 7 Wörter): ein Problem, eine Frage, ein Ergebnis oder ein Kontrast",
+          "Aufbau: Hook 1,5-2,5 s, 3-5 Szenen von 1,5-3 s mit je einer Idee, Abschluss mit einer klaren Handlung",
+          "Format 9:16, 12-25 Sekunden, wenn nichts anderes gesagt wird",
+          "Jede Szene bewegt sich: langsamer Zoom auf Fotos, Wörter nacheinander, andere Übergänge nur beim Themenwechsel",
+          "Die Einzelbilder jeder Szene ansehen, korrigieren, dann liefern",
+          "Eine Caption mit Hashtags nur anbieten, wenn noch keine vorhanden ist",
+        ],
+        rules: [
+          "Der Hook ist in einer halben Sekunde lesbar und weder Begrüßung noch Logo",
+          "Texte und Logo im sicheren Bereich: App-Buttons verdecken den unteren und rechten Rand",
+          "Höchstens 2 Schriften und 3 Farben im ganzen Video",
+          "Niemals Zahlen, Bewertungen oder Versprechen, die nicht genannt wurden",
+        ],
+        output: "Fertiges MP4 im Hochformat + eine Zeile, was sich ändern lässt",
+        example: "Mach mir ein 15-Sekunden-Reel mit diesen Fotos für den Launch am Samstag",
+      },
+      "video-product-ad": {
+        name: "Produktvideo oder Anzeige",
+        description:
+          "Erstellt ein Werbevideo für ein Produkt, eine Dienstleistung oder ein Angebot mit Fotos, Preis und Handlungsaufforderung. Verwenden für Anzeigen, Aktionen, Launches und Produktseiten.",
+        whenNot: [
+          "Produktname und Angebot fehlen: in einer einzigen Frage erfragen",
+          "Die Kampagne soll veröffentlicht werden: das Video vorbereiten, die Veröffentlichung bleibt beim Nutzer",
+        ],
+        procedure: [
+          "Name, Hauptnutzen, Preis oder Angebot, Frist und Link sammeln; nur bestätigte Daten verwenden",
+          "Fotos ansehen: das beste für den Einstieg wählen, Produkt vollständig und scharf zeigen",
+          "Aufbau: Problem oder Wunsch, Produkt in Nahaufnahme, 2-3 konkrete Vorteile, echter Beleg falls vorhanden, Angebot mit Handlung",
+          "Ein Vorteil pro Szene, als Ergebnis für Käufer formuliert und nicht als Eigenschaft",
+          "Format nach Einsatz: 9:16 für Reels und TikTok, 4:5 oder 1:1 für den Feed, 16:9 für Website und YouTube",
+          "Preis und Handlung mindestens 2 Sekunden zeigen",
+          "Einzelbilder ansehen, Preis und Name Buchstabe für Buchstabe prüfen, dann liefern",
+        ],
+        rules: [
+          "Preise, Rabatte und Fristen genau wie angegeben: fehlen sie, erscheinen sie nicht",
+          "Keine falsche Verknappung (letzte Stücke, nur heute) ohne Bestätigung",
+          "Keine erfundenen Bewertungen oder Zertifikate",
+          "Das Produkt ist in den ersten 3 Sekunden zu sehen",
+        ],
+        output: "MP4 im gewünschten Format + Liste der verwendeten Daten zum Gegenprüfen",
+        example: "Erstelle eine Anzeige für die Sandelholzkerzen, 24 Euro, kostenloser Versand bis Sonntag",
+      },
+      "video-captions": {
+        name: "Animierte Untertitel",
+        description:
+          "Fügt einem gesprochenen Video animierte Untertitel Wort für Wort hinzu, aus automatischer Transkription oder einem Text. Verwenden, wenn Untertitel oder die Transkription eines Videos gewünscht werden.",
+        whenNot: [
+          "Das Video enthält keine Sprache: animierte Titel anbieten",
+          "Es wird eine Synchronisation gewünscht: nicht verfügbar, übersetzte Untertitel anbieten",
+        ],
+        procedure: [
+          "Video ansehen: Position des Gesichts, vorhandene Einblendungen, Format",
+          "In der gesprochenen Sprache transkribieren; gibt es einen Text oder eine .srt, diese verwenden",
+          "Eigennamen, Marken und Zahlen korrigieren; nur nachfragen, wenn ein Name unklar bleibt",
+          "Blöcke von 2-4 Wörtern im Hochformat, bis zu 7 im Querformat",
+          "Untertitel unter das Gesicht und über die App-Buttons setzen, mit Kontur oder Kasten für den Kontrast",
+          "Originalton und Länge des Videos beibehalten",
+          "Mindestens 5 Einzelbilder an verschiedenen Stellen ansehen und prüfen, dass nichts das Gesicht verdeckt",
+        ],
+        rules: [
+          "Der Text gibt das Gesagte wieder: keine Zusammenfassungen",
+          "Immer nur ein hervorgehobenes Wort, in einer auf dem Video lesbaren Farbe",
+          "Bei einer Übersetzung dieselben Zeiten behalten und angeben, dass übersetzt wurde",
+        ],
+        output: "MP4 mit eingebrannten Untertiteln + unklare Wörter zum Prüfen",
+        example: "Füge diesem Video Untertitel im TikTok-Stil hinzu",
+      },
+      "video-clip-edit": {
+        name: "Clip-Schnitt",
+        description:
+          "Schneidet hochgeladene Videos: entfernt Pausen und Unnötiges, fügt Clips zusammen, ändert Format und Tempo, ergänzt Musik, Logo und Titel. Verwenden, wenn Aufnahmen hochgeladen werden und geschnitten, gekürzt, verbunden oder ins Hochformat gebracht werden sollen.",
+        whenNot: [
+          "Es wurde keine Aufnahme hochgeladen: bitten, sie über das + hinzuzufügen",
+          "Eine Person soll entfernt oder die Szene verändert werden: nicht verfügbar",
+        ],
+        procedure: [
+          "Alle Clips ansehen und notieren, was wann zu sehen ist",
+          "Bei Sprache transkribieren: so lassen sich Pausen, Wiederholungen und Fehler an der richtigen Stelle schneiden",
+          "Reihenfolge festlegen: mit dem stärksten Moment beginnen, auch wenn er später kommt",
+          "Nach dem Sinn des Satzes schneiden und etwa eine Zehntelsekunde Luft lassen",
+          "Vom Quer- ins Hochformat: auf das Motiv zuschneiden oder den unscharfen Hintergrund nutzen, wenn etwas verloren geht",
+          "Musik leise unter der Stimme, mit Ausblendung am Ende; kleines, ruhiges Logo",
+          "Einzelbilder an jedem Schnitt ansehen, liefern und sagen, wie viel entfernt wurde",
+        ],
+        rules: [
+          "Schnitte dürfen den Sinn des Gesagten nie verändern",
+          "Ton und Bild bleiben nach jedem Schnitt synchron",
+          "Nur vom Nutzer hochgeladene Musik verwenden und an die nötigen Rechte erinnern",
+          "Originaldateien bleiben unberührt: es entsteht immer eine neue Version",
+        ],
+        output: "Geschnittenes MP4 + Länge vorher und nachher + was entfernt wurde",
+        example: "Schneide die Pausen heraus, mach es hochkant und füge das Logo hinzu",
+      },
+    },
+  },
 };

@@ -32,6 +32,8 @@ export type DesktopFoldersApi = {
   /** Modalità di esecuzione e modifiche in sandbox. */
   workspace: (id: string) => Promise<FolderWorkspace>;
   setMode: (id: string, mode: "direct" | "sandbox") => Promise<void>;
+  /** Salva un video della chat nella cartella; il nome usato, `null` se annullato. */
+  saveVideo: (id: string, fileName: string, data: ArrayBuffer) => Promise<string | null>;
   /** Applica la sandbox alla cartella: tutto, o un solo file (finestra di conferma). */
   apply: (id: string, path?: string) => Promise<{ applied: number }>;
   discard: (id: string) => Promise<void>;
@@ -228,6 +230,7 @@ const api: DesktopApi = {
     setMode: (id, mode) => ipcRenderer.invoke("agentcloud:folders:setMode", id, mode),
     apply: (id, path) => ipcRenderer.invoke("agentcloud:folders:apply", id, path ?? null),
     discard: (id) => ipcRenderer.invoke("agentcloud:folders:discard", id),
+    saveVideo: (id, fileName, data) => ipcRenderer.invoke("agentcloud:folders:saveVideo", id, fileName, data),
   },
   approvals: {
     attach: () => ipcRenderer.invoke("agentcloud:approvals:attach"),

@@ -112,7 +112,7 @@ export function buildLoadedSkillsBlock(skills: RuntimeSkill[]): string {
 }
 
 /** Corpo del catalogo per slug, o stringa vuota se la skill non è ufficiale. */
-function catalogBody(slug: string): string {
+export function catalogBody(slug: string): string {
   const entry = getCatalogSkill(slug);
   return entry ? skillBody(entry) : "";
 }

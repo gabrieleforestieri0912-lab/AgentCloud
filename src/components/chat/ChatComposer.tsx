@@ -42,6 +42,7 @@ export type ChatComposerProps = {
  addAgentToChat: (slug: string) => void;
  addToProject: (projectId: string) => void;
  attach: ReturnType<typeof useChatAttachments>;
+ videoCopy: ChatToolsCopy["video"];
  attachLabels: import("@/components/ChatAttachments").Labels;
  attachPopupLbl: import("@/components/ChatAttachPopup").AttachPopupLabels;
  attachRecentFiles: RecentAttachFile[];
@@ -87,6 +88,7 @@ export default function ChatComposer({
  addToProject,
  attach,
  attachLabels,
+ videoCopy,
  attachPopupLbl,
  attachRecentFiles,
  availableAgents,
@@ -170,6 +172,7 @@ export default function ChatComposer({
  attachLabels={attachPopupLbl}
  recentFiles={attachRecentFiles}
  disabled={isTyping}
+ accept={attach.accept}
  onFiles={(files) => attach.addFiles(files, attachLabels)}
  onScreenshot={(file) => attach.addFiles([file], attachLabels)}
  projects={projects.map((p) => ({ id: p.id, name: p.name }))}
@@ -209,6 +212,8 @@ export default function ChatComposer({
  </div>
  <AttachmentChips
  items={attach.attachments}
+ uploads={attach.uploads}
+ uploadCopy={videoCopy}
  onRemove={attach.remove}
  removeLabel={(name) => dict.chat.removeAttachment.replace("{name}", name)}
  imageAlt={dict.common.imageAttached}

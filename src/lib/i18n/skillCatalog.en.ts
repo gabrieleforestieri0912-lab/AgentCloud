@@ -1995,4 +1995,131 @@ export const SKILL_LOCALIZATIONS_EN: Record<string, PluginLocalization> = {
       },
     },
   },
+  video: {
+    name: "Video",
+    tagline: "Create and edit social videos in chat",
+    description: "Video suite: Reels and TikToks, product ads, animated captions and clip editing. The agent uses the photos, videos and music you upload and delivers an MP4 ready to publish.",
+    category: "Marketing",
+    agents: {
+      "social-media-agent": "Social Media creates Reels, stories and videos for your channels",
+      "seo-agent": "SEO Content turns articles and guides into short videos",
+    },
+    integrations: {},
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-23",
+        changes: [
+          "First version: Reels and TikToks, product videos, animated captions and clip editing.",
+          "Needs an active subscription. It does not generate footage, voices or music: it works with your material and animated graphics.",
+        ],
+      },
+    ],
+    skills: {
+      "video-reel-tiktok": {
+        name: "Reels and TikTok",
+        description:
+          "Creates a short vertical video for Instagram Reels, TikTok, stories or YouTube Shorts with animated titles, photos and music. Use when the user asks for a Reel, a TikTok, a story or a social video.",
+        whenNot: [
+          "The user only wants the script or the caption (use Caption Generation)",
+          "The user wants realistic footage generated from scratch: explain it is not available and offer animated graphics or their photos",
+        ],
+        procedure: [
+          "Choose ONE message and the audience; if missing, infer them from the request and say so",
+          "Look at the uploaded photos and clips before writing the scene: take colors and strong points from them",
+          "Write the hook (7 words at most): a problem, a question, a result or a contrast",
+          "Structure: hook 1.5-2.5s, 3-5 scenes of 1.5-3s with one idea each, closing with one clear action",
+          "9:16 format, 12-25 seconds unless the user says otherwise",
+          "Give every scene movement: slow zoom on photos, words in sequence, a different transition only when the topic changes",
+          "Look at the frames of every scene, fix them, then deliver",
+          "Offer a caption with hashtags only if the user does not have one",
+        ],
+        rules: [
+          "The hook is readable within half a second and is not a greeting or the logo",
+          "Text and logo inside the safe area: app buttons cover the bottom and the right side",
+          "At most 2 fonts and 3 colors in the whole video",
+          "Never numbers, reviews or promises the user did not give",
+        ],
+        output: "Vertical MP4 ready to publish + one line on what can be changed",
+        example: "Make a 15-second Reel with these photos for Saturday's launch",
+      },
+      "video-product-ad": {
+        name: "Product Video or Ad",
+        description:
+          "Creates an advertising video for a product, a service or an offer with photos, price and call to action. Use for ads, promotions, launches and product pages.",
+        whenNot: [
+          "Product name and offer are missing: ask for them in a single question",
+          "The user wants to publish the campaign: prepare the video, publishing stays with them",
+        ],
+        procedure: [
+          "Collect name, main benefit, price or offer, deadline and link; use confirmed data only",
+          "Look at the photos: choose the best one for the opening and keep the product whole and sharp",
+          "Structure: problem or desire, product close-up, 2-3 concrete benefits, real proof if there is any, offer with action",
+          "One benefit per scene, written as a result for the buyer and not as a feature",
+          "Format by use: 9:16 for Reels and TikTok, 4:5 or 1:1 for the feed, 16:9 for website and YouTube",
+          "Keep price and action on screen for at least 2 seconds",
+          "Look at the frames, check price and name letter by letter, then deliver",
+        ],
+        rules: [
+          "Prices, discounts and deadlines exactly as provided: if missing, they do not appear",
+          "No fake scarcity (last pieces, today only) unless the user confirmed it",
+          "No invented reviews or certifications",
+          "The product is visible within the first 3 seconds",
+        ],
+        output: "MP4 in the requested format + list of the data used, to double-check",
+        example: "Create an ad for the sandalwood candles, 24 euros, free shipping until Sunday",
+      },
+      "video-captions": {
+        name: "Animated Captions",
+        description:
+          "Adds word-by-word animated captions to a spoken video, from automatic transcription or from a text. Use when the user asks for subtitles, captions or a video transcription.",
+        whenNot: [
+          "The video has no speech: offer animated titles",
+          "The user wants a dubbed translation: not available, offer translated subtitles",
+        ],
+        procedure: [
+          "Look at the video: position of the face, text already on screen, format",
+          "Transcribe in the spoken language; if the user gave a text or an .srt, use that",
+          "Correct proper names, brands and numbers; ask only if a name is still unclear",
+          "Blocks of 2-4 words in vertical videos, up to 7 in horizontal ones",
+          "Place captions below the face and above the app buttons, with an outline or a box for contrast",
+          "Keep the original audio and the length of the video",
+          "Look at 5 frames or more at different points and check that nothing covers the face",
+        ],
+        rules: [
+          "The text reports what is said: no summaries",
+          "Only one highlighted word at a time, in a color readable on the video",
+          "For a translation keep the same timings and say it is translated",
+        ],
+        output: "MP4 with burned-in captions + unclear words to verify",
+        example: "Add captions to this video, TikTok style",
+      },
+      "video-clip-edit": {
+        name: "Clip Editing",
+        description:
+          "Edits uploaded videos: cuts pauses and useless parts, joins clips, changes format and speed, adds music, logo and titles. Use when the user uploads footage and asks to cut, shorten, join or make it vertical.",
+        whenNot: [
+          "No footage was uploaded: ask to add it from the +",
+          "The user asks to remove a person or change the scene: not available",
+        ],
+        procedure: [
+          "Look at all the clips and note what is visible and when",
+          "If there is speech, transcribe it: you need it to cut pauses, repetitions and mistakes at the right points",
+          "Decide the order: open with the strongest moment, even if it comes later in the footage",
+          "Cut on the meaning of the sentence and leave a breath of about a tenth of a second",
+          "From horizontal to vertical: crop on the subject, or use the blurred background if something is lost",
+          "Music low under the voice, with a final fade; small, still logo",
+          "Look at the frames near every cut, then deliver and say how much was removed",
+        ],
+        rules: [
+          "Never change the meaning of what a person says with cuts",
+          "Audio stays in sync with the picture after every cut",
+          "Use only music uploaded by the user and remind them they need the rights",
+          "Original files are never touched: a new version is always created",
+        ],
+        output: "Edited MP4 + length before and after + what was cut",
+        example: "Cut the pauses, make it vertical and add the logo",
+      },
+    },
+  },
 };

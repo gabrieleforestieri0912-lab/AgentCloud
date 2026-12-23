@@ -436,6 +436,7 @@ Renderer per tipo:
 | `csv` | tabella ordinabile, header sticky, scroll interno | sì |
 | `svg` | markup sanitizzato in allowlist | sì |
 | `text` | `pre` con a capo | — |
+| `video` | lettore, download e salvataggio nella cartella collegata (`VideoView`) | — |
 
 `src/lib/chat-files-client.ts` gestisce download via Blob con MIME corretto e
 copia con fallback `execCommand` per i contesti non sicuri. In dashboard,
@@ -582,7 +583,25 @@ dopo in chat aggiornano la riga e il client le scarica all'apertura. Livelli di
 permesso, isolamento e API `window.agentCloud` sono in `desktop/README.md`;
 `DESKTOP_APP_DIRECTIVE` insegna agli agenti a usarla.
 
-### 4.5 Limiti e sicurezza
+### 4.5 Video
+
+L'assistente e gli agenti Social Media e SEO Content montano video nella sandbox
+della conversazione (`src/lib/agents/video-tools.ts`, motore in
+`src/lib/video/kit`): tagli, testi, sottotitoli, transizioni, musica caricata
+dall'utente. Massimo 3 minuti a 1080p, solo per abbonati attivi e admin, spento
+senza `AGENT_SANDBOX=on`.
+
+- Il video consegnato è un artefatto di tipo `video`. Il suo contenuto è una
+  scheda JSON (chat, percorso, durata, misure): il file resta nella sandbox, che
+  scade dopo 30 giorni senza uso, e si legge da `/api/sandbox/media`.
+- Ogni correzione consegna una nuova versione; il pannello le riunisce anche se
+  arrivano in messaggi diversi.
+- Video e audio fino a 200 MB si caricano dal "+", a pezzi da 4 MB
+  (`/api/sandbox/upload`). Il messaggio parte solo a caricamento finito.
+- Nell'app desktop dalla 0.6, se la chat è collegata a una cartella, "Salva in…"
+  scrive l'MP4 nella cartella dopo una conferma di sistema, senza sovrascrivere.
+
+### 4.6 Limiti e sicurezza
 
 - Cap di 2 MB per file, con troncamento e stato incompleto (sezione 3.2).
 - Cap di 100k caratteri per i contenuti inviati nella run.

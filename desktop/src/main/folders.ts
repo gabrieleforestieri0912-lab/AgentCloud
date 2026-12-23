@@ -13,6 +13,7 @@ import {
   readGitBranch,
   readInstructions,
   resolveInside,
+  saveVideo,
   searchFiles,
 } from "./folder-fs";
 import { decide, deniedMessage } from "./approvals";
@@ -286,6 +287,23 @@ export function registerFolderIpc(isTrustedSender: (url: string) => boolean): vo
     );
     if (!ok) return { applied: 0 };
     return { applied: await applyWorktree(folder.path, worktree) };
+  });
+
+  /**
+   * Un video fatto in chat, salvato dall'utente con il suo pulsante: va nella
+   * cartella vera (non nella copia sandbox). Conferma di sistema, come `apply`.
+   */
+  ipcMain.handle("agentcloud:folders:saveVideo", async (event, id: unknown, fileName: unknown, data: unknown) => {
+    const win = guard(event);
+    if (!(data instanceof ArrayBuffer)) throw new Error("Invalid video.");
+    const folder = await findFolder(id);
+    const it = italian();
+    const ok = await confirmNative(
+      win,
+      it ? `Salvare il video in ${folder.name}?` : `Save the video to ${folder.name}?`,
+      `${String(fileName).slice(0, 120)} · ${(data.byteLength / 1e6).toFixed(1)} MB`,
+    );
+    return ok ? saveVideo(folder.path, fileName, new Uint8Array(data)) : null;
   });
 
   ipcMain.handle("agentcloud:folders:discard", async (event, id: unknown) => {

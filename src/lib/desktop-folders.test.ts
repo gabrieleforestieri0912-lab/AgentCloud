@@ -10,6 +10,7 @@ import {
   prepareWrite,
   readFile,
   readGitBranch,
+  saveVideo,
   searchFiles,
 } from "../../desktop/src/main/folder-fs";
 import { isTrustedSender } from "../../desktop/src/main/target";
@@ -129,5 +130,18 @@ describe("isTrustedSender", () => {
     expect(
       isTrustedSender("http://localhost:5173/", { webUrl: null, rendererUrl: "http://localhost:5173" }),
     ).toBe(true);
+  });
+});
+
+describe("video salvati dalla chat", () => {
+  it("non sovrascrive un file esistente e accetta solo nomi di video", async () => {
+    const data = new Uint8Array([1, 2, 3]);
+    expect(await saveVideo(root, "lancio-v1.mp4", data)).toBe("lancio-v1.mp4");
+    expect(await saveVideo(root, "lancio-v1.mp4", new Uint8Array([9]))).toBe("lancio-v1-2.mp4");
+    expect([...readFileSync(join(root, "lancio-v1.mp4"))]).toEqual([1, 2, 3]);
+    for (const name of ["../fuori.mp4", "a/b.mp4", "script.sh", ".env", 5]) {
+      await expect(saveVideo(root, name, data)).rejects.toThrow("Invalid video name");
+    }
+    await expect(saveVideo(root, "vuoto.mp4", new Uint8Array())).rejects.toThrow("size");
   });
 });

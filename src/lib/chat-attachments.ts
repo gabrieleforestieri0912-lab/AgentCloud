@@ -27,8 +27,9 @@ export const CHAT_ATTACH_THUMB_MAX_SIDE = 384;
 /** Lato massimo dell'immagine inviata al modello quando va ridimensionata. */
 export const CHAT_ATTACH_VISION_MAX_SIDE = 1600;
 /** Sotto questa soglia, e con un formato supportato, l'immagine va al modello
- *  così com'è (nessuna perdita di qualità). */
-export const CHAT_ATTACH_VISION_KEEP_BYTES = 2 * 1024 * 1024;
+ *  così com'è (nessuna perdita di qualità). Sei foto devono stare in una
+ *  richiesta (4,5 MB), e il canvas raddrizza le foto dei telefoni. */
+export const CHAT_ATTACH_VISION_KEEP_BYTES = 500 * 1024;
 
 /**
  * Istruzione quando l'utente invia immagini SENZA scrivere nulla.

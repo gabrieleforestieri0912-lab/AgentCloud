@@ -8,11 +8,7 @@ import { createHash } from "node:crypto";
  * sandbox di un altro utente cambiando un parametro.
  */
 
-const CONVERSATION_ID = /^[A-Za-z0-9_-]{1,64}$/;
-
-export function isValidConversationId(id: unknown): id is string {
-  return typeof id === "string" && CONVERSATION_ID.test(id);
-}
+export { isValidConversationId } from "./conversation-id";
 
 /** Impronta corta e non reversibile dell'utente (12 caratteri hex). */
 export function userHash(userId: string): string {

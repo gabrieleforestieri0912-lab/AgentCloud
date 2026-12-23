@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Solo abbonati attivi o admin, mai Ghost, demo, desktop o subagenti; tutto spento senza `AGENT_SANDBOX=on`.
+- Solo abbonati attivi o admin, mai Ghost, demo o subagenti; tutto spento senza `AGENT_SANDBOX=on`.
 - Video finale: massimo 180 secondi, lato lungo massimo 1920. Caricamento: massimo 200 MB per file.
 - Percorsi sempre dentro il workspace (`resolveWorkspacePath`); nome della sandbox sempre dalla sessione.
 - Testi nuovi in tutte le 15 lingue. Nessuna dipendenza nuova nel sito.

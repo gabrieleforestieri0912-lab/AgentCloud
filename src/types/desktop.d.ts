@@ -26,6 +26,8 @@ export type DesktopFoldersBridge = {
   setMode?: (id: string, mode: "direct" | "sandbox") => Promise<void>;
   apply?: (id: string, path?: string) => Promise<{ applied: number }>;
   discard?: (id: string) => Promise<void>;
+  /** Salva un video della chat nella cartella; il nome usato, `null` se annullato. Dal desktop 0.6. */
+  saveVideo?: (id: string, fileName: string, data: ArrayBuffer) => Promise<string | null>;
 };
 
 /** Ambiente di una cartella: diretta o sandbox (git worktree) con le modifiche in attesa. */

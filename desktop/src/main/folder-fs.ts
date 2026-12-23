@@ -336,3 +336,35 @@ export async function readInstructions(root: string): Promise<{ file: string; te
   }
   return null;
 }
+
+export const MAX_VIDEO_BYTES = 500 * 1024 * 1024;
+
+/**
+ * Salva un video della chat nella cartella. Non sovrascrive mai: se il nome
+ * esiste già aggiunge un numero. Restituisce il nome usato.
+ */
+export async function saveVideo(root: string, fileName: unknown, data: Uint8Array): Promise<string> {
+  const match = typeof fileName === "string" ? fileName.match(/^([a-z0-9-]{1,100})\.mp4$/) : null;
+  if (!match) throw new FolderError("Invalid video name.");
+  if (!data.byteLength || data.byteLength > MAX_VIDEO_BYTES) throw new FolderError("Invalid video size.");
+  for (let n = 1; n < 1000; n++) {
+    const name = n === 1 ? `${match[1]}.mp4` : `${match[1]}-${n}.mp4`;
+    const target = await resolveInside(root, name);
+    const file = await fs.open(target, "wx").catch((e: NodeJS.ErrnoException) => {
+      if (e.code === "EEXIST") return null;
+      throw e;
+    });
+    if (!file) continue;
+    try {
+      await file.writeFile(data);
+      return name;
+    } catch (e) {
+      // Disco pieno: un video a metà non deve restare nella cartella.
+      await fs.rm(target, { force: true });
+      throw e;
+    } finally {
+      await file.close();
+    }
+  }
+  throw new FolderError("Too many files with this name.");
+}

@@ -35,6 +35,20 @@ export type ChatToolsCopy = {
     fullscreen: string;
     exitFullscreen: string;
   };
+  video: {
+    loading: string;
+    retry: string;
+    download: string;
+    saveTo: string;
+    saved: string;
+    saveFailed: string;
+    keep: string;
+    uploading: string;
+    uploadFailed: string;
+    needsPlan: string;
+    tooLarge: string;
+    errors: Record<"plan" | "limit" | "busy" | "gone" | "failed", string>;
+  };
   sandbox: {
     title: string;
     linux: string;
@@ -398,6 +412,26 @@ const it: ChatToolsCopy = {
     back: "Tutti i pannelli",
     fullscreen: "Schermo intero",
     exitFullscreen: "Esci da schermo intero",
+  },
+  video: {
+    loading: "Carico il video… {n}%",
+    retry: "Riprova",
+    download: "Scarica",
+    saveTo: "Salva in {folder}",
+    saved: "Salvato in {folder}: {name}",
+    saveFailed: "Non riesco a salvare il video nella cartella. Controlla che esista ancora e che ci sia spazio.",
+    keep: "Scaricalo o salvalo: i file di una chat vengono eliminati dopo 30 giorni senza usarla.",
+    errors: {
+      plan: "Per aprire i video serve un abbonamento attivo.",
+      limit: "Hai raggiunto il limite di oggi. Riprova domani.",
+      busy: "Il servizio video è occupato. Riprova tra qualche minuto.",
+      gone: "Questo video non c'è più: la chat è rimasta ferma troppo a lungo. Chiedi all'agente di rifarlo.",
+      failed: "Non riesco ad aprire il video.",
+    },
+    uploading: "Carico… {n}%",
+    uploadFailed: "Caricamento non riuscito",
+    needsPlan: "Video e audio si possono usare con un abbonamento attivo.",
+    tooLarge: "{name} supera i 200 MB.",
   },
   sandbox: {
     title: "Terminale",
@@ -772,6 +806,26 @@ const en: ChatToolsCopy = {
     fullscreen: "Full screen",
     exitFullscreen: "Exit full screen",
   },
+  video: {
+    loading: "Loading the video… {n}%",
+    retry: "Retry",
+    download: "Download",
+    saveTo: "Save to {folder}",
+    saved: "Saved to {folder}: {name}",
+    saveFailed: "The video could not be saved to the folder. Check that it still exists and has free space.",
+    keep: "Download or save it: a chat's files are deleted after 30 days without using it.",
+    errors: {
+      plan: "You need an active subscription to open videos.",
+      limit: "You reached today's limit. Try again tomorrow.",
+      busy: "The video service is busy. Try again in a few minutes.",
+      gone: "This video is gone: the chat was idle for too long. Ask the agent to make it again.",
+      failed: "The video could not be opened.",
+    },
+    uploading: "Uploading… {n}%",
+    uploadFailed: "Upload failed",
+    needsPlan: "You need an active subscription to use video and audio.",
+    tooLarge: "{name} is larger than 200 MB.",
+  },
   sandbox: {
     title: "Terminal",
     linux: "This chat's isolated Linux",
@@ -1144,6 +1198,26 @@ const es: ChatToolsCopy = {
     back: "Todos los paneles",
     fullscreen: "Pantalla completa",
     exitFullscreen: "Salir de pantalla completa",
+  },
+  video: {
+    loading: "Cargando el vídeo… {n}%",
+    retry: "Reintentar",
+    download: "Descargar",
+    saveTo: "Guardar en {folder}",
+    saved: "Guardado en {folder}: {name}",
+    saveFailed: "No se ha podido guardar el vídeo en la carpeta. Comprueba que siga existiendo y que haya espacio.",
+    keep: "Descárgalo o guárdalo: los archivos de un chat se eliminan tras 30 días sin usarlo.",
+    errors: {
+      plan: "Necesitas una suscripción activa para abrir vídeos.",
+      limit: "Has alcanzado el límite de hoy. Vuelve a intentarlo mañana.",
+      busy: "El servicio de vídeo está ocupado. Inténtalo en unos minutos.",
+      gone: "Este vídeo ya no existe: el chat ha estado parado demasiado tiempo. Pide al agente que lo rehaga.",
+      failed: "No se ha podido abrir el vídeo.",
+    },
+    uploading: "Subiendo… {n}%",
+    uploadFailed: "Error al subir",
+    needsPlan: "Necesitas una suscripción activa para usar vídeo y audio.",
+    tooLarge: "{name} supera los 200 MB.",
   },
   sandbox: {
     title: "Terminal",
@@ -1518,6 +1592,26 @@ const de: ChatToolsCopy = {
     fullscreen: "Vollbild",
     exitFullscreen: "Vollbild beenden",
   },
+  video: {
+    loading: "Video wird geladen… {n}%",
+    retry: "Erneut versuchen",
+    download: "Herunterladen",
+    saveTo: "In {folder} speichern",
+    saved: "In {folder} gespeichert: {name}",
+    saveFailed: "Das Video konnte nicht im Ordner gespeichert werden. Prüfe, ob er noch existiert und genug Platz hat.",
+    keep: "Lade es herunter oder speichere es: Dateien eines Chats werden nach 30 Tagen ohne Nutzung gelöscht.",
+    errors: {
+      plan: "Zum Öffnen von Videos brauchst du ein aktives Abo.",
+      limit: "Du hast das heutige Limit erreicht. Versuche es morgen wieder.",
+      busy: "Der Videodienst ist ausgelastet. Versuche es in ein paar Minuten erneut.",
+      gone: "Dieses Video gibt es nicht mehr: Der Chat war zu lange inaktiv. Bitte den Agenten, es neu zu erstellen.",
+      failed: "Das Video konnte nicht geöffnet werden.",
+    },
+    uploading: "Wird hochgeladen… {n}%",
+    uploadFailed: "Hochladen fehlgeschlagen",
+    needsPlan: "Für Video und Audio brauchst du ein aktives Abo.",
+    tooLarge: "{name} ist größer als 200 MB.",
+  },
   sandbox: {
     title: "Terminal",
     linux: "Isoliertes Linux dieses Chats",
@@ -1890,6 +1984,26 @@ const fr: ChatToolsCopy = {
     back: "Tous les panneaux",
     fullscreen: "Plein écran",
     exitFullscreen: "Quitter le plein écran",
+  },
+  video: {
+    loading: "Chargement de la vidéo… {n}%",
+    retry: "Réessayer",
+    download: "Télécharger",
+    saveTo: "Enregistrer dans {folder}",
+    saved: "Enregistré dans {folder} : {name}",
+    saveFailed: "Impossible d'enregistrer la vidéo dans le dossier. Vérifie qu'il existe toujours et qu'il reste de la place.",
+    keep: "Télécharge-la ou enregistre-la : les fichiers d'un chat sont supprimés après 30 jours sans l'utiliser.",
+    errors: {
+      plan: "Il faut un abonnement actif pour ouvrir les vidéos.",
+      limit: "Tu as atteint la limite du jour. Réessaie demain.",
+      busy: "Le service vidéo est occupé. Réessaie dans quelques minutes.",
+      gone: "Cette vidéo n'existe plus : le chat est resté inactif trop longtemps. Demande à l'agent de la refaire.",
+      failed: "Impossible d'ouvrir la vidéo.",
+    },
+    uploading: "Envoi… {n}%",
+    uploadFailed: "Échec de l'envoi",
+    needsPlan: "Il faut un abonnement actif pour utiliser la vidéo et l'audio.",
+    tooLarge: "{name} dépasse 200 Mo.",
   },
   sandbox: {
     title: "Terminal",

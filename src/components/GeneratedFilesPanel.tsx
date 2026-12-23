@@ -29,6 +29,8 @@ import {
  type ChatFileRecord,
 } from "@/lib/chat-files";
 import { highlightCode, loadHighlighter, type Highlighter } from "@/lib/code-highlight";
+import VideoView from "./chat/VideoView";
+import { videoDetails, videoOf } from "@/lib/video/artifact";
 import MarkdownText from "./MarkdownText";
 
 /**
@@ -174,6 +176,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  const [menuOpen, setMenuOpen] = useState(false);
  const [wrap, setWrap] = useState(false);
  const content = currentVersion(row).content;
+ const video = videoOf(row);
 
  useEffect(() => {
  const onKey = (e: KeyboardEvent) => {
@@ -200,6 +203,8 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--ink)]">
  {row.title || row.name}
  </span>
+ {!video && (
+ <>
  <div className="flex rounded-full border border-line surface-tint p-0.5">
  <button
  type="button"
@@ -280,6 +285,8 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  </>
  )}
  </div>
+ </>
+ )}
  <button
  type="button"
  onClick={onClose}
@@ -291,7 +298,9 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  </div>
 
  <div className="max-h-[420px] overflow-auto p-3">
- {!content.trim() ? (
+ {video ? (
+ <VideoView key={video.path} video={video} />
+ ) : !content.trim() ? (
  <p className="p-4 text-sm text-[var(--ink-faint)]">{labels.empty}</p>
  ) : tab === "code" ? (
  <CodeBlockView language={codeLanguage} content={content} wrap={wrap} />
@@ -416,7 +425,9 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  <p className="text-sm text-[var(--ink-muted)]">{labels.noFiles}</p>
  ) : (
  <ul className="space-y-1.5">
- {visible.map((row) => (
+ {visible.map((row) => {
+ const video = videoOf(row);
+ return (
  <li
  key={row.slug}
  className="flex items-center gap-3 rounded-lg border border-line-hair surface-tint-faint px-3 py-2"
@@ -431,8 +442,10 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  {row.title || row.name}
  </span>
  <span className="block truncate text-[11px] text-[var(--ink-faint)]">
- {row.name} · {fill(labels.lines, { n: countLines(currentVersion(row).content) })} ·{" "}
- {formatBytes(byteLength(currentVersion(row).content))}
+ {row.name} ·{" "}
+ {video
+ ? videoDetails(video)
+ : `${fill(labels.lines, { n: countLines(currentVersion(row).content) })} · ${formatBytes(byteLength(currentVersion(row).content))}`}
  {row.agentSlug ? ` · ${row.agentSlug}` : ""}
  </span>
  </button>
@@ -441,6 +454,8 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  v{row.currentVersion}
  </span>
  )}
+ {/* Un video si scarica dal suo lettore, aprendo la riga. */}
+ {!video && (
  <button
  type="button"
  onClick={() => downloadTextFile(row.name, currentVersion(row).content, row.type)}
@@ -449,8 +464,10 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  >
  <Download size={14} />
  </button>
+ )}
  </li>
- ))}
+ );
+ })}
  </ul>
  )}
 

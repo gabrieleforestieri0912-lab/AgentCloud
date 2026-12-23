@@ -1993,4 +1993,131 @@ export const SKILL_LOCALIZATIONS_ES: Record<string, PluginLocalization> = {
       },
     },
   },
+  video: {
+    name: "Vídeo",
+    tagline: "Crea y edita vídeos para redes, en el chat",
+    description: "Suite de vídeo: Reels y TikTok, anuncios de producto, subtítulos animados y montaje de clips. El agente usa las fotos, los vídeos y la música que subes y entrega un MP4 listo para publicar.",
+    category: "Marketing",
+    agents: {
+      "social-media-agent": "Social Media crea Reels, historias y vídeos para los canales",
+      "seo-agent": "SEO Content convierte artículos y guías en vídeos cortos",
+    },
+    integrations: {},
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-23",
+        changes: [
+          "Primera versión: Reels y TikTok, vídeo de producto, subtítulos animados y montaje de clips.",
+          "Requiere una suscripción activa. No genera grabaciones, voces ni música: trabaja con tu material y con gráficos animados.",
+        ],
+      },
+    ],
+    skills: {
+      "video-reel-tiktok": {
+        name: "Reels y TikTok",
+        description:
+          "Crea un vídeo vertical corto para Instagram Reels, TikTok, historias o YouTube Shorts con títulos animados, fotos y música. Usar cuando el usuario pide un Reel, un TikTok, una historia o un vídeo para redes.",
+        whenNot: [
+          "El usuario solo quiere el guion o el texto del post (usa Generación de Captions)",
+          "El usuario quiere una grabación realista generada desde cero: explica que no está disponible y propón gráficos animados o sus fotos",
+        ],
+        procedure: [
+          "Elige UN mensaje y el público; si faltan, dedúcelos de la petición y dilo",
+          "Mira las fotos y los clips subidos antes de escribir la escena: toma de ahí los colores y los puntos fuertes",
+          "Escribe el gancho (máximo 7 palabras): un problema, una pregunta, un resultado o un contraste",
+          "Estructura: gancho 1,5-2,5 s, 3-5 escenas de 1,5-3 s con una idea cada una, cierre con una acción clara",
+          "Formato 9:16, 12-25 segundos si el usuario no dice otra cosa",
+          "Da movimiento a cada escena: zoom lento en las fotos, palabras en secuencia, otra transición solo cuando cambia el tema",
+          "Mira los fotogramas de cada escena, corrige y entrega",
+          "Propón un texto con hashtags solo si el usuario no lo tiene",
+        ],
+        rules: [
+          "El gancho se lee en el primer medio segundo y no es un saludo ni el logo",
+          "Textos y logo dentro del área segura: los botones de las apps tapan la parte baja y el lado derecho",
+          "Máximo 2 fuentes y 3 colores en todo el vídeo",
+          "Nunca cifras, reseñas o promesas que el usuario no haya dado",
+        ],
+        output: "Vídeo MP4 vertical listo para publicar + una línea sobre lo que se puede cambiar",
+        example: "Hazme un Reel de 15 segundos con estas fotos para el lanzamiento del sábado",
+      },
+      "video-product-ad": {
+        name: "Vídeo de Producto o Anuncio",
+        description:
+          "Crea un vídeo publicitario de un producto, un servicio o una oferta con fotos, precio y llamada a la acción. Usar para anuncios, promociones, lanzamientos y fichas de producto.",
+        whenNot: [
+          "Faltan el nombre del producto y la oferta: pídelos en una sola pregunta",
+          "El usuario quiere publicar la campaña: prepara el vídeo, la publicación queda en sus manos",
+        ],
+        procedure: [
+          "Reúne nombre, beneficio principal, precio u oferta, fecha límite y enlace; usa solo datos confirmados",
+          "Mira las fotos: elige la mejor para la apertura y mantén el producto entero y nítido",
+          "Estructura: problema o deseo, producto en primer plano, 2-3 beneficios concretos, prueba real si existe, oferta con acción",
+          "Un beneficio por escena, escrito como resultado para quien compra y no como característica",
+          "Formato según el uso: 9:16 para Reels y TikTok, 4:5 o 1:1 para el feed, 16:9 para web y YouTube",
+          "Mantén precio y acción en pantalla al menos 2 segundos",
+          "Mira los fotogramas, comprueba precio y nombre letra por letra y entrega",
+        ],
+        rules: [
+          "Precios, descuentos y fechas idénticos a los facilitados: si faltan, no aparecen",
+          "Ninguna escasez falsa (últimas unidades, solo hoy) sin confirmación del usuario",
+          "Ninguna reseña o certificación inventada",
+          "El producto se ve en los primeros 3 segundos",
+        ],
+        output: "Vídeo MP4 en el formato pedido + lista de los datos usados para revisar",
+        example: "Crea un anuncio para las velas de sándalo, 24 euros, envío gratis hasta el domingo",
+      },
+      "video-captions": {
+        name: "Subtítulos Animados",
+        description:
+          "Añade subtítulos animados palabra por palabra a un vídeo hablado, desde la transcripción automática o un texto. Usar cuando el usuario pide subtítulos o la transcripción de un vídeo.",
+        whenNot: [
+          "El vídeo no tiene voz: propón títulos animados",
+          "El usuario quiere un doblaje: no está disponible, propón subtítulos traducidos",
+        ],
+        procedure: [
+          "Mira el vídeo: posición de la cara, textos ya presentes, formato",
+          "Transcribe en el idioma hablado; si el usuario dio un texto o un .srt, usa ese",
+          "Corrige nombres propios, marcas y números; pregunta solo si un nombre sigue dudoso",
+          "Bloques de 2-4 palabras en vídeos verticales, hasta 7 en horizontales",
+          "Coloca los subtítulos debajo de la cara y encima de los botones de la app, con contorno o recuadro para el contraste",
+          "Mantén el audio original y la duración del vídeo",
+          "Mira al menos 5 fotogramas en puntos distintos y comprueba que nada tape la cara",
+        ],
+        rules: [
+          "El texto recoge lo que se dice: nada de resúmenes",
+          "Una sola palabra resaltada a la vez, con un color legible sobre el vídeo",
+          "En una traducción conserva los mismos tiempos y di que está traducida",
+        ],
+        output: "Vídeo MP4 con subtítulos incrustados + palabras dudosas por verificar",
+        example: "Ponle subtítulos a este vídeo, estilo TikTok",
+      },
+      "video-clip-edit": {
+        name: "Montaje de Clips",
+        description:
+          "Monta los vídeos subidos: corta pausas y partes inútiles, une clips, cambia formato y velocidad, añade música, logo y títulos. Usar cuando el usuario sube grabaciones y pide cortar, acortar, unir o ponerlas en vertical.",
+        whenNot: [
+          "No se ha subido ninguna grabación: pide que la añada desde el +",
+          "El usuario pide quitar a una persona o cambiar la escena: no está disponible",
+        ],
+        procedure: [
+          "Mira todos los clips y anota qué se ve y cuándo",
+          "Si hay voz, transcríbela: sirve para cortar pausas, repeticiones y errores en los puntos justos",
+          "Decide el orden: abre con el momento más fuerte, aunque en la grabación llegue después",
+          "Corta según el sentido de la frase y deja un respiro de una décima de segundo",
+          "De horizontal a vertical: recorta sobre el sujeto, o usa el fondo desenfocado si se pierde algo",
+          "Música baja bajo la voz, con fundido final; logo pequeño y fijo",
+          "Mira los fotogramas cerca de cada corte, entrega y di cuánto se ha quitado",
+        ],
+        rules: [
+          "Nunca cambiar con los cortes el sentido de lo que dice una persona",
+          "El audio sigue sincronizado con la imagen después de cada corte",
+          "Usa solo música subida por el usuario y recuérdale que necesita los derechos",
+          "Los archivos originales no se tocan: siempre se crea una versión nueva",
+        ],
+        output: "Vídeo MP4 montado + duración antes y después + qué se ha cortado",
+        example: "Corta las pausas, ponlo en vertical y añade el logo",
+      },
+    },
+  },
 };

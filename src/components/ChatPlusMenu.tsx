@@ -147,6 +147,8 @@ type ChatPlusMenuProps = {
  recentFiles: RecentAttachFile[];
  disabled?: boolean;
  /** File scelti dall'utente (picker, popup allegati o Ctrl+U). */
+ /** Formati accettati dal selettore dei file. */
+ accept?: string;
  onFiles: (files: FileList | File[] | null) => void;
  /** Aggiunge uno screenshot catturato come allegato. */
  onScreenshot: (file: File) => void;
@@ -325,6 +327,7 @@ export default function ChatPlusMenu({
  attachLabels,
  recentFiles,
  disabled,
+ accept = CHAT_ATTACH_ACCEPT,
  onFiles,
  onScreenshot,
  projects,
@@ -835,7 +838,7 @@ export default function ChatPlusMenu({
  ref={fileInputRef}
  type="file"
  multiple
- accept={CHAT_ATTACH_ACCEPT}
+ accept={accept}
  className="hidden"
  onChange={(e) => {
  onFiles(e.target.files);

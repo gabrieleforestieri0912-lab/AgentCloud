@@ -5,6 +5,7 @@ import { memo, useMemo, useState } from "react";
 import {
  AlertTriangle,
  Check,
+ Clapperboard,
  Download,
  FileCode2,
  FileSpreadsheet,
@@ -18,7 +19,9 @@ import {
 import InstallAppButton from "./InstallAppButton";
 import { useLanguage } from "./LanguageProvider";
 import { isInstallable } from "@/lib/artifact-apps-client";
-import { downloadTextFile } from "@/lib/chat-files-client";
+import { downloadTextFile, triggerBlobDownload } from "@/lib/chat-files-client";
+import { videoDetails, videoOf } from "@/lib/video/artifact";
+import { fetchVideo } from "@/lib/workspace/media-client";
 import {
  MAX_FILE_BYTES,
  byteLength,
@@ -43,6 +46,7 @@ const ICONS: Record<ChatFileType, typeof FileText> = {
  csv: FileSpreadsheet,
  svg: ImageIcon,
  mermaid: GitFork,
+ video: Clapperboard,
  text: FileText,
 };
 
@@ -53,6 +57,7 @@ const TYPE_LABEL: Record<ChatFileType, string> = {
  csv: "CSV",
  svg: "SVG",
  mermaid: "Diagramma",
+ video: "Video",
  text: "Testo",
 };
 
@@ -74,6 +79,9 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  const [downloaded, setDownloaded] = useState(false);
 
  const content = record.versions[record.versions.length - 1]?.content ?? "";
+ const video = videoOf(record);
+ const [fetching, setFetching] = useState(false);
+ const shownVersion = video?.version ?? record.currentVersion;
  const lines = useMemo(() => countLines(content), [content]);
  const tooLarge = byteLength(content) > MAX_FILE_BYTES;
  const Icon = ICONS[record.type] ?? FileText;
@@ -82,6 +90,16 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  const handleDownload = (event: React.MouseEvent) => {
  event.stopPropagation();
  if (tooLarge) return;
+ if (video) {
+ if (fetching) return;
+ setFetching(true);
+ fetchVideo(video)
+ .then((blob) => triggerBlobDownload(blob, record.name))
+ // Il pannello spiega perché il video non si apre.
+ .catch(() => onOpen?.(record.slug))
+ .finally(() => setFetching(false));
+ return;
+ }
  downloadTextFile(record.name, content, record.type);
  setDownloaded(true);
  setTimeout(() => setDownloaded(false), 2000);
@@ -123,15 +141,20 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  <span className="truncate text-sm font-semibold text-[var(--ink)]">
  {record.title || record.name}
  </span>
- {record.currentVersion > 1 && (
+ {shownVersion > 1 && (
  <span className="shrink-0 rounded-full bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">
- v{record.currentVersion}
+ v{shownVersion}
  </span>
  )}
  </span>
  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-[var(--ink-faint)]">
  <span className="truncate">{record.name}</span>
- {lines > 0 && (
+ {video ? (
+ <>
+ <span aria-hidden="true">·</span>
+ <span>{videoDetails(video)}</span>
+ </>
+ ) : lines > 0 && (
  <>
  <span aria-hidden="true">·</span>
  <span>
@@ -139,9 +162,13 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  </span>
  </>
  )}
+ {!video && (
+ <>
  <span aria-hidden="true">·</span>
  <span>{TYPE_LABEL[record.type] ?? record.type}</span>
- {content && (
+ </>
+ )}
+ {content && !video && (
  <>
  <span aria-hidden="true">·</span>
  <span>{formatBytes(byteLength(content))}</span>
@@ -195,7 +222,13 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  aria-label={`${labels.download}: ${record.name}`}
  className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line surface-tint text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40"
  >
- {downloaded ? <Check size={14} className="text-emerald-400" /> : <Download size={14} />}
+ {fetching ? (
+ <Loader2 size={14} className="animate-spin motion-reduce:animate-none" />
+ ) : downloaded ? (
+ <Check size={14} className="text-emerald-400" />
+ ) : (
+ <Download size={14} />
+ )}
  </button>
  )}
  </div>
