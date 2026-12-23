@@ -2,6 +2,46 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-24-video-editing-and-desktop-0-6",
+    date: "December 24, 2026",
+    isoDate: "2026-12-24",
+    title: "Create and Edit Videos in Chat, and Desktop App 0.6",
+    summary:
+      "Describe the video you want or add your own clips, and your agent delivers a finished video you can watch, revise and download in chat. The new desktop app saves it to your folder.",
+    tags: ["New", "Improved", "Security"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Ask the assistant, Social Media or SEO Content agent for a video: it cuts, joins, adds text, captions, transitions and your own music.",
+        tag: "New",
+      },
+      {
+        text: "Add video and audio files up to 200 MB from the + menu, then watch, download and revise each video in chat.",
+        tag: "New",
+      },
+      {
+        text: "Four video skills: Reels and TikTok, product ads, animated captions and clip editing.",
+        tag: "New",
+      },
+      {
+        text: "Videos are available on active paid plans, up to 3 minutes in 1080p.",
+        tag: "Improved",
+      },
+      {
+        text: "Desktop app 0.6: install the apps and dashboards your agents build in chat, and open them from your computer.",
+        tag: "New",
+      },
+      {
+        text: "Desktop app 0.6: save finished videos straight to the folder linked to your chat.",
+        tag: "New",
+      },
+      {
+        text: "Desktop app 0.6: stronger protection for your files when you link a folder. Download it from the desktop page to update.",
+        tag: "Security",
+      },
+    ],
+  },
+  {
     id: "2026-12-23-seven-day-trial-and-free-plan",
     date: "December 23, 2026",
     isoDate: "2026-12-23",
