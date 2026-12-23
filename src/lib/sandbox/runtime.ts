@@ -145,6 +145,9 @@ export async function openSandbox(userId: string, conversationId: string): Promi
       timeout: IDLE_MS,
       networkPolicy: "allow-all",
       env: {},
+      // I file restano 30 giorni dall'ultimo uso, come promesso in chat; una sola copia, per non pagare le vecchie.
+      snapshotExpiration: 30 * 24 * RATE_LIMIT_WINDOWS.HOUR_MS,
+      keepLastSnapshots: { count: 1 },
       onCreate: prepareWorkspace,
     });
     await keepAlive(sb);
