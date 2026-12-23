@@ -29,7 +29,7 @@ export const TRIAL_CREDITS = 1000;
 export const TRIAL_LAUNCH_DATE = new Date("2026-12-07T00:00:00Z");
 
 /** Da qui in poi la prova dura TRIAL_DAYS; prima durava 14 giorni (UTC). */
-export const SEVEN_DAY_TRIAL_DATE = new Date("2026-12-23T13:00:00Z");
+export const SEVEN_DAY_TRIAL_DATE = new Date("2026-12-23T14:30:00Z");
 const LEGACY_TRIAL_DAYS = 14;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
