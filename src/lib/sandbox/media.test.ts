@@ -38,7 +38,9 @@ beforeEach(() => {
     extendTimeout: async () => {},
     runCommand: ({ cmd, args, detached }: { cmd: string; args: string[]; detached?: boolean }) =>
       new Promise((resolve) => {
-        const child = spawn(cmd, args.map(local), { cwd: dir });
+        // Un lavoro staccato parte con calma, come può capitare sulla macchina vera.
+        const run = detached ? args.with(-1, `sleep 0.3; ${args.at(-1)}`) : args;
+        const child = spawn(cmd, run.map(local), { cwd: dir });
         let out = "";
         child.stdout.on("data", (d) => (out += d));
         const done = (exitCode: number) => ({ exitCode, stdout: async () => out, stderr: async () => "" });
