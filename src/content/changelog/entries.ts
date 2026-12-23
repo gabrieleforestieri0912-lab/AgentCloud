@@ -2,6 +2,30 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-23-seven-day-trial-and-free-plan",
+    date: "December 23, 2026",
+    isoDate: "2026-12-23",
+    title: "Keep Chatting After Your Trial, and Phone Menus That Fit",
+    summary:
+      "New accounts get 7 days of Pro, then stay on the Free plan with the assistant. Menus on phones now fit the screen.",
+    tags: ["Improved", "Fixed"],
+    showPopup: false,
+    changes: [
+      {
+        text: "New accounts get 7 days of Pro, then keep chatting with the assistant on the Free plan.",
+        tag: "Improved",
+      },
+      {
+        text: "Chat no longer stops working when your trial ends.",
+        tag: "Fixed",
+      },
+      {
+        text: "Menus on phones now fit the screen, and every dashboard section is easy to reach.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-12-22-sub-agents-in-chat",
     date: "December 22, 2026",
     isoDate: "2026-12-22",
