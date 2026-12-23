@@ -61,7 +61,7 @@ export async function runJob(
   const f = `.video/jobs/${key}`;
   const { stdout } = await shell(
     sb,
-    `mkdir -p .video/jobs; if [ -e ${f}.exit ] || { [ -e ${f}.pid ] && kill -0 "$(cat ${f}.pid)" 2>/dev/null; }; then echo known; fi`,
+    `mkdir -p .video/jobs; if [ -e ${f}.exit ] || { [ -e ${f}.pid ] && kill -0 "$(cat ${f}.pid)" 2>/dev/null; }; then echo known; else rm -f ${f}.pid; fi`,
   );
   if (!stdout.includes("known")) {
     await sb.runCommand({
@@ -70,6 +70,8 @@ export async function runJob(
       cwd: WORKSPACE_DIR,
       detached: true,
     });
+    // Finché non c'è il pid una seconda richiesta lo farebbe partire doppio.
+    await shell(sb, `for i in $(seq 50); do [ -e ${f}.pid ] && break; sleep 0.1; done`);
   }
   const deadline = Date.now() + opts.waitMs;
   for (;;) {
