@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.v.outputs.version }}
+      platforms: ${{ steps.platforms.outputs.list }}
     steps:
       - uses: actions/checkout@v4
       - id: v
@@ -37,6 +38,24 @@ jobs:
             exit 1
           fi
           echo "version=$pkg" >> "$GITHUB_OUTPUT"
+      # Un Mac si chiede a GitHub solo se la firma c'è: senza, il job verrebbe
+      # comunque saltato, ma quando i Mac sono occupati bloccherebbe la release.
+      - id: platforms
+        shell: bash
+        env:
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          list='{"platform":"win","os":"windows-latest"},{"platform":"linux","os":"ubuntu-latest"}'
+          if [ -n "$CSC_LINK" ] && [ -n "$CSC_KEY_PASSWORD" ] && [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+            list="$list,{\"platform\":\"mac\",\"os\":\"macos-latest\"}"
+          else
+            echo "::warning::mac saltato: mancano i secret di firma"
+          fi
+          echo "list=[$list]" >> "$GITHUB_OUTPUT"
 
   build:
     name: build (${{ matrix.platform }})
@@ -44,13 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: mac
-            os: macos-latest
-          - platform: win
-            os: windows-latest
-          - platform: linux
-            os: ubuntu-latest
+        include: ${{ fromJSON(needs.version.outputs.platforms) }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
