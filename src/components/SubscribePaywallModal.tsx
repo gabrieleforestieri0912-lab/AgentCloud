@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { X, Lock, Sparkles } from "lucide-react";
+import { t } from "@/lib/i18n/interpolate";
 import { useLanguage } from "./LanguageProvider";
 
 export default function SubscribePaywallModal({
@@ -17,11 +18,12 @@ export default function SubscribePaywallModal({
  open: boolean;
  onClose: () => void;
  agentName: string;
+ /** Vuoto quando il limite è quello dell'assistente (piano Free). */
  agentSlug: string;
  /** Messaggi free rimasti e massimo del giorno (sale coi referral: es. 8). */
  remaining?: number;
  limit?: number;
- /** Prova di 14 giorni dell'utente con account (null per gli ospiti). */
+ /** Prova finita dell'utente con account, ora sul piano Free (null per gli ospiti). */
  trial?: { expired: boolean } | null;
 }) {
  const { dict } = useLanguage();
@@ -39,27 +41,27 @@ export default function SubscribePaywallModal({
 
  if (!open) return null;
 
- // Con un account il blocco arriva dalla prova: o sono passati i 14 giorni,
- // o sono finiti i crediti. Gli ospiti vedono il testo della demo.
+ // Con un account il blocco arriva dal piano Free: o l'agente non è incluso
+ // (la prova è finita per tempo o per crediti), o sono finiti i messaggi del
+ // giorno con l'assistente. Gli ospiti vedono il testo della demo.
  const pm = dict.paywallModal;
- const title = trial
- ? trial.expired
+ const lockedAgent = Boolean(trial && agentSlug);
+ const title = lockedAgent
+ ? trial?.expired
  ? pm.trialEndedTitle
  : pm.trialCreditsTitle
  : pm.title;
- const descTemplate = trial
- ? trial.expired
- ? pm.trialEndedDescription
- : pm.trialCreditsDescription
- : pm.description;
- const desc = descTemplate.replace("{agent}", agentName);
+ const desc = lockedAgent
+ ? t(pm.trialEndedDescription, { agent: agentName })
+ : trial
+ ? t(dict.apiErrors.freePlanLimitReached, { limit: limit ?? 5 })
+ : t(pm.description, { agent: agentName });
  const ctaSubscribe = trial ? pm.choosePlan : pm.subscribe;
  const ctaView = pm.viewPlans;
 
- // Con la prova finita si sceglie un piano (/plans); per gli ospiti resta
+ // Dal piano Free si sceglie un piano (/plans); per gli ospiti resta
  // la pagina dell'agente.
- const subscribeHref = trial ? "/plans" : `/agents/${agentSlug}`;
- const plansHref = trial ? `/agents/${agentSlug}` : "/plans";
+ const subscribeHref = trial || !agentSlug ? "/plans" : `/agents/${agentSlug}`;
 
  return (
  <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-modal flex items-center justify-center p-4">
@@ -77,7 +79,7 @@ export default function SubscribePaywallModal({
  </div>
  <h3 className="text-lg font-bold text-[var(--ink)]">{title}</h3>
  <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">{desc}</p>
- {!trial?.expired && (
+ {!lockedAgent && (
  <p className="mt-3 text-xs font-semibold text-amber-300">
  {pm.limitReached}
  {typeof remaining === "number" && typeof limit === "number"
@@ -93,12 +95,14 @@ export default function SubscribePaywallModal({
  <Sparkles size={16} />
  {ctaSubscribe}
  </Link>
+ {subscribeHref !== "/plans" && (
  <Link
- href={plansHref}
+ href="/plans"
  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-5 py-3 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
  {ctaView}
  </Link>
+ )}
  <button
  onClick={onClose}
  className="text-xs font-semibold text-[var(--ink-faint)] hover:text-[var(--ink-quiet)]"

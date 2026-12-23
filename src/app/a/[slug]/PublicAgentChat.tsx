@@ -99,6 +99,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  const [input, setInput] = useState("");
  const [isRunning, setIsRunning] = useState(false);
  const [paywallOpen, setPaywallOpen] = useState(false);
+ const [paywallTrial, setPaywallTrial] = useState<{ expired: boolean } | null>(null);
  const messagesRef = useRef<HTMLDivElement>(null);
  const inputRef = useRef<HTMLTextAreaElement>(null);
  const stickToBottom = useRef(true);
@@ -199,8 +200,11 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  code === "FREE_LIMIT_REACHED" ||
  code === "TRIAL_ENDED" ||
  code === "TRIAL_CREDITS_USED"
- )
+ ) {
+ // Account sul piano Free: questo agente non è incluso.
+ setPaywallTrial(code === "FREE_LIMIT_REACHED" ? null : { expired: code === "TRIAL_ENDED" });
  setPaywallOpen(true);
+ }
  updateLastAssistant((last) => ({
  ...last,
  content: `\n\n${message}`,
@@ -662,7 +666,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  </div>
  </div>
  </div>
- <SubscribePaywallModal open={paywallOpen} onClose={() => setPaywallOpen(false)} agentName={name} agentSlug={slug} />
+ <SubscribePaywallModal open={paywallOpen} onClose={() => setPaywallOpen(false)} agentName={name} agentSlug={slug} trial={paywallTrial} />
  </div>
  );
 }

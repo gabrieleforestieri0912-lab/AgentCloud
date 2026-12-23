@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Scrie ce ai nevoie: agentul răspunde imediat, cu date reale.",
     placeholder: "Cere-i agentului să creeze o sarcină care...",
     send: "Trimite mesajul",
-    disclaimer: "Demo gratuit. Creează un cont pentru proba completă de 14 zile, fără card.",
+    disclaimer: "Demo gratuit. Creează un cont pentru proba completă de 7 zile, fără card.",
   },
 
   apiErrors: {
@@ -45,9 +45,10 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed:
       "Serviciul AI nu a putut fi contactat. Încearcă din nou mai târziu.",
     internalServerError: "Eroare internă a serverului",
-    freeLimitReached: "Ai folosit cele 5 mesaje demo gratuite de azi. Creează un cont gratuit ca să începi proba de 14 zile cu toate funcțiile, fără card.",
-    trialEnded: "Proba ta gratuită de 14 zile s-a încheiat. Datele și chaturile tale sunt încă aici: alege un plan ca să le scrii în continuare agenților.",
-    trialCreditsUsed: "Ai folosit toate creditele din proba gratuită ({limit}). Alege un plan ca să le scrii în continuare agenților.",
+    freeLimitReached: "Ai folosit cele 5 mesaje demo gratuite de azi. Creează un cont gratuit ca să începi proba de 7 zile cu toate funcțiile, fără card.",
+    freePlanLimitReached: "Ai folosit cele {limit} mesaje de azi din planul Free. Revin mâine; ca să continui acum, alege un plan.",
+    trialEnded: "Proba ta gratuită Pro s-a încheiat. Cu planul Free îi poți scrie în continuare asistentului, {limit} mesaje pe zi. Pentru ceilalți agenți, alege un plan.",
+    trialCreditsUsed: "Ai folosit toate creditele din proba gratuită. Cu planul Free îi poți scrie în continuare asistentului, {limit} mesaje pe zi. Pentru ceilalți agenți, alege un plan.",
   },
 
   chat: {
@@ -89,11 +90,11 @@ const part: DeepPartial<Dictionary> = {
     multiAgents: "Agenți: {count}",
     dailyLimit: "Gratuite rămase azi: {remaining}/{limit} · mesaje noi la {time}",
     trialCounter: "Probă gratuită: {remaining}/{limit} credite rămase · până pe {date}",
-    trialEnded: "Proba gratuită s-a încheiat",
+    agentNotInFree: "Agent neinclus în planul Free",
+    useAssistant: "Continuă cu asistentul",
     subscribeCard: {
       trial: "Probă gratuită: {remaining}/{limit} mesaje azi · se resetează la {time}",
       trialActive: "Probă gratuită: {remaining}/{limit} credite · până pe {date}",
-      trialEnded: "Proba gratuită s-a încheiat · alege un plan ca să continui",
       cta: "Abonează-te",
     },
     referral: {

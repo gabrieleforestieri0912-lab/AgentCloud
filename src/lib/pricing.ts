@@ -47,7 +47,7 @@ export const PLANS: Plan[] = [
     annualDiscount: 0,
     ctaKey: "startFree",
     ctaHref: "/signup",
-    features: ["trial14Days", "freeMessages", "allFeaturesIncluded", "noCardRequired"],
+    features: ["trial7Days", "freeMessages", "allFeaturesIncluded", "freeAfterTrial"],
   },
   // Quattro righe per card, sempre nello stesso ordine; Pro e Max elencano
   // solo quello che aggiungono al piano sotto. Il dettaglio sta nel confronto.
@@ -102,7 +102,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "usage",
     descriptionKey: "usage",
     values: {
-      free: "trial14Days",
+      free: "trial7Days",
       basic: STARTER.credits,
       pro: GROWTH.credits,
       max: SCALE.credits,

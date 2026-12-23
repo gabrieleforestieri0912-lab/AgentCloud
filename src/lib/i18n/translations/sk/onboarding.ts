@@ -210,7 +210,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Táto úloha mi berie najviac času: „${pain}“. Navrhni krok za krokom, ako ju automatizovať pomocou agentov.`,
     starterStarting: "Rozbieham firmu: pomôž mi vypísať všetko, čo treba nastaviť, a povedz mi, čo z toho môžeš vybaviť ty.",
-    trialNote: "Bezplatná skúška trvá 14 dní: 1 000 kreditov a všetky funkcie, bez karty. 1 kredit = 1 správa agentovi.",
+    trialNote: "Bezplatná skúška trvá 7 dní: 1 000 kreditov a všetky funkcie, bez karty. 1 kredit = 1 správa agentovi.",
   },
   defaultAgentPicker: {
     label: "Predvolený agent pre nové chaty",

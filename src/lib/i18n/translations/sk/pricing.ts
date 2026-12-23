@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Plán pre každú",
   titleB: "fázu tvojho biznisu",
   subtitle:
-    "Začni zadarmo s plnou 14-dňovou skúškou a na vyšší plán prejdi, keď ho budeš potrebovať. Bez karty, zrušíš kedykoľvek.",
+    "Začni zadarmo s plnou 7-dňovou skúškou a na vyšší plán prejdi, keď ho budeš potrebovať. Bez karty, zrušíš kedykoľvek.",
   creditsExplanation:
     "1 kredit = 1 správa agenta (príklad: 1 000 kreditov ≈ 1 000 odpovedí zákazníkom).",
   toggleMonthly: "Mesačne",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Vyskúšaj všetko na 14 dní, bez karty.",
+    free: "Vyskúšaj všetko na 7 dní, bez karty.",
     basic: "Začni s tromi agentmi.",
     pro: "Všetci agenti na všetkých kanáloch.",
     max: "Pre správu viacerých obchodov.",
@@ -35,7 +35,8 @@ const copy: PricingCopy = {
     choosePlan: "Vybrať plán",
   },
   features: {
-    trial14Days: "14-dňová skúška",
+    trial7Days: "7-dňová skúška",
+    freeAfterTrial: "Potom asistent zadarmo, 5 správ denne",
     allFeaturesIncluded: "Všetky funkcie",
     noCardRequired: "Bez karty",
     cancelAnytime: "Zrušenie kedykoľvek 1 kliknutím",
@@ -95,7 +96,7 @@ const copy: PricingCopy = {
     support: "Podpora",
   },
   comparisonDescriptions: {
-    usage: "Plná 14-dňová skúška v pláne Free; mesačné kredity v platených plánoch.",
+    usage: "Plná 7-dňová skúška v pláne Free; mesačné kredity v platených plánoch.",
     agents: "Agenti dostupní vo vybranej oblasti.",
     webChat: "Chat AgentCloud, ktorý si môžeš vložiť na svoj web.",
     email: "Spravuj konverzácie cez e-mail.",
@@ -114,7 +115,7 @@ const copy: PricingCopy = {
     cancel: "Plán zostane aktívny do konca zaplateného obdobia.",
   },
   comparisonValues: {
-    trial14Days: "1 000 kreditov na 14 dní",
+    trial7Days: "1 000 kreditov na 7 dní",
     allCore: "Všetci základní agenti",
     unlimited: "Neobmedzene",
     community: "Komunita",
@@ -131,16 +132,16 @@ const copy: PricingCopy = {
   compareAllLink: "Porovnať všetky plány",
   pageTitle: "Ceny",
   pageSubtitle:
-    "Vyskúšaj všetko zadarmo na 14 dní a potom si vyber kredity a kanály, ktoré potrebuješ. Na začiatok netreba kartu.",
+    "Vyskúšaj všetko zadarmo na 7 dní a potom si vyber kredity a kanály, ktoré potrebuješ. Na začiatok netreba kartu.",
   faqTitle: "Časté otázky",
   faq: [
     {
       q: "Môžem vyskúšať AgentCloud bez platobnej karty?",
-      a: "Áno. Plán Free ti dáva plnú 14-dňovú skúšku s 1 000 kreditmi a všetkými funkciami, bez platobnej karty. Na Basic, Pro alebo Max môžeš prejsť kedykoľvek.",
+      a: "Áno. Plán Free ti dáva plnú 7-dňovú skúšku s 1 000 kreditmi a všetkými funkciami, bez platobnej karty. Na Basic, Pro alebo Max môžeš prejsť kedykoľvek.",
     },
     {
       q: "Čo sa stane, keď sa skúška skončí?",
-      a: "Tvoj účet zostane aktívny: chaty, údaje aj nastavenia budú naďalej dostupné. Ak chceš písať svojim agentom ďalej, vyber si plán. Nič sa nestrhne automaticky, pretože skúška nevyžaduje kartu.",
+      a: "Tvoj účet prejde na plán Free a zostane aktívny: chaty, údaje aj nastavenia sú naďalej dostupné a asistentovi môžeš písať ďalej, 5 správ denne. Ak chceš používať ostatných agentov, vyber si plán. Nič sa neúčtuje automaticky, pretože skúška nevyžaduje kartu.",
     },
     {
       q: "Ako funguje zmena plánu?",
@@ -165,7 +166,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Začni delegovať ešte dnes",
   finalCtaSubtitle:
-    "Vyskúšaj AgentCloud zadarmo na 14 dní so všetkými funkciami. Bez karty a bez záväzkov.",
+    "Vyskúšaj AgentCloud zadarmo na 7 dní so všetkými funkciami. Bez karty a bez záväzkov.",
   finalCtaPrimary: "Začať zadarmo",
   finalCtaSecondary: "Napíš nám",
   refundLink: "Zásady vrátenia",

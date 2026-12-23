@@ -31,7 +31,10 @@ export default function CartButton({ className }: { className?: string }) {
  }, [open]);
 
  return (
- <div ref={ref} className="relative">
+ // Sul telefono il pannello si ancora alla barra, non al bottone: altrimenti
+ // esce dal bordo sinistro. Vuoto, il carrello lascia posto agli altri menu
+ // (si apre comunque da "Menu").
+ <div ref={ref} className={`sm:relative ${cartCount === 0 ? "max-sm:hidden" : ""}`}>
  <button
  type="button"
  onClick={() => setOpen((v) => !v)}
@@ -50,7 +53,7 @@ export default function CartButton({ className }: { className?: string }) {
  )}
  </button>
  {open && (
- <div className="absolute end-0 top-full z-modal mt-2 w-80">
+ <div className="absolute end-0 top-full z-modal mt-2 w-80 max-sm:w-[calc(100vw-2rem)]">
  <CartPreview onNavigate={() => setOpen(false)} />
  </div>
  )}

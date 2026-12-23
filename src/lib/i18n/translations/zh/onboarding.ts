@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `这项任务比其他任何事都更耗费我的时间：“${pain}”。请一步一步建议如何用智能体将它自动化。`,
     starterStarting: "我正在创业：帮我列出需要准备的所有事项，并告诉我哪些部分可以由你处理。",
-    trialNote: "免费试用为期 14 天：1,000 积分和全部功能，无需信用卡。1 积分 = 给智能体发送 1 条消息。",
+    trialNote: "免费试用为期 7 天：1,000 积分和全部功能，无需信用卡。1 积分 = 给智能体发送 1 条消息。",
   },
   defaultAgentPicker: {
     label: "新聊天的默认智能体",

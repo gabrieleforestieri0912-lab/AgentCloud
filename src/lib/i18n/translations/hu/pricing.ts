@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Csomag a vállalkozásod",
   titleB: "minden szakaszához",
   subtitle:
-    "Kezdj ingyen a 14 napos teljes próbával, és válts nagyobb csomagra, amikor szükséged van rá. Kártya nélkül, bármikor lemondható.",
+    "Kezdj ingyen a 7 napos teljes próbával, és válts nagyobb csomagra, amikor szükséged van rá. Kártya nélkül, bármikor lemondható.",
   creditsExplanation:
     "1 kredit = 1 ügynöküzenet (például: 1000 kredit ≈ 1000 válasz az ügyfeleknek).",
   toggleMonthly: "Havi",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Próbálj ki mindent 14 napig, kártya nélkül.",
+    free: "Próbálj ki mindent 7 napig, kártya nélkül.",
     basic: "Kezdd el három ügynökkel.",
     pro: "Minden ügynök, minden csatornán.",
     max: "Ha több áruházat működtetsz.",
@@ -35,7 +35,8 @@ const copy: PricingCopy = {
     choosePlan: "Csomag választása",
   },
   features: {
-    trial14Days: "14 napos próba",
+    trial7Days: "7 napos próba",
+    freeAfterTrial: "Utána ingyenes asszisztens, napi 5 üzenet",
     allFeaturesIncluded: "Minden funkció",
     noCardRequired: "Kártya nélkül",
     cancelAnytime: "Bármikor lemondható 1 kattintással",
@@ -96,7 +97,7 @@ const copy: PricingCopy = {
     support: "Támogatás",
   },
   comparisonDescriptions: {
-    usage: "14 napos teljes próba a Free csomagban; havi kreditek a fizetős csomagokban.",
+    usage: "7 napos teljes próba a Free csomagban; havi kreditek a fizetős csomagokban.",
     agents: "A kiválasztott területen elérhető ügynökök.",
     webChat: "AgentCloud-csevegés, amelyet beágyazhatsz a weboldaladba.",
     email: "Kezeld a beszélgetéseket e-mailben.",
@@ -115,7 +116,7 @@ const copy: PricingCopy = {
     cancel: "A csomagod a kifizetett időszak végéig aktív marad.",
   },
   comparisonValues: {
-    trial14Days: "1000 kredit 14 napra",
+    trial7Days: "1000 kredit 7 napra",
     allCore: "Minden alapügynök",
     unlimited: "Korlátlan",
     community: "Közösségi",
@@ -132,16 +133,16 @@ const copy: PricingCopy = {
   compareAllLink: "Összes csomag összehasonlítása",
   pageTitle: "Árak",
   pageSubtitle:
-    "Próbálj ki mindent ingyen 14 napig, majd válaszd ki a szükséges krediteket és csatornákat. A kezdéshez nem kell kártya.",
+    "Próbálj ki mindent ingyen 7 napig, majd válaszd ki a szükséges krediteket és csatornákat. A kezdéshez nem kell kártya.",
   faqTitle: "Gyakran ismételt kérdések",
   faq: [
     {
       q: "Kipróbálhatom az AgentCloudot bankkártya nélkül?",
-      a: "Igen. A Free csomag 14 napos teljes próbát ad 1000 kredittel és minden funkcióval, bankkártya nélkül. Bármikor válthatsz Basic, Pro vagy Max csomagra.",
+      a: "Igen. A Free csomag 7 napos teljes próbát ad 1000 kredittel és minden funkcióval, bankkártya nélkül. Bármikor válthatsz Basic, Pro vagy Max csomagra.",
     },
     {
       q: "Mi történik, amikor véget ér a próba?",
-      a: "A fiókod aktív marad: a csevegések, az adatok és a beállítások továbbra is elérhetők. Ha tovább szeretnél írni az ügynökeidnek, válassz csomagot. Nincs automatikus terhelés, mert a próbához nem kérünk kártyát.",
+      a: "A fiókod a Free csomagra vált és aktív marad: a csevegések, az adatok és a beállítások továbbra is elérhetők, és napi 5 üzenetet írhatsz az asszisztensnek. A többi ügynökhöz válassz csomagot. Nincs automatikus terhelés, mert a próbához nem kell kártya.",
     },
     {
       q: "Hogyan válthatok csomagot?",
@@ -166,7 +167,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Kezdj el delegálni még ma",
   finalCtaSubtitle:
-    "Próbáld ki az AgentCloudot 14 napig ingyen, minden funkcióval. Kártya és elköteleződés nélkül.",
+    "Próbáld ki az AgentCloudot 7 napig ingyen, minden funkcióval. Kártya és elköteleződés nélkül.",
   finalCtaPrimary: "Ingyenes kezdés",
   finalCtaSecondary: "Beszélj velünk",
   refundLink: "Visszatérítési szabályzat",

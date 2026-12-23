@@ -29,6 +29,8 @@ import VoiceInput from "../VoiceInput";
 export type ChatComposerProps = {
  automationLabels: ChatToolsCopy["automation"];
  onAutomate: (choice: AutomateChoice) => void;
+ workspaceLabel: string;
+ onOpenWorkspace?: () => void;
  canAutomateChat: boolean;
  /** Chat già avviata: il testo parte da una riga sola. */
  compact: boolean;
@@ -119,6 +121,8 @@ export default function ChatComposer({
  webSearchEnabled,
  automationLabels,
  onAutomate,
+ workspaceLabel,
+ onOpenWorkspace,
  canAutomateChat,
  compact,
  aboveInput,
@@ -160,6 +164,8 @@ export default function ChatComposer({
  labels={plusLabels}
  automationLabels={automationLabels}
  onAutomate={onAutomate}
+ workspaceLabel={workspaceLabel}
+ onOpenWorkspace={onOpenWorkspace}
  canAutomateChat={canAutomateChat}
  attachLabels={attachPopupLbl}
  recentFiles={attachRecentFiles}

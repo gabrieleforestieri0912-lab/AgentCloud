@@ -4,7 +4,7 @@ const copy: PricingCopy = {
   badge: "价格",
   titleA: "总有一款套餐，适合",
   titleB: "你业务的每个阶段",
-  subtitle: "免费开始 14 天完整试用，需要时再升级。无需信用卡，随时取消。",
+  subtitle: "免费开始 7 天完整试用，需要时再升级。无需信用卡，随时取消。",
   creditsExplanation: "1 积分 = 1 条智能体消息（例如：1,000 积分 ≈ 1,000 条客户回复）。",
   toggleMonthly: "按月",
   toggleAnnual: "按年",
@@ -23,7 +23,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "14 天体验全部功能，无需信用卡。",
+    free: "7 天体验全部功能，无需信用卡。",
     basic: "从三个智能体开始。",
     pro: "所有智能体，覆盖所有渠道。",
     max: "适合经营多家店铺。",
@@ -33,7 +33,8 @@ const copy: PricingCopy = {
     choosePlan: "选择套餐",
   },
   features: {
-    trial14Days: "14 天试用",
+    trial7Days: "7 天试用",
+    freeAfterTrial: "之后助手免费，每天 5 条消息",
     allFeaturesIncluded: "全部功能",
     noCardRequired: "无需信用卡",
     cancelAnytime: "随时一键取消",
@@ -93,7 +94,7 @@ const copy: PricingCopy = {
     support: "支持",
   },
   comparisonDescriptions: {
-    usage: "Free 提供 14 天完整试用；付费套餐按月提供积分。",
+    usage: "Free 提供 7 天完整试用；付费套餐按月提供积分。",
     agents: "所选行业中可用的智能体。",
     webChat: "可嵌入你网站的 AgentCloud 聊天。",
     email: "通过电子邮件管理对话。",
@@ -112,7 +113,7 @@ const copy: PricingCopy = {
     cancel: "你的套餐在已付费周期结束前保持有效。",
   },
   comparisonValues: {
-    trial14Days: "14 天内 1,000 积分",
+    trial7Days: "7 天内 1,000 积分",
     allCore: "所有核心智能体",
     unlimited: "无限",
     community: "社区",
@@ -128,16 +129,16 @@ const copy: PricingCopy = {
   },
   compareAllLink: "比较所有套餐",
   pageTitle: "价格",
-  pageSubtitle: "免费体验全部功能 14 天，再选择你需要的积分和渠道。开始时无需信用卡。",
+  pageSubtitle: "免费体验全部功能 7 天，再选择你需要的积分和渠道。开始时无需信用卡。",
   faqTitle: "常见问题",
   faq: [
     {
       q: "没有信用卡可以试用 AgentCloud 吗？",
-      a: "可以。Free 套餐提供 14 天完整试用，包含 1,000 积分和全部功能，无需信用卡。你可以随时升级到 Basic、Pro 或 Max。",
+      a: "可以。Free 套餐提供 7 天完整试用，包含 1,000 积分和全部功能，无需信用卡。你可以随时升级到 Basic、Pro 或 Max。",
     },
     {
       q: "试用结束后会怎样？",
-      a: "你的账户仍然有效：聊天、数据和设置都会保留。要继续向智能体发送消息，请选择套餐。试用不要求提供信用卡，因此不会自动扣费。",
+      a: "你的账户会转为 Free 套餐并保持有效：聊天、数据和设置仍可使用，你还可以继续向助手发送消息，每天 5 条。如需使用其他智能体，请选择套餐。试用不需要银行卡，因此不会自动扣费。",
     },
     {
       q: "如何更改套餐？",
@@ -161,7 +162,7 @@ const copy: PricingCopy = {
     },
   ],
   finalCtaTitle: "今天就开始把工作交出去",
-  finalCtaSubtitle: "免费试用 AgentCloud 14 天，包含全部功能。无需信用卡，没有任何约束。",
+  finalCtaSubtitle: "免费试用 AgentCloud 7 天，包含全部功能。无需信用卡，没有任何约束。",
   finalCtaPrimary: "免费开始",
   finalCtaSecondary: "与我们交流",
   refundLink: "退款政策",

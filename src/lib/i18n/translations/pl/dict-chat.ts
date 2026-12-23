@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Napisz, czego potrzebujesz: agent odpowie od razu, na prawdziwych danych.",
     placeholder: "Poproś agenta o utworzenie zadania, które...",
     send: "Wyślij wiadomość",
-    disclaimer: "Bezpłatne demo. Utwórz konto, aby zyskać pełny 14-dniowy okres próbny, bez karty.",
+    disclaimer: "Bezpłatne demo. Utwórz konto, aby zyskać pełny 7-dniowy okres próbny, bez karty.",
   },
   apiErrors: {
     unauthorized: "Brak autoryzacji",
@@ -44,9 +44,10 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed:
       "Nie udało się połączyć z usługą AI. Spróbuj ponownie później.",
     internalServerError: "Wewnętrzny błąd serwera",
-    freeLimitReached: "Wykorzystano 5 dzisiejszych bezpłatnych wiadomości demo. Utwórz bezpłatne konto, aby rozpocząć 14-dniowy okres próbny ze wszystkimi funkcjami, bez karty.",
-    trialEnded: "Twój 14-dniowy bezpłatny okres próbny dobiegł końca. Twoje dane i czaty nadal tu są: wybierz plan, aby dalej pisać do swoich agentów.",
-    trialCreditsUsed: "Wykorzystano wszystkie kredyty bezpłatnego okresu próbnego ({limit}). Wybierz plan, aby dalej pisać do swoich agentów.",
+    freeLimitReached: "Wykorzystano 5 dzisiejszych bezpłatnych wiadomości demo. Utwórz bezpłatne konto, aby rozpocząć 7-dniowy okres próbny ze wszystkimi funkcjami, bez karty.",
+    freePlanLimitReached: "Wykorzystano dzisiejsze wiadomości planu Free ({limit}). Jutro będą znów dostępne; aby kontynuować od razu, wybierz plan.",
+    trialEnded: "Twój bezpłatny okres próbny Pro dobiegł końca. W planie Free możesz dalej pisać do asystenta, {limit} wiadomości dziennie. Aby korzystać z innych agentów, wybierz plan.",
+    trialCreditsUsed: "Wykorzystano wszystkie kredyty bezpłatnego okresu próbnego. W planie Free możesz dalej pisać do asystenta, {limit} wiadomości dziennie. Aby korzystać z innych agentów, wybierz plan.",
   },
   chat: {
     files: {
@@ -87,11 +88,11 @@ const part: DeepPartial<Dictionary> = {
     multiAgents: "Agenci: {count}",
     dailyLimit: "Bezpłatne na dziś: {remaining}/{limit} · nowe wiadomości o {time}",
     trialCounter: "Bezpłatny okres próbny: pozostało kredytów {remaining}/{limit} · do {date}",
-    trialEnded: "Bezpłatny okres próbny dobiegł końca",
+    agentNotInFree: "Agent nieuwzględniony w planie Free",
+    useAssistant: "Kontynuuj z asystentem",
     subscribeCard: {
       trial: "Bezpłatny okres próbny: wiadomości na dziś {remaining}/{limit} · odnowienie o {time}",
       trialActive: "Bezpłatny okres próbny: kredyty {remaining}/{limit} · do {date}",
-      trialEnded: "Bezpłatny okres próbny dobiegł końca · wybierz plan, aby kontynuować",
       cta: "Subskrybuj",
     },
     referral: {

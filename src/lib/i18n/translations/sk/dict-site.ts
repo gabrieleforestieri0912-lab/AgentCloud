@@ -52,7 +52,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Agent pracuje za teba",
-        desc: "Napíš do chatu a agent koná: odpovie zákazníkom, pripraví cenové ponuky, dohodne termíny, pošle e-maily. Vyskúšaj ho 14 dní zadarmo so všetkými funkciami.",
+        desc: "Napíš do chatu a agent koná: odpovie zákazníkom, pripraví cenové ponuky, dohodne termíny, pošle e-maily. Vyskúšaj ho 7 dní zadarmo so všetkými funkciami.",
       },
       {
         title: "Maj všetko na jednom mieste",
@@ -81,7 +81,7 @@ const part: DeepPartial<Dictionary> = {
         desc: "{count} agentov v {cats} kategóriách. Nastavenie so sprievodcom, jasné ceny.",
         details: [
           "Katalóg s cenami a príkladmi použitia pre každého agenta",
-          "14-dňová bezplatná skúška, bez karty",
+          "7-dňová bezplatná skúška, bez karty",
           "Mesačné predplatné, zrušíš kedykoľvek",
         ],
         cta: "Prezrieť agentov",
@@ -422,7 +422,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "Opíš, čo chceš automatizovať",
     placeholder: "Požiadaj agenta, aby odpovedal na dnešné e-maily zákazníkov…",
     send: "Odoslať",
-    note: "14 dní zadarmo, bez karty.",
+    note: "7 dní zadarmo, bez karty.",
     browse: "Prezrieť agentov",
   },
   faq: {
@@ -443,7 +443,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "Ako fungujú kredity?",
-        a: "14-dňová bezplatná skúška obsahuje 1 000 kreditov (1 kredit = 1 správa agentovi) a všetky funkcie. Platené plány (Basic, Pro, Max) zahŕňajú mesačný balík kreditov. Keď sa minú, môžeš prejsť na vyšší plán.",
+        a: "7-dňová bezplatná skúška obsahuje 1 000 kreditov (1 kredit = 1 správa agentovi) a všetky funkcie. Platené plány (Basic, Pro, Max) zahŕňajú mesačný balík kreditov. Keď sa minú, môžeš prejsť na vyšší plán.",
       },
       {
         q: "Ako zruším predplatné a požiadam o vrátenie peňazí?",
@@ -942,7 +942,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "Skutočný prepis",
     howItWorksLiveDesc: "takto vyzerá typická výmena aj s nástrojmi a časmi",
     interactiveDemo: "Interaktívne demo",
-    tryWithData: "Vyskúšaj ho so svojimi údajmi — 14 dní zadarmo, bez karty",
+    tryWithData: "Vyskúšaj ho so svojimi údajmi — 7 dní zadarmo, bez karty",
     whyThisAgent: "Prečo práve tento agent",
     whyBullets: [
       "Z chatu rovno k akcii (košík, rezervácia, e-mail) — bez formulárov.",
@@ -958,7 +958,7 @@ const part: DeepPartial<Dictionary> = {
     view: "Zobraziť agenta",
     tryFree: "Vyskúšať zadarmo",
     whatYouGet: "Čo získaš",
-    noCommitment: "14 dní zadarmo",
+    noCommitment: "7 dní zadarmo",
     tagline: "Ideálne pre: {industry}, pripravené za {setup}",
   },
   securityStrip: {
@@ -972,7 +972,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "3 agenti na začiatok",
     subtitle:
-      "Spokojní zákazníci, nové leady, zachránený predaj. Agenti sú v cene plánu: v Basic si vyberieš ľubovoľných 3, v Pro a Max máš všetkých. Vyskúšaj ich 14 dní zadarmo, bez karty.",
+      "Spokojní zákazníci, nové leady, zachránený predaj. Agenti sú v cene plánu: v Basic si vyberieš ľubovoľných 3, v Pro a Max máš všetkých. Vyskúšaj ich 7 dní zadarmo, bez karty.",
     more: "Všetci agenti",
   },
   marketplaceCustom: {

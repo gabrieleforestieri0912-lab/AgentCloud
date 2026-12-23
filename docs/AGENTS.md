@@ -203,7 +203,7 @@ collegato dalla chat (menu "+" → Repository GitHub).
 
 | Piano | Mensile | Annuale (equivalente/mese) | Crediti/mese | Agenti e verticali | Canali | Negozi | Supporto |
 |---|---|---|---|---|---|---|---|
-| Free | €0 | — | 5 messaggi/giorno in totale | 1 agente | Web Chat | 1 | Community |
+| Free | €0 | — | 7 giorni di prova con 1.000 crediti, poi 5 messaggi/giorno | Tutti in prova, poi solo l'assistente | Web Chat | 1 | Community |
 | Basic | €9,99 | €7,99 (€95,88/anno) | 1.000 | 3 agenti, un verticale | Web Chat, Email | 1 | Email |
 | Pro | €24,99 | €19,99 (€239,88/anno) | 5.000 | Tutti gli agenti core di un verticale | Web Chat, Email, WhatsApp, Instagram | 1 | Prioritario |
 | Max | €69,99 | €55,99 (€671,88/anno) | 20.000 | Entrambi i verticali | Tutti i canali | Più negozi | SLA dedicato |
@@ -318,8 +318,8 @@ Il provider LLM si seleziona con `AGENT_LLM_PROVIDER` (esempio:
 `/embeddings`, per questo la memoria usa un provider locale salvo
 configurazione esplicita (§5.3).
 
-Limiti trasversali: piano Free = 5 messaggi/giorno per agente anche con
-skill; le API di memoria hanno rate limit per tenant (60 letture e 20
+Limiti trasversali: piano Free (dopo la prova) = 5 messaggi/giorno con il
+solo assistente, anche con skill; le API di memoria hanno rate limit per tenant (60 letture e 20
 scritture al minuto); le route di lettura di skill e plugin sono pubbliche,
 installazione, toggle e upload richiedono sessione.
 
@@ -638,7 +638,8 @@ token, link abbreviati, path traversal, estensioni e script pericolosi.
   solo per `official` e `community`.
 - API di lettura e download pubbliche (`src/lib/public-paths.ts`);
   installazione, toggle e upload richiedono sessione.
-- Limiti piano: Free = 5 messaggi/giorno per agente, anche con skill.
+- Limiti piano: Free (dopo la prova) = 5 messaggi/giorno con il solo
+  assistente, anche con skill.
 - Rate limit sui download via `Cache-Control` + CDN; checksum SHA-256
   nell'header `X-Content-SHA256` di ogni zip.
 - `/skills` mostra "Le tue competenze" per gli utenti autenticati, con badge

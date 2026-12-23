@@ -74,7 +74,7 @@ dell'automazione a favore della fiducia.
   migrazioni (§2).
 - Gli schemi SQL si applicano a mano su Supabase: non esiste una pipeline di
   migration automatica.
-- Limiti noti: piano Free 5 messaggi/giorno per agente; Web Push fuori scope
+- Limiti noti: piano Free (dopo i 7 giorni di prova) 5 messaggi/giorno con il solo assistente; Web Push fuori scope
   (§5.3); niente retention automatica delle notifiche.
 - Fatti ancora da decidere, da non inventare: percentuale del marketplace
   (default 20%), limiti del piano Free, paesi supportati da Stripe, tempo

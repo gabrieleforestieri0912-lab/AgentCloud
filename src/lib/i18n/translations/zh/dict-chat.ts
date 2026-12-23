@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "写下你的需求：智能体会立即用真实数据回答。",
     placeholder: "让智能体创建一个任务，用来……",
     send: "发送消息",
-    disclaimer: "免费演示。创建账户即可享受 14 天完整试用，无需信用卡。",
+    disclaimer: "免费演示。创建账户即可享受 7 天完整试用，无需信用卡。",
   },
   apiErrors: {
     unauthorized: "未授权",
@@ -41,9 +41,10 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed: "无法连接 AI 服务。请稍后重试。",
     internalServerError: "服务器内部错误",
     freeLimitReached:
-      "你已用完今天的 5 条免费演示消息。创建免费账户，即可开始 14 天全功能试用，无需信用卡。",
-    trialEnded: "你的 14 天免费试用已结束。你的数据和聊天仍在这里：选择套餐，继续向智能体发送消息。",
-    trialCreditsUsed: "你已用完免费试用的全部 {limit} 积分。选择套餐，继续向智能体发送消息。",
+      "你已用完今天的 5 条免费演示消息。创建免费账户，即可开始 7 天全功能试用，无需信用卡。",
+    freePlanLimitReached: "你已用完 Free 套餐今天的 {limit} 条消息。明天会恢复；如需立即继续，请选择套餐。",
+    trialEnded: "你的 Pro 免费试用已结束。使用 Free 套餐，你可以继续向助手发送消息，每天 {limit} 条。如需使用其他智能体，请选择套餐。",
+    trialCreditsUsed: "你已用完免费试用的全部积分。使用 Free 套餐，你可以继续向助手发送消息，每天 {limit} 条。如需使用其他智能体，请选择套餐。",
   },
   chat: {
     files: {
@@ -84,11 +85,11 @@ const part: DeepPartial<Dictionary> = {
     multiAgents: "{count} 个智能体",
     dailyLimit: "今天还剩 {remaining}/{limit} 条免费消息 · {time} 恢复",
     trialCounter: "免费试用：剩余 {remaining}/{limit} 积分 · 有效期至 {date}",
-    trialEnded: "免费试用已结束",
+    agentNotInFree: "Free 套餐不包含该智能体",
+    useAssistant: "继续使用助手",
     subscribeCard: {
       trial: "免费试用：今天 {remaining}/{limit} 条消息 · {time} 重置",
       trialActive: "免费试用：{remaining}/{limit} 积分 · 有效期至 {date}",
-      trialEnded: "免费试用已结束 · 选择套餐以继续",
       cta: "订阅",
     },
     referral: {

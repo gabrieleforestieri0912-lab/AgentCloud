@@ -422,9 +422,9 @@ export async function POST(req: Request) {
 
     // ── Piano gratuito: un solo contatore per tutta la piattaforma ─────────
     //
-    // Chi ha un account e non è abbonato è nella prova di 14 giorni (crediti
-    // contati su tutte le superfici); gli ospiti hanno la demo giornaliera.
-    // Finita la prova serve un piano. Chi è abbonato ha come vincolo il pool
+    // Chi ha un account e non è abbonato è nella prova (crediti contati su
+    // tutte le superfici) e poi nel piano Free, con il solo assistente; gli
+    // ospiti hanno la demo giornaliera. Chi è abbonato ha come vincolo il pool
     // di token (vedi assertPrimaryPoolAllowed).
     const ip = getClientIp(req);
     const primaryPool = userId === "anonymous" ? null : await getPrimaryTokenPool(userId);
@@ -435,6 +435,7 @@ export async function POST(req: Request) {
       const free = await checkFreeUsage(userId, {
         ip: ip ?? undefined,
         guestUsed,
+        agentSlug: agentId,
       });
       if (!free.allowed) {
         // Il dispositivo viene "registrato" anche quando il messaggio è
@@ -1049,6 +1050,7 @@ export async function POST(req: Request) {
             : await checkFreeUsage(userId, {
                 ip: ip ?? undefined,
                 guestUsed: guestUsed === null ? null : guestUsed + 1,
+                agentSlug: agentId,
               });
           // Salva in cache esatta per agenti del marketplace (non le domande:
           // dalla cache tornerebbe il testo senza la card).

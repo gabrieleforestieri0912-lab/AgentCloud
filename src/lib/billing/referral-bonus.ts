@@ -5,9 +5,9 @@
  * ------
  * Ogni persona che si registra completando l'auth dal link di invito
  * (/signup?ref=<codice>) aggiunge 100 messaggi ai crediti della prova gratuita
- * di 14 giorni di chi l'ha invitata. I messaggi extra:
+ * di chi l'ha invitata. I messaggi extra:
  *   - si sommano al tetto della prova e si consumano dopo i suoi crediti;
- *   - valgono solo durante la prova: finita la prova serve un piano;
+ *   - valgono solo durante la prova: il piano Free ha un limite fisso;
  *   - valgono solo per utenti con account (gli ospiti non hanno un profilo).
  *
  * Dove si decide

@@ -3,8 +3,8 @@
  *
  * Chi è abbonato (user_agents.status = 'active') non passa da qui.
  * Admin e beta_tester/internal_qa bypassano.
- *  - Utente autenticato: prova di 14 giorni (vedi trial.ts); il consumo è il
- *    numero di `agent_runs` dall'inizio della prova (getMessagesUsedSince).
+ *  - Utente autenticato: prova (vedi trial.ts), poi piano Free; il consumo è
+ *    il numero di `agent_runs` da una certa data (getMessagesUsedSince).
  *  - Ospite (demo): 5 messaggi al giorno, reset alla mezzanotte UTC.
  *    Al superamento il server risponde 402 FREE_LIMIT_REACHED.
  *  - Anonimo: conteggio distribuito su `rate_limits` con bucket `free-chat`

@@ -84,7 +84,7 @@ const it: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Agenti AI pronti all'uso",
     metaDescription:
-      "Agenti AI già configurati per e-commerce, lead, supporto e marketing: prezzi chiari, integrazioni incluse e prova gratuita di 14 giorni.",
+      "Agenti AI già configurati per e-commerce, lead, supporto e marketing: prezzi chiari, integrazioni incluse e prova gratuita di 7 giorni.",
     badge: "Agenti",
     titleA: "Agenti AI",
     titleB: "pronti all'uso",
@@ -104,8 +104,8 @@ const it: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Scegli l'agente, collega gli strumenti e segui la configurazione guidata, senza codice.",
       },
       {
-        title: "Prova gratuita di 14 giorni",
-        text: "14 giorni di prova con tutte le funzioni e 1.000 crediti, senza carta di credito.",
+        title: "Prova gratuita di 7 giorni",
+        text: "7 giorni di prova con tutte le funzioni e 1.000 crediti, senza carta di credito.",
       },
       {
         title: "Solo ciò che ti serve",
@@ -239,7 +239,7 @@ const it: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Le altre funzionalità",
     ctaTitle: "Prova la chat",
     ctaText:
-      "Con la prova gratuita di 14 giorni hai 1.000 crediti su tutti gli agenti: abbastanza per vedere come lavora.",
+      "Con la prova gratuita di 7 giorni hai 1.000 crediti su tutti gli agenti: abbastanza per vedere come lavora.",
     ctaLabel: "Apri la chat",
     ctaHref: "/chat",
   },
@@ -359,7 +359,7 @@ const en: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Ready-to-use AI agents",
     metaDescription:
-      "AI agents already configured for e-commerce, leads, support and marketing: clear pricing, integrations included and a 14-day free trial.",
+      "AI agents already configured for e-commerce, leads, support and marketing: clear pricing, integrations included and a 7-day free trial.",
     badge: "Agents",
     titleA: "AI agents",
     titleB: "ready to use",
@@ -379,8 +379,8 @@ const en: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Pick your agent, connect your tools and follow the guided setup, no code.",
       },
       {
-        title: "A 14-day free trial",
-        text: "A 14-day trial with every feature and 1,000 credits, no credit card.",
+        title: "A 7-day free trial",
+        text: "A 7-day trial with every feature and 1,000 credits, no credit card.",
       },
       {
         title: "Only what you need",
@@ -514,7 +514,7 @@ const en: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Other capabilities",
     ctaTitle: "Try the chat",
     ctaText:
-      "The 14-day free trial gives you 1,000 credits across all agents: enough to see how it works.",
+      "The 7-day free trial gives you 1,000 credits across all agents: enough to see how it works.",
     ctaLabel: "Open the chat",
     ctaHref: "/chat",
   },
@@ -634,7 +634,7 @@ const es: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Agentes de IA listos para usar",
     metaDescription:
-      "Agentes de IA ya configurados para e-commerce, leads, soporte y marketing: precios claros, integraciones incluidas y prueba gratuita de 14 días.",
+      "Agentes de IA ya configurados para e-commerce, leads, soporte y marketing: precios claros, integraciones incluidas y prueba gratuita de 7 días.",
     badge: "Agentes",
     titleA: "Agentes de IA",
     titleB: "listos para usar",
@@ -654,8 +654,8 @@ const es: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Elige el agente, conecta tus herramientas y sigue la configuración guiada, sin código.",
       },
       {
-        title: "Prueba gratis de 14 días",
-        text: "14 días de prueba con todas las funciones y 1.000 créditos, sin tarjeta de crédito.",
+        title: "Prueba gratis de 7 días",
+        text: "7 días de prueba con todas las funciones y 1.000 créditos, sin tarjeta de crédito.",
       },
       {
         title: "Solo lo que necesitas",
@@ -789,7 +789,7 @@ const es: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Otras capacidades",
     ctaTitle: "Prueba el chat",
     ctaText:
-      "La prueba gratuita de 14 días te da 1.000 créditos entre todos los agentes: suficiente para ver cómo trabaja.",
+      "La prueba gratuita de 7 días te da 1.000 créditos entre todos los agentes: suficiente para ver cómo trabaja.",
     ctaLabel: "Abrir el chat",
     ctaHref: "/chat",
   },
@@ -909,7 +909,7 @@ const de: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Sofort einsatzbereite KI-Agenten",
     metaDescription:
-      "KI-Agenten, bereits eingerichtet für E-Commerce, Leads, Support und Marketing: klare Preise, enthaltene Integrationen und eine 14-tägige kostenlose Testphase.",
+      "KI-Agenten, bereits eingerichtet für E-Commerce, Leads, Support und Marketing: klare Preise, enthaltene Integrationen und eine 7-tägige kostenlose Testphase.",
     badge: "Agenten",
     titleA: "KI-Agenten",
     titleB: "sofort einsatzbereit",
@@ -929,8 +929,8 @@ const de: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Agenten wählen, Tools verbinden und der geführten Einrichtung folgen – ohne Code.",
       },
       {
-        title: "14 Tage kostenlos testen",
-        text: "14 Tage Testphase mit allen Funktionen und 1.000 Credits, ohne Kreditkarte.",
+        title: "7 Tage kostenlos testen",
+        text: "7 Tage Testphase mit allen Funktionen und 1.000 Credits, ohne Kreditkarte.",
       },
       {
         title: "Nur was du brauchst",
@@ -1064,7 +1064,7 @@ const de: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Weitere Funktionen",
     ctaTitle: "Chat ausprobieren",
     ctaText:
-      "Die 14-tägige Testphase gibt dir 1.000 Credits für alle Agenten: genug, um zu sehen, wie er arbeitet.",
+      "Die 7-tägige Testphase gibt dir 1.000 Credits für alle Agenten: genug, um zu sehen, wie er arbeitet.",
     ctaLabel: "Chat öffnen",
     ctaHref: "/chat",
   },
@@ -1184,7 +1184,7 @@ const fr: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Agents IA prêts à l'emploi",
     metaDescription:
-      "Des agents IA déjà configurés pour l'e-commerce, les leads, le support et le marketing : prix clairs, intégrations incluses et essai gratuit de 14 jours.",
+      "Des agents IA déjà configurés pour l'e-commerce, les leads, le support et le marketing : prix clairs, intégrations incluses et essai gratuit de 7 jours.",
     badge: "Agents",
     titleA: "Des agents IA",
     titleB: "prêts à l'emploi",
@@ -1204,8 +1204,8 @@ const fr: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Choisissez l'agent, connectez vos outils et suivez la configuration guidée, sans code.",
       },
       {
-        title: "Essai gratuit de 14 jours",
-        text: "14 jours d'essai avec toutes les fonctionnalités et 1 000 crédits, sans carte bancaire.",
+        title: "Essai gratuit de 7 jours",
+        text: "7 jours d'essai avec toutes les fonctionnalités et 1 000 crédits, sans carte bancaire.",
       },
       {
         title: "Uniquement ce qu'il vous faut",
@@ -1339,7 +1339,7 @@ const fr: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Autres capacités",
     ctaTitle: "Essayez le chat",
     ctaText:
-      "L'essai gratuit de 14 jours vous donne 1 000 crédits sur tous les agents : de quoi voir comment il travaille.",
+      "L'essai gratuit de 7 jours vous donne 1 000 crédits sur tous les agents : de quoi voir comment il travaille.",
     ctaLabel: "Ouvrir le chat",
     ctaHref: "/chat",
   },

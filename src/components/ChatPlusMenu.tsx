@@ -26,6 +26,7 @@ import {
  Folder,
  FolderPlus,
  GitBranch,
+ PanelRight,
  Paperclip,
  Plug,
  Plus,
@@ -135,6 +136,9 @@ type ChatPlusMenuProps = {
  automationLabels: ChatToolsCopy["automation"];
  /** Apre il dialogo "Nuova automazione" con la frequenza scelta. */
  onAutomate: (choice: AutomateChoice) => void;
+ /** Pannello di lavoro: sul telefono il suo bottone in alto non c'è. */
+ workspaceLabel: string;
+ onOpenWorkspace?: () => void;
  /** La chat ha almeno una richiesta da trasformare in automazione. */
  canAutomateChat: boolean;
  /** Etichette del popup "Carica o aggiungi file". */
@@ -315,6 +319,8 @@ export default function ChatPlusMenu({
  labels,
  automationLabels,
  onAutomate,
+ workspaceLabel,
+ onOpenWorkspace,
  canAutomateChat,
  attachLabels,
  recentFiles,
@@ -696,6 +702,17 @@ export default function ChatPlusMenu({
  },
  ],
  },
+ ...(onOpenWorkspace
+ ? [
+ {
+ type: "action" as const,
+ id: "workspace",
+ label: workspaceLabel,
+ icon: <PanelRight size={15} />,
+ onSelect: onOpenWorkspace,
+ },
+ ]
+ : []),
  {
  type: "toggle",
  id: "web-search",

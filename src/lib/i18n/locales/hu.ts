@@ -154,7 +154,7 @@ const hu: DeepPartial<Dictionary> = {
     resetChat: "Beszélgetés törlése (mentés a csevegésbe)",
     openFullChat: "Teljes csevegés megnyitása",
     aiError: "Az AI-szolgáltatás jelenleg nem elérhető. Próbáld újra később.",
-    chips: ["14 napig ingyen", "Ügynökök felfedezése", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["7 napig ingyen", "Ügynökök felfedezése", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "Termékmenedzser",
       "Fejlesztő",
@@ -174,9 +174,9 @@ const hu: DeepPartial<Dictionary> = {
     demoRemaining: "Ma még {remaining} / {limit} ingyenes üzenet maradt",
     demoLimitReached:
       "Elhasználtad a mai ingyenes üzeneteket - jelentkezz be a folytatáshoz",
-    freeTrialNote: "14 napos ingyenes próba - minden benne, kártya nélkül",
+    freeTrialNote: "7 napos ingyenes próba - minden benne, kártya nélkül",
     freeTrialCaption:
-      "Kártya nélkül · 14 napos teljes próba · bármikor lemondható",
+      "Kártya nélkül · 7 napos teljes próba · bármikor lemondható",
   },
   auth: {
     login: {

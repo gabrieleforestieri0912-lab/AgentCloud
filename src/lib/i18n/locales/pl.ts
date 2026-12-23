@@ -153,7 +153,7 @@ const pl: DeepPartial<Dictionary> = {
     resetChat: "Zresetuj rozmowę (zapisz w czacie)",
     openFullChat: "Otwórz pełny czat",
     aiError: "Usługa AI jest chwilowo niedostępna. Spróbuj ponownie później.",
-    chips: ["Wypróbuj bezpłatnie 14 dni", "Poznaj agentów", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["Wypróbuj bezpłatnie 7 dni", "Poznaj agentów", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "Product Manager",
       "Programista",
@@ -173,9 +173,9 @@ const pl: DeepPartial<Dictionary> = {
     demoRemaining: "Pozostało dziś {remaining} / {limit} bezpłatnych wiadomości",
     demoLimitReached:
       "Wykorzystałeś dzisiejsze bezpłatne wiadomości - zaloguj się, aby kontynuować",
-    freeTrialNote: "14-dniowy bezpłatny okres próbny - wszystko w cenie, bez karty",
+    freeTrialNote: "7-dniowy bezpłatny okres próbny - wszystko w cenie, bez karty",
     freeTrialCaption:
-      "Bez karty · 14 dni pełnego dostępu · rezygnacja w dowolnym momencie",
+      "Bez karty · 7 dni pełnego dostępu · rezygnacja w dowolnym momencie",
   },
   auth: {
     login: {

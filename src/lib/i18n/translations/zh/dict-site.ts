@@ -52,7 +52,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "智能体为你工作",
-        desc: "在聊天中提出要求，智能体就会执行：回复客户、准备报价、安排预约、发送邮件。免费试用 14 天，功能全部开放。",
+        desc: "在聊天中提出要求，智能体就会执行：回复客户、准备报价、安排预约、发送邮件。免费试用 7 天，功能全部开放。",
       },
       {
         title: "一处管理全部",
@@ -79,7 +79,7 @@ const part: DeepPartial<Dictionary> = {
       {
         title: "即用型 AI 智能体",
         desc: "{count} 个智能体，涵盖 {cats} 个类别。设置有引导，价格清晰透明。",
-        details: ["目录中列明每个智能体的价格和使用场景", "14 天免费试用，无需信用卡", "按月订阅，随时取消"],
+        details: ["目录中列明每个智能体的价格和使用场景", "7 天免费试用，无需信用卡", "按月订阅，随时取消"],
         cta: "浏览智能体",
       },
       {
@@ -376,7 +376,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "描述你想自动化的工作",
     placeholder: "让智能体回复今天的客户邮件…",
     send: "发送",
-    note: "免费试用 14 天，无需信用卡。",
+    note: "免费试用 7 天，无需信用卡。",
     browse: "浏览智能体",
   },
   faq: {
@@ -397,7 +397,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "积分如何使用？",
-        a: "14 天免费试用包含 1,000 积分（1 积分 = 向智能体发送 1 条消息）和全部功能。付费套餐（Basic、Pro、Max）每月提供一定数量的积分；用完后可以升级到更高的套餐。",
+        a: "7 天免费试用包含 1,000 积分（1 积分 = 向智能体发送 1 条消息）和全部功能。付费套餐（Basic、Pro、Max）每月提供一定数量的积分；用完后可以升级到更高的套餐。",
       },
       {
         q: "如何取消订阅并申请退款？",
@@ -845,7 +845,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "真实对话记录",
     howItWorksLiveDesc: "下面是一段典型对话，附所用工具和耗时",
     interactiveDemo: "互动演示",
-    tryWithData: "用你自己的数据试试——免费 14 天，无需信用卡",
+    tryWithData: "用你自己的数据试试——免费 7 天，无需信用卡",
     whyThisAgent: "为什么选择此智能体",
     whyBullets: [
       "聊天 → 直接执行（购物车、预约、邮件）——无需填表。",
@@ -861,7 +861,7 @@ const part: DeepPartial<Dictionary> = {
     view: "查看智能体",
     tryFree: "免费试用",
     whatYouGet: "你将获得",
-    noCommitment: "免费 14 天",
+    noCommitment: "免费 7 天",
     tagline: "非常适合{industry}，{setup}即可就绪",
   },
   securityStrip: {
@@ -875,7 +875,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "3 个智能体，轻松起步",
     subtitle:
-      "照顾好客户，带来新的潜在客户，挽回流失的销售。智能体包含在套餐中：Basic 可任选 3 个，Pro 和 Max 包含全部。免费试用 14 天，无需信用卡。",
+      "照顾好客户，带来新的潜在客户，挽回流失的销售。智能体包含在套餐中：Basic 可任选 3 个，Pro 和 Max 包含全部。免费试用 7 天，无需信用卡。",
     more: "所有智能体",
   },
   marketplaceCustom: {

@@ -216,7 +216,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `To zadanie zabiera mi więcej czasu niż jakiekolwiek inne: „${pain}”. Zaproponuj krok po kroku, jak zautomatyzować je z pomocą agentów.`,
     starterStarting: "Zaczynam prowadzić firmę: pomóż mi wypisać wszystko, co muszę przygotować, i powiedz, czym możesz się zająć.",
-    trialNote: "Bezpłatny okres próbny trwa 14 dni: 1000 kredytów i wszystkie funkcje, bez karty. 1 kredyt = 1 wiadomość do agenta.",
+    trialNote: "Bezpłatny okres próbny trwa 7 dni: 1000 kredytów i wszystkie funkcje, bez karty. 1 kredyt = 1 wiadomość do agenta.",
   },
   defaultAgentPicker: {
     label: "Domyślny agent w nowych czatach",

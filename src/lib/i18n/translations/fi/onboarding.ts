@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Tämä tehtävä vie aikaani enemmän kuin mikään muu: ”${pain}”. Ehdota vaihe vaiheelta, miten se automatisoidaan agenteilla.`,
     starterStarting: "Olen perustamassa yritystä: auta minua listaamaan kaikki, mitä pitää järjestää, ja kerro, mitkä osat voit hoitaa.",
-    trialNote: "Ilmainen kokeilusi kestää 14 päivää: 1 000 krediittiä ja kaikki ominaisuudet, korttia ei tarvita. 1 krediitti = 1 viesti agentille.",
+    trialNote: "Ilmainen kokeilusi kestää 7 päivää: 1 000 krediittiä ja kaikki ominaisuudet, korttia ei tarvita. 1 krediitti = 1 viesti agentille.",
   },
   defaultAgentPicker: {
     label: "Uusien keskustelujen oletusagentti",

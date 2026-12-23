@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Kirjoita pyyntösi: agentti vastaa saman tien, oikeilla tiedoilla.",
     placeholder: "Pyydä agenttia luomaan tehtävä, joka...",
     send: "Lähetä viesti",
-    disclaimer: "Ilmainen demo. Luo tili ja kokeile kaikkea 14 päivää, korttia ei tarvita.",
+    disclaimer: "Ilmainen demo. Luo tili ja kokeile kaikkea 7 päivää, korttia ei tarvita.",
   },
   apiErrors: {
     unauthorized: "Ei käyttöoikeutta",
@@ -44,11 +44,10 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed: "AI-palveluun ei saatu yhteyttä. Yritä myöhemmin uudelleen.",
     internalServerError: "Palvelimen sisäinen virhe",
     freeLimitReached:
-      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Luo ilmainen tili ja aloita 14 päivän kokeilu kaikilla ominaisuuksilla, korttia ei tarvita.",
-    trialEnded:
-      "14 päivän ilmainen kokeilusi on päättynyt. Tietosi ja keskustelusi ovat yhä tallessa: valitse paketti, niin voit jatkaa viestittelyä agenttiesi kanssa.",
-    trialCreditsUsed:
-      "Olet käyttänyt kaikki ilmaisen kokeilun krediitit ({limit}). Valitse paketti, niin voit jatkaa viestittelyä agenttiesi kanssa.",
+      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Luo ilmainen tili ja aloita 7 päivän kokeilu kaikilla ominaisuuksilla, korttia ei tarvita.",
+    freePlanLimitReached: "Olet käyttänyt Free-paketin tämän päivän viestit ({limit}). Saat uudet huomenna; jos haluat jatkaa heti, valitse paketti.",
+    trialEnded: "Pro-paketin ilmainen kokeilusi on päättynyt. Free-paketissa voit jatkaa viestittelyä avustajan kanssa, {limit} viestiä päivässä. Muiden agenttien käyttöön tarvitset maksullisen paketin.",
+    trialCreditsUsed: "Olet käyttänyt kaikki ilmaisen kokeilun krediitit. Free-paketissa voit jatkaa viestittelyä avustajan kanssa, {limit} viestiä päivässä. Muiden agenttien käyttöön tarvitset maksullisen paketin.",
   },
   chat: {
     files: {
@@ -89,11 +88,11 @@ const part: DeepPartial<Dictionary> = {
     multiAgents: "{count} agenttia",
     dailyLimit: "Ilmaisia jäljellä tänään: {remaining}/{limit} · uusia viestejä klo {time}",
     trialCounter: "Ilmainen kokeilu: krediittejä jäljellä {remaining}/{limit} · päättyy {date}",
-    trialEnded: "Ilmainen kokeilu päättyi",
+    agentNotInFree: "Agentti ei sisälly Free-pakettiin",
+    useAssistant: "Jatka avustajan kanssa",
     subscribeCard: {
       trial: "Ilmainen kokeilu: viestejä tänään {remaining}/{limit} · nollautuu klo {time}",
       trialActive: "Ilmainen kokeilu: krediittejä {remaining}/{limit} · päättyy {date}",
-      trialEnded: "Ilmainen kokeilu päättyi · valitse paketti ja jatka",
       cta: "Tilaa",
     },
     referral: {

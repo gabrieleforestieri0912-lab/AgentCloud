@@ -3,10 +3,14 @@
  * non ha un abbonamento (/api/chat, /api/agent/run, /api/v1/run e il
  * contatore della UI in /api/agent/limit).
  *
- * UTENTI CON ACCOUNT → prova di 14 giorni (vedi trial.ts): tutte le funzioni,
- * un tetto di crediti (1 credito = 1 messaggio) contato sulle `agent_runs`
+ * UTENTI CON ACCOUNT → prima la prova (vedi trial.ts): tutti gli agenti, un
+ * tetto di crediti (1 credito = 1 messaggio) contato sulle `agent_runs`
  * dall'inizio della prova. Gli inviti validi (/signup?ref=…) aggiungono
- * messaggi alla prova, non la allungano. Finita la prova serve un piano.
+ * messaggi alla prova, non la allungano.
+ *
+ * Finita la prova (per tempo o per crediti) → piano Free, senza scadenza:
+ * solo l'assistente, con FREE_MESSAGES_PER_DAY messaggi al giorno e reset a
+ * mezzanotte UTC. Per gli altri agenti serve un piano.
  *
  * OSPITI (demo senza account) → 5 messaggi al giorno, reset a mezzanotte UTC:
  *   - con il contatore del DISPOSITIVO (cookie firmato dal server) vale
@@ -23,7 +27,9 @@ import {
   getSignupDate,
   incrementAnonymousFreeCount,
 } from "./free-limit";
+import { dayStartUTC } from "./free-window";
 import { TRIAL_CREDITS, trialStatus, trialWindow } from "./trial";
+import { GENERIC_AGENT_SLUG } from "./token-pool";
 import { apiErrorMessageForLocale } from "@/lib/i18n/api-errors";
 import type { Locale } from "@/lib/i18n/constants";
 import {
@@ -31,7 +37,11 @@ import {
   type ReferralBonusState,
 } from "./referral-bonus";
 
-/** Perché il messaggio è rifiutato (null quando è consentito). */
+/**
+ * Perché il messaggio è rifiutato (null quando è consentito).
+ * TRIAL_ENDED / TRIAL_CREDITS_USED: l'account è sul piano Free e l'agente
+ * chiesto non è incluso (il codice dice com'è finita la prova).
+ */
 export type FreeUsageCode = "FREE_LIMIT_REACHED" | "TRIAL_ENDED" | "TRIAL_CREDITS_USED";
 
 export type FreeTrialInfo = {
@@ -45,13 +55,15 @@ export type FreeUsage = {
   /** false quando non si può più scrivere senza un piano. */
   allowed: boolean;
   code: FreeUsageCode | null;
-  /** Solo per gli utenti con account: la loro prova di 14 giorni. */
+  /** Solo per gli utenti con account: la loro prova. */
   trial: FreeTrialInfo | null;
+  /** true per gli account a prova finita: solo l'assistente, limite giornaliero. */
+  onFreePlan: boolean;
   /** Messaggi già consumati (dal metro "vero": dispositivo o IP). */
   used: number;
   /** Messaggi ancora disponibili. */
   remaining: number;
-  /** Massimo: crediti della prova (+ inviti) o i messaggi del giorno per gli ospiti. */
+  /** Massimo: crediti della prova (+ inviti) o messaggi del giorno (piano Free e ospiti). */
   limit: number;
   /** Bonus referral (zero per gli ospiti e per chi non ha inviti validi). */
   bonus: ReferralBonusState;
@@ -71,14 +83,17 @@ const NO_BONUS: ReferralBonusState = {
  * `ip` serve per gli ospiti (il contatore è per indirizzo).
  * `guestUsed` è il contatore del DISPOSITIVO dell'ospite: `null` se il
  * visitatore non ha un cookie valido (primo messaggio, o cookie perso).
+ * `agentSlug` è l'agente a cui si scrive: assente per l'assistente, l'unico
+ * incluso nel piano Free.
  */
 export async function checkFreeUsage(
   userId: string,
-  opts: { ip?: string; guestUsed?: number | null; now?: Date } = {},
+  opts: { ip?: string; guestUsed?: number | null; agentSlug?: string; now?: Date } = {},
 ): Promise<FreeUsage> {
   const base = FREE_MESSAGES_PER_DAY;
 
   if (userId !== "anonymous") {
+    const now = opts.now ?? new Date();
     const signedUpAt = await getSignupDate(userId);
     const window = trialWindow(signedUpAt);
     const [referral, used] = await Promise.all([
@@ -89,7 +104,7 @@ export async function checkFreeUsage(
       window,
       used,
       extraCredits: referral.earned,
-      now: opts.now,
+      now,
     });
     // I messaggi da inviti si consumano dopo i crediti della prova.
     const bonus: ReferralBonusState = {
@@ -99,20 +114,41 @@ export async function checkFreeUsage(
         ? 0
         : Math.max(0, referral.earned - Math.max(0, used - TRIAL_CREDITS)),
     };
-    const code: FreeUsageCode | null = trial.expired
-      ? "TRIAL_ENDED"
-      : trial.remaining <= 0
-        ? "TRIAL_CREDITS_USED"
-        : null;
+    const info: FreeTrialInfo = {
+      startsAt: trial.startsAt.toISOString(),
+      endsAt: trial.endsAt.toISOString(),
+      expired: trial.expired,
+      daysLeft: trial.daysLeft,
+    };
+
+    if (trial.remaining <= 0) {
+      // Piano Free. I messaggi fatti durante la prova non consumano quelli
+      // del giorno, nemmeno il giorno in cui la prova finisce.
+      const today = dayStartUTC(now);
+      const since = trial.expired && trial.endsAt > today ? trial.endsAt : today;
+      const sinceReset = await getMessagesUsedSince(userId, since);
+      const freeUsed = trial.expired ? sinceReset : Math.min(sinceReset, trial.used - trial.limit);
+      const included = !opts.agentSlug || opts.agentSlug === GENERIC_AGENT_SLUG;
+      const remaining = included ? Math.max(0, base - freeUsed) : 0;
+      return {
+        allowed: remaining > 0,
+        code: !included
+          ? trial.expired ? "TRIAL_ENDED" : "TRIAL_CREDITS_USED"
+          : remaining > 0 ? null : "FREE_LIMIT_REACHED",
+        trial: info,
+        onFreePlan: true,
+        used: freeUsed,
+        remaining,
+        limit: base,
+        bonus,
+      };
+    }
+
     return {
-      allowed: code === null,
-      code,
-      trial: {
-        startsAt: trial.startsAt.toISOString(),
-        endsAt: trial.endsAt.toISOString(),
-        expired: trial.expired,
-        daysLeft: trial.daysLeft,
-      },
+      allowed: true,
+      code: null,
+      trial: info,
+      onFreePlan: false,
       used: trial.used,
       remaining: trial.remaining,
       limit: trial.limit,
@@ -134,6 +170,7 @@ export async function checkFreeUsage(
       allowed: deviceRemaining > 0,
       code: deviceRemaining > 0 ? null : "FREE_LIMIT_REACHED",
       trial: null,
+      onFreePlan: false,
       used: base - deviceRemaining,
       remaining: deviceRemaining,
       limit: base,
@@ -145,6 +182,7 @@ export async function checkFreeUsage(
     allowed: ipRemaining > 0,
     code: ipRemaining > 0 ? null : "FREE_LIMIT_REACHED",
     trial: null,
+    onFreePlan: false,
     used: ipUsed,
     remaining: ipRemaining,
     limit: base,
@@ -180,7 +218,9 @@ export function freeUsageDeniedBody(usage: FreeUsage, locale: Locale) {
       ? "trialEnded"
       : code === "TRIAL_CREDITS_USED"
         ? "trialCreditsUsed"
-        : "freeLimitReached";
+        : usage.onFreePlan
+          ? "freePlanLimitReached"
+          : "freeLimitReached";
   return {
     error: apiErrorMessageForLocale(locale, key, { limit: usage.limit }),
     code,

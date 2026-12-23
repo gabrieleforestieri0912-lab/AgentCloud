@@ -211,7 +211,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Această sarcină îmi ia mai mult timp decât oricare alta: „${pain}”. Sugerează cum să o automatizez cu agenți, pas cu pas.`,
     starterStarting: "Îmi lansez afacerea: ajută-mă să fac o listă cu tot ce trebuie să pun la punct și spune-mi de ce părți te poți ocupa.",
-    trialNote: "Proba ta gratuită durează 14 zile: 1.000 de credite și toate funcțiile, fără card. 1 credit = 1 mesaj către un agent.",
+    trialNote: "Proba ta gratuită durează 7 zile: 1.000 de credite și toate funcțiile, fără card. 1 credit = 1 mesaj către un agent.",
   },
   defaultAgentPicker: {
     label: "Agentul implicit pentru chaturile noi",

@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Ein Plan für jede",
   titleB: "Phase deines Business",
   subtitle:
-    "Starte kostenlos mit einer 14-tägigen vollen Testphase und upgrade, wenn du es brauchst. Ohne Karte, jederzeit kündbar.",
+    "Starte kostenlos mit einer 7-tägigen vollen Testphase und upgrade, wenn du es brauchst. Ohne Karte, jederzeit kündbar.",
   creditsExplanation:
     "1 Credit = 1 Agenten-Nachricht (Beispiel: 1.000 Credits ≈ 1.000 Antworten an Kunden).",
   toggleMonthly: "Monatlich",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Teste 14 Tage lang alles, ohne Karte.",
+    free: "Teste 7 Tage lang alles, ohne Karte.",
     basic: "Starte mit drei Agenten.",
     pro: "Alle Agenten, auf allen Kanälen.",
     max: "Für alle, die mehrere Shops führen.",
@@ -35,7 +35,8 @@ const copy: PricingCopy = {
     choosePlan: "Plan wählen",
   },
   features: {
-    trial14Days: "14 Tage Testphase",
+    trial7Days: "7 Tage Testphase",
+    freeAfterTrial: "Danach der Assistent gratis, 5 Nachrichten pro Tag",
     allFeaturesIncluded: "Alle Funktionen",
     noCardRequired: "Keine Karte nötig",
     cancelAnytime: "Jederzeit mit 1 Klick kündbar",
@@ -96,7 +97,7 @@ const copy: PricingCopy = {
     support: "Support",
   },
   comparisonDescriptions: {
-    usage: "14 Tage volle Testphase im Free-Plan; monatliche Credits in den bezahlten Plänen.",
+    usage: "7 Tage volle Testphase im Free-Plan; monatliche Credits in den bezahlten Plänen.",
     agents: "Verfügbare Agenten in der gewählten Branche.",
     webChat: "Der AgentCloud-Chat, den du in deine Website einbetten kannst.",
     email: "Gespräche per E-Mail führen.",
@@ -115,7 +116,7 @@ const copy: PricingCopy = {
     cancel: "Dein Plan bleibt bis zum Ende des bezahlten Zeitraums aktiv.",
   },
   comparisonValues: {
-    trial14Days: "1.000 Credits in 14 Tagen",
+    trial7Days: "1.000 Credits in 7 Tagen",
     allCore: "Alle Core-Agenten",
     unlimited: "Unbegrenzt",
     community: "Community",
@@ -132,16 +133,16 @@ const copy: PricingCopy = {
   compareAllLink: "Alle Pläne vergleichen",
   pageTitle: "Preise",
   pageSubtitle:
-    "Teste 14 Tage lang alles kostenlos und wähle dann die Credits und Kanäle, die du brauchst. Zum Start keine Karte nötig.",
+    "Teste 7 Tage lang alles kostenlos und wähle dann die Credits und Kanäle, die du brauchst. Zum Start keine Karte nötig.",
   faqTitle: "Häufig gestellte Fragen",
   faq: [
     {
       q: "Kann ich AgentCloud ohne Kreditkarte testen?",
-      a: "Ja. Der Free-Plan bietet dir 14 Tage volle Testphase mit 1.000 Credits und allen Funktionen, ohne Kreditkarte. Du kannst jederzeit auf Basic, Pro oder Max upgraden.",
+      a: "Ja. Der Free-Plan bietet dir 7 Tage volle Testphase mit 1.000 Credits und allen Funktionen, ohne Kreditkarte. Du kannst jederzeit auf Basic, Pro oder Max upgraden.",
     },
     {
       q: "Was passiert, wenn die Testphase endet?",
-      a: "Dein Konto bleibt aktiv: Chats, Daten und Einstellungen sind weiterhin verfügbar. Um deinen Agenten weiter zu schreiben, wähle einen Plan. Es gibt keine automatischen Abbuchungen, denn für die Testphase wird keine Karte verlangt.",
+      a: "Dein Konto wechselt in den Free-Plan und bleibt aktiv: Chats, Daten und Einstellungen bleiben verfügbar und du kannst dem Assistenten weiter schreiben, 5 Nachrichten pro Tag. Für die anderen Agenten wähle einen Plan. Es gibt keine automatischen Abbuchungen, denn für die Testphase brauchst du keine Karte.",
     },
     {
       q: "Wie funktioniert ein Planwechsel?",
@@ -166,7 +167,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Fang heute an zu delegieren",
   finalCtaSubtitle:
-    "Teste AgentCloud 14 Tage kostenlos mit allen Funktionen. Ohne Karte, ohne Verpflichtung.",
+    "Teste AgentCloud 7 Tage kostenlos mit allen Funktionen. Ohne Karte, ohne Verpflichtung.",
   finalCtaPrimary: "Kostenlos starten",
   finalCtaSecondary: "Sprich mit uns",
   refundLink: "Rückerstattungsrichtlinie",

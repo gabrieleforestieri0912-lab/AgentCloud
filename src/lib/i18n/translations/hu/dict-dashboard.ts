@@ -566,27 +566,26 @@ const part: DeepPartial<Dictionary> = {
   demoLimitModal: {
     signInToContinue: "A folytatáshoz jelentkezz be",
     signInToSend: "Jelentkezz be a kérdésed elküldéséhez, és folytasd a teljes csevegésben az összes ügynököddel.",
-    demoLimitDesc: "Elhasználtad a mai 5 ingyenes demóüzenetet. Jelentkezz be, vagy hozz létre fiókot, hogy a teljes csevegésben folytathasd: ott vár majd a beszélgetésed, a fiókoddal pedig elindul a 14 napos ingyenes próba.",
+    demoLimitDesc: "Elhasználtad a mai 5 ingyenes demóüzenetet. Jelentkezz be, vagy hozz létre fiókot, hogy a teljes csevegésben folytathasd: ott vár majd a beszélgetésed, a fiókoddal pedig elindul a 7 napos ingyenes próba.",
     signIn: "Bejelentkezés",
     createAccount: "Fiók létrehozása",
     continueAsGuest: "Folytatás vendégként",
     exploreDemo: "demó felfedezése",
     messagesLeft: "{n} üzenet maradt",
     redirectNote: "Bejelentkezés után a /chat oldalra irányítunk, ahol megtalálod a mentett beszélgetésedet.",
-    usedFreeMessages: "Elhasználtad a mai 5 ingyenes demóüzenetet. Jelentkezz be, vagy hozz létre fiókot, hogy a teljes csevegésben folytathasd: ott vár majd a beszélgetésed, a fiókoddal pedig elindul a 14 napos ingyenes próba.",
+    usedFreeMessages: "Elhasználtad a mai 5 ingyenes demóüzenetet. Jelentkezz be, vagy hozz létre fiókot, hogy a teljes csevegésben folytathasd: ott vár majd a beszélgetésed, a fiókoddal pedig elindul a 7 napos ingyenes próba.",
   },
 
   paywallModal: {
     title: "Elérted az ingyenes korlátot",
-    description: "Elhasználtad a mai 5 ingyenes demóüzenetet, beleértve az ennek az ügynöknek írtakat is: {agent}. Hozz létre ingyenes fiókot a 14 napos, minden funkciót tartalmazó próbához, vagy válassz csomagot.",
+    description: "Elhasználtad a mai 5 ingyenes demóüzenetet, beleértve az ennek az ügynöknek írtakat is: {agent}. Hozz létre ingyenes fiókot a 7 napos, minden funkciót tartalmazó próbához, vagy válassz csomagot.",
     subscribe: "Előfizetés most",
     viewPlans: "Csomagok megtekintése",
     remaining: "{count}/5 mai demóüzenet felhasználva",
     limitReached: "Elérted az ingyenes korlátot",
     trialEndedTitle: "Véget ért az ingyenes próbád",
-    trialEndedDescription: "Letelt a 14 nap. A csevegéseid, az adataid és a beállításaid továbbra is elérhetők: válassz csomagot, hogy tovább írhass neki: {agent}, és a többi ügynöködnek.",
+    trialEndedDescription: "A Free csomaggal továbbra is használhatod az asszisztenst, napi üzenetkorláttal. Ha neki írnál: {agent}, vagy a többi ügynöknek, válassz csomagot.",
     trialCreditsTitle: "Elfogytak a próbakreditek",
-    trialCreditsDescription: "Elhasználtad az ingyenes próba összes kreditjét. Válassz csomagot, hogy tovább írhass neki: {agent}, és a többi ügynöködnek.",
     choosePlan: "Csomag választása",
   },
 
@@ -611,7 +610,7 @@ const part: DeepPartial<Dictionary> = {
 
   apiKeys: {
     title: "API-kulcsok a projektjeidhez",
-    desc: "Építsd be az ügynökeidet külső weboldalakba és alkalmazásokba a POST /api/v1/run végponttal. A kódban mindig add meg a modellt (slug): aktív előfizetéssel a csomag kerete érvényes, enélkül a 14 napos ingyenes próbád (ugyanazok a kreditek, mint a csevegésben). Minden kulcsot egyetlen modellre korlátozhatsz, és bármikor visszavonhatod.",
+    desc: "Építsd be az ügynökeidet külső weboldalakba és alkalmazásokba a POST /api/v1/run végponttal. A kódban mindig add meg a modellt (slug): aktív előfizetéssel a csomag kerete érvényes, enélkül a 7 napos ingyenes próbád (ugyanazok a kreditek, mint a csevegésben). Minden kulcsot egyetlen modellre korlátozhatsz, és bármikor visszavonhatod.",
     namePlaceholder: "Kulcs neve (pl. Marketingoldal, CRM)",
     scopeLabel: "Modell (ügynök)",
     scopeAll: "Az összes saját modell",

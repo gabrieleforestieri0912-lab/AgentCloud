@@ -1,7 +1,7 @@
 /**
- * Finestra e soglie della DEMO per gli ospiti (pure, senza DB): 5 messaggi
- * gratuiti al giorno, con reset alla mezzanotte UTC. Chi ha un account usa
- * invece la prova di 14 giorni (vedi trial.ts).
+ * Finestra e soglie dei messaggi gratuiti (pure, senza DB): 5 al giorno, con
+ * reset alla mezzanotte UTC. Valgono per la demo degli ospiti e per il piano
+ * Free degli account a prova finita (vedi trial.ts e free-usage.ts).
  * Testabile con `node --experimental-strip-types` (vedi tests/free-limit).
  *
  * IL NUMERO È CONFIGURABILE (`FREE_MESSAGES_PER_DAY`): il free tier è una

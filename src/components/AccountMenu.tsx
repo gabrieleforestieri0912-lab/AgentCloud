@@ -80,7 +80,7 @@ export default function AccountMenu({
  // piattaforma, perché la home reindirizza a /dashboard.
  const [pricingOpen, setPricingOpen] = useState(false);
  const triggerRef = useRef<HTMLButtonElement>(null);
- const [credits, setCredits] = useState<number>(50);
+ const [credits, setCredits] = useState<number | null>(null);
  const { dict, locale, setLocale } = useLanguage();
  const { theme, resolvedTheme, setTheme } = useTheme();
 
@@ -91,8 +91,15 @@ export default function AccountMenu({
  .then((data) => {
  if (data && typeof data.tokenLimit === "number" && typeof data.tokensUsed === "number") {
  const remaining = Math.max(0, Math.round((data.tokenLimit - data.tokensUsed) / 1000));
- if (remaining > 0) setCredits(remaining);
+ setCredits(remaining);
+ return;
  }
+ // Senza abbonamento: crediti della prova o messaggi di oggi del piano Free.
+ return fetch("/api/agent/limit")
+ .then((r) => (r.ok ? r.json() : null))
+ .then((limit) => {
+ if (limit && typeof limit.remaining === "number") setCredits(limit.remaining);
+ });
  })
  .catch(() => {});
  }, []);
@@ -196,10 +203,10 @@ export default function AccountMenu({
  ? { insetInlineStart: sidebarWidth + 12 }
  : undefined
  }
- className={`menu-panel fixed z-modal w-[310px] overflow-hidden p-4 text-[var(--ink)] ${
+ className={`menu-panel fixed z-modal w-[310px] overflow-y-auto overscroll-contain p-4 text-[var(--ink)] ${
  position === "top-right"
- ? "top-16 right-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto"
- : "left-[268px] bottom-4 max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"
+ ? "top-16 right-4 max-h-[calc(100dvh-5rem)] max-sm:left-4 max-sm:right-4 max-sm:w-auto"
+ : "left-[268px] bottom-4 max-h-[calc(100dvh-2rem)] max-lg:max-h-[calc(100dvh-7rem)] max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"
  }`}
  >
  {/* Intestazione Utente */}
@@ -229,12 +236,12 @@ export default function AccountMenu({
  </Link>
 
  {/* Box Crediti Disponibili */}
- <div className="mt-3.5 mb-2 rounded-2xl border border-line bg-secondary-900 p-3.5">
+ <div className="mt-3.5 mb-2 rounded-2xl border border-line surface-tint p-3.5">
  <span className="block text-xs font-medium text-[var(--ink-muted)]">
  Crediti disponibili
  </span>
  <span className="block text-3xl font-bold text-[var(--ink)] my-1 tracking-tight">
- {credits}
+ {credits ?? "–"}
  </span>
  <button
  type="button"

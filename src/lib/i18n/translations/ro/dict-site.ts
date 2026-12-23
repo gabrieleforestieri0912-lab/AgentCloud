@@ -57,7 +57,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Agentul lucrează pentru tine",
-        desc: "Ceri în chat, iar agentul execută: răspunde clienților, pregătește oferte, face programări, trimite e-mailuri. Încearcă-l gratuit 14 zile, cu toate funcțiile.",
+        desc: "Ceri în chat, iar agentul execută: răspunde clienților, pregătește oferte, face programări, trimite e-mailuri. Încearcă-l gratuit 7 zile, cu toate funcțiile.",
       },
       {
         title: "Gestionează totul dintr-un singur loc",
@@ -88,7 +88,7 @@ const part: DeepPartial<Dictionary> = {
         desc: "Agenți: {count}, în categorii: {cats}. Configurare ghidată, prețuri clare.",
         details: [
           "Catalog cu prețuri și cazuri de utilizare pentru fiecare agent",
-          "Probă gratuită de 14 zile, fără card",
+          "Probă gratuită de 7 zile, fără card",
           "Abonament lunar, anulezi oricând",
         ],
         cta: "Răsfoiește agenții",
@@ -452,7 +452,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "Descrie ce vrei să automatizezi",
     placeholder: "Cere-i unui agent să răspundă la e-mailurile de azi ale clienților…",
     send: "Trimite",
-    note: "14 zile gratuit, fără card.",
+    note: "7 zile gratuit, fără card.",
     browse: "Răsfoiește agenții",
   },
 
@@ -474,7 +474,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "Cum funcționează creditele?",
-        a: "Proba gratuită de 14 zile include 1.000 de credite (1 credit = 1 mesaj către un agent) și toate funcțiile. Planurile plătite (Basic, Pro, Max) includ un număr lunar de credite; când se termină, poți trece la un plan superior.",
+        a: "Proba gratuită de 7 zile include 1.000 de credite (1 credit = 1 mesaj către un agent) și toate funcțiile. Planurile plătite (Basic, Pro, Max) includ un număr lunar de credite; când se termină, poți trece la un plan superior.",
       },
       {
         q: "Cum anulez și cum cer o rambursare?",
@@ -1002,7 +1002,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "Transcriere reală",
     howItWorksLiveDesc: "iată un schimb tipic de mesaje, cu instrumentele și timpii folosiți",
     interactiveDemo: "Demo interactiv",
-    tryWithData: "Încearcă-l cu datele tale — gratuit 14 zile, fără card",
+    tryWithData: "Încearcă-l cu datele tale — gratuit 7 zile, fără card",
     whyThisAgent: "De ce acest agent",
     whyBullets: [
       "Chat → acțiune directă (coș, programare, e-mail) — fără formulare.",
@@ -1019,7 +1019,7 @@ const part: DeepPartial<Dictionary> = {
     view: "Vezi agentul",
     tryFree: "Încearcă gratuit",
     whatYouGet: "Ce primești",
-    noCommitment: "14 zile gratuit",
+    noCommitment: "7 zile gratuit",
     tagline: "Perfect pentru {industry}, gata în {setup}",
   },
 
@@ -1035,7 +1035,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "3 agenți ca să începi",
     subtitle:
-      "Clienți mulțumiți, leaduri noi, vânzări recuperate. Agenții sunt incluși în plan: Basic acoperă 3 la alegere, iar Pro și Max îi acoperă pe toți. Încearcă-i gratuit 14 zile, fără card.",
+      "Clienți mulțumiți, leaduri noi, vânzări recuperate. Agenții sunt incluși în plan: Basic acoperă 3 la alegere, iar Pro și Max îi acoperă pe toți. Încearcă-i gratuit 7 zile, fără card.",
     more: "Toți agenții",
   },
 

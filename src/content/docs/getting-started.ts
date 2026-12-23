@@ -250,20 +250,20 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
   },
   {
     slug: ["getting-started", "free-plan-and-trial"],
-    title: "Free Plan & 14-Day Trial",
+    title: "Free Plan & 7-Day Trial",
     description: "Understand the free daily message allowance, trial limits, token quotas, and how quotas reset automatically.",
     sectionId: "getting-started",
     order: 4,
     headings: [
       { id: "daily-free-messages", title: "Daily Free Messages", level: 2 },
-      { id: "trial-allocation", title: "14-Day Free Trial", level: 2 },
+      { id: "trial-allocation", title: "7-Day Free Trial", level: 2 },
       { id: "quota-reset", title: "Midnight Quota Reset", level: 2 },
       { id: "next-steps", title: "Next Steps", level: 3 },
     ],
     blocks: [
       {
         type: "paragraph",
-        text: "AgentCloud offers both a 14-day free trial and a daily message allowance so you can test agent capabilities without upfront commitments.",
+        text: "Every new account starts with a 7-day free trial of all agents. After that it stays on the Free plan, with the assistant and a daily message allowance.",
       },
       {
         type: "heading",
@@ -273,24 +273,24 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "Every new account starts a 14-day free trial with every feature and 1,000 credits (1 credit = 1 message to an agent). Credits are shared across all agents and no payment method is required. When the trial ends, choose a plan to keep messaging your agents.",
+        text: "Every new account starts a 7-day free trial with every feature and 1,000 credits (1 credit = 1 message to an agent). Credits are shared across all agents and no payment method is required. When the trial ends, your account moves to the Free plan: you can keep messaging the assistant, 5 messages a day. To use the other agents, choose a plan.",
       },
       {
         type: "heading",
         level: 2,
-        title: "14-Day Free Trial",
+        title: "7-Day Free Trial",
         id: "trial-allocation",
       },
       {
         type: "paragraph",
-        text: `The ${TRIAL.days}-day free trial gives full access to every agent and ${TRIAL_CREDITS.toLocaleString("en-US")} credits (1 credit = 1 agent message) to run workflows and test automation schedules, with no card required.`,
+        text: `The ${TRIAL.days}-day free trial gives full access to every agent and ${TRIAL_CREDITS.toLocaleString("en-US")} credits (1 credit = 1 agent message), with no card required.`,
       },
       {
         type: "callout",
         callout: {
           type: "warning",
           title: "Trial Expiration",
-          content: "When the 14-day trial concludes, your automations pause safely without unexpected charges. You can upgrade to Starter or Pro at any time to resume uninterrupted execution.",
+          content: "When the 7-day trial ends there are no charges. The assistant stays available with 5 messages a day; upgrade to Basic, Pro, or Max to use the other agents again.",
         },
       },
       {
@@ -301,7 +301,7 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "Daily free message quotas reset automatically every night at 00:00 UTC. Your remaining allowance is displayed in the chat input bar and Account Menu.",
+        text: "On the Free plan, the daily messages reset every night at 00:00 UTC. The chat shows how many you have left and when they come back.",
       },
       {
         type: "heading",

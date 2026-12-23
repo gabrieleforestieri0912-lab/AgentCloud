@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -61,6 +62,8 @@ export default function ChatModelPicker({
  disabled?: boolean;
 }) {
  const [open, setOpen] = useState(false);
+ // Telefono: pannello dal basso, fuori dal composer che lo taglierebbe.
+ const [sheet, setSheet] = useState(false);
  const [showAgents, setShowAgents] = useState(false);
  const [showEfforts, setShowEfforts] = useState(false);
  const [search, setSearch] = useState("");
@@ -95,13 +98,18 @@ export default function ChatModelPicker({
   triggerRef.current?.focus();
  }
 
+ const inPlace = (node: ReactNode) => (sheet ? createPortal(node, document.body) : node);
+
  return (
   <div className="relative ms-auto shrink-0" data-onboard="agent-picker">
    <button
     ref={triggerRef}
     type="button"
     disabled={disabled}
-    onClick={() => setOpen((value) => !value)}
+    onClick={() => {
+     setSheet(window.matchMedia("(max-width: 639px)").matches);
+     setOpen((value) => !value);
+    }}
     onKeyDown={(event) => {
      if (event.key === "Escape") closePicker();
     }}
@@ -124,16 +132,17 @@ export default function ChatModelPicker({
     <ChevronDown size={12} className="shrink-0 text-[var(--ink-faint)]" aria-hidden="true" />
    </button>
 
+   {inPlace(
    <AnimatePresence>
     {open && !disabled && (
      <>
       <button
        type="button"
        aria-label={copy.close}
-       className="fixed inset-0 z-header cursor-default"
+       className={`fixed inset-0 z-header cursor-default ${sheet ? "overlay-soft" : ""}`}
        onClick={closePicker}
       />
-      <div className="absolute bottom-full end-0 z-modal mb-2 flex items-end gap-2">
+      <div className={sheet ? "fixed inset-x-3 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-modal" : "absolute bottom-full end-0 z-modal mb-2 flex items-end gap-2"}>
        <motion.section
         key="picker-main"
         role="dialog"
@@ -145,7 +154,7 @@ export default function ChatModelPicker({
         onKeyDown={(event) => {
          if (event.key === "Escape") closePicker();
         }}
-        className={`w-[min(19rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl ${showAgents ? "hidden sm:block" : "block"}`}
+        className={`max-h-[calc(100dvh-5rem)] w-[min(19rem,calc(100vw-1.5rem))] overflow-y-auto max-sm:w-full rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl ${showAgents ? "hidden sm:block" : "block"}`}
        >
         <div className="px-4 pb-2 pt-3">
          <h2 className="text-sm font-bold text-[var(--ink)]">{copy.title}</h2>
@@ -220,7 +229,8 @@ export default function ChatModelPicker({
           aria-expanded={showAgents}
           onClick={() => {
            setShowAgents(true);
-           window.setTimeout(() => searchRef.current?.focus(), 30);
+           // Sul telefono la tastiera coprirebbe subito l'elenco.
+           if (!sheet) window.setTimeout(() => searchRef.current?.focus(), 30);
           }}
           className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-start text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:surface-tint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
          >
@@ -243,7 +253,7 @@ export default function ChatModelPicker({
           onKeyDown={(event) => {
            if (event.key === "Escape") closePicker();
           }}
-          className="absolute bottom-0 end-full me-2 flex max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl max-sm:bottom-0 max-sm:end-0 max-sm:me-0 sm:me-2"
+          className="absolute bottom-0 end-full me-2 flex max-sm:me-0 max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden max-sm:static max-sm:w-full rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl"
          >
           <div className="flex items-center gap-2 border-b border-line-hair px-3 py-2.5">
            <button
@@ -354,7 +364,8 @@ export default function ChatModelPicker({
       </div>
      </>
     )}
-   </AnimatePresence>
+   </AnimatePresence>,
+   )}
   </div>
  );
 }

@@ -8,7 +8,7 @@ const es: Dictionary = {
       "Escribe tu petición: el agente responde enseguida, con datos reales.",
     placeholder: "Pide al agente que cree una tarea que...",
     send: "Enviar mensaje",
-    disclaimer: "Demo gratuita. Con una cuenta tienes 14 días de prueba completa, sin tarjeta.",
+    disclaimer: "Demo gratuita. Con una cuenta tienes 7 días de prueba completa, sin tarjeta.",
   },
   common: {
     comingSoon: "Próximamente",
@@ -77,9 +77,10 @@ const es: Dictionary = {
     aiConnectionFailed:
       "No se pudo contactar con el backend de IA. Inténtalo más tarde.",
     internalServerError: "Error interno del servidor",
-    freeLimitReached: "Has usado los 5 mensajes gratuitos de la demo de hoy. Crea una cuenta gratuita para empezar la prueba de 14 días con todas las funciones, sin tarjeta.",
-    trialEnded: "Tu prueba gratuita de 14 días ha terminado. Tus datos y chats siguen aquí: elige un plan para seguir escribiendo a tus agentes.",
-    trialCreditsUsed: "Has usado los {limit} créditos de tu prueba gratuita. Elige un plan para seguir escribiendo a tus agentes.",
+    freeLimitReached: "Has usado los 5 mensajes gratuitos de la demo de hoy. Crea una cuenta gratuita para empezar la prueba de 7 días con todas las funciones, sin tarjeta.",
+    freePlanLimitReached: "Has usado los {limit} mensajes de hoy del plan Free. Mañana vuelven a estar disponibles; para continuar ahora, elige un plan.",
+    trialEnded: "Tu prueba gratuita de Pro ha terminado. Con el plan Free puedes seguir escribiendo al asistente, {limit} mensajes al día. Para usar los demás agentes, elige un plan.",
+    trialCreditsUsed: "Has usado todos los créditos de tu prueba gratuita. Con el plan Free puedes seguir escribiendo al asistente, {limit} mensajes al día. Para usar los demás agentes, elige un plan.",
   },
 
   navbar: {
@@ -250,8 +251,8 @@ const es: Dictionary = {
     badge: "{count} agentes listos para usar • {n} integraciones",
     demoRemaining: "{remaining} / {limit} mensajes gratis restantes hoy",
     demoLimitReached: "Has usado los mensajes gratis de hoy — inicia sesión para continuar",
-    freeTrialNote: "Prueba gratuita de 14 días — todo incluido, sin tarjeta",
-    freeTrialCaption: "Sin tarjeta • Prueba de 14 días todo incluido • cancela cuando quieras",
+    freeTrialNote: "Prueba gratuita de 7 días — todo incluido, sin tarjeta",
+    freeTrialCaption: "Sin tarjeta • Prueba de 7 días todo incluido • cancela cuando quieras",
     shopifyH1: "Agentes de IA para tu tienda Shopify: soporte, pedidos y carritos abandonados.",
     shopifySubtitle: "Conecta Shopify en 2 clics. Tus agentes responden a clientes, rastrean pedidos y recuperan carritos, y tú apruebas lo importante.",
     ctaStartFree: "Empieza gratis",
@@ -278,7 +279,7 @@ howItWorks: {
       },
       {
         title: "El agente trabaja por ti",
-        desc: "Pregunta en el chat y el agente ejecuta: responde a los clientes, prepara presupuestos, reserva citas, envía emails. Pruébalo gratis durante 14 días, con todas las funciones.",
+        desc: "Pregunta en el chat y el agente ejecuta: responde a los clientes, prepara presupuestos, reserva citas, envía emails. Pruébalo gratis durante 7 días, con todas las funciones.",
       },
       {
         title: "Gestiona todo desde un sitio",
@@ -309,7 +310,7 @@ howItWorks: {
         desc: "{count} agentes en {cats} categorías. Configuración guiada, precios claros.",
         details: [
           "Catálogo con precios y casos de uso por agente",
-          "Prueba gratuita de 14 días, sin tarjeta",
+          "Prueba gratuita de 7 días, sin tarjeta",
           "Suscripción mensual, cancela cuando quieras",
         ],
         cta: "Explorar agentes",
@@ -674,7 +675,7 @@ viewAllLink: "Ver todos →",
     inputLabel: "Describe qué quieres automatizar",
     placeholder: "Pide a un agente que responda los emails de clientes de hoy…",
     send: "Enviar",
-    note: "14 días gratis, sin tarjeta.",
+    note: "7 días gratis, sin tarjeta.",
     browse: "Ver los agentes",
   },
 
@@ -697,7 +698,7 @@ viewAllLink: "Ver todos →",
       },
       {
         q: "¿Cómo funcionan los créditos?",
-        a: "La prueba gratuita de 14 días incluye 1.000 créditos (1 crédito = 1 mensaje a un agente) y todas las funciones. Los planes de pago (Basic, Pro, Max) incluyen créditos mensuales; cuando se agotan puedes subir de plan.",
+        a: "La prueba gratuita de 7 días incluye 1.000 créditos (1 crédito = 1 mensaje a un agente) y todas las funciones. Los planes de pago (Basic, Pro, Max) incluyen créditos mensuales; cuando se agotan puedes subir de plan.",
       },
       {
         q: "¿Cómo puedo cancelar y pedir un reembolso?",
@@ -811,11 +812,11 @@ chat: {
     multiAgents: "{count} agentes",
     dailyLimit: "{remaining}/{limit} gratis restantes hoy · nuevos mensajes a las {time}",
     trialCounter: "Prueba gratuita: {remaining}/{limit} créditos restantes · hasta el {date}",
-    trialEnded: "Prueba gratuita terminada",
+    agentNotInFree: "Agente no incluido en el plan Free",
+    useAssistant: "Continuar con el asistente",
     subscribeCard: {
       trial: "Prueba gratis: {remaining}/{limit} mensajes hoy · se reinicia a las {time}",
       trialActive: "Prueba gratuita: {remaining}/{limit} créditos · hasta el {date}",
-      trialEnded: "Prueba gratuita terminada · elige un plan para continuar",
       cta: "Suscríbete",
     },
     referral: {
@@ -1300,7 +1301,7 @@ agentsPage: {
     realTranscript: "Transcripción real",
     howItWorksLiveDesc: "aquí tienes un intercambio típico con herramientas y tiempos",
     interactiveDemo: "Demo interactiva",
-    tryWithData: "Pruébalo con tus datos — 14 días gratis, sin tarjeta",
+    tryWithData: "Pruébalo con tus datos — 7 días gratis, sin tarjeta",
     whyThisAgent: "Por qué este agente",
     whyBullets: [
       "Chat → acción directa (carrito, reserva, email) sin formularios.",
@@ -1391,7 +1392,7 @@ agentsPage: {
     view: "Ver agente",
     tryFree: "Pruébalo gratis",
       whatYouGet: "Qué obtienes",
-      noCommitment: "14 días gratis",
+      noCommitment: "7 días gratis",
       tagline: "Ideal para {industry}, listo en {setup}",
   },
 
@@ -2569,26 +2570,25 @@ agentsPage: {
   demoLimitModal: {
     signInToContinue: "Inicia sesión para continuar",
     signInToSend: "Inicia sesión para enviar tu pregunta y continuar en el chat completo con todos tus agentes.",
-    demoLimitDesc: "Has usado los 5 mensajes gratuitos de la demo de hoy. Inicia sesión o crea una cuenta para continuar en el chat completo: tu conversación te estará esperando, y con la cuenta empieza la prueba gratuita de 14 días.",
+    demoLimitDesc: "Has usado los 5 mensajes gratuitos de la demo de hoy. Inicia sesión o crea una cuenta para continuar en el chat completo: tu conversación te estará esperando, y con la cuenta empieza la prueba gratuita de 7 días.",
     signIn: "Iniciar sesión",
     createAccount: "Crear cuenta",
     continueAsGuest: "Continuar como invitado",
     exploreDemo: "ver la demo",
     messagesLeft: "{n} mensajes restantes",
     redirectNote: "Después de iniciar sesión serás redirigido a /chat con la conversación guardada.",
-      usedFreeMessages: "Has usado los 5 mensajes gratuitos de la demo de hoy. Inicia sesión o crea una cuenta para continuar en el chat completo: tu conversación estará esperando allí, y con la cuenta empieza la prueba gratuita de 14 días.",
+      usedFreeMessages: "Has usado los 5 mensajes gratuitos de la demo de hoy. Inicia sesión o crea una cuenta para continuar en el chat completo: tu conversación estará esperando allí, y con la cuenta empieza la prueba gratuita de 7 días.",
   },
   paywallModal: {
     title: "Limite gratuito alcanzado",
-    description: "Has usado los 5 mensajes gratuitos de la demo de hoy, incluidos los de {agent}. Crea una cuenta gratuita para la prueba de 14 días con todas las funciones, o elige un plan.",
+    description: "Has usado los 5 mensajes gratuitos de la demo de hoy, incluidos los de {agent}. Crea una cuenta gratuita para la prueba de 7 días con todas las funciones, o elige un plan.",
     subscribe: "Suscribirse ahora",
     viewPlans: "Ver planes",
     remaining: "{count}/5 mensajes de la demo de hoy usados",
     limitReached: "Limite gratuito alcanzado",
     trialEndedTitle: "Tu prueba gratuita ha terminado",
-    trialEndedDescription: "Tus 14 días han terminado. Tus chats, datos y ajustes siguen disponibles: elige un plan para seguir escribiendo a {agent} y a tus otros agentes.",
+    trialEndedDescription: "Con el plan Free puedes seguir usando el asistente, con un límite de mensajes al día. Para escribir a {agent} y a los demás agentes, elige un plan.",
     trialCreditsTitle: "Créditos de prueba agotados",
-    trialCreditsDescription: "Has usado todos los créditos de tu prueba gratuita. Elige un plan para seguir escribiendo a {agent} y a tus otros agentes.",
     choosePlan: "Elegir un plan",
   },
   apiTokens: {
@@ -2611,7 +2611,7 @@ agentsPage: {
   },
   apiKeys: {
     title: "API keys para tus proyectos",
-    desc: "Integra tus agentes en sitios y apps externas vía POST /api/v1/run. En el código siempre especificas el modelo (slug): con suscripción activa vale la cuota del plan, sin ella vale la prueba gratuita de 14 días (los mismos créditos del chat). Puedes limitar cada key a un solo modelo y revocarla en cualquier momento.",
+    desc: "Integra tus agentes en sitios y apps externas vía POST /api/v1/run. En el código siempre especificas el modelo (slug): con suscripción activa vale la cuota del plan, sin ella vale la prueba gratuita de 7 días (los mismos créditos del chat). Puedes limitar cada key a un solo modelo y revocarla en cualquier momento.",
     namePlaceholder: "Nombre de la key (p. ej. Web, CRM)",
     scopeLabel: "Modelo (agente)",
     scopeAll: "Todos los modelos",
@@ -2914,7 +2914,7 @@ couponDiscount: "Descuento {discount}",
   coreAgents: {
     title: "3 agentes para empezar",
     subtitle:
-      "Clientes bien atendidos, nuevos leads, ventas recuperadas. Los agentes están incluidos en tu plan: Basic incluye 3 a tu elección; Pro y Max, todos. Pruébalos gratis durante 14 días, sin tarjeta.",
+      "Clientes bien atendidos, nuevos leads, ventas recuperadas. Los agentes están incluidos en tu plan: Basic incluye 3 a tu elección; Pro y Max, todos. Pruébalos gratis durante 7 días, sin tarjeta.",
     more: "Todos los agentes",
   },
   marketplaceCustom: {

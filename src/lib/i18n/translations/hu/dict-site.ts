@@ -56,7 +56,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Az ügynök dolgozik helyetted",
-        desc: "Kérd meg a csevegésben, és az ügynök megcsinálja: válaszol az ügyfeleknek, árajánlatot készít, időpontot foglal, e-mailt küld. Próbáld ki 14 napig ingyen, minden funkcióval.",
+        desc: "Kérd meg a csevegésben, és az ügynök megcsinálja: válaszol az ügyfeleknek, árajánlatot készít, időpontot foglal, e-mailt küld. Próbáld ki 7 napig ingyen, minden funkcióval.",
       },
       {
         title: "Kezelj mindent egy helyen",
@@ -87,7 +87,7 @@ const part: DeepPartial<Dictionary> = {
         desc: "{count} ügynök, {cats} kategória. Vezetett beállítás, átlátható árak.",
         details: [
           "Katalógus árakkal és felhasználási példákkal minden ügynökhöz",
-          "14 napos ingyenes próba, kártya nélkül",
+          "7 napos ingyenes próba, kártya nélkül",
           "Havi előfizetés, bármikor lemondható",
         ],
         cta: "Ügynökök böngészése",
@@ -453,7 +453,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "Írd le, mit szeretnél automatizálni",
     placeholder: "Kérj meg egy ügynököt, hogy válaszoljon a mai ügyféllevelekre…",
     send: "Küldés",
-    note: "14 napig ingyen, kártya nélkül.",
+    note: "7 napig ingyen, kártya nélkül.",
     browse: "Ügynökök böngészése",
   },
 
@@ -475,7 +475,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "Hogyan működnek a kreditek?",
-        a: "A 14 napos ingyenes próba 1000 kreditet (1 kredit = 1 üzenet egy ügynöknek) és minden funkciót tartalmaz. A fizetős csomagokhoz (Basic, Pro, Max) havi kreditkeret jár; ha elfogynak a kreditjeid, nagyobb csomagra válthatsz.",
+        a: "A 7 napos ingyenes próba 1000 kreditet (1 kredit = 1 üzenet egy ügynöknek) és minden funkciót tartalmaz. A fizetős csomagokhoz (Basic, Pro, Max) havi kreditkeret jár; ha elfogynak a kreditjeid, nagyobb csomagra válthatsz.",
       },
       {
         q: "Hogyan mondhatom le az előfizetést, és hogyan kérhetek visszatérítést?",
@@ -968,7 +968,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "Valódi beszélgetés",
     howItWorksLiveDesc: "íme egy tipikus beszélgetés eszközökkel és időzítéssel",
     interactiveDemo: "Interaktív demó",
-    tryWithData: "Próbáld ki a saját adataiddal: 14 napig ingyen, kártya nélkül",
+    tryWithData: "Próbáld ki a saját adataiddal: 7 napig ingyen, kártya nélkül",
     whyThisAgent: "Miért ez az ügynök",
     whyBullets: [
       "Csevegés → közvetlen művelet (kosár, foglalás, e-mail), űrlapok nélkül.",
@@ -985,7 +985,7 @@ const part: DeepPartial<Dictionary> = {
     view: "Ügynök megtekintése",
     tryFree: "Próbáld ki ingyen",
     whatYouGet: "Amit kapsz",
-    noCommitment: "14 napig ingyen",
+    noCommitment: "7 napig ingyen",
     tagline: "Iparág: {industry} · beállítási idő: {setup}",
   },
 
@@ -1001,7 +1001,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "3 ügynök a kezdéshez",
     subtitle:
-      "Elégedett ügyfelek, új érdeklődők, visszaszerzett eladások. Az ügynökök a csomagod részei: a Basic csomagban bármelyik 3, a Pro és a Max csomagban pedig mindegyik benne van. Próbáld ki őket 14 napig ingyen, kártya nélkül.",
+      "Elégedett ügyfelek, új érdeklődők, visszaszerzett eladások. Az ügynökök a csomagod részei: a Basic csomagban bármelyik 3, a Pro és a Max csomagban pedig mindegyik benne van. Próbáld ki őket 7 napig ingyen, kártya nélkül.",
     more: "Összes ügynök",
   },
 

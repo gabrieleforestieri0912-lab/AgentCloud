@@ -660,12 +660,14 @@ export default function ChatInterface({
  | {
  unlimited: false;
  remaining: number;
- /** Crediti della prova (+ inviti) o messaggi del giorno per gli ospiti. */
+ /** Crediti della prova (+ inviti) o messaggi del giorno (piano Free e ospiti). */
  limit: number;
- /** Solo demo ospiti: prossimo reset a mezzanotte UTC. */
+ /** Piano Free e demo ospiti: prossimo reset a mezzanotte UTC. */
  resetAt: string | null;
- /** Prova di 14 giorni (null per gli ospiti). */
+ /** Prova gratuita (null per gli ospiti). */
  trial: { endsAt: string; expired: boolean } | null;
+ /** Prova finita: solo l'assistente, con il limite giornaliero. */
+ onFreePlan: boolean;
  /** Crediti extra ancora disponibili (0 = niente inviti validi). */
  bonusAvailable: number;
  bonusEarned: number;
@@ -708,7 +710,7 @@ export default function ChatInterface({
  return { ratio: budget.ratio, level: budget.level, text };
  })();
 
- // Piano gratuito (prova di 14 giorni, o demo giornaliera per gli ospiti)
+ // Piano gratuito (prova, piano Free, o demo giornaliera per gli ospiti)
  // e budget di token del piano: mostrati sopra l'input.
  //
  // L'agente è opzionale nella richiesta: senza agent il server risponde con
@@ -723,7 +725,7 @@ export default function ChatInterface({
  if (cancelled || !data) return;
  setUsageLimits({
  windows: data.windows ?? null,
- trial: data.trial ? { used: data.used, limit: data.limit, endsAt: data.trial.endsAt, expired: Boolean(data.trial.expired) } : null,
+ trial: data.trial ? { used: data.used, limit: data.limit, endsAt: data.trial.endsAt, freeResetAt: data.onFreePlan ? data.resetAt : null } : null,
  unenforced: Boolean(data.unenforced),
  });
  if (data.unlimited) {
@@ -754,6 +756,7 @@ export default function ChatInterface({
  data.trial && typeof data.trial.endsAt === "string"
  ? { endsAt: data.trial.endsAt, expired: Boolean(data.trial.expired) }
  : null,
+ onFreePlan: Boolean(data.onFreePlan),
  bonusAvailable: Number(data.bonus?.available) || 0,
  bonusEarned: Number(data.bonus?.earned) || 0,
  bonusPerReferral: Number(data.bonus?.perReferral) || 3,
@@ -766,6 +769,9 @@ export default function ChatInterface({
  cancelled = true;
  };
  }, [limitSlug, limitTick]);
+ // Piano Free con un agente selezionato: solo l'assistente è incluso.
+ const freeAgentLocked = Boolean(dailyLimit && !dailyLimit.unlimited && dailyLimit.onFreePlan && selectedAgentSlugs.some(Boolean));
+ // null = chiuso; "" = limite dell'assistente, senza un agente da sbloccare.
  const [paywallSlug, setPaywallSlug] = useState<string | null>(null);
  // Feedback "copiato" del link di invito nel banner paywall.
  const [inviteCopied, setInviteCopied] = useState(false);
@@ -3237,7 +3243,7 @@ export default function ChatInterface({
  saveGuestConversationForSignup(convId);
  setShowLandingAuthPrompt(true);
  } else {
- setPaywallSlug(agent?.slug ?? targetSlugs[0] ?? null);
+ setPaywallSlug(agent?.slug ?? targetSlugs[0] ?? "");
  }
  // Il limite è davvero finito: ricarica i numeri del budget
  // giornaliero. Senza questo tick il banner resterebbe con i
@@ -3249,7 +3255,7 @@ export default function ChatInterface({
  // puoi aggiornarlo" → stessa CTA del piano gratuito (l'utente non
  // ha un errore da capire, ha una quota da ricaricare).
  else if (code === "LIMIT_EXCEEDED" || code === "OVERAGE_CAP_REACHED") {
- setPaywallSlug(agent?.slug ?? targetSlugs[0] ?? "");
+ setPaywallSlug(agent?.slug || targetSlugs[0] || null);
  }
  throw new Error("AI backend error");
  }
@@ -3823,6 +3829,8 @@ export default function ChatInterface({
  <ChatComposer
   automationLabels={toolsCopy.automation}
   onAutomate={(choice) => openAutomation(choice)}
+  workspaceLabel={toolsCopy.workspace.open}
+  onOpenWorkspace={workspaceAvailable ? () => openWorkspace("launcher") : undefined}
   canAutomateChat={messages.some((m) => m.role === "user")}
   compact={messages.length > 0}
   aboveInput={
@@ -4057,7 +4065,8 @@ export default function ChatInterface({
  }
  />
  ) : selectedAgents.length > 0 ? (
- <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-300">
+ // Sul telefono finiva sopra le icone: l'agente si legge già nel selettore.
+ <span className="hidden shrink-0 items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-300 sm:inline-flex">
  <Bot size={10} />
  {activeAgentDisplayName}
  </span>
@@ -4074,7 +4083,7 @@ export default function ChatInterface({
  </span>
  )}
  </div>
- <div className="flex shrink-0 items-center gap-1">
+ <div className="relative flex shrink-0 items-center gap-1">
  <GhostModeButton
  active={isGhostMode}
  label={isGhostMode ? dict.chat.ghost.exit : dict.chat.ghost.enter}
@@ -4137,7 +4146,8 @@ export default function ChatInterface({
  <Settings size={15} />
  </button>
  {/* Condividere una chat vuota non ha senso: il bottone compare
- solo quando la conversazione è iniziata. */}
+ solo quando la conversazione è iniziata. Sul telefono sta nel menu
+ della conversazione: qui toglieva tutto lo spazio al titolo. */}
  {messages.length > 0 && (
  <button
  type="button"
@@ -4149,7 +4159,7 @@ export default function ChatInterface({
  ? dict.chat.ghost.shareDisabled
  : dict.chat.shareConversation
  }
- className="touch-target flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40"
+ className="touch-target hidden h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-40 sm:flex"
  >
  <Share2 size={15} />
  </button>
@@ -4429,6 +4439,7 @@ export default function ChatInterface({
  limit={dailyLimit.limit}
  resetAt={dailyLimit.resetAt}
  trial={dailyLimit.trial}
+ onFreePlan={dailyLimit.onFreePlan}
  />
  </div>
  )}
@@ -4530,8 +4541,8 @@ export default function ChatInterface({
  >
  <div ref={composerDockRef} className="relative mx-auto max-w-3xl">
  {/* Piano gratuito sopra l'input: crediti e scadenza della prova,
- o per gli ospiti i messaggi del giorno con l'ora del reset. */}
- {dailyLimit && !dailyLimit.unlimited && limitSlug && dailyLimit.trial && !dailyLimit.trial.expired && (
+ o messaggi del giorno con l'ora del reset (piano Free e ospiti). */}
+ {dailyLimit && !dailyLimit.unlimited && limitSlug && dailyLimit.trial && !dailyLimit.onFreePlan && (
  <p className="mb-2 text-center text-[11px] font-semibold text-[var(--ink-faint)]">
  {t(dict.chat.trialCounter, {
  remaining: dailyLimit.remaining,
@@ -4543,7 +4554,7 @@ export default function ChatInterface({
  })}
  </p>
  )}
- {dailyLimit && !dailyLimit.unlimited && limitSlug && !dailyLimit.trial && (
+ {dailyLimit && !dailyLimit.unlimited && (dailyLimit.onFreePlan ? !freeAgentLocked : limitSlug && !dailyLimit.trial) && (
  <p className="mb-2 text-center text-[11px] font-semibold text-[var(--ink-faint)]">
  {t(dict.chat.dailyLimit, {
  remaining: dailyLimit.remaining,
@@ -4562,26 +4573,35 @@ export default function ChatInterface({
  modale): il modale si apriva coprendolo e chiuderlo lo azzerava,
  rendendo "Copy link" irraggiungibile per un utente reale
  (verificato: il click veniva catturato dall'overlay). */}
- {dailyLimit && !dailyLimit.unlimited && dailyLimit.remaining === 0 && (
+ {dailyLimit && !dailyLimit.unlimited && (dailyLimit.remaining === 0 || freeAgentLocked) && (
  <div className="mb-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2">
  <div className="flex items-center justify-between gap-3">
  <p className="text-xs font-semibold text-amber-300">
- {dailyLimit.trial?.expired
- ? dict.chat.trialEnded
+ {freeAgentLocked
+ ? dict.chat.agentNotInFree
  : `${dict.paywallModal.limitReached} — ${dailyLimit.remaining}/${dailyLimit.limit}`}
  </p>
  <button
- onClick={() => setPaywallSlug(limitSlug ?? paywallSlug)}
+ onClick={() => setPaywallSlug(selectedAgentSlugs[0] ?? "")}
  className="shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-amber-400"
  >
  {dailyLimit.trial ? dict.paywallModal.choosePlan : dict.paywallModal.subscribe}
  </button>
  </div>
+ {freeAgentLocked && (
+ <button
+ type="button"
+ onClick={() => toggleAgent("")}
+ className="mt-1 text-xs font-semibold text-[var(--ink)] underline underline-offset-2"
+ >
+ {dict.chat.useAssistant}
+ </button>
+ )}
  {/* Invita amici: solo per chi ha un account (il bonus si
  accumula sul profilo) e un codice invito. */}
  {dailyLimit &&
  !dailyLimit.unlimited &&
- !dailyLimit.trial?.expired &&
+ !dailyLimit.onFreePlan &&
  dailyLimit.inviteCode &&
  accountEmail && (
  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-amber-500/20 pt-2">
@@ -4825,9 +4845,9 @@ export default function ChatInterface({
   setProjectModal={setProjectModal}
  />
 )}
- {paywallSlug && (
+ {paywallSlug !== null && (
  <SubscribePaywallModal
- open={!!paywallSlug}
+ open
  onClose={() => setPaywallSlug(null)}
  agentName={
  agentsBySlug.get(paywallSlug)?.name ??

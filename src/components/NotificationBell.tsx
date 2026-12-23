@@ -438,11 +438,12 @@ export default function NotificationBell({ className }: { className?: string } =
  }
 
  return (
- <div className="relative" ref={ref}>
+ <div className="sm:relative" ref={ref}>
  <button
  type="button"
  onClick={() => setOpen((v) => !v)}
  aria-label={dict.notifications.title}
+ aria-expanded={open}
  className={className ?? "relative flex h-8 w-8 items-center justify-center text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"}
  >
  <Bell size={18} strokeWidth={1.75} />
@@ -454,7 +455,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </button>
 
  {open && (
- <div className="menu-panel absolute end-0 top-full mt-2 z-modal w-80 p-3">
+ <div className="menu-panel absolute end-0 top-full mt-2 z-modal w-80 p-3 max-sm:w-[calc(100vw-2rem)]">
  <div className="mb-2 flex items-center justify-between px-1">
  <span className="text-sm font-bold text-[var(--ink)]">
  {dict.notifications.title}

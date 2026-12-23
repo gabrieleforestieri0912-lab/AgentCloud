@@ -4,7 +4,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Azonnal használható AI-ügynökök",
     metaDescription:
-      "Előre beállított AI-ügynökök e-kereskedelemhez, érdeklődőszerzéshez, ügyfélszolgálathoz és marketinghez: átlátható árak, beépített integrációk és 14 napos ingyenes próba.",
+      "Előre beállított AI-ügynökök e-kereskedelemhez, érdeklődőszerzéshez, ügyfélszolgálathoz és marketinghez: átlátható árak, beépített integrációk és 7 napos ingyenes próba.",
     badge: "Ügynökök",
     titleA: "AI-ügynökök,",
     titleB: "azonnal munkára készen",
@@ -24,8 +24,8 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Válaszd ki az ügynököt, csatlakoztasd az eszközeidet, és kövesd a lépéseket. Kódolni nem kell.",
       },
       {
-        title: "14 napos ingyenes próba",
-        text: "14 nap minden funkcióval és 1000 kredittel, bankkártya nélkül.",
+        title: "7 napos ingyenes próba",
+        text: "7 nap minden funkcióval és 1000 kredittel, bankkártya nélkül.",
       },
       {
         title: "Csak ami tényleg kell",
@@ -159,7 +159,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "További lehetőségek",
     ctaTitle: "Próbáld ki a csevegést",
     ctaText:
-      "A 14 napos ingyenes próbával 1000 kreditet kapsz, amelyet bármelyik ügynökre felhasználhatsz: bőven elég, hogy lásd, hogyan működik.",
+      "A 7 napos ingyenes próbával 1000 kreditet kapsz, amelyet bármelyik ügynökre felhasználhatsz: bőven elég, hogy lásd, hogyan működik.",
     ctaLabel: "Csevegés megnyitása",
     ctaHref: "/chat",
   },

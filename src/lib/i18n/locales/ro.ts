@@ -152,7 +152,7 @@ const ro: DeepPartial<Dictionary> = {
     resetChat: "Resetează conversația (salvează în chat)",
     openFullChat: "Deschide chatul complet",
     aiError: "Serviciul AI nu este disponibil acum. Încearcă din nou în curând.",
-    chips: ["Încearcă gratuit 14 zile", "Descoperă agenții", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["Încearcă gratuit 7 zile", "Descoperă agenții", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "Product Manager",
       "Dezvoltator",
@@ -171,8 +171,8 @@ const ro: DeepPartial<Dictionary> = {
     badge: "{count} agenți gata de folosit · {n} integrări",
     demoRemaining: "{remaining} / {limit} mesaje gratuite rămase azi",
     demoLimitReached: "Ai folosit mesajele gratuite de azi - autentifică-te pentru a continua",
-    freeTrialNote: "Probă gratuită de 14 zile - totul inclus, fără card",
-    freeTrialCaption: "Fără card · probă completă de 14 zile · anulezi oricând",
+    freeTrialNote: "Probă gratuită de 7 zile - totul inclus, fără card",
+    freeTrialCaption: "Fără card · probă completă de 7 zile · anulezi oricând",
   },
   auth: {
     login: {

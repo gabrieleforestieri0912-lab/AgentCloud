@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Paketti liiketoimintasi",
   titleB: "jokaiseen vaiheeseen",
   subtitle:
-    "Aloita ilmaiseksi 14 päivän täydellä kokeilulla ja päivitä, kun tarvitset lisää. Korttia ei tarvita, ja voit peruuttaa milloin tahansa.",
+    "Aloita ilmaiseksi 7 päivän täydellä kokeilulla ja päivitä, kun tarvitset lisää. Korttia ei tarvita, ja voit peruuttaa milloin tahansa.",
   creditsExplanation:
     "1 krediitti = 1 agentin viesti (esimerkki: 1 000 krediittiä ≈ 1 000 vastausta asiakkaille).",
   toggleMonthly: "Kuukausittain",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Kokeile kaikkea 14 päivää ilman korttia.",
+    free: "Kokeile kaikkea 7 päivää ilman korttia.",
     basic: "Pääse alkuun kolmella agentilla.",
     pro: "Kaikki agentit, kaikissa kanavissa.",
     max: "Usean kaupan pyörittämiseen.",
@@ -35,7 +35,8 @@ const copy: PricingCopy = {
     choosePlan: "Valitse paketti",
   },
   features: {
-    trial14Days: "14 päivän kokeilu",
+    trial7Days: "7 päivän kokeilu",
+    freeAfterTrial: "Sen jälkeen avustaja ilmaiseksi, 5 viestiä päivässä",
     allFeaturesIncluded: "Kaikki ominaisuudet",
     noCardRequired: "Korttia ei tarvita",
     cancelAnytime: "Peruuta milloin tahansa yhdellä napsautuksella",
@@ -95,7 +96,7 @@ const copy: PricingCopy = {
     support: "Tuki",
   },
   comparisonDescriptions: {
-    usage: "14 päivän täysi kokeilu Free-paketissa; kuukausittaiset krediitit maksullisissa paketeissa.",
+    usage: "7 päivän täysi kokeilu Free-paketissa; kuukausittaiset krediitit maksullisissa paketeissa.",
     agents: "Valitulla toimialalla saatavilla olevat agentit.",
     webChat: "AgentCloud-chat, jonka voit upottaa verkkosivustollesi.",
     email: "Hallitse keskusteluja sähköpostitse.",
@@ -114,7 +115,7 @@ const copy: PricingCopy = {
     cancel: "Pakettisi pysyy aktiivisena maksetun kauden loppuun.",
   },
   comparisonValues: {
-    trial14Days: "1 000 krediittiä 14 päivän aikana",
+    trial7Days: "1 000 krediittiä 7 päivän aikana",
     allCore: "Kaikki ydinagentit",
     unlimited: "Rajattomasti",
     community: "Yhteisö",
@@ -131,16 +132,16 @@ const copy: PricingCopy = {
   compareAllLink: "Vertaa kaikkia paketteja",
   pageTitle: "Hinnat",
   pageSubtitle:
-    "Kokeile kaikkea ilmaiseksi 14 päivää ja valitse sitten tarvitsemasi krediitit ja kanavat. Aloittamiseen ei tarvita korttia.",
+    "Kokeile kaikkea ilmaiseksi 7 päivää ja valitse sitten tarvitsemasi krediitit ja kanavat. Aloittamiseen ei tarvita korttia.",
   faqTitle: "Usein kysytyt kysymykset",
   faq: [
     {
       q: "Voinko kokeilla AgentCloudia ilman luottokorttia?",
-      a: "Kyllä. Free-paketti sisältää 14 päivän täyden kokeilun, 1 000 krediittiä ja kaikki ominaisuudet ilman luottokorttia. Voit päivittää Basic-, Pro- tai Max-pakettiin milloin tahansa.",
+      a: "Kyllä. Free-paketti sisältää 7 päivän täyden kokeilun, 1 000 krediittiä ja kaikki ominaisuudet ilman luottokorttia. Voit päivittää Basic-, Pro- tai Max-pakettiin milloin tahansa.",
     },
     {
       q: "Mitä tapahtuu, kun kokeilu päättyy?",
-      a: "Tilisi pysyy aktiivisena: keskustelut, tiedot ja asetukset ovat edelleen käytettävissä. Valitse paketti, kun haluat jatkaa viestittelyä agenttiesi kanssa. Automaattisia veloituksia ei tule, koska kokeilu ei vaadi korttia.",
+      a: "Tilisi siirtyy Free-pakettiin ja pysyy aktiivisena: keskustelut, tiedot ja asetukset säilyvät, ja voit jatkaa viestittelyä avustajan kanssa, 5 viestiä päivässä. Muiden agenttien käyttöön valitse paketti. Automaattisia veloituksia ei ole, koska kokeilu ei vaadi korttia.",
     },
     {
       q: "Miten paketin vaihtaminen toimii?",
@@ -165,7 +166,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Aloita delegointi tänään",
   finalCtaSubtitle:
-    "Kokeile AgentCloudia ilmaiseksi 14 päivää kaikilla ominaisuuksilla. Ei korttia, ei sitoutumista.",
+    "Kokeile AgentCloudia ilmaiseksi 7 päivää kaikilla ominaisuuksilla. Ei korttia, ei sitoutumista.",
   finalCtaPrimary: "Aloita ilmaiseksi",
   finalCtaSecondary: "Keskustele kanssamme",
   refundLink: "Palautuskäytäntö",

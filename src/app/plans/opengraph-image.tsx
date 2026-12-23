@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage("Piani e prezzi", "Agenti inclusi nel piano. 14 giorni gratis, senza carta.");
+  return ogImage("Piani e prezzi", "Agenti inclusi nel piano. 7 giorni gratis, senza carta.");
 }

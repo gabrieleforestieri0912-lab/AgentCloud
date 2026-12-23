@@ -78,8 +78,8 @@ export const FREE_TIER = {
 
 export const TRIAL = {
   id: "trial",
-  name: "Trial 14 giorni",
-  days: 14,
+  name: "Trial 7 giorni",
+  days: 7,
   requiresCard: false,
 };
 

@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { TRIAL_CREDITS, TRIAL_LAUNCH_DATE, trialStatus, trialWindow } from "./trial";
+import {
+  SEVEN_DAY_TRIAL_DATE,
+  TRIAL_CREDITS,
+  TRIAL_LAUNCH_DATE,
+  trialStatus,
+  trialWindow,
+} from "./trial";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -10,9 +16,17 @@ describe("trialWindow", () => {
     expect(w.endsAt.getTime() - w.startsAt.getTime()).toBe(14 * DAY);
   });
 
-  it("chi si registra dopo il lancio parte dalla registrazione", () => {
-    const signup = new Date(TRIAL_LAUNCH_DATE.getTime() + 3 * DAY);
-    expect(trialWindow(signup).startsAt).toEqual(signup);
+  it("chi si è registrato prima dei 7 giorni tiene i 14 promessi, dalla registrazione", () => {
+    const signup = new Date(SEVEN_DAY_TRIAL_DATE.getTime() - 1);
+    const w = trialWindow(signup);
+    expect(w.startsAt).toEqual(signup);
+    expect(w.endsAt.getTime() - w.startsAt.getTime()).toBe(14 * DAY);
+  });
+
+  it("i nuovi account hanno 7 giorni dalla registrazione", () => {
+    const w = trialWindow(SEVEN_DAY_TRIAL_DATE);
+    expect(w.startsAt).toEqual(SEVEN_DAY_TRIAL_DATE);
+    expect(w.endsAt.getTime() - w.startsAt.getTime()).toBe(7 * DAY);
   });
 
   it("senza data di registrazione parte dal lancio", () => {
@@ -41,7 +55,7 @@ describe("trialStatus", () => {
 });
 
 const signupDate = vi.fn<() => Promise<Date | null>>();
-const usedSince = vi.fn<() => Promise<number>>();
+const usedSince = vi.fn<(since: Date) => Promise<number>>();
 const referral = vi.fn();
 
 vi.mock("./free-limit", () => ({
@@ -49,7 +63,7 @@ vi.mock("./free-limit", () => ({
   getFreeMessagesUsed: vi.fn(async () => 0),
   incrementAnonymousFreeCount: vi.fn(),
   getSignupDate: () => signupDate(),
-  getMessagesUsedSince: () => usedSince(),
+  getMessagesUsedSince: (_id: string, since: Date) => usedSince(since),
 }));
 vi.mock("./referral-bonus", () => ({ getReferralBonusState: () => referral() }));
 vi.mock("@/lib/i18n/api-errors", () => ({
@@ -61,7 +75,7 @@ describe("checkFreeUsage (utente con account)", () => {
 
   beforeEach(() => {
     signupDate.mockResolvedValue(null);
-    usedSince.mockResolvedValue(0);
+    usedSince.mockReset().mockResolvedValue(0);
     referral.mockResolvedValue({ available: 0, earned: 0, spent: 0, referrals: 0, code: "abc" });
   });
 
@@ -72,12 +86,16 @@ describe("checkFreeUsage (utente con account)", () => {
     expect(u.trial?.expired).toBe(false);
   });
 
-  it("blocca a crediti finiti", async () => {
+  it("a crediti finiti passa al piano Free: assistente sì, altri agenti no", async () => {
     usedSince.mockResolvedValue(TRIAL_CREDITS);
     const { checkFreeUsage, freeUsageDeniedBody } = await import("./free-usage");
-    const u = await checkFreeUsage("user-1", { now: during });
-    expect(u).toMatchObject({ allowed: false, code: "TRIAL_CREDITS_USED" });
-    expect(freeUsageDeniedBody(u, "it")).toMatchObject({ code: "TRIAL_CREDITS_USED", error: "trialCreditsUsed" });
+    // L'ultimo credito della prova non consuma i messaggi del piano Free.
+    expect(await checkFreeUsage("user-1", { now: during })).toMatchObject({
+      allowed: true, code: null, onFreePlan: true, limit: 5, remaining: 5,
+    });
+    const agent = await checkFreeUsage("user-1", { now: during, agentSlug: "seo-agent" });
+    expect(agent).toMatchObject({ allowed: false, code: "TRIAL_CREDITS_USED", remaining: 0 });
+    expect(freeUsageDeniedBody(agent, "it")).toMatchObject({ code: "TRIAL_CREDITS_USED", error: "trialCreditsUsed" });
   });
 
   it("gli inviti valgono dopo i crediti della prova", async () => {
@@ -89,11 +107,43 @@ describe("checkFreeUsage (utente con account)", () => {
     expect(u.bonus).toMatchObject({ earned: 3, spent: 1, available: 2 });
   });
 
-  it("blocca a prova scaduta", async () => {
-    const { checkFreeUsage } = await import("./free-usage");
-    const after = new Date(TRIAL_LAUNCH_DATE.getTime() + 15 * DAY);
-    const u = await checkFreeUsage("user-1", { now: after });
-    expect(u).toMatchObject({ allowed: false, code: "TRIAL_ENDED", remaining: 0 });
+  describe("a prova scaduta (piano Free)", () => {
+    const after = new Date(TRIAL_LAUNCH_DATE.getTime() + 15.5 * DAY);
+
+    it("l'assistente resta utilizzabile, contando solo i messaggi di oggi", async () => {
+      const today = new Date(TRIAL_LAUNCH_DATE.getTime() + 15 * DAY);
+      usedSince.mockImplementation(async (since) => (since.getTime() === today.getTime() ? 2 : 400));
+      const { checkFreeUsage } = await import("./free-usage");
+      for (const agentSlug of [undefined, "assistant"]) {
+        expect(await checkFreeUsage("user-1", { now: after, agentSlug })).toMatchObject({
+          allowed: true, code: null, onFreePlan: true, used: 2, limit: 5, remaining: 3,
+        });
+      }
+    });
+
+    it("il giorno della scadenza non conta i messaggi fatti durante la prova", async () => {
+      const signup = new Date(SEVEN_DAY_TRIAL_DATE.getTime() + DAY / 2);
+      const end = signup.getTime() + 7 * DAY;
+      signupDate.mockResolvedValue(signup);
+      usedSince.mockImplementation(async (since) => (since.getTime() === end ? 1 : 90));
+      const { checkFreeUsage } = await import("./free-usage");
+      const u = await checkFreeUsage("user-1", { now: new Date(end + 1000) });
+      expect(u).toMatchObject({ allowed: true, used: 1, remaining: 4 });
+    });
+
+    it("finiti i messaggi del giorno blocca fino al reset", async () => {
+      usedSince.mockResolvedValue(5);
+      const { checkFreeUsage, freeUsageDeniedBody } = await import("./free-usage");
+      const u = await checkFreeUsage("user-1", { now: after });
+      expect(u).toMatchObject({ allowed: false, code: "FREE_LIMIT_REACHED", remaining: 0 });
+      expect(freeUsageDeniedBody(u, "it")).toMatchObject({ error: "freePlanLimitReached" });
+    });
+
+    it("gli altri agenti richiedono un piano", async () => {
+      const { checkFreeUsage } = await import("./free-usage");
+      const u = await checkFreeUsage("user-1", { now: after, agentSlug: "business-manager" });
+      expect(u).toMatchObject({ allowed: false, code: "TRIAL_ENDED", remaining: 0 });
+    });
   });
 
   it("gli ospiti restano sulla demo giornaliera", async () => {

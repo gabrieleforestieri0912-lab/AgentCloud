@@ -155,7 +155,7 @@ const ar: DeepPartial<Dictionary> = {
     resetChat: "إعادة تعيين المحادثة (حفظ في الدردشة)",
     openFullChat: "فتح المحادثة الكاملة",
     aiError: "خدمة الذكاء الاصطناعي غير متاحة الآن. حاول مرة أخرى بعد قليل.",
-    chips: ["جرّب مجاناً 14 يوماً", "اكتشف الوكلاء", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["جرّب مجاناً 7 أيام", "اكتشف الوكلاء", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "مدير المنتج",
       "مطوّر",
@@ -174,9 +174,9 @@ const ar: DeepPartial<Dictionary> = {
     badge: "{count} وكيلاً جاهزاً للاستخدام · {n} تكاملات",
     demoRemaining: "{remaining} / {limit} رسائل مجانية متبقية اليوم",
     demoLimitReached: "لقد استخدمت رسائل اليوم المجانية - سجّل الدخول للمتابعة",
-    freeTrialNote: "تجربة مجانية 14 يوماً - كل شيء مشمول، دون بطاقة",
+    freeTrialNote: "تجربة مجانية 7 أيام - كل شيء مشمول، دون بطاقة",
     freeTrialCaption:
-      "دون بطاقة · تجربة كاملة 14 يوماً · إلغاء في أي وقت",
+      "دون بطاقة · تجربة كاملة 7 أيام · إلغاء في أي وقت",
   },
   auth: {
     login: {

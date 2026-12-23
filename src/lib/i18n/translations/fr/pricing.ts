@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Un forfait pour chaque",
   titleB: "étape de votre activité",
   subtitle:
-    "Commencez gratuitement avec 14 jours d'essai complet, puis passez au forfait supérieur quand vous en avez besoin. Sans carte, annulez à tout moment.",
+    "Commencez gratuitement avec 7 jours d'essai complet, puis passez au forfait supérieur quand vous en avez besoin. Sans carte, annulez à tout moment.",
   creditsExplanation:
     "1 crédit = 1 message d'agent (exemple : 1 000 crédits ≈ 1 000 réponses à vos clients).",
   toggleMonthly: "Mensuel",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Essayez tout pendant 14 jours, sans carte.",
+    free: "Essayez tout pendant 7 jours, sans carte.",
     basic: "Démarrez avec trois agents.",
     pro: "Tous les agents, sur tous les canaux.",
     max: "Pour gérer plusieurs boutiques.",
@@ -35,7 +35,8 @@ const copy: PricingCopy = {
     choosePlan: "Choisir ce forfait",
   },
   features: {
-    trial14Days: "14 jours d'essai",
+    trial7Days: "7 jours d'essai",
+    freeAfterTrial: "Puis l'assistant gratuit, 5 messages par jour",
     allFeaturesIncluded: "Toutes les fonctionnalités",
     noCardRequired: "Sans carte",
     cancelAnytime: "Annulez à tout moment en 1 clic",
@@ -96,7 +97,7 @@ const copy: PricingCopy = {
     support: "Support",
   },
   comparisonDescriptions: {
-    usage: "Essai complet de 14 jours avec Free ; crédits mensuels avec les forfaits payants.",
+    usage: "Essai complet de 7 jours avec Free ; crédits mensuels avec les forfaits payants.",
     agents: "Agents disponibles dans le secteur sélectionné.",
     webChat: "Le chat AgentCloud, à intégrer sur votre site web.",
     email: "Gérez vos conversations par e-mail.",
@@ -115,7 +116,7 @@ const copy: PricingCopy = {
     cancel: "Votre forfait reste actif jusqu'à la fin de la période payée.",
   },
   comparisonValues: {
-    trial14Days: "1 000 crédits sur 14 jours",
+    trial7Days: "1 000 crédits sur 7 jours",
     allCore: "Tous les agents principaux",
     unlimited: "Illimité",
     community: "Communauté",
@@ -132,16 +133,16 @@ const copy: PricingCopy = {
   compareAllLink: "Comparer tous les forfaits",
   pageTitle: "Tarifs",
   pageSubtitle:
-    "Essayez tout gratuitement pendant 14 jours, puis choisissez les crédits et les canaux qu'il vous faut. Aucune carte pour commencer.",
+    "Essayez tout gratuitement pendant 7 jours, puis choisissez les crédits et les canaux qu'il vous faut. Aucune carte pour commencer.",
   faqTitle: "Questions fréquentes",
   faq: [
     {
       q: "Puis-je essayer AgentCloud sans carte bancaire ?",
-      a: "Oui. Le forfait Free vous donne 14 jours d'essai complet avec 1 000 crédits et toutes les fonctionnalités, sans carte bancaire. Vous pouvez passer à Basic, Pro ou Max à tout moment.",
+      a: "Oui. Le forfait Free vous donne 7 jours d'essai complet avec 1 000 crédits et toutes les fonctionnalités, sans carte bancaire. Vous pouvez passer à Basic, Pro ou Max à tout moment.",
     },
     {
       q: "Que se passe-t-il à la fin de l'essai ?",
-      a: "Votre compte reste actif : chats, données et paramètres restent disponibles. Pour continuer à écrire à vos agents, choisissez un forfait. Il n'y a aucun prélèvement automatique, car l'essai ne demande pas de carte.",
+      a: "Votre compte passe au forfait Free et reste actif : chats, données et réglages restent disponibles et vous pouvez continuer à écrire à l'assistant, 5 messages par jour. Pour utiliser les autres agents, choisissez un forfait. Il n'y a aucun prélèvement automatique, car l'essai ne demande pas de carte.",
     },
     {
       q: "Comment changer de forfait ?",
@@ -166,7 +167,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Commencez à déléguer dès aujourd'hui",
   finalCtaSubtitle:
-    "Essayez AgentCloud gratuitement pendant 14 jours, toutes fonctionnalités incluses. Sans carte, sans engagement.",
+    "Essayez AgentCloud gratuitement pendant 7 jours, toutes fonctionnalités incluses. Sans carte, sans engagement.",
   finalCtaPrimary: "Commencer gratuitement",
   finalCtaSecondary: "Parlez-nous",
   refundLink: "Politique de remboursement",

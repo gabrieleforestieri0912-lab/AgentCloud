@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Írd le, mire van szükséged: az ügynök azonnal válaszol, valós adatokkal.",
     placeholder: "Kérd meg az ügynököt, hogy hozzon létre egy feladatot, amely...",
     send: "Üzenet küldése",
-    disclaimer: "Ingyenes demó. Hozz létre fiókot a teljes, 14 napos próbához, kártya nélkül.",
+    disclaimer: "Ingyenes demó. Hozz létre fiókot a teljes, 7 napos próbához, kártya nélkül.",
   },
 
   apiErrors: {
@@ -45,9 +45,10 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed:
       "Nem sikerült elérni az AI-szolgáltatást. Próbáld újra később.",
     internalServerError: "Belső szerverhiba",
-    freeLimitReached: "Elhasználtad a mai 5 ingyenes demóüzenetet. Hozz létre ingyenes fiókot, és indítsd el a 14 napos próbát minden funkcióval, kártya nélkül.",
-    trialEnded: "A 14 napos ingyenes próbád véget ért. Az adataid és a csevegéseid megmaradtak: válassz csomagot, hogy tovább írhass az ügynökeidnek.",
-    trialCreditsUsed: "Elhasználtad az ingyenes próba összes kreditjét ({limit}). Válassz csomagot, hogy tovább írhass az ügynökeidnek.",
+    freeLimitReached: "Elhasználtad a mai 5 ingyenes demóüzenetet. Hozz létre ingyenes fiókot, és indítsd el a 7 napos próbát minden funkcióval, kártya nélkül.",
+    freePlanLimitReached: "Elhasználtad a Free csomag mai {limit} üzenetét. Holnap újra elérhetők; ha most folytatnád, válassz csomagot.",
+    trialEnded: "Az ingyenes Pro próbád véget ért. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} üzenetet. A többi ügynökhöz válassz csomagot.",
+    trialCreditsUsed: "Elhasználtad az ingyenes próba összes kreditjét. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} üzenetet. A többi ügynökhöz válassz csomagot.",
   },
 
   chat: {
@@ -89,11 +90,11 @@ const part: DeepPartial<Dictionary> = {
     multiAgents: "{count} ügynök",
     dailyLimit: "Ma még {remaining}/{limit} ingyenes maradt · új üzenetek ekkor: {time}",
     trialCounter: "Ingyenes próba: {remaining}/{limit} kredit maradt · lejár: {date}",
-    trialEnded: "Az ingyenes próba véget ért",
+    agentNotInFree: "Az ügynök nem része a Free csomagnak",
+    useAssistant: "Folytatás az asszisztenssel",
     subscribeCard: {
       trial: "Ingyenes próba: ma {remaining}/{limit} üzenet · megújul: {time}",
       trialActive: "Ingyenes próba: {remaining}/{limit} kredit · lejár: {date}",
-      trialEnded: "Az ingyenes próba véget ért · a folytatáshoz válassz csomagot",
       cta: "Előfizetés",
     },
     referral: {

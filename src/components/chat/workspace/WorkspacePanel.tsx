@@ -153,7 +153,7 @@ export default function WorkspacePanel({
         // Sotto sm il pannello copre lo schermo (la larghezza in linea non vale).
         fullscreen
           ? "fixed inset-0 z-modal"
-          : "relative shrink-0 pt-16 max-sm:fixed max-sm:inset-0 max-sm:z-modal max-sm:!w-auto max-sm:border-s-0 max-sm:pt-0"
+          : "relative shrink-0 pt-16 max-sm:fixed max-sm:inset-0 max-sm:z-50 max-sm:!w-auto max-sm:border-s-0 max-sm:pt-0"
       }`}
     >
       {!fullscreen && (

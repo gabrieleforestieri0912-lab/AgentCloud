@@ -205,7 +205,7 @@ async function assertWindowsAllowed(userId: string, locale: Locale): Promise<Run
  * L'assistente generico non appartiene a nessun piano: il suo consumo viene
  * addebitato al pool principale dell'utente (quello con il budget più
  * grande). Se l'utente non ha abbonamenti, il vincolo non è un budget ma il
- * piano gratuito (prova di 14 giorni) → lo gestisce la route, che risponde
+ * piano gratuito (prova o piano Free) → lo gestisce la route, che risponde
  * 402 FREE_LIMIT_REACHED.
  */
 export async function assertPrimaryPoolAllowed(

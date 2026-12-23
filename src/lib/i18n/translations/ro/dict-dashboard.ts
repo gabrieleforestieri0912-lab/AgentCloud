@@ -442,27 +442,26 @@ const part: DeepPartial<Dictionary> = {
   demoLimitModal: {
     signInToContinue: "Autentifică-te ca să continui",
     signInToSend: "Autentifică-te ca să trimiți întrebarea și să continui în chatul complet, cu toți agenții tăi.",
-    demoLimitDesc: "Ai folosit cele 5 mesaje demo gratuite de azi. Autentifică-te sau creează un cont ca să continui în chatul complet: conversația te așteaptă acolo, iar contul începe o probă gratuită de 14 zile.",
+    demoLimitDesc: "Ai folosit cele 5 mesaje demo gratuite de azi. Autentifică-te sau creează un cont ca să continui în chatul complet: conversația te așteaptă acolo, iar contul începe o probă gratuită de 7 zile.",
     signIn: "Autentificare",
     createAccount: "Creează cont",
     continueAsGuest: "Continuă ca vizitator",
     exploreDemo: "explorează demo-ul",
     messagesLeft: "Mesaje rămase: {n}",
     redirectNote: "După autentificare ajungi în /chat, cu conversația salvată.",
-    usedFreeMessages: "Ai folosit cele 5 mesaje demo gratuite de azi. Autentifică-te sau creează un cont ca să continui în chatul complet: conversația te așteaptă acolo, iar contul începe o probă gratuită de 14 zile.",
+    usedFreeMessages: "Ai folosit cele 5 mesaje demo gratuite de azi. Autentifică-te sau creează un cont ca să continui în chatul complet: conversația te așteaptă acolo, iar contul începe o probă gratuită de 7 zile.",
   },
 
   paywallModal: {
     title: "Ai atins limita gratuită",
-    description: "Ai folosit cele 5 mesaje demo gratuite de azi, inclusiv cele cu {agent}. Creează un cont gratuit pentru o probă de 14 zile cu toate funcțiile sau alege un plan.",
+    description: "Ai folosit cele 5 mesaje demo gratuite de azi, inclusiv cele cu {agent}. Creează un cont gratuit pentru o probă de 7 zile cu toate funcțiile sau alege un plan.",
     subscribe: "Abonează-te acum",
     viewPlans: "Vezi planurile",
     remaining: "Mesaje demo folosite azi: {count}/5",
     limitReached: "Ai atins limita gratuită",
     trialEndedTitle: "Proba ta gratuită s-a încheiat",
-    trialEndedDescription: "Cele 14 zile s-au încheiat. Chaturile, datele și setările tale rămân disponibile: alege un plan ca să le scrii în continuare lui {agent} și celorlalți agenți.",
+    trialEndedDescription: "Cu planul Free poți folosi în continuare asistentul, cu o limită de mesaje pe zi. Ca să le scrii lui {agent} și celorlalți agenți, alege un plan.",
     trialCreditsTitle: "Creditele de probă s-au terminat",
-    trialCreditsDescription: "Ai folosit toate creditele din proba gratuită. Alege un plan ca să le scrii în continuare lui {agent} și celorlalți agenți.",
     choosePlan: "Alege un plan",
   },
 
@@ -487,7 +486,7 @@ const part: DeepPartial<Dictionary> = {
 
   apiKeys: {
     title: "Chei API pentru proiectele tale",
-    desc: "Integrează-ți agenții în site-uri și aplicații externe prin POST /api/v1/run. În cod specifici mereu modelul (slug): cu un abonament activ se aplică cota planului, fără abonament se aplică proba gratuită de 14 zile (aceleași credite ca în chat). Poți limita fiecare cheie la un singur model și o poți revoca oricând.",
+    desc: "Integrează-ți agenții în site-uri și aplicații externe prin POST /api/v1/run. În cod specifici mereu modelul (slug): cu un abonament activ se aplică cota planului, fără abonament se aplică proba gratuită de 7 zile (aceleași credite ca în chat). Poți limita fiecare cheie la un singur model și o poți revoca oricând.",
     namePlaceholder: "Numele cheii (ex. Site de marketing, CRM)",
     scopeLabel: "Model (agent)",
     scopeAll: "Toate modelele deținute",

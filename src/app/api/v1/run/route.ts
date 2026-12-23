@@ -22,7 +22,7 @@ import {
  *
  * Nel codice si specifica SEMPRE il modello (slug): il server verifica che
  * la key sia valida e che lo scope lo consenta. Con abbonamento attivo vale
- * la quota del piano; senza abbonamento vale la prova gratuita di 14 giorni
+ * la quota del piano; senza abbonamento vale la prova gratuita di 7 giorni
  * (stessi crediti della chat, vedi lib/billing/free-usage.ts).
  *
  * Risposta: JSON { ok, agent, reply } oppure — con "stream": true — lo stesso
@@ -105,6 +105,7 @@ export async function POST(req: NextRequest) {
       // (l'unico punto che risponde "posso ancora scrivere?").
       const free = await checkFreeUsage(cred.user.id, {
         ip: getClientIp(req) ?? undefined,
+        agentSlug: agent,
       });
       if (!free.allowed) {
         return NextResponse.json(

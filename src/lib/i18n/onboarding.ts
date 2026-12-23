@@ -237,7 +237,7 @@ const it = {
     starterPain: (pain: string) =>
       `Questo lavoro mi ruba più tempo di tutti: "${pain}". Proponimi come automatizzarlo con gli agenti, passo per passo.`,
     starterStarting: "Sto avviando la mia attività: aiutami a fare la lista delle cose da organizzare e dimmi quali puoi gestire tu.",
-    trialNote: "La prova gratuita dura 14 giorni: 1.000 crediti e tutte le funzioni, senza carta. 1 credito = 1 messaggio a un agente.",
+    trialNote: "La prova gratuita dura 7 giorni: 1.000 crediti e tutte le funzioni, senza carta. 1 credito = 1 messaggio a un agente.",
   },
   defaultAgentPicker: {
     label: "Agente predefinito per le nuove chat",
@@ -491,7 +491,7 @@ const en: OnboardingCopy = {
     starterPain: (pain: string) =>
       `This task eats more of my time than any other: "${pain}". Suggest how to automate it with agents, step by step.`,
     starterStarting: "I'm starting my business: help me list everything I need to set up and tell me which parts you can handle.",
-    trialNote: "Your free trial lasts 14 days: 1,000 credits and every feature, no card needed. 1 credit = 1 message to an agent.",
+    trialNote: "Your free trial lasts 7 days: 1,000 credits and every feature, no card needed. 1 credit = 1 message to an agent.",
   },
   defaultAgentPicker: {
     label: "Default agent for new chats",

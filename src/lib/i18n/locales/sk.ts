@@ -153,7 +153,7 @@ const sk: DeepPartial<Dictionary> = {
     resetChat: "Obnoviť konverzáciu (uložiť do chatu)",
     openFullChat: "Otvoriť plný chat",
     aiError: "Služba AI momentálne nie je dostupná. Skús to znova o chvíľu.",
-    chips: ["Vyskúšaj zadarmo 14 dní", "Objav agentov", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["Vyskúšaj zadarmo 7 dní", "Objav agentov", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "Produktový manažér",
       "Vývojár",
@@ -173,9 +173,9 @@ const sk: DeepPartial<Dictionary> = {
     demoRemaining: "Dnes ti zostáva {remaining} / {limit} bezplatných správ",
     demoLimitReached:
       "Využil si dnešné bezplatné správy - prihlás sa, aby si pokračoval",
-    freeTrialNote: "14-dňová bezplatná skúška - všetko zahrnuté, bez karty",
+    freeTrialNote: "7-dňová bezplatná skúška - všetko zahrnuté, bez karty",
     freeTrialCaption:
-      "Bez karty · 14 dní plného prístupu · zrušíš kedykoľvek",
+      "Bez karty · 7 dní plného prístupu · zrušíš kedykoľvek",
   },
   auth: {
     login: {

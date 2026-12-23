@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "依頼を書くだけ。エージェントが実際のデータを使ってすぐに答えます。",
     placeholder: "エージェントに頼みたいタスクを入力...",
     send: "メッセージを送信",
-    disclaimer: "無料デモです。アカウントを作成すると、すべての機能を 14 日間お試しいただけます。カード不要。",
+    disclaimer: "無料デモです。アカウントを作成すると、すべての機能を 7 日間お試しいただけます。カード不要。",
   },
   apiErrors: {
     unauthorized: "認証されていません",
@@ -44,9 +44,10 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed:
       "AI バックエンドに接続できませんでした。しばらくしてから再試行してください。",
     internalServerError: "サーバー内部エラー",
-    freeLimitReached: "本日の無料デモメッセージ 5 件を使い切りました。無料アカウントを作成すると、すべての機能を使える 14 日間のトライアルを始められます。カード不要。",
-    trialEnded: "14 日間の無料トライアルが終了しました。データとチャットはそのまま残っています。エージェントへのメッセージを続けるには、プランを選択してください。",
-    trialCreditsUsed: "無料トライアルの {limit} クレジットをすべて使い切りました。エージェントへのメッセージを続けるには、プランを選択してください。",
+    freeLimitReached: "本日の無料デモメッセージ 5 件を使い切りました。無料アカウントを作成すると、すべての機能を使える 7 日間のトライアルを始められます。カード不要。",
+    freePlanLimitReached: "Free プランの本日分のメッセージ {limit} 件を使い切りました。明日また使えるようになります。今すぐ続けるには、プランを選択してください。",
+    trialEnded: "Pro の無料トライアルが終了しました。Free プランでは、引き続きアシスタントに 1 日 {limit} 件までメッセージを送れます。他のエージェントを使うには、プランを選択してください。",
+    trialCreditsUsed: "無料トライアルのクレジットをすべて使い切りました。Free プランでは、引き続きアシスタントに 1 日 {limit} 件までメッセージを送れます。他のエージェントを使うには、プランを選択してください。",
   },
   chat: {
     files: {
@@ -87,11 +88,11 @@ const part: DeepPartial<Dictionary> = {
     multiAgents: "{count} 個のエージェント",
     dailyLimit: "本日の無料分 残り {remaining}/{limit} · {time} に補充",
     trialCounter: "無料トライアル：残り {remaining}/{limit} クレジット · {date} まで",
-    trialEnded: "無料トライアル終了",
+    agentNotInFree: "Free プランに含まれないエージェントです",
+    useAssistant: "アシスタントで続ける",
     subscribeCard: {
       trial: "無料トライアル：本日 {remaining}/{limit} 件 · {time} にリセット",
       trialActive: "無料トライアル：{remaining}/{limit} クレジット · {date} まで",
-      trialEnded: "無料トライアル終了 · 続けるにはプランを選択",
       cta: "登録する",
     },
     referral: {

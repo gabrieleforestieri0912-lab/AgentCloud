@@ -107,7 +107,8 @@ export default function BusinessSwitcher() {
         }}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex max-w-[16rem] items-center gap-2.5 rounded-full border border-line surface-glass-80 py-1 pe-3 ps-1 shadow-lg shadow-black/10 backdrop-blur-xl transition-colors hover:border-line-strong"
+        aria-label={active ? active.name : t.add}
+        className="touch-target flex max-w-[16rem] items-center gap-2.5 rounded-full border border-line surface-glass-80 py-1 pe-3 ps-1 shadow-lg shadow-black/10 backdrop-blur-xl transition-colors hover:border-line-strong"
       >
         <span
           aria-hidden="true"
@@ -117,7 +118,7 @@ export default function BusinessSwitcher() {
         >
           {active ? businessInitials(active.name) : <Plus size={14} />}
         </span>
-        <span className="truncate text-sm font-bold tracking-tight text-[var(--ink)]">
+        <span className="truncate text-sm font-bold tracking-tight max-sm:hidden text-[var(--ink)]">
           {active ? active.name : t.add}
         </span>
         <ChevronDown size={14} aria-hidden="true" className="shrink-0 text-[var(--ink-muted)]" />
@@ -127,7 +128,7 @@ export default function BusinessSwitcher() {
         <div
           role="menu"
           aria-label={t.menu}
-          className="menu-panel absolute start-0 top-[calc(100%+8px)] z-modal w-[300px] overflow-hidden p-2 text-[var(--ink)]"
+          className="menu-panel absolute start-0 top-[calc(100%+8px)] z-modal w-[300px] max-h-[calc(100dvh-5rem)] overflow-y-auto p-2 text-[var(--ink)] max-sm:w-[calc(100vw-2rem)]"
         >
           {hasAny && (
             <ul className="space-y-0.5">

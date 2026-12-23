@@ -26,14 +26,17 @@ export default function AgentSubscribeCard({
  limit,
  resetAt,
  trial,
+ onFreePlan,
 }: {
  agent: Agent;
  slug: string;
  remaining: number;
  limit: number;
  resetAt?: string | null;
- /** Prova di 14 giorni (null per gli ospiti, che hanno la demo giornaliera). */
+ /** Prova gratuita (null per gli ospiti, che hanno la demo giornaliera). */
  trial?: { endsAt: string; expired: boolean } | null;
+ /** Prova finita: l'agente non è incluso nel piano Free. */
+ onFreePlan?: boolean;
 }) {
  const { dict } = useLanguage();
  const time = resetAt
@@ -41,8 +44,8 @@ export default function AgentSubscribeCard({
  : "—";
  const card = dict.chat.subscribeCard;
  const line = trial
- ? trial.expired
- ? card.trialEnded
+ ? onFreePlan
+ ? dict.chat.agentNotInFree
  : t(card.trialActive, {
  remaining,
  limit,

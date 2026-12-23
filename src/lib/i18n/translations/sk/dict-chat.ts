@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Napíš svoju požiadavku: agent odpovie okamžite a s reálnymi údajmi.",
     placeholder: "Požiadaj agenta, aby vytvoril úlohu, ktorá...",
     send: "Odoslať správu",
-    disclaimer: "Bezplatné demo. Vytvor si účet a získaj plnú 14-dňovú skúšku bez karty.",
+    disclaimer: "Bezplatné demo. Vytvor si účet a získaj plnú 7-dňovú skúšku bez karty.",
   },
   apiErrors: {
     unauthorized: "Neautorizovaný prístup",
@@ -43,11 +43,10 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed: "Nepodarilo sa spojiť so službou AI. Skús to znova neskôr.",
     internalServerError: "Interná chyba servera",
     freeLimitReached:
-      "Dnešných 5 bezplatných demo správ sa minulo. Vytvor si bezplatný účet a začni 14-dňovú skúšku so všetkými funkciami, bez karty.",
-    trialEnded:
-      "Tvoja 14-dňová bezplatná skúška sa skončila. Tvoje údaje a chaty sú stále tu: vyber si plán a píš svojim agentom ďalej.",
-    trialCreditsUsed:
-      "Všetky kredity bezplatnej skúšky ({limit}) sa minuli. Vyber si plán a píš svojim agentom ďalej.",
+      "Dnešných 5 bezplatných demo správ sa minulo. Vytvor si bezplatný účet a začni 7-dňovú skúšku so všetkými funkciami, bez karty.",
+    freePlanLimitReached: "Dnešné správy plánu Free sa minuli ({limit}). Zajtra budú opäť k dispozícii; ak chceš pokračovať hneď, vyber si plán.",
+    trialEnded: "Tvoja bezplatná skúška Pro sa skončila. V pláne Free môžeš ďalej písať asistentovi, {limit} správ denne. Ak chceš používať ostatných agentov, vyber si plán.",
+    trialCreditsUsed: "Všetky kredity bezplatnej skúšky sa minuli. V pláne Free môžeš ďalej písať asistentovi, {limit} správ denne. Ak chceš používať ostatných agentov, vyber si plán.",
   },
   chat: {
     files: {
@@ -88,11 +87,11 @@ const part: DeepPartial<Dictionary> = {
     multiAgents: "Agenti: {count}",
     dailyLimit: "Dnes zostáva zadarmo: {remaining}/{limit} · nové správy o {time}",
     trialCounter: "Bezplatná skúška: zostávajúce kredity {remaining}/{limit} · do {date}",
-    trialEnded: "Bezplatná skúška sa skončila",
+    agentNotInFree: "Agent nie je súčasťou plánu Free",
+    useAssistant: "Pokračovať s asistentom",
     subscribeCard: {
       trial: "Bezplatná skúška: dnešné správy {remaining}/{limit} · obnoví sa o {time}",
       trialActive: "Bezplatná skúška: kredity {remaining}/{limit} · do {date}",
-      trialEnded: "Bezplatná skúška sa skončila · vyber si plán a pokračuj",
       cta: "Predplatiť",
     },
     referral: {

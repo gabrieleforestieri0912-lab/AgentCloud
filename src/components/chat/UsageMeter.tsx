@@ -13,7 +13,8 @@ import { usageMeterCopy } from "@/lib/i18n/usage-meter";
 /** Risposta di /api/agent/limit, ridotta a quello che serve al pannello. */
 export type UsageLimits = {
   windows: (UsageWindows & { planName: string | null }) | null;
-  trial: { used: number; limit: number; endsAt: string; expired: boolean } | null;
+  /** `freeResetAt`: prova finita, i numeri sono i messaggi di oggi del piano Free. */
+  trial: { used: number; limit: number; endsAt: string; freeResetAt: string | null } | null;
   /** Admin e beta: i limiti si vedono ma non bloccano. */
   unenforced: boolean;
 };
@@ -149,11 +150,13 @@ export default function UsageMeter({
         detail: weekly.resetAt ? date(copy.refillsOn, weekly.resetAt, { weekday: "long", ...time }) : "",
       },
     );
-  } else if (trial && !trial.expired) {
+  } else if (trial) {
     rows.push({
-      label: copy.trialCredits,
+      label: trial.freeResetAt ? copy.today : copy.trialCredits,
       tank: tank(trial.used, trial.limit),
-      detail: date(copy.trialEnds, trial.endsAt, { day: "numeric", month: "long" }),
+      detail: trial.freeResetAt
+        ? date(copy.refillsAt, trial.freeResetAt, time)
+        : date(copy.trialEnds, trial.endsAt, { day: "numeric", month: "long" }),
     });
   }
   // Conta la finestra che finisce prima: a parità di crediti, quella che si ricarica più tardi.
@@ -162,19 +165,17 @@ export default function UsageMeter({
     null,
   );
 
-  const ended = Boolean(trial?.expired);
-  const level = current ? current.tank.level : ended ? 0 : 1;
-  const headline = ended
-    ? copy.trialEnded
-    : !current
-      ? copy.unlimited
-      : current.tank.left > 0
-        ? copy.left.replace("{count}", number(current.tank.left))
-        : copy.empty;
-  const subline = ended
-    ? copy.trialEndedHint
-    : unenforced
-      ? copy.unenforced
+  const onFreePlan = Boolean(!windows && trial?.freeResetAt);
+  const level = current ? current.tank.level : 1;
+  const headline = !current
+    ? copy.unlimited
+    : current.tank.left > 0
+      ? copy.left.replace("{count}", number(current.tank.left))
+      : copy.empty;
+  const subline = unenforced
+    ? copy.unenforced
+    : onFreePlan
+      ? copy.plan.replace("{name}", "Free")
       : current && current.tank.left <= 0
         ? current.detail
         : windows
@@ -231,10 +232,10 @@ export default function UsageMeter({
                 </div>
               )}
               <Link
-                href={ended ? "/plans" : "/dashboard/costs"}
+                href={onFreePlan ? "/plans" : "/dashboard/costs"}
                 className="mt-5 flex h-10 items-center justify-center rounded-xl surface-tint text-[13px] font-semibold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
               >
-                {ended ? copy.plans : copy.usage}
+                {onFreePlan ? copy.plans : copy.usage}
               </Link>
             </div>
           </>,

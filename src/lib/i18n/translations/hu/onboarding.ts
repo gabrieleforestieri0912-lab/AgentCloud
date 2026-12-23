@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Ez a feladat minden másnál több időmet viszi el: „${pain}”. Javasold lépésről lépésre, hogyan automatizáljam ügynökökkel.`,
     starterStarting: "Most indítom a vállalkozásomat: segíts összeírni mindent, amit be kell állítanom, és mondd meg, mely részeket tudod átvenni.",
-    trialNote: "Az ingyenes próba 14 napig tart: 1000 kredit és minden funkció, kártya nélkül. 1 kredit = 1 üzenet egy ügynöknek.",
+    trialNote: "Az ingyenes próba 7 napig tart: 1000 kredit és minden funkció, kártya nélkül. 1 kredit = 1 üzenet egy ügynöknek.",
   },
   defaultAgentPicker: {
     label: "Az új csevegések alapértelmezett ügynöke",

@@ -313,7 +313,7 @@ export async function POST(req: Request) {
   const check = await assertRunAllowed(userId, agentId, locale, isAdmin);
   const ipForFree = getClientIp(req);
 
-  // Piano gratuito per chi non ha abbonamento attivo: prova di 14 giorni per
+  // Piano gratuito per chi non ha abbonamento attivo: prova di 7 giorni per
   // chi ha un account, demo giornaliera per gli ospiti. Admin e beta bypassano. Gli abbonati attivi non
   // passano da qui.
   //
@@ -335,10 +335,11 @@ export async function POST(req: Request) {
     if (enforceFree) {
       // Contatore unico del piano gratuito: per gli ospiti si tiene il più
       // generoso fra IP e dispositivo (chi sta dietro una NAT non paga per i
-      // colleghi), per gli autenticati le run di oggi.
+      // colleghi), per gli autenticati la prova o il piano Free.
       const free = await checkFreeUsage(userId, {
         ip: ipForFree ?? undefined,
         guestUsed: readGuestUsed(req),
+        agentSlug: agentId,
       });
       if (!free.allowed) {
         return Response.json(

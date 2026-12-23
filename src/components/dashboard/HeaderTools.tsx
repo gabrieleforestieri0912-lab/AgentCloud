@@ -154,12 +154,12 @@ export function InviteButton() {
   const link = typeof window !== "undefined" ? `${window.location.origin}/signup${code ? `?ref=${encodeURIComponent(code)}` : ""}` : "";
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="sm:relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-label={t.invite} title={t.invite} aria-expanded={open} className={iconButton}>
         <Gift size={17} />
       </button>
       {open && (
-        <div className="menu-panel absolute end-0 top-[calc(100%+8px)] z-modal w-[300px] p-4 text-[var(--ink)]">
+        <div className="menu-panel absolute end-0 top-[calc(100%+8px)] z-modal w-[300px] max-sm:w-[calc(100vw-2rem)] p-4 text-[var(--ink)]">
           <p className="text-sm font-bold">{t.invite}</p>
           <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">{code ? fill(t.inviteText, { n: perReferral }) : t.inviteNoCode}</p>
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-line surface-tint px-3 py-2">

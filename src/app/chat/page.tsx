@@ -13,6 +13,7 @@ import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { getEnabledAgentSlugs } from "@/lib/agents";
 import { getLocalizedAgentInfo } from "@/lib/i18n/agentCatalog";
 import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
+import { checkFreeUsage } from "@/lib/billing/free-usage";
 
 // Pagina /chat: server component che decide l'accesso (utente Supabase oppure
 // codice di accesso), risolve quali agenti mostrare nel selettore e passa
@@ -43,7 +44,7 @@ export default async function ChatPage(props: {
  // l'intero catalogo (stessa gestione degli utenti normali, con cronologia).
  // Gli agenti posseduti dall'utente (abbonamento attivo in `user_agents`)
  // hanno la precedenza: chi li ha li vede sempre. Chi non possiede nulla
- // vede comunque gli agenti abilitati in prova gratuita (14 giorni).
+ // vede comunque gli agenti abilitati finché dura la prova gratuita.
  let availableAgents: { slug: string; name: string }[] = [];
  let ownedAgentSlugs: string[] = [];
  let trialAgentSlugs: string[] = [];
@@ -59,8 +60,9 @@ export default async function ChatPage(props: {
  // per QUALSIASI agente (/api/agent/run non chiede il possesso, conta solo i
  // crediti della prova), quindi il selettore mostra l'elenco ristretto degli
  // agenti abilitati dai feature flag — il gateway vero resta la prova, non
- // l'acquisto.
- if (availableAgents.length === 0) {
+ // l'acquisto. Finita la prova (piano Free) resta solo l'assistente.
+ const onFreePlan = user && availableAgents.length === 0 ? (await checkFreeUsage(user.id)).onFreePlan : false;
+ if (availableAgents.length === 0 && !onFreePlan) {
  trialAgentSlugs = getEnabledAgentSlugs()
 	.filter((slug) => Boolean(AGENT_RUNTIME[slug]));
  availableAgents = trialAgentSlugs.map((slug) => ({

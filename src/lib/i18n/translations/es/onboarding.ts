@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Esta tarea me quita más tiempo que ninguna otra: «${pain}». Propón cómo automatizarla con agentes, paso a paso.`,
     starterStarting: "Estoy poniendo en marcha mi negocio: ayúdame a hacer una lista de todo lo que tengo que preparar y dime de qué partes puedes encargarte.",
-    trialNote: "Tu prueba gratuita dura 14 días: 1.000 créditos y todas las funciones, sin tarjeta. 1 crédito = 1 mensaje a un agente.",
+    trialNote: "Tu prueba gratuita dura 7 días: 1.000 créditos y todas las funciones, sin tarjeta. 1 crédito = 1 mensaje a un agente.",
   },
   defaultAgentPicker: {
     label: "Agente predeterminado para los chats nuevos",

@@ -151,17 +151,17 @@ export default function AgentStatusPill({ agentSlug, agentName, locale, onCreate
   const single = schedules.length === 1 ? schedules[0] : null;
 
   return (
-    <div ref={ref} className="relative flex shrink-0 items-center gap-1">
+    <div ref={ref} className="flex min-w-0 items-center gap-1 sm:relative sm:shrink-0">
       <button
         type="button"
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((v) => !v)}
         title={`${copy.lastRun}: ${summary}`}
-        className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-300 transition-colors hover:bg-brand-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-300 transition-colors hover:bg-brand-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
       >
-        <Bot size={10} aria-hidden />
-        {agentName}
+        <Bot size={10} className="shrink-0" aria-hidden />
+        <span className="truncate">{agentName}</span>
         {loaded && lastRun && (
           <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${DOT[lastRun.status] ?? "bg-neutral-400"}`} />
         )}
@@ -176,7 +176,7 @@ export default function AgentStatusPill({ agentSlug, agentName, locale, onCreate
           disabled={busy !== null}
           aria-label={copy.runNow}
           title={copy.runNow}
-          className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
         >
           {busy ? <Loader2 size={12} className="animate-spin" aria-hidden /> : <Play size={12} aria-hidden />}
         </button>
