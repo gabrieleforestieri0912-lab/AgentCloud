@@ -8,11 +8,11 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     title: "Keep Chatting After Your Trial, and Phone Menus That Fit",
     summary:
       "New accounts get 7 days of Pro, then stay on the Free plan with the assistant. Menus on phones now fit the screen.",
-    tags: ["Improved", "Fixed"],
+    tags: ["Improved", "Fixed", "Security"],
     showPopup: false,
     changes: [
       {
-        text: "New accounts get 7 days of Pro, then keep chatting with the assistant on the Free plan.",
+        text: "New accounts get 7 days of Pro, then keep chatting with the assistant on the Free plan: chat no longer stops when the trial ends.",
         tag: "Improved",
       },
       {
@@ -20,16 +20,24 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "Improved",
       },
       {
-        text: "Side panels in chat stay open when you refresh the page.",
+        text: "Side panels in chat stay open when you refresh, and the Summary is always visible on large screens with Pro and Max.",
         tag: "Improved",
       },
       {
-        text: "Chat no longer stops working when your trial ends.",
-        tag: "Fixed",
+        text: "If an agent asks you something while you are reading further up, a notice shows the question and takes you to it.",
+        tag: "Improved",
       },
       {
         text: "Menus on phones now fit the screen, and every dashboard section is easy to reach.",
         tag: "Fixed",
+      },
+      {
+        text: "Fixed sign-in problems for people whose name uses characters such as Ł or 漢.",
+        tag: "Fixed",
+      },
+      {
+        text: "Stronger protection for accounts, payments, personal data and file previews.",
+        tag: "Security",
       },
     ],
   },
