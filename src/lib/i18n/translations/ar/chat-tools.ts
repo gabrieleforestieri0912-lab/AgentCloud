@@ -97,7 +97,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "الملخص",
     context: "السياق",
-    toggle: "إظهار الملخص أو إخفاؤه",
     environment: "البيئة",
     background: "مهام الخلفية",
     connectors: "الموصلات",
@@ -306,6 +305,7 @@ const copy: ChatToolsCopy = {
     signIn: "سجّل الدخول لاستخدام الإملاء.",
   },
   askUser: {
+    waiting: "مطلوب ردك",
     title: "بعض الأسئلة لإنجاز المطلوب بدقة",
     hint: "اختر أحد الخيارات أو اكتب إجابتك. يمكنك أيضاً الرد في مربع الرسالة.",
     multiHint: "يمكنك اختيار أكثر من خيار",

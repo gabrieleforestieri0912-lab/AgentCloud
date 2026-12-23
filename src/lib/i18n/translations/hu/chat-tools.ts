@@ -97,7 +97,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "Összefoglaló",
     context: "Kontextus",
-    toggle: "Összefoglaló megjelenítése vagy elrejtése",
     environment: "Környezet",
     background: "Háttérfeladatok",
     connectors: "Csatlakozók",
@@ -306,6 +305,7 @@ const copy: ChatToolsCopy = {
     signIn: "A diktáláshoz jelentkezz be.",
   },
   askUser: {
+    waiting: "A válaszodra van szükség",
     title: "Néhány kérdés, hogy pontos legyen az eredmény",
     hint: "Válassz egy lehetőséget, vagy írj saját választ. Az üzenetmezőben is válaszolhatsz.",
     multiHint: "Többet is választhatsz",

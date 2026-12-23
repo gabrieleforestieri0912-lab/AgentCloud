@@ -97,7 +97,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "概览",
     context: "上下文",
-    toggle: "显示或隐藏概览",
     environment: "环境",
     background: "后台任务",
     connectors: "连接器",
@@ -306,6 +305,7 @@ const copy: ChatToolsCopy = {
     signIn: "登录后即可使用听写。",
   },
   askUser: {
+    waiting: "需要你的回答",
     title: "先问几个问题，确保准确",
     hint: "选择一个选项或写下自己的答案。你也可以在消息框中回复。",
     multiHint: "可以多选",

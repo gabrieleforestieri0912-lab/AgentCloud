@@ -97,7 +97,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "Rezumat",
     context: "Context",
-    toggle: "Arată sau ascunde rezumatul",
     environment: "Mediu",
     background: "Sarcini în fundal",
     connectors: "Conectori",
@@ -306,6 +305,7 @@ const copy: ChatToolsCopy = {
     signIn: "Autentifică-te ca să folosești dictarea.",
   },
   askUser: {
+    waiting: "E nevoie de răspunsul tău",
     title: "Câteva întrebări ca să iasă bine",
     hint: "Alege o opțiune sau scrie propriul răspuns. Poți răspunde și în caseta de mesaj.",
     multiHint: "Poți alege mai multe",

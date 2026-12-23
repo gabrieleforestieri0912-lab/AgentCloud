@@ -112,7 +112,6 @@ export type ChatToolsCopy = {
   summary: {
     title: string;
     context: string;
-    toggle: string;
     environment: string;
     background: string;
     connectors: string;
@@ -318,6 +317,8 @@ export type ChatToolsCopy = {
     otherPlaceholder: string;
     submit: string;
     answered: string;
+    /** Avviso sopra l'input quando la domanda è fuori vista. */
+    waiting: string;
     /** Avanzamento: "{done} di {total}". */
     progress: string;
   };
@@ -496,7 +497,6 @@ const it: ChatToolsCopy = {
   summary: {
     title: "Riepilogo",
     context: "Contesto",
-    toggle: "Mostra o nascondi il riepilogo",
     environment: "Ambiente",
     background: "Attività in background",
     connectors: "Connettori",
@@ -705,6 +705,7 @@ const it: ChatToolsCopy = {
     signIn: "Accedi per usare la dettatura.",
   },
   askUser: {
+    waiting: "Serve la tua risposta",
     title: "Qualche domanda per capire meglio",
     hint: "Scegli un'opzione o scrivi la tua risposta. Puoi anche rispondere nel messaggio.",
     multiHint: "Puoi sceglierne più di una",
@@ -889,7 +890,6 @@ const en: ChatToolsCopy = {
   summary: {
     title: "Summary",
     context: "Context",
-    toggle: "Show or hide the summary",
     environment: "Environment",
     background: "Background tasks",
     connectors: "Connectors",
@@ -1098,6 +1098,7 @@ const en: ChatToolsCopy = {
     signIn: "Sign in to use dictation.",
   },
   askUser: {
+    waiting: "Your answer is needed",
     title: "A few questions to get this right",
     hint: "Pick an option or write your own answer. You can also reply in the message box.",
     multiHint: "You can pick more than one",
@@ -1282,7 +1283,6 @@ const es: ChatToolsCopy = {
   summary: {
     title: "Resumen",
     context: "Contexto",
-    toggle: "Mostrar u ocultar el resumen",
     environment: "Entorno",
     background: "Tareas en segundo plano",
     connectors: "Conectores",
@@ -1491,6 +1491,7 @@ const es: ChatToolsCopy = {
     signIn: "Inicia sesión para usar el dictado.",
   },
   askUser: {
+    waiting: "Se necesita tu respuesta",
     title: "Algunas preguntas para entenderte mejor",
     hint: "Elige una opción o escribe tu respuesta. También puedes responder en el mensaje.",
     multiHint: "Puedes elegir más de una",
@@ -1675,7 +1676,6 @@ const de: ChatToolsCopy = {
   summary: {
     title: "Übersicht",
     context: "Kontext",
-    toggle: "Übersicht ein- oder ausblenden",
     environment: "Umgebung",
     background: "Hintergrundaufgaben",
     connectors: "Konnektoren",
@@ -1884,6 +1884,7 @@ const de: ChatToolsCopy = {
     signIn: "Melde dich an, um zu diktieren.",
   },
   askUser: {
+    waiting: "Deine Antwort wird gebraucht",
     title: "Ein paar Fragen, damit es passt",
     hint: "Wähle eine Option oder schreib deine eigene Antwort. Du kannst auch im Nachrichtenfeld antworten.",
     multiHint: "Mehrfachauswahl möglich",
@@ -2068,7 +2069,6 @@ const fr: ChatToolsCopy = {
   summary: {
     title: "Résumé",
     context: "Contexte",
-    toggle: "Afficher ou masquer le résumé",
     environment: "Environnement",
     background: "Tâches en arrière-plan",
     connectors: "Connecteurs",
@@ -2277,6 +2277,7 @@ const fr: ChatToolsCopy = {
     signIn: "Connectez-vous pour utiliser la dictée.",
   },
   askUser: {
+    waiting: "Votre réponse est attendue",
     title: "Quelques questions pour bien comprendre",
     hint: "Choisis une option ou écris ta réponse. Tu peux aussi répondre dans le message.",
     multiHint: "Tu peux en choisir plusieurs",

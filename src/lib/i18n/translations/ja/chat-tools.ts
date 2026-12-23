@@ -97,7 +97,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "概要",
     context: "コンテキスト",
-    toggle: "概要の表示を切り替え",
     environment: "環境",
     background: "バックグラウンドタスク",
     connectors: "コネクタ",
@@ -306,6 +305,7 @@ const copy: ChatToolsCopy = {
     signIn: "音声入力を使うにはログインしてください。",
   },
   askUser: {
+    waiting: "あなたの回答が必要です",
     title: "的確に進めるための質問です",
     hint: "選択肢を選ぶか、自分で回答を入力してください。メッセージ欄からも返信できます。",
     multiHint: "複数選択できます",

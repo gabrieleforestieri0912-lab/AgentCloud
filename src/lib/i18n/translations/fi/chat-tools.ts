@@ -97,7 +97,6 @@ const copy: ChatToolsCopy = {
   summary: {
     title: "Yhteenveto",
     context: "Konteksti",
-    toggle: "Näytä tai piilota yhteenveto",
     environment: "Ympäristö",
     background: "Taustatehtävät",
     connectors: "Liittimet",
@@ -306,6 +305,7 @@ const copy: ChatToolsCopy = {
     signIn: "Kirjaudu sisään käyttääksesi sanelua.",
   },
   askUser: {
+    waiting: "Vastaustasi tarvitaan",
     title: "Muutama tarkentava kysymys",
     hint: "Valitse vaihtoehto tai kirjoita oma vastauksesi. Voit vastata myös viestikentässä.",
     multiHint: "Voit valita useamman",

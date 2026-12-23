@@ -10,7 +10,6 @@ export const DEFAULT_SECTIONS: SummarySectionId[] = ["context", "environment", "
 export type SummaryLayout = { order: SummarySectionId[]; hidden: SummarySectionId[] };
 
 export const SUMMARY_LAYOUT_KEY = "agentcloud_chat_summary_layout";
-export const SUMMARY_OPEN_KEY = "agentcloud_chat_summary_open";
 
 const isSection = (v: unknown): v is SummarySectionId => typeof v === "string" && (DEFAULT_SECTIONS as string[]).includes(v);
 

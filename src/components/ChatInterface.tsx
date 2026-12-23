@@ -24,14 +24,13 @@ import {
  Menu,
  Bot,
  ArrowDown,
+ MessageCircleQuestion,
  Pin,
  Share2,
  Ghost,
- Settings,
  Search,
  X,
  PanelRight,
- PanelRightDashed,
 } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
@@ -78,8 +77,6 @@ import { clearSandboxCommands, isSandboxEvent, pushSandboxEvent } from "@/lib/wo
 import { notifySandboxActivity, sandboxClient, useSandboxStatus } from "@/lib/workspace/sandbox-client";
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import { createClient } from "@/lib/supabase/client";
-import CartButton from "./CartButton";
-import NotificationBell from "./NotificationBell";
 import AgentSubscribeCard from "./AgentSubscribeCard";
 import TypingDots from "./TypingDots";
 import { avatarThumbnail } from "@/lib/avatar";
@@ -186,7 +183,6 @@ import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
 import WorkspacePanel, { type WorkspaceTab } from "./chat/workspace/WorkspacePanel";
 import { changeTotals, useSandboxChanges } from "./chat/workspace/ChangesView";
 import SummarySidebar from "./chat/workspace/SummarySidebar";
-import { SUMMARY_OPEN_KEY } from "./chat/workspace/summary-sections";
 import { useWorkspaceShortcuts } from "./chat/workspace/shortcuts";
 import ApprovalCard from "./chat/workspace/ApprovalCard";
 import {
@@ -1221,26 +1217,17 @@ export default function ChatInterface({
  () => ({ status: sandboxStatus, changes: sandboxChangesData.changes, changesState: sandboxChangesData.state }),
  [sandboxStatus, sandboxChangesData.changes, sandboxChangesData.state],
  );
- // Barra Riepilogo (solo schermi larghi): aperta/chiusa, ricordata nel browser.
- const [summaryOpen, setSummaryOpen] = useState(false);
- useEffect(() => {
- try {
- // eslint-disable-next-line react-hooks/set-state-in-effect
- setSummaryOpen(window.localStorage.getItem(SUMMARY_OPEN_KEY) === "1");
- } catch {
- // archiviazione negata: resta chiusa
- }
- }, []);
- const toggleSummary = useCallback(() => {
- setSummaryOpen((open) => {
- try {
- window.localStorage.setItem(SUMMARY_OPEN_KEY, open ? "0" : "1");
- } catch {
- // archiviazione negata
- }
- return !open;
- });
- }, []);
+ // Barra Riepilogo (solo schermi larghi): sempre visibile dal piano Pro in su,
+ // nella prova (che è di Pro) e per gli account senza limiti.
+ const summaryVisible =
+ workspaceAvailable &&
+ Boolean(
+ usageLimits &&
+ (usageLimits.unenforced ||
+ (usageLimits.windows
+ ? ["Pro", "Max"].includes(usageLimits.windows.planName ?? "")
+ : usageLimits.trial && !usageLimits.trial.freeResetAt)),
+ );
  /** Chat laterale dal launcher: senza citazione, con l'ultima risposta come contesto. */
  const openSideChatFromLauncher = useCallback(() => {
  const lastAnswer = [...messages].reverse().find((m) => m.role === "assistant")?.content ?? "";
@@ -1736,6 +1723,11 @@ export default function ChatInterface({
  const activeThinkingPhrases = dict.chat.thinkingSteps[activeThinkingCategory];
 
  const [isAtBottom, setIsAtBottom] = useState(true);
+ // Domanda dell'AI ancora senza risposta: chi è risalito nella chat non vede la
+ // card in fondo, quindi un avviso sopra l'input la cita e ci porta.
+ const lastMessage = messages[messages.length - 1];
+ const waitingQuestion =
+ !isTyping && !lastMessage?.questionAnswers ? lastMessage?.questions?.[0]?.question : undefined;
  // Il contenitore dei messaggi esiste solo quando c'è una conversazione, e
  // AnimatePresence lo monta DOPO l'animazione di uscita della schermata vuota:
  // al primo render con messaggi `messagesRef.current` è ancora null, quindi un
@@ -4141,11 +4133,6 @@ export default function ChatInterface({
  label={isGhostMode ? dict.chat.ghost.exit : dict.chat.ghost.enter}
  onToggle={handleGhostToggle}
  />
- {/* Rotella impostazioni: apre la modale in-chat invece di navigare
- fuori dalla pagina. Sotto sm non c'è spazio in riga (a 360px la
- riga condivisa con Condividi e l'avatar esce già al limite):
- da lì in poi la stessa modale si apre da Impostazioni del menu
- account, quindi nessuna funzione va persa. */}
  {workspaceAvailable && (
  <button
  type="button"
@@ -4171,29 +4158,6 @@ export default function ChatInterface({
  }}
  />
  )}
- {workspaceAvailable && (
- <button
- type="button"
- onClick={toggleSummary}
- aria-label={toolsCopy.summary.toggle}
- aria-pressed={summaryOpen}
- title={toolsCopy.summary.toggle}
- className={`touch-target hidden h-8 w-8 items-center justify-center rounded-full transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] lg:flex ${
- summaryOpen ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)]"
- }`}
- >
- <PanelRightDashed size={15} />
- </button>
- )}
- <button
- type="button"
- onClick={() => setSettingsOpen(true)}
- aria-label={dict.accountMenu.settings}
- title={dict.accountMenu.settings}
- className="touch-target hidden h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] sm:flex"
- >
- <Settings size={15} />
- </button>
  {/* Condividere una chat vuota non ha senso: il bottone compare
  solo quando la conversazione è iniziata. Sul telefono sta nel menu
  della conversazione: qui toglieva tutto lo spazio al titolo. */}
@@ -4213,8 +4177,6 @@ export default function ChatInterface({
  <Share2 size={15} />
  </button>
  )}
- <CartButton className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
- <NotificationBell className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]" />
  {/* Torna alla dashboard: pillola bianca come "Nuova chat". Sotto
  sm resta solo l'icona (aria-label + title la descrivono):
  l'etichetta testuale non starebbe in riga a 360px. */}
@@ -4718,7 +4680,25 @@ export default function ChatInterface({
  wrapper del composer ("bottom-full") così sale e scende con
  l'input. */}
  <AnimatePresence>
- {!isAtBottom && (
+ {!isAtBottom && waitingQuestion && (
+ <motion.button
+ key="waiting-question"
+ type="button"
+ onClick={() => pinToBottom(true, true)}
+ initial={{ opacity: 0, y: 8 }}
+ animate={{ opacity: 1, y: 0 }}
+ exit={{ opacity: 0, y: 8 }}
+ className="absolute inset-x-0 bottom-full z-sticky mx-auto mb-2 flex w-fit max-w-full items-center gap-2.5 rounded-2xl border border-line surface-sunken-95 px-4 py-2 text-start text-[var(--ink)] shadow-xl shadow-black/40 backdrop-blur transition-colors hover:surface-hover-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ >
+ <MessageCircleQuestion size={18} aria-hidden className="shrink-0 text-brand-500" />
+ <span role="status" className="min-w-0">
+ <span className="block text-xs font-semibold">{toolsCopy.askUser.waiting}</span>
+ <span className="block truncate text-xs text-[var(--ink-muted)]">{waitingQuestion}</span>
+ </span>
+ <ArrowDown size={14} aria-hidden className="shrink-0 text-[var(--ink-muted)]" />
+ </motion.button>
+ )}
+ {!isAtBottom && !waitingQuestion && (
  <motion.button
  key="go-bottom"
  type="button"
@@ -4763,11 +4743,13 @@ export default function ChatInterface({
  copy={toolsCopy}
  agentRunning={isTyping}
  onClose={closeWorkspace}
+ besideSummary={summaryVisible}
  onStopAgent={() => activeId && stopStreaming(activeId)}
  />
  )}
- {summaryOpen && workspaceAvailable && (
+ {summaryVisible && (
  <SummarySidebar
+ showClass={activePreviewFile ? "2xl:flex" : workspaceOpen ? "xl:flex" : "lg:flex"}
  copy={toolsCopy}
  conversationId={sandboxConversationId}
  chatId={activeId}
