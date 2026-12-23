@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -10,6 +10,7 @@ import {
   prepareWrite,
   readFile,
   readGitBranch,
+  readInstructions,
   saveVideo,
   searchFiles,
 } from "../../desktop/src/main/folder-fs";
@@ -62,7 +63,22 @@ describe("percorsi", () => {
     await expect(prepareWrite(root, "link-fuori/nuovo.txt", "x")).rejects.toThrow(/outside/);
   });
 
+  it("un link simbolico non scavalca le protezioni", async () => {
+    symlinkSync(join(base, "zshenv"), join(root, "rotto.md"));
+    await expect(prepareWrite(root, "rotto.md", "x")).rejects.toThrow(/broken link/);
+    expect(existsSync(join(base, "zshenv"))).toBe(false);
+    symlinkSync(".git", join(root, "collegata"));
+    await expect(prepareWrite(root, "collegata/config", "x")).rejects.toThrow(/secrets/);
+    symlinkSync(".env", join(root, "nota.txt"));
+    await expect(readFile(root, "nota.txt")).rejects.toThrow(/secrets/);
+    expect(await searchFiles(root, "SECRET", "nota.txt")).not.toContain("SECRET=1");
+    symlinkSync(join(outside, "segreto.txt"), join(root, "AGENTS.md"));
+    expect(await readInstructions(root)).toBeNull();
+  });
+
   it("protegge i file con segreti", async () => {
+    expect(isProtectedFile(".GIT/config")).toBe(true);
+    expect(isProtectedFile(".git./config")).toBe(true);
     expect(isProtectedFile(".env.local")).toBe(true);
     expect(isProtectedFile("keys/server.pem")).toBe(true);
     expect(isProtectedFile(".git/config")).toBe(true);

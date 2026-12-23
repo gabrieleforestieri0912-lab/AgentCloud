@@ -54,10 +54,9 @@ function isBlockedIpv6(ip: string): boolean {
   // link-local fe80::/10 e unique-local fc00::/7
   if (/^fe[89ab]/.test(v)) return true;
   if (/^f[cd]/.test(v)) return true;
-  // IPv4-mapped ::ffff:a.b.c.d — ricadi nelle regole IPv4
-  const mapped = v.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-  if (mapped) return isBlockedIpv4(mapped[1]);
-  return false;
+  // IPv4 dentro IPv6 (mappato, compatibile, NAT64, 6to4): `URL` lo riscrive in
+  // esadecimale (::ffff:7f00:1). Nessun negozio pubblico si raggiunge così.
+  return v.startsWith("::") || v.startsWith("64:ff9b:") || v.startsWith("2002:");
 }
 
 /**

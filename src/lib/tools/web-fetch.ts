@@ -72,9 +72,9 @@ function isPrivateIPv6(ip: string): boolean {
   if (lower.startsWith("fc") || lower.startsWith("fd")) return true; // unique local
   if (/^fe[89ab]/.test(lower)) return true; // link-local
   if (lower.startsWith("ff")) return true; // multicast
-  const mapped = lower.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/);
-  if (mapped) return isPrivateIPv4(mapped[1]);
-  return false;
+  // IPv4 dentro IPv6 (mappato, compatibile, NAT64, 6to4): `URL` lo riscrive in
+  // esadecimale (::ffff:7f00:1). Nessun sito pubblico si raggiunge così.
+  return lower.startsWith("::") || lower.startsWith("64:ff9b:") || lower.startsWith("2002:");
 }
 
 function isPrivateAddress(ip: string): boolean {

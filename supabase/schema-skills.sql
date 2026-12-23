@@ -111,12 +111,6 @@ CREATE POLICY "Skills: public read official/community" ON skills
 CREATE POLICY "Skills: account read own user skills" ON skills
   FOR SELECT USING (auth.uid() = account_id);
 
-CREATE POLICY "Skills: account insert own skills" ON skills
-  FOR INSERT WITH CHECK (auth.uid() = account_id);
-
-CREATE POLICY "Skills: account update own skills" ON skills
-  FOR UPDATE USING (auth.uid() = account_id);
-
 CREATE POLICY "Skills: account delete own skills" ON skills
   FOR DELETE USING (auth.uid() = account_id);
 

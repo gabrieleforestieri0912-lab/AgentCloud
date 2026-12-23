@@ -441,14 +441,20 @@ const SVG_ALLOWED_ATTRS = new Set([
 /**
  * Sanitizzatore SVG in allowlist, puro (no DOM) così è testabile anche in
  * Node. Rimuove tag vietati, handler `on*`, `href` pericolosi e `<style>`.
+ *
+ * Nell'uscita ogni `<` viene da un tag ricostruito qui: quelli che la regex
+ * non riconosce (virgolette spaiate, tag mai chiusi) e quelli dentro gli
+ * attributi escono come testo, altrimenti il browser li leggerebbe come HTML.
  */
 export function sanitizeSvg(svg: string): string {
-  let out = svg ?? "";
+  let out = (svg ?? "").replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>/gi, "");
   for (const tag of SVG_DROP_TAGS) {
     out = out.replace(new RegExp(`<${tag}\\b[\\s\\S]*?(?:</${tag}>|/>)`, "gi"), "");
     out = out.replace(new RegExp(`</?${tag}\\b[^>]*>`, "gi"), "");
   }
-  return out.replace(/<([a-zA-Z][a-zA-Z0-9:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g, (match, rawName, rawAttrs) => {
+  return out.replace(/<\/([a-zA-Z][a-zA-Z0-9:-]*)\s*>|<([a-zA-Z][a-zA-Z0-9:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|</g, (match, closing, rawName, rawAttrs) => {
+    if (closing) return SVG_ALLOWED_TAGS.has(String(closing).toLowerCase()) ? match : "";
+    if (!rawName) return "&lt;";
     const name = String(rawName).toLowerCase();
     if (!SVG_ALLOWED_TAGS.has(name)) return "";
     const attrs: string[] = [];
@@ -460,7 +466,7 @@ export function sanitizeSvg(svg: string): string {
       if (attr.startsWith("on")) continue;
       if (!SVG_ALLOWED_ATTRS.has(attr)) continue;
       if ((attr === "href" || attr === "xlink:href") && /^\s*(javascript|data:text\/html|vbscript)/i.test(value)) continue;
-      attrs.push(`${m[1]}="${value.replace(/"/g, "&quot;")}"`);
+      attrs.push(`${m[1]}="${value.replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`);
     }
     const selfClosing = /\/\s*$/.test(String(rawAttrs));
     return `<${name}${attrs.length ? " " + attrs.join(" ") : ""}${selfClosing ? " /" : ""}>`;

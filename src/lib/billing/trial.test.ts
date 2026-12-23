@@ -156,4 +156,13 @@ describe("checkFreeUsage (utente con account)", () => {
     const u = await checkFreeUsage("anonymous", { guestUsed: 5 });
     expect(u).toMatchObject({ allowed: false, code: "FREE_LIMIT_REACHED", trial: null, limit: 5 });
   });
+
+  it("rimandare sempre lo stesso cookie da ospite non dà messaggi infiniti", async () => {
+    const { getFreeMessagesUsed } = await import("./free-limit");
+    const { checkFreeUsage } = await import("./free-usage");
+    vi.mocked(getFreeMessagesUsed).mockResolvedValueOnce(49);
+    expect(await checkFreeUsage("anonymous", { guestUsed: 1 })).toMatchObject({ allowed: true, remaining: 4 });
+    vi.mocked(getFreeMessagesUsed).mockResolvedValueOnce(50);
+    expect(await checkFreeUsage("anonymous", { guestUsed: 1 })).toMatchObject({ allowed: false, remaining: 0 });
+  });
 });

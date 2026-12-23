@@ -121,10 +121,6 @@ create policy "Users can view own user_agents"
   using (auth.uid()::text = user_id);
 
 drop policy if exists "Users can update own user_agents config" on public.user_agents;
-create policy "Users can update own user_agents config"
-  on public.user_agents for update
-  using (auth.uid()::text = user_id)
-  with check (auth.uid()::text = user_id);
 
 drop policy if exists "Service role can manage user_agents" on public.user_agents;
 create policy "Service role can manage user_agents"
@@ -140,9 +136,6 @@ create policy "Users can view own agent_runs"
   using (auth.uid()::text = user_id);
 
 drop policy if exists "Users can insert own agent_runs" on public.agent_runs;
-create policy "Users can insert own agent_runs"
-  on public.agent_runs for insert
-  with check (auth.uid()::text = user_id);
 
 drop policy if exists "Service role can manage agent_runs" on public.agent_runs;
 create policy "Service role can manage agent_runs"
