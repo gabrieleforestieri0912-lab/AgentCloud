@@ -2,6 +2,42 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-23-video-editing-in-chat",
+    date: "December 23, 2026",
+    isoDate: "2026-12-23",
+    title: "Create and Edit Videos in Chat",
+    summary:
+      "Describe the video you want or add your own clips, and your agent delivers a finished video you can watch, revise and download in chat.",
+    tags: ["New", "Improved", "Fixed"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Ask the assistant, Social Media or SEO Content agent for a video: it cuts, joins, adds text, captions, transitions and your own music.",
+        tag: "New",
+      },
+      {
+        text: "Add video and audio files up to 200 MB from the + menu.",
+        tag: "New",
+      },
+      {
+        text: "Watch, download and revise each video in chat, with earlier versions kept.",
+        tag: "New",
+      },
+      {
+        text: "Four video skills: Reels and TikTok, product ads, animated captions and clip editing.",
+        tag: "New",
+      },
+      {
+        text: "Videos are available on active paid plans, up to 3 minutes in 1080p.",
+        tag: "Improved",
+      },
+      {
+        text: "The file preview now fits the screen on phones.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-12-23-seven-day-trial-and-free-plan",
     date: "December 23, 2026",
     isoDate: "2026-12-23",
