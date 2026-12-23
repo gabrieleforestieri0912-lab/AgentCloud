@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getProvider } from "@/lib/connectors/providers";
 import { upsertConnectorConnection } from "@/lib/connectors/connections";
 import { writeAuditLog } from "@/lib/connectors/connections";
+import { getSessionUser } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
@@ -34,7 +35,9 @@ export async function GET(
     const res = NextResponse.redirect(new URL(`/settings?connector=${providerId}&error=${encodeURIComponent(error)}`, req.url));
     return clearCookies(res);
   }
-  if (!code || !state || !savedState || state !== savedState || !verifier || !userId) {
+  // Il cookie da solo non prova chi è l'utente: deve coincidere con la sessione.
+  const sessionUser = await getSessionUser();
+  if (!code || !state || !savedState || state !== savedState || !verifier || !userId || sessionUser?.id !== userId) {
     const res = NextResponse.redirect(new URL(`/settings?connector=${providerId}&error=invalid_state`, req.url));
     return clearCookies(res);
   }

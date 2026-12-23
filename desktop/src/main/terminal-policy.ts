@@ -21,9 +21,12 @@ const GIT_READ_ONLY = new Set([
   "status", "log", "diff", "show", "rev-parse", "ls-files", "blame", "describe", "shortlog", "grep",
 ]);
 
-/** Comandi che stampano solo la versione o l'elenco dei pacchetti. */
-const TOOL_INFO = /^(node|npm|npx|pnpm|yarn|bun|deno|python3?|pip3?|go|cargo|rustc|java|ruby|php|dotnet|git)\s+(-v|--version|version)$/;
-const PACKAGE_READ_ONLY = /^(npm|pnpm|yarn)\s+(ls|list|view|outdated|why|config\s+get)\b/;
+/**
+ * Comandi che stampano solo la versione o l'elenco dei pacchetti. Senza yarn e
+ * pnpm: la cartella può indicare quale loro versione scaricare o eseguire.
+ */
+const TOOL_INFO = /^(node|npm|npx|bun|deno|python3?|pip3?|go|cargo|rustc|java|ruby|php|dotnet|git)\s+(-v|--version|version)$/;
+const PACKAGE_READ_ONLY = /^npm\s+(ls|list|view|outdated|why|config\s+get)\b/;
 
 const DANGEROUS: Array<[RegExp, string]> = [
   [/(^|\s)(sudo|su|doas|runas)(\s|$)/, "runs with administrator rights"],
@@ -38,25 +41,51 @@ const DANGEROUS: Array<[RegExp, string]> = [
   [/(^|\s)(crontab|launchctl|systemctl|schtasks|reg)(\s|$)/, "changes system services or settings"],
 ];
 
-/** Divide su ; && || | (fuori dalle virgolette, in modo approssimato ma prudente). */
+/** Opzioni con cui un comando di sola lettura scrive un file o ne esegue un altro. */
+const UNSAFE_OPTIONS: Record<string, RegExp> = {
+  sort: /^-(?!-)\S*o|^--(o|co)/,
+  rg: /^--(pre|hostname-bin)/,
+  tree: /^-(?!-)\S*[oR]|^--output/,
+  date: /^-(?!-)\S*s|^--s|^\d/,
+  file: /^-(?!-)\S*C|^--c/,
+  hostname: /./,
+  // git accetta le opzioni abbreviate: --outp, --ext, --textc, --open.
+  git: /^--(ou|op|ext|te)/,
+  find: /^-(delete|exec|execdir|ok|okdir|fprint\w*|fls)$/,
+};
+
+/** Divide su ; & | e a capo (anche fra virgolette: approssimato ma prudente). */
 function segments(command: string): string[] {
-  return command.split(/\|\||&&|;|\||\n/).map((s) => s.trim()).filter(Boolean);
+  return command.split(/[;&|\n]+/).map((s) => s.trim()).filter(Boolean);
+}
+
+/** Il testo fuori dalle virgolette (tutto, se ci sono virgolette protette da \). */
+function unquoted(text: string): string {
+  return /\\["']/.test(text) ? text : text.replace(/"[^"]*"|'[^']*'/g, "");
 }
 
 function segmentIsReadOnly(segment: string): boolean {
-  // Le assegnazioni iniziali (FOO=bar cmd) non cambiano la natura del comando.
-  const words = segment.replace(/^(\w+=\S*\s+)+/, "").split(/\s+/);
-  const cmd = words[0].toLowerCase();
-  const rest = words.slice(1).join(" ");
-  if (READ_ONLY.has(cmd)) return true;
-  if (cmd === "find") return !/-(delete|exec|execdir|ok|okdir|fprint\w*|fls)\b/.test(rest);
+  // Una variabile davanti (GIT_EXTERNAL_DIFF=x git diff) può far eseguire altro:
+  // non è nell'elenco, quindi chiede.
+  const cmd = segment.split(/\s+/)[0].toLowerCase();
+  // Le virgolette non nascondono un'opzione: "-o" è -o.
+  const args = segment.split(/\s+/).slice(1).map((w) => w.replace(/["'\\]/g, ""));
+  const unsafe = UNSAFE_OPTIONS[cmd];
+  if (unsafe) {
+    if (args.some((a) => unsafe.test(a))) return false;
+    // La shell può ricavare un'opzione da $VAR o da un file che si chiama "-o".
+    if (/\$/.test(segment) || /[*?[]/.test(unquoted(segment))) return false;
+  }
+  if (cmd === "uniq" && args.filter((a) => !a.startsWith("-")).length > 1) return false;
+  if (READ_ONLY.has(cmd) || cmd === "find") return true;
   if (cmd === "git") {
-    const sub = words.find((w, i) => i > 0 && !w.startsWith("-")) ?? "";
+    // Il sottocomando deve venire subito: -c, -C e --git-dir cambiano la configurazione.
+    const [sub = "", ...rest] = args[0] === "--no-pager" ? args.slice(1) : args;
+    if (sub === "grep" && rest.some((a) => /^-(?!-)\S*O/.test(a))) return false;
     if (GIT_READ_ONLY.has(sub)) return true;
-    if (sub === "branch") return !/(^|\s)-[^\s]*[dDmMcC]|--(delete|move|copy|set-upstream)/.test(rest);
-    if (sub === "remote") return /^remote(\s+(-v|--verbose|show\b.*|get-url\b.*))?$/.test(words.slice(1).join(" "));
-    if (sub === "stash") return /^stash\s+(list|show)\b/.test(words.slice(1).join(" "));
-    return false;
+    if (sub === "branch") return rest.every((a) => /^(-[arv]+|--(all|remotes|verbose|list|show-current))$/.test(a));
+    if (sub === "remote") return /^(|-v|--verbose|(show|get-url)\b.*)$/.test(rest.join(" "));
+    if (sub === "stash") return rest[0] === "list" || rest[0] === "show";
   }
   return TOOL_INFO.test(segment.trim()) || PACKAGE_READ_ONLY.test(segment.trim());
 }
@@ -78,11 +107,13 @@ export function classifyCommand(raw: string): CommandVerdict {
   }
   // Scrittura su file, sostituzioni di comando, esecuzione in background:
   // non sono più "sola lettura", qualunque sia il comando.
-  const withoutSafeRedirects = command.replace(/\d?>&\d|\d?>\s*\/dev\/null|\d?>\s*\$null|2>\s*nul/gi, "");
-  if (/>|`|\$\(|<\(|&\s*$/.test(withoutSafeRedirects)) {
+  const withoutSafeRedirects = command.replace(/(\d?>&\d|\d?>\s*\/dev\/null|\d?>\s*\$null|2>\s*nul)(?=\s|[;&|]|$)/gi, "");
+  // Parentesi e graffe fuori dalle virgolette eseguono altro (PowerShell, zsh)
+  // o costruiscono opzioni; i caratteri di controllo pilotano il terminale.
+  if (/>|`|\$\(|<\(|&\s*$/.test(withoutSafeRedirects) || /\(|(?<!@)\{/.test(unquoted(command)) || /[^\P{Cc}\n]/u.test(command)) {
     return { safe: false, reason: "writes to files or runs nested commands" };
   }
-  return segments(command).every(segmentIsReadOnly)
+  return segments(withoutSafeRedirects).every(segmentIsReadOnly)
     ? { safe: true }
     : { safe: false, reason: "may change files, run programs or reach the network" };
 }

@@ -78,6 +78,9 @@ const NO_BONUS: ReferralBonusState = {
   code: null,
 };
 
+/** Dispositivi al completo che uno stesso IP (ufficio, albergo) può coprire in un giorno. */
+const GUEST_DEVICES_PER_IP = 10;
+
 /**
  * Quanti messaggi gratuiti ha ancora l'utente.
  *
@@ -170,13 +173,15 @@ export async function checkFreeUsage(
       : null;
 
   if (deviceRemaining !== null) {
+    // Il cookie si può rimandare sempre uguale: oltre questo tetto decide l'IP.
+    const remaining = ipUsed < base * GUEST_DEVICES_PER_IP ? deviceRemaining : 0;
     return {
-      allowed: deviceRemaining > 0,
-      code: deviceRemaining > 0 ? null : "FREE_LIMIT_REACHED",
+      allowed: remaining > 0,
+      code: remaining > 0 ? null : "FREE_LIMIT_REACHED",
       trial: null,
       onFreePlan: false,
-      used: base - deviceRemaining,
-      remaining: deviceRemaining,
+      used: base - remaining,
+      remaining,
       limit: base,
       bonus: NO_BONUS,
     };

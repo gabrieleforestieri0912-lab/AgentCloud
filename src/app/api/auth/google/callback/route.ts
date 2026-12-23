@@ -9,19 +9,16 @@ import {
   GOOGLE_RETURN_COOKIE,
 } from "@/lib/google/oauth";
 import {
-  TENANT_GOOGLE_ID,
   getGoogleConnection,
   upsertGoogleConnection,
 } from "@/lib/google/connections";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getSessionUser } from "@/lib/supabase/server";
 import { resolveIsAdmin } from "@/lib/admin-access";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo";
-
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Fase 2 — callback OAuth Google + scambio del token.
@@ -79,8 +76,9 @@ export async function GET(req: NextRequest) {
   ) {
     return fail("state_mismatch");
   }
-  const isTenant = payload.userId === TENANT_GOOGLE_ID;
-  if (!isTenant && !UUID_RE.test(payload.userId)) {
+  // Lo state non è firmato: vale solo per l'utente che ha la sessione aperta,
+  // altrimenti chiunque potrebbe scrivere il collegamento di un altro.
+  if ((await getSessionUser())?.id !== payload.userId) {
     return fail("state_mismatch");
   }
 
@@ -151,24 +149,22 @@ export async function GET(req: NextRequest) {
 
   // 3. Email dell'account Google collegato (solo per display — non fatale in
   // caso di errore). Gli admin non la salvano: la loro email collegata non
-  // viene mai persistita (tranne per il tenant).
+  // viene mai persistita.
   let googleEmail: string | null = null;
   let isAdmin = false;
-  if (!isTenant) {
-    try {
-      const admin = createAdminClient();
-      if (admin) {
-        const { data: u } = await admin.auth.admin.getUserById(payload.userId);
-        // Whitelist email OPPURE ruolo 'admin' in profiles: vale la stessa
-        // regola del resto dell'app (src/lib/admin-access.ts).
-        isAdmin = await resolveIsAdmin({
-          id: payload.userId,
-          email: u?.user?.email ?? null,
-        });
-      }
-    } catch {
-      // ripiega su non-admin (salva l'email)
+  try {
+    const admin = createAdminClient();
+    if (admin) {
+      const { data: u } = await admin.auth.admin.getUserById(payload.userId);
+      // Whitelist email OPPURE ruolo 'admin' in profiles: vale la stessa
+      // regola del resto dell'app (src/lib/admin-access.ts).
+      isAdmin = await resolveIsAdmin({
+        id: payload.userId,
+        email: u?.user?.email ?? null,
+      });
     }
+  } catch {
+    // ripiega su non-admin (salva l'email)
   }
   if (!isAdmin) {
     try {

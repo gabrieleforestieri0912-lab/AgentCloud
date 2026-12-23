@@ -102,9 +102,6 @@ create policy "Anyone can insert waitlist"
   with check (true);
 
 drop policy if exists "Only authenticated users can view waitlist" on public.waitlist;
-create policy "Only authenticated users can view waitlist"
-  on public.waitlist for select
-  using (auth.role() = 'authenticated');
 
 
 -- -----------------------------------------------------------------------------

@@ -55,7 +55,8 @@ export function isProtectedFile(relPath: string): boolean {
   if (/^id_(rsa|dsa|ecdsa|ed25519)(\.pub)?$/.test(name)) return true;
   if (/\.(pem|key|p12|pfx|keystore|jks)$/.test(name)) return true;
   if (name === ".npmrc" || name === ".pypirc" || name === ".netrc") return true;
-  const parts = relPath.split(/[\\/]/);
+  // Windows e macOS non distinguono le maiuscole; Windows ignora punti e spazi finali.
+  const parts = relPath.toLowerCase().split(/[\\/]/).map((part) => part.replace(/[. ]+$/, ""));
   return parts.includes(".git") || parts.includes(".ssh");
 }
 
@@ -80,7 +81,7 @@ export function isInside(root: string, target: string): boolean {
 /**
  * Percorso assoluto di `relPath` dentro `root`, verificato anche dopo aver
  * risolto i link simbolici (della destinazione o, se non esiste ancora, della
- * cartella che la conterrà).
+ * cartella che la conterrà). Restituisce il percorso VERO, senza link.
  */
 export async function resolveInside(root: string, relPath: string): Promise<string> {
   const realRoot = await fs.realpath(root);
@@ -96,14 +97,27 @@ export async function resolveInside(root: string, relPath: string): Promise<stri
       if (!isInside(realRoot, real)) {
         throw new FolderError(`Path is outside the linked folder: ${relPath}`);
       }
-      return target;
+      return join(real, relative(existing, target));
     } catch (error) {
       if (error instanceof FolderError) throw error;
+      // Esiste ma non si risolve: un link rotto. Scriverci creerebbe il file dove punta.
+      if (await fs.lstat(existing).catch(() => null)) {
+        throw new FolderError(`Path is a broken link: ${relPath}`);
+      }
       const parent = dirname(existing);
       if (parent === existing) throw new FolderError(`Path not found: ${relPath}`);
       existing = parent;
     }
   }
+}
+
+/** Come `resolveInside`, ma rifiuta i file protetti anche dietro un link (note.txt → .env). */
+async function resolveUnprotected(root: string, relPath: string, reason: string): Promise<string> {
+  const target = await resolveInside(root, relPath);
+  if (isProtectedFile(relPath) || isProtectedFile(relative(await fs.realpath(root), target))) {
+    throw new FolderError(`${relPath} may contain secrets: ${reason}`);
+  }
+  return target;
 }
 
 function toPosix(path: string): string {
@@ -167,10 +181,7 @@ function looksBinary(buffer: Buffer): boolean {
 export async function readFile(root: string, rawPath: unknown): Promise<string> {
   const relPath = normalizeRelPath(rawPath);
   if (!relPath) throw new FolderError("A file path is required.");
-  if (isProtectedFile(relPath)) {
-    throw new FolderError(`${relPath} may contain secrets: it cannot be read by the agent.`);
-  }
-  const target = await resolveInside(root, relPath);
+  const target = await resolveUnprotected(root, relPath, "it cannot be read by the agent.");
   const stat = await fs.stat(target).catch(() => null);
   if (!stat || !stat.isFile()) throw new FolderError(`File not found: ${relPath}`);
   if (stat.size > MAX_READ_BYTES) {
@@ -247,15 +258,12 @@ export async function prepareWrite(
 ): Promise<{ relPath: string; target: string; content: string; exists: boolean; bytes: number }> {
   const relPath = normalizeRelPath(rawPath);
   if (!relPath) throw new FolderError("A file path is required.");
-  if (isProtectedFile(relPath)) {
-    throw new FolderError(`${relPath} may contain secrets: the agent cannot write it.`);
-  }
   if (typeof rawContent !== "string") throw new FolderError("The file content is required.");
   const bytes = Buffer.byteLength(rawContent, "utf8");
   if (bytes > MAX_WRITE_BYTES) {
     throw new FolderError(`Content too large (${formatSize(bytes)}, limit ${formatSize(MAX_WRITE_BYTES)}).`);
   }
-  const target = await resolveInside(root, relPath);
+  const target = await resolveUnprotected(root, relPath, "the agent cannot write it.");
   const stat = await fs.stat(target).catch(() => null);
   if (stat && !stat.isFile()) throw new FolderError(`${relPath} is a folder, not a file.`);
   return { relPath, target, content: rawContent, exists: Boolean(stat), bytes };
@@ -329,7 +337,7 @@ export const MAX_INSTRUCTIONS_CHARS = 16_000;
 
 export async function readInstructions(root: string): Promise<{ file: string; text: string } | null> {
   for (const file of INSTRUCTION_FILES) {
-    const buffer = await fs.readFile(join(root, file)).catch(() => null);
+    const buffer = await resolveUnprotected(root, file, "not loaded.").then((path) => fs.readFile(path)).catch(() => null);
     if (buffer && !looksBinary(buffer)) {
       return { file, text: buffer.toString("utf8").slice(0, MAX_INSTRUCTIONS_CHARS) };
     }

@@ -21,9 +21,9 @@ function getStripe(): Stripe | null {
 }
 
 /**
- * GET /api/billing/payment-link?agentId=xxx&userId=xxx&email=xxx
+ * GET /api/billing/payment-link?agentId=xxx
  * OPPURE
- * GET /api/billing/payment-link?planId=xxx&vertical=xxx&userId=xxx&email=xxx&interval=month|year
+ * GET /api/billing/payment-link?planId=xxx&vertical=xxx&interval=month|year
  *
  * Per i piani: crea dinamicamente una Stripe Checkout Session (nessun Payment Link
  * pre-creato necessario). Per gli agenti: comportamento legacy via env var.
@@ -41,16 +41,9 @@ export async function GET(req: Request) {
     const vertical = verticalRaw === "resell" ? "resell" : "store";
     const intervalRaw = (url.searchParams.get("interval") || "month").toLowerCase();
     const interval = intervalRaw === "year" ? "year" : "month";
-    const userId = url.searchParams.get("userId");
-    const email = url.searchParams.get("email");
-
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (email && !EMAIL_RE.test(email)) {
-      return NextResponse.json(
-        { error: await apiErrorMessage("invalidEmail") },
-        { status: 400 },
-      );
-    }
+    // Mai dall'indirizzo: un link con l'id di un altro farebbe pagare chi clicca
+    // e attivare il piano a chi l'ha preparato.
+    const user = await getSessionUser();
 
     // Acquisti in pausa: chi sceglie un piano arriva al form contatti.
     if (!paymentsEnabled()) {
@@ -86,7 +79,6 @@ export async function GET(req: Request) {
         return NextResponse.json({ error: "Stripe is not configured" }, { status: 500 });
       }
 
-      const user = await getSessionUser();
       // Ha già un piano: il cambio si fa sull'abbonamento esistente (pagina
       // Abbonamenti), mai con un secondo checkout che addebiterebbe due piani.
       const db = user ? createAdminClient() : null;
@@ -99,8 +91,6 @@ export async function GET(req: Request) {
           return NextResponse.redirect(new URL("/dashboard/subscriptions?billing=has_plan", req.url));
         }
       }
-      const resolvedUserId = userId || user?.id || null;
-      const resolvedEmail = email || user?.email || null;
 
       const baseUrl = getSiteUrl();
       const intervalPrice = interval === "year" ? plan.priceYearly : plan.priceMonthly;
@@ -155,8 +145,8 @@ export async function GET(req: Request) {
         ],
         subscription_data: { metadata: planMetadata },
         metadata: planMetadata,
-        ...(resolvedUserId ? { client_reference_id: resolvedUserId } : {}),
-        ...(resolvedEmail ? { customer_email: resolvedEmail } : {}),
+        ...(user ? { client_reference_id: user.id } : {}),
+        ...(user?.email ? { customer_email: user.email } : {}),
         success_url: `${baseUrl}/dashboard?checkout=success`,
         cancel_url: `${baseUrl}/plans`,
       });
@@ -197,13 +187,13 @@ export async function GET(req: Request) {
       }
 
       const paymentUrl = new URL(paymentLink);
-      if (userId) {
-        paymentUrl.searchParams.set("client_reference_id", userId);
-        metadata.client_reference_id = userId;
+      if (user) {
+        paymentUrl.searchParams.set("client_reference_id", user.id);
+        metadata.client_reference_id = user.id;
       }
-      if (email) {
-        paymentUrl.searchParams.set("prefilled_email", email);
-        metadata.email = email;
+      if (user?.email) {
+        paymentUrl.searchParams.set("prefilled_email", user.email);
+        metadata.email = user.email;
       }
       for (const [key, value] of Object.entries(metadata)) {
         paymentUrl.searchParams.set(`metadata[${key}]`, value);

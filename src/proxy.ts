@@ -40,6 +40,13 @@ function withLocaleCookie(response: NextResponse, locale: string) {
   return response;
 }
 
+/** Prosegue senza utente: l'header d'identità inviato dal client non passa mai. */
+function anonymousNext(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.delete(SUPABASE_USER_HEADER);
+  return NextResponse.next({ request: { headers } });
+}
+
 async function resolveSession(request: NextRequest) {
   // Il client Supabase viene creato UNA volta per richiesta; i cookie di
   // refresh eventualmente scritti da Auth durante getUser vengono raccolti qui
@@ -108,7 +115,14 @@ async function resolveSession(request: NextRequest) {
   // nelle route che leggono `getSessionUser()` (per esempio /api/user/usage,
   // che è pubblica e riporta piano e consumo).
   requestHeaders.delete(SUPABASE_USER_HEADER);
-  if (user) requestHeaders.set(SUPABASE_USER_HEADER, JSON.stringify(user));
+  // Solo ASCII: `Headers.set` lancia sui caratteri fuori da Latin-1 (nomi in
+  // cinese, polacco, emoji). Con \uXXXX resta lo stesso JSON.
+  if (user) {
+    requestHeaders.set(
+      SUPABASE_USER_HEADER,
+      JSON.stringify(user).replace(/[^\x20-\x7e]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`),
+    );
+  }
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   for (const { name, value, options } of cookieWrites) {
     response.cookies.set(name, value, options as never);
@@ -172,7 +186,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   }
 
   if (isAuthRoute || isApiPublic || isAsset || isPublicPage) {
-    let res: NextResponse = NextResponse.next();
+    let res: NextResponse = anonymousNext(request);
     try {
       const resolved = await resolveSession(request);
       res = resolved.response;
@@ -203,7 +217,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
         return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
       }
     } catch {
-      res = NextResponse.next();
+      res = anonymousNext(request);
     }
     return needsCookie ? withLocaleCookie(res, detectedLocale) : res;
   }
@@ -349,7 +363,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
       const redirectRes = NextResponse.redirect(url);
       return needsCookie ? withLocaleCookie(redirectRes, detectedLocale) : redirectRes;
     }
-    const res = NextResponse.next();
+    const res = anonymousNext(request);
     return needsCookie ? withLocaleCookie(res, detectedLocale) : res;
   }
 }
@@ -373,6 +387,9 @@ export const config = {
     "/mcp/",
     "/.well-known/:path*",
     "/(.*\\.md)",
+    // Tutte le API, anche con un'estensione in fondo: è il proxy a scartare
+    // l'header d'identità inviato dal client.
+    "/api/:path*",
     "/((?!_next/static|_next/image|favicon.ico|google[a-z0-9]+\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|txt|xml|json|js|css|woff2?|ttf|otf|eot|mp4|webm|mp3|wav|wasm|map|webmanifest|md|docx|xlsx|pptx|zip)$).*)",
   ],
 };
