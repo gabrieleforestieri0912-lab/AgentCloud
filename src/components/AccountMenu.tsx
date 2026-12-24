@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import PricingDialog from "./PricingDialog";
+import { usageMeterCopy } from "@/lib/i18n/usage-meter";
 import { useLanguage } from "./LanguageProvider";
 import { useTheme } from "./ThemeProvider";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
@@ -80,13 +81,16 @@ export default function AccountMenu({
  // piattaforma, perché la home reindirizza a /dashboard.
  const [pricingOpen, setPricingOpen] = useState(false);
  const triggerRef = useRef<HTMLButtonElement>(null);
- const [credits, setCredits] = useState<number | null>(null);
+ const [credits, setCredits] = useState<number | "unlimited" | null>(null);
  const { dict, locale, setLocale } = useLanguage();
  const { theme, resolvedTheme, setTheme } = useTheme();
 
- // Caricamento crediti utente (se disponibili dall'API)
+ const open = openProp ?? internalOpen;
+
+ // Riletti a ogni apertura: la pagina della chat resta aperta mentre si consumano.
  useEffect(() => {
- fetch("/api/user/usage")
+ if (!open) return;
+ fetch("/api/user/usage", { cache: "no-store" })
  .then((r) => (r.ok ? r.json() : null))
  .then((data) => {
  if (data && typeof data.tokenLimit === "number" && typeof data.tokensUsed === "number") {
@@ -95,16 +99,15 @@ export default function AccountMenu({
  return;
  }
  // Senza abbonamento: crediti della prova o di oggi del piano Free.
- return fetch("/api/agent/limit")
+ return fetch("/api/agent/limit", { cache: "no-store" })
  .then((r) => (r.ok ? r.json() : null))
  .then((limit) => {
  if (limit && typeof limit.remaining === "number") setCredits(limit.remaining);
+ else if (limit?.unenforced) setCredits("unlimited");
  });
  })
  .catch(() => {});
- }, []);
-
- const open = openProp ?? internalOpen;
+ }, [open]);
 
  const setOpen = useCallback(
  (next: boolean) => {
@@ -240,8 +243,8 @@ export default function AccountMenu({
  <span className="block text-xs font-medium text-[var(--ink-muted)]">
  Crediti disponibili
  </span>
- <span className="block text-3xl font-bold text-[var(--ink)] my-1 tracking-tight">
- {credits ?? "–"}
+ <span className={`block font-bold text-[var(--ink)] my-1 tracking-tight ${credits === "unlimited" ? "text-lg" : "text-3xl"}`}>
+ {credits === "unlimited" ? usageMeterCopy(locale).unlimited : (credits ?? "–")}
  </span>
  <button
  type="button"

@@ -175,8 +175,8 @@ export async function getTokenPoolForAgent(
 }
 
 /**
- * Tutti i pool di un utente (uno per abbonamento). Usata dalla dashboard e
- * dall'endpoint di consumo.
+ * Tutti i pool di un utente (uno per abbonamento), dal più grande. Usata dalla
+ * dashboard e dall'endpoint di consumo.
  */
 export async function getTokenPoolsForUser(
   userId: string,
@@ -194,13 +194,16 @@ export async function getTokenPoolsForUser(
     byPool.set(poolId, list);
   }
 
+  // Il pool principale per primo: a lui si addebita l'assistente generico.
+  const configs = [...byPool.values()]
+    .map((members) => ({ config: poolConfigFromUserAgent(members[0]), agents: members.map((m) => m.agent_slug) }))
+    .sort((a, b) => b.config.tokenLimit - a.config.tokenLimit || a.config.poolId.localeCompare(b.config.poolId));
+
   const pools: TokenPool[] = [];
-  for (const [, members] of byPool) {
-    const config = poolConfigFromUserAgent(members[0]);
-    const agents = members.map((m) => m.agent_slug);
+  for (const [i, { config, agents }] of configs.entries()) {
     const used = await tokensUsedInPeriod(
       userId,
-      agents,
+      i === 0 ? [...agents, GENERIC_AGENT_SLUG] : agents,
       config.periodStart,
       config.periodEnd ?? calendarMonthBounds(new Date()).end,
     );
@@ -271,21 +274,5 @@ export async function getUsageWindows(
 export async function getPrimaryTokenPool(
   userId: string,
 ): Promise<TokenPool | null> {
-  const pools = await getTokenPoolsForUser(userId);
-  if (pools.length === 0) return null;
-  const sorted = pools.slice().sort((a, b) => {
-    if (b.tokenLimit !== a.tokenLimit) return b.tokenLimit - a.tokenLimit;
-    return a.poolId.localeCompare(b.poolId);
-  });
-  const primary = sorted[0];
-
-  // Il consumo dell'assistente generico entra nel pool principale.
-  const used = await tokensUsedInPeriod(
-    userId,
-    [...primary.agents, GENERIC_AGENT_SLUG],
-    primary.periodStart,
-    primary.periodEnd ?? calendarMonthBounds(new Date()).end,
-  );
-
-  return { ...primary, ...computePoolUsage(primary.tokenLimit, used) };
+  return (await getTokenPoolsForUser(userId))[0] ?? null;
 }
