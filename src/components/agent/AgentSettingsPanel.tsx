@@ -182,7 +182,7 @@ export default function AgentSettingsPanel({
         </div>
       </header>
 
-      <p className="mb-4 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-[var(--ink-muted)]">{copy.scope}</p>
+      <p className="mb-4 rounded-xl border border-line surface-raised px-4 py-3 text-sm text-[var(--ink-muted)]">{copy.scope}</p>
       {!owned && (
         <p className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">{copy.notOwned}</p>
       )}

@@ -12,11 +12,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     showPopup: false,
     changes: [
       {
-        text: "Ask the assistant, Social Media or SEO Content agent for a video. Add your own clips and music, up to 200 MB per file, then watch, revise and download it in chat.",
-        tag: "New",
-      },
-      {
-        text: "Four video skills: Reels and TikTok, product ads, animated captions and clip editing. Videos come with active paid plans, up to 3 minutes in 1080p.",
+        text: "Ask the assistant, Social Media or SEO Content agent for a video. Add your own clips and music, up to 200 MB per file, then watch, revise and download it in chat. Four video skills cover Reels and TikTok, product ads, animated captions and clip editing. Videos come with active paid plans, up to 3 minutes in 1080p.",
         tag: "New",
       },
       {
@@ -29,6 +25,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       },
       {
         text: "Documents you give your agents, files they create in chat, your own skills and your notification settings are now saved, and in-app notifications arrive.",
+        tag: "Fixed",
+      },
+      {
+        text: "On phones, pages opened from the menu now start at the top, closing the menu keeps your place, and the Marketplace list is shorter.",
         tag: "Fixed",
       },
       {

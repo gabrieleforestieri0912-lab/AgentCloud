@@ -630,6 +630,41 @@ html.light .o3d-button.o3d-button:is(:hover, :focus-visible) {
   transform: none;
 }
 
+/* Dashboard, solo tema chiaro: fondo azzurro-grigio con una luce del brand in
+   alto e card bianche sopra. Prima fondo e card erano dello stesso bianco. */
+html.light .dashboard-canvas {
+  --surface-raised: #ffffff;
+  --surface-tint-faint: #ffffff;
+  --surface-glass-60: #ffffff;
+  --surface-sunken: #f4f8fd;
+  background: radial-gradient(75rem 32rem at 14% -12%, #c9e3fd 0%, transparent 70%), #eff4fa;
+}
+html.light .dashboard-canvas .surface-raised {
+  background: #ffffff !important;
+}
+html.light .dashboard-canvas :is(.surface-tint-faint, .surface-glass-60).border {
+  box-shadow: 0 1px 2px rgba(30, 60, 100, 0.05), 0 14px 30px -20px rgba(30, 60, 100, 0.25);
+}
+/* Avvisi ambra: stessa tinta di prima ma piena, sull'azzurro il velo
+   trasparente diventava grigio. */
+html.light .dashboard-canvas :is(.bg-amber-500\/5, .bg-amber-500\/\[0\.06\]) {
+  background-color: #faf3ee !important;
+}
+html.light .dashboard-canvas :is(.bg-amber-500\/10, .bg-amber-500\/15) {
+  background-color: #f6eae1 !important;
+}
+/* L'unica card colorata: il tempo risparmiato. Il testo segue i token, quindi
+   basta schiarirli qui (bianco sopra 4.5:1 su tutta la faccia). */
+html.light .dashboard-canvas .outcome-hero {
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.92);
+  --ink-faint: rgba(255, 255, 255, 0.88);
+  --line-hair: rgba(255, 255, 255, 0.28);
+  border-color: transparent;
+  background: linear-gradient(160deg, #1a6cbf 0%, #14558f 100%);
+  box-shadow: inset 0 2px 8px -2px rgba(255, 255, 255, 0.4), 0 18px 34px -18px rgba(20, 85, 143, 0.7);
+}
+
 /* Piastrelle del dock: stessa costruzione dei bottoni 3D della landing
    (cupola di luce, filo chiaro in alto, ombra di contatto morbida), ma
    con il colore di ogni sezione. Il colore arriva da --dock-face-top e

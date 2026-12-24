@@ -72,7 +72,7 @@ export default function BusinessBrainEditor({ projectId }: { projectId: string }
         </div>
       </header>
 
-      <p className="mb-5 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-[var(--ink-muted)]">
+      <p className="mb-5 rounded-xl border border-line surface-raised px-4 py-3 text-sm text-[var(--ink-muted)]">
         {projectName ? t(copy.projectNote, { project: projectName }) : copy.usedBy}
       </p>
 
