@@ -102,6 +102,7 @@ lemo-opuscar/
 !.claude/skills/antialgorithm/
 !.claude/skills/sprite-stacking/
 !.claude/skills/cinetic-studio/
+!.claude/skills/web-design-guidelines/
 .claude/skills/**/__pycache__/
 .claude/skills/reanimate/scripts/node_modules/
 .opencode/
