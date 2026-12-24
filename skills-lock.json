@@ -1,5 +1,12 @@
 {
   "skills": {
+    "antialgorithm": {
+      "commit": "71e13cd50228f9191d941e969ed5cb4b3f952224",
+      "computedHash": "b35b12f21f648fbbc50dda060d04d9ffcf6a23bb21eef75e2a86949614ba3515",
+      "skillPath": "SKILL.md",
+      "source": "mankidev/antialgorithm",
+      "sourceType": "github"
+    },
     "atxp": {
       "commit": "f3c10247687d0dd19955324bd464301a096d7f3e",
       "computedHash": "1db49736773d2361acf5f567d122d6f1c9f10304b2e40ab3ab5fdfcd88970062",
