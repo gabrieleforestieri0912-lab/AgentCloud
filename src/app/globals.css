@@ -1031,7 +1031,7 @@ html.light {
   --dot: #9aa2b6;
   --dot-bright: #9aa2b6;
   --ink: #111111;
-  --ink-emphasis: #0b74c9;
+  --ink-emphasis: #0a6dbd;
   --ink-quiet: #4a4a4a;
   --ink-muted: #4a4a4a;
   --ink-faint: #5f5f5f;
@@ -1068,7 +1068,7 @@ html.light {
   --ac-line: rgba(47, 51, 64, 0.08);
   --ac-line-2: rgba(47, 51, 64, 0.12);
   --ac-azure: #2e9bf7;
-  --ac-azure-ink: #0b74c9;   /* testo su chiaro: stessa tinta, scura abbastanza per AA */
+  --ac-azure-ink: #0a6dbd;   /* testo su chiaro: stessa tinta, scura abbastanza per AA */
   --ac-azure-fill: #2e9bf7;      /* bottoni: stesso azzurro del brand */
   --ac-azure-fill-hover: #1c86e0;
   --ac-azure-soft: rgba(46, 155, 247, 0.08);
@@ -1239,7 +1239,8 @@ html.light .bg-brand-500\/25, html.light .bg-brand-500\/30 { background-color: r
 html.light .bg-brand-500\/\[0\.04\] { background-color: rgba(46, 155, 247, 0.05) !important; }
 html.light .bg-emerald-500\/5,  html.light .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.10) !important; }
 html.light .bg-emerald-500\/15, html.light .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.14) !important; }
-html.light .bg-red-500\/5,  html.light .bg-red-500\/10    { background-color: rgba(220, 38, 38, 0.09) !important; }
+html.light .bg-red-500\/5     { background-color: #fdf0f2 !important; }
+html.light .bg-red-500\/10    { background-color: rgba(220, 38, 38, 0.09) !important; }
 html.light .bg-red-500\/15, html.light .bg-red-500\/20    { background-color: rgba(220, 38, 38, 0.13) !important; }
 html.light .bg-amber-500\/10, html.light .bg-amber-500\/15, html.light .bg-amber-500\/20 { background-color: rgba(180, 83, 9, 0.12) !important; }
 html.light .bg-purple-500\/15, html.light .bg-purple-500\/20 { background-color: rgba(109, 40, 217, 0.12) !important; }
@@ -1283,12 +1284,12 @@ html.light .bg-yellow-400  { background-color: #fbbf24 !important; color: #1f293
    classe è sullo stesso elemento (bottone azzurro) sia sui suoi figli. */
 html.light :is(.bg-brand-400, .bg-brand-500, .bg-brand-600, .bg-emerald-500, .bg-emerald-600,
   .bg-green-500, .bg-red-500, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-purple-500,
-  .bg-violet-500, .bg-pink-500, .bg-indigo-500, .bg-blue-500, .bg-blue-600, .bg-cyan-500,
+  .bg-violet-500, .bg-fuchsia-600, .bg-pink-500, .bg-indigo-500, .bg-blue-500, .bg-blue-600, .bg-cyan-500,
   .bg-teal-500, .bg-rose-500, .bg-emerald-400, .bg-red-400, .bg-purple-400):is(.text-white,
   .text-white\/80, .text-white\/70),
 html.light :is(.bg-brand-400, .bg-brand-500, .bg-brand-600, .bg-emerald-500, .bg-emerald-600,
   .bg-green-500, .bg-red-500, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-purple-500,
-  .bg-violet-500, .bg-pink-500, .bg-indigo-500, .bg-blue-500, .bg-blue-600, .bg-cyan-500,
+  .bg-violet-500, .bg-fuchsia-600, .bg-pink-500, .bg-indigo-500, .bg-blue-500, .bg-blue-600, .bg-cyan-500,
   .bg-teal-500, .bg-rose-500, .bg-emerald-400, .bg-red-400, .bg-purple-400)
   :is(.text-white, .text-white\/80, .text-white\/70) {
   color: #ffffff !important;
@@ -1320,7 +1321,7 @@ html.light :is(.bg-linear-to-r, .bg-linear-to-br, .bg-gradient-to-r, .bg-gradien
 
 /* Le icone con testo nascosto (aria-label) non contano, ma gli SVG interni sì */
 html.light :is(.bg-brand-400, .bg-brand-500, .bg-brand-600, .bg-emerald-500, .bg-red-500,
-  .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-purple-500, .bg-pink-500, .bg-blue-500,
+  .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-purple-500, .bg-fuchsia-600, .bg-pink-500, .bg-blue-500,
   .bg-blue-600, .bg-cyan-500, .bg-teal-500, .bg-indigo-500, .bg-violet-500, .bg-green-500,
   .bg-rose-500) svg {
   color: #ffffff;
@@ -1370,7 +1371,7 @@ html.light .text-green-400 { color: #16a34a !important; }
 html.light .text-amber-200,
 html.light .text-amber-300,
 html.light .text-amber-400 { color: #d97706 !important; }
-html.light .text-red-200\/70 { color: rgba(225, 29, 72, 0.8) !important; }
+html.light .text-red-200\/70 { color: #be123c !important; }
 html.light .text-red-300,
 html.light .text-red-400 { color: #e11d48 !important; }
 html.light .text-purple-300,
@@ -2110,8 +2111,9 @@ html.light .group:is(:hover, :focus-visible) .group-hover\:bg-secondary-500\/15 
 /* ── Extra-small (< 480px): additional safety net ── */
 @media (max-width: 29.9375rem) {
   /* Margine ridotto. Solo sulle sezioni esterne: in quelle annidate si
-     sommava e le card della dashboard restavano strette. */
-  section:not(section section) {
+     sommava e le card della dashboard restavano strette; nelle finestre il
+     margine c'è già. */
+  section:not(section section, [role="dialog"] section) {
     padding-left: 1rem;
     padding-right: 1rem;
   }

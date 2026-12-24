@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Languages, Bell, Shield, Palette, Database, Globe, Check, Sun, Moon, Monitor, Save, Download, Loader2 } from "lucide-react";
+import { Languages, Bell, Shield, Palette, Globe, Check, Sun, Moon, Monitor, Download, Loader2 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import Switch from "@/components/ui/Switch";
 import { t } from "@/lib/i18n/interpolate";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import { useTheme, type Theme } from "@/components/ThemeProvider";
@@ -11,19 +12,17 @@ import { NOTIFICATION_CATEGORIES, type NotificationCategory } from "@/lib/notifi
 import { hydrateMissingPreferences, pushPreference } from "@/lib/preferences-sync";
 
 // Client delle impostazioni: preferenze locali di lingua, notifiche e dati.
-// Le preferenze di notifica sono autosalvate al cambio toggle (localStorage +
-// API), lingua e tema via provider: il pulsante "Salva" resta come conferma.
-export default function SettingsClient({ isMock, email }: { isMock: boolean; email: string }) {
+// Ogni scelta si salva da sola al cambio (localStorage + API; lingua e tema via
+// provider): niente pulsante "Salva".
+export default function SettingsClient({ email }: { email: string }) {
  const { dict, locale, setLocale } = useLanguage();
  const { theme, resolvedTheme, setTheme } = useTheme();
  const [emailNotif, setEmailNotif] = useState(true);
  const [productUpdates, setProductUpdates] = useState(true);
  // Preferenze notifiche agente per categoria (persistite via API, non solo locali).
  const [notifPrefs, setNotifPrefs] = useState<Record<string, boolean> | null>(null);
- const [saved, setSaved] = useState(false);
- const [saving, setSaving] = useState(false);
  const [exporting, setExporting] = useState(false);
- const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+ const [exportFeedback, setExportFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
  // Carica preferenze notifiche dal localStorage (persistenza reale)
  useEffect(() => {
@@ -91,14 +90,6 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  pushPreference("agentcloud_pref_product_updates", next.productUpdates);
  }
 
- function handleSave() {
- setSaving(true);
- applyLocalPrefs({ emailNotif, productUpdates });
- setSaving(false);
- setSaved(true);
- setTimeout(() => setSaved(false), 2200);
- }
-
  async function handleExport() {
  setExporting(true);
  setExportFeedback(null);
@@ -147,14 +138,14 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  a.click();
  a.remove();
  setTimeout(() => URL.revokeObjectURL(url), 1500);
- setExportFeedback(dict.chat.settingsExportSuccess);
+ setExportFeedback({ ok: true, text: dict.chat.settingsExportSuccess });
  setTimeout(() => setExportFeedback(null), 3200);
  } catch (e) {
  const msg = e instanceof Error ? e.message : String(e);
  if (msg === "unauthorized") {
- setExportFeedback(dict.chat.settingsExportUnauthorized);
+ setExportFeedback({ ok: false, text: dict.chat.settingsExportUnauthorized });
  } else {
- setExportFeedback(t(dict.chat.settingsExportError, { msg }));
+ setExportFeedback({ ok: false, text: t(dict.chat.settingsExportError, { msg }) });
  }
  setTimeout(() => setExportFeedback(null), 4500);
  } finally {
@@ -164,20 +155,12 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  return (
  <div className="space-y-6">
- <div>
- <h1 className="text-3xl font-bold text-[var(--ink)]">{dict.chat.settingsPageTitle}</h1>
- <p className="mt-2 text-[var(--ink-muted)]">
- {t(dict.chat.settingsPageDesc, { email })}
- {isMock && <span className="ms-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300">Mock admin</span>}
- </p>
- </div>
-
  {/* Lingua */}
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <Languages size={16} className="text-brand-400" />
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <Languages size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.settingsLanguage}
- </h2>
+ </h3>
  <p className="mt-1 text-sm text-[var(--ink-faint)]">
  {dict.chat.settingsLanguageDesc}
  </p>
@@ -188,10 +171,13 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  return (
  <button
  key={code}
+ type="button"
+ lang={code}
+ aria-pressed={active}
  onClick={() => setLocale(code)}
- className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${active ? "bg-brand-500 text-[var(--ink)]" : "border border-line surface-sunken text-[var(--ink-quiet)] hover:surface-hover-chip"}`}
+ className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${active ? "border border-brand-500 bg-brand-500 text-white" : "border border-line surface-sunken text-[var(--ink-quiet)] hover:surface-hover-chip"}`}
  >
- {label.short} — {label.long} {active && <Check size={12} className="ms-1 inline" />}
+ {label.long} {active && <Check size={12} className="ms-1 inline" />}
  </button>
  );
  })}
@@ -200,34 +186,24 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Notifiche */}
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <Bell size={16} className="text-purple-400" />
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <Bell size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.settingsNotifications}
- </h2>
+ </h3>
  <div className="mt-4 space-y-4">
- <label className="flex items-center justify-between rounded-xl border border-line-hair surface-sunken p-4">
+ <label className="flex items-center justify-between gap-4 rounded-xl border border-line-hair surface-sunken p-4">
  <div>
  <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.settingsEmailNotif}</p>
  <p className="text-xs text-[var(--ink-faint)]">{dict.chat.settingsEmailNotifDesc}</p>
  </div>
- <button
- onClick={() => applyLocalPrefs({ emailNotif: !emailNotif, productUpdates })}
- className={`relative h-6 w-11 rounded-full transition-colors ${emailNotif ? "bg-brand-500" : "chip"}`}
- >
- <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${emailNotif ? "start-5" : "left-0.5"}`} />
- </button>
+ <Switch checked={emailNotif} onChange={(v) => applyLocalPrefs({ emailNotif: v, productUpdates })} label={dict.chat.settingsEmailNotif} />
  </label>
- <label className="flex items-center justify-between rounded-xl border border-line-hair surface-sunken p-4">
+ <label className="flex items-center justify-between gap-4 rounded-xl border border-line-hair surface-sunken p-4">
  <div>
  <p className="text-sm font-bold text-[var(--ink)]">{dict.chat.settingsProductUpdates}</p>
  <p className="text-xs text-[var(--ink-faint)]">{dict.chat.settingsProductUpdatesDesc}</p>
  </div>
- <button
- onClick={() => applyLocalPrefs({ emailNotif, productUpdates: !productUpdates })}
- className={`relative h-6 w-11 rounded-full transition-colors ${productUpdates ? "bg-brand-500" : "chip"}`}
- >
- <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${productUpdates ? "start-5" : "left-0.5"}`} />
- </button>
+ <Switch checked={productUpdates} onChange={(v) => applyLocalPrefs({ emailNotif, productUpdates: v })} label={dict.chat.settingsProductUpdates} />
  </label>
  {notifPrefs !== null && (
  <div className="rounded-xl border border-line-hair surface-sunken p-4">
@@ -238,16 +214,10 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  const enabled = notifPrefs[cat] !== false;
  return (
  <div key={cat} className="flex items-center justify-between gap-2 py-1.5">
- <span className="text-xs font-bold text-[var(--ink-quiet)]">
+ <span className="text-sm font-semibold text-[var(--ink-quiet)]">
  {dict.notifications.cats[cat] ?? cat}
  </span>
- <button
- onClick={() => toggleNotifCategory(cat, !enabled)}
- aria-pressed={enabled}
- className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${enabled ? "bg-brand-500" : "chip"}`}
- >
- <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors ${enabled ? "start-5" : "left-0.5"}`} />
- </button>
+ <Switch checked={enabled} onChange={(v) => toggleNotifCategory(cat, v)} label={dict.notifications.cats[cat] ?? cat} />
  </div>
  );
  })}
@@ -259,10 +229,10 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Aspetto */}
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <Palette size={16} className="text-pink-400" />
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <Palette size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.settingsAppearance}
- </h2>
+ </h3>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {dict.chat.settingsAppearanceDesc}
  </p>
@@ -278,14 +248,16 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  return (
  <button
  key={value}
+ type="button"
+ aria-pressed={active}
  onClick={() => setTheme(value)}
  className={`flex items-center gap-3 rounded-xl border p-4 text-start transition-colors ${active ? "border-brand-500 bg-brand-500/10" : "border-line-hair surface-sunken hover:surface-hover-chip-soft"}`}
  >
- <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${active ? "bg-brand-500 text-[var(--ink)]" : "surface-tint text-[var(--ink-muted)]"}`}>
+ <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${active ? "bg-brand-500 text-white" : "surface-tint text-[var(--ink-muted)]"}`}>
  <Icon size={16} />
  </span>
  <span className="min-w-0">
- <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-[var(--ink-emphasis)]"}`}>{label} {active && <Check size={12} className="ms-1 inline text-brand-400" />}</span>
+ <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-[var(--ink-quiet)]"}`}>{label} {active && <Check size={12} className="ms-1 inline text-brand-400" />}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{desc}</span>
  </span>
  </button>
@@ -296,40 +268,19 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
 
  {/* Privacy e dati */}
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <Shield size={16} className="text-emerald-400" />
+ <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <Shield size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.settingsPrivacy}
- </h2>
+ </h3>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {dict.chat.settingsPrivacyDesc}
- </p>
- <div className="mt-4 grid gap-3 sm:grid-cols-3">
- <Link href="/privacy" className="rounded-xl border border-line-hair surface-sunken p-4 text-sm font-bold text-[var(--ink)] hover:surface-hover-chip">
- Privacy
- </Link>
- <Link href="/terms" className="rounded-xl border border-line-hair surface-sunken p-4 text-sm font-bold text-[var(--ink)] hover:surface-hover-chip">
- {dict.chat.settingsTerms}
- </Link>
- <Link href="/account" className="rounded-xl border border-line-hair surface-sunken p-4 text-sm font-bold text-[var(--ink)] hover:surface-hover-chip">
- Account
- </Link>
- </div>
- </div>
-
- {/* Dati */}
- <div className="rounded-2xl border border-line-hair surface-raised p-6">
- <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <Database size={16} className="text-secondary-500" />
- {dict.chat.settingsData}
- </h2>
- <p className="mt-2 text-sm text-[var(--ink-muted)]">
- {dict.chat.settingsDataDesc}
  </p>
  <p className="mt-1 text-xs text-[var(--ink-faint)]">
  {dict.chat.settingsDataExportDesc}
  </p>
  <div className="mt-4 flex flex-wrap items-center gap-3">
  <button
+ type="button"
  onClick={handleExport}
  disabled={exporting}
  className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:opacity-60 disabled:cursor-not-allowed"
@@ -338,39 +289,25 @@ export default function SettingsClient({ isMock, email }: { isMock: boolean; ema
  {exporting ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
  {exporting ? (dict.chat.settingsExporting) : dict.chat.settingsExportData}
  </button>
- <Link href="/contact" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash">
- {dict.chat.settingsContactSupport}
- </Link>
  {exportFeedback && (
  <span
  role="status"
  aria-live="polite"
- className={`text-sm font-semibold ${exportFeedback.includes("Errore") || exportFeedback.includes("failed") || exportFeedback.includes("Devi") || exportFeedback.includes("must") ? "text-red-400" : "text-emerald-400"}`}
+ className={`text-sm font-semibold ${exportFeedback.ok ? "text-emerald-400" : "text-red-400"}`}
  >
- {exportFeedback}
+ {exportFeedback.text}
  </span>
  )}
  </div>
  <p className="mt-3 flex items-center gap-1.5 text-xs text-[var(--ink-faint)]">
- <Globe size={12} />
+ <Globe size={12} aria-hidden />
  {dict.chat.settingsExportFormat}
  </p>
+ <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line-hair pt-4 text-sm font-semibold text-[var(--ink-muted)]">
+ <Link href="/privacy" className="hover:text-[var(--ink)] hover:underline">Privacy</Link>
+ <Link href="/terms" className="hover:text-[var(--ink)] hover:underline">{dict.chat.settingsTerms}</Link>
+ <Link href="/contact" className="hover:text-[var(--ink)] hover:underline">{dict.chat.settingsContactSupport}</Link>
  </div>
-
- {/* Bottone unico sticky */}
- <div className="sticky bottom-4 z-sticky mt-2 flex items-center justify-between gap-3 rounded-2xl border border-line surface-glass-95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
- <p className="hidden text-sm font-semibold text-[var(--ink-muted)] sm:block">
- {dict.chat.settingsAllChangesSaved}
- </p>
- <span className="sm:hidden text-sm font-semibold text-[var(--ink-faint)]">{dict.chat.settingsReadyToSave}</span>
- <button
- onClick={handleSave}
- disabled={saving}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 transition-colors hover:bg-brand-400 disabled:opacity-60"
- >
- <Save size={16} />
- {saved ? (dict.chat.settingsSaved) : saving ? "..." : dict.chat.settingsSaveChanges}
- </button>
  </div>
  </div>
  );

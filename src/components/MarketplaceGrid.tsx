@@ -137,7 +137,7 @@ export default function MarketplaceGrid({
 
  {/* Barra di ricerca */}
  <div className="relative mb-4">
- <Search size={18} className="absolute start-4 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]" />
+ <Search size={18} aria-hidden className="pointer-events-none absolute start-4 z-10 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]" />
  <SearchWithSuggestions
  id="agents-search"
  value={query}

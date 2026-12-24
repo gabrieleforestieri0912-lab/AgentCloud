@@ -54,6 +54,7 @@ export default function SettingsShell({
  const pathname = usePathname();
  const onDeveloperPage = pathname.startsWith("/account/developer");
  const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
+ const [atEnd, setAtEnd] = useState(false);
 
  // Scroll-spy: evidenzia la categoria della sezione visibile in pagina.
  // Nella pagina riservata la voce "Token e API key" è semplicemente attiva.
@@ -74,7 +75,18 @@ export default function SettingsShell({
  { rootMargin: "-15% 0px -65% 0px" },
  );
  for (const [, el] of entries) observer.observe(el!);
- return () => observer.disconnect();
+ // L'ultima sezione è corta e non sale mai fino alla fascia qui sopra: è
+ // attiva quando si vede quasi per intero.
+ const last = new IntersectionObserver(
+ (observed) => setAtEnd(observed[observed.length - 1].isIntersecting),
+ { threshold: 0.9 },
+ );
+ const danger = document.getElementById("danger");
+ if (danger) last.observe(danger);
+ return () => {
+ observer.disconnect();
+ last.disconnect();
+ };
  }, [onDeveloperPage, dict.accountPage]);
 
  function hrefFor(item: Item) {
@@ -82,7 +94,7 @@ export default function SettingsShell({
  return onDeveloperPage ? `/account#${item.id}` : `#${item.id}`;
  }
 
- const active = onDeveloperPage ? "developer" : activeAnchor;
+ const active = onDeveloperPage ? "developer" : atEnd ? "danger" : activeAnchor;
 
  return (
  <DashboardShell email={email} account={account}>

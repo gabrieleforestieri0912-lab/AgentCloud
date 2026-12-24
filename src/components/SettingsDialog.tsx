@@ -33,6 +33,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
+import Switch from "./ui/Switch";
+import { pushPreference } from "@/lib/preferences-sync";
 import AssistantSettingsPanel from "./settings/AssistantSettingsPanel";
 import { assistantSettingsCopy } from "@/lib/i18n/assistant-settings";
 import { useTheme, type Theme } from "./ThemeProvider";
@@ -60,7 +62,7 @@ export default function SettingsDialog({
  const [productUpdates, setProductUpdates] = useState(true);
  const [notifPrefs, setNotifPrefs] = useState<Record<string, boolean> | null>(null);
  const [exporting, setExporting] = useState(false);
- const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+ const [exportFeedback, setExportFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
  // Escape chiude la modale prima di qualsiasi altro handler.
  useEffect(() => {
@@ -111,26 +113,16 @@ export default function SettingsDialog({
  });
  }, []);
 
- function persistLocalToggles(next: { emailNotif: boolean; productUpdates: boolean }) {
+ function applyLocalPrefs(next: { emailNotif: boolean; productUpdates: boolean }) {
+ setEmailNotif(next.emailNotif);
+ setProductUpdates(next.productUpdates);
  try {
  localStorage.setItem("agentcloud_settings", JSON.stringify(next));
  } catch {}
- }
-
- function toggleEmailNotif() {
- setEmailNotif((v) => {
- const next = { emailNotif: !v, productUpdates };
- persistLocalToggles(next);
- return next.emailNotif;
- });
- }
-
- function toggleProductUpdates() {
- setProductUpdates((v) => {
- const next = { emailNotif, productUpdates: !v };
- persistLocalToggles(next);
- return next.productUpdates;
- });
+ // Il server legge queste chiavi prima di inviare email: senza la copia su DB
+ // la scelta fatta qui non avrebbe effetto.
+ pushPreference("agentcloud_pref_email_notif", next.emailNotif);
+ pushPreference("agentcloud_pref_product_updates", next.productUpdates);
  }
 
  async function toggleNotifCategory(category: NotificationCategory, enabled: boolean) {
@@ -191,14 +183,14 @@ export default function SettingsDialog({
  a.click();
  a.remove();
  setTimeout(() => URL.revokeObjectURL(url), 1500);
- setExportFeedback(dict.chat.settingsExportSuccess);
+ setExportFeedback({ ok: true, text: dict.chat.settingsExportSuccess });
  setTimeout(() => setExportFeedback(null), 3200);
  } catch (e) {
  const msg = e instanceof Error ? e.message : String(e);
  if (msg === "unauthorized") {
- setExportFeedback(dict.chat.settingsExportUnauthorized);
+ setExportFeedback({ ok: false, text: dict.chat.settingsExportUnauthorized });
  } else {
- setExportFeedback(t(dict.chat.settingsExportError, { msg }));
+ setExportFeedback({ ok: false, text: t(dict.chat.settingsExportError, { msg }) });
  }
  setTimeout(() => setExportFeedback(null), 4500);
  } finally {
@@ -213,11 +205,6 @@ export default function SettingsDialog({
  { id: "notifications", label: dict.chat.settingsNotifications, icon: Bell },
  { id: "privacy", label: dict.chat.settingsPrivacy, icon: Shield },
  ];
-
- const toggleBase =
- "relative h-6 w-11 shrink-0 rounded-full transition-colors chip data-[on=true]:bg-brand-500";
- const toggleKnob =
- "absolute top-0.5 h-5 w-5 rounded-full bg-white transition-colors";
 
  return createPortal(
  <div className="fixed inset-0 z-toast flex items-center justify-center p-4">
@@ -251,11 +238,11 @@ export default function SettingsDialog({
  </button>
  </div>
 
- <div className="flex min-h-0 flex-1">
+ <div className="flex min-h-0 flex-1 max-sm:flex-col">
  {/* Colonna sezioni */}
  <nav
  aria-label={dict.accountPage.settingsTitle}
- className="w-44 shrink-0 space-y-0.5 overflow-y-auto border-e border-line-hair p-2 max-sm:w-36"
+ className="scrollbar-none w-44 shrink-0 space-y-0.5 overflow-y-auto border-e border-line-hair p-2 max-sm:flex max-sm:w-full max-sm:gap-1 max-sm:space-y-0 max-sm:overflow-x-auto max-sm:border-b max-sm:border-e-0"
  >
  {tabs.map(({ id, label, icon: Icon }) => {
  const active = tab === id;
@@ -265,7 +252,7 @@ export default function SettingsDialog({
  type="button"
  aria-current={active ? "true" : undefined}
  onClick={() => setTab(id)}
- className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[13px] font-semibold transition-colors ${
+ className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 max-sm:w-auto max-sm:shrink-0 py-2 text-start text-[13px] font-semibold transition-colors ${
  active
  ? "surface-tint-muted text-white"
  : "text-neutral-400 hover:surface-tint-hair-hover hover:text-white"
@@ -314,7 +301,7 @@ export default function SettingsDialog({
  <Icon size={16} />
  </span>
  <span className="min-w-0 flex-1">
- <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-[var(--ink-emphasis)]"}`}>
+ <span className={`block text-sm font-bold ${active ? "text-[var(--ink)]" : "text-[var(--ink-quiet)]"}`}>
  {label}
  </span>
  <span className="block text-xs text-[var(--ink-faint)]">{desc}</span>
@@ -346,7 +333,7 @@ export default function SettingsDialog({
  }`}
  >
  <span className="min-w-0 truncate">
- {LOCALE_LABELS[code].short} — {LOCALE_LABELS[code].long}
+ {LOCALE_LABELS[code].long}
  </span>
  {active && <Check size={14} className="shrink-0 text-brand-300" aria-hidden />}
  </button>
@@ -363,30 +350,14 @@ export default function SettingsDialog({
  <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsEmailNotif}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsEmailNotifDesc}</span>
  </span>
- <button
- type="button"
- onClick={toggleEmailNotif}
- aria-pressed={emailNotif}
- data-on={emailNotif}
- className={toggleBase}
- >
- <span className={`${toggleKnob} ${emailNotif ? "start-5" : "left-0.5"}`} />
- </button>
+ <Switch checked={emailNotif} onChange={(v) => applyLocalPrefs({ emailNotif: v, productUpdates })} label={dict.chat.settingsEmailNotif} />
  </label>
  <label className="flex items-center justify-between gap-3 rounded-xl border border-line-hair surface-sunken p-3.5">
  <span className="min-w-0">
  <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsProductUpdates}</span>
  <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsProductUpdatesDesc}</span>
  </span>
- <button
- type="button"
- onClick={toggleProductUpdates}
- aria-pressed={productUpdates}
- data-on={productUpdates}
- className={toggleBase}
- >
- <span className={`${toggleKnob} ${productUpdates ? "start-5" : "left-0.5"}`} />
- </button>
+ <Switch checked={productUpdates} onChange={(v) => applyLocalPrefs({ emailNotif, productUpdates: v })} label={dict.chat.settingsProductUpdates} />
  </label>
 
  {/* Notifiche per categoria agente: persistite via API */}
@@ -402,15 +373,7 @@ export default function SettingsDialog({
  <span className="min-w-0 truncate text-xs font-bold text-[var(--ink-quiet)]">
  {dict.notifications.cats[cat] ?? cat}
  </span>
- <button
- type="button"
- onClick={() => toggleNotifCategory(cat, !enabled)}
- aria-pressed={enabled}
- data-on={enabled}
- className={toggleBase}
- >
- <span className={`${toggleKnob} ${enabled ? "start-5" : "left-0.5"}`} />
- </button>
+ <Switch checked={enabled} onChange={(v) => toggleNotifCategory(cat, v)} label={dict.notifications.cats[cat] ?? cat} />
  </div>
  );
  })}
@@ -469,15 +432,10 @@ export default function SettingsDialog({
  role="status"
  aria-live="polite"
  className={`min-w-0 text-xs font-semibold ${
- exportFeedback.includes("Errore") ||
- exportFeedback.includes("failed") ||
- exportFeedback.includes("Devi") ||
- exportFeedback.includes("must")
- ? "text-red-400"
- : "text-emerald-400"
+ exportFeedback.ok ? "text-emerald-400" : "text-red-400"
  }`}
  >
- {exportFeedback}
+ {exportFeedback.text}
  </span>
  )}
  </div>

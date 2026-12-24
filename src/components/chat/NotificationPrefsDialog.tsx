@@ -9,6 +9,7 @@
 import { useEffect, useState } from "react";
 import { Bell, Check } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import Switch from "@/components/ui/Switch";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { NOTIFICATION_CATEGORIES, type NotificationCategory } from "@/lib/notification-rules";
 import { pushPreference } from "@/lib/preferences-sync";
@@ -150,17 +151,7 @@ export default function NotificationPrefsDialog({ onClose }: { onClose: () => vo
             <span className="block text-sm font-bold text-[var(--ink)]">{dict.chat.settingsEmailNotif}</span>
             <span className="block text-xs text-[var(--ink-faint)]">{dict.chat.settingsEmailNotifDesc}</span>
           </span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={emailNotif}
-            aria-label={dict.chat.settingsEmailNotif}
-            onClick={toggleEmail}
-            data-on={emailNotif}
-            className="relative h-6 w-11 shrink-0 rounded-full transition-colors chip data-[on=true]:bg-brand-500"
-          >
-            <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${emailNotif ? "start-5" : "start-0.5"}`} />
-          </button>
+          <Switch checked={emailNotif} onChange={toggleEmail} label={dict.chat.settingsEmailNotif} />
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-3">

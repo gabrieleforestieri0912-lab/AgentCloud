@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Scheda "Assistente" della modale impostazioni della chat.
+ * Scheda "Assistente" della modale impostazioni della chat, usata anche in /account.
  *
  * Riunisce le scelte che cambiano il lavoro dell'assistente, non l'aspetto:
  * agente predefinito, tono, lingua delle risposte, regola di conferma e
@@ -12,13 +12,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Building2, Check } from "lucide-react";
+import { Building2, Check, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { AVAILABLE_AGENTS, localizeAgent } from "@/lib/agents";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import { t } from "@/lib/i18n/interpolate";
 import { assistantSettingsCopy } from "@/lib/i18n/assistant-settings";
-import { readDefaultAgent, saveDefaultAgent } from "@/lib/chat-settings";
+import { CHAT_DEFAULT_AGENT_KEY, readDefaultAgent, saveDefaultAgent } from "@/lib/chat-settings";
 import { getBrain, fetchBrain, type BusinessBrain } from "@/lib/business-brain";
 import {
   ASSISTANT_CONFIRM_KEY,
@@ -40,7 +40,7 @@ const KEY_OF: Record<keyof AssistantPreferences, string> = {
 };
 
 const selectClass =
-  "w-full appearance-none rounded-xl border border-line surface-sunken px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus-visible:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/40";
+  "w-full appearance-none rounded-xl border border-line surface-sunken py-2.5 pe-10 ps-3 text-sm text-[var(--ink)] outline-none focus-visible:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500/40";
 
 function SectionTitle({ id, title, hint }: { id: string; title: string; hint: string }) {
   return (
@@ -79,7 +79,11 @@ export default function AssistantSettingsPanel() {
         return r.ok ? (r.json() as Promise<{ preferences?: Record<string, unknown> }>) : null;
       })
       .then((d) => {
-        if (d?.preferences) setPrefs(assistantPreferencesFrom(d.preferences));
+        if (!d?.preferences) return;
+        setPrefs(assistantPreferencesFrom(d.preferences));
+        // Dispositivo nuovo: il browser non ha ancora la scelta, il server sì.
+        const serverAgent = d.preferences[CHAT_DEFAULT_AGENT_KEY];
+        if (!readDefaultAgent() && typeof serverAgent === "string") setDefaultAgent(serverAgent);
       })
       .catch(() => {});
     void fetchBrain("default").then((b) => {
@@ -144,6 +148,7 @@ export default function AssistantSettingsPanel() {
       {/* Agente predefinito */}
       <div>
         <SectionTitle id="as-agent" title={copy.defaultAgentTitle} hint={copy.defaultAgentHint} />
+        <div className="relative">
         <select
           aria-labelledby="as-agent"
           value={defaultAgent}
@@ -155,6 +160,8 @@ export default function AssistantSettingsPanel() {
             <option key={a.slug} value={a.slug} className="surface-raised">{a.name}</option>
           ))}
         </select>
+          <ChevronDown size={16} aria-hidden className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]" />
+        </div>
       </div>
 
       {/* Tono: le opzioni a sinistra, l'anteprima di come suona sotto. */}
@@ -192,6 +199,7 @@ export default function AssistantSettingsPanel() {
       {/* Lingua delle risposte */}
       <div>
         <SectionTitle id="as-lang" title={copy.languageTitle} hint={copy.languageHint} />
+        <div className="relative">
         <select
           aria-labelledby="as-lang"
           value={prefs.replyLanguage}
@@ -204,6 +212,8 @@ export default function AssistantSettingsPanel() {
             <option key={code} value={code} className="surface-raised">{LOCALE_LABELS[code].long}</option>
           ))}
         </select>
+          <ChevronDown size={16} aria-hidden className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]" />
+        </div>
       </div>
 
       {/* Regola di conferma */}

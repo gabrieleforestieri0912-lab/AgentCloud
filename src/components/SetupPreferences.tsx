@@ -1,82 +1,23 @@
 "use client";
 
 /**
- * Sezione "Chat" di /account: agente predefinito per le nuove chat, tono e
- * lingua delle risposte, rifare l'onboarding.
- *
- * Il selettore dell'agente è lo STESO componente dell'onboarding:
- * AgentDefaultPicker. La persistenza qui è immediata al cambio (una scelta
- * per volta, senza pulsante "Salva" da ricordarsi) e segue i due canali già
- * esistenti della piattaforma:
- * - `saveDefaultAgent` → localStorage + user_preferences (canale che
- * ChatInterface legge davvero alle nuove conversazioni);
- * - PATCH /api/user/setup → profiles.onboarding (copia per l'export GDPR
- * e per eventuali usi futuri, es. personalizzazione dei prompt).
+ * Sezione "Chat" di /account: le stesse scelte della scheda "Assistente" della
+ * modale in chat (AssistantSettingsPanel, salvataggio immediato) più il
+ * pulsante per rifare l'onboarding.
  */
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, MessageSquare, RotateCcw, Languages } from "lucide-react";
-import AgentDefaultPicker, { type PickerAgent } from "./AgentDefaultPicker";
-import { saveDefaultAgent } from "@/lib/chat-settings";
-import { TONES, normalizeTone } from "@/lib/onboarding/constants";
+import { MessageSquare, RotateCcw } from "lucide-react";
+import AssistantSettingsPanel from "./settings/AssistantSettingsPanel";
 import { getOnboardingCopy } from "@/lib/i18n/onboarding";
-import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import { useLanguage } from "@/components/LanguageProvider";
 
-type Props = {
- initialDefaultAgent: string;
- initialTone: string;
- initialLanguage: string;
- agents: PickerAgent[];
-};
-
-export default function SetupPreferences({
- initialDefaultAgent,
- initialTone,
- initialLanguage,
- agents,
-}: Props) {
+export default function SetupPreferences() {
  const router = useRouter();
  const { locale } = useLanguage();
  const copy = getOnboardingCopy(locale);
- const [defaultAgent, setDefaultAgent] = useState<string>(initialDefaultAgent);
- const [tone, setTone] = useState<string>(normalizeTone(initialTone) ?? "");
- const [language, setLanguage] = useState<string>(initialLanguage);
- const [feedback, setFeedback] = useState<string | null>(null);
-
- /** PATCH silenzioso: un solo campo per volta, errori non urlati. */
- async function patch(extra: Record<string, unknown>): Promise<void> {
- try {
- const res = await fetch("/api/user/setup", {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify({ patch: extra }),
- });
- if (!res.ok) throw new Error(String(res.status));
- } catch {
- // Non urliamo: il localStorage regge il default; il DB si rifà al
- // prossimo salvataggio di qualunque altra preferenza.
- }
- }
-
- function handleAgentChange(slug: string) {
- setDefaultAgent(slug);
- saveDefaultAgent(slug);
- void patch({ defaultAgentSlug: slug });
- setFeedback(slug === "" ? copy.defaultAgentPicker.savedNone : copy.defaultAgentPicker.saved);
- setTimeout(() => setFeedback(null), 2200);
- }
-
- function handleTone(value: string) {
- setTone(value);
- void patch({ tone: value || null });
- }
-
- function handleLanguage(value: string) {
- setLanguage(value);
- void patch({ language: value || null });
- }
+ const [error, setError] = useState<string | null>(null);
 
  async function handleRedo() {
  if (!confirm(copy.settings.chat.redoConfirm)) return;
@@ -85,8 +26,8 @@ export default function SetupPreferences({
  if (!res.ok) throw new Error(String(res.status));
  router.push("/onboarding?again=1");
  } catch {
- setFeedback(copy.nav.saveError);
- setTimeout(() => setFeedback(null), 2400);
+ setError(copy.nav.saveError);
+ setTimeout(() => setError(null), 2400);
  }
  }
 
@@ -95,76 +36,27 @@ export default function SetupPreferences({
  id="chat"
  className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6"
  >
- <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <MessageSquare size={16} className="text-secondary-500" />
+ <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <MessageSquare size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {copy.settings.chat.title}
  </h3>
 
- <div className="mt-5 grid gap-6 lg:grid-cols-2">
- {/* Agente predefinito */}
- <div>
- <p className="text-sm font-bold text-[var(--ink)]">{copy.defaultAgentPicker.label}</p>
- <p className="mt-1 text-xs leading-relaxed text-[var(--ink-faint)]">{copy.defaultAgentPicker.help}</p>
- <div className="mt-3">
- <AgentDefaultPicker
- mode="settings"
- agents={agents}
- value={defaultAgent}
- onChange={handleAgentChange}
- />
- </div>
- </div>
+ <AssistantSettingsPanel />
 
- {/* Tono + lingua + rifai onboarding */}
- <div className="space-y-5">
- <label className="block">
- <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{copy.settings.chat.tone}</span>
- <select
- value={tone}
- onChange={(e) => handleTone(e.target.value)}
- className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
- >
- <option value="">—</option>
- {TONES.map((t) => (
- <option key={t} value={t}>{copy.screen6.tones[t].label}</option>
- ))}
- </select>
- </label>
- <label className="block">
- <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-quiet)]">
- <Languages size={13} className="text-[var(--ink-faint)]" />
- {copy.settings.chat.language}
- </span>
- <select
- value={language}
- onChange={(e) => handleLanguage(e.target.value)}
- className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-brand-500/50"
- >
- <option value="">—</option>
- {LOCALES.map((l) => (
- <option key={l} value={l}>{LOCALE_LABELS[l].long}</option>
- ))}
- </select>
- </label>
- <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
- <p className="text-sm font-bold text-amber-200">{copy.settings.chat.redo}</p>
- <p className="mt-1 text-xs text-amber-100/70">{copy.settings.chat.redoHint}</p>
+ <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line-hair pt-5">
+ <div>
+ <p className="text-sm font-bold text-[var(--ink)]">{copy.settings.chat.redo}</p>
+ <p className="mt-0.5 text-xs text-[var(--ink-faint)]">{copy.settings.chat.redoHint}</p>
+ {error && <p role="alert" className="mt-1 text-xs font-semibold text-red-300">{error}</p>}
+ </div>
  <button
  type="button"
  onClick={handleRedo}
- className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 px-4 py-2 text-xs font-bold text-amber-200 hover:bg-amber-500/10"
+ className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover"
  >
- <RotateCcw size={12} /> {copy.settings.chat.redo}
+ <RotateCcw size={14} aria-hidden /> {copy.settings.chat.redo}
  </button>
  </div>
- </div>
- </div>
-
- {feedback && (
- <p className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-emerald-300" role="status">
- <Check size={14} /> {feedback}
- </p>
- )}
  </div>
  );
 }

@@ -148,7 +148,7 @@ export default function AccountMenu({
  aria-expanded={open}
  aria-haspopup="menu"
  title={tooltip ?? displayName}
- className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
+ className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-[#fff] shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
  >
  {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
  {initial}
@@ -165,7 +165,7 @@ export default function AccountMenu({
  title={tooltip ?? undefined}
  className="w-full flex items-center gap-3 rounded-2xl p-2 hover:surface-tint-muted-hover transition-colors cursor-pointer"
  >
- <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-[var(--ink)] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
+ <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-[#fff] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
  {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
  {initial}
  {avatarUrl && (
@@ -216,7 +216,7 @@ export default function AccountMenu({
  className="flex items-center justify-between p-1 rounded-xl hover:surface-tint-hair-hover transition-colors group cursor-pointer"
  >
  <div className="flex items-center gap-3 min-w-0">
- <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-[var(--ink)] shrink-0 shadow-sm">
+ <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-[#fff] shrink-0 shadow-sm">
  {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
  {initial}
  {avatarUrl && (

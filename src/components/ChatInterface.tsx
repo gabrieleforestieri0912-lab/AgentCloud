@@ -2224,7 +2224,7 @@ export default function ChatInterface({
  }, []);
 
  // La scrittura di queste preferenze (agente predefinito, dimensione testo)
- // vive in SetupPreferences/AgentDefaultPicker: qui si leggono soltanto.
+ // vive in AssistantSettingsPanel: qui si leggono soltanto.
  // I vecchi handler handleDefaultAgentChange/handleChatTextSizeChange erano
  // passati a un AppHeader che il prop quickSettings non consumava più.
 

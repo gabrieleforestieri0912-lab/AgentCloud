@@ -166,12 +166,9 @@ export async function generateMetadata(): Promise<Metadata> {
  // di ricerca (legge il <link rel="icon"> della home): per aggiornarla
  // dopo un cambio serve un re-crawl della home da Search Console.
  icons: {
- icon: [
- { url: "/agentcloud-transparent.png", sizes: "512x512", type: "image/png" },
- { url: "/agentcloud-transparent.png", type: "image/png" },
- ],
- apple: "/agentcloud-transparent.png",
- shortcut: "/agentcloud-transparent.png",
+ icon: { url: "/favicon.png", sizes: "512x512", type: "image/png" },
+ // Quadrata piena: gli angoli li arrotonda iOS.
+ apple: "/apple-touch-icon.png",
  },
  openGraph: {
  type: "website",

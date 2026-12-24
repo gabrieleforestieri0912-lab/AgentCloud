@@ -3,14 +3,14 @@
 // Client della pagina account: gestisce modifica nome, logout, eliminazione
 // profilo e mostra piano/connessioni. Riceve dal server component i dati già
 // verificati (isMock = admin via codice → nessuna scrittura sul DB).
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useAccountSession } from "@/lib/use-account-session";
 import { t } from "@/lib/i18n/interpolate";
 import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";
-import { User, Mail, Shield, CreditCard, Plug, Trash2, LogOut, CheckCircle2, AlertCircle, Save, Unplug, Loader2 } from "lucide-react";
+import { User, Mail, Shield, CreditCard, Plug, LogOut, CheckCircle2, AlertCircle, Unplug, Loader2 } from "lucide-react";
 import AvatarImg from "@/components/AvatarImg";
 
 export default function AccountClient({
@@ -39,19 +39,17 @@ export default function AccountClient({
  const { dict } = useLanguage();
  const { avatarUrl } = useAccountSession();
  const [name, setName] = useState(initialName);
- const [saving, setSaving] = useState(false);
+ const savedName = useRef(initialName);
  const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
- const [deleting, setDeleting] = useState(false);
  const [newEmail, setNewEmail] = useState("");
  const [updatingEmail, setUpdatingEmail] = useState(false);
  const [google, setGoogle] = useState<string | null>(googleEmail);
  const [disconnecting, setDisconnecting] = useState(false);
 
- // Salvataggio automatico del profilo: debounced, parte dal momento del
- // cambio del nome (l'email è un flusso separato via Supabase). Il pulsante
- // manuale della sticky bar resta attivo come conferma esplicita.
+ // Il nome si salva da solo: poco dopo l'ultima battuta, o subito quando si
+ // lascia il campo. L'email è un flusso separato via Supabase.
  useEffect(() => {
- if (isMock) return;
+ if (name === savedName.current) return;
  const timer = window.setTimeout(() => {
  void handleSaveName();
  }, 800);
@@ -60,11 +58,13 @@ export default function AccountClient({
  }, [name, isMock]);
 
  async function handleSaveName() {
+ if (name === savedName.current) return;
  if (isMock) {
  setMsg({ kind: "err", text: dict.chat.accountMockError });
  return;
  }
- setSaving(true);
+ const previous = savedName.current;
+ savedName.current = name;
  setMsg(null);
  try {
  const supabase = createClient();
@@ -72,9 +72,8 @@ export default function AccountClient({
  if (error) throw error;
  setMsg({ kind: "ok", text: dict.chat.accountNameUpdated });
  } catch (e) {
+ savedName.current = previous;
  setMsg({ kind: "err", text: e instanceof Error ? e.message : dict.common.genericError });
- } finally {
- setSaving(false);
  }
  }
 
@@ -123,24 +122,6 @@ export default function AccountClient({
  }
  }
 
- async function handleDelete() {
- if (!confirm(dict.chat.accountDeleteConfirm)) return;
- setDeleting(true);
- setMsg(null);
- try {
- const res = await fetch("/api/account/delete", { method: "POST" });
- const data = await res.json().catch(() => ({}));
- if (!res.ok) {
- throw new Error(data.error || (dict.chat.accountDeleteError));
- }
- // Account cancellato — reindirizza alla home
- window.location.href = "/";
- } catch (e) {
- setMsg({ kind: "err", text: e instanceof Error ? e.message : dict.common.genericError });
- setDeleting(false);
- }
- }
-
  const initials = (initialName || initialEmail || "?")
  .split(/[\s@.]+/)
  .filter(Boolean)
@@ -152,21 +133,21 @@ export default function AccountClient({
  <div className="space-y-6">
  {/* Profilo */}
  <div id="profile" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
- <div className="flex items-start gap-4">
+ <div className="flex flex-wrap items-start gap-4">
  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-500/15 text-brand-300 text-lg font-bold">
  <span>{initials}</span>
  {avatarUrl && (
  <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover" />
  )}
  </div>
- <div className="flex-1">
+ <div className="min-w-0 flex-1 basis-40">
  <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2">
- <User size={16} className="text-brand-400" />
+ <User size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.accountProfile}
  {isAdmin && <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-bold text-brand-300">Admin</span>}
  </h2>
- <p className="text-sm text-[var(--ink-faint)]">{firstName} · {initialEmail}</p>
- {createdAt && <p className="text-xs text-neutral-600">{dict.chat.createdOn} {new Date(createdAt).toLocaleDateString(DATE_LOCALES[locale])}</p>}
+ <p className="break-words text-sm text-[var(--ink-faint)]">{firstName} · {initialEmail}</p>
+ {createdAt && <p className="text-xs text-[var(--ink-faint)]">{dict.chat.createdOn} {new Date(createdAt).toLocaleDateString(DATE_LOCALES[locale])}</p>}
  </div>
  <button onClick={handleSignOut} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink-quiet)] hover:surface-tint-hover">
  <LogOut size={14} /> {dict.navbar.logOut}
@@ -176,7 +157,7 @@ export default function AccountClient({
  <div className="mt-6 grid gap-4 sm:grid-cols-2">
  <label className="block">
  <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{dict.chat.accountName}</span>
- <input value={name} onChange={(e) => setName(e.target.value)} placeholder={dict.chat.accountNamePlaceholder} className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50" />
+ <input value={name} autoComplete="name" onChange={(e) => setName(e.target.value)} onBlur={() => void handleSaveName()} onKeyDown={(e) => { if (e.key === "Enter") void handleSaveName(); }} placeholder={dict.chat.accountNamePlaceholder} className="w-full rounded-xl border border-line surface-sunken px-4 py-2.5 text-sm text-[var(--ink)] placeholder-neutral-500 outline-none focus:border-brand-500/50" />
  </label>
  <label className="block">
  <span className="mb-1.5 block text-sm font-semibold text-[var(--ink-quiet)]">{dict.auth.login.email}</span>
@@ -210,7 +191,7 @@ export default function AccountClient({
  </label>
  </div>
  {msg && (
- <p className={`mt-3 inline-flex items-center gap-1 text-sm font-semibold ${msg.kind === "ok" ? "text-emerald-300" : "text-red-300"}`}>
+ <p role="status" className={`mt-3 inline-flex items-center gap-1 text-sm font-semibold ${msg.kind === "ok" ? "text-emerald-300" : "text-red-300"}`}>
  {msg.kind === "ok" ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />} {msg.text}
  </p>
  )}
@@ -218,15 +199,15 @@ export default function AccountClient({
 
  {/* Piano */}
  <div id="plan" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <CreditCard size={16} className="text-brand-400" />
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <CreditCard size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.accountPlanBilling}
- </h3>
+ </h2>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">
  {plan ? t(dict.chat.accountCurrentPlan, { plan }) : dict.chat.accountNoPlan}
  </p>
  <div className="mt-4 flex flex-wrap gap-3">
- <Link href="/agents" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash">
+ <Link href="/agents" className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-400">
  {dict.chat.accountBrowseAgents}
  </Link>
  <Link href="/dashboard" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
@@ -243,21 +224,21 @@ export default function AccountClient({
 
  {/* Connessioni */}
  <div id="connections" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <Plug size={16} className="text-purple-400" />
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <Plug size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.accountConnections}
- </h3>
+ </h2>
  <div className="mt-4 grid gap-3 sm:grid-cols-2">
  <div className="rounded-xl border border-line-hair surface-sunken p-4">
  <p className="text-sm font-bold text-[var(--ink)]">Shopify</p>
  <p className="text-xs text-[var(--ink-faint)]">{shopifyShops.length ? shopifyShops.join(", ") : dict.chat.accountNotConnected}</p>
- <Link href="/dashboard/connections" className="mt-3 inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
+ <Link href="/dashboard/connections" className="mt-3 inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage}</Link>
  </div>
  <div className="rounded-xl border border-line-hair surface-sunken p-4">
  <p className="text-sm font-bold text-[var(--ink)]">Google</p>
  <p className="text-xs text-[var(--ink-faint)]">{google ?? (dict.chat.accountNotConnected)}</p>
  <div className="mt-3 flex flex-wrap items-center gap-3">
- <Link href="/dashboard/connections" className="inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage} →</Link>
+ <Link href="/dashboard/connections" className="inline-flex text-xs font-bold text-brand-400 hover:underline">{dict.chat.accountManage}</Link>
  {google && (
  <button
  onClick={handleGoogleDisconnect}
@@ -275,49 +256,17 @@ export default function AccountClient({
 
  {/* Sicurezza */}
  <div id="security" className="scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
- <Shield size={16} className="text-emerald-400" />
+ <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <Shield size={16} className="text-[var(--ink-faint)]" aria-hidden />
  {dict.chat.accountSecurity}
- </h3>
+ </h2>
  <div className="mt-4 flex flex-wrap gap-3">
  <Link href="/reset-password" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
  {dict.chat.accountChangePassword}
  </Link>
- <Link href="/privacy" className="rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
- {dict.footer.privacy}
- </Link>
  </div>
  </div>
 
- {/* Danger zone */}
- <div id="danger" className="scroll-mt-24 rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
- <h3 className="flex items-center gap-2 text-lg font-bold text-red-300">
- <Trash2 size={16} />
- {dict.chat.accountDangerZone}
- </h3>
- <p className="mt-2 text-sm text-red-200/70">
- {dict.chat.accountDangerDesc}
- </p>
- <button onClick={handleDelete} disabled={deleting || isMock} className="mt-4 rounded-full bg-red-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-red-400 disabled:opacity-50">
- {deleting ? "..." : dict.chat.accountDelete}
- </button>
- </div>
-
- {/* Bottone unico sticky */}
- <div className="sticky bottom-4 z-sticky mt-2 flex items-center justify-between gap-3 rounded-2xl border border-line surface-glass-95 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur">
- <p className="hidden text-sm font-semibold text-[var(--ink-muted)] sm:block">
- {dict.chat.accountSaveAll}
- </p>
- <span className="sm:hidden text-sm font-semibold text-[var(--ink-faint)]">{dict.chat.accountReadyToSave}</span>
- <button
- onClick={handleSaveName}
- disabled={saving || isMock}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-bold text-[var(--ink)] shadow-lg shadow-brand-500/20 hover:bg-brand-400 disabled:opacity-50"
- >
- <Save size={16} />
- {saving ? "..." : dict.chat.settingsSaveChanges}
- </button>
- </div>
  </div>
  );
 }

@@ -316,7 +316,7 @@ export function PricingPlans({
         >
           {copy.refundLink}
         </Link>
-        <span aria-hidden="true" className="text-[var(--ink-faint)]">
+        <span aria-hidden="true" className="hidden text-[var(--ink-faint)] sm:inline">
           ·
         </span>
         <span className="font-medium">{copy.cancelAnytimeOneClick}</span>
