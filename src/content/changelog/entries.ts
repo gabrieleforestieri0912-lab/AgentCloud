@@ -36,7 +36,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "Desktop app 0.6: stronger protection for your files when you link a folder. Download it from the desktop page to update.",
+        text: "Stronger protection for your files when you link a folder in desktop app 0.6 (download it from the desktop page to update), and for web pages, stores and custom apps your agents connect to.",
         tag: "Security",
       },
     ],
