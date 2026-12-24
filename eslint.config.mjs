@@ -42,6 +42,7 @@ const eslintConfig = defineConfig([
     "lemo-opuscar/**",
     "claude-remotion-skill/**",
     "Agent-Skills-for-Context-Engineering/**",
+    ".claude/**",
     // Script usa-e-getta gitignorati (.tmp-g è in .gitignore).
     ".tmp-g/**",
   ]),
