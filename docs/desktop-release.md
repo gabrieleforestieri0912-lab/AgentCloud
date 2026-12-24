@@ -5,7 +5,7 @@ Come mettere online il download dell'app desktop su https://www.agentcloud.agenc
 ## Cosa è già pronto
 
 - **Workflow `.github/workflows/desktop-release.yml`**: parte quando si crea un tag `desktop-v<versione>`, compila l'app su macOS, Windows e Linux, la avvia per una prova e pubblica i file come release di GitHub (il repository è pubblico, quindi chiunque può scaricarli).
-- **Regola sulla firma**: macOS viene pubblicato **solo se** è firmato e notarizzato (un'app macOS non firmata si apre solo con un comando a mano). Windows viene pubblicato sempre: firmato se i suoi secret esistono, altrimenti senza firma, e la pagina `/desktop` spiega come superare l'avviso «Windows ha protetto il PC». Linux non si firma e viene pubblicato sempre. Se una build fallisce, non esce nulla. Le note della release hanno una riga `signed: …` con i sistemi firmati, che il sito legge.
+- **Regola sulla firma**: macOS viene pubblicato **solo se** è firmato e notarizzato (un'app macOS non firmata si apre solo con un comando a mano). Windows viene pubblicato sempre: firmato se i suoi secret esistono, altrimenti senza firma. Il sito però offre Windows e macOS **solo se firmati** (riga `signed:` delle note): un file non firmato resta solo nella pagina delle versioni su GitHub. Linux non si firma e viene pubblicato sempre. Se una build fallisce, non esce nulla. Le note della release hanno una riga `signed: …` con i sistemi firmati, che il sito legge.
 - **Nomi dei file fissi**: `AgentCloud-<versione>-<os>-<arch>.<ext>`, per esempio `AgentCloud-0.5.0-mac-arm64.dmg`. macOS esce in due versioni (Apple Silicon e Intel), Windows a 64 bit, Linux come `.AppImage` e `.deb`.
 - **Pagina `/desktop` e scheda in `/apps`**: leggono le release da GitHub ogni 10 minuti. Appena ne esiste una con file dal nome giusto, la pagina passa da "In arrivo" a "Disponibile" e mostra un pulsante per ogni file. Non serve toccare il sito.
 
@@ -56,5 +56,5 @@ Serve un **certificato di firma del codice** (OV o EV) da un'autorità riconosci
 ## Da sapere
 
 - **Aggiornamenti:** l'app non ha aggiornamenti automatici. Chi l'ha installata deve scaricare a mano la nuova versione dalla pagina.
-- **Avviso di sicurezza:** su Windows senza firma compare sempre «Windows ha protetto il PC» (la pagina spiega come andare avanti). Anche con un certificato OV, SmartScreen può avvisare per le prime installazioni, finché il file non acquisisce reputazione.
+- **Avviso di sicurezza:** su Windows senza firma compare sempre «Windows ha protetto il PC», per questo il sito non lo offre. Anche con un certificato OV, SmartScreen può avvisare per le prime installazioni, finché il file non acquisisce reputazione.
 - **Collegamento `agentcloud://`:** lo registra l'app al primo avvio e serve al ritorno dall'accesso con Google. La disinstallazione non lo toglie: resta innocuo, ma punta a un file che non c'è più.

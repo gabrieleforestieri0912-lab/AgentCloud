@@ -59,12 +59,16 @@ export function pickDesktopRelease(releases: GitHubRelease[]): DesktopRelease | 
   for (const r of releases) {
     if (r.draft || r.prerelease || !r.tag_name?.startsWith("desktop-v")) continue;
     const version = r.tag_name.slice("desktop-v".length);
+    const signed = parseSignedPlatforms(r.body);
     const assets: DesktopAsset[] = [];
     for (const a of r.assets ?? []) {
       const m = a.name ? ASSET.exec(a.name) : null;
       if (!m || m[1] !== version || !a.browser_download_url) continue;
+      const platform = m[2] as DesktopPlatform;
+      // Senza firma Windows e macOS avvisano che l'app potrebbe essere pericolosa: non si offre.
+      if (platform !== "linux" && !signed.includes(platform)) continue;
       assets.push({
-        platform: m[2] as DesktopPlatform,
+        platform,
         arch: m[3],
         kind: m[4],
         url: a.browser_download_url,
@@ -83,7 +87,7 @@ export function pickDesktopRelease(releases: GitHubRelease[]): DesktopRelease | 
       pageUrl: r.html_url ?? "",
       publishedAt: r.published_at ?? null,
       assets,
-      signed: parseSignedPlatforms(r.body),
+      signed,
     };
   }
   return null;
