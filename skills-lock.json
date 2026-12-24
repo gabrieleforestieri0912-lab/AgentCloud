@@ -133,6 +133,27 @@
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
+    "video-lens": {
+      "commit": "f7e56e5138e1e28fb2d7ddbe6fd279f59b27ef43",
+      "computedHash": "efa604e29203dc5640a2f6851d0144f94bfe4d266358036f8385c7f3f03d7c19",
+      "skillPath": "skills/video-lens/SKILL.md",
+      "source": "kar2phi/video-lens",
+      "sourceType": "github"
+    },
+    "video-lens-gallery": {
+      "commit": "f7e56e5138e1e28fb2d7ddbe6fd279f59b27ef43",
+      "computedHash": "9d4bc458bc8afa76b3838839be59c43b86e65f0f4b3f903121680153d5374ade",
+      "skillPath": "skills/video-lens-gallery/SKILL.md",
+      "source": "kar2phi/video-lens",
+      "sourceType": "github"
+    },
+    "video-lens-recs": {
+      "commit": "f7e56e5138e1e28fb2d7ddbe6fd279f59b27ef43",
+      "computedHash": "f133ad53d8301894d5fae61844cd45e04ed8c1dc11fd5c6cbade8de2751b668b",
+      "skillPath": "skills/video-lens-recs/SKILL.md",
+      "source": "kar2phi/video-lens",
+      "sourceType": "github"
+    },
     "web-design-guidelines": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
