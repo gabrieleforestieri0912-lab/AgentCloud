@@ -18,6 +18,28 @@ const copy: ConnectionsCopy = {
   statusDisconnected: "Sovelluksen yhteys katkaistu.",
   statusPending: "Hyväksyntä vastaanotettu: tunnukset ovat matkalla. Päivitä sivu hetken kuluttua.",
   statusError: "Yhteyden muodostus epäonnistui.",
+  vps: {
+    title: "Palvelimesi (VPS)",
+    subtitle: "Onko sinulla VPS, esimerkiksi Aruballa? Yhdistä se, niin avustaja työskentelee sillä suoraan chatista. Hyväksyt jokaisen komennon ennen sen suorittamista.",
+    connectedTo: "Yhdistetty: {server}",
+    fingerprint: "Palvelimen sormenjälki",
+    notice: "Tunnukset salataan, eivätkä ne koskaan palaa selaimeen. Käytä mahdollisuuksien mukaan erillistä käyttäjää rootin sijaan.",
+    host: "IP-osoite tai verkkotunnus",
+    port: "SSH-portti",
+    username: "Käyttäjätunnus",
+    authMethod: "Kirjautumistapa",
+    password: "Salasana",
+    privateKey: "Yksityinen SSH-avain",
+    connect: "Yhdistä",
+    connecting: "Yhdistetään…",
+    disconnect: "Katkaise yhteys",
+    errorInvalid: "Tarkista osoite, portti, käyttäjätunnus ja salasana tai avain.",
+    errorKey: "Avain ei kelpaa. Liitä koko yksityinen avain ilman salalausetta.",
+    errorUnreachable: "Palvelin ei vastaa. Tarkista osoite ja portti sekä se, että palomuuri sallii SSH-yhteydet.",
+    errorAuth: "Palvelin hylkäsi käyttäjätunnuksen tai tunnistetiedot.",
+    errorRate: "Liian monta yritystä. Yritä uudelleen tunnin kuluttua.",
+    errorGeneric: "Jokin meni vikaan. Yritä uudelleen.",
+  },
 };
 
 export default copy;

@@ -18,6 +18,28 @@ const copy: ConnectionsCopy = {
   statusDisconnected: "Alkalmazás leválasztva.",
   statusPending: "A jóváhagyás megérkezett: a hozzáférési adatok úton vannak. Frissíts egy pillanat múlva.",
   statusError: "A csatlakozás nem sikerült.",
+  vps: {
+    title: "A szervered (VPS)",
+    subtitle: "Van VPS-ed, például az Arubánál? Csatlakoztasd, és az asszisztens a csevegésből dolgozik rajta. Minden parancsot te hagysz jóvá, mielőtt lefut.",
+    connectedTo: "Csatlakozva: {server}",
+    fingerprint: "A szerver ujjlenyomata",
+    notice: "A hitelesítő adatokat titkosítjuk, és soha nem kerülnek vissza a böngészőbe. Ha lehet, root helyett külön felhasználót használj.",
+    host: "IP-cím vagy domain",
+    port: "SSH-port",
+    username: "Felhasználónév",
+    authMethod: "Belépés módja",
+    password: "Jelszó",
+    privateKey: "Privát SSH-kulcs",
+    connect: "Csatlakozás",
+    connecting: "Csatlakozás folyamatban…",
+    disconnect: "Leválasztás",
+    errorInvalid: "Ellenőrizd a címet, a portot, a felhasználónevet és a jelszót vagy kulcsot.",
+    errorKey: "A kulcs érvénytelen. Illeszd be a teljes privát kulcsot, jelmondat nélkül.",
+    errorUnreachable: "A szerver nem válaszol. Ellenőrizd a címet és a portot, és hogy a tűzfal engedi-e az SSH-kapcsolatokat.",
+    errorAuth: "A szerver elutasította a felhasználónevet vagy a hitelesítő adatokat.",
+    errorRate: "Túl sok próbálkozás. Próbáld újra egy óra múlva.",
+    errorGeneric: "Valami hiba történt. Próbáld újra.",
+  },
 };
 
 export default copy;

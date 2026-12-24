@@ -1,5 +1,7 @@
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { TERMINAL_TOOL_DEFINITIONS, buildTerminalContext } from "@/lib/agents/terminal-tools";
+import { VPS_EXEC_TOOL, buildVpsContext, executeVpsCommand } from "@/lib/agents/vps-tools";
+import { getVps } from "@/lib/vps/store";
 import {
   SUBAGENT_TOOL_DEFINITIONS,
   buildSubagentContext,
@@ -181,6 +183,8 @@ export async function POST(req: Request) {
       subagents,
       // Sandbox della conversazione (chat web): `{ conversationId }`.
       sandbox,
+      // La pagina mostra per intero i comandi da approvare (tool `vps_exec`).
+      vps,
       // Questa richiesta È un sotto-agente: niente spawn, gruppi di tool ammessi.
       subagent,
       toolsAllowed,
@@ -309,6 +313,10 @@ export async function POST(req: Request) {
       }).allowed;
       sandboxOn = videoOn && !terminalOn;
     }
+
+    // VPS collegata dall'utente: solo dove la pagina mostra il comando da approvare.
+    const vpsAsked = vps === true && !isDemoSurface && !isSubagent && userId !== "anonymous";
+    const vpsTarget = vpsAsked ? await getVps(userId).catch(() => null) : null;
 
     // Modello dal registry degli agenti quando è indicato un agente. I client
     // possono inviare un nome modello (es. dalla config di un agente). Se non
@@ -596,6 +604,7 @@ export async function POST(req: Request) {
         if (terminalContext) systemPrompt = `${systemPrompt}\n\n${terminalContext}`;
         const sandboxContext = buildSandboxContext(sandboxOn);
         if (sandboxContext) systemPrompt = `${systemPrompt}\n\n${sandboxContext}`;
+        if (vpsAsked) systemPrompt = `${systemPrompt}\n\n${buildVpsContext(vpsTarget)}`;
         const videoContext = buildVideoContext(videoOn);
         if (videoContext) systemPrompt = `${systemPrompt}\n\n${videoContext}`;
         const subagentContext = buildSubagentContext(subagentsOn);
@@ -692,6 +701,7 @@ export async function POST(req: Request) {
           if (sandboxOn) {
             chatTools.push(...Object.values(SANDBOX_TOOL_DEFINITIONS));
           }
+          if (vpsTarget) chatTools.push(VPS_EXEC_TOOL);
           if (videoOn) chatTools.push(...Object.values(VIDEO_TOOL_DEFINITIONS));
           if (askUserOn) chatTools.push(ASK_USER_TOOL);
 
@@ -797,6 +807,17 @@ export async function POST(req: Request) {
               needsConfirmation,
               execute: async (use) => {
                 const startedAt = Date.now();
+                if (vpsTarget && use.name === VPS_EXEC_TOOL.name) {
+                  // L'utente ha letto un solo comando: gli altri del batch non partono.
+                  if (use.id !== pending.u[pending.c].id) {
+                    return "Not executed: the user approves one command at a time. Call it again on its own.";
+                  }
+                  if (!isEphemeral) logAudit("tool_exec", { tool: use.name, surface: "chat" });
+                  return executeVpsCommand(vpsTarget, use.input, {
+                    timeoutMs: sandboxDeadline - Date.now() - 15_000,
+                    signal: req.signal,
+                  });
+                }
                 if (videoOn && isVideoTool(use.name)) return (await runVideo(use.name, use.input as Record<string, unknown>)).content;
                 const content = sandboxOn && isSandboxTool(use.name)
                   ? await runSandboxTool(use.name, use.input as Record<string, unknown>)

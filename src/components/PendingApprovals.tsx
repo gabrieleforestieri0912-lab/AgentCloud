@@ -43,6 +43,8 @@ export type InlineApproval = {
   detail?: string;
   /** Testo che partirà davvero (corpo dell'email), da leggere prima di approvare. */
   preview?: string;
+  /** Comando da eseguire: sempre visibile per intero, mai troncato. */
+  command?: string;
   onApprove: () => void;
   onReject: () => void;
 };
@@ -171,6 +173,11 @@ export default function PendingApprovals({ variant, locale, inline = null }: Pro
                 : getToolLabel(inline.toolName, locale)}
             </p>
             {inline.detail && <p className="truncate text-[11px] text-[var(--ink-faint)]">{inline.detail}</p>}
+            {inline.command !== undefined && (
+              <pre dir="ltr" className="mt-1 whitespace-pre-wrap break-all rounded-lg border border-line-hair p-2 font-mono text-[11px] leading-5 text-[var(--ink)]">
+                {inline.command}
+              </pre>
+            )}
             {inline.preview && (
               <details className="mt-1">
                 <summary className="cursor-pointer text-[11px] font-semibold text-[var(--ink-muted)]">{copy.previewLabel}</summary>

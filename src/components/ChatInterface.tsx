@@ -3664,6 +3664,7 @@ export default function ChatInterface({
  subagents: isAuthenticated,
  // Sandbox della conversazione: sul desktop il server la usa solo per i video.
  sandbox: isAuthenticated ? { conversationId: convId } : undefined,
+ vps: isAuthenticated,
  localMcpTools: localMcpTools?.length ? localMcpTools : undefined,
  projectInstructions: projectInstructions || undefined,
  webSearch: webSearchEnabled,
@@ -4659,6 +4660,8 @@ export default function ChatInterface({
  : typeof pendingApproval.toolInput?.body === "string"
  ? pendingApproval.toolInput.body
  : undefined,
+ command:
+ pendingApproval.toolName === "vps_exec" ? String(pendingApproval.toolInput?.command ?? "") : undefined,
  onApprove: () => void approvePending(),
  onReject: denyPending,
  }

@@ -17,6 +17,28 @@ const copy: ConnectionsCopy = {
   statusDisconnected: "应用已断开连接。",
   statusPending: "已收到授权：凭据正在传送。请稍后刷新。",
   statusError: "连接未成功。",
+  vps: {
+    title: "您的服务器 (VPS)",
+    subtitle: "您有 VPS 吗，例如 Aruba 的？连接后，助手即可在聊天中操作它。每条命令都要经您批准才会运行。",
+    connectedTo: "已连接到 {server}",
+    fingerprint: "服务器指纹",
+    notice: "凭据经过加密，绝不会返回浏览器。如有可能，请使用专用用户而不是 root。",
+    host: "IP 地址或域名",
+    port: "SSH 端口",
+    username: "用户名",
+    authMethod: "登录方式",
+    password: "密码",
+    privateKey: "SSH 私钥",
+    connect: "连接",
+    connecting: "正在连接…",
+    disconnect: "断开连接",
+    errorInvalid: "请检查地址、端口、用户名以及密码或密钥。",
+    errorKey: "密钥无效。请粘贴完整的私钥，且不带密码短语。",
+    errorUnreachable: "服务器没有响应。请检查地址和端口，并确认防火墙允许 SSH 连接。",
+    errorAuth: "服务器拒绝了用户名或凭据。",
+    errorRate: "尝试次数过多。请一小时后再试。",
+    errorGeneric: "出了点问题。请重试。",
+  },
 };
 
 export default copy;

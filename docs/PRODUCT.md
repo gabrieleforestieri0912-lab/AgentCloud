@@ -613,6 +613,15 @@ senza `AGENT_SANDBOX=on`.
 
 ---
 
+### 4.7 VPS del cliente
+
+Da Connessioni l'utente collega un suo server (IP o dominio, porta, utente,
+password o chiave SSH). L'assistente della chat web ci lavora con `vps_exec`
+(`src/lib/agents/vps-tools.ts`, SSH in `src/lib/vps`): un comando per volta,
+sempre dopo l'approvazione, massimo 2 minuti. Una VPS per account, con ogni piano.
+Credenziali cifrate in `tenant_integrations`, impronta del server verificata a
+ogni collegamento, solo indirizzi pubblici.
+
 ## 5. Notifiche
 
 Il sistema riusa la campanella con polling di 30 secondi, badge, pannello, API di

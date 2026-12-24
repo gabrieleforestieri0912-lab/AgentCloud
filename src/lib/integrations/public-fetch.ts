@@ -13,7 +13,7 @@ const MAX_REDIRECTS = 3;
  * si collega. Risolvere prima e poi chiamare `fetch` lascia il tempo al nome
  * di cambiare indirizzo fra le due (DNS rebinding).
  */
-const publicLookup: LookupFunction = (hostname, options, callback) => {
+export const publicLookup: LookupFunction = (hostname, options, callback) => {
   dnsLookup(hostname, { ...options, all: true }, (error, addresses) => {
     if (error) return callback(error, "");
     if (!addresses.length || addresses.some((a) => isBlockedIp(a.address))) {

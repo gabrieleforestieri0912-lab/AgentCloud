@@ -18,6 +18,28 @@ const copy: ConnectionsCopy = {
   statusDisconnected: "アプリの接続を解除しました。",
   statusPending: "承認を受け付けました。まもなく認証情報が届きます。少し待ってから再読み込みしてください。",
   statusError: "接続を完了できませんでした。",
+  vps: {
+    title: "お使いのサーバー (VPS)",
+    subtitle: "Aruba などの VPS をお持ちですか？接続すると、アシスタントがチャットから作業します。コマンドはすべて、実行前にあなたが承認します。",
+    connectedTo: "{server} に接続済み",
+    fingerprint: "サーバーのフィンガープリント",
+    notice: "認証情報は暗号化され、ブラウザに戻ることはありません。可能であれば root ではなく専用ユーザーを使ってください。",
+    host: "IP アドレスまたはドメイン",
+    port: "SSH ポート",
+    username: "ユーザー名",
+    authMethod: "ログイン方法",
+    password: "パスワード",
+    privateKey: "SSH 秘密鍵",
+    connect: "接続",
+    connecting: "接続中…",
+    disconnect: "接続を解除",
+    errorInvalid: "アドレス、ポート、ユーザー名、パスワードまたは鍵を確認してください。",
+    errorKey: "鍵が無効です。パスフレーズなしの秘密鍵全体を貼り付けてください。",
+    errorUnreachable: "サーバーが応答しません。アドレスとポート、ファイアウォールが SSH 接続を許可しているかを確認してください。",
+    errorAuth: "サーバーがユーザー名または認証情報を拒否しました。",
+    errorRate: "試行回数が多すぎます。1 時間後にもう一度お試しください。",
+    errorGeneric: "問題が発生しました。もう一度お試しください。",
+  },
 };
 
 export default copy;

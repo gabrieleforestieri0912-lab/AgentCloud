@@ -44,6 +44,7 @@
     "recharts": "^3.10.1",
     "resend": "^6.12.4",
     "simple-icons": "^16.28.0",
+    "ssh2": "^2.0.0",
     "stripe": "^22.3.0",
     "unpdf": "^3.1.0",
     "zod": "^4.6.7"
@@ -53,6 +54,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ssh2": "^1.15.6",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "playwright": "^1.66.1",

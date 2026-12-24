@@ -18,6 +18,28 @@ const copy: ConnectionsCopy = {
   statusDisconnected: "Aplikácia je odpojená.",
   statusPending: "Schválenie prijaté: prístupové údaje sú na ceste. O chvíľu obnov stránku.",
   statusError: "Pripojenie sa nepodarilo.",
+  vps: {
+    title: "Váš server (VPS)",
+    subtitle: "Máte VPS, napríklad v Arube? Pripojte ho a asistent na ňom bude pracovať priamo z chatu. Každý príkaz pred spustením schválite.",
+    connectedTo: "Pripojené k {server}",
+    fingerprint: "Odtlačok servera",
+    notice: "Prihlasovacie údaje sú zašifrované a nikdy sa nevracajú do prehliadača. Ak môžete, použite namiesto root samostatného používateľa.",
+    host: "IP adresa alebo doména",
+    port: "Port SSH",
+    username: "Používateľ",
+    authMethod: "Prihlásenie pomocou",
+    password: "Heslo",
+    privateKey: "Súkromný kľúč SSH",
+    connect: "Pripojiť",
+    connecting: "Pripája sa…",
+    disconnect: "Odpojiť",
+    errorInvalid: "Skontrolujte adresu, port, používateľa a heslo alebo kľúč.",
+    errorKey: "Kľúč nie je platný. Vložte celý súkromný kľúč bez prístupovej frázy.",
+    errorUnreachable: "Server neodpovedá. Skontrolujte adresu a port a či firewall povoľuje pripojenia SSH.",
+    errorAuth: "Server odmietol používateľa alebo prihlasovacie údaje.",
+    errorRate: "Príliš veľa pokusov. Skúste to znova o hodinu.",
+    errorGeneric: "Niečo sa pokazilo. Skúste to znova.",
+  },
 };
 
 export default copy;

@@ -18,6 +18,28 @@ const copy: ConnectionsCopy = {
   statusDisconnected: "Aplicație deconectată.",
   statusPending: "Aprobare primită: datele de acces sunt pe drum. Reîncarcă pagina peste câteva momente.",
   statusError: "Conectarea nu a reușit.",
+  vps: {
+    title: "Serverul tău (VPS)",
+    subtitle: "Ai un VPS, de exemplu la Aruba? Conectează-l și asistentul lucrează pe el direct din chat. Tu aprobi fiecare comandă înainte să ruleze.",
+    connectedTo: "Conectat la {server}",
+    fingerprint: "Amprenta serverului",
+    notice: "Datele de acces sunt criptate și nu se întorc niciodată în browser. Dacă poți, folosește un utilizator dedicat în loc de root.",
+    host: "Adresă IP sau domeniu",
+    port: "Port SSH",
+    username: "Utilizator",
+    authMethod: "Autentificare cu",
+    password: "Parolă",
+    privateKey: "Cheie SSH privată",
+    connect: "Conectează",
+    connecting: "Se conectează…",
+    disconnect: "Deconectează",
+    errorInvalid: "Verifică adresa, portul, utilizatorul și parola sau cheia.",
+    errorKey: "Cheia nu este validă. Lipește cheia privată completă, fără frază de acces.",
+    errorUnreachable: "Serverul nu răspunde. Verifică adresa și portul și dacă firewallul acceptă conexiuni SSH.",
+    errorAuth: "Serverul a respins utilizatorul sau datele de acces.",
+    errorRate: "Prea multe încercări. Încearcă din nou peste o oră.",
+    errorGeneric: "Ceva nu a mers. Încearcă din nou.",
+  },
 };
 
 export default copy;

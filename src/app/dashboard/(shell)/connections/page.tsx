@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import DashboardShell from "@/components/DashboardShell";
 import IntegrationsGrid from "@/components/IntegrationsGrid";
 import ConnectAppsPanel from "@/components/ConnectAppsPanel";
+import VpsPanel from "@/components/VpsPanel";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSessionUser } from "@/lib/supabase/server";
@@ -93,6 +94,8 @@ export default async function ConnectionsPage({
             .replace("{total}", String(total))
         : copy.progressAll;
 
+  const vps = rows.find((r) => r.provider === "vps" && r.status === "connected");
+
   // Esito di un flusso di connessione: le integrazioni native tornano con
   // `integration`, i server MCP con `app`.
   const statusSubject = sp.integration ?? sp.app;
@@ -129,6 +132,12 @@ export default async function ConnectionsPage({
               >
                 {copy.jumpMcp}
                 {servers.length > 0 ? ` · ${servers.length}` : ""}
+              </a>
+              <a
+                href="#vps"
+                className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 font-semibold"
+              >
+                {copy.vps.title}
               </a>
             </nav>
           </header>
@@ -180,6 +189,18 @@ export default async function ConnectionsPage({
             </h2>
             <p className="mb-6 mt-1 text-sm text-[var(--ink-muted)]">{copy.mcpSubtitle}</p>
             <ConnectAppsPanel servers={servers} locale={locale} />
+          </section>
+
+          <section id="vps" aria-labelledby="vps-title" className="mt-16 scroll-mt-24 border-t border-line-hair pt-12">
+            <h2 id="vps-title" className="text-xl font-bold tracking-tight text-[var(--ink)]">
+              {copy.vps.title}
+            </h2>
+            <p className="mb-6 mt-1 max-w-2xl text-sm text-[var(--ink-muted)]">{copy.vps.subtitle}</p>
+            <VpsPanel
+              copy={copy.vps}
+              server={vps?.external_account_id ?? null}
+              fingerprint={typeof vps?.metadata?.fingerprint === "string" ? vps.metadata.fingerprint : null}
+            />
           </section>
         </div>
       </section>

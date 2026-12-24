@@ -5,6 +5,7 @@
  * - Profilo Supabase Auth
  * - Connessioni Shopify
  * - Connessioni Google
+ * - Altre integrazioni e credenziali della VPS
  * - Abbonamenti e agenti
  * - Token API, chiavi API, preferenze e siti pubblicati
  * - Sandbox della chat (macchine e file su Vercel Sandbox)
@@ -45,6 +46,9 @@ export async function POST() {
 
     // 2. Elimina connessioni Google
     await admin.from("google_connections").delete().eq("user_id", userId);
+
+    // 2b. Elimina le integrazioni con le loro credenziali (compresa la VPS)
+    await admin.from("tenant_integrations").delete().eq("tenant_id", userId);
 
     // 3. Elimina abbonamenti/agenti utente
     await admin.from("user_agents").delete().eq("user_id", userId);

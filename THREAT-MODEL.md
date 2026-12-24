@@ -97,6 +97,7 @@ None stated yet. The owners add the report classes that they close as not action
   - I15 Tools with side effects default to approval in background runs. Enforced: `src/lib/agents/autonomy.ts` `defaultLevelForTool`.
   - I16 Outbound requests through this helper refuse private addresses at connection time. Enforced: `src/lib/integrations/public-fetch.ts` `publicFetch`.
   - I17 A customer-supplied store address is https, on port 443, and not internal. Enforced: `src/lib/integrations/safe-url.ts` `normalizeTenantUrl`, `assertPublicHost`.
+  - I16b Commands on a customer's own server run one at a time, each after an approval that shows the full command; the server key is pinned and private addresses are refused. Enforced: `src/app/api/chat/route.ts` `vps_exec`; `src/lib/vps/ssh.ts` `runOnVps`.
 - sinks: third-party APIs with the customer's token, outgoing mail and messages, HTTP requests
 
 ### S4 Cloud sandbox

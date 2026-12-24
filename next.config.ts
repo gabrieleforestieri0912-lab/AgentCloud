@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     "/api/chat": ["./src/lib/video/kit/**/*"],
     "/api/agent/run": ["./src/lib/video/kit/**/*"],
   },
+  // Ha un modulo nativo facoltativo che il bundler non sa includere.
+  serverExternalPackages: ["ssh2"],
   // Adozione sicura dei default durante gli upgrade guidati di Next.js
   // (impostato dal flusso `next upgrade --agent=security`).
   experimental: {

@@ -58,6 +58,8 @@ const CONFIRMATION_TOOLS = new Set<string>([
   "github_repo_write_file",
   "github_repo_create_branch",
   "github_repo_create_pull_request",
+  // Server del cliente: ogni comando si legge e si approva.
+  "vps_exec",
 ]);
 
 export function toolRequiresConfirmation(name: string): boolean {

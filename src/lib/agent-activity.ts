@@ -174,6 +174,7 @@ const TOOL_META: Record<string, ToolMeta> = {
   video_render: { labelIt: "Creazione del video", labelEn: "Rendering the video", impact: "write" },
   // Terminale e sotto-agenti dello spazio di lavoro.
   terminal_exec: { labelIt: "Comando nel terminale", labelEn: "Running a command", impact: "write" },
+  vps_exec: { labelIt: "Comando sul tuo server", labelEn: "Command on your server", impact: "high" },
   terminal_read_output: { labelIt: "Lettura del terminale", labelEn: "Reading the terminal", impact: "read" },
   spawn_subagent: { labelIt: "Avvio di un subagente", labelEn: "Starting a sub-agent", impact: "read" },
   subagent_wait: { labelIt: "Attesa dei subagenti", labelEn: "Waiting for sub-agents", impact: "read" },

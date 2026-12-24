@@ -18,6 +18,28 @@ const copy: ConnectionsCopy = {
   statusDisconnected: "Aplikacja odłączona.",
   statusPending: "Zgoda otrzymana: dane dostępowe są w drodze. Odśwież za chwilę.",
   statusError: "Nie udało się nawiązać połączenia.",
+  vps: {
+    title: "Twój serwer (VPS)",
+    subtitle: "Masz VPS, na przykład w Aruba? Połącz go, a asystent będzie na nim pracować prosto z czatu. Każde polecenie zatwierdzasz przed uruchomieniem.",
+    connectedTo: "Połączono z {server}",
+    fingerprint: "Odcisk klucza serwera",
+    notice: "Dane dostępowe są szyfrowane i nigdy nie wracają do przeglądarki. Jeśli możesz, użyj osobnego użytkownika zamiast root.",
+    host: "Adres IP lub domena",
+    port: "Port SSH",
+    username: "Nazwa użytkownika",
+    authMethod: "Logowanie za pomocą",
+    password: "Hasło",
+    privateKey: "Prywatny klucz SSH",
+    connect: "Połącz",
+    connecting: "Łączenie…",
+    disconnect: "Rozłącz",
+    errorInvalid: "Sprawdź adres, port, nazwę użytkownika oraz hasło lub klucz.",
+    errorKey: "Klucz jest nieprawidłowy. Wklej cały klucz prywatny, bez hasła klucza.",
+    errorUnreachable: "Serwer nie odpowiada. Sprawdź adres i port oraz czy zapora zezwala na połączenia SSH.",
+    errorAuth: "Serwer odrzucił nazwę użytkownika lub dane dostępowe.",
+    errorRate: "Zbyt wiele prób. Spróbuj ponownie za godzinę.",
+    errorGeneric: "Coś poszło nie tak. Spróbuj ponownie.",
+  },
 };
 
 export default copy;
