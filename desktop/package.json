@@ -1,6 +1,6 @@
 {
   "name": "agentcloud-desktop",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "AgentCloud Desktop — chat con gli agenti AI dal tuo computer",
   "main": "out/main/index.js",
   "author": "AgentCloud Team <support@agentcloud.agency>",
