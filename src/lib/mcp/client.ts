@@ -314,8 +314,10 @@ export async function connectMcp(target: McpTarget): Promise<ConnectResult> {
   };
 }
 
-/** Un 401/403 del server MCP. */
-function isUnauthorized(e: unknown): boolean {
+/** Un 401/403 del server MCP. L'SDK mette lo status in `code`, non nel testo. */
+export function isUnauthorized(e: unknown): boolean {
+  const code = (e as { code?: unknown } | null)?.code;
+  if (code === 401 || code === 403) return true;
   const message = e instanceof Error ? e.message : String(e);
   return /\b(401|403)\b/.test(message) || /unauthorized|forbidden/i.test(message);
 }

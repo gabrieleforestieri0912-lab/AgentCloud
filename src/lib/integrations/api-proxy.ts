@@ -2796,6 +2796,12 @@ export async function wooApiProxy(
     });
   };
 
+  // Prodotti e clienti non dicono la valuta: è un'impostazione del negozio.
+  const storeCurrency = async () => {
+    const res = await get("/data/currencies/current");
+    return (res.ok && (res.json as { code?: string } | undefined)?.code) || "(store currency)";
+  };
+
   if (action === "listProducts") {
     const q: Record<string, string> = {
       per_page: String(limit),
@@ -2804,22 +2810,25 @@ export async function wooApiProxy(
       order: "desc",
     };
     if (params.search) q.search = params.search;
-    const res = await get("/products", q);
+    const [res, currency] = await Promise.all([get("/products", q), storeCurrency()]);
     if (!res.ok) return { ok: false, error: res.error! };
     const items = (res.json as unknown[] | undefined) ?? [];
     if (items.length === 0) return { ok: true, data: "No WooCommerce products found." };
     return {
       ok: true,
-      data: items.map((p) => formatProduct(fromWooProduct(p as never))).join("\n"),
+      data: items.map((p) => formatProduct(fromWooProduct(p as never, currency))).join("\n"),
     };
   }
 
   if (action === "getProduct") {
     const id = (params.productId ?? "").trim();
     if (!id) return { ok: false, error: "woo_get_product requires productId." };
-    const res = await get(`/products/${encodeURIComponent(id)}`);
+    const [res, currency] = await Promise.all([
+      get(`/products/${encodeURIComponent(id)}`),
+      storeCurrency(),
+    ]);
     if (!res.ok) return { ok: false, error: res.error! };
-    return { ok: true, data: formatProduct(fromWooProduct(res.json as never)) };
+    return { ok: true, data: formatProduct(fromWooProduct(res.json as never, currency)) };
   }
 
   if (action === "listOrders") {
@@ -2874,7 +2883,7 @@ export async function wooApiProxy(
       `- ${[first, last].filter(Boolean).join(" ") || "(senza nome)"}`,
       raw.email ? `  email: ${raw.email}` : "",
       raw.username ? `  username: ${raw.username}` : "",
-      spend !== null && spend > 0 ? `  totale speso: ${spend.toFixed(2)} ${(raw.currency as string) || "EUR"}` : "",
+      spend !== null && spend > 0 ? `  totale speso: ${spend.toFixed(2)} ${await storeCurrency()}` : "",
       raw.date_created ? `  cliente dal: ${raw.date_created}` : "",
       raw.id ? `  id: ${raw.id}` : "",
     ]

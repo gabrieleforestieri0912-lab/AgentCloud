@@ -125,7 +125,7 @@ type WooProduct = {
   date_modified?: string;
 };
 
-export function fromWooProduct(p: WooProduct, currency = "EUR"): NormalizedProduct {
+export function fromWooProduct(p: WooProduct, currency: string): NormalizedProduct {
   const sale = parseAmount(p.sale_price);
   const regular = parseAmount(p.regular_price);
   const plain = parseAmount(p.price);
