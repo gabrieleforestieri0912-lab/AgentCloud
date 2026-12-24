@@ -22,3 +22,8 @@ vanno portate su `main` e pushate, non lasciate su un branch. Prima del push:
 typecheck, lint, test e build verdi. Se il lavoro richiede script SQL su
 Supabase, nuove variabili d'ambiente o attiva invii verso utenti reali (email,
 notifiche), dillo all'utente prima del push: il deploy è immediato.
+
+Il sito in produzione sta sul team Vercel `vertex-782b`: le variabili
+d'ambiente si leggono e si salvano lì. Se il connettore Vercel mostra un altro
+team (`vertex-9` ha un progetto omonimo che non serve il dominio), fermati e
+chiedi all'utente di ricollegarlo.

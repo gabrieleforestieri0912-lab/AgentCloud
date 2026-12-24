@@ -41,12 +41,9 @@ stripCartMarkers,
 stripDisconnectedMarkers,
 type LocalMessage
 } from "./chat-model";
-import AvatarImg from "@/components/AvatarImg";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 
 export type MessageListProps = {
- accountAvatarUrl: string | null;
- accountTooltip: string | null;
  activeId: string | null;
  agentForMessage: (msg: LocalMessage) => Agent | null;
  copiedMsgId: string | null;
@@ -79,8 +76,6 @@ export type MessageListProps = {
 };
 
 export default function MessageList({
- accountAvatarUrl,
- accountTooltip,
  activeId,
  agentForMessage,
  copiedMsgId,
@@ -428,35 +423,6 @@ export default function MessageList({
  </p>
  )}
  </div>
- {msg.role === "user" && (
- <div
- // Stessa geometria dell'avatar dell'assistente: centro
- // allineato alla prima riga della bolla (py-2.5 + ~21px).
- className="relative mt-1.5 order-2 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg chip"
- title={accountTooltip ?? undefined}
- aria-label={accountTooltip ?? undefined}
- >
- {/* Fallback iniziale: icona persona, resta visibile se l'avatar non carica. */}
- <svg
- width="14"
- height="14"
- viewBox="0 0 24 24"
- fill="none"
- stroke="currentColor"
- strokeWidth="2"
- strokeLinecap="round"
- strokeLinejoin="round"
- className="text-[var(--ink)]"
- aria-hidden="true"
- >
- <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
- <circle cx="12" cy="7" r="4" />
- </svg>
- {accountAvatarUrl && (
- <AvatarImg src={accountAvatarUrl} className="absolute inset-0 h-full w-full object-cover" />
- )}
- </div>
- )}
  </div>
  );
  })

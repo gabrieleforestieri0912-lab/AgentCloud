@@ -43,12 +43,6 @@ function identityFromSession(session: Session | null): Omit<AccountSession, "rea
   };
 }
 
-/** Etichetta del tooltip dell'avatar: nome e email quando entrambi presenti. */
-export function accountTooltipLabel(name: string | null, email: string | null): string | null {
-  if (name && email) return `${name} · ${email}`;
-  return name || email || null;
-}
-
 export function useAccountSession(): AccountSession {
   const [state, setState] = useState<AccountSession>({
     avatarUrl: null,

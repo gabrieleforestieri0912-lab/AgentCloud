@@ -113,10 +113,10 @@ export default function BusinessSwitcher() {
         <span
           aria-hidden="true"
           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${
-            active ? "bg-brand-500 text-white" : "surface-tint text-[var(--ink-muted)]"
+            active ? "bg-brand-500 text-white" : "text-[var(--ink-muted)]"
           }`}
         >
-          {active ? businessInitials(active.name) : <Plus size={14} />}
+          {active ? businessInitials(active.name) : <Plus size={16} />}
         </span>
         <span className="truncate text-sm font-bold tracking-tight max-sm:hidden text-[var(--ink)]">
           {active ? active.name : t.add}

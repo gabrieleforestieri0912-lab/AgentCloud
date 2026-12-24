@@ -205,8 +205,13 @@ function ShellFrame({ children, email }: ShellProps) {
  subtitle={email}
  searchItems={groups.flat().map((i) => ({ href: i.href, label: i.label }))}
  />
- {/* Spazio in fondo: il contenuto scorre sotto il dock senza restarne coperto. */}
- <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none pb-28 lg:pb-32">
+ {/* Il contenuto scorre sotto header e dock: il velo ha lo stesso sfondo
+ della pagina e sfuma, così in alto non si vede uno stacco netto. */}
+ <div
+ aria-hidden="true"
+ className="pointer-events-none absolute inset-0 z-content [background:inherit] [mask-image:linear-gradient(to_bottom,black_1.25rem,transparent_5rem)]"
+ />
+ <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none -mt-14 pt-14 pb-28 lg:pb-32">
  {children}
  </div>
  <Dock groups={groups} label={ds.navDashboard} onboard="dashboard-nav" />

@@ -37,7 +37,6 @@ import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { artifactCreateFor } from "@/lib/i18n/artifact-create";
 import { type CodeCommentPayload } from "./MarkdownText";
-import AccountMenu from "@/components/AccountMenu";
 import SettingsDialog from "@/components/SettingsDialog";
 import { useKeyboardViewport } from "@/hooks/useKeyboardViewport";
 import ChatOnboarding from "./ChatOnboarding";
@@ -4058,7 +4057,7 @@ export default function ChatInterface({
  <div className="relative flex flex-1 flex-col min-w-0 overflow-hidden">
  {/* Header trasparente sopra i messaggi: titolo + agente a sinistra;
  a destra le azioni della chat (ghost, impostazioni, condivisione,
- carrello, notifiche, dashboard) e l'avatar account.
+ dashboard). Il menu account sta solo nella sidebar.
  Un solo header in chat: AppHeader (pill carrello/notifiche/avatar)
  qui era sovrapposta a questa riga — copriva il pill Dashboard e
  duplicava il carrello — quindi non viene renderizzata più.
@@ -4190,19 +4189,6 @@ export default function ChatInterface({
  <LayoutDashboard size={13} strokeWidth={2.25} />
  <span className="hidden sm:inline">{dict.navbar.dashboardLabel}</span>
  </Link>
- {/* Avatar account: in chat l'Accesso/Impostazioni/Lingua stanno
- qui (l'AppHeader che li portava non è più renderizzata);
- posizione top-right, stato non controllato — indipendente dal
- menu account della sidebar. */}
- <AccountMenu
- email={accountEmail}
- avatarUrl={accountAvatarUrl}
- labelBase={accountLabelBase}
- tooltip={accountTooltip}
- position="top-right"
- compactAvatar
- onOpenSettings={() => setSettingsOpen(true)}
- />
  </div>
  </div>
  <div className="flex flex-1 min-h-0 overflow-hidden relative">
@@ -4494,8 +4480,6 @@ export default function ChatInterface({
  {(
 <MessageList
   canInstallApps={canInstallApps}
-  accountAvatarUrl={accountAvatarUrl}
-  accountTooltip={accountTooltip}
   activeId={activeId}
   agentForMessage={agentForMessage}
   copiedMsgId={copiedMsgId}

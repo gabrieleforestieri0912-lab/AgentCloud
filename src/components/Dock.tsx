@@ -4,12 +4,14 @@
  * Dock di navigazione in basso, alla maniera del Dock del Mac: icone a
  * piastrella colorata che si ingrandiscono avvicinando il puntatore.
  * L'ingrandimento c'è solo con un mouse vero; con "riduci movimento" segue
- * il puntatore senza l'effetto molla. Sotto lg le prime quattro voci restano
+ * il puntatore senza l'effetto molla. Usa solo transform, calcolati dalle
+ * posizioni a riposo (vedi lib/dock-layout.ts): le icone non si ridispongono
+ * a ogni movimento del mouse. Sotto lg le prime quattro voci restano
  * nella barra e "Menu" apre la griglia con tutte: una fila da scorrere
  * nascondeva più di metà delle sezioni.
  * Con la tastiera l'icona a fuoco si ingrandisce come al passaggio del mouse.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -20,6 +22,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { LayoutGrid, X, type LucideIcon } from "lucide-react";
+import { DOCK_BASE as BASE, dockLayout, type DockSlot } from "@/lib/dock-layout";
 import { useLanguage } from "./LanguageProvider";
 
 export type DockItem = {
@@ -35,12 +38,8 @@ export type DockItem = {
   onboard?: string;
 };
 
-const BASE = 48;
-const PEAK = 78;
 /** Voci sempre visibili nella barra sotto lg; le altre stanno in "Menu". */
 const BAR_ITEMS = 4;
-/** Distanza dal puntatore (px) entro cui le icone vicine crescono. */
-const REACH = 150;
 
 function useFinePointer() {
   const [fine, setFine] = useState(false);
@@ -63,17 +62,13 @@ export default function Dock({
   label: string;
   onboard?: string;
 }) {
-  const pointerX = useMotionValue(Infinity);
-  const reduce = useReducedMotion();
-  const fine = useFinePointer();
-  const magnify = fine;
   const { dict } = useLanguage();
   const [open, setOpen] = useState(false);
   const all = groups.flat();
   const bar = all.slice(0, BAR_ITEMS);
   const hidden = all.slice(BAR_ITEMS);
   const hiddenBadge = hidden.reduce((sum, item) => sum + (item.badge ?? 0), 0);
-  const cell = { pointerX, magnify: false, instant: true, onNavigate: () => setOpen(false) };
+  const closeMenu = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
@@ -103,7 +98,7 @@ export default function Dock({
           >
             {all.map((item) => (
               <li key={item.href} className="flex min-w-0 justify-center">
-                <DockIcon item={item} {...cell} />
+                <DockIcon item={item} onNavigate={closeMenu} />
               </li>
             ))}
           </ul>
@@ -112,7 +107,7 @@ export default function Dock({
       <ul className="pointer-events-auto relative grid w-full max-w-md grid-cols-5 rounded-[22px] border border-line surface-glass-80 px-1 pb-1.5 pt-2 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] backdrop-blur-2xl lg:hidden">
         {bar.map((item) => (
           <li key={item.href} className="flex min-w-0 justify-center">
-            <DockIcon item={item} {...cell} />
+            <DockIcon item={item} onNavigate={closeMenu} />
           </li>
         ))}
         <li className="flex min-w-0 justify-center">
@@ -135,25 +130,94 @@ export default function Dock({
           </button>
         </li>
       </ul>
-      <ul
-        onMouseMove={(e) => magnify && pointerX.set(e.clientX)}
-        onMouseLeave={() => pointerX.set(Infinity)}
-        className="dock-bar pointer-events-auto relative hidden h-[84px] max-w-full items-end gap-1.5 rounded-[22px] border border-line surface-glass-80 px-2.5 pb-2 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] backdrop-blur-2xl lg:flex"
-      >
-        {groups.map((group, g) => (
+      <DesktopDock groups={groups} />
+    </nav>
+  );
+}
+
+const POINTER_SPRING = { stiffness: 900, damping: 60, mass: 0.6 };
+const AMOUNT_SPRING = { stiffness: 320, damping: 32, mass: 0.7 };
+
+function DesktopDock({ groups }: { groups: DockItem[][] }) {
+  const reduce = useReducedMotion();
+  const magnify = useFinePointer();
+  const barRef = useRef<HTMLUListElement>(null);
+  const slots = useRef<DockSlot[]>([]);
+  const barLeft = useRef(0);
+  const pointer = useSpring(0, POINTER_SPRING);
+  /** Da 0 (a riposo) a 1 (ingrandimento pieno): entrata e uscita morbide. */
+  const amount = useSpring(0, AMOUNT_SPRING);
+  const layout = useTransform([pointer, amount], ([x, a]: number[]) => dockLayout(slots.current, x, a));
+  const left = useTransform(layout, (l) => -l.growLeft);
+  const right = useTransform(layout, (l) => -l.growRight);
+
+  /** Le posizioni a riposo si leggono una volta, quando il puntatore entra. */
+  const measure = () => {
+    const bar = barRef.current;
+    if (!bar) return;
+    barLeft.current = bar.getBoundingClientRect().left + bar.clientLeft;
+    slots.current = Array.from(bar.querySelectorAll<HTMLElement>("[data-dock-slot]"), (el) => ({
+      left: el.offsetLeft,
+      width: el.offsetWidth,
+    }));
+  };
+  const show = (x: number) => {
+    // Da fermo si parte già dal punto giusto, senza attraversare la barra.
+    if (reduce || amount.get() < 0.01) pointer.jump(x);
+    else pointer.set(x);
+    if (reduce) amount.jump(1);
+    else amount.set(1);
+  };
+  const hide = () => (reduce ? amount.jump(0) : amount.set(0));
+  const focusIn = (e: FocusEvent<HTMLElement>) => {
+    if (!magnify || !e.target.matches(":focus-visible")) return;
+    measure();
+    const index = Array.from(e.currentTarget.querySelectorAll("a")).findIndex((link) => link.contains(e.target));
+    const slot = slots.current[index];
+    if (slot) show(slot.left + slot.width / 2);
+  };
+
+  return (
+    <ul
+      ref={barRef}
+      onMouseEnter={measure}
+      onMouseMove={(e) => magnify && show(e.clientX - barLeft.current)}
+      onMouseLeave={hide}
+      onFocus={focusIn}
+      onBlur={hide}
+      className="pointer-events-auto relative hidden h-[84px] max-w-full items-end gap-1.5 px-2.5 pb-2 lg:flex"
+    >
+      <motion.li
+        aria-hidden
+        role="presentation"
+        style={{ left, right }}
+        className="absolute inset-y-0 rounded-[22px] border border-line surface-glass-80 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] backdrop-blur-2xl"
+      />
+      {groups.map((group, g) => {
+        const first = groups.slice(0, g).flat().length;
+        return (
           <li key={g} className="flex items-end gap-1.5">
-            {g > 0 && <span aria-hidden className="mx-1 mb-[26px] h-10 w-px self-end bg-[var(--line,rgba(127,127,127,0.25))]" />}
+            {g > 0 && <DockDivider layout={layout} index={first} />}
             <ul className="flex items-end gap-1.5">
-              {group.map((item) => (
-                <li key={item.href} className="flex">
-                  <DockIcon item={item} pointerX={pointerX} magnify={magnify} instant={!!reduce} />
+              {group.map((item, i) => (
+                <li key={item.href} data-dock-slot className="flex">
+                  <DockIcon item={item} layout={layout} index={first + i} />
                 </li>
               ))}
             </ul>
           </li>
-        ))}
-      </ul>
-    </nav>
+        );
+      })}
+    </ul>
+  );
+}
+
+type DockMotion = MotionValue<ReturnType<typeof dockLayout>>;
+
+function DockDivider({ layout, index }: { layout: DockMotion; index: number }) {
+  const x = useTransform(layout, (l) => l.icons[index]?.before ?? 0);
+  return (
+    <motion.span aria-hidden style={{ x }} className="relative mx-1 mb-[26px] h-10 w-px self-end bg-[var(--line,rgba(127,127,127,0.25))]" />
   );
 }
 
@@ -180,74 +244,52 @@ function DockLabel({ active, children }: { active?: boolean; children: ReactNode
 
 function DockIcon({
   item,
-  pointerX,
-  magnify,
-  instant,
+  layout,
+  index = 0,
   onNavigate,
 }: {
   item: DockItem;
-  pointerX: MotionValue<number>;
-  magnify: boolean;
-  /** Senza molla: la dimensione segue il puntatore e basta. */
-  instant: boolean;
+  /** Solo nella barra desktop: senza, l'icona resta ferma. */
+  layout?: DockMotion;
+  index?: number;
   onNavigate?: () => void;
 }) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const distance = useTransform(pointerX, (x) => {
-    const box = ref.current?.getBoundingClientRect();
-    if (!box || !Number.isFinite(x)) return Infinity;
-    return x - (box.left + box.width / 2);
-  });
-  const target = useTransform(distance, [-REACH, 0, REACH], [BASE, PEAK, BASE], { clamp: true });
-  const spring = useSpring(target, { mass: 0.1, stiffness: 190, damping: 14 });
-  const live = instant ? target : spring;
-  const glyph = useTransform(live, (s) => Math.round(s * 0.5));
-  const size = magnify ? live : BASE;
-
-  const focusIn = () => {
-    if (!magnify || !ref.current) return;
-    const box = ref.current.getBoundingClientRect();
-    pointerX.set(box.left + box.width / 2);
-  };
-
+  const still = useMotionValue(dockLayout([], 0, 0));
+  const x = useTransform(layout ?? still, (l) => l.icons[index]?.shift ?? 0);
+  const scale = useTransform(layout ?? still, (l) => l.icons[index]?.scale ?? 1);
   const Icon = item.icon;
 
   return (
-    <Link
-      ref={ref}
-      href={item.href}
-      aria-current={item.active ? "page" : undefined}
-      aria-label={item.badge ? `${item.label} (${item.badge})` : item.label}
-      data-onboard={item.onboard}
-      onClick={onNavigate}
-      onFocus={focusIn}
-      onBlur={() => pointerX.set(Infinity)}
-      className="dock-item group relative flex min-w-0 max-w-full flex-col items-center rounded-2xl outline-none max-lg:focus-visible:ring-2 max-lg:focus-visible:ring-brand-400"
-    >
-      <motion.span
-        style={{
-          width: size,
-          height: size,
-          ["--dock-face-top" as string]: item.tint[0],
-          ["--dock-face-bottom" as string]: item.tint[1],
-        }}
-        className="dock-tile relative flex items-center justify-center rounded-[26%]"
+    <motion.span style={{ x }} className="relative flex min-w-0 max-w-full">
+      <Link
+        href={item.href}
+        aria-current={item.active ? "page" : undefined}
+        aria-label={item.badge ? `${item.label} (${item.badge})` : item.label}
+        data-onboard={item.onboard}
+        onClick={onNavigate}
+        className="dock-item group relative flex min-w-0 max-w-full flex-col items-center rounded-2xl outline-none max-lg:focus-visible:ring-2 max-lg:focus-visible:ring-brand-400"
       >
-        {Icon ? (
-          <motion.span style={{ width: magnify ? glyph : 24, height: magnify ? glyph : 24 }} className="flex items-center justify-center">
-            <Icon className="dock-glyph h-full w-full" strokeWidth={2.25} aria-hidden />
-          </motion.span>
-        ) : (
-          item.art
-        )}
-        <DockBadge count={item.badge} />
-      </motion.span>
-      <DockLabel active={item.active}>{item.label}</DockLabel>
-      {/* Il punto sotto l'icona indica la sezione aperta, come le app attive del Mac. */}
-      <span
-        aria-hidden
-        className={`absolute -bottom-1.5 hidden h-1 w-1 rounded-full bg-[var(--ink)] lg:block ${item.active ? "opacity-70" : "opacity-0"}`}
-      />
-    </Link>
+        <motion.span style={{ scale, transformOrigin: "50% 100%" }} className="block">
+          <span
+            style={{
+              width: BASE,
+              height: BASE,
+              ["--dock-face-top" as string]: item.tint[0],
+              ["--dock-face-bottom" as string]: item.tint[1],
+            }}
+            className="dock-tile relative flex items-center justify-center rounded-[26%]"
+          >
+            {Icon ? <Icon className="dock-glyph h-6 w-6" strokeWidth={2.25} aria-hidden /> : item.art}
+            <DockBadge count={item.badge} />
+          </span>
+        </motion.span>
+        <DockLabel active={item.active}>{item.label}</DockLabel>
+        {/* Il punto sotto l'icona indica la sezione aperta, come le app attive del Mac. */}
+        <span
+          aria-hidden
+          className={`absolute -bottom-1.5 hidden h-1 w-1 rounded-full bg-[var(--ink)] lg:block ${item.active ? "opacity-70" : "opacity-0"}`}
+        />
+      </Link>
+    </motion.span>
   );
 }

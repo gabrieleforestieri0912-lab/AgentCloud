@@ -18,7 +18,7 @@ import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import MarkdownText from "./MarkdownText";
 import DemoLimitModal from "./DemoLimitModal";
-import { useAccountSession, accountTooltipLabel } from "@/lib/use-account-session";
+import { useAccountSession } from "@/lib/use-account-session";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
 import {
  AttachmentChips,
@@ -75,15 +75,8 @@ export default function HeroSection() {
  );
  const [messages, setMessages] = useState<HeroMessage[]>([]);
  const [isTyping, setIsTyping] = useState(false);
- // Sessione/avatar dell'account: gli ospiti possono scrivere nell'input, ma
- // l'invio apre il popup di accesso; l'avatar compare nei messaggi utente.
- const {
- name: accountName,
- email: accountEmail,
- isAuthed,
- } = useAccountSession();
- // Tooltip dell'avatar nei messaggi utente: nome e email quando disponibili.
- const accountTooltip = accountTooltipLabel(accountName, accountEmail);
+ // Gli ospiti possono scrivere nell'input, ma l'invio apre il popup di accesso.
+ const { isAuthed } = useAccountSession();
  const [showLimitModal, setShowLimitModal] = useState(false);
  const [showAuthModal, setShowAuthModal] = useState(false);
  const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -694,30 +687,6 @@ export default function HeroSection() {
  </>
  )}
  </div>
- {msg.role === "user" && (
- <div
- className="relative w-7 h-7 rounded-full chip flex items-center justify-center shrink-0 overflow-hidden"
- title={accountTooltip ?? undefined}
- aria-label={accountTooltip ?? undefined}
- >
- {/* Fallback iniziale: icona persona, resta visibile se l'avatar non carica. */}
- <svg
- width="14"
- height="14"
- viewBox="0 0 24 24"
- fill="none"
- stroke="currentColor"
- strokeWidth="2"
- strokeLinecap="round"
- strokeLinejoin="round"
- className="text-[var(--ink-quiet)]"
- aria-hidden="true"
- >
- <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
- <circle cx="12" cy="7" r="4" />
- </svg>
- </div>
- )}
  </div>
  ))}
 
