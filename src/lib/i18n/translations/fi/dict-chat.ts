@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Kirjoita pyyntösi: agentti vastaa saman tien, oikeilla tiedoilla.",
     placeholder: "Pyydä agenttia luomaan tehtävä, joka...",
     send: "Lähetä viesti",
-    disclaimer: "Ilmainen demo. Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia.",
+    disclaimer: "Ilmainen demo. Luo tili ja kokeile kaikkea 7 päivää, korttia ei tarvita.",
   },
   apiErrors: {
     unauthorized: "Ei käyttöoikeutta",
@@ -44,9 +44,9 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed: "AI-palveluun ei saatu yhteyttä. Yritä myöhemmin uudelleen.",
     internalServerError: "Palvelimen sisäinen virhe",
     freeLimitReached:
-      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Luo ilmainen tili ja jatka avustajan käyttöä: 50 krediittiä päivässä, korttia ei tarvita.",
+      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Luo ilmainen tili ja aloita 7 päivän kokeilu kaikilla ominaisuuksilla, korttia ei tarvita.",
     freePlanLimitReached: "Olet käyttänyt Free-paketin tämän päivän krediitit ({limit}). Saat uudet huomenna; jos haluat jatkaa heti, valitse paketti.",
-    trialEnded: "Tämä agentti ei sisälly Free-pakettiin. Free-paketissa voit jatkaa viestittelyä avustajan kanssa, {limit} krediittiä päivässä. Muiden agenttien käyttöön tarvitset maksullisen paketin.",
+    trialEnded: "Pro-paketin ilmainen kokeilusi on päättynyt. Free-paketissa voit jatkaa viestittelyä avustajan kanssa, {limit} krediittiä päivässä. Muiden agenttien käyttöön tarvitset maksullisen paketin.",
     trialCreditsUsed: "Olet käyttänyt kaikki ilmaisen kokeilun krediitit. Free-paketissa voit jatkaa viestittelyä avustajan kanssa, {limit} krediittiä päivässä. Muiden agenttien käyttöön tarvitset maksullisen paketin.",
   },
   chat: {

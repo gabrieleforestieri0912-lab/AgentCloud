@@ -3,13 +3,12 @@
  * non ha un abbonamento (/api/chat, /api/agent/run, /api/v1/run e il
  * contatore della UI in /api/agent/limit).
  *
- * UTENTI CON ACCOUNT → chi si è registrato prima di TRIAL_CLOSED_DATE ha
- * prima la prova (vedi trial.ts): tutti gli agenti, un
+ * UTENTI CON ACCOUNT → prima la prova (vedi trial.ts): tutti gli agenti, un
  * tetto di crediti (1 credito = 1 messaggio) contato sulle `agent_runs`
  * dall'inizio della prova. Gli inviti validi (/signup?ref=…) aggiungono
  * messaggi alla prova, non la allungano.
  *
- * Senza prova, o finita (per tempo o per crediti) → piano Free, senza scadenza:
+ * Finita la prova (per tempo o per crediti) → piano Free, senza scadenza:
  * solo l'assistente, con FREE_CREDITS_PER_DAY crediti al giorno (a token, come
  * nei piani a pagamento) e reset a mezzanotte UTC. Nessun limite di messaggi. Per gli altri agenti serve un piano.
  *

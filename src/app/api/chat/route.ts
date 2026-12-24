@@ -245,7 +245,7 @@ export async function POST(req: Request) {
     // per il token GitHub del tenant e per la conferma dei tool che scrivono.
     const sessionUser = await getSessionUser();
     const userId = sessionUser?.id ?? "anonymous";
-    // L'agente usa il browser solo con il piano Pro o Max (o da admin).
+    // L'agente usa il browser solo con il piano Pro o Max, in prova o da admin.
     const browserAsked = !isDemoSurface && browser === true;
     const browserOn =
       browserAsked && sessionUser !== null && ((await resolveIsAdmin(sessionUser)) || (await hasProPlan(sessionUser.id)));

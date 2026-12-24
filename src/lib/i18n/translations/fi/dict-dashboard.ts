@@ -554,7 +554,7 @@ const part: DeepPartial<Dictionary> = {
     signInToSend:
       "Kirjaudu sisään, niin voit lähettää kysymyksesi ja jatkaa täydessä keskustelussa kaikkien agenttiesi kanssa.",
     demoLimitDesc:
-      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Kirjaudu sisään tai luo tili, niin voit jatkaa täydessä keskustelussa: keskustelusi odottaa siellä. Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia.",
+      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Kirjaudu sisään tai luo tili, niin voit jatkaa täydessä keskustelussa: keskustelusi odottaa siellä, ja tililläsi alkaa 7 päivän ilmainen kokeilu.",
     signIn: "Kirjaudu sisään",
     createAccount: "Luo tili",
     continueAsGuest: "Jatka vieraana",
@@ -562,17 +562,17 @@ const part: DeepPartial<Dictionary> = {
     messagesLeft: "Viestejä jäljellä: {n}",
     redirectNote: "Kirjautumisen jälkeen siirryt sivulle /chat, ja keskustelusi on tallessa.",
     usedFreeMessages:
-      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Kirjaudu sisään tai luo tili, niin voit jatkaa täydessä keskustelussa: keskustelusi odottaa siellä. Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia.",
+      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä. Kirjaudu sisään tai luo tili, niin voit jatkaa täydessä keskustelussa: keskustelusi odottaa siellä, ja tililläsi alkaa 7 päivän ilmainen kokeilu.",
   },
   paywallModal: {
     title: "Ilmaisraja on täynnä",
     description:
-      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä, mukaan lukien viestit agentille {agent}. Luo ilmainen tili ja jatka avustajan käyttöä: 50 krediittiä päivässä, korttia ei tarvita.",
+      "Olet käyttänyt tämän päivän 5 ilmaista demoviestiä, mukaan lukien viestit agentille {agent}. Luo ilmainen tili ja kokeile kaikkia ominaisuuksia 7 päivää tai valitse paketti.",
     subscribe: "Tilaa nyt",
     viewPlans: "Näytä paketit",
     remaining: "Tämän päivän demoviestejä käytetty: {count}/5",
     limitReached: "Ilmaisraja on täynnä",
-    trialEndedTitle: "Tämä agentti vaatii paketin",
+    trialEndedTitle: "Ilmainen kokeilusi on päättynyt",
     trialEndedDescription: "Free-paketissa voit jatkaa avustajan käyttöä päivittäisen viestirajan puitteissa. Valitse paketti, niin voit viestitellä agentin {agent} ja muiden agenttien kanssa.",
     trialCreditsTitle: "Kokeilun krediitit on käytetty",
     choosePlan: "Valitse paketti",
@@ -597,7 +597,7 @@ const part: DeepPartial<Dictionary> = {
   },
   apiKeys: {
     title: "API-avaimet projekteillesi",
-    desc: "Integroi agenttisi ulkoisiin sivustoihin ja sovelluksiin: POST /api/v1/run. Koodissa määrität aina mallin (slug): aktiivisella tilauksella käytetään paketin kiintiötä, ja agentin on sisällyttävä pakettiisi. Voit rajata kunkin avaimen yhteen malliin ja mitätöidä sen milloin tahansa.",
+    desc: "Integroi agenttisi ulkoisiin sivustoihin ja sovelluksiin: POST /api/v1/run. Koodissa määrität aina mallin (slug): aktiivisella tilauksella käytetään paketin kiintiötä, ilman tilausta 7 päivän ilmaista kokeiluasi (samat krediitit kuin keskustelussa). Voit rajata kunkin avaimen yhteen malliin ja mitätöidä sen milloin tahansa.",
     namePlaceholder: "Avaimen nimi (esim. Markkinointisivusto, CRM)",
     scopeLabel: "Malli (agentti)",
     scopeAll: "Kaikki omat mallit",

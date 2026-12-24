@@ -218,7 +218,7 @@ const it = {
     returnCta: "Torna dove eri",
     secondaryCta: "Vai alla dashboard",
     starterPrompt: "La prima richiesta che invieremo per te (la puoi modificare in chat):",
-    starterAutoSend: "Usa i crediti del tuo account.",
+    starterAutoSend: "Usa 1 credito della tua prova gratuita.",
     starterPrompts: {
       "sales-finance": "Aiutami a mettere in ordine preventivi e fatture: dimmi cosa ti serve sapere della mia attività e proponimi come automatizzarli.",
       customers: "Raccogli le domande che i miei clienti fanno più spesso e prepara una risposta pronta per ognuna.",
@@ -237,7 +237,7 @@ const it = {
     starterPain: (pain: string) =>
       `Questo lavoro mi ruba più tempo di tutti: "${pain}". Proponimi come automatizzarlo con gli agenti, passo per passo.`,
     starterStarting: "Sto avviando la mia attività: aiutami a fare la lista delle cose da organizzare e dimmi quali puoi gestire tu.",
-    trialNote: "Il piano Free include l'assistente, con 50 crediti al giorno e senza carta.",
+    trialNote: "La prova gratuita dura 7 giorni: 1.000 crediti e tutte le funzioni, senza carta. 1 credito = 1 messaggio a un agente.",
   },
   defaultAgentPicker: {
     label: "Agente predefinito per le nuove chat",
@@ -472,7 +472,7 @@ const en: OnboardingCopy = {
     returnCta: "Back to where you were",
     secondaryCta: "Go to the dashboard",
     starterPrompt: "The first request we'll send for you (you can edit it in the chat):",
-    starterAutoSend: "Uses the credits in your account.",
+    starterAutoSend: "Uses 1 credit from your free trial.",
     starterPrompts: {
       "sales-finance": "Help me get quotes and invoices in order: ask me what you need to know about my business and suggest how to automate them.",
       customers: "Collect the questions my customers ask most often and draft a ready answer for each one.",
@@ -491,7 +491,7 @@ const en: OnboardingCopy = {
     starterPain: (pain: string) =>
       `This task eats more of my time than any other: "${pain}". Suggest how to automate it with agents, step by step.`,
     starterStarting: "I'm starting my business: help me list everything I need to set up and tell me which parts you can handle.",
-    trialNote: "The Free plan includes the assistant, with 50 credits a day and no card needed.",
+    trialNote: "Your free trial lasts 7 days: 1,000 credits and every feature, no card needed. 1 credit = 1 message to an agent.",
   },
   defaultAgentPicker: {
     label: "Default agent for new chats",

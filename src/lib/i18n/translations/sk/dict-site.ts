@@ -5,7 +5,7 @@ const part: DeepPartial<Dictionary> = {
   navbar: {
     menuFooter: {
       marketplaceText: "AI agenti pripravení pracovať pre tvoju firmu.",
-      solutionsText: "Správny plán pre tvoj tím.",
+      solutionsText: "Správny plán pre tvoj tím, s bezplatnou skúškou.",
       solutionsCta: "Pozrieť plány",
       integrationsText: "Pripoj nástroje, ktoré už používaš, bez písania kódu.",
     },
@@ -52,7 +52,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Agent pracuje za teba",
-        desc: "Napíš do chatu a agent koná: odpovie zákazníkom, pripraví cenové ponuky, dohodne termíny, pošle e-maily.",
+        desc: "Napíš do chatu a agent koná: odpovie zákazníkom, pripraví cenové ponuky, dohodne termíny, pošle e-maily. Vyskúšaj ho 7 dní zadarmo so všetkými funkciami.",
       },
       {
         title: "Maj všetko na jednom mieste",
@@ -81,7 +81,7 @@ const part: DeepPartial<Dictionary> = {
         desc: "{count} agentov v {cats} kategóriách. Nastavenie so sprievodcom, jasné ceny.",
         details: [
           "Katalóg s cenami a príkladmi použitia pre každého agenta",
-          "Asistent zadarmo, bez karty",
+          "7-dňová bezplatná skúška, bez karty",
           "Mesačné predplatné, zrušíš kedykoľvek",
         ],
         cta: "Prezrieť agentov",
@@ -422,7 +422,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "Opíš, čo chceš automatizovať",
     placeholder: "Požiadaj agenta, aby odpovedal na dnešné e-maily zákazníkov…",
     send: "Odoslať",
-    note: "Asistent zadarmo, bez karty.",
+    note: "7 dní zadarmo, bez karty.",
     browse: "Prezrieť agentov",
   },
   faq: {
@@ -443,7 +443,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "Ako fungujú kredity?",
-        a: "Plán Free obsahuje asistenta s 50 kreditmi denne, bez karty. Platené plány (Basic, Pro, Max) zahŕňajú mesačný balík kreditov. Keď sa minú, môžeš prejsť na vyšší plán.",
+        a: "7-dňová bezplatná skúška obsahuje 1 000 kreditov (1 kredit = 1 správa agentovi) a všetky funkcie. Platené plány (Basic, Pro, Max) zahŕňajú mesačný balík kreditov. Keď sa minú, môžeš prejsť na vyšší plán.",
       },
       {
         q: "Ako zruším predplatné a požiadam o vrátenie peňazí?",
@@ -632,7 +632,7 @@ const part: DeepPartial<Dictionary> = {
     customBadge: "Agenti na mieru",
     customTitle: "Tvoj pracovný postup je jedinečný. Tvoj agent tiež.",
     customSub:
-      "Opíš nám svoj nápad za 2 minúty.",
+      "Opíš nám svoj nápad za 2 minúty. Pripojíme tvoje nástroje a do 3 – 7 dní dodáme hotového agenta — žiadny kód, len výsledky.",
     customB1Title: "Návrh na mieru",
     customB1Desc: "Prejdeme tvoj proces a navrhneme agenta, ktorý hovorí jazykom tvojej firmy.",
     customB2Title: "Skutočné integrácie",
@@ -942,7 +942,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "Skutočný prepis",
     howItWorksLiveDesc: "takto vyzerá typická výmena aj s nástrojmi a časmi",
     interactiveDemo: "Interaktívne demo",
-    tryWithData: "Vyskúšaj ho so svojimi údajmi",
+    tryWithData: "Vyskúšaj ho so svojimi údajmi — 7 dní zadarmo, bez karty",
     whyThisAgent: "Prečo práve tento agent",
     whyBullets: [
       "Z chatu rovno k akcii (košík, rezervácia, e-mail) — bez formulárov.",
@@ -958,7 +958,7 @@ const part: DeepPartial<Dictionary> = {
     view: "Zobraziť agenta",
     tryFree: "Vyskúšať zadarmo",
     whatYouGet: "Čo získaš",
-    noCommitment: "Súčasť plánov",
+    noCommitment: "7 dní zadarmo",
     tagline: "Ideálne pre: {industry}, pripravené za {setup}",
   },
   securityStrip: {
@@ -972,7 +972,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "3 agenti na začiatok",
     subtitle:
-      "Spokojní zákazníci, nové leady, zachránený predaj. Agenti sú v cene plánu: v Basic si vyberieš ľubovoľných 3, v Pro a Max máš všetkých.",
+      "Spokojní zákazníci, nové leady, zachránený predaj. Agenti sú v cene plánu: v Basic si vyberieš ľubovoľných 3, v Pro a Max máš všetkých. Vyskúšaj ich 7 dní zadarmo, bez karty.",
     more: "Všetci agenti",
   },
   marketplaceCustom: {

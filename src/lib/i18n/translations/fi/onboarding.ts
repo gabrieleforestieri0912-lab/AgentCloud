@@ -188,7 +188,7 @@ const copy: OnboardingCopy = {
     returnCta: "Takaisin siihen, mihin jäit",
     secondaryCta: "Siirry hallintapaneeliin",
     starterPrompt: "Ensimmäinen pyyntö, jonka lähetämme puolestasi (voit muokata sitä keskustelussa):",
-    starterAutoSend: "Käyttää tilisi krediittejä.",
+    starterAutoSend: "Käyttää 1 krediitin ilmaisesta kokeilustasi.",
     starterPrompts: {
       "sales-finance": "Auta minua laittamaan tarjoukset ja laskut järjestykseen: kysy, mitä sinun pitää tietää yrityksestäni, ja ehdota, miten ne automatisoidaan.",
       customers: "Kerää asiakkaideni yleisimmät kysymykset ja luonnostele kuhunkin valmis vastaus.",
@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Tämä tehtävä vie aikaani enemmän kuin mikään muu: ”${pain}”. Ehdota vaihe vaiheelta, miten se automatisoidaan agenteilla.`,
     starterStarting: "Olen perustamassa yritystä: auta minua listaamaan kaikki, mitä pitää järjestää, ja kerro, mitkä osat voit hoitaa.",
-    trialNote: "Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia.",
+    trialNote: "Ilmainen kokeilusi kestää 7 päivää: 1 000 krediittiä ja kaikki ominaisuudet, korttia ei tarvita. 1 krediitti = 1 viesti agentille.",
   },
   defaultAgentPicker: {
     label: "Uusien keskustelujen oletusagentti",

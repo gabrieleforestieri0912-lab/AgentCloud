@@ -8,7 +8,7 @@ const de: Dictionary = {
       "Schreib deine Anfrage: der Agent antwortet sofort, mit echten Daten.",
     placeholder: "Bitte den Agenten, eine Aufgabe zu erstellen, die...",
     send: "Nachricht senden",
-    disclaimer: "Kostenlose Demo. Der Free-Plan enthält den Assistenten mit 50 Credits pro Tag, ohne Karte.",
+    disclaimer: "Kostenlose Demo. Mit einem Konto bekommst du 7 Tage volle Testphase, ohne Karte.",
   },
   common: {
     comingSoon: "Demnächst",
@@ -77,9 +77,9 @@ const de: Dictionary = {
     aiConnectionFailed:
       "KI-Backend nicht erreichbar. Bitte versuche es später erneut.",
     internalServerError: "Interner Serverfehler",
-    freeLimitReached: "Du hast die 5 kostenlosen Demo-Nachrichten von heute verbraucht. Erstelle ein kostenloses Konto, um den Assistenten weiter zu nutzen: 50 Credits pro Tag, ohne Karte.",
+    freeLimitReached: "Du hast die 5 kostenlosen Demo-Nachrichten von heute verbraucht. Erstelle ein kostenloses Konto, um die 7-tägige Testphase mit allen Funktionen zu starten – ohne Karte.",
     freePlanLimitReached: "Du hast die {limit} Credits des Free-Plans für heute verbraucht. Morgen sind sie wieder da; um sofort weiterzumachen, wähle einen Plan.",
-    trialEnded: "Dieser Agent ist nicht im Free-Plan enthalten. Im Free-Plan kannst du dem Assistenten weiter schreiben, {limit} Credits pro Tag. Für die anderen Agenten wähle einen Plan.",
+    trialEnded: "Deine kostenlose Pro-Testphase ist beendet. Im Free-Plan kannst du dem Assistenten weiter schreiben, {limit} Credits pro Tag. Für die anderen Agenten wähle einen Plan.",
     trialCreditsUsed: "Du hast alle Credits deiner kostenlosen Testphase verbraucht. Im Free-Plan kannst du dem Assistenten weiter schreiben, {limit} Credits pro Tag. Für die anderen Agenten wähle einen Plan.",
   },
 
@@ -133,7 +133,7 @@ const de: Dictionary = {
     companyLabel: "Unternehmen",
     menuFooter: {
       marketplaceText: "KI-Agenten, die für dein Unternehmen arbeiten.",
-      solutionsText: "Der passende Plan für dein Team.",
+      solutionsText: "Der passende Plan für dein Team, inklusive kostenloser Testphase.",
       solutionsCta: "Pläne ansehen",
       integrationsText: "Verbinde die Tools, die du schon nutzt, ganz ohne Code.",
     },
@@ -251,6 +251,8 @@ const de: Dictionary = {
     badge: "{count} einsatzbereite Agenten • {n} Integrationen",
     demoRemaining: "{remaining} / {limit} Gratis-Nachrichten heute übrig",
     demoLimitReached: "Du hast die Gratis-Nachrichten von heute genutzt — melde dich an, um fortzufahren",
+    freeTrialNote: "7 Tage kostenlos testen — alles inklusive, ohne Karte",
+    freeTrialCaption: "Keine Karte nötig • 7 Tage Vollzugriff • jederzeit kündbar",
     shopifyH1: "KI-Agenten für deinen Shopify-Store: Support, Bestellungen und abgebrochene Warenkörbe.",
     shopifySubtitle: "Verbinde Shopify in 2 Klicks. Deine Agenten antworten Kunden, verfolgen Bestellungen und retten Warenkörbe – du gibst frei, was zählt.",
     ctaStartFree: "Kostenlos starten",
@@ -277,7 +279,7 @@ howItWorks: {
       },
       {
         title: "Der Agent arbeitet für dich",
-        desc: "Frag im Chat und der Agent führt aus: Kunden antworten, Angebote vorbereiten, Termine buchen, E-Mails senden.",
+        desc: "Frag im Chat und der Agent führt aus: Kunden antworten, Angebote vorbereiten, Termine buchen, E-Mails senden. Teste ihn 7 Tage gratis, mit allen Funktionen.",
       },
       {
         title: "Alles an einem Ort verwalten",
@@ -308,7 +310,7 @@ howItWorks: {
         desc: "{count} Agenten in {cats} Kategorien. Geführte Einrichtung, klare Preise.",
         details: [
           "Katalog mit Preisen und Use Cases pro Agent",
-          "Assistent kostenlos, ohne Karte",
+          "7 Tage kostenlos testen, ohne Karte",
           "Monatliches Abo, jederzeit kündbar",
         ],
         cta: "Agenten entdecken",
@@ -673,7 +675,7 @@ viewAllLink: "Alle ansehen →",
     inputLabel: "Beschreibe, was du automatisieren willst",
     placeholder: "Bitte einen Agenten, die Kunden-E-Mails von heute zu beantworten…",
     send: "Senden",
-    note: "Assistent kostenlos, ohne Karte.",
+    note: "7 Tage kostenlos, ohne Karte.",
     browse: "Agenten ansehen",
   },
 
@@ -696,7 +698,7 @@ viewAllLink: "Alle ansehen →",
       },
       {
         q: "Wie funktionieren Credits?",
-        a: "Der Free-Plan enthält den Assistenten mit 50 Credits pro Tag, ohne Karte. Bezahlte Pläne (Basic, Pro, Max) enthalten ein monatliches Credit-Kontingent; sind sie aufgebraucht, kannst du jederzeit upgraden.",
+        a: "Die 7-tägige Testphase enthält 1.000 Credits (1 Credit = 1 Nachricht an einen Agenten) und alle Funktionen. Bezahlte Pläne (Basic, Pro, Max) enthalten ein monatliches Credit-Kontingent; sind sie aufgebraucht, kannst du jederzeit upgraden.",
       },
       {
         q: "Wie kann ich kündigen und eine Erstattung anfordern?",
@@ -1290,7 +1292,7 @@ chat: {
     realTranscript: "Echtes Transkript",
     howItWorksLiveDesc: "hier ist ein typischer Ablauf mit Tools und Zeiten",
     interactiveDemo: "Interaktive Demo",
-    tryWithData: "Mit deinen Daten testen",
+    tryWithData: "Mit deinen Daten testen — 7 Tage gratis, ohne Karte",
     whyThisAgent: "Warum dieser Agent",
     whyBullets: [
       "Chat → direkte Aktion (Warenkorb, Termin, E-Mail) — ohne Formulare.",
@@ -1381,7 +1383,7 @@ chat: {
     view: "Agent ansehen",
     tryFree: "Kostenlos testen",
       whatYouGet: "Das bekommst du",
-      noCommitment: "In den Plänen enthalten",
+      noCommitment: "7 Tage gratis",
       tagline: "Ideal für {industry}, startklar in {setup}",
   },
 
@@ -2559,23 +2561,23 @@ chat: {
   demoLimitModal: {
     signInToContinue: "Anmelden um fortzufahren",
     signInToSend: "Melde dich an, um deine Frage zu senden und im vollständigen Chat mit allen deinen Agenten weiterzumachen.",
-    demoLimitDesc: "Du hast die 5 kostenlosen Demo-Nachrichten von heute verwendet. Melde dich an oder erstelle ein Konto, um im vollständigen Chat weiterzumachen: Dein Gespräch wartet dort. Der Free-Plan enthält den Assistenten mit 50 Credits pro Tag, ohne Karte.",
+    demoLimitDesc: "Du hast die 5 kostenlosen Demo-Nachrichten von heute verwendet. Melde dich an oder erstelle ein Konto, um im vollständigen Chat weiterzumachen: Dein Gespräch wartet dort, und mit dem Konto startet die 7-tägige Testphase.",
     signIn: "Anmelden",
     createAccount: "Konto erstellen",
     continueAsGuest: "Als Gast fortfahren",
     exploreDemo: "Demo ansehen",
     messagesLeft: "{n} Nachrichten übrig",
     redirectNote: "Nach der Anmeldung wirst du zu /chat mit deinem gespeicherten Gespräch weitergeleitet.",
-      usedFreeMessages: "Du hast die 5 kostenlosen Demo-Nachrichten von heute genutzt. Melde dich an oder erstelle ein Konto, um im vollständigen Chat weiterzumachen: Dein Gespräch wartet dort bereits. Der Free-Plan enthält den Assistenten mit 50 Credits pro Tag, ohne Karte.",
+      usedFreeMessages: "Du hast die 5 kostenlosen Demo-Nachrichten von heute genutzt. Melde dich an oder erstelle ein Konto, um im vollständigen Chat weiterzumachen: Dein Gespräch wartet dort bereits, und mit dem Konto startet die 7-tägige Testphase.",
   },
   paywallModal: {
     title: "Kostenloses Limit erreicht",
-    description: "Du hast die 5 kostenlosen Demo-Nachrichten von heute aufgebraucht, einschließlich derer mit {agent}. Erstelle ein kostenloses Konto, um den Assistenten weiter zu nutzen: 50 Credits pro Tag, ohne Karte.",
+    description: "Du hast die 5 kostenlosen Demo-Nachrichten von heute aufgebraucht, einschließlich derer mit {agent}. Erstelle ein kostenloses Konto für die 7-tägige Testphase mit allen Funktionen, oder wähle einen Plan.",
     subscribe: "Jetzt abonnieren",
     viewPlans: "Plane ansehen",
     remaining: "{count}/5 Demo-Nachrichten von heute verwendet",
     limitReached: "Kostenloses Limit erreicht",
-    trialEndedTitle: "Für diesen Agenten brauchst du einen Plan",
+    trialEndedTitle: "Deine Testphase ist beendet",
     trialEndedDescription: "Im Free-Plan kannst du den Assistenten weiter nutzen, mit einem Nachrichtenlimit pro Tag. Um {agent} und den anderen Agenten zu schreiben, wähle einen Plan.",
     trialCreditsTitle: "Test-Credits aufgebraucht",
     choosePlan: "Plan wählen",
@@ -2600,7 +2602,7 @@ chat: {
   },
   apiKeys: {
     title: "API-Keys für deine Projekte",
-    desc: "Binde deine Agenten per POST /api/v1/run in externe Seiten und Apps ein. Im Code gibst du immer das Modell (Slug) an: Mit aktivem Abo gilt die Plan-Quote, und der Agent muss im Plan enthalten sein. Jeder Key lässt sich auf ein Modell beschränken und jederzeit widerrufen.",
+    desc: "Binde deine Agenten per POST /api/v1/run in externe Seiten und Apps ein. Im Code gibst du immer das Modell (Slug) an: Mit aktivem Abo gilt die Plan-Quote, ohne Abo gilt die 7-tägige Testphase (dieselben Credits wie im Chat). Jeder Key lässt sich auf ein Modell beschränken und jederzeit widerrufen.",
     namePlaceholder: "Key-Name (z. B. Website, CRM)",
     scopeLabel: "Modell (Agent)",
     scopeAll: "Alle eigenen Modelle",
@@ -2903,7 +2905,7 @@ chat: {
   coreAgents: {
     title: "3 Agenten für den Start",
     subtitle:
-      "Betreute Kunden, neue Leads, zurückgewonnene Verkäufe. Die Agenten sind in deinem Plan enthalten: Basic umfasst 3 beliebige, Pro und Max alle.",
+      "Betreute Kunden, neue Leads, zurückgewonnene Verkäufe. Die Agenten sind in deinem Plan enthalten: Basic umfasst 3 beliebige, Pro und Max alle. Teste sie 7 Tage kostenlos, ohne Karte.",
     more: "Alle Agenten",
   },
   marketplaceCustom: {

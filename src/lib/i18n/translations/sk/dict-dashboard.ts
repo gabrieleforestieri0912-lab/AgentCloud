@@ -548,7 +548,7 @@ const part: DeepPartial<Dictionary> = {
     signInToContinue: "Prihlás sa a pokračuj",
     signInToSend: "Prihlás sa, odošli svoju otázku a pokračuj v plnom chate so všetkými svojimi agentmi.",
     demoLimitDesc:
-      "Dnešných 5 bezplatných demo správ sa minulo. Prihlás sa alebo si vytvor účet a pokračuj v plnom chate: konverzácia tam na teba bude čakať. Plán Free obsahuje asistenta s 50 kreditmi denne, bez karty.",
+      "Dnešných 5 bezplatných demo správ sa minulo. Prihlás sa alebo si vytvor účet a pokračuj v plnom chate: konverzácia tam na teba bude čakať a s účtom sa začne 7-dňová bezplatná skúška.",
     signIn: "Prihlásiť sa",
     createAccount: "Vytvoriť účet",
     continueAsGuest: "Pokračovať ako hosť",
@@ -556,17 +556,17 @@ const part: DeepPartial<Dictionary> = {
     messagesLeft: "Zostávajúce správy: {n}",
     redirectNote: "Po prihlásení ťa presmerujeme na /chat a konverzácia zostane uložená.",
     usedFreeMessages:
-      "Dnešných 5 bezplatných demo správ sa minulo. Prihlás sa alebo si vytvor účet a pokračuj v plnom chate: konverzácia tam na teba bude čakať. Plán Free obsahuje asistenta s 50 kreditmi denne, bez karty.",
+      "Dnešných 5 bezplatných demo správ sa minulo. Prihlás sa alebo si vytvor účet a pokračuj v plnom chate: konverzácia tam na teba bude čakať a s účtom sa začne 7-dňová bezplatná skúška.",
   },
   paywallModal: {
     title: "Bezplatný limit je vyčerpaný",
     description:
-      "Dnešných 5 bezplatných demo správ sa minulo vrátane tých pre agenta {agent}. Vytvor si bezplatný účet a používaj asistenta ďalej: 50 kreditov denne, bez karty.",
+      "Dnešných 5 bezplatných demo správ sa minulo vrátane tých pre agenta {agent}. Vytvor si bezplatný účet so 7-dňovou skúškou všetkých funkcií alebo si vyber plán.",
     subscribe: "Predplatiť teraz",
     viewPlans: "Zobraziť plány",
     remaining: "Dnes použité demo správy: {count}/5",
     limitReached: "Bezplatný limit je vyčerpaný",
-    trialEndedTitle: "Tento agent vyžaduje plán",
+    trialEndedTitle: "Tvoja bezplatná skúška sa skončila",
     trialEndedDescription: "V pláne Free môžeš ďalej používať asistenta s denným limitom správ. Ak chceš písať agentovi {agent} a ostatným agentom, vyber si plán.",
     trialCreditsTitle: "Skúšobné kredity sa minuli",
     choosePlan: "Vybrať plán",
@@ -591,7 +591,7 @@ const part: DeepPartial<Dictionary> = {
   },
   apiKeys: {
     title: "API kľúče pre tvoje projekty",
-    desc: "Zapoj svojich agentov do externých webov a aplikácií cez POST /api/v1/run. V kóde vždy uvedieš model (slug): s aktívnym predplatným platí kvóta plánu, a agent musí byť súčasťou plánu. Každý kľúč môžeš obmedziť na jeden model a kedykoľvek ho zrušiť.",
+    desc: "Zapoj svojich agentov do externých webov a aplikácií cez POST /api/v1/run. V kóde vždy uvedieš model (slug): s aktívnym predplatným platí kvóta plánu, bez neho 7-dňová bezplatná skúška (rovnaké kredity ako v chate). Každý kľúč môžeš obmedziť na jeden model a kedykoľvek ho zrušiť.",
     namePlaceholder: "Názov kľúča (napr. Marketingový web, CRM)",
     scopeLabel: "Model (agent)",
     scopeAll: "Všetky moje modely",

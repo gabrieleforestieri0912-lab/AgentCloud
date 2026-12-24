@@ -188,7 +188,7 @@ const copy: OnboardingCopy = {
     returnCta: "返回之前的页面",
     secondaryCta: "前往控制台",
     starterPrompt: "我们将为你发送的第一个请求（可以在聊天中编辑）：",
-    starterAutoSend: "使用你账户中的积分。",
+    starterAutoSend: "将使用免费试用中的 1 积分。",
     starterPrompts: {
       "sales-finance": "帮我理顺报价单和发票：先问我你需要了解的业务情况，再建议如何将它们自动化。",
       customers: "收集我的客户最常问的问题，并为每个问题起草一份现成的回答。",
@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `这项任务比其他任何事都更耗费我的时间：“${pain}”。请一步一步建议如何用智能体将它自动化。`,
     starterStarting: "我正在创业：帮我列出需要准备的所有事项，并告诉我哪些部分可以由你处理。",
-    trialNote: "Free 套餐包含助手，每天 50 积分，无需信用卡。",
+    trialNote: "免费试用为期 7 天：1,000 积分和全部功能，无需信用卡。1 积分 = 给智能体发送 1 条消息。",
   },
   defaultAgentPicker: {
     label: "新聊天的默认智能体",

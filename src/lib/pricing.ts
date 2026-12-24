@@ -47,7 +47,7 @@ export const PLANS: Plan[] = [
     annualDiscount: 0,
     ctaKey: "startFree",
     ctaHref: "/signup",
-    features: ["freeAssistant", "freeMessages", "noCardRequired", "communitySupport"],
+    features: ["trial7Days", "freeMessages", "allFeaturesIncluded", "freeAfterTrial"],
   },
   // Quattro righe per card, sempre nello stesso ordine; Pro e Max elencano
   // solo quello che aggiungono al piano sotto. Il dettaglio sta nel confronto.
@@ -102,7 +102,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "usage",
     descriptionKey: "usage",
     values: {
-      free: "freeDaily",
+      free: "trial7Days",
       basic: STARTER.credits,
       pro: GROWTH.credits,
       max: SCALE.credits,
@@ -114,7 +114,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "agents",
     descriptionKey: "agents",
     values: {
-      free: "assistantOnly",
+      free: "allCore",
       basic: STARTER.includedAgents,
       pro: "allCore",
       max: "allCore",
@@ -138,7 +138,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "email",
     descriptionKey: "email",
     values: {
-      free: FREE_TIER.channels.includes("Email"),
+      free: true,
       basic: STARTER.channels.includes("Email"),
       pro: GROWTH.channels.includes("Email"),
       max: SCALE.channels.includes("Email"),
@@ -150,7 +150,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "whatsapp",
     descriptionKey: "whatsapp",
     values: {
-      free: FREE_TIER.channels.includes("WhatsApp"),
+      free: true,
       basic: STARTER.channels.includes("WhatsApp"),
       pro: GROWTH.channels.includes("WhatsApp"),
       max: SCALE.channels.includes("WhatsApp"),
@@ -162,7 +162,7 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "instagram",
     descriptionKey: "instagram",
     values: {
-      free: FREE_TIER.channels.includes("Instagram"),
+      free: true,
       basic: STARTER.channels.includes("Instagram"),
       pro: GROWTH.channels.includes("Instagram"),
       max: SCALE.channels.includes("Instagram"),
@@ -192,10 +192,10 @@ export const COMPARISON: ComparisonRow[] = [
       max: SCALE.features.includes("Agenti autonomi + SLA"),
     },
   },
-  // Strumenti di lavoro: inclusi in ogni piano (le attività programmate richiedono un agente del piano).
+  // Strumenti di lavoro: inclusi in ogni piano (nel Free per tutta la prova).
   { id: "brain", group: "tools", labelKey: "brain", descriptionKey: "brain", values: ALL },
   { id: "approvals", group: "tools", labelKey: "approvals", descriptionKey: "approvals", values: ALL },
-  { id: "schedules", group: "tools", labelKey: "schedules", descriptionKey: "schedules", values: { ...ALL, free: false } },
+  { id: "schedules", group: "tools", labelKey: "schedules", descriptionKey: "schedules", values: ALL },
   { id: "connections", group: "tools", labelKey: "connections", descriptionKey: "connections", values: ALL },
   { id: "runs", group: "tools", labelKey: "runs", descriptionKey: "runs", values: ALL },
   {

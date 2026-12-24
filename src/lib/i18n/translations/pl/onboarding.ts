@@ -197,7 +197,7 @@ const copy: OnboardingCopy = {
     returnCta: "Wróć do poprzedniego miejsca",
     secondaryCta: "Przejdź do panelu",
     starterPrompt: "Pierwsza prośba, którą wyślemy za Ciebie (możesz ją edytować na czacie):",
-    starterAutoSend: "Zużywa kredyty z Twojego konta.",
+    starterAutoSend: "Zużywa 1 kredyt z bezpłatnego okresu próbnego.",
     starterPrompts: {
       "sales-finance": "Pomóż mi uporządkować wyceny i faktury: zapytaj, co musisz wiedzieć o mojej firmie, i zaproponuj, jak je zautomatyzować.",
       customers: "Zbierz pytania, które moi klienci zadają najczęściej, i przygotuj gotową odpowiedź na każde z nich.",
@@ -216,7 +216,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `To zadanie zabiera mi więcej czasu niż jakiekolwiek inne: „${pain}”. Zaproponuj krok po kroku, jak zautomatyzować je z pomocą agentów.`,
     starterStarting: "Zaczynam prowadzić firmę: pomóż mi wypisać wszystko, co muszę przygotować, i powiedz, czym możesz się zająć.",
-    trialNote: "Plan Free obejmuje asystenta z 50 kredytami dziennie, bez karty.",
+    trialNote: "Bezpłatny okres próbny trwa 7 dni: 1000 kredytów i wszystkie funkcje, bez karty. 1 kredyt = 1 wiadomość do agenta.",
   },
   defaultAgentPicker: {
     label: "Domyślny agent w nowych czatach",

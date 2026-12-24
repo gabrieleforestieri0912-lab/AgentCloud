@@ -33,7 +33,7 @@ export function sandboxAccess(i: SandboxAccessInput): SandboxAccess {
 /**
  * Abbonamento attivo: stato "active" e periodo non scaduto. Gli stati
  * `past_due`, `incomplete` e simili non danno accesso (la prova gratuita non
- * ha righe `user_agents`).
+ * ha righe `user_agents`: la valuta subscription.ts).
  */
 export function isActiveSubscriptionRow(
   row: { status: string; current_period_end: string | null },

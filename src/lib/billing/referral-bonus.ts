@@ -7,8 +7,7 @@
  * (/signup?ref=<codice>) aggiunge 100 messaggi ai crediti della prova gratuita
  * di chi l'ha invitata. I messaggi extra:
  *   - si sommano al tetto della prova e si consumano dopo i suoi crediti;
- *   - valgono solo durante la prova (chiusa ai nuovi iscritti, vedi trial.ts):
- *     il piano Free ha un limite fisso;
+ *   - valgono solo durante la prova: il piano Free ha un limite fisso;
  *   - valgono solo per utenti con account (gli ospiti non hanno un profilo).
  *
  * Dove si decide

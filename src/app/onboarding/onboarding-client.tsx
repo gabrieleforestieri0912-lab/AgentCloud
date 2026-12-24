@@ -64,8 +64,6 @@ type Props = {
   agents: AgentCandidate[];
   eligibleSlugs: string[];
   ownedSlugs: string[];
-  /** Senza abbonamento né prova: è incluso solo l'assistente. */
-  onFreePlan: boolean;
   initialName: string;
   googleHint: boolean;
   initialAnswers: OnboardingAnswers;
@@ -193,7 +191,6 @@ export default function OnboardingClient({
   agents,
   eligibleSlugs,
   ownedSlugs,
-  onFreePlan,
   initialName,
   googleHint,
   initialAnswers,
@@ -349,7 +346,7 @@ export default function OnboardingClient({
   );
 
   /** Con chi si apre la prima chat: scelta esplicita, poi il primo del piano. */
-  const firstAgentSlug = onFreePlan ? "" : returnToAgent || defaultAgent || plan.find((row) => row.agent)?.agent?.slug || "";
+  const firstAgentSlug = returnToAgent || defaultAgent || plan.find((row) => row.agent)?.agent?.slug || "";
   const firstAgentName = agents.find((a) => a.slug === firstAgentSlug)?.name ?? "";
   const prompt = starterPrompt(copy, answers);
 

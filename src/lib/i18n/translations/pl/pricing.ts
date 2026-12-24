@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Plan na każdy",
   titleB: "etap Twojego biznesu",
   subtitle:
-    "Zacznij bezpłatnie od asystenta i zmień plan, gdy będzie Ci to potrzebne. Bez karty, anulujesz w każdej chwili.",
+    "Zacznij bezpłatnie od pełnego 7-dniowego okresu próbnego i zmień plan, gdy będzie Ci to potrzebne. Bez karty, anulujesz w każdej chwili.",
   creditsExplanation:
     "1 kredyt = 1 wiadomość agenta (przykład: 1000 kredytów ≈ 1000 odpowiedzi dla klientów).",
   toggleMonthly: "Miesięcznie",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Asystent, codziennie za darmo.",
+    free: "Wypróbuj wszystko przez 7 dni, bez karty.",
     basic: "Zacznij z trzema agentami.",
     pro: "Wszyscy agenci, na każdym kanale.",
     max: "Dla prowadzących kilka sklepów.",
@@ -35,11 +35,12 @@ const copy: PricingCopy = {
     choosePlan: "Wybierz plan",
   },
   features: {
-    freeAssistant: "Asystent AI",
+    trial7Days: "7-dniowy okres próbny",
+    freeAfterTrial: "Potem asystent za darmo, 50 kredytów dziennie",
     allFeaturesIncluded: "Wszystkie funkcje",
     noCardRequired: "Bez karty",
     cancelAnytime: "Anulujesz w każdej chwili jednym kliknięciem",
-    freeMessages: "50 kredytów dziennie",
+    freeMessages: "1000 kredytów",
     agents1: "1 agent w cenie",
     webChat: "Kanał Web Chat",
     communitySupport: "Wsparcie społeczności",
@@ -77,7 +78,7 @@ const copy: PricingCopy = {
     billing: "Rozliczenia i wsparcie",
   },
   comparisonLabels: {
-    usage: "Kredyty w planie",
+    usage: "Kredyty próbne / miesięczne",
     brain: "Business Brain",
     approvals: "Zatwierdzenia",
     schedules: "Zaplanowane zadania",
@@ -96,7 +97,7 @@ const copy: PricingCopy = {
     support: "Wsparcie",
   },
   comparisonDescriptions: {
-    usage: "50 kredytów dziennie w planie Free; miesięczne kredyty w płatnych planach.",
+    usage: "Pełny 7-dniowy okres próbny w planie Free; miesięczne kredyty w płatnych planach.",
     agents: "Agenci dostępni w wybranej branży.",
     webChat: "Czat AgentCloud, który możesz osadzić na swojej stronie.",
     email: "Prowadź rozmowy przez e-mail.",
@@ -115,8 +116,7 @@ const copy: PricingCopy = {
     cancel: "Plan pozostaje aktywny do końca opłaconego okresu.",
   },
   comparisonValues: {
-    freeDaily: "50 kredytów dziennie",
-    assistantOnly: "Tylko asystent",
+    trial7Days: "1000 kredytów na 7 dni",
     allCore: "Wszyscy główni agenci",
     unlimited: "Bez limitu",
     community: "Społeczność",
@@ -133,12 +133,16 @@ const copy: PricingCopy = {
   compareAllLink: "Porównaj wszystkie plany",
   pageTitle: "Cennik",
   pageSubtitle:
-    "Zacznij bezpłatnie od asystenta i zmień plan, gdy będzie Ci to potrzebne. Na start nie potrzebujesz karty.",
+    "Wypróbuj wszystko bezpłatnie przez 7 dni, a potem wybierz potrzebne kredyty i kanały. Na start nie potrzebujesz karty.",
   faqTitle: "Najczęściej zadawane pytania",
   faq: [
     {
       q: "Czy mogę wypróbować AgentCloud bez karty kredytowej?",
-      a: "Tak. Plan Free obejmuje asystenta z 50 kredytami dziennie, bez karty. W każdej chwili możesz przejść na Basic, Pro lub Max.",
+      a: "Tak. Plan Free daje Ci pełny 7-dniowy okres próbny z 1000 kredytów i wszystkimi funkcjami, bez karty kredytowej. W każdej chwili możesz przejść na Basic, Pro lub Max.",
+    },
+    {
+      q: "Co się dzieje po zakończeniu okresu próbnego?",
+      a: "Twoje konto przechodzi na plan Free i pozostaje aktywne: czaty, dane i ustawienia są nadal dostępne, a do asystenta możesz dalej pisać, 50 kredytów dziennie. Aby korzystać z innych agentów, wybierz plan. Nie ma automatycznych opłat, bo okres próbny nie wymaga karty.",
     },
     {
       q: "Jak działa zmiana planu?",
@@ -163,7 +167,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Zacznij delegować już dziś",
   finalCtaSubtitle:
-    "Zacznij bezpłatnie od asystenta i zmień plan, gdy będzie Ci to potrzebne. Bez karty, bez zobowiązań.",
+    "Wypróbuj AgentCloud bezpłatnie przez 7 dni, ze wszystkimi funkcjami. Bez karty, bez zobowiązań.",
   finalCtaPrimary: "Zacznij bezpłatnie",
   finalCtaSecondary: "Porozmawiaj z nami",
   refundLink: "Polityka zwrotów",

@@ -4,7 +4,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "AI agenti pripravení na použitie",
     metaDescription:
-      "AI agenti nastavení na e-commerce, leady, podporu aj marketing: jasné ceny a integrácie v cene.",
+      "AI agenti nastavení na e-commerce, leady, podporu aj marketing: jasné ceny, integrácie v cene a 7-dňová bezplatná skúška.",
     badge: "Agenti",
     titleA: "AI agenti",
     titleB: "pripravení na použitie",
@@ -24,8 +24,8 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Vyber si agenta, pripoj svoje nástroje a nechaj sa previesť nastavením. Bez kódu.",
       },
       {
-        title: "Asistent zadarmo",
-        text: "Plán Free obsahuje asistenta s 50 kreditmi denne, bez karty.",
+        title: "7-dňová bezplatná skúška",
+        text: "7 dní so všetkými funkciami a 1 000 kreditmi, bez platobnej karty.",
       },
       {
         title: "Len to, čo potrebuješ",
@@ -159,7 +159,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Ďalšie možnosti",
     ctaTitle: "Vyskúšaj chat",
     ctaText:
-      "Plán Free obsahuje asistenta s 50 kreditmi denne, bez karty.",
+      "Na 7 dní máš zadarmo 1 000 kreditov pre všetkých agentov: dosť na to, aby sa ukázalo, ako to funguje.",
     ctaLabel: "Otvoriť chat",
     ctaHref: "/chat",
   },

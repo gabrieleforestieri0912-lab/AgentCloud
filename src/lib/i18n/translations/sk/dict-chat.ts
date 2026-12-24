@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Napíš svoju požiadavku: agent odpovie okamžite a s reálnymi údajmi.",
     placeholder: "Požiadaj agenta, aby vytvoril úlohu, ktorá...",
     send: "Odoslať správu",
-    disclaimer: "Bezplatné demo. Plán Free obsahuje asistenta s 50 kreditmi denne, bez karty.",
+    disclaimer: "Bezplatné demo. Vytvor si účet a získaj plnú 7-dňovú skúšku bez karty.",
   },
   apiErrors: {
     unauthorized: "Neautorizovaný prístup",
@@ -43,9 +43,9 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed: "Nepodarilo sa spojiť so službou AI. Skús to znova neskôr.",
     internalServerError: "Interná chyba servera",
     freeLimitReached:
-      "Dnešných 5 bezplatných demo správ sa minulo. Vytvor si bezplatný účet a používaj asistenta ďalej: 50 kreditov denne, bez karty.",
+      "Dnešných 5 bezplatných demo správ sa minulo. Vytvor si bezplatný účet a začni 7-dňovú skúšku so všetkými funkciami, bez karty.",
     freePlanLimitReached: "Dnešné kredity plánu Free sa minuli ({limit}). Zajtra budú opäť k dispozícii; ak chceš pokračovať hneď, vyber si plán.",
-    trialEnded: "Tento agent nie je súčasťou plánu Free. V pláne Free môžeš ďalej písať asistentovi, {limit} kreditov denne. Ak chceš používať ostatných agentov, vyber si plán.",
+    trialEnded: "Tvoja bezplatná skúška Pro sa skončila. V pláne Free môžeš ďalej písať asistentovi, {limit} kreditov denne. Ak chceš používať ostatných agentov, vyber si plán.",
     trialCreditsUsed: "Všetky kredity bezplatnej skúšky sa minuli. V pláne Free môžeš ďalej písať asistentovi, {limit} kreditov denne. Ak chceš používať ostatných agentov, vyber si plán.",
   },
   chat: {

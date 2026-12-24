@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Napisz, czego potrzebujesz: agent odpowie od razu, na prawdziwych danych.",
     placeholder: "Poproś agenta o utworzenie zadania, które...",
     send: "Wyślij wiadomość",
-    disclaimer: "Bezpłatne demo. Plan Free obejmuje asystenta z 50 kredytami dziennie, bez karty.",
+    disclaimer: "Bezpłatne demo. Utwórz konto, aby zyskać pełny 7-dniowy okres próbny, bez karty.",
   },
   apiErrors: {
     unauthorized: "Brak autoryzacji",
@@ -44,9 +44,9 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed:
       "Nie udało się połączyć z usługą AI. Spróbuj ponownie później.",
     internalServerError: "Wewnętrzny błąd serwera",
-    freeLimitReached: "Wykorzystano 5 dzisiejszych bezpłatnych wiadomości demo. Utwórz bezpłatne konto, aby dalej korzystać z asystenta: 50 kredytów dziennie, bez karty.",
+    freeLimitReached: "Wykorzystano 5 dzisiejszych bezpłatnych wiadomości demo. Utwórz bezpłatne konto, aby rozpocząć 7-dniowy okres próbny ze wszystkimi funkcjami, bez karty.",
     freePlanLimitReached: "Wykorzystano dzisiejsze kredyty planu Free ({limit}). Jutro będą znów dostępne; aby kontynuować od razu, wybierz plan.",
-    trialEnded: "Ten agent nie jest dostępny w planie Free. W planie Free możesz dalej pisać do asystenta, {limit} kredytów dziennie. Aby korzystać z innych agentów, wybierz plan.",
+    trialEnded: "Twój bezpłatny okres próbny Pro dobiegł końca. W planie Free możesz dalej pisać do asystenta, {limit} kredytów dziennie. Aby korzystać z innych agentów, wybierz plan.",
     trialCreditsUsed: "Wykorzystano wszystkie kredyty bezpłatnego okresu próbnego. W planie Free możesz dalej pisać do asystenta, {limit} kredytów dziennie. Aby korzystać z innych agentów, wybierz plan.",
   },
   chat: {

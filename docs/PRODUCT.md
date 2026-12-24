@@ -74,7 +74,7 @@ dell'automazione a favore della fiducia.
   migrazioni (§2).
 - Gli schemi SQL si applicano a mano su Supabase: non esiste una pipeline di
   migration automatica.
-- Limiti noti: piano Free 50 crediti/giorno con il solo assistente; Web Push fuori scope
+- Limiti noti: piano Free (dopo i 7 giorni di prova) 50 crediti/giorno con il solo assistente; Web Push fuori scope
   (§5.3); niente retention automatica delle notifiche.
 - Fatti ancora da decidere, da non inventare: percentuale del marketplace
   (default 20%), limiti del piano Free, paesi supportati da Stripe, tempo
@@ -588,7 +588,7 @@ permesso, isolamento e API `window.agentCloud` sono in `desktop/README.md`;
 L'assistente e gli agenti Social Media e SEO Content montano video nella sandbox
 della conversazione (`src/lib/agents/video-tools.ts`, motore in
 `src/lib/video/kit`): tagli, testi, sottotitoli, transizioni, musica caricata
-dall'utente. Massimo 3 minuti a 1080p, solo per abbonati attivi e admin, spento
+dall'utente. Massimo 3 minuti a 1080p, per abbonati attivi, prova in corso e admin, spento
 senza `AGENT_SANDBOX=on`.
 
 - Il video consegnato è un artefatto di tipo `video`. Il suo contenuto è una

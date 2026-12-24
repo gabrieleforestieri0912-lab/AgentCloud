@@ -53,7 +53,7 @@ function printError(error: unknown): never {
   if (error instanceof ApiError) {
     console.error(`Errore ${error.status}: ${error.message}`);
     if (error.status === 401) console.error("Suggerimento: esegui `agentcloud login`.");
-    if (error.status === 402 && !loadCredentials()) console.error("Con un account gratuito hai 50 crediti al giorno con l'assistente: `agentcloud login`.");
+    if (error.status === 402 && !loadCredentials()) console.error("Con un account hai 7 giorni di prova gratuita: `agentcloud login`.");
     else if (error.status === 402 || error.status === 429) console.error(`Gestisci il piano: ${SITE}/dashboard/subscriptions`);
   } else console.error(`Errore: ${error instanceof Error ? error.message : String(error)}`);
   process.exit(1);

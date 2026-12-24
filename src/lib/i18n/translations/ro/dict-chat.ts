@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Scrie ce ai nevoie: agentul răspunde imediat, cu date reale.",
     placeholder: "Cere-i agentului să creeze o sarcină care...",
     send: "Trimite mesajul",
-    disclaimer: "Demo gratuit. Planul Free include asistentul, cu 50 de credite pe zi și fără card.",
+    disclaimer: "Demo gratuit. Creează un cont pentru proba completă de 7 zile, fără card.",
   },
 
   apiErrors: {
@@ -45,9 +45,9 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed:
       "Serviciul AI nu a putut fi contactat. Încearcă din nou mai târziu.",
     internalServerError: "Eroare internă a serverului",
-    freeLimitReached: "Ai folosit cele 5 mesaje demo gratuite de azi. Creează un cont gratuit ca să folosești în continuare asistentul: 50 de credite pe zi, fără card.",
+    freeLimitReached: "Ai folosit cele 5 mesaje demo gratuite de azi. Creează un cont gratuit ca să începi proba de 7 zile cu toate funcțiile, fără card.",
     freePlanLimitReached: "Ai folosit cele {limit} de credite de azi din planul Free. Revin mâine; ca să continui acum, alege un plan.",
-    trialEnded: "Acest agent nu este inclus în planul Free. Cu planul Free îi poți scrie în continuare asistentului, {limit} de credite pe zi. Pentru ceilalți agenți, alege un plan.",
+    trialEnded: "Proba ta gratuită Pro s-a încheiat. Cu planul Free îi poți scrie în continuare asistentului, {limit} de credite pe zi. Pentru ceilalți agenți, alege un plan.",
     trialCreditsUsed: "Ai folosit toate creditele din proba gratuită. Cu planul Free îi poți scrie în continuare asistentului, {limit} de credite pe zi. Pentru ceilalți agenți, alege un plan.",
   },
 

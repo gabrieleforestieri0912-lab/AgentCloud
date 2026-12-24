@@ -188,7 +188,7 @@ const copy: OnboardingCopy = {
     returnCta: "Revenir où vous étiez",
     secondaryCta: "Aller au tableau de bord",
     starterPrompt: "La première demande que nous enverrons pour vous (modifiable dans le chat) :",
-    starterAutoSend: "Utilise les crédits de votre compte.",
+    starterAutoSend: "Utilise 1 crédit de votre essai gratuit.",
     starterPrompts: {
       "sales-finance": "Aide-moi à mettre de l'ordre dans mes devis et factures : demande-moi ce que tu dois savoir sur mon activité et propose-moi comment les automatiser.",
       customers: "Rassemble les questions que mes clients posent le plus souvent et rédige une réponse prête à l'emploi pour chacune.",
@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Cette tâche me prend plus de temps que toutes les autres : « ${pain} ». Propose-moi comment l'automatiser avec des agents, étape par étape.`,
     starterStarting: "Je lance mon activité : aide-moi à lister tout ce que je dois mettre en place et dis-moi ce que tu peux prendre en charge.",
-    trialNote: "Le forfait Free comprend l'assistant, avec 50 crédits par jour et sans carte.",
+    trialNote: "Votre essai gratuit dure 7 jours : 1 000 crédits et toutes les fonctionnalités, sans carte. 1 crédit = 1 message à un agent.",
   },
   defaultAgentPicker: {
     label: "Agent par défaut pour les nouveaux chats",

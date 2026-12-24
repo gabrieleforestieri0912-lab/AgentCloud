@@ -59,7 +59,7 @@ function heroId() {
 
 // ─── Component ────────────────────────────────────────────────────────────
 // Quanti messaggi gratuiti restano. Per gli ospiti è la demo (5 al giorno);
-// per chi ha un account il server rimanda i crediti gratuiti. Il server è l'autorità (contatore unico,
+// per chi ha un account il server rimanda i crediti della prova di 7 giorni. Il server è l'autorità (contatore unico,
 // enforced lato server): questo valore è solo la stima iniziale, aggiornata
 // dal server a ogni risposta.
 const DEMO_LIMIT = 5;

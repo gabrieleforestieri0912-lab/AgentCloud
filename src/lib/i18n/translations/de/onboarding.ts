@@ -188,7 +188,7 @@ const copy: OnboardingCopy = {
     returnCta: "Zurück, wo du warst",
     secondaryCta: "Zum Dashboard",
     starterPrompt: "Die erste Anfrage, die wir für dich senden (du kannst sie im Chat bearbeiten):",
-    starterAutoSend: "Nutzt die Credits deines Kontos.",
+    starterAutoSend: "Verbraucht 1 Credit deiner kostenlosen Testphase.",
     starterPrompts: {
       "sales-finance": "Hilf mir, Angebote und Rechnungen in Ordnung zu bringen: Frag mich, was du über mein Business wissen musst, und schlag vor, wie ich sie automatisieren kann.",
       customers: "Sammle die Fragen, die meine Kunden am häufigsten stellen, und entwirf für jede eine fertige Antwort.",
@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Diese Aufgabe kostet mich mehr Zeit als jede andere: „${pain}“. Schlag mir Schritt für Schritt vor, wie ich sie mit Agenten automatisieren kann.`,
     starterStarting: "Ich baue mein Business gerade auf: Hilf mir, alles aufzulisten, was ich einrichten muss, und sag mir, welche Teile du übernehmen kannst.",
-    trialNote: "Der Free-Plan enthält den Assistenten mit 50 Credits pro Tag, ohne Karte.",
+    trialNote: "Deine kostenlose Testphase dauert 7 Tage: 1.000 Credits und alle Funktionen, ohne Karte. 1 Credit = 1 Nachricht an einen Agenten.",
   },
   defaultAgentPicker: {
     label: "Standard-Agent für neue Chats",

@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "ビジネスの成長段階に",
   titleB: "合わせて選べるプラン",
   subtitle:
-    "アシスタントは無料で始められ、必要になったらアップグレードできます。カード不要、いつでも解約できます。",
+    "全機能を使える 7 日間の無料トライアルから始めて、必要になったらアップグレード。カード不要、いつでも解約できます。",
   creditsExplanation:
     "1 クレジット = エージェントのメッセージ 1 件（例：1,000 クレジット ≈ お客様への返信 1,000 件）。",
   toggleMonthly: "月払い",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "アシスタントを毎日無料で。",
+    free: "7 日間すべてを試せます。カード不要。",
     basic: "3 つのエージェントで始めましょう。",
     pro: "すべてのエージェントを、すべてのチャネルで。",
     max: "複数のストアを運営する方に。",
@@ -35,11 +35,12 @@ const copy: PricingCopy = {
     choosePlan: "プランを選択",
   },
   features: {
-    freeAssistant: "AI アシスタント",
+    trial7Days: "7 日間のトライアル",
+    freeAfterTrial: "その後もアシスタントは無料、1 日 50 クレジットまで",
     allFeaturesIncluded: "すべての機能",
     noCardRequired: "カード不要",
     cancelAnytime: "1 クリックでいつでも解約",
-    freeMessages: "1 日 50 クレジット",
+    freeMessages: "1,000 クレジット",
     agents1: "1 個のエージェント込み",
     webChat: "ウェブチャットチャネル",
     communitySupport: "コミュニティサポート",
@@ -77,7 +78,7 @@ const copy: PricingCopy = {
     billing: "請求とサポート",
   },
   comparisonLabels: {
-    usage: "含まれるクレジット",
+    usage: "トライアル / 月間クレジット",
     brain: "Business Brain",
     approvals: "承認",
     schedules: "スケジュールされたタスク",
@@ -96,7 +97,7 @@ const copy: PricingCopy = {
     support: "サポート",
   },
   comparisonDescriptions: {
-    usage: "Free は 1 日 50 クレジット、有料プランは毎月のクレジット。",
+    usage: "Free は全機能の 7 日間トライアル、有料プランは毎月のクレジット付き。",
     agents: "選択した業種で利用できるエージェント。",
     webChat: "ウェブサイトに埋め込める AgentCloud のチャット。",
     email: "メールでの会話を管理。",
@@ -115,8 +116,7 @@ const copy: PricingCopy = {
     cancel: "プランは支払い済みの期間が終わるまで有効です。",
   },
   comparisonValues: {
-    freeDaily: "1 日 50 クレジット",
-    assistantOnly: "アシスタントのみ",
+    trial7Days: "7 日間で 1,000 クレジット",
     allCore: "すべての基本エージェント",
     unlimited: "無制限",
     community: "コミュニティ",
@@ -133,12 +133,16 @@ const copy: PricingCopy = {
   compareAllLink: "すべてのプランを比較",
   pageTitle: "料金",
   pageSubtitle:
-    "アシスタントは無料で始められ、必要になったらアップグレードできます。開始時のカード登録は不要です。",
+    "7 日間すべてを無料で試してから、必要なクレジットとチャネルを選べます。開始時のカード登録は不要です。",
   faqTitle: "よくある質問",
   faq: [
     {
       q: "クレジットカードなしで AgentCloud を試せますか？",
-      a: "はい。Free プランではアシスタントを 1 日 50 クレジットまで、カード登録なしで利用できます。Basic、Pro、Max へはいつでもアップグレードできます。",
+      a: "はい。Free プランでは、1,000 クレジットとすべての機能が付いた 7 日間のトライアルを、クレジットカードなしで利用できます。Basic、Pro、Max へはいつでもアップグレードできます。",
+    },
+    {
+      q: "トライアルが終了するとどうなりますか？",
+      a: "アカウントは Free プランに移行し、そのまま有効です。チャット、データ、設定は引き続き利用でき、アシスタントは 1 日 50 クレジットまで利用できます。他のエージェントを使うには、プランを選択してください。トライアルではカードを登録しないため、自動で請求されることはありません。",
     },
     {
       q: "プランの変更方法を教えてください。",
@@ -163,7 +167,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "今日から仕事を任せましょう",
   finalCtaSubtitle:
-    "アシスタントは無料で始められ、必要になったらアップグレードできます。カードも契約の縛りも不要です。",
+    "すべての機能が含まれる AgentCloud を 7 日間無料でお試しください。カードも契約の縛りも不要です。",
   finalCtaPrimary: "無料で始める",
   finalCtaSecondary: "相談する",
   refundLink: "返金ポリシー",

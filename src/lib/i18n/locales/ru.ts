@@ -152,7 +152,7 @@ const ru: DeepPartial<Dictionary> = {
     resetChat: "Сбросить разговор (сохранить в чат)",
     openFullChat: "Открыть полный чат",
     aiError: "Сервис AI сейчас недоступен. Повторите попытку позже.",
-    chips: ["Начать бесплатно", "Посмотреть агентов", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["Бесплатно 7 дней", "Посмотреть агентов", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "Продакт-менеджер",
       "Разработчик",
@@ -171,6 +171,8 @@ const ru: DeepPartial<Dictionary> = {
     badge: "{count} готовых агентов · {n} интеграций",
     demoRemaining: "Осталось {remaining} / {limit} бесплатных сообщений на сегодня",
     demoLimitReached: "Бесплатные сообщения на сегодня закончились — войдите, чтобы продолжить",
+    freeTrialNote: "7 дней бесплатно — всё включено, карта не нужна",
+    freeTrialCaption: "Карта не нужна · 7 дней полного доступа · отмена в любой момент",
   },
   auth: {
     login: {

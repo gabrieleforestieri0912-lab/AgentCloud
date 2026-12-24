@@ -1,8 +1,7 @@
 /**
- * Prova gratuita (pura, senza DB): CHIUSA ai nuovi iscritti.
+ * Prova gratuita di 7 giorni (pura, senza DB).
  *
- * Chi si registra da TRIAL_CLOSED_DATE parte subito dal piano Free. Chi si era
- * registrato prima tiene la prova che gli era stata promessa: tutti gli agenti
+ * Chi non ha un abbonamento ha UNA prova: 7 giorni con tutti gli agenti
  * del piano Pro e un tetto di crediti (1 credito = 1 messaggio a un agente).
  * Finita la prova (per tempo o per crediti) l'account passa al piano Free:
  * solo l'assistente, con un tetto di crediti al giorno (vedi free-usage.ts).
@@ -15,8 +14,6 @@
  *   inizio = max(registrazione, TRIAL_LAUNCH_DATE)
  *   fine   = inizio + 7 giorni (14 per chi si è registrato prima di
  *            SEVEN_DAY_TRIAL_DATE: è la durata che gli era stata promessa)
- *
- * Dopo TRIAL_CLOSED_DATE la finestra è vuota (inizio = fine = registrazione).
  *
  * Gli ospiti (senza account) non hanno una prova: restano alla demo con il
  * contatore giornaliero (vedi free-window.ts), che serve a provare il prodotto
@@ -34,8 +31,6 @@ export const TRIAL_LAUNCH_DATE = new Date("2026-12-07T00:00:00Z");
 /** Da qui in poi la prova dura TRIAL_DAYS; prima durava 14 giorni (UTC). */
 export const SEVEN_DAY_TRIAL_DATE = new Date("2026-12-23T14:30:00Z");
 const LEGACY_TRIAL_DAYS = 14;
-/** Da qui in poi nessuna prova: i nuovi account partono dal piano Free (UTC). */
-export const TRIAL_CLOSED_DATE = new Date("2026-12-26T00:00:00Z");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -45,12 +40,7 @@ export function trialWindow(signedUpAt: Date | null | undefined): TrialWindow {
   const signup =
     signedUpAt && Number.isFinite(signedUpAt.getTime()) ? signedUpAt : TRIAL_LAUNCH_DATE;
   const start = Math.max(signup.getTime(), TRIAL_LAUNCH_DATE.getTime());
-  const days =
-    start >= TRIAL_CLOSED_DATE.getTime()
-      ? 0
-      : start < SEVEN_DAY_TRIAL_DATE.getTime()
-        ? LEGACY_TRIAL_DAYS
-        : TRIAL_DAYS;
+  const days = start < SEVEN_DAY_TRIAL_DATE.getTime() ? LEGACY_TRIAL_DAYS : TRIAL_DAYS;
   return { startsAt: new Date(start), endsAt: new Date(start + days * DAY_MS) };
 }
 

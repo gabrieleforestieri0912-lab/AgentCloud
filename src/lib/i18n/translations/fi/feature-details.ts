@@ -4,7 +4,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Käyttövalmiit AI-agentit",
     metaDescription:
-      "Valmiiksi määritetyt AI-agentit verkkokauppaan, liidien hankintaan, asiakaspalveluun ja markkinointiin: selkeät hinnat ja integraatiot mukana.",
+      "Valmiiksi määritetyt AI-agentit verkkokauppaan, liidien hankintaan, asiakaspalveluun ja markkinointiin: selkeät hinnat, integraatiot mukana ja 7 päivän ilmainen kokeilu.",
     badge: "Agentit",
     titleA: "AI-agentit",
     titleB: "valmiina töihin",
@@ -24,8 +24,8 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Valitse agentti, yhdistä työkalusi ja seuraa ohjattua käyttöönottoa. Koodia ei tarvita.",
       },
       {
-        title: "Ilmainen avustaja",
-        text: "Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia.",
+        title: "7 päivän ilmainen kokeilu",
+        text: "7 päivää, kaikki ominaisuudet ja 1 000 krediittiä ilman luottokorttia.",
       },
       {
         title: "Vain se, mitä tarvitset",
@@ -159,7 +159,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Muut ominaisuudet",
     ctaTitle: "Kokeile keskustelua",
     ctaText:
-      "Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia.",
+      "7 päivän ilmaisessa kokeilussa saat 1 000 krediittiä kaikkien agenttien käyttöön: sillä näet hyvin, miten kaikki toimii.",
     ctaLabel: "Avaa keskustelu",
     ctaHref: "/chat",
   },

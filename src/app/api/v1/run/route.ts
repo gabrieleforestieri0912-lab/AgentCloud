@@ -22,7 +22,7 @@ import {
  *
  * Nel codice si specifica SEMPRE il modello (slug): il server verifica che
  * la key sia valida e che lo scope lo consenta. Con abbonamento attivo vale
- * la quota del piano; senza abbonamento vale la prova gratuita già iniziata
+ * la quota del piano; senza abbonamento vale la prova gratuita di 7 giorni
  * (stessi crediti della chat, vedi lib/billing/free-usage.ts).
  *
  * Risposta: JSON { ok, agent, reply } oppure — con "stream": true — lo stesso
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Abbonamento: attivo → quota del piano. Senza abbonamento attivo la key
-  // NON viene rifiutata: vale la stessa regola gratuita della chat (stessi
+  // NON viene rifiutata: vale la stessa prova gratuita della chat (stessi
   // crediti, stesso contatore). Solo gli altri blocchi
   // (scaduto ma con piano, limiti mensili superati, …) tornano 402/429.
   const isAdmin = await resolveIsAdmin(cred.user);

@@ -152,7 +152,7 @@ const fi: DeepPartial<Dictionary> = {
     resetChat: "Nollaa keskustelu (tallenna chattiin)",
     openFullChat: "Avaa täysi keskustelu",
     aiError: "AI-palvelu ei ole juuri nyt käytettävissä. Yritä hetken päästä uudelleen.",
-    chips: ["Aloita ilmaiseksi", "Tutustu agentteihin", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["Kokeile ilmaiseksi 7 päivää", "Tutustu agentteihin", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "Tuotepäällikkö",
       "Kehittäjä",
@@ -171,6 +171,8 @@ const fi: DeepPartial<Dictionary> = {
     badge: "{count} valmista agenttia · {n} integraatiota",
     demoRemaining: "{remaining} / {limit} ilmaista viestiä jäljellä tänään",
     demoLimitReached: "Olet käyttänyt tämän päivän ilmaiset viestit - kirjaudu jatkaaksesi",
+    freeTrialNote: "7 päivän ilmainen kokeilu - kaikki mukana, ei korttia",
+    freeTrialCaption: "Ei korttia · 7 päivän täysi kokeilu · peruuta milloin tahansa",
   },
   auth: {
     login: {

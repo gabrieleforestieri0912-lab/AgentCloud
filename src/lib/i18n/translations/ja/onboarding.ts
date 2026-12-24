@@ -188,7 +188,7 @@ const copy: OnboardingCopy = {
     returnCta: "元の画面に戻る",
     secondaryCta: "ダッシュボードへ",
     starterPrompt: "あなたの代わりに送信する最初の依頼です（チャットで編集できます）：",
-    starterAutoSend: "アカウントのクレジットを使います。",
+    starterAutoSend: "無料トライアルの 1 クレジットを使用します。",
     starterPrompts: {
       "sales-finance": "見積書と請求書の整理を手伝ってください。私のビジネスについて必要なことを質問し、自動化の方法を提案してください。",
       customers: "お客様から特に多い質問をまとめ、それぞれにすぐ使える回答の下書きを作成してください。",
@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `この作業に一番時間を取られています：「${pain}」。エージェントで自動化する方法をステップごとに提案してください。`,
     starterStarting: "これからビジネスを始めます。準備が必要なことをすべて一覧にして、任せられる部分を教えてください。",
-    trialNote: "Free プランではアシスタントを 1 日 50 クレジットまで、カード登録なしで利用できます。",
+    trialNote: "無料トライアルは 7 日間です。1,000 クレジットとすべての機能が使え、カードは不要です。1 クレジット = エージェントへのメッセージ 1 件。",
   },
   defaultAgentPicker: {
     label: "新しいチャットのデフォルトのエージェント",

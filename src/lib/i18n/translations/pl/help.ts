@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "Jak działają kredyty?",
-      a: "Płatne plany obejmują miesięczną pulę kredytów, a plan Free obejmuje asystenta z 50 kredytami dziennie. W menu konta możesz sprawdzić pozostałe kredyty, przejść na wyższy plan lub kupić pakiet.",
+      a: "Płatne plany obejmują miesięczną pulę kredytów, a plan Free to 7-dniowy okres próbny z 1000 kredytów wspólnych dla wszystkich agentów. Po okresie próbnym zostajesz w planie Free z asystentem, 50 kredytów dziennie. W menu konta możesz sprawdzić pozostałe kredyty, przejść na wyższy plan lub kupić pakiet.",
     },
     {
       category: "security",

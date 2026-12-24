@@ -7,7 +7,7 @@ const en: Dictionary = {
     phrase: "Write your request: the agent answers right away, with real data.",
     placeholder: "Ask the agent to create a task that...",
     send: "Send message",
-    disclaimer: "Free demo. The Free plan includes the assistant, with 50 credits a day and no card needed.",
+    disclaimer: "Free demo. Create an account for a full 7-day trial, no card required.",
   },
   common: {
     comingSoon: "Coming soon",
@@ -76,9 +76,9 @@ const en: Dictionary = {
     aiConnectionFailed:
       "Could not reach the AI backend. Please try again later.",
     internalServerError: "Internal server error",
-    freeLimitReached: "You've used today's 5 free demo messages. Create a free account to keep using the assistant: 50 credits a day, no card needed.",
+    freeLimitReached: "You've used today's 5 free demo messages. Create a free account to start your 7-day trial with every feature, no card needed.",
     freePlanLimitReached: "You've used today's {limit} Free plan credits. They come back tomorrow; to continue now, choose a plan.",
-    trialEnded: "This agent isn't included in the Free plan. On the Free plan you can keep messaging the assistant, {limit} credits a day. To use the other agents, choose a plan.",
+    trialEnded: "Your free Pro trial has ended. On the Free plan you can keep messaging the assistant, {limit} credits a day. To use the other agents, choose a plan.",
     trialCreditsUsed: "You've used all the credits in your free trial. On the Free plan you can keep messaging the assistant, {limit} credits a day. To use the other agents, choose a plan.",
   },
 
@@ -132,7 +132,7 @@ const en: Dictionary = {
     companyLabel: "Company",
     menuFooter: {
       marketplaceText: "AI agents ready to work for your business.",
-      solutionsText: "The right plan for your team.",
+      solutionsText: "The right plan for your team, free trial included.",
       solutionsCta: "See plans",
       integrationsText: "Connect the tools you already use, no code needed.",
     },
@@ -226,7 +226,7 @@ const en: Dictionary = {
     aiError:
       "The AI service is unavailable right now. Please try again shortly.",
     chips: [
-      "Start free",
+      "Try free 7 days",
       "Discover agents",
       "Shopify",
       "WooCommerce",
@@ -250,6 +250,8 @@ const en: Dictionary = {
     badge: "{count} ready-to-use agents • {n} integrations",
     demoRemaining: "{remaining} / {limit} free messages left today",
     demoLimitReached: "You've used today's free messages — sign in to continue",
+    freeTrialNote: "7-day free trial — everything included, no card required",
+    freeTrialCaption: "No card required • 7-day full trial • cancel anytime",
     shopifyH1: "AI agents that run your Shopify store's support, orders and abandoned carts.",
     shopifySubtitle: "Connect Shopify in 2 clicks. Your agents answer customers, track orders and recover carts, and you approve what matters.",
     ctaStartFree: "Start free",
@@ -276,7 +278,7 @@ howItWorks: {
       },
       {
         title: "The agent works for you",
-        desc: "Ask in chat and the agent executes: answer customers, prepare quotes, book appointments, send emails.",
+        desc: "Ask in chat and the agent executes: answer customers, prepare quotes, book appointments, send emails. Try it free for 7 days, with every feature.",
       },
       {
         title: "Manage everything in one place",
@@ -307,7 +309,7 @@ howItWorks: {
         desc: "{count} agents across {cats} categories. Guided setup, clear pricing.",
         details: [
           "Catalog with pricing and use cases for every agent",
-          "Free assistant, no card required",
+          "7-day free trial, no card required",
           "Monthly subscription, cancel anytime",
         ],
         cta: "Browse agents",
@@ -672,7 +674,7 @@ viewAllLink: "View all →",
     inputLabel: "Describe what you want to automate",
     placeholder: "Ask an agent to answer today's customer emails…",
     send: "Send",
-    note: "Free assistant, no card required.",
+    note: "7 days free, no card required.",
     browse: "Browse agents",
   },
 
@@ -695,7 +697,7 @@ viewAllLink: "View all →",
       },
       {
         q: "How do credits work?",
-        a: "The Free plan includes the assistant, with 50 credits a day and no card needed. Paid plans (Basic, Pro, Max) include a monthly credit allowance; when credits run out, you can upgrade to a higher plan.",
+        a: "The 7-day free trial includes 1,000 credits (1 credit = 1 message to an agent) and every feature. Paid plans (Basic, Pro, Max) include a monthly credit allowance; when credits run out, you can upgrade to a higher plan.",
       },
       {
         q: "How do I cancel and request a refund?",
@@ -1291,7 +1293,7 @@ chat: {
     realTranscript: "Real transcript",
     howItWorksLiveDesc: "here’s a typical exchange with tools and timing",
     interactiveDemo: "Interactive demo",
-    tryWithData: "Try it with your data",
+    tryWithData: "Try it with your data — free for 7 days, no card",
     whyThisAgent: "Why this agent",
     whyBullets: [
       "Chat → direct action (cart, booking, email) — no forms.",
@@ -1382,7 +1384,7 @@ chat: {
     view: "View agent",
     tryFree: "Try it free",
       whatYouGet: "What you get",
-      noCommitment: "Included in the plans",
+      noCommitment: "7 days free",
       tagline: "Perfect for {industry}, ready in {setup}",
   },
 
@@ -2560,23 +2562,23 @@ chat: {
   demoLimitModal: {
     signInToContinue: "Sign in to continue",
     signInToSend: "Sign in to send your question and continue in the full chat with all your agents.",
-    demoLimitDesc: "You've used today's 5 free demo messages. Sign in or create an account to continue in the full chat: your conversation will be waiting there. The Free plan includes the assistant, with 50 credits a day and no card needed.",
+    demoLimitDesc: "You've used today's 5 free demo messages. Sign in or create an account to continue in the full chat: your conversation will be waiting there, and your account starts a 7-day free trial.",
     signIn: "Sign in",
     createAccount: "Create account",
     continueAsGuest: "Continue as guest",
     exploreDemo: "explore demo",
     messagesLeft: "{n} messages left",
     redirectNote: "After signing in you'll be redirected to /chat with your conversation saved.",
-      usedFreeMessages: "You've used today's 5 free demo messages. Sign in or create an account to continue in the full chat: your conversation will be waiting there. The Free plan includes the assistant, with 50 credits a day and no card needed.",
+      usedFreeMessages: "You've used today's 5 free demo messages. Sign in or create an account to continue in the full chat: your conversation will be waiting there, and your account starts a 7-day free trial.",
   },
   paywallModal: {
     title: "Free limit reached",
-    description: "You've used today's 5 free demo messages, including those with {agent}. Create a free account to keep using the assistant: 50 credits a day, no card needed.",
+    description: "You've used today's 5 free demo messages, including those with {agent}. Create a free account for a 7-day trial with every feature, or choose a plan.",
     subscribe: "Subscribe now",
     viewPlans: "View plans",
     remaining: "{count}/5 of today's demo messages used",
     limitReached: "Free limit reached",
-    trialEndedTitle: "This agent needs a plan",
+    trialEndedTitle: "Your free trial has ended",
     trialEndedDescription: "On the Free plan you can keep using the assistant, with a daily message limit. To message {agent} and the other agents, choose a plan.",
     trialCreditsTitle: "Trial credits used up",
     choosePlan: "Choose a plan",
@@ -2601,7 +2603,7 @@ chat: {
   },
   apiKeys: {
     title: "API keys for your projects",
-    desc: "Integrate your agents into external sites and apps via POST /api/v1/run. In code you always specify the model (slug): with an active subscription the plan quota applies, and the agent must be included in your plan. You can scope each key to a single model, and revoke it anytime.",
+    desc: "Integrate your agents into external sites and apps via POST /api/v1/run. In code you always specify the model (slug): with an active subscription the plan quota applies, without one your 7-day free trial applies (same credits as the chat). You can scope each key to a single model, and revoke it anytime.",
     namePlaceholder: "Key name (e.g. Marketing site, CRM)",
     scopeLabel: "Model (agent)",
     scopeAll: "All owned models",
@@ -2904,7 +2906,7 @@ chat: {
   coreAgents: {
     title: "3 agents to get started",
     subtitle:
-      "Customers looked after, new leads, recovered sales. Agents are included in your plan: Basic covers any 3, Pro and Max cover them all.",
+      "Customers looked after, new leads, recovered sales. Agents are included in your plan: Basic covers any 3, Pro and Max cover them all. Try them free for 7 days, no card needed.",
     more: "All agents",
   },
   marketplaceCustom: {

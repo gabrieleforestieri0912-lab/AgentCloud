@@ -37,7 +37,7 @@ export function welcomeEmail(p: Profile) {
       "bastano circa 5 minuti, senza codice.\n\n" +
       `Collega lo store: ${link}\n\n` +
       'Poi chiedi all\'agente in chat, per esempio: "Mostrami i carrelli abbandonati di oggi".\n\n' +
-      "Parti dal piano Free: l'assistente con 50 crediti al giorno, senza carta. Per usare gli altri agenti scegli un piano. Se ti blocchi, rispondi a questa email.\n\n" +
+      "Hai 7 giorni gratis con tutti gli agenti, poi resti sul piano Free con l'assistente. Se ti blocchi, rispondi a questa email.\n\n" +
       "Il team AgentCloud",
   };
 }

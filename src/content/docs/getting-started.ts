@@ -1,4 +1,6 @@
 import type { DocPage } from "@/lib/docs";
+import { TRIAL } from "@/lib/plans";
+import { TRIAL_CREDITS } from "@/lib/billing/trial";
 
 
 export const GETTING_STARTED_PAGES: DocPage[] = [
@@ -143,7 +145,7 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
           },
           {
             title: "Access the Workspace",
-            body: "You are immediately redirected to the AgentCloud workspace on the Free plan.",
+            body: "You are immediately redirected to the AgentCloud workspace with your trial allocation active.",
           },
         ],
       },
@@ -248,29 +250,48 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
   },
   {
     slug: ["getting-started", "free-plan-and-trial"],
-    title: "Free Plan",
-    description: "What the Free plan includes, how its daily credits work, and when they reset.",
+    title: "Free Plan & 7-Day Trial",
+    description: "Understand the free daily message allowance, trial limits, token quotas, and how quotas reset automatically.",
     sectionId: "getting-started",
     order: 4,
     headings: [
-      { id: "whats-included", title: "What's Included", level: 2 },
+      { id: "daily-free-messages", title: "Daily Free Messages", level: 2 },
+      { id: "trial-allocation", title: "7-Day Free Trial", level: 2 },
       { id: "quota-reset", title: "Midnight Quota Reset", level: 2 },
       { id: "next-steps", title: "Next Steps", level: 3 },
     ],
     blocks: [
       {
         type: "paragraph",
-        text: "Every new account starts on the Free plan, with no time limit and no payment method.",
+        text: "Every new account starts with a 7-day free trial of all agents. After that it stays on the Free plan, with the assistant and a daily message allowance.",
       },
       {
         type: "heading",
         level: 2,
-        title: "What's Included",
-        id: "whats-included",
+        title: "Free Trial",
+        id: "free-trial",
       },
       {
         type: "paragraph",
-        text: "The Free plan includes the assistant with 50 credits a day (1 credit = 1,000 tokens). To use the other agents, choose Basic, Pro, or Max.",
+        text: "Every new account starts a 7-day free trial with every feature and 1,000 credits (1 credit = 1 message to an agent). Credits are shared across all agents and no payment method is required. When the trial ends, your account moves to the Free plan: you can keep messaging the assistant, with 50 credits a day. To use the other agents, choose a plan.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        title: "7-Day Free Trial",
+        id: "trial-allocation",
+      },
+      {
+        type: "paragraph",
+        text: `The ${TRIAL.days}-day free trial gives full access to every agent and ${TRIAL_CREDITS.toLocaleString("en-US")} credits (1 credit = 1 agent message), with no card required.`,
+      },
+      {
+        type: "callout",
+        callout: {
+          type: "warning",
+          title: "Trial Expiration",
+          content: "When the 7-day trial ends there are no charges. The assistant stays available with 50 credits a day; upgrade to Basic, Pro, or Max to use the other agents again.",
+        },
       },
       {
         type: "heading",
@@ -280,7 +301,7 @@ export const GETTING_STARTED_PAGES: DocPage[] = [
       },
       {
         type: "paragraph",
-        text: "On the Free plan, the daily credits reset every night at 00:00 UTC. The chat shows how many you have left and when they come back.",
+        text: "On the Free plan, the daily messages reset every night at 00:00 UTC. The chat shows how many you have left and when they come back.",
       },
       {
         type: "heading",
