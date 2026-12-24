@@ -166,7 +166,7 @@ function ShellFrame({ children, email }: ShellProps) {
  ];
 
  return (
- <div className="relative flex h-dvh flex-col overflow-hidden surface-base">
+ <div className="dashboard-canvas relative flex h-dvh flex-col overflow-hidden surface-base">
  {showOnboarding && (
  <DashboardOnboarding onComplete={() => setShowOnboarding(false)} />
  )}
@@ -206,7 +206,7 @@ function ShellFrame({ children, email }: ShellProps) {
  searchItems={groups.flat().map((i) => ({ href: i.href, label: i.label }))}
  />
  {/* Spazio in fondo: il contenuto scorre sotto il dock senza restarne coperto. */}
- <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none surface-base pb-28 lg:pb-32">
+ <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none pb-28 lg:pb-32">
  {children}
  </div>
  <Dock groups={groups} label={ds.navDashboard} onboard="dashboard-nav" />

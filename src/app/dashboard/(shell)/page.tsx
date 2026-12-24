@@ -573,6 +573,8 @@ export default async function DashboardPage({
  carts={cartStats && cartStats.sent > 0 ? cartStats : null}
  upcoming={upcoming}
  fixes={fixes}
+ daily={dailyBuckets}
+ dailyLabel={dict.dashboardCharts.runsLast7}
  numberLocale={DATE_LOCALES[locale]}
  />
  );

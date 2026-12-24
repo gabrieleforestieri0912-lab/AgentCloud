@@ -53,6 +53,8 @@ export default function DashboardOutcomes({
   carts,
   upcoming,
   fixes,
+  daily,
+  dailyLabel,
   numberLocale,
 }: {
   copy: DashboardOutcomesCopy;
@@ -61,16 +63,20 @@ export default function DashboardOutcomes({
   carts?: RecoveryStats | null;
   upcoming: UpcomingRun[];
   fixes: FixRow[];
+  /** Esecuzioni degli ultimi 7 giorni, dalla più vecchia a oggi. */
+  daily: { date: string; label: string; runs: number }[];
+  dailyLabel: string;
   numberLocale: string;
 }) {
   const { hours, minutes } = splitMinutes(outcomes.minutesSaved);
   const fmt = new Intl.NumberFormat(numberLocale);
   const hasWork = outcomes.completedRuns > 0;
+  const maxRuns = Math.max(0, ...daily.map((d) => d.runs));
 
   return (
     <section aria-label={copy.sectionLabel} className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       {/* Il numero che conta: tempo restituito all'utente. */}
-      <div className="flex flex-col justify-between rounded-2xl border border-line-hair surface-tint-faint p-6 sm:p-7">
+      <div className={`flex flex-col justify-between rounded-2xl border border-line-hair surface-tint-faint p-6 sm:p-7 ${hasWork ? "outcome-hero" : ""}`}>
         {hasWork ? (
           <div>
             <p className="max-w-md text-base leading-7 text-[var(--ink-muted)]">{copy.savedLead}</p>
@@ -92,6 +98,26 @@ export default function DashboardOutcomes({
           </div>
         ) : (
           <p className="max-w-md text-base leading-7 text-[var(--ink-muted)]">{copy.savedNone}</p>
+        )}
+        {hasWork && maxRuns > 0 && (
+          <figure className="mt-8">
+            <ol className="flex h-36 gap-2 sm:gap-3">
+              {daily.map((d, i) => (
+                <li key={d.date} className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+                  <span className="flex w-full flex-1 flex-col items-center justify-end gap-1">
+                    <span className="font-semibold tabular-nums text-[var(--ink)]">{fmt.format(d.runs)}</span>
+                    <span
+                      aria-hidden
+                      className={`w-full rounded-t-md bg-[var(--ink)] ${i === daily.length - 1 ? "" : "opacity-35"}`}
+                      style={{ height: `${(d.runs / maxRuns) * 78}%`, minHeight: 2 }}
+                    />
+                  </span>
+                  <span className="max-w-full truncate">{d.label}</span>
+                </li>
+              ))}
+            </ol>
+            <figcaption className="mt-3 text-xs text-[var(--ink-faint)]">{dailyLabel}</figcaption>
+          </figure>
         )}
         {/* Senza lavoro svolto "0 azioni su 0 richieste" non dice nulla. */}
         {(hasWork || carts) && (
