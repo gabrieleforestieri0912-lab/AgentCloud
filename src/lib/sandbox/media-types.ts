@@ -22,6 +22,12 @@ export function mediaType(name: string): string | null {
   return Object.hasOwn(MEDIA_TYPES, ext) ? MEDIA_TYPES[ext] : null;
 }
 
+/** Immagini consegnate in chat: si aprono, ma non passano dal caricamento a pezzi. */
+export function imageType(name: string): string | null {
+  const ext = name.match(/\.(png|jpg|webp|gif)$/)?.[1];
+  return ext ? `image/${ext === "jpg" ? "jpeg" : ext}` : null;
+}
+
 export function slugify(name: string): string {
   return name
     .normalize("NFKD")

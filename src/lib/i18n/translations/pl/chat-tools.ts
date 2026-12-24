@@ -22,6 +22,7 @@ const copy: ChatToolsCopy = {
     saved: "Zapisano w {folder}: {name}",
     saveFailed: "Nie udało się zapisać filmu w folderze. Sprawdź, czy nadal istnieje i czy jest miejsce.",
     keep: "Pobierz go lub zapisz: pliki czatu są usuwane po 30 dniach bez używania.",
+    imageFailed: "Nie udało się otworzyć obrazu. Jeśli czat był długo nieużywany, poproś agenta o ponowne wykonanie.",
     errors: {
       plan: "Aby otwierać filmy, potrzebujesz aktywnej subskrypcji.",
       limit: "Osiągnięto dzisiejszy limit. Spróbuj jutro.",

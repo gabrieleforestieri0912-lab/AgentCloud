@@ -67,7 +67,10 @@ vi.mock("@/lib/skills/installed", () => ({
   prepareSkillsForRun: async () => ({ indexBlock: "", turnMessage: null, skills: [] }),
   logSkillActivations: async () => {},
 }));
-vi.mock("@/lib/agents/feature-flags", () => ({ getEnabledToolsForAgent: () => ["web_search", "gmail_send"] }));
+vi.mock("@/lib/agents/feature-flags", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/agents/feature-flags")>()),
+  getEnabledToolsForAgent: () => ["web_search", "gmail_send"],
+}));
 vi.mock("@/lib/agents/notifications", () => ({
   buildActionNotification: () => null,
   createAgentNotification: async () => {},

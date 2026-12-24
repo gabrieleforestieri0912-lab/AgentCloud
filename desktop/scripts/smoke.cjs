@@ -194,6 +194,7 @@ async function artifactApps(app, win, temp) {
     expect("risky click blocked", await run("browser_click", { element_id: 3 }), /blocked this action/);
     expect("link click", await run("browser_click", { element_id: 1 }), /Title: Done/);
     expect("extract", await run("browser_extract_content", {}), /ok/);
+    expect("screenshot", await run("browser_screenshot", {}), /^data:image\/jpeg;base64,\/9j\//);
 
     // Terminale (PTY vero): sola lettura senza chiedere, il resto passa dalla finestra (qui "Blocca").
     const term = (tool, input) => win.evaluate(([t, i]) => window.agentcloud.terminal.run(t, i, "main", null), [tool, input]);

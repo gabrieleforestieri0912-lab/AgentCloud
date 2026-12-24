@@ -40,10 +40,10 @@ describe("strumenti video", () => {
 
   it("non mostra la scena nei passi e spiega gli errori al modello", async () => {
     expect(videoToolInput({ script: "codice", title: "Saldi" })).toEqual({ title: "Saldi" });
-    const ctx = { conversationId: "c", photos: [], emit: () => {}, timeoutMs: 1000 };
+    const ctx = { userId: "u", agentSlug: "a", conversationId: "c", photos: [], emit: () => {}, timeoutMs: 1000 };
     const limit = await executeVideoTool("video_open", {}, { ...ctx, open: async () => { throw new SandboxLimitError(60); } });
     expect(limit.content).toMatch(/^Error: .*limit/);
-    const late = await videoRunner({ userId: "u", conversationId: "c", messages: [], emit: () => {}, endsAt: Date.now() })("video_render", {});
+    const late = await videoRunner({ userId: "u", agentSlug: "a", conversationId: "c", messages: [], emit: () => {}, endsAt: Date.now() })("video_render", {});
     expect(late.content).toContain("no time left");
   });
 });

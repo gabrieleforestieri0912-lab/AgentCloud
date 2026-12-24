@@ -1,6 +1,6 @@
 import type { Sandbox } from "@vercel/sandbox";
 
-import { mediaType } from "./media-types";
+import { imageType, mediaType } from "./media-types";
 import { WORKSPACE_DIR, resolveWorkspacePath, workspaceRelative } from "./paths";
 import { quote, shell } from "./runtime";
 
@@ -34,7 +34,7 @@ export async function openMedia(
 ): Promise<{ stream: NodeJS.ReadableStream; size: number; type: string; name: string } | null> {
   const abs = resolveWorkspacePath(path);
   const rel = workspaceRelative(abs);
-  const type = mediaType(rel);
+  const type = mediaType(rel) ?? imageType(rel);
   if (!type || !/^(videos|uploads)\//.test(rel)) return null;
   // `readlink -f`: un collegamento non deve portare fuori dalla cartella.
   const { exitCode, stdout } = await shell(sb, `[ "$(readlink -f ${quote(abs)})" = ${quote(abs)} ] && stat -c %s -- ${quote(abs)}`);

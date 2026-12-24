@@ -67,9 +67,20 @@ describe("pausa per il client", () => {
       pending,
     );
     expect(results.has("1")).toBe(false);
-    expect(results.get("2")).toBe("contenuto");
+    expect(results.get("2")).toEqual({ content: "contenuto" });
     expect(results.has("99")).toBe(false);
-    expect(results.get("3")?.endsWith("[truncated]")).toBe(true);
+    expect(results.get("3")?.content.endsWith("[truncated]")).toBe(true);
+  });
+});
+
+describe("screenshot del browser", () => {
+  it("diventa un'immagine per il modello solo se è un JPEG valido e per quel tool", () => {
+    const pending = batch({ u: [{ id: "1", name: "browser_screenshot", input: {} }, { id: "2", name: "browser_screenshot", input: {} }, { id: "3", name: "browser_click", input: {} }], c: 0, k: "client" });
+    const jpeg = "data:image/jpeg;base64,/9j/AAAA";
+    const results = readClientToolResults([{ id: "1", content: jpeg }, { id: "2", content: `${jpeg}<script>` }, { id: "3", content: jpeg }], pending);
+    expect(results.get("1")?.images).toEqual(["/9j/AAAA"]);
+    expect(results.get("2")).toEqual({ content: "Error: the screenshot is not valid." });
+    expect(results.get("3")).toEqual({ content: jpeg });
   });
 });
 
@@ -100,7 +111,7 @@ describe("ripresa", () => {
     });
     const results = await resolveResumedBatch({
       pending,
-      clientResults: new Map([["1", "file letto"]]),
+      clientResults: new Map([["1", { content: "file letto" }]]),
       needsConfirmation,
       execute: async (use) => {
         executed.push(use.name);

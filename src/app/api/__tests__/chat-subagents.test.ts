@@ -46,6 +46,7 @@ vi.mock("@/lib/billing/token-pool", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/billing/token-pool")>()),
   getPrimaryTokenPool: async () => null,
 }));
+vi.mock("@/lib/sandbox/subscription", () => ({ hasActiveSubscription: async () => true, hasProPlan: async () => true }));
 vi.mock("@/lib/rate-limit", () => ({
   RATE_LIMIT_WINDOWS: { MINUTE_MS: 60_000 },
   rateLimit: async () => ({ allowed: true, retryAfterSeconds: 0 }),

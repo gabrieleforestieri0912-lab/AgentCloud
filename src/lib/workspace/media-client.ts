@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { MEDIA_PART_BYTES } from "@/lib/sandbox/media-types";
-import type { VideoArtifact } from "@/lib/video/artifact";
+import type { ImageArtifact, VideoArtifact } from "@/lib/video/artifact";
 
 export type MediaErrorCode = "plan" | "limit" | "busy" | "gone" | "failed";
 export class MediaError extends Error {
@@ -72,7 +72,7 @@ export async function uploadMedia(
 const cache = new Map<string, Blob>();
 const CACHED = 3;
 
-export async function fetchVideo(video: VideoArtifact, onProgress?: (percent: number) => void): Promise<Blob> {
+export async function fetchMedia(video: VideoArtifact | ImageArtifact, onProgress?: (percent: number) => void): Promise<Blob> {
   const key = `${video.chat}/${video.path}`;
   const cached = cache.get(key);
   if (cached) return cached;
@@ -90,7 +90,7 @@ export async function fetchVideo(video: VideoArtifact, onProgress?: (percent: nu
     onProgress?.(Math.min(99, Math.round((read / total) * 100)));
   }
   if (read < total) throw new MediaError("failed");
-  const blob = new Blob(chunks, { type: "video/mp4" });
+  const blob = new Blob(chunks, { type: res.headers.get("content-type") ?? "" });
   cache.set(key, blob);
   if (cache.size > CACHED) cache.delete(cache.keys().next().value as string);
   return blob;
@@ -101,14 +101,14 @@ export type VideoFile =
   | { status: "ready"; url: string; blob: Blob }
   | { status: "error"; code: MediaErrorCode };
 
-/** Il file di un video, con avanzamento ed errori. Il componente va montato con `key` per video. */
-export function useVideoFile(video: VideoArtifact): { file: VideoFile; retry: () => void } {
+/** Il file di un video o di un'immagine, con avanzamento ed errori. Il componente va montato con `key` per video. */
+export function useMediaFile(video: VideoArtifact | ImageArtifact): { file: VideoFile; retry: () => void } {
   const [file, setFile] = useState<VideoFile>({ status: "loading", percent: 0 });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let alive = true;
     let url = "";
-    fetchVideo(video, (percent) => alive && setFile({ status: "loading", percent }))
+    fetchMedia(video, (percent) => alive && setFile({ status: "loading", percent }))
       .then((blob) => {
         if (!alive) return;
         url = URL.createObjectURL(blob);

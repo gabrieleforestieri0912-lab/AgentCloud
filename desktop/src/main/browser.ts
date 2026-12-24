@@ -32,6 +32,7 @@ export const BROWSER_TOOL_NAMES = new Set([
   "browser_type",
   "browser_scroll",
   "browser_extract_content",
+  "browser_screenshot",
 ]);
 
 type Tab = { id: number; view: WebContentsView };
@@ -52,6 +53,8 @@ const HOME = "https://duckduckgo.com";
 const MAX_ELEMENTS = 120;
 const MAX_TEXT = 3000;
 const MAX_EXTRACT = 20000;
+/** Basta per leggere la pagina e tiene la richiesta sotto i 4,5 MB del server. */
+const SCREENSHOT_WIDTH = 1280;
 
 let win: BrowserWindow | null = null;
 const tabs: Tab[] = [];
@@ -252,6 +255,16 @@ async function runTool(name: string, input: Record<string, unknown>): Promise<st
     const s = (await wc.executeJavaScript(call(snapshotScript, 0, MAX_EXTRACT))) as PageSnapshot;
     if (s.passwordFocused) return formatSnapshot(s);
     return `URL: ${s.url}\nTitle: ${s.title}\n\n${s.text}`;
+  }
+
+  if (name === "browser_screenshot") {
+    if (!bounds) return "Error: the browser panel is closed. Ask the user to open it.";
+    const s = (await wc.executeJavaScript(call(snapshotScript, 0, 0))) as PageSnapshot;
+    if (s.passwordFocused) return formatSnapshot(s);
+    const shot = await wc.capturePage();
+    if (shot.isEmpty()) return "Error: the page could not be captured. Try again.";
+    const image = shot.getSize().width > SCREENSHOT_WIDTH ? shot.resize({ width: SCREENSHOT_WIDTH }) : shot;
+    return `data:image/jpeg;base64,${image.toJPEG(75).toString("base64")}`;
   }
 
   const id = Number(input.element_id);

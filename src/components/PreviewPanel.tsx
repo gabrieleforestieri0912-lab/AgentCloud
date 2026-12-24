@@ -24,15 +24,17 @@ import {
  X,
  WrapText,
 } from "lucide-react";
+import ImageView from "./chat/ImageView";
 import VideoView, { type VideoFolder } from "./chat/VideoView";
 import MarkdownText from "./MarkdownText";
 import { useLanguage } from "./LanguageProvider";
 import { INTEGRATIONS } from "@/lib/integrations";
 import { copyToClipboard, downloadTextFile } from "@/lib/chat-files-client";
-import { parseVideoArtifact, videoDetails } from "@/lib/video/artifact";
+import { imageOf, isMediaFile, parseVideoArtifact, videoDetails } from "@/lib/video/artifact";
 import {
  compareCells,
  countLines,
+ formatBytes,
  currentVersion,
  exportFileName,
  hardenHtmlDocument,
@@ -65,6 +67,7 @@ const PREVIEW_TABS: Record<ChatFileType, { preview: boolean }> = {
  svg: { preview: true },
  mermaid: { preview: true },
  video: { preview: false },
+ image: { preview: false },
  text: { preview: false },
 };
 
@@ -487,15 +490,18 @@ export default function PreviewPanel({
  svg: "SVG",
  mermaid: "MMD",
  video: "MP4",
+ image: "IMG",
  text: "TXT",
  };
 
- const isVideo = record.type === "video";
- const video = isVideo ? parseVideoArtifact(content) : null;
+ const isMedia = isMediaFile(record.type);
+ const image = imageOf(record, version);
+ const video = record.type === "video" ? parseVideoArtifact(content) : null;
 
  const renderBody = (): ReactNode => {
  // `key`: ogni versione è un file diverso, il lettore riparte da capo.
  if (video) return <VideoView key={video.path} video={video} folder={videoFolder} />;
+ if (image) return <ImageView key={image.path} image={image} title={record.title || record.name} />;
  if (!content.trim()) {
  return <p className="p-4 text-sm text-[var(--ink-faint)]">{labels.empty}</p>;
  }
@@ -582,7 +588,7 @@ export default function PreviewPanel({
  <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-[var(--ink-faint)]">
  <span className="truncate">{record.name}</span>
  <span aria-hidden="true">·</span>
- <span>{video ? videoDetails(video) : fill(labels.lines, { n: countLines(content) })}</span>
+ <span>{video ? videoDetails(video) : image ? formatBytes(image.bytes) : fill(labels.lines, { n: countLines(content) })}</span>
  <span aria-hidden="true">·</span>
  <span className="rounded surface-tint px-1 py-0.5 font-mono text-[10px]">{typeLabel[record.type]}</span>
  </p>
@@ -611,8 +617,8 @@ export default function PreviewPanel({
  </label>
  )}
 
- {/* Un video ha i suoi pulsanti sotto il lettore. */}
- {!isVideo && (
+ {/* Video e immagini hanno i loro pulsanti sotto. */}
+ {!isMedia && (
  <>
  <button
  type="button"

@@ -8,7 +8,7 @@ import { triggerBlobDownload } from "@/lib/chat-files-client";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { t as fill } from "@/lib/i18n/interpolate";
 import type { VideoArtifact } from "@/lib/video/artifact";
-import { useVideoFile } from "@/lib/workspace/media-client";
+import { useMediaFile } from "@/lib/workspace/media-client";
 
 /** Cartella del computer collegata alla chat (app desktop che sa salvare i video). */
 export type VideoFolder = {
@@ -21,7 +21,7 @@ export type VideoFolder = {
 export default function VideoView({ video, folder }: { video: VideoArtifact; folder?: VideoFolder | null }) {
   const { locale } = useLanguage();
   const copy = chatToolsCopy(locale).video;
-  const { file, retry } = useVideoFile(video);
+  const { file, retry } = useMediaFile(video);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<{ ok: boolean; text: string } | null>(null);
   const fileName = video.path.split("/").pop() as string;

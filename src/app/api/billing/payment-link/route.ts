@@ -50,6 +50,12 @@ export async function GET(req: Request) {
       return NextResponse.redirect(new URL(PAYMENTS_PAUSED_PATH, req.url).toString());
     }
 
+    // Prima l'account, poi il pagamento: senza un utente il webhook non saprebbe
+    // a chi attivare il piano. Dopo l'accesso si riparte da questo stesso link.
+    if (!user && (planId || agentId)) {
+      return NextResponse.redirect(new URL(`/login?${new URLSearchParams({ next: url.pathname + url.search })}`, req.url));
+    }
+
     // Prezzi basati su piano (nuovo sistema — dinamico, nessun Payment Link)
     if (planId) {
       const VALID_PLANS = ["starter", "growth", "scale"];

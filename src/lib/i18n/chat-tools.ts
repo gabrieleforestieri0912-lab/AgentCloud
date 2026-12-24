@@ -43,6 +43,7 @@ export type ChatToolsCopy = {
     saved: string;
     saveFailed: string;
     keep: string;
+    imageFailed: string;
     uploading: string;
     uploadFailed: string;
     needsPlan: string;
@@ -422,6 +423,7 @@ const it: ChatToolsCopy = {
     saved: "Salvato in {folder}: {name}",
     saveFailed: "Non riesco a salvare il video nella cartella. Controlla che esista ancora e che ci sia spazio.",
     keep: "Scaricalo o salvalo: i file di una chat vengono eliminati dopo 30 giorni senza usarla.",
+    imageFailed: "Non riesco ad aprire l'immagine. Se la chat è rimasta ferma a lungo, chiedi all'agente di rifarla.",
     errors: {
       plan: "Per aprire i video serve un abbonamento attivo.",
       limit: "Hai raggiunto il limite di oggi. Riprova domani.",
@@ -815,6 +817,7 @@ const en: ChatToolsCopy = {
     saved: "Saved to {folder}: {name}",
     saveFailed: "The video could not be saved to the folder. Check that it still exists and has free space.",
     keep: "Download or save it: a chat's files are deleted after 30 days without using it.",
+    imageFailed: "The image could not be opened. If the chat was idle for a long time, ask the agent to make it again.",
     errors: {
       plan: "You need an active subscription to open videos.",
       limit: "You reached today's limit. Try again tomorrow.",
@@ -1208,6 +1211,7 @@ const es: ChatToolsCopy = {
     saved: "Guardado en {folder}: {name}",
     saveFailed: "No se ha podido guardar el vídeo en la carpeta. Comprueba que siga existiendo y que haya espacio.",
     keep: "Descárgalo o guárdalo: los archivos de un chat se eliminan tras 30 días sin usarlo.",
+    imageFailed: "No se pudo abrir la imagen. Si el chat ha estado mucho tiempo inactivo, pide al agente que la haga de nuevo.",
     errors: {
       plan: "Necesitas una suscripción activa para abrir vídeos.",
       limit: "Has alcanzado el límite de hoy. Vuelve a intentarlo mañana.",
@@ -1601,6 +1605,7 @@ const de: ChatToolsCopy = {
     saved: "In {folder} gespeichert: {name}",
     saveFailed: "Das Video konnte nicht im Ordner gespeichert werden. Prüfe, ob er noch existiert und genug Platz hat.",
     keep: "Lade es herunter oder speichere es: Dateien eines Chats werden nach 30 Tagen ohne Nutzung gelöscht.",
+    imageFailed: "Das Bild konnte nicht geöffnet werden. Wenn der Chat lange ungenutzt war, bitte den Agenten, es neu zu erstellen.",
     errors: {
       plan: "Zum Öffnen von Videos brauchst du ein aktives Abo.",
       limit: "Du hast das heutige Limit erreicht. Versuche es morgen wieder.",
@@ -1994,6 +1999,7 @@ const fr: ChatToolsCopy = {
     saved: "Enregistré dans {folder} : {name}",
     saveFailed: "Impossible d'enregistrer la vidéo dans le dossier. Vérifie qu'il existe toujours et qu'il reste de la place.",
     keep: "Télécharge-la ou enregistre-la : les fichiers d'un chat sont supprimés après 30 jours sans l'utiliser.",
+    imageFailed: "Impossible d'ouvrir l'image. Si le chat est resté longtemps inactif, demande à l'agent de la refaire.",
     errors: {
       plan: "Il faut un abonnement actif pour ouvrir les vidéos.",
       limit: "Tu as atteint la limite du jour. Réessaie demain.",

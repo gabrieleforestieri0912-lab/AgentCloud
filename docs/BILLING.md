@@ -52,6 +52,13 @@ addebita l'intero importo annuo.
 | **Pro** | Tutti gli agenti core di un verticale | 5.000 crediti/mese | Web chat, email, WhatsApp, Instagram | 1 | Prioritario |
 | **Max** | Entrambi i verticali | 20.000 crediti/mese | Web chat, email, WhatsApp, Instagram | Multipli | SLA dedicato |
 
+L'agente che usa il browser dell'app desktop (navigare, cliccare, screenshot) è
+compreso solo in Pro e Max (`hasProPlan` in `src/lib/sandbox/subscription.ts`).
+Le immagini create in chat richiedono un abbonamento attivo e consumano 20
+crediti l'una (`src/lib/agents/image-tool.ts`); il costo reale lo addebita Vercel
+AI Gateway, che vuole una carta sull'account Vercel. Senza, la chat risponde che
+il servizio non è disponibile e non scala crediti.
+
 Il piano Free non richiede carta. Basic e Pro coprono un verticale scelto; Max
 include entrambi i verticali e gli agenti autonomi.
 

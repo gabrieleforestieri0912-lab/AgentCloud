@@ -698,6 +698,7 @@ export async function POST(req: Request) {
           userId,
           conversationId: videoChat as string,
           messages: initialMessages,
+          agentSlug: agentId,
           emit: send,
           signal: req.signal,
           endsAt: requestStartedAt + maxDuration * 1000,

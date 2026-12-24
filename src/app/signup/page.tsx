@@ -127,6 +127,8 @@ export default function SignupPage() {
 
       if (data.session) {
         track(EVENTS.signup);
+        // Un link di pagamento porta fuori dal sito: serve una navigazione vera.
+        if (next.startsWith("/api/")) return window.location.assign(next);
         router.push(next);
         router.refresh();
       } else {

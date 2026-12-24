@@ -22,6 +22,7 @@ const copy: ChatToolsCopy = {
     saved: "Mentve ide: {folder}, {name}",
     saveFailed: "A videót nem sikerült a mappába menteni. Ellenőrizd, hogy megvan-e még, és van-e elég hely.",
     keep: "Töltsd le vagy mentsd el: a csevegés fájljai 30 nap használat nélkül törlődnek.",
+    imageFailed: "A képet nem sikerült megnyitni. Ha a csevegés sokáig nem volt használatban, kérd meg az ügynököt, hogy készítse el újra.",
     errors: {
       plan: "A videók megnyitásához aktív előfizetés kell.",
       limit: "Elérted a mai korlátot. Próbáld újra holnap.",

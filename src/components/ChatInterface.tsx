@@ -70,7 +70,7 @@ import {
  type ClientToolRequest,
  type LinkedFolder,
 } from "@/lib/local-folders";
-import { withAllVideoVersions } from "@/lib/video/artifact";
+import { isMediaFile, withAllVideoVersions } from "@/lib/video/artifact";
 import { buildVisionText, composeUserContent, toFilesMap, toVisionBlocks } from "@/lib/chat-attachments";
 import { diffLines } from "@/lib/chat-diff";
 import { clearSandboxCommands, isSandboxEvent, pushSandboxEvent } from "@/lib/workspace/sandbox-terminal";
@@ -426,7 +426,7 @@ export default function ChatInterface({
  for (const m of c.messages) {
  if (m.role !== "assistant" || !m.files) continue;
  for (const f of m.files) {
- if (!f.versions || f.versions.length === 0 || f.type === "video" || seen.has(f.slug)) continue;
+ if (!f.versions || f.versions.length === 0 || isMediaFile(f.type) || seen.has(f.slug)) continue;
  seen.add(f.slug);
  out.push({
  slug: f.slug,
@@ -1073,7 +1073,7 @@ export default function ChatInterface({
  }
  }
 
- if (record.type === "video") return [];
+ if (isMediaFile(record.type)) return [];
  const lines = diffLines(previousContent, currentContent);
  return lines.length > 0 ? [{ slug: record.slug, name: record.name, lines }] : [];
  });
@@ -3170,8 +3170,8 @@ export default function ChatInterface({
  // i 100k caratteri si tronca con avviso (vedi artifact-edits).
  for (const { record } of conversationFiles) {
  const last = record.versions[record.versions.length - 1];
- // Un video non è testo da riscrivere: si corregge con i suoi strumenti.
- if (!last || record.type === "video" || filesMap[record.slug] !== undefined) continue;
+ // Un video o un'immagine non è testo da riscrivere: si corregge con i suoi strumenti.
+ if (!last || isMediaFile(record.type) || filesMap[record.slug] !== undefined) continue;
  const text =
  last.content.length > 100_000
  ? last.content.slice(0, 100_000) + "\n\n[...contenuto troncato a 100.000 caratteri per il contesto: chiedi all'utente la sezione da modificare o usa rewrite_artifact.]"

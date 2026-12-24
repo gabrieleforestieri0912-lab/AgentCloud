@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LLMChatParams, LLMResponse } from "@/lib/llm";
 
 /**
@@ -10,6 +10,7 @@ import type { LLMChatParams, LLMResponse } from "@/lib/llm";
  */
 
 const calls: LLMChatParams[] = [];
+const account = vi.hoisted(() => ({ user: null as { id: string } | null, pro: false }));
 let script: LLMResponse[] = [];
 
 vi.mock("@/lib/llm", async (importOriginal) => {
@@ -29,8 +30,10 @@ vi.mock("@/lib/llm", async (importOriginal) => {
 });
 vi.mock("@/lib/supabase/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/supabase/server")>()),
-  getSessionUser: async () => null,
+  getSessionUser: async () => account.user,
 }));
+vi.mock("@/lib/admin-access", () => ({ resolveIsAdmin: async () => false }));
+vi.mock("@/lib/sandbox/subscription", () => ({ hasActiveSubscription: async () => true, hasProPlan: async () => account.pro }));
 vi.mock("@/lib/i18n/locale", () => ({ getLocale: async () => "it" }));
 vi.mock("@/lib/agents/platform-context", () => ({ buildPlatformSystemPrompt: async () => "SYSTEM" }));
 vi.mock("@/lib/billing/free-usage", () => ({
@@ -38,6 +41,12 @@ vi.mock("@/lib/billing/free-usage", () => ({
   consumeFreeUsage: async () => {},
   freeUsageDeniedBody: () => ({}),
 }));
+vi.mock("@/lib/billing/token-pool", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/billing/token-pool")>()),
+  getPrimaryTokenPool: async () => null,
+}));
+vi.mock("@/lib/user-preferences", () => ({ readPreferences: async () => ({}) }));
+vi.mock("@/lib/mcp/tools", () => ({ loadMcpToolsForTenant: async () => null, toLlmTools: () => [] }));
 vi.mock("@/lib/rate-limit", () => ({
   RATE_LIMIT_WINDOWS: { MINUTE_MS: 60_000 },
   rateLimit: async () => ({ allowed: true, retryAfterSeconds: 0 }),
@@ -138,11 +147,22 @@ describe("/api/chat con una cartella del computer", () => {
 });
 
 describe("/api/chat con il browser dell'agente", () => {
+  afterEach(() => Object.assign(account, { user: null, pro: false }));
+
+  it("senza piano Pro il modello non ha i tool e sa perché", async () => {
+    account.user = { id: "u1" };
+    script = [{ text: "Ciao", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
+    await post({ messages: [{ role: "user", content: "Apri example.com" }], browser: true });
+    expect(calls[0].tools?.some((t) => t.name.startsWith("browser_"))).toBe(false);
+    expect(calls[0].system).toContain("richiede il piano Pro");
+  });
+
   it("offre i tool browser_ solo col pannello aperto e riprende col risultato", async () => {
     script = [{ text: "Ciao", stopReason: "end_turn", toolUses: [], usage } as LLMResponse];
     await post({ messages: [{ role: "user", content: "Ciao" }] });
     expect(calls[0].tools?.some((t) => t.name.startsWith("browser_"))).toBe(false);
 
+    Object.assign(account, { user: { id: "u1" }, pro: true });
     calls.length = 0;
     script = [
       {
@@ -155,7 +175,7 @@ describe("/api/chat con il browser dell'agente", () => {
     const messages = [{ role: "user", content: "Apri example.com" }];
     const first = await post({ messages, browser: true });
     expect(calls[0].tools?.map((t) => t.name)).toEqual(
-      expect.arrayContaining(["browser_navigate", "browser_click", "browser_type", "browser_scroll", "browser_extract_content"]),
+      expect.arrayContaining(["browser_navigate", "browser_click", "browser_type", "browser_scroll", "browser_extract_content", "browser_screenshot"]),
     );
     const pause = first.find((e) => e.type === "client_tool");
     expect(pause?.uses).toEqual([{ id: "tu_b", name: "browser_navigate", input: { url: "example.com" } }]);

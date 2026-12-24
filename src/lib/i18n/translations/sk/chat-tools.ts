@@ -22,6 +22,7 @@ const copy: ChatToolsCopy = {
     saved: "Uložené do {folder}: {name}",
     saveFailed: "Video sa nepodarilo uložiť do priečinka. Skontroluj, či ešte existuje a či je v ňom miesto.",
     keep: "Stiahni ho alebo ulož: súbory četu sa po 30 dňoch bez používania vymažú.",
+    imageFailed: "Obrázok sa nepodarilo otvoriť. Ak bol čet dlho nepoužívaný, požiadaj agenta, aby ho vytvoril znova.",
     errors: {
       plan: "Na otváranie videí potrebuješ aktívne predplatné.",
       limit: "Dosiahol si dnešný limit. Skús to zajtra.",

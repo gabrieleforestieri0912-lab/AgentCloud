@@ -22,6 +22,7 @@ const copy: ChatToolsCopy = {
     saved: "已保存到 {folder}：{name}",
     saveFailed: "无法将视频保存到文件夹。请检查文件夹是否仍然存在且有足够空间。",
     keep: "请下载或保存：聊天闲置 30 天后，其中的文件会被删除。",
+    imageFailed: "无法打开图片。如果聊天闲置了很久，请让智能体重新制作。",
     errors: {
       plan: "打开视频需要有效的订阅。",
       limit: "已达到今天的上限，请明天再试。",

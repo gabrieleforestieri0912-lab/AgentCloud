@@ -14,7 +14,7 @@
 
 /* ── Tipi ─────────────────────────────────────────────────────────────── */
 
-export type ChatFileType = "markdown" | "html" | "code" | "csv" | "svg" | "mermaid" | "text" | "video";
+export type ChatFileType = "markdown" | "html" | "code" | "csv" | "svg" | "mermaid" | "text" | "video" | "image";
 
 /** Stati mostrati dalla card: in creazione, pronta, interrotta, aggiornata. */
 export type ChatFileStatus = "streaming" | "ready" | "incomplete";
@@ -118,7 +118,7 @@ export function fileExtension(name: string): string {
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
 }
 
-const VALID_TYPES = new Set<ChatFileType>(["markdown", "html", "code", "csv", "svg", "mermaid", "text", "video"]);
+const VALID_TYPES = new Set<ChatFileType>(["markdown", "html", "code", "csv", "svg", "mermaid", "text", "video", "image"]);
 
 /**
  * Tipo dichiarato dal modello, corretto con l'estensione quando il tipo è

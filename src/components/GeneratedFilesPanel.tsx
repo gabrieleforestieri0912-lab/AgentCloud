@@ -29,8 +29,9 @@ import {
  type ChatFileRecord,
 } from "@/lib/chat-files";
 import { highlightCode, loadHighlighter, type Highlighter } from "@/lib/code-highlight";
+import ImageView from "./chat/ImageView";
 import VideoView from "./chat/VideoView";
-import { videoDetails, videoOf } from "@/lib/video/artifact";
+import { imageOf, videoDetails, videoOf } from "@/lib/video/artifact";
 import MarkdownText from "./MarkdownText";
 
 /**
@@ -177,6 +178,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  const [wrap, setWrap] = useState(false);
  const content = currentVersion(row).content;
  const video = videoOf(row);
+ const image = imageOf(row);
 
  useEffect(() => {
  const onKey = (e: KeyboardEvent) => {
@@ -203,7 +205,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--ink)]">
  {row.title || row.name}
  </span>
- {!video && (
+ {!video && !image && (
  <>
  <div className="flex rounded-full border border-line surface-tint p-0.5">
  <button
@@ -300,6 +302,8 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  <div className="max-h-[420px] overflow-auto p-3">
  {video ? (
  <VideoView key={video.path} video={video} />
+ ) : image ? (
+ <ImageView key={image.path} image={image} title={row.title || row.name} />
  ) : !content.trim() ? (
  <p className="p-4 text-sm text-[var(--ink-faint)]">{labels.empty}</p>
  ) : tab === "code" ? (

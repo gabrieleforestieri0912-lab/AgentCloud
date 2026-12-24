@@ -31,7 +31,8 @@ import {
 import { sandboxAccess, sandboxEnabled } from "@/lib/sandbox/access";
 import { isValidConversationId } from "@/lib/sandbox/naming";
 import { openSandbox } from "@/lib/sandbox/runtime";
-import { hasActiveSubscription } from "@/lib/sandbox/subscription";
+import { hasActiveSubscription, hasProPlan } from "@/lib/sandbox/subscription";
+import { deliverImage } from "@/lib/agents/image-tool";
 import { resolveIsAdmin } from "@/lib/admin-access";
 import { buildPlatformSystemPrompt } from "@/lib/agents/platform-context";
 import { getLocale } from "@/lib/i18n/locale";
@@ -232,7 +233,6 @@ export async function POST(req: Request) {
     const repoRef = linkedRepo?.owner && linkedRepo?.repo ? linkedRepo : null;
     // Cartella del computer (app desktop): mai sulla demo della home.
     const folderRef = isDemoSurface ? null : parseLocalFolder(localFolder);
-    const browserOn = !isDemoSurface && browser === true;
     const terminalOn = !isDemoSurface && terminal === true;
     const isSubagent = !isDemoSurface && subagent === true;
 
@@ -245,6 +245,10 @@ export async function POST(req: Request) {
     // per il token GitHub del tenant e per la conferma dei tool che scrivono.
     const sessionUser = await getSessionUser();
     const userId = sessionUser?.id ?? "anonymous";
+    // L'agente usa il browser solo con il piano Pro o Max (o da admin).
+    const browserAsked = !isDemoSurface && browser === true;
+    const browserOn =
+      browserAsked && sessionUser !== null && ((await resolveIsAdmin(sessionUser)) || (await hasProPlan(sessionUser.id)));
     const tenantId = sessionUser?.id ?? undefined;
     // Tenant per i token di conferma: non vuoto mai ("anonymous" per chi non
     // ha una sessione), altrimenti il token firmato non supererebbe la
@@ -586,7 +590,7 @@ export async function POST(req: Request) {
         if (folderContext) systemPrompt = `${systemPrompt}\n\n${folderContext}`;
         const instructions = buildProjectInstructions(projectInstructions, folderRef);
         if (instructions) systemPrompt = `${systemPrompt}\n\n${instructions}`;
-        const browserContext = buildBrowserContext(browserOn);
+        const browserContext = buildBrowserContext(browserOn ? "on" : browserAsked ? "plan" : "off");
         if (browserContext) systemPrompt = `${systemPrompt}\n\n${browserContext}`;
         const terminalContext = buildTerminalContext(terminalOn);
         if (terminalContext) systemPrompt = `${systemPrompt}\n\n${terminalContext}`;
@@ -714,6 +718,7 @@ export async function POST(req: Request) {
             userId,
             conversationId: sandboxConversationId as string,
             messages: conversationMessages,
+            agentSlug: GENERIC_AGENT_SLUG,
             emit: send,
             signal: req.signal,
             endsAt: requestStartedAt + maxDuration * 1000,
@@ -818,6 +823,24 @@ export async function POST(req: Request) {
                 return content;
               },
             });
+            // Screenshot chiesto dall'utente: arriva anche in chat come immagine.
+            for (const use of pending.u) {
+              const shot = results.find((r) => r.id === use.id)?.images?.[0];
+              if (use.name !== "browser_screenshot" || !shot || use.input?.deliver !== true) continue;
+              const result = results.find((r) => r.id === use.id)!;
+              if (!videoOn) {
+                result.content += " It could not be delivered to the chat as a file: tell the user.";
+                continue;
+              }
+              try {
+                const sb = await openSandbox(userId, sandboxConversationId as string);
+                send(await deliverImage(sb, sandboxConversationId as string, "Screenshot", Buffer.from(shot, "base64")));
+                result.content += " The user already sees it in the chat as an image file.";
+              } catch (e) {
+                console.error("[screenshot]", e);
+                result.content += " It could not be delivered to the chat as a file: tell the user.";
+              }
+            }
             chatMessages = [
               ...chatMessages,
               { role: "assistant", content: pending.u },

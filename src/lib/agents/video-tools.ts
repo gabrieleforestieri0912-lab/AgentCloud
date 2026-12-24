@@ -16,7 +16,8 @@ import { slugify } from "@/lib/sandbox/media-types";
 import { SandboxPathError, WORKSPACE_DIR, resolveWorkspacePath, workspaceRelative } from "@/lib/sandbox/paths";
 import { SandboxBusyError, SandboxLimitError, openSandbox, quote, readTextFile, shell, writeTextFile } from "@/lib/sandbox/runtime";
 import { catalogBody } from "@/lib/skills/runtime";
-import { videoFileEvent } from "@/lib/video/artifact";
+import { videoFileEvent, type imageFileEvent } from "@/lib/video/artifact";
+import { IMAGE_CONTEXT, IMAGE_TOOL, createImage } from "./image-tool";
 
 /** Agenti del marketplace che montano video; l'assistente li ha sempre. */
 export const VIDEO_AGENTS: readonly string[] = ["social-media-agent", "seo-agent"];
@@ -36,6 +37,7 @@ const VIDEO_SKILLS = [
 const TIMES = { type: "array", items: { type: "number" }, description: "Seconds to look at, up to 9." };
 
 export const VIDEO_TOOL_DEFINITIONS: Record<string, LLMTool> = {
+  image_create: IMAGE_TOOL,
   video_open: {
     name: "video_open",
     description:
@@ -122,6 +124,7 @@ export function buildVideoContext(enabled: boolean): string {
     `Skills: ${VIDEO_SKILLS.map((s) => `${s.slug} (${s.when})`).join("; ")}.`,
     `Steps: video_open, then video_preview until the frames look right, then video_render. Limits: ${MAX_SECONDS / 60} minutes, 1080p. You cannot generate filmed footage, voices or music: say so if asked and offer what you can do with their material or with animated graphics.`,
     "If something small is missing, choose and say what you chose. After delivering, write one or two sentences, never the code. A file block of type \"video\" in the conversation is a delivered video: only video_render creates it, never write it yourself, and never use the artifact or file tools for videos.",
+    IMAGE_CONTEXT,
   ].join("\n");
 }
 
@@ -200,7 +203,10 @@ export type VideoToolContext = {
   conversationId: string;
   photos: { name: string; data: Buffer }[];
   /** Eventi verso la chat: il video consegnato diventa un artefatto. */
-  emit: (event: ReturnType<typeof videoFileEvent>) => void;
+  emit: (event: ReturnType<typeof videoFileEvent> | ReturnType<typeof imageFileEvent>) => void;
+  /** Di chi sono i crediti delle immagini e a quale agente si contano. */
+  userId: string;
+  agentSlug: string;
   signal?: AbortSignal;
   /** Tempo rimasto alla risposta (ms). */
   timeoutMs: number;
@@ -212,8 +218,8 @@ export async function executeVideoTool(...args: Parameters<typeof runVideoTool>)
     return await runVideoTool(...args);
   } catch (e) {
     if (e instanceof SandboxPathError) return { content: `Error: ${e.message}` };
-    if (e instanceof SandboxBusyError) return { content: "Error: the video service is busy right now. Tell the user to try again in a few minutes." };
-    if (e instanceof SandboxLimitError) return { content: "Error: the user reached today's video limit. Tell them it resets within 24 hours." };
+    if (e instanceof SandboxBusyError) return { content: "Error: the photo and video service is busy right now. Tell the user to try again in a few minutes." };
+    if (e instanceof SandboxLimitError) return { content: "Error: the user reached today's limit. Tell them it resets within 24 hours." };
     console.error("[video]", e);
     return { content: "Error: the video studio is not reachable right now." };
   }
@@ -226,6 +232,7 @@ const REPLY_MARGIN_MS = 45_000;
 export function videoRunner(opts: {
   userId: string;
   conversationId: string;
+  agentSlug: string;
   messages: LLMMessage[];
   emit: VideoToolContext["emit"];
   signal?: AbortSignal;
@@ -242,6 +249,8 @@ export function videoRunner(opts: {
     return executeVideoTool(name, input, {
       open: () => openSandbox(opts.userId, opts.conversationId),
       conversationId: opts.conversationId,
+      userId: opts.userId,
+      agentSlug: opts.agentSlug,
       photos: photosFrom(opts.messages),
       emit: opts.emit,
       signal: opts.signal,
@@ -257,6 +266,7 @@ async function runVideoTool(
 ): Promise<Omit<LLMToolResult, "id">> {
   const wait = { waitMs: ctx.timeoutMs, signal: ctx.signal };
   const sb = await ctx.open();
+  if (name === "image_create") return createImage(input, { ...ctx, sb });
   const pending = await ensureKit(sb, ctx.timeoutMs, ctx.signal);
   if (pending) return { content: pending };
 

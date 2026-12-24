@@ -164,11 +164,13 @@ const TOOL_META: Record<string, ToolMeta> = {
   browser_type: { labelIt: "Scrittura nella pagina", labelEn: "Typing on the page", impact: "write" },
   browser_scroll: { labelIt: "Scorrimento pagina", labelEn: "Scrolling the page", impact: "read" },
   browser_extract_content: { labelIt: "Lettura pagina", labelEn: "Reading the page", impact: "read" },
+  browser_screenshot: { labelIt: "Screenshot della pagina", labelEn: "Taking a screenshot", impact: "read" },
   // Studio video: gira nella sandbox della chat.
   video_open: { labelIt: "Apertura dello studio video", labelEn: "Opening the video studio", impact: "read" },
   video_look: { labelIt: "Analisi dei fotogrammi", labelEn: "Checking video frames", impact: "read" },
   video_transcribe: { labelIt: "Trascrizione del parlato", labelEn: "Transcribing speech", impact: "read" },
   video_preview: { labelIt: "Anteprima del montaggio", labelEn: "Previewing the edit", impact: "write" },
+  image_create: { labelIt: "Creazione dell'immagine", labelEn: "Creating the image", impact: "write" },
   video_render: { labelIt: "Creazione del video", labelEn: "Rendering the video", impact: "write" },
   // Terminale e sotto-agenti dello spazio di lavoro.
   terminal_exec: { labelIt: "Comando nel terminale", labelEn: "Running a command", impact: "write" },

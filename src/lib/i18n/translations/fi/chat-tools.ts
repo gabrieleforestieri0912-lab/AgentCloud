@@ -22,6 +22,7 @@ const copy: ChatToolsCopy = {
     saved: "Tallennettu kansioon {folder}: {name}",
     saveFailed: "Videota ei voitu tallentaa kansioon. Tarkista, että kansio on olemassa ja tilaa on.",
     keep: "Lataa tai tallenna se: keskustelun tiedostot poistetaan, kun sitä ei ole käytetty 30 päivään.",
+    imageFailed: "Kuvaa ei voitu avata. Jos keskustelu on ollut pitkään käyttämättä, pyydä agenttia tekemään se uudelleen.",
     errors: {
       plan: "Videoiden avaamiseen tarvitaan voimassa oleva tilaus.",
       limit: "Päivän raja on täynnä. Yritä huomenna uudelleen.",

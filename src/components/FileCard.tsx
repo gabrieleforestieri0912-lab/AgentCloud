@@ -20,8 +20,8 @@ import InstallAppButton from "./InstallAppButton";
 import { useLanguage } from "./LanguageProvider";
 import { isInstallable } from "@/lib/artifact-apps-client";
 import { downloadTextFile, triggerBlobDownload } from "@/lib/chat-files-client";
-import { videoDetails, videoOf } from "@/lib/video/artifact";
-import { fetchVideo } from "@/lib/workspace/media-client";
+import { imageOf, videoDetails, videoOf } from "@/lib/video/artifact";
+import { fetchMedia } from "@/lib/workspace/media-client";
 import {
  MAX_FILE_BYTES,
  byteLength,
@@ -47,6 +47,7 @@ const ICONS: Record<ChatFileType, typeof FileText> = {
  svg: ImageIcon,
  mermaid: GitFork,
  video: Clapperboard,
+ image: ImageIcon,
  text: FileText,
 };
 
@@ -58,6 +59,7 @@ const TYPE_LABEL: Record<ChatFileType, string> = {
  svg: "SVG",
  mermaid: "Diagramma",
  video: "Video",
+ image: "Immagine",
  text: "Testo",
 };
 
@@ -80,6 +82,8 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
 
  const content = record.versions[record.versions.length - 1]?.content ?? "";
  const video = videoOf(record);
+ const image = imageOf(record);
+ const media = video ?? image;
  const [fetching, setFetching] = useState(false);
  const shownVersion = video?.version ?? record.currentVersion;
  const lines = useMemo(() => countLines(content), [content]);
@@ -90,10 +94,10 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  const handleDownload = (event: React.MouseEvent) => {
  event.stopPropagation();
  if (tooLarge) return;
- if (video) {
+ if (media) {
  if (fetching) return;
  setFetching(true);
- fetchVideo(video)
+ fetchMedia(media)
  .then((blob) => triggerBlobDownload(blob, record.name))
  // Il pannello spiega perché il video non si apre.
  .catch(() => onOpen?.(record.slug))
@@ -154,7 +158,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  <span aria-hidden="true">·</span>
  <span>{videoDetails(video)}</span>
  </>
- ) : lines > 0 && (
+ ) : !image && lines > 0 && (
  <>
  <span aria-hidden="true">·</span>
  <span>
@@ -171,7 +175,7 @@ function FileCard({ record, streaming = false, onOpen, onRetry, disabled, appKey
  {content && !video && (
  <>
  <span aria-hidden="true">·</span>
- <span>{formatBytes(byteLength(content))}</span>
+ <span>{formatBytes(image?.bytes ?? byteLength(content))}</span>
  </>
  )}
  </span>

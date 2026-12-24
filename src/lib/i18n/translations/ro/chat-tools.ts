@@ -22,6 +22,7 @@ const copy: ChatToolsCopy = {
     saved: "Salvat în {folder}: {name}",
     saveFailed: "Videoclipul nu a putut fi salvat în dosar. Verifică dacă dosarul mai există și are spațiu.",
     keep: "Descarcă-l sau salvează-l: fișierele unui chat se șterg după 30 de zile fără utilizare.",
+    imageFailed: "Imaginea nu a putut fi deschisă. Dacă chatul a fost mult timp inactiv, cere-i agentului să o refacă.",
     errors: {
       plan: "Ai nevoie de un abonament activ ca să deschizi videoclipuri.",
       limit: "Ai atins limita de azi. Încearcă din nou mâine.",

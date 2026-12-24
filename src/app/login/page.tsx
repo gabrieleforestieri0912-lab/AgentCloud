@@ -96,6 +96,8 @@ export default function LoginPage() {
  async function completeSignIn() {
  resetClientAttemptThrottle("login_attempt");
  const next = getNextParam();
+ // Un link di pagamento porta fuori dal sito: serve una navigazione vera.
+ if (next?.startsWith("/api/")) return window.location.assign(next);
  router.replace(next ?? "/dashboard");
  router.refresh();
  }
