@@ -108,7 +108,10 @@ export default function BusinessSwitcher() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={active ? active.name : t.add}
-        className="touch-target flex max-w-[16rem] items-center gap-2.5 rounded-full border border-line surface-glass-80 py-1 pe-3 ps-1 shadow-lg shadow-black/10 backdrop-blur-xl transition-colors hover:border-line-strong"
+        className={`touch-target flex max-w-[16rem] items-center gap-2.5 rounded-full border border-line surface-glass-80 py-1 pe-3 ps-1 shadow-lg shadow-black/10 backdrop-blur-xl transition-colors hover:border-line-strong ${
+          // Finché non si sa se c'è un'attività, "Aggiungi" lampeggerebbe anche a chi ne ha già una.
+          state ? "" : "[&>span]:opacity-0"
+        }`}
       >
         <span
           aria-hidden="true"

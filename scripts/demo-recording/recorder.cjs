@@ -35,7 +35,7 @@ const CURSOR_JS = () => {
 };
 
 async function setup(locale) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, locale: locale === "it" ? "it-IT" : "en-US" });
   await login(ctx, locale);
   await ctx.addInitScript(CURSOR_JS);
@@ -48,12 +48,11 @@ function cursor(page) {
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   return {
     async moveTo(tx, ty, ms = 700) {
-      const n = Math.max(8, Math.round(ms / 16));
-      const sx = x, sy = y;
-      for (let i = 1; i <= n; i++) {
-        const k = ease(i / n);
-        await page.mouse.move(sx + (tx - sx) * k, sy + (ty - sy) * k);
-        await page.waitForTimeout(16);
+      const sx = x, sy = y, t0 = performance.now();
+      for (let p = 0; p < 1; ) {
+        p = Math.min(1, (performance.now() - t0) / ms);
+        await page.mouse.move(sx + (tx - sx) * ease(p), sy + (ty - sy) * ease(p));
+        await page.waitForTimeout(8);
       }
       x = tx; y = ty;
     },
@@ -104,7 +103,14 @@ async function startCapture(page) {
     await cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {});
   });
   await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: W * 2, maxHeight: H * 2, everyNthFrame: 1 });
+  const t0 = performance.now();
   return {
+    /** Waits for second `s` of the video: every language gets the same timing, so one camera plan fits all. */
+    async at(s) {
+      const left = t0 + s * 1000 - performance.now();
+      if (left < -150) console.warn(`late by ${Math.round(-left)}ms at ${s}s`);
+      if (left > 0) await new Promise((r) => setTimeout(r, left));
+    },
     async stop(outFile) {
       const stopTs = Date.now() / 1000;
       await cdp.send("Page.stopScreencast");
