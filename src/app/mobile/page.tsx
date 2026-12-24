@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import { Bell, RefreshCw, Smartphone, Zap } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getSiteUrl } from "@/lib/site-url";
+import { localeAlternates, pageSeo } from "@/lib/seo";
 
 // Pagina di sponsorizzazione dell'app mobile (ancora in sviluppo).
 // Server Component: metadati localizzati + JSON-LD (SoftwareApplication in
@@ -18,13 +19,7 @@ const FEATURE_ICONS = [Smartphone, Bell, Zap, RefreshCw];
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
  const { mobile } = getDictionary(locale);
- return {
- title: mobile.metaTitle,
- description: mobile.metaDescription,
- alternates: {
- canonical: `${getSiteUrl()}/mobile`,
- },
- };
+ return pageSeo({ title: mobile.metaTitle, description: mobile.metaDescription, path: "/mobile", locale });
 }
 
 export default async function MobileAppPage() {
@@ -38,7 +33,7 @@ export default async function MobileAppPage() {
  name: mobile.jsonLdName,
  applicationCategory: "BusinessApplication",
  operatingSystem: "iOS, Android",
- url: `${BASE_URL}/mobile`,
+ url: localeAlternates("/mobile", locale).canonical,
  description: mobile.metaDescription,
  publisher: { "@id": `${BASE_URL}/#organization` },
  // Pre-ordine: l'app è annunciata ma non ancora pubblicata sugli store.
@@ -46,7 +41,7 @@ export default async function MobileAppPage() {
  "@type": "Offer",
  priceCurrency: "EUR",
  availability: "https://schema.org/PreOrder",
- url: `${BASE_URL}/mobile`,
+ url: localeAlternates("/mobile", locale).canonical,
  },
  };
 

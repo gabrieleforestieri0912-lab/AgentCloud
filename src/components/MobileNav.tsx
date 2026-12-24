@@ -9,7 +9,7 @@ import { useState, useEffect, useRef } from "react";
 import { panel } from "@/lib/motion";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, User, LogOut } from "lucide-react";
 import Image from "next/image";

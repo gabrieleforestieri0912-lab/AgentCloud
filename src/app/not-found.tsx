@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import { ArrowLeft, Home, MessageSquare, Store, CreditCard, Compass } from "lucide-react";
 import Navbar from "@/components/Navbar";

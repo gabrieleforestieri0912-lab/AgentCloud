@@ -21,6 +21,8 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "@/components/LanguageProvider";
+import { localizePath } from "@/lib/i18n/locale-paths";
 import { CornerDownLeft, Search } from "lucide-react";
 
 /** Voce proponibile sotto la barra di ricerca. */
@@ -170,6 +172,7 @@ export default function SearchWithSuggestions({
  type?: string;
 }) {
  const router = useRouter();
+ const { locale } = useLanguage();
  const rootRef = useRef<HTMLDivElement>(null);
  const [open, setOpen] = useState(false);
  const [active, setActive] = useState(0);
@@ -194,7 +197,7 @@ export default function SearchWithSuggestions({
  const accept = (item: SearchSuggestion) => {
  setOpen(false);
  onChange(item.label);
- router.push(item.href);
+ router.push(localizePath(item.href, locale));
  };
 
  const handleChange = (next: string) => {

@@ -3,6 +3,8 @@ import { getSiteUrl } from "@/lib/site-url";
 import { AGENTS } from "@/lib/agents";
 import { SKILL_PLUGINS, allCatalogSkills } from "@/lib/skills/catalog";
 import { FEATURE_PATHS, FEATURE_SLUGS } from "@/lib/i18n/featureDetails";
+import { URL_LOCALES, languageAlternates, absoluteUrl, isLocalizablePath } from "@/lib/i18n/locale-paths";
+import { DEFAULT_LOCALE } from "@/lib/i18n/constants";
 import { SOLUTION_PATHS, SOLUTION_SLUGS } from "@/lib/i18n/solutions";
 
 import { DOC_PAGES } from "@/content/docs";
@@ -210,6 +212,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  // Le pagine tradotte compaiono una volta per lingua, ognuna con le altre versioni.
   return [
     ...staticRoutes,
     ...docsRoutes,
@@ -219,5 +222,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...agentRoutes,
     ...skillPluginRoutes,
     ...skillRoutes,
-  ];
+  ].flatMap((entry) => {
+    const path = entry.url.slice(BASE_URL.length) || "/";
+    if (!isLocalizablePath(path)) return [entry];
+    const alternates = { languages: languageAlternates(BASE_URL, path) };
+    return [DEFAULT_LOCALE, ...URL_LOCALES].map((locale) => ({
+      ...entry,
+      url: absoluteUrl(BASE_URL, path, locale),
+      alternates,
+    }));
+  });
 }

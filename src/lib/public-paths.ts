@@ -91,11 +91,6 @@ export const PUBLIC_PATHS = [
   // Cookie Policy: il banner la linka prima ancora che l'utente abbia
   // una sessione, quindi deve essere consultabile senza login.
   "/cookie-policy",
-  // Immagini social dinamiche di Next (og:image / twitter:image): i crawler
-  // (Facebook, LinkedIn, Slack…) le chiedono SENZA sessione — con un redirect
-  // a /login le anteprime dei link restano senza immagine. Le varianti sotto
-  // prefissi già pubblici (/bundles/…) passano comunque da lì.
-  "/opengraph-image",
   // Webhook (chiamati da terze parti)
   "/api/email/webhook",
   "/api/email/send",

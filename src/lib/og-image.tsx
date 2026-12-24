@@ -1,12 +1,11 @@
 import { ImageResponse } from "next/og";
+import { OG_SIZE } from "@/lib/og-copy";
 
 /**
  * Immagine di anteprima (1200×630) per i link condivisi: scura come il sito.
  * ImageResponse non legge le variabili CSS, quindi i colori sono copiati dalla
  * palette in src/app/globals.css (--bg, --bg-2, --txt, --muted, accento).
  */
-export const OG_SIZE = { width: 1200, height: 630 };
-
 export function ogImage(title: string, subtitle: string) {
   return new ImageResponse(
     (

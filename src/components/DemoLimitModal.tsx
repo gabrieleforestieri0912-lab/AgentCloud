@@ -7,7 +7,7 @@
  * gratuiti: spiega il limite e indirizza verso la registrazione/login.
  */
 import { t as fill } from "@/lib/i18n/interpolate";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { X, Sparkles, Lock } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 

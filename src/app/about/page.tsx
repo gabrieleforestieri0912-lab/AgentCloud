@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 
 // Pagina "Chi siamo": Server Component che genera metadati localizzati e
@@ -13,7 +13,7 @@ import Button from "@/components/ui/Button";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getSiteUrl } from "@/lib/site-url";
-import { pageSeo } from "@/lib/seo";
+import { localeAlternates, pageSeo } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
@@ -32,7 +32,7 @@ export default async function AboutPage() {
  "@type": "AboutPage",
  name: about.jsonLdName,
  description: about.subtitle,
- url: `${BASE_URL}/about`,
+ url: localeAlternates("/about", locale).canonical,
  mainEntity: { "@id": `${BASE_URL}/#organization` },
  isPartOf: { "@id": `${BASE_URL}/#website` },
  };

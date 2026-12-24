@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 
 // Pagina Cookie Policy: prosa localizzata da legal.ts + tabella dei cookie
 // generata da COOKIE_INVENTORY (la stessa fonte usata dal banner, così

@@ -8,7 +8,7 @@
  * quindi la card porta alla pagina agente o alla prova gratuita. Usata da
  * MarketplaceGrid e agenti correlati in home.
  */
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, CheckCircle2, Clock, Users, Zap, MessageSquare } from "lucide-react";
 import type { Agent } from "@/lib/agents";
 import { isAvailable } from "@/lib/agents";

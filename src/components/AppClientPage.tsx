@@ -8,7 +8,7 @@
  *
  * Server component: nessuno stato, così i testi restano fuori dal bundle JS.
  */
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {
  ArrowLeft,
  ArrowRight,

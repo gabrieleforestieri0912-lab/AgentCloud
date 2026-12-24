@@ -6,7 +6,7 @@
  * Soluzioni, Azienda, Note legali — con in basso copyright, lingua e social.
  * Testi dal dizionario i18n attivo; nessun link a pagina inesistente.
  */
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import BrandIcon from "./BrandIcon";
 import { BRANDS } from "@/lib/brands";

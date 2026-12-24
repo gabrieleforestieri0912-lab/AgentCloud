@@ -21,6 +21,7 @@ import {
   localeDirection,
 } from "@/lib/i18n/constants";
 import { getSiteUrl } from "@/lib/site-url";
+import { localeAlternates, ogImageFor } from "@/lib/seo";
 import { headers } from "next/headers";
 import { isDesktopAppUserAgent } from "@/lib/desktop-app";
 import HashRedirect from "@/components/HashRedirect";
@@ -153,6 +154,8 @@ export async function generateMetadata(): Promise<Metadata> {
  template: "%s | AgentCloud",
  };
  const description = meta.description;
+ const { canonical } = localeAlternates("/", locale);
+ const images = [ogImageFor("/", locale)];
  return {
  metadataBase: new URL(BASE_URL),
  title,
@@ -175,13 +178,15 @@ export async function generateMetadata(): Promise<Metadata> {
  siteName: "AgentCloud",
  title: meta.title,
  description,
- url: BASE_URL,
+ url: canonical,
  locale: LOCALE_LABELS[locale]?.og ?? "en_US",
+ images,
  },
  twitter: {
  card: "summary_large_image",
  title: meta.title,
  description,
+ images,
  },
  robots: {
  index: true,
@@ -195,7 +200,7 @@ export async function generateMetadata(): Promise<Metadata> {
  },
  },
  alternates: {
- canonical: BASE_URL,
+ canonical,
  },
  ...(siteVerification
  ? { verification: { google: siteVerification } }
@@ -214,7 +219,7 @@ const jsonLd = (locale: Locale) => {
  name: "AgentCloud",
  url: BASE_URL,
  logo: `${BASE_URL}/agentcloud.png`,
- image: `${BASE_URL}/opengraph-image`,
+ image: ogImageFor("/", locale).url,
  slogan: meta.title,
  description: meta.description,
  email: SUPPORT_EMAIL,

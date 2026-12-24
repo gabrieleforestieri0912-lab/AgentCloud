@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
 import { motion } from "framer-motion";
 import { reveal } from "@/lib/motion";

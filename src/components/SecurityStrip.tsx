@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Lock, ShieldCheck, KeyRound, Eye } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 

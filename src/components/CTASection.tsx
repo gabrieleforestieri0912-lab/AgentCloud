@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useRouter } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";

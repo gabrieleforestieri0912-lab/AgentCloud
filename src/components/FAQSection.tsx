@@ -9,7 +9,7 @@
  * "×" all'apertura e la risposta si apre con un'altezza animata.
  */
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Plus } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 

@@ -9,7 +9,7 @@
  * Server component: tutto il testo arriva dal dizionario o da
  * `lib/i18n/featureDetails.ts`, così nessun contenuto finisce nel bundle JS.
  */
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { LucideIcon } from "lucide-react";
 import {
  ArrowLeft,

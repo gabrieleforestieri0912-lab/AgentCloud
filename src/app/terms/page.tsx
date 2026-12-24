@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 
 // Pagina Termini di servizio: contenuto legale statico localizzato via

@@ -13,7 +13,7 @@
 
 import { useMemo, useState } from "react";
 import { reveal, enter } from "@/lib/motion";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { motion } from "framer-motion";
 import BrandLogo from "@/components/BrandLogo";
 import SearchWithSuggestions from "@/components/SearchWithSuggestions";

@@ -17,7 +17,7 @@
 
 import { t as fill } from "@/lib/i18n/interpolate";
 import { useCallback, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {
  Sparkles,
  Download,

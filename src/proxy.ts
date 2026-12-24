@@ -4,6 +4,13 @@ import { handleAgentFront } from "./agent-front";
 import { isPublicPath } from "@/lib/public-paths";
 import { isDesktopAppUserAgent } from "@/lib/desktop-app";
 import { DEFAULT_LOCALE, detectLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/constants";
+import {
+  isLocalizablePath,
+  isUrlLocale,
+  localizePath,
+  splitLocalePath,
+  URL_LOCALE_HEADER,
+} from "@/lib/i18n/locale-paths";
 import { ensureAdminRole } from "@/lib/admin-access";
 import { ONBOARDING_DEFER_COOKIE } from "@/lib/onboarding/constants";
 import { SUPABASE_USER_HEADER } from "@/lib/supabase/session-header";
@@ -40,11 +47,22 @@ function withLocaleCookie(response: NextResponse, locale: string) {
   return response;
 }
 
+/** Prosegue verso la pagina; `/it/plans` viene servito da `/plans` in italiano. */
+function forward(request: NextRequest, headers: Headers) {
+  headers.delete(URL_LOCALE_HEADER);
+  const localized = splitLocalePath(request.nextUrl.pathname);
+  if (!localized) return NextResponse.next({ request: { headers } });
+  headers.set(URL_LOCALE_HEADER, localized.locale);
+  const url = request.nextUrl.clone();
+  url.pathname = localized.path;
+  return NextResponse.rewrite(url, { request: { headers } });
+}
+
 /** Prosegue senza utente: l'header d'identità inviato dal client non passa mai. */
 function anonymousNext(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.delete(SUPABASE_USER_HEADER);
-  return NextResponse.next({ request: { headers } });
+  return forward(request, headers);
 }
 
 async function resolveSession(request: NextRequest) {
@@ -123,7 +141,7 @@ async function resolveSession(request: NextRequest) {
       JSON.stringify(user).replace(/[^\x20-\x7e]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`),
     );
   }
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  const response = forward(request, requestHeaders);
   for (const { name, value, options } of cookieWrites) {
     response.cookies.set(name, value, options as never);
   }
@@ -148,7 +166,9 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const oraResponse = await handleAgentFront(request, event);
   if (oraResponse) return oraResponse;
 
-  const { pathname } = request.nextUrl;
+  // Da qui in poi le regole di accesso ragionano sulla pagina, senza /it.
+  const localized = splitLocalePath(request.nextUrl.pathname);
+  const pathname = localized?.path ?? request.nextUrl.pathname;
   const landingChatStart =
     pathname === "/chat" &&
     request.nextUrl.searchParams.get("start") === "1" &&
@@ -156,7 +176,23 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     (request.nextUrl.searchParams.get("q")?.length ?? 0) <= 4000;
   let landingStartSession: Awaited<ReturnType<typeof resolveSession>> | null = null;
 
-  const { locale: detectedLocale, needsCookie } = getLocaleForRequest(request);
+  const { locale: requestLocale, needsCookie } = getLocaleForRequest(request);
+  const detectedLocale = localized?.locale ?? requestLocale;
+
+  // Pagina con un indirizzo nella lingua del visitatore: ce lo portiamo.
+  // Temporaneo, perché dipende da chi visita. Mai il contrario: /it resta italiano
+  // per tutti, altrimenti i motori di ricerca non potrebbero leggerlo.
+  if (
+    !localized &&
+    (request.method === "GET" || request.method === "HEAD") &&
+    isUrlLocale(requestLocale) &&
+    isLocalizablePath(pathname)
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = localizePath(pathname, requestLocale);
+    const redirectRes = NextResponse.redirect(url);
+    return needsCookie ? withLocaleCookie(redirectRes, requestLocale) : redirectRes;
+  }
 
   // ─── Rotte esenti da auth ─
   const isAuthRoute =

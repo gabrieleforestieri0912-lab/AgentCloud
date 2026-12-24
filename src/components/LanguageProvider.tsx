@@ -14,13 +14,15 @@ import {
  createContext,
  useCallback,
  useContext,
+ useEffect,
  useRef,
  useState,
 } from "react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { loadDictionary, rememberDictionary } from "@/lib/i18n/load-dictionary";
-import { useRouter } from "next/navigation";
-import { LOCALE_COOKIE, type Locale } from "@/lib/i18n/constants";
+import { usePathname, useRouter } from "next/navigation";
+import { LOCALE_COOKIE, isLocale, type Locale } from "@/lib/i18n/constants";
+import { localizePath, splitLocalePath } from "@/lib/i18n/locale-paths";
 
 type LanguageContextValue = {
  locale: Locale;
@@ -64,12 +66,11 @@ export function LanguageProvider({
  const requested = useRef<Locale>(initialLocale);
  const router = useRouter();
 
- const setLocale = useCallback(
- (next: Locale) => {
+ const pathname = usePathname();
+
+ const apply = useCallback(
+ (next: Locale, persist: () => void) => {
  requested.current = next;
- const persist = () => {
- document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
- };
  loadDictionary(next).then(
  (dict) => {
  if (requested.current !== next) return;
@@ -90,6 +91,30 @@ export function LanguageProvider({
  },
  [router],
  );
+
+ const setLocale = useCallback(
+ (next: Locale) => {
+ const persist = () => {
+ document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+ };
+ const { pathname: current, search, hash } = window.location;
+ const target = localizePath(current, next);
+ if (target === current) return apply(next, persist);
+ // La pagina ha un indirizzo per lingua: ci si va davvero, così anche
+ // <html lang> e i metadati sono quelli della lingua scelta.
+ persist();
+ window.location.assign(target + search + hash);
+ },
+ [apply],
+ );
+
+ // Chi apre un link /it con un'altra lingua scelta legge quella pagina in
+ // italiano; passando a una pagina senza prefisso torna la sua scelta.
+ useEffect(() => {
+ const chosen = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]*)`))?.[1];
+ const wanted = splitLocalePath(pathname)?.locale ?? chosen;
+ if (isLocale(wanted) && wanted !== requested.current) apply(wanted, () => {});
+ }, [pathname, apply]);
 
  return (
  <LanguageContext.Provider value={{ locale: state.locale, setLocale, dict: state.dict }}>
