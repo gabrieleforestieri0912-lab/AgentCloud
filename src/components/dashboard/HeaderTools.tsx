@@ -169,7 +169,7 @@ export function InviteButton() {
               onClick={() => {
                 void navigator.clipboard.writeText(link).then(() => setCopied(true)).catch(() => {});
               }}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-500 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-brand-600"
+              className="o3d-button o3d-button--sm inline-flex shrink-0 justify-center items-center gap-1 rounded-full bg-brand-500 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-brand-600"
             >
               {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
               {copied ? t.copied : t.copy}

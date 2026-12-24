@@ -173,7 +173,7 @@ export default function IntegrationSteps({
  disabled={busy}
  aria-label={t(ig.disconnectFrom, { name })}
  aria-busy={busy}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="o3d-button o3d-button--white inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <Unplug size={14} aria-hidden="true" />}
  {ig.disconnect}
@@ -220,7 +220,7 @@ export default function IntegrationSteps({
  })}
  <button
  type="submit"
- className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="o3d-button inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  <Plug size={14} aria-hidden="true" /> {connectLabel} <ArrowRight size={14} aria-hidden="true" />
  </button>
@@ -230,7 +230,7 @@ export default function IntegrationSteps({
  <a
  href={onConnectHref}
  aria-label={t(ig.connectAria, { name })}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="o3d-button inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  <Plug size={14} aria-hidden="true" /> {connectLabel} <ArrowRight size={14} aria-hidden="true" />
  </a>
@@ -238,7 +238,7 @@ export default function IntegrationSteps({
  <Link
  href={onConnectHref}
  aria-label={t(ig.connectAria, { name })}
- className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="o3d-button inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 shadow-lg shadow-brand-500/20 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  <Plug size={14} aria-hidden="true" /> {connectLabel} <ArrowRight size={14} aria-hidden="true" />
  </Link>
@@ -246,7 +246,7 @@ export default function IntegrationSteps({
  ) : (
  <Link
  href="/contact"
- className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
+ className="o3d-button o3d-button--white inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 focus-visible:outline-none"
  >
  {ig.requestAccess}
  </Link>

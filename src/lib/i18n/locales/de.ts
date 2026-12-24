@@ -1026,7 +1026,6 @@ chat: {
     viewAllIntegrations: "Alle Integrationen anzeigen",
     aiChat: "KI-Chat",
     adminMockLogged: "Admin - Mock eingeloggt",
-    everythingOnMobile: "Alles sichtbar auf Mobile - nichts versteckt",
     launchingDate: "Bald verfügbar",
     platformLive: "Die Plattform ist live!",
     createdOn: "Erstellt am",

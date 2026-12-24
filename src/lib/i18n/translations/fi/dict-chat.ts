@@ -300,7 +300,6 @@ const part: DeepPartial<Dictionary> = {
     viewAllIntegrations: "Näytä kaikki integraatiot",
     aiChat: "AI-keskustelu",
     adminMockLogged: "Admin - testikirjautuminen",
-    everythingOnMobile: "Kaikki näkyvissä mobiilissa - mitään ei piiloteta",
     launchingDate: "Tulossa pian",
     platformLive: "Alusta on avattu!",
     createdOn: "Luotu",

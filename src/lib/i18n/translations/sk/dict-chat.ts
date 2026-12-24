@@ -327,7 +327,6 @@ const part: DeepPartial<Dictionary> = {
     viewAllIntegrations: "Zobraziť všetky integrácie",
     aiChat: "AI chat",
     adminMockLogged: "Admin - simulované prihlásenie",
-    everythingOnMobile: "Na mobile je viditeľné všetko - nič nie je skryté",
     launchingDate: "Už čoskoro",
     platformLive: "Platforma je spustená!",
     createdOn: "Vytvorené",

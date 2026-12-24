@@ -629,7 +629,7 @@ export default async function DashboardPage({
  </p>
  <Link
  href="/agents"
- className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="o3d-button mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  <Plus size={16} />
  {dict.dashboard.browseAgents}
@@ -753,7 +753,7 @@ export default async function DashboardPage({
 
  <Link
  href="/api/billing/portal"
- className="mt-5 flex w-full items-center justify-center gap-2 rounded-full surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+ className="o3d-button o3d-button--white mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold"
  >
  <CreditCard size={15} />
  {dict.dashboard.manageSubscription}
@@ -803,7 +803,7 @@ export default async function DashboardPage({
  <div className="flex flex-wrap gap-3">
  <Link
  href="/agents"
- className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-fixed-white transition-colors hover:bg-brand-400"
+ className="o3d-button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-fixed-white hover:bg-brand-400"
  >
  <Plus size={16} />
  {dict.dashboard.installAgent}

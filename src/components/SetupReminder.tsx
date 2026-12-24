@@ -60,7 +60,7 @@ export default function SetupReminder({ show }: { show: boolean }) {
  <div className="flex items-center gap-2 self-end sm:self-center">
  <Link
  href="/onboarding?again=1"
- className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
+ className="o3d-button o3d-button--sm inline-flex items-center justify-center rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {copy.settings.reminderBanner.cta}
  </Link>

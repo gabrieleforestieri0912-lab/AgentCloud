@@ -1088,7 +1088,6 @@ chat: {
     viewAllIntegrations: "Vedi tutte le integrazioni",
     aiChat: "Chat AI",
     adminMockLogged: "Admin - mock loggato",
-    everythingOnMobile: "Tutto visibile anche su mobile - niente nascosto",
     launchingDate: "Presto disponibile",
     platformLive: "La piattaforma è live!",
     // Account page

@@ -300,7 +300,6 @@ const part: DeepPartial<Dictionary> = {
     viewAllIntegrations: "すべての連携を見る",
     aiChat: "AI チャット",
     adminMockLogged: "管理者 - モックログイン中",
-    everythingOnMobile: "モバイルでもすべて表示 - 隠れた項目はありません",
     launchingDate: "近日公開",
     platformLive: "プラットフォームを公開しました！",
     createdOn: "作成日",

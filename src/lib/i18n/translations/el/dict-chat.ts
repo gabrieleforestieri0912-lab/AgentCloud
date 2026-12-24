@@ -336,7 +336,6 @@ const part: DeepPartial<Dictionary> = {
     viewAllIntegrations: "Προβολή όλων των ενσωματώσεων",
     aiChat: "Συνομιλία AI",
     adminMockLogged: "Διαχειριστής - δοκιμαστική σύνδεση",
-    everythingOnMobile: "Όλα ορατά στο κινητό - τίποτα κρυφό",
     launchingDate: "Έρχεται σύντομα",
     platformLive: "Η πλατφόρμα είναι διαθέσιμη!",
     createdOn: "Δημιουργήθηκε",

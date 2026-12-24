@@ -119,13 +119,13 @@ export default async function ConnectionsPage({
             <nav className="mt-4 flex flex-wrap gap-2 text-xs font-semibold" aria-label={copy.title}>
               <a
                 href="#apps"
-                className="rounded-full border border-line surface-tint px-3 py-1.5 text-[var(--ink)] hover:surface-tint-soft-hover"
+                className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 font-semibold"
               >
                 {copy.jumpApps}
               </a>
               <a
                 href="#mcp"
-                className="rounded-full border border-line surface-tint px-3 py-1.5 text-[var(--ink)] hover:surface-tint-soft-hover"
+                className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 font-semibold"
               >
                 {copy.jumpMcp}
                 {servers.length > 0 ? ` · ${servers.length}` : ""}

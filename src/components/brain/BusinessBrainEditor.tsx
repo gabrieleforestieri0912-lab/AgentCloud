@@ -115,7 +115,7 @@ export default function BusinessBrainEditor({ projectId }: { projectId: string }
                 {status.ok && <Check size={14} />} {status.text}
               </p>
             )}
-            <button type="submit" disabled={busy} className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 disabled:opacity-50">
+            <button type="submit" disabled={busy} className="o3d-button inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-50">
               {busy ? copy.saving : copy.save}
             </button>
           </div>

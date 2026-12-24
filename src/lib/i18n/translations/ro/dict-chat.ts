@@ -302,7 +302,6 @@ const part: DeepPartial<Dictionary> = {
     viewAllIntegrations: "Vezi toate integrările",
     aiChat: "Chat AI",
     adminMockLogged: "Admin - autentificare simulată",
-    everythingOnMobile: "Totul vizibil pe mobil, nimic ascuns",
     launchingDate: "În curând",
     platformLive: "Platforma este live!",
     createdOn: "Creat la",

@@ -295,7 +295,6 @@ const part: DeepPartial<Dictionary> = {
     viewAllIntegrations: "查看所有集成",
     aiChat: "AI 聊天",
     adminMockLogged: "管理员 - 模拟登录",
-    everythingOnMobile: "移动端可查看全部内容，没有任何隐藏",
     launchingDate: "即将推出",
     platformLive: "平台已上线！",
     createdOn: "创建于",

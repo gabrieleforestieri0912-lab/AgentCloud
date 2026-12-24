@@ -275,14 +275,14 @@ export default function ConnectAppsPanel({
  type="button"
  onClick={() => connectWithApiKey(server)}
  disabled={isBusy || !apiKeyValue.trim()}
- className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-neutral-950 disabled:opacity-40"
+ className="o3d-button o3d-button--green o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold disabled:opacity-40 text-fixed-white"
  >
  {copy.connect}
  </button>
  <button
  type="button"
  onClick={() => setApiKeyFor(null)}
- className="rounded-full border border-line-soft px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)]"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold"
  >
  {copy.disconnect}
  </button>
@@ -297,7 +297,7 @@ export default function ConnectAppsPanel({
  type="button"
  onClick={() => disconnect(server)}
  disabled={isBusy}
- className="inline-flex items-center gap-2 rounded-full border border-line-soft px-4 py-2 text-xs font-bold text-[var(--ink-emphasis)] disabled:opacity-40"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-40"
  >
  {copy.disconnect}
  </button>
@@ -306,7 +306,7 @@ export default function ConnectAppsPanel({
  type="button"
  onClick={() => connect(server)}
  disabled={isBusy}
- className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-4 py-2 text-xs font-bold text-neutral-950 disabled:opacity-40"
+ className="o3d-button o3d-button--sm inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-40 bg-brand-500 text-fixed-white"
  >
  {copy.reconnect}
  </button>
@@ -315,7 +315,7 @@ export default function ConnectAppsPanel({
  <button
  type="button"
  onClick={() => setExpanded(isOpen ? null : server.id)}
- className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-2 text-xs font-bold text-[var(--ink-muted)]"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold"
  aria-expanded={isOpen}
  >
  {copy.toolsTitle} ({server.enabledToolCount}/{server.tools.length})
@@ -328,7 +328,7 @@ export default function ConnectAppsPanel({
  type="button"
  onClick={() => connect(server)}
  disabled={isBusy}
- className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-xs font-bold text-neutral-950 disabled:opacity-40"
+ className="o3d-button o3d-button--green o3d-button--sm inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-40 text-fixed-white"
  >
  {isBusy ? copy.connecting : copy.connect}
  </button>
@@ -621,7 +621,7 @@ function CustomServerForm({
  <button
  type="submit"
  disabled={busy}
- className="rounded-full bg-emerald-500 px-4 py-2 text-xs font-bold text-neutral-950 disabled:opacity-40"
+ className="o3d-button o3d-button--green o3d-button--sm inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-bold disabled:opacity-40 text-fixed-white"
  >
  {busy ? copy.customSubmitting : copy.customSubmit}
  </button>

@@ -25,7 +25,7 @@ const TONES = {
 } as const;
 
 const secondaryAction =
-  "inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3.5 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500";
+  "o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500";
 
 export default function InstalledAgentRow({
   slug,
@@ -92,7 +92,7 @@ export default function InstalledAgentRow({
       <div className="flex flex-wrap items-center gap-2 @md:col-span-2 @6xl:col-span-1 @6xl:flex-nowrap @6xl:justify-end">
         <Link
           href={`/chat?agent=${slug}`}
-          className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+          className="o3d-button o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
         >
           {labels.openInChat}
         </Link>

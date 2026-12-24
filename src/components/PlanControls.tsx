@@ -66,7 +66,7 @@ export default function PlanControls({ tier, agents }: { tier: PlanTier; agents:
             type="button"
             disabled={busy}
             onClick={() => (id === "starter" ? setPickerOpen(true) : setPending(id))}
-            className="rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink)] transition-colors hover:border-brand-400 disabled:opacity-60"
+            className="o3d-button o3d-button--white inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-bold disabled:opacity-60"
           >
             {fill(t.switchTo, { name: name(id) })}
           </button>
@@ -76,7 +76,7 @@ export default function PlanControls({ tier, agents }: { tier: PlanTier; agents:
             type="button"
             disabled={busy}
             onClick={() => setPickerOpen(true)}
-            className="rounded-full border border-line px-4 py-2 text-sm font-bold text-[var(--ink)] transition-colors hover:border-brand-400 disabled:opacity-60"
+            className="o3d-button o3d-button--white inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-bold disabled:opacity-60"
           >
             {t.changeAgents}
           </button>
@@ -96,7 +96,7 @@ export default function PlanControls({ tier, agents }: { tier: PlanTier; agents:
               type="button"
               disabled={busy}
               onClick={() => change(pendingPlan.id as PlanTier)}
-              className="rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-white hover:bg-brand-600 disabled:opacity-60"
+              className="o3d-button inline-flex items-center justify-center rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-white hover:bg-brand-600 disabled:opacity-60"
             >
               {t.confirm}
             </button>

@@ -106,7 +106,7 @@ export default async function CostsPage() {
               <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
                 <Gauge size={16} className="text-brand-400" /> {copy.planTitle}
               </h2>
-              <Link href="/dashboard/subscriptions" className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)]">
+              <Link href="/dashboard/subscriptions" className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold">
                 {copy.manage}
               </Link>
             </div>

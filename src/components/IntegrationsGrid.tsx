@@ -231,7 +231,7 @@ export default function IntegrationsGrid({
  setQuery("");
  setCategory(null);
  }}
- className="mt-3 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center mt-3 rounded-full px-3 py-1.5 text-xs font-bold focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
  >
  {ig.clearFilters}
  </button>

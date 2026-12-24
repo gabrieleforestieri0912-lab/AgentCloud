@@ -575,6 +575,15 @@
   --o3d-button-face: linear-gradient(180deg, #d52d91 0%, #b8237f 100%);
   --o3d-button-wall: #681044;
 }
+/* Conferme (approva, collega): il bianco resta leggibile su tutta la faccia. */
+.o3d-button--green {
+  --o3d-button-face: linear-gradient(180deg, #059669 0%, #047857 100%);
+  --o3d-button-wall: #065f46;
+}
+/* Misura compatta per righe e barre della dashboard. */
+.o3d-button--sm {
+  min-height: 2.25rem;
+}
 /* Variante bianca (suggerimenti della hero, CTA secondaria delle card):
    faccia chiara, filo di bordo e parete fredda sotto, testo scuro.
    Su fondo bianco il bottone si stacca con bordo e ombra, non col colore. */
@@ -615,6 +624,10 @@ html.light .o3d-button.o3d-button:is(:hover, :focus-visible) {
     inset 0 2px 6px -2px rgba(255, 255, 255, 0.24),
     0 6px 12px -4px color-mix(in srgb, var(--o3d-button-wall) 20%, transparent),
     0 7px 12px -5px rgba(0, 0, 0, 0.2);
+}
+
+.o3d-button:disabled {
+  transform: none;
 }
 
 /* Piastrelle del dock: stessa costruzione dei bottoni 3D della landing
@@ -2061,8 +2074,9 @@ html.light .group:is(:hover, :focus-visible) .group-hover\:bg-secondary-500\/15 
 
 /* ── Extra-small (< 480px): additional safety net ── */
 @media (max-width: 29.9375rem) {
-  /* Reduce section padding slightly to avoid crowding */
-  section {
+  /* Margine ridotto. Solo sulle sezioni esterne: in quelle annidate si
+     sommava e le card della dashboard restavano strette. */
+  section:not(section section) {
     padding-left: 1rem;
     padding-right: 1rem;
   }

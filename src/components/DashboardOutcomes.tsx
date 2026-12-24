@@ -181,11 +181,11 @@ export default function DashboardOutcomes({
               {fixes.map((f) => {
                 const Icon = ICONS[f.icon];
                 return (
-                  <li key={f.key} className="flex items-start gap-3">
+                  <li key={f.key} className="flex items-center gap-3">
                     <Icon
                       size={16}
                       aria-hidden
-                      className={`mt-0.5 shrink-0 ${f.tone === "approval" ? "text-amber-400" : "text-red-400"}`}
+                      className={`shrink-0 ${f.tone === "approval" ? "text-amber-400" : "text-red-400"}`}
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold text-[var(--ink)]">{f.text}</span>
@@ -193,7 +193,7 @@ export default function DashboardOutcomes({
                     </span>
                     <Link
                       href={f.href}
-                      className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+                      className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center shrink-0 rounded-full px-2.5 py-1 text-xs font-bold"
                     >
                       {f.cta}
                     </Link>

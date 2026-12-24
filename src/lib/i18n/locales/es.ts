@@ -1026,7 +1026,6 @@ chat: {
     viewAllIntegrations: "Ver todas las integraciones",
     aiChat: "Chat de IA",
     adminMockLogged: "Admin - mock conectado",
-    everythingOnMobile: "Todo visible en móvil - nada oculto",
     launchingDate: "Próximamente",
     platformLive: "¡La plataforma está en vivo!",
     createdOn: "Creado el",

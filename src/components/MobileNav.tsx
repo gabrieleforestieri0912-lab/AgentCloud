@@ -5,13 +5,13 @@
  * principali, dropdown agenti e toggle lingua, renderizzato in un portal per
  * stare sopra ogni contenuto. Chiude su click di un link o del backdrop.
  */
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { panel } from "@/lib/motion";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, User, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, User, LogOut } from "lucide-react";
 import Image from "next/image";
 import { AVAILABLE_AGENTS, localizeAgent, type Agent } from "@/lib/agents";
 import { SOLUTION_PATHS, solutionNavItems } from "@/lib/i18n/solution-paths";
@@ -31,6 +31,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  const [activeSection, setActiveSection] = useState<string | null>(null);
  const [session, setSession] = useState<Session | null>(null);
  const [authLoaded, setAuthLoaded] = useState(false);
+ const openerRef = useRef<HTMLButtonElement>(null);
  const pathname = usePathname();
  const { locale, dict } = useLanguage();
  const { count: cartCount } = useCart();
@@ -103,34 +104,30 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  localizeAgent(agent, locale),
  );
 
- // Blocca lo scroll della pagina e mantiene la posizione durante l'apertura.
+ // Blocca lo scroll della pagina mentre il menu è aperto. Solo `overflow`:
+ // con `position: fixed` sul body la pagina tornava in cima e andava riportata
+ // giù alla chiusura, anche quando nel frattempo si era aperta un'altra pagina.
  useEffect(() => {
  if (!isOpen) return;
-
- const body = document.body;
  const root = document.documentElement;
- const scrollY = window.scrollY;
- const previousStyles = {
- bodyOverflow: body.style.overflow,
- bodyPosition: body.style.position,
- bodyTop: body.style.top,
- bodyWidth: body.style.width,
- rootOverflow: root.style.overflow,
- };
-
+ const previous = root.style.overflow;
+ const opener = openerRef.current;
  root.style.overflow = "hidden";
- body.style.overflow = "hidden";
- body.style.position = "fixed";
- body.style.top = `-${scrollY}px`;
- body.style.width = "100%";
+
+ const onKey = (event: KeyboardEvent) => {
+ if (event.key === "Escape") setIsOpen(false);
+ };
+ // Da 1280px (xl) il menu è nascosto: se resta aperto la pagina è bloccata.
+ const desktop = window.matchMedia("(min-width: 80rem)");
+ const onDesktop = () => desktop.matches && setIsOpen(false);
+ document.addEventListener("keydown", onKey);
+ desktop.addEventListener("change", onDesktop);
 
  return () => {
- root.style.overflow = previousStyles.rootOverflow;
- body.style.overflow = previousStyles.bodyOverflow;
- body.style.position = previousStyles.bodyPosition;
- body.style.top = previousStyles.bodyTop;
- body.style.width = previousStyles.bodyWidth;
- window.scrollTo(0, scrollY);
+ root.style.overflow = previous;
+ document.removeEventListener("keydown", onKey);
+ desktop.removeEventListener("change", onDesktop);
+ opener?.focus({ preventScroll: true });
  };
  }, [isOpen]);
 
@@ -156,9 +153,10 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  label: dict.navbar.marketplace,
  href: "/agents",
  footerLabel: dict.navbar.browseAllAgents,
- children: agents.map((agent) => ({
+ // Solo i primi, senza descrizione: l'elenco intero occupava tre schermi e
+ // spingeva fuori vista il resto del menu. Gli altri stanno in fondo al link.
+ children: agents.slice(0, 6).map((agent) => ({
  label: agent.shortName,
- text: agent.description,
  href: `/agents/${agent.slug}`,
  })),
  },
@@ -272,7 +270,10 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <>
  {/* Bottone menu mobile — xl:hidden per allinearsi a navbar (xl:flex) */}
  <button
+ ref={openerRef}
  onClick={() => setIsOpen(true)}
+ aria-haspopup="dialog"
+ aria-expanded={isOpen}
  className="ms-auto flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] xl:hidden"
  aria-label={dict.navbar.openMenu}
  >
@@ -297,12 +298,15 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
  onClick={() => setIsOpen(false)}
- className="fixed inset-0 z-modal overlay-soft backdrop-blur-sm xl:hidden"
+ className="fixed inset-0 z-modal touch-none overlay-soft backdrop-blur-sm xl:hidden"
  />
 
  {/* Menu panel */}
  <motion.div
- {...panel("100%", 0.3)}
+ {...panel(locale === "ar" ? "-100%" : "100%", 0.3)}
+ role="dialog"
+ aria-modal="true"
+ aria-label={dict.navbar.openMenu}
  className="fixed inset-y-0 end-0 z-modal h-dvh w-80 max-w-[88vw] overflow-y-auto overscroll-contain border-s border-line surface-base shadow-2xl shadow-black/20 xl:hidden"
  >
  {/* Header */}
@@ -327,6 +331,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </span>
  </Link>
  <button
+ autoFocus
  onClick={() => setIsOpen(false)}
  className="flex h-11 w-11 items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)]"
  aria-label={dict.navbar.closeMenu}
@@ -343,23 +348,22 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <>
  <button
  onClick={() => toggleSection(section.id)}
+ aria-expanded={activeSection === section.id}
  className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-start text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover"
  >
  {section.label}
- <ChevronRight
+ <ChevronDown
  size={16}
  className={`transition-transform ${
- activeSection === section.id ? "rotate-90" : ""
+ activeSection === section.id ? "rotate-180" : ""
  }`}
  />
  </button>
 
- <AnimatePresence>
  {activeSection === section.id && (
  <motion.div
  initial={{ opacity: 0, y: 8 }}
  animate={{ opacity: 1, y: 0 }}
- exit={{ opacity: 0, y: -8 }}
  transition={{ duration: 0.15 }}
  className="overflow-hidden"
  >
@@ -421,7 +425,6 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </div>
  </motion.div>
  )}
- </AnimatePresence>
  </>
  ) : (
  <Link
@@ -506,7 +509,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href="/login"
  onClick={() => setIsOpen(false)}
- className="text-sm font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
+ className="flex min-h-11 items-center pe-4 text-sm font-semibold text-[var(--ink-quiet)] transition-colors hover:text-[var(--ink)]"
  >
  {dict.navbar.signIn}
  </Link>
@@ -522,7 +525,6 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <div aria-hidden="true" className="h-11 animate-pulse rounded-full surface-tint" />
  )
  )}
- <p className="text-center text-xs text-[var(--ink-faint)]">{dict.chat.everythingOnMobile}</p>
  </div>
  </motion.div>
  </>

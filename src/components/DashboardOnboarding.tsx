@@ -296,7 +296,7 @@ export default function DashboardOnboarding({ onComplete }: DashboardOnboardingP
  </span>
  <button
  onClick={handleNext}
- className="flex items-center gap-1 rounded-lg bg-brand-500 px-4 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400 transition-colors"
+ className="o3d-button o3d-button--sm flex items-center justify-center gap-1 rounded-lg bg-brand-500 px-4 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {isLast ? dict.onboarding.start : dict.onboarding.next}
  {!isLast && <ChevronRight size={12} />}

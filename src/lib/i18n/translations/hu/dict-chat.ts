@@ -302,7 +302,6 @@ const part: DeepPartial<Dictionary> = {
     viewAllIntegrations: "Összes integráció megtekintése",
     aiChat: "AI-csevegés",
     adminMockLogged: "Admin - tesztbejelentkezés",
-    everythingOnMobile: "Mobilon is minden látható, semmi sincs elrejtve",
     launchingDate: "Hamarosan",
     platformLive: "A platform elindult!",
     createdOn: "Létrehozva",

@@ -254,7 +254,7 @@ export default function SchedulesManager({
  <button
  type="button"
  onClick={() => { setDraft(emptyDraft(agents)); setEditingId(null); setFormOpen(true); }}
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="o3d-button inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400"
  >
  <Plus size={16} /> {t.newSchedule}
  </button>
@@ -262,7 +262,7 @@ export default function SchedulesManager({
  {noAgents && (
  <Link
  href="/agents"
- className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="o3d-button inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400"
  >
  <Store size={16} /> {ops.cta}
  </Link>
@@ -419,7 +419,7 @@ export default function SchedulesManager({
  <button
  type="button"
  onClick={closeForm}
- className="rounded-full border border-line-fine px-4 py-2.5 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hair-hover"
+ className="o3d-button o3d-button--white inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold"
  >
  {t.cancel}
  </button>
@@ -427,7 +427,7 @@ export default function SchedulesManager({
  type="button"
  disabled={busy || !draft.name.trim() || !draft.instructions.trim() || !draft.agentSlug}
  onClick={save}
- className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
+ className="o3d-button inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
  >
  {busy ? t.saving : editingId ? t.save : t.create}
  </button>
@@ -442,7 +442,7 @@ export default function SchedulesManager({
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{ops.body}</p>
  <Link
  href="/agents"
- className="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
+ className="o3d-button o3d-button--white mt-5 inline-flex justify-center items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
  >
  {ops.cta}
  </Link>

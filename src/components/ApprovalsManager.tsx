@@ -169,7 +169,7 @@ export default function ApprovalsManager({
  type="button"
  disabled={busy}
  onClick={() => decide(p.id, "approved")}
- className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-emerald-500 disabled:opacity-40"
+ className="o3d-button o3d-button--green inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold disabled:opacity-40 text-fixed-white"
  >
  <Check size={14} /> {t.approve}
  </button>
@@ -177,7 +177,7 @@ export default function ApprovalsManager({
  type="button"
  disabled={busy}
  onClick={() => decide(p.id, "rejected")}
- className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 px-4 py-2 text-sm font-semibold text-red-300 hover:bg-red-500/10 disabled:opacity-40"
+ className="o3d-button o3d-button--white inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-red-300! disabled:opacity-40 [html.light_&]:text-red-700!"
  >
  <X size={14} /> {t.reject}
  </button>
@@ -188,10 +188,9 @@ export default function ApprovalsManager({
  setEditing(activeEditing === p.id ? null : p.id);
  setEditValue(JSON.stringify(p.azione.input ?? {}, null, 2));
  }}
- className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold disabled:opacity-40 ${
- activeEditing === p.id
- ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-line-fine text-[var(--ink-quiet)] hover:surface-tint-muted-hover"
+ aria-pressed={activeEditing === p.id}
+ className={`o3d-button o3d-button--white inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold disabled:opacity-40 ${
+ activeEditing === p.id ? "border-brand-500!" : ""
  }`}
  >
  <Pencil size={14} /> {t.editApprove}
@@ -222,7 +221,7 @@ export default function ApprovalsManager({
  setError(t.errorGeneric);
  }
  }}
- className="rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-40"
+ className="o3d-button inline-flex items-center justify-center rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-40"
  >
  {t.approveModified}
  </button>
@@ -272,7 +271,7 @@ export default function ApprovalsManager({
  <Link
  key={a.slug}
  href={`/agents/${a.slug}/settings`}
- className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
  >
  <SlidersHorizontal size={13} /> {a.name} · {settingsLabel}
  </Link>
@@ -302,7 +301,7 @@ export default function ApprovalsManager({
  type="button"
  disabled={busy}
  onClick={() => setLevel(slug, null, "L2")}
- className="rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-40"
+ className="o3d-button o3d-button--sm inline-flex items-center justify-center rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-brand-400 disabled:opacity-40"
  >
  {t.promoteActionButton}
  </button>

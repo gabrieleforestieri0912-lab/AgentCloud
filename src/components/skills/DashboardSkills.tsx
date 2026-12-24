@@ -101,7 +101,7 @@ export default function DashboardSkills({
  </span>
  <Link
  href="/skills"
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="o3d-button o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.browseSkills}
  </Link>
@@ -123,7 +123,7 @@ export default function DashboardSkills({
  </p>
  <Link
  href="/skills"
- className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="o3d-button mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  {dict.browseSkills}
  </Link>

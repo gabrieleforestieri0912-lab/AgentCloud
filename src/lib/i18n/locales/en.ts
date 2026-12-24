@@ -1026,7 +1026,6 @@ chat: {
     viewAllIntegrations: "View all integrations",
     aiChat: "AI Chat",
     adminMockLogged: "Admin - mock logged in",
-    everythingOnMobile: "Everything visible on mobile - nothing hidden",
     launchingDate: "Coming soon",
     platformLive: "The platform is live!",
     // Account page

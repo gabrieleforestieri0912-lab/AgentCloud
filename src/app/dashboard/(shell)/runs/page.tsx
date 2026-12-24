@@ -104,7 +104,7 @@ export default async function RunsPage() {
  </div>
  <Link
  href={`/dashboard/runs/${run.id}`}
- className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="o3d-button o3d-button--sm inline-flex shrink-0 justify-center items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400"
  >
  {t.open}
  </Link>

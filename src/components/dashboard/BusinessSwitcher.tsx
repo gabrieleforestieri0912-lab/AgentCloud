@@ -182,7 +182,7 @@ export default function BusinessSwitcher() {
                 <Link
                   href="/plans"
                   onClick={() => setOpen(false)}
-                  className="mt-2 inline-flex rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-600"
+                  className="o3d-button o3d-button--sm mt-2 items-center justify-center inline-flex rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-600"
                 >
                   {t.upgrade}
                 </Link>
@@ -225,7 +225,7 @@ export default function BusinessSwitcher() {
                   <button
                     type="submit"
                     disabled={busy || name.trim().length < 2}
-                    className="rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-600 disabled:opacity-50"
+                    className="o3d-button o3d-button--sm inline-flex items-center justify-center rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-600 disabled:opacity-50"
                   >
                     {t.save}
                   </button>

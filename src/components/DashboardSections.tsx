@@ -242,7 +242,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={restoreDefaults}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
  >
  <RotateCcw size={13} />
  {labels.restore}
@@ -250,7 +250,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={cancelCustomize}
- className="inline-flex items-center gap-1.5 rounded-full border border-line surface-tint px-3 py-1.5 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
  >
  <X size={13} />
  {labels.cancel}
@@ -258,7 +258,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={saveCustomize}
- className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-brand-400"
+ className="o3d-button o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
  >
  <Check size={13} />
  {labels.done}
@@ -268,7 +268,7 @@ export default function DashboardSections({
  <button
  type="button"
  onClick={startCustomize}
- className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-bold"
  >
  <SlidersHorizontal size={14} />
  {labels.open}

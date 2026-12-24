@@ -144,7 +144,7 @@ export default function PendingApprovals({ variant, locale, inline = null }: Pro
         type="button"
         disabled={busy}
         onClick={onApprove}
-        className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:opacity-50"
+        className="o3d-button o3d-button--green o3d-button--sm inline-flex items-center justify-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:opacity-50 text-fixed-white"
       >
         <Check size={12} aria-hidden /> {copy.approve}
       </button>
@@ -152,7 +152,7 @@ export default function PendingApprovals({ variant, locale, inline = null }: Pro
         type="button"
         disabled={busy}
         onClick={onReject}
-        className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[11px] font-bold text-[var(--ink-emphasis)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
+        className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
       >
         <X size={12} aria-hidden /> {copy.reject}
       </button>

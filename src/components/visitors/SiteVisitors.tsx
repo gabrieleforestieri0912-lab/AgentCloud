@@ -78,7 +78,7 @@ function NoSites({ copy }: { copy: ReturnType<typeof visitorsCopy> }) {
       action={
         <Link
           href="/create"
-          className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-fixed-white transition-colors hover:bg-brand-400"
+          className="o3d-button inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-fixed-white hover:bg-brand-400"
         >
           <Sparkles size={14} />
           {copy.createSite}

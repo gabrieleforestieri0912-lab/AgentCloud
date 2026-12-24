@@ -97,10 +97,10 @@ export default async function SubscriptionsPage({
  <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]"><CreditCard size={18} className="text-brand-400" /> {dict.subscriptionsPage.billing}</h2>
  <p className="mt-2 text-sm text-[var(--ink-muted)]">{dict.subscriptionsPage.billingDesc}</p>
  <div className="mt-4 flex flex-wrap gap-2">
- <Link href="/api/billing/portal" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 hover:surface-hover-wash">
+ <Link href="/api/billing/portal" className="o3d-button o3d-button--white inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold">
  {dict.subscriptionsPage.manageOnStripe} <ExternalLink size={14} />
  </Link>
- <Link href="/cart" className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:surface-tint-soft-hover">
+ <Link href="/cart" className="o3d-button o3d-button--white inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold">
  {dict.subscriptionsPage.goToCart}
  </Link>
  </div>
@@ -152,7 +152,7 @@ export default async function SubscriptionsPage({
  <input type="hidden" name="action" value={cancelling ? "resume" : "cancel"} />
  <button
  type="submit"
- className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  {cancelling ? manage.resume : manage.cancel}
  </button>
@@ -229,8 +229,8 @@ export default async function SubscriptionsPage({
  </div>
  )}
  <div className="mt-4 flex flex-wrap gap-2">
- <Link href="/api/billing/portal" className="rounded-full border border-line surface-tint px-4 py-2 text-xs font-bold text-[var(--ink)] hover:surface-tint-soft-hover">{dict.subscriptionsPage.manageBilling}</Link>
- <Link href="/agents" className="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">{dict.subscriptionsPage.addAgent}</Link>
+ <Link href="/api/billing/portal" className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-bold">{dict.subscriptionsPage.manageBilling}</Link>
+ <Link href="/agents" className="o3d-button o3d-button--sm inline-flex items-center justify-center rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">{dict.subscriptionsPage.addAgent}</Link>
  </div>
  </div>
 

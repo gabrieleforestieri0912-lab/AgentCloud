@@ -130,14 +130,14 @@ export default function BasicAgentPicker({
               type="button"
               disabled={busy}
               onClick={() => onConfirm(selected)}
-              className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-600 disabled:opacity-60"
+              className="o3d-button inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-600 disabled:opacity-60"
             >
               {copy.continue}
             </button>
           ) : ready ? (
             <a
               href={href}
-              className="inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-600"
+              className="o3d-button inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-600"
             >
               {copy.continue}
             </a>
