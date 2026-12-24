@@ -44,6 +44,7 @@ import {
   withLanguageDirective,
 } from "@/lib/agents/language";
 import { getLLMProvider } from "@/lib/llm";
+import { QUEUE_MAX_MS } from "@/lib/llm/openai";
 import {
   ASK_USER_DIRECTIVE,
   ASK_USER_TOOL,
@@ -162,6 +163,8 @@ export const maxDuration = 300;
 
 export async function POST(req: Request) {
   const requestStartedAt = Date.now();
+  // Le attese in coda lasciano almeno 100 secondi per rispondere.
+  const queueDeadline = requestStartedAt + (maxDuration - 100) * 1000;
   try {
     const {
       messages,
@@ -747,6 +750,8 @@ export async function POST(req: Request) {
             return r;
           };
           const chatWithToolsOnce = async (messages: LLMMessage[]) => {
+            // Una sola attesa per giro, condivisa con la chiamata di ripiego.
+            const queueUntil = Math.min(Date.now() + QUEUE_MAX_MS, queueDeadline);
             try {
               return await provider.chat(
                 {
@@ -756,10 +761,13 @@ export async function POST(req: Request) {
                   tools: chatTools,
                   maxTokens,
                   reasoningEffort: selectedReasoningEffort,
+                  queueUntil,
+                  queueSignal: req.signal,
                 },
                 (delta) => emitter.push(delta),
               );
-            } catch {
+            } catch (error) {
+              if (req.signal.aborted) throw error;
               // Provider che non supportano i tool (backend economico della
               // demo): si ripiega su una chiamata senza tool invece di far
               // fallire l'intera risposta.
@@ -771,6 +779,8 @@ export async function POST(req: Request) {
                   tools: [],
                   maxTokens,
                   reasoningEffort: selectedReasoningEffort,
+                  queueUntil,
+                  queueSignal: req.signal,
                 },
                 (delta) => emitter.push(delta),
               );

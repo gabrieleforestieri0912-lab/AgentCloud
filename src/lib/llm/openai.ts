@@ -167,13 +167,32 @@ function llmMessagesToOpenAI(system: string, messages: LLMMessage[]): unknown[] 
 export const RESPONSE_TIMEOUT_MS = 60_000;
 export const STREAM_IDLE_TIMEOUT_MS = 45_000;
 export const MAX_ATTEMPTS = 3;
+/** Attesa massima di un posto libero quando l'account ha troppe risposte in corso. */
+export const QUEUE_MAX_MS = 90_000;
 
 export function isRetryableStatus(status: number): boolean {
   return status === 408 || status === 409 || status === 425 || status === 429 || status >= 500;
 }
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+/** Attende `ms`, o meno se `signal` viene annullato. */
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal?.aborted) return resolve();
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal?.addEventListener("abort", done);
+  });
+}
+
+/** xKiro limita le risposte contemporanee per account (2 sul piano gratuito). */
+async function isConcurrencyLimit(res: Response): Promise<boolean> {
+  if (res.status !== 429) return false;
+  const text = await res.clone().text().catch(() => "");
+  return text.includes("concurrency_limit_exceeded");
 }
 
 function errorText(error: unknown): string {
@@ -202,6 +221,10 @@ export async function withTimeout<T>(promise: Promise<T>, ms: number, label: str
  * POST a `/chat/completions` con timeout e nuovi tentativi. Restituisce la
  * risposta (anche non ok, se l'errore non è temporaneo o i tentativi sono
  * finiti): il chiamante legge il corpo dell'errore e lo riporta.
+ *
+ * Se l'account ha già troppe risposte in corso aspetta un posto libero, senza
+ * consumare tentativi.
+ * shortcut: nessun ordine di arrivo, serve una coda vera se le attese diventano la norma.
  */
 export async function postCompletion(
   url: string,
@@ -209,7 +232,9 @@ export async function postCompletion(
   body: unknown,
   fetchImpl: typeof fetch = fetch,
   backoffMs = 700,
+  queue: Pick<LLMChatParams, "queueUntil" | "queueSignal"> = {},
 ): Promise<Response> {
+  const queueDeadline = Math.min(Date.now() + QUEUE_MAX_MS, queue.queueUntil ?? Infinity);
   let lastError: unknown;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const controller = new AbortController();
@@ -229,6 +254,15 @@ export async function postCompletion(
         "no response",
         () => controller.abort(),
       );
+      if (await isConcurrencyLimit(res)) {
+        const left = queueDeadline - Date.now();
+        if (left <= 0) return res;
+        // Attesa variabile: chi è in coda non riprova tutto nello stesso istante.
+        await sleep(Math.min(2000 + Math.random() * 2000, left), queue.queueSignal);
+        if (queue.queueSignal?.aborted) return res;
+        attempt--;
+        continue;
+      }
       if (res.ok || !isRetryableStatus(res.status) || attempt === MAX_ATTEMPTS) return res;
       const detail = await res.text().catch(() => "");
       lastError = new Error(`OpenAI API error ${res.status}: ${detail.slice(0, 300)}`);
@@ -302,11 +336,11 @@ export function createOpenAIProvider(options?: { apiKey?: string; baseUrl?: stri
         // ritenta senza (il consumo resta semplicemente non disponibile).
         const streamingBody = { ...body, stream_options: { include_usage: true } };
         const url = `${baseUrl}/chat/completions`;
-        let res = await postCompletion(url, key, streamingBody);
+        let res = await postCompletion(url, key, streamingBody, undefined, undefined, params);
         if (!res.ok) {
           const errText = await res.text().catch(() => "");
           if (errText.includes("stream_options")) {
-            res = await postCompletion(url, key, body);
+            res = await postCompletion(url, key, body, undefined, undefined, params);
           } else {
             throw new Error(`OpenAI API error ${res.status}: ${errText.slice(0, 500)}`);
           }
@@ -423,7 +457,7 @@ export function createOpenAIProvider(options?: { apiKey?: string; baseUrl?: stri
       }
 
       // Non-streaming
-      const res = await postCompletion(`${baseUrl}/chat/completions`, key, { ...body, stream: false });
+      const res = await postCompletion(`${baseUrl}/chat/completions`, key, { ...body, stream: false }, undefined, undefined, params);
       if (!res.ok) {
         const text = await res.text().catch(() => "");
         throw new Error(`OpenAI API error ${res.status}: ${text.slice(0, 500)}`);

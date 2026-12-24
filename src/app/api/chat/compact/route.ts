@@ -116,6 +116,8 @@ export async function POST(req: Request) {
     maxTokens: 1500,
     maxTranscriptChars: maxChars,
     maxWords: 600,
+    // Il riepilogo deve stare nei 60 secondi della funzione.
+    queueUntil: Date.now() + 20_000,
   });
   const summary = await summarizer.summarize(transcript, { maxChars: 6000 });
   if (!summary) {

@@ -685,6 +685,8 @@ export async function executeBackgroundRun(
         messages,
         tools,
         maxTokens: DEFAULT_MAX_TOKENS,
+        // Attesa breve: se non c'è posto il worker riprova più tardi.
+        queueUntil: Date.now() + 10_000,
       });
     } catch (err) {
       return failRetryable(`llm_error: ${errText(err)}`);

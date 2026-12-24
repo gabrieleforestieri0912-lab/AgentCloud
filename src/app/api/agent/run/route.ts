@@ -18,6 +18,7 @@ import {
 import { apiErrorMessageForLocale } from "@/lib/i18n/api-errors";
 import { getLocale } from "@/lib/i18n/locale";
 import { getLLMProvider } from "@/lib/llm";
+import { QUEUE_MAX_MS } from "@/lib/llm/openai";
 import { isReasoningEffort } from "@/lib/llm/reasoning";
 import { lastUserText, replyLanguage } from "@/lib/agents/language";
 import type { LLMMessage, LLMToolResult } from "@/lib/llm";
@@ -165,6 +166,8 @@ function isAnonRateLimited(ip: string): boolean {
  */
 export async function POST(req: Request) {
   const requestStartedAt = Date.now();
+  // Le attese in coda, sommate su tutti i giri, lasciano almeno 100 secondi per rispondere.
+  const queueDeadline = requestStartedAt + (maxDuration - 100) * 1000;
   const locale = await getLocale();
 
   let body: {
@@ -852,6 +855,8 @@ export async function POST(req: Request) {
             tools: enabledTools,
             maxTokens: MAX_TOKENS,
             reasoningEffort: selectedReasoningEffort,
+            queueUntil: Math.min(Date.now() + QUEUE_MAX_MS, queueDeadline),
+            queueSignal: req.signal,
           };
           let streamed = false;
           const onDelta = (delta: string) => {
@@ -864,7 +869,7 @@ export async function POST(req: Request) {
           } catch (error) {
             // Modello dedicato non disponibile sul gateway: si ripiega su quello
             // dell'agente, purché l'utente non abbia già visto testo.
-            if (!createModel || streamed) throw error;
+            if (!createModel || streamed || req.signal.aborted) throw error;
             console.error(`[create] model ${createModel} failed, falling back to the agent model`);
             createModel = undefined;
             response = await provider.chat({ ...chatParams, model: config.model }, onDelta);

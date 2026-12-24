@@ -111,6 +111,8 @@ export function createLlmMemoryExtractor(
           messages: chatMessages,
           tools: [],
           maxTokens,
+          // Un extra a risposta già data: attesa breve, poi si rinuncia.
+          queueUntil: Date.now() + 10_000,
         });
         return parseExtractedMemories(response.text ?? "", maxItems);
       } catch (error) {

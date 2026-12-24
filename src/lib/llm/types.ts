@@ -84,6 +84,13 @@ export type LLMChatParams = {
   maxTokens: number;
   /** Optional per-request reasoning effort, selected in the chat composer. */
   reasoningEffort?: ReasoningEffort;
+  /**
+   * Fino a quando (ms epoch) aspettare un posto se l'account ha già troppe
+   * risposte in corso; mai oltre 90 secondi. 0 = non aspettare.
+   */
+  queueUntil?: number;
+  /** Interrompe solo l'attesa del posto, non una risposta già iniziata. */
+  queueSignal?: AbortSignal;
 };
 
 export type LLMProviderName = "anthropic" | "openai" | "xt";

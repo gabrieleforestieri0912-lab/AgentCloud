@@ -50,6 +50,8 @@ export type LlmSummarizerOptions = {
   maxTranscriptChars?: number;
   /** Parole massime del riassunto (default 250). */
   maxWords?: number;
+  /** Fino a quando aspettare un posto libero. Di default non si aspetta: restano i messaggi originali. */
+  queueUntil?: number;
 };
 
 /** Tag del messaggio nella trascrizione. */
@@ -95,6 +97,7 @@ export function createLlmConversationSummarizer(
           messages: chatMessages,
           tools: [],
           maxTokens,
+          queueUntil: options.queueUntil ?? 0,
         });
         const text = (response.text ?? "").trim();
         if (!text) return null;

@@ -42,6 +42,8 @@ export async function POST(req: Request) {
       tools: [],
       // Margine per i modelli che ragionano prima di rispondere.
       maxTokens: 400,
+      // Facoltativo: la chat ha già un titolo provvisorio, niente coda.
+      queueUntil: 0,
     });
     const title = cleanTitle(response.text ?? "");
     if (title) return Response.json({ title }, { headers: noStore });
