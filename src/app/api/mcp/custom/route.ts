@@ -33,12 +33,12 @@ export async function POST(req: NextRequest) {
     description?: string;
   };
   try {
-    body = (await req.json()) as typeof body;
+    body = ((await req.json()) ?? {}) as typeof body;
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
 
-  const name = (body.name ?? "").trim().slice(0, 60);
+  const name = String(body.name ?? "").trim().slice(0, 60);
   if (!name) return NextResponse.json({ error: "missing_name" }, { status: 400 });
 
   const transport = body.transport === "sse" ? "sse" : "streamable_http";
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     ...(apiKey ? { apiKey } : {}),
     metadata: {
       name,
-      description: (body.description ?? "").trim().slice(0, 200) || `Custom MCP server: ${name}`,
+      description: String(body.description ?? "").trim().slice(0, 200) || `Custom MCP server: ${name}`,
       auth,
       api_key_header: "Authorization",
       scopes: [],

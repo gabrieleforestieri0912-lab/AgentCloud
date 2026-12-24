@@ -32,6 +32,7 @@ create index if not exists idx_site_visits_user_at
 alter table public.site_visits enable row level security;
 
 -- Il proprietario legge le visite dei propri siti; nessuno scrive dal client.
+drop policy if exists "owner reads own site visits" on public.site_visits;
 create policy "owner reads own site visits"
   on public.site_visits for select
   to authenticated

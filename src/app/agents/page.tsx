@@ -44,19 +44,13 @@ export default async function AgentsPage() {
  // già "Apri in chat" invece di far lampeggiare la CTA di acquisto.
  const sessionUser = await getSessionUser();
  const initialOwned = sessionUser?.id ? await getOwnedAgentSlugs(sessionUser.id, sessionUser) : [];
- // Tutti — inclusi i possessori del codice — vedono il marketplace diviso
- // come lo vede un cliente reale: una griglia "Disponibili ora" più una
- // sezione "In arrivo", così gli admin capiscono a colpo d'occhio quali
- // agenti il pubblico troverà bloccati. L'unica differenza per chi ha il
- // codice: comingSoonAccessible mantiene quelle card marcate ma cliccabili
- // (il codice le sblocca), invece di attenuate/bloccate. Navbar e menu
- // mobile elencano comunque il catalogo COMPLETO per chi ha il codice
- // (navAgents).
+ // Una griglia "Disponibili ora" più una sezione "In arrivo": quelle card
+ // restano cliccabili ma aprono una scheda senza acquisto né chat.
  const available = AVAILABLE_AGENTS.map((a) => localizeAgent(a, locale));
  const comingSoon = COMING_SOON_AGENTS.map((a) =>
  localizeAgent(a, locale),
  );
- const navAgents = (true ? AGENTS : AVAILABLE_AGENTS).map((a) =>
+ const navAgents = AVAILABLE_AGENTS.map((a) =>
  localizeAgent(a, locale),
  );
 

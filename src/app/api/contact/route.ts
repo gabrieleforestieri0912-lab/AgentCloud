@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getResend } from "@/lib/resend";
 import { createClient } from "@/lib/supabase/server";
 import { apiErrorMessage } from "@/lib/i18n/api-errors";
+import { escapeHtml } from "@/lib/study-cards";
 import { rateLimit, RATE_LIMIT_WINDOWS } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
 import { SUPPORT_EMAIL, FEEDBACK_EMAIL, FROM_EMAIL } from "@/lib/email-config";
@@ -24,7 +25,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, email, subject, message } = await request.json();
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    const [name, email, subject, message] = ["name", "email", "subject", "message"].map((key) => {
+      const value = body?.[key];
+      return typeof value === "string" ? value.trim() : "";
+    });
 
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
@@ -53,10 +58,10 @@ export async function POST(request: Request) {
       html: `
         <h2>New contact message</h2>
         <table style="border-collapse:collapse;width:100%;max-width:600px">
-          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Name</td><td style="padding:8px;border:1px solid #ddd">${name}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Email</td><td style="padding:8px;border:1px solid #ddd">${email}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Subject</td><td style="padding:8px;border:1px solid #ddd">${subject}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Message</td><td style="padding:8px;border:1px solid #ddd">${message}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Name</td><td style="padding:8px;border:1px solid #ddd">${escapeHtml(name)}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Email</td><td style="padding:8px;border:1px solid #ddd">${escapeHtml(email)}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Subject</td><td style="padding:8px;border:1px solid #ddd">${escapeHtml(subject)}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold">Message</td><td style="padding:8px;border:1px solid #ddd">${escapeHtml(message)}</td></tr>
         </table>
       `,
     });
@@ -67,15 +72,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (err) {
+    console.error("Contact form failed:", err);
     return NextResponse.json(
       {
-        // Gli errori dei provider (Resend/Supabase) sono mostrati così come
-        // sono: il contenuto è sconosciuto, quindi localizziamo solo il
-        // fallback generico.
-        error:
-          err instanceof Error
-            ? err.message
-            : await apiErrorMessage("internalServerError"),
+        error: await apiErrorMessage("internalServerError"),
       },
       { status: 500 },
     );

@@ -25,22 +25,26 @@ create index if not exists idx_published_sites_user
 
 alter table public.published_sites enable row level security;
 
+drop policy if exists "owner reads own sites" on public.published_sites;
 create policy "owner reads own sites"
   on public.published_sites for select
   to authenticated
   using (auth.uid() = user_id);
 
+drop policy if exists "owner writes own sites" on public.published_sites;
 create policy "owner writes own sites"
   on public.published_sites for insert
   to authenticated
   with check (auth.uid() = user_id);
 
+drop policy if exists "owner updates own sites" on public.published_sites;
 create policy "owner updates own sites"
   on public.published_sites for update
   to authenticated
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+drop policy if exists "owner deletes own sites" on public.published_sites;
 create policy "owner deletes own sites"
   on public.published_sites for delete
   to authenticated

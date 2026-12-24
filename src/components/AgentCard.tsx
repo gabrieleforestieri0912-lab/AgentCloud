@@ -142,7 +142,7 @@ export default function AgentCard({
  )}
  </div>
 
- {isAgentAvailable && !owned && (
+ {isAgentAvailable && !owned && !comingSoonTag && (
  <Link
  href="/signup"
  className="o3d-button relative z-sticky mt-4 flex w-full items-center justify-center rounded-full bg-brand-500 py-2.5 text-sm font-bold text-[var(--ink)]"

@@ -1,7 +1,14 @@
-drop policy if exists "Users can view own user_agents" on public.user_agents;
-drop policy if exists "Users can update own user_agents config" on public.user_agents;
-drop policy if exists "Users can view own agent_runs" on public.agent_runs;
-drop policy if exists "Users can insert own agent_runs" on public.agent_runs;
+do $$
+begin
+  if to_regclass('public.user_agents') is not null then
+    drop policy if exists "Users can view own user_agents" on public.user_agents;
+    drop policy if exists "Users can update own user_agents config" on public.user_agents;
+  end if;
+  if to_regclass('public.agent_runs') is not null then
+    drop policy if exists "Users can view own agent_runs" on public.agent_runs;
+    drop policy if exists "Users can insert own agent_runs" on public.agent_runs;
+  end if;
+end $$;
 
 alter table if exists public.user_agents
   drop constraint if exists user_agents_user_id_fkey;

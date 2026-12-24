@@ -79,7 +79,7 @@ begin
       headers := jsonb_build_object(
         'Authorization',
         'Bearer ' || coalesce(
-          vault.get_secret('AGENTS_WORKER_CRON_SECRET'),
+          (select decrypted_secret from vault.decrypted_secrets where name = 'AGENTS_WORKER_CRON_SECRET'),
           current_setting('app.cron_secret', true)
         )
       ),

@@ -28,22 +28,26 @@ create index if not exists idx_user_preferences_user
 
 alter table public.user_preferences enable row level security;
 
+drop policy if exists "owner reads own preferences" on public.user_preferences;
 create policy "owner reads own preferences"
   on public.user_preferences for select
   to authenticated
   using (auth.uid()::text = user_id);
 
+drop policy if exists "owner writes own preferences" on public.user_preferences;
 create policy "owner writes own preferences"
   on public.user_preferences for insert
   to authenticated
   with check (auth.uid()::text = user_id);
 
+drop policy if exists "owner updates own preferences" on public.user_preferences;
 create policy "owner updates own preferences"
   on public.user_preferences for update
   to authenticated
   using (auth.uid()::text = user_id)
   with check (auth.uid()::text = user_id);
 
+drop policy if exists "owner deletes own preferences" on public.user_preferences;
 create policy "owner deletes own preferences"
   on public.user_preferences for delete
   to authenticated

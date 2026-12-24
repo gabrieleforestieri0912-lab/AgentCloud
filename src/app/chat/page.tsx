@@ -37,8 +37,10 @@ export default async function ChatPage(props: {
  const initialQuery = searchParams?.q;
  const landingStart =
  searchParams?.start === "1" && Boolean(initialQuery?.trim());
+ // Un agente senza motore (ancora "in arrivo") risponderebbe solo con un
+ // errore: la chat si apre sull'assistente.
  const agentParam =
- typeof searchParams?.agent === "string" ? searchParams.agent : undefined;
+ typeof searchParams?.agent === "string" && AGENT_RUNTIME[searchParams.agent] ? searchParams.agent : undefined;
 
  // Gli admin / possessori del codice senza utente Supabase vedono in chat
  // l'intero catalogo (stessa gestione degli utenti normali, con cronologia).

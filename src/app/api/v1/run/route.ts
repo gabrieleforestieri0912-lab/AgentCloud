@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
   let body: { agent?: unknown; messages?: unknown; stream?: unknown };
   try {
-    body = (await req.json()) as typeof body;
+    body = ((await req.json()) ?? {}) as typeof body;
   } catch {
     return NextResponse.json(
       { ok: false, error: apiErrorMessageForLocale(locale, "invalidJson") },

@@ -1463,6 +1463,8 @@ function sheetsTenantId(context: ToolContext): string | null {
 function parseSheetValues(
   raw: string | undefined,
 ): { ok: true; values: unknown } | { ok: false; error: string } {
+  // Il modello a volte manda la lista vera invece del suo testo JSON.
+  if (raw && typeof raw !== "string") raw = JSON.stringify(raw);
   if (!raw || !raw.trim()) return { ok: false, error: "values is required." };
   try {
     const parsed = JSON.parse(raw);
@@ -1616,7 +1618,24 @@ function isValidHttpsUrl(value: string): boolean {
   }
 }
 
+/**
+ * Esegue uno strumento. Un guasto interno torna al modello come testo: se
+ * risalisse, chiuderebbe l'intera risposta dell'agente con un errore generico.
+ */
 export async function executeTool(
+  name: string,
+  input: Record<string, string>,
+  context: ToolContext,
+): Promise<string> {
+  try {
+    return await runTool(name, input ?? {}, context);
+  } catch (error) {
+    console.error(`Tool failed (${name}):`, error);
+    return `${name} failed because of an internal error. Check the parameters against the tool schema and retry once; if it fails again, tell the user it could not be completed.`;
+  }
+}
+
+async function runTool(
   name: string,
   input: Record<string, string>,
   context: ToolContext,
@@ -2014,7 +2033,7 @@ export async function executeTool(
     }
 
     case "shopify_get_order_status": {
-      const orderNumber = input.order_number?.trim() || "";
+      const orderNumber = String(input.order_number ?? "").trim();
       const email = input.email?.trim() || "";
       if (!orderNumber || !email) {
         return "Order status requires both order_number and email.";

@@ -1151,6 +1151,15 @@ export async function executeIntegrationTool(
     return executeOutlookTool(name, input as unknown as Record<string, unknown>, tenantId);
   }
 
+  // Liste e oggetti arrivano dal modello come tali (così li dichiarano gli
+  // schemi), ma i casi qui sotto li leggono come testo JSON.
+  input = Object.fromEntries(
+    Object.entries(input).map(([key, value]) => [
+      key,
+      value && typeof value === "object" ? JSON.stringify(value) : value,
+    ]),
+  );
+
   switch (name) {
     case "github_list_repos": {
       const r = await githubApiProxy("listRepos", { limit: parseLimit(input.limit) }, tenantId);

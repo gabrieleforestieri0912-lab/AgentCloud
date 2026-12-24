@@ -74,11 +74,11 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  const rawAgent = getAgentBySlug(slug);
  if (!rawAgent) notFound();
  const agent = localizeAgent(rawAgent, locale);
- const available = true || isAvailable(slug);
+ const available = isAvailable(slug);
  const relatedAgents = AGENTS.filter((a) => a.slug !== agent.slug && a.category === agent.category)
  .slice(0, 3)
  .map((a) => localizeAgent(a, locale));
- const marketplaceAgents = (true ? AGENTS : AVAILABLE_AGENTS).map((a) => localizeAgent(a, locale));
+ const marketplaceAgents = AVAILABLE_AGENTS.map((a) => localizeAgent(a, locale));
  const sessionUser = await getSessionUser();
  const genericConnected: Record<string, boolean> = {};
  let shopifyConnected = false;
@@ -593,7 +593,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <p className="mt-1 text-sm font-semibold text-[var(--ink-muted)]">{dict.agentDetail.relatedDesc}</p>
  <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
  {relatedAgents.map((a) => (
- <AgentCard key={a.slug} agent={a} available={true} />
+ <AgentCard key={a.slug} agent={a} available comingSoonTag={!isAvailable(a.slug)} />
  ))}
  </div>
  </div>

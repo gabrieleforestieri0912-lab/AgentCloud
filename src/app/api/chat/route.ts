@@ -199,7 +199,7 @@ export async function POST(req: Request) {
       surface,
       // Riepilogo della parte compattata della conversazione (dal browser).
       contextSummary,
-    } = await req.json();
+    } = (await req.json().catch(() => null)) ?? {};
     const isEphemeral = ephemeral === true;
     const isDemoSurface = surface === "demo";
     const selectedReasoningEffort = isReasoningEffort(reasoningEffort)

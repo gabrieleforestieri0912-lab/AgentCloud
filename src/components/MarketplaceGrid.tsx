@@ -27,10 +27,8 @@ type MarketplaceGridProps = {
  availableLabel: string;
  comingSoonLabel: string;
  /**
- * Quando true (possessori del codice), le card "coming soon" mantengono il
- * tag ma restano cliccabili — il codice le sblocca, mentre il tag mostra
- * comunque quali agenti un cliente reale (senza codice) troverebbe bloccati.
- * Quando false (vista pubblica) le card sono attenuate e non cliccabili.
+ * Quando true le card "coming soon" mantengono il tag ma aprono la scheda;
+ * quando false sono attenuate e non cliccabili.
  */
  comingSoonAccessible?: boolean;
 };

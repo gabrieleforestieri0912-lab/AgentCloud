@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/supabase/server";
-import { getAgentBySlug } from "@/lib/agents";
+import { getAgentBySlug, isAvailable } from "@/lib/agents";
 import { getBundleBySlug } from "@/lib/bundles";
 import {
   addToCart,
@@ -46,6 +46,8 @@ export async function POST(req: Request) {
   } else {
     const agent = getAgentBySlug(agentSlug);
     if (!agent) return NextResponse.json({ error: "agent not found" }, { status: 404 });
+    // Come al checkout: un agente "in arrivo" non si vende.
+    if (!isAvailable(agentSlug)) return NextResponse.json({ error: "agent not available" }, { status: 400 });
   }
   try {
     await addToCart(effectiveUserId, agentSlug);

@@ -24,9 +24,7 @@ export type DeployConnections = {
 /**
  * Wrapper server attorno al form di deploy (client). Il controllo di
  * disponibilità deve girare lato server a ogni richiesta: `isAvailable`
- * rispecchia i feature flag runtime, ma chi ha il codice di accesso sblocca
- * OGNI agente — inclusi quelli ancora "coming soon" — quindi le relative
- * pagine di deploy devono renderizzare.
+ * rispecchia i feature flag runtime e un agente "coming soon" non si avvia.
  */
 export default async function DeployAgentPage(props: {
  params: Promise<{ slug: string }>;
@@ -35,12 +33,10 @@ export default async function DeployAgentPage(props: {
  const rawAgent = getAgentBySlug(slug);
  if (!rawAgent) notFound();
 
- if (!true && !isAvailable(slug)) notFound();
+ if (!isAvailable(slug)) notFound();
 
  const locale = await getLocale();
- // Lista agenti per la navbar: catalogo completo per chi ha il codice,
- // lista filtrata dai flag altrimenti (come sulle pagine marketplace).
- const navAgents = (true ? AGENTS : AVAILABLE_AGENTS).map((agent) =>
+ const navAgents = AVAILABLE_AGENTS.map((agent) =>
  localizeAgent(agent, locale),
  );
 

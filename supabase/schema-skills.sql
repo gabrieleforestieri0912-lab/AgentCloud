@@ -105,43 +105,55 @@ ALTER TABLE installed_skills ENABLE ROW LEVEL SECURITY;
 ALTER TABLE skill_runs ENABLE ROW LEVEL SECURITY;
 
 -- Skills: public read for official/community, account read/write for user skills
+drop policy if exists "Skills: public read official/community" on skills;
 CREATE POLICY "Skills: public read official/community" ON skills
   FOR SELECT USING (owner IN ('official', 'community'));
 
+drop policy if exists "Skills: account read own user skills" on skills;
 CREATE POLICY "Skills: account read own user skills" ON skills
   FOR SELECT USING (auth.uid() = account_id);
 
+drop policy if exists "Skills: account delete own skills" on skills;
 CREATE POLICY "Skills: account delete own skills" ON skills
   FOR DELETE USING (auth.uid() = account_id);
 
 -- Plugins: public read
+drop policy if exists "Plugins: public read" on plugins;
 CREATE POLICY "Plugins: public read" ON plugins
   FOR SELECT USING (true);
 
 -- Plugin junction tables: public read
+drop policy if exists "Plugin skills: public read" on plugin_skills;
 CREATE POLICY "Plugin skills: public read" ON plugin_skills
   FOR SELECT USING (true);
 
+drop policy if exists "Plugin agents: public read" on plugin_agents;
 CREATE POLICY "Plugin agents: public read" ON plugin_agents
   FOR SELECT USING (true);
 
+drop policy if exists "Plugin integrations: public read" on plugin_integrations;
 CREATE POLICY "Plugin integrations: public read" ON plugin_integrations
   FOR SELECT USING (true);
 
 -- Installed skills: account isolation
+drop policy if exists "Installed skills: account read own" on installed_skills;
 CREATE POLICY "Installed skills: account read own" ON installed_skills
   FOR SELECT USING (auth.uid() = account_id);
 
+drop policy if exists "Installed skills: account insert own" on installed_skills;
 CREATE POLICY "Installed skills: account insert own" ON installed_skills
   FOR INSERT WITH CHECK (auth.uid() = account_id);
 
+drop policy if exists "Installed skills: account update own" on installed_skills;
 CREATE POLICY "Installed skills: account update own" ON installed_skills
   FOR UPDATE USING (auth.uid() = account_id);
 
+drop policy if exists "Installed skills: account delete own" on installed_skills;
 CREATE POLICY "Installed skills: account delete own" ON installed_skills
   FOR DELETE USING (auth.uid() = account_id);
 
 -- Skill runs: account isolation
+drop policy if exists "Skill runs: account read own" on skill_runs;
 CREATE POLICY "Skill runs: account read own" ON skill_runs
   FOR SELECT USING (
     auth.uid() = (
@@ -150,6 +162,7 @@ CREATE POLICY "Skill runs: account read own" ON skill_runs
     )
   );
 
+drop policy if exists "Skill runs: account insert own" on skill_runs;
 CREATE POLICY "Skill runs: account insert own" ON skill_runs
   FOR INSERT WITH CHECK (
     auth.uid() = (
@@ -186,8 +199,10 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS update_skills_updated_at ON skills;
 CREATE TRIGGER update_skills_updated_at BEFORE UPDATE ON skills
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+DROP TRIGGER IF EXISTS update_plugins_updated_at ON plugins;
 CREATE TRIGGER update_plugins_updated_at BEFORE UPDATE ON plugins
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();

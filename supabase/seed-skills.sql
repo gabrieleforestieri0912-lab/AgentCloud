@@ -625,7 +625,7 @@ UNION ALL
 UNION ALL
   SELECT p.id, 'googlesheets', 'optional', 'live', 'Sheets fa da magazzino leggero' FROM plugins p WHERE p.slug = 'ecommerce-operations'
 UNION ALL
-  SELECT p.id, 'airtable', 'optional', 'live', 'Airtable gestisce l'inventario' FROM plugins p WHERE p.slug = 'ecommerce-operations'
+  SELECT p.id, 'airtable', 'optional', 'live', 'Airtable gestisce l''inventario' FROM plugins p WHERE p.slug = 'ecommerce-operations'
 UNION ALL
   SELECT p.id, 'slack', 'optional', 'live', 'Slack notifica le scorte critiche' FROM plugins p WHERE p.slug = 'ecommerce-operations'
 UNION ALL
@@ -751,7 +751,7 @@ UNION ALL
 UNION ALL
   SELECT p.id, 'googledrive', 'optional', 'live', 'Drive ospita gli asset e i contenuti' FROM plugins p WHERE p.slug = 'social-media'
 UNION ALL
-  SELECT p.id, 'slack', 'optional', 'live', 'Slack notifica il team per l'approvazione' FROM plugins p WHERE p.slug = 'social-media'
+  SELECT p.id, 'slack', 'optional', 'live', 'Slack notifica il team per l''approvazione' FROM plugins p WHERE p.slug = 'social-media'
 UNION ALL
   SELECT p.id, 'instagram', 'optional', 'coming_soon', 'Instagram per la pubblicazione diretta' FROM plugins p WHERE p.slug = 'social-media'
 UNION ALL
