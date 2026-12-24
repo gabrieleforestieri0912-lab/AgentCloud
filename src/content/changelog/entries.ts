@@ -7,8 +7,8 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     isoDate: "2026-12-24",
     title: "Create and Edit Videos in Chat, and Desktop App 0.6",
     summary:
-      "Describe the video you want or add your own clips, and your agent delivers a finished video you can watch, revise and download in chat. The new desktop app saves it to your folder.",
-    tags: ["New", "Improved", "Security"],
+      "Describe the video you want or add your own clips, and your agent delivers a finished video you can watch, revise and download in chat. On Linux, the new desktop app saves it to your folder.",
+    tags: ["New", "Fixed", "Security"],
     showPopup: false,
     changes: [
       {
@@ -20,23 +20,23 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "Four video skills: Reels and TikTok, product ads, animated captions and clip editing.",
+        text: "Four video skills: Reels and TikTok, product ads, animated captions and clip editing. Videos come with active paid plans, up to 3 minutes in 1080p.",
         tag: "New",
       },
       {
-        text: "Videos are available on active paid plans, up to 3 minutes in 1080p.",
-        tag: "Improved",
-      },
-      {
-        text: "Desktop app 0.6: install the apps and dashboards your agents build in chat, and open them from your computer.",
+        text: "Desktop app 0.6 for Linux: install the apps and dashboards your agents build in chat, and save finished videos to your linked folder. Windows and Mac are coming soon.",
         tag: "New",
       },
       {
-        text: "Desktop app 0.6: save finished videos straight to the folder linked to your chat.",
-        tag: "New",
+        text: "WooCommerce product prices now show in your store's own currency.",
+        tag: "Fixed",
       },
       {
-        text: "Stronger protection for your files when you link a folder in desktop app 0.6 (download it from the desktop page to update), and for web pages, stores and custom apps your agents connect to.",
+        text: "Custom apps that use an access key now connect, and a rejected key asks you to reconnect.",
+        tag: "Fixed",
+      },
+      {
+        text: "Stronger protection for your files when you link a folder in desktop app 0.6, and for web pages, stores and custom apps your agents connect to.",
         tag: "Security",
       },
     ],
