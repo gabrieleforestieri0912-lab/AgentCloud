@@ -8,15 +8,11 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     title: "Create and Edit Videos in Chat, and Desktop App 0.6",
     summary:
       "Describe the video you want or add your own clips, and your agent delivers a finished video you can watch, revise and download in chat. On Linux, the new desktop app saves it to your folder.",
-    tags: ["New", "Fixed", "Security"],
+    tags: ["New", "Fixed", "Coming soon", "Security"],
     showPopup: false,
     changes: [
       {
-        text: "Ask the assistant, Social Media or SEO Content agent for a video: it cuts, joins, adds text, captions, transitions and your own music.",
-        tag: "New",
-      },
-      {
-        text: "Add video and audio files up to 200 MB from the + menu, then watch, download and revise each video in chat.",
+        text: "Ask the assistant, Social Media or SEO Content agent for a video. Add your own clips and music, up to 200 MB per file, then watch, revise and download it in chat.",
         tag: "New",
       },
       {
@@ -28,12 +24,16 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "WooCommerce product prices now show in your store's own currency.",
+        text: "Connected apps: WooCommerce prices show in your store's currency, custom apps with an access key connect, and agents can add Google Docs tables, build Google Forms, run Google Analytics reports and tag Mailchimp contacts.",
         tag: "Fixed",
       },
       {
-        text: "Custom apps that use an access key now connect, and a rejected key asks you to reconnect.",
+        text: "Documents you give your agents, files they create in chat, your own skills and your notification settings are now saved, and in-app notifications arrive.",
         tag: "Fixed",
+      },
+      {
+        text: "Nine agents we are still building, including CRM, WhatsApp and Invoice, are now marked as coming soon and can't be added to your cart.",
+        tag: "Coming soon",
       },
       {
         text: "Stronger protection for your files when you link a folder in desktop app 0.6, and for web pages, stores and custom apps your agents connect to.",
