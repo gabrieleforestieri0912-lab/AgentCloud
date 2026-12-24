@@ -23,6 +23,8 @@ const BASE_BACKOFF_MS = 300;
 const MAX_BACKOFF_MS = 4_000;
 
 export type ProviderRequestOptions = {
+  /** `publicFetch` quando l'indirizzo lo sceglie l'utente. */
+  fetchImpl?: (url: string, init: RequestInit) => Promise<Response>;
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   /** Authorization già pronto. */
   headers?: Record<string, string>;
@@ -104,6 +106,7 @@ export async function providerRequest(
     timeoutMs = DEFAULT_TIMEOUT_MS,
     maxRetries = DEFAULT_MAX_RETRIES,
     providerLabel = "provider",
+    fetchImpl = fetch,
   } = opts;
 
   let last: ProviderResponse | null = null;
@@ -114,7 +117,7 @@ export async function providerRequest(
 
     let res: Response;
     try {
-      res = await fetch(url, {
+      res = await fetchImpl(url, {
         method,
         headers,
         // `BodyInit` non accetta il `Uint8Array<ArrayBufferLike>` di Node per

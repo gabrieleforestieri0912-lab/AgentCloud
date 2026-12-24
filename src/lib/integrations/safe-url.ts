@@ -11,9 +11,9 @@
  *   1. `normalizeTenantUrl` — schema/host/porta/forma dell'URL, puramente
  *      sintattico, senza rete. Girare a ogni richiesta e nel callback.
  *   2. `assertPublicHost` — risolve l'host e scarta gli IP privati/riservati.
- *      Va chiamato subito prima del fetch: il DNS può cambiare fra la validazione
- *      e la connessione (DNS rebinding), per questo l'IP risolto va usato per la
- *      connessione quando l'host è puro indirizzo.
+ *      Serve a rispondere subito con un errore chiaro: il DNS può cambiare fra
+ *      questo controllo e la connessione, quindi la richiesta vera va fatta con
+ *      `publicFetch` (public-fetch.ts), che ricontrolla l'IP a cui si collega.
  */
 
 /** IP che non devono mai essere raggiungibili da un URL fornito da un utente. */
@@ -54,6 +54,7 @@ function isBlockedIpv6(ip: string): boolean {
   // link-local fe80::/10 e unique-local fc00::/7
   if (/^fe[89ab]/.test(v)) return true;
   if (/^f[cd]/.test(v)) return true;
+  if (v.startsWith("ff")) return true; // multicast
   // IPv4 dentro IPv6 (mappato, compatibile, NAT64, 6to4): `URL` lo riscrive in
   // esadecimale (::ffff:7f00:1). Nessun negozio pubblico si raggiunge così.
   return v.startsWith("::") || v.startsWith("64:ff9b:") || v.startsWith("2002:");

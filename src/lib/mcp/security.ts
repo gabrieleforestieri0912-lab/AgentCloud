@@ -18,6 +18,7 @@
  *  3. `checkMcpRateLimit` — limite di chiamate per utente e per integrazione.
  */
 
+import { publicFetch } from "../integrations/public-fetch";
 import { isBlockedIp } from "../integrations/safe-url";
 import { assertPublicHost } from "../integrations/safe-url";
 import { rateLimit, RATE_LIMIT_WINDOWS } from "../rate-limit";
@@ -124,8 +125,9 @@ export async function validateMcpUrl(
  *
  * `fetch` di default segue i redirect senza guardare dove porta: un server
  * MCP potrebbe rispondere 302 verso `http://169.254.169.254/...`. Qui ogni
- * hop viene validato con le stesse regole dell'URL iniziale, e il numero di
- * hop è limitato.
+ * hop viene validato con le stesse regole dell'URL iniziale, `publicFetch` si
+ * collega solo a IP pubblici, e il numero di hop è limitato. Se il redirect
+ * porta a un altro sito, le credenziali non lo seguono.
  */
 export async function safeMcpFetch(
   url: string | URL,
@@ -133,26 +135,29 @@ export async function safeMcpFetch(
 ): Promise<Response> {
   const maxRedirects = init.maxRedirects ?? MAX_MCP_REDIRECTS;
   let current = typeof url === "string" ? url : url.toString();
+  // L'SDK passa un oggetto `Headers`: lo spread `{...headers}` lo svuoterebbe.
+  let headers = new Headers(init.headers);
+  headers.set("accept", "application/json, text/event-stream");
 
   for (let hop = 0; hop <= maxRedirects; hop++) {
-    const checked = await validateMcpUrl(current, { resolveDns: hop === 0 });
+    const checked = await validateMcpUrl(current);
     if (!checked.ok) throw new Error(`MCP URL rejected: ${checked.error}`);
 
-    const res = await fetch(checked.url.toString(), {
-      ...init,
-      redirect: "manual",
-      headers: {
-        ...(init.headers as Record<string, string> | undefined),
-        accept: "application/json, text/event-stream",
-      },
-    });
+    // Il loopback passa la validazione solo in sviluppo (MCP_ALLOW_HTTP_LOCALHOST).
+    const doFetch = isLoopbackHost(checked.url.hostname) ? fetch : publicFetch;
+    const res = await doFetch(checked.url.toString(), { ...init, redirect: "manual", headers });
 
     const isRedirect = res.status >= 300 && res.status < 400 && res.headers.get("location");
     if (!isRedirect) return res;
     if (hop === maxRedirects) throw new Error("Too many redirects");
 
     const location = res.headers.get("location")!;
-    current = new URL(location, checked.url).toString();
+    const next = new URL(location, checked.url);
+    if (next.origin !== checked.url.origin) {
+      const contentType = headers.get("content-type");
+      headers = new Headers({ accept: "application/json, text/event-stream", ...(contentType ? { "content-type": contentType } : {}) });
+    }
+    current = next.toString();
     // Il body della risposta di redirect va consumato, altrimenti la
     // connessione resta appesa.
     await res.text().catch(() => "");

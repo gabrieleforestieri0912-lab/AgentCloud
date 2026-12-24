@@ -477,8 +477,8 @@ async function refreshGuestLimit() {
     if (data && data.unlimited === false) {
       setNotice(
         data.remaining > 0
-          ? `Demo senza account: ${data.remaining} su ${data.limit} messaggi rimasti oggi. Accedi per la prova gratuita di 14 giorni.`
-          : "Hai usato i messaggi della demo di oggi. Accedi per la prova gratuita di 14 giorni.",
+          ? `Demo senza account: ${data.remaining} su ${data.limit} messaggi rimasti oggi. Accedi per la prova gratuita di 7 giorni.`
+          : "Hai usato i messaggi della demo di oggi. Accedi per la prova gratuita di 7 giorni.",
       );
     }
   } catch { /* il contatore è un extra: la chat funziona comunque */ }
@@ -732,7 +732,7 @@ async function startRun(request) {
       return;
     }
     if (response?.status === 402 && guest) {
-      setNotice("Hai usato i messaggi della demo di oggi. Accedi per la prova gratuita di 14 giorni.");
+      setNotice("Hai usato i messaggi della demo di oggi. Accedi per la prova gratuita di 7 giorni.");
     } else if (response?.status === 402 || response?.status === 429) {
       setNotice(`${response.error} Gestisci il piano su agentcloud.agency/dashboard/subscriptions.`);
     }
