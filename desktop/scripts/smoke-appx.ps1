@@ -33,7 +33,7 @@ $exe = Join-Path $app.InstallLocation "app\AgentCloud.exe"
 @echo off
 set EXPECT_STORE=1
 "$((Get-Command node).Source)" "$PSScriptRoot\smoke.cjs" "$exe" > "$temp\smoke.log" 2>&1
-echo %errorlevel%> "$temp\exit.tmp"
+> "$temp\exit.tmp" echo %errorlevel%
 move "$temp\exit.tmp" "$temp\exit.txt"
 "@ | Set-Content -Encoding ascii "$temp\smoke.cmd"
 Invoke-CommandInDesktopPackage -PackageFamilyName $app.PackageFamilyName -AppId $manifest.Package.Applications.Application.Id `
