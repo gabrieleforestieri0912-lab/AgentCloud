@@ -18,7 +18,7 @@ $identity = $manifest.Package.Identity
 
 $cert = New-SelfSignedCertificate -Type Custom -Subject $identity.Publisher -KeyUsage DigitalSignature `
   -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
-Export-Certificate $cert -FilePath "$temp\test.cer" | Out-Null
+Export-Certificate -Cert $cert -FilePath "$temp\test.cer" | Out-Null
 Import-Certificate "$temp\test.cer" -CertStoreLocation "Cert:\LocalMachine\TrustedPeople" | Out-Null
 $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1).FullName
 & $signtool sign /fd SHA256 /sha1 $cert.Thumbprint $package
