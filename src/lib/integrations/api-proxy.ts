@@ -21,6 +21,7 @@ import { decryptMaybe, encryptToken } from "@/lib/integrations/encryption";
 import { getProvider } from "./registry";
 import { getCatalogEntry, PROVIDER_CATALOG } from "./catalog";
 import { authHeader, providerRequest } from "./http";
+import { publicFetch } from "./public-fetch";
 import { normalizeTenantUrl, assertPublicHost, type UrlValidation } from "./safe-url";
 import type { TokenUsage } from "./types";
 import {
@@ -2751,7 +2752,7 @@ export type WooParams = {
  * controllo SSRF sul DNS (assertPublicHost) va ripetuto: il DNS può cambiare fra
  * il momento della connessione e la chiamata di adesso, e un host che al
  * momento della connessione risolveva a un IP pubblico potrebbe oggi risolvere a
- * 169.254.169.254. Per questo la risoluzione avviene qui, subito prima del fetch.
+ * 169.254.169.254. Qui si dà l'errore chiaro; `publicFetch` ricontrolla alla connessione.
  */
 async function wooStoreBase(token: ResolvedToken): Promise<UrlValidation> {
   const raw = typeof token.metadata.store_url === "string" ? token.metadata.store_url : "";
@@ -2791,6 +2792,7 @@ export async function wooApiProxy(
     return providerRequest(url.toString(), {
       headers,
       providerLabel: "WooCommerce",
+      fetchImpl: publicFetch,
     });
   };
 
