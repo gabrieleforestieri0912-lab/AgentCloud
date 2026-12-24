@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
+import { checkFreeUsage } from "@/lib/billing/free-usage";
 import { getEnabledAgentSlugs, AGENTS, localizeAgent } from "@/lib/agents";
 import { getLocale } from "@/lib/i18n/locale";
 import { isSafeRedirectPath } from "@/lib/safe-redirect-path";
@@ -67,6 +68,8 @@ export default async function OnboardingPage(props: {
  }
 
  const ownedSlugs = await getOwnedAgentSlugs(user.id, user);
+ // Piano Free: la prima chat si apre sull'assistente, l'unico incluso.
+ const onFreePlan = ownedSlugs.length === 0 && (await checkFreeUsage(user.id)).onFreePlan;
  const eligibleSlugs = Array.from(new Set([...getEnabledAgentSlugs(), ...ownedSlugs]));
 
  // Candidati localizzati per la schermata 7. Il catalogo resta la fonte dei
@@ -106,6 +109,7 @@ export default async function OnboardingPage(props: {
  agents={agents}
  eligibleSlugs={eligibleSlugs}
  ownedSlugs={ownedSlugs}
+ onFreePlan={onFreePlan}
  initialName={profile?.full_name || metadataName || ""}
  googleHint={googleHint}
  initialAnswers={(profile?.onboarding ?? {}) as unknown as OnboardingAnswers}

@@ -127,7 +127,8 @@ export function InviteButton() {
   const t = dict.headerTools;
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState<string | null>(null);
-  const [perReferral, setPerReferral] = useState(100);
+  // Crediti per invito: valgono solo durante la prova (null = niente da promettere).
+  const [perReferral, setPerReferral] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -135,9 +136,9 @@ export function InviteButton() {
     if (!open || code !== null) return;
     void fetch("/api/agent/limit", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { inviteCode?: string | null; bonus?: { perReferral?: number } } | null) => {
+      .then((data: { inviteCode?: string | null; bonus?: { perReferral?: number }; trial?: object | null; onFreePlan?: boolean } | null) => {
         if (data?.inviteCode) setCode(data.inviteCode);
-        if (data?.bonus?.perReferral) setPerReferral(data.bonus.perReferral);
+        if (data?.trial && !data.onFreePlan && data.bonus?.perReferral) setPerReferral(data.bonus.perReferral);
       })
       .catch(() => {});
   }, [open, code]);
@@ -161,7 +162,7 @@ export function InviteButton() {
       {open && (
         <div className="menu-panel absolute end-0 top-[calc(100%+8px)] z-modal w-[300px] max-sm:w-[calc(100vw-2rem)] p-4 text-[var(--ink)]">
           <p className="text-sm font-bold">{t.invite}</p>
-          <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">{code ? fill(t.inviteText, { n: perReferral }) : t.inviteNoCode}</p>
+          <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">{code && perReferral ? fill(t.inviteText, { n: perReferral }) : t.inviteNoCode}</p>
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-line surface-tint px-3 py-2">
             <span className="min-w-0 flex-1 truncate text-xs text-[var(--ink-quiet)]">{link}</span>
             <button

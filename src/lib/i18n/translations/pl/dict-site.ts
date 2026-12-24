@@ -5,7 +5,7 @@ const part: DeepPartial<Dictionary> = {
   navbar: {
     menuFooter: {
       marketplaceText: "Agenci AI gotowi do pracy w Twojej firmie.",
-      solutionsText: "Plan dopasowany do Twojego zespołu, z bezpłatnym okresem próbnym.",
+      solutionsText: "Plan dopasowany do Twojego zespołu.",
       solutionsCta: "Zobacz plany",
       integrationsText: "Połącz narzędzia, których już używasz, bez pisania kodu.",
     },
@@ -52,7 +52,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Agent pracuje za Ciebie",
-        desc: "Piszesz na czacie, a agent działa: odpowiada klientom, przygotowuje oferty, umawia wizyty, wysyła e-maile. Wypróbuj go bezpłatnie przez 7 dni, ze wszystkimi funkcjami.",
+        desc: "Piszesz na czacie, a agent działa: odpowiada klientom, przygotowuje oferty, umawia wizyty, wysyła e-maile.",
       },
       {
         title: "Zarządzaj wszystkim w jednym miejscu",
@@ -82,7 +82,7 @@ const part: DeepPartial<Dictionary> = {
         desc: "Katalog {count} agentów w {cats} kategoriach. Konfiguracja krok po kroku, jasne ceny.",
         details: [
           "Katalog z cenami i zastosowaniami każdego agenta",
-          "7-dniowy bezpłatny okres próbny, bez karty",
+          "Bezpłatny asystent, bez karty",
           "Miesięczna subskrypcja, anulujesz w dowolnej chwili",
         ],
         cta: "Przeglądaj agentów",
@@ -442,7 +442,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "Opisz, co chcesz zautomatyzować",
     placeholder: "Poproś agenta, by odpisał na dzisiejsze e-maile od klientów…",
     send: "Wyślij",
-    note: "7 dni bezpłatnie, bez karty.",
+    note: "Bezpłatny asystent, bez karty.",
     browse: "Przeglądaj agentów",
   },
   faq: {
@@ -463,7 +463,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "Jak działają kredyty?",
-        a: "7-dniowy bezpłatny okres próbny obejmuje 1000 kredytów (1 kredyt = 1 wiadomość do agenta) i wszystkie funkcje. Płatne plany (Basic, Pro, Max) zawierają miesięczną pulę kredytów, a gdy się skończą, możesz przejść na wyższy plan.",
+        a: "Plan Free obejmuje asystenta z 50 kredytami dziennie, bez karty. Płatne plany (Basic, Pro, Max) zawierają miesięczną pulę kredytów, a gdy się skończą, możesz przejść na wyższy plan.",
       },
       {
         q: "Jak anulować subskrypcję i poprosić o zwrot?",
@@ -946,7 +946,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "Prawdziwy zapis",
     howItWorksLiveDesc: "oto typowa rozmowa z użytymi narzędziami i czasem działania",
     interactiveDemo: "Interaktywne demo",
-    tryWithData: "Wypróbuj na swoich danych: 7 dni bezpłatnie, bez karty",
+    tryWithData: "Wypróbuj na swoich danych",
     whyThisAgent: "Dlaczego ten agent",
     whyBullets: [
       "Czat → konkretne działanie (koszyk, rezerwacja, e-mail), bez formularzy.",
@@ -962,7 +962,7 @@ const part: DeepPartial<Dictionary> = {
     view: "Zobacz agenta",
     tryFree: "Wypróbuj bezpłatnie",
     whatYouGet: "Co zyskujesz",
-    noCommitment: "7 dni bezpłatnie",
+    noCommitment: "W cenie planów",
     tagline: "Branża: {industry} · czas konfiguracji: {setup}",
   },
   securityStrip: {
@@ -976,7 +976,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "3 agentów na dobry początek",
     subtitle:
-      "Zadbani klienci, nowe leady, odzyskana sprzedaż. Agenci są w cenie planu: Basic obejmuje 3 dowolnych, a Pro i Max wszystkich. Wypróbuj ich bezpłatnie przez 7 dni, bez karty.",
+      "Zadbani klienci, nowe leady, odzyskana sprzedaż. Agenci są w cenie planu: Basic obejmuje 3 dowolnych, a Pro i Max wszystkich.",
     more: "Wszyscy agenci",
   },
   marketplaceCustom: {

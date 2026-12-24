@@ -239,7 +239,7 @@ function upsertTool(tools: ToolStep[] | undefined, step: ToolStep): ToolStep[] {
 /** Messaggi d'errore API gentili: cosa fare, non solo il codice. */
 export function friendlyApiError(status: number, message: string, guest = false): string {
   if (status === 402 && guest) {
-    return `${message} Scrivi /login: con un account hai 7 giorni di prova gratuita.`;
+    return `${message} Scrivi /login: con un account gratuito hai 50 crediti al giorno con l'assistente.`;
   }
   if (status === 401) {
     return `401 — ${message}. Rilancia /login per autenticarti di nuovo.`;
@@ -1490,7 +1490,7 @@ function formatDuration(ms: number): string {
             <Text color={theme.muted} wrap="truncate">
               {trialLine.guest ? "Demo senza account: " : "Uso gratuito: "}
               <Text color={trialLine.remaining > 0 ? theme.text : theme.error}>{trialLine.remaining} su {trialLine.total}</Text> {trialLine.guest ? "messaggi rimasti oggi" : "crediti rimasti"}   {trialLine.guest ? (
-                <>scrivi <Text color={theme.accent}>/login</Text> per la prova di 7 giorni</>
+                <>scrivi <Text color={theme.accent}>/login</Text> per 50 crediti al giorno gratis</>
               ) : (
                 <>abbonati su <Text color={theme.accent}>{trialLine.url}</Text></>
               )}

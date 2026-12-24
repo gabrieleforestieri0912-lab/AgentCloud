@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Un plan para cada",
   titleB: "etapa de tu negocio",
   subtitle:
-    "Empieza gratis con una prueba completa de 7 días y cambia de plan cuando lo necesites. Sin tarjeta, cancela cuando quieras.",
+    "Empieza gratis con el asistente y cambia de plan cuando lo necesites. Sin tarjeta, cancela cuando quieras.",
   creditsExplanation:
     "1 crédito = 1 mensaje a un agente (ejemplo: 1.000 créditos ≈ 1.000 respuestas a clientes).",
   toggleMonthly: "Mensual",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Pruébalo todo durante 7 días, sin tarjeta.",
+    free: "El asistente, gratis cada día.",
     basic: "Empieza con tres agentes.",
     pro: "Todos los agentes, en todos los canales.",
     max: "Para gestionar varias tiendas.",
@@ -35,12 +35,11 @@ const copy: PricingCopy = {
     choosePlan: "Elegir plan",
   },
   features: {
-    trial7Days: "Prueba de 7 días",
-    freeAfterTrial: "Después, el asistente gratis: 50 créditos al día",
+    freeAssistant: "El asistente de IA",
     allFeaturesIncluded: "Todas las funciones",
     noCardRequired: "Sin tarjeta",
     cancelAnytime: "Cancela cuando quieras en 1 clic",
-    freeMessages: "1.000 créditos",
+    freeMessages: "50 créditos al día",
     agents1: "1 agente incluido",
     webChat: "Canal de chat web",
     communitySupport: "Soporte de la comunidad",
@@ -78,7 +77,7 @@ const copy: PricingCopy = {
     billing: "Facturación y soporte",
   },
   comparisonLabels: {
-    usage: "Créditos de prueba / mensuales",
+    usage: "Créditos incluidos",
     brain: "Business Brain",
     approvals: "Aprobaciones",
     schedules: "Tareas programadas",
@@ -97,7 +96,7 @@ const copy: PricingCopy = {
     support: "Soporte",
   },
   comparisonDescriptions: {
-    usage: "Prueba completa de 7 días en Free; créditos mensuales en los planes de pago.",
+    usage: "50 créditos al día en Free; créditos mensuales en los planes de pago.",
     agents: "Agentes disponibles en el sector seleccionado.",
     webChat: "Chat de AgentCloud que puedes integrar en tu web.",
     email: "Gestiona conversaciones por email.",
@@ -116,7 +115,8 @@ const copy: PricingCopy = {
     cancel: "Tu plan sigue activo hasta el final del periodo pagado.",
   },
   comparisonValues: {
-    trial7Days: "1.000 créditos en 7 días",
+    freeDaily: "50 créditos al día",
+    assistantOnly: "Solo el asistente",
     allCore: "Todos los agentes principales",
     unlimited: "Ilimitado",
     community: "Comunidad",
@@ -133,16 +133,12 @@ const copy: PricingCopy = {
   compareAllLink: "Comparar todos los planes",
   pageTitle: "Precios",
   pageSubtitle:
-    "Pruébalo todo gratis durante 7 días y luego elige los créditos y canales que necesitas. Sin tarjeta para empezar.",
+    "Empieza gratis con el asistente y cambia de plan cuando lo necesites. Sin tarjeta para empezar.",
   faqTitle: "Preguntas frecuentes",
   faq: [
     {
       q: "¿Puedo probar AgentCloud sin tarjeta de crédito?",
-      a: "Sí. El plan Free te da una prueba completa de 7 días con 1.000 créditos y todas las funciones, sin tarjeta de crédito. Puedes pasar a Basic, Pro o Max cuando quieras.",
-    },
-    {
-      q: "¿Qué pasa cuando termina la prueba?",
-      a: "Tu cuenta pasa al plan Free y sigue activa: los chats, los datos y los ajustes siguen disponibles y puedes seguir escribiendo al asistente, 50 créditos al día. Para usar los demás agentes, elige un plan. No hay cargos automáticos, porque la prueba no pide tarjeta.",
+      a: "Sí. El plan Free incluye el asistente, con 50 créditos al día y sin tarjeta. Puedes pasar a Basic, Pro o Max cuando quieras.",
     },
     {
       q: "¿Cómo funciona el cambio de plan?",
@@ -167,7 +163,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Empieza a delegar hoy",
   finalCtaSubtitle:
-    "Prueba AgentCloud gratis durante 7 días con todas las funciones incluidas. Sin tarjeta y sin compromiso.",
+    "Empieza gratis con el asistente y cambia de plan cuando lo necesites. Sin tarjeta y sin compromiso.",
   finalCtaPrimary: "Empieza gratis",
   finalCtaSecondary: "Habla con nosotros",
   refundLink: "Política de reembolso",

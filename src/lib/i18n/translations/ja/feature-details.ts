@@ -4,7 +4,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "すぐに使える AI エージェント",
     metaDescription:
-      "EC、リード獲得、サポート、マーケティング向けに設定済みの AI エージェント。明確な料金、連携込み、7 日間の無料トライアル付き。",
+      "EC、リード獲得、サポート、マーケティング向けに設定済みの AI エージェント。明確な料金、連携込み。",
     badge: "エージェント",
     titleA: "すぐに使える",
     titleB: "AI エージェント",
@@ -24,8 +24,8 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
         text: "エージェントを選び、ツールを接続して、ガイドに沿って進めるだけ。コードは不要です。",
       },
       {
-        title: "7 日間の無料トライアル",
-        text: "すべての機能と 1,000 クレジットを 7 日間お試しいただけます。クレジットカードは不要です。",
+        title: "無料のアシスタント",
+        text: "Free プランではアシスタントを 1 日 50 クレジットまで、カード登録なしで利用できます。",
       },
       {
         title: "必要な分だけ",
@@ -159,7 +159,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "その他の機能",
     ctaTitle: "チャットを試してみましょう",
     ctaText:
-      "7 日間の無料トライアルには、すべてのエージェントで使える 1,000 クレジット付き。使い心地を確かめるのに十分な量です。",
+      "Free プランではアシスタントを 1 日 50 クレジットまで、カード登録なしで利用できます。",
     ctaLabel: "チャットを開く",
     ctaHref: "/chat",
   },

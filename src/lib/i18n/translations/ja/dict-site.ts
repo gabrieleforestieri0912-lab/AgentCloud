@@ -5,7 +5,7 @@ const part: DeepPartial<Dictionary> = {
   navbar: {
     menuFooter: {
       marketplaceText: "あなたのビジネスですぐに働ける AI エージェント。",
-      solutionsText: "チームに合ったプランを。無料トライアル付き。",
+      solutionsText: "チームに合ったプランを。",
       solutionsCta: "プランを見る",
       integrationsText: "いつものツールを、コードなしで接続。",
     },
@@ -52,7 +52,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "エージェントが働く",
-        desc: "チャットで頼めば、エージェントが実行します。お客様への返信、見積もりの作成、予約、メール送信まで。全機能を 7 日間無料でお試しください。",
+        desc: "チャットで頼めば、エージェントが実行します。お客様への返信、見積もりの作成、予約、メール送信まで。",
       },
       {
         title: "すべてを 1 か所で管理",
@@ -81,7 +81,7 @@ const part: DeepPartial<Dictionary> = {
         desc: "{cats} カテゴリー、{count} 個のエージェント。ガイド付きの設定と、わかりやすい料金。",
         details: [
           "全エージェントの料金と活用例がわかるカタログ",
-          "7 日間無料トライアル、カード不要",
+          "アシスタント無料、カード不要",
           "月額サブスクリプション、いつでも解約可能",
         ],
         cta: "エージェントを見る",
@@ -400,7 +400,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "自動化したいことを入力してください",
     placeholder: "今日届いたお客様のメールへの返信を頼む…",
     send: "送信",
-    note: "7 日間無料、カード不要。",
+    note: "アシスタント無料、カード不要。",
     browse: "エージェントを見る",
   },
   faq: {
@@ -421,7 +421,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "クレジットはどのような仕組みですか？",
-        a: "7 日間の無料トライアルには、1,000 クレジット（1 クレジット = エージェントへのメッセージ 1 件）とすべての機能が含まれます。有料プラン（Basic、Pro、Max）には毎月のクレジット枠があり、使い切った場合は上位プランにアップグレードできます。",
+        a: "Free プランではアシスタントを 1 日 50 クレジットまで、カード登録なしで利用できます。有料プラン（Basic、Pro、Max）には毎月のクレジット枠があり、使い切った場合は上位プランにアップグレードできます。",
       },
       {
         q: "解約や返金はどうすればよいですか？",
@@ -870,7 +870,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "実際のやり取り",
     howItWorksLiveDesc: "使用したツールと所要時間がわかる、典型的なやり取りの例",
     interactiveDemo: "インタラクティブデモ",
-    tryWithData: "あなたのデータで試す — 7 日間無料、カード不要",
+    tryWithData: "あなたのデータで試す",
     whyThisAgent: "このエージェントが選ばれる理由",
     whyBullets: [
       "チャットからそのまま実行（カート、予約、メール）。フォーム入力は不要。",
@@ -886,7 +886,7 @@ const part: DeepPartial<Dictionary> = {
     view: "エージェントを見る",
     tryFree: "無料で試す",
     whatYouGet: "できること",
-    noCommitment: "7 日間無料",
+    noCommitment: "プランに含まれます",
     tagline: "{industry} に最適。準備にかかる時間：{setup}",
   },
   securityStrip: {
@@ -900,7 +900,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "まずはこの 3 つのエージェントから",
     subtitle:
-      "お客様への丁寧な対応、新しいリード、取り戻した売上。エージェントはプランに込みです。Basic ならお好きな 3 個、Pro と Max ならすべて使えます。7 日間無料、カード不要でお試しください。",
+      "お客様への丁寧な対応、新しいリード、取り戻した売上。エージェントはプランに込みです。Basic ならお好きな 3 個、Pro と Max ならすべて使えます。",
     more: "すべてのエージェント",
   },
   marketplaceCustom: {

@@ -152,7 +152,7 @@ const ja: DeepPartial<Dictionary> = {
     resetChat: "会話をリセット（チャットに保存）",
     openFullChat: "フルチャットを開く",
     aiError: "AI サービスは現在利用できません。しばらくしてから再試行してください。",
-    chips: ["7 日間無料", "エージェントを見る", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["無料で始める", "エージェントを見る", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "プロダクトマネージャー",
       "開発者",
@@ -171,8 +171,6 @@ const ja: DeepPartial<Dictionary> = {
     badge: "{count} 個のすぐ使えるエージェント · {n} 個の連携",
     demoRemaining: "本日の無料メッセージ残り {remaining} / {limit} 件",
     demoLimitReached: "本日の無料メッセージを使い切りました - 続けるにはログインしてください",
-    freeTrialNote: "7 日間無料トライアル - すべて込み、カード不要",
-    freeTrialCaption: "カード不要 · 7 日間フル機能トライアル · いつでも解約可能",
   },
   auth: {
     login: {

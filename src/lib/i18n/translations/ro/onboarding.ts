@@ -192,7 +192,7 @@ const copy: OnboardingCopy = {
     returnCta: "Înapoi unde erai",
     secondaryCta: "Mergi la panou",
     starterPrompt: "Prima cerere pe care o trimitem în locul tău (o poți edita în chat):",
-    starterAutoSend: "Folosește 1 credit din proba ta gratuită.",
+    starterAutoSend: "Folosește creditele din contul tău.",
     starterPrompts: {
       "sales-finance": "Ajută-mă să pun în ordine ofertele și facturile: întreabă-mă ce trebuie să știi despre afacerea mea și sugerează cum să le automatizez.",
       customers: "Adună întrebările pe care clienții mei le pun cel mai des și pregătește câte un răspuns gata de trimis pentru fiecare.",
@@ -211,7 +211,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Această sarcină îmi ia mai mult timp decât oricare alta: „${pain}”. Sugerează cum să o automatizez cu agenți, pas cu pas.`,
     starterStarting: "Îmi lansez afacerea: ajută-mă să fac o listă cu tot ce trebuie să pun la punct și spune-mi de ce părți te poți ocupa.",
-    trialNote: "Proba ta gratuită durează 7 zile: 1.000 de credite și toate funcțiile, fără card. 1 credit = 1 mesaj către un agent.",
+    trialNote: "Planul Free include asistentul, cu 50 de credite pe zi și fără card.",
   },
   defaultAgentPicker: {
     label: "Agentul implicit pentru chaturile noi",

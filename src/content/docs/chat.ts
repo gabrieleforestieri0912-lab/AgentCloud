@@ -279,12 +279,12 @@ export const CHAT_PAGES: DocPage[] = [
       {
         type: "heading",
         level: 2,
-        title: "Free Trial Credits",
-        id: "trial-credits",
+        title: "Free Credits",
+        id: "free-credits",
       },
       {
         type: "paragraph",
-        text: "Accounts without a plan get a 7-day free trial with 1,000 credits; each message to an agent uses 1 credit. The counter above the chat input shows the credits left and the trial end date. After the trial, the Free plan includes 50 credits a day with the assistant. Visitors without an account can try a short demo of 5 messages a day.",
+        text: "Accounts without a plan are on the Free plan: 50 credits a day with the assistant. The counter above the chat input shows the credits left and when they refill. The other agents need a paid plan. Visitors without an account can try a short demo of 5 messages a day.",
       },
       {
         type: "heading",

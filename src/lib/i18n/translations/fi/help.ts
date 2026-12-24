@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "Miten krediitit toimivat?",
-      a: "Maksullisiin paketteihin sisältyy kuukausittainen krediittikiintiö. Free-paketti on 7 päivän kokeilu, jossa on 1 000 krediittiä kaikkien agenttien yhteiseen käyttöön. Kokeilun jälkeen jatkat Free-paketissa avustajan kanssa, 50 krediittiä päivässä. Tilivalikosta näet jäljellä olevat krediitit ja voit siirtyä suurempaan pakettiin tai ostaa lisäkrediittejä.",
+      a: "Maksullisiin paketteihin sisältyy kuukausittainen krediittikiintiö. Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä. Tilivalikosta näet jäljellä olevat krediitit ja voit siirtyä suurempaan pakettiin tai ostaa lisäkrediittejä.",
     },
     {
       category: "security",

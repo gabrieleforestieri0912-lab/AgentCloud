@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "Cum funcționează creditele?",
-      a: "Planurile plătite includ un număr lunar de credite; planul Free este o probă de 7 zile cu 1.000 de credite, comune tuturor agenților. După probă rămâi pe planul Free cu asistentul, 50 de credite pe zi. Din meniul contului poți vedea creditele rămase și poți trece la un plan superior sau cumpăra un pachet.",
+      a: "Planurile plătite includ un număr lunar de credite; planul Free include asistentul, cu 50 de credite pe zi. Din meniul contului poți vedea creditele rămase și poți trece la un plan superior sau cumpăra un pachet.",
     },
     {
       category: "security",

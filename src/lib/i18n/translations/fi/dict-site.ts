@@ -5,7 +5,7 @@ const part: DeepPartial<Dictionary> = {
   navbar: {
     menuFooter: {
       marketplaceText: "AI-agentit valmiina työhön yrityksessäsi.",
-      solutionsText: "Tiimillesi sopiva paketti, ilmainen kokeilu mukana.",
+      solutionsText: "Tiimillesi sopiva paketti.",
       solutionsCta: "Katso paketit",
       integrationsText: "Yhdistä jo käyttämäsi työkalut ilman koodausta.",
     },
@@ -52,7 +52,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Agentti tekee työt puolestasi",
-        desc: "Pyydä keskustelussa, ja agentti toimii: vastaa asiakkaille, laatii tarjouksia, varaa aikoja ja lähettää sähköposteja. Kokeile kaikkia ominaisuuksia ilmaiseksi 7 päivää.",
+        desc: "Pyydä keskustelussa, ja agentti toimii: vastaa asiakkaille, laatii tarjouksia, varaa aikoja ja lähettää sähköposteja.",
       },
       {
         title: "Hallitse kaikkea yhdestä paikasta",
@@ -81,7 +81,7 @@ const part: DeepPartial<Dictionary> = {
         desc: "Agentteja: {count}, kategorioita: {cats}. Ohjattu käyttöönotto, selkeät hinnat.",
         details: [
           "Luettelo, jossa on jokaisen agentin hinta ja käyttötapaukset",
-          "7 päivän ilmainen kokeilu, korttia ei tarvita",
+          "Ilmainen avustaja, korttia ei tarvita",
           "Kuukausitilaus, jonka voit peruuttaa milloin tahansa",
         ],
         cta: "Selaa agentteja",
@@ -434,7 +434,7 @@ const part: DeepPartial<Dictionary> = {
     inputLabel: "Kuvaile, mitä haluat automatisoida",
     placeholder: "Pyydä agenttia vastaamaan tämän päivän asiakassähköposteihin…",
     send: "Lähetä",
-    note: "7 päivää ilmaiseksi, korttia ei tarvita.",
+    note: "Ilmainen avustaja, korttia ei tarvita.",
     browse: "Selaa agentteja",
   },
   faq: {
@@ -455,7 +455,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         q: "Miten krediitit toimivat?",
-        a: "7 päivän ilmainen kokeilu sisältää 1 000 krediittiä (1 krediitti = 1 viesti agentille) ja kaikki ominaisuudet. Maksullisiin paketteihin (Basic, Pro, Max) kuuluu kuukausittainen krediittimäärä. Jos krediitit loppuvat, voit päivittää suurempaan pakettiin.",
+        a: "Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia. Maksullisiin paketteihin (Basic, Pro, Max) kuuluu kuukausittainen krediittimäärä. Jos krediitit loppuvat, voit päivittää suurempaan pakettiin.",
       },
       {
         q: "Miten peruutan tilauksen ja pyydän hyvitystä?",
@@ -635,7 +635,7 @@ const part: DeepPartial<Dictionary> = {
     integrazioniMore: "Lisää tulossa: WhatsApp, WooCommerce, PayPal, Stripe, TikTok, Analytics…",
     customBadge: "Räätälöidyt agentit",
     customTitle: "Työnkulkusi on ainutlaatuinen. Niin on agenttisikin.",
-    customSub: "Kerro ideasi kahdessa minuutissa. Yhdistämme työkalusi ja toimitamme valmiin agentin 3–7 päivässä – ei koodia, vain tuloksia.",
+    customSub: "Kerro ideasi kahdessa minuutissa.",
     customB1Title: "Räätälöity suunnittelu",
     customB1Desc: "Käymme prosessisi läpi ja suunnittelemme agentin, joka puhuu yrityksesi kieltä.",
     customB2Title: "Aidot integraatiot",
@@ -955,7 +955,7 @@ const part: DeepPartial<Dictionary> = {
     realTranscript: "Aito keskustelu",
     howItWorksLiveDesc: "tässä tyypillinen keskustelu työkaluineen ja aikoineen",
     interactiveDemo: "Interaktiivinen demo",
-    tryWithData: "Kokeile omilla tiedoillasi – 7 päivää ilmaiseksi, ilman korttia",
+    tryWithData: "Kokeile omilla tiedoillasi",
     whyThisAgent: "Miksi tämä agentti",
     whyBullets: [
       "Keskustelusta suoraan toimintaan (ostoskori, varaus, sähköposti) – ilman lomakkeita.",
@@ -971,7 +971,7 @@ const part: DeepPartial<Dictionary> = {
     view: "Näytä agentti",
     tryFree: "Kokeile ilmaiseksi",
     whatYouGet: "Mitä saat",
-    noCommitment: "7 päivää ilmaiseksi",
+    noCommitment: "Sisältyy paketteihin",
     tagline: "Toimiala: {industry} · käyttöönotto: {setup}",
   },
   securityStrip: {
@@ -985,7 +985,7 @@ const part: DeepPartial<Dictionary> = {
   coreAgents: {
     title: "3 agenttia, joilla pääset alkuun",
     subtitle:
-      "Tyytyväisiä asiakkaita, uusia liidejä, pelastettuja kauppoja. Agentit sisältyvät pakettiisi: Basic-paketissa valitset mitkä tahansa 3, Pro ja Max sisältävät ne kaikki. Kokeile ilmaiseksi 7 päivää, korttia ei tarvita.",
+      "Tyytyväisiä asiakkaita, uusia liidejä, pelastettuja kauppoja. Agentit sisältyvät pakettiisi: Basic-paketissa valitset mitkä tahansa 3, Pro ja Max sisältävät ne kaikki.",
     more: "Kaikki agentit",
   },
   marketplaceCustom: {

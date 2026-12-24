@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Paketti liiketoimintasi",
   titleB: "jokaiseen vaiheeseen",
   subtitle:
-    "Aloita ilmaiseksi 7 päivän täydellä kokeilulla ja päivitä, kun tarvitset lisää. Korttia ei tarvita, ja voit peruuttaa milloin tahansa.",
+    "Aloita ilmaiseksi avustajan kanssa ja päivitä, kun tarvitset lisää. Korttia ei tarvita, ja voit peruuttaa milloin tahansa.",
   creditsExplanation:
     "1 krediitti = 1 agentin viesti (esimerkki: 1 000 krediittiä ≈ 1 000 vastausta asiakkaille).",
   toggleMonthly: "Kuukausittain",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Kokeile kaikkea 7 päivää ilman korttia.",
+    free: "Avustaja ilmaiseksi joka päivä.",
     basic: "Pääse alkuun kolmella agentilla.",
     pro: "Kaikki agentit, kaikissa kanavissa.",
     max: "Usean kaupan pyörittämiseen.",
@@ -35,12 +35,11 @@ const copy: PricingCopy = {
     choosePlan: "Valitse paketti",
   },
   features: {
-    trial7Days: "7 päivän kokeilu",
-    freeAfterTrial: "Sen jälkeen avustaja ilmaiseksi, 50 krediittiä päivässä",
+    freeAssistant: "AI-avustaja",
     allFeaturesIncluded: "Kaikki ominaisuudet",
     noCardRequired: "Korttia ei tarvita",
     cancelAnytime: "Peruuta milloin tahansa yhdellä napsautuksella",
-    freeMessages: "1 000 krediittiä",
+    freeMessages: "50 krediittiä päivässä",
     agents1: "1 agentti sisältyy",
     webChat: "Verkkochat-kanava",
     communitySupport: "Yhteisön tuki",
@@ -77,7 +76,7 @@ const copy: PricingCopy = {
     billing: "Laskutus ja tuki",
   },
   comparisonLabels: {
-    usage: "Kokeilun / kuukauden krediitit",
+    usage: "Krediitit",
     brain: "Business Brain",
     approvals: "Hyväksynnät",
     schedules: "Ajoitetut tehtävät",
@@ -96,7 +95,7 @@ const copy: PricingCopy = {
     support: "Tuki",
   },
   comparisonDescriptions: {
-    usage: "7 päivän täysi kokeilu Free-paketissa; kuukausittaiset krediitit maksullisissa paketeissa.",
+    usage: "50 krediittiä päivässä Free-paketissa; kuukausittaiset krediitit maksullisissa paketeissa.",
     agents: "Valitulla toimialalla saatavilla olevat agentit.",
     webChat: "AgentCloud-chat, jonka voit upottaa verkkosivustollesi.",
     email: "Hallitse keskusteluja sähköpostitse.",
@@ -115,7 +114,8 @@ const copy: PricingCopy = {
     cancel: "Pakettisi pysyy aktiivisena maksetun kauden loppuun.",
   },
   comparisonValues: {
-    trial7Days: "1 000 krediittiä 7 päivän aikana",
+    freeDaily: "50 krediittiä päivässä",
+    assistantOnly: "Vain avustaja",
     allCore: "Kaikki ydinagentit",
     unlimited: "Rajattomasti",
     community: "Yhteisö",
@@ -132,16 +132,12 @@ const copy: PricingCopy = {
   compareAllLink: "Vertaa kaikkia paketteja",
   pageTitle: "Hinnat",
   pageSubtitle:
-    "Kokeile kaikkea ilmaiseksi 7 päivää ja valitse sitten tarvitsemasi krediitit ja kanavat. Aloittamiseen ei tarvita korttia.",
+    "Aloita ilmaiseksi avustajan kanssa ja päivitä, kun tarvitset lisää. Aloittamiseen ei tarvita korttia.",
   faqTitle: "Usein kysytyt kysymykset",
   faq: [
     {
       q: "Voinko kokeilla AgentCloudia ilman luottokorttia?",
-      a: "Kyllä. Free-paketti sisältää 7 päivän täyden kokeilun, 1 000 krediittiä ja kaikki ominaisuudet ilman luottokorttia. Voit päivittää Basic-, Pro- tai Max-pakettiin milloin tahansa.",
-    },
-    {
-      q: "Mitä tapahtuu, kun kokeilu päättyy?",
-      a: "Tilisi siirtyy Free-pakettiin ja pysyy aktiivisena: keskustelut, tiedot ja asetukset säilyvät, ja voit jatkaa viestittelyä avustajan kanssa, 50 krediittiä päivässä. Muiden agenttien käyttöön valitse paketti. Automaattisia veloituksia ei ole, koska kokeilu ei vaadi korttia.",
+      a: "Kyllä. Free-pakettiin sisältyy avustaja ja 50 krediittiä päivässä ilman korttia. Voit päivittää Basic-, Pro- tai Max-pakettiin milloin tahansa.",
     },
     {
       q: "Miten paketin vaihtaminen toimii?",
@@ -166,7 +162,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Aloita delegointi tänään",
   finalCtaSubtitle:
-    "Kokeile AgentCloudia ilmaiseksi 7 päivää kaikilla ominaisuuksilla. Ei korttia, ei sitoutumista.",
+    "Aloita ilmaiseksi avustajan kanssa ja päivitä, kun tarvitset lisää. Ei korttia, ei sitoutumista.",
   finalCtaPrimary: "Aloita ilmaiseksi",
   finalCtaSecondary: "Keskustele kanssamme",
   refundLink: "Palautuskäytäntö",

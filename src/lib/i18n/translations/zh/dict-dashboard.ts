@@ -130,7 +130,7 @@ const part: DeepPartial<Dictionary> = {
     usageEmptyDesc: "连接 Supabase 以跟踪用量和限额。",
     controlCenter: "智能体控制中心",
     controlCenterDesc:
-      "在当月订阅到期前，智能体可不限次数运行。订阅会自动续订，并在到期前 7 天提醒你。",
+      "助手免费，无需信用卡",
     gettingStarted: "开始使用",
     gettingStartedSteps: ["浏览市场", "安装你的第一个智能体", "配置集成", "查看你的控制台"],
     manageSubscription: "管理订阅",
@@ -532,7 +532,7 @@ const part: DeepPartial<Dictionary> = {
     signInToContinue: "登录以继续",
     signInToSend: "登录后即可发送你的问题，并在完整聊天中与所有智能体继续对话。",
     demoLimitDesc:
-      "你已用完今天的 5 条免费演示消息。登录或创建账户，即可在完整聊天中继续：你的对话会保留在那里，账户还将开始 7 天免费试用。",
+      "你已用完今天的 5 条免费演示消息。登录或创建账户，即可在完整聊天中继续：你的对话会保留在那里。Free 套餐包含助手，每天 50 积分，无需信用卡。",
     signIn: "登录",
     createAccount: "创建账户",
     continueAsGuest: "以访客身份继续",
@@ -540,17 +540,17 @@ const part: DeepPartial<Dictionary> = {
     messagesLeft: "剩余 {n} 条消息",
     redirectNote: "登录后，你将跳转到 /chat，对话会为你保留。",
     usedFreeMessages:
-      "你已用完今天的 5 条免费演示消息。登录或创建账户，即可在完整聊天中继续：你的对话会保留在那里，账户还将开始 7 天免费试用。",
+      "你已用完今天的 5 条免费演示消息。登录或创建账户，即可在完整聊天中继续：你的对话会保留在那里。Free 套餐包含助手，每天 50 积分，无需信用卡。",
   },
   paywallModal: {
     title: "已达到免费上限",
     description:
-      "你已用完今天的 5 条免费演示消息，包括与 {agent} 的消息。创建免费账户即可享受 7 天全功能试用，或选择套餐。",
+      "你已用完今天的 5 条免费演示消息，包括与 {agent} 的消息。创建免费账户即可继续使用助手：每天 50 积分，无需信用卡。",
     subscribe: "立即订阅",
     viewPlans: "查看套餐",
     remaining: "今天的演示消息已用 {count}/5",
     limitReached: "已达到免费上限",
-    trialEndedTitle: "你的免费试用已结束",
+    trialEndedTitle: "此智能体需要套餐",
     trialEndedDescription: "使用 Free 套餐，你可以继续使用助手，但每天的消息数量有限。如需向 {agent} 和其他智能体发送消息，请选择套餐。",
     trialCreditsTitle: "试用积分已用完",
     choosePlan: "选择套餐",
@@ -575,7 +575,7 @@ const part: DeepPartial<Dictionary> = {
   },
   apiKeys: {
     title: "用于你的项目的 API 密钥",
-    desc: "通过 POST /api/v1/run 将你的智能体集成到外部网站和应用中。代码中必须始终指定模型（slug）：有有效订阅时使用套餐额度，没有订阅时使用 7 天免费试用（与聊天共用积分）。你可以将每个密钥限定于单个模型，并随时撤销。",
+    desc: "通过 POST /api/v1/run 将你的智能体集成到外部网站和应用中。代码中必须始终指定模型（slug）：有有效订阅时使用套餐额度，且智能体必须包含在套餐中。你可以将每个密钥限定于单个模型，并随时撤销。",
     namePlaceholder: "密钥名称（例如：营销网站、CRM）",
     scopeLabel: "模型（智能体）",
     scopeAll: "所有已拥有的模型",

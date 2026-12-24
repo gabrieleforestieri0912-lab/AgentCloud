@@ -13,7 +13,7 @@ export function printWelcome(): void {
       "",
       `  ${bold("Per iniziare")}`,
       row("agentcloud", "apri la chat, anche senza account (5 messaggi al giorno)"),
-      row("agentcloud login", "accedi dal browser: 7 giorni di prova gratuita"),
+      row("agentcloud login", "accedi dal browser: assistente gratis, 50 crediti al giorno"),
       "",
       `  ${bold("Altri comandi")}`,
       row("agentcloud agents catalog", "agenti e prezzi"),

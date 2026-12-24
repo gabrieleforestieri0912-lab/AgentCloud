@@ -191,7 +191,7 @@ const copy: OnboardingCopy = {
     returnCta: "Späť tam, kde si bol",
     secondaryCta: "Prejsť na panel",
     starterPrompt: "Prvá požiadavka, ktorú za teba pošleme (v chate ju môžeš upraviť):",
-    starterAutoSend: "Použije 1 kredit z bezplatnej skúšky.",
+    starterAutoSend: "Použije kredity tvojho účtu.",
     starterPrompts: {
       "sales-finance": "Pomôž mi urobiť poriadok v ponukách a faktúrach: opýtaj sa ma, čo potrebuješ vedieť o mojej firme, a navrhni, ako ich automatizovať.",
       customers: "Zozbieraj otázky, ktoré mi zákazníci kladú najčastejšie, a ku každej priprav hotovú odpoveď.",
@@ -210,7 +210,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Táto úloha mi berie najviac času: „${pain}“. Navrhni krok za krokom, ako ju automatizovať pomocou agentov.`,
     starterStarting: "Rozbieham firmu: pomôž mi vypísať všetko, čo treba nastaviť, a povedz mi, čo z toho môžeš vybaviť ty.",
-    trialNote: "Bezplatná skúška trvá 7 dní: 1 000 kreditov a všetky funkcie, bez karty. 1 kredit = 1 správa agentovi.",
+    trialNote: "Plán Free obsahuje asistenta s 50 kreditmi denne, bez karty.",
   },
   defaultAgentPicker: {
     label: "Predvolený agent pre nové chaty",

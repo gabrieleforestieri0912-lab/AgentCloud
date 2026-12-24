@@ -105,8 +105,8 @@ ricorda di usare `/login` (basta digitare `/` per il menu dei comandi).
 ### Prova gratuita e abbonamento
 
 Nella chat **vuota**, sopra al messaggio di benvenuto, compare una riga con il
-link per abbonarsi all'agente che stai usando, se l'utente è ancora in prova
-gratuita:
+link per abbonarsi all'agente che stai usando, se l'utente non ha un
+abbonamento:
 
 ```
 Prova 3/5 · https://www.agentcloud.agency/agents/support-agent

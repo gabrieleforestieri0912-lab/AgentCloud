@@ -152,7 +152,7 @@ const zh: DeepPartial<Dictionary> = {
     resetChat: "重置对话（保存到聊天）",
     openFullChat: "打开完整聊天",
     aiError: "AI 服务当前不可用。请稍后重试。",
-    chips: ["免费试用 7 天", "探索智能体", "Shopify", "WooCommerce", "Gmail"],
+    chips: ["免费开始", "探索智能体", "Shopify", "WooCommerce", "Gmail"],
     roles: [
       "产品经理",
       "开发者",
@@ -171,8 +171,6 @@ const zh: DeepPartial<Dictionary> = {
     badge: "{count} 个即用型智能体 · {n} 个集成",
     demoRemaining: "今天还剩 {remaining} / {limit} 条免费消息",
     demoLimitReached: "你已用完今天的免费消息 - 登录以继续",
-    freeTrialNote: "7 天免费试用 - 全部包含，无需信用卡",
-    freeTrialCaption: "无需信用卡 · 7 天完整试用 · 随时取消",
   },
   auth: {
     login: {

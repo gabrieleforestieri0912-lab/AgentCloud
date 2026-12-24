@@ -25,11 +25,11 @@ const OG_COPY: Record<string, Record<CoreLocale, OgText>> = {
     fr: ["Agents IA pour ton business", "Service client, prospects, ventes, commandes et marketing."],
   },
   plans: {
-    en: ["Plans and pricing", "Agents included in your plan. 7 days free, no card required."],
-    it: ["Piani e prezzi", "Agenti inclusi nel piano. 7 giorni gratis, senza carta."],
-    de: ["Pläne und Preise", "Agenten im Plan enthalten. 7 Tage kostenlos, ohne Karte."],
-    es: ["Planes y precios", "Agentes incluidos en el plan. 7 días gratis, sin tarjeta."],
-    fr: ["Forfaits et tarifs", "Agents inclus dans le forfait. 7 jours gratuits, sans carte."],
+    en: ["Plans and pricing", "Agents included in your plan. Free assistant, no card required."],
+    it: ["Piani e prezzi", "Agenti inclusi nel piano. Assistente gratis, senza carta."],
+    de: ["Pläne und Preise", "Agenten im Plan enthalten. Assistent kostenlos, ohne Karte."],
+    es: ["Planes y precios", "Agentes incluidos en el plan. Asistente gratis, sin tarjeta."],
+    fr: ["Forfaits et tarifs", "Agents inclus dans le forfait. Assistant gratuit, sans carte."],
   },
   integrations: {
     en: [`${n} integrations ready to use`, "Shopify, WooCommerce, Gmail, Google Sheets, Mailchimp and more."],

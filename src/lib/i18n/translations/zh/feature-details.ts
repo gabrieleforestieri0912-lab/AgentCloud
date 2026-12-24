@@ -4,7 +4,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "即用型 AI 智能体",
     metaDescription:
-      "已为电商、获客、客户支持和营销配置好的 AI 智能体：价格清晰，集成全包，免费试用 7 天。",
+      "已为电商、获客、客户支持和营销配置好的 AI 智能体：价格清晰，集成全包。",
     badge: "智能体",
     titleA: "AI 智能体",
     titleB: "开箱即用",
@@ -24,8 +24,8 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
         text: "选好智能体，连接你的工具，跟着引导完成设置，无需写代码。",
       },
       {
-        title: "免费试用 7 天",
-        text: "7 天内可使用全部功能，并获得 1,000 积分，无需信用卡。",
+        title: "免费助手",
+        text: "Free 套餐包含助手，每天 50 积分，无需信用卡。",
       },
       {
         title: "只为需要的付费",
@@ -156,7 +156,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
     highlightsTitle: "要点速览",
     relatedTitle: "其他功能",
     ctaTitle: "体验聊天",
-    ctaText: "7 天免费试用提供 1,000 积分，所有智能体通用：足够你了解它的本领。",
+    ctaText: "Free 套餐包含助手，每天 50 积分，无需信用卡。",
     ctaLabel: "打开聊天",
     ctaHref: "/chat",
   },

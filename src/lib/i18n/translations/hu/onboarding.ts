@@ -188,7 +188,7 @@ const copy: OnboardingCopy = {
     returnCta: "Vissza oda, ahol voltál",
     secondaryCta: "Ugrás az irányítópultra",
     starterPrompt: "Az első kérés, amelyet elküldünk helyetted (a csevegésben szerkesztheted):",
-    starterAutoSend: "1 kreditet használ az ingyenes próbádból.",
+    starterAutoSend: "A fiókod kreditjeit használja.",
     starterPrompts: {
       "sales-finance": "Segíts rendbe tenni az árajánlatokat és a számlákat: kérdezd meg, amit a vállalkozásomról tudnod kell, és javasold, hogyan automatizáljuk őket.",
       customers: "Gyűjtsd össze az ügyfeleim leggyakoribb kérdéseit, és fogalmazz mindegyikre kész választ.",
@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Ez a feladat minden másnál több időmet viszi el: „${pain}”. Javasold lépésről lépésre, hogyan automatizáljam ügynökökkel.`,
     starterStarting: "Most indítom a vállalkozásomat: segíts összeírni mindent, amit be kell állítanom, és mondd meg, mely részeket tudod átvenni.",
-    trialNote: "Az ingyenes próba 7 napig tart: 1000 kredit és minden funkció, kártya nélkül. 1 kredit = 1 üzenet egy ügynöknek.",
+    trialNote: "A Free csomag tartalmazza az asszisztenst, napi 50 kredittel, bankkártya nélkül.",
   },
   defaultAgentPicker: {
     label: "Az új csevegések alapértelmezett ügynöke",

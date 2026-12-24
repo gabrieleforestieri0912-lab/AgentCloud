@@ -4,7 +4,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Agenți AI gata de folosit",
     metaDescription:
-      "Agenți AI gata configurați pentru e-commerce, leaduri, asistență și marketing: prețuri clare, integrări incluse și probă gratuită de 7 zile.",
+      "Agenți AI gata configurați pentru e-commerce, leaduri, asistență și marketing: prețuri clare și integrări incluse.",
     badge: "Agenți",
     titleA: "Agenți AI",
     titleB: "gata de folosit",
@@ -24,8 +24,8 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Alegi agentul, îți conectezi instrumentele și urmezi pașii ghidați, fără cod.",
       },
       {
-        title: "Probă gratuită de 7 zile",
-        text: "7 zile cu toate funcțiile și 1.000 de credite, fără card.",
+        title: "Asistent gratuit",
+        text: "Planul Free include asistentul, cu 50 de credite pe zi și fără card.",
       },
       {
         title: "Doar ce ai nevoie",
@@ -159,7 +159,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Alte funcții",
     ctaTitle: "Încearcă chatul",
     ctaText:
-      "Proba gratuită de 7 zile îți oferă 1.000 de credite pentru toți agenții: suficient cât să vezi cum funcționează.",
+      "Planul Free include asistentul, cu 50 de credite pe zi și fără card.",
     ctaLabel: "Deschide chatul",
     ctaHref: "/chat",
   },

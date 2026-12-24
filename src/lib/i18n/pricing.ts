@@ -70,7 +70,7 @@ const IT: PricingCopy = {
   titleA: "Un piano per ogni",
   titleB: "fase del tuo business",
   subtitle:
-    "Inizia gratis con 7 giorni di prova completa, cresci quando serve. Nessuna carta richiesta, disdici quando vuoi.",
+    "Inizia gratis con l'assistente e passa a un piano quando ti serve. Nessuna carta richiesta, disdici quando vuoi.",
   creditsExplanation:
     "1 credito = 1 messaggio dell'agente (esempio: 1.000 crediti ≈ 1.000 risposte ai clienti).",
   toggleMonthly: "Mensile",
@@ -90,7 +90,7 @@ const IT: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Prova tutto per 7 giorni, senza carta.",
+    free: "L'assistente, gratis ogni giorno.",
     basic: "Per iniziare con tre agenti.",
     pro: "Tutti gli agenti, su tutti i canali.",
     max: "Per chi gestisce più negozi.",
@@ -100,12 +100,11 @@ const IT: PricingCopy = {
     choosePlan: "Scegli il piano",
   },
   features: {
-    trial7Days: "7 giorni di prova",
-    freeAfterTrial: "Poi l'assistente gratis, 50 crediti al giorno",
+    freeAssistant: "L'assistente AI",
     allFeaturesIncluded: "Tutte le funzioni",
     noCardRequired: "Nessuna carta richiesta",
     cancelAnytime: "Disdici quando vuoi in 1 click",
-    freeMessages: "1.000 crediti",
+    freeMessages: "50 crediti al giorno",
     agents1: "1 agente incluso",
     webChat: "Canale Web Chat",
     communitySupport: "Supporto community",
@@ -143,7 +142,7 @@ const IT: PricingCopy = {
     billing: "Fatturazione e supporto",
   },
   comparisonLabels: {
-    usage: "Prova / crediti mensili",
+    usage: "Crediti inclusi",
     brain: "Business Brain",
     approvals: "Approvazioni",
     schedules: "Attività programmate",
@@ -162,7 +161,7 @@ const IT: PricingCopy = {
     support: "Supporto",
   },
   comparisonDescriptions: {
-    usage: "7 giorni di prova completa nel Free; crediti mensili nei piani a pagamento.",
+    usage: "50 crediti al giorno nel Free; crediti mensili nei piani a pagamento.",
     agents: "Agenti utilizzabili nel verticale selezionato.",
     webChat: "Chat AgentCloud integrabile nel tuo sito.",
     email: "Gestione delle conversazioni via email.",
@@ -181,7 +180,8 @@ const IT: PricingCopy = {
     cancel: "Il piano resta attivo fino alla fine del periodo pagato.",
   },
   comparisonValues: {
-    trial7Days: "1.000 crediti in 7 giorni",
+    freeDaily: "50 crediti al giorno",
+    assistantOnly: "Solo l'assistente",
     allCore: "Tutti gli agenti core",
     unlimited: "Illimitati",
     community: "Community",
@@ -198,16 +198,12 @@ const IT: PricingCopy = {
   compareAllLink: "Confronta tutti i piani",
   pageTitle: "Prezzi",
   pageSubtitle:
-    "Prova tutto gratis per 7 giorni, poi scegli quanti crediti e canali ti servono. Nessuna carta per iniziare.",
+    "Inizia gratis con l'assistente e passa a un piano quando ti serve. Nessuna carta per iniziare.",
   faqTitle: "Domande frequenti",
   faq: [
     {
       q: "Posso provare AgentCloud senza carta di credito?",
-      a: "Sì. Il piano Free offre 7 giorni di prova completa senza carta di credito, con 1.000 crediti e tutte le funzionalità. Puoi passare a Basic, Pro o Max in qualsiasi momento.",
-    },
-    {
-      q: "Cosa succede quando finisce la prova?",
-      a: "Il tuo account passa al piano Free e resta attivo: chat, dati e impostazioni restano disponibili e continui a scrivere all'assistente, 50 crediti al giorno. Per usare gli altri agenti scegli un piano. Non ci sono addebiti automatici, perché la prova non chiede la carta.",
+      a: "Sì. Il piano Free include l'assistente, con 50 crediti al giorno e senza carta. Puoi passare a Basic, Pro o Max in qualsiasi momento.",
     },
     {
       q: "Come funziona il cambio di piano?",
@@ -232,7 +228,7 @@ const IT: PricingCopy = {
   ],
   finalCtaTitle: "Inizia a delegare oggi",
   finalCtaSubtitle:
-    "Prova AgentCloud gratis per 7 giorni con tutte le funzionalità incluse. Nessuna carta, nessun impegno.",
+    "Inizia gratis con l'assistente e passa a un piano quando ti serve. Nessuna carta, nessun impegno.",
   finalCtaPrimary: "Inizia gratis",
   finalCtaSecondary: "Parla con noi",
   refundLink: "Leggi la politica di rimborso",
@@ -252,7 +248,7 @@ const EN: PricingCopy = {
   titleA: "A plan for every",
   titleB: "stage of your business",
   subtitle:
-    "Start free with a 7-day full trial, upgrade when you need to. No card required, cancel anytime.",
+    "Start free with the assistant and upgrade when you need to. No card required, cancel anytime.",
   creditsExplanation:
     "1 credit = 1 agent message (example: 1,000 credits ≈ 1,000 customer replies).",
   toggleMonthly: "Monthly",
@@ -272,7 +268,7 @@ const EN: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Try everything for 7 days, no card.",
+    free: "The assistant, free every day.",
     basic: "Get started with three agents.",
     pro: "Every agent, on every channel.",
     max: "For running several stores.",
@@ -282,12 +278,11 @@ const EN: PricingCopy = {
     choosePlan: "Choose plan",
   },
   features: {
-    trial7Days: "7-day trial",
-    freeAfterTrial: "Then the assistant for free, 50 credits a day",
+    freeAssistant: "The AI assistant",
     allFeaturesIncluded: "Every feature",
     noCardRequired: "No card required",
     cancelAnytime: "Cancel anytime in 1 click",
-    freeMessages: "1,000 credits",
+    freeMessages: "50 credits a day",
     agents1: "1 included agent",
     webChat: "Web Chat channel",
     communitySupport: "Community support",
@@ -325,7 +320,7 @@ const EN: PricingCopy = {
     billing: "Billing and support",
   },
   comparisonLabels: {
-    usage: "Trial / monthly credits",
+    usage: "Included credits",
     brain: "Business Brain",
     approvals: "Approvals",
     schedules: "Scheduled tasks",
@@ -344,7 +339,7 @@ const EN: PricingCopy = {
     support: "Support",
   },
   comparisonDescriptions: {
-    usage: "7-day full trial on Free; monthly credits on paid plans.",
+    usage: "50 credits a day on Free; monthly credits on paid plans.",
     agents: "Agents available in the selected vertical.",
     webChat: "AgentCloud chat that you can embed on your website.",
     email: "Manage conversations over email.",
@@ -363,7 +358,8 @@ const EN: PricingCopy = {
     cancel: "Your plan stays active until the end of the paid period.",
   },
   comparisonValues: {
-    trial7Days: "1,000 credits over 7 days",
+    freeDaily: "50 credits a day",
+    assistantOnly: "Assistant only",
     allCore: "All core agents",
     unlimited: "Unlimited",
     community: "Community",
@@ -380,16 +376,12 @@ const EN: PricingCopy = {
   compareAllLink: "Compare all plans",
   pageTitle: "Pricing",
   pageSubtitle:
-    "Try everything free for 7 days, then pick the credits and channels you need. No card to start.",
+    "Start free with the assistant and upgrade when you need to. No card to start.",
   faqTitle: "Frequently asked questions",
   faq: [
     {
       q: "Can I try AgentCloud without a credit card?",
-      a: "Yes. The Free plan gives you a 7-day full trial with 1,000 credits and every feature, no credit card required. You can upgrade to Basic, Pro, or Max anytime.",
-    },
-    {
-      q: "What happens when the trial ends?",
-      a: "Your account moves to the Free plan and stays active: chats, data and settings remain available and you can keep messaging the assistant, 50 credits a day. To use the other agents, choose a plan. There are no automatic charges, because the trial doesn't ask for a card.",
+      a: "Yes. The Free plan includes the assistant, with 50 credits a day and no card needed. You can upgrade to Basic, Pro, or Max anytime.",
     },
     {
       q: "How does changing plans work?",
@@ -414,7 +406,7 @@ const EN: PricingCopy = {
   ],
   finalCtaTitle: "Start delegating today",
   finalCtaSubtitle:
-    "Try AgentCloud free for 7 days with all features included. No card, no commitment.",
+    "Start free with the assistant and upgrade when you need to. No card, no commitment.",
   finalCtaPrimary: "Start free",
   finalCtaSecondary: "Talk to us",
   refundLink: "Refund policy",

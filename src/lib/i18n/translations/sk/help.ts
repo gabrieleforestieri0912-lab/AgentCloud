@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "Ako fungujú kredity?",
-      a: "Platené plány obsahujú mesačný objem kreditov; plán Free je 7-dňová skúška s 1 000 kreditmi spoločnými pre všetkých agentov. Po skúške zostaneš v pláne Free s asistentom, 50 kreditov denne. V menu účtu vidíš zostávajúce kredity a môžeš prejsť na vyšší plán alebo si kúpiť balík.",
+      a: "Platené plány obsahujú mesačný objem kreditov; plán Free obsahuje asistenta s 50 kreditmi denne. V menu účtu vidíš zostávajúce kredity a môžeš prejsť na vyšší plán alebo si kúpiť balík.",
     },
     {
       category: "security",

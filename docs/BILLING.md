@@ -21,8 +21,8 @@ codice divergono, vince il codice.
 
 ## 1. Il modello in una riga
 
-> **Un account nuovo ha 7 giorni di prova con tutti gli agenti; poi resta sul
-> piano Free, con il solo assistente e 50 crediti al giorno.**
+> **Un account nuovo parte dal piano Free, con il solo assistente e 50 crediti al
+> giorno. La prova gratuita è chiusa ai nuovi iscritti.**
 
 Due modelli di ricavo, separati:
 
@@ -47,7 +47,7 @@ addebita l'intero importo annuo.
 
 | Piano | Agenti | Consumo mensile | Canali | Store | Supporto |
 | --- | --- | --- | --- | --- | --- |
-| **Free** | Tutti nei 7 giorni di prova, poi solo l'assistente | 1.000 crediti in prova, poi 50 crediti al giorno | Web chat | 1 | Community |
+| **Free** | Solo l'assistente | 50 crediti al giorno | Web chat | 1 | Community |
 | **Basic** | 3 agenti di un verticale | 1.000 crediti/mese | Web chat, email | 1 | Email |
 | **Pro** | Tutti gli agenti core di un verticale | 5.000 crediti/mese | Web chat, email, WhatsApp, Instagram | 1 | Prioritario |
 | **Max** | Entrambi i verticali | 20.000 crediti/mese | Web chat, email, WhatsApp, Instagram | Multipli | SLA dedicato |
@@ -78,10 +78,11 @@ piano (`src/lib/billing/token-pool.ts`).
 
 ### Prova e piano Free
 
-- **Prova**: 7 giorni dalla registrazione, tutti gli agenti, 1.000 crediti
-  (`src/lib/billing/trial.ts`). Chi si è registrato prima di
+- **Prova**: chiusa per chi si registra da `TRIAL_CLOSED_DATE`
+  (`src/lib/billing/trial.ts`). Chi si era registrato prima la finisce: 7 giorni
+  dalla registrazione, tutti gli agenti, 1.000 crediti. Chi si è registrato prima di
   `SEVEN_DAY_TRIAL_DATE` tiene i 14 giorni che gli erano stati promessi.
-- **Dopo la prova** (per tempo o per crediti) l'account passa al piano Free,
+- **Senza prova, o a prova finita** (per tempo o per crediti) l'account passa al piano Free,
   senza scadenza: solo l'assistente (slug `assistant`), con
   `FREE_CREDITS_PER_DAY` crediti al giorno e nessun limite di messaggi. 1 credito
   = 1.000 token (ingresso + uscita), minimo 1 a messaggio; l'ultimo messaggio

@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Csomag a vállalkozásod",
   titleB: "minden szakaszához",
   subtitle:
-    "Kezdj ingyen a 7 napos teljes próbával, és válts nagyobb csomagra, amikor szükséged van rá. Kártya nélkül, bármikor lemondható.",
+    "Kezdd ingyen az asszisztenssel, és válts nagyobb csomagra, amikor szükséged van rá. Kártya nélkül, bármikor lemondható.",
   creditsExplanation:
     "1 kredit = 1 ügynöküzenet (például: 1000 kredit ≈ 1000 válasz az ügyfeleknek).",
   toggleMonthly: "Havi",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Próbálj ki mindent 7 napig, kártya nélkül.",
+    free: "Az asszisztens, minden nap ingyen.",
     basic: "Kezdd el három ügynökkel.",
     pro: "Minden ügynök, minden csatornán.",
     max: "Ha több áruházat működtetsz.",
@@ -35,12 +35,11 @@ const copy: PricingCopy = {
     choosePlan: "Csomag választása",
   },
   features: {
-    trial7Days: "7 napos próba",
-    freeAfterTrial: "Utána ingyenes asszisztens, napi 50 kredit",
+    freeAssistant: "Az AI-asszisztens",
     allFeaturesIncluded: "Minden funkció",
     noCardRequired: "Kártya nélkül",
     cancelAnytime: "Bármikor lemondható 1 kattintással",
-    freeMessages: "1000 kredit",
+    freeMessages: "Napi 50 kredit",
     agents1: "1 ügynök a csomagban",
     webChat: "Webes csevegőcsatorna",
     communitySupport: "Közösségi támogatás",
@@ -78,7 +77,7 @@ const copy: PricingCopy = {
     billing: "Számlázás és támogatás",
   },
   comparisonLabels: {
-    usage: "Próba- / havi kreditek",
+    usage: "Kreditek a csomagban",
     brain: "Business Brain",
     approvals: "Jóváhagyások",
     schedules: "Ütemezett feladatok",
@@ -97,7 +96,7 @@ const copy: PricingCopy = {
     support: "Támogatás",
   },
   comparisonDescriptions: {
-    usage: "7 napos teljes próba a Free csomagban; havi kreditek a fizetős csomagokban.",
+    usage: "Napi 50 kredit a Free csomagban; havi kreditek a fizetős csomagokban.",
     agents: "A kiválasztott területen elérhető ügynökök.",
     webChat: "AgentCloud-csevegés, amelyet beágyazhatsz a weboldaladba.",
     email: "Kezeld a beszélgetéseket e-mailben.",
@@ -116,7 +115,8 @@ const copy: PricingCopy = {
     cancel: "A csomagod a kifizetett időszak végéig aktív marad.",
   },
   comparisonValues: {
-    trial7Days: "1000 kredit 7 napra",
+    freeDaily: "Napi 50 kredit",
+    assistantOnly: "Csak az asszisztens",
     allCore: "Minden alapügynök",
     unlimited: "Korlátlan",
     community: "Közösségi",
@@ -133,16 +133,12 @@ const copy: PricingCopy = {
   compareAllLink: "Összes csomag összehasonlítása",
   pageTitle: "Árak",
   pageSubtitle:
-    "Próbálj ki mindent ingyen 7 napig, majd válaszd ki a szükséges krediteket és csatornákat. A kezdéshez nem kell kártya.",
+    "Kezdd ingyen az asszisztenssel, és válts nagyobb csomagra, amikor szükséged van rá. A kezdéshez nem kell kártya.",
   faqTitle: "Gyakran ismételt kérdések",
   faq: [
     {
       q: "Kipróbálhatom az AgentCloudot bankkártya nélkül?",
-      a: "Igen. A Free csomag 7 napos teljes próbát ad 1000 kredittel és minden funkcióval, bankkártya nélkül. Bármikor válthatsz Basic, Pro vagy Max csomagra.",
-    },
-    {
-      q: "Mi történik, amikor véget ér a próba?",
-      a: "A fiókod a Free csomagra vált és aktív marad: a csevegések, az adatok és a beállítások továbbra is elérhetők, és napi 50 kredittel írhatsz az asszisztensnek. A többi ügynökhöz válassz csomagot. Nincs automatikus terhelés, mert a próbához nem kell kártya.",
+      a: "Igen. A Free csomag tartalmazza az asszisztenst, napi 50 kredittel, bankkártya nélkül. Bármikor válthatsz Basic, Pro vagy Max csomagra.",
     },
     {
       q: "Hogyan válthatok csomagot?",
@@ -167,7 +163,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Kezdj el delegálni még ma",
   finalCtaSubtitle:
-    "Próbáld ki az AgentCloudot 7 napig ingyen, minden funkcióval. Kártya és elköteleződés nélkül.",
+    "Kezdd ingyen az asszisztenssel, és válts nagyobb csomagra, amikor szükséged van rá. Kártya és elköteleződés nélkül.",
   finalCtaPrimary: "Ingyenes kezdés",
   finalCtaSecondary: "Beszélj velünk",
   refundLink: "Visszatérítési szabályzat",

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   SEVEN_DAY_TRIAL_DATE,
+  TRIAL_CLOSED_DATE,
   TRIAL_CREDITS,
   TRIAL_LAUNCH_DATE,
   trialStatus,
@@ -23,10 +24,15 @@ describe("trialWindow", () => {
     expect(w.endsAt.getTime() - w.startsAt.getTime()).toBe(14 * DAY);
   });
 
-  it("i nuovi account hanno 7 giorni dalla registrazione", () => {
+  it("chi si è registrato prima della chiusura tiene i 7 giorni", () => {
     const w = trialWindow(SEVEN_DAY_TRIAL_DATE);
     expect(w.startsAt).toEqual(SEVEN_DAY_TRIAL_DATE);
     expect(w.endsAt.getTime() - w.startsAt.getTime()).toBe(7 * DAY);
+  });
+
+  it("da TRIAL_CLOSED_DATE i nuovi account non hanno prova", () => {
+    const w = trialWindow(TRIAL_CLOSED_DATE);
+    expect(w.endsAt).toEqual(w.startsAt);
   });
 
   it("senza data di registrazione parte dal lancio", () => {
@@ -149,6 +155,14 @@ describe("checkFreeUsage (utente con account)", () => {
       const u = await checkFreeUsage("user-1", { now: after, agentSlug: "business-manager" });
       expect(u).toMatchObject({ allowed: false, code: "TRIAL_ENDED", remaining: 0 });
     });
+  });
+
+  it("un account nuovo parte dal piano Free: assistente sì, altri agenti no", async () => {
+    signupDate.mockResolvedValue(TRIAL_CLOSED_DATE);
+    const now = new Date(TRIAL_CLOSED_DATE.getTime() + 1000);
+    const { checkFreeUsage } = await import("./free-usage");
+    expect(await checkFreeUsage("user-1", { now })).toMatchObject({ allowed: true, onFreePlan: true, remaining: 50, limit: 50 });
+    expect(await checkFreeUsage("user-1", { now, agentSlug: "seo-agent" })).toMatchObject({ allowed: false, code: "TRIAL_ENDED" });
   });
 
   it("gli ospiti restano sulla demo giornaliera", async () => {

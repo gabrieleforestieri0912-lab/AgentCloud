@@ -5,7 +5,7 @@ const copy: PricingCopy = {
   titleA: "Un plan pentru fiecare",
   titleB: "etapă a afacerii tale",
   subtitle:
-    "Începe gratuit cu o probă completă de 7 zile și treci la un plan superior când ai nevoie. Fără card, anulezi oricând.",
+    "Începe gratuit cu asistentul și treci la un plan superior când ai nevoie. Fără card, anulezi oricând.",
   creditsExplanation:
     "1 credit = 1 mesaj al agentului (exemplu: 1.000 de credite ≈ 1.000 de răspunsuri către clienți).",
   toggleMonthly: "Lunar",
@@ -25,7 +25,7 @@ const copy: PricingCopy = {
     max: "Max",
   },
   planDescriptions: {
-    free: "Încearcă totul timp de 7 zile, fără card.",
+    free: "Asistentul, gratuit în fiecare zi.",
     basic: "Începe cu trei agenți.",
     pro: "Toți agenții, pe toate canalele.",
     max: "Pentru cine administrează mai multe magazine.",
@@ -35,12 +35,11 @@ const copy: PricingCopy = {
     choosePlan: "Alege planul",
   },
   features: {
-    trial7Days: "Probă de 7 zile",
-    freeAfterTrial: "Apoi asistentul gratuit, 50 de credite pe zi",
+    freeAssistant: "Asistentul AI",
     allFeaturesIncluded: "Toate funcțiile",
     noCardRequired: "Fără card",
     cancelAnytime: "Anulezi oricând, cu 1 clic",
-    freeMessages: "1.000 de credite",
+    freeMessages: "50 de credite pe zi",
     agents1: "1 agent inclus",
     webChat: "Canal Web Chat",
     communitySupport: "Asistență din comunitate",
@@ -78,7 +77,7 @@ const copy: PricingCopy = {
     billing: "Facturare și asistență",
   },
   comparisonLabels: {
-    usage: "Credite de probă / lunare",
+    usage: "Credite incluse",
     brain: "Business Brain",
     approvals: "Aprobări",
     schedules: "Sarcini programate",
@@ -97,7 +96,7 @@ const copy: PricingCopy = {
     support: "Asistență",
   },
   comparisonDescriptions: {
-    usage: "Probă completă de 7 zile în Free; credite lunare în planurile plătite.",
+    usage: "50 de credite pe zi în Free; credite lunare în planurile plătite.",
     agents: "Agenții disponibili în domeniul selectat.",
     webChat: "Chatul AgentCloud pe care îl poți integra în site-ul tău.",
     email: "Gestionează conversațiile prin e-mail.",
@@ -116,7 +115,8 @@ const copy: PricingCopy = {
     cancel: "Planul rămâne activ până la sfârșitul perioadei plătite.",
   },
   comparisonValues: {
-    trial7Days: "1.000 de credite în 7 zile",
+    freeDaily: "50 de credite pe zi",
+    assistantOnly: "Doar asistentul",
     allCore: "Toți agenții de bază",
     unlimited: "Nelimitat",
     community: "Comunitate",
@@ -133,16 +133,12 @@ const copy: PricingCopy = {
   compareAllLink: "Compară toate planurile",
   pageTitle: "Prețuri",
   pageSubtitle:
-    "Încearcă totul gratuit timp de 7 zile, apoi alege creditele și canalele de care ai nevoie. Începi fără card.",
+    "Începe gratuit cu asistentul și treci la un plan superior când ai nevoie. Începi fără card.",
   faqTitle: "Întrebări frecvente",
   faq: [
     {
       q: "Pot încerca AgentCloud fără card bancar?",
-      a: "Da. Planul Free îți oferă o probă completă de 7 zile cu 1.000 de credite și toate funcțiile, fără card bancar. Poți trece oricând la Basic, Pro sau Max.",
-    },
-    {
-      q: "Ce se întâmplă când se încheie proba?",
-      a: "Contul tău trece la planul Free și rămâne activ: chaturile, datele și setările rămân disponibile și îi poți scrie în continuare asistentului, 50 de credite pe zi. Pentru ceilalți agenți, alege un plan. Nu există plăți automate, pentru că proba nu cere card.",
+      a: "Da. Planul Free include asistentul, cu 50 de credite pe zi și fără card. Poți trece oricând la Basic, Pro sau Max.",
     },
     {
       q: "Cum schimb planul?",
@@ -167,7 +163,7 @@ const copy: PricingCopy = {
   ],
   finalCtaTitle: "Începe să delegi chiar azi",
   finalCtaSubtitle:
-    "Încearcă AgentCloud gratuit timp de 7 zile, cu toate funcțiile incluse. Fără card, fără obligații.",
+    "Începe gratuit cu asistentul și treci la un plan superior când ai nevoie. Fără card, fără obligații.",
   finalCtaPrimary: "Începe gratuit",
   finalCtaSecondary: "Vorbește cu noi",
   refundLink: "Politica de rambursare",

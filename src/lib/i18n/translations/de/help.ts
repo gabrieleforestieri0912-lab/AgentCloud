@@ -73,7 +73,7 @@ const copy: HelpCopy = {
     {
       category: "credits",
       q: "Wie funktionieren Credits?",
-      a: "Bezahlte Pläne enthalten ein monatliches Credit-Kontingent; der Free-Plan ist eine 7-tägige Testphase mit 1.000 Credits, die für alle Agenten zusammen gelten. Nach der Testphase bleibst du im Free-Plan mit dem Assistenten, 50 Credits pro Tag. Im Kontomenü siehst du die verbleibenden Credits und kannst zu einem höheren Plan wechseln oder ein Paket kaufen.",
+      a: "Bezahlte Pläne enthalten ein monatliches Credit-Kontingent; der Free-Plan enthält den Assistenten mit 50 Credits pro Tag. Im Kontomenü siehst du die verbleibenden Credits und kannst zu einem höheren Plan wechseln oder ein Paket kaufen.",
     },
     {
       category: "security",

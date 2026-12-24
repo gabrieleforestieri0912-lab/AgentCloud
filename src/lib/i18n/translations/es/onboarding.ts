@@ -188,7 +188,7 @@ const copy: OnboardingCopy = {
     returnCta: "Volver a donde estabas",
     secondaryCta: "Ir al panel",
     starterPrompt: "La primera petición que enviaremos por ti (puedes editarla en el chat):",
-    starterAutoSend: "Usa 1 crédito de tu prueba gratuita.",
+    starterAutoSend: "Usa los créditos de tu cuenta.",
     starterPrompts: {
       "sales-finance": "Ayúdame a poner en orden presupuestos y facturas: pregúntame lo que necesites saber de mi negocio y propón cómo automatizarlos.",
       customers: "Reúne las preguntas que más me hacen los clientes y redacta una respuesta lista para cada una.",
@@ -207,7 +207,7 @@ const copy: OnboardingCopy = {
     starterPain: (pain: string) =>
       `Esta tarea me quita más tiempo que ninguna otra: «${pain}». Propón cómo automatizarla con agentes, paso a paso.`,
     starterStarting: "Estoy poniendo en marcha mi negocio: ayúdame a hacer una lista de todo lo que tengo que preparar y dime de qué partes puedes encargarte.",
-    trialNote: "Tu prueba gratuita dura 7 días: 1.000 créditos y todas las funciones, sin tarjeta. 1 crédito = 1 mensaje a un agente.",
+    trialNote: "El plan Free incluye el asistente, con 50 créditos al día y sin tarjeta.",
   },
   defaultAgentPicker: {
     label: "Agente predeterminado para los chats nuevos",

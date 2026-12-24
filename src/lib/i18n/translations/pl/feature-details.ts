@@ -4,7 +4,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
   agents: {
     metaTitle: "Agenci AI gotowi do pracy",
     metaDescription:
-      "Agenci AI skonfigurowani do e-commerce, leadów, wsparcia i marketingu: jasne ceny, integracje w cenie i 7-dniowy bezpłatny okres próbny.",
+      "Agenci AI skonfigurowani do e-commerce, leadów, wsparcia i marketingu: jasne ceny i integracje w cenie.",
     badge: "Agenci",
     titleA: "Agenci AI",
     titleB: "gotowi do pracy",
@@ -24,8 +24,8 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
         text: "Wybierz agenta, połącz narzędzia i przejdź przez kolejne kroki, bez pisania kodu.",
       },
       {
-        title: "7 dni bezpłatnie",
-        text: "7-dniowy okres próbny ze wszystkimi funkcjami i 1000 kredytów, bez karty kredytowej.",
+        title: "Bezpłatny asystent",
+        text: "Plan Free obejmuje asystenta z 50 kredytami dziennie, bez karty.",
       },
       {
         title: "Tylko to, czego potrzebujesz",
@@ -159,7 +159,7 @@ const copy: Record<FeatureSlug, FeatureDetailContent> = {
     relatedTitle: "Inne możliwości",
     ctaTitle: "Wypróbuj czat",
     ctaText:
-      "W 7-dniowym bezpłatnym okresie próbnym masz 1000 kredytów na wszystkich agentów: wystarczy, by zobaczyć, jak to działa.",
+      "Plan Free obejmuje asystenta z 50 kredytami dziennie, bez karty.",
     ctaLabel: "Otwórz czat",
     ctaHref: "/chat",
   },

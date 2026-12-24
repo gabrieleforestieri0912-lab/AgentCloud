@@ -7,7 +7,7 @@ const part: DeepPartial<Dictionary> = {
     phrase: "Írd le, mire van szükséged: az ügynök azonnal válaszol, valós adatokkal.",
     placeholder: "Kérd meg az ügynököt, hogy hozzon létre egy feladatot, amely...",
     send: "Üzenet küldése",
-    disclaimer: "Ingyenes demó. Hozz létre fiókot a teljes, 7 napos próbához, kártya nélkül.",
+    disclaimer: "Ingyenes demó. A Free csomag tartalmazza az asszisztenst, napi 50 kredittel, bankkártya nélkül.",
   },
 
   apiErrors: {
@@ -45,9 +45,9 @@ const part: DeepPartial<Dictionary> = {
     aiConnectionFailed:
       "Nem sikerült elérni az AI-szolgáltatást. Próbáld újra később.",
     internalServerError: "Belső szerverhiba",
-    freeLimitReached: "Elhasználtad a mai 5 ingyenes demóüzenetet. Hozz létre ingyenes fiókot, és indítsd el a 7 napos próbát minden funkcióval, kártya nélkül.",
+    freeLimitReached: "Elhasználtad a mai 5 ingyenes demóüzenetet. Hozz létre ingyenes fiókot, és használd tovább az asszisztenst: napi 50 kredit, bankkártya nélkül.",
     freePlanLimitReached: "Elhasználtad a Free csomag mai {limit} kreditjét. Holnap újra elérhetők; ha most folytatnád, válassz csomagot.",
-    trialEnded: "Az ingyenes Pro próbád véget ért. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} kredittel. A többi ügynökhöz válassz csomagot.",
+    trialEnded: "Ezt az ügynököt a Free csomag nem tartalmazza. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} kredittel. A többi ügynökhöz válassz csomagot.",
     trialCreditsUsed: "Elhasználtad az ingyenes próba összes kreditjét. A Free csomaggal továbbra is írhatsz az asszisztensnek, napi {limit} kredittel. A többi ügynökhöz válassz csomagot.",
   },
 
