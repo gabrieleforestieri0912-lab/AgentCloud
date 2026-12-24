@@ -52,12 +52,18 @@ jobs:
       # Avvia l'app pacchettizzata e usa il browser dell'agente su una pagina locale.
       - run: npm install --no-save playwright
       - run: ${{ runner.os == 'Linux' && 'xvfb-run -a ' || '' }}node scripts/smoke.cjs
+      # Il pacchetto per il Microsoft Store: installato davvero e provato da lì.
+      - if: runner.os == 'Windows'
+        shell: powershell
+        timeout-minutes: 10
+        run: ./scripts/smoke-appx.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: agentcloud-desktop-${{ runner.os }}
           path: |
             desktop/dist/*.dmg
             desktop/dist/*.exe
+            desktop/dist/*.appx
             desktop/dist/*.AppImage
             desktop/dist/*.deb
           if-no-files-found: warn

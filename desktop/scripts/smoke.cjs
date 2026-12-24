@@ -182,6 +182,8 @@ async function artifactApps(app, win, temp) {
         return { response: globalThis.answer ?? (/^(Allow the agent|Consentire)/.test(message) ? 0 : 1) };
       };
     });
+    // Nel pacchetto dello Store (smoke-appx.ps1) l'app deve avere l'identità MSIX.
+    if (process.env.EXPECT_STORE) expect("store identity", String(await app.evaluate(() => process.windowsStore)), /^true$/);
     const win = await app.firstWindow();
     await win.waitForLoadState("load");
     const run = (tool, input) => win.evaluate(([t, i]) => window.agentcloud.browser.run(t, i), [tool, input]);

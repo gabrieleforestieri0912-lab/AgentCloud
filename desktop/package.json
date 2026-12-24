@@ -1,7 +1,7 @@
 {
   "name": "agentcloud-desktop",
   "version": "0.6.0",
-  "description": "AgentCloud Desktop — chat con gli agenti AI dal tuo computer (Electron + TypeScript, come Claude Desktop)",
+  "description": "AgentCloud Desktop — chat con gli agenti AI dal tuo computer",
   "main": "out/main/index.js",
   "author": "AgentCloud Team <support@agentcloud.agency>",
   "homepage": "https://www.agentcloud.agency",
@@ -73,7 +73,24 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "appx",
+          "arch": [
+            "x64"
+          ]
         }
+      ]
+    },
+    "appx": {
+      "applicationId": "AgentCloud",
+      "backgroundColor": "#000000",
+      "languages": [
+        "en-US",
+        "it-IT",
+        "de-DE",
+        "es-ES",
+        "fr-FR"
       ]
     },
     "linux": {

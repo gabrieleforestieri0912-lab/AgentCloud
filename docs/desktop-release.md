@@ -40,6 +40,24 @@ Serve un **certificato di firma del codice** (OV o EV) da un'autorità riconosci
 
 **Attenzione:** quasi tutti i certificati emessi oggi non si possono esportare come `.pfx`. Stanno su una chiavetta hardware o su un servizio di firma in cloud del fornitore, oppure su Azure Artifact Signing. In quel caso questi due secret non bastano: il workflow va adattato al servizio scelto. Quando hai scelto il fornitore, va aggiunto il suo passaggio di firma.
 
+### Alternativa: Microsoft Store
+
+Lo Store firma da sé il pacchetto `.appx`: non serve un certificato e l'avviso di Windows non compare. Il pacchetto esce dal workflow **desktop** (artifact `agentcloud-desktop-Windows`), che lo installa e lo prova; non finisce nelle release di GitHub perché senza firma non si installa.
+
+1. Crea l'account sviluppatore su Partner Center e prenota il nome dell'app.
+2. Dalla pagina *Product identity* copia i tre valori in `desktop/package.json`, sotto `build.appx`. **Finché mancano, il pacchetto ha un'identità di prova e lo Store lo rifiuta.**
+
+   | Partner Center | `build.appx` |
+   |---|---|
+   | Package/Identity/Name | `identityName` |
+   | Package/Identity/Publisher | `publisher` |
+   | Package/Properties/PublisherDisplayName | `publisherDisplayName` |
+
+3. Porta la modifica su `main`, scarica l'artifact dalla scheda *Actions* e carica il file `.appx` su Partner Center.
+4. Alla domanda sulla capacità `runFullTrust` rispondi che è un'app desktop Electron (Win32) con terminale e cartelle locali.
+
+Ogni invio allo Store richiede una `version` più alta. Le icone sono in `desktop/build/appx`.
+
 ## 3. Pubblicare una versione
 
 1. Aggiorna `version` in `desktop/package.json` (per esempio `0.5.0`) e porta la modifica su `main`.
