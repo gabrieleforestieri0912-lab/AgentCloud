@@ -7,6 +7,20 @@
       "source": "mankidev/antialgorithm",
       "sourceType": "github"
     },
+    "api-security-testing": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "32f365479f3446fff784b2ccc48b5115cd06e27be980de90824638779d78c48b",
+      "skillPath": "skills/api-security-testing/SKILL.md",
+      "source": "usestrix/strix",
+      "sourceType": "github"
+    },
+    "application-security-testing": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "28c343b8c5cf3dd8daf7dda199d387761132b80f47648eb8aeb08502e158c446",
+      "skillPath": "skills/application-security-testing/SKILL.md",
+      "source": "usestrix/strix",
+      "sourceType": "github"
+    },
     "atxp": {
       "commit": "f3c10247687d0dd19955324bd464301a096d7f3e",
       "computedHash": "1db49736773d2361acf5f567d122d6f1c9f10304b2e40ab3ab5fdfcd88970062",
@@ -14,11 +28,32 @@
       "source": "atxp-dev/cli",
       "sourceType": "github"
     },
+    "ci-security-scanning-with-strix": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "13949ab1e24f8cac87a11b221e55e52e6bfcf712ccd9eaeefeae4e3608c70d44",
+      "skillPath": "skills/ci-security-scanning-with-strix/SKILL.md",
+      "source": "usestrix/strix",
+      "sourceType": "github"
+    },
     "cinetic-studio": {
       "commit": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
       "computedHash": "52e6d5ce32dba2bdfd313d0614a6b43060df380b775b3df4fb3f0260ef863151",
       "skillPath": "skills/cinetic-studio/SKILL.md",
       "source": "Leonxlnx/cinetic",
+      "sourceType": "github"
+    },
+    "find-security-vulnerabilities-in-code": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "d9ea567e93b8add3991b0c43c1b9f3ea604c6c53e0f88ef4bcec3be9e616efac",
+      "skillPath": "skills/find-security-vulnerabilities-in-code/SKILL.md",
+      "source": "usestrix/strix",
+      "sourceType": "github"
+    },
+    "fix-security-vulnerabilities-with-strix": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "7febe815c271b39c688d583efef9a4f9674eaed063264f7218c7c67aacbd7abe",
+      "skillPath": "skills/fix-security-vulnerabilities-with-strix/SKILL.md",
+      "source": "usestrix/strix",
       "sourceType": "github"
     },
     "founder-board": {
@@ -98,11 +133,54 @@
       "source": "Jakeschincariol/founder-skill",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "a6ee310ec2cd7dd51334d47a111dd25fc38ecdef",
+      "computedHash": "ac25b83e833ee452f5113d953c4f76a98727ab562df1456204f0ee44ddf75e23",
+      "ref": "main",
+      "skillPath": ".claude/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "managed-pentesting-with-strix": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "e7f6a0c7f4c7fece66e138e8b61648d75d91806b8b7a0141f25a6408f00ea43a",
+      "skillPath": "skills/managed-pentesting-with-strix/SKILL.md",
+      "source": "usestrix/strix",
+      "sourceType": "github"
+    },
+    "owasp-top-10-testing": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "dc3518dd62ce6b048dad7a969adfe88ea8e4d8bb8fd9c8a1627b443c8a508996",
+      "skillPath": "skills/owasp-top-10-testing/SKILL.md",
+      "source": "usestrix/strix",
+      "sourceType": "github"
+    },
+    "penetration-testing-with-strix": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "54ba2e5fabb69e319421fdf6c8bdbd43650b66d0ed592b920f57e60e25d9e809",
+      "skillPath": "skills/penetration-testing-with-strix/SKILL.md",
+      "source": "usestrix/strix",
+      "sourceType": "github"
+    },
     "sprite-stacking": {
       "commit": "d375859b6950fd9b33c91dbf69a991bbf1e4a784",
       "computedHash": "1138a0cdeb44b30162fd5e27aadf738d7f38139ec5847c59093642e3b07ad243",
       "skillPath": "skills/sprite-stacking/SKILL.md",
       "source": "danielwh2/ply2d",
+      "sourceType": "github"
+    },
+    "watch": {
+      "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "computedHash": "26c7f5055f38651b6da2649506ad34f3d98ade4b540e417acb74efbf3258bf72",
+      "skillPath": "skills/watch/SKILL.md",
+      "source": "bradautomates/claude-video",
+      "sourceType": "github"
+    },
+    "web-app-penetration-testing": {
+      "commit": "cd443cebc7be1518a30fdc8e0c7b17bbc0528449",
+      "computedHash": "12d42989bda70f680c0c7b60aa8882f635d59aa7bc24e76eb78cbdf63085cba7",
+      "skillPath": "skills/web-app-penetration-testing/SKILL.md",
+      "source": "usestrix/strix",
       "sourceType": "github"
     },
     "web-design-guidelines": {
