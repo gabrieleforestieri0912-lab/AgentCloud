@@ -466,6 +466,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  </div>
  ))}
  </div>
+ {available && (
  <div className="flex flex-wrap gap-2 border-t border-line-hair surface-raised px-4 py-3">
  <Link href={`/chat?agent=${agent.slug}`} className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400">
  {dict.agentDetail.openChat} <ArrowRight size={12} />
@@ -474,6 +475,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {dict.agentDetail.tryWithData}
  </span>
  </div>
+ )}
  </div>
  </div>
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
