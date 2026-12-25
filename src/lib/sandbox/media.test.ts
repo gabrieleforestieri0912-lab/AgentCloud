@@ -129,6 +129,17 @@ describe("runJob", SLOW, () => {
     expect(await runJob(sb, "render-1", command, { waitMs: 20_000 })).toEqual({ done: true, ok: true, log: "fatto" });
     expect(readFileSync(join(dir, "starts"), "utf8")).toBe("via\n");
   });
+  it("un lavoro che finisce durante il controllo non perde il testo", async () => {
+    // Il lavoro termina subito dopo la lettura del log, dentro lo stesso controllo.
+    const race = `tail() { command tail "$@"; touch fine; for i in $(seq 200); do [ -e .video/jobs/r.exit ] && break; sleep 0.1; done; }; `;
+    const { runCommand } = sb as unknown as { runCommand: (c: { cmd: string; args: string[] }) => Promise<unknown> };
+    Object.assign(sb, {
+      runCommand: (c: { cmd: string; args: string[] }) =>
+        runCommand(c.args.at(-1)?.includes("tail -c") ? { ...c, args: c.args.with(-1, race + c.args.at(-1)) } : c),
+    });
+    const command = "bash -c 'for i in $(seq 200); do [ -e fine ] && break; sleep 0.1; done; echo fatto'";
+    expect(await runJob(sb, "r", command, { waitMs: 20_000 })).toEqual({ done: true, ok: true, log: "fatto" });
+  });
   it("riporta gli errori del comando", async () => {
     expect(await runJob(sb, "x", "bash -c 'echo rotto; exit 3'", { waitMs: 20_000 })).toEqual({ done: true, ok: false, log: "rotto" });
   });

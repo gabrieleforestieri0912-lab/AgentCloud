@@ -75,7 +75,8 @@ export async function runJob(
   }
   const deadline = Date.now() + opts.waitMs;
   for (;;) {
-    const r = await shell(sb, `tail -c 2500 ${f}.log 2>/dev/null; echo; echo "@@$(cat ${f}.exit 2>/dev/null)"`);
+    // Prima l'esito, poi il log: se il lavoro finisce nel mezzo il testo non va perso.
+    const r = await shell(sb, `code=$(cat ${f}.exit 2>/dev/null); tail -c 2500 ${f}.log 2>/dev/null; echo; echo "@@$code"`);
     const cut = r.stdout.lastIndexOf("@@");
     const log = r.stdout.slice(0, cut).trim();
     const code = r.stdout.slice(cut + 2).trim();
