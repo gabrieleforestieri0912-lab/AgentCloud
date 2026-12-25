@@ -21,7 +21,8 @@ import {
   localeDirection,
 } from "@/lib/i18n/constants";
 import { getSiteUrl } from "@/lib/site-url";
-import { localeAlternates, ogImageFor } from "@/lib/seo";
+import { PLANS } from "@/lib/plans";
+import { BRAND_DISAMBIGUATION, localeAlternates, ogImageFor } from "@/lib/seo";
 import { headers } from "next/headers";
 import { isDesktopAppUserAgent } from "@/lib/desktop-app";
 import HashRedirect from "@/components/HashRedirect";
@@ -47,29 +48,29 @@ const BASE_URL = getSiteUrl();
 
 const META: Record<Locale, { title: string; description: string }> = {
  it: {
- title: "AgentCloud | Agenti AI per il tuo business",
+ title: "AgentCloud | Agenti AI per piccole imprese",
  description:
- "Il tuo business online con un team AI: ti crea il sito, revisiona quello che hai, ti dà idee su misura e lavora negli strumenti che usi già. Tu decidi, lui esegue. 7 giorni gratis.",
+ "Agenti AI per piccole imprese e professionisti: creano il sito, rispondono ai clienti e lavorano negli strumenti che usi già. Decidi tu. 7 giorni gratis.",
  },
  en: {
- title: "AgentCloud | AI agents for your business",
+ title: "AgentCloud | AI agents for small businesses",
  description:
- "Your online business with an AI team: it builds your website, reviews the one you have, gives you ideas made for you and works in the tools you already use. You decide, it does the work. 7 days free.",
+ "AI agents for small businesses and freelancers: they build your website, answer customers and work in the tools you already use. You decide. 7 days free.",
  },
  es: {
- title: "AgentCloud | Agentes IA para tu negocio",
+ title: "AgentCloud | Agentes IA para pequeñas empresas",
  description:
- "Tu negocio online con un equipo de IA: te crea la web, revisa la que tienes, te da ideas a medida y trabaja en las herramientas que ya usas. Tú decides, él lo hace. 7 días gratis.",
+ "Agentes IA para pequeñas empresas y autónomos: crean tu web, responden a clientes y trabajan en las herramientas que ya usas. Tú decides. 7 días gratis.",
  },
  de: {
- title: "AgentCloud | KI-Agenten für dein Business",
+ title: "AgentCloud | KI-Agenten für kleine Unternehmen",
  description:
- "Dein Online-Business mit einem KI-Team: Es baut deine Website, prüft die bestehende, gibt dir passende Ideen und arbeitet in den Tools, die du schon nutzt. Du entscheidest, es erledigt es. 7 Tage gratis.",
+ "KI-Agenten für kleine Unternehmen und Selbstständige: Website erstellen, Kunden antworten, in deinen Tools arbeiten. Du entscheidest. 7 Tage gratis.",
  },
  fr: {
- title: "AgentCloud | Agents IA pour votre activité",
+ title: "AgentCloud | Agents IA pour petites entreprises",
  description:
- "Votre activité en ligne avec une équipe IA : elle crée votre site, revoit celui que vous avez, vous donne des idées adaptées et travaille dans vos outils habituels. Vous décidez, elle s'en charge. 7 jours gratuits.",
+ "Agents IA pour petites entreprises et indépendants : ils créent votre site, répondent aux clients et travaillent dans vos outils. 7 jours gratuits.",
  },
  zh: {
  title: "AgentCloud | 面向企业的 AI 智能体",
@@ -214,6 +215,8 @@ const jsonLd = (locale: Locale) => {
  "@type": "Organization",
  "@id": `${BASE_URL}/#organization`,
  name: "AgentCloud",
+ alternateName: "agentcloud.agency",
+ disambiguatingDescription: BRAND_DISAMBIGUATION,
  url: BASE_URL,
  logo: `${BASE_URL}/agentcloud.png`,
  image: ogImageFor("/", locale).url,
@@ -251,6 +254,7 @@ const jsonLd = (locale: Locale) => {
  "@id": `${BASE_URL}/#website`,
  url: BASE_URL,
  name: "AgentCloud",
+ alternateName: "agentcloud.agency",
  description: meta.description,
  inLanguage: [...LOCALES],
  publisher: { "@id": `${BASE_URL}/#organization` },
@@ -272,10 +276,12 @@ const jsonLd = (locale: Locale) => {
  description: meta.description,
  availableLanguage: [...LOCALES],
  offers: {
- "@type": "Offer",
- price: "9.99",
+ "@type": "AggregateOffer",
+ lowPrice: PLANS[0].priceMonthly,
+ highPrice: PLANS[PLANS.length - 1].priceMonthly,
+ offerCount: PLANS.length,
  priceCurrency: "EUR",
- url: `${BASE_URL}/agents`,
+ url: `${BASE_URL}/plans`,
  availability: "https://schema.org/InStock",
  },
  provider: { "@id": `${BASE_URL}/#organization` },

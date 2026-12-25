@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import { reveal } from "@/lib/motion";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Check, Sparkles, Clock, Tag, Shield } from "lucide-react";
 import type { Bundle, BundlePeriod } from "@/lib/bundles";

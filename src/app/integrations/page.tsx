@@ -17,7 +17,7 @@ import { ArrowRight, Sparkles, Plug, Clock3, CheckCircle2, Link2, Unlink } from 
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
  const dict = getDictionary(locale);
- const title = dict.integrationsPage.integrationsLabel;
+ const title = `${dict.integrationsPage.integrationsLabel}: Gmail, Shopify, Slack, HubSpot`;
  const description = dict.integrationsPage.metaDescription;
  return pageSeo({ title, description, path: "/integrations", locale });
 }

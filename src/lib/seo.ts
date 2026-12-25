@@ -23,6 +23,44 @@ export function ogImageFor(path: string, locale: Locale) {
   return { url: `${getSiteUrl()}/og/${lang}/${key}.png`, ...OG_SIZE, alt: ogCopy(key, lang)![0] };
 }
 
+/** Altri prodotti si chiamano "AgentCloud": motori e assistenti AI devono poterli distinguere. */
+export const BRAND_DISAMBIGUATION =
+  "AgentCloud at agentcloud.agency is an independent product based in Italy. It is not related to other products named AgentCloud or Agent Cloud.";
+
+/** Accorcia a parola intera: Google taglia comunque dopo circa 160 caratteri. */
+export function clipDescription(text: string, max = 160): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max / 2)).replace(/[\s,;:.–—-]+$/, "")}…`;
+}
+
+/** Percorso della pagina nei risultati di ricerca: Home > … > pagina. */
+export function breadcrumbLd(locale: Locale, items: [name: string, path: string][]) {
+  const base = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: ([["AgentCloud", "/"], ...items] as [string, string][]).map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: absoluteUrl(base, path, locale),
+    })),
+  };
+}
+
+export function faqLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
+
 /**
  * Costruisce metadata SEO coerenti per ogni pagina.
  *
@@ -35,8 +73,8 @@ export function ogImageFor(path: string, locale: Locale) {
  *   il link condiviso viene mostrato in modo ricco con l'immagine
  *   della sua lingua.
  *
- * Il titolo usa il template di root ("%s | AgentCloud"): passa quindi un
- * titolo SENZA suffisso " | AgentCloud" per evitare doppio branding.
+ * Il titolo usa il template di root ("%s | AgentCloud"), tranne quando nomina
+ * già AgentCloud: il marchio compare una volta sola.
  */
 export function pageSeo(opts: {
   title: string;
@@ -51,25 +89,26 @@ export function pageSeo(opts: {
   // LOCALE_LABELS[locale].og copre tutte e 5 le lingue: il vecchio
   // `locale === "it" ? "it_IT" : "en_US"` etichettava es/de/fr come en_US,
   // così social e Slack li mostravano con il tag sbagliato.
+  const description = clipDescription(opts.description);
   const ogLocale = LOCALE_LABELS[locale].og;
 
   return {
-    title: opts.title,
-    description: opts.description,
+    title: opts.title.includes("AgentCloud") ? { absolute: opts.title } : opts.title,
+    description,
     alternates,
     openGraph: {
       type: "website",
       url,
       siteName: "AgentCloud",
       title: opts.title,
-      description: opts.description,
+      description,
       locale: ogLocale,
       images,
     },
     twitter: {
       card: "summary_large_image",
       title: opts.title,
-      description: opts.description,
+      description,
       images,
     },
   };

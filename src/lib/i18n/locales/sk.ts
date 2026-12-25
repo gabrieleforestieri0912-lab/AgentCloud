@@ -139,6 +139,7 @@ const sk: DeepPartial<Dictionary> = {
     refunds: "Zásady vrátenia",
     product: "Produkt",
     legal: "Právne informácie",
+    guides: "Príručky",
     bundles: "Balíky",
   },
   hero: {

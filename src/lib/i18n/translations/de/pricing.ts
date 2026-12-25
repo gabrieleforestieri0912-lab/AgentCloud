@@ -131,7 +131,7 @@ const copy: PricingCopy = {
     oneClick: "Mit 1 Klick",
   },
   compareAllLink: "Alle Pläne vergleichen",
-  pageTitle: "Preise",
+  pageTitle: "Preise für KI-Agenten: Tarife und Credits",
   pageSubtitle:
     "Teste 7 Tage lang alles kostenlos und wähle dann die Credits und Kanäle, die du brauchst. Zum Start keine Karte nötig.",
   faqTitle: "Häufig gestellte Fragen",

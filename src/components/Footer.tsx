@@ -78,6 +78,7 @@ export default function Footer() {
  title: dict.footer.company,
  links: [
  { label: dict.footer.about, href: "/about" },
+ { label: dict.footer.guides, href: "/guides" },
  { label: dict.navbar.resources.docs.label, href: "/docs" },
  { label: dict.navbar.resources.help.label, href: "/help" },
  { label: dict.navbar.resources.changelog.label, href: "/changelog" },

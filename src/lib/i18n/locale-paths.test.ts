@@ -11,13 +11,17 @@ describe("indirizzi per lingua", () => {
     expect(localizePath("/it/plans", "de")).toBe("/de/plans");
     expect(localizePath("/it", "en")).toBe("/");
     expect(localizePath("/it/plans", "ja")).toBe("/plans");
+    expect(localizePath("/skills/copy-ads", "it")).toBe("/it/skills/copy-ads");
+    // Le guide esistono solo in inglese e italiano.
+    expect(localizePath("/guides", "it")).toBe("/it/guides");
+    expect(localizePath("/it/guides", "de")).toBe("/guides");
     for (const href of ["/dashboard", "/docs/chat", "/agents/x/settings", "/cli/auth", "https://example.com/plans", "mailto:a@b.c", "#faq"])
       expect(localizePath(href, "it")).toBe(href);
   });
 
   it("non riconosce prefissi su pagine private o lingue senza indirizzo", () => {
     expect(splitLocalePath("/it/agents/support-agent")).toEqual({ locale: "it", path: "/agents/support-agent" });
-    for (const path of ["/it/dashboard", "/it/agents/x/deploy", "/ja/plans", "/en/plans", "/it/it/plans", "/it/api/user/owned"])
+    for (const path of ["/it/dashboard", "/it/agents/x/deploy", "/ja/plans", "/en/plans", "/de/guides", "/it/it/plans", "/it/api/user/owned"])
       expect(splitLocalePath(path)).toBeNull();
   });
 
@@ -26,7 +30,7 @@ describe("indirizzi per lingua", () => {
     const urls = new Set(entries.map((e) => e.url));
     expect(urls.size).toBe(entries.length);
     const translated = entries.filter((e) => e.alternates);
-    expect(translated.length % 5).toBe(0);
+    expect(translated.length).toBeGreaterThan(0);
     for (const { url, alternates } of translated) {
       const languages = Object.values(alternates!.languages!);
       expect(languages).toContain(url);

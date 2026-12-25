@@ -138,6 +138,7 @@ const ja: DeepPartial<Dictionary> = {
     refunds: "返金ポリシー",
     product: "プロダクト",
     legal: "法的事項",
+    guides: "ガイド",
     bundles: "バンドル",
   },
   hero: {

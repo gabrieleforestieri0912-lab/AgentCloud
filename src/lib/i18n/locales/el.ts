@@ -140,6 +140,7 @@ const el: DeepPartial<Dictionary> = {
     refunds: "Πολιτική επιστροφών",
     product: "Προϊόν",
     legal: "Νομικές πληροφορίες",
+    guides: "Οδηγοί",
     bundles: "Πακέτα",
   },
   hero: {

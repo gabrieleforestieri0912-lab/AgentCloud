@@ -139,6 +139,7 @@ const pl: DeepPartial<Dictionary> = {
     refunds: "Polityka zwrotów",
     product: "Produkt",
     legal: "Informacje prawne",
+    guides: "Poradniki",
     bundles: "Pakiety",
   },
   hero: {

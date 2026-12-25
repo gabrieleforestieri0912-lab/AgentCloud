@@ -202,6 +202,7 @@ const en: Dictionary = {
     manageCookies: "Manage cookies",
     product: "Product",
     legal: "Legal",
+    guides: "Guides",
     bundles: "Bundles",
   },
 

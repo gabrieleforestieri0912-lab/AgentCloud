@@ -196,7 +196,7 @@ const IT: PricingCopy = {
     oneClick: "In 1 click",
   },
   compareAllLink: "Confronta tutti i piani",
-  pageTitle: "Prezzi",
+  pageTitle: "Prezzi degli agenti AI: piani e crediti",
   pageSubtitle:
     "Prova tutto gratis per 7 giorni, poi scegli quanti crediti e canali ti servono. Nessuna carta per iniziare.",
   faqTitle: "Domande frequenti",
@@ -378,7 +378,7 @@ const EN: PricingCopy = {
     oneClick: "In 1 click",
   },
   compareAllLink: "Compare all plans",
-  pageTitle: "Pricing",
+  pageTitle: "AI agent pricing: plans and credits",
   pageSubtitle:
     "Try everything free for 7 days, then pick the credits and channels you need. No card to start.",
   faqTitle: "Frequently asked questions",

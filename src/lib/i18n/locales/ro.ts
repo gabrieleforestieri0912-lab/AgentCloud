@@ -138,6 +138,7 @@ const ro: DeepPartial<Dictionary> = {
     refunds: "Politica de rambursare",
     product: "Produs",
     legal: "Informații legale",
+    guides: "Ghiduri",
     bundles: "Pachete",
   },
   hero: {

@@ -5,8 +5,6 @@ import { isPublicPath } from "@/lib/public-paths";
 import { isDesktopAppUserAgent } from "@/lib/desktop-app";
 import { DEFAULT_LOCALE, detectLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/constants";
 import {
-  isLocalizablePath,
-  isUrlLocale,
   localizePath,
   splitLocalePath,
   URL_LOCALE_HEADER,
@@ -185,8 +183,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   if (
     !localized &&
     (request.method === "GET" || request.method === "HEAD") &&
-    isUrlLocale(requestLocale) &&
-    isLocalizablePath(pathname)
+    localizePath(pathname, requestLocale) !== pathname
   ) {
     const url = request.nextUrl.clone();
     url.pathname = localizePath(pathname, requestLocale);

@@ -33,7 +33,7 @@ export async function generateMetadata({
 
  const locale = await getLocale();
  return pageSeo({
- title: `${page.title} — AgentCloud Documentation`,
+ title: `${page.title} — AgentCloud Docs`,
  description: page.description,
  path: `/docs/${page.slug.join("/")}`,
  locale,

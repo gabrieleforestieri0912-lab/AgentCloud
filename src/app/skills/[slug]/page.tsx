@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { notFound, redirect } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,7 +7,8 @@ import BrandLogo from "@/components/BrandLogo";
 import { RiskBadge } from "@/components/skills/PluginsCatalog";
 import SkillIcon from "@/components/skills/SkillIcon";
 import { getLocale } from "@/lib/i18n/locale";
-import { pageSeo } from "@/lib/seo";
+import { breadcrumbLd, pageSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import { getPlugin, getSkill } from "@/lib/skills/data";
 import { allCatalogSkills } from "@/lib/skills/catalog";
@@ -37,7 +38,7 @@ export async function generateMetadata({
  const skill = await getSkill(slug, locale);
  if (skill) {
  return pageSeo({
- title: `${skill.name} - ${dict.label} | AgentCloud`,
+ title: `${skill.name} - ${dict.label}`,
  description: skill.description,
  path: `/skills/${skill.slug}`,
  locale,
@@ -46,7 +47,7 @@ export async function generateMetadata({
  const plugin = await getPlugin(slug, locale);
  if (plugin) {
  return pageSeo({
- title: `${plugin.name} - ${dict.pluginsLabel} | AgentCloud`,
+ title: `${plugin.name} - ${dict.pluginsLabel}`,
  description: plugin.tagline,
  path: `/plugins/${plugin.slug}`,
  locale,
@@ -83,6 +84,7 @@ export default async function SkillDetailPage({
 
  return (
  <main className="relative min-h-dvh overflow-x-hidden surface-base">
+ <JsonLd data={breadcrumbLd(locale, [[dict.label, "/skills"], [skill.name, `/skills/${skill.slug}`]])} />
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />

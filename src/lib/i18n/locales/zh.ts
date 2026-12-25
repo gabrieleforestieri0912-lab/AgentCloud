@@ -138,6 +138,7 @@ const zh: DeepPartial<Dictionary> = {
     refunds: "退款政策",
     product: "产品",
     legal: "法律信息",
+    guides: "指南",
     bundles: "套餐",
   },
   hero: {

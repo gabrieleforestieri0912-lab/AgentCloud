@@ -45,7 +45,9 @@ import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { getFAQs, getUseCases } from "@/lib/i18n/agentDetail";
 import { BRAND_TO_PROVIDER } from "@/lib/integrations";
-import { pageSeo } from "@/lib/seo";
+import { breadcrumbLd, faqLd, localeAlternates, pageSeo } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
+import JsonLd from "@/components/JsonLd";
 
 type AgentDetailPageProps = { params: Promise<{ slug: string }> };
 
@@ -61,7 +63,7 @@ export async function generateMetadata({ params }: AgentDetailPageProps) {
  const localized = localizeAgent(agent, locale);
  return pageSeo({
  title: `${localized.name} — ${localized.category}`,
- description: localized.longDescription.slice(0, 155),
+ description: localized.longDescription,
  path: `/agents/${slug}`,
  locale,
  });
@@ -166,6 +168,21 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  return (
  <OwnedProvider initialOwned={ownedSlugs}>
  <main className="min-h-dvh surface-base">
+ <JsonLd
+ data={{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ name: agent.name,
+ description: agent.longDescription,
+ url: localeAlternates(`/agents/${slug}`, locale).canonical,
+ applicationCategory: "BusinessApplication",
+ operatingSystem: "Web",
+ inLanguage: locale,
+ publisher: { "@id": `${getSiteUrl()}/#organization` },
+ }}
+ />
+ <JsonLd data={faqLd(faqs.map(([q, a]) => ({ q, a })))} />
+ <JsonLd data={breadcrumbLd(locale, [[dict.navbar.marketplace, "/agents"], [agent.name, `/agents/${slug}`]])} />
  <Navbar marketplaceAgents={marketplaceAgents} />
  <section className="relative overflow-hidden px-4 pb-10 pt-28 sm:px-6 lg:px-8">
  <div className="pointer-events-none absolute inset-0 page-aurora" />

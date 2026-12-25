@@ -13,7 +13,8 @@ import AgentIcon from "@/components/AgentIcon";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { AGENTS, localizeAgent } from "@/lib/agents";
-import { pageSeo } from "@/lib/seo";
+import { breadcrumbLd, faqLd, pageSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import {
  SOLUTION_AGENTS,
  SOLUTION_PATHS,
@@ -72,22 +73,10 @@ export default async function SolutionPage({
  .filter((a): a is (typeof AGENTS)[number] => Boolean(a))
  .map((agent) => localizeAgent(agent, locale));
 
- const jsonLd = {
- "@context": "https://schema.org",
- "@type": "FAQPage",
- mainEntity: content.faq.map((item) => ({
- "@type": "Question",
- name: item.q,
- acceptedAnswer: { "@type": "Answer", text: item.a },
- })),
- };
-
  return (
  <main className="min-h-dvh surface-base">
- <script
- type="application/ld+json"
- dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
- />
+ <JsonLd data={faqLd(content.faq)} />
+ <JsonLd data={breadcrumbLd(locale, [[content.badge, SOLUTION_PATHS[slug]]])} />
  <Navbar />
 
  {/* Hero */}

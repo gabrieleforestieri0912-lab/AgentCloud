@@ -138,6 +138,7 @@ const fi: DeepPartial<Dictionary> = {
     refunds: "Palautuskäytäntö",
     product: "Tuote",
     legal: "Oikeudelliset tiedot",
+    guides: "Oppaat",
     bundles: "Paketit",
   },
   hero: {

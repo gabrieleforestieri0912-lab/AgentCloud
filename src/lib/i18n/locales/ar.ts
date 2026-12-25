@@ -141,6 +141,7 @@ const ar: DeepPartial<Dictionary> = {
     refunds: "سياسة الاسترداد",
     product: "المنتج",
     legal: "معلومات قانونية",
+    guides: "أدلة",
     bundles: "الحزم",
   },
   hero: {

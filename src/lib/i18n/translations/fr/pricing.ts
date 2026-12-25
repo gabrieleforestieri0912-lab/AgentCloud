@@ -131,7 +131,7 @@ const copy: PricingCopy = {
     oneClick: "En 1 clic",
   },
   compareAllLink: "Comparer tous les forfaits",
-  pageTitle: "Tarifs",
+  pageTitle: "Tarifs des agents IA : forfaits et crédits",
   pageSubtitle:
     "Essayez tout gratuitement pendant 7 jours, puis choisissez les crédits et les canaux qu'il vous faut. Aucune carte pour commencer.",
   faqTitle: "Questions fréquentes",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,7 +7,8 @@ import BrandLogo from "@/components/BrandLogo";
 import { RiskBadge } from "@/components/skills/PluginsCatalog";
 import SkillIcon from "@/components/skills/SkillIcon";
 import { getLocale } from "@/lib/i18n/locale";
-import { pageSeo } from "@/lib/seo";
+import { breadcrumbLd, pageSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import { getPlugin, getPlugins } from "@/lib/skills/data";
 import { getAgentBySlug } from "@/lib/agents";
@@ -32,8 +33,8 @@ export async function generateMetadata({
  const plugin = await getPlugin(slug, locale);
  if (!plugin) return pageSeo({ title: dict.notFoundTitle, description: dict.notFoundBody, path: `/plugins/${slug}`, locale });
  return pageSeo({
- title: `${plugin.name} - ${dict.pluginsLabel} | AgentCloud`,
- description: plugin.tagline,
+ title: `${plugin.name} - ${dict.pluginsLabel}`,
+ description: plugin.description,
  path: `/plugins/${plugin.slug}`,
  locale,
  });
@@ -65,6 +66,7 @@ export default async function PluginDetailPage({
 
  return (
  <main className="relative min-h-dvh overflow-x-hidden surface-base">
+ <JsonLd data={breadcrumbLd(locale, [[dict.pluginsLabel, "/plugins"], [plugin.name, `/plugins/${plugin.slug}`]])} />
  <div className="pointer-events-none fixed inset-0">
  <div className="absolute inset-0 dark-gradient-main" />
  <div className="absolute inset-0 opacity-[0.35] page-aurora" />

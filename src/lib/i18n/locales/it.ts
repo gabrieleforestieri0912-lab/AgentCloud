@@ -203,6 +203,7 @@ const it = {
     manageCookies: "Gestisci cookie",
     product: "Prodotto",
     legal: "Note legali",
+    guides: "Guide",
     bundles: "Pacchetti",
   },
 

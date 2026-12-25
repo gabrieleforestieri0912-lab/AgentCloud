@@ -15,7 +15,7 @@ import { pageSeo } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const description = (dict.faq.items[0]?.a ?? dict.faq.stillQuestions).slice(0, 160);
+  const description = (dict.faq.items[0]?.a ?? dict.faq.stillQuestions);
   return pageSeo({
     title: `${dict.faq.titleA} ${dict.faq.titleB}`,
     description,

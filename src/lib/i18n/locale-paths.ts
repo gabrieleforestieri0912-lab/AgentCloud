@@ -19,21 +19,29 @@ export function isUrlLocale(value: unknown): value is UrlLocale {
 
 const PAGES = new Set([
   "/", "/about", "/agents", "/apps", "/cli", "/contact", "/cookie-policy", "/desktop",
-  "/extension", "/faq", "/help", "/integrations", "/mobile", "/plans", "/privacy",
-  "/refunds", "/security", "/terms",
+  "/extension", "/faq", "/help", "/integrations", "/mobile", "/plans", "/plugins", "/privacy",
+  "/refunds", "/security", "/skills", "/terms", "/bundles",
 ]);
 // Un solo segmento: /agents/x/settings e /agents/x/deploy sono pagine private.
-const DETAIL_PAGE = /^\/(agents|features|solutions)\/[a-z0-9-]+$/;
+const DETAIL_PAGE = /^\/(agents|features|plugins|skills|solutions)\/[a-z0-9-]+$/;
+/** Le guide sono scritte solo in inglese e italiano. */
+const GUIDE_PAGE = /^\/guides(\/[a-z0-9-]+)?$/;
+
+/** Lingue con un indirizzo proprio per la pagina, oltre all'inglese. */
+export function pathLocales(path: string): readonly UrlLocale[] {
+  if (GUIDE_PAGE.test(path)) return ["it"];
+  return PAGES.has(path) || DETAIL_PAGE.test(path) ? URL_LOCALES : [];
+}
 
 export function isLocalizablePath(path: string): boolean {
-  return PAGES.has(path) || DETAIL_PAGE.test(path);
+  return pathLocales(path).length > 0;
 }
 
 /** "/it/plans" → { locale: "it", path: "/plans" }; null se non è una pagina con prefisso. */
 export function splitLocalePath(pathname: string): { locale: UrlLocale; path: string } | null {
   const [, prefix, ...rest] = pathname.split("/");
   const path = `/${rest.join("/")}`;
-  return isUrlLocale(prefix) && isLocalizablePath(path) ? { locale: prefix, path } : null;
+  return isUrlLocale(prefix) && pathLocales(path).includes(prefix) ? { locale: prefix, path } : null;
 }
 
 /** Porta un link interno nella lingua data; ogni altro link torna invariato. */
@@ -41,7 +49,7 @@ export function localizePath(href: string, locale: Locale): string {
   const [, pathname, suffix] = /^([^?#]*)([^]*)$/.exec(href)!;
   const path = splitLocalePath(pathname)?.path ?? pathname;
   if (!isLocalizablePath(path)) return href;
-  if (!isUrlLocale(locale)) return path + suffix;
+  if (!isUrlLocale(locale) || !pathLocales(path).includes(locale)) return path + suffix;
   return `/${locale}${path === "/" ? "" : path}${suffix}`;
 }
 
@@ -51,7 +59,7 @@ export function languageAlternates(baseUrl: string, path: string): Record<string
   const url = (locale: Locale) => absoluteUrl(baseUrl, path, locale);
   return {
     [DEFAULT_LOCALE]: url(DEFAULT_LOCALE),
-    ...Object.fromEntries(URL_LOCALES.map((locale) => [locale, url(locale)])),
+    ...Object.fromEntries(pathLocales(path).map((locale) => [locale, url(locale)])),
     "x-default": url(DEFAULT_LOCALE),
   };
 }

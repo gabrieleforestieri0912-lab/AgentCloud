@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const legal = getCookiePolicy(locale);
   // Come /terms: la meta-description è la prima frase del documento.
-  const description = (legal.sections[0]?.paragraphs[0] ?? legal.title).slice(0, 160);
+  const description = (legal.sections[0]?.paragraphs[0] ?? legal.title);
   return pageSeo({
     title: legal.title,
     description,

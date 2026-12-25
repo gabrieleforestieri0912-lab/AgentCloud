@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();
  // Il titolo del documento: il template del layout aggiunge " | AgentCloud".
  const legal = getLegalDocument(locale, "terms");
- const description = (legal.sections[0]?.paragraphs[0] ?? legal.title).slice(0, 160);
+ const description = (legal.sections[0]?.paragraphs[0] ?? legal.title);
  return pageSeo({
  title: legal.title,
  description,

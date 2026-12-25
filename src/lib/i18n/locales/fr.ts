@@ -203,6 +203,7 @@ const fr: Dictionary = {
     manageCookies: "Gérer les cookies",
     product: "Produit",
     legal: "Mentions légales",
+    guides: "Guides",
     bundles: "Bundles",
   },
 

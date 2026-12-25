@@ -9,7 +9,8 @@ import {
  getFeatureDetail,
  isFeatureSlug,
 } from "@/lib/i18n/featureDetails";
-import { pageSeo } from "@/lib/seo";
+import { breadcrumbLd, pageSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
 /**
  * Pagine di dettaglio aperte dal "Vedi dettagli" della sezione Funzionalità.
@@ -63,11 +64,14 @@ export default async function FeaturePage({
  }));
 
  return (
+ <>
+ <JsonLd data={breadcrumbLd(locale, [[content.badge, FEATURE_PATHS[slug]]])} />
  <FeatureDetailPage
  slug={slug}
  content={content}
  highlights={highlights}
  related={related}
  />
+ </>
  );
 }

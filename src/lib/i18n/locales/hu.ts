@@ -140,6 +140,7 @@ const hu: DeepPartial<Dictionary> = {
     refunds: "Visszatérítési szabályzat",
     product: "Termék",
     legal: "Jogi információk",
+    guides: "Útmutatók",
     bundles: "Csomagok",
   },
   hero: {

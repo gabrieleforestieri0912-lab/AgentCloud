@@ -60,6 +60,8 @@ export const PUBLIC_PATHS = [
   // FAQ pubblica: contenuto informativo linkato dal footer e dal JSON-LD,
   // deve essere consultabile (e indicizzabile) senza login.
   "/faq",
+  // Guide per chi cerca informazioni sugli agenti AI.
+  "/guides",
   "/plans",
   "/changelog",
   // Guida "Crea la tua competenza in 10 minuti": pubblica come /skills, da cui
