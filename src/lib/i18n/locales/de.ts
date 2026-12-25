@@ -2242,7 +2242,7 @@ chat: {
     ctaText:
       "Entdecke unsere Cloud-Agenten oder sprich direkt mit dem Team - wir helfen gerne.",
     ctaContact: "Kontaktiere uns",
-      metaTitle: "Über uns | AgentCloud — das Team, das Cloud-Agenten in Arbeit und Studium bringt",
+      metaTitle: "Über uns: das Team hinter AgentCloud",
       metaDescription: "Wir sind ein Team junger Unternehmer, das anderen mit Cloud-Agenten Zeit bei Arbeit und Studium spart.",
       jsonLdName: "Über uns | AgentCloud",
   },

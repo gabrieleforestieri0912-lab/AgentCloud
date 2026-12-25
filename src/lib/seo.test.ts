@@ -3,6 +3,9 @@ import { GET as llms } from "@/app/llms.txt/route";
 import sitemap from "@/app/sitemap";
 import { GUIDE_SLUGS, getGuide } from "@/content/guides";
 import { getAgentBySlug } from "@/lib/agents";
+import { SKILL_PLUGINS } from "@/lib/skills/catalog";
+import { getSkillLocalization } from "@/lib/i18n/skillCatalog";
+import { URL_LOCALES, pathLocales } from "@/lib/i18n/locale-paths";
 import { INTEGRATIONS } from "@/lib/integrations";
 import { clipDescription, pageSeo } from "./seo";
 
@@ -33,6 +36,14 @@ describe("SEO", () => {
     const links = [...(await llms().text()).matchAll(/\]\((.+?)\):/g)].map((m) => m[1]);
     expect(links.length).toBeGreaterThan(40);
     for (const link of links) expect(urls).toContain(link);
+  });
+
+  it("un plugin ha indirizzi per lingua solo se è tradotto", () => {
+    for (const { slug, skills } of SKILL_PLUGINS) {
+      const translated = URL_LOCALES.every((l) => l === "it" || getSkillLocalization(slug, l));
+      for (const path of [`/plugins/${slug}`, ...skills.map((s) => `/skills/${s.slug}`)])
+        expect(pathLocales(path).length > 0, path).toBe(translated);
+    }
   });
 
   it("ogni integrazione porta a un agente che esiste", () => {

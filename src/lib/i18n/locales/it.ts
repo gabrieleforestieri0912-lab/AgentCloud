@@ -2310,7 +2310,7 @@ reasons: [
     ctaText:
       "Scopri i nostri agenti cloud o parlane direttamente con il team: siamo qui per aiutarti.",
     ctaContact: "Contattaci",
-      metaTitle: "Chi siamo | AgentCloud — il team che porta gli agenti cloud a lavoro e studio",
+      metaTitle: "Chi siamo: il team di AgentCloud",
       metaDescription: "Siamo un team di giovani intraprendenti che aiuta le persone a risparmiare tempo su lavoro e studio grazie agli agenti cloud.",
       jsonLdName: "Chi siamo | AgentCloud",
   },

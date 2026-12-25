@@ -2243,7 +2243,7 @@ chat: {
     ctaText:
       "Explore our cloud agents or talk to the team directly - we're here to help.",
     ctaContact: "Contact us",
-      metaTitle: "About | AgentCloud — the team bringing cloud agents to work and study",
+      metaTitle: "About us: the team behind AgentCloud",
       metaDescription: "We are a team of enterprising young people helping others save time on work and study through cloud agents.",
       jsonLdName: "About | AgentCloud",
   },

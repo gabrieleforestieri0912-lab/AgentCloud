@@ -2242,7 +2242,7 @@ viewAllLink: "Tout voir →",
     ctaText:
       "Explorez nos agents cloud ou parlez directement à l'équipe - nous sommes là pour vous aider.",
     ctaContact: "Contactez-nous",
-      metaTitle: "À propos | AgentCloud — l'équipe qui amène les agents cloud au travail et aux études",
+      metaTitle: "À propos : l'équipe d'AgentCloud",
       metaDescription: "Nous sommes une équipe de jeunes entrepreneurs qui aide à gagner du temps au travail et dans les études grâce aux agents cloud.",
       jsonLdName: "À propos | AgentCloud",
   },

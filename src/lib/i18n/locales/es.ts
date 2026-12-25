@@ -2242,7 +2242,7 @@ agentsPage: {
     ctaText:
       "Explora nuestros agentes en la nube o habla directamente con el equipo: estamos aquí para ayudarte.",
     ctaContact: "Contáctanos",
-      metaTitle: "Quiénes somos | AgentCloud — el equipo que lleva los agentes cloud al trabajo y al estudio",
+      metaTitle: "Quiénes somos: el equipo de AgentCloud",
       metaDescription: "Somos un equipo de jóvenes emprendedores que ayuda a las personas a ahorrar tiempo en el trabajo y el estudio gracias a los agentes cloud.",
       jsonLdName: "Quiénes somos | AgentCloud",
   },

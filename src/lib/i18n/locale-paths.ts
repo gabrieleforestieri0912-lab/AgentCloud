@@ -27,9 +27,13 @@ const DETAIL_PAGE = /^\/(agents|features|plugins|skills|solutions)\/[a-z0-9-]+$/
 /** Le guide sono scritte solo in inglese e italiano. */
 const GUIDE_PAGE = /^\/guides(\/[a-z0-9-]+)?$/;
 
+/** shortcut: plugin scritto solo in italiano (legge italiana), togliere quando `skillCatalog.*` lo traduce. */
+const UNTRANSLATED_PAGE = /^\/(plugins\/network-marketing$|skills\/nm-)/;
+
 /** Lingue con un indirizzo proprio per la pagina, oltre all'inglese. */
 export function pathLocales(path: string): readonly UrlLocale[] {
   if (GUIDE_PAGE.test(path)) return ["it"];
+  if (UNTRANSLATED_PAGE.test(path)) return [];
   return PAGES.has(path) || DETAIL_PAGE.test(path) ? URL_LOCALES : [];
 }
 
