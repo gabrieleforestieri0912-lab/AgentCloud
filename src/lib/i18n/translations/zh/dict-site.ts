@@ -48,7 +48,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "连接你的工具",
-        desc: "Gmail、日历、WhatsApp、Shopify 等工具，点击 2 次即可安全连接。不用复制密钥，也没有复杂的配置。",
+        desc: "Gmail、日历、Slack、Shopify 等工具，点击 2 次即可安全连接。不用复制密钥，也没有复杂的配置。",
       },
       {
         title: "智能体为你工作",

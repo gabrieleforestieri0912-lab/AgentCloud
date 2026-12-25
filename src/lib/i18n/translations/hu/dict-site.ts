@@ -52,7 +52,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Csatlakoztasd az eszközeidet",
-        desc: "A Gmail, a Calendar, a WhatsApp, a Shopify és a többi eszköz 2 kattintással, biztonságosan csatlakozik. Nincs kulcsmásolgatás, nincs bonyolult beállítás.",
+        desc: "A Gmail, a Calendar, a Slack, a Shopify és a többi eszköz 2 kattintással, biztonságosan csatlakozik. Nincs kulcsmásolgatás, nincs bonyolult beállítás.",
       },
       {
         title: "Az ügynök dolgozik helyetted",

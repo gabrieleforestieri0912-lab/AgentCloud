@@ -230,15 +230,6 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  {dict.agentDetail.gdprNote}
  </span>
  </div>
- <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
- {enrichment.kpis.map((k) => (
- <div key={k.label} className="rounded-xl border border-line-hair surface-glass-70 px-3 py-3 backdrop-blur">
- <p className="text-lg font-bold leading-none text-[var(--ink)]">{k.value}</p>
- <p className="mt-1 text-xs font-bold text-[var(--ink-emphasis)]">{k.label}</p>
- <p className="text-[11px] font-semibold leading-tight text-[var(--ink-faint)]">{k.sub}</p>
- </div>
- ))}
- </div>
  <div className="mt-6 flex flex-wrap gap-3">
  {available ? (
  isOwned ? (

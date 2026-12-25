@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 választható ügynök",
     webChatAndEmail: "Csevegés a weboldalon és e-mail",
     allAgents: "Minden ügynök",
-    whatsappAndInstagram: "WhatsApp és Instagram",
+    whatsappAndInstagram: "WhatsApp és Instagram (hamarosan)",
     dedicatedSupport: "Dedikált támogatás",
     credits1000: "1000 kredit havonta",
     emailChannel: "E-mail-csatorna",
@@ -116,6 +116,7 @@ const copy: PricingCopy = {
     cancel: "A csomagod a kifizetett időszak végéig aktív marad.",
   },
   comparisonValues: {
+    comingSoon: "Hamarosan",
     trial7Days: "1000 kredit 7 napra",
     allCore: "Minden alapügynök",
     unlimited: "Korlátlan",

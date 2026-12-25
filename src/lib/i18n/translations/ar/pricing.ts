@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 وكلاء من اختيارك",
     webChatAndEmail: "دردشة الموقع والبريد الإلكتروني",
     allAgents: "جميع الوكلاء",
-    whatsappAndInstagram: "WhatsApp وInstagram",
+    whatsappAndInstagram: "WhatsApp وInstagram (قريباً)",
     dedicatedSupport: "دعم مخصص",
     credits1000: "1,000 رصيد شهرياً",
     emailChannel: "قناة البريد الإلكتروني",
@@ -116,6 +116,7 @@ const copy: PricingCopy = {
     cancel: "تبقى خطتك نشطة حتى نهاية الفترة المدفوعة.",
   },
   comparisonValues: {
+    comingSoon: "قريباً",
     trial7Days: "1,000 رصيد على مدى 7 أيام",
     allCore: "جميع الوكلاء الأساسيين",
     unlimited: "غير محدود",

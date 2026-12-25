@@ -45,7 +45,7 @@ const copy: PricingCopy = {
     agents3: "自选 3 个智能体",
     webChatAndEmail: "网站聊天和电子邮件",
     allAgents: "所有智能体",
-    whatsappAndInstagram: "WhatsApp 和 Instagram",
+    whatsappAndInstagram: "WhatsApp 和 Instagram (即将推出)",
     dedicatedSupport: "专属支持",
     credits1000: "每月 1,000 积分",
     emailChannel: "电子邮件渠道",
@@ -113,6 +113,7 @@ const copy: PricingCopy = {
     cancel: "你的套餐在已付费周期结束前保持有效。",
   },
   comparisonValues: {
+    comingSoon: "即将推出",
     trial7Days: "7 天内 1,000 积分",
     allCore: "所有核心智能体",
     unlimited: "无限",

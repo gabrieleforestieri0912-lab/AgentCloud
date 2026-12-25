@@ -48,7 +48,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Yhdistä työkalusi",
-        desc: "Gmail, Calendar, WhatsApp, Shopify ja muut työkalut yhdistyvät turvallisesti kahdella napsautuksella. Ei kopioitavia avaimia eikä hankalia asetuksia.",
+        desc: "Gmail, Calendar, Slack, Shopify ja muut työkalut yhdistyvät turvallisesti kahdella napsautuksella. Ei kopioitavia avaimia eikä hankalia asetuksia.",
       },
       {
         title: "Agentti tekee työt puolestasi",

@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Csatlakoztasd a forrásaidat",
-        text: "Webes űrlapok, csevegés, WhatsApp, e-mail és Google Forms: minden csatornát figyelünk, ahol érdeklődő érkezhet.",
+        text: "Webes űrlapok, csevegés, WhatsApp (hamarosan), e-mail és Google Forms: minden csatornát figyelünk, ahol érdeklődő érkezhet.",
       },
       {
         title: "Határozd meg, ki számít érdeklődőnek",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "Ügynökök ehhez a megoldáshoz",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "Működik a webhelyemmel?",
-        a: "Igen, ha a kapcsolatok csatlakoztatható csatornán érkeznek: e-mailes vagy külső űrlap, csevegés, WhatsApp vagy közösségi média. Nem vagy biztos benne? Egy hívásban együtt megnézzük.",
+        a: "Igen, ha a kapcsolatok csatlakoztatható csatornán érkeznek: e-mailes vagy külső űrlap, csevegés, WhatsApp (hamarosan) vagy közösségi média. Nem vagy biztos benne? Egy hívásban együtt megnézzük.",
       },
       {
         q: "Megfelel az adatkezelés a GDPR-nak?",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Csatlakoztasd a csatornákat",
-        text: "A webes csevegés, az e-mail és a WhatsApp egyetlen sorba fut be: az ügyfél ott kérdez, ahol neki kényelmes.",
+        text: "A webes csevegés, az e-mail és a WhatsApp (hamarosan) egyetlen sorba fut be: az ügyfél ott kérdez, ahol neki kényelmes.",
       },
       {
         title: "Add meg az ügynököknek a forrásaidat",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Az eszközeidhez csatlakozik",
     integrationsText:
       "A válaszok az áruházad adataiból születnek, és oda érkeznek, ahol az ügyfeleid már most is írnak, a csapatod pedig a belső csatornákon értesül mindenről.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "Ügynökök ehhez a megoldáshoz",
     agentsText:
       "A support-agent a kérdéseket, az order-shipping-manager a rendeléseket kezeli: együtt a sor nagy részét elintézik.",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Az eszközeidhez csatlakozik",
     integrationsText:
       "A kapcsolatok az ügyfélszerző csatornáidról érkeznek, a prioritások pedig a CRM-be és az értékesítők csatornáira jutnak.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "Ügynökök ehhez a megoldáshoz",
     agentsText:
       "A crm-agent az adatlapokért és az értesítésekért, a lead-capture a gyűjtésért felel: ez a páros célba viszi az érdeklődőket.",

@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Połącz źródła",
-        text: "Formularze na stronie, czat, WhatsApp, e-mail i Google Forms: każdy kanał, którym przychodzą kontakty, jest stale monitorowany.",
+        text: "Formularze na stronie, czat, WhatsApp (wkrótce), e-mail i Google Forms: każdy kanał, którym przychodzą kontakty, jest stale monitorowany.",
       },
       {
         title: "Określ, co jest leadem",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "Agenci do tego rozwiązania",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "Czy to działa z moją stroną?",
-        a: "Tak, o ile kontakty przychodzą kanałem, który da się połączyć: formularzem e-mailowym lub zewnętrznym, czatem, przez WhatsApp albo media społecznościowe. Nie masz pewności? Sprawdzimy to razem podczas rozmowy.",
+        a: "Tak, o ile kontakty przychodzą kanałem, który da się połączyć: formularzem e-mailowym lub zewnętrznym, czatem, przez WhatsApp (wkrótce) albo media społecznościowe. Nie masz pewności? Sprawdzimy to razem podczas rozmowy.",
       },
       {
         q: "Czy dane są przetwarzane zgodnie z GDPR?",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Połącz kanały",
-        text: "Czat na stronie, e-mail i WhatsApp tworzą jedną kolejkę: klient pisze tam, gdzie mu wygodnie, a Ty masz wszystko w jednym miejscu.",
+        text: "Czat na stronie, e-mail i WhatsApp (wkrótce) tworzą jedną kolejkę: klient pisze tam, gdzie mu wygodnie, a Ty masz wszystko w jednym miejscu.",
       },
       {
         title: "Przekaż agentom swoje materiały",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Łączy się z Twoimi narzędziami",
     integrationsText:
       "Odpowiedzi powstają na podstawie danych sklepu i trafiają tam, gdzie klienci już piszą, a zespół jest na bieżąco dzięki wewnętrznym kanałom.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "Agenci do tego rozwiązania",
     agentsText:
       "support-agent do pytań, order-shipping-manager do zamówień: razem rozładowują większość kolejki.",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Łączy się z Twoimi narzędziami",
     integrationsText:
       "Kontakty napływają z kanałów pozyskiwania, a priorytety trafiają do CRM i kanałów zespołu sprzedaży.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "Agenci do tego rozwiązania",
     agentsText:
       "crm-agent do kart i powiadomień, lead-capture do zbierania: duet, który doprowadza kontakty do celu.",

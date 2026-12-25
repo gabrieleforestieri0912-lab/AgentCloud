@@ -203,7 +203,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Collega le fonti",
-          text: "Moduli, chat del sito, WhatsApp, email e moduli Google: ogni canale dove entrano contatti diventa una fonte che gli agenti monitorano.",
+          text: "Moduli, chat del sito, WhatsApp (in arrivo), email e moduli Google: ogni canale dove entrano contatti diventa una fonte che gli agenti monitorano.",
         },
         {
           title: "Definisci cosa è un lead",
@@ -254,7 +254,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         "HubSpot",
         "Gmail",
         "Slack",
-        "WhatsApp",
       ],
       agentsTitle: "Agenti per questa soluzione",
       agentsText:
@@ -267,7 +266,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         },
         {
           q: "Funziona con il mio sito?",
-          a: "Sì, purché i contatti passino per un canale collegabile: modulo email, form di terzi, chat, WhatsApp o social. Se hai dubbi, verifichiamo insieme in una call.",
+          a: "Sì, purché i contatti passino per un canale collegabile: modulo email, form di terzi, chat, WhatsApp (in arrivo) o social. Se hai dubbi, verifichiamo insieme in una call.",
         },
         {
           q: "I contatti sono conformi al GDPR?",
@@ -305,7 +304,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Collega i canali",
-          text: "Chat del sito, email e WhatsApp diventano un'unica coda: ogni domanda entra da dove il cliente la scrive.",
+          text: "Chat del sito, email e WhatsApp (in arrivo) diventano un'unica coda: ogni domanda entra da dove il cliente la scrive.",
         },
         {
           title: "Dai agli agenti le tue risorse",
@@ -350,7 +349,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Si collega ai tuoi strumenti",
       integrationsText:
         "Le risposte nascono dai dati del negozio e arrivano dove i tuoi clienti già scrivono, con il team informato sui canali interni.",
-      integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+      integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
       agentsTitle: "Agenti per questa soluzione",
       agentsText:
         "support-agent per le domande, order-shipping-manager per gli ordini: insieme chiudono la maggior parte della coda.",
@@ -445,7 +444,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Si collega ai tuoi strumenti",
       integrationsText:
         "I contatti arrivano dai canali di acquisizione e la priorità esce verso il CRM e i canali del team vendite.",
-      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
       agentsTitle: "Agenti per questa soluzione",
       agentsText:
         "crm-agent per la scheda e le notifiche, lead-capture per la raccolta: la coppia che porta i contatti a buon fine.",
@@ -599,7 +598,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Connect your sources",
-          text: "Site forms, chat, WhatsApp, email and Google Forms: every channel where contacts enter becomes a monitored source.",
+          text: "Site forms, chat, WhatsApp (coming soon), email and Google Forms: every channel where contacts enter becomes a monitored source.",
         },
         {
           title: "Define what counts as a lead",
@@ -650,7 +649,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         "HubSpot",
         "Gmail",
         "Slack",
-        "WhatsApp",
       ],
       agentsTitle: "Agents for this solution",
       agentsText:
@@ -663,7 +661,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         },
         {
           q: "Does it work with my website?",
-          a: "Yes, as long as contacts come through a connectable channel: email form, third-party form, chat, WhatsApp or social. Unsure? We'll check together on a call.",
+          a: "Yes, as long as contacts come through a connectable channel: email form, third-party form, chat, WhatsApp (coming soon) or social. Unsure? We'll check together on a call.",
         },
         {
           q: "Is the data GDPR compliant?",
@@ -701,7 +699,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Connect the channels",
-          text: "Site chat, email and WhatsApp become a single queue: every question enters where the customer writes it.",
+          text: "Site chat, email and WhatsApp (coming soon) become a single queue: every question enters where the customer writes it.",
         },
         {
           title: "Give agents your resources",
@@ -746,7 +744,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Connects to your tools",
       integrationsText:
         "Answers come from your store's data and land where your customers already write, keeping the team informed on internal channels.",
-      integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+      integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
       agentsTitle: "Agents for this solution",
       agentsText:
         "support-agent for questions, order-shipping-manager for orders: together they clear most of the queue.",
@@ -841,7 +839,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Connects to your tools",
       integrationsText:
         "Contacts come from your acquisition channels and priorities flow out to the CRM and your sales team's channels.",
-      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
       agentsTitle: "Agents for this solution",
       agentsText:
         "crm-agent for cards and notifications, lead-capture for collection: the pair that brings contacts home.",
@@ -995,7 +993,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Conecta las fuentes",
-          text: "Formularios, chat del sitio, WhatsApp, email y formularios Google: cada canal por donde entran contactos pasa a ser una fuente monitorizada.",
+          text: "Formularios, chat del sitio, WhatsApp (próximamente), email y formularios Google: cada canal por donde entran contactos pasa a ser una fuente monitorizada.",
         },
         {
           title: "Define qué es un lead",
@@ -1046,7 +1044,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         "HubSpot",
         "Gmail",
         "Slack",
-        "WhatsApp",
       ],
       agentsTitle: "Agentes para esta solución",
       agentsText:
@@ -1059,7 +1056,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         },
         {
           q: "¿Funciona con mi sitio web?",
-          a: "Sí, siempre que los contactos lleguen por un canal conectable: formulario de email, formulario de terceros, chat, WhatsApp o redes. Si tienes dudas, lo revisamos en una llamada.",
+          a: "Sí, siempre que los contactos lleguen por un canal conectable: formulario de email, formulario de terceros, chat, WhatsApp (próximamente) o redes. Si tienes dudas, lo revisamos en una llamada.",
         },
         {
           q: "¿Los datos cumplen el RGPD?",
@@ -1097,7 +1094,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Conecta los canales",
-          text: "Chat del sitio, email y WhatsApp se convierten en una sola cola: cada pregunta entra por donde el cliente la escribe.",
+          text: "Chat del sitio, email y WhatsApp (próximamente) se convierten en una sola cola: cada pregunta entra por donde el cliente la escribe.",
         },
         {
           title: "Dale a los agentes tus recursos",
@@ -1142,7 +1139,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Se conecta con tus herramientas",
       integrationsText:
         "Las respuestas nacen de los datos de la tienda y llegan donde tus clientes ya escriben, manteniendo al equipo informado en los canales internos.",
-      integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+      integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
       agentsTitle: "Agentes para esta solución",
       agentsText:
         "support-agent para las preguntas, order-shipping-manager para los pedidos: juntos vacían la mayor parte de la cola.",
@@ -1237,7 +1234,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Se conecta con tus herramientas",
       integrationsText:
         "Los contactos llegan desde tus canales de adquisición y las prioridades salen hacia el CRM y los canales del equipo de ventas.",
-      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
       agentsTitle: "Agentes para esta solución",
       agentsText:
         "crm-agent para la ficha y los avisos, lead-capture para la recogida: la pareja que lleva los contactos a buen puerto.",
@@ -1391,7 +1388,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Quellen verbinden",
-          text: "Website-Formulare, Chat, WhatsApp, E-Mail und Google Forms: jeder Kanal, über den Kontakte reinkommen, wird zur überwachten Quelle.",
+          text: "Website-Formulare, Chat, WhatsApp (demnächst), E-Mail und Google Forms: jeder Kanal, über den Kontakte reinkommen, wird zur überwachten Quelle.",
         },
         {
           title: "Definiere, was ein Lead ist",
@@ -1442,7 +1439,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         "HubSpot",
         "Gmail",
         "Slack",
-        "WhatsApp",
       ],
       agentsTitle: "Agenten für diese Lösung",
       agentsText:
@@ -1455,7 +1451,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         },
         {
           q: "Funktioniert es mit meiner Website?",
-          a: "Ja, sofern Kontakte über einen anschließbaren Kanal kommen: E-Mail-Formular, Drittanbieter-Formular, Chat, WhatsApp oder Social Media. Im Zweifel prüfen wir es gemeinsam im Call.",
+          a: "Ja, sofern Kontakte über einen anschließbaren Kanal kommen: E-Mail-Formular, Drittanbieter-Formular, Chat, WhatsApp (demnächst) oder Social Media. Im Zweifel prüfen wir es gemeinsam im Call.",
         },
         {
           q: "Sind die DSGVO-konform?",
@@ -1493,7 +1489,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Kanäle verbinden",
-          text: "Website-Chat, E-Mail und WhatsApp werden zu einer einzigen Warteschlange: jede Frage kommt dort an, wo der Kunde sie schreibt.",
+          text: "Website-Chat, E-Mail und WhatsApp (demnächst) werden zu einer einzigen Warteschlange: jede Frage kommt dort an, wo der Kunde sie schreibt.",
         },
         {
           title: "Gib den Agenten deine Ressourcen",
@@ -1538,7 +1534,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Verbindet sich mit deinen Tools",
       integrationsText:
         "Antworten entstehen aus den Daten des Shops und landen dort, wo deine Kunden ohnehin schreiben; das Team bleibt über interne Kanäle informiert.",
-      integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+      integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
       agentsTitle: "Agenten für diese Lösung",
       agentsText:
         "support-agent für Fragen, order-shipping-manager für Bestellungen: zusammen räumen sie den größten Teil der Warteschlange ab.",
@@ -1633,7 +1629,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Verbindet sich mit deinen Tools",
       integrationsText:
         "Kontakte kommen aus deinen Akquisekanälen, Prioritäten gehen in CRM und die Kanäle deines Vertriebsteams.",
-      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
       agentsTitle: "Agenten für diese Lösung",
       agentsText:
         "crm-agent für Karte und Benachrichtigungen, lead-capture für das Sammeln: das Paar, das Kontakte heimbringt.",
@@ -1787,7 +1783,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Connectez vos sources",
-          text: "Formulaires du site, chat, WhatsApp, e-mail et Google Forms : chaque canal où entrent des contacts devient une source suivie.",
+          text: "Formulaires du site, chat, WhatsApp (bientôt disponible), e-mail et Google Forms : chaque canal où entrent des contacts devient une source suivie.",
         },
         {
           title: "Définissez ce qu'est un lead",
@@ -1838,7 +1834,6 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         "HubSpot",
         "Gmail",
         "Slack",
-        "WhatsApp",
       ],
       agentsTitle: "Agents pour cette solution",
       agentsText:
@@ -1851,7 +1846,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
         },
         {
           q: "Est-ce compatible avec mon site ?",
-          a: "Oui, à condition que les contacts passent par un canal connectable : formulaire e-mail, formulaire tiers, chat, WhatsApp ou réseaux. En cas de doute, nous vérifions ensemble en appel.",
+          a: "Oui, à condition que les contacts passent par un canal connectable : formulaire e-mail, formulaire tiers, chat, WhatsApp (bientôt disponible) ou réseaux. En cas de doute, nous vérifions ensemble en appel.",
         },
         {
           q: "Les données sont-elles conformes au RGPD ?",
@@ -1889,7 +1884,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       steps: [
         {
           title: "Connectez les canaux",
-          text: "Chat du site, e-mail et WhatsApp deviennent une file unique : chaque question entre là où le client l'écrit.",
+          text: "Chat du site, e-mail et WhatsApp (bientôt disponible) deviennent une file unique : chaque question entre là où le client l'écrit.",
         },
         {
           title: "Donnez vos ressources aux agents",
@@ -1934,7 +1929,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Se connecte à vos outils",
       integrationsText:
         "Les réponses naissent des données de la boutique et arrivent là où vos clients écrivent déjà, en gardant l'équipe informée sur les canaux internes.",
-      integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+      integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
       agentsTitle: "Agents pour cette solution",
       agentsText:
         "support-agent pour les questions, order-shipping-manager pour les commandes : ensemble ils vident l'essentiel de la file.",
@@ -2029,7 +2024,7 @@ export const SOLUTIONS: Record<Locale, Record<SolutionSlug, SolutionCopy>> =
       integrationsTitle: "Se connecte à vos outils",
       integrationsText:
         "Les contacts viennent de vos canaux d'acquisition et les priorités partent vers le CRM et les canaux de l'équipe commerciale.",
-      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+      integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
       agentsTitle: "Agents pour cette solution",
       agentsText:
         "crm-agent pour la fiche et les notifications, lead-capture pour la collecte : le duo qui mène les contacts à bon port.",

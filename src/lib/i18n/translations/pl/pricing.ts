@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 wybranych agentów",
     webChatAndEmail: "Czat na stronie i e-mail",
     allAgents: "Wszyscy agenci",
-    whatsappAndInstagram: "WhatsApp i Instagram",
+    whatsappAndInstagram: "WhatsApp i Instagram (wkrótce)",
     dedicatedSupport: "Dedykowane wsparcie",
     credits1000: "1000 kredytów miesięcznie",
     emailChannel: "Kanał e-mail",
@@ -116,6 +116,7 @@ const copy: PricingCopy = {
     cancel: "Plan pozostaje aktywny do końca opłaconego okresu.",
   },
   comparisonValues: {
+    comingSoon: "Wkrótce",
     trial7Days: "1000 kredytów na 7 dni",
     allCore: "Wszyscy główni agenci",
     unlimited: "Bez limitu",

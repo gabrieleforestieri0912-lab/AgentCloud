@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "اربط مصادرك",
-        text: "نماذج الموقع والدردشة وWhatsApp والبريد وGoogle Forms: كل قناة تصل منها جهات الاتصال تصبح مصدراً تحت المتابعة.",
+        text: "نماذج الموقع والدردشة وWhatsApp (قريباً) والبريد وGoogle Forms: كل قناة تصل منها جهات الاتصال تصبح مصدراً تحت المتابعة.",
       },
       {
         title: "حدد من هو العميل المحتمل",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "وكلاء هذا الحل",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "هل يعمل مع موقعي؟",
-        a: "نعم، ما دامت جهات الاتصال تصل عبر قناة قابلة للربط: نموذج بريد أو نموذج خارجي أو دردشة أو WhatsApp أو شبكات التواصل. لست متأكداً؟ نتحقق معاً في مكالمة.",
+        a: "نعم، ما دامت جهات الاتصال تصل عبر قناة قابلة للربط: نموذج بريد أو نموذج خارجي أو دردشة أو WhatsApp (قريباً) أو شبكات التواصل. لست متأكداً؟ نتحقق معاً في مكالمة.",
       },
       {
         q: "هل تتوافق معالجة البيانات مع GDPR؟",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "اربط القنوات",
-        text: "تصبح دردشة الموقع والبريد وWhatsApp قائمة انتظار واحدة: يصلك كل سؤال من حيث كتبه العميل.",
+        text: "تصبح دردشة الموقع والبريد وWhatsApp (قريباً) قائمة انتظار واحدة: يصلك كل سؤال من حيث كتبه العميل.",
       },
       {
         title: "زوّد الوكلاء بمواردك",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "يتصل بأدواتك",
     integrationsText:
       "تأتي الإجابات من بيانات متجرك وتصل إلى حيث يراسلك عملاؤك أصلاً، ويبقى الفريق على اطلاع عبر القنوات الداخلية.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "وكلاء هذا الحل",
     agentsText:
       "يتولى support-agent الأسئلة، ويتولى order-shipping-manager الطلبات: معاً ينجزان معظم قائمة الانتظار.",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "يتصل بأدواتك",
     integrationsText:
       "تأتي جهات الاتصال من قنوات الاكتساب لديك، وتصل الأولويات إلى CRM وقنوات فريق المبيعات.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "وكلاء هذا الحل",
     agentsText:
       "crm-agent للبطاقات والإشعارات، وlead-capture للجمع: ثنائي يقود جهات الاتصال إلى إتمام الصفقة.",

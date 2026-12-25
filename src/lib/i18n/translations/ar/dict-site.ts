@@ -48,7 +48,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "اربط أدواتك",
-        desc: "يتصل Gmail وCalendar وWhatsApp وShopify وبقية الأدوات بنقرتين وبوصول آمن. لا مفاتيح تنسخها ولا إعدادات معقدة.",
+        desc: "يتصل Gmail وCalendar وSlack وShopify وبقية الأدوات بنقرتين وبوصول آمن. لا مفاتيح تنسخها ولا إعدادات معقدة.",
       },
       {
         title: "الوكيل يعمل من أجلك",

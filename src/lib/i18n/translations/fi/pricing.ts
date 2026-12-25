@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 valitsemaasi agenttia",
     webChatAndEmail: "Verkkosivuston chat ja sähköposti",
     allAgents: "Kaikki agentit",
-    whatsappAndInstagram: "WhatsApp ja Instagram",
+    whatsappAndInstagram: "WhatsApp ja Instagram (tulossa pian)",
     dedicatedSupport: "Oma tukihenkilö",
     credits1000: "1 000 krediittiä kuukaudessa",
     emailChannel: "Sähköpostikanava",
@@ -115,6 +115,7 @@ const copy: PricingCopy = {
     cancel: "Pakettisi pysyy aktiivisena maksetun kauden loppuun.",
   },
   comparisonValues: {
+    comingSoon: "Tulossa pian",
     trial7Days: "1 000 krediittiä 7 päivän aikana",
     allCore: "Kaikki ydinagentit",
     unlimited: "Rajattomasti",

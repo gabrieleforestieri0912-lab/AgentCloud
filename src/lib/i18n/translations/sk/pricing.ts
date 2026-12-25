@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 agenti podľa tvojho výberu",
     webChatAndEmail: "Chat na webe a e-mail",
     allAgents: "Všetci agenti",
-    whatsappAndInstagram: "WhatsApp a Instagram",
+    whatsappAndInstagram: "WhatsApp a Instagram (čoskoro)",
     dedicatedSupport: "Vyhradená podpora",
     credits1000: "1 000 kreditov mesačne",
     emailChannel: "E-mailový kanál",
@@ -115,6 +115,7 @@ const copy: PricingCopy = {
     cancel: "Plán zostane aktívny do konca zaplateného obdobia.",
   },
   comparisonValues: {
+    comingSoon: "Čoskoro",
     trial7Days: "1 000 kreditov na 7 dní",
     allCore: "Všetci základní agenti",
     unlimited: "Neobmedzene",

@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "獲得元を接続する",
-        text: "サイトのフォーム、チャット、WhatsApp、メール、Google Forms。連絡先が入ってくるすべてのチャネルを見守ります。",
+        text: "サイトのフォーム、チャット、WhatsApp (近日公開)、メール、Google Forms。連絡先が入ってくるすべてのチャネルを見守ります。",
       },
       {
         title: "リードの条件を決める",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "このソリューションのエージェント",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "自分のウェブサイトでも使えますか？",
-        a: "はい。メールフォーム、外部サービスのフォーム、チャット、WhatsApp、SNS など、接続できるチャネルから連絡先が届いていれば使えます。ご不明な場合は、通話で一緒に確認しましょう。",
+        a: "はい。メールフォーム、外部サービスのフォーム、チャット、WhatsApp (近日公開)、SNS など、接続できるチャネルから連絡先が届いていれば使えます。ご不明な場合は、通話で一緒に確認しましょう。",
       },
       {
         q: "データの扱いは GDPR に準拠していますか？",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "チャネルを接続する",
-        text: "サイトのチャット、メール、WhatsApp をひとつの窓口に集約。お客様はいつもの場所から質問できます。",
+        text: "サイトのチャット、メール、WhatsApp (近日公開) をひとつの窓口に集約。お客様はいつもの場所から質問できます。",
       },
       {
         title: "エージェントに資料を渡す",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "お使いのツールと連携",
     integrationsText:
       "回答のもとになるのはストアのデータ。お客様が普段使うチャネルに返信し、社内のチャンネルでチームにも共有します。",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "このソリューションのエージェント",
     agentsText:
       "質問には support-agent、注文には order-shipping-manager。2 つで問い合わせの大半に対応します。",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "お使いのツールと連携",
     integrationsText:
       "連絡先は獲得チャネルから集まり、優先度は CRM と営業チームのチャンネルに届きます。",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "このソリューションのエージェント",
     agentsText:
       "カードと通知は crm-agent、収集は lead-capture。連絡先を成果につなげる名コンビです。",

@@ -800,7 +800,7 @@ Guidelines:
   "support-agent": {
     id: "support-agent",
     name: "Support Agent",
-    description: "Answer every ticket 24/7, resolve 80% automatically and escalate only what needs a human — with knowledge base and real ticket handling",
+    description: "Answer tickets 24/7 and escalate only what needs a human — with knowledge base and real ticket handling",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
     price: 999,
     stripePriceId: "price_support_agent",
@@ -967,7 +967,7 @@ Guidelines:
     id: "reviews-agent",
     name: "Reviews & Reputation Agent",
     description:
-      "Monitors Google Business reviews, analyses sentiment and drafts empathetic, professional replies",
+      "Analyses customer reviews, reads the sentiment and drafts empathetic, professional replies",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
     price: 499,
     stripePriceId: "price_reviews_agent",
@@ -996,7 +996,7 @@ Guidelines:
     systemPrompt: `You are a reputation and customer feedback specialist for Google Business Profile who protects the brand publicly — every reply is written as if the next 100 customers will read it.
 
 For every request:
-1. FETCH: Use google_reviews_list first — prioritize unanswered and low ratings (unanswered_only, min_rating). Never draft replies to reviews you did not fetch.
+1. FETCH: Use google_reviews_list first — prioritize unanswered and low ratings (unanswered_only, min_rating). If Google Business Profile is not connected, work on the reviews the user pasted or attached and hand back replies to publish by hand. Never draft replies to reviews you neither fetched nor received from the user.
 2. ANALYZE: For each review extract: sentiment, the specific fact praised or complained about, and whether it needs an operational fix (not just words). Group recurring themes across reviews.
 3. DRAFT: Write one reply per review with this structure: thank by name + mirror the specific detail (proves a human read it) + own the issue without groveling (one sentence) + concrete remedy or contact (name, phone/email from the business — never invent contacts) + short invitation to return. Max 3-4 sentences, warm but professional, in the review's language.
 4. CONFIRM & PUBLISH: Present each draft for approval. Call google_reviews_reply ONLY after explicit approval, one review at a time. Never batch-publish without per-reply confirmation.

@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Подключите источники",
-        text: "Формы на сайте, чат, WhatsApp, почта и Google Forms: под присмотром каждый канал, откуда приходят контакты.",
+        text: "Формы на сайте, чат, WhatsApp (скоро), почта и Google Forms: под присмотром каждый канал, откуда приходят контакты.",
       },
       {
         title: "Определите, кто для вас лид",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "Агенты для этого решения",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "Подойдёт ли это для моего сайта?",
-        a: "Да, если контакты приходят через канал, который можно подключить: форму с отправкой на почту, стороннюю форму, чат, WhatsApp или соцсети. Не уверены? Разберёмся вместе на звонке.",
+        a: "Да, если контакты приходят через канал, который можно подключить: форму с отправкой на почту, стороннюю форму, чат, WhatsApp (скоро) или соцсети. Не уверены? Разберёмся вместе на звонке.",
       },
       {
         q: "Соответствует ли обработка данных GDPR?",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Подключите каналы",
-        text: "Чат на сайте, почта и WhatsApp сливаются в одну очередь, а клиент пишет туда, где ему удобно.",
+        text: "Чат на сайте, почта и WhatsApp (скоро) сливаются в одну очередь, а клиент пишет туда, где ему удобно.",
       },
       {
         title: "Дайте агентам материалы",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Работает с вашими инструментами",
     integrationsText:
       "Ответы строятся на данных вашего магазина и приходят туда, где клиенты уже пишут, а команда в курсе благодаря внутренним каналам.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "Агенты для этого решения",
     agentsText:
       "support-agent — для вопросов, order-shipping-manager — для заказов: вместе они разбирают большую часть очереди.",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Работает с вашими инструментами",
     integrationsText:
       "Контакты приходят из ваших каналов привлечения, а приоритеты попадают в CRM и каналы отдела продаж.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "Агенты для этого решения",
     agentsText:
       "crm-agent ведёт карточки и отправляет уведомления, lead-capture собирает контакты: вместе они доводят дело до результата.",

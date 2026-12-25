@@ -117,7 +117,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Conectează-ți sursele",
-        text: "Formulare de pe site, chat, WhatsApp, e-mail și Google Forms: fiecare canal prin care îți vin contacte devine o sursă monitorizată.",
+        text: "Formulare de pe site, chat, WhatsApp (în curând), e-mail și Google Forms: fiecare canal prin care îți vin contacte devine o sursă monitorizată.",
       },
       {
         title: "Stabilește ce înseamnă un lead",
@@ -162,7 +162,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Se conectează la instrumentele tale",
     integrationsText:
       "Contactele intră din formularele tale și ajung în CRM, în foile de calcul și pe canalele pe care echipa ta le folosește zi de zi.",
-    integrations: ["Google Forms", "Google Sheets", "HubSpot", "Gmail", "Slack", "WhatsApp"],
+    integrations: ["Google Forms", "Google Sheets", "HubSpot", "Gmail", "Slack"],
     agentsTitle: "Agenți pentru această soluție",
     agentsText:
       "lead-capture adună, crm-agent organizează și anunță: împreună acoperă tot parcursul.",
@@ -174,7 +174,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "Funcționează cu site-ul meu?",
-        a: "Da, atât timp cât contactele vin printr-un canal care se poate conecta: formular pe e-mail, formular extern, chat, WhatsApp sau rețele sociale. Nu ești sigur? Verificăm împreună, într-un apel.",
+        a: "Da, atât timp cât contactele vin printr-un canal care se poate conecta: formular pe e-mail, formular extern, chat, WhatsApp (în curând) sau rețele sociale. Nu ești sigur? Verificăm împreună, într-un apel.",
       },
       {
         q: "Datele respectă GDPR?",
@@ -212,7 +212,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Conectează canalele",
-        text: "Chatul de pe site, e-mailul și WhatsApp devin o singură coadă: clientul scrie unde îi e la îndemână, iar întrebarea ajunge la tine.",
+        text: "Chatul de pe site, e-mailul și WhatsApp (în curând) devin o singură coadă: clientul scrie unde îi e la îndemână, iar întrebarea ajunge la tine.",
       },
       {
         title: "Dă-le agenților materialele tale",
@@ -257,7 +257,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Se conectează la instrumentele tale",
     integrationsText:
       "Răspunsurile pornesc de la datele magazinului și ajung acolo unde clienții tăi scriu deja, iar echipa rămâne la curent pe canalele interne.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "Agenți pentru această soluție",
     agentsText:
       "support-agent pentru întrebări, order-shipping-manager pentru comenzi: împreună rezolvă cea mai mare parte din coadă.",
@@ -352,7 +352,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Se conectează la instrumentele tale",
     integrationsText:
       "Contactele vin din canalele tale de achiziție, iar prioritățile ajung în CRM și pe canalele echipei de vânzări.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "Agenți pentru această soluție",
     agentsText:
       "crm-agent pentru fișe și notificări, lead-capture pentru colectare: perechea care nu lasă contactele să se piardă.",

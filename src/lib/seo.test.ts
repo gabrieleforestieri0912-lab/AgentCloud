@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { GET as llms } from "@/app/llms.txt/route";
 import sitemap from "@/app/sitemap";
 import { GUIDE_SLUGS, getGuide } from "@/content/guides";
-import { getAgentBySlug } from "@/lib/agents";
+import { AVAILABLE_AGENTS, getAgentBySlug } from "@/lib/agents";
 import { SKILL_PLUGINS } from "@/lib/skills/catalog";
 import { getSkillLocalization } from "@/lib/i18n/skillCatalog";
 import { URL_LOCALES, pathLocales } from "@/lib/i18n/locale-paths";
-import { INTEGRATIONS } from "@/lib/integrations";
+import { COMPARISON } from "@/lib/pricing";
+import { INTEGRATIONS, isIntegrationAvailable } from "@/lib/integrations";
 import { clipDescription, pageSeo } from "./seo";
 
 describe("SEO", () => {
@@ -43,6 +44,18 @@ describe("SEO", () => {
       const translated = URL_LOCALES.every((l) => l === "it" || getSkillLocalization(slug, l));
       for (const path of [`/plugins/${slug}`, ...skills.map((s) => `/skills/${s.slug}`)])
         expect(pathLocales(path).length > 0, path).toBe(translated);
+    }
+  });
+
+  it("gli agenti in vendita citano solo strumenti collegabili oggi", () => {
+    for (const { slug, integrations } of AVAILABLE_AGENTS)
+      expect(integrations.filter((i) => !isIntegrationAvailable(i)), slug).toEqual([]);
+  });
+
+  it("i prezzi segnano in arrivo i canali non ancora attivi", () => {
+    for (const id of ["WhatsApp", "Instagram"]) {
+      const row = COMPARISON.find((r) => r.id === id.toLowerCase());
+      expect(row?.values.pro === "comingSoon", id).toBe(!isIntegrationAvailable(id));
     }
   });
 

@@ -276,7 +276,7 @@ howItWorks: {
       },
       {
         title: "Conecta tus herramientas",
-        desc: "Gmail, Calendar, WhatsApp, Shopify y las demás herramientas se conectan en 2 clics con acceso seguro. Sin claves que copiar ni configuraciones complicadas.",
+        desc: "Gmail, Calendar, Slack, Shopify y las demás herramientas se conectan en 2 clics con acceso seguro. Sin claves que copiar ni configuraciones complicadas.",
       },
       {
         title: "El agente trabaja por ti",

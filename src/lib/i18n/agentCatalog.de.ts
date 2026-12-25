@@ -61,7 +61,7 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     description:
       "Schreibt strukturierte, keyword-optimierte Artikel, die wirklich ranken.",
     longDescription:
-      "Der SEO-Content-Agent recherchiert Themen, analysiert, wofür sich Wettbewerber positionieren, und produziert vollständige, für Keywords optimierte Artikel. Er plant die H1/H2-Struktur, bindet Ziel-Keywords natürlich ein und ergänzt automatisch Meta-Beschreibungen und interne Links. Verbunden mit Ahrefs, Google Search Console, WordPress und Notion hilft er dem Content-Team, mehr zu veröffentlichen, schneller zu ranken und besser zu konvertieren – mit jedem Beitrag, der auf eine echte Suchabsicht ausgerichtet ist.",
+      "Der SEO-Content-Agent recherchiert Themen, analysiert, wofür sich Wettbewerber positionieren, und produziert vollständige, für Keywords optimierte Artikel. Er plant die H1/H2-Struktur, bindet Ziel-Keywords natürlich ein und ergänzt automatisch Meta-Beschreibungen und interne Links. Verbunden mit Google Analytics, Google Docs und Notion hilft er dem Content-Team, mehr zu veröffentlichen, schneller zu ranken und besser zu konvertieren – mit jedem Beitrag, der auf eine echte Suchabsicht ausgerichtet ist.",
     industry: "Content-Marketing-Teams",
     tasks: [
       "Keyword-Recherche",
@@ -105,7 +105,7 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     description:
       "Findet freie Zeiten, bucht Meetings und versendet die Einladungen automatisch.",
     longDescription:
-      "Der Terminbuchungs-Agent übernimmt die Planung von Anfang bis Ende. Er sucht die Verfügbarkeit in den Kalendern der Teilnehmer, schlägt die besten Zeitfenster vor, bucht das Meeting, bestätigt die Teilnehmer und fügt den Video-Link hinzu. Verbunden mit Google Kalender, Outlook, Zoom und Slack beendet er das endlose Hin und Her um „Wann passt es dir?“ – eine echte Zeitersparnis für beratenden Vertrieb, Dienstleistungen und jedes Team, das von gebuchten Calls lebt.",
+      "Der Terminbuchungs-Agent übernimmt die Planung von Anfang bis Ende. Er sucht die Verfügbarkeit in den Kalendern der Teilnehmer, schlägt die besten Zeitfenster vor, bucht das Meeting, bestätigt die Teilnehmer und fügt den Video-Link hinzu. Verbunden mit Google Kalender, Outlook und Slack beendet er das endlose Hin und Her um „Wann passt es dir?“ – eine echte Zeitersparnis für beratenden Vertrieb, Dienstleistungen und jedes Team, das von gebuchten Calls lebt.",
     industry: "Planungs- und Meeting-Teams",
     tasks: [
       "Verfügbarkeit prüfen",
@@ -127,7 +127,7 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     description:
       "Fängt jeden Lead ein, reichert ihn an und benachrichtigt den Vertrieb in Sekunden.",
     longDescription:
-      "Der Lead-Capture-Agent lässt keinen Interessenten entkommen. Er sammelt Daten aus Formularen, Chat und Website, reichert Kontakte mit Firmen- und Kontextinformationen an und alarmiert das Vertriebsteam per Slack mit dem empfohlenen nächsten Schritt. Verbunden mit Slack, HubSpot, Salesforce und Zapier macht er deine Lead-Quellen zu einer immer aktiven Pipeline – so reagiert der Vertrieb sofort und keine eingehende Anfrage bleibt unbeantwortet.",
+      "Der Lead-Capture-Agent lässt keinen Interessenten entkommen. Er sammelt Daten aus Formularen, Chat und Website, reichert Kontakte mit Firmen- und Kontextinformationen an und alarmiert das Vertriebsteam per Slack mit dem empfohlenen nächsten Schritt. Verbunden mit Slack, HubSpot, Google Sheets und Google Forms macht er deine Lead-Quellen zu einer immer aktiven Pipeline – so reagiert der Vertrieb sofort und keine eingehende Anfrage bleibt unbeantwortet.",
     industry: "Vertrieb und Lead-Generierung",
     tasks: [
       "Lead-Erfassung",
@@ -149,7 +149,7 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     description:
       "Beantwortet jeden Ticket rund um die Uhr und eskaliert nur, was einen Menschen braucht.",
     longDescription:
-      "Der Support-Agent löst Kundenanfragen rund um die Uhr. Auf deiner Wissensdatenbank trainiert, beantwortet er Tickets in Sekunden, schreibt präzise Antworten, klassifiziert jedes Problem und eskaliert nur dann an dein Team, wenn der Fall wirklich eine Person braucht. Verbunden mit Zendesk, Intercom, Help Scout und Slack senkt er die Erstantwortzeit und den Ticket-Backlog deutlich – schneller, konstanter Support ohne mehr Personal.",
+      "Der Support-Agent löst Kundenanfragen rund um die Uhr. Auf deiner Wissensdatenbank trainiert, beantwortet er Tickets in Sekunden, schreibt präzise Antworten, klassifiziert jedes Problem und eskaliert nur dann an dein Team, wenn der Fall wirklich eine Person braucht. Verbunden mit Gmail, Shopify und Slack senkt er die Erstantwortzeit und den Ticket-Backlog deutlich – schneller, konstanter Support ohne mehr Personal.",
     industry: "Kundendienst-Teams",
     tasks: [
       "24/7-Antworten",
@@ -171,7 +171,7 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     description:
       "Schreibt Texte, die auf Landingpages, Anzeigen und in E-Mails konvertieren.",
     longDescription:
-      "Der Copywriter-Agent schreibt die Worte, die Besucher in Kunden verwandeln. Er produziert plattformgerechte Texte für Landingpages, Anzeigen, E-Mails und Produkt-UI – mit mehreren Varianten, bereit für A/B-Tests. Integriert mit Webflow, WordPress, Mailchimp und Notion entfällt das Warten auf Freelancer und Briefings: Das Marketing-Team hat markenkonforme Texte in Minuten und die Vielfalt an Varianten, die nötig ist, um die Conversion wirklich zu optimieren.",
+      "Der Copywriter-Agent schreibt die Worte, die Besucher in Kunden verwandeln. Er produziert plattformgerechte Texte für Landingpages, Anzeigen, E-Mails und Produkt-UI – mit mehreren Varianten, bereit für A/B-Tests. Integriert mit Google Docs, Mailchimp und Notion entfällt das Warten auf Freelancer und Briefings: Das Marketing-Team hat markenkonforme Texte in Minuten und die Vielfalt an Varianten, die nötig ist, um die Conversion wirklich zu optimieren.",
     industry: "Marketing- und Produktteams",
     tasks: [
       "Landingpage-Texte",
@@ -193,7 +193,7 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     description:
       "Behalte Rechnungen, Ausgaben und Cashflow im Griff – ohne das Tabellen-Chaos.",
     longDescription:
-      "Der Finance-Manager-Agent hält die Zahlen deines Unternehmens in Ordnung. Er gleicht Einnahmen und Ausgaben ab, erstellt klare Rechnungen und Zahlungserinnerungen zum Freigeben und verwandelt verstreute Daten in einen Cashflow-Briefing in einfacher Sprache: was eingegangen ist, was ausgegangen ist, was fällig wird und was du priorisieren solltest. Er meldet Auffälligkeiten, statt sie zu verstecken, verbindet sich mit Stripe, QuickBooks, Google Sheets und Slack und erfindet nie Zahlen – so haben Gründer und kleine Teams in Minuten einen verlässlichen Finanzüberblick statt Tabellen-Chaos.",
+      "Der Finance-Manager-Agent hält die Zahlen deines Unternehmens in Ordnung. Er gleicht Einnahmen und Ausgaben ab, erstellt klare Rechnungen und Zahlungserinnerungen zum Freigeben und verwandelt verstreute Daten in einen Cashflow-Briefing in einfacher Sprache: was eingegangen ist, was ausgegangen ist, was fällig wird und was du priorisieren solltest. Er meldet Auffälligkeiten, statt sie zu verstecken, verbindet sich mit Google Drive, Excel und Slack und erfindet nie Zahlen – so haben Gründer und kleine Teams in Minuten einen verlässlichen Finanzüberblick statt Tabellen-Chaos.",
     industry: "KMU und Gründer",
     tasks: [
       "Rechnungen und Zahlungen",
@@ -215,7 +215,7 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     description:
       "Durchsucht Produkte, erstellt Warenkorb-Links und prüft die Bestellungen deines Shops.",
     longDescription:
-      "Der Shopify-Agent übernimmt den Conversational Commerce deines Shops. Er durchsucht den Katalog, erstellt direkte Warenkorb-Links für bestimmte Varianten, prüft den Bestellstatus sicher per Bestellnummer und E-Mail und meldet die Verfügbarkeit in Sekunden. Verbunden mit deinem Shopify-Shop, Stripe, Slack und E-Mail gibt er dem Käufer Antwort und nächsten Schritt sofort – und macht aus einer Produktfrage einen echten Kauf-Link statt einer Sackgassen-Konversation.",
+      "Der Shopify-Agent übernimmt den Conversational Commerce deines Shops. Er durchsucht den Katalog, erstellt direkte Warenkorb-Links für bestimmte Varianten, prüft den Bestellstatus sicher per Bestellnummer und E-Mail und meldet die Verfügbarkeit in Sekunden. Verbunden mit deinem Shopify-Shop, Slack und E-Mail gibt er dem Käufer Antwort und nächsten Schritt sofort – und macht aus einer Produktfrage einen echten Kauf-Link statt einer Sackgassen-Konversation.",
     industry: "Shopify-Shops",
     tasks: [
       "Produktsuche",
@@ -258,21 +258,21 @@ export const AGENT_LOCALIZATIONS_DE: Record<string, AgentLocalization> = {
     shortName: "Bewertungen",
     category: "Kundenservice",
     description:
-      "Überwacht Google-Business-Bewertungen, erkennt die Stimmung und antwortet mit persönlichen, einfühlsamen Nachrichten.",
+      "Liest die Bewertungen, die du einfügst oder hochlädst, erkennt die Stimmung und entwirft persönliche, einfühlsame Antworten.",
     longDescription:
-      "Der Bewertungs-Agent schützt und stärkt den Ruf deines Unternehmens im Google Business Profile. Er analysiert Kundenfeedback, erkennt wiederkehrende Kritikpunkte und entwirft freundliche, präzise Antworten, die nach deiner Freigabe veröffentlicht werden können.",
+      "Der Bewertungs-Agent schützt und stärkt den Ruf deines Unternehmens. Er analysiert die Bewertungen, die du ihm gibst, erkennt wiederkehrende Kritikpunkte und entwirft freundliche, präzise Antworten, die du selbst veröffentlichst. Die direkte Verbindung zum Google Business Profile folgt demnächst.",
     industry: "Restaurants, Hotels, Geschäfte und lokale Betriebe",
     tasks: [
-      "Überwachung der Google-Business-Bewertungen",
+      "Analyse der Bewertungen",
       "Analyse der Kundenstimmung",
       "Personalisierte Antwortentwürfe",
       "Schnelle Bearbeitung kritischer Rückmeldungen",
     ],
     workflow: [
-      "Ruft neue Bewertungen ab",
+      "Liest die geteilten Bewertungen",
       "Analysiert Ton und Bewertung",
       "Verfasst eine professionelle Antwort",
-      "Veröffentlicht nach Freigabe",
+      "Übergibt dir die Antwort zum Veröffentlichen",
     ],
   },
   "hr-recruiter": {

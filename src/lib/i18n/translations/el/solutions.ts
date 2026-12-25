@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Σύνδεσε τις πηγές σου",
-        text: "Φόρμες ιστότοπου, συνομιλία, WhatsApp, email και Google Forms: κάθε κανάλι απ’ όπου έρχονται επαφές παρακολουθείται.",
+        text: "Φόρμες ιστότοπου, συνομιλία, WhatsApp (έρχεται σύντομα), email και Google Forms: κάθε κανάλι απ’ όπου έρχονται επαφές παρακολουθείται.",
       },
       {
         title: "Όρισε ποιος είναι υποψήφιος πελάτης",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "Πράκτορες για αυτή τη λύση",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "Λειτουργεί με τον ιστότοπό μου;",
-        a: "Ναι, αρκεί οι επαφές να έρχονται από κανάλι που μπορεί να συνδεθεί: φόρμα email, φόρμα τρίτου παρόχου, συνομιλία, WhatsApp ή social media. Δεν ξέρεις αν γίνεται; Το βλέπουμε μαζί σε μια κλήση.",
+        a: "Ναι, αρκεί οι επαφές να έρχονται από κανάλι που μπορεί να συνδεθεί: φόρμα email, φόρμα τρίτου παρόχου, συνομιλία, WhatsApp (έρχεται σύντομα) ή social media. Δεν ξέρεις αν γίνεται; Το βλέπουμε μαζί σε μια κλήση.",
       },
       {
         q: "Η διαχείριση των δεδομένων συμμορφώνεται με τον GDPR;",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Σύνδεσε τα κανάλια",
-        text: "Η συνομιλία του ιστότοπου, το email και το WhatsApp γίνονται μία ενιαία ουρά: ο πελάτης γράφει όπου τον βολεύει.",
+        text: "Η συνομιλία του ιστότοπου, το email και το WhatsApp (έρχεται σύντομα) γίνονται μία ενιαία ουρά: ο πελάτης γράφει όπου τον βολεύει.",
       },
       {
         title: "Δώσε στους πράκτορες το υλικό σου",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Συνδέεται με τα εργαλεία σου",
     integrationsText:
       "Οι απαντήσεις βγαίνουν από τα δεδομένα του καταστήματός σου και φτάνουν εκεί όπου ήδη γράφουν οι πελάτες σου, ενώ η ομάδα ενημερώνεται στα εσωτερικά της κανάλια.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "Πράκτορες για αυτή τη λύση",
     agentsText:
       "Ο support-agent για τις ερωτήσεις, ο order-shipping-manager για τις παραγγελίες: μαζί καθαρίζουν το μεγαλύτερο μέρος της ουράς.",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Συνδέεται με τα εργαλεία σου",
     integrationsText:
       "Οι επαφές έρχονται από τα κανάλια προσέλκυσης πελατών και οι προτεραιότητες φτάνουν στο CRM και στα κανάλια της ομάδας πωλήσεων.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "Πράκτορες για αυτή τη λύση",
     agentsText:
       "Ο crm-agent για τις καρτέλες και τις ειδοποιήσεις, ο lead-capture για τη συλλογή: το δίδυμο που δεν αφήνει επαφή να χαθεί.",

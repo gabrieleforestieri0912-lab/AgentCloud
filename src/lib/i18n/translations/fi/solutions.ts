@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Yhdistä lähteet",
-        text: "Sivuston lomakkeet, chat, WhatsApp, sähköposti ja Google Forms: jokaista kanavaa, josta kontakteja tulee, aletaan seurata.",
+        text: "Sivuston lomakkeet, chat, WhatsApp (tulossa pian), sähköposti ja Google Forms: jokaista kanavaa, josta kontakteja tulee, aletaan seurata.",
       },
       {
         title: "Määritä, mikä on liidi",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "Tämän ratkaisun agentit",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "Toimiiko se verkkosivustollani?",
-        a: "Kyllä, kunhan kontaktit tulevat kanavasta, jonka voi yhdistää: sähköpostilomake, kolmannen osapuolen lomake, chat, WhatsApp tai some. Etkö ole varma? Käydään asia läpi yhdessä puhelussa.",
+        a: "Kyllä, kunhan kontaktit tulevat kanavasta, jonka voi yhdistää: sähköpostilomake, kolmannen osapuolen lomake, chat, WhatsApp (tulossa pian) tai some. Etkö ole varma? Käydään asia läpi yhdessä puhelussa.",
       },
       {
         q: "Käsitelläänkö tietoja GDPR:n mukaisesti?",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Yhdistä kanavat",
-        text: "Sivuston chat, sähköposti ja WhatsApp yhdistyvät yhdeksi jonoksi: kysymys tulee sisään sieltä, missä asiakas sen kirjoittaa.",
+        text: "Sivuston chat, sähköposti ja WhatsApp (tulossa pian) yhdistyvät yhdeksi jonoksi: kysymys tulee sisään sieltä, missä asiakas sen kirjoittaa.",
       },
       {
         title: "Anna agenteille aineistosi",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Yhdistyy työkaluihisi",
     integrationsText:
       "Vastaukset syntyvät kauppasi tiedoista ja päätyvät sinne, missä asiakkaasi jo kirjoittavat. Tiimi pysyy ajan tasalla sisäisissä kanavissa.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "Tämän ratkaisun agentit",
     agentsText:
       "support-agent hoitaa kysymykset ja order-shipping-manager tilaukset: yhdessä ne purkavat suurimman osan jonosta.",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Yhdistyy työkaluihisi",
     integrationsText:
       "Kontaktit tulevat hankintakanavistasi, ja prioriteetit siirtyvät CRM:ään ja myyntitiimisi kanaviin.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "Tämän ratkaisun agentit",
     agentsText:
       "crm-agent hoitaa kortit ja ilmoitukset, lead-capture keruun: parivaljakko, joka tuo kontaktit maaliin.",

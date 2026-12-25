@@ -1,8 +1,7 @@
 /**
  * Contenuti arricchiti per la pagina dettaglio agente — marketplace pro.
  *
- * Fornisce KPI, demo transcript, capability cards, security bullets e
- * testimonianze per rendere la scheda densa e professionale senza
+ * Fornisce demo transcript, capability cards e security bullets per rendere la scheda densa e professionale senza
  * chiamate esterne.
  *
  * Perché le stringhe sono in tabelle per locale e non inline: la versione
@@ -12,595 +11,21 @@
  * blocco è un `Record<Locale, …>`: se una lingua manca, il typecheck fallisce
  * invece di degradare a metà pagina.
  *
- * I valori numerici sono indicativi / medi e segnati come stime;
- * non sono claim certificati — servono a riempire la pagina con
- * metriche plausibili e confrontabili.
+ * Niente numeri di risultato (percentuali, voti, tempi): finché non vengono da
+ * clienti reali non si mostrano.
  */
 import type { Locale } from "@/lib/i18n/constants";
 import { fillLocales } from "@/lib/i18n/fallback";
 import type { Agent } from "@/lib/agents";
 
-export type KPI = { value: string; label: string; sub: string };
 export type TranscriptTurn = { role: "user" | "agent"; text: string; meta?: string };
 export type Capability = { title: string; desc: string; tools: string[] };
 
 type Enrichment = {
-  kpis: KPI[];
   transcript: TranscriptTurn[];
   capabilities: Capability[];
   security: string[];
 };
-
-/** Etichette brevi dei KPI: un solo punto di traduzione per tutte le lingue. */
-type KpiLabels = {
-  avgResponse: string;
-  catalogSearch: string;
-  assistedSales: string;
-  chatToCart: string;
-  cartConversion: string;
-  estOnCarts: string;
-  uptime: string;
-  edgeInfra: string;
-  coverage: string;
-  kbEscalation: string;
-  firstReply: string;
-  avgSimpleTickets: string;
-  autoResolved: string;
-  withoutHuman: string;
-  csat: string;
-  estSatisfaction: string;
-  leadCapture: string;
-  fromFormChat: string;
-  enrichment: string;
-  companyRole: string;
-  slackAlert: string;
-  salesNotified: string;
-  consentTracked: string;
-  optInLog: string;
-  booking: string;
-  proposalConfirm: string;
-  overlaps: string;
-  availabilityCheck: string;
-  autoLinks: string;
-  inviteVideo: string;
-  reminders: string;
-  popupEmail: string;
-  dailyTriage: string;
-  priorityFolders: string;
-  draftReady: string;
-  proposedReply: string;
-  deadlinesTracked: string;
-  untilClosed: string;
-  eodDigest: string;
-  dailyBriefing: string;
-  competitors: string;
-  serpIntent: string;
-  structureReady: string;
-  metaLength: string;
-  citedSources: string;
-  internalLinks: string;
-  readability: string;
-  scoreDensity: string;
-  variants: string;
-  perAssetAngle: string;
-  testReady: string;
-  winnerPicked: string;
-  sources: string;
-  competitorsShort: string;
-  fileDelivery: string;
-  fileChannel: string;
-  execBriefing: string;
-  prioritiesRisks: string;
-  kpisRollup: string;
-  salesCalendar: string;
-  decisionMemo: string;
-  optionsTradeoffs: string;
-  nextActions: string;
-  ownerDue: string;
-  reconciliation: string;
-  inOut: string;
-  financeReminders: string;
-  afterApproval: string;
-  cashReport: string;
-  monthly: string;
-  dueAlerts: string;
-  openInvoices: string;
-  structuredQuote: string;
-  subtotalVat: string;
-  emailSend: string;
-  resend: string;
-  discounts: string;
-  custom: string;
-  pdfAttached: string;
-  lineItems: string;
-  reviewWatch: string;
-  googleBusiness: string;
-  sentiment: string;
-  painPraise: string;
-  draftReply: string;
-  empatheticTone: string;
-  publish: string;
-  dailyAgenda: string;
-  optimizedPriorities: string;
-  focusBlock: string;
-  deepWork: string;
-  notesSummarized: string;
-  meetingActions: string;
-  autoFollowups: string;
-  cvScreening: string;
-  skillExtraction: string;
-  fitScore: string;
-  vsJd: string;
-  candidateComms: string;
-  feedbackUpdates: string;
-  interviewBooked: string;
-  calendar: string;
-  postsWeek: string;
-  editorialPlan: string;
-  captionTags: string;
-  perChannel: string;
-  trendsResearched: string;
-  currentHooks: string;
-  formatAdapt: string;
-  socialChannels: string;
-  stock: string;
-  warehouseVariants: string;
-  lowStockAlert: string;
-  criticalThreshold: string;
-  reorderForecast: string;
-  sellThrough: string;
-  shipmentTrack: string;
-  deliveryStatus: string;
-  setup: string;
-  zeroToLive: string;
-  price: string;
-  integrations: string;
-  compliance: string;
-  socAes: string;
-  task1: string;
-  task2: string;
-  perMonth: string;
-};
-
-const KPI_LABELS: Record<Locale, KpiLabels> = fillLocales<KpiLabels>({
-  it: {
-    avgResponse: "Risposta media", catalogSearch: "ricerca catalogo",
-    assistedSales: "Vendite assistite", chatToCart: "chat → carrello",
-    cartConversion: "Conversione carrello", estOnCarts: "stima su carrelli generati",
-    uptime: "Uptime", edgeInfra: "infrastruttura Edge",
-    coverage: "Copertura", kbEscalation: "KB + escalation",
-    firstReply: "Prima risposta", avgSimpleTickets: "media su ticket semplici",
-    autoResolved: "Risoluzione autonoma", withoutHuman: "senza umano",
-    csat: "CSAT", estSatisfaction: "soddisfazione stimata",
-    leadCapture: "Cattura lead", fromFormChat: "da form/chat",
-    enrichment: "Arricchimento", companyRole: "dati azienda + ruolo",
-    slackAlert: "Slack alert", salesNotified: "vendite notificate",
-    consentTracked: "Consenso tracciato", optInLog: "opt-in log",
-    booking: "Prenotazione", proposalConfirm: "proposta → conferma",
-    overlaps: "Sovrapposizioni", availabilityCheck: "controllo disponibilità",
-    autoLinks: "Link automatici", inviteVideo: "invito con video",
-    reminders: "Promemoria", popupEmail: "popup + email",
-    dailyTriage: "Triage giornaliero", priorityFolders: "priorità + cartelle",
-    draftReady: "Bozza pronta", proposedReply: "risposta proposta",
-    deadlinesTracked: "Scadenze tracciate", untilClosed: "follow-up fino a chiusura",
-    eodDigest: "Digest finale", dailyBriefing: "briefing giornaliero",
-    competitors: "Competitor analizzati", serpIntent: "SERP + intent",
-    structureReady: "Struttura pronta", metaLength: "meta 150–160",
-    citedSources: "Fonti citate", internalLinks: "link interni suggeriti",
-    readability: "Readability", scoreDensity: "score + keyword density",
-    variants: "Varianti", perAssetAngle: "per asset / angolo",
-    testReady: "Pronto al test", winnerPicked: "vincitore consigliato",
-    sources: "Citazioni", competitorsShort: "2–3 competitor",
-    fileDelivery: "Consegna file", fileChannel: "copy-{channel}.md",
-    execBriefing: "Briefing dirigenziale", prioritiesRisks: "priorità + rischi",
-    kpisRollup: "KPI aggregati", salesCalendar: "vendite + calendario",
-    decisionMemo: "Decision memo", optionsTradeoffs: "opzioni + trade-off",
-    nextActions: "Azioni prioritarie", ownerDue: "owner + deadline",
-    reconciliation: "Riconciliazione", inOut: "entrate/uscite",
-    financeReminders: "Solleciti", afterApproval: "dopo approvazione",
-    cashReport: "Report cassa", monthly: "mensile",
-    dueAlerts: "Allerta scadenze", openInvoices: "fatture aperte",
-    structuredQuote: "Preventivo strutturato", subtotalVat: "subtotale + IVA",
-    emailSend: "Invio email", resend: "Resend",
-    discounts: "Sconti", custom: "personalizzati",
-    pdfAttached: "Allegato PDF", lineItems: "riepilogo voci",
-    reviewWatch: "Monitoraggio recensioni", googleBusiness: "Google Business",
-    sentiment: "Analisi sentiment", painPraise: "punti dolenti/complimenti",
-    draftReply: "Bozza risposta", empatheticTone: "tono empatico",
-    publish: "Pubblicazione",
-    dailyAgenda: "Agenda giornaliera", optimizedPriorities: "priorità ottimizzate",
-    focusBlock: "Blocco focus", deepWork: "deep work",
-    notesSummarized: "Note riassunte", meetingActions: "meeting → azioni",
-    autoFollowups: "follow-up automatici",
-    cvScreening: "Screening CV", skillExtraction: "estrazione skill",
-    fitScore: "Fit score", vsJd: "vs job description",
-    candidateComms: "Comunicazione candidati", feedbackUpdates: "feedback + update",
-    interviewBooked: "Colloquio fissato", calendar: "Calendar",
-    postsWeek: "Post / settimana", editorialPlan: "piano editoriale",
-    captionTags: "Caption + hashtag", perChannel: "per canale",
-    trendsResearched: "Trend ricercati", currentHooks: "hook attuali",
-    formatAdapt: "Adattamento formato", socialChannels: "IG / LI / TikTok",
-    stock: "Giacenze", warehouseVariants: "magazzino + varianti",
-    lowStockAlert: "Allerta sottoscorta", criticalThreshold: "soglia critica",
-    reorderForecast: "Previsione riordino", sellThrough: "tasso vendite",
-    shipmentTrack: "Tracking spedizioni", deliveryStatus: "stato consegna",
-    setup: "Setup", zeroToLive: "da zero a operativo",
-    price: "Canone", integrations: "Integrazioni",
-    compliance: "Conformità", socAes: "AES-256",
-    task1: "Attività 1", task2: "Attività 2", perMonth: "/mese",
-  },
-  en: {
-    avgResponse: "Avg. response", catalogSearch: "catalog search",
-    assistedSales: "Assisted sales", chatToCart: "chat → cart",
-    cartConversion: "Cart conversion", estOnCarts: "est. on generated carts",
-    uptime: "Uptime", edgeInfra: "Edge infra",
-    coverage: "Coverage", kbEscalation: "KB + escalation",
-    firstReply: "First reply", avgSimpleTickets: "avg on simple tickets",
-    autoResolved: "Auto-resolved", withoutHuman: "without human",
-    csat: "CSAT", estSatisfaction: "est. satisfaction",
-    leadCapture: "Lead capture", fromFormChat: "from form/chat",
-    enrichment: "Enrichment", companyRole: "company + role",
-    slackAlert: "Slack alert", salesNotified: "sales notified",
-    consentTracked: "Consent tracked", optInLog: "opt-in log",
-    booking: "Booking", proposalConfirm: "proposal → confirm",
-    overlaps: "Overlaps", availabilityCheck: "availability check",
-    autoLinks: "Auto links", inviteVideo: "invite w/ video",
-    reminders: "Reminders", popupEmail: "popup + email",
-    dailyTriage: "Daily triage", priorityFolders: "priority + folders",
-    draftReady: "Draft ready", proposedReply: "proposed reply",
-    deadlinesTracked: "Deadlines tracked", untilClosed: "until closed",
-    eodDigest: "EOD digest", dailyBriefing: "daily briefing",
-    competitors: "Competitors", serpIntent: "SERP + intent",
-    structureReady: "Structure ready", metaLength: "meta 150–160",
-    citedSources: "Cited sources", internalLinks: "internal links",
-    readability: "Readability", scoreDensity: "score + density",
-    variants: "Variants", perAssetAngle: "per asset / angle",
-    testReady: "Test-ready", winnerPicked: "winner picked",
-    sources: "Sources", competitorsShort: "2–3 competitors",
-    fileDelivery: "File delivery", fileChannel: "copy-{channel}.md",
-    execBriefing: "Exec briefing", prioritiesRisks: "priorities + risks",
-    kpisRollup: "KPIs roll-up", salesCalendar: "sales + calendar",
-    decisionMemo: "Decision memo", optionsTradeoffs: "options + trade-offs",
-    nextActions: "Next actions", ownerDue: "owner + due",
-    reconciliation: "Reconciliation", inOut: "in/out",
-    financeReminders: "Reminders", afterApproval: "after approval",
-    cashReport: "Cash report", monthly: "monthly",
-    dueAlerts: "Due alerts", openInvoices: "open invoices",
-    structuredQuote: "Structured quote", subtotalVat: "subtotal + VAT",
-    emailSend: "Email send", resend: "Resend",
-    discounts: "Discounts", custom: "custom",
-    pdfAttached: "PDF attached", lineItems: "line items",
-    reviewWatch: "Review watch", googleBusiness: "Google Business",
-    sentiment: "Sentiment", painPraise: "pain/praise",
-    draftReply: "Draft reply", empatheticTone: "empathetic tone",
-    publish: "Publish",
-    dailyAgenda: "Daily agenda", optimizedPriorities: "optimized priorities",
-    focusBlock: "Focus block", deepWork: "deep work",
-    notesSummarized: "Notes summarized", meetingActions: "meeting → actions",
-    autoFollowups: "auto follow-ups",
-    cvScreening: "CV screening", skillExtraction: "skill extraction",
-    fitScore: "Fit score", vsJd: "vs JD",
-    candidateComms: "Candidate comms", feedbackUpdates: "feedback + updates",
-    interviewBooked: "Interview booked", calendar: "Calendar",
-    postsWeek: "Posts / week", editorialPlan: "editorial plan",
-    captionTags: "Caption + tags", perChannel: "per channel",
-    trendsResearched: "Trends researched", currentHooks: "current hooks",
-    formatAdapt: "Format adapt", socialChannels: "IG / LI / TikTok",
-    stock: "Stock", warehouseVariants: "warehouse + variants",
-    lowStockAlert: "Low-stock alert", criticalThreshold: "critical threshold",
-    reorderForecast: "Reorder forecast", sellThrough: "sell-through",
-    shipmentTrack: "Shipment track", deliveryStatus: "delivery status",
-    setup: "Setup", zeroToLive: "zero to live",
-    price: "Price", integrations: "Integrations",
-    compliance: "Compliance", socAes: "AES-256",
-    task1: "Task 1", task2: "Task 2", perMonth: "/mo",
-  },
-  es: {
-    avgResponse: "Respuesta media", catalogSearch: "búsqueda en catálogo",
-    assistedSales: "Ventas asistidas", chatToCart: "chat → carrito",
-    cartConversion: "Conversión de carrito", estOnCarts: "est. sobre carritos generados",
-    uptime: "Uptime", edgeInfra: "infraestructura Edge",
-    coverage: "Cobertura", kbEscalation: "KB + escalado",
-    firstReply: "Primera respuesta", avgSimpleTickets: "media en tickets simples",
-    autoResolved: "Resolución autónoma", withoutHuman: "sin intervención humana",
-    csat: "CSAT", estSatisfaction: "satisfacción est.",
-    leadCapture: "Captación de leads", fromFormChat: "desde formulario/chat",
-    enrichment: "Enriquecimiento", companyRole: "empresa + cargo",
-    slackAlert: "Aviso en Slack", salesNotified: "ventas avisadas",
-    consentTracked: "Consentimiento registrado", optInLog: "log de opt-in",
-    booking: "Reserva", proposalConfirm: "propuesta → confirmación",
-    overlaps: "Solapamientos", availabilityCheck: "comprobación de disponibilidad",
-    autoLinks: "Enlaces automáticos", inviteVideo: "invitación con vídeo",
-    reminders: "Recordatorios", popupEmail: "popup + email",
-    dailyTriage: "Clasificación diaria", priorityFolders: "prioridad + carpetas",
-    draftReady: "Borrador listo", proposedReply: "respuesta propuesta",
-    deadlinesTracked: "Plazos vigilados", untilClosed: "hasta el cierre",
-    eodDigest: "Resumen de fin de día", dailyBriefing: "informe diario",
-    competitors: "Competidores analizados", serpIntent: "SERP + intención",
-    structureReady: "Estructura lista", metaLength: "meta 150–160",
-    citedSources: "Fuentes citadas", internalLinks: "enlaces internos sugeridos",
-    readability: "Legibilidad", scoreDensity: "puntuación + densidad",
-    variants: "Variantes", perAssetAngle: "por pieza / ángulo",
-    testReady: "Listo para test", winnerPicked: "ganador sugerido",
-    sources: "Fuentes", competitorsShort: "2–3 competidores",
-    fileDelivery: "Entrega de archivo", fileChannel: "copy-{channel}.md",
-    execBriefing: "Informe a dirección", prioritiesRisks: "prioridades + riesgos",
-    kpisRollup: "KPI agregados", salesCalendar: "ventas + calendario",
-    decisionMemo: "Memo decisionale", optionsTradeoffs: "opciones + trade-offs",
-    nextActions: "Próximas acciones", ownerDue: "responsable + plazo",
-    reconciliation: "Conciliación", inOut: "entradas/salidas",
-    financeReminders: "Recordatorios de pago", afterApproval: "tras la aprobación",
-    cashReport: "Informe de caja", monthly: "mensual",
-    dueAlerts: "Alertas de vencimientos", openInvoices: "facturas abiertas",
-    structuredQuote: "Presupuesto estructurado", subtotalVat: "subtotal + IVA",
-    emailSend: "Envío por email", resend: "Resend",
-    discounts: "Descuentos", custom: "personalizados",
-    pdfAttached: "PDF adjunta", lineItems: "desglose de partidas",
-    reviewWatch: "Vigilancia de reseñas", googleBusiness: "Google Business",
-    sentiment: "Análisis de sentimiento", painPraise: "quejas/elogios",
-    draftReply: "Borrador de respuesta", empatheticTone: "tono empático",
-    publish: "Publicación",
-    dailyAgenda: "Agenda diaria", optimizedPriorities: "prioridades optimizadas",
-    focusBlock: "Bloque de concentración", deepWork: "trabajo profundo",
-    notesSummarized: "Notas resumidas", meetingActions: "reunión → acciones",
-    autoFollowups: "seguimientos automáticos",
-    cvScreening: "Cribado de CV", skillExtraction: "extracción de habilidades",
-    fitScore: "Fit score", vsJd: "vs oferta",
-    candidateComms: "Comunicación con candidatos", feedbackUpdates: "feedback + novedades",
-    interviewBooked: "Entrevista agendada", calendar: "Calendar",
-    postsWeek: "Publicaciones / semana", editorialPlan: "plan editorial",
-    captionTags: "Pie de foto + etiquetas", perChannel: "por canal",
-    trendsResearched: "Tendencias investigadas", currentHooks: "ganchos actuales",
-    formatAdapt: "Adaptación de formato", socialChannels: "IG / LI / TikTok",
-    stock: "Existencias", warehouseVariants: "almacén + variantes",
-    lowStockAlert: "Alerta de existencias bajas", criticalThreshold: "umbral crítico",
-    reorderForecast: "Previsión de reposición", sellThrough: "rotación",
-    shipmentTrack: "Seguimiento de envíos", deliveryStatus: "estado de entrega",
-    setup: "Configuración", zeroToLive: "de cero a operativo",
-    price: "Precio", integrations: "Integraciones",
-    compliance: "Cumplimiento", socAes: "AES-256",
-    task1: "Tarea 1", task2: "Tarea 2", perMonth: "/mes",
-  },
-  de: {
-    avgResponse: "Durchschn. Antwort", catalogSearch: "Katalogsuche",
-    assistedSales: "Unterstützte Verkäufe", chatToCart: "Chat → Warenkorb",
-    cartConversion: "Warenkorb-Conversion", estOnCarts: "geschätzt auf erzeugten Warenkörben",
-    uptime: "Uptime", edgeInfra: "Edge-Infrastruktur",
-    coverage: "Abdeckung", kbEscalation: "KB + Eskalation",
-    firstReply: "Erste Antwort", avgSimpleTickets: "Ø bei einfachen Tickets",
-    autoResolved: "Automatisch gelöst", withoutHuman: "ohne Menschen",
-    csat: "CSAT", estSatisfaction: "geschätzte Zufriedenheit",
-    leadCapture: "Lead-Erfassung", fromFormChat: "aus Formular/Chat",
-    enrichment: "Anreicherung", companyRole: "Firma + Rolle",
-    slackAlert: "Slack-Hinweis", salesNotified: "Vertrieb informiert",
-    consentTracked: "Einwilligung erfasst", optInLog: "Opt-in-Protokoll",
-    booking: "Terminbuchung", proposalConfirm: "Vorschlag → Bestätigung",
-    overlaps: "Überschneidungen", availabilityCheck: "Verfügbarkeitsprüfung",
-    autoLinks: "Automatische Links", inviteVideo: "Einladung mit Video",
-    reminders: "Erinnerungen", popupEmail: "Popup + E-Mail",
-    dailyTriage: "Tägliche Sortierung", priorityFolders: "Priorität + Ordner",
-    draftReady: "Entwurf fertig", proposedReply: "vorgeschlagene Antwort",
-    deadlinesTracked: "Fristen überwacht", untilClosed: "bis zum Abschluss",
-    eodDigest: "Tagesabschluss", dailyBriefing: "tägliche Übersicht",
-    competitors: "Analysierte Wettbewerber", serpIntent: "SERP + Intent",
-    structureReady: "Struktur fertig", metaLength: "Meta 150–160",
-    citedSources: "Zitierte Quellen", internalLinks: "interne Linkvorschläge",
-    readability: "Lesbarkeit", scoreDensity: "Score + Dichte",
-    variants: "Varianten", perAssetAngle: "pro Asset / Winkel",
-    testReady: "Testbereit", winnerPicked: "Sieger empfohlen",
-    sources: "Quellen", competitorsShort: "2–3 Wettbewerber",
-    fileDelivery: "Dateilieferung", fileChannel: "copy-{channel}.md",
-    execBriefing: "Management-Briefing", prioritiesRisks: "Prioritäten + Risiken",
-    kpisRollup: "KPI-Übersicht", salesCalendar: "Vertrieb + Kalender",
-    decisionMemo: "Entscheidungsmemo", optionsTradeoffs: "Optionen + Trade-offs",
-    nextActions: "Nächste Schritte", ownerDue: "Verantwortlich + Frist",
-    reconciliation: "Abgleich", inOut: "Eingänge/Ausgänge",
-    financeReminders: "Zahlungserinnerungen", afterApproval: "nach Freigabe",
-    cashReport: "Liquiditätsbericht", monthly: "monatlich",
-    dueAlerts: "Fristenwarnungen", openInvoices: "offene Rechnungen",
-    structuredQuote: "Strukturiertes Angebot", subtotalVat: "Zwischensumme + MwSt.",
-    emailSend: "E-Mail-Versand", resend: "Resend",
-    discounts: "Rabatte", custom: "individuell",
-    pdfAttached: "PDF angehängt", lineItems: "Positionsaufstellung",
-    reviewWatch: "Bewertungsüberwachung", googleBusiness: "Google Business",
-    sentiment: "Stimmungsanalyse", painPraise: "Kritik/Lob",
-    draftReply: "Antwortentwurf", empatheticTone: "empathischer Ton",
-    publish: "Veröffentlichung",
-    dailyAgenda: "Tagesagenda", optimizedPriorities: "optimierte Prioritäten",
-    focusBlock: "Fokusblock", deepWork: "Deep Work",
-    notesSummarized: "Notizen zusammengefasst", meetingActions: "Meeting → Aktionen",
-    autoFollowups: "automatische Follow-ups",
-    cvScreening: "Lebenslauf-Screening", skillExtraction: "Fähigkeitserkennung",
-    fitScore: "Fit Score", vsJd: "vs. Stellenanzeige",
-    candidateComms: "Kandidatenkommunikation", feedbackUpdates: "Feedback + Updates",
-    interviewBooked: "Interview vereinbart", calendar: "Calendar",
-    postsWeek: "Beiträge / Woche", editorialPlan: "Redaktionsplan",
-    captionTags: "Bildunterschrift + Hashtags", perChannel: "pro Kanal",
-    trendsResearched: "Recherchierte Trends", currentHooks: "aktuelle Hooks",
-    formatAdapt: "Formatanpassung", socialChannels: "IG / LI / TikTok",
-    stock: "Bestand", warehouseVariants: "Lager + Varianten",
-    lowStockAlert: "Warnung bei niedrigem Bestand", criticalThreshold: "kritische Schwelle",
-    reorderForecast: "Nachbestellprognose", sellThrough: "Abverkaufsrate",
-    shipmentTrack: "Sendungsverfolgung", deliveryStatus: "Lieferstatus",
-    setup: "Einrichtung", zeroToLive: "vom Nullpunkt einsatzbereit",
-    price: "Preis", integrations: "Integrationen",
-    compliance: "Compliance", socAes: "AES-256",
-    task1: "Aufgabe 1", task2: "Aufgabe 2", perMonth: "/Mon.",
-  },
-  fr: {
-    avgResponse: "Temps de réponse moyen", catalogSearch: "recherche catalogue",
-    assistedSales: "Ventes assistées", chatToCart: "chat → panier",
-    cartConversion: "Conversion panier", estOnCarts: "est. sur paniers générés",
-    uptime: "Uptime", edgeInfra: "infrastructure Edge",
-    coverage: "Couverture", kbEscalation: "KB + escalade",
-    firstReply: "Première réponse", avgSimpleTickets: "moy. sur tickets simples",
-    autoResolved: "Résolution autonome", withoutHuman: "sans intervention humaine",
-    csat: "CSAT", estSatisfaction: "satisfaction est.",
-    leadCapture: "Collecte de leads", fromFormChat: "depuis formulaire/chat",
-    enrichment: "Enrichissement", companyRole: "société + fonction",
-    slackAlert: "Alerte Slack", salesNotified: "ventes alertées",
-    consentTracked: "Consentement enregistré", optInLog: "journal d’opt-in",
-    booking: "Réservation", proposalConfirm: "proposition → confirmation",
-    overlaps: "Chevauchements", availabilityCheck: "vérification de disponibilité",
-    autoLinks: "Liens automatiques", inviteVideo: "invitation avec vidéo",
-    reminders: "Rappels", popupEmail: "popup + e-mail",
-    dailyTriage: "Tri quotidien", priorityFolders: "priorité + dossiers",
-    draftReady: "Brouillon prêt", proposedReply: "réponse proposée",
-    deadlinesTracked: "Échéances suivies", untilClosed: "jusqu’à la clôture",
-    eodDigest: "Résumé de fin de journée", dailyBriefing: "briefing quotidien",
-    competitors: "Concurrents analysés", serpIntent: "SERP + intention",
-    structureReady: "Structure prête", metaLength: "méta 150–160",
-    citedSources: "Sources citées", internalLinks: "liens internes suggérés",
-    readability: "Lisibilité", scoreDensity: "score + densité",
-    variants: "Variantes", perAssetAngle: "par asset / angle",
-    testReady: "Prêt à tester", winnerPicked: "gagnant suggéré",
-    sources: "Sources", competitorsShort: "2–3 concurrents",
-    fileDelivery: "Livraison de fichier", fileChannel: "copy-{channel}.md",
-    execBriefing: "Briefing direction", prioritiesRisks: "priorités + risques",
-    kpisRollup: "KPI consolidés", salesCalendar: "ventes + calendrier",
-    decisionMemo: "Note de décision", optionsTradeoffs: "options + arbitrages",
-    nextActions: "Prochaines actions", ownerDue: "responsable + échéance",
-    reconciliation: "Rapprochement", inOut: "entrées/sorties",
-    financeReminders: "Relances", afterApproval: "après validation",
-    cashReport: "Rapport de trésorerie", monthly: "mensuel",
-    dueAlerts: "Alertes d’échéance", openInvoices: "factures ouvertes",
-    structuredQuote: "Devis structuré", subtotalVat: "sous-total + TVA",
-    emailSend: "Envoi par e-mail", resend: "Resend",
-    discounts: "Remises", custom: "personnalisés",
-    pdfAttached: "PDF joint", lineItems: "détail des lignes",
-    reviewWatch: "Surveillance des avis", googleBusiness: "Google Business",
-    sentiment: "Analyse de sentiment", painPraise: "plaintes/éloges",
-    draftReply: "Brouillon de réponse", empatheticTone: "ton empathetic",
-    publish: "Publication",
-    dailyAgenda: "Agenda du jour", optimizedPriorities: "priorités optimisées",
-    focusBlock: "Bloc de concentration", deepWork: "travail profond",
-    notesSummarized: "Notes résumées", meetingActions: "réunion → actions",
-    autoFollowups: "relances automatiques",
-    cvScreening: "Présélection CV", skillExtraction: "extraction des compétences",
-    fitScore: "Fit score", vsJd: "vs offre",
-    candidateComms: "Communication candidats", feedbackUpdates: "retour + infos",
-    interviewBooked: "Entretien planifié", calendar: "Calendar",
-    postsWeek: "Publications / semaine", editorialPlan: "plan éditorial",
-    captionTags: "Légende + hashtags", perChannel: "par canal",
-    trendsResearched: "Tendances étudiées", currentHooks: "accroches actuelles",
-    formatAdapt: "Adaptation du format", socialChannels: "IG / LI / TikTok",
-    stock: "Stocks", warehouseVariants: "entrepôt + variantes",
-    lowStockAlert: "Alerte stock bas", criticalThreshold: "seuil critique",
-    reorderForecast: "Prévision de réapprovisionnement", sellThrough: "rotation",
-    shipmentTrack: "Suivi des expéditions", deliveryStatus: "statut de livraison",
-    setup: "Configuration", zeroToLive: "de zéro à opérationnel",
-    price: "Prix", integrations: "Intégrations",
-    compliance: "Conformité", socAes: "AES-256",
-    task1: "Tâche 1", task2: "Tâche 2", perMonth: "/mois",
-  },
-});
-
-/**
- * KPI per slug. I `value` sono numerici e uguali in ogni lingua; solo
- * `label`/`sub` passano dalla tabella `KPI_LABELS`.
- */
-function kpisFor(agent: Agent, locale: Locale): KPI[] {
-  const l = KPI_LABELS[locale];
-  const map: Record<string, KPI[]> = {
-    "shopify-agent": [
-      { value: "< 3s", label: l.avgResponse, sub: l.catalogSearch },
-      { value: "24/7", label: l.assistedSales, sub: l.chatToCart },
-      { value: "+18%", label: l.cartConversion, sub: l.estOnCarts },
-    ],
-    "support-agent": [
-      { value: "24/7", label: l.coverage, sub: l.kbEscalation },
-      { value: "< 30s", label: l.firstReply, sub: l.avgSimpleTickets },
-      { value: "80%", label: l.autoResolved, sub: l.withoutHuman },
-      { value: "4,7/5", label: l.csat, sub: l.estSatisfaction },
-    ],
-    "lead-capture": [
-      { value: "< 2s", label: l.leadCapture, sub: l.fromFormChat },
-      { value: "3×", label: l.enrichment, sub: l.companyRole },
-      { value: "Instant", label: l.slackAlert, sub: l.salesNotified },
-      { value: "GDPR", label: l.consentTracked, sub: l.optInLog },
-    ],
-    "calendar-booking": [
-      { value: "2 min", label: l.booking, sub: l.proposalConfirm },
-      { value: "0", label: l.overlaps, sub: l.availabilityCheck },
-      { value: "Zoom/Meet", label: l.autoLinks, sub: l.inviteVideo },
-      { value: "—", label: l.reminders, sub: l.popupEmail },
-    ],
-    "email-manager": [
-      { value: "—", label: l.dailyTriage, sub: l.priorityFolders },
-      { value: "< 1m", label: l.draftReady, sub: l.proposedReply },
-      { value: "100%", label: l.deadlinesTracked, sub: l.untilClosed },
-      { value: "—", label: l.eodDigest, sub: l.dailyBriefing },
-    ],
-    "seo-agent": [
-      { value: "Top 5", label: l.competitors, sub: l.serpIntent },
-      { value: "H1–H3", label: l.structureReady, sub: l.metaLength },
-      { value: "Citazioni", label: l.citedSources, sub: l.internalLinks },
-      { value: "—", label: l.readability, sub: l.scoreDensity },
-    ],
-    "copywriter": [
-      { value: "3×", label: l.variants, sub: l.perAssetAngle },
-      { value: "A/B", label: l.testReady, sub: l.winnerPicked },
-      { value: "—", label: l.sources, sub: l.competitorsShort },
-      { value: "—", label: l.fileDelivery, sub: l.fileChannel },
-    ],
-    "business-manager": [
-      { value: "1", label: l.execBriefing, sub: l.prioritiesRisks },
-      { value: "—", label: l.kpisRollup, sub: l.salesCalendar },
-      { value: "—", label: l.decisionMemo, sub: l.optionsTradeoffs },
-      { value: "—", label: l.nextActions, sub: l.ownerDue },
-    ],
-    "finance-manager": [
-      { value: "—", label: l.reconciliation, sub: l.inOut },
-      { value: "—", label: l.financeReminders, sub: l.afterApproval },
-      { value: "—", label: l.cashReport, sub: l.monthly },
-      { value: "—", label: l.dueAlerts, sub: l.openInvoices },
-    ],
-    "quote-agent": [
-      { value: "—", label: l.structuredQuote, sub: l.subtotalVat },
-      { value: "1-click", label: l.emailSend, sub: l.resend },
-      { value: "—", label: l.discounts, sub: l.custom },
-      { value: "—", label: l.pdfAttached, sub: l.lineItems },
-    ],
-    "reviews-agent": [
-      { value: "—", label: l.reviewWatch, sub: l.googleBusiness },
-      { value: "—", label: l.sentiment, sub: l.painPraise },
-      { value: "—", label: l.draftReply, sub: l.empatheticTone },
-      { value: "1-click", label: l.publish, sub: l.afterApproval },
-    ],
-    "personal-assistant": [
-      { value: "—", label: l.dailyAgenda, sub: l.optimizedPriorities },
-      { value: "—", label: l.focusBlock, sub: l.deepWork },
-      { value: "—", label: l.notesSummarized, sub: l.meetingActions },
-      { value: "—", label: l.reminders, sub: l.autoFollowups },
-    ],
-    "hr-recruiter": [
-      { value: "—", label: l.cvScreening, sub: l.skillExtraction },
-      { value: "—", label: l.fitScore, sub: l.vsJd },
-      { value: "—", label: l.candidateComms, sub: l.feedbackUpdates },
-      { value: "—", label: l.interviewBooked, sub: l.calendar },
-    ],
-    "social-media-agent": [
-      { value: "5–7", label: l.postsWeek, sub: l.editorialPlan },
-      { value: "—", label: l.captionTags, sub: l.perChannel },
-      { value: "—", label: l.trendsResearched, sub: l.currentHooks },
-      { value: "—", label: l.formatAdapt, sub: l.socialChannels },
-    ],
-    "inventory-logistics": [
-      { value: "Real-time", label: l.stock, sub: l.warehouseVariants },
-      { value: "—", label: l.lowStockAlert, sub: l.criticalThreshold },
-      { value: "—", label: l.reorderForecast, sub: l.sellThrough },
-      { value: "—", label: l.shipmentTrack, sub: l.deliveryStatus },
-    ],
-  };
-  if (map[agent.slug]) return map[agent.slug]!;
-  // fallback generico
-  return [
-    { value: agent.setupTime, label: l.setup, sub: l.zeroToLive },
-    { value: agent.price, label: l.price, sub: l.perMonth },
-    { value: String(agent.integrations.length), label: l.integrations, sub: agent.integrations.slice(0, 2).join(", ") },
-    { value: "GDPR", label: l.compliance, sub: l.socAes },
-  ];
-}
 
 /** Frasi del transcript generico, per locale (con placeholder `{t1}`/`{t2}`). */
 type GenericTranscript = {
@@ -816,31 +241,31 @@ const TRANSCRIPTS: Record<
   },
   "finance-manager": {
     it: [
-      { role: "user", text: "Riconcilia Stripe di settembre e avvisa i ritardi" },
+      { role: "user", text: "Riconcilia gli incassi di settembre e avvisa i ritardi" },
       { role: "agent", text: "Riconciliazione: **€12.430 incassati / €8.210 usciti**. 3 fatture aperte > 7gg. Preparo solleciti gentili — approvi l'invio?", meta: "finance_get_cashflow · finance_send_reminder" },
       { role: "user", text: "Sì, invia" },
       { role: "agent", text: "Solleciti inviati a 3 clienti. Report cassa generato: *cash_report_settembre.pdf* pronto al download.", meta: "write_file · report" },
     ],
     en: [
-      { role: "user", text: "Reconcile September Stripe and nudge late payers" },
+      { role: "user", text: "Reconcile September payments and nudge late payers" },
       { role: "agent", text: "Reconciled: **€12,430 in / €8,210 out**. 3 invoices >7d overdue. Drafted gentle reminders — approve?", meta: "finance_get_cashflow" },
       { role: "user", text: "Yes" },
       { role: "agent", text: "Reminders sent. Cash report generated: *cash_report_september.pdf* ready.", meta: "write_file" },
     ],
     es: [
-      { role: "user", text: "Concilia Stripe de septiembre y avisa a los morosos" },
+      { role: "user", text: "Concilia los cobros de septiembre y avisa a los morosos" },
       { role: "agent", text: "Conciliado: **12.430 € cobrados / 8.210 € pagados**. 3 facturas vencidas hace más de 7 días. He redactado recordatorios amables — ¿apruebas el envío?", meta: "finance_get_cashflow · finance_send_reminder" },
       { role: "user", text: "Sí, envía" },
       { role: "agent", text: "Recordatorios enviados. Informe de caja generado: *cash_report_septiembre.pdf* listo para descargar.", meta: "write_file · report" },
     ],
     de: [
-      { role: "user", text: "Gleiche Stripe für September ab und erinnere an Zahlungsziele" },
+      { role: "user", text: "Gleiche die Zahlungen für September ab und erinnere an Zahlungsziele" },
       { role: "agent", text: "Abgeglichen: **12.430 € eingegangen / 8.210 € ausgegangen**. 3 Rechnungen überfällig (>7 Tage). Ich habe freundliche Erinnerungen entworfen — freigeben?", meta: "finance_get_cashflow · finance_send_reminder" },
       { role: "user", text: "Ja, sende sie" },
       { role: "agent", text: "Erinnerungen versendet. Liquiditätsbericht erstellt: *cash_report_september.pdf* steht zum Download bereit.", meta: "write_file · report" },
     ],
     fr: [
-      { role: "user", text: "Rapproche Stripe de septembre et relance les retards de paiement" },
+      { role: "user", text: "Rapproche les encaissements de septembre et relance les retards de paiement" },
       { role: "agent", text: "Rapproché : **12 430 € encaissés / 8 210 € décaissés**. 3 factures en retard de plus de 7 jours. J’ai rédigé des relances courtoises — vous validez l’envoi ?", meta: "finance_get_cashflow · finance_send_reminder" },
       { role: "user", text: "Oui, envoie" },
       { role: "agent", text: "Relances envoyées. Rapport de trésorerie généré : *cash_report_septembre.pdf* prêt à télécharger.", meta: "write_file · report" },
@@ -852,10 +277,9 @@ function transcriptFor(agent: Agent, locale: Locale): TranscriptTurn[] {
   const bySlug = TRANSCRIPTS[agent.slug];
   if (bySlug) return bySlug[locale] ?? bySlug.en ?? [];
   // fallback generico basato su tasks
-  const l = KPI_LABELS[locale];
   const g = GENERIC_TRANSCRIPT[locale];
-  const t1 = (agent.tasks[0] ?? l.task1).toLowerCase();
-  const t2 = (agent.tasks[1] ?? l.task2).toLowerCase();
+  const t1 = (agent.tasks[0] ?? "").toLowerCase();
+  const t2 = (agent.tasks[1] ?? "").toLowerCase();
   const meta = agent.integrations.slice(0, 2).join(" + ");
   return [
     { role: "user", text: fill(g.ask, { t1 }) },
@@ -981,7 +405,6 @@ function securityFor(locale: Locale): string[] {
 
 export function getDetailEnrichment(agent: Agent, locale: Locale): Enrichment {
   return {
-    kpis: kpisFor(agent, locale),
     transcript: transcriptFor(agent, locale),
     capabilities: capabilitiesFor(agent, locale),
     security: securityFor(locale),

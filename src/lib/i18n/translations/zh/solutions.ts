@@ -114,7 +114,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "连接来源",
-        text: "网站表单、聊天、WhatsApp、邮件和 Google Forms：联系人进入的每个渠道都会纳入监控。",
+        text: "网站表单、聊天、WhatsApp (即将推出)、邮件和 Google Forms：联系人进入的每个渠道都会纳入监控。",
       },
       {
         title: "定义什么是潜在客户",
@@ -158,7 +158,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ],
     integrationsTitle: "连接你的工具",
     integrationsText: "联系人从你的表单进入，再流向团队每天使用的 CRM、表格和频道。",
-    integrations: ["Google Forms", "Google Sheets", "HubSpot", "Gmail", "Slack", "WhatsApp"],
+    integrations: ["Google Forms", "Google Sheets", "HubSpot", "Gmail", "Slack"],
     agentsTitle: "此解决方案的智能体",
     agentsText: "lead-capture 负责收集，crm-agent 负责整理和通知：两者配合，覆盖整个流程。",
     faqTitle: "常见问题",
@@ -169,7 +169,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "它适用于我的网站吗？",
-        a: "适用，只要联系人来自可连接的渠道：邮件表单、第三方表单、聊天、WhatsApp 或社交媒体。不确定？我们可以通话一起确认。",
+        a: "适用，只要联系人来自可连接的渠道：邮件表单、第三方表单、聊天、WhatsApp (即将推出) 或社交媒体。不确定？我们可以通话一起确认。",
       },
       {
         q: "数据符合 GDPR 要求吗？",
@@ -206,7 +206,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "连接渠道",
-        text: "网站聊天、邮件和 WhatsApp 合并为一个队列：客户在哪里提问，问题就从哪里进来。",
+        text: "网站聊天、邮件和 WhatsApp (即将推出) 合并为一个队列：客户在哪里提问，问题就从哪里进来。",
       },
       {
         title: "把资料交给智能体",
@@ -251,7 +251,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "连接你的工具",
     integrationsText:
       "答案来自你店铺的数据，送达客户惯用的渠道，同时通过内部频道让团队随时掌握情况。",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "此解决方案的智能体",
     agentsText: "support-agent 负责解答问题，order-shipping-manager 负责订单：两者配合，处理队列中的大部分内容。",
     faqTitle: "常见问题",
@@ -343,7 +343,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     ],
     integrationsTitle: "连接你的工具",
     integrationsText: "联系人来自你的获客渠道，优先级则同步到 CRM 和销售团队的频道。",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "此解决方案的智能体",
     agentsText: "crm-agent 负责卡片和通知，lead-capture 负责收集：这对搭档帮你把联系人变成客户。",
     faqTitle: "常见问题",

@@ -145,7 +145,7 @@ const SEEDS: AgentSeed[] = [
       "Sales notifications on Slack/Webhook",
       "Automatic contact scoring",
     ],
-    integrations: ["Slack", "HubSpot", "Salesforce", "Zapier"],
+    integrations: ["Slack", "HubSpot", "Google Sheets", "Google Forms"],
     workflow: [
       "Capture the contact",
       "Enrich company data",
@@ -176,7 +176,7 @@ const SEEDS: AgentSeed[] = [
       "Resolution of recurring issues",
       "Smart escalation to the human team",
     ],
-    integrations: ["Zendesk", "Intercom", "Help Scout", "Slack"],
+    integrations: ["Gmail", "Outlook", "Shopify", "Slack"],
     workflow: [
       "Analyse the request",
       "Search the knowledge base",
@@ -200,14 +200,14 @@ const SEEDS: AgentSeed[] = [
     description:
       "Checks availability, books appointments on Google Calendar and sends confirmations with a video link.",
     longDescription:
-      "The Calendar Booking Agent removes the endless back-and-forth of finding a date. It looks up free slots on Google Calendar, proposes the best options to the customer, books the appointment and sends the invite with the Meet or Zoom link already attached.",
+      "The Calendar Booking Agent removes the endless back-and-forth of finding a date. It looks up free slots on Google Calendar, proposes the best options to the customer, books the appointment and sends the invite with all the details.",
     tasks: [
       "Real-time availability checks",
       "Automatic booking on Calendar",
       "Reminders and meeting links",
       "Cancellations and rescheduling",
     ],
-    integrations: ["Google Calendar", "Outlook", "Zoom", "Slack"],
+    integrations: ["Google Calendar", "Outlook", "Slack"],
     workflow: [
       "Find free time slots",
       "Offer options to the customer",
@@ -238,7 +238,7 @@ const SEEDS: AgentSeed[] = [
       "Custom discount application",
       "Formal quote sent by email",
     ],
-    integrations: ["Resend", "Stripe", "Gmail", "Slack", "Google Docs"],
+    integrations: ["Gmail", "Slack", "Google Docs"],
     workflow: [
       "Collect the line items",
       "Calculate total and taxes",
@@ -260,21 +260,21 @@ const SEEDS: AgentSeed[] = [
     setupTime: "5 minutes",
     badge: "Popular",
     description:
-      "Monitors Google Business reviews, reads the sentiment and replies with personalised, empathetic messages.",
+      "Reads the reviews you paste or upload, understands the sentiment and drafts personalised, empathetic replies.",
     longDescription:
-      "The Reviews Agent protects and builds your business reputation on Google Business Profile. It analyses customer feedback, spots recurring issues and drafts kind, on-point replies ready to publish once you approve them.",
+      "The Reviews Agent protects and builds your business reputation. It analyses the reviews you give it, spots recurring issues and drafts kind, on-point replies for you to publish. A direct connection to Google Business Profile is coming soon.",
     tasks: [
-      "Google Business review monitoring",
+      "Customer review analysis",
       "Customer sentiment analysis",
       "Personalised draft replies",
       "Timely handling of critical feedback",
     ],
-    integrations: ["Google Business Profile", "Slack", "WhatsApp"],
+    integrations: ["Google Sheets", "Notion", "Slack"],
     workflow: [
-      "Fetch new reviews",
+      "Read the reviews you share",
       "Analyse tone and rating",
       "Write a professional reply",
-      "Publish after approval",
+      "Hand you the reply to publish",
     ],
     accent: "bg-amber-500",
   },
@@ -300,7 +300,7 @@ const SEEDS: AgentSeed[] = [
       "Writing SEO-optimised articles",
       "Meta tag and internal link optimisation",
     ],
-    integrations: ["Ahrefs", "Google Search Console", "WordPress", "Notion", "Google Docs"],
+    integrations: ["Google Analytics", "Google Docs", "Notion"],
     workflow: [
       "Research keywords",
       "Review the top competitors",
@@ -362,7 +362,7 @@ const SEEDS: AgentSeed[] = [
       "Email sequences and newsletters",
       "Microcopy for interfaces and buttons",
     ],
-    integrations: ["Webflow", "WordPress", "Mailchimp", "Notion", "Google Docs"],
+    integrations: ["Google Docs", "Mailchimp", "Notion"],
     workflow: [
       "Analyse audience and offer",
       "Develop three persuasive angles",
@@ -426,9 +426,9 @@ const SEEDS: AgentSeed[] = [
       "Automatic payment reminders",
       "Liquidity and cash flow briefing",
     ],
-    integrations: ["Stripe", "QuickBooks", "Google Sheets", "Slack"],
+    integrations: ["Google Drive", "Microsoft Excel", "Slack"],
     workflow: [
-      "Track Stripe payments",
+      "Track incoming payments",
       "Check open invoices",
       "Prepare payment reminders",
       "Generate the monthly cash report",
@@ -488,7 +488,7 @@ const SEEDS: AgentSeed[] = [
       "Candidate communication and feedback",
       "Interview scheduling",
     ],
-    integrations: ["LinkedIn", "Google Calendar", "Gmail", "Notion", "Google Docs"],
+    integrations: ["Google Calendar", "Gmail", "Notion", "Google Docs"],
     workflow: [
       "Receive applications",
       "Extract key skills",
@@ -519,7 +519,7 @@ const SEEDS: AgentSeed[] = [
       "Hashtag and industry trend research",
       "Format adaptation per channel",
     ],
-    integrations: ["Instagram", "LinkedIn", "Facebook", "Notion"],
+    integrations: ["Google Drive", "Notion", "Slack"],
     workflow: [
       "Identify trending topics",
       "Write copy with a call to action",

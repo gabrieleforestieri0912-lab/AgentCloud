@@ -124,7 +124,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Pripoj svoje zdroje",
-        text: "Formuláre na webe, chat, WhatsApp, e-mail aj Google Forms: každý kanál, cez ktorý prichádzajú kontakty, máš odteraz pod dohľadom.",
+        text: "Formuláre na webe, chat, WhatsApp (čoskoro), e-mail aj Google Forms: každý kanál, cez ktorý prichádzajú kontakty, máš odteraz pod dohľadom.",
       },
       {
         title: "Urči, čo je pre teba lead",
@@ -175,7 +175,6 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       "HubSpot",
       "Gmail",
       "Slack",
-      "WhatsApp",
     ],
     agentsTitle: "Agenti pre toto riešenie",
     agentsText:
@@ -188,7 +187,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
       },
       {
         q: "Funguje to s mojím webom?",
-        a: "Áno, ak kontakty prichádzajú cez kanál, ktorý sa dá pripojiť: e-mailový formulár, formulár tretej strany, chat, WhatsApp alebo sociálne siete. Nie je ti to jasné? Prejdeme to spolu na hovore.",
+        a: "Áno, ak kontakty prichádzajú cez kanál, ktorý sa dá pripojiť: e-mailový formulár, formulár tretej strany, chat, WhatsApp (čoskoro) alebo sociálne siete. Nie je ti to jasné? Prejdeme to spolu na hovore.",
       },
       {
         q: "Je spracovanie údajov v súlade s GDPR?",
@@ -226,7 +225,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     steps: [
       {
         title: "Pripoj kanály",
-        text: "Chat na webe, e-mail a WhatsApp sa spoja do jedného radu: zákazník píše tam, kde je zvyknutý.",
+        text: "Chat na webe, e-mail a WhatsApp (čoskoro) sa spoja do jedného radu: zákazník píše tam, kde je zvyknutý.",
       },
       {
         title: "Daj agentom podklady",
@@ -271,7 +270,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Prepojí sa s tvojimi nástrojmi",
     integrationsText:
       "Odpovede vychádzajú z údajov tvojho obchodu a prichádzajú tam, kde ti zákazníci už píšu. Tím má pritom prehľad v interných kanáloch.",
-    integrations: ["Shopify", "Gmail", "WhatsApp", "Slack", "Google Sheets", "Notion"],
+    integrations: ["Shopify", "Gmail", "Slack", "Google Sheets", "Notion"],
     agentsTitle: "Agenti pre toto riešenie",
     agentsText:
       "support-agent na otázky, order-shipping-manager na objednávky: spolu vybavia väčšinu radu.",
@@ -366,7 +365,7 @@ const copy: Record<SolutionSlug, SolutionCopy> = {
     integrationsTitle: "Prepojí sa s tvojimi nástrojmi",
     integrationsText:
       "Kontakty prichádzajú z tvojich akvizičných kanálov a priority putujú do CRM a kanálov obchodného tímu.",
-    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion", "WhatsApp"],
+    integrations: ["HubSpot", "Google Sheets", "Gmail", "Slack", "Notion"],
     agentsTitle: "Agenti pre toto riešenie",
     agentsText:
       "crm-agent na karty a upozornenia, lead-capture na zber: dvojica, ktorá kontakty dotiahne do cieľa.",

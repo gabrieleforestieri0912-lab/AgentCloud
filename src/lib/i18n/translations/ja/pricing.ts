@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "お好きなエージェント 3 個",
     webChatAndEmail: "ウェブサイトのチャットとメール",
     allAgents: "すべてのエージェント",
-    whatsappAndInstagram: "WhatsApp と Instagram",
+    whatsappAndInstagram: "WhatsApp と Instagram (近日公開)",
     dedicatedSupport: "専任サポート",
     credits1000: "月 1,000 クレジット",
     emailChannel: "メールチャネル",
@@ -116,6 +116,7 @@ const copy: PricingCopy = {
     cancel: "プランは支払い済みの期間が終わるまで有効です。",
   },
   comparisonValues: {
+    comingSoon: "近日公開",
     trial7Days: "7 日間で 1,000 クレジット",
     allCore: "すべての基本エージェント",
     unlimited: "無制限",

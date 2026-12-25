@@ -112,7 +112,7 @@ const IT: PricingCopy = {
     agents3: "3 agenti a scelta",
     webChatAndEmail: "Chat sul sito ed email",
     allAgents: "Tutti gli agenti",
-    whatsappAndInstagram: "WhatsApp e Instagram",
+    whatsappAndInstagram: "WhatsApp e Instagram (in arrivo)",
     dedicatedSupport: "Assistenza dedicata",
     credits1000: "1.000 crediti al mese",
     emailChannel: "Canale Email",
@@ -181,6 +181,7 @@ const IT: PricingCopy = {
     cancel: "Il piano resta attivo fino alla fine del periodo pagato.",
   },
   comparisonValues: {
+    comingSoon: "In arrivo",
     trial7Days: "1.000 crediti in 7 giorni",
     allCore: "Tutti gli agenti core",
     unlimited: "Illimitati",
@@ -294,7 +295,7 @@ const EN: PricingCopy = {
     agents3: "3 agents of your choice",
     webChatAndEmail: "Website chat and email",
     allAgents: "All agents",
-    whatsappAndInstagram: "WhatsApp and Instagram",
+    whatsappAndInstagram: "WhatsApp and Instagram (coming soon)",
     dedicatedSupport: "Dedicated support",
     credits1000: "1,000 credits per month",
     emailChannel: "Email channel",
@@ -363,6 +364,7 @@ const EN: PricingCopy = {
     cancel: "Your plan stays active until the end of the paid period.",
   },
   comparisonValues: {
+    comingSoon: "Coming soon",
     trial7Days: "1,000 credits over 7 days",
     allCore: "All core agents",
     unlimited: "Unlimited",

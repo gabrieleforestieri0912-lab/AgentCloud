@@ -275,7 +275,7 @@ howItWorks: {
       },
       {
         title: "Connect your tools",
-        desc: "Gmail, Calendar, WhatsApp, Shopify and the other tools connect in 2 clicks with secure access. No keys to copy, no complicated setup.",
+        desc: "Gmail, Calendar, Slack, Shopify and the other tools connect in 2 clicks with secure access. No keys to copy, no complicated setup.",
       },
       {
         title: "The agent works for you",

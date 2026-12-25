@@ -61,7 +61,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     description:
       "Escribe artículos estructurados y optimizados para keywords que de verdad posicionan.",
     longDescription:
-      "El agente de Contenido SEO investiga los temas, analiza por qué se posicionan los competidores y produce artículos completos y optimizados para las keywords. Planifica la arquitectura H1/H2, integra las palabras clave objetivo de forma natural y añade automáticamente meta descripciones y enlaces internos. Conectado a Ahrefs, Google Search Console, WordPress y Notion, ayuda al equipo de contenidos a publicar más, posicionar antes y convertir mejor, con cada pieza enfocada a una intención de búsqueda real.",
+      "El agente de Contenido SEO investiga los temas, analiza por qué se posicionan los competidores y produce artículos completos y optimizados para las keywords. Planifica la arquitectura H1/H2, integra las palabras clave objetivo de forma natural y añade automáticamente meta descripciones y enlaces internos. Conectado a Google Analytics, Google Docs y Notion, ayuda al equipo de contenidos a publicar más, posicionar antes y convertir mejor, con cada pieza enfocada a una intención de búsqueda real.",
     industry: "Equipos de marketing de contenidos",
     tasks: [
       "Investigación de keywords",
@@ -105,7 +105,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     description:
       "Busca huecos libres, reserva reuniones y envía las invitaciones automáticamente.",
     longDescription:
-      "El agente de Reservas gestiona la planificación de principio a fin. Busca la disponibilidad en los calendarios de los participantes, propone los mejores horarios, reserva la reunión, confirma a los asistentes y adjunta el enlace de la videollamada. Conectado a Google Calendar, Outlook, Zoom y Slack, elimina el eterno intercambio de «¿cuándo te va bien?», un gran ahorro de tiempo para ventas consultivas, servicios y cualquier equipo que vive de llamadas programadas.",
+      "El agente de Reservas gestiona la planificación de principio a fin. Busca la disponibilidad en los calendarios de los participantes, propone los mejores horarios, reserva la reunión, confirma a los asistentes y adjunta el enlace de la videollamada. Conectado a Google Calendar, Outlook y Slack, elimina el eterno intercambio de «¿cuándo te va bien?», un gran ahorro de tiempo para ventas consultivas, servicios y cualquier equipo que vive de llamadas programadas.",
     industry: "Equipos de agenda y reuniones",
     tasks: [
       "Búsqueda de disponibilidad",
@@ -127,7 +127,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     description:
       "Captura cada lead, enriquécelo y avisa a ventas en cuestión de segundos.",
     longDescription:
-      "El agente de Captación de Leads no deja escapar ningún prospecto. Recoge los datos de formularios, chat y web, enriquece los contactos con información de la empresa y del contexto y avisa al equipo de ventas con una alerta en Slack y el siguiente paso recomendado. Conectado a Slack, HubSpot, Salesforce y Zapier, convierte tus fuentes de leads en un pipeline siempre activo, para que ventas reaccione al momento y ninguna solicitud entrante quede sin respuesta.",
+      "El agente de Captación de Leads no deja escapar ningún prospecto. Recoge los datos de formularios, chat y web, enriquece los contactos con información de la empresa y del contexto y avisa al equipo de ventas con una alerta en Slack y el siguiente paso recomendado. Conectado a Slack, HubSpot, Google Sheets y Google Forms, convierte tus fuentes de leads en un pipeline siempre activo, para que ventas reaccione al momento y ninguna solicitud entrante quede sin respuesta.",
     industry: "Ventas y generación de leads",
     tasks: [
       "Captura de leads",
@@ -149,7 +149,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     description:
       "Responde a cada ticket 24/7 y escala solo lo que necesita a una persona.",
     longDescription:
-      "El agente de Soporte resuelve los problemas de tus clientes las 24 horas. Entrenado sobre tu base de conocimiento, responde a los tickets en segundos, redacta respuestas precisas, clasifica cada problema y escala al equipo humano solo cuando el caso realmente lo requiere. Conectado a Zendesk, Intercom, Help Scout y Slack, reduce drásticamente el tiempo de primera respuesta y el backlog de tickets, dándote un soporte rápido y constante sin aumentar la plantilla.",
+      "El agente de Soporte resuelve los problemas de tus clientes las 24 horas. Entrenado sobre tu base de conocimiento, responde a los tickets en segundos, redacta respuestas precisas, clasifica cada problema y escala al equipo humano solo cuando el caso realmente lo requiere. Conectado a Gmail, Shopify y Slack, reduce drásticamente el tiempo de primera respuesta y el backlog de tickets, dándote un soporte rápido y constante sin aumentar la plantilla.",
     industry: "Equipos de atención al cliente",
     tasks: [
       "Respuestas 24/7",
@@ -171,7 +171,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     description:
       "Escribe textos que convierten en landing pages, anuncios y emails.",
     longDescription:
-      "El agente Copywriter escribe las palabras que convierten visitantes en clientes. Produce copy adaptado a cada plataforma para landing pages, anuncios, emails y UI de producto, con varias variantes listas para los tests A/B. Integrado con Webflow, WordPress, Mailchimp y Notion, elimina la espera del freelance y los briefs: el equipo de marketing tiene copy alineado con la marca en minutos y la variedad de variantes necesaria para optimizar de verdad la conversión.",
+      "El agente Copywriter escribe las palabras que convierten visitantes en clientes. Produce copy adaptado a cada plataforma para landing pages, anuncios, emails y UI de producto, con varias variantes listas para los tests A/B. Integrado con Google Docs, Mailchimp y Notion, elimina la espera del freelance y los briefs: el equipo de marketing tiene copy alineado con la marca en minutos y la variedad de variantes necesaria para optimizar de verdad la conversión.",
     industry: "Equipos de marketing y producto",
     tasks: [
       "Copy para landing pages",
@@ -193,7 +193,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     description:
       "Controla facturas, gastos y cash flow sin el caos de las hojas de cálculo.",
     longDescription:
-      "El Gestor Financiero mantiene en orden los números de tu empresa. Concilia ingresos y gastos, prepara facturas claras y recordatorios de pago listos para aprobar, y convierte los datos dispersos en un informe de cash flow en lenguaje sencillo: qué ha entrado, qué ha salido, qué vence y qué priorizar. Señala las anomalías en lugar de ocultarlas, se conecta a Stripe, QuickBooks, Google Sheets y Slack, y nunca inventa cifras, para que fundadores y pequeños equipos tengan una visión financiera fiable en minutos en lugar del caos de las hojas de cálculo.",
+      "El Gestor Financiero mantiene en orden los números de tu empresa. Concilia ingresos y gastos, prepara facturas claras y recordatorios de pago listos para aprobar, y convierte los datos dispersos en un informe de cash flow en lenguaje sencillo: qué ha entrado, qué ha salido, qué vence y qué priorizar. Señala las anomalías en lugar de ocultarlas, se conecta a Google Drive, Excel y Slack, y nunca inventa cifras, para que fundadores y pequeños equipos tengan una visión financiera fiable en minutos en lugar del caos de las hojas de cálculo.",
     industry: "PYME y fundadores",
     tasks: [
       "Facturas y pagos",
@@ -215,7 +215,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     description:
       "Busca productos, crea enlaces al carrito y consulta los pedidos de tu tienda.",
     longDescription:
-      "El Agente Shopify gestiona el comercio conversacional de tu tienda. Busca en el catálogo, genera enlaces directos al carrito para variantes concretas, consulta el estado de los pedidos de forma segura con número de pedido y email, e informa de la disponibilidad en segundos. Conectado a tu tienda Shopify, a Stripe, Slack y email, da al comprador la respuesta y el siguiente paso al instante, convirtiendo una pregunta sobre productos en un enlace de compra real en lugar de en una conversación sin salida.",
+      "El Agente Shopify gestiona el comercio conversacional de tu tienda. Busca en el catálogo, genera enlaces directos al carrito para variantes concretas, consulta el estado de los pedidos de forma segura con número de pedido y email, e informa de la disponibilidad en segundos. Conectado a tu tienda Shopify, a Slack y email, da al comprador la respuesta y el siguiente paso al instante, convirtiendo una pregunta sobre productos en un enlace de compra real en lugar de en una conversación sin salida.",
     industry: "Tiendas Shopify",
     tasks: [
       "Búsqueda de productos",
@@ -258,21 +258,21 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     shortName: "Reseñas",
     category: "Atención al cliente",
     description:
-      "Monitoriza las reseñas de Google Business, detecta el sentimiento y responde con mensajes personalizados y empáticos.",
+      "Lee las reseñas que pegas o subes, detecta el sentimiento y prepara respuestas personalizadas y empáticas.",
     longDescription:
-      "El Agente de Reseñas protege y potencia la reputación de tu negocio en Google Business Profile. Analiza los comentarios de los clientes, detecta las críticas recurrentes y redacta borradores de respuesta amables y precisos, listos para publicar con tu aprobación.",
+      "El Agente de Reseñas protege y potencia la reputación de tu negocio. Analiza las reseñas que le das, detecta las críticas recurrentes y redacta respuestas amables y precisas para que las publiques tú. La conexión directa con Google Business Profile llegará próximamente.",
     industry: "Restaurantes, hoteles, tiendas y negocios locales",
     tasks: [
-      "Monitorización de reseñas de Google Business",
+      "Análisis de reseñas",
       "Análisis del sentimiento del cliente",
       "Borradores de respuesta personalizados",
       "Gestión rápida de críticas",
     ],
     workflow: [
-      "Recupera las reseñas nuevas",
+      "Lee las reseñas compartidas",
       "Analiza el tono y la valoración",
       "Redacta una respuesta profesional",
-      "Publica tras la aprobación",
+      "Te entrega la respuesta para publicar",
     ],
   },
   "hr-recruiter": {

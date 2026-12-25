@@ -48,7 +48,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Pripoj svoje nástroje",
-        desc: "Gmail, Calendar, WhatsApp, Shopify a ďalšie nástroje pripojíš 2 kliknutiami cez zabezpečený prístup. Žiadne kopírovanie kľúčov, žiadne zložité nastavovanie.",
+        desc: "Gmail, Calendar, Slack, Shopify a ďalšie nástroje pripojíš 2 kliknutiami cez zabezpečený prístup. Žiadne kopírovanie kľúčov, žiadne zložité nastavovanie.",
       },
       {
         title: "Agent pracuje za teba",

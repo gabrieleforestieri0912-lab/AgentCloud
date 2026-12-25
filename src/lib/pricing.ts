@@ -150,10 +150,10 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "whatsapp",
     descriptionKey: "whatsapp",
     values: {
-      free: true,
-      basic: STARTER.channels.includes("WhatsApp"),
-      pro: GROWTH.channels.includes("WhatsApp"),
-      max: SCALE.channels.includes("WhatsApp"),
+      free: false,
+      basic: false,
+      pro: "comingSoon",
+      max: "comingSoon",
     },
   },
   {
@@ -162,10 +162,10 @@ export const COMPARISON: ComparisonRow[] = [
     labelKey: "instagram",
     descriptionKey: "instagram",
     values: {
-      free: true,
-      basic: STARTER.channels.includes("Instagram"),
-      pro: GROWTH.channels.includes("Instagram"),
-      max: SCALE.channels.includes("Instagram"),
+      free: false,
+      basic: false,
+      pro: "comingSoon",
+      max: "comingSoon",
     },
   },
   {

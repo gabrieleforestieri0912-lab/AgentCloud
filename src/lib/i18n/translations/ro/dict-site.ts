@@ -53,7 +53,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Conectează-ți instrumentele",
-        desc: "Gmail, Calendar, WhatsApp, Shopify și celelalte instrumente se conectează din 2 clicuri, cu acces securizat. Fără chei de copiat, fără configurări complicate.",
+        desc: "Gmail, Calendar, Slack, Shopify și celelalte instrumente se conectează din 2 clicuri, cu acces securizat. Fără chei de copiat, fără configurări complicate.",
       },
       {
         title: "Agentul lucrează pentru tine",

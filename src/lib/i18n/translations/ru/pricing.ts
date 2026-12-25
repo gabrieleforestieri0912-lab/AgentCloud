@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 агента на ваш выбор",
     webChatAndEmail: "Чат на сайте и почта",
     allAgents: "Все агенты",
-    whatsappAndInstagram: "WhatsApp и Instagram",
+    whatsappAndInstagram: "WhatsApp и Instagram (скоро)",
     dedicatedSupport: "Персональная поддержка",
     credits1000: "1 000 кредитов в месяц",
     emailChannel: "Канал: почта",
@@ -116,6 +116,7 @@ const copy: PricingCopy = {
     cancel: "Тариф действует до конца оплаченного периода.",
   },
   comparisonValues: {
+    comingSoon: "Скоро",
     trial7Days: "1 000 кредитов на 7 дней",
     allCore: "Все основные агенты",
     unlimited: "Без ограничений",

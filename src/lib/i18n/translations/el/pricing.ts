@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 πράκτορες της επιλογής σου",
     webChatAndEmail: "Συνομιλία στον ιστότοπο και email",
     allAgents: "Όλοι οι πράκτορες",
-    whatsappAndInstagram: "WhatsApp και Instagram",
+    whatsappAndInstagram: "WhatsApp και Instagram (έρχεται σύντομα)",
     dedicatedSupport: "Αποκλειστική υποστήριξη",
     credits1000: "1.000 πιστώσεις τον μήνα",
     emailChannel: "Κανάλι email",
@@ -117,6 +117,7 @@ const copy: PricingCopy = {
     cancel: "Το πλάνο σου παραμένει ενεργό έως το τέλος της πληρωμένης περιόδου.",
   },
   comparisonValues: {
+    comingSoon: "Έρχεται σύντομα",
     trial7Days: "1.000 πιστώσεις για 7 ημέρες",
     allCore: "Όλοι οι βασικοί πράκτορες",
     unlimited: "Απεριόριστα",

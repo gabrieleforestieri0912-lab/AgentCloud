@@ -48,7 +48,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "ツールを接続する",
-        desc: "Gmail、カレンダー、WhatsApp、Shopify などのツールを、安全な認証で 2 クリックで接続。キーのコピーも、面倒な設定もいりません。",
+        desc: "Gmail、カレンダー、Slack、Shopify などのツールを、安全な認証で 2 クリックで接続。キーのコピーも、面倒な設定もいりません。",
       },
       {
         title: "エージェントが働く",

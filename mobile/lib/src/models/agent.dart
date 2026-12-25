@@ -146,7 +146,7 @@ class Agent {
       name: 'Agente Recensioni e Reputazione',
       shortName: 'Recensioni',
       category: 'Assistenza clienti',
-      description: 'Monitora le recensioni Google Business, rileva il sentiment e risponde con messaggi personalizzati ed empatici.',
+      description: 'Legge le recensioni che incolli o carichi, ne capisce il tono e prepara risposte personalizzate ed empatiche.',
       icon: Icons.rate_review_rounded,
       brand: 'google',
       priceCents: 499,
@@ -154,7 +154,7 @@ class Agent {
       setupTime: '5 minuti',
       accent: Color(0xFFF59E0B),
       capabilities: [
-        'Monitoraggio recensioni Google Business',
+        'Analisi delle recensioni',
         'Analisi del sentiment clienti',
         'Bozze di risposta personalizzate',
         'Gestione tempestiva feedback critici',

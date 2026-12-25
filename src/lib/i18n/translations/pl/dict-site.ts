@@ -48,7 +48,7 @@ const part: DeepPartial<Dictionary> = {
       },
       {
         title: "Połącz swoje narzędzia",
-        desc: "Gmail, Calendar, WhatsApp, Shopify i inne narzędzia połączysz w 2 kliknięcia, z bezpiecznym dostępem. Bez kopiowania kluczy i skomplikowanej konfiguracji.",
+        desc: "Gmail, Calendar, Slack, Shopify i inne narzędzia połączysz w 2 kliknięcia, z bezpiecznym dostępem. Bez kopiowania kluczy i skomplikowanej konfiguracji.",
       },
       {
         title: "Agent pracuje za Ciebie",

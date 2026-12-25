@@ -47,7 +47,7 @@ const copy: PricingCopy = {
     agents3: "3 agenți la alegere",
     webChatAndEmail: "Chat pe site și e-mail",
     allAgents: "Toți agenții",
-    whatsappAndInstagram: "WhatsApp și Instagram",
+    whatsappAndInstagram: "WhatsApp și Instagram (în curând)",
     dedicatedSupport: "Asistență dedicată",
     credits1000: "1.000 de credite pe lună",
     emailChannel: "Canal de e-mail",
@@ -116,6 +116,7 @@ const copy: PricingCopy = {
     cancel: "Planul rămâne activ până la sfârșitul perioadei plătite.",
   },
   comparisonValues: {
+    comingSoon: "În curând",
     trial7Days: "1.000 de credite în 7 zile",
     allCore: "Toți agenții de bază",
     unlimited: "Nelimitat",
