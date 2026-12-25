@@ -30,10 +30,13 @@ import { WORKSPACE_DIR } from "./paths";
 /** Una sandbox finta che esegue davvero i comandi, in una cartella temporanea. */
 let dir: string;
 let sb: Sandbox;
+/** Ogni comando avvia bash, che su Windows richiede quasi un secondo. */
+const SLOW = { timeout: 30_000 };
 const local = (s: string) => s.replaceAll(WORKSPACE_DIR, dir);
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "agentcloud-media-"));
+  // Barre normali anche su Windows: bash perde quelle rovesciate, Node accetta entrambe.
+  dir = mkdtempSync(join(tmpdir(), "agentcloud-media-")).replaceAll("\\", "/");
   sb = {
     extendTimeout: async () => {},
     runCommand: ({ cmd, args, detached }: { cmd: string; args: string[]; detached?: boolean }) =>
@@ -73,7 +76,7 @@ describe("caricamento di video e audio", () => {
     expect(mediaType("a.sh")).toBeNull();
   });
 
-  it("riunisce i pezzi in ordine; se ne manca uno il file non nasce", async () => {
+  it("riunisce i pezzi in ordine; se ne manca uno il file non nasce", SLOW, async () => {
     const data = Buffer.alloc(MEDIA_PART_BYTES + 5, 1);
     data.fill(2, MEDIA_PART_BYTES);
     const q = { id: "ab12cd34", name: "Clip.mp4", size: String(data.length) };
@@ -98,7 +101,7 @@ describe("caricamento di video e audio", () => {
 
 describe("lettura dei video", () => {
   const get = (path: string) => media(new Request(url("media", { path })));
-  it("consegna un video e niente fuori dalle cartelle dei media", async () => {
+  it("consegna un video e niente fuori dalle cartelle dei media", SLOW, async () => {
     mkdirSync(join(dir, "videos"));
     writeFileSync(join(dir, "videos/a-v1.mp4"), "film");
     writeFileSync(join(dir, "segreto.mp4"), "no");
@@ -116,14 +119,17 @@ describe("lettura dei video", () => {
   });
 });
 
-describe("runJob", () => {
+describe("runJob", SLOW, () => {
   it("un lavoro più lungo della risposta riprende senza ripartire", async () => {
-    const command = "bash -c 'echo via >> starts; sleep 2.2; echo fatto'";
+    // Finisce solo quando il test crea `fine`: l'esito non dipende dalla velocità della macchina.
+    const command = "bash -c 'echo via >> starts; for i in $(seq 200); do [ -e fine ] && break; sleep 0.1; done; echo fatto'";
     expect(await runJob(sb, "render-1", command, { waitMs: 0 })).toMatchObject({ done: false });
-    expect(await runJob(sb, "render-1", command, { waitMs: 8000 })).toEqual({ done: true, ok: true, log: "fatto" });
+    expect(await runJob(sb, "render-1", command, { waitMs: 0 })).toMatchObject({ done: false });
+    writeFileSync(join(dir, "fine"), "");
+    expect(await runJob(sb, "render-1", command, { waitMs: 20_000 })).toEqual({ done: true, ok: true, log: "fatto" });
     expect(readFileSync(join(dir, "starts"), "utf8")).toBe("via\n");
   });
   it("riporta gli errori del comando", async () => {
-    expect(await runJob(sb, "x", "bash -c 'echo rotto; exit 3'", { waitMs: 5000 })).toEqual({ done: true, ok: false, log: "rotto" });
+    expect(await runJob(sb, "x", "bash -c 'echo rotto; exit 3'", { waitMs: 20_000 })).toEqual({ done: true, ok: false, log: "rotto" });
   });
 });
