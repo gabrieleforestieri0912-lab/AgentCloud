@@ -52,7 +52,8 @@ export type AgentNotificationKind =
   | "quote_generated"
   | "quote_sent"
   | "review_replied"
-  | "store_created";
+  | "store_created"
+  | "pull_request_checked";
 
 /** Parametri neutri (senza lingua) salvati nel DB; la UI li localizza. */
 export type AgentNotificationParams = Record<string, string | number>;
@@ -386,7 +387,7 @@ function offAppText(
 ): string {
   const locale = rawLocale && isLocale(rawLocale) ? rawLocale : "en";
   const agent = AGENTS.find((a) => a.slug === input.agentSlug);
-  const name = agent ? localizeAgent(agent, locale).name : input.agentSlug;
+  const name = agent ? localizeAgent(agent, locale).name : input.agentSlug === "assistant" ? "AgentCloud" : input.agentSlug;
   const template = getDictionary(locale).notifications.agentActions[input.kind] ?? "{agent}";
   const params = input.params ?? {};
   return `AgentCloud: ${t(template, { ...params, agent: name, tool: params.label ?? params.tool ?? "" })}`;

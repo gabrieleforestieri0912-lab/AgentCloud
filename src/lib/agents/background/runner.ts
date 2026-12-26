@@ -46,6 +46,7 @@ import {
   createAgentNotification,
 } from "@/lib/agents/notifications";
 import {
+  assertPrimaryPoolAllowed,
   assertRunAllowed,
   reportOverageForExistingRun,
 } from "@/lib/billing/usage-tracking";
@@ -70,6 +71,15 @@ import {
   delegateToAgent,
   delegationOutputText,
 } from "@/lib/agents/delegation";
+import { GENERIC_AGENT_SLUG, getPrimaryTokenPool } from "@/lib/billing/token-pool";
+import { checkFreeUsage } from "@/lib/billing/free-usage";
+import {
+  GITHUB_MAX_TOKENS,
+  GITHUB_REPO_TOOL_DEFINITIONS,
+  buildGithubRepoContext,
+} from "@/lib/agents/github-repo-tools";
+import { isAutofixCommit } from "@/lib/agents/tool-confirmation";
+import { AUTOFIX_TOOLS, autofixForRun } from "./autofix-watch";
 import type { AgentApprovalRow } from "@/types/agents-db";
 import type { AgentRunRow, AgentRunStepRow } from "@/types/agents-db";
 import { instructionsBlockFor } from "@/lib/agents/instructions";
@@ -79,6 +89,8 @@ import * as store from "./store";
 export const BUDGET_DEFAULT_MAX_STEP = 20;
 export const BUDGET_DEFAULT_MAX_CREDITS = 50;
 export const DEFAULT_WALL_BUDGET_MS = 90_000;
+/** Una correzione riprende da capo, non dal journal: meglio farla stare in un giro solo. */
+const AUTOFIX_WALL_BUDGET_MS = 150_000;
 
 const TOKENS_PER_CREDIT = 1_000;
 const DEFAULT_MAX_TOKENS = 4_096;
@@ -283,12 +295,15 @@ export async function executeBackgroundRun(
   deps: RunDeps = {},
 ): Promise<RunResult> {
   const now = deps.now ?? Date.now;
-  const wallBudgetMs = deps.wallBudgetMs ?? DEFAULT_WALL_BUDGET_MS;
   const startedAt = now();
 
   const run = await store.loadRun(runId);
   if (!run) return { outcome: "failed", error: "run_not_found" };
   if (store.TERMINAL_RUN_STATUSES.has(run.status)) return { outcome: "noop" };
+
+  // Con l'assistente generico il worker fa solo l'auto-correzione delle PR.
+  const autofix = run.agent_slug === GENERIC_AGENT_SLUG ? await autofixForRun(runId) : null;
+  const wallBudgetMs = deps.wallBudgetMs ?? (autofix ? AUTOFIX_WALL_BUDGET_MS : DEFAULT_WALL_BUDGET_MS);
 
   const claim = await store.markRunRunning(runId);
   if (!claim.ok) {
@@ -341,6 +356,16 @@ export async function executeBackgroundRun(
     }
   };
 
+  const notifyAutofix = async (): Promise<void> => {
+    if (!autofix) return;
+    await createAgentNotification({
+      userId: run.user_id,
+      agentSlug: run.agent_slug,
+      kind: "pull_request_checked",
+      params: { number: autofix.number, repo: `${autofix.owner}/${autofix.repo}` },
+    }).catch(() => false);
+  };
+
   const failFinal = async (error: string): Promise<RunResult> => {
     await writeSystemStep(`ERRORE: ${error}`);
     await store.finishRun(runId, {
@@ -350,6 +375,7 @@ export async function executeBackgroundRun(
       totals: totals(),
     });
     await reportUsage();
+    await notifyAutofix();
     return { outcome: "failed", error };
   };
 
@@ -376,17 +402,32 @@ export async function executeBackgroundRun(
   }
 
   // ── passo 2: gate pre-run ─────────────────────────────────────────────
-  const allowance = await assertRunAllowed(run.user_id, run.agent_slug);
+  // L'assistente consuma il pool principale o, senza piano, i crediti gratuiti: come /api/chat.
+  const freePlan = autofix && !(await getPrimaryTokenPool(run.user_id)) ? await checkFreeUsage(run.user_id) : null;
+  const allowance = freePlan
+    ? { allowed: freePlan.allowed, code: freePlan.code, message: "crediti gratuiti esauriti" }
+    : autofix
+      ? await assertPrimaryPoolAllowed(run.user_id)
+      : await assertRunAllowed(run.user_id, run.agent_slug);
   if (!allowance.allowed) {
     return failFinal(`billing_denied: ${allowance.code} — ${allowance.message}`);
   }
 
-  const config = getAgentRuntimeConfig(run.agent_slug);
+  const config = autofix
+    ? {
+        model: process.env.XT_MODEL || process.env.AGENT_LLM_MODEL || "claude-sonnet-5",
+        systemPrompt: `You are a careful software engineer.\n\n${buildGithubRepoContext(autofix)}`,
+      }
+    : getAgentRuntimeConfig(run.agent_slug);
   if (!config) return failFinal(`unknown_agent: ${run.agent_slug}`);
 
   const instructions = (run.istruzioni ?? "").trim() || DEFAULT_INSTRUCTIONS;
   const budgetMaxStep = run.budget_max_step ?? BUDGET_DEFAULT_MAX_STEP;
-  const budgetMaxCredits = run.budget_max_crediti ?? BUDGET_DEFAULT_MAX_CREDITS;
+  const budgetMaxCredits = Math.min(
+    run.budget_max_crediti ?? BUDGET_DEFAULT_MAX_CREDITS,
+    // Piano Free: mai oltre i crediti rimasti oggi (quelli di questo run sono già contati).
+    freePlan?.onFreePlan ? creditsUsed + freePlan.remaining : Infinity,
+  );
 
   const checkBudget = async (): Promise<RunResult | null> => {
     if (lastIndice + 1 >= budgetMaxStep) {
@@ -410,7 +451,9 @@ export async function executeBackgroundRun(
   let toolNames = getEnabledToolsForAgent(run.agent_slug);
   if (!microsoftConnected) toolNames = toolNames.filter((t) => !isMicrosoftTool(t));
   if (!outlookConnected) toolNames = toolNames.filter((t) => !isOutlookTool(t));
-  const tools: LLMTool[] = [
+  const tools: LLMTool[] = autofix
+    ? AUTOFIX_TOOLS.map((name) => GITHUB_REPO_TOOL_DEFINITIONS[name])
+    : [
     ...toolNames
       .map((name) => TOOL_DEFINITIONS[name])
       .filter((tool): tool is LLMTool => Boolean(tool)),
@@ -438,6 +481,34 @@ export async function executeBackgroundRun(
     { ok: true; output: string }
     | { ok: false; reason: string; fatal?: boolean }
   > => {
+    // ── Auto-correzione: solo i suoi strumenti, commit solo sul branch della PR ──
+    // L'elenco passato al modello non basta: può chiamare anche altri nomi.
+    // Un esito qui è già la risposta e salta il resto dei controlli.
+    if (autofix) {
+      const allowed =
+        AUTOFIX_TOOLS.includes(use.name) &&
+        (use.name !== "github_repo_commit_files" ||
+          (isAutofixCommit(use, autofix.branch) && (await autofixForRun(runId)) !== null));
+      if (!allowed) {
+        const refused = `Refused: here you can only read the repository and commit to ${autofix.branch}, outside .github/, while auto-fix is on. Leave it out and mention it in your summary.`;
+        const step = await store.insertStep({
+          runId,
+          tenantId,
+          indice: takeIndice(),
+          tipo: "tool",
+          input: maskJson({ toolUseId: use.id, name: use.name }),
+          toolName: use.name,
+          output: refused,
+          crediti: 0,
+        });
+        if (!step.ok) {
+          if (step.reason !== "duplicate") lastIndice--;
+          return { ok: false, reason: step.reason, fatal: false };
+        }
+        return { ok: true, output: refused };
+      }
+    }
+
     // ── Fase 6: delega a un altro agente ────────────────────────────────
     // Interceptor PRIMA del gate di autonomia: la delega non tocca il mondo
     // esterno (crea lavoro interno, budget già vincolato), si traccia con
@@ -586,6 +657,7 @@ export async function executeBackgroundRun(
       result = await executeTool(actualUse.name, actualUse.input as Record<string, string>, {
         userId: run.user_id,
         tenantId,
+        ...(autofix ? { githubRepo: { owner: autofix.owner, repo: autofix.repo, branch: autofix.branch } } : {}),
       });
     } catch (err) {
       const message = errText(err);
@@ -667,10 +739,12 @@ export async function executeBackgroundRun(
     return null;
   };
 
-  const deferredResult = await runDeferredTools();
+  // Il journal è troncato e mascherato: riscrivere un file partendo da lì lo
+  // rovinerebbe. L'auto-correzione ripresa rilegge tutto da GitHub.
+  const deferredResult = autofix ? null : await runDeferredTools();
   if (deferredResult) return deferredResult;
 
-  let messages = rebuildConversation(steps, instructions);
+  let messages = rebuildConversation(autofix ? [] : steps, instructions);
 
   // ── passo 5: ciclo LLM → tool → LLM ───────────────────────────────────
   for (;;) {
@@ -689,7 +763,7 @@ export async function executeBackgroundRun(
         system,
         messages,
         tools,
-        maxTokens: DEFAULT_MAX_TOKENS,
+        maxTokens: autofix ? GITHUB_MAX_TOKENS : DEFAULT_MAX_TOKENS,
         // Attesa breve: se non c'è posto il worker riprova più tardi.
         queueUntil: Date.now() + 10_000,
       });
@@ -738,6 +812,7 @@ export async function executeBackgroundRun(
         totals: totals(),
       });
       await reportUsage();
+      await notifyAutofix();
       return { outcome: "succeeded" };
     }
 

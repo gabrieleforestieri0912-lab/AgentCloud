@@ -11,28 +11,42 @@
 -- NON duplicare la logica TS (validazione istruzioni, budget, creazione dei
 -- run legali, ecc.): Postgres resta solo il cron, l'app resta il motore.
 --
--- PREREQUISITI (una volta sola, dashboard Supabase → Extensions):
---   • pg_cron  → anche "enable extension" (schema cron)
---   • pg_net   → anche "enable extension" (schema net)
--- SEGRETO:
---   1. SQL Editor: select vault.create_secret('<CRON_SECRET>', 'AGENTS_WORKER_CRON_SECRET');
---      con LO STESSO valore di CRON_SECRET nei secret/Vercel del deploy Next.
---   2. Da qui in poi il job legge il secret dal Vault: mai in chiaro in una
---      tabella, mai in un log.
+-- SEGRETO: lo genera questo file dentro il Vault (nessuno lo copia o lo legge)
+-- e il worker lo verifica con `verify_worker_token`. Se nel Vault c'è già un
+-- AGENTS_WORKER_CRON_SECRET, resta quello.
 -- =============================================================================
 
 -- Nota di idempotenza: la schedule si re-istanzia con unschedule se esiste,
 -- così la schedulazione è aggiornabile eseguendo il file come gli altri
 -- schema-*.sql (rieseguibile senza duplicati).
 
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
 do $$
 begin
-  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
-    raise notice 'pg_cron non abilitato: scheduler NON installato (abilitare pg_cron e rieseguire)';
-    return;
+  if not exists (select 1 from vault.secrets where name = 'AGENTS_WORKER_CRON_SECRET') then
+    perform vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'AGENTS_WORKER_CRON_SECRET');
   end if;
-end
+end;
 $$;
+
+-- Il server chiede "è il segreto del timer?" senza mai ricevere il segreto.
+create or replace function public.verify_worker_token(p_token text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from vault.decrypted_secrets
+    where name = 'AGENTS_WORKER_CRON_SECRET'
+      and extensions.digest(decrypted_secret, 'sha256') = extensions.digest(p_token, 'sha256')
+  );
+$$;
+revoke all on function public.verify_worker_token(text) from public, anon, authenticated;
+grant execute on function public.verify_worker_token(text) to service_role;
 
 -- 1. Rimuove l'istanza precedente (idempotenza).
 do $$
@@ -75,7 +89,7 @@ begin
     $job$
     select net.http_post(
       url := coalesce(nullif(current_setting('app.site_url', true), ''), 'https://www.agentcloud.agency')
-              || '/api/agents/worker?maxJobs=3',
+              || '/api/agents/worker?maxJobs=3&background=1',
       headers := jsonb_build_object(
         'Authorization',
         'Bearer ' || coalesce(
@@ -90,3 +104,5 @@ begin
   );
 end;
 $$;
+
+notify pgrst, 'reload schema';

@@ -54,7 +54,8 @@ export const isOpenPull = (work: GithubWork | undefined): boolean =>
 /** Perché l'auto-correzione deve partire adesso; elenco vuoto se non deve. */
 export function autofixReasons(work: GithubWork, pull: PullSummary): ("checks" | "comments")[] {
   const fix = work.autofix;
-  if (!fix || fix.runs >= MAX_AUTOFIX_RUNS || (pull.state !== "open" && pull.state !== "draft")) return [];
+  // Il branch di un fork non si può scrivere da qui, e un omonimo (main) non va toccato.
+  if (!fix || pull.fork || fix.runs >= MAX_AUTOFIX_RUNS || (pull.state !== "open" && pull.state !== "draft")) return [];
   return [
     ...(pull.checks === "failing" && pull.sha !== fix.sha ? (["checks"] as const) : []),
     ...(pull.lastCommentAt > fix.commentAt ? (["comments"] as const) : []),

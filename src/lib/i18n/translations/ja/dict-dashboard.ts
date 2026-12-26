@@ -240,6 +240,7 @@ const part: DeepPartial<Dictionary> = {
       quote_generated: "{agent} が {client_email} 宛ての見積もりを作成しました",
       quote_sent: "{agent} が {client_email} に見積もりを送信しました",
       review_replied: "{agent} がレビューに返信しました（{review_id}）",
+      pull_request_checked: "{agent} が {repo} のプルリクエスト #{number} に対応しました",
       store_created: "{agent} がストア「{shop_name}」を作成しました",
     },
     actions: {

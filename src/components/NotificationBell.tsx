@@ -16,6 +16,7 @@ import {
  XCircle,
  CheckCheck,
  FileText,
+ GitPullRequest,
  ShoppingBag,
  Tag,
  FolderOpen,
@@ -80,7 +81,7 @@ function timeAgo(iso: string, dict: Dictionary): string {
 
 function agentDisplayName(slug: string, locale: Locale): string {
  const agent = AGENTS.find((a) => a.slug === slug);
- if (!agent) return slug;
+ if (!agent) return slug === "assistant" ? "AgentCloud" : slug;
  return localizeAgent(agent, locale).name;
 }
 
@@ -423,6 +424,12 @@ export default function NotificationBell({ className }: { className?: string } =
  return (
  <span className={cls}>
  <Megaphone size={15} />
+ </span>
+ );
+ case "pull_request_checked":
+ return (
+ <span className={cls}>
+ <GitPullRequest size={15} />
  </span>
  );
  case "store_created":

@@ -555,8 +555,10 @@ emesso e record mostrato.
 - **GitHub** (`src/lib/integrations/github-pulls.ts`, `src/lib/agents/github-repo-tools.ts`): branch, commit di più file, confronto,
   merge, pulizia dei branch uniti, pull request, review, log dei test. Mai un push forzato; `.env`, chiavi e token
   bloccano il commit. Comandi: `/commit`, `/commit-push-pr` (`/ship`), `/code-review`, `/autofix-pr` (`/steward`), `/clean_gone`.
-- **Auto-correzione** (`usePullMonitor.ts`): ogni minuto, con AgentCloud aperto, legge test e commenti dei collaboratori e fa
-  partire una correzione, al massimo 10 per pull request. I commit su quel branch non chiedono conferma, tranne `.github/`.
+- **Auto-correzione**: legge test e commenti dei collaboratori e fa partire una correzione, al massimo 10 per pull request.
+  Con la pagina aperta lavora in chat (`usePullMonitor.ts`); dopo 3 minuti di silenzio continua il worker
+  (`background/autofix-watch.ts`, tabella `github_autofix`, 200 crediti al massimo per correzione), che può solo leggere e fare
+  commit sul branch della pull request, mai in `.github/`, e avvisa con una notifica. Le pull request da fork sono escluse.
 - **Pallino della chat**: bianco al lavoro, arancione se aspetta una risposta o un'approvazione, verde a lavoro finito.
 - **Suoni** (`src/lib/sounds.ts`): sintetizzati nel browser; interruttori e volume nelle impostazioni (`agentcloud_sounds`).
 
@@ -572,7 +574,8 @@ anche qui.
 
 `markdown`, `html`, `code`, `svg`, `mermaid`, `csv`, `text`, `board`. `board` è la
 lavagna (`*.board.json`, `src/lib/whiteboard.ts`): si modifica trascinando e si
-scarica in SVG. `react` è
+scarica in SVG. Dal menu "Scarica come…" i documenti escono anche in Word e i
+fogli in Excel (`src/lib/office-export.ts`, generati nel browser). `react` è
 volutamente escluso: servirebbe trascompilazione live in sandbox, rischio non
 giustificato per la prima versione.
 

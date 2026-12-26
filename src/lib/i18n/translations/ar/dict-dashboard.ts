@@ -244,6 +244,7 @@ const part: DeepPartial<Dictionary> = {
       quote_generated: "أنشأ {agent} عرض سعر لـ {client_email}",
       quote_sent: "أرسل {agent} عرض سعر إلى {client_email}",
       review_replied: "ردّ {agent} على تقييم ({review_id})",
+      pull_request_checked: "عمل {agent} على طلب السحب #{number} في {repo}",
       store_created: "أنشأ {agent} المتجر «{shop_name}»",
     },
     actions: {

@@ -3891,7 +3891,7 @@ export default function ChatInterface({
  }
  : undefined;
  // Auto-correzione accesa: i commit sul branch della pull request non chiedono conferma.
- const autofixBranch = sameRepo && work.autofix ? work.pull?.branch : undefined;
+ const autofixBranch = sameRepo && work.autofix && !work.pull?.fork ? work.pull?.branch : undefined;
 
  trackOnce(EVENTS.firstAgentMessage);
  if (targetSlugs.length === 0) {

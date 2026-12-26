@@ -30,7 +30,8 @@ import VideoView, { type VideoFolder } from "./chat/VideoView";
 import MarkdownText from "./MarkdownText";
 import { useLanguage } from "./LanguageProvider";
 import { INTEGRATIONS } from "@/lib/integrations";
-import { copyToClipboard, downloadTextFile } from "@/lib/chat-files-client";
+import { copyToClipboard, downloadTextFile, triggerBlobDownload } from "@/lib/chat-files-client";
+import { csvToXlsx, markdownToDocx, officeFormat } from "@/lib/office-export";
 import { imageOf, isMediaFile, parseVideoArtifact, videoDetails } from "@/lib/video/artifact";
 import {
  compareCells,
@@ -536,8 +537,21 @@ export default function PreviewPanel({
  }
  };
 
- const downloadAs = (format: "md" | "html" | "txt") => {
+ const office = officeFormat(record.type);
+ const formats = office ? ([office, "md", "html", "txt"] as const) : (["md", "html", "txt"] as const);
+
+ const downloadAs = async (format: (typeof formats)[number]) => {
  const name = exportFileName(record, format);
+ if (format === "docx" || format === "xlsx") {
+ setMenuOpen(false);
+ try {
+ triggerBlobDownload(await (format === "xlsx" ? csvToXlsx(content, record.name) : markdownToDocx(content)), name);
+ } catch {
+ // Libreria non caricata (rete assente): il contenuto si scarica comunque.
+ downloadTextFile(record.name, content, record.type);
+ }
+ return;
+ }
  const payload =
  format === "txt" ? toPlainText(record, content) : content;
  downloadTextFile(name, payload, format);
@@ -699,11 +713,11 @@ export default function PreviewPanel({
  className="fixed inset-0 z-content cursor-default"
  />
  <div className="menu-panel absolute end-0 top-9 z-sticky w-52 overflow-hidden py-1">
- {(["md", "html", "txt"] as const).map((format) => (
+ {formats.map((format) => (
  <button
  key={format}
  type="button"
- onClick={() => downloadAs(format)}
+ onClick={() => void downloadAs(format)}
  className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-[var(--ink-emphasis)] transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <Download size={12} className="text-[var(--ink-faint)]" />

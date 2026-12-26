@@ -237,6 +237,7 @@ const part: DeepPartial<Dictionary> = {
       quote_generated: "{agent} laati tarjouksen asiakkaalle {client_email}",
       quote_sent: "{agent} lähetti tarjouksen asiakkaalle {client_email}",
       review_replied: "{agent} vastasi arvosteluun ({review_id})",
+      pull_request_checked: "{agent} työsti pull requestia #{number} ({repo})",
       store_created: "{agent} loi kaupan ”{shop_name}”",
     },
     actions: {

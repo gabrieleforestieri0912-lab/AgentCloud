@@ -247,6 +247,7 @@ const part: DeepPartial<Dictionary> = {
       quote_generated: "{agent} árajánlatot készített neki: {client_email}",
       quote_sent: "{agent} árajánlatot küldött ide: {client_email}",
       review_replied: "{agent} válaszolt egy értékelésre ({review_id})",
+      pull_request_checked: "{agent} dolgozott a(z) #{number} pull requesten ({repo})",
       store_created: "{agent} létrehozta az áruházat: „{shop_name}”",
     },
     actions: {

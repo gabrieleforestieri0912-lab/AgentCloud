@@ -11,6 +11,7 @@ import {
   purgeExpiredRuns,
 } from "@/lib/agents/background/scheduler";
 import { scanInboxWatches } from "@/lib/agents/background/inbox-watch";
+import { scanAutofixWatches } from "@/lib/agents/background/autofix-watch";
 import {
   claimJob,
   completeJob,
@@ -23,14 +24,15 @@ import {
  * POST+GET /api/agents/worker — consumatore della coda `agent_jobs` (D1) e
  * schedulatore degli `agent_schedules` (Fase 3).
  *
- * Invocato ogni minuto dal Cron Trigger di Cloudflare (custom-worker.ts →
+ * Invocato ogni minuto da pg_cron su Supabase (schema-agents-scheduler.sql,
+ * segreto nel Vault), dal Cron Trigger di Cloudflare (custom-worker.ts →
  * `scheduled()`, header `Authorization: Bearer $CRON_SECRET`) o manualmente
  * con `Bearer $ADMIN_API_TOKEN`. Il worker:
  *
  *  0. (Fase 3) avanza gli schedule dovuti: crea run+job per ogni schedule
  *     attivo con `next_run_at <= now()` (CAS anti-doppio-tick);
  *  1. rivendica fino a `maxJobs` job con `claim_agent_job` (SKIP LOCKED +
- *     lease: un worker morto lascia il job agli altri dopo 180s);
+ *     lease più lungo di maxDuration: un worker morto lascia il job agli altri dopo 330s);
  *  2. esegue il run (`executeBackgroundRun`);
  *  3. mappa l'esito sul job:
  *     - succeeded/noop → job `done`;
@@ -49,18 +51,23 @@ import {
 const MAX_JOB_DURATION_MS = 80_000;
 
 /**
- * Budget della funzione: deve contenere la deadline del batch (80s) anche
- * quando il lavoro gira in `after()` dopo la risposta.
+ * Budget della funzione: deve contenere la deadline del batch (80s) più il run
+ * più lungo, l'auto-correzione di una pull request (150s e l'ultima risposta).
  */
-export const maxDuration = 120;
+export const maxDuration = 300;
 const RETRY_BASE_DELAY_MS = 5_000;
 const RETRY_MAX_DELAY_MS = 15 * 60_000;
 
-function authorized(request: Request): boolean {
+async function authorized(request: Request): Promise<boolean> {
   // Vercel Cron invoca i suoi endpoint con questo header (non con Bearer):
   // accettato SE il valore combacia con CRON_SECRET — stesso segreto, canale
   // diverso (la produzione gira su Vercel, il cron può arrivare da lì).
-  return verifyCronOrAdminToken(request, { allowVercelCronHeader: true });
+  if (verifyCronOrAdminToken(request, { allowVercelCronHeader: true })) return true;
+  // Timer pg_cron: il suo segreto nasce nel Vault e lo confronta il database.
+  const token = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get("authorization") ?? "")?.[1];
+  if (!token) return false;
+  const { data } = (await createAdminClient()?.rpc("verify_worker_token", { p_token: token })) ?? { data: false };
+  return data === true;
 }
 
 function intParam(
@@ -78,7 +85,7 @@ function intParam(
 }
 
 async function handle(request: Request): Promise<NextResponse> {
-  if (!authorized(request)) {
+  if (!(await authorized(request))) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
@@ -98,7 +105,7 @@ async function handle(request: Request): Promise<NextResponse> {
     }
   }
   const maxJobs = intParam(body, url, "maxJobs", 3, 1, 10);
-  const leaseSeconds = intParam(body, url, "leaseSeconds", 180, 30, 900);
+  const leaseSeconds = intParam(body, url, "leaseSeconds", 330, 30, 900);
   const workerId =
     typeof body.workerId === "string" && body.workerId
       ? body.workerId.slice(0, 128)
@@ -133,6 +140,8 @@ async function runTick(maxJobs: number, leaseSeconds: number, workerId: string) 
   // Casella del Support Agent: controllo Gmail senza modello, ogni 5 minuti
   // per tenant; avvia un run solo se ci sono email nuove (inbox-watch.ts).
   const inbox = await scanInboxWatches().catch(() => null);
+  // Pull request con l'auto-correzione accesa e nessuna pagina aperta.
+  const autofix = await scanAutofixWatches().catch(() => null);
 
   // Fase 7 (D9): retention dei payload vecchi, a spizzico (≈1 tick su 20).
   if (Math.random() < 0.05) void purgeExpiredRuns();
@@ -200,7 +209,7 @@ async function runTick(maxJobs: number, leaseSeconds: number, workerId: string) 
     });
   }
 
-  return { ok: true, workerId, claimed, outcomes, scan, inbox };
+  return { ok: true, workerId, claimed, outcomes, scan, inbox, autofix };
 }
 
 export async function GET(request: Request) {

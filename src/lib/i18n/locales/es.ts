@@ -2157,6 +2157,7 @@ agentsPage: {
       quote_generated: "{agent} ha generado un presupuesto para {client_email}",
       quote_sent: "{agent} ha enviado un presupuesto a {client_email}",
       review_replied: "{agent} ha respondido a una reseña ({review_id})",
+      pull_request_checked: "{agent} ha trabajado en la pull request #{number} de {repo}",
       store_created: "{agent} ha creado la tienda \"{shop_name}\""
     },
     actions: {

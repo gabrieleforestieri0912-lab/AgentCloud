@@ -20,7 +20,7 @@ export default function PullRequestBar({ work, copy, onAutofix }: { work: Github
       {open && pull.checks !== "none" && (
         <span className={`shrink-0 max-sm:hidden ${pull.checks === "failing" ? "text-[#e5534b]" : pull.checks === "passing" ? "text-[#2da44e]" : ""}`}>{copy[pull.checks]}</span>
       )}
-      {open && (
+      {open && !pull.fork && (
         <span className="ms-auto flex shrink-0 items-center gap-2" title={copy.autofixDesc}>
           {copy.autofix}
           <Switch checked={Boolean(work.autofix)} onChange={onAutofix} label={`${copy.autofix}. ${copy.autofixDesc}`} />

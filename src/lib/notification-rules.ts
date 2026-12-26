@@ -29,6 +29,7 @@ export const NOTIFICATION_CATEGORIES: NotificationCategory[] = [
 const KIND_CATEGORY: Record<string, NotificationCategory> = {
   approval_requested: "runs",
   file_created: "runs",
+  pull_request_checked: "runs",
   product_created: "commerce",
   discount_created: "commerce",
   collection_updated: "commerce",

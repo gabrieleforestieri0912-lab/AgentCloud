@@ -65,6 +65,9 @@ export async function POST() {
     // 4d-bis. Memoria degli agenti e istruzioni salvate
     await admin.from("agent_memory_items").delete().eq("tenant_id", userId);
 
+    // 4d-ter. Auto-correzione delle pull request: il worker smette di guardarle
+    await admin.from("github_autofix").delete().eq("tenant_id", userId);
+
     // 4e. Siti pubblicati: escono subito dai loro sottodomini
     await admin.from("published_sites").delete().eq("user_id", userId);
 

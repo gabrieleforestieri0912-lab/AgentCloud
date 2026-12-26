@@ -11,6 +11,7 @@
 
 import type { AgentRunRow } from "@/types/agents-db";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
+import { GENERIC_AGENT_SLUG } from "@/lib/billing/token-pool";
 import * as store from "./store";
 import { readAgentSettings } from "@/lib/agents/agent-settings-store";
 
@@ -52,7 +53,8 @@ export async function createBackgroundRun(
       message: "I run in background richiedono un tenant autenticato.",
     };
   }
-  if (!getAgentRuntimeConfig(agentSlug)) {
+  // L'assistente non è nel registro: in background fa solo l'auto-correzione (autofix-watch.ts).
+  if (!getAgentRuntimeConfig(agentSlug) && agentSlug !== GENERIC_AGENT_SLUG) {
     return { ok: false, code: "unknown_agent", message: "Agente inesistente." };
   }
   if (!istruzioni) {

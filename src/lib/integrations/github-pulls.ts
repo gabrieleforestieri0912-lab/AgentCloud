@@ -216,6 +216,8 @@ export type PullSummary = {
   sha: string;
   /** Ultimo commento di chi collabora al repository (0 = nessuno). */
   lastCommentAt: number;
+  /** Il branch sta nel fork di un altro: il nome può coincidere con uno di questo repository. */
+  fork?: boolean;
 };
 
 type RawPull = {
@@ -292,6 +294,7 @@ export async function pullSummary(
       checks: checksState(p.runs),
       sha: p.raw.head?.sha ?? "",
       lastCommentAt: Math.max(0, ...times),
+      ...(p.raw.head?.repo?.full_name?.toLowerCase() === `${ref.owner}/${ref.repo}`.toLowerCase() ? {} : { fork: true }),
     },
   };
 }

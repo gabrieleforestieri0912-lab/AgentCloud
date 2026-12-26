@@ -414,25 +414,15 @@ Non ci sono bucket Supabase Storage da creare: nessun codice usa
 
 ### 3.5 Agenti autonomi: pg_cron, pg_net e vault
 
-Prerequisiti, una volta sola:
+Applicare `supabase/schema-agents-scheduler.sql` (rieseguibile). Il file:
 
-1. **Database → Extensions**: abilitare `pg_cron` e `pg_net`.
-2. Creare il secret nel vault con lo **stesso valore** di `CRON_SECRET` del
-   deploy:
-
-```sql
-select vault.create_secret(
-  '<valore-di-CRON_SECRET>',
-  'AGENTS_WORKER_CRON_SECRET'
-);
-```
-
-3. Applicare `supabase/schema-agents-scheduler.sql`. Il file crea (o
-   ricrea, in modo idempotente) il job `agentcloud-agents-worker` con
-   schedule `* * * * *`, che chiama:
+1. abilita `pg_cron` e `pg_net`;
+2. genera nel Vault il segreto `AGENTS_WORKER_CRON_SECRET` se manca: non va
+   copiato da nessuna parte, il worker lo verifica con `verify_worker_token`;
+3. crea il job `agentcloud-agents-worker` con schedule `* * * * *`, che chiama:
 
 ```
-POST https://<host>/api/agents/worker?maxJobs=3
+POST https://<host>/api/agents/worker?maxJobs=3&background=1
 Authorization: Bearer <secret letto dal vault>
 ```
 
@@ -449,7 +439,7 @@ Next avanza gli `agent_schedules` e consuma la coda `agent_jobs` con
 
 Senza pg_cron si può guidare lo stesso worker con un cron Vercel che chiama
 `/api/agents/worker` con l'header `x-vercel-cron-authorization`. Il worker
-accetta `Bearer $CRON_SECRET`, `x-vercel-cron-authorization` o
+accetta il segreto del Vault, `Bearer $CRON_SECRET`, `x-vercel-cron-authorization` o
 `Bearer $ADMIN_API_TOKEN`.
 
 Verifica del percorso:

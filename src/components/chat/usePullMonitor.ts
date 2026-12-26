@@ -23,8 +23,8 @@ export type PullMonitorOptions = {
 
 /**
  * Tiene aggiornate le pull request delle chat e fa partire l'auto-correzione.
- * shortcut: gira nella pagina, quindi solo con AgentCloud aperto; per farlo a
- * schermo spento serve un webhook GitHub sul server.
+ * A pagina chiusa continua il server, dallo stato che ogni controllo gli lascia
+ * (`src/lib/agents/background/autofix-watch.ts`).
  */
 export function usePullMonitor(options: PullMonitorOptions): void {
   const { enabled, conversations, activeId, running } = options;
@@ -64,20 +64,46 @@ export function usePullMonitor(options: PullMonitorOptions): void {
     .map((c) => `${c.id}#${c.github?.number}${c.github?.autofix ? "+" : ""}`)
     .join(" ");
 
+  // Auto-correzioni accese; le chat Ghost non lasciano nulla sul server.
+  const fixing = conversations
+    .filter((c) => !c.deleted_at && !c.ephemeral && c.github?.autofix && c.github.number !== undefined)
+    .map((c) => String(new URLSearchParams({ owner: c.github!.owner, repo: c.github!.repo, number: String(c.github!.number) })))
+    .join(" ");
+  const wasFixing = useRef<string[]>([]);
+  useEffect(() => {
+    if (!enabled) return;
+    const now = fixing.split(" ").filter(Boolean);
+    // Spenta, unita, chat eliminata: anche il server deve smettere.
+    for (const target of wasFixing.current) {
+      if (!now.includes(target)) void fetch(`/api/github/pulls?${target}`, { method: "DELETE", keepalive: true }).catch(() => {});
+    }
+    wasFixing.current = now;
+  }, [enabled, fixing]);
+
   useEffect(() => {
     if (!enabled || !watched) return;
     let active = true;
 
     const checkOne = async (conv: LocalConversation) => {
-      const { owner, repo, number } = conv.github as GithubWork;
-      const res = await fetch(`/api/github/pulls?${new URLSearchParams({ owner, repo, number: String(number) })}`).catch(() => null);
+      const { owner, repo, number, autofix } = conv.github as GithubWork;
+      const res = await (autofix && !conv.ephemeral
+        ? fetch("/api/github/pulls", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ owner, repo, number, autofix }),
+          })
+        : fetch(`/api/github/pulls?${new URLSearchParams({ owner, repo, number: String(number) })}`)
+      ).catch(() => null);
       if (!res?.ok || !active) return;
-      const { pull } = (await res.json()) as { pull: PullSummary };
+      const { pull, watch } = (await res.json()) as { pull: PullSummary; watch?: (NonNullable<GithubWork["autofix"]> & { working: boolean }) | null };
       const now = latest.current;
-      const work = now.conversations.find((c) => c.id === conv.id)?.github;
-      if (!active || !work || work.number !== number) return;
+      const current = now.conversations.find((c) => c.id === conv.id)?.github;
+      if (!active || !current || current.number !== number) return;
+      // Mentre la pagina era chiusa il server può aver già corretto: si riparte da lì.
+      const work: GithubWork =
+        current.autofix && watch ? { ...current, autofix: { runs: watch.runs, sha: watch.sha, commentAt: Math.max(watch.commentAt, current.autofix.commentAt) } } : current;
       const closed = pull.state === "merged" || pull.state === "closed";
-      const busy = now.isBusy(conv.id);
+      const busy = now.isBusy(conv.id) || watch?.working === true;
       const reasons = leader.current && !busy ? autofixReasons(work, pull) : [];
       const exhausted =
         !busy && work.autofix !== undefined && work.autofix.runs >= MAX_AUTOFIX_RUNS && autofixReasons({ ...work, autofix: { ...work.autofix, runs: 0 } }, pull).length > 0;
@@ -86,11 +112,11 @@ export function usePullMonitor(options: PullMonitorOptions): void {
         pull,
         branch: w.branch ?? pull.branch,
         autofix:
-          closed || exhausted || !w.autofix
+          closed || exhausted || pull.fork || !w.autofix || !work.autofix
             ? undefined
             : reasons.length > 0
-              ? { runs: w.autofix.runs + 1, sha: pull.sha, commentAt: Math.max(pull.lastCommentAt, w.autofix.commentAt) }
-              : w.autofix,
+              ? { runs: work.autofix.runs + 1, sha: pull.sha, commentAt: Math.max(pull.lastCommentAt, work.autofix.commentAt) }
+              : work.autofix,
       }));
       if (exhausted) now.onLimit(conv.id);
       if (reasons.length > 0) now.onFix(conv.id, reasons, pull);

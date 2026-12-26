@@ -244,6 +244,7 @@ const part: DeepPartial<Dictionary> = {
       quote_generated: "Ο πράκτορας {agent} ετοίμασε προσφορά για {client_email}",
       quote_sent: "Ο πράκτορας {agent} έστειλε προσφορά στο {client_email}",
       review_replied: "Ο πράκτορας {agent} απάντησε σε κριτική ({review_id})",
+      pull_request_checked: "Ο πράκτορας {agent} εργάστηκε στο pull request #{number} του {repo}",
       store_created: "Ο πράκτορας {agent} δημιούργησε το κατάστημα «{shop_name}»",
     },
     actions: {

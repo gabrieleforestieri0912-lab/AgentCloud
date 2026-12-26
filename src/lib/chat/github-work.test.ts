@@ -24,6 +24,7 @@ describe("lavoro su GitHub di una chat", () => {
     expect(autofixReasons({ ...work, autofix: { runs: MAX_AUTOFIX_RUNS, commentAt: 0 } }, pull)).toEqual([]);
     expect(autofixReasons(work, { ...pull, state: "merged" })).toEqual([]);
     expect(autofixReasons({ ...work, autofix: undefined }, pull)).toEqual([]);
+    expect(autofixReasons(work, { ...pull, fork: true })).toEqual([]);
     const commented = applyGithubEvent(work, { owner: "o", repo: "r", pull: 7, commented: true }, 900)!;
     expect(autofixReasons(commented, { ...pull, checks: "passing", lastCommentAt: 850 })).toEqual([]);
   });

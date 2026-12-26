@@ -370,7 +370,7 @@ export function toPlainText(record: ChatFileRecord, content: string): string {
 }
 
 /** Nome per l'export in un altro formato, senza perdere l'estensione originale. */
-export function exportFileName(record: ChatFileRecord, format: "md" | "html" | "txt"): string {
+export function exportFileName(record: ChatFileRecord, format: "md" | "html" | "txt" | "docx" | "xlsx"): string {
   const stem = record.name.replace(/\.[^.]+$/, "") || "file";
   return `${stem}.${format}`;
 }
