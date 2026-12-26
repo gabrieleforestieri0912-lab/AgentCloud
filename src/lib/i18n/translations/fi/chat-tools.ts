@@ -316,6 +316,15 @@ const copy: ChatToolsCopy = {
     answered: "Vastaukset lähetetty",
     progress: "{done} / {total}",
   },
+  plan: {
+    title: "Suunnitelma",
+    progress: "{done}/{total}",
+    done: "valmis",
+  },
+  queue: {
+    waiting: "Jonossa: lähetetään, kun tämä vastaus on valmis",
+    merging: "Lisätään käynnissä olevaan pyyntöön",
+  },
   env: {
     tabEnvironment: "Ympäristö",
     tabOutputs: "Tuotokset",

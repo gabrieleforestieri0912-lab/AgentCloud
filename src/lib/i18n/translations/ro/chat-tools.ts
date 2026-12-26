@@ -316,6 +316,15 @@ const copy: ChatToolsCopy = {
     answered: "Răspunsuri trimise",
     progress: "{done} din {total}",
   },
+  plan: {
+    title: "Plan",
+    progress: "{done} din {total}",
+    done: "gata",
+  },
+  queue: {
+    waiting: "În așteptare: se trimite după acest răspuns",
+    merging: "Se adaugă la cererea în curs",
+  },
   env: {
     tabEnvironment: "Mediu",
     tabOutputs: "Rezultate",

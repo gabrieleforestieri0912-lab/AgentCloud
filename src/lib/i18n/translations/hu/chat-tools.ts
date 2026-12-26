@@ -316,6 +316,15 @@ const copy: ChatToolsCopy = {
     answered: "Válaszok elküldve",
     progress: "{done} / {total}",
   },
+  plan: {
+    title: "Terv",
+    progress: "{done}/{total}",
+    done: "kész",
+  },
+  queue: {
+    waiting: "Várakozik: a válasz befejezése után megy el",
+    merging: "Hozzáadás a folyamatban lévő kéréshez",
+  },
   env: {
     tabEnvironment: "Környezet",
     tabOutputs: "Eredmények",

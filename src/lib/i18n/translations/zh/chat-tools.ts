@@ -316,6 +316,15 @@ const copy: ChatToolsCopy = {
     answered: "答案已发送",
     progress: "{done} / {total}",
   },
+  plan: {
+    title: "计划",
+    progress: "{done}/{total}",
+    done: "已完成",
+  },
+  queue: {
+    waiting: "排队中：本次回复结束后发送",
+    merging: "正在加入当前请求",
+  },
   env: {
     tabEnvironment: "环境",
     tabOutputs: "输出",

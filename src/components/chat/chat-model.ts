@@ -9,6 +9,7 @@ import type { ChatAttachment } from "@/lib/chat-attachments";
 import type { AgentStep } from "@/lib/agent-activity";
 import type { ChatFileRecord } from "@/lib/chat-files";
 import type { AskUserQuestion } from "@/lib/agents/ask-user";
+import type { PlanItem } from "@/lib/agents/plan-tool";
 import type { ContextSnapshot } from "@/lib/llm/context-window";
 
 export type LocalMessage = {
@@ -54,6 +55,8 @@ export type LocalMessage = {
  // dalla card, una lista per domanda.
  questions?: AskUserQuestion[];
  questionAnswers?: string[][];
+ // Piano dell'agente (strumento `update_plan`), com'era all'ultimo aggiornamento.
+ plan?: PlanItem[];
 };
 
 export type LocalConversation = {
@@ -180,6 +183,24 @@ export function getConvTitle(messages: LocalMessage[], fallback: string): string
 /** Il titolo è ancora quello provvisorio, cioè né generato né scelto dall'utente. */
 export function hasAutoTitle(conv: Pick<LocalConversation, "title" | "messages">, fallback: string): boolean {
  return conv.title === fallback || conv.title === getConvTitle(conv.messages, fallback);
+}
+
+/** Aggiunge un messaggio sopra le bolle ancora in coda, che restano sempre in fondo. */
+export function insertBeforeQueued(
+ messages: LocalMessage[],
+ message: LocalMessage,
+ queuedIds: ReadonlySet<string>,
+): LocalMessage[] {
+ const at = messages.findIndex((m) => queuedIds.has(m.id));
+ return at < 0 ? [...messages, message] : [...messages.slice(0, at), message, ...messages.slice(at)];
+}
+
+/** Unisce al messaggio iniziale quelli che l'agente ha preso in carico: le loro bolle spariscono. */
+export function mergeIntoMessage(messages: LocalMessage[], targetId: string, mergedIds: readonly string[]): LocalMessage[] {
+ const added = messages.filter((m) => mergedIds.includes(m.id)).map((m) => m.content);
+ return messages
+ .filter((m) => !mergedIds.includes(m.id))
+ .map((m) => (m.id === targetId ? { ...m, content: [m.content, ...added].join("\n\n") } : m));
 }
 
 export function generateId() {

@@ -143,6 +143,7 @@ import {
  readAskUserQuestions,
  withAskedQuestions,
 } from "@/lib/agents/ask-user";
+import { parsePlan, type PlanItem } from "@/lib/agents/plan-tool";
 // Modalità Ghost (chat incognito): helper puri che decidono COSA si persiste.
 import {
  ephemeralConversationIds,
@@ -159,6 +160,8 @@ import { useShareLinks } from "./chat/useShareLinks";
 import {
  formatTime,
  generateId,
+ insertBeforeQueued,
+ mergeIntoMessage,
  getConvTitle,
  hasAutoTitle,
  type LocalConversation,
@@ -918,6 +921,45 @@ export default function ChatInterface({
  // Messaggi in atteso per conversazione: la bolla è già visibile, l'invio
  // all'API parte appena la generazione in corso termina.
  const queueRef = useRef<Record<string, { text: string; pending: ChatAttachment[]; msgId: string }[]>>({});
+ const [queuedMsgs, setQueuedMsgs] = useState<Record<string, "waiting" | "merging">>({});
+ // Risposta in corso a cui si può ancora aggiungere un messaggio (stesso
+ // account, un solo agente, mai Ghost): vedi src/lib/chat/steering.ts.
+ const runsRef = useRef<Record<string, { runId: string; task: string }>>({});
+ /** Bolle visibili ma non ancora inviate di una conversazione. */
+ function queuedIdsOf(convId: string): Set<string> {
+ return new Set((queueRef.current[convId] ?? []).map((q) => q.msgId));
+ }
+
+ function unqueue(convId: string, ids: string[]) {
+ const rest = (queueRef.current[convId] ?? []).filter((q) => !ids.includes(q.msgId));
+ if (rest.length > 0) queueRef.current[convId] = rest;
+ else delete queueRef.current[convId];
+ setQueuedMsgs((prev) => Object.fromEntries(Object.entries(prev).filter(([id]) => !ids.includes(id))));
+ }
+
+ /**
+ * Il messaggio riguarda il lavoro in corso? Lo decide il server, che in quel
+ * caso lo passa alla risposta. Qui resta in coda finché non arriva l'evento
+ * `steer_merged`: se qualcosa va storto parte da solo a fine risposta.
+ */
+ async function offerToRun(convId: string, messageId: string, message: string) {
+ const run = runsRef.current[convId];
+ if (!run || !run.task.trim()) return;
+ try {
+ const res = await fetch("/api/chat/steer", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({ runId: run.runId, messageId, task: run.task, message }),
+ });
+ const { merge } = (await res.json()) as { merge?: boolean };
+ if (merge && runsRef.current[convId]?.runId === run.runId) {
+ setQueuedMsgs((prev) => (prev[messageId] ? { ...prev, [messageId]: "merging" } : prev));
+ }
+ } catch {
+ // Resta in coda.
+ }
+ }
+
  // Bozze per conversazione: testo e allegati non ancora inviati. Quando si
  // cambia chat la bozza corrente viene salvata qui e viene ripristinata quella
  // di destinazione, così il testo o un'immagine preparati in una chat non
@@ -3076,6 +3118,7 @@ export default function ChatInterface({
  error = false,
  agent?: { slug: string; name: string },
  ) => {
+ const queuedIds = queuedIdsOf(convId);
  setConversations((prev) =>
  prev.map((c) =>
  c.id === convId
@@ -3092,8 +3135,8 @@ export default function ChatInterface({
  }
  : m,
  )
- : [
- ...c.messages,
+ : insertBeforeQueued(
+ c.messages,
  {
  id: assistantId,
  role: "assistant",
@@ -3103,7 +3146,8 @@ export default function ChatInterface({
  agentSlug: agent?.slug,
  agentName: agent?.name,
  },
- ],
+ queuedIds,
+ ),
  }
  : c,
  ),
@@ -3128,7 +3172,7 @@ export default function ChatInterface({
  // Compattazione automatica: oltre l'80% della finestra del modello i
  // messaggi vecchi diventano un riepilogo prima dell'invio.
  const convBefore = conversationsRef.current.find((c) => c.id === convId);
- const beforeMessages = convBefore?.messages.filter((m) => m.id !== userMsg.id) ?? [];
+ const beforeMessages = convBefore?.messages.filter((m) => m.id !== userMsg.id && !queuedIdsOf(convId).has(m.id)) ?? [];
  let compactedMessages: LocalMessage[] | null = null;
  if (convBefore && shouldAutoCompact(contextUsage(beforeMessages, convBefore.context, apiText), convBefore.context)) {
  // Stop ferma anche il riepilogo; oltre 45 secondi si invia la chat intera.
@@ -3156,8 +3200,9 @@ export default function ChatInterface({
  // La bolla appena creata è aggiunta sotto come apiContent: toglierla
  // dalla cronologia evita di inviare due volte lo stesso messaggio.
  // I divisori di sistema (cambio agente) restano solo visivi: mai alle API.
- ).filter((m) => m.id !== userMsg.id && m.role !== "system");
- const apiMessages = [
+ // I messaggi ancora in coda partiranno dopo: qui non ci sono.
+ ).filter((m) => m.id !== userMsg.id && m.role !== "system" && !queuedIdsOf(convId).has(m.id));
+ const apiMessages: { role: "user" | "assistant"; content: unknown }[] = [
  // Le domande della card (`ask_user`) vanno al modello come testo.
  ...history.map((m) => ({ role: m.role as "user" | "assistant", content: withAskedQuestions(m.content, m.questions) })),
  { role: "user" as const, content: apiContent },
@@ -3203,6 +3248,33 @@ export default function ChatInterface({
  // I subagenti avviati per questo messaggio: il limite per messaggio e
  // l'attesa dei report guardano questo id.
  const subagentTurnId = crypto.randomUUID();
+
+ // Messaggi scritti da qui in poi: il server li unisce a questa risposta se
+ // riguardano la richiesta. Con più agenti ne riceverebbe uno solo: coda.
+ const runId = isAuthenticated && !sendIsEphemeral && targetSlugs.length <= 1 ? crypto.randomUUID() : undefined;
+ if (runId) runsRef.current[convId] = { runId, task: text };
+ // Il piano mostrato in questo turno: torna al server quando la run riprende
+ // dopo una pausa, perché lì la richiesta riparte da capo.
+ let turnPlan: PlanItem[] = [];
+
+ /** L'agente ha preso in carico questi messaggi: fanno parte della richiesta. */
+ const mergeQueued = (ids: string[]) => {
+ const merged = (queueRef.current[convId] ?? []).filter((q) => ids.includes(q.msgId));
+ if (merged.length === 0) return;
+ const mergedIds = merged.map((q) => q.msgId);
+ unqueue(convId, mergedIds);
+ const added = merged.map((q) => q.text).join("\n\n");
+ if (runsRef.current[convId]) runsRef.current[convId].task += `\n\n${added}`;
+ // Anche nella richiesta: se la run riprende dopo una pausa, il server
+ // riceve di nuovo questi messaggi e non deve perdere l'aggiunta.
+ const last = apiMessages[apiMessages.length - 1];
+ last.content = Array.isArray(last.content)
+ ? [...last.content, { type: "text", text: added }]
+ : `${last.content}\n\n${added}`;
+ setConversations((prev) =>
+ prev.map((c) => (c.id === convId ? { ...c, messages: mergeIntoMessage(c.messages, userMsg.id, mergedIds) } : c)),
+ );
+ };
 
  async function streamOne(
  url: string,
@@ -3429,6 +3501,33 @@ export default function ChatInterface({
  clientToolMessageId = assistantId;
  }
  }
+ if (json.type === "steer_merged") {
+ const ids = (json as { ids?: unknown }).ids;
+ if (Array.isArray(ids)) mergeQueued(ids.map(String));
+ }
+ // Piano dell'agente: uno per turno, nell'ultimo messaggio.
+ if (json.type === "plan") {
+ const plan = parsePlan(json);
+ if (plan) {
+ turnPlan = plan;
+ convActivityProduced = true;
+ ensureAssistant();
+ patchAssistant(assistantId, prefix + localText, false, agent);
+ const planMsgId = assistantId;
+ setConversations((prev) =>
+ prev.map((c) =>
+ c.id === convId
+ ? {
+ ...c,
+ messages: c.messages.map((m) =>
+ m.id === planMsgId ? { ...m, plan } : m.plan && convStreamingIds.includes(m.id) ? { ...m, plan: undefined } : m,
+ ),
+ }
+ : c,
+ ),
+ );
+ }
+ }
  // Domande dell'AI all'utente: la card vive nel messaggio, il turno è
  // finito e le risposte partono come nuovo messaggio.
  if (json.type === "ask_user") {
@@ -3454,7 +3553,7 @@ export default function ChatInterface({
  // e mostriamo la conferma. Non è un errore, quindi lo stream
  // può chiudersi senza bolla rossa.
  convActivityProduced = true;
- const resumeBody = { ...body, approval: { token: evt.token } };
+ const resumeBody = { ...body, ...(body.plan ? { plan: turnPlan } : {}), approval: { token: evt.token } };
  resumeRef.current = (token: string) =>
  streamOne(url, { ...resumeBody, approval: { token } }, agent);
  setPendingApproval({
@@ -3624,7 +3723,12 @@ export default function ChatInterface({
  if (stopRequested.current.has(convId)) return;
  await streamOne(
  url,
- { ...body, approval: { token: pendingClientTools.token }, clientToolResults: results },
+ {
+ ...body,
+ ...(body.plan ? { plan: turnPlan } : {}),
+ approval: { token: pendingClientTools.token },
+ clientToolResults: results,
+ },
  agent,
  );
  }
@@ -3669,6 +3773,8 @@ export default function ChatInterface({
  webSearch: webSearchEnabled,
  reasoningEffort,
  askUser: true,
+ plan: [],
+ runId,
  },
  sendIsEphemeral,
  ),
@@ -3694,6 +3800,8 @@ export default function ChatInterface({
  // e delegare a subagenti, copie di sé.
  askUser: true,
  subagents: isAuthenticated,
+ plan: [],
+ runId,
  },
  sendIsEphemeral,
  ),
@@ -3777,6 +3885,7 @@ export default function ChatInterface({
  );
  }
 
+ delete runsRef.current[convId];
  streamingRef.current.delete(convId);
  stopRequested.current.delete(convId);
  setStreamingConvs((prev) => prev.filter((id) => id !== convId));
@@ -3787,10 +3896,9 @@ export default function ChatInterface({
 
  // Coda: l'utente ha premuto Invio mentre la chat generava. La bolla è già
  // visibile; ora che la risposta è completa il messaggio parte davvero.
- const queue = queueRef.current[convId];
- const next = queue && queue.length > 0 ? queue.shift() : undefined;
- if (queue && queue.length === 0) delete queueRef.current[convId];
+ const next = queueRef.current[convId]?.[0];
  if (next) {
+ unqueue(convId, [next.msgId]);
  // Un tick di attesa: la cronologia (ref) deve includere la risposta
  // appena generata prima di inviare il messaggio in coda.
  await new Promise((r) => setTimeout(r, 0));
@@ -3827,6 +3935,9 @@ export default function ChatInterface({
  if (streamingRef.current.has(convId)) {
  const userMsg = appendUserMessage(text, convId, pending);
  (queueRef.current[convId] ||= []).push({ text, pending, msgId: userMsg.id });
+ setQueuedMsgs((prev) => ({ ...prev, [userMsg.id]: "waiting" }));
+ // Gli allegati aspettano sempre il loro turno.
+ if (pending.length === 0) void offerToRun(convId, userMsg.id, text);
  return;
  }
  await sendMessage(text, convId, pending);
@@ -4503,6 +4614,9 @@ export default function ChatInterface({
   streamingMsgIds={streamingMsgIds}
   toggleMessageFeedback={toggleMessageFeedback}
  askUserCopy={toolsCopy.askUser}
+ planCopy={toolsCopy.plan}
+ queueCopy={toolsCopy.queue}
+ queuedMsgs={queuedMsgs}
  answerQuestions={answerQuestions}
  />
 )}

@@ -323,6 +323,10 @@ export type ChatToolsCopy = {
     /** Avanzamento: "{done} di {total}". */
     progress: string;
   };
+  /** Card del piano dell'agente. `progress`: "{done} di {total}". */
+  plan: { title: string; progress: string; done: string };
+  /** Sotto un messaggio scritto mentre l'agente risponde. */
+  queue: { waiting: string; merging: string };
   env: {
     tabEnvironment: string;
     tabOutputs: string;
@@ -716,6 +720,15 @@ const it: ChatToolsCopy = {
     submit: "Invia risposte",
     answered: "Risposte inviate",
     progress: "{done} di {total}",
+  },
+  plan: {
+    title: "Piano",
+    progress: "{done} di {total}",
+    done: "fatto",
+  },
+  queue: {
+    waiting: "In coda: parte quando finisce questa risposta",
+    merging: "Si aggiunge alla richiesta in corso",
   },
   env: {
     tabEnvironment: "Ambiente",
@@ -1111,6 +1124,15 @@ const en: ChatToolsCopy = {
     answered: "Answers sent",
     progress: "{done} of {total}",
   },
+  plan: {
+    title: "Plan",
+    progress: "{done} of {total}",
+    done: "done",
+  },
+  queue: {
+    waiting: "Queued: sent when this reply is finished",
+    merging: "Being added to the current request",
+  },
   env: {
     tabEnvironment: "Environment",
     tabOutputs: "Outputs",
@@ -1504,6 +1526,15 @@ const es: ChatToolsCopy = {
     submit: "Enviar respuestas",
     answered: "Respuestas enviadas",
     progress: "{done} de {total}",
+  },
+  plan: {
+    title: "Plan",
+    progress: "{done} de {total}",
+    done: "hecho",
+  },
+  queue: {
+    waiting: "En cola: se envía cuando termine esta respuesta",
+    merging: "Se añade a la solicitud en curso",
   },
   env: {
     tabEnvironment: "Entorno",
@@ -1899,6 +1930,15 @@ const de: ChatToolsCopy = {
     answered: "Antworten gesendet",
     progress: "{done} von {total}",
   },
+  plan: {
+    title: "Plan",
+    progress: "{done} von {total}",
+    done: "erledigt",
+  },
+  queue: {
+    waiting: "In der Warteschlange: wird nach dieser Antwort gesendet",
+    merging: "Wird zur laufenden Anfrage hinzugefügt",
+  },
   env: {
     tabEnvironment: "Umgebung",
     tabOutputs: "Ausgaben",
@@ -2292,6 +2332,15 @@ const fr: ChatToolsCopy = {
     submit: "Envoyer les réponses",
     answered: "Réponses envoyées",
     progress: "{done} sur {total}",
+  },
+  plan: {
+    title: "Plan",
+    progress: "{done} sur {total}",
+    done: "fait",
+  },
+  queue: {
+    waiting: "En attente : envoyé à la fin de cette réponse",
+    merging: "Ajouté à la demande en cours",
   },
   env: {
     tabEnvironment: "Environnement",

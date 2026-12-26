@@ -1,3 +1,13 @@
+import {
+  buildPlanContext,
+  findPlan,
+  isPlanOnly,
+  MAX_PLAN_ONLY_TURNS,
+  PLAN_TOOL,
+  PLAN_TOOL_NAME,
+  PLAN_TOOL_RESULT,
+} from "@/lib/agents/plan-tool";
+import { steerReader } from "@/lib/chat/steering";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { getEnabledToolsForAgent } from "@/lib/agents/feature-flags";
 import {
@@ -216,6 +226,10 @@ export async function POST(req: Request) {
     clientCompaction?: boolean;
     /** La pagina mostra la card delle domande (strumento `ask_user`). */
     askUser?: boolean;
+    /** La pagina mostra il piano dal vivo: `[]`, o il piano corrente alla ripresa. */
+    plan?: unknown;
+    /** Id della risposta in corso: i messaggi scritti nel frattempo arrivano qui. */
+    runId?: unknown;
     /** La pagina sa orchestrare i subagenti (strumento `spawn_subagent`). */
     subagents?: boolean;
     /** Questa richiesta È un subagente: copia dello stesso agente, con limiti. */
@@ -238,6 +252,7 @@ export async function POST(req: Request) {
   // Domande all'utente: solo dalla chat che sa mostrare la card, mai da un
   // subagente (lavora in background, nessuno gli risponderebbe).
   const askUserOn = body.askUser === true && !isSubagent;
+  const planOn = Array.isArray(body.plan) && !isSubagent;
   const selectedReasoningEffort = isReasoningEffort(reasoningEffort)
     ? reasoningEffort
     : undefined;
@@ -613,6 +628,7 @@ export async function POST(req: Request) {
   enabledTools.push(...toLlmTools(mcpCatalog));
   if (videoOn) enabledTools.push(...Object.values(VIDEO_TOOL_DEFINITIONS));
   if (askUserOn) enabledTools.push(ASK_USER_TOOL);
+  if (planOn) enabledTools.push(PLAN_TOOL);
   // Delega: li esegue la pagina, che avvia run parallele di questa route.
   if (subagentsOn) enabledTools.push(...subagentToolsForAgent());
   const subagentBlock = isSubagent ? buildSubagentRoleDirective() : buildSubagentContext(subagentsOn);
@@ -820,6 +836,13 @@ export async function POST(req: Request) {
         }
 
         let iterations = 0;
+        let planOnlyTurns = 0;
+        const readSteers = steerReader({
+          runId: body.runId,
+          userId,
+          enabled: userId !== "anonymous" && !isEphemeral && !isSubagent,
+          send,
+        });
         // Testo delle risposte del modello: serve alla memoria a lungo
         // termine, che guarda lo scambio completo (domande + risposte).
         const assistantAnswers: string[] = [];
@@ -831,6 +854,10 @@ export async function POST(req: Request) {
           // Subagente fermato dall'utente (la pagina ha chiuso la richiesta):
           // niente altri giri; il consumo fatto fin qui viene registrato sotto.
           if (isSubagent && req.signal.aborted) break;
+          // Messaggi arrivati durante il giro precedente (o la pausa).
+          if (iterations > 0 || approval?.token) {
+            conversationMessages = [...conversationMessages, ...(await readSteers())];
+          }
           iterations++;
 
           const chatParams: Parameters<typeof provider.chat>[0] = {
@@ -850,7 +877,8 @@ export async function POST(req: Request) {
               (summaryBlock ? `\n\n${summaryBlock}` : "") +
               (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : "") +
               (subagentBlock ? `\n\n${subagentBlock}` : "") +
-              (askUserOn ? `\n\n${ASK_USER_DIRECTIVE}` : ""),
+              (askUserOn ? `\n\n${ASK_USER_DIRECTIVE}` : "") +
+              (planOn ? `\n\n${buildPlanContext(body.plan)}` : ""),
             messages: conversationMessages,
             tools: enabledTools,
             maxTokens: MAX_TOKENS,
@@ -885,6 +913,16 @@ export async function POST(req: Request) {
 
           if (response.stopReason === "end_turn") {
             if (response.text) assistantAnswers.push(response.text);
+            // Un messaggio arrivato mentre scriveva: la risposta continua.
+            const late = iterations < MAX_ITERATIONS ? await readSteers() : [];
+            if (late.length > 0) {
+              if (response.text) {
+                conversationMessages = [...conversationMessages, { role: "assistant", content: response.text }];
+                send({ type: "text", content: "\n\n" });
+              }
+              conversationMessages = [...conversationMessages, ...late];
+              continue;
+            }
             // Eventi `connection` solo per i marker che l'utente ha chiesto:
             // `emitConnectCard` filtra da solo sui provider richiesti.
             for (const provider of extractConnectMarkers(response.text)) {
@@ -910,6 +948,10 @@ export async function POST(req: Request) {
           }
 
           if (response.stopReason === "tool_use" && response.toolUses.length > 0) {
+            // Prima delle pause: il piano si aggiorna anche se la run si ferma qui.
+            const plan = planOn ? findPlan(response.toolUses) : null;
+            if (plan) send({ type: "plan", items: plan });
+            if (isPlanOnly(response.toolUses) && planOnlyTurns++ < MAX_PLAN_ONLY_TURNS) iterations--;
             // Subagente al limite di passi o di crediti: gli strumenti chiesti
             // non partono. Una sola volta riceve l'invito a chiudere con il
             // report; se insiste, la run finisce con quello che ha scritto.
@@ -1008,6 +1050,10 @@ export async function POST(req: Request) {
             sendSubagentMeter();
 
             for (const use of response.toolUses) {
+              if (use.name === PLAN_TOOL_NAME) {
+                toolResults.push({ id: use.id, content: PLAN_TOOL_RESULT });
+                continue;
+              }
               send({
                 type: "tool_start",
                 toolName: use.name,

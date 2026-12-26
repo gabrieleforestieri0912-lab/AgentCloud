@@ -14,6 +14,7 @@
  * testuale (o JSON strutturato per le azioni con effetti, come la creazione
  * di file/prodotti che generano notifiche).
  */
+import { PLAN_TOOL_NAME, PLAN_TOOL_RESULT } from "@/lib/agents/plan-tool";
 import { randomUUID } from "node:crypto";
 import type { LLMTool } from "@/lib/llm";
 import { logAudit } from "@/lib/audit";
@@ -4120,6 +4121,10 @@ async function runTool(
         return `integration_disconnect failed for "${finalProvider}": ${(e instanceof Error ? e.message : String(e)).slice(0, 300)}`;
       }
     }
+
+    // Solo alla ripresa dopo una pausa: negli altri giri risponde la route.
+    case PLAN_TOOL_NAME:
+      return PLAN_TOOL_RESULT;
 
     default:
       return `Tool "${name}" is not implemented`;

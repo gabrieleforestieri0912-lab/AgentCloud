@@ -388,6 +388,8 @@ async function runTurn(a: Internal, env: SubagentEnv): Promise<void> {
   // Un subagente non ne crea altri e non fa domande all'utente.
   delete base.subagents;
   delete base.askUser;
+  delete base.plan;
+  delete base.runId;
   let body: Record<string, unknown> = base;
   let rounds = 0;
   for (;;) {

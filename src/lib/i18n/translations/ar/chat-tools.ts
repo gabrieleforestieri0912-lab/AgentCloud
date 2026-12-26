@@ -316,6 +316,15 @@ const copy: ChatToolsCopy = {
     answered: "تم إرسال الإجابات",
     progress: "{done} من {total}",
   },
+  plan: {
+    title: "الخطة",
+    progress: "{done} من {total}",
+    done: "تم",
+  },
+  queue: {
+    waiting: "في الانتظار: تُرسل بعد انتهاء هذا الرد",
+    merging: "تُضاف إلى الطلب الجاري",
+  },
   env: {
     tabEnvironment: "البيئة",
     tabOutputs: "المخرجات",

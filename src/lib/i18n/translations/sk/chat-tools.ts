@@ -320,6 +320,15 @@ const copy: ChatToolsCopy = {
     answered: "Odpovede sú odoslané",
     progress: "{done} z {total}",
   },
+  plan: {
+    title: "Plán",
+    progress: "{done} z {total}",
+    done: "hotovo",
+  },
+  queue: {
+    waiting: "V poradí: odošle sa po dokončení tejto odpovede",
+    merging: "Pridáva sa k prebiehajúcej požiadavke",
+  },
   env: {
     tabEnvironment: "Prostredie",
     tabOutputs: "Výstupy",

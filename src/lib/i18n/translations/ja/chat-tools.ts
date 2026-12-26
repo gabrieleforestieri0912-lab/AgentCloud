@@ -316,6 +316,15 @@ const copy: ChatToolsCopy = {
     answered: "回答を送信しました",
     progress: "{done} / {total}",
   },
+  plan: {
+    title: "プラン",
+    progress: "{done}/{total}",
+    done: "完了",
+  },
+  queue: {
+    waiting: "待機中：この回答が終わったら送信されます",
+    merging: "進行中の依頼に追加しています",
+  },
   env: {
     tabEnvironment: "環境",
     tabOutputs: "出力",

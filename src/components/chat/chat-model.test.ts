@@ -9,6 +9,8 @@ import {
   stripDisconnectedMarkers,
   type LocalConversation,
   type LocalMessage,
+  insertBeforeQueued,
+  mergeIntoMessage,
 } from "./chat-model";
 
 const msg = (over: Partial<LocalMessage>): LocalMessage => ({
@@ -84,5 +86,21 @@ describe("lastAgentSlugFor", () => {
 
   it("in una chat vuota torna l'agente selezionato", () => {
     expect(lastAgentSlugFor(conv([], ["seller"]))).toBe("seller");
+  });
+});
+
+describe("messaggi in coda", () => {
+  const msg = (id: string, role: "user" | "assistant" = "user") => ({ id, role, content: id, created_at: "" });
+
+  it("la risposta entra sopra le bolle ancora in coda", () => {
+    const list = [msg("u1"), msg("u2")];
+    const ids = (queued: string[]) => insertBeforeQueued(list, msg("a1", "assistant"), new Set(queued)).map((m) => m.id);
+    expect(ids(["u2"])).toEqual(["u1", "a1", "u2"]);
+    expect(ids([])).toEqual(["u1", "u2", "a1"]);
+  });
+
+  it("i messaggi collegati confluiscono in quello iniziale", () => {
+    const merged = mergeIntoMessage([msg("u1"), msg("a1", "assistant"), msg("u2"), msg("u3")], "u1", ["u2"]);
+    expect(merged.map((m) => m.content)).toEqual(["u1\n\nu2", "a1", "u3"]);
   });
 });

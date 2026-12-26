@@ -323,6 +323,15 @@ const copy: ChatToolsCopy = {
     answered: "Οι απαντήσεις στάλθηκαν",
     progress: "{done} από {total}",
   },
+  plan: {
+    title: "Πλάνο",
+    progress: "{done} από {total}",
+    done: "έγινε",
+  },
+  queue: {
+    waiting: "Σε αναμονή: θα σταλεί μόλις τελειώσει αυτή η απάντηση",
+    merging: "Προστίθεται στο τρέχον αίτημα",
+  },
   env: {
     tabEnvironment: "Περιβάλλον",
     tabOutputs: "Αποτελέσματα",

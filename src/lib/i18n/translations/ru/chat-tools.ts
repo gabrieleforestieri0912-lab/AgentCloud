@@ -316,6 +316,15 @@ const copy: ChatToolsCopy = {
     answered: "Ответы отправлены",
     progress: "{done} из {total}",
   },
+  plan: {
+    title: "План",
+    progress: "{done} из {total}",
+    done: "готово",
+  },
+  queue: {
+    waiting: "В очереди: отправится после этого ответа",
+    merging: "Добавляется к текущему запросу",
+  },
   env: {
     tabEnvironment: "Среда",
     tabOutputs: "Результаты",

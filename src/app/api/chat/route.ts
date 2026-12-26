@@ -1,3 +1,13 @@
+import {
+  buildPlanContext,
+  findPlan,
+  isPlanOnly,
+  MAX_PLAN_ONLY_TURNS,
+  PLAN_TOOL,
+  PLAN_TOOL_NAME,
+  PLAN_TOOL_RESULT,
+} from "@/lib/agents/plan-tool";
+import { steerReader } from "@/lib/chat/steering";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
 import { TERMINAL_TOOL_DEFINITIONS, buildTerminalContext } from "@/lib/agents/terminal-tools";
 import { VPS_EXEC_TOOL, buildVpsContext, executeVpsCommand } from "@/lib/agents/vps-tools";
@@ -202,6 +212,10 @@ export async function POST(req: Request) {
       approval,
       // La pagina mostra la card delle domande (strumento `ask_user`).
       askUser,
+      // La pagina mostra il piano dal vivo: `[]`, o il piano corrente alla ripresa.
+      plan,
+      // Id della risposta in corso: i messaggi scritti nel frattempo arrivano qui.
+      runId,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
       // "chat" (la chat vera, con o senza agente).
       surface,
@@ -286,6 +300,7 @@ export async function POST(req: Request) {
     // Domande all'utente (card con opzioni): solo dove la pagina sa mostrare
     // la card; mai nella demo della home né nei sotto-agenti.
     const askUserOn = askUser === true && !isDemoSurface && !isSubagent;
+    const planOn = Array.isArray(plan) && !isDemoSurface && !isSubagent;
 
     // Sandbox (Vercel) della conversazione: solo chat web, abbonati attivi o
     // admin, mai in Ghost/demo. Sul desktop resta solo per i video: per il
@@ -614,6 +629,7 @@ export async function POST(req: Request) {
         if (subagentContext) systemPrompt = `${systemPrompt}\n\n${subagentContext}`;
         if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
         if (askUserOn) systemPrompt = `${systemPrompt}\n\n${ASK_USER_DIRECTIVE}`;
+        if (planOn) systemPrompt = `${systemPrompt}\n\n${buildPlanContext(plan)}`;
         if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
         // Conversazione compattata: il riepilogo è un blocco di DATI, non istruzioni.
         const summaryBlock =
@@ -707,6 +723,7 @@ export async function POST(req: Request) {
           if (vpsTarget) chatTools.push(VPS_EXEC_TOOL);
           if (videoOn) chatTools.push(...Object.values(VIDEO_TOOL_DEFINITIONS));
           if (askUserOn) chatTools.push(ASK_USER_TOOL);
+          if (planOn) chatTools.push(PLAN_TOOL);
 
           // Sandbox: riaperta (e ricontrollata) a ogni strumento, così una
           // sandbox spenta nel frattempo passa di nuovo dai limiti (una accesa
@@ -879,14 +896,41 @@ export async function POST(req: Request) {
             ];
           }
 
+          let planOnlyTurns = 0;
+          // Con un agente la risposta va nella cache del prompt: niente aggiunte.
+          const readSteers = steerReader({
+            runId,
+            userId,
+            enabled: userId !== "anonymous" && !isEphemeral && !isDemoSurface && !isSubagent && !agentId,
+            send,
+          });
+
           for (let iteration = 0; iteration <= MAX_TOOL_ITERATIONS; iteration++) {
             // Subagente fermato dall'utente (la pagina ha chiuso la richiesta):
             // niente altri giri, il consumo fatto fin qui viene registrato.
             if (isSubagent && req.signal.aborted) break;
+            // Messaggi arrivati durante il giro precedente (o la pausa).
+            if (response || approval?.token) chatMessages = [...chatMessages, ...(await readSteers())];
             response = await chatWithTools(chatMessages);
             await emitter.flush();
 
-            if (response.stopReason !== "tool_use" || response.toolUses.length === 0) {
+            const toolsAsked = response.stopReason === "tool_use" && response.toolUses.length > 0;
+            // Prima delle pause: il piano si aggiorna anche se la run si ferma qui.
+            const newPlan = planOn && toolsAsked ? findPlan(response.toolUses) : null;
+            if (newPlan) send({ type: "plan", items: newPlan });
+            if (toolsAsked && isPlanOnly(response.toolUses) && planOnlyTurns++ < MAX_PLAN_ONLY_TURNS) iteration--;
+
+            if (!toolsAsked) {
+              // Un messaggio arrivato mentre scriveva: la risposta continua.
+              const late = iteration < MAX_TOOL_ITERATIONS ? await readSteers() : [];
+              if (late.length > 0) {
+                if (response.text) {
+                  chatMessages = [...chatMessages, { role: "assistant", content: response.text }];
+                  send({ type: "text", content: "\n\n" });
+                }
+                chatMessages = [...chatMessages, ...late];
+                continue;
+              }
               sendSubagentMeter();
               break;
             }
@@ -984,6 +1028,10 @@ export async function POST(req: Request) {
 
             const results: LLMToolResult[] = [];
             for (const use of response.toolUses) {
+              if (use.name === PLAN_TOOL_NAME) {
+                results.push({ id: use.id, content: PLAN_TOOL_RESULT });
+                continue;
+              }
               // Il pannello dei subagenti mostra lo strumento in corso.
               if (isSubagent) send({ type: "tool_start", toolName: use.name, toolInput: use.input });
               if (videoOn && isVideoTool(use.name)) {

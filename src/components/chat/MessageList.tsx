@@ -4,6 +4,7 @@ import InlineCartCard from "@/components/InlineCartCard";
 import InlineConnectCard from "@/components/InlineConnectCard";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import AskUserCard from "./AskUserCard";
+import PlanCard from "./PlanCard";
 import { type Agent } from "@/lib/agents";
 import {
 parseChatFiles,
@@ -69,6 +70,10 @@ export type MessageListProps = {
  toggleMessageFeedback: (id: string, value: "up" | "down") => void;
  /** Testi della card delle domande dell'AI (`ask_user`). */
  askUserCopy: ChatToolsCopy["askUser"];
+ planCopy: ChatToolsCopy["plan"];
+ queueCopy: ChatToolsCopy["queue"];
+ /** Messaggi scritti mentre l'agente risponde, non ancora inviati. */
+ queuedMsgs: Record<string, "waiting" | "merging">;
  /** Risposte inviate dalla card delle domande di un messaggio. */
  answerQuestions: (msg: LocalMessage, answers: string[][]) => void;
  /** Artefatti installabili come app: solo con un account e fuori dalla modalità Ghost. */
@@ -99,9 +104,15 @@ export default function MessageList({
  streamingMsgIds,
  toggleMessageFeedback,
  askUserCopy,
+ planCopy,
+ queueCopy,
+ queuedMsgs,
  answerQuestions,
  canInstallApps,
 }: MessageListProps) {
+ // Le bolle in coda stanno sotto la risposta che cresce: l'ultimo messaggio
+ // della conversazione è quello prima di loro.
+ const lastSentIndex = messages.findLastIndex((m) => !queuedMsgs[m.id]);
  return (
  messages.map((msg, msgIndex) => {
  // Divisore di compattazione: i messaggi sopra sono riassunti e l'AI
@@ -226,7 +237,7 @@ export default function MessageList({
  // I blocchi <agentcloud_file> non si vedono mai come testo:
  // il parser li estrae e al loro posto finisce la card.
  const isLiveFileMessage =
- isStreamingActive && msg.id === messages[messages.length - 1]?.id;
+ isStreamingActive && msgIndex === lastSentIndex;
  // I blocchi <agentcloud_file> vanno estratti SEMPRE, anche
  // dopo lo streaming: altrimenti il contenuto del file resta
  // sparso nel testo della bolla.
@@ -263,6 +274,9 @@ export default function MessageList({
  <>
  {isLive && <WorkingIndicator label={runningStep.label} />}
   {msg.reauthProvider && <ConnectorReauthBanner provider={msg.reauthProvider} />}
+ {msg.plan && (
+ <PlanCard items={msg.plan} live={isStreamingActive && msgIndex === lastSentIndex} copy={planCopy} />
+ )}
  {steps.length > 0 && <ActivityFeed steps={steps} />}
  {parsedFiles.text && <MarkdownText text={parsedFiles.text} animate={msg.role === "assistant" && streamingMsgIds.includes(msg.id)} onReply={handleReplyToPhrase} onAskAside={handleAskAside ? (phrase) => handleAskAside(parsedFiles.text, phrase) : undefined} selectionLabels={selectionLabels} onCodeComment={handleCodeComment} />}
  {msg.questions && msg.questions.length > 0 && (
@@ -345,7 +359,7 @@ export default function MessageList({
  // Mentre il messaggio sta ancora crescendo niente azioni:
  // copiare/rigenerare un testo a metà non ha senso.
  const msgIsStreaming =
- isTyping && msgIndex === messages.length - 1;
+ isTyping && msgIndex === lastSentIndex;
  const canRegenerate =
  !msgIsStreaming &&
  !messages.slice(msgIndex + 1).some((m) => m.role !== "system");
@@ -419,7 +433,7 @@ export default function MessageList({
  msg.role === "user" ? "text-right" : "text-left"
  }`}
  >
- {formatTime(msg.created_at)}
+ {queuedMsgs[msg.id] ? queueCopy[queuedMsgs[msg.id]] : formatTime(msg.created_at)}
  </p>
  )}
  </div>
