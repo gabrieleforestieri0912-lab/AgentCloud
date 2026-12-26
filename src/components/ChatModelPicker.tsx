@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Cloudy from "@/components/Cloudy";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, BrainCircuit, Check, ChevronDown, ChevronRight, Plus, Search, Sparkles } from "lucide-react";
+import { ArrowLeft, Gauge, Check, ChevronDown, ChevronRight, Plus, Search, Sparkles } from "@/components/icons";
 import type { Agent } from "@/lib/agents";
 import type { ReasoningEffort } from "@/lib/llm/reasoning";
 import AgentAvatar from "./AgentAvatar";
@@ -125,8 +125,8 @@ export default function ChatModelPicker({
      <Cloudy size={18} />
     )}
     <span className="truncate text-xs font-semibold">{selectedLabel}</span>
-    <span className="hidden shrink-0 text-[10px] text-[var(--ink-faint)] sm:inline">·</span>
-    <span className="hidden shrink-0 text-[10px] font-semibold text-[var(--ink-quiet)] sm:inline">
+    <span className="hidden shrink-0 text-[11px] text-[var(--ink-faint)] sm:inline">·</span>
+    <span className="hidden shrink-0 text-[11px] font-semibold text-[var(--ink-quiet)] sm:inline">
      {copy.levels[reasoningEffort].label}
     </span>
     <ChevronDown size={12} className="shrink-0 text-[var(--ink-faint)]" aria-hidden="true" />
@@ -144,6 +144,8 @@ export default function ChatModelPicker({
       />
       <div className={sheet ? "fixed inset-x-3 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-modal" : "absolute bottom-full end-0 z-modal mb-2 flex items-end gap-2"}>
        <motion.section
+        // L'entrata la fa framer: quella del pannello la coprirebbe.
+        style={{ animation: "none" }}
         key="picker-main"
         role="dialog"
         aria-label={copy.title}
@@ -154,7 +156,7 @@ export default function ChatModelPicker({
         onKeyDown={(event) => {
          if (event.key === "Escape") closePicker();
         }}
-        className={`max-h-[calc(100dvh-5rem)] w-[min(19rem,calc(100vw-1.5rem))] overflow-y-auto max-sm:w-full rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl ${showAgents ? "hidden sm:block" : "block"}`}
+        className={`max-h-[calc(100dvh-5rem)] w-[min(19rem,calc(100vw-1.5rem))] overflow-y-auto max-sm:w-full menu-panel ${showAgents ? "hidden sm:block" : "block"}`}
        >
         <div className="px-4 pb-2 pt-3">
          <h2 className="text-sm font-bold text-[var(--ink)]">{copy.title}</h2>
@@ -167,12 +169,10 @@ export default function ChatModelPicker({
            <Cloudy size={32} />
           )}
           <span className="min-w-0 flex-1">
-           <span className="block truncate text-xs font-bold text-[var(--ink)]">{selectedLabel}</span>
-           <span className="mt-0.5 block truncate text-[11px] text-[var(--ink-muted)]">
-            {current?.description ?? copy.assistantName}
-           </span>
+           <span className="block truncate text-sm font-semibold text-[var(--ink)]">{selectedLabel}</span>
+           {current && <span className="block truncate text-xs text-[var(--ink-muted)]">{current.description}</span>}
           </span>
-          {selectedAgentSlugs.length > 0 && <Check size={15} className="shrink-0 text-brand-300" aria-hidden="true" />}
+          {selectedAgentSlugs.length > 0 && <Check size={15} className="shrink-0 text-brand-500" aria-hidden="true" />}
          </div>
 
          <div className="my-1 border-t border-line-hair" />
@@ -180,12 +180,12 @@ export default function ChatModelPicker({
           type="button"
           aria-expanded={showEfforts}
           onClick={() => setShowEfforts((value) => !value)}
-          className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-start transition-colors hover:surface-tint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          className="menu-row"
          >
-          <BrainCircuit size={16} className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
-          <span className="min-w-0 flex-1 text-xs font-semibold text-[var(--ink)]">{copy.effort}</span>
-          <span className="text-xs text-[var(--ink-muted)]">{copy.levels[reasoningEffort].label}</span>
-          <ChevronDown size={13} className={`text-[var(--ink-faint)] transition-transform ${showEfforts ? "rotate-180" : ""}`} aria-hidden="true" />
+          <Gauge />
+          <span className="min-w-0 flex-1">{copy.effort}</span>
+          <span className="menu-mark">{copy.levels[reasoningEffort].label}</span>
+          <ChevronDown className={`menu-mark -ms-2 transition-transform motion-reduce:transition-none ${showEfforts ? "rotate-180" : ""}`} aria-hidden="true" />
          </button>
          <AnimatePresence initial={false}>
           {showEfforts && (
@@ -208,14 +208,14 @@ export default function ChatModelPicker({
                 className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${active ? "surface-tint-soft" : "hover:surface-tint-hover"}`}
                >
                 <span className="min-w-0 flex-1">
-                 <span className="block text-[11px] font-bold text-[var(--ink)]">{copy.levels[effort].label}</span>
-                 <span className="mt-0.5 block text-[10px] leading-4 text-[var(--ink-muted)]">{copy.levels[effort].description}</span>
+                 <span className="block text-[13px] font-medium text-[var(--ink)]">{copy.levels[effort].label}</span>
+                 <span className="mt-0.5 block text-[11px] leading-4 text-[var(--ink-muted)]">{copy.levels[effort].description}</span>
                 </span>
-                {active && <Check size={13} className="mt-0.5 shrink-0 text-brand-300" aria-hidden="true" />}
+                {active && <Check size={13} className="mt-0.5 shrink-0 text-brand-500" aria-hidden="true" />}
                </button>
               );
              })}
-             <p className="px-2 pt-1 text-[10px] leading-4 text-[var(--ink-faint)]">{copy.costNote}</p>
+             <p className="px-2 pt-1 text-[11px] leading-4 text-[var(--ink-faint)]">{copy.costNote}</p>
             </div>
            </motion.div>
           )}
@@ -230,10 +230,10 @@ export default function ChatModelPicker({
            // Sul telefono la tastiera coprirebbe subito l'elenco.
            if (!sheet) window.setTimeout(() => searchRef.current?.focus(), 30);
           }}
-          className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-start text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:surface-tint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          className="menu-row"
          >
           <span className="min-w-0 flex-1">{copy.otherAgents}</span>
-          <ChevronRight size={14} className="text-[var(--ink-faint)]" aria-hidden="true" />
+          <ChevronRight className="menu-mark" />
          </button>
         </div>
        </motion.section>
@@ -241,6 +241,8 @@ export default function ChatModelPicker({
        <AnimatePresence>
         {showAgents && (
          <motion.section
+        // L'entrata la fa framer: quella del pannello la coprirebbe.
+        style={{ animation: "none" }}
           key="picker-agents"
           role="dialog"
           aria-label={copy.otherAgents}
@@ -251,7 +253,7 @@ export default function ChatModelPicker({
           onKeyDown={(event) => {
            if (event.key === "Escape") closePicker();
           }}
-          className="absolute bottom-0 end-full me-2 flex max-sm:me-0 max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden max-sm:static max-sm:w-full rounded-xl border border-line surface-glass-95 shadow-2xl shadow-black/40 backdrop-blur-xl"
+          className="absolute bottom-0 end-full me-2 flex max-sm:me-0 max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden max-sm:static max-sm:w-full menu-panel"
          >
           <div className="flex items-center gap-2 border-b border-line-hair px-3 py-2.5">
            <button
@@ -263,7 +265,7 @@ export default function ChatModelPicker({
             <ArrowLeft size={14} aria-hidden="true" />
            </button>
            <h2 className="min-w-0 flex-1 text-xs font-bold text-[var(--ink)]">{copy.otherAgents}</h2>
-           <span className="text-[10px] text-[var(--ink-faint)]">{agents.length}</span>
+           <span className="text-[11px] text-[var(--ink-faint)]">{agents.length}</span>
           </div>
           <label className="flex items-center gap-2 border-b border-line-hair px-3 py-2">
            <Search size={14} className="shrink-0 text-[var(--ink-faint)]" aria-hidden="true" />
@@ -284,11 +286,11 @@ export default function ChatModelPicker({
              onSelectAgent("");
              closePicker();
             }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start transition-colors hover:surface-tint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+            className="menu-row"
            >
             <Cloudy size={28} />
-            <span className="min-w-0 flex-1 truncate text-xs font-bold text-[var(--ink)]">{copy.assistantName}</span>
-            {selectedAgentSlugs.length === 0 && <Check size={14} className="text-brand-300" aria-hidden="true" />}
+            <span className="min-w-0 flex-1 truncate">{copy.assistantName}</span>
+            {selectedAgentSlugs.length === 0 && <Check size={14} className="text-brand-500" aria-hidden="true" />}
            </button>
            {visibleAgents.length === 0 ? (
             <p className="px-3 py-5 text-center text-xs text-[var(--ink-faint)]">{copy.noResults}</p>
@@ -315,24 +317,24 @@ export default function ChatModelPicker({
                 >
                  <AgentAvatar agent={agent} size="sm" />
                  <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-semibold text-[var(--ink)]">{agent.name}</span>
-                  <span className="mt-0.5 block truncate text-[10px] text-[var(--ink-muted)]">{agent.description}</span>
+                  <span className="block truncate text-sm font-medium text-[var(--ink)]">{agent.name}</span>
+                  <span className="block truncate text-xs text-[var(--ink-muted)]">{agent.description}</span>
                  </span>
-                 {isSelected && <Check size={14} className="shrink-0 text-brand-300" aria-hidden="true" />}
+                 {isSelected && <Check size={14} className="shrink-0 text-brand-500" aria-hidden="true" />}
                 </button>
-                                {isOwned && <span className="shrink-0 rounded-full surface-tint px-1.5 py-0.5 text-[9px] font-semibold text-[var(--ink-muted)]">{copy.available}</span>}
-                                {!isOwned && isTrial && canUse && <span className="shrink-0 rounded-full bg-brand-500/10 px-1.5 py-0.5 text-[9px] font-semibold text-brand-300">{copy.trial}</span>}
+                                {isOwned && <span className="shrink-0 rounded-full surface-tint px-1.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">{copy.available}</span>}
+                                {!isOwned && isTrial && canUse && <span className="shrink-0 rounded-full bg-brand-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-brand-300">{copy.trial}</span>}
                 {agent.comingSoon ? (
-                 <span className="shrink-0 text-[9px] text-[var(--ink-faint)]">{copy.comingSoon}</span>
+                 <span className="shrink-0 text-[11px] text-[var(--ink-faint)]">{copy.comingSoon}</span>
                 ) : locked ? (
                                  <>
-                                    <span className="hidden shrink-0 text-[9px] text-[var(--ink-faint)] sm:inline">{agent.price}</span>
+                                    <span className="hidden shrink-0 text-[11px] text-[var(--ink-faint)] sm:inline">{agent.price}</span>
                  <Link
                   href={`/agents/${agent.slug}`}
                   onClick={closePicker}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-500/10 px-2 py-1 text-[10px] font-bold text-brand-300 transition-colors hover:bg-brand-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-500/10 px-2 py-1 text-[11px] font-bold text-brand-300 transition-colors hover:bg-brand-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
                  >
-                  <Sparkles size={10} aria-hidden="true" />{copy.upgrade}
+{copy.upgrade}
                  </Link>
                  </>
                 ) : null}
@@ -352,7 +354,7 @@ export default function ChatModelPicker({
             {addingAgent ? <Check size={14} aria-hidden="true" /> : <Plus size={14} aria-hidden="true" />}
             {addingAgent ? copy.addAgentCancel : copy.addAgent}
            </button>
-           {addingAgent && <p className="px-2.5 pb-1 pt-1 text-[10px] leading-4 text-[var(--ink-faint)]">{copy.collaborationHint}</p>}
+           {addingAgent && <p className="px-2.5 pb-1 pt-1 text-[11px] leading-4 text-[var(--ink-faint)]">{copy.collaborationHint}</p>}
           </div>
          </motion.section>
         )}

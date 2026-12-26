@@ -17,7 +17,7 @@ import {
   SquareCheck,
   Table,
   Type,
-} from "lucide-react";
+} from "@/components/icons";
 
 export type ArtifactInsert =
   | "bulleted"
@@ -109,7 +109,7 @@ export default function ArtifactToolbar({
           </button>
 
           {open && (
-            <div className="menu-panel absolute bottom-full left-1/2 z-50 mb-2 w-[260px] -translate-x-1/2 overflow-hidden p-1 text-sm">
+            <div className="menu-panel absolute bottom-full left-1/2 z-50 mb-2 w-[260px] -translate-x-1/2 p-1.5">
               <div className="px-2.5 pb-2 pt-1.5 text-[11px] leading-4 text-[var(--ink-faint)]">
                 {words.toLocaleString("it-IT")} parole in
                 <br />
@@ -149,14 +149,14 @@ function MenuRow({ icon, label, onClick }: { icon: React.ReactNode; label: strin
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover"
+      className="menu-row"
     >
-      <span className="text-[var(--ink-faint)]">{icon}</span>
+      <span className="menu-icon">{icon}</span>
       {label}
     </button>
   );
 }
 
 function Divider() {
-  return <div className="my-1 h-px bg-line" />;
+  return <div className="menu-line" />;
 }

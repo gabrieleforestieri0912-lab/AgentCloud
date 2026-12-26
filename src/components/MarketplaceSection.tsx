@@ -12,7 +12,7 @@
  */
 import Link from "next/link";
 import { reveal } from "@/lib/motion";
-import { Puzzle, Zap } from "lucide-react";
+import { Puzzle, Zap } from "@/components/icons";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
 import { AGENTS, localizeAgent } from "@/lib/agents";

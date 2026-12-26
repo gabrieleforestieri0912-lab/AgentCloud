@@ -2,7 +2,7 @@
 
 import Link from "@/components/LocaleLink";
 import Image from "next/image";
-import { ArrowLeft, Home, MessageSquare, Store, CreditCard, Compass } from "lucide-react";
+import { ArrowLeft, Home, MessageSquare, Store, CreditCard, Compass } from "@/components/icons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageProvider";

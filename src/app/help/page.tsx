@@ -15,7 +15,7 @@ import {
   ArrowRight,
   HelpCircle,
   LifeBuoy,
-} from "lucide-react";
+} from "@/components/icons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageTitle from "@/components/ui/PageTitle";

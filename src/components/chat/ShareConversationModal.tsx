@@ -7,7 +7,7 @@ Check,
 Copy,
 Link2,
 Share2
-} from "lucide-react";
+} from "@/components/icons";
 import {
 type LocalConversation
 } from "./chat-model";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, Copy, Download, FileCode2, FileText, FolderInput, MessageSquarePlus } from "lucide-react";
+import { ArrowLeft, Check, Copy, Download, FileCode2, FileText, FolderInput, MessageSquarePlus } from "@/components/icons";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import { highlightCode, loadHighlighter, type Highlighter } from "@/lib/code-highlight";

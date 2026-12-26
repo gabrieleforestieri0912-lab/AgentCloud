@@ -28,7 +28,7 @@ ThumbsDown,
 ThumbsUp,
 MessagesSquare,
 Wrench
-} from "lucide-react";
+} from "@/components/icons";
 import Cloudy from "@/components/Cloudy";
 import { formatDuration } from "@/lib/format-duration";
 import { formatTokens } from "@/lib/format-tokens";

@@ -4,7 +4,7 @@ import { resolveIsAdmin } from "@/lib/admin-access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAgentBySlug } from "@/lib/agents";
 import Link from "next/link";
-import { ShoppingCart, User, Clock } from "lucide-react";
+import { ShoppingCart, User, Clock } from "@/components/icons";
 import AppHeader from "@/components/AppHeader";
 
 export const dynamic = "force-dynamic";

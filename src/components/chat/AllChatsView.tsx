@@ -8,7 +8,7 @@ MessageSquare,
 Pin,
 Search,
 X
-} from "lucide-react";
+} from "@/components/icons";
 import {
 formatRelativeTime,
 type LocalConversation
@@ -129,7 +129,7 @@ export default function AllChatsView({
  />
  <div
  role="menu"
- className="menu-panel absolute end-0 top-1 z-header w-48 p-1"
+ className="menu-panel absolute end-0 top-1 z-header w-52 p-1.5"
  >
  {(
  [
@@ -149,10 +149,10 @@ export default function AllChatsView({
  setChatsFilter(opt.id);
  setChatsFilterOpen(false);
  }}
- className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-[var(--ink-quiet)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+ className="menu-row justify-between"
  >
  {opt.label}
- {chatsFilter === opt.id && <Check size={12} className="text-brand-400" />}
+ {chatsFilter === opt.id && <Check className="menu-mark text-brand-500" />}
  </button>
  ))}
  </div>

@@ -122,6 +122,8 @@
   --dot: #7d869a;
   --dot-bright: #c3c9d6;
   --ink: var(--txt);
+  /* Azzurro di Cloudy: il corpo delle icone nelle voci di menu attive. */
+  --icon-lit: rgb(79 140 255 / 0.55);
   --ink-emphasis: #dde2ec;
   --ink-quiet: #c3c9d6;
   --ink-muted: var(--muted);
@@ -944,6 +946,7 @@ html.light {
   /* Palette base in chiaro: chi la usa direttamente (var(--card), var(--bg)…) non resta scuro. */
   --bg: #ffffff;
   --bg-2: #f6f8fb;
+  --icon-lit: #a9cdfb;
   --card: #ffffff;
   --card-2: #f1f4f9;
   --txt: #111111;
@@ -2467,16 +2470,107 @@ html.light {
 @utility surface-glass-80 { background-color: var(--surface-glass-80); }
 @utility surface-glass-90 { background-color: var(--surface-glass-90); }
 @utility surface-glass-95 { background-color: var(--surface-glass-95); }
-/* Menu a comparsa: una sola superficie per tutti i dropdown dell'app.
-   Vetro quasi opaco, hairline, ombra profonda e la stessa entrata breve:
-   i singoli menu cambiano solo larghezza, posizione e padding. */
+/* Icone di casa (components/icons.tsx): contorno nel colore del testo e corpo
+   velato dello stesso colore. Chi vuole accenderle cambia --icon-fill. */
+.icon {
+  flex-shrink: 0;
+}
+.icon-body {
+  fill: var(--icon-fill, color-mix(in srgb, currentColor 16%, transparent));
+}
+/* Menu a comparsa: una sola superficie e un solo tipo di riga per tutta l'app.
+   I singoli menu cambiano solo larghezza, posizione e contenuto.
+   menu-panel  la superficie, piena: il testo sotto non deve trasparire
+   menu-row    la voce; l'icona si riempie dell'azzurro di Cloudy quando e' attiva
+   menu-mark   segno in coda alla voce (spunta, freccia, scorciatoia)
+   menu-label  titolo di un gruppo
+   menu-line   separatore fra gruppi */
 @utility menu-panel {
-  background-color: var(--surface-glass-95);
+  background-color: var(--card);
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
-  backdrop-filter: blur(24px);
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.06), 0 18px 40px -12px rgb(15 23 42 / 0.28);
   animation: scale-up-menu 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility menu-row {
+  display: flex;
+  width: 100%;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.625rem;
+  padding: 0.375rem 0.625rem;
+  text-align: start;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.12s ease-out;
+  & > .icon:not(.menu-mark),
+  & > .menu-icon > .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--ink-muted);
+  }
+  &:is(:hover, :focus-visible, [data-active="true"], [aria-current]):not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--surface-tint-soft);
+    & > .icon:not(.menu-mark),
+    & > .menu-icon > .icon {
+      color: var(--ink);
+      --icon-fill: var(--icon-lit);
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: -2px;
+  }
+  &:is(:disabled, [aria-disabled="true"]) {
+    cursor: default;
+    color: var(--ink-faint);
+  }
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+}
+/* Azioni che non si annullano: rosse gia' da ferme. */
+.menu-row.menu-row-danger {
+  color: #dc2626;
+  & > .icon {
+    color: inherit;
+  }
+  &:is(:hover, :focus-visible, [data-active="true"]) {
+    background-color: rgb(220 38 38 / 0.1);
+    & > .icon {
+      color: inherit;
+      --icon-fill: rgb(220 38 38 / 0.22);
+    }
+  }
+}
+html:not(.light) .menu-row.menu-row-danger {
+  color: #f87171;
+}
+@utility menu-mark {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-faint);
+  &.icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+@utility menu-label {
+  padding: 0.5rem 0.625rem 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+@utility menu-line {
+  height: 1px;
+  margin: 0.375rem 0.625rem;
+  background-color: var(--line);
 }
 /* Invito: il coperchio si alza e la nuvola del logo esce dal pacco. Il disegno
    fermo è già quello finale, quindi senza animazione non manca nulla. */

@@ -3,7 +3,7 @@
 /** Istruzioni salvate dall'utente (o dagli agenti per suo conto), valide per tutti gli agenti. */
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Brain, Trash2 } from "lucide-react";
+import { Brain, Trash2 } from "@/components/icons";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 
 const URL_PATH = "/api/user/instructions";

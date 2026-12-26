@@ -10,7 +10,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { useAccountSession } from "@/lib/use-account-session";
 import { t } from "@/lib/i18n/interpolate";
 import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";
-import { User, Mail, Shield, CreditCard, Plug, LogOut, CheckCircle2, AlertCircle, Unplug, Loader2 } from "lucide-react";
+import { User, Mail, Shield, CreditCard, Plug, LogOut, CheckCircle2, AlertCircle, Unplug, Loader2 } from "@/components/icons";
 import AvatarImg from "@/components/AvatarImg";
 
 export default function AccountClient({

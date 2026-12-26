@@ -12,7 +12,7 @@ import { INTEGRATIONS } from "@/lib/integrations";
 import { getIntegrationDescription } from "@/lib/i18n/integrations";
 import { getSessionUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { ArrowRight, Sparkles, Plug, Clock3, CheckCircle2, Link2, Unlink } from "lucide-react";
+import { ArrowRight, Sparkles, Plug, Clock3, CheckCircle2, Link2, Unlink } from "@/components/icons";
 
 export async function generateMetadata(): Promise<Metadata> {
  const locale = await getLocale();

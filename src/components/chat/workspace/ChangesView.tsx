@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, FileCode2 } from "lucide-react";
+import { ChevronLeft, FileCode2 } from "@/components/icons";
 
 import type { ChatFileChange } from "@/components/ChatFileChanges";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";

@@ -16,7 +16,7 @@ import { useState } from "react";
 import { reveal, enter } from "@/lib/motion";
 import Link from "@/components/LocaleLink";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, Sparkles, Clock, Tag, Zap } from "lucide-react";
+import { CheckCircle2, Sparkles, Clock, Tag, Zap } from "@/components/icons";
 import type { Bundle, BundlePeriod } from "@/lib/bundles";
 import type { Agent } from "@/lib/agents";
 import { formatPrice, formatMonthlyPrice, getBundleAgents } from "@/lib/bundles";

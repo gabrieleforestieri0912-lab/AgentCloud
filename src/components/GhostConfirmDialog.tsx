@@ -14,7 +14,7 @@
  * `aria-modal`, focus sul bottone principale, Esc e click sul backdrop chiudono.
  */
 import { useEffect, useRef } from "react";
-import { Ghost } from "lucide-react";
+import { Ghost } from "@/components/icons";
 
 type GhostConfirmDialogProps = {
  title: string;

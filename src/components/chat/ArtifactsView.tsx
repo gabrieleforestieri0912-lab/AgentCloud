@@ -3,7 +3,7 @@
 import type { ArtifactCreate, ArtifactCreateItem } from "@/lib/i18n/artifact-create";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { useState } from "react";
-import { ArrowRight, FileText, Plus } from "lucide-react";
+import { ArrowRight, FileText, Plus } from "@/components/icons";
 import InlineConnectCard from "@/components/InlineConnectCard";
 import ArtifactKindCard from "./ArtifactKindCard";
 

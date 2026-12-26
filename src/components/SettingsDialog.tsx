@@ -30,7 +30,7 @@ import {
  Shield,
  Sun,
  X,
-} from "lucide-react";
+} from "@/components/icons";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import SoundSettings from "@/components/SoundSettings";

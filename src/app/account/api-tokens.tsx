@@ -3,7 +3,7 @@
 // Sezione "Token API per la CLI" della pagina /account: genera token `act_…`
 // (mostrati una sola volta), li elenca e li revoca via /api/user/tokens.
 import { useCallback, useEffect, useState } from "react";
-import { KeyRound, Copy, Check, Trash2, Plus, Loader2, AlertCircle } from "lucide-react";
+import { KeyRound, Copy, Check, Trash2, Plus, Loader2, AlertCircle } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 

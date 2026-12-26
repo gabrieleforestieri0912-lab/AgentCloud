@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  Check,
   ChevronDown,
   Copy,
   Download,
@@ -21,7 +22,7 @@ import {
   Shield,
   Trash2,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 
 export type EditMode = "editing" | "suggesting";
 
@@ -95,7 +96,7 @@ export default function ArtifactHeader({
           </button>
 
           {titleOpen && (
-            <div className="menu-panel absolute left-0 top-full z-50 mt-1 w-[320px] overflow-hidden p-1 text-sm">
+            <div className="menu-panel absolute left-0 top-full z-50 mt-1 w-[320px] p-1.5">
               <div className="px-2.5 py-1.5 text-[11px] text-[var(--ink-faint)]">{lastEdited}</div>
               <MenuItem icon={<MessageCircle size={15} />} label="Mostra tutti i commenti" onClick={() => run(actions.onComments)} />
               <MenuItem icon={<History size={15} />} label="Cronologia versioni" onClick={() => run(actions.onHistory)} />
@@ -151,7 +152,7 @@ export default function ArtifactHeader({
             </button>
 
             {modeOpen && (
-              <div className="menu-panel absolute right-0 top-full z-50 mt-1 w-[260px] overflow-hidden p-1">
+              <div className="menu-panel absolute right-0 top-full z-50 mt-1 w-[260px] p-1.5">
                 <ModeItem
                   active={mode === "editing"}
                   icon={<Pencil size={15} />}
@@ -205,11 +206,9 @@ function MenuItem({
     <button
       type="button"
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors hover:surface-tint-soft-hover ${
-        tone === "danger" ? "text-red-400" : "text-[var(--ink-quiet)]"
-      }`}
+      className={`menu-row ${tone === "danger" ? "menu-row-danger" : ""}`}
     >
-      <span className="text-[var(--ink-faint)]">{icon}</span>
+      <span className="menu-icon">{icon}</span>
       {label}
     </button>
   );
@@ -232,18 +231,18 @@ function ModeItem({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-start gap-2.5 rounded-md px-2.5 py-2 text-left hover:surface-tint-soft-hover"
+      className="menu-row"
     >
-      <span className="mt-0.5 text-[var(--ink-faint)]">{icon}</span>
+      <span className="menu-icon">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium text-[var(--ink)]">{title}</span>
         <span className="block text-xs text-[var(--ink-faint)]">{subtitle}</span>
       </span>
-      {active && <span className="text-[var(--ink)]">✓</span>}
+      {active && <Check className="menu-mark text-brand-500" />}
     </button>
   );
 }
 
 function Divider() {
-  return <div className="my-1 h-px bg-line" />;
+  return <div className="menu-line" />;
 }

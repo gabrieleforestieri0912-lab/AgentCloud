@@ -10,7 +10,7 @@
  * click fuori, con Escape o dopo la scelta.
  */
 import { useState, useRef, useEffect } from "react";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, ChevronDown, ChevronUp } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { LOCALES, LOCALE_LABELS, type Locale } from "@/lib/i18n/constants";
@@ -64,7 +64,7 @@ export default function LanguageToggle({
         <div
           role="menu"
           aria-label={t(dict.common.chooseLanguage, { lang: active.long })}
-          className={`menu-panel absolute start-0 z-modal max-h-72 min-w-40 overflow-y-auto p-1 ${
+          className={`menu-panel absolute start-0 z-modal max-h-72 min-w-44 overflow-y-auto p-1.5 ${
             direction === "up" ? "bottom-full mb-2" : "top-full mt-2"
           }`}
         >
@@ -81,14 +81,10 @@ export default function LanguageToggle({
                   setLocale(code as Locale);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                  isActive
-                    ? "bg-brand-500 text-white"
-                    : "text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-white"
-                }`}
+                className="menu-row justify-between"
               >
                 <span>{label.long}</span>
-                {isActive && <Check size={14} />}
+                {isActive && <Check className="menu-mark text-brand-500" />}
               </button>
             );
           })}

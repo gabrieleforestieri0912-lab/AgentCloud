@@ -13,7 +13,7 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { Clock3 } from "lucide-react";
+import { Clock3 } from "@/components/icons";
 import AgentFace from "@/components/AgentFace";
 
 type IconProps = ComponentProps<typeof AgentFace>;

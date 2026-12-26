@@ -12,7 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import { getPlugin, getPlugins } from "@/lib/skills/data";
 import { getAgentBySlug } from "@/lib/agents";
-import { ArrowLeft, ArrowRight, Check, Download, Sparkles, Info, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Download, Sparkles, Info, ShieldCheck } from "@/components/icons";
 
 export const revalidate = 300;
 

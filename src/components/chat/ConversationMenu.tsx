@@ -8,15 +8,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Archive, Check, ChevronDown, Folder, Pencil, Pin, RotateCcw, Share2, Trash2 } from "lucide-react";
+import { Archive, Check, ChevronDown, Folder, Pencil, Pin, RotateCcw, Share2, Trash2 } from "@/components/icons";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Project } from "@/lib/projects";
 import type { LocalConversation } from "./chat-model";
-
-const ITEM =
-  "flex min-h-9 w-full items-center gap-3 rounded-xl px-3 py-1.5 text-start text-[13px] font-medium transition-colors focus:outline-none max-lg:min-h-11";
-const NEUTRAL = "text-[var(--ink)] hover:surface-tint-soft-hover focus-visible:surface-tint-soft";
-const DANGER = "text-red-500 hover:bg-red-500/10 focus-visible:bg-red-500/10";
 
 export type ConversationMenuProps = {
   conv: LocalConversation;
@@ -103,10 +98,10 @@ export default function ConversationMenu({
   }
 
   const item = (icon: React.ReactNode, label: string, key: string, onClick: () => void) => (
-    <button type="button" role="menuitem" aria-keyshortcuts={key} onClick={onClick} className={`${ITEM} ${NEUTRAL}`}>
-      <span className="shrink-0 text-[var(--ink-muted)]">{icon}</span>
+    <button type="button" role="menuitem" aria-keyshortcuts={key} onClick={onClick} className={"menu-row"}>
+      {icon}
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      <span aria-hidden className="text-xs text-[var(--ink-faint)] max-lg:hidden">
+      <span aria-hidden className="menu-mark max-lg:hidden">
         {key}
       </span>
     </button>
@@ -129,30 +124,29 @@ export default function ConversationMenu({
         aria-label={conv.title}
         onKeyDown={onKeyDown}
         style={position}
-        className="o3d-panel fixed z-modal w-60 overflow-y-auto rounded-2xl border p-1.5 max-lg:inset-x-4 max-lg:bottom-4 max-lg:max-h-[70dvh] max-lg:w-auto"
+        className="menu-panel fixed z-modal w-60 overflow-y-auto p-1.5 max-lg:inset-x-4 max-lg:bottom-4 max-lg:max-h-[70dvh] max-lg:w-auto"
       >
         {item(
-          <Pin size={15} className={conv.pinned ? "text-brand-400" : ""} fill={conv.pinned ? "currentColor" : "none"} />,
+          <Pin fill={conv.pinned ? "currentColor" : "none"} />,
           conv.pinned ? dict.chat.unpinFromTop : dict.chat.pinToTop,
           "P",
           run(onPin),
         )}
-        {item(<Pencil size={15} />, dict.chat.rename, "R", run(onRename))}
-        {canShare && item(<Share2 size={15} />, dict.chat.shareConversation, "S", run(onShare))}
-        <div role="separator" className="mx-3 my-1.5 border-t border-line-hair" />
+        {item(<Pencil />, dict.chat.rename, "R", run(onRename))}
+        {canShare && item(<Share2 />, dict.chat.shareConversation, "S", run(onShare))}
+        <div role="separator" className="menu-line" />
         {projects.length > 0 && (
           <button
             type="button"
             role="menuitem"
             aria-expanded={showProjects}
             onClick={() => setShowProjects(!showProjects)}
-            className={`${ITEM} ${NEUTRAL}`}
+            className={"menu-row"}
           >
-            <Folder size={15} className="shrink-0 text-[var(--ink-muted)]" />
+            <Folder />
             <span className="min-w-0 flex-1 truncate">{dict.chat.moveToProject}</span>
             <ChevronDown
-              size={14}
-              className={`shrink-0 text-[var(--ink-faint)] transition-transform motion-reduce:transition-none ${showProjects ? "rotate-180" : ""}`}
+              className={`menu-mark transition-transform motion-reduce:transition-none ${showProjects ? "rotate-180" : ""}`}
             />
           </button>
         )}
@@ -166,10 +160,10 @@ export default function ConversationMenu({
                 role="menuitemradio"
                 aria-checked={current}
                 onClick={run(() => onMove(p.id))}
-                className={`${ITEM} ${NEUTRAL} ps-[2.6875rem]`}
+                className={"menu-row ps-10"}
               >
                 <span className="min-w-0 flex-1 truncate">{p.name}</span>
-                {current && <Check size={14} className="shrink-0 text-brand-400" />}
+                {current && <Check className="menu-mark text-brand-500" />}
               </button>
             );
           })}
@@ -178,13 +172,13 @@ export default function ConversationMenu({
             type="button"
             role="menuitem"
             onClick={run(() => onMove(undefined))}
-            className={`${ITEM} ${NEUTRAL} ps-[2.6875rem]`}
+            className={"menu-row ps-10"}
           >
             <span className="truncate text-[var(--ink-muted)]">{dict.chat.removeFromProject}</span>
           </button>
         )}
         {item(
-          conv.archived_at ? <RotateCcw size={15} /> : <Archive size={15} />,
+          conv.archived_at ? <RotateCcw /> : <Archive />,
           conv.archived_at ? dict.chat.restore : dict.chat.archiveAction,
           "A",
           run(onArchive),
@@ -193,10 +187,11 @@ export default function ConversationMenu({
           type="button"
           role="menuitem"
           aria-keyshortcuts="Backspace"
+          data-active={confirming}
           onClick={remove}
-          className={`${ITEM} ${DANGER} ${confirming ? "bg-red-500/10" : ""}`}
+          className={"menu-row menu-row-danger"}
         >
-          <Trash2 size={15} className="shrink-0" />
+          <Trash2 />
           <span className="min-w-0 flex-1" aria-live="polite">
             {confirming ? dict.chat.projectConfirmDelete : dict.chat.deleteConversation}
           </span>

@@ -5,7 +5,7 @@
  * (API /api/sites). Ripubblicare con lo stesso indirizzo aggiorna il sito.
  */
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, ExternalLink, Globe, Loader2, X } from "lucide-react";
+import { Check, Copy, ExternalLink, Globe, Loader2, X } from "@/components/icons";
 import { t } from "@/lib/i18n/interpolate";
 import type { CreateCopy } from "@/lib/i18n/create";
 import { isValidSlug, slugify } from "@/lib/sites";

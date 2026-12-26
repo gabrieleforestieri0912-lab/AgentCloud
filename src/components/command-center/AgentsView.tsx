@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { CommandCenterCopy } from "@/lib/i18n/command-center";
 import type { Project } from "@/lib/command-center/mock";

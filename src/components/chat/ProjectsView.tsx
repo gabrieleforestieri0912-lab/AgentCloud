@@ -9,7 +9,7 @@ import {
 Folder,
 FolderPlus,
 Pencil
-} from "lucide-react";
+} from "@/components/icons";
 import {
 type LocalConversation
 } from "./chat-model";

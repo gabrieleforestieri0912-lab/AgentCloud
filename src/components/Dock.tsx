@@ -21,7 +21,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { LayoutGrid, X, type LucideIcon } from "lucide-react";
+import { LayoutGrid, X, type LucideIcon } from "@/components/icons";
 import { DOCK_BASE as BASE, dockLayout, type DockSlot } from "@/lib/dock-layout";
 import { useLanguage } from "./LanguageProvider";
 

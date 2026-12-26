@@ -12,7 +12,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarClock, Check, Clock, Info, X } from "lucide-react";
+import { CalendarClock, Check, Clock, Info, X } from "@/components/icons";
 import { t } from "@/lib/i18n/interpolate";
 import { recipeAgentCopy } from "@/lib/automation-recipes";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";

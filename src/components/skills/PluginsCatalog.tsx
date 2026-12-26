@@ -21,7 +21,7 @@ import FilterSelect, {
  FILTER_OPTION_CLASS,
 } from "@/components/skills/FilterSelect";
 import SkillIcon from "./SkillIcon";
-import { Download, Sparkles, CheckCircle2, AlertTriangle, ShieldAlert } from "lucide-react";
+import { Download, Sparkles, CheckCircle2, AlertTriangle, ShieldAlert } from "@/components/icons";
 import type { ResolvedPlugin } from "@/lib/skills/data";
 import { getSkillsDictionary, type SkillsDictionary } from "@/lib/i18n/skills";
 import { t } from "@/lib/i18n/interpolate";

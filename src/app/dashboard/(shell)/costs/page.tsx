@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Coins, Gauge } from "lucide-react";
+import { Coins, Gauge } from "@/components/icons";
 import DashboardShell from "@/components/DashboardShell";
 import RunsStatusBadge, { runStatusLabel } from "@/components/RunsStatusBadge";
 import { accountIdentityFromUser } from "@/lib/account-identity";

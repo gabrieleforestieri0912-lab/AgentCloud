@@ -12,7 +12,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Bot, CalendarPlus, Loader2, Play } from "lucide-react";
+import { Bot, CalendarPlus, Loader2, Play } from "@/components/icons";
 import type { Locale } from "@/lib/i18n/constants";
 import { agentOpsCopy } from "@/lib/i18n/agent-ops";
 

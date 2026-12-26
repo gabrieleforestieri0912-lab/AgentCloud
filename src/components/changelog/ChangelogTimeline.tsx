@@ -9,7 +9,7 @@ import {
  Link as LinkIcon,
  Check,
  Sparkles,
-} from "lucide-react";
+} from "@/components/icons";
 import type { ChangelogEntry, ChangelogTag } from "@/lib/changelog";
 
 const ALL_TAGS: ChangelogTag[] = [

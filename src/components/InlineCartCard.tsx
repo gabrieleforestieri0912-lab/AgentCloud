@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingCart, CheckCircle2 } from "lucide-react";
+import { ShoppingCart, CheckCircle2 } from "@/components/icons";
 import { getAgentBySlug } from "@/lib/agents";
 
 /**

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Loader2, Pause, Play } from "lucide-react";
+import { ArrowUpRight, Loader2, Pause, Play } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { CommandCenterCopy } from "@/lib/i18n/command-center";
 import type { Locale } from "@/lib/i18n/constants";

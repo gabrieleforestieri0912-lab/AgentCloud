@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { LayoutGrid, Maximize2, Minimize2, X } from "lucide-react";
+import { LayoutGrid, Maximize2, Minimize2, X } from "@/components/icons";
 
 import type { ChatFileChange } from "@/components/ChatFileChanges";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";

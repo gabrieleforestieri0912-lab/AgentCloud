@@ -21,7 +21,7 @@ import {
  Plug,
  Plus,
  ShieldAlert,
-} from "lucide-react";
+} from "@/components/icons";
 
 import BrandLogo from "@/components/BrandLogo";
 import { BRANDS } from "@/lib/brands";

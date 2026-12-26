@@ -32,7 +32,7 @@ import {
  GitBranch,
  Bot,
  LucideIcon,
-} from "lucide-react";
+} from "@/components/icons";
 import type { Agent } from "@/lib/agents";
 
 const ICONS: Record<Agent["icon"], LucideIcon> = {

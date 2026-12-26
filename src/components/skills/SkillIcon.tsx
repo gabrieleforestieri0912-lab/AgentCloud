@@ -30,7 +30,7 @@ import {
  Users,
  Wallet,
  type LucideIcon,
-} from "lucide-react";
+} from "@/components/icons";
 
 /**
  * Icone salvate con le vecchia emoji, ancora presenti nel DB finche' il seed

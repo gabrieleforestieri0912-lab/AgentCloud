@@ -2,7 +2,7 @@ import { t as fill } from "@/lib/i18n/interpolate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, Link2Off } from "lucide-react";
+import { Eye, Link2Off } from "@/components/icons";
 import AgentAvatar from "@/components/AgentAvatar";
 import Cloudy from "@/components/Cloudy";
 import Navbar from "@/components/Navbar";

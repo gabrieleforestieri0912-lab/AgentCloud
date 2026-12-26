@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, User, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, ShoppingCart, MessageSquare, LayoutDashboard, User, LogOut } from "@/components/icons";
 import Image from "next/image";
 import { AVAILABLE_AGENTS, localizeAgent, type Agent } from "@/lib/agents";
 import { SOLUTION_PATHS, solutionNavItems } from "@/lib/i18n/solution-paths";
@@ -341,20 +341,19 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </div>
 
  {/* Menu items */}
- <div className="px-4 py-4">
+ <div className="p-2">
  {menuSections.map((section) => (
- <div key={section.id} className="mb-2">
+ <div key={section.id}>
  {section.children ? (
  <>
  <button
  onClick={() => toggleSection(section.id)}
  aria-expanded={activeSection === section.id}
- className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-start text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover"
+ className="menu-row justify-between text-[15px] font-semibold"
  >
  {section.label}
  <ChevronDown
- size={16}
- className={`transition-transform ${
+ className={`menu-mark transition-transform motion-reduce:transition-none ${
  activeSection === section.id ? "rotate-180" : ""
  }`}
  />
@@ -367,13 +366,13 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  transition={{ duration: 0.15 }}
  className="overflow-hidden"
  >
- <div className="ms-4 border-s border-line ps-4 pb-2">
+ <div className="pb-2 ps-2">
  {section.children.map((child) => {
  const inner = (
  <>
  <span className="min-w-0 flex-1">
  <span className="flex items-center gap-2">
- <span className="text-sm font-semibold">{child.label}</span>
+ <span className="text-sm font-medium">{child.label}</span>
  {child.comingSoon && child.badge && (
  <span className="text-[10px] font-medium text-[var(--ink-faint)]">
  {child.badge}
@@ -381,7 +380,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  )}
  </span>
  {child.text && (
- <span className="mt-0.5 block text-xs font-normal leading-5 text-[var(--ink-faint)]">
+ <span className="block text-[13px] font-normal leading-[1.125rem] text-[var(--ink-muted)]">
  {child.text}
  </span>
  )}
@@ -395,7 +394,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <div
  key={child.label}
  aria-disabled
- className="flex w-full cursor-default items-start gap-3 rounded-lg px-3 py-2.5 text-[var(--ink-faint)] opacity-70"
+ className="menu-row items-start py-2 opacity-70"
  >
  {inner}
  </div>
@@ -406,7 +405,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  key={child.href}
  href={child.href}
  onClick={() => setIsOpen(false)}
- className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="menu-row items-start py-2"
  >
  {inner}
  </Link>
@@ -416,7 +415,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href={section.href}
  onClick={() => setIsOpen(false)}
- className="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-brand-400 hover:text-brand-300"
+ className="flex items-center gap-1 px-2.5 py-2.5 text-sm font-semibold text-brand-400 hover:text-brand-300"
  >
  {section.footerLabel}
  <ChevronRight size={14} />
@@ -430,10 +429,9 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  <Link
  href={section.href}
  onClick={() => setIsOpen(false)}
- className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover"
+ className="menu-row text-[15px] font-semibold"
  >
  {section.label}
- <ChevronRight size={16} />
  </Link>
  )}
  </div>
@@ -441,31 +439,22 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </div>
 
  {/* Azioni rapide — elenco organizzato: carrello, chat, dashboard, account */}
- <nav className="border-t border-line p-4">
- <ul className="space-y-1">
+ <nav className="border-t border-line p-2">
+ <ul>
  {quickLinks.map(({ id, label, href, Icon, badge }) => (
  <li key={id}>
  <Link
  href={href}
  onClick={() => setIsOpen(false)}
- className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] transition-colors hover:surface-tint-hover"
+ className="menu-row text-[15px]"
  >
- <span
- className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
- id === "chat"
- ? "bg-brand-500 text-white shadow-lg shadow-brand-500/20"
- : "surface-tint text-[var(--ink-quiet)]"
- }`}
- >
- <Icon size={16} />
+ <Icon />
+ <span className="flex-1">{label}</span>
  {badge != null && (
- <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-[var(--ink)] shadow-sm">
+ <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 text-xs font-semibold tabular-nums text-[#fff]">
  {badge}
  </span>
  )}
- </span>
- <span className="flex-1">{label}</span>
- <ChevronRight size={16} className="text-neutral-600" />
  </Link>
  </li>
  ))}
@@ -473,12 +462,12 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </nav>
 
  {/* Account — elenco: info utente + esci/accedi */}
- <div className="space-y-3 border-t border-line p-4">
+ <div className={`space-y-2 border-t border-line ${isSignedIn ? "p-2 pt-3" : "p-4"}`}>
  {isSignedIn ? (
  <>
  {/* User info */}
- <div className="flex items-center gap-3 rounded-xl border border-line-hair surface-tint-faint p-3">
- <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 text-xs font-bold text-brand-300 shrink-0 overflow-hidden ring-2 ring-white/[0.06]">
+ <div className="flex items-center gap-3 px-2.5">
+ <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-[#fff] shrink-0 overflow-hidden">
  {userInitials || "?"}
  {avatarUrl && (
  <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover" />
@@ -486,7 +475,7 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  </div>
  <div className="min-w-0 flex-1">
  <p className="truncate text-sm font-bold text-[var(--ink)]">{userEmail || "..."}</p>
- <p className="text-[10px] text-[var(--ink-faint)] font-medium">{dict.navbar.accountLabel}</p>
+ <p className="text-xs text-[var(--ink-muted)]">{dict.navbar.accountLabel}</p>
  </div>
  </div>
  {/* Sign out */}
@@ -497,9 +486,9 @@ export default function MobileNav({ marketplaceAgents }: MobileNavProps) {
  try { localStorage.removeItem("agentcloud_bg_style"); } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center justify-center gap-2 rounded-full border border-line surface-tint px-4 py-3 text-sm font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)] transition-colors"
+ className="menu-row text-[15px]"
  >
- <LogOut size={16} />
+ <LogOut />
  {dict.navbar.logOut}
  </button>
  </>

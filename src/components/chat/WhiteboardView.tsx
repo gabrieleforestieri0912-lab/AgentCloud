@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Circle, Maximize2, Spline, Square, StickyNote, Trash2, Type } from "lucide-react";
+import { Circle, Maximize2, Spline, Square, StickyNote, Trash2, Type } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { zoomAt, type BoardView } from "@/lib/create/board";
 import { whiteboardCopy } from "@/lib/i18n/whiteboard";

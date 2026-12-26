@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Sparkles, X } from "lucide-react";
+import { Sparkles, X } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { getOnboardingCopy } from "@/lib/i18n/onboarding";
 

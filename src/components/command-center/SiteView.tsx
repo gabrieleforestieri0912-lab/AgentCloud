@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Download, Loader2, Monitor, Rocket, Smartphone, X } from "lucide-react";
+import { Download, Loader2, Monitor, Rocket, Smartphone, X } from "@/components/icons";
 import { t } from "@/lib/i18n/interpolate";
 import type { CommandCenterCopy } from "@/lib/i18n/command-center";
 import { siteContent, type Project } from "@/lib/command-center/mock";

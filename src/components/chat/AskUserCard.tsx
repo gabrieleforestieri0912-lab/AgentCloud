@@ -11,7 +11,7 @@
  * risposto a parole o la chat è andata avanti: sola lettura, senza scelte).
  */
 
-import { Check, MessageCircleQuestion } from "lucide-react";
+import { Check, MessageCircleQuestion } from "@/components/icons";
 import { useId, useState } from "react";
 import { ASK_USER_LIMITS, type AskUserQuestion } from "@/lib/agents/ask-user";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";

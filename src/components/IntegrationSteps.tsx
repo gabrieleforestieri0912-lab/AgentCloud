@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Circle, Clock3, AlertCircle, Plug, Unplug, Loader2, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCircle2, Circle, Clock3, AlertCircle, Plug, Unplug, Loader2, ArrowRight, Sparkles } from "@/components/icons";
 import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import { getGuideForBrand, type IntegrationGuide } from "@/lib/integrations/guides";

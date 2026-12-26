@@ -24,7 +24,7 @@ import {
  Loader2,
  ShieldCheck,
  Store,
-} from "lucide-react";
+} from "@/components/icons";
 import type { ShopifyAppContent } from "@/lib/i18n/shopifyApp";
 
 declare global {

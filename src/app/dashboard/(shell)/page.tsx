@@ -11,7 +11,7 @@ import {
  CreditCard,
  Plus,
  Power,
-} from "lucide-react";
+} from "@/components/icons";
 import DashboardShell from "@/components/DashboardShell";
 import { DashboardVisitorsCard } from "@/components/visitors/SiteVisitors";
 import SetupReminder from "@/components/SetupReminder";

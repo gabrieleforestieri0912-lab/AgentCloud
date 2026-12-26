@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Globe, Lock, LockOpen, MoreVertical, Plus, RotateCw, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe, Lock, LockOpen, MoreVertical, Plus, RotateCw, X } from "@/components/icons";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { DesktopBrowserBridge, DesktopBrowserState } from "@/types/desktop";
@@ -187,7 +187,7 @@ export default function BrowserView({
           {menuOpen && (
             <>
               <div className="fixed inset-0 z-dropdown" onClick={() => setMenuOpen(false)} aria-hidden="true" />
-              <div role="menu" className="menu-panel absolute end-0 top-full z-dropdown mt-1 w-56 p-1">
+              <div role="menu" className="menu-panel absolute end-0 top-full z-dropdown mt-1 w-56 p-1.5">
                 {[
                   { label: copy.newTab, run: () => bridge.newTab() },
                   { label: copy.clearData, run: () => bridge.clearData() },
@@ -200,7 +200,7 @@ export default function BrowserView({
                       setMenuOpen(false);
                       void item.run();
                     }}
-                    className="flex w-full items-center rounded-md px-2.5 py-2 text-start text-sm text-[var(--ink)] hover:surface-tint-soft-hover"
+                    className="menu-row"
                   >
                     {item.label}
                   </button>

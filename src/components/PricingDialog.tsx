@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { X } from "@/components/icons";
 import { overlay } from "@/lib/motion";
 import { PricingPlans } from "./PricingSection";
 import { pricingCopy } from "@/lib/i18n/pricing";

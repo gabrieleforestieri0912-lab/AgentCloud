@@ -7,7 +7,7 @@
  * preferenza utente. Ogni tocco salva subito; "Fatto" chiude e basta.
  */
 import { useEffect, useState } from "react";
-import { Bell, Check } from "lucide-react";
+import { Bell, Check } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import Switch from "@/components/ui/Switch";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";

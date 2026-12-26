@@ -21,7 +21,7 @@ import {
  integrationOptions,
  pluginCategories,
 } from "@/lib/skills/data";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "@/components/icons";
 
 /**
  * Catalogo delle singole competenze.

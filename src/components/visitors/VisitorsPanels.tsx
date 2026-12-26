@@ -8,7 +8,7 @@
  */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import type { VisitorsCopy } from "@/lib/i18n/visitors";

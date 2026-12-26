@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Play } from "lucide-react";
+import { Play } from "@/components/icons";
 
 /**
  * Link YouTube dentro le bolle della chat: invece del solo link di testo

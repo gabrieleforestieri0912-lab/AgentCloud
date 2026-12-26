@@ -18,7 +18,7 @@ import {
  ShieldCheck,
  ArrowRight,
  Clock3,
-} from "lucide-react";
+} from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import MarkdownText from "@/components/MarkdownText";
 import AgentFace from "@/components/AgentFace";

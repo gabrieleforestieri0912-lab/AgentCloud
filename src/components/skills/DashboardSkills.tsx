@@ -12,7 +12,7 @@
 import { t as fill } from "@/lib/i18n/interpolate";
 import { useState } from "react";
 import Link from "next/link";
-import { Sparkles, TrendingUp, Activity, CheckCircle2, Power } from "lucide-react";
+import { Sparkles, TrendingUp, Activity, CheckCircle2, Power } from "@/components/icons";
 import type { SkillsSummary } from "@/lib/skills/metrics";
 import { RiskBadge } from "@/components/skills/PluginsCatalog";
 

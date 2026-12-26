@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "@/components/icons";
 import Link from "next/link";
 import {
  LayoutDashboard,
@@ -21,7 +21,7 @@ import {
  Earth,
  Home,
  PenLine,
-} from "lucide-react";
+} from "@/components/icons";
 import { usePathname } from "next/navigation";
 import type { AccountIdentity } from "@/lib/account-identity";
 import AppHeader from "./AppHeader";

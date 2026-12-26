@@ -16,7 +16,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { FileText, Upload } from "lucide-react";
+import { FileText, Upload } from "@/components/icons";
 import BrandLogo from "./BrandLogo";
 
 export type AttachPopupLabels = {
@@ -49,12 +49,11 @@ type ChatAttachPopupProps = {
 };
 
 // Stesse classi delle righe del menu "+" (hover/focus nel sistema attuale).
-const ROW =
-  "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-[13px] text-[var(--ink)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400";
-const ICON = "flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]";
-const SECTION_TITLE = "px-3 pt-3 pb-1 text-xs font-semibold text-[var(--ink-quiet)]";
-const HINT = "px-3 pb-2 text-[13px] text-[var(--ink-faint)]";
-const ERROR = "px-3 pb-2 text-[11px] text-red-400";
+const ROW = "menu-row";
+const ICON = "menu-icon";
+const SECTION_TITLE = "menu-label";
+const HINT = "px-2.5 pb-2 text-[13px] text-[var(--ink-faint)]";
+const ERROR = "px-2.5 pb-2 text-[11px] text-red-400";
 
 const MAX_DRIVE_FILES = 8;
 
@@ -127,7 +126,7 @@ export default function ChatAttachPopup({
   }
 
   return (
-    <div className="menu-panel max-h-[var(--menu-max-h,24rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain py-1">
+    <div className="menu-panel max-h-[var(--menu-max-h,24rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain p-1.5">
       <button type="button" autoFocus onClick={onPickComputer} className={ROW}>
         <span className={ICON}>
           <Upload size={15} />
@@ -136,7 +135,7 @@ export default function ChatAttachPopup({
       </button>
 
       {recentFiles.length > 0 && (
-        <div className="mt-1 border-t border-line pt-1">
+        <div className="mt-1.5 border-t border-line pt-1">
           <p className={SECTION_TITLE}>{labels.recent}</p>
           {recentFiles.map((f) => (
             <button key={f.slug} type="button" onClick={() => attachRecent(f)} className={ROW}>
@@ -149,7 +148,7 @@ export default function ChatAttachPopup({
         </div>
       )}
 
-      <div className="mt-1 border-t border-line pt-1">
+      <div className="mt-1.5 border-t border-line pt-1">
         <p className={SECTION_TITLE}>{labels.drive}</p>
         {drive.kind === "loading" && <p className={HINT}>…</p>}
         {drive.kind === "disconnected" && (
@@ -178,7 +177,7 @@ export default function ChatAttachPopup({
               </span>
               <span className="min-w-0 flex-1 truncate">{f.name}</span>
               {f.modifiedTime && (
-                <span className="shrink-0 text-[11px] text-[var(--ink-faint)]">
+                <span className="menu-mark">
                   {new Date(f.modifiedTime).toLocaleDateString()}
                 </span>
               )}

@@ -8,7 +8,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Inbox } from "lucide-react";
+import { Inbox } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 
 type State = { enabled: boolean; lastCheckedAt: string | null; gmailConnected?: boolean };

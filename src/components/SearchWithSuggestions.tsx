@@ -23,7 +23,7 @@ import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/components/LanguageProvider";
 import { localizePath } from "@/lib/i18n/locale-paths";
-import { CornerDownLeft, Search } from "lucide-react";
+import { CornerDownLeft, Search } from "@/components/icons";
 
 /** Voce proponibile sotto la barra di ricerca. */
 export type SearchSuggestion = {
@@ -254,7 +254,7 @@ export default function SearchWithSuggestions({
  <ul
  id={id ? `${id}-suggestions` : undefined}
  role="listbox"
- className="menu-panel absolute start-0 end-0 top-full z-panel mt-2 overflow-hidden"
+ className="menu-panel absolute start-0 end-0 top-full z-panel mt-2 p-1.5"
  >
  {ranked.map((s, i) => {
  const isActive = i === activeIndex;
@@ -269,28 +269,22 @@ export default function SearchWithSuggestions({
  // l'input perde il focus prima del click e la lista sparisce.
  onMouseDown={(e) => e.preventDefault()}
  onClick={() => accept(s)}
- className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 text-start text-sm transition-colors ${
- isActive ? "bg-brand-500/15" : "hover:surface-tint-hover"
- }`}
+ data-active={isActive}
+ className="menu-row"
  >
- <Search
- size={13}
- className={`shrink-0 ${isActive ? "text-brand-300" : "text-[var(--ink-faint)]"}`}
- />
+ <Search />
  <span
- className={`min-w-0 flex-1 truncate font-semibold ${
- isActive ? "text-white" : "text-[var(--ink-quiet)]"
- }`}
+ className="min-w-0 flex-1 truncate"
  >
  <Highlighted text={s.label} tokens={tokens} />
  </span>
  {s.hint ? (
- <span className="shrink-0 rounded-full surface-tint px-2 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
+ <span className="menu-mark">
  {s.hint}
  </span>
  ) : null}
  {isActive ? (
- <CornerDownLeft size={12} className="shrink-0 text-brand-300" />
+ <CornerDownLeft className="menu-mark" />
  ) : null}
  </li>
  );

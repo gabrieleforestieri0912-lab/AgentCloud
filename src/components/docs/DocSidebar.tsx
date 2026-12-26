@@ -18,7 +18,7 @@ import {
  HelpCircle,
  FileText,
  ChevronRight,
-} from "lucide-react";
+} from "@/components/icons";
 import type { DocPage, DocSection } from "@/lib/docs";
 import DocSearchModal from "./DocSearchModal";
 

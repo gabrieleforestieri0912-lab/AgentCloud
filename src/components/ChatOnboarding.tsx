@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronRight, ChevronLeft } from "lucide-react";
+import { X, ChevronRight, ChevronLeft } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { markOnboardingSeen } from "@/lib/onboarding";
 

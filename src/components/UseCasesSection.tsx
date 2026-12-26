@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { reveal } from "@/lib/motion";
 import { motion } from "framer-motion";
-import { ShoppingBag, CalendarDays, UserPlus, Star, ArrowRight } from "lucide-react";
+import { ShoppingBag, CalendarDays, UserPlus, Star, ArrowRight } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { AGENTS } from "@/lib/agents";
 

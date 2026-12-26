@@ -28,7 +28,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Lock } from "lucide-react";
+import { Lock } from "@/components/icons";
 import { reveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";

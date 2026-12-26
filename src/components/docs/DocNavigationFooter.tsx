@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, MessageSquare, History } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageSquare, History } from "@/components/icons";
 import type { DocPage } from "@/lib/docs";
 
 export default function DocNavigationFooter({

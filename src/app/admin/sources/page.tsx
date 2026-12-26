@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { BarChart3 } from "lucide-react";
+import { BarChart3 } from "@/components/icons";
 import { getSessionUser } from "@/lib/supabase/server";
 import { resolveIsAdmin } from "@/lib/admin-access";
 import { createAdminClient } from "@/lib/supabase/admin";

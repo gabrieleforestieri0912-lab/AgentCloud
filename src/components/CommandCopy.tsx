@@ -10,7 +10,7 @@
  * in tutte le lingue.
  */
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 export default function CommandCopy({

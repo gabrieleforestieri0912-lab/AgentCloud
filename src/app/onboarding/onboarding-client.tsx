@@ -25,7 +25,7 @@ import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Sparkles, AlertCircle, Check, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles, AlertCircle, Check, Clock } from "@/components/icons";
 import BrandLogo from "@/components/BrandLogo";
 import AgentDefaultPicker, { type PickerAgent } from "@/components/AgentDefaultPicker";
 import { saveDefaultAgent } from "@/lib/chat-settings";

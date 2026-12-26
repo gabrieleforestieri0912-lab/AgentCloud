@@ -31,7 +31,7 @@ import {
  Search,
  X,
  PanelRight,
-} from "lucide-react";
+} from "@/components/icons";
 import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";

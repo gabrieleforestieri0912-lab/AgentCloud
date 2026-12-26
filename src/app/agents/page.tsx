@@ -6,7 +6,7 @@ import PageTitle from "@/components/ui/PageTitle";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
 import { BUNDLES } from "@/lib/bundles";
 import BundleCard from "@/components/BundleCard";
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "@/components/icons";
 import { OwnedProvider } from "@/components/OwnedProvider";
 // Pagina marketplace (lista agenti): server component che filtra il catalogo
 // in base ai feature flag runtime e alla presenza del codice di accesso, poi

@@ -13,7 +13,7 @@
  * - `aria-pressed` espone lo stato on/off del toggle;
  * - è un `<button>` nativo → focusabile e attivabile da tastiera (Invio/Spazio).
  */
-import { Ghost } from "lucide-react";
+import { Ghost } from "@/components/icons";
 
 type GhostModeButtonProps = {
  /** True quando la chat è già in modalità fantasma. */

@@ -30,7 +30,7 @@ import {
  ArrowRight,
  AlertTriangle,
  Search,
-} from "lucide-react";
+} from "@/components/icons";
 import BrandLogo from "@/components/BrandLogo";
 import SkillIcon from "./SkillIcon";
 import { RiskBadge, type RiskDict } from "./PluginsCatalog";

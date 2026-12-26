@@ -17,7 +17,7 @@ import {
  KeyRound,
  Settings,
  Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import type { AccountIdentity } from "@/lib/account-identity";
 import DashboardShell from "./DashboardShell";
 import { useLanguage } from "./LanguageProvider";

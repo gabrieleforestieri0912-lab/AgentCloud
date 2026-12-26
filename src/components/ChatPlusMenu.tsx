@@ -26,6 +26,7 @@ import {
  Folder,
  FolderPlus,
  GitBranch,
+ MessageSquare,
  PanelRight,
  Paperclip,
  Plug,
@@ -35,9 +36,7 @@ import {
  ShoppingCart,
  Sparkles,
  Trash2,
- Wand2,
- Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { GithubRepoLink } from "@/lib/github-repos";
 import { cleanBranchName, parseGithubRepoInput } from "@/lib/github-repos";
@@ -98,7 +97,8 @@ export type LocalFolderMenu = {
  onUnlink: (folder: LinkedFolder) => void;
 };
 
-export type PlusMenuItem = | {
+export type PlusMenuItem = | { type: "separator"; id: string }
+ | {
  type: "action";
  id: string;
  label: string;
@@ -205,10 +205,6 @@ export async function captureScreenFile(): Promise<File> {
  }
 }
 
-const ROW =
- "flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] text-[var(--ink)] transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:surface-tint-soft-hover disabled:cursor-not-allowed disabled:opacity-40";
-const ICON = "flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]";
-
 /**
  * Voci del menu. I sottomenu si aprono IN LINEA sotto la voce (fisarmonica):
  * un pannello a comparsa a fianco veniva tagliato dal pannello stesso e
@@ -226,8 +222,9 @@ function MenuItems({
  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
 
  return (
- <div role="menu" className={nested ? "ms-5 border-s border-line" : undefined}>
+ <div role="menu" className={nested ? "ps-[1.875rem]" : undefined}>
  {items.map((item) => {
+ if (item.type === "separator") return <div key={item.id} role="separator" className="menu-line" />;
  if (item.type === "toggle") {
  return (
  <button
@@ -239,11 +236,11 @@ function MenuItems({
  item.onSelect();
  onClose();
  }}
- className={ROW}
+ className="menu-row"
  >
- <span className={ICON}>{item.icon}</span>
+ {!nested && <span className="menu-icon">{item.icon}</span>}
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
- {item.checked && <Check size={14} className="shrink-0 text-brand-500" />}
+ {item.checked && <Check className="menu-mark text-brand-500" />}
  </button>
  );
  }
@@ -258,13 +255,12 @@ function MenuItems({
  aria-haspopup="menu"
  aria-expanded={open}
  onClick={() => setOpenSubmenu(open ? null : item.id)}
- className={ROW}
+ className="menu-row"
  >
- <span className={ICON}>{item.icon}</span>
+ {!nested && <span className="menu-icon">{item.icon}</span>}
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
  <ChevronRight
- size={14}
- className={`shrink-0 text-[var(--ink-faint)] transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
+ className={`menu-mark transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
  />
  </button>
  {open && <MenuItems items={item.items} onClose={onClose} nested />}
@@ -282,12 +278,12 @@ function MenuItems({
  item.onSelect();
  if (!item.keepOpen) onClose();
  }}
- className={ROW}
+ className="menu-row"
  >
- <span className={ICON}>{item.icon}</span>
+ {!nested && <span className="menu-icon">{item.icon}</span>}
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
  {item.hint && (
- <span className="shrink-0 text-[11px] text-[var(--ink-faint)]">{item.hint}</span>
+ <span className="menu-mark">{item.hint}</span>
  )}
  </button>
  );
@@ -510,47 +506,6 @@ export default function ChatPlusMenu({
 
  const items: PlusMenuItem[] = [
  {
- type: "submenu",
- id: "automate",
- label: automationLabels.menuLabel,
- icon: <Zap size={15} />,
- items: [
- {
- type: "action",
- id: "automate-daily",
- label: automationLabels.repeatDaily,
- icon: <Repeat size={15} />,
- onSelect: () => onAutomate("daily"),
- },
- {
- type: "action",
- id: "automate-monday",
- label: automationLabels.repeatMonday,
- icon: <CalendarClock size={15} />,
- onSelect: () => onAutomate("monday"),
- },
- {
- // Gli eventi (es. nuovo ordine Shopify) non hanno ancora un
- // ricevitore lato server: la voce si vede ma resta spenta.
- type: "action",
- id: "automate-order",
- label: automationLabels.onOrder,
- icon: <ShoppingCart size={15} />,
- hint: automationLabels.soon,
- disabled: true,
- onSelect: () => {},
- },
- {
- type: "action",
- id: "automate-chat",
- label: automationLabels.fromChat,
- icon: <Wand2 size={15} />,
- disabled: !canAutomateChat,
- onSelect: () => onAutomate("chat"),
- },
- ],
- },
- {
  type: "action",
  id: "attach",
  label: labels.attach,
@@ -568,6 +523,7 @@ export default function ChatPlusMenu({
  void handleScreenshot();
  },
  },
+ { type: "separator", id: "line-context" },
  {
  type: "submenu",
  id: "project",
@@ -702,6 +658,48 @@ export default function ChatPlusMenu({
  icon: <Blocks size={15} />,
  disabled: true,
  onSelect: () => {},
+ },
+ ],
+ },
+ { type: "separator", id: "line-tools" },
+ {
+ type: "submenu",
+ id: "automate",
+ label: automationLabels.menuLabel,
+ icon: <Repeat size={15} />,
+ items: [
+ {
+ type: "action",
+ id: "automate-daily",
+ label: automationLabels.repeatDaily,
+ icon: <Repeat size={15} />,
+ onSelect: () => onAutomate("daily"),
+ },
+ {
+ type: "action",
+ id: "automate-monday",
+ label: automationLabels.repeatMonday,
+ icon: <CalendarClock size={15} />,
+ onSelect: () => onAutomate("monday"),
+ },
+ {
+ // Gli eventi (es. nuovo ordine Shopify) non hanno ancora un
+ // ricevitore lato server: la voce si vede ma resta spenta.
+ type: "action",
+ id: "automate-order",
+ label: automationLabels.onOrder,
+ icon: <ShoppingCart size={15} />,
+ hint: automationLabels.soon,
+ disabled: true,
+ onSelect: () => {},
+ },
+ {
+ type: "action",
+ id: "automate-chat",
+ label: automationLabels.fromChat,
+ icon: <MessageSquare size={15} />,
+ disabled: !canAutomateChat,
+ onSelect: () => onAutomate("chat"),
  },
  ],
  },
@@ -976,7 +974,7 @@ export default function ChatPlusMenu({
  </div>
  </div>
  ) : (
- <div className="menu-panel max-h-[var(--menu-max-h)] w-[min(17rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain py-1">
+ <div className="menu-panel max-h-[var(--menu-max-h)] w-[min(18rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain p-1.5">
  <MenuItems items={items} onClose={close} />
  </div>
  )}

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 

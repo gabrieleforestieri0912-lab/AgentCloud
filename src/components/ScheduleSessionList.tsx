@@ -5,7 +5,7 @@
  * apre il Replay passo-passo. Usata dalla chat e dalla pagina Automazioni.
  */
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import RunsStatusBadge, { runStatusLabel } from "@/components/RunsStatusBadge";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";

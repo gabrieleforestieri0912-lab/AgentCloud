@@ -1,4 +1,4 @@
-import { Timer } from "lucide-react";
+import { Timer } from "@/components/icons";
 import { summarizeRuns, type UsageBucket, type UsageRow } from "@/lib/dashboard/usage-summary";
 import { formatDuration } from "@/lib/format-duration";
 import { formatTokens } from "@/lib/format-tokens";

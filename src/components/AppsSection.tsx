@@ -7,7 +7,7 @@
  */
 import Link from "next/link";
 import { reveal, enter } from "@/lib/motion";
-import { MonitorDown, Smartphone, TerminalSquare, PanelRight, Sparkles, ArrowRight } from "lucide-react";
+import { MonitorDown, Smartphone, TerminalSquare, PanelRight, Sparkles, ArrowRight } from "@/components/icons";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
 

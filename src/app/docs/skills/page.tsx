@@ -5,7 +5,7 @@ import { pageSeo } from "@/lib/seo";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
 import { SKILL_TEMPLATE } from "@/lib/skills/template";
 import { LIMITS } from "@/lib/skills/validate";
-import { ArrowLeft, Download, CheckCircle2, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Download, CheckCircle2, AlertTriangle } from "@/components/icons";
 
 export const revalidate = 3600;
 

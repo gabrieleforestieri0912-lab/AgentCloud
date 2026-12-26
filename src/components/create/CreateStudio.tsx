@@ -29,7 +29,7 @@ import {
   Undo2,
   Upload,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import MarkdownText from "@/components/MarkdownText";
 import PublishDialog from "./PublishDialog";
 import { useLanguage } from "@/components/LanguageProvider";

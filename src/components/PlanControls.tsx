@@ -6,7 +6,7 @@
  * esistente (POST /api/billing/change-plan), mai con un secondo checkout.
  */
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "@/components/icons";
 import { PLANS } from "@/lib/plans";
 import type { PlanTier } from "@/lib/billing/plan-change";
 import { t as fill } from "@/lib/i18n/interpolate";

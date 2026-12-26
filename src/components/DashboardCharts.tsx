@@ -34,7 +34,7 @@ import {
  Zap,
  TrendingUp,
  TrendingDown,
-} from "lucide-react";
+} from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 type DailyPoint = {

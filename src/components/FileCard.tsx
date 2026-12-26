@@ -16,7 +16,7 @@ import {
  Loader2,
  RefreshCw,
  Shapes,
-} from "lucide-react";
+} from "@/components/icons";
 import InstallAppButton from "./InstallAppButton";
 import { useLanguage } from "./LanguageProvider";
 import { isInstallable } from "@/lib/artifact-apps-client";

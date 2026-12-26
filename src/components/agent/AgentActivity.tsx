@@ -23,7 +23,7 @@ import {
  ShieldAlert,
  Wrench,
  X,
-} from "lucide-react";
+} from "@/components/icons";
 import BrandLogo from "../BrandLogo";
 import InlineConnectCard from "../InlineConnectCard";
 import { useLanguage } from "../LanguageProvider";

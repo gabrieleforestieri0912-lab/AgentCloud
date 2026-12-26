@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Bot, ChevronRight } from "lucide-react";
+import { Bot, ChevronRight } from "@/components/icons";
 
 import type { Locale } from "@/lib/i18n/constants";
 import { fillSubagentCopy, subagentsCopy } from "@/lib/i18n/subagents";

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Check, Loader2, ShieldCheck, AlertTriangle } from "lucide-react";
+import { Check, Loader2, ShieldCheck, AlertTriangle } from "@/components/icons";
 import { createClient } from "@/lib/supabase/client";
 
 export const dynamic = "force-dynamic";

@@ -7,7 +7,7 @@
  * generico): quello che c'è qui è ciò che funziona.
  */
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { X } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 function isMac(): boolean {

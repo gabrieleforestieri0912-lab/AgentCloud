@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, File, Folder } from "lucide-react";
+import { ChevronLeft, ChevronRight, File, Folder } from "@/components/icons";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import { onSandboxActivity, sandboxClient, type SandboxEntry } from "@/lib/workspace/sandbox-client";

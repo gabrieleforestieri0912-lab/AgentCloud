@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { reveal, enter } from "@/lib/motion";
 import Link from "@/components/LocaleLink";
 import { motion } from "framer-motion";
-import { Download, ArrowRight, Package } from "lucide-react";
+import { Download, ArrowRight, Package } from "@/components/icons";
 import { RiskBadge } from "./PluginsCatalog";
 import SearchWithSuggestions from "@/components/SearchWithSuggestions";
 import FilterSelect, {

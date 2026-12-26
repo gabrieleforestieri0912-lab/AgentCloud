@@ -4,13 +4,13 @@
  * Select dei filtri (categoria, agente, integrazione) condiviso da
  * `SkillsList` (`/skills`) e `PluginsCatalog` (`/plugins`).
  *
- * Il select nativo è reso `appearance-none` e la freccia è una chevron lucide
+ * Il select nativo è reso `appearance-none` e la freccia è una chevron di casa
  * sovrapposta: il controllo resta coerente con il resto dell'interfaccia
  * invece di ereditare lo stile del sistema operativo. `[color-scheme:dark]` e
  * la classe delle `<option>` scuriscono anche il menù a tendina nativo.
  */
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import type { ReactNode } from "react";
 
 /** Classe condivisa delle `<option>`: scurisce anche il menù a tendina nativo. */

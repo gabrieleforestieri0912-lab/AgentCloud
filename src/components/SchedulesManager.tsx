@@ -23,7 +23,7 @@ import {
  Rocket,
  Clock,
  Store,
-} from "lucide-react";
+} from "@/components/icons";
 import { agentOpsCopy } from "@/lib/i18n/agent-ops";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AgentScheduleRow } from "@/types/agents-db";

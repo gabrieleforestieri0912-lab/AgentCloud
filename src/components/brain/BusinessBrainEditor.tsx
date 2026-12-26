@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { Brain, Check } from "lucide-react";
+import { Brain, Check } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { brainCopy } from "@/lib/i18n/brain";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "@/components/LocaleLink";
-import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Minus } from "@/components/icons";
 import { motion } from "framer-motion";
 import { reveal } from "@/lib/motion";
 import { COMPARISON, COMPARISON_GROUPS, PLANS, type ComparisonRow, type PlanId } from "@/lib/pricing";

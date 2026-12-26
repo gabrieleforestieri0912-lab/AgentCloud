@@ -6,7 +6,7 @@ ArrowRight,
 Blocks,
 Plug,
 Sparkles
-} from "lucide-react";
+} from "@/components/icons";
 import Link from "next/link";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import MemoryPanel from "./MemoryPanel";

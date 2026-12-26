@@ -4,7 +4,7 @@
 // sola volta) opazionalmente limitate a un modello abbonato, le elenca, le
 // revoca e mostra lo snippet per integrarle nei progetti esterni.
 import { useCallback, useEffect, useState } from "react";
-import { KeyRound, Copy, Check, Trash2, Plus, Loader2, AlertCircle } from "lucide-react";
+import { KeyRound, Copy, Check, Trash2, Plus, Loader2, AlertCircle } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 

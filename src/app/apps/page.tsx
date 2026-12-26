@@ -6,7 +6,7 @@ import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageSeo } from "@/lib/seo";
 import { getDesktopRelease } from "@/lib/desktop-release";
-import { MonitorDown, Smartphone, TerminalSquare, PanelRight, ArrowRight, ArrowLeft } from "lucide-react";
+import { MonitorDown, Smartphone, TerminalSquare, PanelRight, ArrowRight, ArrowLeft } from "@/components/icons";
 
 /**
  * Indice di "App ed estensioni": desktop, mobile, CLI ed estensione browser.

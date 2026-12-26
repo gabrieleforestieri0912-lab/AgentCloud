@@ -10,7 +10,7 @@
  * `lib/i18n/featureDetails.ts`, così nessun contenuto finisce nel bundle JS.
  */
 import Link from "@/components/LocaleLink";
-import type { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "@/components/icons";
 import {
  ArrowLeft,
  ArrowRight,
@@ -20,7 +20,7 @@ import {
  MessagesSquare,
  PlugZap,
  Timer,
-} from "lucide-react";
+} from "@/components/icons";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import type { FeatureDetailContent, FeatureSlug } from "@/lib/i18n/featureDetails";

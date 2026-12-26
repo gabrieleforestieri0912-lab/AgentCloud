@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy, CornerDownLeft, MessageCircleQuestion, Search, X } from "lucide-react";
+import { Check, Copy, CornerDownLeft, MessageCircleQuestion, Search, X } from "@/components/icons";
 import { t as fill } from "@/lib/i18n/interpolate";
 import { useLanguage } from "../LanguageProvider";
 import { GiftIcon, GiftScene } from "./GiftArt";

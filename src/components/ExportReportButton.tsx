@@ -9,7 +9,7 @@
  */
 
 import { useState } from "react";
-import { Download, FileText, Table, Loader2, Check } from "lucide-react";
+import { Download, FileText, Table, Loader2, Check } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 type ExportType = "chat" | "dashboard";

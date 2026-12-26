@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "@/components/LocaleLink";
-import { Plug, CheckCircle2, ArrowRight } from "lucide-react";
+import { Plug, CheckCircle2, ArrowRight } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { isIntegrationAvailable } from "@/lib/integrations";
 import { resolveShopDomain } from "@/lib/shopify-input";

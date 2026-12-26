@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CornerDownLeft, MessageSquareQuote, Square, X } from "lucide-react";
+import { CornerDownLeft, MessageSquareQuote, Square, X } from "@/components/icons";
 
 import MarkdownText from "../MarkdownText";
 import { withEphemeralFlag } from "@/lib/ghost-mode";

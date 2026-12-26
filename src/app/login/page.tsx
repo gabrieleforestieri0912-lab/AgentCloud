@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import AuthShell, { authStyles } from "@/components/AuthShell";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, AlertCircle } from "lucide-react";
+import { Loader2, AlertCircle } from "@/components/icons";
 import BrandLogo from "@/components/BrandLogo";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
 import { useLanguage } from "@/components/LanguageProvider";

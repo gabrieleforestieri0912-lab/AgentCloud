@@ -6,7 +6,7 @@
  * le registrazioni. Si chiude con "Preferisco non dirlo" e non torna più.
  */
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "@/components/icons";
 import { SIGNUP_SOURCES, type SignupSourceId } from "@/lib/attribution";
 import { useLanguage } from "./LanguageProvider";
 

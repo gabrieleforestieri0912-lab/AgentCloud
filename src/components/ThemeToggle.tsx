@@ -11,7 +11,7 @@
  * già scritta prima dell'idratazione: nessun lampo di icona sbagliata e nessun
  * disallineamento tra server e client.
  */
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@/components/icons";
 import { useTheme } from "./ThemeProvider";
 import { useLanguage } from "./LanguageProvider";
 

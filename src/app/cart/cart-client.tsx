@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PAYMENTS_PAUSED_ERROR, PAYMENTS_PAUSED_PATH } from "@/lib/billing/payments-status";
 import { useState, useEffect, useMemo } from "react";
-import { Trash2, ShoppingCart, ArrowRight, Loader2, Package, Users, ShieldCheck, Sparkles, Check, Tag } from "lucide-react";
+import { Trash2, ShoppingCart, ArrowRight, Loader2, Package, Users, ShieldCheck, Sparkles, Check, Tag } from "@/components/icons";
 import { useCart, type CartItem } from "@/components/CartProvider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsAdmin } from "@/hooks/useIsAdmin";

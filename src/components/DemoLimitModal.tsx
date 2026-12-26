@@ -8,7 +8,7 @@
  */
 import { t as fill } from "@/lib/i18n/interpolate";
 import Link from "@/components/LocaleLink";
-import { X, Sparkles, Lock } from "lucide-react";
+import { X, Sparkles, Lock } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 export default function DemoLimitModal({

@@ -13,7 +13,7 @@ import {
  pluginCategories,
  totalSkillCount,
 } from "@/lib/skills/data";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "@/components/icons";
 
 /**
  * Catalogo dei plugin (pacchetti di competenze).

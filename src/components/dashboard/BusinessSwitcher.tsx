@@ -7,7 +7,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Lock, Pencil, Plus } from "lucide-react";
+import { Check, ChevronDown, Lock, Pencil, Plus } from "@/components/icons";
 import { businessInitials, writeActiveBusinessLocal, type Business } from "@/lib/businesses";
 import { fetchBrain } from "@/lib/business-brain";
 import { useLanguage } from "../LanguageProvider";
@@ -131,7 +131,7 @@ export default function BusinessSwitcher() {
         <div
           role="menu"
           aria-label={t.menu}
-          className="menu-panel absolute start-0 top-[calc(100%+8px)] z-modal w-[300px] max-h-[calc(100dvh-5rem)] overflow-y-auto p-2 text-[var(--ink)] max-sm:w-[calc(100vw-2rem)]"
+          className="menu-panel absolute start-0 top-[calc(100%+8px)] z-modal w-[300px] max-h-[calc(100dvh-5rem)] overflow-y-auto p-1.5 text-[var(--ink)] max-sm:w-[calc(100vw-2rem)]"
         >
           {hasAny && (
             <ul className="space-y-0.5">
@@ -142,7 +142,7 @@ export default function BusinessSwitcher() {
                     role="menuitemradio"
                     aria-checked={b.id === state!.activeId}
                     onClick={() => void choose(b.id)}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-sm font-semibold hover:surface-tint-soft-hover"
+                    className="menu-row"
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-[11px] font-bold text-brand-300">
                       {businessInitials(b.name)}
@@ -155,7 +155,7 @@ export default function BusinessSwitcher() {
                         </span>
                       )}
                     </span>
-                    {b.id === state!.activeId && <Check size={15} className="shrink-0 text-brand-400" />}
+                    {b.id === state!.activeId && <Check className="menu-mark text-brand-500" />}
                   </button>
                 </li>
               ))}
@@ -166,14 +166,15 @@ export default function BusinessSwitcher() {
             <Link
               href={`/dashboard/brain?project=${encodeURIComponent(active.id)}`}
               onClick={() => setOpen(false)}
-              className="mt-1 flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold text-[var(--ink-muted)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+              className="menu-row"
             >
-              <Pencil size={14} aria-hidden="true" />
+              <Pencil className="mx-[5px]" />
               {t.edit}
             </Link>
           )}
 
-          <div className={hasAny ? "mt-1 border-t border-line pt-1" : ""}>
+          {hasAny && <div className="menu-line" />}
+          <div>
             {state && !state.canAdd ? (
               <div className="rounded-xl px-2.5 py-2">
                 <p className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-muted)]">
@@ -238,9 +239,9 @@ export default function BusinessSwitcher() {
               <button
                 type="button"
                 onClick={() => setAdding(true)}
-                className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold text-[var(--ink-muted)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
+                className="menu-row"
               >
-                <Plus size={14} aria-hidden="true" />
+                <Plus className="mx-[5px]" />
                 {t.addAnother}
               </button>
             )}

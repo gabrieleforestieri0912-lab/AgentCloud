@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X } from "@/components/icons";
 import { CONNECTABLE_INTEGRATIONS as INTEGRATIONS, BRAND_TO_PROVIDER } from "@/lib/integrations";
 import { getIntegrationDescription } from "@/lib/i18n/integrations";
 import { getCatalogEntry, INTEGRATION_CATEGORIES } from "@/lib/integrations/catalog";

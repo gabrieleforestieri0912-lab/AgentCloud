@@ -9,7 +9,7 @@
  */
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Search, X, SlidersHorizontal } from "lucide-react";
+import { Search, X, SlidersHorizontal } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import AgentCard from "./AgentCard";
 import SearchWithSuggestions from "./SearchWithSuggestions";

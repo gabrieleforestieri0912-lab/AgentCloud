@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarClock, Plus, Rocket } from "lucide-react";
+import { CalendarClock, Plus, Rocket } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import ScheduleSessionList from "@/components/ScheduleSessionList";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";

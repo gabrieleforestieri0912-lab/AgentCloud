@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { FileText, FolderGit2, KeyRound, Plug, RefreshCw, ShieldCheck, Trash2 } from "lucide-react";
+import { FileText, FolderGit2, KeyRound, Plug, RefreshCw, ShieldCheck, Trash2 } from "@/components/icons";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type {

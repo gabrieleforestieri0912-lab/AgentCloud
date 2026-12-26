@@ -1,6 +1,6 @@
 "use client";
 
-import { Square, SquareTerminal } from "lucide-react";
+import { Square, SquareTerminal } from "@/components/icons";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { Locale } from "@/lib/i18n/constants";

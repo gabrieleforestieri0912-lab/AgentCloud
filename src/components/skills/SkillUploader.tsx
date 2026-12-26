@@ -11,7 +11,7 @@ import {
   Plus,
   Trash2,
   Upload,
-} from "lucide-react";
+} from "@/components/icons";
 import type { Locale } from "@/lib/i18n/constants";
 import type { SkillsDictionary } from "@/lib/i18n/skills";
 

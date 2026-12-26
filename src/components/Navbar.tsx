@@ -7,7 +7,7 @@
  * toggle lingua, campanella notifiche e stato sessione (login / dashboard).
  * La sessione Supabase viene ascoltata per aggiornare i pulsanti al login.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "@/components/LocaleLink";
 import { useRouter } from "next/navigation";
@@ -15,12 +15,13 @@ import type { Session } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { avatarThumbnail } from "@/lib/avatar";
 import {
+ ChevronDown,
  ChevronRight,
  LogOut,
  User,
  LayoutDashboard,
  CreditCard,
-} from "lucide-react";
+} from "@/components/icons";
 import Image from "next/image";
 import MobileNav from "./MobileNav";
 import {
@@ -51,15 +52,17 @@ type NavbarProps = {
 
 import { INTEGRATIONS as ALL_INTEGRATIONS } from "@/lib/integrations";
 import { getIntegrationDescription } from "@/lib/i18n/integrations";
+import AgentAvatar from "@/components/AgentAvatar";
 import AvatarImg from "@/components/AvatarImg";
+import BrandLogo from "@/components/BrandLogo";
 
 // Il menu a tendina della navbar mostra un sottoinsieme compatto di 8 elementi
 // per un accesso rapido
 const INTEGRATIONS = ALL_INTEGRATIONS.slice(0, 8);
 
 // Tutti i dropdown della navbar condividono lo stesso layout (MenuPanel):
-// due colonne con un'etichetta di gruppo ciascuna, voci solo testo (nome +
-// descrizione breve) e una barra di chiusura a tutta larghezza con titolo,
+// due colonne con un'etichetta di gruppo ciascuna, voci con nome e
+// descrizione breve (più la faccia per gli agenti e il marchio per le integrazioni) e una barra di chiusura a tutta larghezza con titolo,
 // frase e link a destra. Stessa larghezza per ogni pannello.
 const MENU_WIDTH = 640;
 
@@ -339,6 +342,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  key: agent.slug,
  label: agent.name,
  text: agent.description,
+ art: <AgentAvatar agent={agent} size="md" />,
  href: `/agents/${agent.slug}`,
  }));
  const n = half(agentItems.length);
@@ -413,6 +417,11 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  key: integration.name,
  label: integration.name,
  text: getIntegrationDescription(integration.description, dict.integrationDescriptions),
+ art: (
+ <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl surface-tint-soft">
+ <BrandLogo slug={integration.brand} size={20} />
+ </span>
+ ),
  href:
  integration.available && integration.agentSlug
  ? `/agents/${integration.agentSlug}`
@@ -589,9 +598,9 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  )}
  </button>
  {userMenuOpen && (
- <div className="menu-panel absolute end-0 top-full z-modal mt-2 w-60 overflow-hidden p-2"
+ <div className="menu-panel absolute end-0 top-full z-modal mt-2 w-60 p-1.5"
  >
- <div className="px-3 py-2">
+ <div className="px-2.5 py-1.5">
  <p className="truncate text-sm font-bold text-[var(--ink)]">
  {isSignedIn ? session?.user?.email : "admin@agentcloud.agency"}
  </p>
@@ -599,48 +608,48 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  {isSignedIn ? "Account" : dict.chat.adminMockLogged}
  </p>
  </div>
- <div className="my-1 h-px surface-tint" />
+ <div className="menu-line" />
  <Link
  href="/dashboard"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="menu-row"
  >
- <LayoutDashboard size={14} />
+ <LayoutDashboard />
  {dict.navbar.dashboardLabel}
  </Link>
  <Link
  href="/account"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="menu-row"
  >
- <User size={14} />
+ <User />
  {dict.navbar.accountLabel}
  </Link>
  <Link
  href="/api/billing/portal"
  onClick={() => setUserMenuOpen(false)}
- className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="menu-row"
  >
- <CreditCard size={14} />
+ <CreditCard />
  {dict.navbar.subscriptions}
  </Link>
- <div className="my-1 h-px surface-tint" />
+ <div className="menu-line" />
  {isSignedIn ? (
  <button
  onClick={() => {
  setUserMenuOpen(false);
  handleSignOut();
  }}
- className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="menu-row"
  >
- <LogOut size={14} />
+ <LogOut />
  {dict.navbar.logOut}
  </button>
  ) : (
  <Link
  href="/login"
  onClick={() => setUserMenuOpen(false)}
- className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-brand-300 hover:bg-brand-500/10"
+ className="menu-row"
  >
  {dict.navbar.signIn}
  </Link>
@@ -688,36 +697,14 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  );
 }
 
-function ChevronDown({
- size,
- className,
-}: {
- size: number;
- className?: string;
-}) {
- return (
- <svg
- width={size}
- height={size}
- viewBox="0 0 24 24"
- fill="none"
- stroke="currentColor"
- strokeWidth="2"
- strokeLinecap="round"
- strokeLinejoin="round"
- className={className}
- >
- <path d="m6 9 6 6 6-6" />
- </svg>
- );
-}
-
 type MenuItem = {
  key: string;
  label: string;
  text: string;
  href: string | null;
  badge?: string;
+ /** Faccia o marchio davanti al nome. */
+ art?: ReactNode;
 };
 
 type MenuPanelProps = {
@@ -726,22 +713,22 @@ type MenuPanelProps = {
 };
 
 /**
- * Layout unico dei dropdown della navbar: due colonne di voci testuali
+ * Layout unico dei dropdown della navbar: due colonne di voci
  * (etichetta di gruppo, nome, descrizione) e sotto una barra a tutta
  * larghezza con titolo, frase breve e link "›" a destra.
  */
 function MenuPanel({ columns, footer }: MenuPanelProps) {
  return (
  <div className="menu-panel overflow-hidden" style={{ width: MENU_WIDTH }}>
- <div className="grid grid-cols-2 gap-x-8 px-4 pb-4 pt-5">
+ <div className="grid grid-cols-2 gap-x-2 p-2">
  {columns.map((column, ci) => (
  <div key={ci}>
  {column.groups.map((group, gi) => (
- <div key={gi} className={gi > 0 ? "mt-4" : undefined}>
+ <div key={gi} className={gi > 0 ? "mt-2" : undefined}>
  {/* Etichetta vuota nelle colonne che continuano il gruppo
  della prima: tiene allineate le voci delle due colonne. */}
  <p
- className="mb-1 px-3 text-[13px] font-medium leading-5 text-[var(--ink-faint)]"
+ className="menu-label"
  aria-hidden={group.label ? undefined : true}
  >
  {group.label ?? "\u00a0"}
@@ -749,16 +736,19 @@ function MenuPanel({ columns, footer }: MenuPanelProps) {
  {group.items.map((item) => {
  const body = (
  <>
- <span className="block text-[15px] font-semibold leading-6 text-[var(--ink)]">
+ {item.art}
+ <span className="min-w-0 flex-1">
+ <span className="block font-semibold">
  {item.label}
  {item.badge && (
- <span className="ms-1.5 text-[11px] font-medium text-[var(--ink-faint)]">
+ <span className="ms-1.5 text-xs font-normal text-[var(--ink-faint)]">
  {item.badge}
  </span>
  )}
  </span>
- <span className="mt-0.5 block text-[13px] leading-5 text-[var(--ink-muted)] line-clamp-2">
+ <span className="line-clamp-2 text-[13px] font-normal leading-[1.125rem] text-[var(--ink-muted)]">
  {item.text}
+ </span>
  </span>
  </>
  );
@@ -766,7 +756,7 @@ function MenuPanel({ columns, footer }: MenuPanelProps) {
  <Link
  key={item.key}
  href={item.href}
- className="block rounded-lg px-3 py-2.5 transition-colors hover:surface-tint-hair-hover"
+ className="menu-row items-start py-2"
  >
  {body}
  </Link>
@@ -774,7 +764,7 @@ function MenuPanel({ columns, footer }: MenuPanelProps) {
  <div
  key={item.key}
  aria-disabled
- className="block cursor-default rounded-lg px-3 py-2.5 opacity-60"
+ className="menu-row items-start py-2 opacity-60"
  >
  {body}
  </div>
@@ -787,7 +777,7 @@ function MenuPanel({ columns, footer }: MenuPanelProps) {
  </div>
  <Link
  href={footer.href}
- className="group flex items-center justify-between gap-6 border-t border-line-hair surface-tint px-7 py-4 transition-colors hover:surface-tint-soft-hover"
+ className="group flex items-center justify-between gap-6 border-t border-line px-[1.125rem] py-3.5 transition-colors hover:surface-tint-soft-hover"
  >
  <span className="min-w-0 truncate text-[13px]">
  <span className="font-semibold text-[var(--ink)]">{footer.title}</span>

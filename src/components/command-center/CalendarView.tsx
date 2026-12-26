@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Repeat, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Repeat, X } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import type { CommandCenterCopy } from "@/lib/i18n/command-center";

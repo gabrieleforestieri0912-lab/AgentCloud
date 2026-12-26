@@ -8,7 +8,7 @@
  */
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUp, Sparkles } from "lucide-react";
+import { ArrowUp, Sparkles } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import HeroSideDecor from "./HeroSideDecor";
 import PlanPreview from "./command-center/PlanPreview";

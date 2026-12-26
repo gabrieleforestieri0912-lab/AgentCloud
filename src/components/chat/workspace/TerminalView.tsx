@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plus, SquareTerminal, X } from "lucide-react";
+import { Plus, SquareTerminal, X } from "@/components/icons";
 import "@xterm/xterm/css/xterm.css";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";

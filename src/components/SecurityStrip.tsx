@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/LocaleLink";
-import { Lock, ShieldCheck, KeyRound, Eye } from "lucide-react";
+import { Lock, ShieldCheck, KeyRound, Eye } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 export default function SecurityStrip() {

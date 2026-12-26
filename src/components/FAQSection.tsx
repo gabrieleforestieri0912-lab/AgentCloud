@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import Link from "@/components/LocaleLink";
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 export default function FAQSection() {

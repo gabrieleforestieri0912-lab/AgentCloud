@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, Check, Globe, Mail, Pencil, Send, X } from "lucide-react";
+import { ArrowLeft, Check, Globe, Mail, Pencil, Send, X } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import type { CommandCenterCopy } from "@/lib/i18n/command-center";

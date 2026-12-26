@@ -12,7 +12,7 @@
  * - `DropHint`: overlay "Rilascia qui..." mostrato durante il trascinamento.
  */
 import { useCallback, useRef, useState } from "react";
-import { AlertTriangle, Clapperboard, Plus, FileText, X } from "lucide-react";
+import { AlertTriangle, Clapperboard, Plus, FileText, X } from "@/components/icons";
 import {
  CHAT_ATTACH_ACCEPT,
  CHAT_ATTACH_MAX_FILES,

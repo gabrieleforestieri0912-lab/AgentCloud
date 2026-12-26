@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { X, Lock, Sparkles } from "lucide-react";
+import { X, Lock, Sparkles } from "@/components/icons";
 import { t } from "@/lib/i18n/interpolate";
 import { useLanguage } from "./LanguageProvider";
 

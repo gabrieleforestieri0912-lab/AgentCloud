@@ -1,4 +1,4 @@
-import { GitBranch, GitMerge, GitPullRequest, GitPullRequestClosed, GitPullRequestDraft } from "lucide-react";
+import { GitBranch, GitMerge, GitPullRequest, GitPullRequestClosed, GitPullRequestDraft } from "@/components/icons";
 import { workIcon, type GithubWork } from "@/lib/chat/github-work";
 import type { SessionStatus } from "@/lib/chat/sessions";
 import type { SessionWorkCopy } from "@/lib/i18n/session-work";

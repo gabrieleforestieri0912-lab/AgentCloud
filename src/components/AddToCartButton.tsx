@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/LocaleLink";
 import { useRouter } from "next/navigation";
-import { ShoppingCart, Check, Loader2, MessageSquare } from "lucide-react";
+import { ShoppingCart, Check, Loader2, MessageSquare } from "@/components/icons";
 import { useCart } from "./CartProvider";
 import { useLanguage } from "./LanguageProvider";
 import { useOwned } from "@/hooks/useOwned";

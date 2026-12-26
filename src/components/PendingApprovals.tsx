@@ -17,7 +17,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, ShieldCheck, X } from "lucide-react";
+import { Check, ChevronDown, ShieldCheck, X } from "@/components/icons";
 import { useAgentNames } from "@/hooks/useAgentNames";
 import { AGENTS, localizeAgent, type AgentNames } from "@/lib/agents";
 import { getToolLabel, summarizeToolInput } from "@/lib/agent-activity";

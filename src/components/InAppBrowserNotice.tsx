@@ -7,7 +7,7 @@
  * pagina nel browser vero, oppure di usare l'email, che funziona ovunque.
  */
 import { useState, useSyncExternalStore } from "react";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { Check, Copy, ExternalLink } from "@/components/icons";
 import { sourceFromUserAgent, type SignupSourceId } from "@/lib/attribution";
 import { t as fill } from "@/lib/i18n/interpolate";
 import { useLanguage } from "./LanguageProvider";

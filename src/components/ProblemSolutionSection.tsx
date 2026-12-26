@@ -10,7 +10,7 @@
 import Link from "next/link";
 import { reveal } from "@/lib/motion";
 import { motion } from "framer-motion";
-import { Clock3, TrendingDown, MessageCircleWarning, ArrowRight } from "lucide-react";
+import { Clock3, TrendingDown, MessageCircleWarning, ArrowRight } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { AGENTS } from "@/lib/agents";

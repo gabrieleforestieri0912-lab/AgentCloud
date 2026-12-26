@@ -8,7 +8,7 @@
  */
 
 import Link from "next/link";
-import { AlertTriangle, CalendarClock, CheckCircle2, PlugZap, ShieldCheck, ShoppingCart } from "lucide-react";
+import { AlertTriangle, CalendarClock, CheckCircle2, PlugZap, ShieldCheck, ShoppingCart } from "@/components/icons";
 import type { DashboardOutcomesCopy } from "@/lib/i18n/dashboard-outcomes";
 import { t } from "@/lib/i18n/interpolate";
 import {

@@ -14,7 +14,7 @@
  */
 
 import { useState, type ReactNode } from "react";
-import { Info, Sparkles } from "lucide-react";
+import { Info, Sparkles } from "@/components/icons";
 
 export default function AgentDetailTabs({
  overview,

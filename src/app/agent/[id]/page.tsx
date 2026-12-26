@@ -13,7 +13,7 @@ import {
  Sparkles,
  Loader2,
  FileText,
-} from "lucide-react";
+} from "@/components/icons";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
 import { useLanguage } from "@/components/LanguageProvider";
 import MarkdownText from "@/components/MarkdownText";

@@ -1,18 +1,8 @@
 "use client";
 
 /**
- * Menu account della sidebar (chat e dashboard).
- *
- * Riproduce fedelmente la struttura del design richiesto:
- * - Intestazione utente con avatar (cerchio arancio / foto), nome, email e freccia
- * - Box "Crediti disponibili" con numero in evidenza e tasto "Fai l'upgrade"
- * - Impostazioni (icona ingranaggio)
- * - Lingua (icona globo con lingua attiva e freccia)
- * - Aspetto: due anteprime, tema Chiaro o Scuro (vale su tutto il sito)
- * - Aiuto (icona punto di domanda con link a /help)
- * - Esci (icona logout)
- *
- * Nota: la voce "Scrivi a Ted" è stata rimossa come richiesto dall'utente.
+ * Menu account della sidebar (chat e dashboard): chi sei, quanti crediti
+ * restano, poi impostazioni, lingua, aspetto, aiuto e uscita.
  */
 
 import Link from "next/link";
@@ -25,9 +15,10 @@ import {
  Globe,
  LogOut,
  Settings,
+ Moon,
+ Palette,
  Sun,
- Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import { createClient } from "@/lib/supabase/client";
 import PricingDialog from "./PricingDialog";
 import { usageMeterCopy } from "@/lib/i18n/usage-meter";
@@ -84,6 +75,7 @@ export default function AccountMenu({
  const [credits, setCredits] = useState<number | "unlimited" | null>(null);
  const { dict, locale, setLocale } = useLanguage();
  const { theme, resolvedTheme, setTheme } = useTheme();
+ const usageCopy = usageMeterCopy(locale);
 
  const open = openProp ?? internalOpen;
 
@@ -137,10 +129,6 @@ export default function AccountMenu({
  const displayName = labelBase || (email ? email.split("@")[0] : "Utente");
  const initial = displayName ? displayName[0].toUpperCase() : "G";
 
- const itemBase =
- "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold text-[var(--ink-emphasis)] transition-colors hover:surface-white-faint hover:text-white cursor-pointer";
- const iconBase = "shrink-0 text-neutral-400";
-
  return (
  <>
  {/* Bottone di attivazione nella sidebar o nell'header */}
@@ -151,7 +139,7 @@ export default function AccountMenu({
  aria-expanded={open}
  aria-haspopup="menu"
  title={tooltip ?? displayName}
- className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full bg-[#c2611a] text-xs font-bold text-[#fff] shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
+ className="touch-target relative flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-[#fff] shrink-0 overflow-hidden ring-2 ring-black/5 hover:ring-brand-500/50 shadow-sm transition-colors cursor-pointer"
  >
  {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
  {initial}
@@ -168,7 +156,7 @@ export default function AccountMenu({
  title={tooltip ?? undefined}
  className="w-full flex items-center gap-3 rounded-2xl p-2 hover:surface-tint-muted-hover transition-colors cursor-pointer"
  >
- <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#c2611a] text-sm font-bold text-[#fff] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
+ <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-[#fff] shrink-0 overflow-hidden ring-2 ring-white/10 shadow-sm">
  {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
  {initial}
  {avatarUrl && (
@@ -206,62 +194,45 @@ export default function AccountMenu({
  ? { insetInlineStart: sidebarWidth + 12 }
  : undefined
  }
- className={`menu-panel fixed z-modal w-[310px] overflow-y-auto overscroll-contain p-4 text-[var(--ink)] ${
+ className={`menu-panel fixed z-modal w-72 overflow-y-auto overscroll-contain p-1.5 text-[var(--ink)] ${
  position === "top-right"
  ? "top-16 right-4 max-h-[calc(100dvh-5rem)] max-sm:left-4 max-sm:right-4 max-sm:w-auto"
  : "left-[268px] bottom-4 max-h-[calc(100dvh-2rem)] max-lg:max-h-[calc(100dvh-7rem)] max-lg:left-4 max-lg:right-4 max-lg:w-auto max-lg:bottom-24"
  }`}
  >
- {/* Intestazione Utente */}
- <Link
- href="/account"
- onClick={close}
- className="flex items-center justify-between p-1 rounded-xl hover:surface-tint-hair-hover transition-colors group cursor-pointer"
- >
- <div className="flex items-center gap-3 min-w-0">
- <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#c2611a] text-base font-bold text-[#fff] shrink-0 shadow-sm">
+ <Link href="/account" role="menuitem" onClick={close} className="menu-row py-2">
+ <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-600 text-sm font-bold text-[#fff]">
  {/* Iniziale sotto la foto: resta visibile se l'immagine non carica. */}
  {initial}
- {avatarUrl && (
- <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover rounded-full" />
- )}
- </div>
- <div className="min-w-0 text-start">
- <p className="truncate text-sm font-bold text-[var(--ink)] group-hover:text-brand-300 transition-colors">
- {displayName}
- </p>
- <p className="truncate text-xs text-[var(--ink-muted)]">
- {email || "..."}
- </p>
- </div>
- </div>
- <ChevronRight size={18} className="text-[var(--ink-faint)] group-hover:text-[var(--ink)] transition-colors shrink-0" />
+ {avatarUrl && <AvatarImg src={avatarUrl} className="absolute inset-0 h-full w-full object-cover" />}
+ </span>
+ <span className="min-w-0 flex-1">
+ <span className="block truncate font-semibold">{displayName}</span>
+ <span className="block truncate text-xs font-normal text-[var(--ink-muted)]">{email || "..."}</span>
+ </span>
  </Link>
 
- {/* Box Crediti Disponibili */}
- <div className="mt-3.5 mb-2 rounded-2xl border border-line surface-tint p-3.5">
- <span className="block text-xs font-medium text-[var(--ink-muted)]">
- Crediti disponibili
- </span>
- <span className={`block font-bold text-[var(--ink)] my-1 tracking-tight ${credits === "unlimited" ? "text-lg" : "text-3xl"}`}>
- {credits === "unlimited" ? usageMeterCopy(locale).unlimited : (credits ?? "–")}
+ <div className="flex items-center justify-between gap-3 px-2.5 pb-1 pt-1.5">
+ <span className="text-[13px] tabular-nums text-[var(--ink-muted)]">
+ {credits === "unlimited"
+ ? usageCopy.unlimited
+ : usageCopy.left.replace("{count}", credits === null ? "–" : credits.toLocaleString(locale))}
  </span>
  <button
  type="button"
+ role="menuitem"
  onClick={() => {
  close();
  setPricingOpen(true);
  }}
- className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-700 hover:bg-secondary-900 text-[var(--ink)] font-bold py-2.5 px-4 text-sm shadow-md shadow-secondary-950/40 active:scale-[0.98] transition-colors cursor-pointer"
+ className="shrink-0 rounded-full bg-brand-600 px-3 py-1.5 text-xs font-semibold text-[#fff] transition-colors hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
  >
- <Zap size={16} className="fill-white" />
- <span>Fai l&apos;upgrade</span>
+ {dict.accountMenu.changePlan}
  </button>
  </div>
 
- {/* Voci Menu */}
- <div className="space-y-0.5 pt-1">
- {/* Impostazioni */}
+ <div className="menu-line" />
+
  {onOpenSettings ? (
  <button
  type="button"
@@ -270,128 +241,93 @@ export default function AccountMenu({
  close();
  onOpenSettings();
  }}
- className={itemBase}
+ className="menu-row"
  >
- <Settings size={18} className={iconBase} aria-hidden />
- <span className="flex-1 truncate">Impostazioni</span>
+ <Settings />
+ <span className="flex-1 truncate">{dict.accountMenu.settings}</span>
  </button>
  ) : (
- <Link
- href="/settings"
- role="menuitem"
- onClick={close}
- className={itemBase}
- >
- <Settings size={18} className={iconBase} aria-hidden />
- <span className="flex-1 truncate">Impostazioni</span>
+ <Link href="/settings" role="menuitem" onClick={close} className="menu-row">
+ <Settings />
+ <span className="flex-1 truncate">{dict.accountMenu.settings}</span>
  </Link>
  )}
 
- {/* Lingua */}
  <button
  type="button"
  role="menuitem"
  aria-expanded={langOpen}
  onClick={() => setLangOpen((v) => !v)}
- className={itemBase}
+ className="menu-row"
  >
- <Globe size={18} className={iconBase} aria-hidden />
- <span className="flex-1 truncate">Lingua</span>
- <span className="text-xs text-[var(--ink-muted)] flex items-center gap-1 font-normal">
- {LOCALE_LABELS[locale]?.long || "Italiano"}
+ <Globe />
+ <span className="flex-1 truncate">{dict.accountMenu.language}</span>
+ <span className="menu-mark">{LOCALE_LABELS[locale].long}</span>
  <ChevronRight
- size={15}
- className={`transition-transform ${langOpen ? "rotate-90 text-[var(--ink)]" : ""}`}
+ className={`menu-mark -ms-2 transition-transform motion-reduce:transition-none ${langOpen ? "rotate-90" : ""}`}
  />
- </span>
  </button>
-
- {langOpen && (
- <div className="my-1.5 ms-8 border-s border-line ps-2 space-y-1">
- {LOCALES.map((code) => {
- const isActive = locale === code;
- return (
+ {langOpen &&
+ LOCALES.map((code) => (
  <button
  key={code}
  type="button"
  role="menuitemradio"
- aria-checked={isActive}
+ aria-checked={locale === code}
  onClick={() => {
  setLocale(code);
  setLangOpen(false);
  }}
- className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-semibold transition-colors ${
- isActive
- ? "bg-brand-500/15 text-brand-300"
- : "text-neutral-400 hover:surface-tint-hair-hover hover:text-white"
- }`}
+ className="menu-row ps-10"
  >
- <span className="truncate">{LOCALE_LABELS[code].long}</span>
- {isActive && <Check size={13} className="text-brand-300" />}
+ <span className="flex-1 truncate">{LOCALE_LABELS[code].long}</span>
+ {locale === code && <Check className="menu-mark text-brand-500" />}
  </button>
- );
- })}
- </div>
- )}
+ ))}
 
- {/* Sezione Aspetto */}
- <div className="pt-1.5 pb-2">
- <div className="flex items-center justify-between px-3 py-1">
- <div className="flex items-center gap-3">
- <Sun size={18} className={iconBase} />
- <span className="text-sm font-semibold text-[var(--ink-emphasis)]">Aspetto</span>
- </div>
- </div>
-
- {/* Anteprime tema: Chiaro / Scuro. "Sistema" (vecchia scelta) mostra il tema in uso. */}
- <div className="grid grid-cols-2 gap-2.5 px-1 pt-2" role="radiogroup" aria-label="Aspetto">
+ {/* Aspetto: "Sistema" (vecchia scelta) mostra il tema in uso. */}
+ <div className="flex items-center gap-3 py-1 pe-1.5 ps-2.5">
+ <Palette size={18} className="text-[var(--ink-muted)]" />
+ <span className="flex-1 truncate text-sm font-medium">{dict.chat.settingsAppearance}</span>
+ <span
+ role="radiogroup"
+ aria-label={dict.chat.settingsAppearance}
+ className="flex gap-0.5 rounded-full surface-tint-soft p-0.5"
+ >
  {([
- { value: "light", label: dict.chat.settingsLight, face: "bg-[#eef0f5]", panel: "bg-[#ffffff] border border-[#dde1ea]" },
- { value: "dark", label: dict.chat.settingsDark, face: "bg-[#0b0d13]", panel: "bg-[#1c2030] border border-[#262b3b]" },
- ] as const).map((option) => {
- const selected = (theme === "system" ? resolvedTheme : theme) === option.value;
+ { value: "light", label: dict.chat.settingsLight, Icon: Sun },
+ { value: "dark", label: dict.chat.settingsDark, Icon: Moon },
+ ] as const).map(({ value, label, Icon }) => {
+ const selected = (theme === "system" ? resolvedTheme : theme) === value;
  return (
  <button
- key={option.value}
+ key={value}
  type="button"
  role="radio"
  aria-checked={selected}
- onClick={() => setTheme(option.value)}
- className="group flex flex-col items-center gap-1.5 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/70"
- >
- <span
- className={`flex h-16 w-full items-center justify-center gap-1.5 rounded-xl border p-2 transition-colors ${option.face} ${
- selected ? "border-brand-500 ring-2 ring-brand-500/40" : "border-line hover:border-line-strong-hover"
+ aria-label={label}
+ title={label}
+ onClick={() => setTheme(value)}
+ className={`touch-target flex h-7 w-9 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-brand-500 ${
+ selected
+ ? "bg-[var(--card)] text-[var(--ink)] shadow-sm [--icon-fill:var(--icon-lit)]"
+ : "text-[var(--ink-faint)] hover:text-[var(--ink)]"
  }`}
  >
- <span className={`h-11 w-5 rounded-md ${option.panel}`} />
- <span className={`h-11 w-12 rounded-md ${option.panel}`} />
- </span>
- <span className={`text-xs font-semibold ${selected ? "text-[var(--ink)]" : "text-[var(--ink-faint)]"}`}>
- {option.label}
- </span>
+ <Icon size={16} />
  </button>
  );
  })}
- </div>
+ </span>
  </div>
 
- {/* Aiuto */}
- <Link
- href="/help"
- role="menuitem"
- onClick={close}
- className={itemBase}
- >
- <CircleHelp size={18} className={iconBase} aria-hidden />
- <span className="flex-1 truncate">Aiuto</span>
- <ChevronRight size={16} className="text-[var(--ink-faint)]" />
+ <Link href="/help" role="menuitem" onClick={close} className="menu-row">
+ <CircleHelp />
+ <span className="flex-1 truncate">{dict.accountMenu.support}</span>
  </Link>
 
- {/* Divisore */}
- <div className="my-1.5 h-px surface-tint-muted" />
+ <div className="menu-line" />
 
- {/* Esci */}
  <button
  type="button"
  role="menuitem"
@@ -406,12 +342,11 @@ export default function AccountMenu({
  } catch {}
  window.location.replace("/login");
  }}
- className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-[14px] font-semibold text-[var(--ink-quiet)] transition-colors hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
+ className="menu-row"
  >
- <LogOut size={18} className="text-[var(--ink-muted)] hover:text-red-300" aria-hidden />
- <span className="flex-1 truncate">Esci</span>
+ <LogOut />
+ <span className="flex-1 truncate">{dict.accountMenu.signOut}</span>
  </button>
- </div>
  </div>
  </>,
  document.body,

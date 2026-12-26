@@ -15,7 +15,7 @@ import {
   Plug,
   Power,
   SquareTerminal,
-} from "lucide-react";
+} from "@/components/icons";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import { sandboxClient, type SandboxStatus } from "@/lib/workspace/sandbox-client";

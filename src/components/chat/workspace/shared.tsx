@@ -1,4 +1,4 @@
-import { Square } from "lucide-react";
+import { Square } from "@/components/icons";
 
 export const iconBtn =
   "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-35 disabled:hover:bg-transparent";

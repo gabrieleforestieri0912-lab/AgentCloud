@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { History, Rss, ArrowRight, BookOpen } from "lucide-react";
+import { History, Rss, ArrowRight, BookOpen } from "@/components/icons";
 import { getLocale } from "@/lib/i18n/locale";
 import { pageSeo } from "@/lib/seo";
 import { CHANGELOG_ENTRIES } from "@/content/changelog/entries";

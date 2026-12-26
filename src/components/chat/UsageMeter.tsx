@@ -209,7 +209,7 @@ export default function UsageMeter({
               role="dialog"
               aria-label={headline}
               style={sidebarWidth ? { insetInlineStart: sidebarWidth + 12 } : undefined}
-              className="o3d-panel fixed bottom-4 z-modal w-[310px] rounded-3xl border p-5 max-lg:inset-x-4 max-lg:bottom-24 max-lg:w-auto"
+              className="menu-panel fixed bottom-4 z-modal w-[310px] p-5 max-lg:inset-x-4 max-lg:bottom-24 max-lg:w-auto"
             >
               <div className="flex items-center gap-4">
                 <CloudTank level={level} className="w-16 shrink-0" />

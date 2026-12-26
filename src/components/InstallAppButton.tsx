@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AppWindow, Check, Loader2 } from "lucide-react";
+import { AppWindow, Check, Loader2 } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { installLink } from "@/lib/artifact-apps";
 import { saveApp } from "@/lib/artifact-apps-client";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, Trash2 } from "lucide-react";
+import { AlertCircle, Trash2 } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 
 /** Eliminazione dell'account: ultima sezione della pagina, con l'errore accanto al pulsante. */

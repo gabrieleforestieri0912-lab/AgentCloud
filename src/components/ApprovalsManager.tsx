@@ -15,7 +15,7 @@ import { t as fill } from "@/lib/i18n/interpolate";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Check, X, Pencil, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Check, X, Pencil, ShieldCheck, SlidersHorizontal, Sparkles } from "@/components/icons";
 import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AutonomyLevel } from "@/types/agents-db";

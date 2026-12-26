@@ -6,7 +6,7 @@ import {
  ChevronRight,
  ArrowRight,
  MessagesSquare,
-} from "lucide-react";
+} from "@/components/icons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AgentFace from "@/components/AgentFace";

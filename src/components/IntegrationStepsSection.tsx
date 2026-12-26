@@ -16,7 +16,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { Bell } from "lucide-react";
+import { Bell } from "@/components/icons";
 import BrandLogo from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 import { integrationStepsCopy } from "@/lib/i18n/integration-steps";

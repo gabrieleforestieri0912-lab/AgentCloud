@@ -8,7 +8,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/LocaleLink";
 import { useRouter } from "next/navigation";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { landingChatUrl } from "@/lib/landing-chat";
 

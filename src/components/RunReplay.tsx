@@ -19,7 +19,7 @@ import {
  Wrench,
  Users,
  CircleDot,
-} from "lucide-react";
+} from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AgentRunStepRow, AgentRunStepType } from "@/types/agents-db";
 

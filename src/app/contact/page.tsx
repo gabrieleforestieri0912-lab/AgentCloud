@@ -10,7 +10,7 @@ import {
  Sparkles,
  Send,
  Puzzle,
-} from "lucide-react";
+} from "@/components/icons";
 import Link from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";

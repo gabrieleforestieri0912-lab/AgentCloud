@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback, useLayoutEffect, useRef, useState } from "react";
-import { CornerDownLeft, Lock, Power, Square } from "lucide-react";
+import { CornerDownLeft, Lock, Power, Square } from "@/components/icons";
 import Link from "next/link";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";

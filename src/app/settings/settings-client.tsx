@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Languages, Bell, Shield, Palette, Globe, Check, Sun, Moon, Monitor, Download, Loader2 } from "lucide-react";
+import { Languages, Bell, Shield, Palette, Globe, Check, Sun, Moon, Monitor, Download, Loader2 } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import SoundSettings from "@/components/SoundSettings";
 import Switch from "@/components/ui/Switch";

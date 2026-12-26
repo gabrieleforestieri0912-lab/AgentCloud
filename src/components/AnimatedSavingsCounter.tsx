@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef } from "react";
 import { motion, useSpring, useTransform, useMotionValue } from "framer-motion";
-import { TrendingDown } from "lucide-react";
+import { TrendingDown } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 
 function AnimatedDigit({ value }: { value: number }) {

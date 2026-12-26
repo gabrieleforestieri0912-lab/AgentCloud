@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/LocaleLink";
 import Image from "next/image";
-import { Bell, RefreshCw, Smartphone, Zap } from "lucide-react";
+import { Bell, RefreshCw, Smartphone, Zap } from "@/components/icons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getLocale } from "@/lib/i18n/locale";

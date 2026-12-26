@@ -17,8 +17,7 @@ import {
  MessagesSquare,
  BarChart3,
  Shield,
- Wand2,
-} from "lucide-react";
+} from "@/components/icons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AgentFace from "@/components/AgentFace";
@@ -401,9 +400,6 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div className="rounded-2xl border border-line-hair surface-raised p-6">
  <div className="flex flex-wrap items-center justify-between gap-3">
  <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
- <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
- <Wand2 size={16} />
- </span>
  {dict.agentDetail.whatAutomates}
  </h2>
  <span className="rounded-full surface-tint px-3 py-1 text-xs font-bold text-[var(--ink-muted)]">

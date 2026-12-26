@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { List, ChevronDown } from "lucide-react";
+import { List, ChevronDown } from "@/components/icons";
 import type { DocHeading } from "@/lib/docs";
 
 export default function DocTableOfContents({

@@ -8,7 +8,7 @@ import { useState } from "react";
 import { reveal } from "@/lib/motion";
 import Link from "@/components/LocaleLink";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Check, Sparkles, Clock, Tag, Shield } from "lucide-react";
+import { ArrowLeft, Check, Sparkles, Clock, Tag, Shield } from "@/components/icons";
 import type { Bundle, BundlePeriod } from "@/lib/bundles";
 import { formatPrice, formatMonthlyPrice, getBundleAgents } from "@/lib/bundles";
 import AgentFace from "@/components/AgentFace";

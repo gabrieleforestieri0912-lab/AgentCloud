@@ -23,7 +23,7 @@ import {
   Plus,
   Users,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import Dock, { type DockItem } from "@/components/Dock";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ccLang, commandCenterCopy, type CommandCenterCopy } from "@/lib/i18n/command-center";

@@ -7,7 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Globe2 } from "lucide-react";
+import { ArrowUpRight, Globe2 } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { CommandCenterCopy } from "@/lib/i18n/command-center";
 import { visitorsCopy } from "@/lib/i18n/visitors";

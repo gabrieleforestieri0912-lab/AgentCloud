@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { Search, X, FileText, ArrowRight } from "lucide-react";
+import { Search, X, FileText, ArrowRight } from "@/components/icons";
 import { searchDocs } from "@/content/docs";
 import type { DocPage } from "@/lib/docs";
 

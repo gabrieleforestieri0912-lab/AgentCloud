@@ -10,7 +10,7 @@ import {
  Copy,
  ArrowRight,
  ExternalLink,
-} from "lucide-react";
+} from "@/components/icons";
 import type { DocBlock, DocCallout, DocStepItem, DocTable } from "@/lib/docs";
 
 function CalloutComponent({ callout }: { callout: DocCallout }) {

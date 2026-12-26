@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Check, Loader2, Sparkles } from "lucide-react";
+import { Check, Loader2, Sparkles } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { CommandCenterCopy } from "@/lib/i18n/command-center";
 import { planFromBrief, type Plan } from "@/lib/command-center/plan";

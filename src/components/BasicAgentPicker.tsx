@@ -9,7 +9,7 @@
  */
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, X } from "lucide-react";
+import { Check, X } from "@/components/icons";
 import { AGENTS, localizeAgent } from "@/lib/agents";
 import { BASIC_AGENT_CHOICES, BASIC_AGENT_LIMIT, DEFAULT_BASIC_AGENTS } from "@/lib/billing/basic-agents";
 import type { PricingCopy } from "@/lib/i18n/pricing";

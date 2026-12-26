@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import Switch from "@/components/ui/Switch";
 import type { GithubWork } from "@/lib/chat/github-work";
 import type { SessionWorkCopy } from "@/lib/i18n/session-work";

@@ -37,7 +37,7 @@ import {
  RotateCcw,
  SlidersHorizontal,
  X,
-} from "lucide-react";
+} from "@/components/icons";
 import {
  DEFAULT_DASHBOARD_LAYOUT,
  type DashboardSectionId,

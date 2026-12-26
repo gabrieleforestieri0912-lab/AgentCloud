@@ -21,8 +21,8 @@ List,
 PanelLeftClose,
 Plus,
 Search,
-Sparkles
-} from "lucide-react";
+ SlidersHorizontal,
+} from "@/components/icons";
 import { useMemo } from "react";
 import type { SessionStatus } from "@/lib/chat/sessions";
 import { sessionWorkCopy } from "@/lib/i18n/session-work";
@@ -215,62 +215,34 @@ export default function ChatSidebar({
 
  {/* Navigazione principale: solo nuova chat, progetti, artefatti e
  personalizzazione. Ognuno mostra il suo contenuto nello spazio chat. */}
- <nav data-onboard="nav" className="px-3 pt-3 pb-2 space-y-1">
+ <nav data-onboard="nav" className="px-2 pt-3 pb-2 space-y-0.5">
  <button
  data-onboard="new-chat"
  onClick={() => {
  setSidebarView("chat");
  handleNewChat();
  }}
- className="flex h-9 w-full items-center gap-2 rounded-xl bg-white px-3 text-xs font-bold text-neutral-900 hover:surface-hover-wash transition-colors"
+ className="menu-row surface-tint-soft"
  >
- <Plus size={13} strokeWidth={2.5} className="shrink-0" />
+ <Plus />
  {dict.chat.newChat}
  </button>
+ {([
+ { view: "projects", label: dict.chat.projects, Icon: Folder },
+ { view: "artifacts", label: dict.chat.artifacts, Icon: FileText },
+ { view: "scheduled", label: chatToolsCopy(locale).scheduled.title, Icon: CalendarClock },
+ { view: "personalization", label: dict.dashboardShell.navPersonalization, Icon: SlidersHorizontal },
+ ] as const).map(({ view, label, Icon }) => (
  <button
- onClick={() => setSidebarView("projects")}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- sidebarView === "projects"
- ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
+ key={view}
+ onClick={() => setSidebarView(view)}
+ aria-current={sidebarView === view ? "page" : undefined}
+ className="menu-row"
  >
- <Folder size={13} className="shrink-0" />
- {dict.chat.projects}
+ <Icon />
+ {label}
  </button>
- <button
- onClick={() => setSidebarView("artifacts")}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- sidebarView === "artifacts"
- ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <FileText size={13} className="shrink-0" />
- {dict.chat.artifacts}
- </button>
- <button
- onClick={() => setSidebarView("scheduled")}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- sidebarView === "scheduled"
- ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <CalendarClock size={13} className="shrink-0" />
- {chatToolsCopy(locale).scheduled.title}
- </button>
- <button
- onClick={() => setSidebarView("personalization")}
- className={`flex h-9 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold transition-colors ${
- sidebarView === "personalization"
- ? "bg-white text-neutral-900"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
- >
- <Sparkles size={13} className="shrink-0" />
- {dict.dashboardShell.navPersonalization}
- </button>
+ ))}
  </nav>
 
  {/* Progetti: sempre visibili nella sidebar (non richiedono di aprire la
@@ -279,7 +251,7 @@ export default function ChatSidebar({
  attivo cancella il filtro. È solo un promemoria compatto: gestione
  completa nella vista "Progetti". */}
  {projects.length > 0 && (
- <div className="px-3 pb-1">
+ <div className="px-2 pb-1">
  <div className="max-h-40 overflow-y-auto space-y-0.5">
  {projects.map((p) => (
  <button
@@ -290,15 +262,13 @@ export default function ChatSidebar({
  if (turningOn) setSidebarView("chat");
  setMobileSidebarOpen(false);
  }}
- className={`flex h-8 w-full items-center gap-2 rounded-xl px-3 text-xs font-medium transition-colors ${
- selectedProjectId === p.id
- ? "bg-brand-500/15 text-brand-300"
- : "text-neutral-400 hover:text-white hover:surface-tint-hover"
- }`}
+ aria-pressed={selectedProjectId === p.id}
+ data-active={selectedProjectId === p.id}
+ className="menu-row"
  >
- <Folder size={13} className="shrink-0" />
+ <Folder />
  <span className="min-w-0 flex-1 truncate text-start">{p.name}</span>
- <span className="shrink-0 text-[10px] text-neutral-600">
+ <span className="menu-mark tabular-nums">
  {conversations.filter((c) => c.projectId === p.id && !c.deleted_at).length}
  </span>
  </button>

@@ -8,7 +8,7 @@ import DashboardShell from "@/components/DashboardShell";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
-import { CreditCard, Calendar, CheckCircle2, XCircle, Clock, Receipt, ExternalLink, ShieldCheck, AlertCircle } from "lucide-react";
+import { CreditCard, Calendar, CheckCircle2, XCircle, Clock, Receipt, ExternalLink, ShieldCheck, AlertCircle } from "@/components/icons";
 import { billingManageCopy, isBillingNotice } from "@/lib/i18n/billing-manage";
 import { t } from "@/lib/i18n/interpolate";
 import { currentPlan, subscriptionState, type UserAgentRow } from "@/lib/billing/plan-change";

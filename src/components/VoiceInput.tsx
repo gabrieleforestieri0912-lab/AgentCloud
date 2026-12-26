@@ -12,7 +12,7 @@
  * vedono accanto al pulsante invece di finire solo nella console.
  */
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Mic, Square, Loader2 } from "lucide-react";
+import { Mic, Square, Loader2 } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import {

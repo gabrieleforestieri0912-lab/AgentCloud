@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Bot, ChevronRight, CornerDownLeft, Square, Wrench } from "lucide-react";
+import { ArrowLeft, Bot, ChevronRight, CornerDownLeft, Square, Wrench } from "@/components/icons";
 
 import MarkdownText from "../../MarkdownText";
 import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";

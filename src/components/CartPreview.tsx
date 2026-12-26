@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ShoppingCart, Trash2 } from "lucide-react";
+import { ArrowRight, ShoppingCart, Trash2 } from "@/components/icons";
 import { useCart } from "./CartProvider";
 import { useLanguage } from "./LanguageProvider";
 import AgentFace from "./AgentFace";

@@ -10,25 +10,9 @@
 import { useEffect, useRef, useState } from "react";
 import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";
 import Link from "next/link";
-import {
- Bell,
- AlertTriangle,
- XCircle,
- CheckCheck,
- FileText,
- GitPullRequest,
- ShoppingBag,
- Tag,
- FolderOpen,
- Package,
- CalendarDays,
- UserPlus,
- Megaphone,
- Receipt,
- Mail,
- CalendarClock,
- Contact,
-} from "lucide-react";
+import { AlertTriangle, Bell, CheckCheck, XCircle } from "@/components/icons";
+import AgentAvatar from "./AgentAvatar";
+import Cloudy from "./Cloudy";
 import { useLanguage } from "./LanguageProvider";
 import { useAgentNames } from "@/hooks/useAgentNames";
 import { AGENTS, localizeAgent, type AgentNames } from "@/lib/agents";
@@ -311,142 +295,9 @@ export default function NotificationBell({ className }: { className?: string } =
  });
  }
 
- function ActionIcon({ kind }: { kind: AgentNotificationKind }) {
- const cls = "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/20 text-brand-300";
- switch (kind) {
- case "file_created":
- return (
- <span className={cls}>
- <FileText size={15} />
- </span>
- );
- case "product_created":
- return (
- <span className={cls}>
- <ShoppingBag size={15} />
- </span>
- );
- case "discount_created":
- return (
- <span className={cls}>
- <Tag size={15} />
- </span>
- );
- case "collection_updated":
- return (
- <span className={cls}>
- <FolderOpen size={15} />
- </span>
- );
- case "inventory_updated":
- return (
- <span className={cls}>
- <Package size={15} />
- </span>
- );
- case "event_booked":
- return (
- <span className={cls}>
- <CalendarDays size={15} />
- </span>
- );
- case "lead_submitted":
- return (
- <span className={cls}>
- <UserPlus size={15} />
- </span>
- );
- case "lead_notified":
- return (
- <span className={cls}>
- <Megaphone size={15} />
- </span>
- );
- case "invoice_created":
- return (
- <span className={cls}>
- <Receipt size={15} />
- </span>
- );
- case "payment_reminder_sent":
- return (
- <span className={cls}>
- <Mail size={15} />
- </span>
- );
- case "post_scheduled":
- return (
- <span className={cls}>
- <CalendarClock size={15} />
- </span>
- );
- case "cv_analyzed":
- return (
- <span className={cls}>
- <Contact size={15} />
- </span>
- );
- case "email_sent":
- return (
- <span className={cls}>
- <Mail size={15} />
- </span>
- );
- case "email_trashed":
- return (
- <span className={cls}>
- <FileText size={15} />
- </span>
- );
- case "calendar_event_deleted":
- return (
- <span className={cls}>
- <XCircle size={15} />
- </span>
- );
- case "calendar_reminder_set":
- return (
- <span className={cls}>
- <CalendarClock size={15} />
- </span>
- );
- case "quote_generated":
- return (
- <span className={cls}>
- <Receipt size={15} />
- </span>
- );
- case "quote_sent":
- return (
- <span className={cls}>
- <Mail size={15} />
- </span>
- );
- case "review_replied":
- return (
- <span className={cls}>
- <Megaphone size={15} />
- </span>
- );
- case "pull_request_checked":
- return (
- <span className={cls}>
- <GitPullRequest size={15} />
- </span>
- );
- case "store_created":
- return (
- <span className={cls}>
- <ShoppingBag size={15} />
- </span>
- );
- default:
- return (
- <span className={cls}>
- <FileText size={15} />
- </span>
- );
- }
+ function AgentFaceFor({ slug }: { slug: string }) {
+ const agent = AGENTS.find((a) => a.slug === slug);
+ return agent ? <AgentAvatar agent={agent} size="md" /> : <Cloudy size={36} className="shrink-0" />;
  }
 
  return (
@@ -467,8 +318,8 @@ export default function NotificationBell({ className }: { className?: string } =
  </button>
 
  {open && (
- <div className="menu-panel absolute end-0 top-full mt-2 z-modal w-80 p-3 max-sm:w-[calc(100vw-2rem)]">
- <div className="mb-2 flex items-center justify-between px-1">
+ <div className="menu-panel absolute end-0 top-full mt-2 z-modal w-[22rem] p-1.5 max-sm:w-[calc(100vw-2rem)]">
+ <div className="flex min-h-9 items-center justify-between px-2.5 pt-1">
  <span className="text-sm font-bold text-[var(--ink)]">
  {dict.notifications.title}
  </span>
@@ -476,15 +327,15 @@ export default function NotificationBell({ className }: { className?: string } =
  <button
  type="button"
  onClick={() => markRead()}
- className="flex items-center gap-1 rounded-full bg-brand-500/15 px-2 py-0.5 text-[10px] font-bold text-brand-300 transition-colors hover:bg-brand-500/25"
+ className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
- <CheckCheck size={12} />
+ <CheckCheck size={14} />
  {dict.notifications.markAllRead}
  </button>
  )}
  </div>
  {pendingApprovals > 0 && <PendingApprovals variant="bell" locale={locale} />}
- <div className="mb-2 flex gap-1 px-1" role="tablist" aria-label={dict.notifications.title}>
+ <div className="mb-1.5 flex gap-1 px-1.5 pt-1" role="tablist" aria-label={dict.notifications.title}>
  {(["all", "unread"] as const).map((f) => (
  <button
  key={f}
@@ -492,8 +343,8 @@ export default function NotificationBell({ className }: { className?: string } =
  role="tab"
  aria-selected={filter === f}
  onClick={() => setFilter(f)}
- className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors ${
- filter === f ? "bg-white text-neutral-900" : "text-neutral-400 hover:text-white hover:surface-tint-hover"
+ className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+ filter === f ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
  }`}
  >
  {f === "all" ? dict.notifications.filterAll : dict.notifications.filterUnread}
@@ -503,13 +354,13 @@ export default function NotificationBell({ className }: { className?: string } =
  </div>
 
  {!hasItems || (filter === "unread" && unreadCount === 0) ? (
- <p className="px-1 py-3 text-sm text-[var(--ink-faint)]">
+ <p className="px-2.5 py-3 text-sm text-[var(--ink-faint)]">
  {dict.notifications.empty}
  </p>
  ) : (
  <div className="max-h-80 overflow-y-auto">
  {visibleItems.length > 0 && (
- <ul className="space-y-1.5">
+ <ul>
  {visibleItems.map((n) => (
  <li key={n.id} className={n.read ? "opacity-60" : ""}>
  <Link
@@ -518,11 +369,11 @@ export default function NotificationBell({ className }: { className?: string } =
  if (!n.read) markRead([n.id]);
  setOpen(false);
  }}
- className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:surface-tint-hover"
+ className="menu-row items-start py-2"
  >
- <ActionIcon kind={n.kind} />
+ <AgentFaceFor slug={n.agentSlug} />
  <span className="min-w-0 flex-1">
- <span className="block text-sm leading-5 text-[var(--ink-quiet)]">
+ <span className="block text-[13px] font-normal leading-5">
  {actionMessage(n)}
  {n.count > 1 && (
  <span className="ms-1.5 rounded-full surface-tint-soft px-1.5 py-0.5 text-[10px] font-bold text-[var(--ink-emphasis)]">
@@ -530,7 +381,7 @@ export default function NotificationBell({ className }: { className?: string } =
  </span>
  )}
  </span>
- <span className="mt-0.5 block text-[11px] font-semibold text-[var(--ink-faint)]">
+ <span className="mt-0.5 block text-xs font-normal text-[var(--ink-faint)]">
  {timeAgo(n.createdAt, dict)}
  </span>
  </span>
@@ -546,15 +397,15 @@ export default function NotificationBell({ className }: { className?: string } =
  {subItems.length > 0 && (
  <>
  {visibleItems.length > 0 && (
- <div className="my-2 border-t border-line-hair" />
+ <div className="menu-line" />
  )}
- <ul className="space-y-1.5">
+ <ul>
  {subItems.map((n) => (
  <li key={n.id}>
  <Link
  href="/dashboard"
  onClick={() => setOpen(false)}
- className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:surface-tint-hover"
+ className="menu-row items-start py-2"
  >
  <span
  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
@@ -597,7 +448,7 @@ export default function NotificationBell({ className }: { className?: string } =
  }}
  className="flex items-start gap-3 rounded-xl border border-line surface-glass-95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur transition-colors hover:border-brand-500/40"
  >
- <ActionIcon kind={n.kind} />
+ <AgentFaceFor slug={n.agentSlug} />
  <span className="min-w-0 flex-1 text-sm leading-5 text-[var(--ink-emphasis)]">
  {actionMessage(n)}
  {n.count > 1 && <span className="ms-1.5 text-xs font-bold text-[var(--ink-muted)]">×{n.count}</span>}

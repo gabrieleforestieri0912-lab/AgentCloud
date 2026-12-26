@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, Check, Gauge, Pencil, Send, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles } from "lucide-react";
+import { Bell, Check, Gauge, Pencil, Send, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { agentSettingsCopy } from "@/lib/i18n/agent-settings";

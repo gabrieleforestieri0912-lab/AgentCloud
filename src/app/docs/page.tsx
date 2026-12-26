@@ -9,7 +9,7 @@ import {
  Bot,
  Zap,
  History,
-} from "lucide-react";
+} from "@/components/icons";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { pageSeo } from "@/lib/seo";

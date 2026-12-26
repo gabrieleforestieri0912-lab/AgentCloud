@@ -15,7 +15,7 @@ import { listShopifyConnections } from "@/lib/shopify/connections";
 import { getGoogleConnectionSummary } from "@/lib/google/connections";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AGENTS, localizeAgent } from "@/lib/agents";
-import { KeyRound } from "lucide-react";
+import { KeyRound } from "@/components/icons";
 
 export default async function AccountPage() {
  const locale = await getLocale();

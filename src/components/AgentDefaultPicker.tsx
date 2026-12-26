@@ -16,7 +16,7 @@
  */
 
 import { useMemo, useRef, useState } from "react";
-import { Search, Check } from "lucide-react";
+import { Search, Check } from "@/components/icons";
 import AgentFace from "./AgentFace";
 import type { Agent } from "@/lib/agents";
 import { useLanguage } from "./LanguageProvider";

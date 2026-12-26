@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Cloudy from "@/components/Cloudy";
-import { MoreHorizontal, Pin } from "lucide-react";
+import { MoreHorizontal, Pin } from "@/components/icons";
 import AgentAvatar from "@/components/AgentAvatar";
 import type { Agent } from "@/lib/agents";
 import type { SessionStatus } from "@/lib/chat/sessions";

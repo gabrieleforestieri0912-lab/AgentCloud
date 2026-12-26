@@ -21,7 +21,7 @@ type Project
 import {
 ArrowUp,
 Square
-} from "lucide-react";
+} from "@/components/icons";
 import ChatFileChanges,{ type ChatFileChange } from "../ChatFileChanges";
 import TokenBudgetLine from "../TokenBudgetLine";
 import VoiceInput from "../VoiceInput";

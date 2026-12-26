@@ -13,7 +13,7 @@ import { getSkillsDictionary } from "@/lib/i18n/skills";
 import { getPlugin, getSkill } from "@/lib/skills/data";
 import { allCatalogSkills } from "@/lib/skills/catalog";
 import { getAgentBySlug } from "@/lib/agents";
-import { ArrowLeft, ArrowRight, Download, Sparkles, Package, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, Sparkles, Package, ShieldCheck } from "@/components/icons";
 
 export const revalidate = 300;
 

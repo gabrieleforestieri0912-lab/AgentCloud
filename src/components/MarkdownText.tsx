@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
-import { Check, Copy, X, ArrowUp } from "lucide-react";
+import { Check, Copy, X, ArrowUp } from "@/components/icons";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { useLanguage } from "./LanguageProvider";
 import {

@@ -1,4 +1,4 @@
-import { ChartColumn, FileText, Palette, Presentation, Shapes, Table2 } from "lucide-react";
+import { ChartColumn, FileText, Palette, Presentation, Shapes, Table2 } from "@/components/icons";
 import BrandLogo from "@/components/BrandLogo";
 import type { ArtifactCreateKind } from "@/lib/i18n/artifact-create";
 

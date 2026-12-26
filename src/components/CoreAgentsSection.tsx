@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/LocaleLink";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { motion } from "framer-motion";
 import { reveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageProvider";

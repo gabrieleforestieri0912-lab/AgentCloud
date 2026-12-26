@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/LocaleLink";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getLocale } from "@/lib/i18n/locale";

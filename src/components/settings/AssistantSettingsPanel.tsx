@@ -12,7 +12,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Building2, Check, ChevronDown } from "lucide-react";
+import { Building2, Check, ChevronDown } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useAgentNames } from "@/hooks/useAgentNames";
 import { AVAILABLE_AGENTS, localizeAgent } from "@/lib/agents";

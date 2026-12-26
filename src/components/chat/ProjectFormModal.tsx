@@ -6,7 +6,7 @@ import {
 Bot,
 Check,
 Folder
-} from "lucide-react";
+} from "@/components/icons";
 import AgentAvatar from "../AgentAvatar";
 
 export type ProjectFormModalProps = {

@@ -9,7 +9,7 @@
  * MarketplaceGrid e agenti correlati in home.
  */
 import Link from "@/components/LocaleLink";
-import { ArrowRight, CheckCircle2, Clock, Users, Zap, MessageSquare } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Users, Zap, MessageSquare } from "@/components/icons";
 import type { Agent } from "@/lib/agents";
 import { isAvailable } from "@/lib/agents";
 import AgentFace from "./AgentFace";

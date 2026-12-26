@@ -1,6 +1,6 @@
 "use client";
 
-import { DiffIcon, FolderOpen, Globe, MessageSquareQuote, SquareTerminal, Workflow } from "lucide-react";
+import { DiffIcon, FolderOpen, Globe, MessageSquareQuote, SquareTerminal, Workflow } from "@/components/icons";
 
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import { shortcutLabel, type PanelShortcut } from "./shortcuts";

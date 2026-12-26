@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { MessageSquare, RotateCcw } from "lucide-react";
+import { MessageSquare, RotateCcw } from "@/components/icons";
 import AssistantSettingsPanel from "./settings/AssistantSettingsPanel";
 import { getOnboardingCopy } from "@/lib/i18n/onboarding";
 import { useLanguage } from "@/components/LanguageProvider";

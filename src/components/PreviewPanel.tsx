@@ -23,7 +23,8 @@ import {
  Pencil,
  X,
  WrapText,
-} from "lucide-react";
+ Upload,
+} from "@/components/icons";
 import ImageView from "./chat/ImageView";
 import WhiteboardView from "./chat/WhiteboardView";
 import VideoView, { type VideoFolder } from "./chat/VideoView";
@@ -712,16 +713,16 @@ export default function PreviewPanel({
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-content cursor-default"
  />
- <div className="menu-panel absolute end-0 top-9 z-sticky w-52 overflow-hidden py-1">
+ <div className="menu-panel absolute end-0 top-9 z-sticky w-60 p-1.5">
  {formats.map((format) => (
  <button
  key={format}
  type="button"
  onClick={() => void downloadAs(format)}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-[var(--ink-emphasis)] transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="menu-row"
  >
- <Download size={12} className="text-[var(--ink-faint)]" />
- {exportFileName(record, format)}
+ <Download />
+ <span className="truncate">{exportFileName(record, format)}</span>
  </button>
  ))}
  {saveTargets.map((integ) => {
@@ -742,9 +743,9 @@ export default function PreviewPanel({
  );
  setMenuOpen(false);
  }}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-[var(--ink-emphasis)] transition-colors hover:surface-tint-hover hover:text-[var(--ink)]"
+ className="menu-row"
  >
- <Check size={12} className="text-[var(--ink-faint)]" />
+ <Upload />
  {provider === "google-drive"
  ? labels.saveDrive
  : provider === "google-docs"

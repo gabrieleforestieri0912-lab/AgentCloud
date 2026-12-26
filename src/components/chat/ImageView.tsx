@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Download, Loader2, RefreshCw } from "lucide-react";
+import { AlertTriangle, Download, Loader2, RefreshCw } from "@/components/icons";
 
 import { useLanguage } from "@/components/LanguageProvider";
 import { triggerBlobDownload } from "@/lib/chat-files-client";

@@ -11,7 +11,7 @@
  */
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { Blocks, Bot, CalendarClock, Brain, CheckSquare, GitBranch, GitCommitHorizontal, GitPullRequest, Minimize2, ScanSearch, Plug, Sparkles, Square, Wrench } from "lucide-react";
+import { Blocks, Bot, CalendarClock, Brain, CheckSquare, GitBranch, GitCommitHorizontal, GitPullRequest, Minimize2, ScanSearch, Plug, Sparkles, Square, Wrench } from "@/components/icons";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { SessionWorkCopy } from "@/lib/i18n/session-work";
 import {
@@ -190,7 +190,7 @@ export default function SlashCommandMenu({
   };
   return (
     <div className="absolute inset-x-0 bottom-full z-header mb-2" role="listbox" aria-label={copy.title}>
-      <div className="menu-panel overflow-hidden py-1">
+      <div className="menu-panel overflow-hidden p-1.5">
         <div className="max-h-[min(22rem,32dvh)] overflow-y-auto">
         {menu.isEmpty && <p className="px-3 py-2 text-[13px] text-[var(--ink-muted)]">{copy.noMatches}</p>}
         {menu.items.map((item, index) => {
@@ -200,7 +200,7 @@ export default function SlashCommandMenu({
           return (
             <Fragment key={key}>
             {item.kind !== menu.items[index - 1]?.kind && (
-              <p className="px-3 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-[var(--ink-faint)]">
+              <p className="menu-label">
                 {headings[item.kind]}
               </p>
             )}
@@ -214,18 +214,17 @@ export default function SlashCommandMenu({
               // mousemove: lo scorrimento da tastiera non deve spostare la scelta.
               onMouseMove={() => menu.setHighlight(index)}
               onClick={() => menu.choose(item)}
-              className={`flex w-full items-center gap-3 px-3 py-2 text-start text-[13px] transition-colors ${
-                selected ? "surface-tint-soft text-[var(--ink)]" : "text-[var(--ink-emphasis)]"
-              }`}
+              data-active={selected}
+              className="menu-row"
             >
-              <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--ink-muted)]">
+              <span className="menu-icon">
                 {named ? NAMED_ICONS[item.kind] : ICONS[item.command.id]}
               </span>
               {named ? (
-                <span className="min-w-0 flex-1 truncate font-semibold">{item.name}</span>
+                <span className="min-w-0 flex-1 truncate">{item.name}</span>
               ) : (
                 <>
-                  <span className="shrink-0 font-mono font-semibold">
+                  <span className="shrink-0">
                     /{item.command.name}
                     {item.kind === "run" && item.arg ? ` ${item.arg}` : ""}
                     {item.kind === "command" && item.command.arg && (
@@ -240,7 +239,7 @@ export default function SlashCommandMenu({
           );
         })}
         </div>
-        <p className="border-t border-line px-3 pb-1 pt-1.5 text-[11px] text-[var(--ink-faint)]">{copy.hint}</p>
+        <p className="mt-1.5 border-t border-line px-2.5 pb-1 pt-2 text-xs text-[var(--ink-faint)]">{copy.hint}</p>
       </div>
     </div>
   );

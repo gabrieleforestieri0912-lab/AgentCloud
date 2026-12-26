@@ -18,7 +18,7 @@ import {
  MonitorDown,
  PanelRight,
  Terminal,
-} from "lucide-react";
+} from "@/components/icons";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CommandCopy from "./CommandCopy";

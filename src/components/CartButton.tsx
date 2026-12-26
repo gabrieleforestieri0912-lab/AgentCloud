@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "@/components/icons";
 import { useCart } from "./CartProvider";
 import CartPreview from "./CartPreview";
 import { useLanguage } from "./LanguageProvider";

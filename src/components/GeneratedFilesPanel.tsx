@@ -12,7 +12,7 @@ import {
  MoreHorizontal,
  X,
  WrapText,
-} from "lucide-react";
+} from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { copyToClipboard, downloadTextFile } from "@/lib/chat-files-client";
 import {
@@ -264,7 +264,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  onClick={() => setMenuOpen(false)}
  className="fixed inset-0 z-content cursor-default"
  />
- <div className="menu-panel absolute end-0 top-9 z-sticky w-48 py-1">
+ <div className="menu-panel absolute end-0 top-9 z-sticky w-56 p-1.5">
  {(["md", "html", "txt"] as const).map((format) => (
  <button
  key={format}
@@ -277,10 +277,10 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  );
  setMenuOpen(false);
  }}
- className="flex w-full items-center gap-2 px-3 py-2 text-start text-xs text-[var(--ink-emphasis)] hover:surface-tint-hover"
+ className="menu-row"
  >
- <Download size={12} className="text-[var(--ink-faint)]" />
- {exportFileName(row, format)}
+ <Download />
+ <span className="truncate">{exportFileName(row, format)}</span>
  </button>
  ))}
  </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { Volume2 } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import Switch from "./ui/Switch";
 import { soundsCopy } from "@/lib/i18n/sounds";
