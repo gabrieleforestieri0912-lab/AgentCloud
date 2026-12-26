@@ -29,7 +29,7 @@ ThumbsUp,
 MessagesSquare,
 Wrench
 } from "lucide-react";
-import Image from "next/image";
+import Cloudy from "@/components/Cloudy";
 import { formatDuration } from "@/lib/format-duration";
 import { formatTokens } from "@/lib/format-tokens";
 import LiveSeconds from "./LiveSeconds";
@@ -158,7 +158,7 @@ export default function MessageList({
  // mai inviato alle API. Mostra da quale agente a quale si passa.
  if (msg.role === "system" && msg.systemKind === "agent-switch") {
  const target = msg.agentSlug ? agentForMessage(msg) : null;
- const toName = msg.agentName ?? dict.chat.assistantName;
+ const toName = target?.name ?? msg.agentName ?? dict.chat.assistantName;
  return (
  <div key={msg.id} className="flex items-center gap-3 py-1" role="separator" aria-label={msg.addedAgent ? t(dict.chat.agentJoinedTitle, { name: toName }) : t(dict.chat.nowChattingWith, { name: toName })}>
  <span className="h-px flex-1 surface-tint-soft" />
@@ -166,13 +166,7 @@ export default function MessageList({
  {target ? (
  <AgentAvatar agent={target} size="sm" />
  ) : (
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={24}
- height={24}
- className="h-6 w-6 shrink-0"
- />
+ <Cloudy size={24} />
  )}
  <span className="min-w-0 text-start">
  <span className="block truncate font-bold text-[var(--ink)]">
@@ -204,20 +198,14 @@ export default function MessageList({
  {msg.role === "assistant" &&
  (streamingMsgIds.includes(msg.id) ? (
  <div className={`${msg.agentName ? "mt-0.5" : "mt-1.5"} shrink-0`}>
- <TypingDots size="sm" />
+ {agentForMessage(msg) ? <TypingDots size="sm" /> : <Cloudy busy />}
  </div>
  ) : agentForMessage(msg) ? (
  <div className={`${msg.agentName ? "mt-0.5" : "mt-1.5"} shrink-0`}>
  <AgentAvatar agent={agentForMessage(msg)!} size="sm" />
  </div>
  ) : (
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={28}
- height={28}
- className={`${msg.agentName ? "mt-0.5" : "mt-1.5"} h-7 w-7 shrink-0`}
- />
+ <Cloudy className={msg.agentName ? "mt-0.5" : "mt-1.5"} />
  ))}
  <div
  className={`${
@@ -232,7 +220,7 @@ export default function MessageList({
  {msg.role === "assistant" && msg.agentName && (
  <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink-faint)]">
  <span className={`h-1.5 w-1.5 rounded-full ${agentForMessage(msg)?.accent ?? "bg-brand-400"}`} />
- {msg.agentName}
+ {agentForMessage(msg)?.name ?? msg.agentName}
  </p>
  )}
  <div

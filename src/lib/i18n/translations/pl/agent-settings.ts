@@ -6,6 +6,8 @@ const copy: AgentSettingsCopy = {
   scope:
     "Dotyczy pracy automatycznej: zaplanowanych automatyzacji, opcji „Uruchom teraz” i przekazywania zadań między agentami. Na czacie prosisz o działanie bezpośrednio, więc agent wykonuje je od razu.",
   notOwned: "Ten agent nie jest jeszcze aktywny na Twoim koncie: ustawienia zaczną działać po jego aktywacji.",
+  nameTitle: "Nazwa agenta",
+  nameHint: "Nadaj mu własną nazwę: widzisz ją tylko Ty. Zostaw puste, aby użyć standardowej.",
   levelTitle: "Poziom autonomii",
   levelHint: "Dotyczy działań, które coś zmieniają, np. wysyłania e-maili lub edycji sklepu. Odczyt i analiza są zawsze dozwolone.",
   levels: {

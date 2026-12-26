@@ -37,7 +37,7 @@ import type {
 import { replyLanguage } from "@/lib/agents/language";
 import { getEnabledToolsForAgent } from "@/lib/agents/feature-flags";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
-import { buildAgentSystemPrompt } from "@/lib/agents/system-prompt";
+import { agentNameDirective, buildAgentSystemPrompt } from "@/lib/agents/system-prompt";
 import { TOOL_DEFINITIONS, executeTool } from "@/lib/agents/tools";
 import { isMicrosoftTool } from "@/lib/agents/microsoft-tools";
 import { isOutlookTool } from "@/lib/agents/outlook-tools";
@@ -471,7 +471,8 @@ export async function executeBackgroundRun(
     instructionsBlockFor(tenantId),
   ]);
   const baseSystem = buildAgentSystemPrompt(config.systemPrompt, locale);
-  const system = [baseSystem, brainBlock, instructionsBlock].filter(Boolean).join("\n\n");
+  const nameBlock = agentNameDirective((await readAgentSettings(tenantId, run.agent_slug)).customName);
+  const system = [baseSystem, brainBlock, instructionsBlock, nameBlock].filter(Boolean).join("\n\n");
   const provider = deps.provider ?? getLLMProvider();
 
   // ── passo 4: esecuzione dei tool mai partiti (crash tra LLM e claim) ──

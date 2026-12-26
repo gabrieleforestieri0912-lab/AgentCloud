@@ -14,7 +14,7 @@ const copy: CostsCopy = {
   runs: "运行",
   tokens: "token",
   credits: "积分",
-  generalAssistant: "通用助手",
+  generalAssistant: "Cloudy",
   recentTitle: "最近的运行",
   date: "日期",
   trigger: "来源",

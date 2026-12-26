@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import Cloudy from "@/components/Cloudy";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, BrainCircuit, Check, ChevronDown, ChevronRight, Plus, Search, Sparkles } from "lucide-react";
@@ -120,9 +120,9 @@ export default function ChatModelPicker({
     className="flex h-8 max-w-[min(13rem,48vw)] items-center gap-1.5 rounded-lg px-2 text-[var(--ink-muted)] transition-colors hover:surface-hover-chip hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-40"
    >
     {current ? (
-     <AgentAvatar agent={current} size="sm" circular className="!h-4 !w-4 !shadow-none" />
+     <AgentAvatar agent={current} size="xs" circular className="!h-4 !w-4 !shadow-none" />
     ) : (
-     <Image src="/agentcloud.png" alt="" width={16} height={16} className="h-4 w-4 shrink-0" />
+     <Cloudy size={18} />
     )}
     <span className="truncate text-xs font-semibold">{selectedLabel}</span>
     <span className="hidden shrink-0 text-[10px] text-[var(--ink-faint)] sm:inline">·</span>
@@ -164,9 +164,7 @@ export default function ChatModelPicker({
           {current ? (
            <AgentAvatar agent={current} size="sm" />
           ) : (
-           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl surface-tint">
-            <Sparkles size={16} className="text-brand-300" aria-hidden="true" />
-           </span>
+           <Cloudy size={32} />
           )}
           <span className="min-w-0 flex-1">
            <span className="block truncate text-xs font-bold text-[var(--ink)]">{selectedLabel}</span>
@@ -288,9 +286,7 @@ export default function ChatModelPicker({
             }}
             className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start transition-colors hover:surface-tint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
            >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg surface-tint">
-             <Image src="/agentcloud.png" alt="" width={18} height={18} className="h-[18px] w-[18px]" />
-            </span>
+            <Cloudy size={28} />
             <span className="min-w-0 flex-1 truncate text-xs font-bold text-[var(--ink)]">{copy.assistantName}</span>
             {selectedAgentSlugs.length === 0 && <Check size={14} className="text-brand-300" aria-hidden="true" />}
            </button>

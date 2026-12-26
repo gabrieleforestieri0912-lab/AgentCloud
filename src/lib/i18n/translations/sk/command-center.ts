@@ -122,7 +122,7 @@ const copy: CommandCenterCopy = {
     version: "Verzia {n}",
     current: "aktuálna",
     restore: "Obnoviť",
-    chatTitle: "Web & Store Architect",
+    chatTitle: "Web & Store Agent",
     chatPlaceholder: "Požiadaj o zmenu, napr. „zjednoduš dizajn a pridaj recenzie“",
     send: "Odoslať",
     working: "Web sa aktualizuje…",

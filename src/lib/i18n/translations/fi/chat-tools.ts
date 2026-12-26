@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "Vastaus pysäytetty.",
     agentNotFound: "Tämän nimistä agenttia ei ole.",
     pickAgent: "Valitse agentti",
-    generalAssistant: "Yleinen avustaja",
+    generalAssistant: "Cloudy",
     noMatches: "Komentoja ei löytynyt",
   },
   sideChat: {

@@ -77,10 +77,12 @@ import { notifySandboxActivity, sandboxClient, useSandboxStatus } from "@/lib/wo
 import type { ChatAttachment } from "@/lib/chat-attachments";
 import { createClient } from "@/lib/supabase/client";
 import AgentSubscribeCard from "./AgentSubscribeCard";
+import AgentAvatar from "./AgentAvatar";
+import Cloudy from "./Cloudy";
 import TypingDots from "./TypingDots";
 import { avatarThumbnail } from "@/lib/avatar";
 import type { AccountIdentity } from "@/lib/account-identity";
-import { AGENTS, localizeAgent, type Agent } from "@/lib/agents";
+import { AGENTS, localizeAgent, type Agent, type AgentNames } from "@/lib/agents";
 import {
  HERO_CONVERSATION_STORAGE_KEY,
  HERO_CONVERSATION_HISTORY_KEY,
@@ -241,6 +243,8 @@ type ChatInterfaceProps = {
  /** Nome localizzato dell'agente mostrato quando la chat è stata aperta per un agente. */
  agentLabel?: string;
  availableAgents?: { slug: string; name: string }[];
+ /** Nomi dati dall'utente ai suoi agenti (slug → nome). */
+ agentNames?: AgentNames;
  ownedAgentSlugs?: string[];
  trialAgentSlugs?: string[];
  /** Identità risolta lato server (email/nome/avatar) per la sidebar account. */
@@ -261,6 +265,7 @@ export default function ChatInterface({
  agentId,
  agentLabel,
  availableAgents = [],
+ agentNames,
  ownedAgentSlugs = [],
  trialAgentSlugs = [],
  account = null,
@@ -1509,9 +1514,9 @@ export default function ChatInterface({
  // dell'agente che sta conversando e al selettore dell'header.
  const agentsBySlug = useMemo(() => {
  const map = new Map<string, Agent>();
- for (const a of AGENTS) map.set(a.slug, localizeAgent(a, locale));
+ for (const a of AGENTS) map.set(a.slug, localizeAgent(a, locale, agentNames));
  return map;
- }, [locale]);
+ }, [locale, agentNames]);
 
  // Nome mostrato per la selezione attiva. Il catalogo dell'utente ha la
  // precedenza, poi il catalogo statico: una chat riaperta (o aperta senza
@@ -1581,8 +1586,8 @@ export default function ChatInterface({
  : accountLabelBase || accountEmail || null;
 
  const chatAgentCatalog = useMemo(
-  () => AGENTS.map((agent) => localizeAgent(agent, locale)),
-  [locale],
+  () => AGENTS.map((agent) => localizeAgent(agent, locale, agentNames)),
+  [locale, agentNames],
  );
  const selectableAgents = useMemo(() => {
   const bySlug = new Map<string, Agent>();
@@ -2935,7 +2940,7 @@ export default function ChatInterface({
  createShareLink,
  copyShareLink,
  revokeShareLink,
- } = useShareLinks({ dict, conversationsRef, setConversations });
+ } = useShareLinks({ dict, locale, conversationsRef, setConversations });
 
  function openShare(id: string) {
  setConversationMenuId(null);
@@ -4770,13 +4775,7 @@ export default function ChatInterface({
  <div className="flex flex-1 flex-col items-center justify-center py-16">
  {/* Welcome message */}
  <div className="mb-6 flex items-center justify-center gap-3 text-center">
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={56}
- height={56}
- className="h-14 w-14 shrink-0"
- />
+ {activeAgent ? <AgentAvatar agent={activeAgent} size="lg" /> : <Cloudy size={64} />}
  <h2 className="text-3xl sm:text-4xl font-bold text-[var(--ink)]">
  {dict.chat.emptyTitle}
  </h2>
@@ -4847,7 +4846,7 @@ export default function ChatInterface({
  poi gli eventi reali degli strumenti appaiono nell'attività del messaggio. */}
  {isTyping && !hasPartialReply && (
  <div className="flex items-start gap-3">
- <TypingDots size="sm" />
+ {selectedAgentSlugs.length > 0 ? <TypingDots size="sm" /> : <Cloudy busy />}
  <div className="max-w-[85%] pt-1">
  <AgentThinkingIndicator phrases={activeThinkingPhrases} />
  {activeId && turnStarts[activeId] && (

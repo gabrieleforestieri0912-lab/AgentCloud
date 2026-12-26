@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Check, Sparkles, Clock, Tag, Shield } from "lucide-react";
 import type { Bundle, BundlePeriod } from "@/lib/bundles";
 import { formatPrice, formatMonthlyPrice, getBundleAgents } from "@/lib/bundles";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 import { useLanguage } from "@/components/LanguageProvider";
 import AddBundleToCartButton from "@/components/AddBundleToCartButton";
 import AnimatedSavingsCounter from "@/components/AnimatedSavingsCounter";
@@ -101,7 +101,7 @@ export default function BundleDetailClient({ bundle }: Props) {
  className="flex items-center gap-4 rounded-xl border border-line-hair surface-raised p-4 transition-colors hover:border-brand-500/30 hover:surface-hover-glass group"
  >
  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-lg transition-transform group- ${agent.accent}`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={20} className="text-[var(--ink)]" />
+ <AgentFace icon={agent.icon} brand={agent.brand} />
  </span>
  <div className="min-w-0 flex-1">
  <h3 className="text-sm font-bold text-[var(--ink)]">{agent.name}</h3>

@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "Ответ остановлен.",
     agentNotFound: "Агента с таким именем нет.",
     pickAgent: "Выберите агента",
-    generalAssistant: "Универсальный ассистент",
+    generalAssistant: "Cloudy",
     noMatches: "Команды не найдены",
   },
   sideChat: {

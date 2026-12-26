@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
 import { getSessionUser, createClient } from "@/lib/supabase/server";
 import DashboardShell from "@/components/DashboardShell";
 import ApprovalsManager, {
@@ -22,7 +23,8 @@ export default async function ApprovalsPage() {
 
  const client = await createClient();
  const locale = await getLocale();
- const [approvalsRows, autonomyRows, ownedRows] = await Promise.all([
+ const [names, approvalsRows, autonomyRows, ownedRows] = await Promise.all([
+ readAgentNames(user.id),
  client
  .from("agent_approvals")
  .select("*")
@@ -44,7 +46,7 @@ export default async function ApprovalsPage() {
  // conferme, budget), anche prima di avere righe di autonomia.
  const agentNames = [...new Set((ownedRows.data ?? []).map((r) => String(r.agent_slug)))].map((slug) => {
  const agent = getAgentBySlug(slug);
- return { slug, name: agent ? localizeAgent(agent, locale).shortName : slug };
+ return { slug, name: agent ? localizeAgent(agent, locale, names).shortName : slug };
  });
 
  const rows = (approvalsRows.data ?? []) as ApprovalView[];

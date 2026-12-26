@@ -14,7 +14,7 @@ const copy: CostsCopy = {
   runs: "Futások",
   tokens: "Tokenek",
   credits: "Kreditek",
-  generalAssistant: "Általános asszisztens",
+  generalAssistant: "Cloudy",
   recentTitle: "Legutóbbi futások",
   date: "Dátum",
   trigger: "Forrás",

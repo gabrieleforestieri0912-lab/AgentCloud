@@ -235,7 +235,7 @@ const copy: ChatToolsCopy = {
     stopped: "Odpoveď je zastavená.",
     agentNotFound: "Agent s týmto menom neexistuje.",
     pickAgent: "Vyber agenta",
-    generalAssistant: "Všeobecný asistent",
+    generalAssistant: "Cloudy",
     noMatches: "Nenašli sa žiadne príkazy",
   },
   sideChat: {

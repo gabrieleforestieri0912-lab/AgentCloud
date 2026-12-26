@@ -17,7 +17,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import BrandLogo from "./BrandLogo";
-import AgentIcon from "./AgentIcon";
+import AgentFace from "./AgentFace";
 import { useLanguage } from "./LanguageProvider";
 import { AVAILABLE_AGENTS, localizeAgent, type Agent } from "@/lib/agents";
 
@@ -284,7 +284,7 @@ function AgentBubble({ agent, tone }: { agent: Agent; tone: number }) {
           AVATAR_BG[tone % AVATAR_BG.length]
         }`}
       >
-        <AgentIcon icon={agent.icon} brand={agent.brand} size={24} className="text-[var(--accent-ink)]" />
+        <AgentFace icon={agent.icon} brand={agent.brand} className="text-[var(--accent-ink)]" />
       </div>
       <span className="absolute left-1/2 top-full z-10 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full surface-raised px-2.5 py-1 text-[11px] font-medium leading-none text-[var(--ink-quiet)] ring-1 ring-[var(--line)]">
         {agent.shortName}

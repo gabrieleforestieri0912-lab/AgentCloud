@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { recoveryStats, syncRecoveredCarts, type RecoveryStats } from "@/lib/shopify/cart-recovery";
 import { getShopifyConnection } from "@/lib/shopify/connections";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
 import { getSessionUser } from "@/lib/supabase/server";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import {
@@ -126,6 +127,7 @@ export default async function DashboardPage({
  const skillsPromise = userId
  ? getInstalledSkillsSummary(userId).catch(() => emptySkills)
  : Promise.resolve(emptySkills);
+ const agentNamesPromise = userId ? readAgentNames(userId) : Promise.resolve({});
  const setupProfilePromise =
  db && userId
  ? Promise.resolve(
@@ -199,6 +201,7 @@ export default async function DashboardPage({
  : null;
  // Evita l'avviso di promessa rifiutata non gestita finché non la si attende.
  outcomesPromise?.catch(() => {});
+ const agentNames = await agentNamesPromise;
  let installed: InstalledAgent[] = [];
  let agentUsage: Array<{ slug: string; name: string; runs: number; tokens: number }> = [];
  let totalRuns = 0;
@@ -267,7 +270,7 @@ export default async function DashboardPage({
  runs: stats.runs,
  tokens: stats.tokens,
  lastRun: stats.lastRun,
- agent: catalog ? localizeAgent(catalog, locale) : null,
+ agent: catalog ? localizeAgent(catalog, locale, agentNames) : null,
  runtimeName: runtime?.name,
  config: (ua.config ?? {}) as Record<string, unknown>,
  };
@@ -338,7 +341,7 @@ export default async function DashboardPage({
  }>;
  const agentShortName = (slug: string) => {
  const catalog = AGENTS.find((a) => a.slug === slug);
- return catalog ? localizeAgent(catalog, locale).shortName : slug;
+ return catalog ? localizeAgent(catalog, locale, agentNames).shortName : slug;
  };
  const dateLocale = DATE_LOCALES[locale];
  const todayKey = new Date().toDateString();

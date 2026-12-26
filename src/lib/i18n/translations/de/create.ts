@@ -4,7 +4,7 @@ const copy: CreateCopy = {
   metaTitle: "Erstellen",
   metaDescription: "Beschreibe, was du brauchst: Der Agent erstellt es und legt es auf deine Arbeitsfläche.",
   title: "Erstellen",
-  agentName: "AgentCloud-Assistent",
+  agentName: "Cloudy",
   greeting: "Sag mir, was ich erstellen soll…",
   greetingSub: "Seiten, Dokumente, Grafiken und Code landen rechts auf der Arbeitsfläche.",
   suggestions: [

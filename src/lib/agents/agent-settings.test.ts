@@ -6,6 +6,14 @@ import {
 } from "./agent-settings";
 
 describe("sanitizeAgentSettings", () => {
+  it("nome: una riga, senza markup, massimo 30 caratteri", () => {
+    const name = (customName: unknown) => sanitizeAgentSettings({ customName }).customName;
+    expect(name("  Luna\n\n**bella** ")).toBe("Luna bella");
+    expect(name("🐱".repeat(40))).toBe("🐱".repeat(30));
+    expect(name("   ")).toBe("");
+    expect(name(42)).toBe("");
+  });
+
   it("falls back to defaults for missing or invalid input", () => {
     expect(sanitizeAgentSettings(null)).toEqual(AGENT_SETTINGS_DEFAULTS);
     expect(sanitizeAgentSettings({ maxCreditsPerRun: "abc", notifyActions: "no" })).toEqual(
@@ -21,8 +29,8 @@ describe("sanitizeAgentSettings", () => {
 
   it("keeps valid values", () => {
     expect(
-      sanitizeAgentSettings({ maxCreditsPerRun: "120", maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false, notifySms: true, notifyTelegram: true }),
-    ).toEqual({ maxCreditsPerRun: 120, maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false, notifySms: true, notifyTelegram: true });
+      sanitizeAgentSettings({ customName: "Luna", maxCreditsPerRun: "120", maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false, notifySms: true, notifyTelegram: true }),
+    ).toEqual({ customName: "Luna", maxCreditsPerRun: 120, maxStepsPerRun: 30, notifyApprovals: false, notifyActions: false, notifySms: true, notifyTelegram: true });
   });
 });
 

@@ -237,7 +237,7 @@ const copy: ChatToolsCopy = {
     stopped: "Η απάντηση διακόπηκε.",
     agentNotFound: "Δεν υπάρχει πράκτορας με αυτό το όνομα.",
     pickAgent: "Επίλεξε τον πράκτορα",
-    generalAssistant: "Γενικός βοηθός",
+    generalAssistant: "Cloudy",
     noMatches: "Δεν βρέθηκαν εντολές",
   },
   sideChat: {

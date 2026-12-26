@@ -404,8 +404,8 @@ howItWorks: {
       {
         problem: "Ordini bloccati, pagamenti falliti, indirizzi sospetti: scansioni manuali.",
         solution:
-          "Order & Shipping Manager monitora ordini, identifica problemi, invia notifiche proattive. Operazioni critiche solo con il tuo via libera.",
-        agent: "Order & Shipping Manager",
+          "Agente Ordini e Spedizioni monitora ordini, identifica problemi, invia notifiche proattive. Operazioni critiche solo con il tuo via libera.",
+        agent: "Agente Ordini e Spedizioni",
         workflow: "Monitora ordini → Flagga anomalie → Notifica → Tu decidi → Esegue",
       },
       {
@@ -817,10 +817,10 @@ sidebar: [
     ] as [string, string][],
     agents: [
       ["Agente Shopify", "Attivo", "42 run", "98.5%", "2 min fa"],
-      ["Gestione Email", "Attivo", "18 run", "99.1%", "1 ora fa"],
-      ["Acquisizione Contatti", "Attivo", "27 esecuzioni", "97,8%", "3 ore fa"],
+      ["Agente Gestione Email", "Attivo", "18 run", "99.1%", "1 ora fa"],
+      ["Agente Acquisizione Contatti", "Attivo", "27 esecuzioni", "97,8%", "3 ore fa"],
       ["Agente Supporto Clienti", "Attivo", "12 run", "98.9%", "5 ore fa"],
-      ["Copywriter", "In pausa", "5 run", "96.2%", "1 giorno fa"],
+      ["Agente Copywriter", "In pausa", "5 run", "96.2%", "1 giorno fa"],
     ] as [string, string, string, string, string][],
   },
 
@@ -869,7 +869,7 @@ chat: {
       generating: "Generazione…",
     },
     newChat: "Nuova chat",
-    assistantName: "Assistente personale",
+    assistantName: "Cloudy",
     multiAgents: "{count} agenti",
     dailyLimit: "{remaining}/{limit} gratuiti rimasti oggi · nuovi messaggi alle {time}",
     trialCounter: "Prova gratuita: {remaining}/{limit} crediti rimasti · fino al {date}",

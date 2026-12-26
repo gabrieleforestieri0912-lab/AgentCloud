@@ -42,7 +42,7 @@ const part: DeepPartial<Dictionary> = {
       ["Manager de e-mail", "Activ", "18 rulări", "99,1%", "acum 1 oră"],
       ["Captare de leaduri", "Activ", "27 de rulări", "97,8%", "acum 3 ore"],
       ["Agent de asistență", "Activ", "12 rulări", "98,9%", "acum 5 ore"],
-      ["Copywriter", "În pauză", "5 rulări", "96,2%", "acum 1 zi"],
+      ["Copywriter Agent", "În pauză", "5 rulări", "96,2%", "acum 1 zi"],
     ],
   },
 

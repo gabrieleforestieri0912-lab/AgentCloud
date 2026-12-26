@@ -83,7 +83,7 @@ const part: DeepPartial<Dictionary> = {
       generating: "Generuje sa…",
     },
     newChat: "Nový chat",
-    assistantName: "Osobný asistent",
+    assistantName: "Cloudy",
     multiAgents: "Agenti: {count}",
     dailyLimit: "Dnes zostáva zadarmo: {remaining}/{limit} · nové správy o {time}",
     trialCounter: "Bezplatná skúška: zostávajúce kredity {remaining}/{limit} · do {date}",

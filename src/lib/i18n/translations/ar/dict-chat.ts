@@ -84,7 +84,7 @@ const part: DeepPartial<Dictionary> = {
       generating: "جارٍ التوليد…",
     },
     newChat: "محادثة جديدة",
-    assistantName: "المساعد الشخصي",
+    assistantName: "Cloudy",
     multiAgents: "الوكلاء: {count}",
     dailyLimit: "المتبقي مجاناً اليوم: {remaining}/{limit} · رسائل جديدة عند {time}",
     trialCounter: "تجربة مجانية: الرصيد المتبقي {remaining}/{limit} · حتى {date}",

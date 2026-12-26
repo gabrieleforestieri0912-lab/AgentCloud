@@ -640,7 +640,7 @@ const it: ChatToolsCopy = {
     stopped: "Risposta fermata.",
     agentNotFound: "Nessun agente con questo nome.",
     pickAgent: "Scegli l'agente",
-    generalAssistant: "Assistente generale",
+    generalAssistant: "Cloudy",
     noMatches: "Nessun comando trovato",
   },
   sideChat: {
@@ -1058,7 +1058,7 @@ const en: ChatToolsCopy = {
     stopped: "Reply stopped.",
     agentNotFound: "No agent with that name.",
     pickAgent: "Choose the agent",
-    generalAssistant: "General assistant",
+    generalAssistant: "Cloudy",
     noMatches: "No commands found",
   },
   sideChat: {
@@ -1476,7 +1476,7 @@ const es: ChatToolsCopy = {
     stopped: "Respuesta detenida.",
     agentNotFound: "Ningún agente con ese nombre.",
     pickAgent: "Elige el agente",
-    generalAssistant: "Asistente general",
+    generalAssistant: "Cloudy",
     noMatches: "No se encontraron comandos",
   },
   sideChat: {
@@ -1894,7 +1894,7 @@ const de: ChatToolsCopy = {
     stopped: "Antwort gestoppt.",
     agentNotFound: "Kein Agent mit diesem Namen.",
     pickAgent: "Agent auswählen",
-    generalAssistant: "Allgemeiner Assistent",
+    generalAssistant: "Cloudy",
     noMatches: "Keine Befehle gefunden",
   },
   sideChat: {
@@ -2312,7 +2312,7 @@ const fr: ChatToolsCopy = {
     stopped: "Réponse arrêtée.",
     agentNotFound: "Aucun agent avec ce nom.",
     pickAgent: "Choisir l'agent",
-    generalAssistant: "Assistant général",
+    generalAssistant: "Cloudy",
     noMatches: "Aucune commande trouvée",
   },
   sideChat: {

@@ -84,7 +84,7 @@ const it: CreateCopy = {
   metaTitle: "Crea",
   metaDescription: "Descrivi cosa ti serve: l'agente lo crea e lo mette sulla tua tela.",
   title: "Crea",
-  agentName: "Assistente AgentCloud",
+  agentName: "Cloudy",
   greeting: "Dimmi cosa creare…",
   greetingSub: "Pagine, documenti, grafiche e codice finiscono sulla tela a destra.",
   suggestions: [
@@ -160,7 +160,7 @@ const en: CreateCopy = {
   metaTitle: "Create",
   metaDescription: "Describe what you need: the agent makes it and puts it on your canvas.",
   title: "Create",
-  agentName: "AgentCloud Assistant",
+  agentName: "Cloudy",
   greeting: "Tell me what to create…",
   greetingSub: "Pages, documents, graphics and code land on the canvas on the right.",
   suggestions: [

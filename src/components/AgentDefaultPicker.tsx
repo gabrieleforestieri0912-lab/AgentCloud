@@ -17,7 +17,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Search, Check } from "lucide-react";
-import AgentIcon from "./AgentIcon";
+import AgentFace from "./AgentFace";
 import type { Agent } from "@/lib/agents";
 import { useLanguage } from "./LanguageProvider";
 import { getOnboardingCopy } from "@/lib/i18n/onboarding";
@@ -182,10 +182,10 @@ export default function AgentDefaultPicker({
  selected ? "bg-brand-500/20 text-brand-300" : "surface-tint text-neutral-400"
  }`}
  >
- <AgentIcon
+ <AgentFace
  icon={(agent.icon ?? "bot") as Agent["icon"]}
  brand={agent.brand as Agent["brand"] | undefined}
- size={18}
+ className=""
  />
  </span>
  <span className="min-w-0 flex-1">

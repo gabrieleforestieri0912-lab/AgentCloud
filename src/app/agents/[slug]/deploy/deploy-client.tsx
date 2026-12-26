@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { getAgentBySlug, localizeAgent, type Agent } from "@/lib/agents";
@@ -275,12 +275,7 @@ export default function DeployAgentClient({
  <div
  className={`flex h-12 w-12 items-center justify-center rounded-xl ${agent.accent} shadow-lg shadow-black/20`}
  >
- <AgentIcon
- icon={agent.icon}
- brand={agent.brand}
- size={22}
- className="text-[var(--ink)]"
- />
+ <AgentFace icon={agent.icon} brand={agent.brand} />
  </div>
  <div>
  <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">

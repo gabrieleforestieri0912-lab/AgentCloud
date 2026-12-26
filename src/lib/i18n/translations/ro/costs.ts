@@ -14,7 +14,7 @@ const copy: CostsCopy = {
   runs: "Rulări",
   tokens: "Tokeni",
   credits: "Credite",
-  generalAssistant: "Asistent general",
+  generalAssistant: "Cloudy",
   recentTitle: "Ultimele rulări",
   date: "Data",
   trigger: "Sursă",

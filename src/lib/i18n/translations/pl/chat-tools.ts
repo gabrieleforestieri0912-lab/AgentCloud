@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "Odpowiedź zatrzymana.",
     agentNotFound: "Nie ma agenta o tej nazwie.",
     pickAgent: "Wybierz agenta",
-    generalAssistant: "Asystent ogólny",
+    generalAssistant: "Cloudy",
     noMatches: "Nie znaleziono poleceń",
   },
   sideChat: {

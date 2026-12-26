@@ -375,7 +375,7 @@ export async function createAgentNotification(input: {
   }
   // Telegram e SMS solo per le righe nuove: un evento raggruppato non ne manda altri.
   if (agentSettings.notifyTelegram || agentSettings.notifySms) {
-    await sendOffAppNotification(input, { telegram: agentSettings.notifyTelegram, sms: agentSettings.notifySms });
+    await sendOffAppNotification(input, { telegram: agentSettings.notifyTelegram, sms: agentSettings.notifySms, customName: agentSettings.customName });
   }
   return true;
 }
@@ -384,10 +384,13 @@ export async function createAgentNotification(input: {
 function offAppText(
   input: { agentSlug: string; kind: AgentNotificationKind; params?: AgentNotificationParams },
   rawLocale: string | undefined,
+  customName: string,
 ): string {
   const locale = rawLocale && isLocale(rawLocale) ? rawLocale : "en";
   const agent = AGENTS.find((a) => a.slug === input.agentSlug);
-  const name = agent ? localizeAgent(agent, locale).name : input.agentSlug === "assistant" ? "AgentCloud" : input.agentSlug;
+  const name =
+    customName ||
+    (agent ? localizeAgent(agent, locale).name : input.agentSlug === "assistant" ? "Cloudy" : input.agentSlug);
   const template = getDictionary(locale).notifications.agentActions[input.kind] ?? "{agent}";
   const params = input.params ?? {};
   return `AgentCloud: ${t(template, { ...params, agent: name, tool: params.label ?? params.tool ?? "" })}`;
@@ -399,12 +402,12 @@ async function sendOffAppNotification(input: {
   agentSlug: string;
   kind: AgentNotificationKind;
   params?: AgentNotificationParams;
-}, channels: { telegram: boolean; sms: boolean }): Promise<void> {
+}, channels: { telegram: boolean; sms: boolean; customName: string }): Promise<void> {
   if (channels.telegram) {
     try {
       const record = await readChannelRecord<TelegramRecord>(input.userId, TELEGRAM_CHAT_KEY);
       const chat = verifiedChat(input.userId, record);
-      if (chat) await sendTelegram(chat, offAppText(input, record?.locale));
+      if (chat) await sendTelegram(chat, offAppText(input, record?.locale, channels.customName));
     } catch (e) {
       console.error("Avviso Telegram non inviato:", e);
     }
@@ -416,7 +419,7 @@ async function sendOffAppNotification(input: {
       if (!phone) return;
       // Tetto ai costi: un agente in loop non deve svuotare il credito SMS.
       const limit = await rateLimit("sms_notify", input.userId, { limit: 30, windowMs: RATE_LIMIT_WINDOWS.HOUR_MS });
-      if (limit.allowed) await sendSms(phone, offAppText(input, record?.locale));
+      if (limit.allowed) await sendSms(phone, offAppText(input, record?.locale, channels.customName));
     } catch (e) {
       console.error("SMS notifica non inviato:", e);
     }

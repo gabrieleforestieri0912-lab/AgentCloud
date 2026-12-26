@@ -6,6 +6,8 @@ const copy: AgentSettingsCopy = {
   scope:
     "Nämä koskevat automaattista työtä: ajoitettuja automaatioita, ”Suorita nyt” -toimintoa ja agenttien välisiä siirtoja. Keskustelussa pyydät toimintoa itse, joten agentti suorittaa sen heti.",
   notOwned: "Tämä agentti ei ole vielä aktiivinen tililläsi: asetukset tulevat voimaan, kun aktivoit sen.",
+  nameTitle: "Agentin nimi",
+  nameHint: "Anna sille oma nimi: vain sinä näet sen. Jätä tyhjäksi, niin käytössä on vakionimi.",
   levelTitle: "Itsenäisyyden taso",
   levelHint: "Koskee toimintoja, joilla on vaikutuksia, kuten sähköpostin lähettämistä tai kaupan muuttamista. Lukeminen ja analysointi on aina sallittu.",
   levels: {

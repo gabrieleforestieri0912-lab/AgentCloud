@@ -84,7 +84,7 @@ const part: DeepPartial<Dictionary> = {
       generating: "Luodaan…",
     },
     newChat: "Uusi keskustelu",
-    assistantName: "Henkilökohtainen avustaja",
+    assistantName: "Cloudy",
     multiAgents: "{count} agenttia",
     dailyLimit: "Ilmaisia jäljellä tänään: {remaining}/{limit} · uusia viestejä klo {time}",
     trialCounter: "Ilmainen kokeilu: krediittejä jäljellä {remaining}/{limit} · päättyy {date}",

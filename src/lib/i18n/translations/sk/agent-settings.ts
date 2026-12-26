@@ -6,6 +6,8 @@ const copy: AgentSettingsCopy = {
   scope:
     "Platí to pre automatickú prácu: naplánované automatizácie, „Spustiť teraz“ a odovzdávanie úloh medzi agentmi. V chate žiadaš o akciu priamo ty, preto ju agent vykoná hneď.",
   notOwned: "Tento agent zatiaľ nie je v tvojom účte aktívny: nastavenia začnú platiť, keď ho aktivuješ.",
+  nameTitle: "Názov agenta",
+  nameHint: "Dajte mu vlastné meno: vidíte ho iba vy. Nechajte prázdne pre štandardný názov.",
   levelTitle: "Úroveň samostatnosti",
   levelHint: "Týka sa akcií, ktoré niečo menia, napríklad odoslania e-mailu alebo úpravy obchodu. Čítanie a analýza sú povolené vždy.",
   levels: {

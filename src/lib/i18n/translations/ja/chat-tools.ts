@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "返信を停止しました。",
     agentNotFound: "その名前のエージェントは見つかりません。",
     pickAgent: "エージェントを選択",
-    generalAssistant: "汎用アシスタント",
+    generalAssistant: "Cloudy",
     noMatches: "コマンドが見つかりません",
   },
   sideChat: {

@@ -15,6 +15,7 @@ import { costsCopy } from "@/lib/i18n/costs";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { getLocale } from "@/lib/i18n/locale";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
 import { getSessionUser } from "@/lib/supabase/server";
 import type { AgentRunStatus } from "@/types/agents-db";
 
@@ -52,7 +53,8 @@ export default async function CostsPage() {
   monthStart.setUTCHours(0, 0, 0, 0);
 
   const db = createAdminClient();
-  const [pools, runsResult] = await Promise.all([
+  const [names, pools, runsResult] = await Promise.all([
+    readAgentNames(user.id),
     getTokenPoolsForUser(user.id),
     db
       ? db
@@ -69,7 +71,7 @@ export default async function CostsPage() {
   const agentName = (slug: string | null) => {
     if (!slug || slug === "assistant" || slug === "demo") return copy.generalAssistant;
     const agent = getAgentBySlug(slug);
-    return agent ? localizeAgent(agent, locale).shortName : slug;
+    return agent ? localizeAgent(agent, locale, names).shortName : slug;
   };
   const durationOf = (r: RunRow) => {
     const ms = runDurationMs(r);

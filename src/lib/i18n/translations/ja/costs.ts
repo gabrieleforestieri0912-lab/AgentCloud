@@ -14,7 +14,7 @@ const copy: CostsCopy = {
   runs: "実行",
   tokens: "トークン",
   credits: "クレジット",
-  generalAssistant: "汎用アシスタント",
+  generalAssistant: "Cloudy",
   recentTitle: "最近の実行",
   date: "日付",
   trigger: "実行元",

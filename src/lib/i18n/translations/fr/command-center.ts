@@ -122,7 +122,7 @@ const copy: CommandCenterCopy = {
     version: "Version {n}",
     current: "actuelle",
     restore: "Restaurer",
-    chatTitle: "Web & Store Architect",
+    chatTitle: "Web & Store Agent",
     chatPlaceholder: "Demandez une modification, ex. « rends le design plus minimaliste et ajoute des avis »",
     send: "Envoyer",
     working: "Mise à jour du site…",

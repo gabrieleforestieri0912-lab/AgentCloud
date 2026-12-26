@@ -14,7 +14,7 @@ const copy: CostsCopy = {
   runs: "مرات التشغيل",
   tokens: "التوكن",
   credits: "الرصيد",
-  generalAssistant: "المساعد العام",
+  generalAssistant: "Cloudy",
   recentTitle: "أحدث عمليات التشغيل",
   date: "التاريخ",
   trigger: "المصدر",

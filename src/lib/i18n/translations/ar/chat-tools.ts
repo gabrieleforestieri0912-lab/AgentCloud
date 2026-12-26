@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "تم إيقاف الرد.",
     agentNotFound: "لا يوجد وكيل بهذا الاسم.",
     pickAgent: "اختر الوكيل",
-    generalAssistant: "المساعد العام",
+    generalAssistant: "Cloudy",
     noMatches: "لم يُعثر على أوامر",
   },
   sideChat: {

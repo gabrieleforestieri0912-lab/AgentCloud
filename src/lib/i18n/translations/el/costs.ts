@@ -15,7 +15,7 @@ const copy: CostsCopy = {
   runs: "Εκτελέσεις",
   tokens: "Token",
   credits: "Πιστώσεις",
-  generalAssistant: "Γενικός βοηθός",
+  generalAssistant: "Cloudy",
   recentTitle: "Τελευταίες εκτελέσεις",
   date: "Ημερομηνία",
   trigger: "Προέλευση",

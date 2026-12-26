@@ -5,6 +5,7 @@
  * così un'esecuzione non si blocca per una preferenza illeggibile.
  */
 
+import type { AgentNames } from "@/lib/agents";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   AGENT_SETTINGS_DEFAULTS,
@@ -26,6 +27,27 @@ export async function readAgentSettings(userId: string, agentSlug: string): Prom
     return sanitizeAgentSettings((data as { value?: unknown } | null)?.value);
   } catch {
     return AGENT_SETTINGS_DEFAULTS;
+  }
+}
+
+/** Nomi dati dall'utente ai suoi agenti (slug → nome), solo quelli scelti. */
+export async function readAgentNames(userId: string): Promise<AgentNames> {
+  const db = createAdminClient();
+  if (!db) return {};
+  try {
+    const { data } = await db
+      .from("user_preferences")
+      .select("key, value")
+      .eq("user_id", userId)
+      .like("key", `${agentSettingsKey("")}%`);
+    const names: AgentNames = {};
+    for (const row of (data ?? []) as { key: string; value: unknown }[]) {
+      const name = sanitizeAgentSettings(row.value).customName;
+      if (name) names[row.key.slice(agentSettingsKey("").length)] = name;
+    }
+    return names;
+  } catch {
+    return {};
   }
 }
 

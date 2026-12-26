@@ -90,7 +90,7 @@ const part: DeepPartial<Dictionary> = {
       generating: "Δημιουργία…",
     },
     newChat: "Νέα συνομιλία",
-    assistantName: "Προσωπικός βοηθός",
+    assistantName: "Cloudy",
     multiAgents: "Πράκτορες: {count}",
     dailyLimit: "Δωρεάν σήμερα: απομένουν {remaining}/{limit} · νέα μηνύματα στις {time}",
     trialCounter: "Δωρεάν δοκιμή: απομένουν {remaining}/{limit} πιστώσεις · έως {date}",

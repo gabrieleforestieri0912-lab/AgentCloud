@@ -6,6 +6,8 @@ const copy: AgentSettingsCopy = {
   scope:
     "Ezek az automatikus munkára érvényesek: ütemezett automatizálásokra, a „Futtatás most” gombra és az ügynökök közötti átadásokra. A csevegésben te magad kéred a műveletet, ezért az ügynök azonnal végrehajtja.",
   notOwned: "Ez az ügynök még nem aktív a fiókodban: a beállítások az aktiválás után lépnek életbe.",
+  nameTitle: "Az ügynök neve",
+  nameHint: "Adj neki saját nevet: csak te látod. Hagyd üresen az alapértelmezett névhez.",
   levelTitle: "Önállósági szint",
   levelHint: "A hatással járó műveletekre vonatkozik, például e-mail küldésére vagy az áruház módosítására. Olvasni és elemezni mindig szabad.",
   levels: {

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import MarkdownText from "@/components/MarkdownText";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
 import { t } from "@/lib/i18n/interpolate";
 import {
@@ -341,7 +341,7 @@ export default function PublicAgentChat({ slug, name, description, agent, enrich
  <div className="flex flex-wrap items-start justify-between gap-4">
  <div className="flex gap-3 min-w-0">
  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${agent.accent}`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={22} className="text-[var(--ink)]" />
+ <AgentFace icon={agent.icon} brand={agent.brand} />
  </div>
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-1.5">

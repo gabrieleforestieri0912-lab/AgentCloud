@@ -11,7 +11,7 @@
  */
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Cloudy from "@/components/Cloudy";
 import Link from "@/components/LocaleLink";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
@@ -631,13 +631,7 @@ export default function HeroSection() {
  }`}
  >
  {msg.role === "assistant" && (
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={28}
- height={28}
- className="w-7 h-7 shrink-0"
- />
+ <Cloudy />
  )}
  <div
  className={`max-w-[80%] text-sm leading-relaxed ${
@@ -693,13 +687,7 @@ export default function HeroSection() {
  {/* Indicatore di digitazione */}
  {isTyping && !hasStreamedContent && (
  <div className="flex items-end gap-2.5 justify-start">
- <Image
- src="/agentcloud.png"
- alt="AgentCloud"
- width={28}
- height={28}
- className="w-7 h-7 shrink-0"
- />
+ <Cloudy busy />
  <div className="surface-sunken-60 backdrop-blur-xl border border-line rounded-2xl rounded-bl-md px-4 py-3">
  <div className="flex gap-1 items-center">
  <span

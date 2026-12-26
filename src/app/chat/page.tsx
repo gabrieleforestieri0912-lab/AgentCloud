@@ -10,8 +10,8 @@ import { accountIdentityFromUser } from "@/lib/account-identity";
 
 import { pageSeo } from "@/lib/seo";
 import { AGENT_RUNTIME } from "@/lib/agents/registry";
-import { getEnabledAgentSlugs } from "@/lib/agents";
-import { getLocalizedAgentInfo } from "@/lib/i18n/agentCatalog";
+import { getAgentBySlug, getEnabledAgentSlugs, localizeAgent } from "@/lib/agents";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
 import { getOwnedAgentSlugs } from "@/lib/agents/ownership";
 import { checkFreeUsage } from "@/lib/billing/free-usage";
 
@@ -47,6 +47,11 @@ export default async function ChatPage(props: {
  // Gli agenti posseduti dall'utente (abbonamento attivo in `user_agents`)
  // hanno la precedenza: chi li ha li vede sempre. Chi non possiede nulla
  // vede comunque gli agenti abilitati finché dura la prova gratuita.
+ const agentNames = user ? await readAgentNames(user.id) : {};
+ const displayName = (slug: string) => {
+ const agent = getAgentBySlug(slug);
+ return agent ? localizeAgent(agent, locale, agentNames).name : AGENT_RUNTIME[slug]?.name ?? slug;
+ };
  let availableAgents: { slug: string; name: string }[] = [];
  let ownedAgentSlugs: string[] = [];
  let trialAgentSlugs: string[] = [];
@@ -54,7 +59,7 @@ export default async function ChatPage(props: {
  ownedAgentSlugs = await getOwnedAgentSlugs(user.id, user);
  availableAgents = ownedAgentSlugs.map((slug) => ({
  slug,
- name: AGENT_RUNTIME[slug]?.name ?? slug,
+ name: displayName(slug),
  }));
  }
 
@@ -69,7 +74,7 @@ export default async function ChatPage(props: {
 	.filter((slug) => Boolean(AGENT_RUNTIME[slug]));
  availableAgents = trialAgentSlugs.map((slug) => ({
 	slug,
-	name: AGENT_RUNTIME[slug].name,
+	name: displayName(slug),
  }));
  }
 
@@ -82,17 +87,7 @@ export default async function ChatPage(props: {
  // (/chat?agent=<slug>), mostriamo il nome (localizzato) dell'agente
  // nell'intestazione, così il visitatore sa con chi sta parlando — anche
  // prima di possederlo.
- let agentLabel: string | undefined;
- if (agentParam) {
- const runtime = AGENT_RUNTIME[agentParam];
- if (runtime) {
- agentLabel = getLocalizedAgentInfo(
- agentParam,
- locale,
- { name: runtime.name, description: runtime.description },
- ).name;
- }
- }
+ const agentLabel = agentParam ? displayName(agentParam) : undefined;
 
  return (
  <main className="min-h-dvh">
@@ -110,6 +105,7 @@ export default async function ChatPage(props: {
  agentId={agentParam}
  agentLabel={agentLabel}
  availableAgents={availableAgents}
+ agentNames={agentNames}
 				 ownedAgentSlugs={ownedAgentSlugs}
 				 trialAgentSlugs={trialAgentSlugs}
  />

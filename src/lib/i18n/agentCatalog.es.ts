@@ -11,8 +11,8 @@ import type { AgentLocalization } from "./agentCatalog";
 
 export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   "email-manager": {
-    name: "Gestor de Email",
-    shortName: "Email",
+    name: "Agente de Gestión de Email",
+    shortName: "Agente de Gestión de Email",
     category: "Negocio y operaciones",
     description:
       "Ordena tu bandeja, no pierdas nunca un compromiso importante y recibe un resumen diario.",
@@ -33,8 +33,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "business-manager": {
-    name: "Gestor de Negocio",
-    shortName: "Negocio",
+    name: "Agente de Gestión de Negocio",
+    shortName: "Agente de Negocio",
     category: "Negocio y operaciones",
     description:
       "Un COO en el chat: informes, planificación y apoyo a la toma de decisiones.",
@@ -56,7 +56,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "seo-agent": {
     name: "Agente de Contenido SEO",
-    shortName: "SEO",
+    shortName: "Agente SEO",
     category: "Marketing y ventas",
     description:
       "Escribe artículos estructurados y optimizados para keywords que de verdad posicionan.",
@@ -77,8 +77,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "personal-assistant": {
-    name: "Asistente Personal",
-    shortName: "Asistente",
+    name: "Agente de Organización Personal",
+    shortName: "Agente de Organización",
     category: "Negocio y operaciones",
     description:
       "Planifica tu día, vacía tu lista de tareas y recupera horas cada semana.",
@@ -100,7 +100,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "calendar-booking": {
     name: "Agente de Reservas",
-    shortName: "Reservas",
+    shortName: "Agente de Reservas",
     category: "Negocio y operaciones",
     description:
       "Busca huecos libres, reserva reuniones y envía las invitaciones automáticamente.",
@@ -122,7 +122,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "lead-capture": {
     name: "Agente de Captación de Leads",
-    shortName: "Lead Capture",
+    shortName: "Agente de Leads",
     category: "Marketing y ventas",
     description:
       "Captura cada lead, enriquécelo y avisa a ventas en cuestión de segundos.",
@@ -144,7 +144,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "support-agent": {
     name: "Agente de Soporte",
-    shortName: "Soporte",
+    shortName: "Agente de Soporte",
     category: "Atención al cliente",
     description:
       "Responde a cada ticket 24/7 y escala solo lo que necesita a una persona.",
@@ -165,8 +165,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   copywriter: {
-    name: "Copywriter",
-    shortName: "Copywriter",
+    name: "Agente Copywriter",
+    shortName: "Agente Copywriter",
     category: "Diseño y contenido",
     description:
       "Escribe textos que convierten en landing pages, anuncios y emails.",
@@ -187,8 +187,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "finance-manager": {
-    name: "Gestor Financiero",
-    shortName: "Finanzas",
+    name: "Agente de Finanzas",
+    shortName: "Agente de Finanzas",
     category: "E-commerce y finanzas",
     description:
       "Controla facturas, gastos y cash flow sin el caos de las hojas de cálculo.",
@@ -210,7 +210,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "shopify-agent": {
     name: "Agente Shopify",
-    shortName: "Shopify",
+    shortName: "Agente Shopify",
     category: "E-commerce y finanzas",
     description:
       "Busca productos, crea enlaces al carrito y consulta los pedidos de tu tienda.",
@@ -233,7 +233,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   // ─── Nuevos agentes del catálogo ampliado (10 disponibles + 5 próximamente) ──
   "quote-agent": {
     name: "Agente de Presupuestos",
-    shortName: "Presupuestos",
+    shortName: "Agente de Presupuestos",
     category: "E-commerce y finanzas",
     description:
       "Recoge requisitos en el chat, calcula subtotal, IVA y descuentos y envía presupuestos formales por email.",
@@ -255,7 +255,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "reviews-agent": {
     name: "Agente de Reseñas",
-    shortName: "Reseñas",
+    shortName: "Agente de Reseñas",
     category: "Atención al cliente",
     description:
       "Lee las reseñas que pegas o subes, detecta el sentimiento y prepara respuestas personalizadas y empáticas.",
@@ -277,7 +277,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "hr-recruiter": {
     name: "Agente de RRHH",
-    shortName: "RRHH",
+    shortName: "Agente de RRHH",
     category: "Negocio y operaciones",
     description:
       "Automatiza la selección de personal: screening de CV, pre-cualificación de candidatos y organización de entrevistas.",
@@ -299,7 +299,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "social-media-agent": {
     name: "Agente de Redes Sociales",
-    shortName: "Social Media",
+    shortName: "Agente de Redes Sociales",
     category: "Diseño y contenido",
     description:
       "Planifica el calendario editorial, crea captions atractivas, sugiere hashtags y analiza tendencias.",
@@ -321,7 +321,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "inventory-logistics": {
     name: "Agente de Inventario y Logística",
-    shortName: "Logística",
+    shortName: "Agente de Logística",
     category: "E-commerce y finanzas",
     description:
       "Monitoriza el stock del almacén, alerta sobre productos con poco inventario y hace seguimiento de los envíos de proveedores.",
@@ -343,7 +343,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "webdev-agent": {
     name: "Agente de Desarrollo Web",
-    shortName: "Desarrollo Web",
+    shortName: "Agente de Desarrollo Web",
     category: "Desarrollo",
     description:
       "Explora tu código, planifica, edita archivos y entrega los cambios como pull request en GitHub.",
@@ -364,8 +364,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "order-shipping-manager": {
-    name: "Control de Pedidos y Envíos",
-    shortName: "Pedidos y Envíos",
+    name: "Agente de Pedidos y Envíos",
+    shortName: "Agente de Pedidos y Envíos",
     category: "E-commerce y finanzas",
     industry: "Tiendas online, marcas e-commerce y marketplaces",
     description:
@@ -386,8 +386,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "cart-recovery-agent": {
-    name: "Asistente de Marketing y Recuperación de Carritos",
-    shortName: "Asistente de Marketing",
+    name: "Agente de Marketing y Recuperación de Carritos",
+    shortName: "Agente de Marketing",
     category: "Marketing y ventas",
     industry: "Marcas e-commerce, tiendas DTC y retailers online",
     description:
@@ -409,7 +409,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "network-marketing": {
     name: "Agente de Network Marketing",
-    shortName: "Network Marketing",
+    shortName: "Agente de Network Marketing",
     category: "Marketing y ventas",
     industry: "Vendedores directos, network marketers y líderes de equipo",
     description: "Tu asistente para contactos, seguimientos, presentaciones y equipo: más conversaciones reales, cero spam y siempre conforme a las normas.",
@@ -469,7 +469,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "invoice-agent": {
     name: "Agente de Facturas",
-    shortName: "Facturas",
+    shortName: "Agente de Facturas",
     category: "E-commerce y finanzas",
     industry: "Autónomos, pymes y agencias",
     description: "Automatiza todo el ciclo de facturación: generación, extracción de datos, envío y recordatorios de impago.",
@@ -489,7 +489,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "analytics-agent": {
     name: "Agente de Análisis de Datos",
-    shortName: "Análisis de Datos",
+    shortName: "Agente de Análisis de Datos",
     category: "IA y datos",
     industry: "E-commerce, equipos de marketing y fundadores",
     description: "Convierte los datos de la empresa en decisiones: informes de KPI, anomalías y recomendaciones claras.",
@@ -529,7 +529,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "document-agent": {
     name: "Agente de Documentos",
-    shortName: "Documentos",
+    shortName: "Agente de Documentos",
     category: "IA y datos",
     industry: "Agencias, estudios y pymes que trabajan con contratos",
     description: "Entiende cualquier documento: lee PDF, extrae datos, resume y responde preguntas.",
@@ -549,7 +549,7 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
   },
   "research-agent": {
     name: "Agente de Investigación",
-    shortName: "Investigación",
+    shortName: "Agente de Investigación",
     category: "IA y datos",
     industry: "Fundadores, marketers y analistas",
     description: "Investiga lo que necesites automáticamente: busca, compara y verifica con informes con fuentes.",
@@ -568,8 +568,8 @@ export const AGENT_LOCALIZATIONS_ES: Record<string, AgentLocalization> = {
     ],
   },
   "web-store-architect": {
-    name: "Arquitecto Web y Tienda",
-    shortName: "Web Architect",
+    name: "Agente de Web y Tienda",
+    shortName: "Agente de Web y Tienda",
     category: "Diseño y contenido",
     description:
       "Crea tu landing page o tu tienda a partir del brief: diseño moderno, textos escritos para tus clientes, checkout y captación de contactos ya conectados.",

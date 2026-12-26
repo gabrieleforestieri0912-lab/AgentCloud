@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { FREE_CREDITS_PER_DAY } from "@/lib/billing/free-window";
 import { PLANS, TRIAL, type Plan } from "@/lib/plans";
 import { TRIAL_CREDITS } from "@/lib/billing/trial";
+import { getAgentBySlug, localizeAgent } from "@/lib/agents";
 import { AGENT_RUNTIME } from "./registry";
 import { getFeatureFlags } from "./feature-flags";
 import { languageDirective } from "./language";
@@ -399,7 +400,10 @@ export async function buildPlatformSystemPrompt(
     // Niente prezzo per agente: gli agenti sono inclusi nei piani (vedi
     // pricingLines). `display_price` del database è il vecchio listino.
     const description = runtime?.description ? ` — ${runtime.description}` : "";
-    return `- **${a.name}** (\`${a.slug}\`)${description}`;
+    // Il nome è quello del catalogo: il database può averne uno vecchio.
+    const catalog = getAgentBySlug(a.slug);
+    const name = catalog ? localizeAgent(catalog, locale).name : a.name;
+    return `- **${name}** (\`${a.slug}\`)${description}`;
   };
 
   const words = PROMPT_WORDS[locale];
@@ -409,6 +413,7 @@ export async function buildPlatformSystemPrompt(
 
   const sections = [
     labels.intro,
+    "Your name is Cloudy: a friendly little cloud, the AgentCloud mascot. Introduce yourself as Cloudy.",
     "",
     `**${agents.length} ${labels.totalSuffix}** ${labels.sourceNote}:`,
     "",

@@ -7,7 +7,7 @@ import { Trash2, ShoppingCart, ArrowRight, Loader2, Package, Users, ShieldCheck,
 import { useCart, type CartItem } from "@/components/CartProvider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 import { t as interpolate } from "@/lib/i18n/interpolate";
 import { getBundleBySlug, getBundleAgents } from "@/lib/bundles";
 import { COUPON_CODE, couponIsApplicable, couponDiscountCents, couponRawDiscountCents } from "@/lib/coupon";
@@ -201,7 +201,7 @@ export default function CartPageClient() {
  {isBundle ? (
  <Package size={20} className="text-[var(--ink)]" />
  ) : (
- <AgentIcon icon={item.icon} brand={item.brand} size={20} className="text-[var(--ink)]" />
+ <AgentFace icon={item.icon} brand={item.brand} />
  )}
  </div>
 

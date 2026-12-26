@@ -4,7 +4,7 @@ const copy: CreateCopy = {
   metaTitle: "创建",
   metaDescription: "描述你的需求：智能体会制作出来并放到你的画布上。",
   title: "创建",
-  agentName: "AgentCloud 助手",
+  agentName: "Cloudy",
   greeting: "告诉我要创建什么…",
   greetingSub: "网页、文档、图形和代码会出现在右侧画布上。",
   suggestions: ["为我的店铺制作一个落地页", "一份 Markdown 价目表", "一个极简 SVG 标志"],

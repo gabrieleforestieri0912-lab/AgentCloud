@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "Válasz leállítva.",
     agentNotFound: "Nincs ilyen nevű ügynök.",
     pickAgent: "Válaszd ki az ügynököt",
-    generalAssistant: "Általános asszisztens",
+    generalAssistant: "Cloudy",
     noMatches: "Nincs ilyen parancs",
   },
   sideChat: {

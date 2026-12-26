@@ -14,9 +14,9 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 import { Clock3 } from "lucide-react";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 
-type IconProps = ComponentProps<typeof AgentIcon>;
+type IconProps = ComponentProps<typeof AgentFace>;
 
 const TONES = {
   active: "bg-purple-500/20 text-purple-300",
@@ -57,7 +57,7 @@ export default function InstalledAgentRow({
       <div className="flex min-w-0 items-center gap-3">
         <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${accent}`}>
           {icon ? (
-            <AgentIcon icon={icon.icon} brand={icon.brand} size={21} className="text-[var(--ink)]" />
+            <AgentFace icon={icon.icon} brand={icon.brand} />
           ) : (
             <span className="text-sm font-bold text-[var(--ink)]">{slug.charAt(0).toUpperCase()}</span>
           )}

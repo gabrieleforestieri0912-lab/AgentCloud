@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "Răspuns oprit.",
     agentNotFound: "Niciun agent cu acest nume.",
     pickAgent: "Alege agentul",
-    generalAssistant: "Asistent general",
+    generalAssistant: "Cloudy",
     noMatches: "Nicio comandă găsită",
   },
   sideChat: {

@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { AGENTS, localizeAgent } from "@/lib/agents";
@@ -213,7 +213,7 @@ export default async function SolutionPage({
  <span
  className={`flex h-10 w-10 items-center justify-center rounded-xl ${agent.accent} shadow-sm`}
  >
- <AgentIcon icon={agent.icon} brand={agent.brand} size={18} className="text-[var(--ink)]" />
+ <AgentFace icon={agent.icon} brand={agent.brand} />
  </span>
  <h3 className="mt-4 flex items-center gap-1 text-sm font-bold text-[var(--ink)] group-hover:text-brand-300 transition-colors">
  {agent.name}

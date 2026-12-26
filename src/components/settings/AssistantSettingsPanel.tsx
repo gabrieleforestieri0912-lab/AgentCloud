@@ -14,6 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Building2, Check, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useAgentNames } from "@/hooks/useAgentNames";
 import { AVAILABLE_AGENTS, localizeAgent } from "@/lib/agents";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
 import { t } from "@/lib/i18n/interpolate";
@@ -54,6 +55,7 @@ function SectionTitle({ id, title, hint }: { id: string; title: string; hint: st
 export default function AssistantSettingsPanel() {
   const { locale } = useLanguage();
   const copy = assistantSettingsCopy(locale);
+  const agentNames = useAgentNames();
   const [prefs, setPrefs] = useState<AssistantPreferences>(ASSISTANT_DEFAULTS);
   const [defaultAgent, setDefaultAgent] = useState("");
   const [brain, setBrain] = useState<BusinessBrain | null>(null);
@@ -62,10 +64,10 @@ export default function AssistantSettingsPanel() {
 
   const agents = useMemo(
     () =>
-      AVAILABLE_AGENTS.map((a) => localizeAgent(a, locale))
+      AVAILABLE_AGENTS.map((a) => localizeAgent(a, locale, agentNames))
         .map((a) => ({ slug: a.slug, name: a.shortName || a.name }))
         .sort((a, b) => a.name.localeCompare(b.name, locale)),
-    [locale],
+    [locale, agentNames],
   );
 
   useEffect(() => {

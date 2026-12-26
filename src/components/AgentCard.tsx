@@ -12,7 +12,7 @@ import Link from "@/components/LocaleLink";
 import { ArrowRight, CheckCircle2, Clock, Users, Zap, MessageSquare } from "lucide-react";
 import type { Agent } from "@/lib/agents";
 import { isAvailable } from "@/lib/agents";
-import AgentIcon from "./AgentIcon";
+import AgentFace from "./AgentFace";
 import { useLanguage } from "./LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { useOwned } from "@/hooks/useOwned";
@@ -66,7 +66,7 @@ export default function AgentCard({
  <div
  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-lg transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${agent.accent}`}
  >
- <AgentIcon icon={agent.icon} brand={agent.brand} size={24} className="text-[var(--ink)]" />
+ <AgentFace icon={agent.icon} brand={agent.brand} />
  </div>
  <div className="min-w-0 flex-1">
  <div className="flex flex-wrap items-center gap-1.5 mb-1.5">

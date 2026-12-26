@@ -4,7 +4,7 @@ const copy: CreateCopy = {
   metaTitle: "Δημιουργία",
   metaDescription: "Περίγραψε τι χρειάζεσαι: ο πράκτορας το φτιάχνει και το βάζει στον καμβά σου.",
   title: "Δημιουργία",
-  agentName: "Βοηθός AgentCloud",
+  agentName: "Cloudy",
   greeting: "Πες μου τι να δημιουργήσω…",
   greetingSub: "Σελίδες, έγγραφα, γραφικά και κώδικας εμφανίζονται στον καμβά στα δεξιά.",
   suggestions: [

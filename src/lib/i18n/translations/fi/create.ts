@@ -4,7 +4,7 @@ const copy: CreateCopy = {
   metaTitle: "Luo",
   metaDescription: "Kuvaile, mitä tarvitset: agentti tekee sen ja asettaa sen piirtoalueellesi.",
   title: "Luo",
-  agentName: "AgentCloud-avustaja",
+  agentName: "Cloudy",
   greeting: "Kerro, mitä luodaan…",
   greetingSub: "Sivut, dokumentit, grafiikka ja koodi ilmestyvät oikealla olevalle piirtoalueelle.",
   suggestions: [

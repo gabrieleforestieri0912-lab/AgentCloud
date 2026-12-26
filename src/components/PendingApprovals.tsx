@@ -18,7 +18,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ChevronDown, ShieldCheck, X } from "lucide-react";
-import { AGENTS, localizeAgent } from "@/lib/agents";
+import { useAgentNames } from "@/hooks/useAgentNames";
+import { AGENTS, localizeAgent, type AgentNames } from "@/lib/agents";
 import { getToolLabel, summarizeToolInput } from "@/lib/agent-activity";
 import type { Locale } from "@/lib/i18n/constants";
 import { t } from "@/lib/i18n/interpolate";
@@ -56,9 +57,9 @@ type Props = {
   inline?: InlineApproval | null;
 };
 
-function agentName(slug: string, locale: Locale): string {
+function agentName(slug: string, locale: Locale, names: AgentNames): string {
   const agent = AGENTS.find((a) => a.slug === slug);
-  return agent ? localizeAgent(agent, locale).shortName : slug;
+  return agent ? localizeAgent(agent, locale, names).shortName : slug;
 }
 
 export function notifyApprovalsChanged(): void {
@@ -71,6 +72,7 @@ export function notifyApprovalsChanged(): void {
 
 export default function PendingApprovals({ variant, locale, inline = null }: Props) {
   const copy = agentOpsCopy(locale).approvals;
+  const agentNames = useAgentNames();
   const [items, setItems] = useState<ApprovalItem[]>([]);
   const [open, setOpen] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -199,7 +201,7 @@ export default function PendingApprovals({ variant, locale, inline = null }: Pro
         return (
           <li key={item.id} className="flex items-center gap-3 border-t border-line-hair py-2.5 first:border-t-0">
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-semibold text-[var(--ink-faint)]">{agentName(item.agent_slug, locale)}</p>
+              <p className="text-[11px] font-semibold text-[var(--ink-faint)]">{agentName(item.agent_slug, locale, agentNames)}</p>
               <p className="truncate text-xs font-semibold text-[var(--ink)]">{action}</p>
               {detail && <p className="truncate text-[11px] text-[var(--ink-muted)]">{detail}</p>}
               {preview && (

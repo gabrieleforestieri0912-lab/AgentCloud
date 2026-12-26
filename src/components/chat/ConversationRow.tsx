@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Cloudy from "@/components/Cloudy";
 import { MoreHorizontal, Pin } from "lucide-react";
 import AgentAvatar from "@/components/AgentAvatar";
 import type { Agent } from "@/lib/agents";
@@ -45,7 +45,7 @@ export default function ConversationRow({
   const avatar = agent ? (
     <AgentAvatar agent={agent} size="xs" />
   ) : (
-    <Image src="/agentcloud.png" alt="" width={20} height={20} className="h-5 w-5 shrink-0" />
+    <Cloudy size={20} />
   );
 
   return (

@@ -10,6 +10,8 @@
  * snapshot; i marker di connessione vengono rimossi dal testo.
  */
 import { useState, type Dispatch, type RefObject, type SetStateAction } from "react";
+import { getAgentBySlug, localizeAgent } from "@/lib/agents";
+import type { Locale } from "@/lib/i18n/constants";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { stripConnectMarkers } from "@/lib/integrations";
 import { isEphemeralConversation } from "@/lib/ghost-mode";
@@ -17,12 +19,13 @@ import type { LocalConversation } from "./chat-model";
 
 type Options = {
   dict: Dictionary;
+  locale: Locale;
   /** Conversazioni sempre aggiornate (letto dentro le funzioni async). */
   conversationsRef: RefObject<LocalConversation[]>;
   setConversations: Dispatch<SetStateAction<LocalConversation[]>>;
 };
 
-export function useShareLinks({ dict, conversationsRef, setConversations }: Options) {
+export function useShareLinks({ dict, locale, conversationsRef, setConversations }: Options) {
   const [shareConvId, setShareConvId] = useState<string | null>(null);
   const [shareBusy, setShareBusy] = useState(false);
   const [shareError, setShareError] = useState<string | null>(null);
@@ -63,13 +66,18 @@ export function useShareLinks({ dict, conversationsRef, setConversations }: Opti
         body: JSON.stringify({
           title: conv.title,
           agentSlugs: conv.agentSlugs ?? [],
-          messages: conv.messages.map((m) => ({
-            role: m.role,
-            content: stripConnectMarkers(m.content).trim(),
-            agentSlug: m.agentSlug,
-            agentName: m.agentName,
-            created_at: m.created_at,
-          })),
+          messages: conv.messages.map((m) => {
+            // Il nome dato dall'utente è privato: nel link va quello del catalogo.
+            const agent = m.agentSlug ? getAgentBySlug(m.agentSlug) : undefined;
+            const publicName = agent ? localizeAgent(agent, locale).name : m.agentName;
+            return {
+              role: m.role,
+              content: stripConnectMarkers(m.content).replace(`**${m.agentName}:**`, `**${publicName}:**`).trim(),
+              agentSlug: m.agentSlug,
+              agentName: publicName,
+              created_at: m.created_at,
+            };
+          }),
         }),
       });
       const data = (await res.json().catch(() => null)) as { token?: string } | null;

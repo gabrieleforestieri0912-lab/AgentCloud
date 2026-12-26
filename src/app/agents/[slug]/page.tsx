@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 import AgentCard from "@/components/AgentCard";
 import AddToCartButton from "@/components/AddToCartButton";
 import AgentIntegrationsCard from "@/components/AgentIntegrationsCard";
@@ -198,7 +198,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div>
  <div className="flex flex-wrap items-center gap-3">
  <div className={`flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg ${agent.accent}`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={26} className="text-[var(--ink)]" />
+ <AgentFace icon={agent.icon} brand={agent.brand} />
  </div>
  <div className="flex flex-wrap items-center gap-2">
  <span className="rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-300">{agent.category}</span>
@@ -462,7 +462,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
  <div key={idx} className={`flex gap-3 ${turn.role === "user" ? "justify-end" : ""}`}>
  {turn.role === "agent" && (
  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${agent.accent} text-[var(--ink)]`}>
- <AgentIcon icon={agent.icon} brand={agent.brand} size={14} className="text-[var(--ink)]" />
+ <AgentFace icon={agent.icon} brand={agent.brand} />
  </span>
  )}
  <div

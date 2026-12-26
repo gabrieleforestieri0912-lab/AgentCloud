@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, Link2Off } from "lucide-react";
+import AgentAvatar from "@/components/AgentAvatar";
+import Cloudy from "@/components/Cloudy";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MarkdownText from "@/components/MarkdownText";
@@ -10,6 +12,7 @@ import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isValidShareToken, type SharedSnapshot } from "@/lib/chat-share";
+import { getAgentBySlug } from "@/lib/agents";
 import { pageSeo } from "@/lib/seo";
 
 // Pagina pubblica /chat/shared/[token]: la conversazione condivisa in SOLA
@@ -110,13 +113,9 @@ export default async function SharedChatPage({
  className={`flex items-start gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
  >
  {msg.role === "assistant" && (
- <Image
- src="/agentcloud.png"
- alt=""
- width={28}
- height={28}
- className="mt-0.5 h-7 w-7 shrink-0"
- />
+ (msg.agentSlug && getAgentBySlug(msg.agentSlug)
+ ? <AgentAvatar agent={getAgentBySlug(msg.agentSlug)!} size="sm" />
+ : <Cloudy />)
  )}
  <div className={msg.role === "user" ? "order-1 max-w-[85%]" : "max-w-[85%] w-full"}>
  {msg.role === "assistant" && msg.agentName && (

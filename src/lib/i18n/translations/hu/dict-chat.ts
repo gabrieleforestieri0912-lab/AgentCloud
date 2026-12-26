@@ -86,7 +86,7 @@ const part: DeepPartial<Dictionary> = {
       generating: "Generálás…",
     },
     newChat: "Új csevegés",
-    assistantName: "Személyes asszisztens",
+    assistantName: "Cloudy",
     multiAgents: "{count} ügynök",
     dailyLimit: "Ma még {remaining}/{limit} ingyenes maradt · új üzenetek ekkor: {time}",
     trialCounter: "Ingyenes próba: {remaining}/{limit} kredit maradt · lejár: {date}",

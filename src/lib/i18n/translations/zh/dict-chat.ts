@@ -81,7 +81,7 @@ const part: DeepPartial<Dictionary> = {
       generating: "生成中…",
     },
     newChat: "新聊天",
-    assistantName: "个人助手",
+    assistantName: "Cloudy",
     multiAgents: "{count} 个智能体",
     dailyLimit: "今天还剩 {remaining}/{limit} 条免费消息 · {time} 恢复",
     trialCounter: "免费试用：剩余 {remaining}/{limit} 积分 · 有效期至 {date}",

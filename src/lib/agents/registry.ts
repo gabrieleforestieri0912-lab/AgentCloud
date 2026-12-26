@@ -287,7 +287,7 @@ Guidelines:
 
   "business-manager": {
     id: "business-manager",
-    name: "Business Manager Agent",
+    name: "Business Management Agent",
     description:
       "Executive assistant for reporting, scheduling, and strategic analysis",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
@@ -384,7 +384,7 @@ Guidelines:
 
   "personal-assistant": {
     id: "personal-assistant",
-    name: "Personal AI Assistant",
+    name: "Personal Organization Agent",
     description:
       "Personal assistant for daily tasks, research, and organization",
     // Prezzo allineato alla fascia 9,99 € (999 centesimi = 9,99 €)
@@ -446,7 +446,7 @@ Guidelines:
   },
   "email-manager": {
     id: "email-manager",
-    name: "Email Manager",
+    name: "Email Management Agent",
     description:
       "Tidy your inbox, send emails, delete spam, and keep track of the commitments that matter",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
@@ -484,7 +484,7 @@ Guidelines:
   },
   "finance-manager": {
     id: "finance-manager",
-    name: "Finance Manager Agent",
+    name: "Finance Agent",
     description:
       "Track cash flow, prepare invoices, and keep payments under control",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
@@ -540,7 +540,7 @@ Guidelines:
   },
   "shopify-agent": {
     id: "shopify-agent",
-    name: "Shopify Commerce Agent",
+    name: "Shopify Agent",
     description: "Full Shopify store management — create your store, niche product research with sources/images, products, discounts, inventory, customers, analytics, and cart links",
     // Prezzo allineato alla fascia 9,99 € (999 centesimi = 9,99 €)
     price: 999,
@@ -867,7 +867,7 @@ Guidelines:
   },
   copywriter: {
     id: "copywriter",
-    name: "Copywriter",
+    name: "Copywriter Agent",
     description: "Write copy that converts across landing pages, ads, and email — with real research and ready-to-test variants",
     // Prezzo allineato alla fascia 9,99 € (899 centesimi = 8,99 €)
     price: 799,
@@ -1019,7 +1019,7 @@ Guidelines:
 
   "hr-recruiter": {
     id: "hr-recruiter",
-    name: "HR & Recruiter Agent",
+    name: "HR & Recruiting Agent",
     description:
       "Automates hiring: CV screening, candidate pre-qualification and interview scheduling",
     price: 899,
@@ -1127,7 +1127,7 @@ Guidelines:
 
   "order-shipping-manager": {
     id: "order-shipping-manager",
-    name: "Order & Shipping Manager",
+    name: "Order & Shipping Agent",
     description:
       "Tracks store orders, synchronizes shipping carriers, detects delays, and keeps customers informed",
     price: 999,
@@ -1169,7 +1169,7 @@ Responsibilities:
 
   "cart-recovery-agent": {
     id: "cart-recovery-agent",
-    name: "Cart Recovery & Marketing Assistant",
+    name: "Marketing & Cart Recovery Agent",
     description:
       "Recovers abandoned checkouts, generates dynamic discount links, and drafts high-converting follow-ups",
     price: 999,

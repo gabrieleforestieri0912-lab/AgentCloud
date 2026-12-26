@@ -33,7 +33,9 @@ import { isReasoningEffort } from "@/lib/llm/reasoning";
 import { lastUserText, replyLanguage } from "@/lib/agents/language";
 import type { LLMMessage, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
-import { buildAgentSystemPrompt } from "@/lib/agents/system-prompt";
+import { AGENT_SETTINGS_DEFAULTS } from "@/lib/agents/agent-settings";
+import { readAgentSettings } from "@/lib/agents/agent-settings-store";
+import { agentNameDirective, buildAgentSystemPrompt } from "@/lib/agents/system-prompt";
 import {
   ACCOUNT_TOOL_DEFINITIONS,
   buildAccountToolsDirective,
@@ -568,7 +570,7 @@ export async function POST(req: Request) {
       );
     }
   } catch {}
-  const [microsoftConnected, outlookConnected, skillsRun, memoryRuntime, assistantPrefs, savedInstructions] =
+  const [microsoftConnected, outlookConnected, skillsRun, memoryRuntime, assistantPrefs, savedInstructions, agentSettings] =
     await Promise.all([
       isMicrosoftConnected(effectiveTenant),
       isOutlookConnected(effectiveTenant),
@@ -599,9 +601,11 @@ export async function POST(req: Request) {
             .catch(() => ASSISTANT_DEFAULTS)
         : Promise.resolve(ASSISTANT_DEFAULTS),
       userId !== "anonymous" ? instructionsBlockFor(userId) : Promise.resolve(""),
+      userId !== "anonymous" ? readAgentSettings(userId, agentId) : Promise.resolve(AGENT_SETTINGS_DEFAULTS),
     ]);
   const effectiveReplyLocale = resolveReplyLocale(assistantPrefs.replyLanguage, replyLocale);
   const toneBlock = toneDirective(assistantPrefs.tone);
+  const nameBlock = agentNameDirective(agentSettings.customName);
   const memoryConfig = memoryRuntime?.config ?? resolveMemoryConfig(agentId);
   // Blocco di memoria per il prompt. `null` quando non c'è niente da
   // ricordare: un blocco vuoto sarebbe solo rumore.
@@ -906,6 +910,7 @@ export async function POST(req: Request) {
             // lib/agents/system-prompt.ts, così route e test usano lo stesso
             // prompt (connect guidance, formato, identità, consegna, lingua).
             system: buildAgentSystemPrompt(config.systemPrompt, effectiveReplyLocale, undefined, skillsIndex) +
+              (nameBlock ? `\n\n${nameBlock}` : "") +
               (toneBlock ? `\n\n${toneBlock}` : "") +
               (repoContext ? `\n\n${repoContext}` : "") +
               (folderContext ? `\n\n${folderContext}` : "") +

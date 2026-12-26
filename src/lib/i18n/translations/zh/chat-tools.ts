@@ -231,7 +231,7 @@ const copy: ChatToolsCopy = {
     stopped: "回答已停止。",
     agentNotFound: "没有叫这个名称的智能体。",
     pickAgent: "选择智能体",
-    generalAssistant: "通用助手",
+    generalAssistant: "Cloudy",
     noMatches: "未找到命令",
   },
   sideChat: {

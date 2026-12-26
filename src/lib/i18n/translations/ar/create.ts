@@ -4,7 +4,7 @@ const copy: CreateCopy = {
   metaTitle: "إنشاء",
   metaDescription: "صِف ما تحتاجه: ينشئه الوكيل ويضعه على لوحة العمل.",
   title: "إنشاء",
-  agentName: "مساعد AgentCloud",
+  agentName: "Cloudy",
   greeting: "أخبرني بما تريد إنشاءه…",
   greetingSub: "تظهر الصفحات والمستندات والرسوم والكود على لوحة العمل المجاورة.",
   suggestions: [

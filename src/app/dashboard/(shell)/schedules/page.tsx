@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
 import { getSessionUser, createClient } from "@/lib/supabase/server";
 import DashboardShell from "@/components/DashboardShell";
 import SchedulesManager, { type ScheduleCard, type AgentOption } from "@/components/SchedulesManager";
@@ -21,7 +22,8 @@ export default async function SchedulesPage() {
 
  const locale = await getLocale();
  const client = await createClient();
- const [scheduleRows, ownedRows] = await Promise.all([
+ const [names, scheduleRows, ownedRows] = await Promise.all([
+ readAgentNames(user.id),
  client
  .from("agent_schedules")
  .select("*")
@@ -55,7 +57,7 @@ export default async function SchedulesPage() {
  const catalog = AGENTS.find((a) => a.slug === slug);
  return {
  slug,
- name: catalog ? localizeAgent(catalog, locale).shortName : slug,
+ name: catalog ? localizeAgent(catalog, locale, names).shortName : slug,
  };
  })
  .filter((option, index, list): option is AgentOption =>

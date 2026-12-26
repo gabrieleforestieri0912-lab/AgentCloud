@@ -2,19 +2,19 @@
 export type AgentInfo = { slug: string; name: string; category: string };
 
 export const AGENTS: AgentInfo[] = [
-  { slug: "shopify-agent", name: "Shopify Commerce Agent", category: "E-commerce" },
+  { slug: "shopify-agent", name: "Shopify Agent", category: "E-commerce" },
   { slug: "lead-capture", name: "Lead Capture Agent", category: "Vendite" },
   { slug: "support-agent", name: "Support Agent", category: "Supporto" },
   { slug: "calendar-booking", name: "Calendar Booking Agent", category: "Produttività" },
-  { slug: "quote-agent", name: "Preventivi & Quote Agent", category: "Vendite" },
-  { slug: "reviews-agent", name: "Recensioni & Reputation Agent", category: "Marketing" },
+  { slug: "quote-agent", name: "Quotes & Estimates Agent", category: "Vendite" },
+  { slug: "reviews-agent", name: "Reviews & Reputation Agent", category: "Marketing" },
   { slug: "seo-agent", name: "SEO Content Agent", category: "Marketing" },
-  { slug: "email-manager", name: "Email Manager", category: "Produttività" },
-  { slug: "copywriter", name: "Copywriter", category: "Marketing" },
-  { slug: "business-manager", name: "Business Manager Agent", category: "Operatività" },
-  { slug: "finance-manager", name: "Finance Manager Agent", category: "Finanza" },
-  { slug: "personal-assistant", name: "Personal Assistant Agent", category: "Produttività" },
-  { slug: "hr-recruiter", name: "HR & Recruiter Agent", category: "HR" },
+  { slug: "email-manager", name: "Email Management Agent", category: "Produttività" },
+  { slug: "copywriter", name: "Copywriter Agent", category: "Marketing" },
+  { slug: "business-manager", name: "Business Management Agent", category: "Operatività" },
+  { slug: "finance-manager", name: "Finance Agent", category: "Finanza" },
+  { slug: "personal-assistant", name: "Personal Organization Agent", category: "Produttività" },
+  { slug: "hr-recruiter", name: "HR & Recruiting Agent", category: "HR" },
   { slug: "social-media-agent", name: "Social Media Agent", category: "Marketing" },
   { slug: "inventory-logistics", name: "Inventory & Logistics Agent", category: "E-commerce" },
 ];

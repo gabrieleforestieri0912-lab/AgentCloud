@@ -22,6 +22,8 @@ export type AgentSettingsCopy = {
   subtitle: string;
   scope: string;
   notOwned: string;
+  nameTitle: string;
+  nameHint: string;
   levelTitle: string;
   levelHint: string;
   levels: Record<"L0" | "L1" | "L2" | "L3", Level>;
@@ -80,6 +82,8 @@ const it: AgentSettingsCopy = {
   scope:
     "Valgono per il lavoro automatico: automazioni pianificate, «Esegui ora» e deleghe tra agenti. In chat sei tu a chiedere l'azione, quindi l'agente la esegue subito.",
   notOwned: "Questo agente non è ancora attivo sul tuo account: le impostazioni valgono da quando lo attivi.",
+  nameTitle: "Nome dell'agente",
+  nameHint: "Dagli un nome tuo: lo vedi solo tu. Lascia vuoto per usare quello standard.",
   levelTitle: "Livello di autonomia",
   levelHint: "Riguarda le azioni con effetti, come inviare email o modificare il negozio. Leggere e analizzare è sempre libero.",
   levels: {
@@ -152,6 +156,8 @@ const en: AgentSettingsCopy = {
   scope:
     "These apply to automatic work: scheduled automations, “Run now” and hand-offs between agents. In chat you ask for the action yourself, so the agent runs it straight away.",
   notOwned: "This agent isn't active on your account yet: the settings apply once you activate it.",
+  nameTitle: "Agent name",
+  nameHint: "Give it a name of your own: only you see it. Leave empty to use the standard one.",
   levelTitle: "Autonomy level",
   levelHint: "It covers actions with effects, like sending email or changing your store. Reading and analysing is always allowed.",
   levels: {
@@ -224,6 +230,8 @@ const es: AgentSettingsCopy = {
   scope:
     "Se aplican al trabajo automático: automatizaciones programadas, «Ejecutar ahora» y delegaciones entre agentes. En el chat eres tú quien pide la acción, así que el agente la ejecuta enseguida.",
   notOwned: "Este agente aún no está activo en tu cuenta: los ajustes se aplicarán cuando lo actives.",
+  nameTitle: "Nombre del agente",
+  nameHint: "Ponle un nombre propio: solo lo ves tú. Déjalo vacío para usar el estándar.",
   levelTitle: "Nivel de autonomía",
   levelHint: "Afecta a las acciones con efectos, como enviar correos o modificar la tienda. Leer y analizar siempre está permitido.",
   levels: {
@@ -296,6 +304,8 @@ const de: AgentSettingsCopy = {
   scope:
     "Gilt für automatische Arbeit: geplante Automatisierungen, „Jetzt ausführen“ und Übergaben zwischen Agenten. Im Chat forderst du die Aktion selbst an, daher führt der Agent sie sofort aus.",
   notOwned: "Dieser Agent ist in deinem Konto noch nicht aktiv: Die Einstellungen gelten, sobald du ihn aktivierst.",
+  nameTitle: "Name des Agenten",
+  nameHint: "Gib ihm einen eigenen Namen: Nur du siehst ihn. Leer lassen für den Standardnamen.",
   levelTitle: "Autonomiestufe",
   levelHint: "Betrifft Aktionen mit Wirkung, etwa E-Mails senden oder den Shop ändern. Lesen und Analysieren ist immer erlaubt.",
   levels: {
@@ -368,6 +378,8 @@ const fr: AgentSettingsCopy = {
   scope:
     "Ils s'appliquent au travail automatique : automatisations planifiées, « Exécuter maintenant » et délégations entre agents. Dans le chat, c'est vous qui demandez l'action, l'agent l'exécute donc tout de suite.",
   notOwned: "Cet agent n'est pas encore actif sur votre compte : les réglages s'appliqueront dès son activation.",
+  nameTitle: "Nom de l'agent",
+  nameHint: "Donnez-lui un nom à vous : vous seul le voyez. Laissez vide pour garder le nom standard.",
   levelTitle: "Niveau d'autonomie",
   levelHint: "Il concerne les actions avec effets, comme envoyer des e-mails ou modifier la boutique. Lire et analyser est toujours permis.",
   levels: {

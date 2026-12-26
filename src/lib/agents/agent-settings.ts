@@ -11,6 +11,8 @@
 import { SIDE_EFFECT_TOOLS } from "./autonomy";
 
 export type AgentSettings = {
+  /** Nome dato dall'utente all'agente; vuoto = nome del catalogo. */
+  customName: string;
   /** Crediti massimi per esecuzione in background. */
   maxCreditsPerRun: number;
   /** Passi (chiamate al modello) massimi per esecuzione. */
@@ -27,6 +29,7 @@ export type AgentSettings = {
 
 /** Stessi default di `createBackgroundRun` quando nessuno li sceglie. */
 export const AGENT_SETTINGS_DEFAULTS: AgentSettings = {
+  customName: "",
   maxCreditsPerRun: 50,
   maxStepsPerRun: 20,
   notifyApprovals: true,
@@ -39,6 +42,15 @@ export const AGENT_SETTINGS_LIMITS = {
   maxCreditsPerRun: { min: 1, max: 5_000 },
   maxStepsPerRun: { min: 1, max: 100 },
 } as const;
+
+export const AGENT_NAME_MAX_LENGTH = 30;
+
+/** Una riga sola, senza markup: il nome finisce nella UI, nel prompt e negli SMS. */
+function cleanName(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const clean = value.replace(/[\p{C}<>*`"[\]]/gu, " ").replace(/\s+/g, " ").trim();
+  return [...clean].slice(0, AGENT_NAME_MAX_LENGTH).join("").trim();
+}
 
 /** Chiave in `user_preferences`: una riga per agente. */
 export function agentSettingsKey(agentSlug: string): string {
@@ -57,6 +69,7 @@ export function sanitizeAgentSettings(raw: unknown): AgentSettings {
   const d = AGENT_SETTINGS_DEFAULTS;
   const l = AGENT_SETTINGS_LIMITS;
   return {
+    customName: cleanName(v.customName),
     maxCreditsPerRun: clampInt(v.maxCreditsPerRun, d.maxCreditsPerRun, l.maxCreditsPerRun.min, l.maxCreditsPerRun.max),
     maxStepsPerRun: clampInt(v.maxStepsPerRun, d.maxStepsPerRun, l.maxStepsPerRun.min, l.maxStepsPerRun.max),
     notifyApprovals: typeof v.notifyApprovals === "boolean" ? v.notifyApprovals : d.notifyApprovals,

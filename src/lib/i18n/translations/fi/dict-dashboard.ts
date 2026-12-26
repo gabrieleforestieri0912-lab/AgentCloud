@@ -42,7 +42,7 @@ const part: DeepPartial<Dictionary> = {
       ["Sähköpostin hallinta", "Aktiivinen", "18 suoritusta", "99,1 %", "1 tunti sitten"],
       ["Liidien keruu", "Aktiivinen", "27 suoritusta", "97,8 %", "3 tuntia sitten"],
       ["Tukiagentti", "Aktiivinen", "12 suoritusta", "98,9 %", "5 tuntia sitten"],
-      ["Copywriter", "Keskeytetty", "5 suoritusta", "96,2 %", "1 päivä sitten"],
+      ["Copywriter Agent", "Keskeytetty", "5 suoritusta", "96,2 %", "1 päivä sitten"],
     ],
   },
   deploy: {

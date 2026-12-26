@@ -68,7 +68,7 @@ class Agent {
     Agent(
       slug: 'lead-capture',
       name: 'Agente Acquisizione Contatti',
-      shortName: 'Acquisizione Contatti',
+      shortName: 'Agente Acquisizione Contatti',
       category: 'Marketing e vendite',
       description: 'Cattura ogni lead, arricchiscilo e avvisa le vendite in pochi secondi.',
       icon: Icons.mail_rounded,
@@ -87,7 +87,7 @@ class Agent {
     Agent(
       slug: 'support-agent',
       name: 'Agente Supporto Clienti',
-      shortName: 'Supporto Clienti',
+      shortName: 'Agente Supporto Clienti',
       category: 'Assistenza clienti',
       description: 'Rispondi a ogni ticket 24/7 e passa a te solo ciò che richiede una persona.',
       icon: Icons.headphones_rounded,
@@ -106,7 +106,7 @@ class Agent {
     Agent(
       slug: 'calendar-booking',
       name: 'Agente Prenotazioni',
-      shortName: 'Prenotazioni',
+      shortName: 'Agente Prenotazioni',
       category: 'Business e operazioni',
       description: 'Trova gli orari liberi, prenota le riunioni e invia gli inviti in automatico.',
       icon: Icons.calendar_month_rounded,
@@ -125,7 +125,7 @@ class Agent {
     Agent(
       slug: 'quote-agent',
       name: 'Agente Preventivi',
-      shortName: 'Preventivi',
+      shortName: 'Agente Preventivi',
       category: 'E-commerce e finanza',
       description: 'Raccoglie requisiti in chat, calcola subtotale, IVA e sconti e invia preventivi formali via email.',
       icon: Icons.receipt_long_rounded,
@@ -144,7 +144,7 @@ class Agent {
     Agent(
       slug: 'reviews-agent',
       name: 'Agente Recensioni e Reputazione',
-      shortName: 'Recensioni',
+      shortName: 'Agente Recensioni',
       category: 'Assistenza clienti',
       description: 'Legge le recensioni che incolli o carichi, ne capisce il tono e prepara risposte personalizzate ed empatiche.',
       icon: Icons.rate_review_rounded,
@@ -163,7 +163,7 @@ class Agent {
     Agent(
       slug: 'seo-agent',
       name: 'Agente Contenuti SEO',
-      shortName: 'Contenuti SEO',
+      shortName: 'Agente Contenuti SEO',
       category: 'Marketing e vendite',
       description: 'Scrivi articoli strutturati e orientati alle keyword che si posizionano davvero.',
       icon: Icons.search_rounded,
@@ -181,8 +181,8 @@ class Agent {
     ),
     Agent(
       slug: 'email-manager',
-      name: 'Gestione Email',
-      shortName: 'Gestione Email',
+      name: 'Agente Gestione Email',
+      shortName: 'Agente Gestione Email',
       category: 'Business e operazioni',
       description: 'Metti in ordine la casella, non perdere mai un impegno importante e ricevi un riepilogo quotidiano.',
       icon: Icons.mail_rounded,
@@ -201,7 +201,7 @@ class Agent {
     Agent(
       slug: 'copywriter',
       name: 'Agente Copywriter',
-      shortName: 'Copywriter',
+      shortName: 'Agente Copywriter',
       category: 'Design e contenuti',
       description: 'Scrivi copy che convertono su landing, annunci ed email.',
       icon: Icons.edit_note_rounded,
@@ -220,7 +220,7 @@ class Agent {
     Agent(
       slug: 'business-manager',
       name: 'Agente Gestione Aziendale',
-      shortName: 'Gestione Aziendale',
+      shortName: 'Agente Gestione Aziendale',
       category: 'Business e operazioni',
       description: 'Un COO in chat: report, pianificazione e supporto alle decisioni.',
       icon: Icons.bar_chart_rounded,
@@ -239,7 +239,7 @@ class Agent {
     Agent(
       slug: 'finance-manager',
       name: 'Agente Finanze',
-      shortName: 'Finanze',
+      shortName: 'Agente Finanze',
       category: 'E-commerce e finanza',
       description: 'Tieni sotto controllo fatture, spese e cash flow - senza il caos dei fogli di calcolo.',
       icon: Icons.receipt_long_rounded,
@@ -257,8 +257,8 @@ class Agent {
     ),
     Agent(
       slug: 'personal-assistant',
-      name: 'Assistente Personale AI',
-      shortName: 'Assistente Personale',
+      name: 'Agente Organizzazione Personale',
+      shortName: 'Agente Organizzazione Personale',
       category: 'Business e operazioni',
       description: 'Pianifica la giornata, svuota la lista attività e recupera ore ogni settimana.',
       icon: Icons.person_rounded,
@@ -277,7 +277,7 @@ class Agent {
     Agent(
       slug: 'hr-recruiter',
       name: 'Agente Selezione del Personale',
-      shortName: 'Selezione Personale',
+      shortName: 'Agente Selezione Personale',
       category: 'Business e operazioni',
       description: 'Automatizza la selezione del personale: screening CV, prequalifica candidati e organizzazione colloqui.',
       icon: Icons.groups_rounded,
@@ -296,7 +296,7 @@ class Agent {
     Agent(
       slug: 'social-media-agent',
       name: 'Agente Social Media',
-      shortName: 'Social Media',
+      shortName: 'Agente Social Media',
       category: 'Design e contenuti',
       description: 'Pianifica il calendario editoriale social, crea caption ingaggianti, suggerisce hashtag e analizza i trend.',
       icon: Icons.campaign_rounded,
@@ -315,7 +315,7 @@ class Agent {
     Agent(
       slug: 'inventory-logistics',
       name: 'Agente Magazzino e Logistica',
-      shortName: 'Magazzino',
+      shortName: 'Agente Magazzino',
       category: 'E-commerce e finanza',
       description: 'Monitora le scorte in magazzino, allerta sui prodotti sottoscorta e traccia le spedizioni dei fornitori.',
       icon: Icons.inventory_2_rounded,
@@ -333,8 +333,8 @@ class Agent {
     ),
     Agent(
       slug: 'order-shipping-manager',
-      name: 'Controllo Ordini e Spedizioni',
-      shortName: 'Ordini e Spedizioni',
+      name: 'Agente Ordini e Spedizioni',
+      shortName: 'Agente Ordini e Spedizioni',
       category: 'E-commerce e finanza',
       description: 'Segue ordini e spedizioni del tuo store, segnala i ritardi e prepara gli aggiornamenti di tracking per i clienti.',
       icon: Icons.local_shipping_rounded,
@@ -352,8 +352,8 @@ class Agent {
     ),
     Agent(
       slug: 'cart-recovery-agent',
-      name: 'Assistente Marketing e Recupero Carrelli',
-      shortName: 'Assistente Marketing',
+      name: 'Agente Marketing e Recupero Carrelli',
+      shortName: 'Agente Marketing',
       category: 'Marketing e vendite',
       description: 'Trova i checkout abbandonati del tuo store, crea codici sconto e link al carrello personali e invia le email di recupero dopo la tua approvazione.',
       icon: Icons.remove_shopping_cart_rounded,
@@ -374,7 +374,7 @@ class Agent {
     Agent(
       slug: 'network-marketing',
       name: 'Agente Network Marketing',
-      shortName: 'Network Marketing',
+      shortName: 'Agente Network Marketing',
       category: 'Marketing e vendite',
       description: 'Il tuo assistente per lista contatti, follow-up, presentazioni e team: più conversazioni vere, zero spam, tutto in regola.',
       icon: Icons.diversity_3_rounded,
@@ -394,7 +394,7 @@ class Agent {
     Agent(
       slug: 'webdev-agent',
       name: 'Agente Sviluppo Web',
-      shortName: 'Sviluppo Web',
+      shortName: 'Agente Sviluppo Web',
       category: 'Sviluppo',
       description: 'Esplora il tuo codice, pianifica, modifica i file e consegna le modifiche con una pull request su GitHub.',
       icon: Icons.code_rounded,
@@ -413,8 +413,8 @@ class Agent {
     ),
     Agent(
       slug: 'web-store-architect',
-      name: 'Architetto Web & Store',
-      shortName: 'Web Architect',
+      name: 'Agente Web & Store',
+      shortName: 'Agente Web & Store',
       category: 'Design e contenuti',
       description: 'Costruisce la tua landing page o il tuo store dal brief: layout moderno, testi scritti per i tuoi clienti, checkout e raccolta contatti già collegati.',
       icon: Icons.language_rounded,
@@ -474,7 +474,7 @@ class Agent {
     Agent(
       slug: 'invoice-agent',
       name: 'Agente Fatture',
-      shortName: 'Fatture',
+      shortName: 'Agente Fatture',
       category: 'E-commerce e finanza',
       description: 'Automatizza l\'intero ciclo fatture: generazione, estrazione dati, invio e solleciti.',
       icon: Icons.receipt_rounded,
@@ -494,7 +494,7 @@ class Agent {
     Agent(
       slug: 'analytics-agent',
       name: 'Agente Analisi Dati',
-      shortName: 'Analisi Dati',
+      shortName: 'Agente Analisi Dati',
       category: 'AI e dati',
       description: 'Trasforma i dati aziendali in decisioni: report KPI, anomalie e raccomandazioni in chiaro.',
       icon: Icons.analytics_rounded,
@@ -534,7 +534,7 @@ class Agent {
     Agent(
       slug: 'document-agent',
       name: 'Agente Documenti',
-      shortName: 'Documenti',
+      shortName: 'Agente Documenti',
       category: 'AI e dati',
       description: 'Capisce ogni documento: legge PDF, estrae dati, riassume e risponde alle domande.',
       icon: Icons.description_rounded,
@@ -554,7 +554,7 @@ class Agent {
     Agent(
       slug: 'research-agent',
       name: 'Agente Ricerche',
-      shortName: 'Ricerche',
+      shortName: 'Agente Ricerche',
       category: 'AI e dati',
       description: 'Ricerca qualsiasi cosa, in automatico: cerca, confronta e verifica con report citati.',
       icon: Icons.science_rounded,

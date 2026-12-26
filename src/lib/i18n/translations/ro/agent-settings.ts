@@ -6,6 +6,8 @@ const copy: AgentSettingsCopy = {
   scope:
     "Se aplică muncii automate: automatizări programate, „Rulează acum” și sarcini transferate între agenți. În chat, tu ceri acțiunea, așa că agentul o execută imediat.",
   notOwned: "Acest agent nu este încă activ în contul tău: setările se aplică după ce îl activezi.",
+  nameTitle: "Numele agentului",
+  nameHint: "Dă-i un nume ales de tine: îl vezi doar tu. Lasă gol pentru numele standard.",
   levelTitle: "Nivel de autonomie",
   levelHint: "Se referă la acțiunile cu efecte, cum ar fi trimiterea de e-mailuri sau modificarea magazinului. Citirea și analiza sunt mereu permise.",
   levels: {

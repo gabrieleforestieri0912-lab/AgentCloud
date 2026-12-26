@@ -84,6 +84,9 @@ export function resolveStripePriceId(slug: string, fallback: string): string {
   return process.env[envKey] || fallback;
 }
 
+/** Nomi dati dall'utente ai suoi agenti: slug → nome. */
+export type AgentNames = Record<string, string>;
+
 type AgentSeed = Omit<Agent, "priceCents" | "stripePriceId"> & {
   priceCents: number;
   stripePriceId: string;
@@ -126,7 +129,7 @@ const SEEDS: AgentSeed[] = [
   {
     slug: "lead-capture",
     name: "Lead Capture Agent",
-    shortName: "Lead Capture",
+    shortName: "Lead Capture Agent",
     category: "Marketing & Sales",
     industry: "Sales teams, consultants and agencies",
     icon: "mail",
@@ -188,7 +191,7 @@ const SEEDS: AgentSeed[] = [
   {
     slug: "calendar-booking",
     name: "Calendar Booking Agent",
-    shortName: "Calendar Booking",
+    shortName: "Booking Agent",
     category: "Business & Operations",
     industry: "Professional practices, clinics, consultants and salons",
     icon: "calendar",
@@ -281,7 +284,7 @@ const SEEDS: AgentSeed[] = [
   {
     slug: "seo-agent",
     name: "SEO Content Agent",
-    shortName: "SEO Content",
+    shortName: "SEO Content Agent",
     category: "Marketing & Sales",
     industry: "Marketing teams and content creators",
     icon: "search",
@@ -311,8 +314,8 @@ const SEEDS: AgentSeed[] = [
   },
   {
     slug: "email-manager",
-    name: "Email Manager",
-    shortName: "Email Manager",
+    name: "Email Management Agent",
+    shortName: "Email Management Agent",
     category: "Business & Operations",
     industry: "Executives, professionals and business owners",
     icon: "mail",
@@ -343,7 +346,7 @@ const SEEDS: AgentSeed[] = [
   {
     slug: "copywriter",
     name: "Copywriter Agent",
-    shortName: "Copywriter",
+    shortName: "Copywriter Agent",
     category: "Design & Content",
     industry: "Marketing teams, communication agencies and startups",
     icon: "pen-tool",
@@ -373,8 +376,8 @@ const SEEDS: AgentSeed[] = [
   },
   {
     slug: "business-manager",
-    name: "Business Manager Agent",
-    shortName: "Business Manager",
+    name: "Business Management Agent",
+    shortName: "Business Agent",
     category: "Business & Operations",
     industry: "Entrepreneurs, SMB owners and startup founders",
     icon: "bar-chart",
@@ -406,8 +409,8 @@ const SEEDS: AgentSeed[] = [
   // ─── Finance, assistant, HR, social, inventory ──────────────────────────────
   {
     slug: "finance-manager",
-    name: "Finance Manager Agent",
-    shortName: "Finance Manager",
+    name: "Finance Agent",
+    shortName: "Finance Agent",
     category: "E-commerce & Finance",
     industry: "SMBs, freelancers and store managers",
     icon: "file-text-dollar",
@@ -437,8 +440,8 @@ const SEEDS: AgentSeed[] = [
   },
   {
     slug: "personal-assistant",
-    name: "Personal Assistant Agent",
-    shortName: "Personal Assistant",
+    name: "Personal Organization Agent",
+    shortName: "Organization Agent",
     category: "Business & Operations",
     industry: "Professionals, consultants and entrepreneurs",
     icon: "calendar",
@@ -468,8 +471,8 @@ const SEEDS: AgentSeed[] = [
   },
   {
     slug: "hr-recruiter",
-    name: "HR & Recruiter Agent",
-    shortName: "HR Recruiter",
+    name: "HR & Recruiting Agent",
+    shortName: "HR Agent",
     category: "Business & Operations",
     industry: "Growing SMBs, agencies and HR teams",
     icon: "users",
@@ -500,7 +503,7 @@ const SEEDS: AgentSeed[] = [
   {
     slug: "social-media-agent",
     name: "Social Media Agent",
-    shortName: "Social Media",
+    shortName: "Social Media Agent",
     category: "Design & Content",
     industry: "Brands, shops, agencies and content creators",
     icon: "palette",
@@ -561,8 +564,8 @@ const SEEDS: AgentSeed[] = [
   },
   {
     slug: "order-shipping-manager",
-    name: "Order & Shipping Manager",
-    shortName: "Order & Shipping",
+    name: "Order & Shipping Agent",
+    shortName: "Order & Shipping Agent",
     category: "E-commerce & Finance",
     industry: "Online stores, e-commerce brands and marketplaces",
     icon: "package",
@@ -592,8 +595,8 @@ const SEEDS: AgentSeed[] = [
   },
   {
     slug: "cart-recovery-agent",
-    name: "Cart Recovery & Marketing Assistant",
-    shortName: "Marketing Assistant",
+    name: "Marketing & Cart Recovery Agent",
+    shortName: "Marketing Agent",
     category: "Marketing & Sales",
     industry: "E-commerce brands, DTC stores and online retailers",
     icon: "shopping-cart",
@@ -624,7 +627,7 @@ const SEEDS: AgentSeed[] = [
   {
     slug: "network-marketing",
     name: "Network Marketing Agent",
-    shortName: "Network Marketing",
+    shortName: "Network Marketing Agent",
     category: "Marketing & Sales",
     industry: "Direct sellers, network marketers and team leaders",
     icon: "users",
@@ -658,8 +661,8 @@ const SEEDS: AgentSeed[] = [
   // "Prossimamente" del marketplace con card e pagina di anteprima complete.
   {
     slug: "webdev-agent",
-    name: "WebDev Code Agent",
-    shortName: "WebDev",
+    name: "Web Development Agent",
+    shortName: "WebDev Agent",
     category: "Development",
     industry: "Solo founders, indie makers and small teams without dedicated developers",
     icon: "code",
@@ -689,8 +692,8 @@ const SEEDS: AgentSeed[] = [
   },
   {
     slug: "web-store-architect",
-    name: "Web & Store Architect",
-    shortName: "Web Architect",
+    name: "Web & Store Agent",
+    shortName: "Web & Store Agent",
     category: "Design & Content",
     industry: "Brands, shops and service businesses that need a site that sells",
     icon: "globe",
@@ -986,19 +989,26 @@ export function getAgentBySlug(slug: string) {
  * given locale. English (the canonical catalog) is returned unchanged;
  * localized overlays come from `./i18n/agentCatalog.{it,es,de,fr}`.
  * The badge stays canonical (it drives the badge colour) and is paired with
- * a localized `badgeLabel` for display.
+ * a localized `badgeLabel` for display. `names` (private to the user) wins
+ * over the catalog name: never pass it on public pages.
  */
-export function localizeAgent(agent: Agent, locale: import("./i18n/constants").Locale): Agent {
+export function localizeAgent(
+  agent: Agent,
+  locale: import("./i18n/constants").Locale,
+  names?: AgentNames,
+): Agent {
+  const custom = names?.[agent.slug];
   const localized = getAgentLocalization(agent.slug, locale);
   const base = {
     ...agent,
     badgeLabel: localizeBadge(agent.badge, locale),
+    ...(custom && { name: custom, shortName: custom }),
   };
   if (!localized) return base;
   return {
     ...base,
-    name: localized.name,
-    shortName: localized.shortName,
+    name: custom ?? localized.name,
+    shortName: custom ?? localized.shortName,
     category: localized.category as AgentCategory,
     industry: localized.industry,
     setupTime: localizeSetupTime(agent.setupTime, locale),

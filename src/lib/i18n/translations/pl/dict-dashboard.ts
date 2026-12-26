@@ -39,10 +39,10 @@ const part: DeepPartial<Dictionary> = {
     ],
     agents: [
       ["Shopify Agent", "Aktywny", "42 uruchomienia", "98,5%", "2 min temu"],
-      ["Email Manager", "Aktywny", "18 uruchomień", "99,1%", "1 godz. temu"],
-      ["Lead Capture", "Aktywny", "27 uruchomień", "97,8%", "3 godz. temu"],
+      ["Email Management Agent", "Aktywny", "18 uruchomień", "99,1%", "1 godz. temu"],
+      ["Lead Capture Agent", "Aktywny", "27 uruchomień", "97,8%", "3 godz. temu"],
       ["Support Agent", "Aktywny", "12 uruchomień", "98,9%", "5 godz. temu"],
-      ["Copywriter", "Wstrzymany", "5 uruchomień", "96,2%", "1 dzień temu"],
+      ["Copywriter Agent", "Wstrzymany", "5 uruchomień", "96,2%", "1 dzień temu"],
     ],
   },
   deploy: {

@@ -14,7 +14,7 @@ const copy: CostsCopy = {
   runs: "Запуски",
   tokens: "Токены",
   credits: "Кредиты",
-  generalAssistant: "Личный ассистент",
+  generalAssistant: "Cloudy",
   recentTitle: "Последние запуски",
   date: "Дата",
   trigger: "Источник",

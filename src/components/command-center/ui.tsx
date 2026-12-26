@@ -1,7 +1,7 @@
 "use client";
 
 import { AGENTS, localizeAgent } from "@/lib/agents";
-import AgentIcon from "@/components/AgentIcon";
+import AgentFace from "@/components/AgentFace";
 import BrandIcon from "@/components/BrandIcon";
 import { BRANDS } from "@/lib/brands";
 import type { Locale } from "@/lib/i18n/constants";
@@ -62,7 +62,7 @@ export function AgentAvatar({ slug, size = 28 }: { slug: string; size?: number }
       style={{ width: size, height: size, background: tint }}
       aria-hidden
     >
-      {a && <AgentIcon icon={a.icon} size={Math.round(size * 0.55)} />}
+      {a && <AgentFace icon={a.icon} badge={size >= 24} className="" />}
     </span>
   );
 }

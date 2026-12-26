@@ -14,7 +14,7 @@ const copy: CostsCopy = {
   runs: "Suoritukset",
   tokens: "Tokenit",
   credits: "Krediitit",
-  generalAssistant: "Yleinen avustaja",
+  generalAssistant: "Cloudy",
   recentTitle: "Viimeisimmät suoritukset",
   date: "Päivämäärä",
   trigger: "Lähde",

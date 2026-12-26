@@ -14,11 +14,12 @@ import type { ReactNode } from "react";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, Check, Gauge, Send, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles } from "lucide-react";
+import { Bell, Check, Gauge, Pencil, Send, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
 import {
+  AGENT_NAME_MAX_LENGTH,
   AGENT_SETTINGS_LIMITS,
   type ActionGroupId,
   type AgentSettings,
@@ -59,6 +60,7 @@ export default function AgentSettingsPanel({
   const [data, setData] = useState<Loaded | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [draft, setDraft] = useState<AgentSettings | null>(null);
+  const [savedName, setSavedName] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [sms, setSms] = useState<SmsState | null>(null);
@@ -71,6 +73,7 @@ export default function AgentSettingsPanel({
       const json = (await res.json()) as Loaded;
       setData(json);
       setDraft(json.settings);
+      setSavedName(json.settings.customName);
     } catch {
       setLoadFailed(true);
     }
@@ -147,6 +150,7 @@ export default function AgentSettingsPanel({
       if (!res.ok) throw new Error(String(res.status));
       const json = (await res.json()) as { settings: AgentSettings };
       setDraft(json.settings);
+      setSavedName(json.settings.customName);
       setStatus({ kind: "ok", text: copy.saved });
     } catch {
       setStatus({ kind: "error", text: copy.error });
@@ -168,7 +172,7 @@ export default function AgentSettingsPanel({
             <SlidersHorizontal size={20} className="text-brand-400" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t(copy.title, { name: agentName })}</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t(copy.title, { name: savedName || agentName })}</h1>
             <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{copy.subtitle}</p>
           </div>
         </div>
@@ -197,6 +201,37 @@ export default function AgentSettingsPanel({
 
       {data && draft && (
         <div className="space-y-5">
+          <section className={card}>
+            <label htmlFor="agent-name" className={sectionTitle}>
+              <Pencil size={16} className="text-brand-400" /> {copy.nameTitle}
+            </label>
+            <p id="agent-name-hint" className={hint}>{copy.nameHint}</p>
+            <form
+              className="mt-4 flex gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void saveSettings();
+              }}
+            >
+              <input
+                id="agent-name"
+                aria-describedby="agent-name-hint"
+                maxLength={AGENT_NAME_MAX_LENGTH}
+                placeholder={agentName}
+                value={draft.customName}
+                onChange={(e) => setDraft({ ...draft, customName: e.target.value })}
+                className="min-w-0 flex-1 rounded-xl border border-line surface-sunken px-3 py-2 text-base text-[var(--ink)] outline-none focus:border-brand-500 sm:text-sm"
+              />
+              <button
+                type="submit"
+                disabled={busy !== null}
+                className="shrink-0 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-brand-400 disabled:opacity-50"
+              >
+                {busy === "settings" ? copy.saving : copy.save}
+              </button>
+            </form>
+          </section>
+
           <section className={card} aria-labelledby="autonomy-title">
             <h2 id="autonomy-title" className={sectionTitle}>
               <ShieldCheck size={16} className="text-brand-400" /> {copy.levelTitle}

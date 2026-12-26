@@ -2914,3 +2914,36 @@ html[data-desktop-app] .auth-shell-logo {
   justify-content: center;
   padding-top: 2.5rem;
 }
+
+/* ── Mascotte: Cloudy e i volti degli agenti ── */
+@keyframes mascot-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes cloudy-float {
+  0%, 100% { transform: translateY(1.5px); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes cloudy-busy {
+  0%, 100% { transform: translateY(3px) scale(1.05, 0.93); }
+  50% { transform: translateY(-5px) scale(0.97, 1.04) rotate(-3deg); }
+}
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink 5s ease-in-out infinite;
+}
+.cloudy { overflow: visible; }
+.cloudy-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cloudy-float 4s ease-in-out infinite;
+}
+.cloudy--busy .cloudy-body { animation: cloudy-busy 0.9s ease-in-out infinite; }
+
+/* Il bollino col mestiere sta dentro il riquadro colorato, dove il tema chiaro
+   forza il testo bianco: qui il fondo è chiaro e l'icona deve leggersi. */
+html .mascot-badge.mascot-badge.mascot-badge,
+html .mascot-badge.mascot-badge.mascot-badge svg {
+  color: var(--txt) !important;
+}

@@ -30,7 +30,8 @@ import {
  Contact,
 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import { AGENTS, localizeAgent } from "@/lib/agents";
+import { useAgentNames } from "@/hooks/useAgentNames";
+import { AGENTS, localizeAgent, type AgentNames } from "@/lib/agents";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { AgentNotificationKind } from "@/lib/agents/notifications";
 import PendingApprovals from "./PendingApprovals";
@@ -79,10 +80,10 @@ function timeAgo(iso: string, dict: Dictionary): string {
  return t(dict.notifications.daysAgo, { n: Math.floor(hours / 24) });
 }
 
-function agentDisplayName(slug: string, locale: Locale): string {
+function agentDisplayName(slug: string, locale: Locale, names: AgentNames): string {
  const agent = AGENTS.find((a) => a.slug === slug);
- if (!agent) return slug === "assistant" ? "AgentCloud" : slug;
- return localizeAgent(agent, locale).name;
+ if (!agent) return slug === "assistant" ? "Cloudy" : slug;
+ return localizeAgent(agent, locale, names).name;
 }
 
 function t(template: string, values: Record<string, string | number>): string {
@@ -93,6 +94,7 @@ function t(template: string, values: Record<string, string | number>): string {
 
 export default function NotificationBell({ className }: { className?: string } = {}) {
  const { locale, dict } = useLanguage();
+ const agentNames = useAgentNames();
  const [agentItems, setAgentItems] = useState<AgentNotification[]>([]);
  const [subItems, setSubItems] = useState<SubscriptionNotification[]>([]);
  const [open, setOpen] = useState(false);
@@ -302,9 +304,9 @@ export default function NotificationBell({ className }: { className?: string } =
 
  function actionMessage(n: AgentNotification): string {
  const template = dict.notifications.agentActions[n.kind];
- if (!template) return agentDisplayName(n.agentSlug, locale);
+ if (!template) return agentDisplayName(n.agentSlug, locale, agentNames);
  return t(template, {
- agent: agentDisplayName(n.agentSlug, locale),
+ agent: agentDisplayName(n.agentSlug, locale, agentNames),
  ...actionParams(n),
  });
  }
