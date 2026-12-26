@@ -2,6 +2,46 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-26-agents-on-github-and-shared-memory",
+    date: "December 26, 2026",
+    isoDate: "2026-12-26",
+    title: "Agents That Work on GitHub, Remember You and Talk Across Chats",
+    summary:
+      "Your agents can now take a code change from branch to pull request, remember what you tell them, and share information between chats.",
+    tags: ["New", "Improved", "Fixed"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Agents create branches, commit, open and review pull requests, and can fix failing tests even while AgentCloud is closed.",
+        tag: "New",
+      },
+      {
+        text: "Agents can read and message your other chats.",
+        tag: "New",
+      },
+      {
+        text: "Tell an agent once: it remembers your instructions across all agents, and sets up connections, skills and scheduled tasks from a message.",
+        tag: "New",
+      },
+      {
+        text: "Let the assistant work on your own server, approving each command.",
+        tag: "New",
+      },
+      {
+        text: "Editable whiteboards, plus Word and Excel downloads for documents and sheets.",
+        tag: "New",
+      },
+      {
+        text: "Follow the live plan, write while an agent is working, and see time and tokens for each reply. Adjustable sounds tell you when it's done.",
+        tag: "Improved",
+      },
+      {
+        text: "Scheduled tasks and inbox checks now run on time.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-12-24-video-editing-and-desktop-0-6",
     date: "December 24, 2026",
     isoDate: "2026-12-24",
