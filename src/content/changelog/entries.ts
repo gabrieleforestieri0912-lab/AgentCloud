@@ -2,6 +2,46 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-27-usage-page-and-support-agent",
+    date: "December 27, 2026",
+    isoDate: "2026-12-27",
+    title: "See Your Plan Limits, and a Support Agent That Knows Your Business",
+    summary:
+      "Check how many credits you have left at any time, and let the Support Agent answer customers from your own documents.",
+    tags: ["New", "Improved", "Fixed"],
+    showPopup: false,
+    changes: [
+      {
+        text: "See what's left of your credits for the next 5 hours, the week and the month, next to what each plan includes.",
+        tag: "New",
+      },
+      {
+        text: "Upload your policies, price lists and FAQs: agents use them to answer, in chat and when they work on their own.",
+        tag: "New",
+      },
+      {
+        text: "Let the Support Agent reply to customer emails on its own. It's off until you turn it on.",
+        tag: "New",
+      },
+      {
+        text: "Customer replies waiting for approval are sorted by urgency, and you get an alert when a customer needs you.",
+        tag: "Improved",
+      },
+      {
+        text: "A ready-made daily automation prepares emails to win back abandoned carts.",
+        tag: "New",
+      },
+      {
+        text: "Connected more than one Shopify store? Choose which one your agents work on.",
+        tag: "New",
+      },
+      {
+        text: "Monthly usage now counts every run on very active accounts.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-12-26-agents-on-github-and-shared-memory",
     date: "December 26, 2026",
     isoDate: "2026-12-26",
