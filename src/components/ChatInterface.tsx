@@ -166,13 +166,17 @@ import {
  hasAutoTitle,
  type LocalConversation,
  type LocalMessage,
+  withTurnStats,
+  type MessageStats,
 } from "./chat/chat-model";
+import { browserTimezone } from "@/lib/agents/schedule-draft";
 import ShareConversationModal from "./chat/ShareConversationModal";
 import PersonalizationView from "./chat/PersonalizationView";
 import AllChatsView from "./chat/AllChatsView";
 import ArtifactsView from "./chat/ArtifactsView";
 import ProjectsView from "./chat/ProjectsView";
 import ChatSidebar from "./chat/ChatSidebar";
+import LiveSeconds from "./chat/LiveSeconds";
 import MessageList from "./chat/MessageList";
 import ChatComposer from "./chat/ChatComposer";
 import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
@@ -288,6 +292,8 @@ export default function ChatInterface({
  // generazione non disabilita l'input di un'altra chat, l'indicatore resta
  // nella chat giusta e la risposta non finisce nella chat sbagliata.
  const [streamingConvs, setStreamingConvs] = useState<string[]>([]);
+ // Quando è partita la risposta in corso di ogni conversazione (secondi in diretta).
+ const [turnStarts, setTurnStarts] = useState<Record<string, number>>({});
  // True da quando la risposta della conv attiva ha iniziato lo streaming (la
  // bolla cresce parola per parola). L'indicatore a tre puntini appare solo
  // prima dell'arrivo della prima parola.
@@ -868,6 +874,8 @@ export default function ChatInterface({
  token: string;
  agentName?: string;
  toolInput?: Record<string, unknown>;
+ detail?: string;
+ preview?: string;
  } | null>(null);
  // File attualmente aperto nel pannello di anteprima (slug del blocco
  // <agentcloud_file>). Nullo = pannello chiuso.
@@ -3104,8 +3112,12 @@ export default function ChatInterface({
  : null;
  if (!userMsg) userMsg = appendUserMessage(text, convId, pending);
 
+ function startTurn() {
  streamingRef.current.add(convId);
+ setTurnStarts((prev) => ({ ...prev, [convId]: Date.now() }));
  setStreamingConvs((prev) => (prev.includes(convId) ? prev : [...prev, convId]));
+ }
+ startTurn();
  setPartialConvs((prev) => prev.filter((id) => id !== convId));
 
  // Aggiorna un singolo messaggio dell'assistente man mano che lo stream
@@ -3256,6 +3268,10 @@ export default function ChatInterface({
  // Il piano mostrato in questo turno: torna al server quando la run riprende
  // dopo una pausa, perché lì la richiesta riparte da capo.
  let turnPlan: PlanItem[] = [];
+ // Tempo e token della risposta, sommati fra le pause: li mostra l'ultima
+ // bolla del turno (con più agenti, una somma per agente).
+ let turnStats: MessageStats = { ms: 0, input: 0, output: 0 };
+ let turnFirstBubble = 0;
 
  /** L'agente ha preso in carico questi messaggi: fanno parte della richiesta. */
  const mergeQueued = (ids: string[]) => {
@@ -3285,6 +3301,12 @@ export default function ChatInterface({
  // reader senza toccare le altre conversazioni e senza bolla di errore.
  const controller = new AbortController();
  abortControllers.current.set(convId, controller);
+ const segmentStartedAt = Date.now();
+ let segmentUsage = { input: 0, output: 0 };
+ if (!body.approval) {
+ turnStats = { ms: 0, input: 0, output: 0 };
+ turnFirstBubble = convStreamingIds.length;
+ }
  // Richiesta di operazioni sulla cartella del computer (evento `client_tool`).
  let clientToolRequest: ClientToolRequest | null = null;
  let clientToolMessageId = "";
@@ -3457,7 +3479,9 @@ export default function ChatInterface({
  const evt = json as unknown as { toolName?: string; toolInput?: unknown };
  if (typeof evt.toolName === "string") {
  ensureAssistant();
- scheduleText();
+ // La bolla deve esistere prima del passo (il testo è a frame):
+ // altrimenti il primo strumento di una risposta va perso.
+ patchAssistant(assistantId, prefix + localText, false, agent);
  const step = createToolStep(evt.toolName, evt.toolInput, locale);
  convActivityProduced = true;
  patchSteps(assistantId, (steps) => [...steps, step]);
@@ -3500,6 +3524,12 @@ export default function ChatInterface({
  patchAssistant(assistantId, prefix + localText, false, agent);
  clientToolMessageId = assistantId;
  }
+ }
+ // Token di questa richiesta (nella chat generica arrivano con `done`).
+ const usage = json.type === "usage" ? json : json.type === "done" ? (json as { usage?: unknown }).usage : null;
+ if (usage) {
+ const { input, output } = usage as { input?: unknown; output?: unknown };
+ segmentUsage = { input: Number(input) || 0, output: Number(output) || 0 };
  }
  if (json.type === "steer_merged") {
  const ids = (json as { ids?: unknown }).ids;
@@ -3547,15 +3577,21 @@ export default function ChatInterface({
  }
  }
  if (json.type === "tool_confirm") {
- const evt = json as unknown as { toolName?: string; token?: string; toolInput?: unknown };
+ const evt = json as unknown as { toolName?: string; token?: string; toolInput?: unknown; detail?: string; preview?: string };
  if (typeof evt.token === "string") {
  // Il server ha messo in pausa la run: salviamo come riprenderla
  // e mostriamo la conferma. Non è un errore, quindi lo stream
  // può chiudersi senza bolla rossa.
  convActivityProduced = true;
  const resumeBody = { ...body, ...(body.plan ? { plan: turnPlan } : {}), approval: { token: evt.token } };
- resumeRef.current = (token: string) =>
- streamOne(url, { ...resumeBody, approval: { token } }, agent);
+ resumeRef.current = async (token: string) => {
+ startTurn();
+ try {
+ await streamOne(url, { ...resumeBody, approval: { token } }, agent);
+ } finally {
+ void endTurn();
+ }
+ };
  setPendingApproval({
  convId,
  toolName: String(evt.toolName ?? "tool"),
@@ -3565,6 +3601,8 @@ export default function ChatInterface({
  evt.toolInput && typeof evt.toolInput === "object"
  ? (evt.toolInput as Record<string, unknown>)
  : undefined,
+ detail: evt.detail,
+ preview: evt.preview,
  });
  }
  }
@@ -3663,6 +3701,18 @@ export default function ChatInterface({
  if (!localText.trim() && !convActivityProduced) throw new Error("Empty response");
  } finally {
  abortControllers.current.delete(convId);
+ turnStats = {
+ ms: turnStats.ms + Date.now() - segmentStartedAt,
+ input: turnStats.input + segmentUsage.input,
+ output: turnStats.output + segmentUsage.output,
+ };
+ const stats = turnStats;
+ const bubbles = convStreamingIds.slice(turnFirstBubble);
+ if (bubbles.length > 0) {
+ setConversations((prev) =>
+ prev.map((c) => (c.id === convId ? { ...c, messages: withTurnStats(c.messages, bubbles, stats) } : c)),
+ );
+ }
  }
 
  // La run aspetta le operazioni sulla cartella del computer: il desktop
@@ -3704,6 +3754,7 @@ export default function ChatInterface({
  // Non ereditano la cronologia né il suo riepilogo: vedono solo il compito.
  const baseBody: Record<string, unknown> = { ...body };
  for (const key of ["messages", "approval", "clientToolResults", "contextSummary", "sandbox"]) delete baseBody[key];
+ const toolsStartedAt = Date.now();
  const results = await runClientTools(pendingClientTools.uses, {
  ...tools,
  subagents: subagentExecutor({
@@ -3720,6 +3771,7 @@ export default function ChatInterface({
  shouldStop: mainStopped,
  });
  markSteps("running", "completed");
+ turnStats = { ...turnStats, ms: turnStats.ms + Date.now() - toolsStartedAt };
  if (stopRequested.current.has(convId)) return;
  await streamOne(
  url,
@@ -3774,6 +3826,7 @@ export default function ChatInterface({
  reasoningEffort,
  askUser: true,
  plan: [],
+ timezone: browserTimezone(),
  runId,
  },
  sendIsEphemeral,
@@ -3801,6 +3854,7 @@ export default function ChatInterface({
  askUser: true,
  subagents: isAuthenticated,
  plan: [],
+ timezone: browserTimezone(),
  runId,
  },
  sendIsEphemeral,
@@ -3859,10 +3913,6 @@ export default function ChatInterface({
  }
  }
 
- // Fine generazione: i messaggi non crescono più, quindi i puntini lasciano
- // il posto all'avatar dell'agente.
- for (const id of convStreamingIds) clearStreamingMsg(id);
-
  // I file prodotti dal modello diventano parte del messaggio: senza questo
  // le versioni precedenti si perderebbero al reload (nel `content` resta
  // solo l'ultima versione del blocco).
@@ -3885,6 +3935,12 @@ export default function ChatInterface({
  );
  }
 
+ await endTurn();
+
+ /** Fine di una risposta, anche ripresa dopo una conferma. */
+ async function endTurn() {
+ // I messaggi non crescono più: i puntini lasciano il posto all'avatar.
+ for (const id of convStreamingIds) clearStreamingMsg(id);
  delete runsRef.current[convId];
  streamingRef.current.delete(convId);
  stopRequested.current.delete(convId);
@@ -3906,6 +3962,7 @@ export default function ChatInterface({
  }
  // Risposta completata: ricarica il budget giornaliero mostrato sopra l'input.
  setLimitTick((n) => n + 1);
+ }
  }
 
  // Aggiorna l'input. Svuotare il campo cancella la bozza (così il testo
@@ -4424,6 +4481,7 @@ export default function ChatInterface({
  {sidebarView === "personalization" && (
 <PersonalizationView
   dict={dict}
+  memoryCopy={isAuthenticated ? toolsCopy.memory : null}
  />
 )}
 
@@ -4617,6 +4675,8 @@ export default function ChatInterface({
  planCopy={toolsCopy.plan}
  queueCopy={toolsCopy.queue}
  queuedMsgs={queuedMsgs}
+ statsCopy={toolsCopy.stats}
+ liveSince={(activeId && turnStarts[activeId]) || null}
  answerQuestions={answerQuestions}
  />
 )}
@@ -4632,6 +4692,11 @@ export default function ChatInterface({
  <TypingDots size="sm" />
  <div className="max-w-[85%] pt-1">
  <AgentThinkingIndicator phrases={activeThinkingPhrases} />
+ {activeId && turnStarts[activeId] && (
+ <p className="mt-1 text-[10px] text-[var(--ink-faint)]">
+ <LiveSeconds since={turnStarts[activeId]} />
+ </p>
+ )}
  </div>
  </div>
  )}
@@ -4751,13 +4816,13 @@ export default function ChatInterface({
  ? {
  toolName: pendingApproval.toolName,
  agentName: pendingApproval.agentName,
- detail: summarizeToolInput(pendingApproval.toolInput),
+ detail: pendingApproval.detail ?? summarizeToolInput(pendingApproval.toolInput),
  preview:
- typeof pendingApproval.toolInput?.message === "string"
+ pendingApproval.preview ?? (typeof pendingApproval.toolInput?.message === "string"
  ? pendingApproval.toolInput.message
  : typeof pendingApproval.toolInput?.body === "string"
  ? pendingApproval.toolInput.body
- : undefined,
+ : undefined),
  command:
  pendingApproval.toolName === "vps_exec" ? String(pendingApproval.toolInput?.command ?? "") : undefined,
  onApprove: () => void approvePending(),

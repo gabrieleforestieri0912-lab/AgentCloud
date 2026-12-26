@@ -28,6 +28,14 @@ const copy: CostsCopy = {
   none: "Ei suorituksia tässä kuussa.",
   limitsHint: "Voit rajata agentin kulutusta määrittämällä suorituskohtaisen budjetin agentin asetuksissa.",
   open: "Avaa",
+  summaryTitle: "Aika ja tokenit",
+  summaryHint: "Kuluva kuukausi. Aika mitataan uusista vastauksista alkaen: aiemmat lasketaan vain tokeneihin.",
+  messages: "Chat-viestit",
+  avgTime: "Keskimääräinen aika",
+  avgTokens: "Tokeneita viestiä kohti keskimäärin",
+  workTime: "Työaika",
+  duration: "Kesto",
+  background: "Taustalla toimivat agentit",
 };
 
 export default copy;

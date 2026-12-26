@@ -23,6 +23,14 @@ const copy: CostsCopy = {
   none: "Nicio rulare luna aceasta.",
   limitsHint: "Ca să limitezi cheltuielile unui agent, stabilește-i bugetul per rulare în setările agentului.",
   open: "Deschide",
+  summaryTitle: "Timp și tokenuri",
+  summaryHint: "Luna curentă. Timpul se măsoară începând cu răspunsurile noi: cele anterioare contează doar la tokenuri.",
+  messages: "Mesaje în chat",
+  avgTime: "Timp mediu",
+  avgTokens: "Tokenuri medii per mesaj",
+  workTime: "Timp de lucru",
+  duration: "Durată",
+  background: "Agenți în fundal",
 };
 
 export default copy;

@@ -36,6 +36,14 @@ export type CostsCopy = {
   none: string;
   limitsHint: string;
   open: string;
+  summaryTitle: string;
+  summaryHint: string;
+  messages: string;
+  avgTime: string;
+  avgTokens: string;
+  workTime: string;
+  duration: string;
+  background: string;
 };
 
 const it: CostsCopy = {
@@ -61,6 +69,14 @@ const it: CostsCopy = {
   none: "Nessuna esecuzione questo mese.",
   limitsHint: "Per limitare la spesa di un agente imposta il budget per esecuzione nelle sue impostazioni.",
   open: "Apri",
+  summaryTitle: "Tempi e token",
+  summaryHint: "Mese in corso. I tempi si misurano dalle nuove risposte in poi: quelle precedenti contano solo per i token.",
+  messages: "Messaggi in chat",
+  avgTime: "Tempo medio",
+  avgTokens: "Token medi per messaggio",
+  workTime: "Tempo di lavoro",
+  duration: "Durata",
+  background: "Agenti in background",
 };
 
 const en: CostsCopy = {
@@ -86,6 +102,14 @@ const en: CostsCopy = {
   none: "No runs this month.",
   limitsHint: "To cap an agent's spending, set its budget per run in the agent's settings.",
   open: "Open",
+  summaryTitle: "Time and tokens",
+  summaryHint: "Current month. Time is measured from new replies onward: earlier ones only count toward tokens.",
+  messages: "Chat messages",
+  avgTime: "Average time",
+  avgTokens: "Average tokens per message",
+  workTime: "Working time",
+  duration: "Duration",
+  background: "Background agents",
 };
 
 const es: CostsCopy = {
@@ -111,6 +135,14 @@ const es: CostsCopy = {
   none: "Ninguna ejecución este mes.",
   limitsHint: "Para limitar el gasto de un agente, fija su presupuesto por ejecución en sus ajustes.",
   open: "Abrir",
+  summaryTitle: "Tiempo y tokens",
+  summaryHint: "Mes en curso. El tiempo se mide a partir de las respuestas nuevas: las anteriores solo cuentan para los tokens.",
+  messages: "Mensajes en el chat",
+  avgTime: "Tiempo medio",
+  avgTokens: "Tokens medios por mensaje",
+  workTime: "Tiempo de trabajo",
+  duration: "Duración",
+  background: "Agentes en segundo plano",
 };
 
 const de: CostsCopy = {
@@ -136,6 +168,14 @@ const de: CostsCopy = {
   none: "Diesen Monat keine Ausführungen.",
   limitsHint: "Um die Ausgaben eines Agenten zu begrenzen, lege in seinen Einstellungen das Budget pro Ausführung fest.",
   open: "Öffnen",
+  summaryTitle: "Zeit und Token",
+  summaryHint: "Laufender Monat. Die Zeit wird ab neuen Antworten gemessen: frühere zählen nur bei den Token.",
+  messages: "Chat-Nachrichten",
+  avgTime: "Durchschnittliche Zeit",
+  avgTokens: "Durchschnittliche Token pro Nachricht",
+  workTime: "Arbeitszeit",
+  duration: "Dauer",
+  background: "Agenten im Hintergrund",
 };
 
 const fr: CostsCopy = {
@@ -161,6 +201,14 @@ const fr: CostsCopy = {
   none: "Aucune exécution ce mois-ci.",
   limitsHint: "Pour plafonner les dépenses d'un agent, fixez son budget par exécution dans ses réglages.",
   open: "Ouvrir",
+  summaryTitle: "Temps et tokens",
+  summaryHint: "Mois en cours. Le temps est mesuré à partir des nouvelles réponses : les précédentes ne comptent que pour les tokens.",
+  messages: "Messages du chat",
+  avgTime: "Temps moyen",
+  avgTokens: "Tokens moyens par message",
+  workTime: "Temps de travail",
+  duration: "Durée",
+  background: "Agents en arrière-plan",
 };
 
 const COPY: Record<string, CostsCopy> = {

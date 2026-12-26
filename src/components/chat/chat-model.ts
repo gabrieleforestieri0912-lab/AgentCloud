@@ -57,7 +57,12 @@ export type LocalMessage = {
  questionAnswers?: string[][];
  // Piano dell'agente (strumento `update_plan`), com'era all'ultimo aggiornamento.
  plan?: PlanItem[];
+ // Durata e token della risposta, sull'ultima bolla del turno.
+ stats?: MessageStats;
 };
+
+/** Millisecondi di lavoro (senza l'attesa delle conferme) e token letti/scritti. */
+export type MessageStats = { ms: number; input: number; output: number };
 
 export type LocalConversation = {
  id: string;
@@ -97,6 +102,15 @@ export function lastAgentSlugFor(conv: LocalConversation): string | undefined {
  if (slug) return slug;
  }
  return conv.agentSlugs?.[0];
+}
+
+/** I totali del turno stanno solo sull'ultima delle sue bolle (`ids`, in ordine). */
+export function withTurnStats(messages: LocalMessage[], ids: string[], stats: MessageStats): LocalMessage[] {
+ const last = ids[ids.length - 1];
+ return messages.map((m) => {
+ if (m.id === last) return { ...m, stats };
+ return m.stats && ids.includes(m.id) ? { ...m, stats: undefined } : m;
+ });
 }
 
 export function formatTime(dateStr: string) {

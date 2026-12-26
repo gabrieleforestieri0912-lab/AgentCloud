@@ -8,13 +8,18 @@ Plug,
 Sparkles
 } from "lucide-react";
 import Link from "next/link";
+import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
+import MemoryPanel from "./MemoryPanel";
 
 export type PersonalizationViewProps = {
  dict: Dictionary;
+ /** Testi della memoria; `null` per gli ospiti, che non ne hanno una. */
+ memoryCopy: ChatToolsCopy["memory"] | null;
 };
 
 export default function PersonalizationView({
  dict,
+ memoryCopy,
 }: PersonalizationViewProps) {
  return (
  <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-14 pb-6">
@@ -44,6 +49,7 @@ export default function PersonalizationView({
  </Link>
  ))}
  </div>
+ {memoryCopy && <MemoryPanel copy={memoryCopy} />}
  </div>
  </div>
  );

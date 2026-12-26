@@ -325,6 +325,21 @@ const copy: ChatToolsCopy = {
     progress: "{done} z {total}",
     done: "hotovo",
   },
+  stats: {
+    tokens: "{n} tokenov",
+    detail: "Prečítané tokeny: {input} · napísané: {output}",
+  },
+  memory: {
+    title: "Pamäť",
+    hint: "Pokyny pre agentov zostávajú tu a platia pre všetkých. Keď nejaký napíšeš v čete, agent ho rozpozná a sám uloží.",
+    placeholder: "Napíš pokyn, napríklad: odpovedaj vždy stručne",
+    add: "Pridať",
+    empty: "Zatiaľ žiadne uložené pokyny.",
+    remove: "Odstrániť",
+    error: "Nepodarilo sa. Skús to znova.",
+    secret: "Heslá, kľúče a čísla kariet sa do pamäte neukladajú.",
+    full: "Pamäť je plná: odstráň pokyn, aby si mohol pridať ďalší.",
+  },
   queue: {
     waiting: "V poradí: odošle sa po dokončení tejto odpovede",
     merging: "Pridáva sa k prebiehajúcej požiadavke",

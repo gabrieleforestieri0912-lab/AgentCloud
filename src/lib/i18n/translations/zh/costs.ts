@@ -23,6 +23,14 @@ const copy: CostsCopy = {
   none: "本月没有运行。",
   limitsHint: "要限制某个智能体的支出，请在该智能体的设置中设定每次运行的预算。",
   open: "打开",
+  summaryTitle: "时间与 token",
+  summaryHint: "本月数据。时间从新的回复开始统计：之前的回复只计入 token。",
+  messages: "聊天消息",
+  avgTime: "平均时间",
+  avgTokens: "每条消息平均 token",
+  workTime: "工作时间",
+  duration: "时长",
+  background: "后台智能体",
 };
 
 export default copy;

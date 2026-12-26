@@ -321,6 +321,21 @@ const copy: ChatToolsCopy = {
     progress: "{done}/{total}",
     done: "已完成",
   },
+  stats: {
+    tokens: "{n} 个 token",
+    detail: "读取 token：{input} · 生成：{output}",
+  },
+  memory: {
+    title: "记忆",
+    hint: "你给智能体的指令会保存在这里，对所有智能体生效。你在聊天中写下指令时，智能体会自动识别并保存。",
+    placeholder: "写一条指令，例如：回答始终保持简短",
+    add: "添加",
+    empty: "还没有保存的指令。",
+    remove: "删除",
+    error: "操作失败，请重试。",
+    secret: "密码、密钥和银行卡号不会保存到记忆中。",
+    full: "记忆已满：请先删除一条指令再添加。",
+  },
   queue: {
     waiting: "排队中：本次回复结束后发送",
     merging: "正在加入当前请求",

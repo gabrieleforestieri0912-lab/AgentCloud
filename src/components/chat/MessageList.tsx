@@ -27,6 +27,9 @@ ThumbsDown,
 ThumbsUp
 } from "lucide-react";
 import Image from "next/image";
+import { formatDuration } from "@/lib/format-duration";
+import { formatTokens } from "@/lib/format-tokens";
+import LiveSeconds from "./LiveSeconds";
 import { ActivityFeed,AgentErrorCard,WorkingIndicator } from "../agent/AgentActivity";
 import AgentAvatar from "../AgentAvatar";
 import ConnectorReauthBanner from "../ConnectorReauthBanner";
@@ -74,6 +77,9 @@ export type MessageListProps = {
  queueCopy: ChatToolsCopy["queue"];
  /** Messaggi scritti mentre l'agente risponde, non ancora inviati. */
  queuedMsgs: Record<string, "waiting" | "merging">;
+ statsCopy: ChatToolsCopy["stats"];
+ /** Inizio della risposta in corso, per i secondi in diretta. */
+ liveSince: number | null;
  /** Risposte inviate dalla card delle domande di un messaggio. */
  answerQuestions: (msg: LocalMessage, answers: string[][]) => void;
  /** Artefatti installabili come app: solo con un account e fuori dalla modalità Ghost. */
@@ -107,6 +113,8 @@ export default function MessageList({
  planCopy,
  queueCopy,
  queuedMsgs,
+ statsCopy,
+ liveSince,
  answerQuestions,
  canInstallApps,
 }: MessageListProps) {
@@ -366,8 +374,9 @@ export default function MessageList({
  const feedback = msgFeedback[msg.id];
  if (msgIsStreaming) {
  return (
- <p className="mt-1 text-[10px] text-neutral-600 text-start">
+ <p className="mt-1 text-[10px] text-[var(--ink-faint)] text-start">
  {formatTime(msg.created_at)}
+ {liveSince && <> · <LiveSeconds since={liveSince} /></>}
  </p>
  );
  }
@@ -424,6 +433,16 @@ export default function MessageList({
  <span className="ms-1.5 text-[10px] text-neutral-600">
  {formatRelativeTime(msg.created_at, locale)}
  </span>
+ {msg.stats && (
+ <span
+ className="ms-1 text-[10px] tabular-nums text-neutral-600"
+ title={t(statsCopy.detail, { input: formatTokens(msg.stats.input), output: formatTokens(msg.stats.output) })}
+ >
+ · {formatDuration(msg.stats.ms)}
+ {msg.stats.input + msg.stats.output > 0 &&
+ ` · ${t(statsCopy.tokens, { n: formatTokens(msg.stats.input + msg.stats.output) })}`}
+ </span>
+ )}
  </div>
  );
  })()

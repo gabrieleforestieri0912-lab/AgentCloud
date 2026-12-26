@@ -321,6 +321,21 @@ const copy: ChatToolsCopy = {
     progress: "{done}/{total}",
     done: "valmis",
   },
+  stats: {
+    tokens: "{n} tokenia",
+    detail: "Luetut tokenit: {input} · kirjoitetut: {output}",
+  },
+  memory: {
+    title: "Muisti",
+    hint: "Agenteille antamasi ohjeet säilyvät täällä ja koskevat kaikkia agentteja. Kun kirjoitat ohjeen chatissa, agentti tunnistaa ja tallentaa sen itse.",
+    placeholder: "Kirjoita ohje, esimerkiksi: vastaa aina lyhyesti",
+    add: "Lisää",
+    empty: "Ei vielä tallennettuja ohjeita.",
+    remove: "Poista",
+    error: "Toiminto epäonnistui. Yritä uudelleen.",
+    secret: "Salasanoja, avaimia ja korttinumeroita ei tallenneta muistiin.",
+    full: "Muisti on täynnä: poista ohje, jotta voit lisätä uuden.",
+  },
   queue: {
     waiting: "Jonossa: lähetetään, kun tämä vastaus on valmis",
     merging: "Lisätään käynnissä olevaan pyyntöön",

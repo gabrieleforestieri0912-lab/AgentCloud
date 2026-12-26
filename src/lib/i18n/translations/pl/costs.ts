@@ -23,6 +23,14 @@ const copy: CostsCopy = {
   none: "Brak uruchomień w tym miesiącu.",
   limitsHint: "Aby ograniczyć wydatki agenta, ustaw budżet na uruchomienie w jego ustawieniach.",
   open: "Otwórz",
+  summaryTitle: "Czas i tokeny",
+  summaryHint: "Bieżący miesiąc. Czas jest mierzony od nowych odpowiedzi: wcześniejsze liczą się tylko do tokenów.",
+  messages: "Wiadomości na czacie",
+  avgTime: "Średni czas",
+  avgTokens: "Średnia liczba tokenów na wiadomość",
+  workTime: "Czas pracy",
+  duration: "Czas trwania",
+  background: "Agenci w tle",
 };
 
 export default copy;

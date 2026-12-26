@@ -46,7 +46,8 @@ export type SubagentStatus =
 /** Perché un subagente non ha finito: la UI lo spiega nella lingua dell'utente. */
 export type SubagentErrorCode = "denied" | "approval_expired" | "no_report" | "failed";
 
-export type SubagentEntry = { kind: "user" | "assistant" | "tool"; text: string };
+/** `at`/`ms`: inizio e durata di uno strumento (assenti nei salvataggi vecchi). */
+export type SubagentEntry = { kind: "user" | "assistant" | "tool"; text: string; at?: number; ms?: number };
 export type Subagent = {
   id: string;
   /** Numero progressivo nella conversazione ("Subagente 2"). */
@@ -351,8 +352,10 @@ async function requestTurn(a: Internal, env: SubagentEnv, body: Record<string, u
         if (last) patch(a, { activity: last.slice(0, 140) });
       } else if (event.type === "tool_start" && typeof event.toolName === "string") {
         // Strumenti eseguiti dal server (ricerca web, lettura pagine…).
-        a.data.log.push({ kind: "tool", text: toolLine(event.toolName, event.toolInput) });
+        a.data.log.push({ kind: "tool", text: toolLine(event.toolName, event.toolInput), at: Date.now() });
         patch(a, { activity: event.toolName });
+      } else if (event.type === "tool_done") {
+        closeToolEntries(a.data.log);
       } else if (event.type === "subagent_meter") {
         // Totali del compito contati dal server, anche attraverso le pause.
         patch(a, {
@@ -375,6 +378,13 @@ async function requestTurn(a: Internal, env: SubagentEnv, body: Record<string, u
   if (client) return { kind: "client", text, request: client };
   if (confirm) return { kind: "confirm", text, ...confirm };
   return { kind: "done", text };
+}
+
+/** Segna la durata degli strumenti ancora aperti nella cronologia. */
+function closeToolEntries(log: SubagentEntry[]): void {
+  for (const entry of log) {
+    if (entry.at !== undefined && entry.ms === undefined) entry.ms = Date.now() - entry.at;
+  }
 }
 
 /** Un turno completo del subagente: richieste, strumenti del client, conferme. */
@@ -438,13 +448,16 @@ async function runTurn(a: Internal, env: SubagentEnv): Promise<void> {
 
     if (++rounds > MAX_CLIENT_TOOL_ROUNDS) throw new SubagentError("Too many tool steps in one turn.", "failed");
     a.pendingToken = turn.request.token;
-    for (const use of turn.request.uses) a.data.log.push({ kind: "tool", text: toolLine(use.name, use.input) });
+    for (const use of turn.request.uses) {
+      a.data.log.push({ kind: "tool", text: toolLine(use.name, use.input), at: Date.now() });
+    }
     patch(a, { activity: turn.request.uses.map((u) => u.name).join(", ") });
     const results = await runClientTools(turn.request.uses, {
       ...env.tools,
       agent: a.data.id,
       shouldStop: () => a.stopped,
     });
+    closeToolEntries(a.data.log);
     if (a.stopped) return;
     body = { ...base, approval: { token: turn.request.token }, clientToolResults: results };
   }

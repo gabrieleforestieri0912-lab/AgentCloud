@@ -321,6 +321,21 @@ const copy: ChatToolsCopy = {
     progress: "{done}/{total}",
     done: "kész",
   },
+  stats: {
+    tokens: "{n} token",
+    detail: "Beolvasott tokenek: {input} · írt: {output}",
+  },
+  memory: {
+    title: "Memória",
+    hint: "Az ügynököknek adott utasítások itt maradnak, és mindegyikre érvényesek. Ha a csevegésben írsz egyet, az ügynök felismeri és magától elmenti.",
+    placeholder: "Írj egy utasítást, például: mindig röviden válaszolj",
+    add: "Hozzáadás",
+    empty: "Még nincs mentett utasítás.",
+    remove: "Törlés",
+    error: "Nem sikerült. Próbáld újra.",
+    secret: "Jelszavak, kulcsok és kártyaszámok nem kerülnek a memóriába.",
+    full: "A memória megtelt: törölj egy utasítást, hogy újat adhass hozzá.",
+  },
   queue: {
     waiting: "Várakozik: a válasz befejezése után megy el",
     merging: "Hozzáadás a folyamatban lévő kéréshez",

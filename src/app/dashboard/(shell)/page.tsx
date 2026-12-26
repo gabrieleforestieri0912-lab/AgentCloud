@@ -15,6 +15,8 @@ import DashboardShell from "@/components/DashboardShell";
 import { DashboardVisitorsCard } from "@/components/visitors/SiteVisitors";
 import SetupReminder from "@/components/SetupReminder";
 import DashboardCharts from "@/components/DashboardCharts";
+import UsageSummary from "@/components/dashboard/UsageSummary";
+import type { UsageRow } from "@/lib/dashboard/usage-summary";
 import DashboardExportBar from "@/components/DashboardExportBar";
 import DashboardSkills from "@/components/skills/DashboardSkills";
 import { getInstalledSkillsSummary } from "@/lib/skills/metrics";
@@ -203,7 +205,7 @@ export default async function DashboardPage({
  let totalTokens = 0;
  let dbAvailable = false;
  // Run del mese per la sezione Risultati (tempo risparmiato, azioni).
- let monthRuns: OutcomeRun[] = [];
+ let monthRuns: Array<OutcomeRun & UsageRow> = [];
 
  if (db && userId) {
  dbAvailable = true;
@@ -223,14 +225,14 @@ export default async function DashboardPage({
  .order("activated_at", { ascending: false }),
  db
  .from("agent_runs")
- .select("id, agent_slug, status, tool_calls, input_tokens, output_tokens, started_at")
+ .select("id, agent_slug, status, trigger, tool_calls, input_tokens, output_tokens, started_at, finished_at")
  .eq("user_id", userId)
  .gte("started_at", periodStart)
  // Tetto difensivo: l'aggregazione mensile non serve da 5.000 righe.
  .limit(5000),
  ]);
 
- monthRuns = (runs ?? []) as OutcomeRun[];
+ monthRuns = (runs ?? []) as Array<OutcomeRun & UsageRow>;
  const runsByAgent = new Map<
  string,
  { runs: number; tokens: number; lastRun: string | null }
@@ -588,6 +590,9 @@ export default async function DashboardPage({
  // quattro contatori a zero, due grafici vuoti e un export di niente.
  if (totalRuns > 0) sectionNodes.charts = (
  <div>
+ <div className="mb-4">
+ <UsageSummary runs={monthRuns} locale={locale} />
+ </div>
  <DashboardCharts
  daily={dailyBuckets}
  totalTokens={totalTokens}

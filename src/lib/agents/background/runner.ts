@@ -72,6 +72,7 @@ import {
 } from "@/lib/agents/delegation";
 import type { AgentApprovalRow } from "@/types/agents-db";
 import type { AgentRunRow, AgentRunStepRow } from "@/types/agents-db";
+import { instructionsBlockFor } from "@/lib/agents/instructions";
 import { maskJson, maskSecrets, truncateForStep } from "./mask";
 import * as store from "./store";
 
@@ -421,9 +422,13 @@ export async function executeBackgroundRun(
   const locale = replyLanguage(DEFAULT_LOCALE, instructions);
   // Contesto aziendale dell'account (Business Brain): le automazioni
   // scrivono con lo stesso brand, tono e offerta delle chat.
-  const brainBlock = await businessBrainBlockForTenant(tenantId);
+  const [brainBlock, instructionsBlock] = await Promise.all([
+    businessBrainBlockForTenant(tenantId),
+    // Istruzioni salvate dall'utente: valgono anche quando l'agente lavora da solo.
+    instructionsBlockFor(tenantId),
+  ]);
   const baseSystem = buildAgentSystemPrompt(config.systemPrompt, locale);
-  const system = brainBlock ? `${baseSystem}\n\n${brainBlock}` : baseSystem;
+  const system = [baseSystem, brainBlock, instructionsBlock].filter(Boolean).join("\n\n");
   const provider = deps.provider ?? getLLMProvider();
 
   // ── passo 4: esecuzione dei tool mai partiti (crash tra LLM e claim) ──

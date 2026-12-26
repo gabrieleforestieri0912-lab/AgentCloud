@@ -136,6 +136,16 @@ export async function GET() {
     ),
   ]);
 
+  // Memoria degli agenti e istruzioni salvate (agent_id "*").
+  const agentMemory = await safeQuery(
+    () =>
+      supabase
+        .from("agent_memory_items")
+        .select("agent_id, type, content, created_at, expires_at")
+        .eq("tenant_id", userIdText) as unknown as PromiseLike<{ data: unknown[] | null; error: unknown }>,
+    [] as unknown as unknown[],
+  );
+
   // cart_items separati (join via carts.id) — se ci sono carrelli
   let cartItems: unknown[] = [];
   if (Array.isArray(carts) && carts.length > 0) {
@@ -167,6 +177,7 @@ export async function GET() {
     shopify_connections: shopifyConnections ?? [],
     google_connections: googleConnections ?? [],
     published_sites: publishedSites ?? [],
+    agent_memory: agentMemory ?? [],
     artifact_apps: artifactApps ?? [],
     // conteggi utili per verifica rapida
     counts: {

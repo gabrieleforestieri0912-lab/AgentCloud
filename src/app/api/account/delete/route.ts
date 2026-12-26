@@ -62,6 +62,9 @@ export async function POST() {
     // 4d. Preferenze dell'account (sidebar, togghe notifica, ...)
     await admin.from("user_preferences").delete().eq("user_id", userId);
 
+    // 4d-bis. Memoria degli agenti e istruzioni salvate
+    await admin.from("agent_memory_items").delete().eq("tenant_id", userId);
+
     // 4e. Siti pubblicati: escono subito dai loro sottodomini
     await admin.from("published_sites").delete().eq("user_id", userId);
 

@@ -21,4 +21,8 @@ export type ToolContext = {
    * vengono scritti (vedi `lib/ghost-mode.ts`).
    */
   ephemeral?: boolean;
+  /** Agente che sta rispondendo (assente per l'assistente generico). */
+  agentSlug?: string;
+  /** Fuso orario del browser, per le azioni pianificate. */
+  timezone?: string;
 };

@@ -321,6 +321,21 @@ const copy: ChatToolsCopy = {
     progress: "{done} z {total}",
     done: "gotowe",
   },
+  stats: {
+    tokens: "{n} tokenów",
+    detail: "Tokeny odczytane: {input} · zapisane: {output}",
+  },
+  memory: {
+    title: "Pamięć",
+    hint: "Instrukcje dla agentów zostają tutaj i obowiązują wszystkich. Gdy napiszesz jedną na czacie, agent sam ją rozpozna i zapisze.",
+    placeholder: "Napisz instrukcję, na przykład: zawsze odpowiadaj krótko",
+    add: "Dodaj",
+    empty: "Brak zapisanych instrukcji.",
+    remove: "Usuń",
+    error: "Nie udało się. Spróbuj ponownie.",
+    secret: "Hasła, klucze i numery kart nie są zapisywane w pamięci.",
+    full: "Pamięć jest pełna: usuń instrukcję, aby dodać kolejną.",
+  },
   queue: {
     waiting: "W kolejce: zostanie wysłana po tej odpowiedzi",
     merging: "Dołączana do bieżącej prośby",

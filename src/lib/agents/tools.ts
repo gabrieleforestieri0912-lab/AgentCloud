@@ -4126,6 +4126,14 @@ async function runTool(
     case PLAN_TOOL_NAME:
       return PLAN_TOOL_RESULT;
 
+    case "save_instruction":
+    case "forget_instruction":
+    case "create_schedule":
+    case "install_skill": {
+      const { executeAccountTool } = await import("./account-tools");
+      return executeAccountTool(name, input, context);
+    }
+
     default:
       return `Tool "${name}" is not implemented`;
   }

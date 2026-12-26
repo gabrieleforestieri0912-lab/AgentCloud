@@ -24,6 +24,10 @@ export type UsageRecord = {
   /** Chiamate ai tool della run. Opzionale per i chiamanti che non le contano. */
   tool_calls?: number;
   created_at?: string;
+  /** Durata della run in millisecondi: senza, inizio e fine coincidono. */
+  duration_ms?: number;
+  /** Lavoro in background (subagente), non un messaggio della chat. */
+  background?: boolean;
   /**
    * Modalità Ghost (chat incognito): la run non appartiene a nessuna
    * conversazione salvata. Restano solo i contatori di consumo (token e
@@ -274,7 +278,8 @@ export async function recordUsage(usage: UsageRecord): Promise<void> {
     input_tokens: usage.tokens_input,
     output_tokens: usage.tokens_output,
     tool_calls: usage.tool_calls ?? 0,
-    started_at: new Date().toISOString(),
+    ...(usage.background ? { trigger: "delegation" } : {}),
+    started_at: new Date(Date.now() - (usage.duration_ms ?? 0)).toISOString(),
     finished_at: new Date().toISOString(),
   });
   if (error) console.error("Failed to record usage:", error);

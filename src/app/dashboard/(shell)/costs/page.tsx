@@ -6,6 +6,9 @@ import RunsStatusBadge, { runStatusLabel } from "@/components/RunsStatusBadge";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { getAgentBySlug, localizeAgent } from "@/lib/agents";
 import { getTokenPoolsForUser } from "@/lib/billing/token-pool";
+import UsageSummary from "@/components/dashboard/UsageSummary";
+import { runDurationMs } from "@/lib/dashboard/usage-summary";
+import { formatDuration } from "@/lib/format-duration";
 import { formatTokens } from "@/lib/format-tokens";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 import { costsCopy } from "@/lib/i18n/costs";
@@ -30,6 +33,7 @@ type RunRow = {
   output_tokens: number | null;
   crediti_usati: number | null;
   started_at: string;
+  finished_at: string | null;
 };
 
 const card = "rounded-2xl border border-line surface-glass-60 p-5 sm:p-6";
@@ -53,7 +57,7 @@ export default async function CostsPage() {
     db
       ? db
           .from("agent_runs")
-          .select("id, agent_slug, status, trigger, input_tokens, output_tokens, crediti_usati, started_at")
+          .select("id, agent_slug, status, trigger, input_tokens, output_tokens, crediti_usati, started_at, finished_at")
           .eq("user_id", user.id)
           .gte("started_at", monthStart.toISOString())
           .order("started_at", { ascending: false })
@@ -66,6 +70,10 @@ export default async function CostsPage() {
     if (!slug || slug === "assistant" || slug === "demo") return copy.generalAssistant;
     const agent = getAgentBySlug(slug);
     return agent ? localizeAgent(agent, locale).shortName : slug;
+  };
+  const durationOf = (r: RunRow) => {
+    const ms = runDurationMs(r);
+    return ms ? formatDuration(ms) : "—";
   };
   const tokensOf = (r: RunRow) => (r.input_tokens ?? 0) + (r.output_tokens ?? 0);
 
@@ -128,6 +136,8 @@ export default async function CostsPage() {
             )}
           </section>
 
+          <UsageSummary runs={runs} locale={locale} />
+
           <section className={card}>
             <h2 className="text-sm font-bold text-[var(--ink)]">{copy.byAgentTitle}</h2>
             <p className="mt-1 text-sm text-[var(--ink-muted)]">{copy.byAgentHint}</p>
@@ -181,6 +191,7 @@ export default async function CostsPage() {
                       <th className="py-2 text-start font-semibold">{copy.agent}</th>
                       <th className="py-2 text-start font-semibold">{copy.trigger}</th>
                       <th className="py-2 text-start font-semibold">{copy.status}</th>
+                      <th className="py-2 text-end font-semibold">{copy.duration}</th>
                       <th className="py-2 text-end font-semibold">{copy.tokens}</th>
                       <th className="py-2 text-end font-semibold">{copy.credits}</th>
                     </tr>
@@ -196,6 +207,7 @@ export default async function CostsPage() {
                         <td className="py-2.5">
                           <RunsStatusBadge status={r.status} label={runStatusLabel(runsDict, r.status)} />
                         </td>
+                        <td className="py-2.5 text-end tabular-nums text-[var(--ink-muted)]">{durationOf(r)}</td>
                         <td className="py-2.5 text-end tabular-nums text-[var(--ink-muted)]">{formatTokens(tokensOf(r))}</td>
                         <td className="py-2.5 text-end tabular-nums text-[var(--ink-muted)]">{r.crediti_usati ?? 0}</td>
                       </tr>

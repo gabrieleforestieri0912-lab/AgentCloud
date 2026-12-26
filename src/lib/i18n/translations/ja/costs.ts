@@ -24,6 +24,14 @@ const copy: CostsCopy = {
   limitsHint:
     "エージェントの使用量を制限するには、エージェントの設定で 1 回の実行あたりの予算を設定してください。",
   open: "開く",
+  summaryTitle: "時間とトークン",
+  summaryHint: "今月分。時間は新しい回答から計測します。以前の回答はトークンのみ集計されます。",
+  messages: "チャットメッセージ",
+  avgTime: "平均時間",
+  avgTokens: "1メッセージあたりの平均トークン",
+  workTime: "作業時間",
+  duration: "所要時間",
+  background: "バックグラウンドのエージェント",
 };
 
 export default copy;

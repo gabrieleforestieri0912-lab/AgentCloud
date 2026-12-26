@@ -23,6 +23,14 @@ const copy: CostsCopy = {
   none: "Ebben a hónapban nem volt futás.",
   limitsHint: "Ha korlátoznád egy ügynök költését, állítsd be a futásonkénti keretét az ügynök beállításaiban.",
   open: "Megnyitás",
+  summaryTitle: "Idő és tokenek",
+  summaryHint: "Aktuális hónap. Az időt az új válaszoktól mérjük: a korábbiak csak a tokeneknél számítanak.",
+  messages: "Csevegőüzenetek",
+  avgTime: "Átlagos idő",
+  avgTokens: "Átlagos token üzenetenként",
+  workTime: "Munkaidő",
+  duration: "Időtartam",
+  background: "Háttérben futó ügynökök",
 };
 
 export default copy;

@@ -7,6 +7,7 @@ import type { Locale } from "@/lib/i18n/constants";
 import { subagentsCopy } from "@/lib/i18n/subagents";
 import { sandboxClient } from "@/lib/workspace/sandbox-client";
 import { useSandboxCommands, type TerminalCommand } from "@/lib/workspace/sandbox-terminal";
+import LiveSeconds from "../LiveSeconds";
 import SessionsView from "./SessionsView";
 
 /** Comandi della sandbox ancora vivi (in corso o in background). */
@@ -46,7 +47,7 @@ export default function BackgroundView({
                   <SquareTerminal size={14} className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
                   <code className="min-w-0 flex-1 truncate font-mono text-[12px] text-[var(--ink)]">{c.command}</code>
                   <span className="shrink-0 text-[11px] text-[var(--ink-muted)]">
-                    {c.status === "background" ? copy.sandbox.background : copy.sandbox.running}
+                    {c.status === "background" ? copy.sandbox.background : copy.sandbox.running} · <LiveSeconds since={c.startedAt} />
                   </span>
                 </button>
                 <button

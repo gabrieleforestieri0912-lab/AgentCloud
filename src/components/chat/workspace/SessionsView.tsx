@@ -8,6 +8,11 @@ import { DATE_LOCALES, type Locale } from "@/lib/i18n/constants";
 import { fillSubagentCopy, subagentsCopy, type SubagentsCopy } from "@/lib/i18n/subagents";
 import { SUBAGENT_TOKENS_PER_CREDIT } from "@/lib/agents/subagent-limits";
 import { getToolLabel } from "@/lib/agent-activity";
+import { formatDuration } from "@/lib/format-duration";
+import { formatTokens } from "@/lib/format-tokens";
+import { chatToolsCopy } from "@/lib/i18n/chat-tools";
+import { t } from "@/lib/i18n/interpolate";
+import LiveSeconds from "../LiveSeconds";
 import {
   canMessageSubagent,
   decideSubagentApproval,
@@ -166,6 +171,7 @@ export default function SessionsView({ conversationId, locale }: { conversationI
     [
       elapsed(s, now),
       fillSubagentCopy(copy.steps, { n: s.steps }),
+      t(chatToolsCopy(locale).stats.tokens, { n: formatTokens(s.tokens) }),
       fillSubagentCopy(copy.credits, { n: numbers.format(s.tokens / SUBAGENT_TOKENS_PER_CREDIT) }),
     ].join(" · ");
   const origin = (s: Subagent) =>
@@ -331,7 +337,12 @@ function Detail({
                 entry.kind === "tool" ? (
                   <p key={i} className="flex items-start gap-1.5 font-mono text-xs text-[var(--ink-muted)]">
                     <Wrench size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
-                    <span className="break-all">{toolEntryText(entry.text, locale)}</span>
+                    <span className="min-w-0 flex-1 break-all">{toolEntryText(entry.text, locale)}</span>
+                    {entry.ms !== undefined ? (
+                      <span className="shrink-0 tabular-nums">{formatDuration(entry.ms)}</span>
+                    ) : (
+                      active && entry.at !== undefined && <LiveSeconds since={entry.at} />
+                    )}
                   </p>
                 ) : entry.kind === "user" ? (
                   <p key={i} className="ms-8 whitespace-pre-wrap break-words rounded-xl surface-tint-soft px-3 py-2 text-[var(--ink)]">

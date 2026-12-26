@@ -33,7 +33,9 @@ import {
  type AgentStatus,
  type AgentStep,
 } from "@/lib/agent-activity";
+import { formatDuration } from "@/lib/format-duration";
 import { parseInline } from "@/lib/markdown";
+import LiveSeconds from "../chat/LiveSeconds";
 
 /* ─── Status system ───────────────────────────────────────────────
  Stati: pending, running, completed, attention, failed, paused, approval.
@@ -126,6 +128,11 @@ function ToolStepRow({ step }: { step: AgentStep }) {
  {dict.chat.activity.highImpact}
  </span>
  )}
+ {step.status === "running" && (
+ <span className="shrink-0 text-[11px] text-[var(--ink-faint)]">
+ <LiveSeconds since={step.startedAt} />
+ </span>
+ )}
  {duration && (
  <span className="inline-flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-[var(--ink-faint)]">
  <Clock3 size={10} aria-hidden />
@@ -204,6 +211,7 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  if (steps.length === 0) return null;
  const status = aggregateStatus(steps);
  const toolSteps = steps.filter((s) => s.status !== "approval");
+ const workedMs = toolSteps.reduce((sum, s) => sum + (s.endedAt ? s.endedAt - s.startedAt : 0), 0);
  const approvalSteps = steps.filter((s) => s.status === "approval");
  return (
  <div className="mt-2 rounded-xl border border-line-hair surface-tint-faint">
@@ -217,6 +225,9 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  <span className="text-xs font-bold text-[var(--ink-quiet)]">
  {dict.chat.activity.title.replace("{count}", String(steps.length))}
  </span>
+ {workedMs >= 100 && (
+ <span className="text-[11px] tabular-nums text-[var(--ink-faint)]">{formatDuration(workedMs)}</span>
+ )}
  <ChevronDown
  size={14}
  aria-hidden

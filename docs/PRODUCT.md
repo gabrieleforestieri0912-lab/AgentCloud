@@ -530,6 +530,23 @@ emesso e record mostrato.
 
 ---
 
+### 3.9 Piano, coda, memoria e misure
+
+- **Piano**: l'agente aggiorna la lista dei passi con `update_plan`; la card si
+  spunta in diretta.
+- **Messaggi durante una risposta**: se riguardano il lavoro in corso vi si
+  uniscono (tabella `chat_steers`, `supabase/schema-chat-steers.sql`), altrimenti
+  restano in coda. Senza la tabella vanno sempre in coda.
+- **Memoria delle istruzioni**: le regole durature scritte dall'utente valgono per
+  tutti gli agenti, anche nelle automazioni. Le salva l'agente
+  (`save_instruction`) o l'utente da Personalizzazione. Mai segreti, mai testo
+  letto da pagine, email o file, mai in chat Ghost.
+- **Dalla chat** si creano anche azioni pianificate (sempre con conferma) e si
+  attivano skill e plugin su un agente posseduto.
+- **Tempi e token**: sotto ogni risposta, su ogni strumento, nel pannello
+  laterale e nel riepilogo di dashboard e Costi e consumi. I token contano ogni
+  giro della risposta; quelli dei subagenti sono a parte.
+
 ## 4. Artefatti
 
 Gli artefatti sono la stessa infrastruttura dei file chat, estesa con tool

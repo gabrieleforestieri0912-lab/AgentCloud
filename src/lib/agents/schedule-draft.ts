@@ -45,6 +45,15 @@ export function cronFromTiming(d: ScheduleTiming): string {
 }
 
 /** Fuso del browser se è tra quelli offerti, altrimenti Europe/Rome. */
+/** Fuso orario del browser; `undefined` se il browser non lo dice. */
+export function browserTimezone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function defaultScheduleTimezone(): string {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;

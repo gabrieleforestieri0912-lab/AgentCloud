@@ -15,6 +15,7 @@
  * preventiva reale richiederebbe pausa/ripresa del loop agentico (fase 2).
  */
 
+import { formatDuration } from "./format-duration";
 import { TOOL_LABELS, type ToolLabelLocale } from "./i18n/tool-labels";
 
 export type AgentStatus =
@@ -176,6 +177,10 @@ const TOOL_META: Record<string, ToolMeta> = {
   terminal_exec: { labelIt: "Comando nel terminale", labelEn: "Running a command", impact: "write" },
   vps_exec: { labelIt: "Comando sul tuo server", labelEn: "Command on your server", impact: "high" },
   terminal_read_output: { labelIt: "Lettura del terminale", labelEn: "Reading the terminal", impact: "read" },
+  save_instruction: { labelIt: "Istruzione salvata in memoria", labelEn: "Saving to memory", impact: "write" },
+  forget_instruction: { labelIt: "Istruzione tolta dalla memoria", labelEn: "Removing from memory", impact: "write" },
+  create_schedule: { labelIt: "Creazione azione pianificata", labelEn: "Creating scheduled action", impact: "write" },
+  install_skill: { labelIt: "Attivazione skill", labelEn: "Activating skill", impact: "write" },
   spawn_subagent: { labelIt: "Avvio di un subagente", labelEn: "Starting a sub-agent", impact: "read" },
   subagent_wait: { labelIt: "Attesa dei subagenti", labelEn: "Waiting for sub-agents", impact: "read" },
 };
@@ -316,7 +321,6 @@ export function failStep(step: AgentStep): AgentStep {
 /** Secondi con un decimale per il badge di durata. */
 export function stepDurationSecs(step: AgentStep): string | null {
   if (!step.endedAt) return null;
-  const secs = (step.endedAt - step.startedAt) / 1000;
-  if (secs < 0.1) return null;
-  return `${secs.toFixed(1)}s`;
+  const ms = step.endedAt - step.startedAt;
+  return ms < 100 ? null : formatDuration(ms);
 }

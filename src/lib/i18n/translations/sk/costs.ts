@@ -23,6 +23,14 @@ const copy: CostsCopy = {
   none: "Tento mesiac žiadne spustenia.",
   limitsHint: "Ak chceš obmedziť výdavky agenta, nastav mu v jeho nastaveniach rozpočet na jedno spustenie.",
   open: "Otvoriť",
+  summaryTitle: "Čas a tokeny",
+  summaryHint: "Aktuálny mesiac. Čas sa meria od nových odpovedí: staršie sa počítajú len do tokenov.",
+  messages: "Správy v čete",
+  avgTime: "Priemerný čas",
+  avgTokens: "Priemerné tokeny na správu",
+  workTime: "Čas práce",
+  duration: "Trvanie",
+  background: "Agenti na pozadí",
 };
 
 export default copy;

@@ -60,6 +60,8 @@ const CONFIRMATION_TOOLS = new Set<string>([
   "github_repo_create_pull_request",
   // Server del cliente: ogni comando si legge e si approva.
   "vps_exec",
+  // Azione pianificata: gira da sola e consuma crediti, l'utente vede quando e cosa.
+  "create_schedule",
 ]);
 
 export function toolRequiresConfirmation(name: string): boolean {
@@ -93,6 +95,11 @@ export type PendingBatch = {
    * perché alla ripresa il conteggio continui e il client non possa azzerarlo.
    */
   x?: { i: number; o: number; s: number };
+  /**
+   * Run principale dell'assistente: token (`i`, `o`) e millisecondi (`d`) spesi
+   * prima della pausa, così la run chiusa alla ripresa li registra tutti.
+   */
+  m?: { i: number; o: number; d: number };
   /** scadenza epoch ms */
   e: number;
 };
@@ -132,10 +139,11 @@ function validShape(p: unknown): p is PendingBatch {
   if (!Array.isArray(v.u) || v.u.length === 0) return false;
   if (v.c < 0 || v.c >= v.u.length) return false;
   if (v.k !== undefined && v.k !== "client") return false;
-  if (v.x !== undefined) {
-    const x = v.x as Record<string, unknown> | null;
+  for (const [value, keys] of [[v.x, ["i", "o", "s"]], [v.m, ["i", "o", "d"]]] as const) {
+    if (value === undefined) continue;
+    const x = value as Record<string, unknown> | null;
     if (!x || typeof x !== "object") return false;
-    for (const key of ["i", "o", "s"]) {
+    for (const key of keys) {
       const n = x[key];
       if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return false;
     }

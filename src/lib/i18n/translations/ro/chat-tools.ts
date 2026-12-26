@@ -321,6 +321,21 @@ const copy: ChatToolsCopy = {
     progress: "{done} din {total}",
     done: "gata",
   },
+  stats: {
+    tokens: "{n} tokenuri",
+    detail: "Tokenuri citite: {input} · scrise: {output}",
+  },
+  memory: {
+    title: "Memorie",
+    hint: "Instrucțiunile date agenților rămân aici și sunt valabile pentru toți. Când scrii una în chat, agentul o recunoaște și o salvează singur.",
+    placeholder: "Scrie o instrucțiune, de exemplu: răspunde mereu pe scurt",
+    add: "Adaugă",
+    empty: "Încă nu există instrucțiuni salvate.",
+    remove: "Șterge",
+    error: "Operațiunea nu a reușit. Încearcă din nou.",
+    secret: "Parolele, cheile și numerele de card nu se salvează în memorie.",
+    full: "Memorie plină: șterge o instrucțiune pentru a adăuga alta.",
+  },
   queue: {
     waiting: "În așteptare: se trimite după acest răspuns",
     merging: "Se adaugă la cererea în curs",

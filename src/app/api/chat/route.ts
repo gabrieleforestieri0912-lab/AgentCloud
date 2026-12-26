@@ -89,6 +89,12 @@ import {
   toolRequiresConfirmation,
   verifyApprovalToken,
 } from "@/lib/agents/tool-confirmation";
+import {
+  ACCOUNT_TOOL_DEFINITIONS,
+  buildAccountToolsDirective,
+  schedulePreview,
+} from "@/lib/agents/account-tools";
+import { instructionsBlockFor } from "@/lib/agents/instructions";
 import { readPreferences } from "@/lib/user-preferences";
 import {
   assistantPreferencesFrom,
@@ -171,6 +177,14 @@ import {
 // Con la sandbox l'AI può lavorare a lungo (più giri di comandi da 2 minuti).
 export const maxDuration = 300;
 
+/** Input di uno strumento per l'attività in chat: basta un'anteprima, non un file intero. */
+function activityInput(use: { name: string; input: Record<string, unknown> }): Record<string, unknown> {
+  if (isVideoTool(use.name)) return videoToolInput(use.input);
+  return Object.fromEntries(
+    Object.entries(use.input ?? {}).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 300) : v]),
+  );
+}
+
 export async function POST(req: Request) {
   const requestStartedAt = Date.now();
   // Le attese in coda lasciano almeno 100 secondi per rispondere.
@@ -214,6 +228,7 @@ export async function POST(req: Request) {
       askUser,
       // La pagina mostra il piano dal vivo: `[]`, o il piano corrente alla ripresa.
       plan,
+      timezone,
       // Id della risposta in corso: i messaggi scritti nel frattempo arrivano qui.
       runId,
       // Superficie della richiesta: "demo" (chat di prova sulla home) o
@@ -290,6 +305,7 @@ export async function POST(req: Request) {
           conversation_id: isEphemeral ? undefined : crypto.randomUUID(),
           tokens_input: carried.i,
           tokens_output: carried.o,
+          background: true,
           ephemeral: isEphemeral,
         });
       }
@@ -301,6 +317,11 @@ export async function POST(req: Request) {
     // la card; mai nella demo della home né nei sotto-agenti.
     const askUserOn = askUser === true && !isDemoSurface && !isSubagent;
     const planOn = Array.isArray(plan) && !isDemoSurface && !isSubagent;
+    // Memoria, azioni pianificate e skill da un messaggio: solo dalla chat
+    // (che manda il fuso orario e sa mostrare le conferme), mai in Ghost.
+    const userTimezone = typeof timezone === "string" ? timezone.slice(0, 64) : undefined;
+    const accountToolsOn =
+      Boolean(userTimezone) && userId !== "anonymous" && !isEphemeral && !isDemoSurface && !isSubagent && !agentId;
 
     // Sandbox (Vercel) della conversazione: solo chat web, abbonati attivi o
     // admin, mai in Ghost/demo. Sul desktop resta solo per i video: per il
@@ -630,6 +651,10 @@ export async function POST(req: Request) {
         if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
         if (askUserOn) systemPrompt = `${systemPrompt}\n\n${ASK_USER_DIRECTIVE}`;
         if (planOn) systemPrompt = `${systemPrompt}\n\n${buildPlanContext(plan)}`;
+        if (accountToolsOn) systemPrompt = `${systemPrompt}\n\n${buildAccountToolsDirective(userTimezone)}`;
+        // Con un agente la risposta va nella cache del prompt: niente aggiunte.
+        const savedInstructions = userId !== "anonymous" && !agentId ? await instructionsBlockFor(userId) : "";
+        if (savedInstructions) systemPrompt = `${systemPrompt}\n\n${savedInstructions}`;
         if (toneBlock) systemPrompt = `${systemPrompt}\n\n${toneBlock}`;
         // Conversazione compattata: il riepilogo è un blocco di DATI, non istruzioni.
         const summaryBlock =
@@ -724,6 +749,7 @@ export async function POST(req: Request) {
           if (videoOn) chatTools.push(...Object.values(VIDEO_TOOL_DEFINITIONS));
           if (askUserOn) chatTools.push(ASK_USER_TOOL);
           if (planOn) chatTools.push(PLAN_TOOL);
+          if (accountToolsOn) chatTools.push(...Object.values(ACCOUNT_TOOL_DEFINITIONS));
 
           // Sandbox: riaperta (e ricontrollata) a ogni strumento, così una
           // sandbox spenta nel frattempo passa di nuovo dai limiti (una accesa
@@ -757,8 +783,17 @@ export async function POST(req: Request) {
           // Un sotto-agente può solo restringere i tool, mai aggiungerne.
           if (isSubagent) chatTools = filterToolsByGroups(chatTools, toolsAllowed);
 
-          // Con la sandbox i giri sono tanti: l'uso registrato li somma tutti.
+          let toolCalls = 0;
+          // Token di questa richiesta: ogni giro di strumenti conta. `carried`
+          // sono quelli spesi prima di una pausa (nel token firmato).
           const usageTotal = { inputTokens: 0, outputTokens: 0 };
+          let carried = { i: 0, o: 0, d: 0 };
+          const segmentUsage = () => ({ input: usageTotal.inputTokens, output: usageTotal.outputTokens });
+          const carryUsage = () => ({
+            i: carried.i + usageTotal.inputTokens,
+            o: carried.o + usageTotal.outputTokens,
+            d: carried.d + Date.now() - requestStartedAt,
+          });
           const chatWithTools = async (messages: LLMMessage[]) => {
             const r = await chatWithToolsOnce(messages);
             usageTotal.inputTokens += r.usage.inputTokens;
@@ -826,12 +861,17 @@ export async function POST(req: Request) {
             }
             // Subagente: il conteggio riprende dal consumo portato nel token.
             if (isSubagent) subagentMeter = createSubagentMeter(parseSubagentCarry(pending.x));
+            else if (pending.m) carried = pending.m;
             // Conferma: si eseguono i tool approvati. Pausa per il client: i
             // tool locali prendono il risultato rimandato dall'app desktop.
             const results: LLMToolResult[] = await resolveResumedBatch({
               pending,
               clientResults: readClientToolResults(clientToolResults, pending),
               needsConfirmation,
+              onServerTool: (use, phase) => {
+                if (phase === "tool_start") toolCalls++;
+                send({ type: phase, toolName: use.name, ...(phase === "tool_start" ? { toolInput: activityInput(use) } : {}) });
+              },
               execute: async (use) => {
                 const startedAt = Date.now();
                 if (vpsTarget && use.name === VPS_EXEC_TOOL.name) {
@@ -857,6 +897,7 @@ export async function POST(req: Request) {
                     files: undefined,
                     ephemeral: isEphemeral,
                     githubRepo: repoRef ?? undefined,
+                    timezone: userTimezone,
                   },
                 );
                 tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
@@ -988,8 +1029,9 @@ export async function POST(req: Request) {
                 u: uses,
                 c: localIndex,
                 k: "client",
-                ...(subagentMeter ? { x: subagentMeter.carry() } : {}),
+                ...(subagentMeter ? { x: subagentMeter.carry() } : { m: carryUsage() }),
               });
+              send({ type: "usage", ...segmentUsage() });
               send({ type: "client_tool", token, uses: clientToolRequests(uses) });
               send({ type: "awaiting_client_tool" });
               subagentPaused = true;
@@ -1011,10 +1053,12 @@ export async function POST(req: Request) {
                   input: u.input,
                 })),
                 c: confirmIndex,
-                ...(subagentMeter ? { x: subagentMeter.carry() } : {}),
+                ...(subagentMeter ? { x: subagentMeter.carry() } : { m: carryUsage() }),
               });
+              send({ type: "usage", ...segmentUsage() });
               send({
                 type: "tool_confirm",
+                ...(pendingUse.name === "create_schedule" ? schedulePreview(pendingUse.input, userTimezone, locale) : {}),
                 toolName: pendingUse.name,
                 toolInput: pendingUse.input,
                 toolUseId: pendingUse.id,
@@ -1032,11 +1076,12 @@ export async function POST(req: Request) {
                 results.push({ id: use.id, content: PLAN_TOOL_RESULT });
                 continue;
               }
-              // Il pannello dei subagenti mostra lo strumento in corso.
-              if (isSubagent) send({ type: "tool_start", toolName: use.name, toolInput: use.input });
+              // La chat e il pannello dei subagenti mostrano lo strumento in
+              // corso e quanto dura.
+              toolCalls++;
+              send({ type: "tool_start", toolName: use.name, toolInput: activityInput(use) });
               if (videoOn && isVideoTool(use.name)) {
                 const startedAt = Date.now();
-                send({ type: "tool_start", toolName: use.name, toolInput: videoToolInput(use.input) });
                 const result = await runVideo(use.name, use.input as Record<string, unknown>);
                 results.push({ id: use.id, ...result });
                 send({ type: "tool_done", toolName: use.name });
@@ -1064,6 +1109,7 @@ export async function POST(req: Request) {
                     ? `Error: too many commands in a minute. Wait ${limited.retryAfterSeconds} seconds before the next one.`
                     : await runSandboxTool(use.name, use.input as Record<string, unknown>);
                 results.push({ id: use.id, content });
+                send({ type: "tool_done", toolName: use.name });
                 tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
                 if (!isEphemeral) {
                   logAudit("tool_exec", {
@@ -1087,6 +1133,7 @@ export async function POST(req: Request) {
                   id: use.id,
                   content: `Fetch error: too many page reads from this address. Try again in ${rl.retryAfterSeconds} seconds.`,
                 });
+                send({ type: "tool_done", toolName: use.name });
                 continue;
               }
               const startedAt = Date.now();
@@ -1099,9 +1146,11 @@ export async function POST(req: Request) {
                   files: undefined,
                   ephemeral: isEphemeral,
                   githubRepo: repoRef ?? undefined,
+                  timezone: userTimezone,
                 },
               );
               results.push({ id: use.id, content });
+              send({ type: "tool_done", toolName: use.name });
               tracer?.span("tool", { name: use.name, durationMs: Date.now() - startedAt }).end();
               // Modalità Ghost: nessun log di audit (il log di tool è un
               // metadata della conversazione e non deve essere scritto).
@@ -1155,16 +1204,9 @@ export async function POST(req: Request) {
           // Subagente: tutti i giri del compito, compresi quelli fatti prima
           // di una pausa (portati nel token firmato).
           const subagentTokens = subagentMeter?.tokens();
-          const inputTokens = subagentTokens
-            ? subagentTokens.input
-            : sandboxOn
-              ? usageTotal.inputTokens
-              : response.usage.inputTokens;
-          const outputTokens = subagentTokens
-            ? subagentTokens.output
-            : sandboxOn
-              ? usageTotal.outputTokens
-              : response.usage.outputTokens;
+          const spentTotal = carryUsage();
+          const inputTokens = subagentTokens ? subagentTokens.input : spentTotal.i;
+          const outputTokens = subagentTokens ? subagentTokens.output : spentTotal.o;
           tracer?.span("llm", {
             model: finalModel,
             inputTokens,
@@ -1179,6 +1221,9 @@ export async function POST(req: Request) {
             conversation_id: isEphemeral ? undefined : crypto.randomUUID(),
             tokens_input: inputTokens,
             tokens_output: outputTokens,
+            tool_calls: toolCalls,
+            duration_ms: spentTotal.d,
+            background: isSubagent,
             ephemeral: isEphemeral,
           });
           await consumeFreeUsage(userId, ip ?? undefined);
@@ -1216,8 +1261,8 @@ export async function POST(req: Request) {
 
           send({
             type: "done",
-            // Token dell'ultimo giro: la scheda dei sotto-agenti li somma.
-            usage: { input: inputTokens, output: outputTokens },
+            // Token di questa richiesta: la chat li somma fra una pausa e l'altra.
+            usage: segmentUsage(),
             // Contesto fisso del turno: l'indicatore e la compattazione della chat.
             context: contextSnapshot(finalModel, systemPrompt, chatTools),
             quota: quota
@@ -1242,6 +1287,8 @@ export async function POST(req: Request) {
                 conversation_id: isEphemeral ? undefined : crypto.randomUUID(),
                 tokens_input: spent.input,
                 tokens_output: spent.output,
+                duration_ms: Date.now() - requestStartedAt,
+                background: true,
                 ephemeral: isEphemeral,
               }).catch(() => {});
             }

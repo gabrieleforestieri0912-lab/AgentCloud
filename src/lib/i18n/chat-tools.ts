@@ -327,6 +327,10 @@ export type ChatToolsCopy = {
   plan: { title: string; progress: string; done: string };
   /** Sotto un messaggio scritto mentre l'agente risponde. */
   queue: { waiting: string; merging: string };
+  /** Sotto una risposta. `tokens`: "{n} token"; `detail`: {input} e {output}. */
+  stats: { tokens: string; detail: string };
+  /** Istruzioni salvate (pagina Personalizzazione). */
+  memory: Record<"title" | "hint" | "placeholder" | "add" | "empty" | "remove" | "error" | "secret" | "full", string>;
   env: {
     tabEnvironment: string;
     tabOutputs: string;
@@ -725,6 +729,21 @@ const it: ChatToolsCopy = {
     title: "Piano",
     progress: "{done} di {total}",
     done: "fatto",
+  },
+  stats: {
+    tokens: "{n} token",
+    detail: "Token letti: {input} · scritti: {output}",
+  },
+  memory: {
+    title: "Memoria",
+    hint: "Le istruzioni che dai agli agenti restano qui e valgono per tutti. Quando ne scrivi una in chat, l'agente la riconosce e la salva da solo.",
+    placeholder: "Scrivi un'istruzione, per esempio: rispondi sempre in modo breve",
+    add: "Aggiungi",
+    empty: "Ancora nessuna istruzione salvata.",
+    remove: "Elimina",
+    error: "Operazione non riuscita. Riprova.",
+    secret: "Password, chiavi e numeri di carta non si salvano in memoria.",
+    full: "Memoria piena: elimina un'istruzione per aggiungerne un'altra.",
   },
   queue: {
     waiting: "In coda: parte quando finisce questa risposta",
@@ -1129,6 +1148,21 @@ const en: ChatToolsCopy = {
     progress: "{done} of {total}",
     done: "done",
   },
+  stats: {
+    tokens: "{n} tokens",
+    detail: "Tokens read: {input} · written: {output}",
+  },
+  memory: {
+    title: "Memory",
+    hint: "The instructions you give your agents stay here and apply to all of them. When you write one in chat, the agent recognizes it and saves it by itself.",
+    placeholder: "Write an instruction, for example: always keep replies short",
+    add: "Add",
+    empty: "No saved instructions yet.",
+    remove: "Delete",
+    error: "That didn't work. Try again.",
+    secret: "Passwords, keys and card numbers are never saved in memory.",
+    full: "Memory is full: delete an instruction to add another.",
+  },
   queue: {
     waiting: "Queued: sent when this reply is finished",
     merging: "Being added to the current request",
@@ -1531,6 +1565,21 @@ const es: ChatToolsCopy = {
     title: "Plan",
     progress: "{done} de {total}",
     done: "hecho",
+  },
+  stats: {
+    tokens: "{n} tokens",
+    detail: "Tokens leídos: {input} · escritos: {output}",
+  },
+  memory: {
+    title: "Memoria",
+    hint: "Las instrucciones que das a tus agentes se guardan aquí y valen para todos. Cuando escribes una en el chat, el agente la reconoce y la guarda solo.",
+    placeholder: "Escribe una instrucción, por ejemplo: responde siempre de forma breve",
+    add: "Añadir",
+    empty: "Aún no hay instrucciones guardadas.",
+    remove: "Eliminar",
+    error: "No se ha podido completar. Inténtalo de nuevo.",
+    secret: "Las contraseñas, claves y números de tarjeta no se guardan en la memoria.",
+    full: "Memoria llena: elimina una instrucción para añadir otra.",
   },
   queue: {
     waiting: "En cola: se envía cuando termine esta respuesta",
@@ -1935,6 +1984,21 @@ const de: ChatToolsCopy = {
     progress: "{done} von {total}",
     done: "erledigt",
   },
+  stats: {
+    tokens: "{n} Token",
+    detail: "Gelesene Token: {input} · geschriebene: {output}",
+  },
+  memory: {
+    title: "Gedächtnis",
+    hint: "Anweisungen an deine Agenten bleiben hier und gelten für alle. Schreibst du eine im Chat, erkennt der Agent sie und speichert sie selbst.",
+    placeholder: "Schreibe eine Anweisung, zum Beispiel: Antworte immer kurz",
+    add: "Hinzufügen",
+    empty: "Noch keine Anweisungen gespeichert.",
+    remove: "Löschen",
+    error: "Das hat nicht geklappt. Versuche es erneut.",
+    secret: "Passwörter, Schlüssel und Kartennummern werden nie gespeichert.",
+    full: "Gedächtnis voll: Lösche eine Anweisung, um eine neue hinzuzufügen.",
+  },
   queue: {
     waiting: "In der Warteschlange: wird nach dieser Antwort gesendet",
     merging: "Wird zur laufenden Anfrage hinzugefügt",
@@ -2337,6 +2401,21 @@ const fr: ChatToolsCopy = {
     title: "Plan",
     progress: "{done} sur {total}",
     done: "fait",
+  },
+  stats: {
+    tokens: "{n} tokens",
+    detail: "Tokens lus : {input} · écrits : {output}",
+  },
+  memory: {
+    title: "Mémoire",
+    hint: "Les instructions données à vos agents restent ici et valent pour tous. Quand vous en écrivez une dans le chat, l'agent la reconnaît et l'enregistre lui-même.",
+    placeholder: "Écrivez une instruction, par exemple : réponds toujours brièvement",
+    add: "Ajouter",
+    empty: "Aucune instruction enregistrée pour l'instant.",
+    remove: "Supprimer",
+    error: "L'opération a échoué. Réessayez.",
+    secret: "Les mots de passe, clés et numéros de carte ne sont jamais enregistrés.",
+    full: "Mémoire pleine : supprimez une instruction pour en ajouter une autre.",
   },
   queue: {
     waiting: "En attente : envoyé à la fin de cette réponse",

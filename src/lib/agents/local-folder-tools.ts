@@ -327,8 +327,10 @@ export async function resolveResumedBatch(options: {
   clientResults: Map<string, ClientToolResult>;
   needsConfirmation: (name: string) => boolean;
   execute: (use: PendingToolUse) => Promise<string>;
+  /** Inizio e fine di ogni strumento del server, per l'attività in chat. */
+  onServerTool?: (use: PendingToolUse, phase: "tool_start" | "tool_done") => void;
 }): Promise<LLMToolResult[]> {
-  const { pending, clientResults, needsConfirmation, execute } = options;
+  const { pending, clientResults, needsConfirmation, execute, onServerTool } = options;
   const results: LLMToolResult[] = [];
   for (const use of pending.u) {
     if (isClientTool(use.name)) {
@@ -339,7 +341,9 @@ export async function resolveResumedBatch(options: {
       results.push({ id: use.id, content: NEEDS_OWN_CONFIRMATION });
       continue;
     }
+    onServerTool?.(use, "tool_start");
     results.push({ id: use.id, content: await execute(use) });
+    onServerTool?.(use, "tool_done");
   }
   return results;
 }

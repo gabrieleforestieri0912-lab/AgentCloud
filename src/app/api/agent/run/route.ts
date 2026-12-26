@@ -34,6 +34,12 @@ import { lastUserText, replyLanguage } from "@/lib/agents/language";
 import type { LLMMessage, LLMToolResult } from "@/lib/llm";
 import { createWordEmitter } from "@/lib/stream";
 import { buildAgentSystemPrompt } from "@/lib/agents/system-prompt";
+import {
+  ACCOUNT_TOOL_DEFINITIONS,
+  buildAccountToolsDirective,
+  schedulePreview,
+} from "@/lib/agents/account-tools";
+import { instructionsBlockFor } from "@/lib/agents/instructions";
 import { readPreferences } from "@/lib/user-preferences";
 import {
   assistantPreferencesFrom,
@@ -226,6 +232,8 @@ export async function POST(req: Request) {
     clientCompaction?: boolean;
     /** La pagina mostra la card delle domande (strumento `ask_user`). */
     askUser?: boolean;
+    /** Fuso orario del browser: lo manda solo la chat. */
+    timezone?: unknown;
     /** La pagina mostra il piano dal vivo: `[]`, o il piano corrente alla ripresa. */
     plan?: unknown;
     /** Id della risposta in corso: i messaggi scritti nel frattempo arrivano qui. */
@@ -258,6 +266,7 @@ export async function POST(req: Request) {
     : undefined;
   // Modalità Ghost: nessuna persistenza della conversazione.
   const isEphemeral = ephemeral === true;
+  const userTimezone = typeof body.timezone === "string" ? body.timezone.slice(0, 64) : undefined;
 
   if (!agentId || !Array.isArray(messages)) {
     return Response.json(
@@ -551,7 +560,7 @@ export async function POST(req: Request) {
       );
     }
   } catch {}
-  const [microsoftConnected, outlookConnected, skillsRun, memoryRuntime, assistantPrefs] =
+  const [microsoftConnected, outlookConnected, skillsRun, memoryRuntime, assistantPrefs, savedInstructions] =
     await Promise.all([
       isMicrosoftConnected(effectiveTenant),
       isOutlookConnected(effectiveTenant),
@@ -581,6 +590,7 @@ export async function POST(req: Request) {
             .then(assistantPreferencesFrom)
             .catch(() => ASSISTANT_DEFAULTS)
         : Promise.resolve(ASSISTANT_DEFAULTS),
+      userId !== "anonymous" ? instructionsBlockFor(userId) : Promise.resolve(""),
     ]);
   const effectiveReplyLocale = resolveReplyLocale(assistantPrefs.replyLanguage, replyLocale);
   const toneBlock = toneDirective(assistantPrefs.tone);
@@ -629,6 +639,10 @@ export async function POST(req: Request) {
   if (videoOn) enabledTools.push(...Object.values(VIDEO_TOOL_DEFINITIONS));
   if (askUserOn) enabledTools.push(ASK_USER_TOOL);
   if (planOn) enabledTools.push(PLAN_TOOL);
+  // Memoria, azioni pianificate e skill da un messaggio: solo dalla chat (che
+  // manda il fuso orario e sa mostrare le conferme), mai in Ghost.
+  const accountToolsOn = Boolean(userTimezone) && userId !== "anonymous" && !isEphemeral && !isSubagent;
+  if (accountToolsOn) enabledTools.push(...Object.values(ACCOUNT_TOOL_DEFINITIONS));
   // Delega: li esegue la pagina, che avvia run parallele di questa route.
   if (subagentsOn) enabledTools.push(...subagentToolsForAgent());
   const subagentBlock = isSubagent ? buildSubagentRoleDirective() : buildSubagentContext(subagentsOn);
@@ -710,6 +724,9 @@ export async function POST(req: Request) {
           limit: subagentMeter.limit(),
         });
       };
+
+      // Token di questa richiesta: la chat li somma fra una pausa e l'altra.
+      const sendUsage = () => send({ type: "usage", input: inputTokens, output: outputTokens });
 
       try {
         let conversationMessages = [...initialMessages];
@@ -808,13 +825,21 @@ export async function POST(req: Request) {
             pending,
             clientResults: readClientToolResults(clientToolResults, pending),
             needsConfirmation,
+            onServerTool: (use, phase) =>
+              send({
+                type: phase,
+                toolName: use.name,
+                ...(phase === "tool_start"
+                  ? { toolInput: isVideoTool(use.name) ? videoToolInput(use.input) : use.input }
+                  : {}),
+              }),
             execute: async (use) => {
               const startedAt = Date.now();
               if (videoOn && isVideoTool(use.name)) return (await runVideo(use.name, use.input as Record<string, unknown>)).content;
               const result = await executeTool(
                 use.name,
                 use.input as Record<string, string>,
-                { userId, tenantId, files: files as Record<string, string> | undefined, ephemeral: isEphemeral, githubRepo: repoRef ?? undefined },
+                { userId, tenantId, files: files as Record<string, string> | undefined, ephemeral: isEphemeral, githubRepo: repoRef ?? undefined, agentSlug: agentId, timezone: userTimezone },
               );
               logAudit("tool_exec", {
                 userId,
@@ -878,7 +903,9 @@ export async function POST(req: Request) {
               (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : "") +
               (subagentBlock ? `\n\n${subagentBlock}` : "") +
               (askUserOn ? `\n\n${ASK_USER_DIRECTIVE}` : "") +
-              (planOn ? `\n\n${buildPlanContext(body.plan)}` : ""),
+              (planOn ? `\n\n${buildPlanContext(body.plan)}` : "") +
+              (accountToolsOn ? `\n\n${buildAccountToolsDirective(userTimezone)}` : "") +
+              (savedInstructions ? `\n\n${savedInstructions}` : ""),
             messages: conversationMessages,
             tools: enabledTools,
             maxTokens: MAX_TOKENS,
@@ -943,6 +970,7 @@ export async function POST(req: Request) {
             }
             sendSubagentMeter();
             // Contesto fisso del turno: l'indicatore e la compattazione della chat.
+            sendUsage();
             send({ type: "done", context: contextSnapshot(chatParams.model, chatParams.system, chatParams.tools) });
             break;
           }
@@ -1036,6 +1064,7 @@ export async function POST(req: Request) {
               const pendingUse = response.toolUses[confirmIndex];
               send({
                 type: "tool_confirm",
+                ...(pendingUse.name === "create_schedule" ? schedulePreview(pendingUse.input, userTimezone, locale) : {}),
                 toolName: pendingUse.name,
                 toolInput: pendingUse.input,
                 toolUseId: pendingUse.id,
@@ -1108,6 +1137,8 @@ export async function POST(req: Request) {
                   // Repository GitHub collegato: i tool `github_repo_*`
                   // lavorano su questo repository.
                   githubRepo: repoRef ?? undefined,
+                  agentSlug: agentId,
+                  timezone: userTimezone,
                 },
               );
 
@@ -1208,12 +1239,15 @@ export async function POST(req: Request) {
             }
             sendSubagentMeter();
             // Contesto fisso del turno: l'indicatore e la compattazione della chat.
+            sendUsage();
             send({ type: "done", context: contextSnapshot(chatParams.model, chatParams.system, chatParams.tools) });
             break;
           }
         }
 
         emitter.stop();
+        // Anche quando la run si ferma per una conferma o per il computer.
+        sendUsage();
 
         // Memoria a lungo termine: dalla conversazione appena conclusa si
         // estraggono i fatti da ricordare e si scrivono come memory item.
@@ -1289,6 +1323,8 @@ export async function POST(req: Request) {
             tokens_input: inputTokens,
             tokens_output: outputTokens,
             tool_calls: toolCalls,
+            duration_ms: Date.now() - requestStartedAt,
+            background: isSubagent,
             ephemeral: isEphemeral,
           });
         } else if (userId === "anonymous") {
