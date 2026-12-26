@@ -12,15 +12,15 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     showPopup: false,
     changes: [
       {
+        text: "Meet Cloudy, your assistant, now with a face of its own. Every agent has one too, and you can give each a name only you see.",
+        tag: "New",
+      },
+      {
         text: "Agents create branches, commit, open and review pull requests, and can fix failing tests even while AgentCloud is closed.",
         tag: "New",
       },
       {
-        text: "Agents can read and message your other chats.",
-        tag: "New",
-      },
-      {
-        text: "Tell an agent once: it remembers your instructions across all agents, and sets up connections, skills and scheduled tasks from a message.",
+        text: "Tell an agent once: it remembers your instructions across all agents, sets up connections, skills and scheduled tasks from a message, and can read and message your other chats.",
         tag: "New",
       },
       {
