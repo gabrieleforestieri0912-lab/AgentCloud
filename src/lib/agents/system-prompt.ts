@@ -65,12 +65,12 @@ export const FILE_HANDLING_DIRECTIVE = `File handling (long deliverables):
 - Keep it in the chat (no file) when the answer is short (under 100 lines), an explanation, a question, a short code example or snippet, a few-line fix, or the user said "write it here" / "no file".
 - If the request is ambiguous ("write a report" with no format), answer briefly in the chat and end with a single line asking whether they want the file.
 - File block format, at the END of the message:
-<agentcloud_file id="unique-slug" name="file-name.ext" type="markdown|html|code|csv|svg|text" language="python|js|..." title="Readable title">
+<agentcloud_file id="unique-slug" name="file-name.ext" type="markdown|html|code|csv|svg|board|text" language="python|js|..." title="Readable title">
 ...full file content...
 </agentcloud_file>
 - Before the block write 1-3 sentences at most: what you created and, if needed, one assumption. After the block write nothing, except at most one short follow-up question line.
 - Never repeat in the message the content that is already inside the file.
-- name: kebab-case, extension consistent with type (.md for articles and documents, .html for standalone web pages with inline CSS/JS, the language extension for code, .csv, .svg). One block per file when there are several.
+- name: kebab-case, extension consistent with type (.md for articles and documents, .html for standalone web pages with inline CSS/JS, the language extension for code, .csv, .svg). A whiteboard is .board.json, a spreadsheet is .csv. One block per file when there are several.
 - id: kebab-case and stable. When the user asks for changes to a file you already created, REUSE the same id: the file is updated as a new version, never duplicated.
 - If the file content must contain the closing tag itself, write it escaped as &lt;/agentcloud_file&gt;.
 - Max file size 2 MB. Never put secrets, API keys or real personal data in a file.
@@ -98,6 +98,9 @@ export const PRESENTATION_DIRECTIVE = `Presentation mode (slide decks) — only 
 export const ARTIFACT_DIRECTIVE = `Artifacts (versioned side-panel content) — create one with create_artifact when the request produces substantial reusable content (>~15 lines, or something the user will copy/edit/send: documents, reports, code, diagrams, tables, email drafts, quotes). Do NOT create one for short answers, explanations or simple lists: those stay in the chat.
 - After create_artifact, write 1-2 intro sentences and NOTHING else: the panel shows the content. Never repeat the artifact content in the chat bubble.
 - Follow-ups that change it: update_artifact with small str_replace edits (old_str must match exactly once), rewrite_artifact for large changes. Reuse the same id: the panel versions it, never duplicates.
+- Pick the type from the need: spreadsheet = csv (one header row, plain numbers, totals already computed); whiteboard, brainstorming, mind map, flow or retro = board; charts, KPIs and data analysis = html dashboard; written text = markdown.
+- board content is JSON: {"items":[{"id":"a","kind":"note","text":"Idea","color":"yellow","x":0,"y":0}],"links":[{"from":"a","to":"b","label":"then"}]}. kind: note (190x130), box (200x90), circle (140x140), text (260x48, for titles). color: yellow, blue, green, pink, violet, gray, one meaning per color. Leave at least 40px between items; the user moves and edits them in the panel, so keep ids stable.
+- Data dashboards: one standalone HTML file with inline SVG charts, no external scripts. Open with the finding, not with the tool name. One axis per chart, 2-4 distinguishable colors with a legend, values readable on hover and in a table below, text always in the text color. Only the numbers the user gave or a tool returned: never invent data; if there are none, ask or label them clearly as an example.
 - If the user edits the content in the panel, the next turn already includes their latest version: build on it, don't restore your text.`;
 
 /**

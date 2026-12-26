@@ -11,6 +11,7 @@ parseChatFiles,
 type ChatFileRecord
 } from "@/lib/chat-files";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
+import { sessionWorkCopy } from "@/lib/i18n/session-work";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { t } from "@/lib/i18n/interpolate";
 import {
@@ -24,7 +25,9 @@ Copy,
 Plug,
 RotateCcw,
 ThumbsDown,
-ThumbsUp
+ThumbsUp,
+MessagesSquare,
+Wrench
 } from "lucide-react";
 import Image from "next/image";
 import { formatDuration } from "@/lib/format-duration";
@@ -49,6 +52,8 @@ import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 
 export type MessageListProps = {
  activeId: string | null;
+ /** Apre la chat da cui è arrivato un messaggio. */
+ onOpenSession: (id: string) => void;
  agentForMessage: (msg: LocalMessage) => Agent | null;
  copiedMsgId: string | null;
  copyMessageContent: (msg: LocalMessage) => Promise<void>;
@@ -87,6 +92,7 @@ export type MessageListProps = {
 };
 
 export default function MessageList({
+ onOpenSession,
  activeId,
  agentForMessage,
  copiedMsgId,
@@ -335,6 +341,21 @@ export default function MessageList({
  })()
  ) : (
  <>
+ {msg.fromSession && (
+ <button
+ type="button"
+ onClick={() => onOpenSession(msg.fromSession!.id)}
+ className="mb-1.5 flex max-w-full items-center gap-1.5 text-xs opacity-75 hover:underline hover:opacity-100"
+ >
+ <MessagesSquare size={13} className="shrink-0" aria-hidden />
+ <span className="truncate">{sessionWorkCopy(locale).fromChat} “{msg.fromSession.title}”</span>
+ </button>
+ )}
+ {msg.autofix && (
+ <span className="mb-1.5 flex items-center gap-1.5 text-xs opacity-75">
+ <Wrench size={13} aria-hidden /> {sessionWorkCopy(locale).autofix}
+ </span>
+ )}
  {msg.content}
  {msg.attachments && msg.attachments.length > 0 && (
  <div className="mt-2 flex flex-wrap gap-2">

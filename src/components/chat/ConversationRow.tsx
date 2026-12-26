@@ -5,6 +5,9 @@ import Image from "next/image";
 import { MoreHorizontal, Pin } from "lucide-react";
 import AgentAvatar from "@/components/AgentAvatar";
 import type { Agent } from "@/lib/agents";
+import type { SessionStatus } from "@/lib/chat/sessions";
+import type { SessionWorkCopy } from "@/lib/i18n/session-work";
+import { StatusDot, WorkIcon } from "./SessionBadges";
 import ConversationMenu, { type ConversationMenuProps } from "./ConversationMenu";
 
 /**
@@ -14,6 +17,8 @@ import ConversationMenu, { type ConversationMenuProps } from "./ConversationMenu
 export default function ConversationRow({
   agent,
   active,
+  status,
+  work,
   menuOpen,
   onOpen,
   onToggleMenu,
@@ -23,6 +28,9 @@ export default function ConversationRow({
   /** Ultimo agente della chat; assente = assistente generale. */
   agent?: Agent;
   active: boolean;
+  status: SessionStatus | null;
+  /** Testi di stato e pull request. */
+  work: SessionWorkCopy;
   menuOpen: boolean;
   onOpen: () => void;
   onToggleMenu: () => void;
@@ -76,7 +84,11 @@ export default function ConversationRow({
             className="flex h-full min-w-0 flex-1 items-center gap-2.5 rounded-xl ps-2 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           >
             {avatar}
-            <span className={`min-w-0 flex-1 truncate ${active ? "font-semibold" : "font-medium"}`}>{conv.title}</span>
+            <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap [mask-image:linear-gradient(to_right,#000_calc(100%-1.75rem),transparent)] rtl:[mask-image:linear-gradient(to_left,#000_calc(100%-1.75rem),transparent)] ${active ? "font-semibold" : "font-medium"}`}>{conv.title}</span>
+            <WorkIcon work={conv.github} copy={work} />
+            <span className="me-2.5 empty:hidden">
+              <StatusDot status={status} copy={work} />
+            </span>
           </button>
           {conv.pinned && (
             <Pin

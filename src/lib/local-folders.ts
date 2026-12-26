@@ -12,6 +12,7 @@
  */
 
 import { isClientTool, isLocalMcpTool } from "@/lib/agents/local-folder-tools";
+import { isSessionTool } from "@/lib/agents/session-tools";
 import { recordArtifact } from "@/lib/workspace/artifacts";
 import type {
   DesktopBrowserBridge,
@@ -124,6 +125,8 @@ export type ClientToolContext = {
   mcp?: DesktopMcpBridge | null;
   /** Esegue `spawn_subagent` / `subagent_wait` (l'orchestratore della pagina). */
   subagents?: ((name: string, input: Record<string, unknown>) => Promise<string>) | null;
+  /** Esegue `sessions_*`: le altre chat dell'utente, che vivono nella pagina. */
+  sessions?: ((name: string, input: Record<string, unknown>) => Promise<string>) | null;
   /** Chi chiede: "main" o l'id di un sotto-agente (compare nelle approvazioni). */
   agent?: string;
   shouldStop?: () => boolean;
@@ -133,6 +136,7 @@ const UNAVAILABLE = {
   browser: "The browser panel is not available (the user closed it or is not using the desktop app).",
   terminal: "The terminal is not available (only in the desktop app).",
   subagents: "Sub-agents are not available here.",
+  sessions: "Other chats are not available here.",
   folder: "No local folder is linked anymore (the user unlinked it or is not using the desktop app).",
   mcp: "Local MCP servers are only available in the desktop app.",
 };
@@ -170,6 +174,9 @@ async function runOne(use: ClientToolUse, ctx: ClientToolContext): Promise<strin
   }
   if (use.name === "spawn_subagent" || use.name === "subagent_wait") {
     return ctx.subagents ? ctx.subagents(use.name, use.input) : UNAVAILABLE.subagents;
+  }
+  if (isSessionTool(use.name)) {
+    return ctx.sessions ? ctx.sessions(use.name, use.input) : UNAVAILABLE.sessions;
   }
   if (isLocalMcpTool(use.name)) {
     return ctx.mcp ? ctx.mcp.run(use.name, use.input, agent, ctx.folder?.id ?? null) : UNAVAILABLE.mcp;

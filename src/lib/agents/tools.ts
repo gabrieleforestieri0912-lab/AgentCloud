@@ -1276,15 +1276,19 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
   create_artifact: {
     name: "create_artifact",
     description:
-      "Create a versioned artifact (document, code, diagram, table) shown in the side panel instead of the chat. Types: markdown, html, code, svg, mermaid, csv, text. Use it for substantial reusable content (>~15 lines, or anything the user will copy/edit/send). After the call, write 1-2 intro sentences and NOTHING else in your message: the panel shows the content, never repeat it in the chat bubble.",
+      "Create a versioned artifact (document, code, diagram, table) shown in the side panel instead of the chat. Types: markdown, html, code, svg, mermaid, csv (spreadsheet), board (whiteboard the user can move and edit), text. Use it for substantial reusable content (>~15 lines, or anything the user will copy/edit/send). After the call, write 1-2 intro sentences and NOTHING else in your message: the panel shows the content, never repeat it in the chat bubble.",
     input_schema: {
       type: "object",
       properties: {
         id: { type: "string", description: "Stable kebab-case id (for later updates). Auto-derived from title if omitted." },
-        type: { type: "string", description: "markdown | html | code | svg | mermaid | csv | text" },
+        type: { type: "string", description: "markdown | html | code | svg | mermaid | csv | board | text" },
         title: { type: "string", description: "Readable title shown on the artifact card and panel" },
         language: { type: "string", description: "For code: js, python, ts, ..." },
-        content: { type: "string", description: "Full artifact content" },
+        content: {
+          type: "string",
+          description:
+            'Full artifact content. For board: JSON {"items":[{"id","kind":"note|box|circle|text","text","color":"yellow|blue|green|pink|violet|gray","x","y","w","h"}],"links":[{"from","to","label"}]}, with positions in pixels that never overlap.',
+        },
       },
       required: ["type", "title", "content"],
     },
@@ -1326,7 +1330,10 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
 };
 
 import type { ToolContext } from "./tool-context";
+import { parseWhiteboard } from "@/lib/whiteboard";
 export type { ToolContext } from "./tool-context";
+
+const BOARD_FORMAT_ERROR = 'Nothing saved: a board must be valid JSON {"items":[...],"links":[...]}.';
 
 /**
  * Provider supportati dalla card di connessione inline (vedi InlineConnectCard).
@@ -1813,7 +1820,7 @@ async function runTool(
     case "create_artifact": {
       const type = String(input.type ?? "").trim().toLowerCase();
       if (!isValidArtifactType(type)) {
-        return "create_artifact: type must be one of markdown, html, code, svg, mermaid, csv, text.";
+        return "create_artifact: type must be one of markdown, html, code, svg, mermaid, csv, board, text.";
       }
       const artifactType = type as ArtifactType;
       const title = (input.title ?? "").trim();
@@ -1823,6 +1830,7 @@ async function runTool(
       if (byteLength(content) > ARTIFACT_MAX_BYTES) {
         return "create_artifact: content exceeds 2 MB. Split it or shorten it.";
       }
+      if (artifactType === "board" && !parseWhiteboard(content)) return BOARD_FORMAT_ERROR;
       const id = normalizeArtifactId(input.id && String(input.id).trim() ? input.id : title);
       return JSON.stringify({
         type: "file_created",
@@ -1851,15 +1859,20 @@ async function runTool(
         return `${name}: no artifact "${String(input.id ?? "").slice(0, 60)}" in this conversation. Create it first with create_artifact.`;
       }
       const current = files[key] ?? "";
+      // Il client manda lo stesso contenuto due volte, per slug e per nome: il
+      // nome dice il tipo, e senza un HTML o una tabella diventerebbero markdown.
+      const filename = key.includes(".") ? key : (Object.keys(files).find((k) => k.includes(".") && files[k] === current) ?? `${id}.md`);
+      const isBoard = filename.endsWith(".board.json");
       if (name === "rewrite_artifact") {
         const content = input.content ?? "";
         if (!content.trim()) return "rewrite_artifact requires non-empty content.";
         if (byteLength(content) > ARTIFACT_MAX_BYTES) {
           return "rewrite_artifact: content exceeds 2 MB.";
         }
+        if (isBoard && !parseWhiteboard(content)) return BOARD_FORMAT_ERROR;
         return JSON.stringify({
           type: "file_created",
-          filename: key.includes(".") ? key : `${id}.md`,
+          filename,
           content,
           downloadable: true,
           artifact: { id, rewrite: true },
@@ -1882,9 +1895,10 @@ async function runTool(
       });
       const r = applyStrEdits(current, cleanEdits);
       if (!r.ok) return r.error;
+      if (isBoard && !parseWhiteboard(r.content)) return BOARD_FORMAT_ERROR;
       return JSON.stringify({
         type: "file_created",
-        filename: key.includes(".") ? key : `${id}.md`,
+        filename,
         content: r.content,
         downloadable: true,
         artifact: { id, editsApplied: r.applied },

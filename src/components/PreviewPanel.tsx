@@ -25,6 +25,7 @@ import {
  WrapText,
 } from "lucide-react";
 import ImageView from "./chat/ImageView";
+import WhiteboardView from "./chat/WhiteboardView";
 import VideoView, { type VideoFolder } from "./chat/VideoView";
 import MarkdownText from "./MarkdownText";
 import { useLanguage } from "./LanguageProvider";
@@ -66,6 +67,7 @@ const PREVIEW_TABS: Record<ChatFileType, { preview: boolean }> = {
  csv: { preview: true },
  svg: { preview: true },
  mermaid: { preview: true },
+ board: { preview: true },
  video: { preview: false },
  image: { preview: false },
  text: { preview: false },
@@ -489,6 +491,7 @@ export default function PreviewPanel({
  csv: "CSV",
  svg: "SVG",
  mermaid: "MMD",
+ board: "SVG",
  video: "MP4",
  image: "IMG",
  text: "TXT",
@@ -509,6 +512,7 @@ export default function PreviewPanel({
  if (record.type === "markdown") return <CodeView language="markdown" content={content} wrap={wrap} />;
  if (record.type === "html") return <CodeView language="xml" content={content} wrap={wrap} />;
  if (record.type === "csv") return <CodeView language="plaintext" content={content} wrap={wrap} />;
+ if (record.type === "board") return <CodeView language="json" content={content} wrap={wrap} />;
  if (record.type === "mermaid") return <CodeView language="mermaid" content={content} wrap={wrap} />;
  return <CodeView language={record.language} content={content} wrap={wrap} />;
  }
@@ -523,6 +527,8 @@ export default function PreviewPanel({
  return <SvgView content={content} />;
  case "mermaid":
  return <MermaidView content={content} streaming={streaming} />;
+ case "board":
+ return <WhiteboardView key={content} content={content} onSave={onEdit && !streaming ? (next) => onEdit(record, next) : undefined} />;
  case "text":
  return <TextView content={content} />;
  default:
@@ -646,7 +652,7 @@ export default function PreviewPanel({
  )}
 
  {/* Modifica inline dell'utente: salva come nuova versione. */}
- {onEdit && !streaming && (
+ {onEdit && !streaming && record.type !== "board" && (
  <button
  type="button"
  onClick={() => {
@@ -672,7 +678,7 @@ export default function PreviewPanel({
  <Download size={14} />
  </button>
 
- <div className="relative">
+ <div className={record.type === "board" ? "hidden" : "relative"}>
  <button
  type="button"
  onClick={() => setMenuOpen((v) => !v)}

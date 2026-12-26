@@ -33,6 +33,7 @@ import { AGENTS, localizeAgent } from "@/lib/agents";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { AgentNotificationKind } from "@/lib/agents/notifications";
 import PendingApprovals from "./PendingApprovals";
+import { playNotificationOnce } from "@/lib/sounds";
 
 type SubscriptionNotification = {
  id: string;
@@ -131,6 +132,8 @@ export default function NotificationBell({ className }: { className?: string } =
  ...n,
  count: typeof n.count === "number" && n.count > 1 ? n.count : 1,
  }));
+ const fresh = withToasts && seenIds.current ? items.find((n) => !n.read && !seenIds.current?.has(n.id)) : undefined;
+ if (fresh) playNotificationOnce(fresh.id);
  if (seenIds.current === null) {
  seenIds.current = new Set(items.map((n) => n.id));
  } else if (withToasts && document.hasFocus()) {

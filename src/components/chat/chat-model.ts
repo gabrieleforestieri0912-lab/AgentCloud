@@ -10,6 +10,7 @@ import type { AgentStep } from "@/lib/agent-activity";
 import type { ChatFileRecord } from "@/lib/chat-files";
 import type { AskUserQuestion } from "@/lib/agents/ask-user";
 import type { PlanItem } from "@/lib/agents/plan-tool";
+import type { GithubWork } from "@/lib/chat/github-work";
 import type { ContextSnapshot } from "@/lib/llm/context-window";
 
 export type LocalMessage = {
@@ -59,6 +60,10 @@ export type LocalMessage = {
  plan?: PlanItem[];
  // Durata e token della risposta, sull'ultima bolla del turno.
  stats?: MessageStats;
+ // Messaggio scritto dall'agente di un'altra chat (strumento `sessions_send`).
+ fromSession?: { id: string; title: string };
+ // Messaggio partito da solo: auto-correzione della pull request della chat.
+ autofix?: boolean;
 };
 
 /** Millisecondi di lavoro (senza l'attesa delle conferme) e token letti/scritti. */
@@ -87,6 +92,10 @@ export type LocalConversation = {
  // Ultima misura del contesto fisso mandata dal server (finestra del
  // modello, prompt di sistema, strumenti): serve alla stima del contesto.
  context?: ContextSnapshot;
+ // Repository, branch e pull request su cui la chat sta lavorando.
+ github?: GithubWork;
+ // L'agente ha finito e l'utente non ha ancora riaperto la chat (pallino verde).
+ finished?: boolean;
 };
 
 /**
@@ -220,3 +229,6 @@ export function mergeIntoMessage(messages: LocalMessage[], targetId: string, mer
 export function generateId() {
  return Math.random().toString(36).substring(2, 15);
 }
+
+/** Da dove arriva un messaggio che l'utente non ha scritto a mano. */
+export type MessageOrigin = Pick<LocalMessage, "fromSession" | "autofix"> & { id?: string };

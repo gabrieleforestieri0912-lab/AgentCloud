@@ -14,7 +14,7 @@
 
 /* ── Tipi ─────────────────────────────────────────────────────────────── */
 
-export type ChatFileType = "markdown" | "html" | "code" | "csv" | "svg" | "mermaid" | "text" | "video" | "image";
+export type ChatFileType = "markdown" | "html" | "code" | "csv" | "svg" | "mermaid" | "text" | "video" | "image" | "board";
 
 /** Stati mostrati dalla card: in creazione, pronta, interrotta, aggiornata. */
 export type ChatFileStatus = "streaming" | "ready" | "incomplete";
@@ -86,7 +86,9 @@ export function normalizeFileName(raw: string, fallback = "file.txt"): string {
     .split(/[\\/]/)
     .pop()!
     .trim();
-  const dot = base.lastIndexOf(".");
+  // `.board.json` è un'estensione sola: senza il primo punto la lavagna non si riconosce più.
+  const board = /\.board\.json$/i.test(base);
+  const dot = board ? base.length - ".board.json".length : base.lastIndexOf(".");
   const ext = dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
   const stemRaw = dot > 0 ? base.slice(0, dot) : base;
   const stem = stemRaw
@@ -96,7 +98,7 @@ export function normalizeFileName(raw: string, fallback = "file.txt"): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
-  const safeExt = /^[a-z0-9]{1,10}$/.test(ext) ? ext : "";
+  const safeExt = board || /^[a-z0-9]{1,10}$/.test(ext) ? ext : "";
   if (!stem) return fallback;
   return safeExt ? `${stem}.${safeExt}` : `${stem}.txt`;
 }
@@ -118,7 +120,7 @@ export function fileExtension(name: string): string {
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
 }
 
-const VALID_TYPES = new Set<ChatFileType>(["markdown", "html", "code", "csv", "svg", "mermaid", "text", "video", "image"]);
+const VALID_TYPES = new Set<ChatFileType>(["markdown", "html", "code", "csv", "svg", "mermaid", "text", "video", "image", "board"]);
 
 /**
  * Tipo dichiarato dal modello, corretto con l'estensione quando il tipo è
@@ -127,6 +129,7 @@ const VALID_TYPES = new Set<ChatFileType>(["markdown", "html", "code", "csv", "s
  */
 export function resolveFileType(type: string | undefined, name: string): ChatFileType {
   const declared = (type || "").trim().toLowerCase() as ChatFileType;
+  if (/\.board\.json$/i.test(name)) return "board";
   const fromExt = TYPE_BY_EXT[fileExtension(name)];
   if (VALID_TYPES.has(declared)) {
     return declared === "text" || declared === "code" ? fromExt ?? declared : declared;

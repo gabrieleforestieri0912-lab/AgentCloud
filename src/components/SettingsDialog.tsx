@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
+import SoundSettings from "@/components/SoundSettings";
 import Switch from "./ui/Switch";
 import { pushPreference } from "@/lib/preferences-sync";
 import AssistantSettingsPanel from "./settings/AssistantSettingsPanel";
@@ -360,6 +361,7 @@ export default function SettingsDialog({
  <Switch checked={productUpdates} onChange={(v) => applyLocalPrefs({ emailNotif, productUpdates: v })} label={dict.chat.settingsProductUpdates} />
  </label>
 
+ <SoundSettings />
  {/* Notifiche per categoria agente: persistite via API */}
  {notifPrefs !== null && (
  <div className="rounded-xl border border-line-hair surface-sunken p-3.5">

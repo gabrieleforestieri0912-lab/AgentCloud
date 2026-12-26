@@ -397,6 +397,8 @@ async function runTurn(a: Internal, env: SubagentEnv): Promise<void> {
   };
   // Un subagente non ne crea altri e non fa domande all'utente.
   delete base.subagents;
+  delete base.sessions;
+  delete base.autofixBranch;
   delete base.askUser;
   delete base.plan;
   delete base.runId;

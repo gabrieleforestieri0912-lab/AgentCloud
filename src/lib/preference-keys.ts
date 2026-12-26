@@ -22,6 +22,8 @@ export const PREFERENCE_KEYS = [
   "agentcloud_assistant_confirm",
   // Attività attiva (vedi businesses.ts): chat e agenti usano il suo profilo.
   "agentcloud_active_business",
+  // Suoni (vedi sounds.ts): un solo JSON con volume e interruttori.
+  "agentcloud_sounds",
 ] as const;
 
 export type PreferenceKey = (typeof PREFERENCE_KEYS)[number];

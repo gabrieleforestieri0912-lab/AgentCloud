@@ -14,7 +14,8 @@ export type ArtifactType =
   | "svg"
   | "mermaid"
   | "csv"
-  | "text";
+  | "text"
+  | "board";
 
 const VALID_TYPES: ArtifactType[] = [
   "html",
@@ -24,6 +25,7 @@ const VALID_TYPES: ArtifactType[] = [
   "mermaid",
   "csv",
   "text",
+  "board",
 ];
 
 /** Come per i blocchi file: oltre i 2 MB non si va (stesso tetto della chat). */
@@ -47,7 +49,7 @@ export function normalizeArtifactId(raw: unknown): string {
 
 export function defaultFileName(id: string, type: ArtifactType): string {
   const ext =
-    type === "markdown" ? "md" : type === "code" ? "txt" : type === "text" ? "txt" : type;
+    type === "board" ? "board.json" : type === "markdown" ? "md" : type === "code" ? "txt" : type === "text" ? "txt" : type;
   return `${id}.${ext}`;
 }
 

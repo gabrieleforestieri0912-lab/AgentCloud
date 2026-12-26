@@ -21,6 +21,8 @@ export type ToolContext = {
    * vengono scritti (vedi `lib/ghost-mode.ts`).
    */
   ephemeral?: boolean;
+  /** Avvisa la chat del branch o della pull request su cui sta lavorando. */
+  onGithub?: (work: { owner: string; repo: string; branch?: string; pull?: number; commented?: boolean }) => void;
   /** Agente che sta rispondendo (assente per l'assistente generico). */
   agentSlug?: string;
   /** Fuso orario del browser, per le azioni pianificate. */

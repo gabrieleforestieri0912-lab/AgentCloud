@@ -6,6 +6,7 @@
  * contesti non sicuri (http su LAN, WebView).
  */
 
+import { parseWhiteboard, whiteboardToSvg } from "@/lib/whiteboard";
 import { formatBytes, mimeForFile } from "./chat-files";
 
 export function triggerBlobDownload(blob: Blob, filename: string): void {
@@ -21,6 +22,9 @@ export function triggerBlobDownload(blob: Blob, filename: string): void {
 }
 
 export function downloadTextFile(name: string, content: string, type?: string): void {
+  // Una lavagna si scarica come immagine: il JSON fuori da qui non serve a nessuno.
+  const board = type === "board" ? parseWhiteboard(content) : null;
+  if (board) return downloadTextFile(name.replace(/(\.board)?\.json$/, ".svg"), whiteboardToSvg(board), "svg");
   const blob = new Blob([content], { type: mimeForFile(name, type) });
   triggerBlobDownload(blob, name);
 }

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Languages, Bell, Shield, Palette, Globe, Check, Sun, Moon, Monitor, Download, Loader2 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import SoundSettings from "@/components/SoundSettings";
 import Switch from "@/components/ui/Switch";
 import { t } from "@/lib/i18n/interpolate";
 import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/constants";
@@ -205,6 +206,7 @@ export default function SettingsClient({ email }: { email: string }) {
  </div>
  <Switch checked={productUpdates} onChange={(v) => applyLocalPrefs({ emailNotif, productUpdates: v })} label={dict.chat.settingsProductUpdates} />
  </label>
+ <SoundSettings />
  {notifPrefs !== null && (
  <div className="rounded-xl border border-line-hair surface-sunken p-4">
  <p className="text-sm font-bold text-[var(--ink)]">{dict.notifications.prefsTitle}</p>

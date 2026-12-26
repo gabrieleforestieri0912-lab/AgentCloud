@@ -11,13 +11,15 @@
  */
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { Blocks, Bot, CalendarClock, Brain, CheckSquare, Minimize2, Plug, Sparkles, Square } from "lucide-react";
-import type { ChatToolsCopy, SlashCommandId } from "@/lib/i18n/chat-tools";
+import { Blocks, Bot, CalendarClock, Brain, CheckSquare, GitBranch, GitCommitHorizontal, GitPullRequest, Minimize2, ScanSearch, Plug, Sparkles, Square, Wrench } from "lucide-react";
+import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
+import type { SessionWorkCopy } from "@/lib/i18n/session-work";
 import {
   filterSlashCommands,
   readSlashInput,
   slashCommands,
   type SlashCommand,
+  type SlashCommandId,
 } from "./slash-commands";
 import { useSkillCatalog } from "./useSkillCatalog";
 
@@ -29,6 +31,11 @@ const ICONS: Record<SlashCommandId, React.ReactNode> = {
   approvals: <CheckSquare size={15} />,
   compact: <Minimize2 size={15} />,
   stop: <Square size={13} />,
+  commit: <GitCommitHorizontal size={15} />,
+  ship: <GitPullRequest size={15} />,
+  review: <ScanSearch size={15} />,
+  steward: <Wrench size={15} />,
+  clean: <GitBranch size={15} />,
 };
 
 const NAMED_ICONS = {
@@ -50,14 +57,15 @@ type Options = {
   input: string;
   setInput: (value: string) => void;
   copy: ChatToolsCopy["slash"];
+  work: SessionWorkCopy;
   agents: { slug: string; name: string }[];
   onRun: (id: SlashCommandId, arg: string) => void;
   onUseSkill: (name: string) => void;
   onOpenPlugin: (slug: string) => void;
 };
 
-export function useSlashCommands({ input, setInput, copy, agents, onRun, onUseSkill, onOpenPlugin }: Options) {
-  const commands = useMemo(() => slashCommands(copy), [copy]);
+export function useSlashCommands({ input, setInput, copy, work, agents, onRun, onUseSkill, onOpenPlugin }: Options) {
+  const commands = useMemo(() => slashCommands(copy, work), [copy, work]);
   const state = useMemo(() => readSlashInput(input, commands), [input, commands]);
   const { skills, plugins } = useSkillCatalog(state.kind === "name");
   const [highlight, setHighlight] = useState(0);

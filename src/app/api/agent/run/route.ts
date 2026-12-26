@@ -67,6 +67,7 @@ import { isOutlookTool as isOutlookToolName } from "@/lib/agents/outlook-tools";
 import { isMicrosoftConnected, isOutlookConnected } from "@/lib/integrations/microsoft/tenant";
 import {
   buildApprovalToken,
+  isAutofixCommit,
   toolRequiresConfirmation,
   verifyApprovalToken,
 } from "@/lib/agents/tool-confirmation";
@@ -84,9 +85,11 @@ import {
 } from "@/lib/agents/subagent-limits";
 import { logSkillActivations, prepareSkillsForRun } from "@/lib/skills/installed";
 import { loadMcpToolsForTenant, toLlmTools } from "@/lib/mcp/tools";
+import { buildSessionsContext, readSessionsMode, sessionTools } from "@/lib/agents/session-tools";
 import {
   GITHUB_REPO_TOOL_DEFINITIONS,
   buildGithubRepoContext,
+  GITHUB_MAX_TOKENS,
 } from "@/lib/agents/github-repo-tools";
 import {
   LOCAL_FOLDER_TOOL_DEFINITIONS,
@@ -240,6 +243,10 @@ export async function POST(req: Request) {
     runId?: unknown;
     /** La pagina sa orchestrare i subagenti (strumento `spawn_subagent`). */
     subagents?: boolean;
+    /** La pagina sa leggere le altre chat e scriverci (strumenti `sessions_*`). */
+    sessions?: unknown;
+    /** Pull request in auto-correzione: i commit su quel branch non chiedono conferma. */
+    autofixBranch?: string;
     /** Questa richiesta È un subagente: copia dello stesso agente, con limiti. */
     subagent?: boolean;
     /** Conversazione con la sandbox: serve agli agenti che montano video. */
@@ -361,6 +368,7 @@ export async function POST(req: Request) {
     isBeta ? BETA_MAX_TOKENS : DEFAULT_MAX_TOKENS,
     isCreateMode ? CREATE_MAX_TOKENS : 0,
     videoOn ? VIDEO_MAX_TOKENS : 0,
+    githubRepo ? GITHUB_MAX_TOKENS : 0,
   );
   // Un subagente ha un tetto suo: i passi del compito, più il giro in cui
   // gli si chiede di chiudere e quello del report (vedi subagent-limits.ts).
@@ -645,6 +653,10 @@ export async function POST(req: Request) {
   if (accountToolsOn) enabledTools.push(...Object.values(ACCOUNT_TOOL_DEFINITIONS));
   // Delega: li esegue la pagina, che avvia run parallele di questa route.
   if (subagentsOn) enabledTools.push(...subagentToolsForAgent());
+  // Altre chat dell'utente: vivono nella pagina, che esegue questi strumenti.
+  const sessionsMode = userId === "anonymous" || isEphemeral || isSubagent ? null : readSessionsMode(body.sessions);
+  enabledTools.push(...sessionTools(sessionsMode));
+  const sessionsBlock = buildSessionsContext(sessionsMode);
   const subagentBlock = isSubagent ? buildSubagentRoleDirective() : buildSubagentContext(subagentsOn);
 
   // Un tool che scrive chiede la conferma dell'utente. Per i tool nativi la
@@ -839,7 +851,7 @@ export async function POST(req: Request) {
               const result = await executeTool(
                 use.name,
                 use.input as Record<string, string>,
-                { userId, tenantId, files: files as Record<string, string> | undefined, ephemeral: isEphemeral, githubRepo: repoRef ?? undefined, agentSlug: agentId, timezone: userTimezone },
+                { userId, tenantId, files: files as Record<string, string> | undefined, ephemeral: isEphemeral, githubRepo: repoRef ?? undefined, onGithub: (work) => send({ type: "github", ...work }), agentSlug: agentId, timezone: userTimezone },
               );
               logAudit("tool_exec", {
                 userId,
@@ -902,6 +914,7 @@ export async function POST(req: Request) {
               (summaryBlock ? `\n\n${summaryBlock}` : "") +
               (isCreateMode ? `\n\n${CREATE_MODE_GUIDANCE}` : "") +
               (subagentBlock ? `\n\n${subagentBlock}` : "") +
+              (sessionsBlock ? `\n\n${sessionsBlock}` : "") +
               (askUserOn ? `\n\n${ASK_USER_DIRECTIVE}` : "") +
               (planOn ? `\n\n${buildPlanContext(body.plan)}` : "") +
               (accountToolsOn ? `\n\n${buildAccountToolsDirective(userTimezone)}` : "") +
@@ -1028,7 +1041,7 @@ export async function POST(req: Request) {
             // precedenza sulla conferma: un tool del server che chiede
             // conferma nello stesso batch non viene eseguito alla ripresa e
             // il modello lo richiama da solo (vedi `resolveResumedBatch`).
-            const localIndex = folderRef || subagentsOn ? clientToolIndex(response.toolUses) : -1;
+            const localIndex = folderRef || subagentsOn || sessionsMode ? clientToolIndex(response.toolUses) : -1;
             if (localIndex >= 0) {
               await emitter.flush();
               subagentMeter?.addStep();
@@ -1048,7 +1061,7 @@ export async function POST(req: Request) {
             }
 
             const confirmIndex = response.toolUses.findIndex((u) =>
-              needsConfirmation(u.name),
+              needsConfirmation(u.name) && !isAutofixCommit(u, body.autofixBranch),
             );
             if (confirmIndex >= 0) {
               await emitter.flush();
@@ -1137,6 +1150,7 @@ export async function POST(req: Request) {
                   // Repository GitHub collegato: i tool `github_repo_*`
                   // lavorano su questo repository.
                   githubRepo: repoRef ?? undefined,
+                  onGithub: (work) => send({ type: "github", ...work }),
                   agentSlug: agentId,
                   timezone: userTimezone,
                 },

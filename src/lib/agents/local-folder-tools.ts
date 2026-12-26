@@ -24,6 +24,7 @@
 import type { LLMTool, LLMToolResult } from "@/lib/llm";
 import type { PendingBatch, PendingToolUse } from "./tool-confirmation";
 import { isBrowserTool } from "./browser-tools";
+import { isSessionTool } from "./session-tools";
 import { isSubagentTool } from "./subagent-tools";
 import { isTerminalTool } from "./terminal-tools";
 
@@ -54,6 +55,7 @@ export function isClientTool(name: string): boolean {
     isBrowserTool(name) ||
     isTerminalTool(name) ||
     isSubagentTool(name) ||
+    isSessionTool(name) ||
     isLocalMcpTool(name)
   );
 }

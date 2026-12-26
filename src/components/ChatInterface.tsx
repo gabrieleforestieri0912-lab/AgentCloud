@@ -168,6 +168,7 @@ import {
  type LocalMessage,
   withTurnStats,
   type MessageStats,
+ type MessageOrigin,
 } from "./chat/chat-model";
 import { browserTimezone } from "@/lib/agents/schedule-draft";
 import ShareConversationModal from "./chat/ShareConversationModal";
@@ -200,8 +201,13 @@ import {
  subagentExecutor,
 } from "@/lib/workspace/subagents";
 import SubagentsBar from "./chat/workspace/SubagentsBar";
-import { matchAgent } from "./chat/slash-commands";
-import type { SlashCommandId } from "@/lib/i18n/chat-tools";
+import PullRequestBar from "./chat/PullRequestBar";
+import { usePullMonitor } from "./chat/usePullMonitor";
+import { MAX_AUTOFIX_RUNS, applyGithubEvent, autofixFrom, type GithubWork } from "@/lib/chat/github-work";
+import { runSessionTool, sessionStatus, withSessionOrigin } from "@/lib/chat/sessions";
+import { sessionWorkCopy } from "@/lib/i18n/session-work";
+import { playSound } from "@/lib/sounds";
+import { GIT_COMMANDS, isGitCommand, matchAgent, type GitCommandId, type SlashCommandId } from "./chat/slash-commands";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { usageMeterCopy } from "@/lib/i18n/usage-meter";
@@ -867,16 +873,21 @@ export default function ChatInterface({
  * può cambiare tool o argomenti) e la funzione che riprende la stessa
  * richiesta con l'approvazione.
  */
- const resumeRef = useRef<((token: string) => Promise<void>) | null>(null);
- const [pendingApproval, setPendingApproval] = useState<{
- convId: string;
+ const resumesRef = useRef(new Map<string, (token: string) => Promise<void>>());
+ // Una per chat: più chat possono aspettare l'utente nello stesso momento.
+ const [pendingApprovals, setPendingApprovals] = useState<Record<string, {
  toolName: string;
  token: string;
  agentName?: string;
  toolInput?: Record<string, unknown>;
  detail?: string;
  preview?: string;
- } | null>(null);
+ }>>({});
+ const pendingApproval = activeId ? pendingApprovals[activeId] : undefined;
+ function clearApproval(convId: string) {
+ resumesRef.current.delete(convId);
+ setPendingApprovals((prev) => Object.fromEntries(Object.entries(prev).filter(([id]) => id !== convId)));
+ }
  // File attualmente aperto nel pannello di anteprima (slug del blocco
  // <agentcloud_file>). Nullo = pannello chiuso.
  const [previewSlug, setPreviewSlugState] = useState<string | null>(null);
@@ -896,10 +907,9 @@ export default function ChatInterface({
  /** Approva il tool in attesa e riprende la generazione. */
  async function approvePending() {
  const pending = pendingApproval;
- const resume = resumeRef.current;
- if (!pending || !resume) return;
- setPendingApproval(null);
- resumeRef.current = null;
+ const resume = activeId ? resumesRef.current.get(activeId) : undefined;
+ if (!activeId || !pending || !resume) return;
+ clearApproval(activeId);
  try {
  await resume(pending.token);
  } catch {
@@ -909,8 +919,7 @@ export default function ChatInterface({
 
  /** Annulla: nessun tool eseguito, la chat torna disponibile. */
  function denyPending() {
- setPendingApproval(null);
- resumeRef.current = null;
+ if (activeId) clearApproval(activeId);
  }
 
  /** Ferma la generazione in corso senza errori e senza perdere il parziale. */
@@ -1233,6 +1242,7 @@ export default function ChatInterface({
  // ── Automazioni dalla chat ────────────────────────────────────────────
  // Testi di automazioni, comandi "/" e chat secondaria (modulo dedicato).
  const toolsCopy = useMemo(() => chatToolsCopy(locale), [locale]);
+ const workCopy = useMemo(() => sessionWorkCopy(locale), [locale]);
  const [automationRequest, setAutomationRequest] = useState<AutomationRequest | null>(null);
  // Sale a ogni chiusura del dialog: la vista Azioni pianificate si ricarica.
  const [schedulesReload, setSchedulesReload] = useState(0);
@@ -1421,8 +1431,32 @@ export default function ChatInterface({
  }
  }
 
+ /** `/commit`, `/ship`, `/code-review`…: partono come messaggio, il server li spiega all'agente. */
+ function runGitCommand(id: GitCommandId, arg: string) {
+ if (!activeId) return;
+ const local = desktopTerminal() !== null && activeLocalFolder?.branch;
+ if (!activeGithubRepo && !local) {
+ setSlashNotice(workCopy.needRepo);
+ return;
+ }
+ if (id === "steward" && activeGithubRepo) {
+ const { owner, repo } = activeGithubRepo;
+ const now = Date.now();
+ const number = Number(/\d+/.exec(arg)?.[0]) || undefined;
+ patchGithub(activeId, (work) => {
+ const same = work?.owner === owner && work.repo === repo && (!number || number === work.number) ? work : undefined;
+ return { owner, repo, ...(number ? { number } : {}), ...same, at: now, autofix: autofixFrom(same?.pull, now) };
+ });
+ }
+ submitMessage(`/${GIT_COMMANDS[id][0]}${arg ? ` ${arg}` : ""}`, activeId, []);
+ }
+
  function runSlashCommand(id: SlashCommandId, arg: string) {
  const copy = toolsCopy.slash;
+ if (isGitCommand(id)) {
+ runGitCommand(id, arg);
+ return;
+ }
  if (id === "plan") {
  openAutomation("daily", arg);
  return;
@@ -1464,6 +1498,7 @@ export default function ChatInterface({
  input,
  setInput: (value) => handleInputChange(value),
  copy: toolsCopy.slash,
+ work: workCopy,
  agents: effectiveAvailableAgents,
  onRun: runSlashCommand,
  onUseSkill: (name) => handleInputChange(plusLabels.useSkill.replace("{name}", name)),
@@ -2566,6 +2601,8 @@ export default function ChatInterface({
  restoreDraft(id);
  }
  setActiveId(id);
+ // Il pallino verde ha fatto il suo lavoro: la chat è stata vista.
+ setConversations((prev) => prev.map((c) => (c.finished && (c.id === id || c.id === activeId) ? { ...c, finished: undefined } : c)));
  setSidebarView("chat");
  setMobileSidebarOpen(false);
  setSidebarPeek(false);
@@ -3021,7 +3058,7 @@ export default function ChatInterface({
  // Mostra subito la bolla del messaggio utente (con il titolo aggiornato).
  // Usata sia dall'invio immediato sia dalla coda, così un messaggio premuto
  // durante la generazione è visibile da subito e non sembra mai perduto.
- function appendUserMessage(text: string, convId: string, pending: ChatAttachment[]): LocalMessage {
+ function appendUserMessage(text: string, convId: string, pending: ChatAttachment[], origin?: MessageOrigin): LocalMessage {
  // Nel fumetto utente non mostrare mai il filename: usa testo digitato o placeholder generico
  const displayText = text.trim() || (pending.length > 0 ? (pending.some((a) => a.kind === "image") ? dict.common.imageAttached : dict.common.fileAttached) : "");
  const userMsg: LocalMessage = {
@@ -3035,12 +3072,14 @@ export default function ChatInterface({
  kind: a.kind,
  previewUrl: a.previewUrl,
  })),
+ ...origin,
  };
  setConversations((prev) =>
  prev.map((c) =>
  c.id === convId
  ? {
  ...c,
+ finished: undefined,
  messages: [...c.messages, userMsg],
  // Provvisorio: il titolo vero arriva dall'effect di /api/chat/title. Un nome
  // scelto a mano non si tocca, e una chat Ghost non deve rivelare di cosa parla.
@@ -3053,7 +3092,7 @@ export default function ChatInterface({
  : c,
  ),
  );
- if (inputCentered) setInputCentered(false);
+ if (convId === activeId && inputCentered) setInputCentered(false);
  // La bolla entra con l'animazione di invio; l'id si azzera da solo dopo.
  setJustSentId(userMsg.id);
  window.setTimeout(() => {
@@ -3067,8 +3106,10 @@ export default function ChatInterface({
  convId: string,
  pending: ChatAttachment[] = [],
  preAddedMsgId?: string,
+ origin?: MessageOrigin,
  ) {
- const baseText = composeUserContent(text, pending);
+ const from = origin?.fromSession ?? conversationsRef.current.find((c) => c.id === convId)?.messages.find((m) => m.id === preAddedMsgId)?.fromSession;
+ const baseText = withSessionOrigin(composeUserContent(text, pending), from);
  const visionBlocks = toVisionBlocks(pending);
  const hasImages = visionBlocks.length > 0;
  // Evita invio vuoto: serve testo o almeno un'immagine
@@ -3098,8 +3139,10 @@ export default function ChatInterface({
  // durante lo stream) è gestita in handleSend e riparte da qui a fine stream;
  // il ref evita lo stato React stale nelle chiamate in coda.
  if (streamingRef.current.has(convId)) return;
+ if (convId === activeId) {
  setIsAtBottom(true);
  stickToBottom.current = true;
+ }
 
  // Ids dei messaggi che crescono durante QUESTO invio: alla fine dello
  // stream vengono tolti da `streamingMsgIds` per riportare l'avatar.
@@ -3110,9 +3153,14 @@ export default function ChatInterface({
  let userMsg: LocalMessage | null = preAddedMsgId
  ? conversationsRef.current.find((c) => c.id === convId)?.messages.find((m) => m.id === preAddedMsgId) ?? null
  : null;
- if (!userMsg) userMsg = appendUserMessage(text, convId, pending);
+ if (!userMsg) userMsg = appendUserMessage(text, convId, pending, origin);
 
+ let turnStartedAt = 0;
+ let turnFailed = false;
+ let turnAsked = false;
+ let filesRung = 0;
  function startTurn() {
+ turnStartedAt = Date.now();
  streamingRef.current.add(convId);
  setTurnStarts((prev) => ({ ...prev, [convId]: Date.now() }));
  setStreamingConvs((prev) => (prev.includes(convId) ? prev : [...prev, convId]));
@@ -3216,7 +3264,7 @@ export default function ChatInterface({
  ).filter((m) => m.id !== userMsg.id && m.role !== "system" && !queuedIdsOf(convId).has(m.id));
  const apiMessages: { role: "user" | "assistant"; content: unknown }[] = [
  // Le domande della card (`ask_user`) vanno al modello come testo.
- ...history.map((m) => ({ role: m.role as "user" | "assistant", content: withAskedQuestions(m.content, m.questions) })),
+ ...history.map((m) => ({ role: m.role as "user" | "assistant", content: withSessionOrigin(withAskedQuestions(m.content, m.questions), m.fromSession) })),
  { role: "user" as const, content: apiContent },
  ];
  const filesMap = toFilesMap(pending.filter((a) => a.kind !== "image"));
@@ -3224,7 +3272,11 @@ export default function ChatInterface({
  // Contenuti correnti dei file/artifact della conversazione: servono ai
  // tool update_artifact/rewrite_artifact (e a read_file per nome). Oltre
  // i 100k caratteri si tronca con avviso (vedi artifact-edits).
- for (const { record } of conversationFiles) {
+ const targetFiles =
+ convId === activeId
+ ? conversationFiles.map((f) => f.record)
+ : (convForSend?.messages ?? []).toReversed().flatMap((m) => (m.role === "assistant" ? filesOfMessage(m, false) : []));
+ for (const record of targetFiles) {
  const last = record.versions[record.versions.length - 1];
  // Un video o un'immagine non è testo da riscrivere: si corregge con i suoi strumenti.
  if (!last || isMediaFile(record.type) || filesMap[record.slug] !== undefined) continue;
@@ -3238,9 +3290,10 @@ export default function ChatInterface({
 
  // L'utente può inserire quanti agenti vuole nella conversazione (selectedAgentSlugs).
  // Se nessun agente è selezionato → chat generica. Se uno o più → loop su /api/agent/run.
- const targetSlugs = [...selectedAgentSlugs];
+ // Un messaggio che parte in una chat non aperta usa gli agenti di quella chat.
+ const targetSlugs = [...(convId === activeId ? selectedAgentSlugs : convForSend?.agentSlugs ?? [])];
  // Persisti la selezione nella conversazione per cronologia
- if (targetSlugs.length > 0 && convId) {
+ if (targetSlugs.length > 0 && convId === activeId) {
  setConversations((prev) =>
  prev.map((c) => (c.id === convId ? { ...c, agentSlugs: [...targetSlugs] } : c)),
  );
@@ -3260,6 +3313,9 @@ export default function ChatInterface({
  // I subagenti avviati per questo messaggio: il limite per messaggio e
  // l'attesa dei report guardano questo id.
  const subagentTurnId = crypto.randomUUID();
+
+ // Altre chat dell'utente: chi risponde a un'altra chat può solo leggerle.
+ const sessionsMode = isAuthenticated && !sendIsEphemeral ? (from ? "read" : "full") : undefined;
 
  // Messaggi scritti da qui in poi: il server li unisce a questa risposta se
  // riguardano la richiesta. Con più agenti ne riceverebbe uno solo: coda.
@@ -3525,6 +3581,16 @@ export default function ChatInterface({
  clientToolMessageId = assistantId;
  }
  }
+ // L'agente ha cambiato branch, o ha aperto o letto una pull request.
+ if (json.type === "github") {
+ const work = applyGithubEvent(undefined, json, Date.now());
+ if (work) {
+ patchGithub(convId, (current) => applyGithubEvent(current, json, Date.now()) ?? work);
+ const repo = body.githubRepo as { owner: string; repo: string } | undefined;
+ // Se la run riprende dopo una pausa resta sullo stesso branch.
+ if (work.branch && repo?.owner === work.owner && repo.repo === work.repo) body.githubRepo = { ...repo, branch: work.branch };
+ }
+ }
  // Token di questa richiesta (nella chat generica arrivano con `done`).
  const usage = json.type === "usage" ? json : json.type === "done" ? (json as { usage?: unknown }).usage : null;
  if (usage) {
@@ -3564,6 +3630,7 @@ export default function ChatInterface({
  const questions = readAskUserQuestions(json);
  if (questions) {
  convActivityProduced = true;
+ turnAsked = true;
  ensureAssistant();
  patchAssistant(assistantId, prefix + localText, false, agent);
  const questionsMsgId = assistantId;
@@ -3578,24 +3645,30 @@ export default function ChatInterface({
  }
  if (json.type === "tool_confirm") {
  const evt = json as unknown as { toolName?: string; token?: string; toolInput?: unknown; detail?: string; preview?: string };
- if (typeof evt.token === "string") {
+ const { token } = evt;
+ if (typeof token === "string") {
  // Il server ha messo in pausa la run: salviamo come riprenderla
  // e mostriamo la conferma. Non è un errore, quindi lo stream
  // può chiudersi senza bolla rossa.
  convActivityProduced = true;
- const resumeBody = { ...body, ...(body.plan ? { plan: turnPlan } : {}), approval: { token: evt.token } };
- resumeRef.current = async (token: string) => {
+ const resumeBody = { ...body, ...(body.plan ? { plan: turnPlan } : {}), approval: { token } };
+ resumesRef.current.set(convId, async (token: string) => {
+ turnFailed = false;
  startTurn();
  try {
  await streamOne(url, { ...resumeBody, approval: { token } }, agent);
+ } catch (e) {
+ turnFailed = true;
+ throw e;
  } finally {
  void endTurn();
  }
- };
- setPendingApproval({
- convId,
+ });
+ setPendingApprovals((prev) => ({
+ ...prev,
+ [convId]: {
  toolName: String(evt.toolName ?? "tool"),
- token: evt.token,
+ token,
  agentName: agent?.name,
  toolInput:
  evt.toolInput && typeof evt.toolInput === "object"
@@ -3603,7 +3676,8 @@ export default function ChatInterface({
  : undefined,
  detail: evt.detail,
  preview: evt.preview,
- });
+ },
+ }));
  }
  }
  if ((json as unknown as { type?: string; provider?: string }).type === "connection" && typeof (json as unknown as { provider?: string }).provider === "string") {
@@ -3767,6 +3841,19 @@ export default function ChatInterface({
  agentName: agent?.name ?? null,
  ephemeral: sendIsEphemeral,
  }),
+ sessions: sessionsMode
+ ? (name, input) =>
+ runSessionTool(name, input, {
+ fromId: convId,
+ conversations: () => conversationsRef.current,
+ isRunning: (id) => streamingRef.current.has(id),
+ awaitsApproval: (id) => resumesRef.current.has(id),
+ isQueued: (id, msgId) => queuedIdsOf(id).has(msgId),
+ submit: (id, message, origin) => submitRef.current(message, id, [], origin),
+ agentName: (slug) => AGENTS.find((a) => a.slug === slug)?.name ?? "AgentCloud",
+ stopped: mainStopped,
+ })
+ : null,
  agent: "main",
  shouldStop: mainStopped,
  });
@@ -3789,13 +3876,22 @@ export default function ChatInterface({
  // Repository GitHub collegato: senza questo dato il modello non sa che
  // può leggere e scrivere nel codice, e i tool `github_repo_*` restano
  // disattivati lato server.
- const githubRepoPayload = activeGithubRepo
+ // La chat resta sul branch su cui stava lavorando; un messaggio partito da
+ // solo o in un'altra chat usa il repository di quella chat.
+ const work = convForSend?.github;
+ const ownRepo = work && (origin?.autofix || convId !== activeId);
+ const repoLink = ownRepo ? work : activeGithubRepo;
+ const sameRepo = work && repoLink && work.owner === repoLink.owner && work.repo === repoLink.repo;
+ const keepBranch = sameRepo && (ownRepo || !activeGithubRepo || work.at > Date.parse(activeGithubRepo.added_at));
+ const githubRepoPayload = repoLink
  ? {
- owner: activeGithubRepo.owner,
- repo: activeGithubRepo.repo,
- branch: activeGithubRepo.branch,
+ owner: repoLink.owner,
+ repo: repoLink.repo,
+ branch: (keepBranch && work.branch) || repoLink.branch,
  }
  : undefined;
+ // Auto-correzione accesa: i commit sul branch della pull request non chiedono conferma.
+ const autofixBranch = sameRepo && work.autofix ? work.pull?.branch : undefined;
 
  trackOnce(EVENTS.firstAgentMessage);
  if (targetSlugs.length === 0) {
@@ -3828,6 +3924,8 @@ export default function ChatInterface({
  plan: [],
  timezone: browserTimezone(),
  runId,
+ sessions: sessionsMode,
+ autofixBranch,
  },
  sendIsEphemeral,
  ),
@@ -3856,6 +3954,8 @@ export default function ChatInterface({
  plan: [],
  timezone: browserTimezone(),
  runId,
+ sessions: sessionsMode,
+ autofixBranch,
  },
  sendIsEphemeral,
  ),
@@ -3894,6 +3994,7 @@ export default function ChatInterface({
  if (!responseText.trim() && !convActivityProduced) throw new Error("Empty response");
  }
  } catch {
+ turnFailed = true;
  // Stop dell'utente (anche prima del reader): nessuna bolla di errore,
  // il testo parziale resta dov'è.
  if (stopRequested.current.has(convId)) {
@@ -3942,8 +4043,23 @@ export default function ChatInterface({
  // I messaggi non crescono più: i puntini lasciano il posto all'avatar.
  for (const id of convStreamingIds) clearStreamingMsg(id);
  delete runsRef.current[convId];
+ const interrupted = turnFailed || stopRequested.current.has(convId);
  streamingRef.current.delete(convId);
  stopRequested.current.delete(convId);
+ const waiting = resumesRef.current.has(convId) || turnAsked;
+ if (!queueRef.current[convId]?.length) {
+ if (!interrupted && !waiting) {
+ setConversations((prev) => prev.map((c) => (c.id === convId ? { ...c, finished: true } : c)));
+ }
+ const files = parseChatFiles(responseText).files.length;
+ if (waiting) playSound("notification");
+ else if (!interrupted && !from) {
+ // Il suono è per i lavori, non per ogni frase di una conversazione.
+ if (files > filesRung) playSound("artifact");
+ else if (document.hidden || (convActivityProduced && Date.now() - turnStartedAt > 10_000)) playSound("done");
+ }
+ filesRung = files;
+ }
  setStreamingConvs((prev) => prev.filter((id) => id !== convId));
  // Notifica alla campanella che potrebbero esserci nuove notifiche agente
  try {
@@ -3989,16 +4105,56 @@ export default function ChatInterface({
  delete draftsRef.current[convId];
  persistDrafts();
  inputRef.current?.focus();
- if (streamingRef.current.has(convId)) {
- const userMsg = appendUserMessage(text, convId, pending);
- (queueRef.current[convId] ||= []).push({ text, pending, msgId: userMsg.id });
- setQueuedMsgs((prev) => ({ ...prev, [userMsg.id]: "waiting" }));
- // Gli allegati aspettano sempre il loro turno.
- if (pending.length === 0) void offerToRun(convId, userMsg.id, text);
+ submitMessage(text, convId, pending);
+ }
+
+ /** Invia subito, o mette in coda se la chat sta già rispondendo. */
+ function submitMessage(text: string, convId: string, pending: ChatAttachment[], origin?: MessageOrigin) {
+ if (!streamingRef.current.has(convId)) {
+ void sendMessage(text, convId, pending, undefined, origin);
  return;
  }
- await sendMessage(text, convId, pending);
+ const userMsg = appendUserMessage(text, convId, pending, origin);
+ (queueRef.current[convId] ||= []).push({ text, pending, msgId: userMsg.id });
+ setQueuedMsgs((prev) => ({ ...prev, [userMsg.id]: "waiting" }));
+ // Gli allegati aspettano sempre il loro turno, e così i messaggi delle altre chat.
+ if (pending.length === 0 && !origin) void offerToRun(convId, userMsg.id, text);
  }
+
+ /** Aggiorna repository, branch e pull request di una chat. */
+ function patchGithub(convId: string, update: (work: GithubWork | undefined) => GithubWork) {
+ setConversations((prev) => prev.map((c) => (c.id === convId ? { ...c, github: update(c.github) } : c)));
+ }
+
+ // La chat a cui si scrive può non essere quella aperta e la richiesta dura
+ // minuti: serve sempre l'invio dell'ultimo render.
+ const submitRef = useRef(submitMessage);
+ useEffect(() => {
+ submitRef.current = submitMessage;
+ });
+
+ /** Stato della chat per il pallino accanto al titolo. */
+ const statusOf = (conv: LocalConversation) =>
+ sessionStatus(conv, streamingConvs.includes(conv.id), pendingApprovals[conv.id] !== undefined);
+
+ usePullMonitor({
+ enabled: isAuthenticated,
+ conversations,
+ activeId,
+ running: streamingConvs.length,
+ isBusy: (id) => streamingRef.current.has(id) || resumesRef.current.has(id) || queuedIdsOf(id).size > 0,
+ onPull: (id, update) => patchGithub(id, (work) => update(work as GithubWork)),
+ onFix: (id, reasons, pull) =>
+ submitMessage(
+ `/autofix-pr ${pull.number}: ${reasons.map((r) => (r === "checks" ? workCopy.fixChecks : workCopy.fixComments)).join(", ")}`,
+ id,
+ [],
+ { autofix: true },
+ ),
+ onLimit: (id) => {
+ if (id === activeId) setSlashNotice(t(workCopy.autofixLimit, { n: MAX_AUTOFIX_RUNS }));
+ },
+ });
 
  function handleKeyDown(e: React.KeyboardEvent) {
  // Menu dei comandi aperto: frecce, Invio, Tab ed Esc sono suoi.
@@ -4215,6 +4371,7 @@ export default function ChatInterface({
   sidebarView={sidebarView}
   sidebarVisible={sidebarVisible}
   startRename={startRename}
+  statusOf={statusOf}
   switchConversation={switchConversation}
   toggleConversationPin={toggleConversationPin}
   visibleConversations={visibleConversations}
@@ -4648,6 +4805,7 @@ export default function ChatInterface({
  <div ref={contentRef} className="space-y-6 mx-auto max-w-3xl">
  {(
 <MessageList
+  onOpenSession={switchConversation}
   canInstallApps={canInstallApps}
   activeId={activeId}
   agentForMessage={agentForMessage}
@@ -4807,12 +4965,12 @@ export default function ChatInterface({
  )}
  {/* Azioni in attesa: la conferma di questa chat e quelle delle
  automazioni in un solo riepilogo, con Approva / Rifiuta diretti. */}
- {isAuthenticated || (pendingApproval && pendingApproval.convId === activeId) ? (
+ {isAuthenticated || pendingApproval ? (
  <PendingApprovals
  variant="chat"
  locale={locale}
  inline={
- pendingApproval && pendingApproval.convId === activeId
+ pendingApproval
  ? {
  toolName: pendingApproval.toolName,
  agentName: pendingApproval.agentName,
@@ -4839,6 +4997,15 @@ export default function ChatInterface({
  panelOpen={workspaceOpen && workspaceTab === "background"}
  onOpen={() => openWorkspace("background")}
  />
+ {activeConv?.github && (
+ <PullRequestBar
+ work={activeConv.github}
+ copy={workCopy}
+ onAutofix={(on) =>
+ patchGithub(activeConv.id, (work) => ({ ...(work as GithubWork), autofix: on ? autofixFrom(work?.pull, Date.now()) : undefined }))
+ }
+ />
+ )}
  {renderChatInput()}
  {/* Torna in fondo: visibile solo se il thread è più alto della
  view e la coda è coperta. Un messaggio corto tutto a schermo

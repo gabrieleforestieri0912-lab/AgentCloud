@@ -8,9 +8,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy, CornerDownLeft, Gift, MessageCircleQuestion, Search, X } from "lucide-react";
+import { Check, Copy, CornerDownLeft, MessageCircleQuestion, Search, X } from "lucide-react";
 import { t as fill } from "@/lib/i18n/interpolate";
 import { useLanguage } from "../LanguageProvider";
+import { GiftIcon, GiftScene } from "./GiftArt";
 
 export type SearchItem = { href: string; label: string };
 
@@ -148,8 +149,17 @@ export function InviteButton() {
     const onDown = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      rootRef.current?.querySelector("button")?.focus();
+    };
     document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const link = typeof window !== "undefined" ? `${window.location.origin}/signup${code ? `?ref=${encodeURIComponent(code)}` : ""}` : "";
@@ -157,23 +167,27 @@ export function InviteButton() {
   return (
     <div ref={rootRef} className="sm:relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-label={t.invite} title={t.invite} aria-expanded={open} className={iconButton}>
-        <Gift size={17} />
+        <GiftIcon />
       </button>
       {open && (
-        <div className="menu-panel absolute end-0 top-[calc(100%+8px)] z-modal w-[300px] max-sm:w-[calc(100vw-2rem)] p-4 text-[var(--ink)]">
-          <p className="text-sm font-bold">{t.invite}</p>
-          <p className="mt-1 text-xs leading-5 text-[var(--ink-muted)]">{code && perReferral ? fill(t.inviteText, { n: perReferral }) : t.inviteNoCode}</p>
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-line surface-tint px-3 py-2">
-            <span className="min-w-0 flex-1 truncate text-xs text-[var(--ink-quiet)]">{link}</span>
+        <div role="dialog" aria-label={t.invite} className="menu-panel absolute end-0 top-[calc(100%+8px)] z-modal w-[330px] !bg-[var(--card)] overflow-hidden max-sm:w-[calc(100vw-2rem)] text-[var(--ink)]">
+          <GiftScene />
+          <div className="px-5 pb-4 pt-4">
+            <p className="text-lg font-bold leading-tight">{t.invite}</p>
+            <p className="mt-1.5 text-sm leading-snug text-[var(--ink-muted)]">{code && perReferral ? fill(t.inviteText, { n: perReferral }) : t.inviteNoCode}</p>
+          </div>
+          {/* Il tagliando da staccare: due intagli ai lati e la linea tratteggiata. */}
+          <div className="relative border-t-2 border-dashed border-line px-5 py-4 before:absolute before:-start-2.5 before:-top-2.5 before:h-5 before:w-5 before:rounded-full before:bg-[var(--surface)] after:absolute after:-end-2.5 after:-top-2.5 after:h-5 after:w-5 after:rounded-full after:bg-[var(--surface)]">
+            <p className="truncate text-xs text-[var(--ink-muted)]" dir="ltr">{link.replace(/^https?:\/\//, "")}</p>
             <button
               type="button"
               onClick={() => {
                 void navigator.clipboard.writeText(link).then(() => setCopied(true)).catch(() => {});
               }}
-              className="o3d-button o3d-button--sm inline-flex shrink-0 justify-center items-center gap-1 rounded-full bg-brand-500 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-brand-600"
+              className="mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-bold text-white transition-colors hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
             >
-              {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
-              {copied ? t.copied : t.copy}
+              {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+              <span aria-live="polite">{copied ? t.copied : t.copy}</span>
             </button>
           </div>
         </div>

@@ -23,6 +23,9 @@ Plus,
 Search,
 Sparkles
 } from "lucide-react";
+import { useMemo } from "react";
+import type { SessionStatus } from "@/lib/chat/sessions";
+import { sessionWorkCopy } from "@/lib/i18n/session-work";
 import Image from "next/image";
 import Link from "next/link";
 import { lastAgentSlugFor, type LocalConversation } from "./chat-model";
@@ -80,6 +83,7 @@ export type ChatSidebarProps = {
  sidebarView: "chat" | "projects" | "artifacts" | "scheduled" | "personalization" | "chats";
  sidebarVisible: boolean;
  startRename: (id: string, currentTitle: string) => void;
+ statusOf: (conv: LocalConversation) => SessionStatus | null;
  switchConversation: (id: string) => void;
  toggleConversationPin: (convId: string) => void;
  usageLimits: UsageLimits | null;
@@ -134,6 +138,7 @@ export default function ChatSidebar({
  sidebarView,
  sidebarVisible,
  startRename,
+ statusOf,
  switchConversation,
  toggleConversationPin,
  usageLimits,
@@ -141,6 +146,7 @@ export default function ChatSidebar({
  visibleConversations,
 }: ChatSidebarProps) {
  const { locale } = useLanguage();
+ const work = useMemo(() => sessionWorkCopy(locale), [locale]);
  return (
  <div className="relative shrink-0 lg:flex">
  {/* Zona hover sul bordo sinistro: quando la sidebar è chiusa, basta
@@ -341,6 +347,8 @@ export default function ChatSidebar({
  conv={conv}
  agent={agentsBySlug.get(lastAgentSlugFor(conv) ?? "")}
  active={conv.id === activeId}
+ status={statusOf(conv)}
+ work={work}
  dict={dict}
  projects={projects}
  sidebarWidth={sidebarResize.isDesktop ? sidebarResize.width : undefined}

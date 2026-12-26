@@ -68,9 +68,13 @@ import { contextSnapshot } from "@/lib/llm/context-window";
 import { buildConversationSummaryBlock } from "@/lib/memory/short-term";
 import { TOOL_DEFINITIONS, executeTool } from "@/lib/agents/tools";
 import { loadMcpToolsForTenant, toLlmTools } from "@/lib/mcp/tools";
+import { buildSessionsContext, readSessionsMode, sessionTools } from "@/lib/agents/session-tools";
 import {
   GITHUB_REPO_TOOL_DEFINITIONS,
   buildGithubRepoContext,
+  buildLocalGitContext,
+  GITHUB_MAX_ITERATIONS,
+  GITHUB_MAX_TOKENS,
 } from "@/lib/agents/github-repo-tools";
 import {
   LOCAL_FOLDER_TOOL_DEFINITIONS,
@@ -86,6 +90,7 @@ import {
 } from "@/lib/agents/local-folder-tools";
 import {
   buildApprovalToken,
+  isAutofixCommit,
   toolRequiresConfirmation,
   verifyApprovalToken,
 } from "@/lib/agents/tool-confirmation";
@@ -208,6 +213,10 @@ export async function POST(req: Request) {
       terminal,
       // La pagina sa orchestrare sotto-agenti (tool `spawn_subagent`).
       subagents,
+      // La pagina sa leggere le altre chat e scriverci (tool `sessions_*`).
+      sessions,
+      // Pull request in auto-correzione: i commit su quel branch non chiedono conferma.
+      autofixBranch,
       // Sandbox della conversazione (chat web): `{ conversationId }`.
       sandbox,
       // La pagina mostra per intero i comandi da approvare (tool `vps_exec`).
@@ -313,6 +322,7 @@ export async function POST(req: Request) {
     }
     // Sotto-agenti solo con un account (consumano crediti) e mai annidati.
     const subagentsOn = !isDemoSurface && subagents === true && !isSubagent && userId !== "anonymous";
+    const sessionsMode = isDemoSurface || isSubagent || isEphemeral || userId === "anonymous" ? null : readSessionsMode(sessions);
     // Domande all'utente (card con opzioni): solo dove la pagina sa mostrare
     // la card; mai nella demo della home né nei sotto-agenti.
     const askUserOn = askUser === true && !isDemoSurface && !isSubagent;
@@ -637,6 +647,8 @@ export async function POST(req: Request) {
         if (folderContext) systemPrompt = `${systemPrompt}\n\n${folderContext}`;
         const instructions = buildProjectInstructions(projectInstructions, folderRef);
         if (instructions) systemPrompt = `${systemPrompt}\n\n${instructions}`;
+        const localGit = buildLocalGitContext(folderRef, terminalOn, repoRef);
+        if (localGit) systemPrompt = `${systemPrompt}\n\n${localGit}`;
         const browserContext = buildBrowserContext(browserOn ? "on" : browserAsked ? "plan" : "off");
         if (browserContext) systemPrompt = `${systemPrompt}\n\n${browserContext}`;
         const terminalContext = buildTerminalContext(terminalOn);
@@ -646,6 +658,8 @@ export async function POST(req: Request) {
         if (vpsAsked) systemPrompt = `${systemPrompt}\n\n${buildVpsContext(vpsTarget)}`;
         const videoContext = buildVideoContext(videoOn);
         if (videoContext) systemPrompt = `${systemPrompt}\n\n${videoContext}`;
+        const sessionsContext = buildSessionsContext(sessionsMode);
+        if (sessionsContext) systemPrompt = `${systemPrompt}\n\n${sessionsContext}`;
         const subagentContext = buildSubagentContext(subagentsOn);
         if (subagentContext) systemPrompt = `${systemPrompt}\n\n${subagentContext}`;
         if (isSubagent) systemPrompt = `${systemPrompt}\n\n${buildSubagentRoleDirective()}`;
@@ -720,8 +734,8 @@ export async function POST(req: Request) {
           // Con la sandbox l'AI esegue, legge l'errore e corregge: servono più giri.
           // Un subagente ha i suoi limiti di passi e crediti, contati dal
           // contatore qui sotto anche attraverso le pause.
-          const MAX_TOOL_ITERATIONS = isSubagent ? SUBAGENT_MAX_STEPS + 1 : videoOn ? VIDEO_MAX_ITERATIONS : 3;
-          const maxTokens = Math.max(Number(process.env.AGENT_MAX_TOKENS || 2048), videoOn ? VIDEO_MAX_TOKENS : 0);
+          const MAX_TOOL_ITERATIONS = isSubagent ? SUBAGENT_MAX_STEPS + 1 : videoOn ? VIDEO_MAX_ITERATIONS : repoRef ? GITHUB_MAX_ITERATIONS : 3;
+          const maxTokens = Math.max(Number(process.env.AGENT_MAX_TOKENS || 2048), videoOn ? VIDEO_MAX_TOKENS : 0, repoRef ? GITHUB_MAX_TOKENS : 0);
           let chatTools: LLMTool[] = [TOOL_DEFINITIONS.scrape_page].filter(Boolean);
           if (webSearch === true) {
             const webTool = TOOL_DEFINITIONS.web_search;
@@ -739,6 +753,7 @@ export async function POST(req: Request) {
           if (terminalOn) {
             chatTools.push(...Object.values(TERMINAL_TOOL_DEFINITIONS));
           }
+          chatTools.push(...sessionTools(sessionsMode));
           if (subagentsOn) {
             chatTools.push(...Object.values(SUBAGENT_TOOL_DEFINITIONS));
           }
@@ -897,6 +912,7 @@ export async function POST(req: Request) {
                     files: undefined,
                     ephemeral: isEphemeral,
                     githubRepo: repoRef ?? undefined,
+                    onGithub: (work) => send({ type: "github", ...work }),
                     timezone: userTimezone,
                   },
                 );
@@ -1018,7 +1034,7 @@ export async function POST(req: Request) {
             // Cartella locale: le operazioni le esegue l'app desktop. La run
             // si ferma e riprende con i risultati (token firmato, `k: "client"`).
             const localIndex =
-              folderRef || browserOn || terminalOn || subagentsOn || localMcp.length > 0
+              folderRef || browserOn || terminalOn || subagentsOn || sessionsMode || localMcp.length > 0
                 ? clientToolIndex(response.toolUses)
                 : -1;
             if (localIndex >= 0) {
@@ -1040,7 +1056,7 @@ export async function POST(req: Request) {
             }
 
             const confirmIndex = response.toolUses.findIndex((u) =>
-              needsConfirmation(u.name),
+              needsConfirmation(u.name) && !isAutofixCommit(u, autofixBranch),
             );
             if (confirmIndex >= 0) {
               const pendingUse = response.toolUses[confirmIndex];
@@ -1146,6 +1162,7 @@ export async function POST(req: Request) {
                   files: undefined,
                   ephemeral: isEphemeral,
                   githubRepo: repoRef ?? undefined,
+                  onGithub: (work) => send({ type: "github", ...work }),
                   timezone: userTimezone,
                 },
               );

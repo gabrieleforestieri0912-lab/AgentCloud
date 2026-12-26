@@ -2478,6 +2478,20 @@ html.light {
   backdrop-filter: blur(24px);
   animation: scale-up-menu 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+/* Invito: il coperchio si alza e la nuvola del logo esce dal pacco. Il disegno
+   fermo è già quello finale, quindi senza animazione non manca nulla. */
+.gift-lid {
+  transform: translate(-6px, -13px) rotate(-7deg);
+  transform-origin: 105px 103px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gift-lid { animation: gift-lid 0.6s 0.15s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .gift-cloud { animation: gift-cloud 0.8s 0.25s cubic-bezier(0.2, 1.1, 0.3, 1) both; transform-origin: 160px 100px; }
+  .gift-wires path { stroke-dasharray: 1; animation: gift-wire 0.9s 0.5s ease-out both; }
+}
+@keyframes gift-lid { from { transform: none; } }
+@keyframes gift-cloud { from { transform: translateY(70px) scale(0.35); opacity: 0; } }
+@keyframes gift-wire { from { stroke-dashoffset: 1; } }
 /* Veli: le barre incollate in alto (navbar, drawer). */
 @utility surface-veil-10 { background-color: var(--surface-veil-10); }
 @utility surface-veil-20 { background-color: var(--surface-veil-20); }

@@ -15,6 +15,7 @@ import {
  Image as ImageIcon,
  Loader2,
  RefreshCw,
+ Shapes,
 } from "lucide-react";
 import InstallAppButton from "./InstallAppButton";
 import { useLanguage } from "./LanguageProvider";
@@ -49,6 +50,7 @@ const ICONS: Record<ChatFileType, typeof FileText> = {
  video: Clapperboard,
  image: ImageIcon,
  text: FileText,
+ board: Shapes,
 };
 
 const TYPE_LABEL: Record<ChatFileType, string> = {
@@ -61,6 +63,7 @@ const TYPE_LABEL: Record<ChatFileType, string> = {
  video: "Video",
  image: "Immagine",
  text: "Testo",
+ board: "Lavagna",
 };
 
 export interface FileCardProps {

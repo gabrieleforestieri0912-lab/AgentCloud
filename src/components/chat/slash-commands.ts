@@ -10,10 +10,26 @@
 import {
   SLASH_COMMAND_ENGLISH_NAMES,
   type ChatToolsCopy,
-  type SlashCommandId,
+  type SlashCommandId as ChatCommandId,
 } from "@/lib/i18n/chat-tools";
+import type { SessionWorkCopy } from "@/lib/i18n/session-work";
 
-export const SLASH_COMMAND_ORDER: SlashCommandId[] = [
+/** Comandi git: nomi uguali in ogni lingua, come nel terminale. Il primo è quello mostrato. */
+export const GIT_COMMANDS = {
+  commit: ["commit"],
+  ship: ["commit-push-pr", "ship"],
+  review: ["code-review"],
+  steward: ["autofix-pr", "steward"],
+  clean: ["clean_gone"],
+} as const;
+export type GitCommandId = keyof typeof GIT_COMMANDS;
+export type SlashCommandId = ChatCommandId | GitCommandId;
+
+export function isGitCommand(id: SlashCommandId): id is GitCommandId {
+  return Object.hasOwn(GIT_COMMANDS, id);
+}
+
+export const SLASH_COMMAND_ORDER: ChatCommandId[] = [
   "plan",
   "agent",
   "connect",
@@ -33,8 +49,8 @@ export type SlashCommand = {
   arg?: string;
 };
 
-export function slashCommands(copy: ChatToolsCopy["slash"]): SlashCommand[] {
-  return SLASH_COMMAND_ORDER.map((id) => {
+export function slashCommands(copy: ChatToolsCopy["slash"], work: SessionWorkCopy): SlashCommand[] {
+  const chat = SLASH_COMMAND_ORDER.map((id) => {
     const local = copy.names[id].toLowerCase();
     const english = SLASH_COMMAND_ENGLISH_NAMES[id].toLowerCase();
     return {
@@ -45,6 +61,13 @@ export function slashCommands(copy: ChatToolsCopy["slash"]): SlashCommand[] {
       arg: copy.args[id],
     };
   });
+  const git = (Object.keys(GIT_COMMANDS) as GitCommandId[]).map((id) => ({
+    id,
+    name: GIT_COMMANDS[id][0],
+    names: [...GIT_COMMANDS[id]],
+    description: work[id],
+  }));
+  return [...chat, ...git];
 }
 
 /** Stato del testo digitato rispetto ai comandi. */
@@ -64,7 +87,7 @@ export function readSlashInput(input: string, commands: SlashCommand[]): SlashSt
   const body = input.slice(1);
   const space = body.indexOf(" ");
   if (space === -1) {
-    if (/[^\p{L}\p{N}-]/u.test(body)) return { kind: "none" };
+    if (/[^\p{L}\p{N}_-]/u.test(body)) return { kind: "none" };
     return { kind: "name", query: body.toLowerCase() };
   }
   const name = body.slice(0, space).toLowerCase();

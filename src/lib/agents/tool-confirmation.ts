@@ -18,6 +18,7 @@
  */
 
 import crypto from "crypto";
+import { readCommitFiles } from "@/lib/integrations/github-pulls";
 
 /** Finestra di validità della conferma: oltre, si riparte dalla richiesta. */
 export const CONFIRMATION_TTL_MS = 5 * 60 * 1000;
@@ -58,6 +59,12 @@ const CONFIRMATION_TOOLS = new Set<string>([
   "github_repo_write_file",
   "github_repo_create_branch",
   "github_repo_create_pull_request",
+  "github_repo_commit_files",
+  "github_repo_merge_branch",
+  "github_repo_delete_branches",
+  "github_repo_review_pull_request",
+  "github_repo_comment_pull_request",
+  "github_repo_merge_pull_request",
   // Server del cliente: ogni comando si legge e si approva.
   "vps_exec",
   // Azione pianificata: gira da sola e consuma crediti, l'utente vede quando e cosa.
@@ -66,6 +73,19 @@ const CONFIRMATION_TOOLS = new Set<string>([
 
 export function toolRequiresConfirmation(name: string): boolean {
   return CONFIRMATION_TOOLS.has(name);
+}
+
+/**
+ * Auto-correzione di una pull request: l'utente l'ha accesa su quel branch,
+ * quindi i commit lì non chiedono altri clic. Restano da confermare i file che
+ * comandano la CI (`.github/`) e tutto il resto (merge, commenti, altri branch).
+ */
+export function isAutofixCommit(use: { name: string; input?: unknown }, autofixBranch: string | undefined): boolean {
+  if (!autofixBranch || use.name !== "github_repo_commit_files") return false;
+  const input = use.input as { branch?: unknown; files?: unknown } | undefined;
+  if (input?.branch !== autofixBranch) return false;
+  const files = readCommitFiles(input.files);
+  return files !== null && files.every((f) => !/^\.github(\/|$)/i.test(f.path));
 }
 
 export type PendingToolUse = {

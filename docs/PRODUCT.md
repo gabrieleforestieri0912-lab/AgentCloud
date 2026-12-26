@@ -547,6 +547,19 @@ emesso e record mostrato.
   laterale e nel riepilogo di dashboard e Costi e consumi. I token contano ogni
   giro della risposta; quelli dei subagenti sono a parte.
 
+### 3.10 Chat che collaborano, GitHub e suoni
+
+- **Fra chat** (`src/lib/chat/sessions.ts`, `src/lib/agents/session-tools.ts`): `sessions_list`, `sessions_read` e
+  `sessions_send` li esegue la pagina, perché le conversazioni vivono nel browser. Chi risponde a un'altra chat può solo
+  leggere (`sessions: "read"`), così due agenti non si rimbalzano messaggi. Mai dalla modalità Ghost.
+- **GitHub** (`src/lib/integrations/github-pulls.ts`, `src/lib/agents/github-repo-tools.ts`): branch, commit di più file, confronto,
+  merge, pulizia dei branch uniti, pull request, review, log dei test. Mai un push forzato; `.env`, chiavi e token
+  bloccano il commit. Comandi: `/commit`, `/commit-push-pr` (`/ship`), `/code-review`, `/autofix-pr` (`/steward`), `/clean_gone`.
+- **Auto-correzione** (`usePullMonitor.ts`): ogni minuto, con AgentCloud aperto, legge test e commenti dei collaboratori e fa
+  partire una correzione, al massimo 10 per pull request. I commit su quel branch non chiedono conferma, tranne `.github/`.
+- **Pallino della chat**: bianco al lavoro, arancione se aspetta una risposta o un'approvazione, verde a lavoro finito.
+- **Suoni** (`src/lib/sounds.ts`): sintetizzati nel browser; interruttori e volume nelle impostazioni (`agentcloud_sounds`).
+
 ## 4. Artefatti
 
 Gli artefatti sono la stessa infrastruttura dei file chat, estesa con tool
@@ -557,7 +570,9 @@ anche qui.
 
 ### 4.1 Tipi
 
-`markdown`, `html`, `code`, `svg`, `mermaid`, `csv`, `text`. `react` è
+`markdown`, `html`, `code`, `svg`, `mermaid`, `csv`, `text`, `board`. `board` è la
+lavagna (`*.board.json`, `src/lib/whiteboard.ts`): si modifica trascinando e si
+scarica in SVG. `react` è
 volutamente escluso: servirebbe trascompilazione live in sandbox, rischio non
 giustificato per la prima versione.
 

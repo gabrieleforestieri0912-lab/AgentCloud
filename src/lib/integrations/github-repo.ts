@@ -38,7 +38,7 @@ function headers(token: string): Record<string, string> {
 }
 
 /** Messaggio d'errore di GitHub, riprodotto verbatim: spiega cosa sistemare. */
-function apiError(json: unknown, status: number, statusText: string): string {
+export function apiError(json: unknown, status: number, statusText: string): string {
   const j = json as { message?: string; errors?: Array<{ message?: string }> };
   const details = (j?.errors ?? [])
     .map((e) => e?.message)
@@ -56,7 +56,7 @@ export function normalizePath(path: string | undefined): string {
     .trim();
 }
 
-async function call(
+export async function call(
   token: string,
   method: string,
   path: string,
@@ -69,6 +69,14 @@ async function call(
   });
   const json = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, statusText: res.statusText, json };
+}
+
+export const repoPath = (ref: GithubRepoRef) => `/repos/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}`;
+
+/** Branch predefinito del repository, `null` se GitHub non risponde. */
+export async function defaultBranchOf(token: string, ref: GithubRepoRef): Promise<string | null> {
+  const { ok, json } = await call(token, "GET", repoPath(ref));
+  return (ok && (json as { default_branch?: string }).default_branch) || null;
 }
 
 /** Metadati del repository: nome, visibilità, branch predefinito, licenza. */
@@ -214,7 +222,7 @@ export async function writeFile(
 ): Promise<GithubRepoResult> {
   const clean = normalizePath(params.path);
   if (!clean) return { ok: false, error: "github_repo_write_file requires a path." };
-  const branch = params.branch || ref.branch;
+  const branch = params.branch || ref.branch || (await defaultBranchOf(token, ref));
   if (!branch) {
     return {
       ok: false,
@@ -265,36 +273,12 @@ export async function createBranch(
   const name = String(params.name ?? "").trim();
   if (!name) return { ok: false, error: "github_repo_create_branch requires a name." };
 
-  const from = params.from || ref.branch;
-  let sha: string | undefined;
-  if (from) {
-    const head = await call(
-      token,
-      "GET",
-      `/repos/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}/branches/${encodeURIComponent(from)}`,
-    );
-    if (!head.ok) {
-      return {
-        ok: false,
-        error: apiError(head.json, head.status, head.statusText),
-      };
-    }
-    sha = (head.json as { commit?: { sha?: string } }).commit?.sha;
-  } else {
-    const info = await getRepoInfo(token, ref);
-    if (!info.ok) return info;
-    const defaultBranch = /Default branch: (.+)/.exec(info.data)?.[1]?.trim();
-    if (!defaultBranch) {
-      return { ok: false, error: "Could not resolve the default branch of the repository." };
-    }
-    const head = await call(
-      token,
-      "GET",
-      `/repos/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}/branches/${encodeURIComponent(defaultBranch)}`,
-    );
-    if (!head.ok) return { ok: false, error: apiError(head.json, head.status, head.statusText) };
-    sha = (head.json as { commit?: { sha?: string } }).commit?.sha;
-  }
+  // Come dice lo strumento: senza `from` si parte dal branch predefinito, non da quello di lavoro.
+  const from = params.from || (await defaultBranchOf(token, ref));
+  if (!from) return { ok: false, error: "Could not resolve the default branch of the repository." };
+  const head = await call(token, "GET", `${repoPath(ref)}/branches/${encodeURIComponent(from)}`);
+  if (!head.ok) return { ok: false, error: apiError(head.json, head.status, head.statusText) };
+  const sha = (head.json as { commit?: { sha?: string } }).commit?.sha;
   if (!sha) return { ok: false, error: "Could not resolve the commit to branch from." };
 
   const { ok, status, statusText, json } = await call(
@@ -312,14 +296,15 @@ export async function createBranch(
 export async function createPullRequest(
   token: string,
   ref: GithubRepoRef,
-  params: { title: string; body?: string; head: string; base?: string },
+  params: { title: string; body?: string; head: string; base?: string; draft?: boolean },
 ): Promise<GithubRepoResult> {
   const title = String(params.title ?? "").trim();
   const head = String(params.head ?? "").trim();
   if (!title) return { ok: false, error: "github_repo_create_pull_request requires a title." };
   if (!head) return { ok: false, error: "github_repo_create_pull_request requires a head branch." };
 
-  const base = params.base || ref.branch;
+  // Il branch collegato può essere proprio quello con le modifiche: la base è quella predefinita.
+  const base = params.base || (await defaultBranchOf(token, ref));
   if (!base) {
     return {
       ok: false,
@@ -332,7 +317,7 @@ export async function createPullRequest(
     token,
     "POST",
     `/repos/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}/pulls`,
-    { title, body: params.body ?? "", head, base },
+    { title, body: params.body ?? "", head, base, ...(params.draft ? { draft: true } : {}) },
   );
   if (!ok) return { ok: false, error: apiError(json, status, statusText) };
   const pr = json as { number?: number; html_url?: string; head?: { ref?: string } };
@@ -342,11 +327,17 @@ export async function createPullRequest(
   };
 }
 
-/** Elenco dei branch del repository. */
+/** Elenco dei branch del repository; con `name` controlla solo che quel branch esista. */
 export async function listBranches(
   token: string,
   ref: GithubRepoRef,
+  name?: string,
 ): Promise<GithubRepoResult> {
+  if (name !== undefined) {
+    if (!name) return { ok: false, error: "A branch name is required." };
+    const one = await call(token, "GET", `${repoPath(ref)}/branches/${encodeURIComponent(name)}`);
+    return one.ok ? { ok: true, data: name } : { ok: false, error: apiError(one.json, one.status, one.statusText) };
+  }
   const { ok, status, statusText, json } = await call(
     token,
     "GET",
