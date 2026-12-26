@@ -1,28 +1,36 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Coins, Gauge } from "@/components/icons";
+import { Coins } from "@/components/icons";
 import DashboardShell from "@/components/DashboardShell";
 import RunsStatusBadge, { runStatusLabel } from "@/components/RunsStatusBadge";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { getAgentBySlug, localizeAgent } from "@/lib/agents";
-import { getTokenPoolsForUser } from "@/lib/billing/token-pool";
+import { resolveIsAdmin } from "@/lib/admin-access";
+import { getNextResetAt } from "@/lib/billing/free-limit";
+import { checkFreeUsage } from "@/lib/billing/free-usage";
+import { planByTier, tierFromPlanId } from "@/lib/billing/plan-change";
+import { getTokenPoolsForUser, getUsageWindows } from "@/lib/billing/token-pool";
+import PlanLimits from "@/components/dashboard/PlanLimits";
+import PlanComparison from "@/components/dashboard/PlanComparison";
 import UsageSummary from "@/components/dashboard/UsageSummary";
 import { runDurationMs } from "@/lib/dashboard/usage-summary";
 import { formatDuration } from "@/lib/format-duration";
 import { formatTokens } from "@/lib/format-tokens";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 import { costsCopy } from "@/lib/i18n/costs";
-import { getDictionary, t } from "@/lib/i18n/dictionaries";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getLocale } from "@/lib/i18n/locale";
+import { listShopifyConnections } from "@/lib/shopify/connections";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { fetchAllRows } from "@/lib/supabase/fetch-all";
 import { readAgentNames } from "@/lib/agents/agent-settings-store";
 import { getSessionUser } from "@/lib/supabase/server";
 import type { AgentRunStatus } from "@/types/agents-db";
 
 /**
- * Costi e consumi: budget del piano (pool di token), consumo per agente del
- * mese e ultime esecuzioni. Dati letti dal server: prima la pagina mostrava
- * un registro salvato nel browser con un saldo inventato.
+ * Costi e consumi: limiti del piano (5 ore, settimana, mese o crediti del
+ * piano gratuito), confronto fra i piani, consumo per agente e ultime
+ * esecuzioni. I limiti vengono dalle stesse funzioni che bloccano le run.
  */
 
 type RunRow = {
@@ -53,20 +61,27 @@ export default async function CostsPage() {
   monthStart.setUTCHours(0, 0, 0, 0);
 
   const db = createAdminClient();
-  const [names, pools, runsResult] = await Promise.all([
+  const [names, pools, usageWindows, isAdmin, shops, runs] = await Promise.all([
     readAgentNames(user.id),
     getTokenPoolsForUser(user.id),
+    getUsageWindows(user.id),
+    resolveIsAdmin(user),
+    listShopifyConnections(user.id).catch(() => []),
     db
-      ? db
-          .from("agent_runs")
-          .select("id, agent_slug, status, trigger, input_tokens, output_tokens, crediti_usati, started_at, finished_at")
-          .eq("user_id", user.id)
-          .gte("started_at", monthStart.toISOString())
-          .order("started_at", { ascending: false })
-          .limit(1000)
-      : Promise.resolve({ data: [] }),
+      ? fetchAllRows<RunRow>((from, to) =>
+          db
+            .from("agent_runs")
+            .select("id, agent_slug, status, trigger, input_tokens, output_tokens, crediti_usati, started_at, finished_at")
+            .eq("user_id", user.id)
+            .gte("started_at", monthStart.toISOString())
+            .order("started_at", { ascending: false })
+            .order("id")
+            .range(from, to),
+        )
+      : [],
   ]);
-  const runs = (runsResult.data ?? []) as RunRow[];
+  const free = usageWindows || isAdmin ? null : await checkFreeUsage(user.id);
+  const tier = tierFromPlanId(usageWindows?.planId);
 
   const agentName = (slug: string | null) => {
     if (!slug || slug === "assistant" || slug === "demo") return copy.generalAssistant;
@@ -92,8 +107,7 @@ export default async function CostsPage() {
 
   const used = pools.reduce((sum, p) => sum + p.used, 0);
   const limit = pools.reduce((sum, p) => sum + p.tokenLimit, 0);
-  const ratio = limit > 0 ? Math.min(1, used / limit) : 0;
-  const periodEnd = pools.map((p) => p.periodEnd).filter(Boolean).sort()[0];
+  const periodEnd = pools.map((p) => p.periodEnd).filter(Boolean).sort()[0] ?? null;
   const formatDate = (iso: string, withTime = false) =>
     new Date(iso).toLocaleString(dateLocale, withTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "long" });
 
@@ -111,32 +125,34 @@ export default async function CostsPage() {
         </header>
 
         <div className="space-y-5">
-          <section className={card}>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
-                <Gauge size={16} className="text-brand-400" /> {copy.planTitle}
-              </h2>
-              <Link href="/dashboard/subscriptions" className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold">
-                {copy.manage}
-              </Link>
-            </div>
-            {pools.length === 0 ? (
-              <p className="mt-3 text-sm text-[var(--ink-muted)]">{copy.noPlan}</p>
-            ) : (
-              <>
-                <p className="mt-3 text-2xl font-bold text-[var(--ink)]">
-                  {t(copy.tokensOf, { used: formatTokens(used), limit: formatTokens(limit) })}
-                </p>
-                <div className="mt-3 h-2 overflow-hidden rounded-full surface-tint-soft" role="progressbar" aria-valuenow={Math.round(ratio * 100)} aria-valuemin={0} aria-valuemax={100}>
-                  <div
-                    className={`h-full rounded-full ${ratio > 0.9 ? "bg-red-500" : ratio > 0.7 ? "bg-amber-500" : "bg-brand-500"}`}
-                    style={{ width: `${Math.max(2, ratio * 100)}%` }}
-                  />
-                </div>
-                {periodEnd && <p className="mt-2 text-xs text-[var(--ink-faint)]">{t(copy.renews, { date: formatDate(periodEnd) })}</p>}
-              </>
-            )}
-          </section>
+          <PlanLimits
+            limits={{
+              windows: usageWindows && { ...usageWindows, planName: tier ? planByTier(tier).name : null },
+              trial: free?.trial
+                ? {
+                    used: free.used,
+                    limit: free.limit,
+                    endsAt: free.trial.endsAt,
+                    freeResetAt: free.onFreePlan ? getNextResetAt().toISOString() : null,
+                  }
+                : null,
+              unenforced: isAdmin,
+            }}
+            month={pools.length > 0 ? { used, limit, ratio: limit > 0 ? used / limit : 0, resetAt: periodEnd } : null}
+          />
+
+          <PlanComparison
+            locale={locale}
+            current={tier ?? (free ? "free" : null)}
+            using={{
+              session: usageWindows?.session.used ?? null,
+              weekly: usageWindows?.weekly.used ?? null,
+              month: pools.length > 0 ? used : null,
+              today: free?.onFreePlan ? free.used : null,
+              agents: new Set(pools.flatMap((p) => p.agents)).size,
+              stores: shops.filter((s) => s.connected).length,
+            }}
+          />
 
           <UsageSummary runs={runs} locale={locale} />
 

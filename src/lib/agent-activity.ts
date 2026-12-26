@@ -134,6 +134,7 @@ const TOOL_META: Record<string, ToolMeta> = {
   lead_capture_submit: { labelIt: "Salvataggio lead", labelEn: "Saving lead", impact: "write", brand: "hubspot" },
   lead_capture_enrich: { labelIt: "Arricchimento lead", labelEn: "Enriching lead", impact: "read", brand: "hubspot" },
   lead_capture_notify_sales: { labelIt: "Avviso al team vendite", labelEn: "Notifying sales team", impact: "write", brand: "slack" },
+  escalate_to_human: { labelIt: "Passaggio a una persona", labelEn: "Handing over to a person", impact: "write" },
   quote_generate: { labelIt: "Preparazione preventivo", labelEn: "Preparing quote", impact: "write" },
   quote_send_email: { labelIt: "Invio preventivo", labelEn: "Sending quote", impact: "high", brand: "gmail" },
   google_reviews_list: { labelIt: "Lettura recensioni", labelEn: "Reading reviews", impact: "read", brand: "google" },

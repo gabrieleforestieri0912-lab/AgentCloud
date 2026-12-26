@@ -115,6 +115,7 @@ export const ALL_TOOLS_LIST = [
   "lead_capture_submit",
   "lead_capture_enrich",
   "lead_capture_notify_sales",
+  "escalate_to_human",
   "finance_get_cashflow",
   "finance_create_invoice",
   "finance_send_reminder",

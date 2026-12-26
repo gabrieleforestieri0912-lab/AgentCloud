@@ -17,6 +17,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Check, X, Pencil, ShieldCheck, SlidersHorizontal, Sparkles } from "@/components/icons";
 import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
+import { toUrgency } from "@/lib/agents/urgency";
+import { urgencyCopy } from "@/lib/i18n/urgency";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { AutonomyLevel } from "@/types/agents-db";
 export type ApprovalView = {
@@ -158,7 +160,16 @@ export default function ApprovalsManager({
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div className="min-w-0">
  <p className="text-xs font-semibold text-amber-300">
- {p.agent_slug}
+ {agentName(p.agent_slug)}
+ {typeof p.azione.input?.urgency === "string" && (
+ <span
+ className={`ms-2 rounded-full px-2 py-0.5 ${
+ p.azione.input.urgency === "high" ? "bg-red-500/15 text-red-300 [html.light_&]:text-red-700" : "surface-tint-soft text-[var(--ink-muted)]"
+ }`}
+ >
+ {urgencyCopy(locale)[toUrgency(p.azione.input.urgency)]}
+ </span>
+ )}
  </p>
  <h2 className="mt-0.5 text-base font-semibold text-[var(--ink)]">
  {t.proposeTool}: <span className="font-mono text-brand-300">{p.azione.tool}</span>

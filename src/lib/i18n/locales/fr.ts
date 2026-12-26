@@ -2158,6 +2158,7 @@ viewAllLink: "Tout voir →",
       quote_sent: "{agent} a envoyé un devis à {client_email}",
       review_replied: "{agent} a répondu à un avis ({review_id})",
       pull_request_checked: "{agent} a travaillé sur la pull request #{number} de {repo}",
+      ticket_escalated: "{agent} vous passe {customer} : {summary}",
       store_created: "{agent} a créé la boutique \"{shop_name}\""
     },
     actions: {

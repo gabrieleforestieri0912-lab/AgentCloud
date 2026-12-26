@@ -9,6 +9,7 @@ import ApprovalsManager, {
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { PROMOTION_THRESHOLD } from "@/lib/agents/autonomy";
 import { getAgentBySlug, localizeAgent } from "@/lib/agents";
+import { sortByUrgency } from "@/lib/agents/urgency";
 import { getLocale } from "@/lib/i18n/locale";
 
 /**
@@ -50,7 +51,7 @@ export default async function ApprovalsPage() {
  });
 
  const rows = (approvalsRows.data ?? []) as ApprovalView[];
- const pending = rows.filter((r) => r.stato === "pending");
+ const pending = sortByUrgency(rows.filter((r) => r.stato === "pending"), (r) => r.azione.input?.urgency);
  const decided = rows
  .filter((r) => r.stato !== "pending")
  .slice(0, 30);

@@ -632,6 +632,7 @@ const part: DeepPartial<Dictionary> = {
       quote_sent: "{agent}: коммерческое предложение отправлено на {client_email}",
       review_replied: "{agent}: опубликован ответ на отзыв ({review_id})",
       pull_request_checked: "{agent}: выполнена работа над pull request #{number} в {repo}",
+      ticket_escalated: "{agent} передаёт вам клиента {customer}: {summary}",
       store_created: "{agent}: создан магазин «{shop_name}»",
     },
     actions: {

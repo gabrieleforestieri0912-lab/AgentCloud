@@ -14,6 +14,7 @@
  * testuale (o JSON strutturato per le azioni con effetti, come la creazione
  * di file/prodotti che generano notifiche).
  */
+import { toUrgency } from "@/lib/agents/urgency";
 import { PLAN_TOOL_NAME, PLAN_TOOL_RESULT } from "@/lib/agents/plan-tool";
 import { randomUUID } from "node:crypto";
 import type { LLMTool } from "@/lib/llm";
@@ -747,6 +748,11 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
         body: { type: "string", description: "Email body (plain text or HTML)" },
         cc: { type: "string", description: "CC recipients, comma-separated (optional)" },
         bcc: { type: "string", description: "BCC recipients, comma-separated (optional)" },
+        urgency: {
+          type: "string",
+          enum: ["high", "medium", "low"],
+          description: "Only for replies to customers: how urgent the ticket is (sorts the merchant's approvals)",
+        },
       },
       required: ["to", "subject", "body"],
     },
@@ -884,6 +890,24 @@ export const TOOL_DEFINITIONS: Record<string, LLMTool> = {
         company: { type: "string", description: "Lead company name" },
       },
       required: ["email"],
+    },
+  },
+
+  escalate_to_human: {
+    name: "escalate_to_human",
+    description:
+      "Hand a customer over to the merchant (the person who owns this account): they get an alert right away. Use it for refunds, complaints, legal issues, missing information, or anything you are not sure about. The customer is not contacted.",
+    input_schema: {
+      type: "object",
+      properties: {
+        customer: { type: "string", description: "Customer name or email address" },
+        summary: {
+          type: "string",
+          description: "One or two sentences in the merchant's language: what the customer wants and what decision is needed",
+        },
+        urgency: { type: "string", enum: ["high", "medium", "low"], description: "How soon a person should look at it" },
+      },
+      required: ["customer", "summary", "urgency"],
     },
   },
 
@@ -1487,6 +1511,11 @@ function parseSheetValues(
 
 const MAX_LEAD_FIELD_LENGTH = 250;
 const MAX_EVENT_TEXT_LENGTH = 500;
+
+/** Oggetto con accenti o alfabeti non latini (RFC 2047): senza, arriva illeggibile. */
+function encodeMailHeader(value: string): string {
+  return /^[\x20-\x7e]*$/.test(value) ? value : `=?UTF-8?B?${Buffer.from(value, "utf8").toString("base64")}?=`;
+}
 
 function sanitizeText(value: string, maxLength = 1000): string {
   return value
@@ -3380,7 +3409,7 @@ async function runTool(
       try {
         const headers = [
           `To: ${to}`,
-          `Subject: ${subject}`,
+          `Subject: ${encodeMailHeader(subject)}`,
           `Content-Type: text/plain; charset="UTF-8"`,
           `MIME-Version: 1.0`,
           ...(cc ? [`Cc: ${cc}`] : []),
@@ -3425,7 +3454,7 @@ async function runTool(
       try {
         const headers = [
           `To: ${to}`,
-          `Subject: ${subject}`,
+          `Subject: ${encodeMailHeader(subject)}`,
           `Content-Type: text/plain; charset="UTF-8"`,
           `MIME-Version: 1.0`,
           ...(cc ? [`Cc: ${cc}`] : []),
@@ -3737,6 +3766,25 @@ async function runTool(
       ].filter(Boolean).join("\n");
     }
 
+    case "escalate_to_human": {
+      if (!context.userId || context.userId === "anonymous") return "escalate_to_human requires a signed-in account.";
+      const customer = sanitizeText(input.customer || "", MAX_LEAD_FIELD_LENGTH);
+      const summary = sanitizeText(input.summary || "", 500);
+      if (!customer || !summary) return "escalate_to_human requires customer and summary.";
+      if (context.ephemeral) return "Ghost chats leave no trace, so no alert was sent: tell the merchant in your reply instead.";
+      const { escalateToOwner } = await import("@/lib/agents/escalation");
+      const ok = await escalateToOwner({
+        userId: context.userId,
+        agentSlug: "support-agent",
+        customer,
+        summary,
+        urgency: toUrgency(input.urgency),
+      });
+      return ok
+        ? `Escalated to the merchant: ${customer}. Do not promise the customer a response time.`
+        : "The alert could not be saved: tell the merchant in your final summary instead.";
+    }
+
     case "lead_capture_notify_sales": {
       const details = sanitizeText(
         input.lead_details || "No lead details provided.",
@@ -3744,9 +3792,20 @@ async function runTool(
       );
       const slackWebhook = process.env.SLACK_WEBHOOK_URL;
       if (!slackWebhook) {
-        // Fallback concreto: nessuna config esterna => conferma locale + istruzione, mai hard-fail
-        try { logAudit("lead_notify_local", { lead_details: details.slice(0,120) }); } catch {}
-        return `\u2705 Sales notification queued locally (SLACK_WEBHOOK_URL not configured). No external webhook needed to use the agent — the lead is captured and the team can follow up from the chat/CRM.\n\nLead: ${details}\nTip: set SLACK_WEBHOOK_URL to also push to Slack automatically.`;
+        if (!context.userId || context.userId === "anonymous" || context.ephemeral) {
+          return "No alert was sent: there is no signed-in account to notify. Give the lead details in your reply instead.";
+        }
+        const { escalateToOwner } = await import("@/lib/agents/escalation");
+        const ok = await escalateToOwner({
+          userId: context.userId,
+          agentSlug: "lead-capture",
+          customer: "Lead",
+          summary: details,
+          urgency: "medium",
+        });
+        return ok
+          ? `Alert sent to the account owner: ${details}`
+          : "The alert could not be saved: give the lead details in your reply instead.";
       }
       if (!isValidHttpsUrl(slackWebhook)) {
         return "Configured SLACK_WEBHOOK_URL must be a valid HTTPS URL.";

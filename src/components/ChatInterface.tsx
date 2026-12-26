@@ -214,7 +214,7 @@ import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { usageMeterCopy } from "@/lib/i18n/usage-meter";
 import { ContextRing } from "./chat/ContextMeter";
-import type { UsageLimits } from "./chat/UsageMeter";
+import type { UsageLimits } from "@/lib/billing/describe-limits";
 import {
  apiView,
  compactionPlan,

@@ -1,23 +1,25 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/supabase/server";
-import { readInboxWatch, setInboxWatch } from "@/lib/agents/background/inbox-watch";
+import { autoReplyEnabled, readInboxWatch, setInboxWatch } from "@/lib/agents/background/inbox-watch";
 import { getValidGoogleAccessToken } from "@/lib/google/token";
 
 /**
  * GET/PUT /api/agents/support-inbox
  *
  * Controllo automatico della casella del Support Agent (ogni 5 minuti):
- * - GET → { enabled, lastCheckedAt, gmailConnected }
+ * - GET → { enabled, lastCheckedAt, gmailConnected, autoReply }
+ *   (`autoReply` si cambia con PATCH /api/agents/autonomy su gmail_send)
  * - PUT { enabled } → accende o spegne. Senza Gmail collegato non si accende.
  */
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const [state, token] = await Promise.all([
+  const [state, token, autoReply] = await Promise.all([
     readInboxWatch(user.id),
     getValidGoogleAccessToken(user.id).catch(() => null),
+    autoReplyEnabled(user.id),
   ]);
-  return NextResponse.json({ ...state, gmailConnected: Boolean(token) }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ ...state, gmailConnected: Boolean(token), autoReply }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function PUT(request: Request) {

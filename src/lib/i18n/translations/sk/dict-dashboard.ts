@@ -235,6 +235,7 @@ const part: DeepPartial<Dictionary> = {
       quote_sent: "{agent} odoslal cenovú ponuku na {client_email}",
       review_replied: "{agent} odpovedal na recenziu ({review_id})",
       pull_request_checked: "{agent} pracoval na pull requeste #{number} v {repo}",
+      ticket_escalated: "{agent} ti odovzdáva zákazníka {customer}: {summary}",
       store_created: "{agent} vytvoril obchod „{shop_name}“",
     },
     actions: {

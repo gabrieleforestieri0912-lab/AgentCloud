@@ -506,3 +506,19 @@ export function getRagStore(): RagStore {
   memoryStore ??= new InMemoryRagStore();
   return memoryStore;
 }
+
+/**
+ * Documenti dell'agente per un lavoro in background, o "" se non ce ne sono.
+ * Nessuna soglia di somiglianza: i pochi documenti di un negozio entrano
+ * comunque, anche se il cliente scrive in un'altra lingua.
+ */
+export async function documentsBlock(tenantId: string, agentId: string, query: string): Promise<string> {
+  try {
+    return formatRagContext(
+      await retrieveWithStore(getRagStore(), { tenantId, agentId, query, topK: 8, minSimilarity: 0 }),
+    );
+  } catch {
+    console.error("RAG retrieval error");
+    return "";
+  }
+}

@@ -125,7 +125,9 @@ function envAny(...names: string[]): string | undefined {
 
 /**
  * Provider effettivo. `EMBEDDINGS_PROVIDER=hash|openai` forza una scelta;
- * altrimenti si usa OpenAI quando c'è una chiave, hash in locale.
+ * altrimenti si usa OpenAI quando c'è una chiave dedicata, hash senza. La
+ * chiave della chat (XT_*, LLM_*) non vale: quel fornitore non ha `/embeddings`
+ * e ogni caricamento fallirebbe con 404.
  */
 export function getEmbeddingProvider(): EmbeddingProvider {
   const forced = (process.env.EMBEDDINGS_PROVIDER ?? "").trim().toLowerCase();
@@ -134,16 +136,13 @@ export function getEmbeddingProvider(): EmbeddingProvider {
   const apiKey = envAny(
     "EMBEDDINGS_API_KEY",
     "OPENAI_API_KEY",
-    "XT_API_KEY",
-    "XKIRO_API_KEY",
-    "LLM_API_KEY",
   );
   if (forced === "openai" || apiKey) {
     if (!apiKey) {
       throw new Error("EMBEDDINGS_PROVIDER=openai but no embedding API key is set");
     }
     const baseUrl =
-      envAny("EMBEDDINGS_API_BASE", "OPENAI_API_BASE", "XT_API_BASE", "XKIRO_API_BASE") ??
+      envAny("EMBEDDINGS_API_BASE", "OPENAI_API_BASE") ??
       "https://api.openai.com/v1";
     const model = envAny("EMBEDDINGS_MODEL") ?? "text-embedding-3-small";
     const dims = Number(envAny("EMBEDDINGS_DIMENSIONS") ?? "") || 1536;

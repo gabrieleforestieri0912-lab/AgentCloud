@@ -220,6 +220,7 @@ const part: DeepPartial<Dictionary> = {
       quote_sent: "{agent} 向 {client_email} 发送了报价单",
       review_replied: "{agent} 回复了一条评价（{review_id}）",
       pull_request_checked: "{agent} 处理了 {repo} 的拉取请求 #{number}",
+      ticket_escalated: "{agent} 将 {customer} 转交给你：{summary}",
       store_created: "{agent} 创建了店铺“{shop_name}”",
     },
     actions: {

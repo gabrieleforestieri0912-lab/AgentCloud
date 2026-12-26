@@ -42,6 +42,7 @@ const KIND_CATEGORY: Record<string, NotificationCategory> = {
   lead_notified: "leads",
   invoice_created: "finance",
   payment_reminder_sent: "finance",
+  ticket_escalated: "messaging",
   email_sent: "messaging",
   email_trashed: "messaging",
   quote_sent: "messaging",

@@ -53,7 +53,8 @@ export type AgentNotificationKind =
   | "quote_sent"
   | "review_replied"
   | "store_created"
-  | "pull_request_checked";
+  | "pull_request_checked"
+  | "ticket_escalated";
 
 /** Parametri neutri (senza lingua) salvati nel DB; la UI li localizza. */
 export type AgentNotificationParams = Record<string, string | number>;
@@ -318,7 +319,7 @@ export async function createAgentNotification(input: {
   // approvazioni o delle azioni completate per un singolo agente.
   const agentSettings = await readAgentSettings(input.userId, input.agentSlug);
   const wanted =
-    input.kind === "approval_requested" ? agentSettings.notifyApprovals : agentSettings.notifyActions;
+    input.kind === "approval_requested" || input.kind === "ticket_escalated" ? agentSettings.notifyApprovals : agentSettings.notifyActions;
   if (!wanted) return true;
 
   const category = categoryForKind(input.kind);

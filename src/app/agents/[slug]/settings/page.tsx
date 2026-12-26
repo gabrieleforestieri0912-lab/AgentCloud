@@ -1,9 +1,11 @@
 import { notFound, redirect } from "next/navigation";
 import DashboardShell from "@/components/DashboardShell";
 import AgentSettingsPanel from "@/components/agent/AgentSettingsPanel";
+import AgentDocumentsCard from "@/components/agent/AgentDocumentsCard";
 import SupportInboxWatchCard from "@/components/agent/SupportInboxWatchCard";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { getAgentBySlug, localizeAgent } from "@/lib/agents";
+import { getManifest } from "@/lib/core/manifest-registry";
 import { getLocale } from "@/lib/i18n/locale";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 
@@ -42,7 +44,14 @@ export default async function AgentSettingsPage(props: { params: Promise<{ slug:
         agentSlug={slug}
         agentName={localizeAgent(agent, locale).name}
         owned={owned}
-        extra={slug === "support-agent" && owned ? <SupportInboxWatchCard /> : null}
+        extra={
+          owned ? (
+            <>
+              {slug === "support-agent" && <SupportInboxWatchCard />}
+              {getManifest(slug)?.routing.allowRag && <AgentDocumentsCard agentSlug={slug} />}
+            </>
+          ) : null
+        }
       />
     </DashboardShell>
   );

@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { readPreferences } from "@/lib/user-preferences";
 import {
   encryptShopifyToken,
   decryptShopifyToken,
@@ -92,8 +93,8 @@ export async function getShopifyToken(
 }
 
 /**
- * Risolve la connessione attiva per un utente (negozio più recente non
- * revocato). Usata dai tool degli agenti così leggono il token OAuth criptato
+ * Risolve la connessione attiva per un utente: il negozio scelto nella pagina
+ * Connessioni o, senza scelta, il più recente non revocato. Usata dai tool degli agenti così leggono il token OAuth criptato
  * invece dello store tenant legacy in memoria. Restituisce null quando
  * l'utente non ha negozi collegati.
  */
@@ -102,18 +103,26 @@ export async function getShopifyConnection(
 ): Promise<{ shopDomain: string; accessToken: string } | null> {
   const admin = createAdminClient();
   if (!admin) return null;
-  const { data, error } = await admin
-    .from("shopify_connections")
-    .select("shop_domain, access_token, uninstalled_at, installed_at")
-    .eq("user_id", userId)
-    .is("uninstalled_at", null)
-    .order("installed_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error || !data) return null;
+  const [{ data: rows, error }, prefs] = await Promise.all([
+    admin
+      .from("shopify_connections")
+      .select("shop_domain, access_token, uninstalled_at, installed_at")
+      .eq("user_id", userId)
+      .is("uninstalled_at", null)
+      .order("installed_at", { ascending: false }),
+    readPreferences(userId).catch(() => null),
+  ]);
+  if (error) return null;
+  const data = activeShop(rows ?? [], prefs?.agentcloud_active_shop);
+  if (!data) return null;
   const token = decryptShopifyToken(data.access_token as ShopifyTokenEnvelope);
   if (!token) return null;
   return { shopDomain: data.shop_domain, accessToken: token };
+}
+
+/** Negozio in uso: quello scelto, se è ancora collegato, altrimenti il primo (il più recente). */
+export function activeShop<T extends { shop_domain: string }>(connected: T[], chosen: unknown): T | null {
+  return connected.find((c) => c.shop_domain === chosen) ?? connected[0] ?? null;
 }
 
 /** Revoca (marca come disinstallata) una connessione utente+negozio (es. su 401). */

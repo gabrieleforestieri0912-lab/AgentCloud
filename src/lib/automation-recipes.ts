@@ -33,6 +33,7 @@ export type LocalizedRecipe = AutomationRecipe & RecipeText;
 
 export const AUTOMATION_RECIPES: readonly AutomationRecipe[] = [
   { id: "orders-digest", sector: "ecommerce", agentSlug: "shopify-agent", preset: "daily", time: "08:00" },
+  { id: "abandoned-carts", sector: "ecommerce", agentSlug: "cart-recovery-agent", preset: "daily", time: "10:00" },
   { id: "low-stock", sector: "ecommerce", agentSlug: "inventory-logistics", preset: "weekly", weekday: 1, time: "08:30" },
   { id: "review-replies", sector: "ecommerce", agentSlug: "reviews-agent", preset: "weekdays", time: "10:00" },
   { id: "inbox-digest", sector: "services", agentSlug: "email-manager", preset: "weekdays", time: "08:00" },
@@ -63,6 +64,12 @@ const it: Copy = {
       name: "Riepilogo ordini di ieri",
       instructions:
         "Riassumi gli ordini di ieri del negozio: numero di ordini, incasso, prodotti più venduti e ordini con problemi (pagamento in sospeso, spedizione in ritardo, reso richiesto). Chiudi con le 3 cose da fare oggi.",
+    },
+    "abandoned-carts": {
+      label: "Ogni giorno recupera i carrelli abbandonati",
+      name: "Recupero carrelli",
+      instructions:
+        "Trova i carrelli abbandonati nelle ultime 24 ore e prepara per ciascuno l'email di recupero con il link al carrello e un codice sconto del 10%. Non scrivere a chi ha già comprato o ha già ricevuto un'email. Le email partono solo dopo la mia approvazione. Chiudi con quanti carrelli sono stati recuperati finora.",
     },
     "low-stock": {
       label: "Ogni lunedì segnala i prodotti sotto scorta",
@@ -127,6 +134,12 @@ const en: Copy = {
       instructions:
         "Summarize yesterday's store orders: number of orders, revenue, best sellers and orders with problems (pending payment, late shipping, return requested). End with the 3 things to do today.",
     },
+    "abandoned-carts": {
+      label: "Every day, win back abandoned carts",
+      name: "Cart recovery",
+      instructions:
+        "Find the carts abandoned in the last 24 hours and prepare a recovery email for each, with the cart link and a 10% discount code. Don't write to anyone who already bought or already got an email. Emails go out only after I approve them. End with how many carts have been recovered so far.",
+    },
     "low-stock": {
       label: "Every Monday, flag low-stock products",
       name: "Low-stock products",
@@ -189,6 +202,12 @@ const es: Copy = {
       name: "Resumen de pedidos de ayer",
       instructions:
         "Resume los pedidos de ayer de la tienda: número de pedidos, ingresos, productos más vendidos y pedidos con problemas (pago pendiente, envío retrasado, devolución solicitada). Termina con las 3 cosas que hacer hoy.",
+    },
+    "abandoned-carts": {
+      label: "Cada día, recupera los carritos abandonados",
+      name: "Recuperación de carritos",
+      instructions:
+        "Encuentra los carritos abandonados en las últimas 24 horas y prepara para cada uno un email de recuperación con el enlace al carrito y un código de descuento del 10 %. No escribas a quien ya compró o ya recibió un email. Los emails salen solo cuando los apruebo. Termina con cuántos carritos se han recuperado hasta ahora.",
     },
     "low-stock": {
       label: "Cada lunes avisa de los productos con poco stock",
@@ -253,6 +272,12 @@ const de: Copy = {
       instructions:
         "Fasse die gestrigen Shop-Bestellungen zusammen: Anzahl, Umsatz, Bestseller und Bestellungen mit Problemen (offene Zahlung, verspäteter Versand, Rücksendung angefragt). Schließe mit den 3 Aufgaben für heute.",
     },
+    "abandoned-carts": {
+      label: "Jeden Tag abgebrochene Warenkörbe zurückholen",
+      name: "Warenkorb-Rückgewinnung",
+      instructions:
+        "Finde die in den letzten 24 Stunden abgebrochenen Warenkörbe und bereite für jeden eine E-Mail mit Warenkorb-Link und 10-%-Rabattcode vor. Schreib niemandem, der schon gekauft oder schon eine E-Mail bekommen hat. E-Mails gehen erst nach meiner Freigabe raus. Schließ damit ab, wie viele Warenkörbe bisher zurückgewonnen wurden.",
+    },
     "low-stock": {
       label: "Jeden Montag Produkte mit niedrigem Bestand melden",
       name: "Produkte mit niedrigem Bestand",
@@ -315,6 +340,12 @@ const fr: Copy = {
       name: "Résumé des commandes d'hier",
       instructions:
         "Résume les commandes d'hier de la boutique : nombre de commandes, chiffre d'affaires, meilleures ventes et commandes à problème (paiement en attente, expédition en retard, retour demandé). Termine par les 3 choses à faire aujourd'hui.",
+    },
+    "abandoned-carts": {
+      label: "Chaque jour, relancez les paniers abandonnés",
+      name: "Relance des paniers",
+      instructions:
+        "Trouve les paniers abandonnés ces dernières 24 heures et prépare pour chacun un e-mail de relance avec le lien du panier et un code de réduction de 10 %. N'écris pas à ceux qui ont déjà acheté ou déjà reçu un e-mail. Les e-mails ne partent qu'après mon accord. Termine par le nombre de paniers récupérés jusqu'ici.",
     },
     "low-stock": {
       label: "Chaque lundi, signaler les produits en rupture proche",

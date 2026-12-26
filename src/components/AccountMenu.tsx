@@ -213,11 +213,16 @@ export default function AccountMenu({
  </Link>
 
  <div className="flex items-center justify-between gap-3 px-2.5 pb-1 pt-1.5">
- <span className="text-[13px] tabular-nums text-[var(--ink-muted)]">
+ <Link
+ href="/dashboard/costs"
+ role="menuitem"
+ onClick={close}
+ className="text-[13px] tabular-nums text-[var(--ink-muted)] hover:text-[var(--ink)] hover:underline"
+ >
  {credits === "unlimited"
  ? usageCopy.unlimited
  : usageCopy.left.replace("{count}", credits === null ? "–" : credits.toLocaleString(locale))}
- </span>
+ </Link>
  <button
  type="button"
  role="menuitem"

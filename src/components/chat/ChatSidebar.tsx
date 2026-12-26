@@ -30,7 +30,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { lastAgentSlugFor, type LocalConversation } from "./chat-model";
 import ConversationRow from "./ConversationRow";
-import UsageMeter, { type UsageLimits } from "./UsageMeter";
+import UsageMeter from "./UsageMeter";
+import type { UsageLimits } from "@/lib/billing/describe-limits";
 
 /** Pulsanti accanto al titolo dell'elenco. */
 const LIST_ACTION =

@@ -5,28 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { CLOUD_PATH } from "@/components/decor/CloudOutline";
-import { TOKENS_PER_CREDIT } from "@/lib/billing/plan-change";
-import type { UsageWindow, UsageWindows } from "@/lib/billing/usage-windows";
-import { DATE_LOCALES } from "@/lib/i18n/constants";
+import { describeLimits, type UsageLimits } from "@/lib/billing/describe-limits";
 import { usageMeterCopy } from "@/lib/i18n/usage-meter";
-
-/** Risposta di /api/agent/limit, ridotta a quello che serve al pannello. */
-export type UsageLimits = {
-  windows: (UsageWindows & { planName: string | null }) | null;
-  /** `freeResetAt`: prova finita, i numeri sono i crediti di oggi del piano Free. */
-  trial: { used: number; limit: number; endsAt: string; freeResetAt: string | null } | null;
-  /** Admin e beta: i limiti si vedono ma non bloccano. */
-  unenforced: boolean;
-};
-
-/** Crediti rimasti in una finestra: `level` va da 1 (pieno) a 0. */
-type Tank = { left: number; limit: number; level: number };
-
-const tank = (used: number, limit: number): Tank => {
-  const left = Math.max(0, Math.floor(limit - used));
-  return { left, limit, level: limit > 0 ? left / limit : 0 };
-};
-const windowTank = (w: UsageWindow) => tank(w.used / TOKENS_PER_CREDIT, w.limit / TOKENS_PER_CREDIT);
 
 /** Sotto un quinto avvisa, a zero è rosso; altrimenti null = colori del marchio. */
 const alertColor = (level: number) =>
@@ -37,7 +17,7 @@ const TOP = -4;
 const HEIGHT = 172;
 
 /** La nuvola come serbatoio: si svuota man mano che si usano crediti. */
-function CloudTank({ level, className }: { level: number; className: string }) {
+export function CloudTank({ level, className }: { level: number; className: string }) {
   const id = useId();
   const alert = alertColor(level);
   return (
@@ -68,7 +48,7 @@ function CloudTank({ level, className }: { level: number; className: string }) {
 }
 
 /** Riga di una finestra: la traccia con il nodo in punta è quella del logo. */
-function TankRow({ label, amount, detail, level }: { label: string; amount: string; detail: string; level: number }) {
+export function TankRow({ label, amount, detail, level }: { label: string; amount: string; detail: string; level: number }) {
   const color = alertColor(level) ?? "var(--accent-from)";
   const percent = Math.round(level * 100);
   return (
@@ -126,63 +106,7 @@ export default function UsageMeter({
 
   // Ospiti: nessun account, nessun credito da mostrare qui.
   if (!limits || (!limits.windows && !limits.trial && !limits.unenforced)) return null;
-  const { windows, trial, unenforced } = limits;
-
-  const dateLocale = DATE_LOCALES[locale];
-  const number = (value: number) => Math.floor(value).toLocaleString(dateLocale);
-  const date = (template: string, iso: string, options: Intl.DateTimeFormatOptions) =>
-    template.replace("{date}", new Date(iso).toLocaleString(dateLocale, options));
-  const amount = (t: Tank) => copy.amount.replace("{left}", number(t.left)).replace("{limit}", number(t.limit));
-  const time = { hour: "2-digit", minute: "2-digit" } as const;
-
-  const rows: { label: string; detail: string; tank: Tank }[] = [];
-  if (windows) {
-    const { session, weekly } = windows;
-    rows.push(
-      {
-        label: copy.session,
-        tank: windowTank(session),
-        detail: session.resetAt ? date(copy.refillsAt, session.resetAt, time) : copy.notStarted,
-      },
-      {
-        label: copy.weekly,
-        tank: windowTank(weekly),
-        detail: weekly.resetAt ? date(copy.refillsOn, weekly.resetAt, { weekday: "long", ...time }) : "",
-      },
-    );
-  } else if (trial) {
-    rows.push({
-      label: trial.freeResetAt ? copy.today : copy.trialCredits,
-      tank: tank(trial.used, trial.limit),
-      detail: trial.freeResetAt
-        ? date(copy.refillsAt, trial.freeResetAt, time)
-        : date(copy.trialEnds, trial.endsAt, { day: "numeric", month: "long" }),
-    });
-  }
-  // Conta la finestra che finisce prima: a parità di crediti, quella che si ricarica più tardi.
-  const current = rows.reduce<(typeof rows)[number] | null>(
-    (min, row) => (min && min.tank.left < row.tank.left ? min : row),
-    null,
-  );
-
-  const onFreePlan = Boolean(!windows && trial?.freeResetAt);
-  const level = current ? current.tank.level : 1;
-  const headline = !current
-    ? copy.unlimited
-    : current.tank.left > 0
-      ? copy.left.replace("{count}", number(current.tank.left))
-      : copy.empty;
-  const subline = unenforced
-    ? copy.unenforced
-    : onFreePlan
-      ? copy.plan.replace("{name}", "Free")
-      : current && current.tank.left <= 0
-        ? current.detail
-        : windows
-          ? windows.planName
-            ? copy.plan.replace("{name}", windows.planName)
-            : copy.subscription
-          : copy.trial;
+  const { rows, level, headline, subline } = describeLimits(limits, locale);
 
   return (
     <>
@@ -224,18 +148,18 @@ export default function UsageMeter({
                     <TankRow
                       key={row.label}
                       label={row.label}
-                      amount={amount(row.tank)}
+                      amount={row.amount}
                       detail={row.detail}
-                      level={row.tank.level}
+                      level={row.level}
                     />
                   ))}
                 </div>
               )}
               <Link
-                href={onFreePlan ? "/plans" : "/dashboard/costs"}
+                href="/dashboard/costs"
                 className="mt-5 flex h-10 items-center justify-center rounded-xl surface-tint text-[13px] font-semibold text-[var(--ink)] transition-colors hover:surface-tint-soft-hover"
               >
-                {onFreePlan ? copy.plans : copy.usage}
+                {copy.usage}
               </Link>
             </div>
           </>,

@@ -2159,6 +2159,7 @@ chat: {
       quote_sent: "{agent} sent a quote to {client_email}",
       review_replied: "{agent} replied to a review ({review_id})",
       pull_request_checked: "{agent} worked on pull request #{number} in {repo}",
+      ticket_escalated: "{agent} needs you for {customer}: {summary}",
       store_created: "{agent} created the store \"{shop_name}\""
     },
     actions: {

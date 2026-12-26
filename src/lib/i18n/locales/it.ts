@@ -2226,6 +2226,7 @@ reasons: [
       quote_sent: "{agent} ha inviato un preventivo a {client_email}",
       review_replied: "{agent} ha risposto a una recensione ({review_id})",
       pull_request_checked: "{agent} ha lavorato alla pull request #{number} di {repo}",
+      ticket_escalated: "{agent} ti passa {customer}: {summary}",
       store_created: "{agent} ha creato lo store \"{shop_name}\""
     },
     actions: {

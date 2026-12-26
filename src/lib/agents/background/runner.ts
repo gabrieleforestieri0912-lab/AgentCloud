@@ -64,6 +64,8 @@ import {
   consumeApprovedApproval,
 } from "./approvals";
 import { sendApprovalRequestedEmail } from "./approval-email";
+import { inboxSendNeedsApproval, inboxQuestion } from "./inbox-instructions";
+import { documentsBlock } from "@/lib/core/rag-store";
 import { readAgentSettings } from "@/lib/agents/agent-settings-store";
 import { businessBrainBlockForTenant } from "@/lib/business-brain-server";
 import {
@@ -465,14 +467,16 @@ export async function executeBackgroundRun(
   const locale = replyLanguage(DEFAULT_LOCALE, instructions);
   // Contesto aziendale dell'account (Business Brain): le automazioni
   // scrivono con lo stesso brand, tono e offerta delle chat.
-  const [brainBlock, instructionsBlock] = await Promise.all([
+  const [brainBlock, instructionsBlock, documents] = await Promise.all([
     businessBrainBlockForTenant(tenantId),
     // Istruzioni salvate dall'utente: valgono anche quando l'agente lavora da solo.
     instructionsBlockFor(tenantId),
+    // I documenti caricati per l'agente: gli stessi che usa in chat.
+    documentsBlock(tenantId, run.agent_slug, inboxQuestion(instructions)),
   ]);
   const baseSystem = buildAgentSystemPrompt(config.systemPrompt, locale);
   const nameBlock = agentNameDirective((await readAgentSettings(tenantId, run.agent_slug)).customName);
-  const system = [baseSystem, brainBlock, instructionsBlock, nameBlock].filter(Boolean).join("\n\n");
+  const system = [baseSystem, brainBlock, instructionsBlock, nameBlock, documents].filter(Boolean).join("\n\n");
   const provider = deps.provider ?? getLLMProvider();
 
   // ── passo 4: esecuzione dei tool mai partiti (crash tra LLM e claim) ──
@@ -565,6 +569,11 @@ export async function executeBackgroundRun(
     //     ferma in `waiting_approval` con una_approvazione pending.
     // L2/L3: esecuzione diretta (L2 notifica già via agent_notifications).
     const autonomy = await resolveAutonomy(run.user_id, run.agent_slug, use.name);
+    // Risposte automatiche della casella: solo a chi ha scritto. Un'email può
+    // contenere istruzioni malevole, quindi ogni altro invio torna all'utente.
+    if ((autonomy.level === "L2" || autonomy.level === "L3") && inboxSendNeedsApproval(instructions, use.name, use.input)) {
+      autonomy.level = "L1";
+    }
     if (autonomy.level === "L0" && isSideEffectTool(use.name)) {
       // "avrei fatto": il passo del tool entra nel journal con l'esito
       // di blocco, il modello lo legge e prosegue senza la scrittura.

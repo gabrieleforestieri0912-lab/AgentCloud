@@ -46,6 +46,7 @@
  */
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { fetchAllRows } from "@/lib/supabase/fetch-all";
 import { createClient } from "@/lib/supabase/server";
 import {
   calendarMonthBounds,
@@ -125,17 +126,19 @@ async function tokensUsedInPeriod(
   if (agents.length === 0) return 0;
   const db = await getDb();
   if (!db) return 0;
-  const { data } = await db
-    .from("agent_runs")
-    .select("input_tokens, output_tokens")
-    .eq("user_id", userId)
-    .in("agent_slug", agents)
-    .gte("started_at", periodStart)
-    .lt("started_at", periodEnd);
-  return (data ?? []).reduce(
-    (sum, row) => sum + (row.input_tokens || 0) + (row.output_tokens || 0),
-    0,
+  const rows = await fetchAllRows((from, to) =>
+    db
+      .from("agent_runs")
+      .select("input_tokens, output_tokens")
+      .eq("user_id", userId)
+      .in("agent_slug", agents)
+      .gte("started_at", periodStart)
+      .lt("started_at", periodEnd)
+      .order("started_at")
+      .order("id")
+      .range(from, to),
   );
+  return rows.reduce((sum, row) => sum + (row.input_tokens || 0) + (row.output_tokens || 0), 0);
 }
 
 /**
@@ -237,11 +240,8 @@ export async function getUsageWindows(
   );
   const { periodStart, periodEnd, planId } = configs[0];
 
-  // Supabase restituisce al massimo 1000 righe per volta.
-  const PAGE = 1000;
-  const runs: { at: string; tokens: number }[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data } = await db
+  const rows = await fetchAllRows((from, to) =>
+    db
       .from("agent_runs")
       .select("started_at, input_tokens, output_tokens")
       .eq("user_id", userId)
@@ -249,12 +249,9 @@ export async function getUsageWindows(
       .gte("started_at", weekStart(periodStart, now).toISOString())
       .order("started_at")
       .order("id")
-      .range(from, from + PAGE - 1);
-    for (const row of data ?? []) {
-      runs.push({ at: row.started_at, tokens: (row.input_tokens || 0) + (row.output_tokens || 0) });
-    }
-    if ((data?.length ?? 0) < PAGE) break;
-  }
+      .range(from, to),
+  );
+  const runs = rows.map((row) => ({ at: row.started_at, tokens: (row.input_tokens || 0) + (row.output_tokens || 0) }));
 
   const monthlyLimit = configs.reduce((sum, c) => sum + c.tokenLimit, 0);
   return { ...computeUsageWindows({ monthlyLimit, periodStart, periodEnd, runs, now }), planId };

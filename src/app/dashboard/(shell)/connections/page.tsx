@@ -3,11 +3,15 @@ import type { Metadata } from "next";
 import DashboardShell from "@/components/DashboardShell";
 import IntegrationsGrid from "@/components/IntegrationsGrid";
 import ConnectAppsPanel from "@/components/ConnectAppsPanel";
+import ShopifyStoresPanel from "@/components/ShopifyStoresPanel";
 import VpsPanel from "@/components/VpsPanel";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSessionUser } from "@/lib/supabase/server";
-import { listShopifyConnections } from "@/lib/shopify/connections";
+import { resolveIsAdmin } from "@/lib/admin-access";
+import { planByTier, tierFromPlanId } from "@/lib/billing/plan-change";
+import { getTokenPoolsForUser } from "@/lib/billing/token-pool";
+import { getShopifyConnection, listShopifyConnections } from "@/lib/shopify/connections";
 import { getGoogleConnectionSummary } from "@/lib/google/connections";
 import { describeMcpServers } from "@/lib/mcp/describe";
 import { CONNECTABLE_INTEGRATIONS, BRAND_TO_PROVIDER } from "@/lib/integrations";
@@ -70,6 +74,21 @@ export default async function ConnectionsPage({
         describeMcpServers(userId).catch(() => []),
       ])
     : [[], null, []];
+
+  const shops = shopifyConnections.filter((c) => c.connected).map((c) => c.shopDomain);
+  let stores: { active: string; canAdd: boolean } | null = null;
+  if (user && shops.length > 0) {
+    const [connection, pools, isAdmin] = await Promise.all([
+      getShopifyConnection(user.id).catch(() => null),
+      getTokenPoolsForUser(user.id),
+      resolveIsAdmin(user),
+    ]);
+    const tier = tierFromPlanId(pools[0]?.planId);
+    stores = {
+      active: connection?.shopDomain ?? shops[0],
+      canAdd: isAdmin || (tier !== null && planByTier(tier).stores === "unlimited"),
+    };
+  }
 
   // Contiamo le CARD connesse, non le righe: le app Microsoft condividono
   // una sola connessione `microsoft`.
@@ -175,6 +194,7 @@ export default async function ConnectionsPage({
                 {connectedCount}/{total}
               </span>
             </div>
+            {stores && <ShopifyStoresPanel shops={shops} active={stores.active} canAdd={stores.canAdd} />}
             <IntegrationsGrid
               rows={rows}
               shopifyConnections={shopifyConnections}
