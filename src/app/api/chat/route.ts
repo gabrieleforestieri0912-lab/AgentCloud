@@ -186,7 +186,7 @@ export const maxDuration = 300;
 function activityInput(use: { name: string; input: Record<string, unknown> }): Record<string, unknown> {
   if (isVideoTool(use.name)) return videoToolInput(use.input);
   return Object.fromEntries(
-    Object.entries(use.input ?? {}).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 300) : v]),
+    Object.entries(use.input ?? {}).map(([k, v]) => [k, typeof v === "string" && v.length > 1000 ? `${v.slice(0, 1000)}…` : v]),
   );
 }
 

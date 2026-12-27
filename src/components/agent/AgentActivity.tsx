@@ -8,33 +8,32 @@
  * ragionamento interno del modello. Le card vivono inline nel flusso della
  * conversazione, con bordi sottili, angoli arrotondati e animazioni discrete.
  */
-import { useState } from "react";
+import { Fragment, useId, useState } from "react";
 import {
  Check,
  ChevronDown,
  Circle,
  CircleAlert,
  CircleX,
- Clock3,
  Loader2,
  Lock,
  Pause,
  Plug,
  ShieldAlert,
- Wrench,
  X,
 } from "@/components/icons";
 import BrandLogo from "../BrandLogo";
 import InlineConnectCard from "../InlineConnectCard";
 import { useLanguage } from "../LanguageProvider";
-import MarkdownText, { Inline } from "../MarkdownText";
+import MarkdownText from "../MarkdownText";
 import {
  stepDurationSecs,
+ summarizeSteps,
  type AgentStatus,
  type AgentStep,
 } from "@/lib/agent-activity";
 import { formatDuration } from "@/lib/format-duration";
-import { parseInline } from "@/lib/markdown";
+import { stepDetailsCopy, stepFieldLabel } from "@/lib/i18n/step-details";
 import LiveSeconds from "../chat/LiveSeconds";
 
 /* ─── Status system ───────────────────────────────────────────────
@@ -64,89 +63,102 @@ export function StatusDot({ status, size = 14 }: { status: AgentStatus; size?: n
  }
 }
 
-/** Stato aggregato dei passi: il peggiore vince (failed > running > approval...). */
-export function aggregateStatus(steps: AgentStep[]): AgentStatus {
- if (steps.some((s) => s.status === "failed")) return "failed";
- if (steps.some((s) => s.status === "running")) return "running";
- if (steps.some((s) => s.status === "approval")) return "approval";
- if (steps.some((s) => s.status === "attention")) return "attention";
- if (steps.length > 0 && steps.every((s) => s.status === "completed")) return "completed";
- return "pending";
-}
+/* ─── Un passaggio: riga da aprire + dati usati dallo strumento ──── */
 
-/* ─── Indicatore live discreto ──────────────────────────────────── */
-
-export function WorkingIndicator({ label }: { label?: string }) {
- const { dict } = useLanguage();
+function StepDetails({ step }: { step: AgentStep }) {
+ const { dict, locale } = useLanguage();
+ const fields = step.fields ?? [];
+ const plain = fields.filter((f) => !f.code);
  return (
- <p
- role="status"
- aria-live="polite"
- className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-2.5 py-1 text-xs font-bold text-brand-300"
+ <div className="space-y-2.5 px-3 pb-3 ps-[34px] text-xs">
+ {plain.length > 0 && (
+ <>
+ <p className="font-bold text-[var(--ink)]">{stepDetailsCopy(locale).details}</p>
+ <dl className="grid grid-cols-[minmax(4rem,auto)_minmax(0,1fr)] gap-x-4 gap-y-1">
+ {plain.map((f) => (
+ <Fragment key={f.key}>
+ <dt className="max-w-32 break-words text-[var(--ink-faint)]">{stepFieldLabel(f.key, locale)}</dt>
+ <dd dir="auto" className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words text-[var(--ink-muted)]">{f.value}</dd>
+ </Fragment>
+ ))}
+ </dl>
+ </>
+ )}
+ {fields
+ .filter((f) => f.code)
+ .map((f) => (
+ <pre
+ key={f.key}
+ dir="ltr"
+ tabIndex={0}
+ aria-label={step.label}
+ className="max-h-60 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line-hair surface-tint-soft p-3 font-mono leading-5 text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
- <span className="h-1.5 w-1.5 rounded-full bg-brand-400 animate-pulse" aria-hidden />
- {label ? <Inline segments={parseInline(label)} /> : dict.chat.activity.working}
- </p>
+ {f.key === "command" && <span aria-hidden className="select-none text-[var(--ink-faint)]">$ </span>}
+ {f.value}
+ </pre>
+ ))}
+ {/* Passaggi salvati prima dei dettagli: resta il riassunto di una riga. */}
+ {fields.length === 0 && step.detail && <p className="break-words text-[var(--ink-muted)]">{step.detail}</p>}
+ {step.impact === "high" && <p className="text-[var(--ink-muted)]">{dict.chat.activity.modifiesData}</p>}
+ </div>
  );
 }
 
-/* ─── Riga di un singolo passo operativo ────────────────────────── */
+function StepIcon({ step }: { step: AgentStep }) {
+ if (step.status === "completed" && step.brand) return <BrandLogo slug={step.brand} size={14} />;
+ return <StatusDot status={step.status} />;
+}
 
 function ToolStepRow({ step }: { step: AgentStep }) {
  const { dict } = useLanguage();
  const [open, setOpen] = useState(false);
+ const panelId = useId();
  const duration = stepDurationSecs(step);
- const hasDetail = Boolean(step.detail) || step.impact === "high" || duration;
- return (
- <li className="flex items-start gap-2.5 py-1.5">
- <span className="mt-0.5">
- <StatusDot status={step.status} />
+ const hasDetail = Boolean(step.fields?.length || step.detail) || step.impact === "high";
+ const line = (
+ <>
+ <StepIcon step={step} />
+ <span className={`min-w-0 truncate ${step.status === "failed" ? "text-red-300" : "text-[var(--ink-muted)]"}`}>
+ {step.label}
+ {step.detail && <span dir="auto" className="ms-1.5 font-semibold text-[var(--ink)]">{step.detail}</span>}
  </span>
- <div className="min-w-0 flex-1">
- <div className="flex items-center gap-2">
- {step.brand ? (
- <BrandLogo slug={step.brand} size={14} />
- ) : (
- <Wrench size={13} className="shrink-0 text-[var(--ink-faint)]" aria-hidden />
+ {hasDetail && (
+ <ChevronDown
+ size={13}
+ aria-hidden
+ className={`shrink-0 text-[var(--ink-faint)] transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+ />
  )}
+ <span className="ms-auto flex shrink-0 items-center gap-2 ps-2 text-[11px] tabular-nums text-[var(--ink-faint)]">
+ {step.impact === "high" && (
+ <ShieldAlert size={13} role="img" aria-label={dict.chat.activity.highImpact} className="text-amber-300" />
+ )}
+ {step.status === "running" ? <LiveSeconds since={step.startedAt} /> : duration}
+ </span>
+ </>
+ );
+ const rowClass = "flex min-h-[40px] w-full items-center gap-2 px-3 py-2 text-start text-[13px]";
+ return (
+ <li>
+ {hasDetail ? (
  <button
  type="button"
- onClick={() => hasDetail && setOpen((v) => !v)}
- aria-expanded={hasDetail ? open : undefined}
- className={`min-w-0 flex-1 truncate text-start text-[13px] font-semibold ${
- step.status === "failed" ? "text-red-300" : "text-[var(--ink)]"
- } ${hasDetail ? "cursor-pointer hover:text-white" : "cursor-default"}`}
+ onClick={() => setOpen((v) => !v)}
+ aria-expanded={open}
+ aria-controls={open ? panelId : undefined}
+ className={`${rowClass} transition-colors hover:surface-tint-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500`}
  >
- <Inline segments={parseInline(step.label)} />
+ {line}
  </button>
- {step.impact === "high" && (
- <span
- title={dict.chat.activity.modifiesData}
- className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300"
- >
- <ShieldAlert size={10} aria-hidden />
- {dict.chat.activity.highImpact}
- </span>
+ ) : (
+ <div className={rowClass}>{line}</div>
  )}
- {step.status === "running" && (
- <span className="shrink-0 text-[11px] text-[var(--ink-faint)]">
- <LiveSeconds since={step.startedAt} />
- </span>
- )}
- {duration && (
- <span className="inline-flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-[var(--ink-faint)]">
- <Clock3 size={10} aria-hidden />
- {duration}
- </span>
- )}
- </div>
  {open && hasDetail && (
- <div className="mt-1 space-y-1 ps-6 text-xs text-[var(--ink-muted)]">
- {step.detail && <p className="break-words">“<Inline segments={parseInline(step.detail)} />”</p>}
- {step.impact === "high" && <p>{dict.chat.activity.modifiesData}</p>}
+ <div id={panelId}>
+ <StepDetails step={step} />
  </div>
  )}
- </div>
  </li>
  );
 }
@@ -197,54 +209,65 @@ export function ApprovalCard({ step }: { step: AgentStep }) {
  );
 }
 
-/* ─── Feed attività comprimibile ───────────────────────────────────
- Appare sotto la bolla quando l'agente ha usato ≥1 strumento.
- Header: "Attività · N passi" + stato aggregato. Corpo: passi operativi
- (mai ragionamento interno). Le approvazioni restano visibili anche da
- chiuso? No: da chiuso si vede solo lo stato; l'approvazione richiede
- attenzione → il feed si apre da solo se c'è una approval in sospeso. */
+/* ─── Passaggi annidati ────────────────────────────────────────────
+ Tre livelli: una riga che dice cosa sta facendo (o ha fatto) l'agente, i
+ passaggi dentro, i dati usati dentro ogni passaggio. Tutto chiuso finché
+ l'utente non apre; si apre da solo se un passaggio non riesce. Le
+ autorizzazioni restano sempre visibili. */
 
 export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  const { dict } = useLanguage();
- const needsAttention = steps.some((s) => s.status === "approval" || s.status === "failed");
- const [open, setOpen] = useState(needsAttention);
+ const [choice, setChoice] = useState<boolean | null>(null);
+ const panelId = useId();
  if (steps.length === 0) return null;
- const status = aggregateStatus(steps);
  const toolSteps = steps.filter((s) => s.status !== "approval");
- const workedMs = toolSteps.reduce((sum, s) => sum + (s.endedAt ? s.endedAt - s.startedAt : 0), 0);
  const approvalSteps = steps.filter((s) => s.status === "approval");
+ const running = toolSteps.findLast((s) => s.status === "running");
+ const failed = toolSteps.some((s) => s.status === "failed");
+ const open = choice ?? failed;
+ const workedMs = toolSteps.reduce((sum, s) => sum + (s.endedAt ? s.endedAt - s.startedAt : 0), 0);
  return (
- <div className="mt-2 rounded-xl border border-line-hair surface-tint-faint">
+ <div className="my-2">
+ {toolSteps.length > 0 && (
  <button
  type="button"
- onClick={() => setOpen((v) => !v)}
+ onClick={() => setChoice(!open)}
  aria-expanded={open}
- className="flex min-h-[44px] w-full items-center gap-2 px-3 py-2 text-start"
+ aria-controls={open ? panelId : undefined}
+ className="flex min-h-[36px] max-w-full items-center gap-2 rounded-lg text-start text-sm text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
- <StatusDot status={status} />
- <span className="text-xs font-bold text-[var(--ink-quiet)]">
- {dict.chat.activity.title.replace("{count}", String(steps.length))}
+ {(running || failed) && <StatusDot status={running ? "running" : "failed"} />}
+ <span role="status" className="min-w-0 truncate">
+ {running ? running.label : summarizeSteps(toolSteps)}
  </span>
- {workedMs >= 100 && (
- <span className="text-[11px] tabular-nums text-[var(--ink-faint)]">{formatDuration(workedMs)}</span>
+ <span className="shrink-0 text-xs tabular-nums text-[var(--ink-faint)]">
+ {/* Riparte dal lavoro già fatto: l'attesa di una conferma non conta. */}
+ {running ? (
+ <LiveSeconds key={running.id} since={running.startedAt - workedMs} />
+ ) : (
+ workedMs >= 100 && formatDuration(workedMs)
  )}
+ </span>
  <ChevronDown
  size={14}
  aria-hidden
- className={`ms-auto shrink-0 text-[var(--ink-faint)] transition-transform ${open ? "rotate-180" : ""}`}
+ className={`shrink-0 text-[var(--ink-faint)] transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
  />
  </button>
- {open && (
- <ul className="border-t border-line-hair px-3 py-1">
+ )}
+ {open && toolSteps.length > 0 && (
+ <ul
+ id={panelId}
+ aria-label={dict.chat.activity.title.replace("{count}", String(toolSteps.length))}
+ className="mt-1.5 divide-y divide-[var(--line-hair)] overflow-hidden rounded-xl border border-line-hair"
+ >
  {toolSteps.map((s) => (
  <ToolStepRow key={s.id} step={s} />
  ))}
  </ul>
  )}
  {approvalSteps.map((s) => (
- <div key={s.id} className="px-3 pb-1">
- <ApprovalCard step={s} />
- </div>
+ <ApprovalCard key={s.id} step={s} />
  ))}
  </div>
  );

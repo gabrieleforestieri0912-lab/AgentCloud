@@ -15,6 +15,7 @@
  * preventiva reale richiederebbe pausa/ripresa del loop agentico (fase 2).
  */
 
+import { maskSecrets } from "./agents/background/mask";
 import { formatDuration } from "./format-duration";
 import { TOOL_LABELS, type ToolLabelLocale } from "./i18n/tool-labels";
 
@@ -30,6 +31,13 @@ export type AgentStatus =
 /** Impatto operativo dello strumento: cosa può cambiare per l'utente. */
 export type ToolImpact = "read" | "write" | "high";
 
+export interface StepField {
+  key: string;
+  value: string;
+  /** Comando o codice: si mostra in un blocco a parte, con gli a capo. */
+  code?: boolean;
+}
+
 export interface AgentStep {
   id: string;
   /** Nome tecnico dello strumento, o "connection:<provider>" per le connessioni. */
@@ -37,6 +45,8 @@ export interface AgentStep {
   label: string;
   /** Riepilogo leggibile dell'input (mai chiavi, payload o dati sensibili). */
   detail?: string;
+  /** Dati usati dallo strumento, da leggere aprendo il passaggio (segreti esclusi). */
+  fields?: StepField[];
   status: AgentStatus;
   impact: ToolImpact;
   /** Brand per il logo (integrazioni), es. "googlecalendar". */
@@ -217,7 +227,18 @@ function humanizeToolName(tool: string): string {
     .join(" ");
 }
 
-export function getToolLabel(tool: string, locale: string): string {
+/** Strumenti che fanno la stessa cosa in un altro posto: stessa etichetta. */
+const SAME_LABEL: Record<string, string> = {
+  sandbox_exec: "terminal_exec",
+  sandbox_read_output: "terminal_read_output",
+  sandbox_write_file: "write_file",
+  sandbox_read_file: "read_file",
+  sandbox_list_files: "local_folder_list_files",
+  local_folder_apply_diff: "local_folder_write_file",
+};
+
+export function getToolLabel(name: string, locale: string): string {
+  const tool = SAME_LABEL[name] ?? name;
   const meta = TOOL_META[tool];
   if (!meta) return humanizeToolName(tool);
   if (locale === "it") return meta.labelIt;
@@ -301,6 +322,53 @@ export function summarizeToolInput(input: unknown): string | undefined {
   return undefined;
 }
 
+const SECRET_KEY = /token|secret|passw|api_?key|authorization|credential|cookie|otp$/i;
+const CODE_KEYS = new Set(["command", "code", "script"]);
+const MAX_FIELDS = 8;
+const MAX_VALUE = 1000;
+
+function fieldText(value: unknown): string {
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (Array.isArray(value)) {
+    if (value.length === 0) return "";
+    return value.every((v) => typeof v === "string" || typeof v === "number") ? value.join(", ") : `×${value.length}`;
+  }
+  if (typeof value !== "string") return "";
+  const text = value.trim();
+  // Un indirizzo può portare chiavi nella parte dopo "?" e credenziali prima dell'host.
+  if (/^https?:\/\/\S+$/i.test(text)) {
+    try {
+      const url = new URL(text);
+      return url.origin + url.pathname;
+    } catch {
+      return "";
+    }
+  }
+  return text;
+}
+
+/**
+ * Dati usati dallo strumento, per chi apre il passaggio. Restano fuori i campi
+ * che sono segreti; dentro gli altri si coprono chiavi e token riconoscibili.
+ */
+export function toolInputFields(input: unknown): StepField[] {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return [];
+  const fields: StepField[] = [];
+  for (const [key, raw] of Object.entries(input)) {
+    if (fields.length === MAX_FIELDS) break;
+    if (SECRET_KEY.test(key)) continue;
+    // Prima si coprono i segreti, poi si taglia: un token a metà non si riconosce più.
+    const value = maskSecrets(fieldText(raw));
+    if (!value) continue;
+    fields.push({
+      key,
+      value: value.length > MAX_VALUE ? `${value.slice(0, MAX_VALUE)}…` : value,
+      ...(CODE_KEYS.has(key) ? { code: true } : {}),
+    });
+  }
+  return fields;
+}
+
 let stepCounter = 0;
 
 export function createToolStep(
@@ -309,11 +377,14 @@ export function createToolStep(
   locale: string,
 ): AgentStep {
   stepCounter += 1;
+  const fields = toolInputFields(input);
+  const command = fields.find((f) => f.code)?.value;
   return {
     id: `step-${Date.now()}-${stepCounter}`,
     tool,
     label: getToolLabel(tool, locale),
-    detail: summarizeToolInput(input),
+    detail: summarizeToolInput(input) ?? (command ? truncate(command) : undefined),
+    ...(fields.length > 0 ? { fields } : {}),
     status: "running",
     impact: getToolImpact(tool),
     brand: getToolBrand(tool),
@@ -348,4 +419,11 @@ export function stepDurationSecs(step: AgentStep): string | null {
   if (!step.endedAt) return null;
   const ms = step.endedAt - step.startedAt;
   return ms < 100 ? null : formatDuration(ms);
+}
+
+/** Riassunto di più passaggi: i primi due strumenti diversi, poi quanti altri. */
+export function summarizeSteps(steps: AgentStep[]): string {
+  const labels = [...new Set(steps.map((s) => s.label))];
+  const rest = labels.length - 2;
+  return labels.slice(0, 2).join(", ") + (rest > 0 ? ` +${rest}` : "");
 }

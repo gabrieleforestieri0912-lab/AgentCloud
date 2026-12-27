@@ -4825,7 +4825,6 @@ export default function ChatInterface({
   regenerateMessage={regenerateMessage}
   retryFile={retryFile}
   setPreviewSlug={setPreviewSlug}
-  streamingConvs={streamingConvs}
   streamingMsgIds={streamingMsgIds}
   toggleMessageFeedback={toggleMessageFeedback}
  askUserCopy={toolsCopy.askUser}

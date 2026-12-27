@@ -33,7 +33,7 @@ import Cloudy from "@/components/Cloudy";
 import { formatDuration } from "@/lib/format-duration";
 import { formatTokens } from "@/lib/format-tokens";
 import LiveSeconds from "./LiveSeconds";
-import { ActivityFeed,AgentErrorCard,WorkingIndicator } from "../agent/AgentActivity";
+import { ActivityFeed,AgentErrorCard } from "../agent/AgentActivity";
 import AgentAvatar from "../AgentAvatar";
 import ConnectorReauthBanner from "../ConnectorReauthBanner";
 import FileCard from "../FileCard";
@@ -73,7 +73,6 @@ export type MessageListProps = {
  regenerateMessage: (msg: LocalMessage) => void;
  retryFile: (record: ChatFileRecord) => void;
  setPreviewSlug: (slug: string | null) => void;
- streamingConvs: string[];
  streamingMsgIds: string[];
  toggleMessageFeedback: (id: string, value: "up" | "down") => void;
  /** Testi della card delle domande dell'AI (`ask_user`). */
@@ -112,7 +111,6 @@ export default function MessageList({
  regenerateMessage,
  retryFile,
  setPreviewSlug,
- streamingConvs,
  streamingMsgIds,
  toggleMessageFeedback,
  askUserCopy,
@@ -268,13 +266,8 @@ export default function MessageList({
  );
  }
  const steps = msg.activity ?? [];
- const runningStep = steps.find((s) => s.status === "running");
- const isLive =
- runningStep !== undefined &&
- streamingConvs.includes(activeId ?? "");
  return (
  <>
- {isLive && <WorkingIndicator label={runningStep.label} />}
   {msg.reauthProvider && <ConnectorReauthBanner provider={msg.reauthProvider} />}
  {msg.plan && (
  <PlanCard items={msg.plan} live={isStreamingActive && msgIndex === lastSentIndex} copy={planCopy} />
