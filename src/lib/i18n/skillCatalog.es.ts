@@ -2120,4 +2120,83 @@ export const SKILL_LOCALIZATIONS_ES: Record<string, PluginLocalization> = {
       },
     },
   },
+  "pricing-goals": {
+    name: "Precios y Objetivos",
+    tagline: "Precios que convencen, objetivos con fecha",
+    description: "Dos métodos en un paquete: planes y páginas de precios persuasivos sin trucos, y el método Napoleon Hill para convertir un objetivo en un plan con plazos y revisiones.",
+    category: "Productividad",
+    agents: {
+      "business-manager": "Business Manager decide precios, planes y prioridades del negocio",
+      "personal-assistant": "Asistente Personal lleva objetivos, tareas y revisiones",
+      "copywriter": "Copywriter escribe los textos de planes, paywalls y ofertas",
+      "finance-manager": "Finance Manager controla cuentas, márgenes y ahorro anual",
+    },
+    integrations: {
+      notion: "Notion guarda el objetivo, las tareas y las revisiones",
+      googlecalendar: "Google Calendar fija los horarios y los recordatorios",
+    },
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-27",
+        changes: [
+          "Primera versión: Precios Persuasivos y Método Napoleon Hill.",
+          "El agente sigue las instrucciones completas de cada skill, las mismas del archivo descargable.",
+        ],
+      },
+    ],
+    skills: {
+      "persuasive-pricing": {
+        name: "Precios Persuasivos",
+        description:
+          "Diseña, revisa o reescribe planes, páginas de precios, límites del plan gratuito, pruebas y paywalls de forma persuasiva y honesta. Usar cuando el usuario pregunta cómo estructurar los precios, qué incluir en el plan gratuito o por qué pocos pasan a pago.",
+        whenNot: [
+          "El usuario quiere un presupuesto para un solo cliente (usa las skills de Presupuestos)",
+          "Faltan producto y público: pregúntalos antes de proponer cifras",
+        ],
+        procedure: [
+          "Identifica el plan que se quiere vender, el valor principal, el primer resultado del usuario y la función que le falta",
+          "Pon junto al plan objetivo un plan real más caro y destaca el del centro",
+          "Propón el anual por defecto, con el total y debajo el coste diario",
+          "Deja gratis el valor principal y cobra la función que desean los usuarios más activos",
+          "Muestra el paywall después del primer resultado, no en el registro",
+          "Escribe qué se pierde de verdad al quedarse en el plan gratuito",
+          "Indica qué principios has aplicado, cuáles no y qué precios hay que confirmar",
+        ],
+        rules: [
+          "Nunca cambiar un precio ya publicado sin la aprobación del usuario",
+          "Total, periodo y renovación siempre visibles junto al precio",
+          "Sin temporizadores falsos, escasez inventada ni \"más elegido\" sin datos",
+          "El pago mensual, cerrar el paywall y cancelar son fáciles de encontrar",
+        ],
+        output: "Estructura de los planes + textos de la página de precios y del paywall + lista de lo que hay que confirmar",
+        example: "Revisa los planes de mi app: 9 euros al mes y casi nadie pasa a pago",
+      },
+      "napoleon-hill": {
+        name: "Método Napoleon Hill",
+        description:
+          "Convierte un objetivo vago en un objetivo escrito con cifra y fecha, un plan de acciones y revisiones diarias y semanales. Usar cuando el usuario quiere fijar un objetivo, siempre pospone, tiene que decidir o volver a empezar tras un fracaso.",
+        whenNot: [
+          "El usuario solo pide añadir una tarea o un evento: hazlo directamente",
+          "El usuario describe agotamiento o desesperanza: detente, escucha y sugiere ayuda profesional",
+        ],
+        procedure: [
+          "Busca primero los objetivos y tareas que ya existen en las apps conectadas",
+          "Define qué, para cuándo, qué se da a cambio y cómo",
+          "Comprueba que las cuentas salgan en el tiempo disponible",
+          "Divide el plan en 3-5 etapas y detalla solo las próximas dos semanas, con una acción para hoy",
+          "Muestra qué quieres escribir y dónde, y guarda solo después de un sí",
+          "Cada semana compara lo hecho y lo no hecho, elige el punto más débil y un solo cambio",
+        ],
+        rules: [
+          "Sin promesas: creerlo o repetirlo no trae dinero por sí solo",
+          "Las teorías de Hill sobre vibraciones y atracción se presentan como opiniones suyas, no como hechos",
+          "Nunca culpar: describe lo que muestran las tareas",
+          "Antes de dimitir, endeudarse o invertir, calcula el peor caso",
+        ],
+        output: "Objetivo escrito con cifra y fecha + plan con tareas fechadas + cita de revisión",
+        example: "Quiero ganar dinero con la edición de vídeo, ayúdame a hacer un plan",
+      },
+    },
+  },
 };

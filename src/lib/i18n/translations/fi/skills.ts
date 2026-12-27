@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "Selaa laajennuksia",
   backToPlugins: "Takaisin kaikkiin laajennuksiin",
   parentPlugin: "Paketti",
+  createdBy: "Tekijä: {author}",
   viewPlugin: "Avaa paketti",
   downloadSkillAria: "Lataa taito {name} zip-tiedostona",
   procedureTitle: "Menettely",

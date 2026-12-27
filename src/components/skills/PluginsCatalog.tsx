@@ -297,6 +297,7 @@ function PluginCard({
  <h3 className="font-bold leading-tight text-[var(--ink)]">{plugin.name}</h3>
  <p className="mt-0.5 text-xs font-semibold text-[var(--ink-faint)]">
  {t(dict.skillsCount, { count: plugin.skillCount })}
+ {plugin.author && ` · ${t(dict.createdBy, { author: plugin.author })}`}
  </p>
  </div>
  {hasComingSoonRequired && (

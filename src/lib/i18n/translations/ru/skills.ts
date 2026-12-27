@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "Смотреть плагины",
   backToPlugins: "Ко всем плагинам",
   parentPlugin: "Пакет",
+  createdBy: "Автор: {author}",
   viewPlugin: "Открыть пакет",
   downloadSkillAria: "Скачать навык {name} в виде zip-файла",
   procedureTitle: "Процедура",

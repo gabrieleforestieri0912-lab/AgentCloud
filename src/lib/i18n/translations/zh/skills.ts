@@ -72,6 +72,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "浏览插件",
   backToPlugins: "返回所有插件",
   parentPlugin: "技能包",
+  createdBy: "创建者：{author}",
   viewPlugin: "打开技能包",
   downloadSkillAria: "将技能 {name} 下载为 zip 文件",
   procedureTitle: "流程",

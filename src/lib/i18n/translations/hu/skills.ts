@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "Bővítmények böngészése",
   backToPlugins: "Vissza az összes bővítményhez",
   parentPlugin: "Csomag",
+  createdBy: "Készítette: {author}",
   viewPlugin: "Csomag megnyitása",
   downloadSkillAria: "{name} készség letöltése zip-fájlként",
   procedureTitle: "Folyamat",

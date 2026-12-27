@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "تصفح الإضافات",
   backToPlugins: "العودة إلى جميع الإضافات",
   parentPlugin: "الحزمة",
+  createdBy: "من إنشاء {author}",
   viewPlugin: "فتح الحزمة",
   downloadSkillAria: "تنزيل المهارة {name} كملف zip",
   procedureTitle: "الإجراء",

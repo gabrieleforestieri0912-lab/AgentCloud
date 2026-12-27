@@ -10,6 +10,7 @@ import { getLocale } from "@/lib/i18n/locale";
 import { breadcrumbLd, pageSeo } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
+import { t } from "@/lib/i18n/interpolate";
 import { getPlugin, getPlugins } from "@/lib/skills/data";
 import { getAgentBySlug } from "@/lib/agents";
 import { ArrowLeft, ArrowRight, Check, Download, Sparkles, Info, ShieldCheck } from "@/components/icons";
@@ -105,6 +106,11 @@ export default async function PluginDetailPage({
  <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">
  {dict.version} {plugin.version}
  </span>
+ {plugin.author && (
+ <span className="rounded-full surface-tint px-2.5 py-1 text-xs font-bold text-[var(--ink-quiet)]">
+ {t(dict.createdBy, { author: plugin.author })}
+ </span>
+ )}
  <RiskBadge
  risk={highRiskCount > 0 ? "high" : plugin.skills.some((s) => s.risk === "medium") ? "medium" : "low"}
  dict={dict}

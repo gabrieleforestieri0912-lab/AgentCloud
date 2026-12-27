@@ -16,6 +16,17 @@ describe("isPublicPath — cron self-autenticati", () => {
   });
 });
 
+describe("isPublicPath — collegamento con Resumari", () => {
+  it("lo scambio del codice e l'elenco agenti arrivano da un server, senza sessione", () => {
+    expect(isPublicPath("/api/connect/token")).toBe(true);
+    expect(isPublicPath("/api/v1/agents")).toBe(true);
+  });
+
+  it("il consenso richiede la sessione", () => {
+    expect(isPublicPath("/api/connect/authorize")).toBe(false);
+  });
+});
+
 describe("isPublicPath — demo per ospiti", () => {
   it("il contatore della demo è leggibile senza sessione", () => {
     expect(isPublicPath("/api/agent/limit")).toBe(true);

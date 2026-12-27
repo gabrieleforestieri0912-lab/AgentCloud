@@ -76,6 +76,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "Δες τα πρόσθετα",
   backToPlugins: "Πίσω σε όλα τα πρόσθετα",
   parentPlugin: "Πακέτο",
+  createdBy: "Δημιουργία: {author}",
   viewPlugin: "Άνοιγμα πακέτου",
   downloadSkillAria: "Λήψη της δεξιότητας {name} ως αρχείο zip",
   procedureTitle: "Διαδικασία",

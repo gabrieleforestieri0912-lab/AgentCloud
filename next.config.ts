@@ -55,6 +55,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Pagina di consenso: il pulsante non deve poter essere cliccato con
+        // l'inganno dentro l'iframe di un altro sito.
+        source: "/connect/:path*",
+        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }],
+      },
+      {
         // Il pannello dell'app Shopify gira in un iframe dell'amministratore:
         // solo l'admin Shopify (e il negozio stesso) può incapsularlo.
         // Solo `frame-ancestors`: non limitiamo gli script, altrimenti

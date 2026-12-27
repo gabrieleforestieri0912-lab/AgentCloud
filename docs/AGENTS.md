@@ -520,7 +520,7 @@ consigliati. Il modello di riferimento è Claude Skills.
 | DB `supabase/schema-skills.sql` | 7 tabelle, RLS per account |
 | Separazione `supabase/schema-skills-separation.sql` | `scope`, `body_md`, `status`, `created_by`, `published_at`: additiva |
 | Target `supabase/schema-skills-agent-target.sql` | Skill personali globali o limitate a un agente |
-| Seed `supabase/seed-skills.sql` + `seed-skills-network-marketing.sql` | 14 plugin / 76 skill (13/65 + 1/11) |
+| Seed `supabase/seed-skills.sql` + `seed-skills-network-marketing.sql` + `seed-skills-vertex-startup.sql` | 15 plugin / 78 skill (13/65 + 1/11 + 1/2) |
 | Catalogo `src/lib/skills/catalog.ts` | Fonte dati per la UI, con fallback se il DB non è migrato |
 | API lettura | `GET /api/plugins`, `/api/plugins/:slug`, `/api/skills`, `/api/skills/:slug`, `/api/agents/:id/recommended-plugins` |
 | Download | `GET /api/plugins/:slug/download`, `/api/skills/:slug/download` (zip + checksum SHA-256) |
@@ -648,7 +648,7 @@ token, link abbreviati, path traversal, estensioni e script pericolosi.
 ### 4.7 Prezzi
 
 Ogni plugin ha `price_tier`: `free`, `included` o `addon`, mostrato nella
-sezione "Cosa costa" della pagina di dettaglio. Oggi tutti i 14 plugin
+sezione "Cosa costa" della pagina di dettaglio. Oggi tutti i 15 plugin
 ufficiali sono `included`.
 
 **Politica implementata (A): ufficiali incluse + premium come add-on.**

@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "プラグインを見る",
   backToPlugins: "すべてのプラグインに戻る",
   parentPlugin: "パック",
+  createdBy: "作成者: {author}",
   viewPlugin: "パックを開く",
   downloadSkillAria: "スキル「{name}」を zip ファイルでダウンロード",
   procedureTitle: "手順",

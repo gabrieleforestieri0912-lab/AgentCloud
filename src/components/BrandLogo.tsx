@@ -16,6 +16,7 @@ import { BRANDS } from "@/lib/brands";
  * fuori (il glifo monocolore ufficiale è comunque corretto).
  */
 const MULTICOLOR = new Set([
+ "resumari",
  "canva",
  "clickup",
  "freshdesk",

@@ -2122,4 +2122,83 @@ export const SKILL_LOCALIZATIONS_EN: Record<string, PluginLocalization> = {
       },
     },
   },
+  "pricing-goals": {
+    name: "Pricing and Goals",
+    tagline: "Prices that convince, goals with a date",
+    description: "Two methods in one pack: persuasive plans and pricing pages without tricks, and the Napoleon Hill method to turn a goal into a plan with deadlines and reviews.",
+    category: "Productivity",
+    agents: {
+      "business-manager": "Business Manager decides prices, plans and business priorities",
+      "personal-assistant": "Personal Assistant keeps goals, tasks and reviews",
+      "copywriter": "Copywriter writes the copy for plans, paywalls and offers",
+      "finance-manager": "Finance Manager checks the numbers, margins and annual savings",
+    },
+    integrations: {
+      notion: "Notion stores the goal, tasks and reviews",
+      googlecalendar: "Google Calendar sets time slots and reminders",
+    },
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-27",
+        changes: [
+          "First version: Persuasive Pricing and Napoleon Hill Method.",
+          "The agent follows the full instructions of each skill, the same ones in the downloadable file.",
+        ],
+      },
+    ],
+    skills: {
+      "persuasive-pricing": {
+        name: "Persuasive Pricing",
+        description:
+          "Designs, reviews or rewrites plans, pricing pages, free plan limits, trials and paywalls in a persuasive and honest way. Use when the user asks how to structure prices, what to put in the free plan, or why few users upgrade.",
+        whenNot: [
+          "The user wants a quote for a single customer (use the Quotes skills)",
+          "Product and audience are missing: ask for them before proposing numbers",
+        ],
+        procedure: [
+          "Identify the plan to sell, the core value, the user's first win and the feature they miss",
+          "Put a real, more expensive plan next to the target plan and make the middle one stand out",
+          "Offer annual billing by default, with the total and the daily cost below it",
+          "Keep the core value free and charge for the feature engaged users want",
+          "Show the paywall after the first win, not at signup",
+          "Write what the user really loses by staying on the free plan",
+          "Report which principles you applied, which you skipped and which prices need confirmation",
+        ],
+        rules: [
+          "Never change a live price without the user's approval",
+          "Total, billing period and renewal always visible next to the price",
+          "No fake timers, invented scarcity or \"most popular\" without data",
+          "Monthly billing, closing the paywall and cancelling are easy to find",
+        ],
+        output: "Plan structure + pricing page and paywall copy + list of what needs confirmation",
+        example: "Review my app's plans: 9 euros a month and almost nobody upgrades",
+      },
+      "napoleon-hill": {
+        name: "Napoleon Hill Method",
+        description:
+          "Turns a vague goal into a written aim with a number and a date, an action plan, and daily and weekly reviews. Use when the user wants to set a goal, keeps postponing, has to decide, or needs to restart after a failure.",
+        whenNot: [
+          "The user only asks to add a task or an event: just do it",
+          "The user describes exhaustion or hopelessness: stop, listen and suggest professional help",
+        ],
+        procedure: [
+          "Look first for goals and tasks already in the connected apps",
+          "Define what, by when, what is given in exchange and how",
+          "Check that the numbers add up in the time available",
+          "Split the plan into 3-5 milestones and detail only the next two weeks, with one action for today",
+          "Show what you want to write and where, and save only after a yes",
+          "Every week compare done and not done, pick the weakest point and a single change",
+        ],
+        rules: [
+          "No promises: believing or repeating it does not bring money by itself",
+          "Hill's theories on vibrations and attraction are presented as his opinions, not as facts",
+          "Never blame: describe what the tasks show",
+          "Before resigning, borrowing or investing, work out the worst case",
+        ],
+        output: "Written aim with a number and a date + plan with dated tasks + review appointment",
+        example: "I want to earn money with video editing, help me make a plan",
+      },
+    },
+  },
 };

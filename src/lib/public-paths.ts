@@ -132,6 +132,8 @@ export const PUBLIC_PATHS = [
   // proxy la trattasse come rotta protetta, ogni chiamata esterna (che non ha
   // cookie di sessione) morirebbe con 401 prima di arrivare alla route.
   "/api/v1/run",
+  "/api/v1/agents", // Bearer ack_…, come /api/v1/run
+  "/api/connect/token", // codice firmato + PKCE, chiamata dal server di Resumari
   "/api/extension/session",
   "/api/user/usage",
   // Anteprime video YouTube delle bolle chat: ponte server verso l'oEmbed di

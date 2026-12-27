@@ -304,6 +304,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
       "/account",
       "/dashboard/connections",
       "/dashboard/integrations",
+      "/connect",
       // La chat: chi si è appena registrato arriva qui e deve ricevere subito
       // una risposta; il setup glielo proponiamo dopo, non prima.
       "/chat",

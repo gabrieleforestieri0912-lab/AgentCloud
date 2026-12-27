@@ -87,6 +87,8 @@ export type SkillsDictionary = {
   backToPlugins: string;
   // --- Dettaglio singola skill (/skills/[slug]) ---
   parentPlugin: string;
+  /** Creatore del pacchetto, segnaposto {author}. */
+  createdBy: string;
   viewPlugin: string;
   downloadSkillAria: string;
   procedureTitle: string;
@@ -280,6 +282,7 @@ const EN: SkillsDictionary = {
   browsePlugins: "Browse plugins",
   backToPlugins: "Back to all plugins",
   parentPlugin: "Pack",
+  createdBy: "By {author}",
   viewPlugin: "Open pack",
   downloadSkillAria: "Download the skill {name} as a zip file",
   procedureTitle: "Procedure",
@@ -465,6 +468,7 @@ const IT: SkillsDictionary = {
   browsePlugins: "Vedi i plugin",
   backToPlugins: "Torna a tutti i plugin",
   parentPlugin: "Pacchetto",
+  createdBy: "Creato da {author}",
   viewPlugin: "Apri il pacchetto",
   downloadSkillAria: "Scarica la competenza {name} come file zip",
   procedureTitle: "Procedura",
@@ -658,6 +662,7 @@ const ES: SkillsDictionary = {
   browsePlugins: "Ver plugins",
   backToPlugins: "Volver a todos los plugins",
   parentPlugin: "Pack",
+  createdBy: "Creado por {author}",
   viewPlugin: "Abrir el pack",
   downloadSkillAria: "Descargar la competencia {name} como archivo zip",
   procedureTitle: "Procedimiento",
@@ -843,6 +848,7 @@ const DE: SkillsDictionary = {
   browsePlugins: "Plugins ansehen",
   backToPlugins: "Zurück zu allen Plugins",
   parentPlugin: "Paket",
+  createdBy: "Erstellt von {author}",
   viewPlugin: "Paket öffnen",
   downloadSkillAria: "Kompetenz {name} als ZIP-Datei herunterladen",
   procedureTitle: "Ablauf",
@@ -1028,6 +1034,7 @@ const FR: SkillsDictionary = {
   browsePlugins: "Voir les plugins",
   backToPlugins: "Retour à tous les plugins",
   parentPlugin: "Pack",
+  createdBy: "Créé par {author}",
   viewPlugin: "Ouvrir le pack",
   downloadSkillAria: "Télécharger la compétence {name} en fichier zip",
   procedureTitle: "Procédure",

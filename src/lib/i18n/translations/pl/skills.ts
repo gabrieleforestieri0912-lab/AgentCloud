@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "Przeglądaj wtyczki",
   backToPlugins: "Powrót do wszystkich wtyczek",
   parentPlugin: "Pakiet",
+  createdBy: "Autor: {author}",
   viewPlugin: "Otwórz pakiet",
   downloadSkillAria: "Pobierz umiejętność {name} jako plik zip",
   procedureTitle: "Procedura",

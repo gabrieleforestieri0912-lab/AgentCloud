@@ -14,6 +14,7 @@
  * `send:email` su un agente senza tool di posta viene degradata, non eseguita.
  */
 
+import { SKILL_BODIES } from "./bodies";
 import { getCatalogSkill, type SkillEntry, type SkillRisk } from "./catalog";
 
 /** Permesso minimo che ogni skill dichiara. */
@@ -117,13 +118,15 @@ export function catalogBody(slug: string): string {
   return entry ? skillBody(entry) : "";
 }
 
-/** Corpo minimo di una skill: procedure + regole + output. */
+/** Corpo di una skill: istruzioni complete se esistono, altrimenti procedura + regole + output. */
 function skillBody(skill: SkillEntry): string {
+  const full = SKILL_BODIES[skill.slug];
   const sections = [
-    skill.procedure.length
+    full ?? null,
+    !full && skill.procedure.length
       ? `Procedure:\n${skill.procedure.map((s, i) => `${i + 1}. ${s}`).join("\n")}`
       : null,
-    skill.rules.length ? `Rules:\n${skill.rules.map((r) => `- ${r}`).join("\n")}` : null,
+    !full && skill.rules.length ? `Rules:\n${skill.rules.map((r) => `- ${r}`).join("\n")}` : null,
     `Expected output: ${skill.output}`,
     skill.risk === "high"
       ? "This skill is HIGH RISK: any action with an external effect (sending, publishing, payments, cancellations) requires the user's explicit approval first. Prepare it and ask."

@@ -50,6 +50,8 @@ export type PluginIntegration = {
 export type SkillPlugin = {
   slug: string;
   name: string;
+  /** Chi ha creato il pacchetto, se non è AgentCloud. */
+  author?: string;
   tagline: string;
   description: string;
   category: string;
@@ -2891,6 +2893,103 @@ export const VIDEO: SkillPlugin = {
   integrations: [],
 };
 
+/* ------------------------------------------------------------------ *
+ * 7.16 Prezzi e Obiettivi (Vertex Startup)
+ *
+ * Il corpo completo delle due skill sta in `bodies.ts`: qui c'è la sintesi
+ * mostrata nelle pagine.
+ * ------------------------------------------------------------------ */
+const VERTEX_STARTUP: SkillPlugin = {
+  slug: "pricing-goals",
+  name: "Prezzi e Obiettivi",
+  author: "Vertex Startup",
+  tagline: "Prezzi che convincono, obiettivi con una data",
+  description: "Due metodi in un pacchetto: piani e pagine prezzi persuasivi senza trucchi, e il metodo Napoleon Hill per trasformare un obiettivo in un piano con scadenze e revisioni.",
+  category: "productivity",
+  icon: "target",
+  priceTier: "included",
+  version: "1.0.0",
+  changelog: [
+    {
+      version: "1.0.0",
+      date: "2026-12-27",
+      changes: [
+        "Prima versione: Prezzi Persuasivi e Metodo Napoleon Hill.",
+        "L'agente segue le istruzioni complete di ogni skill, le stesse del file scaricabile.",
+      ],
+    },
+  ],
+  skills: [
+    {
+      slug: "persuasive-pricing",
+      name: "Prezzi Persuasivi",
+      description:
+        "Progetta, rivede o riscrive piani, pagine prezzi, limiti del piano gratuito, prove e paywall in modo persuasivo e onesto. Usare quando l'utente chiede come strutturare i prezzi, cosa mettere nel piano gratuito o perché pochi passano a pagamento.",
+      risk: "low",
+      permissions: ["create:content"],
+      whenNot: [
+        "L'utente vuole un preventivo per un singolo cliente (usa le skill di Preventivi)",
+        "Mancano prodotto e pubblico: chiedili prima di proporre cifre",
+      ],
+      procedure: [
+        "Individua il piano da vendere, il valore principale, il primo risultato dell'utente e la funzione che gli manca",
+        "Metti accanto al piano da vendere un piano reale più caro e rendi quello centrale il più evidente",
+        "Proponi l'annuale come scelta iniziale, con il totale e sotto il costo al giorno",
+        "Lascia gratis il valore principale, a pagamento la funzione che chi usa molto il prodotto desidera",
+        "Mostra il paywall dopo il primo risultato, non alla registrazione",
+        "Scrivi cosa si perde davvero restando nel piano gratuito",
+        "Indica quali principi hai applicato, quali no e quali prezzi vanno confermati",
+      ],
+      rules: [
+        "Mai cambiare un prezzo già in vendita senza l'approvazione dell'utente",
+        "Totale, durata e rinnovo sempre visibili accanto al prezzo",
+        "Nessun timer finto, scarsità inventata o \"più scelto\" senza dati",
+        "Mensile, chiusura del paywall e disdetta facili da trovare",
+      ],
+      output: "Struttura dei piani + testi della pagina prezzi e del paywall + elenco di ciò che va confermato",
+      example: "Rivedi i piani della mia app: 9 euro al mese e quasi nessuno passa a pagamento",
+    },
+    {
+      slug: "napoleon-hill",
+      name: "Metodo Napoleon Hill",
+      description:
+        "Trasforma un obiettivo vago in un obiettivo scritto con cifra e data, un piano di azioni, revisioni giornaliere e settimanali. Usare quando l'utente vuole un obiettivo, rimanda sempre, deve decidere o ricominciare dopo un fallimento.",
+      risk: "low",
+      permissions: ["read:context", "create:content"],
+      whenNot: [
+        "L'utente chiede solo di aggiungere un'attività o un evento: fallo direttamente",
+        "L'utente descrive esaurimento o disperazione: fermati, ascolta e suggerisci un aiuto professionale",
+      ],
+      procedure: [
+        "Cerca prima gli obiettivi e le attività già presenti nelle app collegate",
+        "Definisci cosa, entro quando, cosa si dà in cambio e come",
+        "Controlla che i conti tornino nel tempo disponibile",
+        "Dividi il piano in 3-5 tappe e dettaglia solo le prossime due settimane, con un'azione da fare oggi",
+        "Mostra cosa vuoi scrivere e dove, e salva solo dopo un sì",
+        "Ogni settimana confronta fatto e non fatto, scegli il punto più debole e un solo cambiamento",
+      ],
+      rules: [
+        "Nessuna promessa: crederci o ripeterlo non porta soldi da solo",
+        "Le teorie di Hill su vibrazioni e attrazione si presentano come sue opinioni, non come fatti",
+        "Mai colpevolizzare: descrivi cosa mostrano le attività",
+        "Prima di dimissioni, debiti o investimenti calcola il caso peggiore",
+      ],
+      output: "Obiettivo scritto con cifra e data + piano con attività datate + appuntamento di revisione",
+      example: "Voglio guadagnare con il montaggio video, aiutami a fare un piano",
+    },
+  ],
+  agents: [
+    { slug: "business-manager", fit: "primary", rationale: "Business Manager decide prezzi, piani e priorità dell'attività" },
+    { slug: "personal-assistant", fit: "primary", rationale: "Assistente Personale tiene obiettivi, attività e revisioni" },
+    { slug: "copywriter", fit: "secondary", rationale: "Copywriter scrive i testi di piani, paywall e offerte" },
+    { slug: "finance-manager", fit: "secondary", rationale: "Finance Manager controlla conti, margini e risparmio annuale" },
+  ],
+  integrations: [
+    { brand: "notion", status: "optional", rationale: "Notion conserva obiettivo, attività e revisioni" },
+    { brand: "googlecalendar", status: "optional", rationale: "Google Calendar fissa gli orari e i promemoria" },
+  ],
+};
+
 /** Catalogo completo dei plugin ufficiali. */
 export const SKILL_PLUGINS: SkillPlugin[] = [
   ECOMMERCE,
@@ -2908,6 +3007,7 @@ export const SKILL_PLUGINS: SkillPlugin[] = [
   PROJECTS,
   NETWORK_MARKETING,
   VIDEO,
+  VERTEX_STARTUP,
 ];
 
 /** Tutte le skill del catalogo, con il plugin di appartenenza. */

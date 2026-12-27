@@ -18,6 +18,7 @@
  * la cache del browser e i link condivisi restano coerenti.
  */
 
+import { SKILL_BODIES } from "./bodies";
 import type { SkillEntry, SkillPlugin } from "./catalog";
 import { resolvePluginIntegrations } from "./catalog";
 import type { Locale } from "@/lib/i18n/constants";
@@ -67,6 +68,7 @@ export function buildSkillMarkdown(
     lines.push(`  ${chunk}`);
   }
   lines.push(`version: ${plugin.version}`);
+  if (plugin.author) lines.push(`author: ${yamlString(plugin.author)}`);
   lines.push(`locale: ${t.localeTag}`);
   lines.push(`agents: ${yamlList(plugin.agents.filter((a) => a.fit === "primary").map((a) => a.slug))}`);
   lines.push(`integrations_required: ${yamlList(required)}`);
@@ -76,6 +78,8 @@ export function buildSkillMarkdown(
   lines.push("---");
 
   // --- corpo ------------------------------------------------------------
+  const body = SKILL_BODIES[skill.slug];
+  if (body) return `${lines.join("\n")}\n\n${body}\n`;
   lines.push("");
   lines.push(`# ${skill.name}`);
   lines.push("");
@@ -203,6 +207,7 @@ function pluginManifest(plugin: SkillPlugin) {
     {
       name: plugin.name,
       slug: plugin.slug,
+      author: plugin.author,
       version: plugin.version,
       tagline: plugin.tagline,
       category: plugin.category,

@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "Răsfoiește pluginurile",
   backToPlugins: "Înapoi la toate pluginurile",
   parentPlugin: "Pachet",
+  createdBy: "Creat de {author}",
   viewPlugin: "Deschide pachetul",
   downloadSkillAria: "Descarcă competența {name} ca fișier zip",
   procedureTitle: "Procedură",

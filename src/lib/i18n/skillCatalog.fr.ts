@@ -2122,4 +2122,83 @@ export const SKILL_LOCALIZATIONS_FR: Record<string, PluginLocalization> = {
       },
     },
   },
+  "pricing-goals": {
+    name: "Prix et Objectifs",
+    tagline: "Des prix qui convainquent, des objectifs datés",
+    description: "Deux méthodes dans un pack : des offres et des pages de prix persuasives sans tromperie, et la méthode Napoleon Hill pour transformer un objectif en plan avec échéances et bilans.",
+    category: "Productivité",
+    agents: {
+      "business-manager": "Business Manager décide des prix, des offres et des priorités",
+      "personal-assistant": "Assistant Personnel suit les objectifs, les tâches et les bilans",
+      "copywriter": "Copywriter rédige les textes des offres et des paywalls",
+      "finance-manager": "Finance Manager vérifie les comptes, les marges et l'économie annuelle",
+    },
+    integrations: {
+      notion: "Notion conserve l'objectif, les tâches et les bilans",
+      googlecalendar: "Google Calendar fixe les créneaux et les rappels",
+    },
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-27",
+        changes: [
+          "Première version : Prix Persuasifs et Méthode Napoleon Hill.",
+          "L'agent suit les instructions complètes de chaque skill, les mêmes que dans le fichier téléchargeable.",
+        ],
+      },
+    ],
+    skills: {
+      "persuasive-pricing": {
+        name: "Prix Persuasifs",
+        description:
+          "Conçoit, révise ou réécrit des offres, pages de prix, limites du plan gratuit, essais et paywalls de façon persuasive et honnête. À utiliser quand l'utilisateur demande comment structurer ses prix, quoi mettre dans le plan gratuit ou pourquoi peu de gens passent au payant.",
+        whenNot: [
+          "L'utilisateur veut un devis pour un seul client (utilise les skills de Devis)",
+          "Le produit et le public manquent : demande-les avant de proposer des chiffres",
+        ],
+        procedure: [
+          "Identifie l'offre à vendre, la valeur principale, le premier résultat de l'utilisateur et la fonction qui lui manque",
+          "Place à côté de l'offre visée une offre réelle plus chère et mets en avant celle du milieu",
+          "Propose l'annuel par défaut, avec le total et dessous le coût par jour",
+          "Laisse la valeur principale gratuite et fais payer la fonction que veulent les utilisateurs actifs",
+          "Affiche le paywall après le premier résultat, pas à l'inscription",
+          "Écris ce que l'on perd vraiment en restant au plan gratuit",
+          "Indique les principes appliqués, ceux écartés et les prix à confirmer",
+        ],
+        rules: [
+          "Ne jamais changer un prix en vente sans l'accord de l'utilisateur",
+          "Total, durée et renouvellement toujours visibles à côté du prix",
+          "Pas de faux minuteur, de rareté inventée ni de \"plus choisi\" sans données",
+          "Le mensuel, la fermeture du paywall et la résiliation sont faciles à trouver",
+        ],
+        output: "Structure des offres + textes de la page de prix et du paywall + liste des points à confirmer",
+        example: "Révise les offres de mon app : 9 euros par mois et presque personne ne passe au payant",
+      },
+      "napoleon-hill": {
+        name: "Méthode Napoleon Hill",
+        description:
+          "Transforme un objectif vague en objectif écrit avec un chiffre et une date, un plan d'action et des bilans quotidiens et hebdomadaires. À utiliser quand l'utilisateur veut fixer un objectif, repousse sans cesse, doit décider ou repartir après un échec.",
+        whenNot: [
+          "L'utilisateur demande seulement d'ajouter une tâche ou un événement : fais-le directement",
+          "L'utilisateur décrit un épuisement ou du désespoir : arrête-toi, écoute et suggère une aide professionnelle",
+        ],
+        procedure: [
+          "Cherche d'abord les objectifs et tâches déjà présents dans les apps connectées",
+          "Définis quoi, pour quand, ce qui est donné en échange et comment",
+          "Vérifie que les comptes tiennent dans le temps disponible",
+          "Divise le plan en 3 à 5 étapes et détaille seulement les deux prochaines semaines, avec une action pour aujourd'hui",
+          "Montre ce que tu veux écrire et où, et n'enregistre qu'après un oui",
+          "Chaque semaine, compare le fait et le non fait, choisis le point le plus faible et un seul changement",
+        ],
+        rules: [
+          "Aucune promesse : y croire ou le répéter ne rapporte pas d'argent à lui seul",
+          "Les théories de Hill sur les vibrations et l'attraction sont présentées comme ses opinions, pas comme des faits",
+          "Ne jamais culpabiliser : décris ce que montrent les tâches",
+          "Avant une démission, une dette ou un investissement, calcule le pire des cas",
+        ],
+        output: "Objectif écrit avec un chiffre et une date + plan avec tâches datées + rendez-vous de bilan",
+        example: "Je veux gagner de l'argent avec le montage vidéo, aide-moi à faire un plan",
+      },
+    },
+  },
 };

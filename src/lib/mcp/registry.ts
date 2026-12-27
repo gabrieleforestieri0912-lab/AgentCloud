@@ -132,6 +132,18 @@ export const MCP_REGISTRY = [
     scopes: [],
   },
   {
+    id: "resumari",
+    name: "Resumari",
+    icon: "resumari",
+    description: "Trascrizioni dei video YouTube, da riassumere o trasformare in post e articoli.",
+    category: "Productivity",
+    type: "mcp",
+    transport: "streamable_http",
+    url: "https://resumari.vercel.app/api/mcp",
+    auth: "oauth2",
+    scopes: [],
+  },
+  {
     id: "linear",
     name: "Linear",
     icon: "linear",

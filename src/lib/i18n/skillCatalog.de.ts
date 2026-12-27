@@ -1994,4 +1994,83 @@ export const SKILL_LOCALIZATIONS_DE: Record<string, PluginLocalization> = {
       },
     },
   },
+  "pricing-goals": {
+    name: "Preise und Ziele",
+    tagline: "Preise, die überzeugen, Ziele mit Datum",
+    description: "Zwei Methoden in einem Paket: überzeugende Tarife und Preisseiten ohne Tricks und die Napoleon-Hill-Methode, die aus einem Ziel einen Plan mit Fristen und Rückblicken macht.",
+    category: "Produktivität",
+    agents: {
+      "business-manager": "Business Manager entscheidet über Preise, Tarife und Prioritäten",
+      "personal-assistant": "Persönlicher Assistent verwaltet Ziele, Aufgaben und Rückblicke",
+      "copywriter": "Copywriter schreibt die Texte für Tarife, Paywalls und Angebote",
+      "finance-manager": "Finance Manager prüft Zahlen, Margen und die jährliche Ersparnis",
+    },
+    integrations: {
+      notion: "Notion speichert Ziel, Aufgaben und Rückblicke",
+      googlecalendar: "Google Calendar legt Zeiten und Erinnerungen fest",
+    },
+    changelog: [
+      {
+        version: "1.0.0",
+        date: "2026-12-27",
+        changes: [
+          "Erste Version: Überzeugende Preise und Napoleon-Hill-Methode.",
+          "Der Agent folgt den vollständigen Anweisungen jedes Skills, denselben wie in der herunterladbaren Datei.",
+        ],
+      },
+    ],
+    skills: {
+      "persuasive-pricing": {
+        name: "Überzeugende Preise",
+        description:
+          "Entwirft, prüft oder überarbeitet Tarife, Preisseiten, Grenzen des Gratis-Tarifs, Testphasen und Paywalls überzeugend und ehrlich. Verwenden, wenn der Nutzer fragt, wie er Preise aufbaut, was in den Gratis-Tarif gehört oder warum nur wenige upgraden.",
+        whenNot: [
+          "Der Nutzer will ein Angebot für einen einzelnen Kunden (nutze die Angebots-Skills)",
+          "Produkt und Zielgruppe fehlen: frage danach, bevor du Zahlen vorschlägst",
+        ],
+        procedure: [
+          "Bestimme den Zieltarif, den Kernnutzen, den ersten Erfolg des Nutzers und die Funktion, die ihm fehlt",
+          "Stelle neben den Zieltarif einen echten, teureren Tarif und hebe den mittleren hervor",
+          "Schlage die jährliche Zahlung als Standard vor, mit Gesamtpreis und darunter den Kosten pro Tag",
+          "Lass den Kernnutzen gratis und berechne die Funktion, die aktive Nutzer wollen",
+          "Zeige die Paywall nach dem ersten Erfolg, nicht bei der Registrierung",
+          "Schreibe, was man im Gratis-Tarif wirklich verliert",
+          "Nenne die angewandten und ausgelassenen Prinzipien und die Preise, die zu bestätigen sind",
+        ],
+        rules: [
+          "Nie einen bereits gültigen Preis ohne Zustimmung des Nutzers ändern",
+          "Gesamtpreis, Laufzeit und Verlängerung stehen immer neben dem Preis",
+          "Keine falschen Timer, erfundene Knappheit oder \"am beliebtesten\" ohne Daten",
+          "Monatliche Zahlung, Schließen der Paywall und Kündigung sind leicht zu finden",
+        ],
+        output: "Aufbau der Tarife + Texte für Preisseite und Paywall + Liste der offenen Bestätigungen",
+        example: "Prüfe die Tarife meiner App: 9 Euro im Monat und fast niemand upgradet",
+      },
+      "napoleon-hill": {
+        name: "Napoleon-Hill-Methode",
+        description:
+          "Macht aus einem vagen Ziel ein schriftliches Ziel mit Zahl und Datum, einen Aktionsplan sowie tägliche und wöchentliche Rückblicke. Verwenden, wenn der Nutzer ein Ziel setzen will, ständig aufschiebt, sich entscheiden oder nach einem Misserfolg neu anfangen muss.",
+        whenNot: [
+          "Der Nutzer will nur eine Aufgabe oder einen Termin hinzufügen: erledige das direkt",
+          "Der Nutzer beschreibt Erschöpfung oder Hoffnungslosigkeit: halte an, höre zu und empfiehl professionelle Hilfe",
+        ],
+        procedure: [
+          "Suche zuerst nach Zielen und Aufgaben in den verbundenen Apps",
+          "Lege fest: was, bis wann, welche Gegenleistung und wie",
+          "Prüfe, ob die Rechnung in der verfügbaren Zeit aufgeht",
+          "Teile den Plan in 3-5 Etappen und plane nur die nächsten zwei Wochen im Detail, mit einer Aktion für heute",
+          "Zeige, was du wo schreiben willst, und speichere erst nach einem Ja",
+          "Vergleiche jede Woche Erledigtes und Offenes, wähle den schwächsten Punkt und eine einzige Änderung",
+        ],
+        rules: [
+          "Keine Versprechen: daran zu glauben oder es zu wiederholen bringt allein kein Geld",
+          "Hills Theorien über Schwingungen und Anziehung sind seine Meinung, keine Tatsachen",
+          "Nie Schuld zuweisen: beschreibe, was die Aufgaben zeigen",
+          "Vor Kündigung, Schulden oder Investitionen den schlimmsten Fall berechnen",
+        ],
+        output: "Schriftliches Ziel mit Zahl und Datum + Plan mit datierten Aufgaben + Termin für den Rückblick",
+        example: "Ich will mit Videoschnitt Geld verdienen, hilf mir bei einem Plan",
+      },
+    },
+  },
 };

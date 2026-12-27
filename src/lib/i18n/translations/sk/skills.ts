@@ -74,6 +74,7 @@ const copy: SkillsDictionary = {
   browsePlugins: "Prezrieť doplnky",
   backToPlugins: "Späť na všetky doplnky",
   parentPlugin: "Balík",
+  createdBy: "Vytvoril: {author}",
   viewPlugin: "Otvoriť balík",
   downloadSkillAria: "Stiahnuť zručnosť {name} ako súbor zip",
   procedureTitle: "Postup",
