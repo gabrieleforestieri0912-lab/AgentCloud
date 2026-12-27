@@ -32,7 +32,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "See what your agents did, step by step: open any answer's activity to read the searches, emails or commands behind it.",
+        text: "See what your agents did, step by step: open any answer's activity to read the searches, emails or commands behind it, and which connected apps and skills they used, each app with its logo.",
         tag: "New",
       },
       {
