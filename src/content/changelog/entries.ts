@@ -8,7 +8,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     title: "See Your Plan Limits, and a Support Agent That Knows Your Business",
     summary:
       "Check how many credits you have left at any time, and let the Support Agent answer customers from your own documents.",
-    tags: ["New", "Improved", "Fixed"],
+    tags: ["New", "Fixed"],
     showPopup: false,
     changes: [
       {
@@ -20,12 +20,12 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "Let the Support Agent reply to customer emails on its own. It's off until you turn it on.",
+        text: "Let the Support Agent reply to customer emails on its own (off until you turn it on), or approve replies sorted by urgency, with an alert when a customer needs you.",
         tag: "New",
       },
       {
-        text: "Customer replies waiting for approval are sorted by urgency, and you get an alert when a customer needs you.",
-        tag: "Improved",
+        text: "Make the dashboard yours: move, hide or widen each panel, and find the same layout on all your devices.",
+        tag: "New",
       },
       {
         text: "A ready-made daily automation prepares emails to win back abandoned carts.",
@@ -36,7 +36,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "Monthly usage now counts every run on very active accounts.",
+        text: "Usage figures are now accurate: monthly usage counts every run, and the estimated cost and overage that didn't match your plan are gone.",
         tag: "Fixed",
       },
     ],
