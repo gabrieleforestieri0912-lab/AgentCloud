@@ -8,19 +8,23 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     title: "See Your Plan Limits, and a Support Agent That Knows Your Business",
     summary:
       "Check how many credits you have left at any time, and let the Support Agent answer customers from your own documents.",
-    tags: ["New", "Fixed"],
+    tags: ["New"],
     showPopup: false,
     changes: [
       {
-        text: "See what's left of your credits for the next 5 hours, the week and the month, next to what each plan includes.",
+        text: "Connect Resumari: your agents transcribe YouTube videos, and you can send a Resumari answer to an agent.",
         tag: "New",
       },
       {
-        text: "Upload your policies, price lists and FAQs: agents use them to answer, in chat and when they work on their own.",
+        text: "New Pricing and Goals pack by Vertex Startup: persuasive pricing and a method to turn a goal into a dated plan.",
         tag: "New",
       },
       {
-        text: "Let the Support Agent reply to customer emails on its own (off until you turn it on), or approve replies sorted by urgency, with an alert when a customer needs you.",
+        text: "See what's left of your credits for the next 5 hours, the week and the month, next to what each plan includes. Usage figures are now accurate and count every run.",
+        tag: "New",
+      },
+      {
+        text: "Upload your policies, price lists and FAQs: agents answer from them, and the Support Agent can reply to customer emails on its own (off until you turn it on) or wait for your approval, with an alert when a customer needs you.",
         tag: "New",
       },
       {
@@ -34,10 +38,6 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       {
         text: "A ready-made daily automation prepares emails to win back abandoned carts, and if you have more than one Shopify store you choose which one your agents work on.",
         tag: "New",
-      },
-      {
-        text: "Usage figures are now accurate: monthly usage counts every run, and the estimated cost and overage that didn't match your plan are gone.",
-        tag: "Fixed",
       },
     ],
   },
