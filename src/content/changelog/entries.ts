@@ -28,11 +28,11 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
-        text: "A ready-made daily automation prepares emails to win back abandoned carts.",
+        text: "See what your agents did, step by step: open any answer's activity to read the searches, emails or commands behind it.",
         tag: "New",
       },
       {
-        text: "Connected more than one Shopify store? Choose which one your agents work on.",
+        text: "A ready-made daily automation prepares emails to win back abandoned carts, and if you have more than one Shopify store you choose which one your agents work on.",
         tag: "New",
       },
       {
