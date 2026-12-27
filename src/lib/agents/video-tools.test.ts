@@ -43,7 +43,7 @@ describe("strumenti video", () => {
     const ctx = { userId: "u", agentSlug: "a", conversationId: "c", photos: [], emit: () => {}, timeoutMs: 1000 };
     const limit = await executeVideoTool("video_open", {}, { ...ctx, open: async () => { throw new SandboxLimitError(60); } });
     expect(limit.content).toMatch(/^Error: .*limit/);
-    const late = await videoRunner({ userId: "u", agentSlug: "a", conversationId: "c", messages: [], emit: () => {}, endsAt: Date.now() })("video_render", {});
+    const late = await videoRunner({ locale: "it", userId: "u", agentSlug: "a", conversationId: "c", messages: [], emit: () => {}, endsAt: Date.now() })("video_render", {});
     expect(late.content).toContain("no time left");
   });
 });

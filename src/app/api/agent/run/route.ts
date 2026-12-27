@@ -85,8 +85,9 @@ import {
   parseSubagentCarry,
   subagentWrapUpResults,
 } from "@/lib/agents/subagent-limits";
+import { skillEvent } from "@/lib/skills/event";
 import { logSkillActivations, prepareSkillsForRun } from "@/lib/skills/installed";
-import { loadMcpToolsForTenant, toLlmTools } from "@/lib/mcp/tools";
+import { loadMcpToolsForTenant, mcpAppName, toLlmTools } from "@/lib/mcp/tools";
 import { buildSessionsContext, readSessionsMode, sessionTools } from "@/lib/agents/session-tools";
 import {
   GITHUB_REPO_TOOL_DEFINITIONS,
@@ -751,6 +752,7 @@ export async function POST(req: Request) {
           conversationId: videoChat as string,
           messages: initialMessages,
           agentSlug: agentId,
+          locale,
           emit: send,
           signal: req.signal,
           endsAt: requestStartedAt + maxDuration * 1000,
@@ -815,6 +817,13 @@ export async function POST(req: Request) {
             { role: "user", content: skillsRun.turnMessage },
             conversationMessages[conversationMessages.length - 1],
           ];
+          // Una ripresa dopo una conferma è lo stesso turno: già mostrate.
+          if (!approval?.token) {
+            for (const skill of skillsRun.skills) {
+              const event = skillEvent(skill, locale);
+              if (event) send(event);
+            }
+          }
         }
 
         // Ripresa dopo una conferma: il token firmato porta il batch di tool_use
@@ -846,7 +855,7 @@ export async function POST(req: Request) {
                 type: phase,
                 toolName: use.name,
                 ...(phase === "tool_start"
-                  ? { toolInput: isVideoTool(use.name) ? videoToolInput(use.input) : use.input }
+                  ? { toolInput: isVideoTool(use.name) ? videoToolInput(use.input) : use.input, appName: mcpAppName(mcpCatalog, use.name) }
                   : {}),
               }),
             execute: async (use) => {
@@ -1105,6 +1114,7 @@ export async function POST(req: Request) {
                 type: "tool_start",
                 toolName: use.name,
                 toolInput: isVideoTool(use.name) ? videoToolInput(use.input) : use.input,
+                appName: mcpAppName(mcpCatalog, use.name),
               });
               const toolStartedAt = Date.now();
 

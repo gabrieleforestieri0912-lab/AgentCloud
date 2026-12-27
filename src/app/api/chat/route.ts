@@ -67,7 +67,7 @@ import { createWordEmitter } from "@/lib/stream";
 import { contextSnapshot } from "@/lib/llm/context-window";
 import { buildConversationSummaryBlock } from "@/lib/memory/short-term";
 import { TOOL_DEFINITIONS, executeTool } from "@/lib/agents/tools";
-import { loadMcpToolsForTenant, toLlmTools } from "@/lib/mcp/tools";
+import { loadMcpToolsForTenant, mcpAppName, toLlmTools } from "@/lib/mcp/tools";
 import { buildSessionsContext, readSessionsMode, sessionTools } from "@/lib/agents/session-tools";
 import {
   GITHUB_REPO_TOOL_DEFINITIONS,
@@ -790,6 +790,7 @@ export async function POST(req: Request) {
             conversationId: sandboxConversationId as string,
             messages: conversationMessages,
             agentSlug: GENERIC_AGENT_SLUG,
+            locale,
             emit: send,
             signal: req.signal,
             endsAt: requestStartedAt + maxDuration * 1000,
@@ -885,7 +886,7 @@ export async function POST(req: Request) {
               needsConfirmation,
               onServerTool: (use, phase) => {
                 if (phase === "tool_start") toolCalls++;
-                send({ type: phase, toolName: use.name, ...(phase === "tool_start" ? { toolInput: activityInput(use) } : {}) });
+                send({ type: phase, toolName: use.name, ...(phase === "tool_start" ? { toolInput: activityInput(use), appName: mcpAppName(mcpCatalog, use.name) } : {}) });
               },
               execute: async (use) => {
                 const startedAt = Date.now();
@@ -1095,7 +1096,7 @@ export async function POST(req: Request) {
               // La chat e il pannello dei subagenti mostrano lo strumento in
               // corso e quanto dura.
               toolCalls++;
-              send({ type: "tool_start", toolName: use.name, toolInput: activityInput(use) });
+              send({ type: "tool_start", toolName: use.name, toolInput: activityInput(use), appName: mcpAppName(mcpCatalog, use.name) });
               if (videoOn && isVideoTool(use.name)) {
                 const startedAt = Date.now();
                 const result = await runVideo(use.name, use.input as Record<string, unknown>);

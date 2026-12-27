@@ -16,7 +16,9 @@
  */
 
 import { maskSecrets } from "./agents/background/mask";
+import { BRANDS } from "./brands";
 import { formatDuration } from "./format-duration";
+import { stepDetailsCopy } from "./i18n/step-details";
 import { TOOL_LABELS, type ToolLabelLocale } from "./i18n/tool-labels";
 
 export type AgentStatus =
@@ -51,6 +53,8 @@ export interface AgentStep {
   impact: ToolImpact;
   /** Brand per il logo (integrazioni), es. "googlecalendar". */
   brand?: string;
+  /** Icona del plugin (vedi SkillIcon) quando il passaggio è una skill. */
+  skillIcon?: string;
   /** Provider OAuth per le card di approvazione connessione. */
   provider?: string;
   startedAt: number;
@@ -237,7 +241,39 @@ const SAME_LABEL: Record<string, string> = {
   local_folder_apply_diff: "local_folder_write_file",
 };
 
-export function getToolLabel(name: string, locale: string): string {
+/** Strumento di un connettore: `mcp__<server>__<tool>`, o `mcpl__` se gira sul computer. */
+export function isConnectorTool(tool: string): boolean {
+  return /^mcpl?__.+?__./.test(tool);
+}
+
+/**
+ * App e azione dietro uno strumento di un connettore. `appName` arriva dal
+ * server: l'id di un connettore aggiunto a mano è casuale e non dice nulla.
+ */
+function connectorOf(tool: string, appName?: string): { app: string; brand?: string; action: string } | null {
+  const match = /^(mcpl?)__(.+?)__(.+)$/.exec(tool);
+  if (!match) return null;
+  const [, kind, id, rawAction] = match;
+  // Fuori ciò che serve solo a rendere unico l'id: "github-mcp", "db_ab12", "custom-<uuid>".
+  const server = kind === "mcpl" ? id.replace(/_[^_]{4}$/, "") : id.replace(/-(mcp|native)$/, "").replace(/^custom-.*/, "");
+  const known = [server, appName ?? ""].map((n) => n.toLowerCase().replace(/[^a-z0-9]/g, "")).find((n) => Object.hasOwn(BRANDS, n));
+  // I nomi troppo lunghi finiscono con un hash (vedi mcp/naming.ts).
+  const words = (tool.length === 64 ? rawAction.replace(/_[0-9a-f]{8}$/, "") : rawAction)
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .trim()
+    .toLowerCase();
+  const action = server && words.startsWith(`${server} `) ? words.slice(server.length + 1) : words;
+  return {
+    app: known ? BRANDS[known].title : appName || humanizeToolName(server),
+    brand: known ?? (server || undefined),
+    action: action.charAt(0).toUpperCase() + action.slice(1),
+  };
+}
+
+export function getToolLabel(name: string, locale: string, appName?: string): string {
+  const connector = connectorOf(name, appName);
+  if (connector) return [connector.app, connector.action].filter(Boolean).join(" · ");
   const tool = SAME_LABEL[name] ?? name;
   const meta = TOOL_META[tool];
   if (!meta) return humanizeToolName(tool);
@@ -375,20 +411,44 @@ export function createToolStep(
   tool: string,
   input: unknown,
   locale: string,
+  /** Nome dell'app del connettore, dal server. */
+  appName?: string,
 ): AgentStep {
   stepCounter += 1;
-  const fields = toolInputFields(input);
+  const connector = connectorOf(tool, appName);
+  const fields = [
+    ...(connector?.app ? [{ key: "connector", value: connector.app }] : []),
+    ...toolInputFields(input),
+  ] as StepField[];
   const command = fields.find((f) => f.code)?.value;
   return {
     id: `step-${Date.now()}-${stepCounter}`,
     tool,
-    label: getToolLabel(tool, locale),
+    label: getToolLabel(tool, locale, appName),
     detail: summarizeToolInput(input) ?? (command ? truncate(command) : undefined),
     ...(fields.length > 0 ? { fields } : {}),
     status: "running",
     impact: getToolImpact(tool),
-    brand: getToolBrand(tool),
+    brand: connector ? connector.brand : getToolBrand(tool),
     startedAt: Date.now(),
+  };
+}
+
+/** Skill caricata per la risposta (evento `skill` dello stream): nasce già completata. */
+export function createSkillStep(event: unknown, locale: string): AgentStep | null {
+  const { slug, name, plugin, icon } = (event ?? {}) as Record<string, unknown>;
+  if (typeof slug !== "string" || typeof name !== "string" || !name) return null;
+  const now = Date.now();
+  return {
+    id: `step-${now}-${++stepCounter}`,
+    tool: `skill:${slug}`,
+    label: `${stepDetailsCopy(locale).skill}: ${name}`,
+    ...(typeof plugin === "string" ? { fields: [{ key: "plugin", value: plugin }] } : {}),
+    status: "completed",
+    impact: "read",
+    skillIcon: typeof icon === "string" ? icon : "package",
+    startedAt: now,
+    endedAt: now,
   };
 }
 

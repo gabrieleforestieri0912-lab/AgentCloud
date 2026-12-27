@@ -92,6 +92,7 @@ import DemoLimitModal from "./DemoLimitModal";
 import {
  completeStep,
  createConnectionStep,
+ createSkillStep,
  createToolStep,
  type AgentStatus,
  type AgentStep,
@@ -3537,15 +3538,25 @@ export default function ChatInterface({
  convActivityProduced = true;
  }
  if (json.type === "tool_start") {
- const evt = json as unknown as { toolName?: string; toolInput?: unknown };
+ const evt = json as unknown as { toolName?: string; toolInput?: unknown; appName?: string };
  if (typeof evt.toolName === "string") {
  ensureAssistant();
  // La bolla deve esistere prima del passo (il testo è a frame):
  // altrimenti il primo strumento di una risposta va perso.
  patchAssistant(assistantId, prefix + localText, false, agent);
- const step = createToolStep(evt.toolName, evt.toolInput, locale);
+ const step = createToolStep(evt.toolName, evt.toolInput, locale, evt.appName);
  convActivityProduced = true;
  patchSteps(assistantId, (steps) => [...steps, step]);
+ }
+ }
+ // Skill caricata per questa risposta: una riga sola, anche se torna. Non
+ // conta come attività: senza testo né strumenti la risposta resta vuota.
+ if (json.type === "skill") {
+ const step = createSkillStep(json, locale);
+ if (step) {
+ ensureAssistant();
+ patchAssistant(assistantId, prefix + localText, false, agent);
+ patchSteps(assistantId, (steps) => (steps.some((s) => s.tool === step.tool) ? steps : [...steps, step]));
  }
  }
  // Sandbox della chat: comandi dell'AI e output in diretta per il

@@ -58,13 +58,15 @@ vi.mock("@/lib/user-preferences", () => ({ readPreferences: async () => ({}) }))
 vi.mock("@/lib/mcp/tools", () => ({
   loadMcpToolsForTenant: async () => ({ tools: [], writeToolNames: new Set<string>() }),
   toLlmTools: () => [],
+  mcpAppName: () => undefined,
 }));
 vi.mock("@/lib/integrations/microsoft/tenant", () => ({
   isMicrosoftConnected: async () => false,
   isOutlookConnected: async () => false,
 }));
+let loadedSkills: Array<{ slug: string; name: string; source: "official" }> = [];
 vi.mock("@/lib/skills/installed", () => ({
-  prepareSkillsForRun: async () => ({ indexBlock: "", turnMessage: null, skills: [] }),
+  prepareSkillsForRun: async () => ({ indexBlock: "", turnMessage: loadedSkills.length ? "[skills]" : null, skills: loadedSkills }),
   logSkillActivations: async () => {},
 }));
 vi.mock("@/lib/agents/feature-flags", async (importOriginal) => ({
@@ -118,6 +120,7 @@ const task = [{ role: "user", content: "Riassumi le email di questa settimana" }
 const lastMeter = (events: Array<Record<string, unknown>>) => events.filter((e) => e.type === "subagent_meter").at(-1);
 
 beforeEach(() => {
+  loadedSkills = [];
   calls.length = 0;
   script = [];
   sessionUser = { id: "user-1" };
@@ -234,6 +237,21 @@ describe("/api/agent/run: limiti e approvazioni di un subagente", () => {
     expect(second.events.filter((e) => e.type === "error")).toEqual([]);
     // Il contatore riparte dal consumo portato nel token: 2 passi e 20+10 token di prima.
     expect(lastMeter(second.events)).toMatchObject({ steps: 2, input: 30, output: 15 });
+  });
+
+  it("le skill caricate si mostrano una volta sola, non di nuovo dopo una conferma", async () => {
+    loadedSkills = [{ slug: "order-tracking", name: "Tracking Ordine", source: "official" }];
+    script = [toolUse("m1", "gmail_send", { to: "a@b.it", subject: "s", body: "b" })];
+    const first = await post({ messages: task });
+    expect(first.events.filter((e) => e.type === "skill")).toEqual([
+      expect.objectContaining({ slug: "order-tracking", icon: "shopping-cart" }),
+    ]);
+
+    const token = first.events.find((e) => e.type === "tool_confirm")?.token;
+    script = [answer("Fatto")];
+    const second = await post({ messages: task, approval: { token } });
+    expect(second.events.some((e) => e.type === "done")).toBe(true);
+    expect(second.events.some((e) => e.type === "skill")).toBe(false);
   });
 
   it("il token di un altro agente non riprende la run", async () => {

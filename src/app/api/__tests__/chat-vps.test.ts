@@ -54,7 +54,7 @@ vi.mock("@/lib/vps/ssh", async (importOriginal) => ({
 }));
 vi.mock("@/lib/audit", () => ({ logAudit: () => {} }));
 vi.mock("@/lib/user-preferences", () => ({ readPreferences: async () => ({}) }));
-vi.mock("@/lib/mcp/tools", () => ({ loadMcpToolsForTenant: async () => null, toLlmTools: () => [] }));
+vi.mock("@/lib/mcp/tools", () => ({ loadMcpToolsForTenant: async () => null, toLlmTools: () => [], mcpAppName: () => undefined }));
 vi.mock("@/lib/agents/tools", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/agents/tools")>()),
   executeTool: (name: string, input: unknown) => executeTool(name, input),

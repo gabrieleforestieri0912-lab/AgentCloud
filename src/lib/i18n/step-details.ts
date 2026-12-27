@@ -17,6 +17,9 @@ export type StepDetailsCopy = {
   start: string;
   end: string;
   limit: string;
+  connector: string;
+  skill: string;
+  plugin: string;
 };
 
 const COPY: Record<Locale, StepDetailsCopy> = {
@@ -35,6 +38,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Inizio",
     end: "Fine",
     limit: "Numero massimo",
+    connector: "Connettore",
+    skill: "Skill",
+    plugin: "Plugin",
   },
   en: {
     details: "Details",
@@ -51,6 +57,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Start",
     end: "End",
     limit: "Maximum results",
+    connector: "Connector",
+    skill: "Skill",
+    plugin: "Plugin",
   },
   es: {
     details: "Detalles",
@@ -67,6 +76,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Inicio",
     end: "Fin",
     limit: "Número máximo",
+    connector: "Conector",
+    skill: "Skill",
+    plugin: "Plugin",
   },
   de: {
     details: "Details",
@@ -83,6 +95,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Beginn",
     end: "Ende",
     limit: "Höchstzahl",
+    connector: "Konnektor",
+    skill: "Skill",
+    plugin: "Plugin",
   },
   fr: {
     details: "Détails",
@@ -99,6 +114,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Début",
     end: "Fin",
     limit: "Nombre maximal",
+    connector: "Connecteur",
+    skill: "Skill",
+    plugin: "Plugin",
   },
   pl: {
     details: "Szczegóły",
@@ -115,6 +133,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Początek",
     end: "Koniec",
     limit: "Maksymalna liczba",
+    connector: "Łącznik",
+    skill: "Umiejętność",
+    plugin: "Wtyczka",
   },
   ro: {
     details: "Detalii",
@@ -131,6 +152,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Început",
     end: "Sfârșit",
     limit: "Număr maxim",
+    connector: "Conector",
+    skill: "Skill",
+    plugin: "Plugin",
   },
   el: {
     details: "Λεπτομέρειες",
@@ -147,6 +171,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Έναρξη",
     end: "Λήξη",
     limit: "Μέγιστος αριθμός",
+    connector: "Σύνδεση",
+    skill: "Δεξιότητα",
+    plugin: "Πρόσθετο",
   },
   hu: {
     details: "Részletek",
@@ -163,6 +190,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Kezdés",
     end: "Befejezés",
     limit: "Legfeljebb",
+    connector: "Összekötő",
+    skill: "Készség",
+    plugin: "Bővítmény",
   },
   sk: {
     details: "Podrobnosti",
@@ -179,6 +209,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Začiatok",
     end: "Koniec",
     limit: "Najvyšší počet",
+    connector: "Konektor",
+    skill: "Zručnosť",
+    plugin: "Doplnok",
   },
   fi: {
     details: "Tiedot",
@@ -195,6 +228,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Alku",
     end: "Loppu",
     limit: "Enimmäismäärä",
+    connector: "Liitin",
+    skill: "Taito",
+    plugin: "Lisäosa",
   },
   ru: {
     details: "Подробности",
@@ -211,6 +247,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "Начало",
     end: "Конец",
     limit: "Максимум",
+    connector: "Коннектор",
+    skill: "Навык",
+    plugin: "Плагин",
   },
   zh: {
     details: "详情",
@@ -227,6 +266,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "开始",
     end: "结束",
     limit: "最大数量",
+    connector: "连接器",
+    skill: "技能",
+    plugin: "插件",
   },
   ja: {
     details: "詳細",
@@ -243,6 +285,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "開始",
     end: "終了",
     limit: "最大件数",
+    connector: "コネクタ",
+    skill: "スキル",
+    plugin: "プラグイン",
   },
   ar: {
     details: "التفاصيل",
@@ -259,6 +304,9 @@ const COPY: Record<Locale, StepDetailsCopy> = {
     start: "البداية",
     end: "النهاية",
     limit: "الحد الأقصى",
+    connector: "الموصل",
+    skill: "المهارة",
+    plugin: "الإضافة",
   },
 };
 

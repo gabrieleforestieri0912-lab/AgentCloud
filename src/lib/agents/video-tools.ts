@@ -15,6 +15,8 @@ import { runJob } from "@/lib/sandbox/media";
 import { slugify } from "@/lib/sandbox/media-types";
 import { SandboxPathError, WORKSPACE_DIR, resolveWorkspacePath, workspaceRelative } from "@/lib/sandbox/paths";
 import { SandboxBusyError, SandboxLimitError, openSandbox, quote, readTextFile, shell, writeTextFile } from "@/lib/sandbox/runtime";
+import type { Locale } from "@/lib/i18n/constants";
+import { skillEvent } from "@/lib/skills/event";
 import { catalogBody } from "@/lib/skills/runtime";
 import { videoFileEvent, type imageFileEvent } from "@/lib/video/artifact";
 import { IMAGE_CONTEXT, IMAGE_TOOL, createImage } from "./image-tool";
@@ -203,7 +205,7 @@ export type VideoToolContext = {
   conversationId: string;
   photos: { name: string; data: Buffer }[];
   /** Eventi verso la chat: il video consegnato diventa un artefatto. */
-  emit: (event: ReturnType<typeof videoFileEvent> | ReturnType<typeof imageFileEvent>) => void;
+  emit: (event: ReturnType<typeof videoFileEvent> | ReturnType<typeof imageFileEvent> | NonNullable<ReturnType<typeof skillEvent>>) => void;
   /** Di chi sono i crediti delle immagini e a quale agente si contano. */
   userId: string;
   agentSlug: string;
@@ -234,6 +236,8 @@ export function videoRunner(opts: {
   conversationId: string;
   agentSlug: string;
   messages: LLMMessage[];
+  /** Lingua dell'interfaccia, per il nome della skill mostrato in chat. */
+  locale: Locale;
   emit: VideoToolContext["emit"];
   signal?: AbortSignal;
   /** Istante (ms) in cui la funzione viene chiusa. */
@@ -246,6 +250,8 @@ export function videoRunner(opts: {
         content: "Error: no time left in this reply. Tell the user what is ready and ask them to send a message to continue.",
       });
     }
+    const skill = name === "video_open" ? skillEvent({ slug: str(input.skill) }, opts.locale) : null;
+    if (skill) opts.emit(skill);
     return executeVideoTool(name, input, {
       open: () => openSandbox(opts.userId, opts.conversationId),
       conversationId: opts.conversationId,

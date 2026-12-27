@@ -74,7 +74,7 @@ function elapsed(s: Subagent, now: number): string {
  * L'attività è l'ultima frase del subagente oppure i nomi degli strumenti in
  * uso (`web_search`): questi si mostrano con l'etichetta della chat.
  */
-const TOOL_NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$/;
+const TOOL_NAME = /^(?:[a-z][a-z0-9]*(?:_[a-z0-9]+)+|mcpl?__[\w-]+)$/;
 function activityText(activity: string, locale: Locale): string {
   const names = activity.split(", ");
   return names.every((n) => TOOL_NAME.test(n)) ? names.map((n) => getToolLabel(n, locale)).join(", ") : activity;

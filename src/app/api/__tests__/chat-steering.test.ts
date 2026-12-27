@@ -87,6 +87,7 @@ vi.mock("@/lib/user-preferences", () => ({ readPreferences: async () => ({}) }))
 vi.mock("@/lib/mcp/tools", () => ({
   loadMcpToolsForTenant: async () => ({ tools: [], writeToolNames: new Set<string>() }),
   toLlmTools: () => [],
+  mcpAppName: () => undefined,
 }));
 vi.mock("@/lib/integrations/microsoft/tenant", () => ({
   isMicrosoftConnected: async () => false,

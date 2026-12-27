@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createToolStep, summarizeSteps, toolInputFields } from "./agent-activity";
+import { createSkillStep, createToolStep, getToolLabel, summarizeSteps, toolInputFields } from "./agent-activity";
 import { LOCALES } from "./i18n/constants";
 import { stepDetailsCopy, stepFieldLabel } from "./i18n/step-details";
+import { skillEvent } from "./skills/event";
 
 describe("dettagli dei passaggi", () => {
   it("non mostra segreti, né nei campi né dentro i testi", () => {
@@ -43,5 +44,34 @@ describe("dettagli dei passaggi", () => {
     }
     expect(stepFieldLabel("startDate", "it")).toBe("Inizio");
     expect(stepFieldLabel("order_id", "it")).toBe("Order id");
+  });
+});
+
+describe("connettori e skill", () => {
+  it("mostra app, logo e azione di un connettore", () => {
+    const step = createToolStep("mcp__notion__notion-create-pages", { title: "Lancio" }, "it", "Notion");
+    expect(step).toMatchObject({ label: "Notion · Create pages", brand: "notion", detail: "Lancio" });
+    expect(step.fields?.[0]).toEqual({ key: "connector", value: "Notion" });
+    expect(createToolStep("mcp__github-native__list_issues", {}, "it", "GitHub (diretto)")).toMatchObject({
+      label: "GitHub · List issues",
+      brand: "github",
+    });
+    expect(createToolStep("mcpl__db_ab12__runQuery", {}, "it")).toMatchObject({ label: "Db · Run query", brand: "db" });
+  });
+
+  it("un connettore aggiunto a mano usa il nome scelto dall'utente, mai l'id", () => {
+    const tool = "mcp__custom-1b4e28ba-2fa1-11d2-883f-0016d3cca427__search";
+    expect(createToolStep(tool, {}, "it", "Magazzino")).toMatchObject({ label: "Magazzino · Search", brand: undefined });
+    expect(createToolStep(tool, {}, "it", "Stripe").brand).toBe("stripe");
+    expect(getToolLabel(tool, "it")).toBe("Search");
+  });
+
+  it("una skill mostra nome e plugin tradotti", () => {
+    const step = createSkillStep(skillEvent({ slug: "order-tracking" }, "it"), "it");
+    expect(step).toMatchObject({ label: "Skill: Tracking Ordine", skillIcon: "shopping-cart", status: "completed" });
+    expect(step?.fields).toEqual([{ key: "plugin", value: "Operazioni E-commerce" }]);
+    expect(createSkillStep(skillEvent({ slug: "order-tracking", name: "Mia", source: "user" }, "it"), "it")?.fields).toBeUndefined();
+    expect(skillEvent({ slug: "inesistente" }, "it")).toBeNull();
+    expect(createSkillStep({}, "it")).toBeNull();
   });
 });

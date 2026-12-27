@@ -267,6 +267,11 @@ async function listToolsLive(target: McpTarget): Promise<McpToolInfo[]> {
   }
 }
 
+/** Nome dell'app dietro uno strumento, da mostrare nei passaggi della chat. */
+export function mcpAppName(catalog: McpToolCatalog | null, toolName: string): string | undefined {
+  return catalog?.tools.find((t) => t.name === toolName)?.serverName;
+}
+
 /** Converte il catalogo nei tool da passare al provider LLM. */
 export function toLlmTools(catalog: McpToolCatalog): LLMTool[] {
   return catalog.tools.map((t) => ({

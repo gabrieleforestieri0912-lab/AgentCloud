@@ -46,7 +46,7 @@ vi.mock("@/lib/billing/token-pool", async (importOriginal) => ({
   getPrimaryTokenPool: async () => null,
 }));
 vi.mock("@/lib/user-preferences", () => ({ readPreferences: async () => ({}) }));
-vi.mock("@/lib/mcp/tools", () => ({ loadMcpToolsForTenant: async () => null, toLlmTools: () => [] }));
+vi.mock("@/lib/mcp/tools", () => ({ loadMcpToolsForTenant: async () => null, toLlmTools: () => [], mcpAppName: () => undefined }));
 vi.mock("@/lib/rate-limit", () => ({
   RATE_LIMIT_WINDOWS: { MINUTE_MS: 60_000 },
   rateLimit: async () => ({ allowed: true, retryAfterSeconds: 0 }),

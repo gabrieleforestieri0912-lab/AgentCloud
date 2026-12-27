@@ -26,7 +26,9 @@ import BrandLogo from "../BrandLogo";
 import InlineConnectCard from "../InlineConnectCard";
 import { useLanguage } from "../LanguageProvider";
 import MarkdownText from "../MarkdownText";
+import SkillIcon from "../skills/SkillIcon";
 import {
+ isConnectorTool,
  stepDurationSecs,
  summarizeSteps,
  type AgentStatus,
@@ -105,9 +107,22 @@ function StepDetails({ step }: { step: AgentStep }) {
  );
 }
 
+/** Con cosa lavora il passaggio: logo dell'app, icona della skill o presa per un connettore senza logo. */
+function StepMark({ step }: { step: AgentStep }) {
+ if (step.brand) return <BrandLogo slug={step.brand} size={14} className="shrink-0" />;
+ if (step.skillIcon) return <SkillIcon icon={step.skillIcon} size={14} className="shrink-0 text-[var(--ink-muted)]" />;
+ return <Plug size={14} aria-hidden className="shrink-0 text-[var(--ink-muted)]" />;
+}
+
+const hasMark = (step: AgentStep) => Boolean(step.brand || step.skillIcon) || isConnectorTool(step.tool);
+
 function StepIcon({ step }: { step: AgentStep }) {
- if (step.status === "completed" && step.brand) return <BrandLogo slug={step.brand} size={14} />;
- return <StatusDot status={step.status} />;
+ return (
+ <>
+ {(step.status !== "completed" || !hasMark(step)) && <StatusDot status={step.status} />}
+ {hasMark(step) && <StepMark step={step} />}
+ </>
+ );
 }
 
 function ToolStepRow({ step }: { step: AgentStep }) {
@@ -225,6 +240,11 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  const running = toolSteps.findLast((s) => s.status === "running");
  const failed = toolSteps.some((s) => s.status === "failed");
  const open = choice ?? failed;
+ // Riga chiusa: l'app in uso adesso, poi tutte quelle usate (una volta sola).
+ const marks = (running ? [running] : toolSteps)
+ .filter(hasMark)
+ .filter((s, i, all) => all.findIndex((o) => (o.brand ?? o.skillIcon) === (s.brand ?? s.skillIcon)) === i)
+ .slice(0, 4);
  const workedMs = toolSteps.reduce((sum, s) => sum + (s.endedAt ? s.endedAt - s.startedAt : 0), 0);
  return (
  <div className="my-2">
@@ -237,6 +257,13 @@ export function ActivityFeed({ steps }: { steps: AgentStep[] }) {
  className="flex min-h-[36px] max-w-full items-center gap-2 rounded-lg text-start text-sm text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
  >
  {(running || failed) && <StatusDot status={running ? "running" : "failed"} />}
+ {marks.length > 0 && (
+ <span aria-hidden className="flex shrink-0 items-center gap-1.5">
+ {marks.map((s) => (
+ <StepMark key={s.id} step={s} />
+ ))}
+ </span>
+ )}
  <span role="status" className="min-w-0 truncate">
  {running ? running.label : summarizeSteps(toolSteps)}
  </span>
