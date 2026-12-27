@@ -10,7 +10,7 @@ messaggio chiaro). Funziona identica su **Linux, macOS e Windows**.
 Installazione rapida (macOS e Linux):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh
 ```
 
 Lo script verifica Node 20+, installa il pacchetto globale e controlla che il
@@ -22,7 +22,7 @@ utente o per nvm. Con l'opzione `--diagnose` stampa l'ambiente (OS, Node/npm,
 prefisso npm, PATH) da incollare nelle issue:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh -s --diagnose
+curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh -s --diagnose
 ```
 
 I problemi d'installazione (permessi, PATH, proxy, Windows/WSL2…) sono trattati

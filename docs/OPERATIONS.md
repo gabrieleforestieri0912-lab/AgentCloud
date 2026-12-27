@@ -531,7 +531,7 @@ CLI non si avvia; lo script rapido blocca prima di `npm install` con
 macOS e Linux (script rapido):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh
 ```
 
 Windows nativo, PowerShell o cmd:
@@ -549,7 +549,7 @@ wsl --install
 ```
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh
 ```
 
 Aggiornare Node:
@@ -579,7 +579,7 @@ agentcloud doctor
 Se la CLI non è installata:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh -s --diagnose
+curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh -s --diagnose
 ```
 
 La diagnostica stampa OS, versioni di Node/npm, prefisso npm, PATH, spazio e
@@ -631,7 +631,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 exec "$SHELL"
 nvm install 20
 nvm use 20
-curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh
 ```
 
 ### 4.5 Linux: Node troppo vecchio (18.x)
@@ -800,7 +800,7 @@ sudo pacman -S curl                # Arch
 apk add curl                       # Alpine
 
 # alternativa con wget:
-wget -qO- https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh
 ```
 
 Errori SSL / proxy aziendale (`SELF_SIGNED_CERT_IN_CHAIN`,

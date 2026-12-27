@@ -243,7 +243,7 @@ const jsonLd = (locale: Locale) => {
  // Claude) e i knowledge graph tradizionali. Elencati solo profili reali
  // e verificabili.
  sameAs: [
- "https://github.com/gabrieleforestieri0912-lab/AgentCloud",
+ "https://github.com/gabvertex/AgentCloud",
  "https://x.com/AgentCloud2k",
  "https://www.instagram.com/_agentcloud/",
  "https://www.linkedin.com/company/agentcloud-agency/",

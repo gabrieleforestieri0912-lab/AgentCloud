@@ -2,8 +2,8 @@
 # AgentCloud CLI — installazione rapida per macOS e Linux.
 #
 # Uso:
-#   curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh | sh -s --diagnose
+#   curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh | sh -s --diagnose
 #   sh install.sh --diagnose   # se hai già scaricato il file
 #
 # Cosa fa: verifica Node.js 20+, installa il pacchetto npm globale
@@ -15,8 +15,8 @@ set -eu
 
 PKG="agentcloud-cli"
 MIN_NODE=20
-SCRIPT_URL="https://raw.githubusercontent.com/gabrieleforestieri0912-lab/AgentCloud/main/cli/install.sh"
-DOCS="docs/OPERATIONS.md nel repo (guida completa: https://github.com/gabrieleforestieri0912-lab/AgentCloud/blob/main/docs/OPERATIONS.md)"
+SCRIPT_URL="https://raw.githubusercontent.com/gabvertex/AgentCloud/main/cli/install.sh"
+DOCS="docs/OPERATIONS.md nel repo (guida completa: https://github.com/gabvertex/AgentCloud/blob/main/docs/OPERATIONS.md)"
 
 fail() {
   echo "agentcloud: ERRORE: $1" >&2

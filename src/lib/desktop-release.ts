@@ -38,7 +38,7 @@ export function parseSignedPlatforms(body: string | null | undefined): DesktopPl
     .filter((s): s is DesktopPlatform => s === "mac" || s === "win" || s === "linux");
 }
 
-const REPO = process.env.DESKTOP_RELEASES_REPO || "gabrieleforestieri0912-lab/AgentCloud";
+const REPO = process.env.DESKTOP_RELEASES_REPO || "gabvertex/AgentCloud";
 // Su Linux electron-builder scrive l'architettura alla maniera del formato:
 // `x86_64` per AppImage, `amd64` per deb (e `aarch64` / `arm64` su ARM).
 const ASSET = /^AgentCloud-(\d+\.\d+\.\d+(?:-[\w.]+)?)-(mac|win|linux)-(arm64|x64|ia32|universal|x86_64|amd64|aarch64)\.(dmg|exe|AppImage|deb)$/;

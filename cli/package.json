@@ -41,7 +41,7 @@
   "homepage": "https://agentcloud.agency",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gabrieleforestieri0912-lab/AgentCloud.git",
+    "url": "git+https://github.com/gabvertex/AgentCloud.git",
     "directory": "cli"
   },
   "dependencies": {
