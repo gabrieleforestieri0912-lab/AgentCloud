@@ -26,7 +26,7 @@ const LABEL: Record<string, string> = {
   el: "Φόρτωση…",
 };
 
-const block = "rounded-lg surface-tint animate-pulse motion-reduce:animate-none";
+const block = "rounded-2xl surface-tint animate-pulse motion-reduce:animate-none";
 
 export default async function DashboardLoading() {
   const locale = await getLocale();
@@ -40,13 +40,10 @@ export default async function DashboardLoading() {
       <span className="sr-only">{LABEL[locale] ?? LABEL.en}</span>
       <div aria-hidden className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
         <div className={`${block} h-9 w-56`} />
-        <div className={`${block} mt-3 h-4 w-80 max-w-full`} />
-        <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <div className={`${block} h-56`} />
-          <div className="grid gap-4">
-            <div className={`${block} h-24`} />
-            <div className={`${block} h-28`} />
-          </div>
+        <div className={`${block} mt-8 h-56`} />
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <div className={`${block} h-32`} />
+          <div className={`${block} h-32`} />
         </div>
         <div className="mt-6 space-y-3">
           <div className={`${block} h-20`} />

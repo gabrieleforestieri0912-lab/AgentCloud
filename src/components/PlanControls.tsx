@@ -6,7 +6,6 @@
  * esistente (POST /api/billing/change-plan), mai con un secondo checkout.
  */
 import { useState } from "react";
-import { Sparkles } from "@/components/icons";
 import { PLANS } from "@/lib/plans";
 import type { PlanTier } from "@/lib/billing/plan-change";
 import { t as fill } from "@/lib/i18n/interpolate";
@@ -51,12 +50,12 @@ export default function PlanControls({ tier, agents }: { tier: PlanTier; agents:
 
   return (
     <div className="mb-6 rounded-2xl border border-line-hair surface-raised p-6">
-      <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
-        <Sparkles size={18} className="text-brand-400" /> {t.title}: {plan.name}
+      <h2 className="text-lg font-bold text-[var(--ink)]">
+        {t.title}: {plan.name}
       </h2>
       <p className="mt-1 text-sm text-[var(--ink-muted)]">
         {price(plan.priceMonthly)}
-        {pricing.perMonth} · {agents.length === 1 ? t.agentsOne : fill(t.agentsOther, { n: agents.length })}
+        {pricing.perMonth}, {agents.length === 1 ? t.agentsOne : fill(t.agentsOther, { n: agents.length })}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">

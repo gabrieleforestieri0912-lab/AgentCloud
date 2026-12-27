@@ -94,7 +94,7 @@ export default function ConnectAppsPanel({
  case "reconnect_required":
  return "bg-amber-500/10 text-amber-300 border-amber-500/20";
  default:
- return "surface-tint text-neutral-400 border-line-hair";
+ return "surface-tint text-[var(--ink-muted)] border-line-hair";
  }
  };
 
@@ -342,7 +342,7 @@ export default function ConnectAppsPanel({
  {server.tools.map((tool) => (
  <li key={tool.name} className="flex items-start justify-between gap-3">
  <div className="min-w-0">
- <p className="text-xs font-bold text-[var(--ink-emphasis)] break-all">
+ <p className="text-xs font-bold text-[var(--ink)] break-all">
  {tool.name}
  {tool.write ? (
  <span className="ms-2 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
@@ -370,7 +370,7 @@ export default function ConnectAppsPanel({
  className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-bold disabled:opacity-40 ${
  tool.enabled
  ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
- : "border-line surface-tint text-neutral-500"
+ : "border-line surface-tint text-[var(--ink-faint)]"
  }`}
  >
  {tool.enabled ? copy.toggleDisable : copy.toggleEnable}
@@ -415,7 +415,7 @@ export default function ConnectAppsPanel({
  className={`rounded-full border px-3 py-1.5 text-xs font-bold ${
  category === null
  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
- : "border-line text-neutral-400"
+ : "border-line text-[var(--ink-muted)]"
  }`}
  >
  {copy.allCategories}
@@ -428,7 +428,7 @@ export default function ConnectAppsPanel({
  className={`rounded-full border px-3 py-1.5 text-xs font-bold ${
  category === c
  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
- : "border-line text-neutral-400"
+ : "border-line text-[var(--ink-muted)]"
  }`}
  >
  {c}

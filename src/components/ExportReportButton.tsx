@@ -28,7 +28,6 @@ type ExportReportButtonProps = {
  agentName: string;
  totalRuns: number;
  totalTokens: number;
- estimatedCostCents: number;
  daily: Array<{ date: string; runs: number; tokens: number }>;
  };
  agentName?: string;
@@ -90,7 +89,7 @@ export default function ExportReportButton({
  setDone(null);
  try {
  const res = await fetch(
- `/api/looker-studio?agent=${agentSlug}&format=csv`,
+ `/api/looker-studio?agent=${encodeURIComponent(agentSlug)}&format=csv`,
  );
  if (!res.ok) throw new Error("Export failed");
 
@@ -121,7 +120,7 @@ export default function ExportReportButton({
  disabled={exporting === "pdf"}
  className={
  floating
- ? "inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line surface-tint-hair text-neutral-400 transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50 shadow-lg shadow-black/20 backdrop-blur-sm"
+ ? "inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line surface-tint-hair text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-50"
  : "o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold disabled:opacity-50"
  }
  title={dict.dashboardExportBar.exportPdf}
@@ -142,7 +141,7 @@ export default function ExportReportButton({
  disabled={exporting === "csv"}
  className={
  floating
- ? "inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line surface-tint-hair text-neutral-400 transition-colors hover:surface-tint-soft-hover hover:text-white disabled:opacity-50 shadow-lg shadow-black/20 backdrop-blur-sm"
+ ? "inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line surface-tint-hair text-[var(--ink-muted)] transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)] disabled:opacity-50"
  : "o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold disabled:opacity-50"
  }
  title={dict.dashboardExportBar.exportLookerTitle}

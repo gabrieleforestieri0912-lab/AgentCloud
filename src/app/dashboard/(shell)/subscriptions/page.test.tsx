@@ -54,8 +54,8 @@ describe("SubscriptionsPage", () => {
     expect(text).toContain("(1)|");
     expect(text).toContain("Expired on 7 Dec 2025, renewal not confirmed");
     expect(text).toContain("|cancelled|Expired|");
-    expect(text).toContain("cancelled · Expired|");
-    expect(text).toContain("valid · active|");
+    expect(text).toContain("cancelled, Expired|");
+    expect(text).toContain("valid, Active|");
     expect(html).not.toContain("Turn renewal back on");
   });
 });

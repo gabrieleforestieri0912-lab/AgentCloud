@@ -9,9 +9,7 @@
  */
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import {
- ArrowLeft,
  ArrowRight,
  Bot,
  ChevronLeft,
@@ -157,29 +155,19 @@ export default function RunReplay({
  type="button"
  onClick={() => goto(i === last ? null : i)}
  aria-current={i === index}
- title={`${i + 1} · ${s.tipo}${s.tool_name ? ` · ${s.tool_name}` : ""}`}
+ title={`${i + 1}. ${s.tool_name || s.tipo}`}
  className={`h-7 rounded-lg border px-2 text-[11px] font-semibold ${
  i === index
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-line text-neutral-500 hover:text-[var(--ink-quiet)]"
+ : "border-line text-[var(--ink-faint)] hover:text-[var(--ink-quiet)]"
  }`}
  >
  {i + 1}
- <span aria-hidden className="ms-1">
- {s.tipo === "tool" ? "⚙" : s.tipo === "llm" ? "◆" : "•"}
- </span>
  </button>
  </li>
  ))}
  </ol>
 
- <p className="mt-2 text-xs text-neutral-600" aria-hidden>
- <ArrowLeft size={10} className="inline" /> / <ArrowRight size={10} className="inline" /> —
- usa le frecce per navigare ·{" "}
- <Link href="/dashboard/runs" className="text-[var(--ink-faint)] underline hover:text-[var(--ink-quiet)]">
- {t.title}
- </Link>
- </p>
  </section>
  );
 }

@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Sparkles, X } from "@/components/icons";
+import { X } from "@/components/icons";
 import { useLanguage } from "./LanguageProvider";
 import { getOnboardingCopy } from "@/lib/i18n/onboarding";
 
@@ -50,17 +50,14 @@ export default function SetupReminder({ show }: { show: boolean }) {
  role="status"
  className="mx-auto mt-6 flex max-w-[var(--container-page)] flex-col gap-3 rounded-2xl border border-brand-500/20 bg-brand-500/5 p-4 sm:flex-row sm:items-center sm:justify-between"
  >
- <div className="flex items-start gap-3">
- <Sparkles size={16} aria-hidden className="mt-0.5 text-brand-400" />
  <div>
  <p className="text-sm font-bold text-[var(--ink)]">{copy.settings.reminderBanner.title}</p>
- <p className="text-xs text-[var(--ink-muted)]">{copy.settings.reminderBanner.body}</p>
- </div>
+ <p className="text-sm text-[var(--ink-muted)]">{copy.settings.reminderBanner.body}</p>
  </div>
  <div className="flex items-center gap-2 self-end sm:self-center">
  <Link
  href="/onboarding?again=1"
- className="o3d-button o3d-button--sm inline-flex items-center justify-center rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-[var(--ink)] hover:bg-brand-400"
+ className="o3d-button o3d-button--sm inline-flex items-center justify-center rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-fixed-white hover:bg-brand-400"
  >
  {copy.settings.reminderBanner.cta}
  </Link>
@@ -70,7 +67,7 @@ export default function SetupReminder({ show }: { show: boolean }) {
  aria-label={copy.settings.reminderBanner.dismiss}
  className="rounded-full border border-line p-2 text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
- <X size={12} />
+ <X size={14} />
  </button>
  </div>
  </div>

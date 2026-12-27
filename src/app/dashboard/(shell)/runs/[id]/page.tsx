@@ -8,6 +8,10 @@ import { accountIdentityFromUser } from "@/lib/account-identity";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { maskJson, maskSecrets } from "@/lib/agents/background/mask";
+import { agentDisplayName } from "@/lib/agents/display-name";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
+import { ArrowLeft } from "@/components/icons";
+import { DATE_LOCALES } from "@/lib/i18n/constants";
 import type { AgentRunRow, AgentRunStepRow } from "@/types/agents-db";
 import Link from "next/link";
 
@@ -34,6 +38,8 @@ export default async function RunDetailPage({
  const dict = await getDictionary(locale);
  const t = dict.agentRuns;
  const client = await createClient();
+ const names = await readAgentNames(user.id);
+ const agentName = (slug: string | null) => agentDisplayName(slug, locale, names);
 
  const [{ data: run }, { data: steps }, { data: children }] = await Promise.all([
  client.from("agent_runs").select("*").eq("id", id).eq("user_id", user.id).maybeSingle(),
@@ -83,13 +89,13 @@ export default async function RunDetailPage({
  <header className="pt-10 pb-6 sm:pt-14">
  <Link
  href="/dashboard/runs"
- className="text-xs font-semibold text-[var(--ink-faint)] hover:text-[var(--ink-quiet)]"
+ className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
  >
- ← {t.title}
+ <ArrowLeft size={13} aria-hidden className="rtl:rotate-180" /> {dict.dashboardShell.navRuns}
  </Link>
  <div className="mt-3 flex flex-wrap items-center gap-2">
  <RunsStatusBadge status={runRow.status} label={runStatusLabel(t, runRow.status)} />
- <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">{runRow.agent_slug}</h1>
+ <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">{agentName(runRow.agent_slug)}</h1>
  <span className="rounded-full surface-tint-muted px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  {runRow.trigger === "manual"
  ? t.triggerManual
@@ -114,7 +120,7 @@ export default async function RunDetailPage({
  {/* metriche */}
  <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
  {[
- [t.tokens, `${runRow.input_tokens ?? 0} ▲ ${runRow.output_tokens ?? 0} ▼`],
+ [t.tokens, ((runRow.input_tokens ?? 0) + (runRow.output_tokens ?? 0)).toLocaleString(DATE_LOCALES[locale])],
  [t.credits, String(runRow.crediti_usati)],
  [t.toolCalls, String(runRow.tool_calls ?? 0)],
  [t.duration, durationText],
@@ -159,7 +165,7 @@ export default async function RunDetailPage({
  {childRows.map((child) => (
  <li key={child.id} className="flex flex-wrap items-center gap-2 text-xs">
  <RunsStatusBadge status={child.status} label={runStatusLabel(t, child.status)} />
- <span className="font-semibold text-[var(--ink-quiet)]">{child.agent_slug}</span>
+ <span className="font-semibold text-[var(--ink-quiet)]">{agentName(child.agent_slug)}</span>
  <Link
  href={`/dashboard/runs/${child.id}`}
  className="text-brand-300 underline hover:text-brand-200"

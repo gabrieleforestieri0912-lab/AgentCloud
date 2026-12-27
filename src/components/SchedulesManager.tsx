@@ -239,14 +239,9 @@ export default function SchedulesManager({
  <div className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
  <header className="pt-10 pb-8 sm:pt-14">
  <div className="flex flex-wrap items-center justify-between gap-4">
- <div className="flex items-start gap-3">
- <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15">
- <CalendarClock size={20} className="text-brand-400" />
- </div>
  <div>
  <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t.title}</h1>
  <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{t.subtitle}</p>
- </div>
  </div>
  {/* Senza agenti attivi il bottone non può fare nulla: al suo
  posto un link al marketplace, e sotto la spiegazione. */}
@@ -273,7 +268,7 @@ export default function SchedulesManager({
  {(notice) && (
  <div
  role="status"
- className="mb-4 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-[var(--ink-emphasis)]"
+ className="mb-4 rounded-xl border border-line surface-tint-hair px-4 py-3 text-sm text-[var(--ink)]"
  >
  {notice}
  </div>
@@ -334,7 +329,7 @@ export default function SchedulesManager({
  className={`rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
  draft.preset === value
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-line-fine surface-tint-quiet text-neutral-400 hover:text-white"
+ : "border-line-fine surface-tint-quiet text-[var(--ink-muted)] hover:text-[var(--ink)]"
  }`}
  >
  {label}
@@ -437,7 +432,7 @@ export default function SchedulesManager({
 
  {schedules.length === 0 && !formOpen && noAgents ? (
  <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
- <Store size={28} className="mx-auto text-neutral-500" aria-hidden />
+ <Store size={28} className="mx-auto text-[var(--ink-faint)]" aria-hidden />
  <p className="mt-4 text-sm font-semibold text-[var(--ink-quiet)]">{ops.title}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{ops.body}</p>
  <Link
@@ -449,7 +444,7 @@ export default function SchedulesManager({
  </div>
  ) : schedules.length === 0 && !formOpen ? (
  <div className="rounded-2xl border border-dashed border-line-fine surface-tint-faint px-6 py-14 text-center">
- <CalendarClock size={28} className="mx-auto text-neutral-600" aria-hidden />
+ <CalendarClock size={28} className="mx-auto text-[var(--ink-faint)]" aria-hidden />
  <p className="mt-4 text-sm font-semibold text-[var(--ink-quiet)]">{t.empty}</p>
  <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-faint)]">{t.emptyHint}</p>
  </div>
@@ -471,11 +466,11 @@ export default function SchedulesManager({
  : "bg-amber-500/15 text-amber-300"
  }`}
  >
- ● {card.status === "active" ? t.statusActive : t.statusPaused}
+ {card.status === "active" ? t.statusActive : t.statusPaused}
  </span>
  </div>
  <p className="mt-1 text-sm text-[var(--ink-muted)]">
- <span className="font-semibold text-[var(--ink-quiet)]">{card.agent_slug}</span>
+ <span className="font-semibold text-[var(--ink-quiet)]">{agents.find((a) => a.slug === card.agent_slug)?.name ?? card.agent_slug}</span>
  <span aria-hidden> · </span>
  <code className="rounded surface-tint-muted px-1.5 py-0.5 font-mono text-xs text-[var(--ink-quiet)]">{card.cron}</code>
  <span aria-hidden> · </span>

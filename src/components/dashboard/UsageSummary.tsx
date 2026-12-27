@@ -1,11 +1,12 @@
-import { Timer } from "@/components/icons";
+import type { ReactNode } from "react";
+import WidgetCard from "@/components/dashboard/WidgetCard";
 import { summarizeRuns, type UsageBucket, type UsageRow } from "@/lib/dashboard/usage-summary";
 import { formatDuration } from "@/lib/format-duration";
 import { formatTokens } from "@/lib/format-tokens";
 import { costsCopy } from "@/lib/i18n/costs";
 
 /** Tempi e token del mese: quattro numeri della chat e il confronto fra chat, background e automazioni. */
-export default function UsageSummary({ runs, locale }: { runs: UsageRow[]; locale: string }) {
+export default function UsageSummary({ runs, locale, action }: { runs: UsageRow[]; locale: string; action?: ReactNode }) {
   const copy = costsCopy(locale);
   const summary = summarizeRuns(runs);
   const time = (ms: number | null) => (ms ? formatDuration(ms) : "—");
@@ -21,12 +22,9 @@ export default function UsageSummary({ runs, locale }: { runs: UsageRow[]; local
     [copy.triggers.schedule, summary.schedule],
   ];
   return (
-    <section className="rounded-2xl border border-line surface-glass-60 p-5 sm:p-6">
-      <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
-        <Timer size={16} className="text-brand-400" aria-hidden="true" /> {copy.summaryTitle}
-      </h2>
-      <p className="mt-1 text-sm text-[var(--ink-muted)]">{copy.summaryHint}</p>
-      <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <WidgetCard title={copy.summaryTitle} action={action}>
+      <p className="-mt-2 text-sm text-[var(--ink-muted)]">{copy.summaryHint}</p>
+      <dl className="mt-4 grid grid-cols-2 gap-4 @2xl:grid-cols-4">
         {tiles.map((tile) => (
           <div key={tile.label} className="flex flex-col-reverse justify-end">
             <dt className="mt-0.5 text-xs text-[var(--ink-muted)]">{tile.label}</dt>
@@ -48,7 +46,7 @@ export default function UsageSummary({ runs, locale }: { runs: UsageRow[]; local
           <tbody className="tabular-nums text-[var(--ink-muted)]">
             {rows.map(([label, bucket]) => (
               <tr key={label} className="border-b border-line last:border-0">
-                <th scope="row" className="py-2.5 text-start font-semibold text-[var(--ink-emphasis)]">{label}</th>
+                <th scope="row" className="py-2.5 text-start font-semibold text-[var(--ink)]">{label}</th>
                 <td className="py-2.5 text-end">{bucket.runs}</td>
                 <td className="py-2.5 text-end">{time(bucket.avgMs)}</td>
                 <td className="py-2.5 text-end">{time(bucket.ms)}</td>
@@ -58,6 +56,6 @@ export default function UsageSummary({ runs, locale }: { runs: UsageRow[]; local
           </tbody>
         </table>
       </div>
-    </section>
+    </WidgetCard>
   );
 }

@@ -15,7 +15,7 @@ import { t as fill } from "@/lib/i18n/interpolate";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Check, X, Pencil, ShieldCheck, SlidersHorizontal, Sparkles } from "@/components/icons";
+import { Check, X, Pencil, SlidersHorizontal } from "@/components/icons";
 import { agentSettingsCopy } from "@/lib/i18n/agent-settings";
 import { toUrgency } from "@/lib/agents/urgency";
 import { urgencyCopy } from "@/lib/i18n/urgency";
@@ -129,15 +129,8 @@ export default function ApprovalsManager({
  return (
  <div className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
  <header className="pt-10 pb-8 sm:pt-14">
- <div className="flex items-start gap-3">
- <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15">
- <ShieldCheck size={20} className="text-amber-400" />
- </div>
- <div>
  <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t.title}</h1>
  <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{t.subtitle}</p>
- </div>
- </div>
  </header>
 
  {error && (
@@ -248,7 +241,7 @@ export default function ApprovalsManager({
 
  {decided.length > 0 && (
  <details className="mt-6">
- <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-emphasis)]">
+ <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]">
  {t.decisionApproved} ({decided.length})
  </summary>
  <ul className="mt-3 space-y-1.5">
@@ -264,8 +257,7 @@ export default function ApprovalsManager({
  }`}
  aria-hidden
  />
- <span className="font-semibold text-[var(--ink-quiet)]">{d.agent_slug}</span>
- <span aria-hidden>·</span>
+ <span className="font-semibold text-[var(--ink-quiet)]">{agentName(d.agent_slug)}</span>
  <code className="rounded surface-tint-muted px-1.5 py-0.5 font-mono text-xs">{d.azione.tool}</code>
  </li>
  ))}
@@ -284,7 +276,7 @@ export default function ApprovalsManager({
  href={`/agents/${a.slug}/settings`}
  className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
  >
- <SlidersHorizontal size={13} /> {a.name} · {settingsLabel}
+ <SlidersHorizontal size={13} /> {settingsLabel}: {a.name}
  </Link>
  ))}
  </div>
@@ -306,7 +298,6 @@ export default function ApprovalsManager({
  !r.promozioneSuggerita,
  )) && (
  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-brand-400/30 bg-brand-500/10 px-3 py-2">
- <Sparkles size={14} className="text-brand-300" />
  <p className="text-xs text-[var(--ink-quiet)]">{t.promotionSuggested}</p>
  <button
  type="button"
@@ -325,7 +316,7 @@ export default function ApprovalsManager({
  <span className="text-xs text-[var(--ink-faint)]">{t.default}:</span>
  <span className="text-xs text-[var(--ink-quiet)]">{levelLabel(row.livello, t)}</span>
  <span className="text-xs text-[var(--ink-faint)]">
- ·{" "}{fill(t.consecutive, { n: row.approvazioni_consecutive_ok })}
+ {fill(t.consecutive, { n: row.approvazioni_consecutive_ok })}
  </span>
  <span className="ms-auto flex gap-1">
  {LEVELS.map((level) => (
@@ -337,7 +328,7 @@ export default function ApprovalsManager({
  className={`rounded-lg border px-2 py-1 text-xs font-semibold transition-colors ${
  row.livello === level
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-line-fine text-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+ : "border-line-fine text-[var(--ink-faint)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-30"
  }`}
  >
  {level}
@@ -361,7 +352,7 @@ export default function ApprovalsManager({
  className={`rounded-lg border px-2 py-1 text-xs font-semibold transition-colors ${
  row.livello === level
  ? "border-brand-400/60 bg-brand-500/15 text-brand-300"
- : "border-line-fine text-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+ : "border-line-fine text-[var(--ink-faint)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-30"
  }`}
  >
  {level}

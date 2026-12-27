@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { Brain, Check } from "@/components/icons";
+import { Check } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { brainCopy } from "@/lib/i18n/brain";
@@ -62,14 +62,9 @@ export default function BusinessBrainEditor({ projectId }: { projectId: string }
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-24 sm:px-6">
-      <header className="flex items-start gap-3 pt-10 pb-6 sm:pt-14">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/15">
-          <Brain size={20} className="text-brand-400" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{copy.title}</h1>
-          <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{copy.subtitle}</p>
-        </div>
+      <header className="pt-10 pb-6 sm:pt-14">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{copy.title}</h1>
+        <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{copy.subtitle}</p>
       </header>
 
       <p className="mb-5 rounded-xl border border-line surface-raised px-4 py-3 text-sm text-[var(--ink-muted)]">

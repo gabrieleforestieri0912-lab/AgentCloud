@@ -6,6 +6,9 @@ import RunsStatusBadge, { runStatusLabel } from "@/components/RunsStatusBadge";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import { getLocale } from "@/lib/i18n/locale";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { agentDisplayName } from "@/lib/agents/display-name";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
+import { DATE_LOCALES } from "@/lib/i18n/constants";
 import type { AgentRunRow } from "@/types/agents-db";
 import Link from "next/link";
 
@@ -22,6 +25,7 @@ export default async function RunsPage() {
  const dict = await getDictionary(locale);
  const t = dict.agentRuns;
  const client = await createClient();
+ const names = await readAgentNames(user.id);
  const { data } = await client
  .from("agent_runs")
  .select(
@@ -38,7 +42,7 @@ export default async function RunsPage() {
  <RunsLiveRefresher />
  <div className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
  <header className="pt-10 pb-8 sm:pt-14">
- <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{t.title}</h1>
+ <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{dict.dashboardShell.navRuns}</h1>
  <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{t.subtitle}</p>
  </header>
 
@@ -58,7 +62,7 @@ export default async function RunsPage() {
  <div className="min-w-0">
  <div className="flex flex-wrap items-center gap-2">
  <RunsStatusBadge status={run.status} label={runStatusLabel(t, run.status)} />
- <span className="text-sm font-semibold text-[var(--ink)]">{run.agent_slug}</span>
+ <span className="text-sm font-semibold text-[var(--ink)]">{agentDisplayName(run.agent_slug, locale, names)}</span>
  <span className="rounded-full surface-tint-muted px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  {run.trigger === "manual"
  ? t.triggerManual
@@ -81,7 +85,7 @@ export default async function RunsPage() {
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.tokens}:</dt>
  <dd className="text-[var(--ink-quiet)]">
- {run.input_tokens ?? 0} ▲ {run.output_tokens ?? 0} ▼
+ {((run.input_tokens ?? 0) + (run.output_tokens ?? 0)).toLocaleString(DATE_LOCALES[locale])}
  </dd>
  </div>
  <div className="flex gap-1.5">
@@ -96,7 +100,7 @@ export default async function RunsPage() {
  <div className="flex gap-1.5">
  <dt className="text-[var(--ink-faint)]">{t.started}:</dt>
  <dd className="text-[var(--ink-quiet)]">
- {new Date(run.started_at).toLocaleString(locale)}
+ {new Date(run.started_at).toLocaleString(DATE_LOCALES[locale], { dateStyle: "medium", timeStyle: "short" })}
  </dd>
  </div>
  )}
@@ -104,7 +108,7 @@ export default async function RunsPage() {
  </div>
  <Link
  href={`/dashboard/runs/${run.id}`}
- className="o3d-button o3d-button--sm inline-flex shrink-0 justify-center items-center gap-1.5 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-brand-400"
+ className="o3d-button o3d-button--white o3d-button--sm inline-flex shrink-0 justify-center items-center rounded-full px-4 py-2 text-sm font-semibold"
  >
  {t.open}
  </Link>

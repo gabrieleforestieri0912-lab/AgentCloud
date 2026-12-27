@@ -11,7 +11,7 @@ const STYLES: Record<AgentRunStatus, string> = {
  waiting_approval: "bg-amber-500/15 text-amber-300",
  succeeded: "bg-emerald-500/15 text-emerald-300",
  failed: "bg-red-500/15 text-red-300",
- cancelled: "bg-neutral-500/15 text-neutral-400",
+ cancelled: "bg-neutral-500/15 text-[var(--ink-muted)]",
  completed: "bg-emerald-500/10 text-emerald-300/80",
 };
 

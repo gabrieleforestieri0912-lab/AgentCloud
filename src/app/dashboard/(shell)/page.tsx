@@ -8,21 +8,23 @@ import { getSessionUser } from "@/lib/supabase/server";
 import { accountIdentityFromUser } from "@/lib/account-identity";
 import {
  AlertCircle,
- CreditCard,
  Plus,
- Power,
 } from "@/components/icons";
 import DashboardShell from "@/components/DashboardShell";
 import { DashboardVisitorsCard } from "@/components/visitors/SiteVisitors";
 import SetupReminder from "@/components/SetupReminder";
-import DashboardCharts from "@/components/DashboardCharts";
+import ExportReportButton from "@/components/ExportReportButton";
+import AgentUsageCard from "@/components/dashboard/AgentUsageCard";
+import DayBars from "@/components/dashboard/DayBars";
+import PlanLimits from "@/components/dashboard/PlanLimits";
+import WidgetCard from "@/components/dashboard/WidgetCard";
 import UsageSummary from "@/components/dashboard/UsageSummary";
 import type { UsageRow } from "@/lib/dashboard/usage-summary";
-import DashboardExportBar from "@/components/DashboardExportBar";
 import DashboardSkills from "@/components/skills/DashboardSkills";
 import { getInstalledSkillsSummary } from "@/lib/skills/metrics";
 import { getLocalizedSkillInfo } from "@/lib/i18n/skillCatalog";
 import { getSkillsDictionary } from "@/lib/i18n/skills";
+import { agentDisplayName } from "@/lib/agents/display-name";
 import { AGENTS, localizeAgent } from "@/lib/agents";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -32,7 +34,7 @@ import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { DATE_LOCALES } from "@/lib/i18n/constants";
 import GeneratedFilesPanel from "@/components/GeneratedFilesPanel";
 import InstalledAgentRow from "@/components/dashboard/InstalledAgentRow";
-import DashboardOutcomes, { type FixRow, type UpcomingRun } from "@/components/DashboardOutcomes";
+import { FixesCard, SavedTimeCard, UpcomingCard, type FixRow, type UpcomingRun } from "@/components/DashboardOutcomes";
 import { dashboardOutcomesCopy } from "@/lib/i18n/dashboard-outcomes";
 import {
  buildFixList,
@@ -42,38 +44,31 @@ import {
 import DashboardSections, {
  type DashboardCustomizeLabels,
 } from "@/components/DashboardSections";
-import { getTokenPoolsForUser, type TokenPool } from "@/lib/billing/token-pool";
-import { planByTier, tierFromPlanId } from "@/lib/billing/plan-change";
-import { formatTokens } from "@/lib/format-tokens";
+import { readUsageLimits } from "@/lib/billing/read-usage-limits";
+import { costsCopy } from "@/lib/i18n/costs";
+import { dashboardWidgetsCopy } from "@/lib/i18n/dashboard-widgets";
+import { visitorsCopy } from "@/lib/i18n/visitors";
+import { usageMeterCopy } from "@/lib/i18n/usage-meter";
+import { fetchAllRows } from "@/lib/supabase/fetch-all";
 import { readPreferences } from "@/lib/user-preferences";
 import {
  parseDashboardLayout,
- type DashboardSectionId,
+ type DashboardWidgetId,
 } from "@/lib/dashboard-sections";
 import type { ReactNode } from "react";
-
-/**
- * Nome leggibile del piano di un pool ("Basic", "Pro", "Max").
- * Il pool sa solo il plan_id grezzo ("shopify-growth"): il nome vero viene
- * dai piani della pagina prezzi (lib/plans.ts).
- */
-function poolPlanLabel(pool: Pick<TokenPool, "planId" | "vertical">): string {
- if (!pool.planId) return "—";
- const tier = tierFromPlanId(pool.planId);
- return tier ? planByTier(tier).name : pool.planId;
-}
 
 type InstalledAgent = {
  slug: string;
  status: string;
  runs: number;
- tokens: number;
+ credits: number;
  lastRun: string | null;
  agent: (typeof AGENTS)[number] | null;
  runtimeName?: string;
  config?: Record<string, unknown>;
 };
 
+type RunRow = OutcomeRun & UsageRow & { crediti_usati: number | null };
 
 // Timestamp ISO di `days` giorni fa. La lettura dell'orologio vive qui, fuori
 // dal render del server component: `Date.now()` in un componente è impuro
@@ -83,9 +78,7 @@ function isoDaysAgo(days: number): string {
 }
 
 // Dashboard: server component che legge i dati reali dell'utente (agenti
-// installati, run e token del mese) con Supabase service-role e li mostra in
-// card e grafici. Gli admin via codice (false) vedono la pagina ma senza
-// letture/scritture sul DB.
+// installati, esecuzioni e crediti) e prepara un nodo per ogni riquadro.
 function timeAgo(iso: string | null, dict: ReturnType<typeof getDictionary>): string {
  if (!iso) return "—";
  const diff = Date.now() - new Date(iso).getTime();
@@ -107,14 +100,10 @@ export default async function DashboardPage({
  const dict = getDictionary(locale);
 
  // Sessione Supabase: l'utente viene risolto lato server dai cookie.
- // L'admin via codice (hasPlatformAccess) ora si comporta come utente reale
- // con identità condivisa __tenant__, così dashboard, grafici e usage sono
- // testabili senza differenze.
  const user = await getSessionUser();
- const effectiveUserId = user?.id ?? null;
- const userId = effectiveUserId;
+ const userId = user?.id ?? null;
 
- // ── Dati reali (service-role, lato server) — anche per il mock admin
+ // ── Dati reali (service-role, lato server)
  const db = createAdminClient();
 
  // Le letture indipendenti partono tutte subito e in parallelo: prima
@@ -134,22 +123,10 @@ export default async function DashboardPage({
  db.from("profiles").select("onboarding_completed_at").eq("id", userId).maybeSingle(),
  ).then((r) => r.data as { onboarding_completed_at?: string | null } | null, () => null)
  : Promise.resolve(null);
- const tokenPoolsPromise = userId
- ? getTokenPoolsForUser(userId).catch(() => [] as Awaited<ReturnType<typeof getTokenPoolsForUser>>)
- : Promise.resolve([] as Awaited<ReturnType<typeof getTokenPoolsForUser>>);
+ const limitsPromise = user ? readUsageLimits(user).catch(() => null) : Promise.resolve(null);
  const preferencesPromise: Promise<Record<string, unknown>> = user?.id
  ? readPreferences(user.id).catch(() => ({}))
  : Promise.resolve({});
- const chartRunsPromise =
- db && userId
- ? Promise.resolve(
- db
- .from("agent_runs")
- .select("started_at, input_tokens, output_tokens")
- .eq("user_id", userId)
- .gte("started_at", isoDaysAgo(7)),
- ).then((r) => r.data ?? [], () => [])
- : Promise.resolve([]);
  // Carrelli recuperati (Assistente Marketing): i numeri del mese, letti
  // subito; la verifica degli ordini su Shopify gira dopo la risposta e
  // aggiorna il conteggio per la visita successiva.
@@ -203,88 +180,67 @@ export default async function DashboardPage({
  outcomesPromise?.catch(() => {});
  const agentNames = await agentNamesPromise;
  let installed: InstalledAgent[] = [];
- let agentUsage: Array<{ slug: string; name: string; runs: number; tokens: number }> = [];
- let totalRuns = 0;
- let totalTokens = 0;
  let dbAvailable = false;
  // Run del mese per la sezione Risultati (tempo risparmiato, azioni).
- let monthRuns: Array<OutcomeRun & UsageRow> = [];
+ let monthRuns: RunRow[] = [];
+ // Dal primo del mese o da 7 giorni fa, se viene prima: serve ai grafici.
+ let recentRuns: RunRow[] = [];
+ const usageBySlug = new Map<string, { runs: number; credits: number; lastRun: string | null }>();
 
  if (db && userId) {
  dbAvailable = true;
  const now = new Date();
- const periodStart = new Date(
- Date.UTC(now.getFullYear(), now.getMonth(), 1),
- ).toISOString();
+ const periodStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+ const weekStart = `${isoDaysAgo(6).slice(0, 10)}T00:00:00.000Z`;
 
- const [{ data: userAgents }, { data: runs }] = await Promise.all([
+ const [{ data: userAgents }, runs] = await Promise.all([
  db
  .from("user_agents")
- // Solo le colonne usate dal rendering: `select("*")` porterebbe in
- // memoria (e quindi in CPU di serializzazione) campi grossi come
- // `config` JSON per certificarsi di non usarli.
  .select("agent_slug, status, activated_at, config")
  .eq("user_id", userId)
  .order("activated_at", { ascending: false }),
+ fetchAllRows<RunRow>((from, to) =>
  db
  .from("agent_runs")
- .select("id, agent_slug, status, trigger, tool_calls, input_tokens, output_tokens, started_at, finished_at")
+ .select("id, agent_slug, status, trigger, tool_calls, input_tokens, output_tokens, crediti_usati, started_at, finished_at")
  .eq("user_id", userId)
- .gte("started_at", periodStart)
- // Tetto difensivo: l'aggregazione mensile non serve da 5.000 righe.
- .limit(5000),
+ .gte("started_at", weekStart < periodStart ? weekStart : periodStart)
+ .order("started_at", { ascending: false })
+ .order("id")
+ .range(from, to),
+ ),
  ]);
 
- monthRuns = (runs ?? []) as Array<OutcomeRun & UsageRow>;
- const runsByAgent = new Map<
- string,
- { runs: number; tokens: number; lastRun: string | null }
- >();
- for (const run of runs ?? []) {
- const bucket = runsByAgent.get(run.agent_slug) ?? {
- runs: 0,
- tokens: 0,
- lastRun: null,
- };
+ recentRuns = runs;
+ monthRuns = runs.filter((run) => new Date(run.started_at) >= new Date(periodStart));
+ // Le esecuzioni arrivano dalla più recente: la prima è l'ultima dell'agente.
+ for (const run of monthRuns) {
+ const slug = !run.agent_slug || run.agent_slug === "demo" ? "assistant" : run.agent_slug;
+ const bucket = usageBySlug.get(slug) ?? { runs: 0, credits: 0, lastRun: run.started_at };
  bucket.runs += 1;
- bucket.tokens += (run.input_tokens || 0) + (run.output_tokens || 0);
- if (run.started_at && (!bucket.lastRun || run.started_at > bucket.lastRun)) {
- bucket.lastRun = run.started_at;
- }
- runsByAgent.set(run.agent_slug, bucket);
- totalRuns += 1;
- totalTokens += (run.input_tokens || 0) + (run.output_tokens || 0);
+ bucket.credits += run.crediti_usati ?? 0;
+ usageBySlug.set(slug, bucket);
  }
 
  installed = (userAgents ?? []).map((ua) => {
  const catalog = AGENTS.find((a) => a.slug === ua.agent_slug);
  const runtime = getAgentRuntimeConfig(ua.agent_slug);
- const stats = runsByAgent.get(ua.agent_slug) ?? {
+ const stats = usageBySlug.get(ua.agent_slug) ?? {
  runs: 0,
- tokens: 0,
+ credits: 0,
  lastRun: null,
  };
  return {
  slug: ua.agent_slug,
  status: ua.status ?? "inactive",
  runs: stats.runs,
- tokens: stats.tokens,
+ credits: stats.credits,
  lastRun: stats.lastRun,
  agent: catalog ? localizeAgent(catalog, locale, agentNames) : null,
  runtimeName: runtime?.name,
  config: (ua.config ?? {}) as Record<string, unknown>,
  };
  });
-
- // Agent usage data for pie chart
- agentUsage = installed
- .filter((a) => a.runs > 0)
- .map((a) => ({
- slug: a.slug,
- name: a.agent?.shortName ?? a.slug,
- runs: a.runs,
- tokens: a.tokens,
- }));
  }
 
  // Competenze installate con le metriche di attivazione (stato vuoto se le
@@ -305,13 +261,8 @@ export default async function DashboardPage({
  }
  }
 
- const fullName = false
- ? "Admin"
- : typeof user?.user_metadata?.full_name === "string"
- ? user.user_metadata.full_name
- : ""; const firstName = false
- ? "Admin"
- : fullName.split(" ")[0] || (user?.email ?? "").split("@")[0];
+ const fullName = typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "";
+ const firstName = fullName.split(" ")[0] || (user?.email ?? "").split("@")[0];
  const greeting = firstName
  ? t(dict.dashboard.welcomeBack, { name: firstName })
  : dict.dashboard.welcomeBackGeneric;
@@ -327,6 +278,8 @@ export default async function DashboardPage({
  const outcomesCopy = dashboardOutcomesCopy(locale);
  const outcomes = computeOutcomes(monthRuns);
  const cartStats = await cartStatsPromise;
+ const dateLocale = DATE_LOCALES[locale];
+ const agentShortName = (slug: string) => agentDisplayName(slug, locale, agentNames);
  let upcoming: UpcomingRun[] = [];
  let fixes: FixRow[] = [];
  if (outcomesPromise) {
@@ -339,11 +292,6 @@ export default async function DashboardPage({
  next_run_at: string | null;
  consecutive_failures: number | null;
  }>;
- const agentShortName = (slug: string) => {
- const catalog = AGENTS.find((a) => a.slug === slug);
- return catalog ? localizeAgent(catalog, locale, agentNames).shortName : slug;
- };
- const dateLocale = DATE_LOCALES[locale];
  const todayKey = new Date().toDateString();
  upcoming = scheduleRows
  .filter((r) => r.status === "active" && r.next_run_at)
@@ -416,276 +364,150 @@ export default async function DashboardPage({
  });
  }
 
- // Pool di token: il budget dei piani attivi (uno per abbonamento). È il
- // numero che l'utente deve poter leggere per capire quanto ha ancora.
- const tokenPools = await tokenPoolsPromise;
-
- // Layout personalizzato delle sezioni: la preferenza (se esiste) elenca le
- // sezioni visibili nell'ordine scelto; senza preferenza vale il default.
+ // Layout personalizzato dei riquadri: ordine, visibilità e larghezza.
  const savedPreferences = await preferencesPromise;
  const savedLayout =
  typeof savedPreferences.agentcloud_dashboard_sections === "string"
  ? savedPreferences.agentcloud_dashboard_sections
  : null;
 
- // ── Grafici: bucket giornalieri degli ultimi 7 giorni ─────────
- // Costruisce i bucket giornalieri (7 giorni) a partire dalle run del mese
- // (se il DB è disponibile), con una leggera aggregazione in memoria; se non
- // ci sono run il grafico mostra lo stato vuoto.
- let dailyBuckets: Array<{ label: string; date: string; runs: number; tokens: number }> = [];
- if (dbAvailable) {
- // Verrà popolato dopo il fetch delle run qui sopra; segnaposto così
- // TypeScript conosce la forma. I dailyBuckets reali sono calcolati sotto
- // con una seconda query sugli ultimi 7 giorni esatti.
- }
-
- // Fetch delle run degli ultimi 7 giorni per i grafici (indipendente dalle
- // statistiche mensili)
- let chartRuns: Array<{ started_at: string | null; input_tokens: number | null; output_tokens: number | null }> = [];
- chartRuns = (await chartRunsPromise) as typeof chartRuns;
-
- // 2024-01-07 è una domenica: si formattano i 7 giorni in ordine Dom→Sab nella
- // lingua attiva, invece di tenere due sole liste (italiano/inglese).
- const dayLabels = Array.from({ length: 7 }, (_, i) =>
- new Date(Date.UTC(2024, 0, 7 + i)).toLocaleDateString(DATE_LOCALES[locale], {
- weekday: "short",
- timeZone: "UTC",
- }),
- );
-
- // Costruisce la mappa YYYY-MM-DD -> {runs, tokens}
- const byDay = new Map<string, { runs: number; tokens: number }>();
- for (const r of chartRuns) {
- if (!r.started_at) continue;
- const key = new Date(r.started_at).toISOString().slice(0, 10);
- const cur = byDay.get(key) ?? { runs: 0, tokens: 0 };
- cur.runs += 1;
- cur.tokens += (r.input_tokens || 0) + (r.output_tokens || 0);
- byDay.set(key, cur);
- }
- dailyBuckets = Array.from({ length: 7 }, (_, i) => {
- const d = new Date();
- d.setHours(0, 0, 0, 0);
- d.setDate(d.getDate() - (6 - i));
- const key = d.toISOString().slice(0, 10);
- const agg = byDay.get(key) ?? { runs: 0, tokens: 0 };
+ // ── Ultimi 7 giorni, uno per barra (giorni UTC come nelle query) ──
+ const dailyBuckets = Array.from({ length: 7 }, (_, i) => {
+ const date = isoDaysAgo(6 - i).slice(0, 10);
  return {
- date: key,
- label: dayLabels[d.getDay()],
- runs: agg.runs,
- tokens: agg.tokens,
+ date,
+ label: new Date(`${date}T00:00:00Z`).toLocaleDateString(dateLocale, { weekday: "short", timeZone: "UTC" }),
+ runs: 0,
+ tokens: 0,
+ credits: 0,
  };
  });
-
- // ── Costi stimati da pool token reali (NON hardcoded) ───────────────────
- // Calcola i costi totali dai token pool attivi dell'utente.
- // Ogni pool ha: ratio = used/tokenLimit, e noi stimiamo il costo basandoci
- // sul tasso di sovrapprezzo ( OVERAGE_RATE_PER_1000_TOKENS ) applicato
- // al consumo eccedente il limite mensile.
- let estimatedCostCents = 0;
- let overageCents = 0;
- if (tokenPools.length > 0) {
- const OVERAGE_RATE_PER_1000_TOKENS = 30; // €0,30 per 1.000 token (cents) - from lib/billing/pricing
- const OVERAGE_HARD_CAP_MULTIPLIER = 2;
- let totalUsed = 0;
- let totalLimit = 0;
- tokenPools.forEach((pool) => {
- totalUsed += pool.used;
- totalLimit += pool.tokenLimit;
- });
- const exceeded = Math.max(0, totalUsed - totalLimit);
- overageCents = Math.round((exceeded / 1000) * OVERAGE_RATE_PER_1000_TOKENS);
- // Costo stimato: token usati totali al tasso base (o si può usare un tasso medio)
- // Qui usiamo un placeholder: il costo reale proviene dal billing/token pool
- estimatedCostCents = totalUsed > 0 ? Math.round(totalUsed * 0.01) : 0; // placeholder: €0.01 per token
+ for (const run of recentRuns) {
+ const day = dailyBuckets.find((d) => d.date === new Date(run.started_at).toISOString().slice(0, 10));
+ if (!day) continue;
+ day.runs += 1;
+ day.tokens += (run.input_tokens ?? 0) + (run.output_tokens ?? 0);
+ day.credits += run.crediti_usati ?? 0;
  }
 
- // ── Sezioni personalizzabili ─────────────────────────────────────────
- const sectionNodes: Partial<Record<DashboardSectionId, ReactNode>> = {};
+ // ── Riquadri personalizzabili ─────────────────────────────────────────
+ const widgets = dashboardWidgetsCopy(locale);
+ const costs = costsCopy(locale);
+ const wholeNumber = new Intl.NumberFormat(dateLocale, { maximumFractionDigits: 0 });
+ const creditsLabel = (credits: number) => `${costs.credits}: ${wholeNumber.format(credits)}`;
+ const limits = await limitsPromise;
 
- // Budget token: ha senso solo se l'utente ha almeno un pool attivo.
- if (tokenPools.length > 0) {
- sectionNodes.budget = (
- <section>
- <h2 className="mb-3 text-xs font-bold text-[var(--ink-faint)]">
- {dict.dashboard.budgetTitle}
- </h2>
- <div className="grid gap-4 md:grid-cols-2">
- {tokenPools.map((pool) => {
- const pct = Math.min(100, Math.round(pool.ratio * 100));
- const tone =
- pool.ratio >= 1
- ? "bg-red-400"
- : pool.ratio >= 0.8
- ? "bg-amber-400"
- : "bg-brand-400";
- return (
- <div
- key={pool.poolId}
- className="rounded-2xl border border-line-hair surface-tint-faint backdrop-blur-xl p-5 shadow-xl shadow-black/20 transition-colors duration-300 hover:border-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/10"
- >
- <div className="mb-3 flex items-start justify-between gap-3">
- <div className="min-w-0">
- <p className="truncate text-sm font-bold text-[var(--ink)]">
- {poolPlanLabel(pool)}
- </p>
- <p className="truncate text-xs text-[var(--ink-faint)]">
- {pool.agents
- .map(
- (slug) =>
- AGENTS.find((a) => a.slug === slug)?.name ?? slug,
- )
- .join(" · ")}
- </p>
- </div>
- <p className="shrink-0 text-sm font-bold text-[var(--ink)]">
- {formatTokens(pool.used)}{" "}
- <span className="text-[var(--ink-faint)]">
- / {formatTokens(pool.tokenLimit)}
- </span>
- </p>
- </div>
- <div className="h-1.5 w-full overflow-hidden rounded-full surface-tint-soft">
- <div
- className={`h-full rounded-full ${tone}`}
- style={{ width: `${pct}%` }}
- />
- </div>
- <p className="mt-2 text-[11px] text-[var(--ink-faint)]">
- {pool.ratio >= 1
- ? dict.dashboard.budgetExhausted
- : t(dict.dashboard.budgetRenews, {
- date: pool.periodEnd
- ? new Date(pool.periodEnd).toLocaleDateString(
- DATE_LOCALES[locale],
- { day: "numeric", month: "short" },
- )
- : "—",
- })}
- </p>
- </div>
- );
- })}
- </div>
- </section>
- );
- }
-
- sectionNodes.stats = (
- <DashboardOutcomes
+ const nodes: Partial<Record<DashboardWidgetId, ReactNode>> = {
+ saved: (
+ <SavedTimeCard
  copy={outcomesCopy}
  outcomes={outcomes}
  carts={cartStats && cartStats.sent > 0 ? cartStats : null}
- upcoming={upcoming}
- fixes={fixes}
  daily={dailyBuckets}
  dailyLabel={dict.dashboardCharts.runsLast7}
- numberLocale={DATE_LOCALES[locale]}
+ numberLocale={dateLocale}
+ />
+ ),
+ todo: <FixesCard copy={outcomesCopy} fixes={fixes} />,
+ next: <UpcomingCard copy={outcomesCopy} upcoming={upcoming} />,
+ visitors: <DashboardVisitorsCard />,
+ files: <GeneratedFilesPanel />,
+ skills: (
+ <DashboardSkills
+ summary={skillsSummary}
+ dict={skillsDict}
+ agentNames={Object.fromEntries(skillsSummary.installed.map((s) => [s.agentSlug, agentShortName(s.agentSlug)]))}
+ />
+ ),
+ };
+
+ if (limits) nodes.credits = <PlanLimits limits={limits.limits} month={limits.month} details />;
+
+ // Consumi e tempi: solo con attività reale, non quattro riquadri a zero.
+ if (dailyBuckets.some((d) => d.credits > 0)) {
+ nodes.activity = (
+ <WidgetCard title={widgets.activity}>
+ <DayBars
+ days={dailyBuckets.map((d) => ({ date: d.date, label: d.label, value: Math.round(d.credits) }))}
+ numberLocale={dateLocale}
+ color="var(--color-brand-500)"
+ className="min-h-48 flex-1"
+ />
+ </WidgetCard>
+ );
+ }
+ if (monthRuns.length > 0) {
+ const usage = [...usageBySlug.entries()].sort((a, b) => b[1].credits - a[1].credits).slice(0, 6);
+ const top = Math.max(1, usage[0][1].credits);
+ nodes.byAgent = (
+ <AgentUsageCard
+ title={widgets.byAgent}
+ details={usageMeterCopy(locale).usage}
+ rows={usage.map(([slug, u]) => ({
+ slug,
+ name: agentShortName(slug),
+ credits: creditsLabel(u.credits),
+ runs: t(dict.dashboard.runs, { count: wholeNumber.format(u.runs) }),
+ share: u.credits / top,
+ }))}
  />
  );
-
- // Competenze installate: stato, ultimo uso, attivazioni, successo
- sectionNodes.skills = (
- <DashboardSkills summary={skillsSummary} dict={skillsDict} />
- );
-
- // Grafici e costi: solo con attività reale. Un account nuovo vedeva
- // quattro contatori a zero, due grafici vuoti e un export di niente.
- if (totalRuns > 0) sectionNodes.charts = (
- <div>
- <div className="mb-4">
- <UsageSummary runs={monthRuns} locale={locale} />
- </div>
- <DashboardCharts
- daily={dailyBuckets}
- totalTokens={totalTokens}
- totalRuns={totalRuns}
- estimatedCostCents={estimatedCostCents}
- overageCents={overageCents}
+ nodes.times = (
+ <UsageSummary
+ runs={monthRuns}
  locale={locale}
- agentUsage={agentUsage}
+ action={
+ <ExportReportButton
+ type="dashboard"
+ agentSlug="all"
+ stats={{
+ agentName: "AgentCloud",
+ totalRuns: monthRuns.length,
+ totalTokens: monthRuns.reduce((sum, run) => sum + (run.input_tokens ?? 0) + (run.output_tokens ?? 0), 0),
+ daily: dailyBuckets,
+ }}
  />
- <div className="mt-4">
- <DashboardExportBar
- agentName={installed[0]?.slug || "AgentCloud"}
- agentSlug={installed[0]?.slug || "agent"}
- totalRuns={totalRuns}
- totalTokens={totalTokens}
- estimatedCostCents={estimatedCostCents}
- daily={dailyBuckets}
+ }
  />
- </div>
- </div>
  );
+ }
 
- sectionNodes.agents = (
- <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
- <div className="@container min-w-0 rounded-lg border border-line-hair surface-glass-60 backdrop-blur-xl shadow-sm">
- <div className="border-b border-line-hair p-5">
- <h2 className="text-xl font-bold text-[var(--ink)]">
- {dict.dashboard.installedAgents}
- </h2>
- </div>
-
+ nodes.agents = (
+ <WidgetCard title={dict.dashboard.installedAgents}>
  {installed.length === 0 ? (
- <div className="p-10 text-center">
- {dbAvailable ? (
- <>
- <p className="text-base font-bold text-[var(--ink)]">
- {dict.dashboard.noAgentsTitle}
+ <div className="max-w-prose">
+ <p className="font-semibold">
+ {dbAvailable ? dict.dashboard.noAgentsTitle : dict.dashboard.dashboardUnavailable}
  </p>
- <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ink-muted)]">
- {dict.dashboard.noAgentsSubtitle}
+ <p className="mt-1 text-sm text-[var(--ink-muted)]">
+ {dbAvailable ? dict.dashboard.noAgentsSubtitle : dict.dashboard.dashboardUnavailableDesc}
  </p>
+ {dbAvailable && (
  <Link
  href="/agents"
- className="o3d-button mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:bg-brand-400"
+ className="o3d-button o3d-button--white mt-4 inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-bold"
  >
- <Plus size={16} />
  {dict.dashboard.browseAgents}
  </Link>
- </>
- ) : (
- <>
- <p className="text-base font-bold text-[var(--ink)]">
- {dict.dashboard.dashboardUnavailable}
- </p>
- <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ink-muted)]">
- {dict.dashboard.dashboardUnavailableDesc}
- </p>
- </>
  )}
  </div>
  ) : (
- <div className="divide-y divide-line-hair max-md:space-y-3 max-md:divide-none max-md:p-3">
- {installed.map(
- ({ agent, slug, status, runs, tokens, lastRun, runtimeName, config }) => {
- const displayName =
- agent?.shortName ?? runtimeName ?? slug;
- const category = agent?.category ?? "Agent";
- const accent = agent?.accent ?? "chip";
+ <div className="-my-4 divide-y divide-[var(--line)]">
+ {installed.map(({ agent, slug, status, runs, credits, lastRun, runtimeName, config }) => {
  const active = status === "active";
- const cancelsAtPeriodEnd =
- (config as Record<string, unknown> | undefined)
- ?.cancelAtPeriodEnd === true;
+ const cancelsAtPeriodEnd = config?.cancelAtPeriodEnd === true;
  return (
  <InstalledAgentRow
  key={slug}
  slug={slug}
- name={displayName}
- category={category}
- accent={accent}
+ name={agent?.shortName ?? runtimeName ?? slug}
+ category={agent?.category ?? "Agent"}
+ accent={agent?.accent ?? "chip"}
  icon={agent ? { icon: agent.icon, brand: agent.brand } : null}
  tone={cancelsAtPeriodEnd ? "cancelling" : active ? "active" : "other"}
- statusLabel={
- cancelsAtPeriodEnd
- ? dict.dashboard.cancelsAtPeriodEnd
- : active
- ? dict.dashboard.active
- : status
- }
- runsLabel={t(dict.dashboard.runs, { count: runs })}
- tokensLabel={t(dict.dashboard.tokens, { count: formatTokens(tokens) })}
+ statusLabel={cancelsAtPeriodEnd ? dict.dashboard.cancelsAtPeriodEnd : active ? dict.dashboard.active : status}
+ runsLabel={t(dict.dashboard.runs, { count: wholeNumber.format(runs) })}
+ creditsLabel={creditsLabel(credits)}
  lastRunLabel={timeAgo(lastRun, dict)}
  labels={{
  openInChat: dict.dashboard.openInChat,
@@ -694,104 +516,39 @@ export default async function DashboardPage({
  }}
  />
  );
- },
- )}
+ })}
  </div>
  )}
- </div>
-
- <aside className="space-y-6">
- <GeneratedFilesPanel />
-
- {installed.length > 0 && (
- <div className="rounded-lg border border-line-hair surface-raised p-5 shadow-sm">
- <h2 className="text-xl font-bold text-[var(--ink)]">
- {dict.dashboard.monthlyUsage}
- </h2>
- <div className="mt-4 space-y-4">
- {(() => {
- const maxTokens = Math.max(1, ...installed.map((a) => a.tokens));
- return installed.map(({ agent, slug, tokens, runs, runtimeName }) => {
- const displayName = agent?.shortName ?? runtimeName ?? slug;
- const pct = Math.min(100, (tokens / maxTokens) * 100);
- return (
- <div key={slug}>
- <div className="mb-1.5 flex items-center justify-between text-sm">
- <span className="font-semibold text-[var(--ink-quiet)]">{displayName}</span>
- <span className="text-[var(--ink-faint)]">{formatTokens(tokens)} tok · {runs} run</span>
- </div>
- <div className="h-2 overflow-hidden rounded-full surface-sunken">
- <div className="h-full rounded-full bg-brand-500" style={{ width: `${pct}%` }} />
- </div>
- </div>
- );
- });
- })()}
- </div>
- </div>
- )}
-
- <div className="rounded-lg border border-line-hair surface-raised p-5 text-[var(--ink)] shadow-sm">
- <Power size={20} className="mb-4 text-brand-500" />
- <h2 className="text-xl font-bold">{dict.dashboard.controlCenter}</h2>
- <p className="mt-2 text-sm leading-6 text-[var(--ink-muted)]">
- {dict.dashboard.controlCenterDesc}
- </p>
-
- <p className="mt-3 text-sm leading-6 text-[var(--ink-muted)]">
- {dict.dashboard.gettingStartedIntro}
- </p>
-
- <div className="mt-5 space-y-3 border-t border-line-hair pt-5">
- <p className="text-xs font-bold text-[var(--ink-faint)]">
- {dict.dashboard.gettingStarted}
- </p>
- {/* L'ultimo passo ("guarda la dashboard") portava qui stessi. */}
- {dict.dashboard.gettingStartedSteps.slice(0, 3).map((label, i) => (
- <Link
- key={label}
- href={i === 2 ? "/dashboard/connections" : "/agents"}
- className="flex items-center gap-3 rounded-lg surface-tint px-3.5 py-3 text-sm transition-colors hover:surface-tint-soft-hover"
- >
- <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-xs font-bold text-brand-600">
- {i + 1}
- </span>
- <span className="text-[var(--ink-quiet)]">{label}</span>
- </Link>
- ))}
- </div>
-
- <Link
- href="/api/billing/portal"
- className="o3d-button o3d-button--white mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold"
- >
- <CreditCard size={15} />
- {dict.dashboard.manageSubscription}
- </Link>
- </div>
- </aside>
- </div>
+ </WidgetCard>
  );
 
- // Testi del pannello di personalizzazione (etichette in lingua attiva).
- const sectionLabels: DashboardCustomizeLabels = {
+ const customizeLabels: DashboardCustomizeLabels = {
  open: dict.dashboard.customizeOpen,
  title: dict.dashboard.customizeTitle,
- hint: dict.dashboard.customizeHint,
+ hint: widgets.hint,
  done: dict.dashboard.customizeDone,
  cancel: dict.dashboard.customizeCancel,
  restore: dict.dashboard.customizeRestore,
- hiddenTag: dict.dashboard.customizeHiddenTag,
  moveUp: dict.dashboard.customizeMoveUp,
  moveDown: dict.dashboard.customizeMoveDown,
  hide: dict.dashboard.customizeHide,
  show: dict.dashboard.customizeShow,
- sectionTitles: {
- budget: dict.dashboard.sectionBudget,
- stats: outcomesCopy.sectionLabel,
- skills: dict.dashboard.sectionSkills,
- charts: dict.dashboard.sectionCharts,
- agents: dict.dashboard.sectionAgents,
+ wide: widgets.wide,
+ narrow: widgets.narrow,
+ hidden: widgets.hidden,
+ saveError: widgets.saveError,
+ widgets: {
+ saved: widgets.saved,
+ todo: outcomesCopy.fixTitle,
+ next: outcomesCopy.nextTitle,
+ visitors: visitorsCopy(locale).title,
+ credits: widgets.credits,
+ activity: widgets.activity,
+ agents: dict.dashboard.installedAgents,
+ byAgent: widgets.byAgent,
+ files: widgets.files,
+ skills: skillsDict.dashboardTitle,
+ times: costs.summaryTitle,
  },
  };
 
@@ -800,45 +557,27 @@ export default async function DashboardPage({
  <section className="px-4 pb-16 pt-2 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-[var(--container-page)] 3xl:max-w-[var(--container-wide)]">
  <SetupReminder show={showSetupReminder} />
- <div className="mb-6 mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
- <div>
- <h1 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
- {greeting}
- </h1>
- <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--ink-muted)]">
- {dict.dashboard.tagline}
- </p>
- </div>
-
- <div className="flex flex-wrap gap-3">
- <Link
- href="/agents"
- className="o3d-button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-fixed-white hover:bg-brand-400"
- >
- <Plus size={16} />
- {dict.dashboard.installAgent}
- </Link>
- </div>
- </div>
-
  {billing === "error" && (
- <div className="mb-8 flex items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-300">
+ <div role="alert" className="mt-6 flex items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-300">
  <AlertCircle size={16} className="shrink-0" />
  {dict.dashboard.billingError}
  </div>
  )}
 
- {/* Visitatori dei siti pubblicati: globo e numeri della settimana. */}
- <div className="mb-8">
- <DashboardVisitorsCard />
- </div>
-
- {/* Sezioni personalizzabili in ordine e visibilità: il server crea
- i nodi, il client decide il layout (preferenza salvata). */}
  <DashboardSections
+ heading={<h1 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">{greeting}</h1>}
+ action={
+ <Link
+ href="/agents"
+ className="o3d-button o3d-button--sm inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-fixed-white hover:bg-brand-400"
+ >
+ <Plus size={15} aria-hidden />
+ {dict.dashboard.installAgent}
+ </Link>
+ }
  layout={parseDashboardLayout(savedLayout)}
- labels={sectionLabels}
- nodes={sectionNodes}
+ labels={customizeLabels}
+ nodes={nodes}
  />
  </div>
  </section>

@@ -29,7 +29,6 @@ type DashboardStats = {
   agentName: string;
   totalRuns: number;
   totalTokens: number;
-  estimatedCostCents: number;
   daily: Array<{ date: string; runs: number; tokens: number }>;
 };
 
@@ -185,7 +184,7 @@ export function generateDashboardReport(
 
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
-  doc.text(`Agente: ${stats.agentName}`, 20, 32);
+  doc.text(stats.agentName, 20, 32);
 
   doc.setFontSize(8);
   doc.setTextColor(180, 180, 180);
@@ -195,7 +194,6 @@ export function generateDashboardReport(
 
   // --- KPI Cards ---
   let y = 50;
-  const costEuro = (stats.estimatedCostCents / 100).toFixed(2);
 
   doc.setTextColor(0, 0, 0);
   doc.setFontSize(12);
@@ -207,10 +205,9 @@ export function generateDashboardReport(
   const kpis = [
     { label: "Esecuzioni", value: stats.totalRuns.toLocaleString(locale) },
     { label: "Token", value: stats.totalTokens.toLocaleString(locale) },
-    { label: "Costo stimato", value: `€${costEuro}` },
   ];
 
-  const boxWidth = (pageWidth - 60) / 3;
+  const boxWidth = (pageWidth - 50) / 2;
   kpis.forEach((kpi, i) => {
     const x = 20 + i * (boxWidth + 10);
     doc.setFillColor(245, 245, 245);
@@ -237,12 +234,11 @@ export function generateDashboardReport(
     d.date,
     d.runs.toLocaleString(locale),
     d.tokens.toLocaleString(locale),
-    ((d.tokens * 0.000003).toFixed(4)), // costo stimato per token
   ]);
 
   doc.autoTable({
     startY: y,
-    head: [["Data", "Esecuzioni", "Token", "Costo (€)"]],
+    head: [["Data", "Esecuzioni", "Token"]],
     body: dailyData,
     theme: "striped",
     headStyles: {

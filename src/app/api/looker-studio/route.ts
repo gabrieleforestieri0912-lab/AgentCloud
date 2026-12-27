@@ -70,15 +70,17 @@ export async function GET(request: Request) {
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
   const runs: UsageRun[] = [];
   for (let page = 0; page < MAX_PAGES; page++) {
-    const { data, error } = await db
+    let query = db
       .from("agent_runs")
       .select("started_at, input_tokens, output_tokens")
       .eq("user_id", user.id)
-      .eq("agent_slug", agentSlug)
       .gte("started_at", since)
       .order("started_at", { ascending: true })
       .order("id", { ascending: true })
       .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
+    // "all": il report di tutto l'account, dal riquadro della dashboard.
+    if (agentSlug !== "all") query = query.eq("agent_slug", agentSlug);
+    const { data, error } = await query;
     if (error) {
       console.error("[looker-studio] usage query failed:", error.message);
       return NextResponse.json({ error: "Usage data not available" }, { status: 503 });
@@ -88,7 +90,7 @@ export async function GET(request: Request) {
   }
 
   const agent = getAgentBySlug(agentSlug);
-  const agentName = agent?.name || agentSlug;
+  const agentName = agentSlug === "all" ? "AgentCloud" : agent?.name || agentSlug;
 
   // Nessuna run nel periodo: il report esce vuoto. Mai numeri di esempio in
   // un'esportazione che l'utente legge come dati reali.

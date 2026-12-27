@@ -150,7 +150,7 @@ export default async function ConnectionsPage({
                 className="o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center rounded-full px-3 py-1.5 font-semibold"
               >
                 {copy.jumpMcp}
-                {servers.length > 0 ? ` · ${servers.length}` : ""}
+                {servers.length > 0 ? ` (${servers.length})` : ""}
               </a>
               <a
                 href="#vps"

@@ -12,6 +12,8 @@ import { CreditCard, Calendar, CheckCircle2, XCircle, Clock, Receipt, ExternalLi
 import { billingManageCopy, isBillingNotice } from "@/lib/i18n/billing-manage";
 import { t } from "@/lib/i18n/interpolate";
 import { currentPlan, subscriptionState, type UserAgentRow } from "@/lib/billing/plan-change";
+import { agentDisplayName } from "@/lib/agents/display-name";
+import { readAgentNames } from "@/lib/agents/agent-settings-store";
 import PlanControls from "@/components/PlanControls";
 
 export default async function SubscriptionsPage({
@@ -57,6 +59,10 @@ export default async function SubscriptionsPage({
  const current = active.filter((r) => subscriptionState(r) === "active");
  const plan = currentPlan(current as UserAgentRow[]);
 
+ const names = effectiveId ? await readAgentNames(effectiveId) : {};
+ const agentName = (slug: string) => agentDisplayName(slug, locale, names);
+ const statusLabel = (status: string) =>
+ status === "active" ? dict.dashboard.active : status.startsWith("cancel") ? dict.agentRuns.statusCancelled : status;
  const formatDate = (iso: string | null) => {
  if (!iso) return "—";
  try {
@@ -137,14 +143,14 @@ export default async function SubscriptionsPage({
  const unrenewed = subscriptionState(s) === "unrenewed";
  return (
  <div key={s.agent_slug} className={`flex flex-col rounded-xl border p-4 ${cancelling || unrenewed ? "border-amber-500/25 bg-amber-500/5" : "border-emerald-500/20 bg-emerald-500/5"}`}>
- <p className="text-sm font-bold text-[var(--ink)]">{s.agent_slug}</p>
+ <p className="text-sm font-bold text-[var(--ink)]">{agentName(s.agent_slug)}</p>
  <p className={`flex items-center gap-1 text-xs ${cancelling || unrenewed ? "text-amber-200" : "text-emerald-300"}`}>
  <Calendar size={12} aria-hidden />
- {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)} · {t(unrenewed ? manage.expiredOn : cancelling ? manage.endsOn : manage.renewsOn, { date: formatDate(s.current_period_end) })}
+ {dict.subscriptionsPage.activeSince} {formatDate(s.activated_at)}, {t(unrenewed ? manage.expiredOn : cancelling ? manage.endsOn : manage.renewsOn, { date: formatDate(s.current_period_end) })}
  </p>
  <div className="mt-1 flex flex-wrap gap-1">
- {isPaypal && <span className="inline-flex rounded-full bg-secondary-500/15 px-2 py-0.5 text-xs font-bold text-secondary-500">PayPal</span>}
- {!!cfg.stripeSubscriptionItemId && <span className="inline-flex rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-bold text-violet-300">Stripe</span>}
+ {isPaypal && <span className="inline-flex rounded-full surface-tint px-2 py-0.5 text-xs font-bold text-[var(--ink-muted)]">PayPal</span>}
+ {!!cfg.stripeSubscriptionItemId && <span className="inline-flex rounded-full surface-tint px-2 py-0.5 text-xs font-bold text-[var(--ink-muted)]">Stripe</span>}
  </div>
  {isStripe && !isAdmin && (
  <form action="/api/billing/cancel" method="post" className="mt-3 border-t border-line-hair pt-3">
@@ -182,16 +188,16 @@ export default async function SubscriptionsPage({
  className="rounded-xl border border-line-hair surface-tint-quiet p-4"
  >
  <div className="flex items-center justify-between gap-2">
- <p className="truncate text-sm font-bold text-[var(--ink)]">{h.agent_slug}</p>
+ <p className="truncate text-sm font-bold text-[var(--ink)]">{agentName(h.agent_slug)}</p>
  <span
  className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "surface-tint text-[var(--ink-muted)]"}`}
  >
- {h.status}
+ {statusLabel(h.status)}
  </span>
  </div>
  <p className="mt-2 text-xs text-[var(--ink-muted)]">
  {dict.subscriptionsPage.tableActivated}: {formatDate(h.activated_at)}
- {" · "}
+ <br />
  {dict.subscriptionsPage.tableExpires}: {formatDate(h.current_period_end)}
  </p>
  </li>
@@ -205,8 +211,8 @@ export default async function SubscriptionsPage({
  <tbody className="divide-y divide-line-hair">
  {history.map((h) => (
  <tr key={`${h.agent_slug}-${h.activated_at}`} className="text-[var(--ink-quiet)]">
- <td className="py-2 font-bold text-[var(--ink)]">{h.agent_slug}</td>
- <td className="py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "surface-tint text-[var(--ink-muted)]"}`}>{h.status}</span></td>
+ <td className="py-2 font-bold text-[var(--ink)]">{agentName(h.agent_slug)}</td>
+ <td className="py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${h.status === "active" ? "bg-emerald-500/15 text-emerald-300" : h.status === "canceled" ? "bg-red-500/15 text-red-300" : "surface-tint text-[var(--ink-muted)]"}`}>{statusLabel(h.status)}</span></td>
  <td className="py-2">{formatDate(h.activated_at)}</td>
  <td className="py-2">{formatDate(h.current_period_end)}</td>
  </tr>
@@ -222,7 +228,7 @@ export default async function SubscriptionsPage({
  <ul className="mt-2 space-y-1 text-xs text-[var(--ink-faint)]">
  {allSubs.map((s) => (
  <li key={s.stripe_subscription_id ?? `${s.agent_id}-${s.created_at}`} className="flex justify-between">
- <span>{s.agent_id} · {s.status}</span><span>{formatDate(s.created_at)}</span>
+ <span>{agentName(s.agent_id)}, {statusLabel(s.status)}</span><span>{formatDate(s.created_at)}</span>
  </li>
  ))}
  </ul>

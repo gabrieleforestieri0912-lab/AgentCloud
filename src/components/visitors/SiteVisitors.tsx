@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "@/components/icons";
+import { ArrowUpRight } from "@/components/icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { t } from "@/lib/i18n/interpolate";
 import { visitorsCopy } from "@/lib/i18n/visitors";
@@ -80,7 +80,6 @@ function NoSites({ copy }: { copy: ReturnType<typeof visitorsCopy> }) {
           href="/create"
           className="o3d-button inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-bold text-fixed-white hover:bg-brand-400"
         >
-          <Sparkles size={14} />
           {copy.createSite}
         </Link>
       }
@@ -90,7 +89,7 @@ function NoSites({ copy }: { copy: ReturnType<typeof visitorsCopy> }) {
 
 function Failed({ copy, retry }: { copy: ReturnType<typeof visitorsCopy>; retry: () => void }) {
   return (
-    <section className={`${visitorsPanel} flex flex-wrap items-center gap-3 p-5`}>
+    <section className={`${visitorsPanel} flex h-full flex-wrap items-center gap-3 p-5`}>
       <p className="text-sm text-[var(--ink-muted)]">{copy.loadError}</p>
       <button type="button" onClick={retry} className="rounded-full border border-[var(--line)] px-3 py-1 text-sm hover:bg-[var(--line)]">
         {copy.retry}
@@ -105,7 +104,7 @@ export function DashboardVisitorsCard() {
   const copy = visitorsCopy(locale);
   const { state, pings, reload } = useSiteAnalytics(7, null);
 
-  if (state.status === "loading") return <div className={`${visitorsPanel} h-[214px] animate-pulse motion-reduce:animate-none`} aria-busy="true" />;
+  if (state.status === "loading") return <div className={`${visitorsPanel} h-full min-h-[214px] animate-pulse motion-reduce:animate-none`} aria-busy="true" />;
   if (state.status === "error") return <Failed copy={copy} retry={reload} />;
   if (!state.data) return <NoSites copy={copy} />;
   return (
@@ -141,7 +140,7 @@ export function DashboardVisitorsDetail() {
         <select
           value={slug ?? ""}
           onChange={(e) => setSlug(e.target.value || null)}
-          className="rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-1 font-mono text-sm text-[var(--ink)]"
+          className="rounded-lg border border-[var(--line)] bg-[var(--card)] px-2 py-1 text-sm text-[var(--ink)]"
         >
           <option value="">{copy.allSites}</option>
           {state.sites.map((s) => (
@@ -161,7 +160,7 @@ export function DashboardVisitorsDetail() {
         href={state.sites[0].url}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-1.5 font-mono text-sm text-[var(--ink-muted)] hover:text-[var(--ink)] hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-muted)] hover:text-[var(--ink)] hover:underline"
       >
         {new URL(state.sites[0].url).host}
         <ArrowUpRight size={13} />

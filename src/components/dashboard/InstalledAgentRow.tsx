@@ -19,13 +19,13 @@ import AgentFace from "@/components/AgentFace";
 type IconProps = ComponentProps<typeof AgentFace>;
 
 const TONES = {
-  active: "bg-purple-500/20 text-purple-300",
+  active: "bg-emerald-500/15 text-emerald-300",
   cancelling: "bg-amber-500/20 text-amber-300",
-  other: "surface-sunken text-neutral-400",
+  other: "surface-sunken text-[var(--ink-muted)]",
 } as const;
 
 const secondaryAction =
-  "o3d-button o3d-button--white o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500";
+  "rounded-md px-1.5 py-1.5 text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)] hover:underline focus-visible:outline-2 focus-visible:outline-brand-500";
 
 export default function InstalledAgentRow({
   slug,
@@ -36,7 +36,7 @@ export default function InstalledAgentRow({
   tone,
   statusLabel,
   runsLabel,
-  tokensLabel,
+  creditsLabel,
   lastRunLabel,
   labels,
 }: {
@@ -48,12 +48,12 @@ export default function InstalledAgentRow({
   tone: keyof typeof TONES;
   statusLabel: string;
   runsLabel: string;
-  tokensLabel: string;
+  creditsLabel: string;
   lastRunLabel: string;
   labels: { openInChat: string; settings: string; manage: string };
 }) {
   return (
-    <div className="grid grid-cols-1 items-center gap-x-4 gap-y-3 p-5 @md:grid-cols-[minmax(0,1fr)_auto] @6xl:grid-cols-[minmax(12rem,1fr)_auto_5.5rem_6.5rem_6.5rem_auto] max-md:rounded-lg max-md:border max-md:border-line-hair max-md:surface-tint-faint">
+    <div className="grid grid-cols-1 items-center gap-x-4 gap-y-3 py-4 @md:grid-cols-[minmax(0,1fr)_auto] @6xl:grid-cols-[minmax(12rem,1fr)_auto_5.5rem_6.5rem_6.5rem_auto]">
       <div className="flex min-w-0 items-center gap-3">
         <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${accent}`}>
           {icon ? (
@@ -81,8 +81,8 @@ export default function InstalledAgentRow({
 
       {/* Numeri: una riga sola quando stretto, tre colonne quando largo. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm @md:col-span-2 @6xl:contents">
-        <p className="font-bold text-[var(--ink)]">{runsLabel}</p>
-        <p className="font-bold text-[var(--ink)]">{tokensLabel}</p>
+        <p className="tabular-nums text-[var(--ink)]">{runsLabel}</p>
+        <p className="tabular-nums text-[var(--ink)]">{creditsLabel}</p>
         <p className="flex items-center gap-1.5 text-[var(--ink-muted)]">
           <Clock3 size={15} aria-hidden />
           {lastRunLabel}
@@ -92,7 +92,7 @@ export default function InstalledAgentRow({
       <div className="flex flex-wrap items-center gap-2 @md:col-span-2 @6xl:col-span-1 @6xl:flex-nowrap @6xl:justify-end">
         <Link
           href={`/chat?agent=${slug}`}
-          className="o3d-button o3d-button--sm inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+          className="o3d-button o3d-button--white o3d-button--sm me-1 inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-brand-500"
         >
           {labels.openInChat}
         </Link>

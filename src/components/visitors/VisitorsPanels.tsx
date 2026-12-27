@@ -90,17 +90,17 @@ export function VisitorsCard({ data, copy, label, href, accent, pings, live }: V
     [copy.topCountry, data.countries[0] ? fmt.country(data.countries[0].code) : "—", false],
   ];
   return (
-    <section className={`${visitorsPanel} relative overflow-hidden`} aria-labelledby="visitors-card-title">
-      <div className="relative z-10 flex flex-col p-5 sm:max-w-[58%] lg:p-6">
+    <section className={`${visitorsPanel} @container relative h-full overflow-hidden`} aria-labelledby="visitors-card-title">
+      <div className="relative z-10 flex flex-col p-5 sm:p-6 @lg:max-w-[58%]">
         <div className="flex items-baseline gap-2">
-          <h2 id="visitors-card-title" className="text-lg font-semibold tracking-tight">
+          <h2 id="visitors-card-title" className="text-base font-bold">
             <Link href={href} className="rounded-sm hover:underline">
               {copy.title}
             </Link>
           </h2>
           <span className="text-xs text-[var(--ink-faint)]">{data.period === 7 ? copy.period7 : copy.period30}</span>
         </div>
-        <p className="mt-0.5 truncate font-mono text-xs text-[var(--ink-faint)]">{label}</p>
+        <p className="mt-0.5 truncate text-sm text-[var(--ink-faint)]">{label}</p>
         <dl className="mt-5 space-y-2.5">
           {rows.map(([name, value, isLive]) => (
             <div key={name} className="flex items-baseline justify-between gap-6">
@@ -127,7 +127,7 @@ export function VisitorsCard({ data, copy, label, href, accent, pings, live }: V
         <ArrowUpRight size={16} />
       </Link>
       {/* Il globo esce dal bordo destro: si vede un emisfero, non un francobollo. */}
-      <div className="pointer-events-none absolute -right-16 top-1/2 hidden h-[300px] w-[300px] -translate-y-1/2 sm:block lg:-right-10">
+      <div className="pointer-events-none absolute -right-16 top-1/2 hidden h-[300px] w-[300px] -translate-y-1/2 @lg:block @3xl:-right-10">
         <Globe cities={data.cities} pings={pings} accent={accent} label={globeLabel(copy, data, fmt)} className="pointer-events-auto h-full w-full" />
       </div>
     </section>
@@ -137,8 +137,8 @@ export function VisitorsCard({ data, copy, label, href, accent, pings, live }: V
 /** Al posto della card quando non c'è ancora un sito pubblicato. */
 export function VisitorsEmpty({ copy, text, action }: { copy: VisitorsCopy; text: string; action: ReactNode }) {
   return (
-    <section className={`${visitorsPanel} flex flex-col items-start gap-3 p-5 lg:p-6`}>
-      <h2 className="text-lg font-semibold tracking-tight">{copy.title}</h2>
+    <section className={`${visitorsPanel} flex h-full flex-col items-start gap-3 p-5 sm:p-6`}>
+      <h2 className="text-base font-bold">{copy.title}</h2>
       <p className="max-w-prose text-sm text-[var(--ink-muted)]">{text}</p>
       {action}
     </section>
@@ -247,7 +247,7 @@ export function VisitorsDetail({ data, copy, accent, pings, live, period, onPeri
                       {v.city ? `${v.city}, ` : ""}
                       <span className="text-[var(--ink-muted)]">{fmt.country(v.country) || "—"}</span>
                     </span>
-                    <span className="max-w-[40%] truncate font-mono text-xs text-[var(--ink-muted)]">{v.path}</span>
+                    <span className="max-w-[40%] truncate text-xs text-[var(--ink-muted)]">{v.path}</span>
                     <span className="w-16 shrink-0 text-right text-xs text-[var(--ink-faint)]">{ago(v.at)}</span>
                   </li>
                 ))}
@@ -266,7 +266,7 @@ export function VisitorsDetail({ data, copy, accent, pings, live, period, onPeri
         <section className={visitorsPanel}>
           <h2 className={head}>{copy.pages}</h2>
           <BarList
-            rows={data.pages.map((p) => ({ key: p.path, label: p.path, value: p.views, mono: true }))}
+            rows={data.pages.map((p) => ({ key: p.path, label: p.path, value: p.views }))}
             total={data.pageviews}
             accent={accent}
             fmt={fmt}
@@ -295,7 +295,7 @@ export function VisitorsDetail({ data, copy, accent, pings, live, period, onPeri
 /** Righe con barra di sfondo proporzionale: nome a sinistra, numero e quota a destra. */
 function BarList({
   rows, total, accent, fmt, empty,
-}: { rows: { key: string; label: string; value: number; mono?: boolean }[]; total: number; accent: string; fmt: Fmt; empty: string }) {
+}: { rows: { key: string; label: string; value: number }[]; total: number; accent: string; fmt: Fmt; empty: string }) {
   if (rows.length === 0) return <p className="px-4 py-3 text-sm text-[var(--ink-faint)]">{empty}</p>;
   const max = Math.max(...rows.map((r) => r.value), 1);
   return (
@@ -303,7 +303,7 @@ function BarList({
       {rows.map((r) => (
         <li key={r.key} className="relative flex items-center justify-between gap-3 overflow-hidden rounded-md px-2.5 py-1.5 text-sm">
           <span aria-hidden className="absolute inset-y-0 left-0 rounded-md opacity-[0.14]" style={{ width: `${(r.value / max) * 100}%`, background: accent }} />
-          <span className={`relative min-w-0 truncate ${r.mono ? "font-mono text-xs" : ""}`}>{r.label}</span>
+          <span className={`relative min-w-0 truncate`}>{r.label}</span>
           <span className="relative shrink-0 tabular-nums text-[var(--ink-muted)]">
             {fmt.nf.format(r.value)}
             <span className="ml-2 inline-block w-9 text-right text-xs text-[var(--ink-faint)]">{fmt.pct.format(total ? r.value / total : 0)}</span>

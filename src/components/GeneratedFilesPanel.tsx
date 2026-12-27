@@ -13,6 +13,9 @@ import {
  X,
  WrapText,
 } from "@/components/icons";
+import WidgetCard from "@/components/dashboard/WidgetCard";
+import { DATE_LOCALES } from "@/lib/i18n/constants";
+import { dashboardWidgetsCopy } from "@/lib/i18n/dashboard-widgets";
 import { useLanguage } from "./LanguageProvider";
 import { copyToClipboard, downloadTextFile } from "@/lib/chat-files-client";
 import {
@@ -53,6 +56,7 @@ function withinRange(iso: string, range: Range): boolean {
 }
 
 function CodeBlockView({ language, content, wrap }: { language?: string; content: string; wrap: boolean }) {
+ const labels = useLanguage().dict.chat.files;
  const [copied, setCopied] = useState(false);
  const [hljs, setHljs] = useState<Highlighter | null>(null);
  useEffect(() => {
@@ -87,13 +91,13 @@ function CodeBlockView({ language, content, wrap }: { language?: string; content
  className="inline-flex items-center gap-1.5 rounded-md border border-line surface-tint px-2 py-1 text-[11px] font-bold text-[var(--ink-quiet)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  >
  {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
- {copied ? "Copied" : "Copy"}
+ {copied ? labels.copied : labels.copy}
  </button>
  </div>
  <div className="flex overflow-auto">
  <div
  aria-hidden="true"
- className="shrink-0 select-none border-e border-line-hair py-3 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-neutral-600 tabular-nums"
+ className="shrink-0 select-none border-e border-line-hair py-3 pe-2.5 ps-3 text-end font-mono text-xs leading-relaxed text-[var(--ink-faint)] tabular-nums"
  >
  {lines.map((_, i) => (
  <div key={i}>{i + 1}</div>
@@ -147,7 +151,7 @@ function CsvBlock({ content }: { content: string }) {
  className="flex w-full items-center gap-1 border-b border-line px-3 py-2 font-bold text-[var(--ink-quiet)] hover:surface-tint-hover hover:text-[var(--ink)]"
  >
  <span className="truncate">{h}</span>
- <ArrowDownUp size={10} className={sort?.col === i ? "text-brand-300" : "text-neutral-600"} />
+ <ArrowDownUp size={10} className={sort?.col === i ? "text-brand-300" : "text-[var(--ink-faint)]"} />
  </button>
  </th>
  ))}
@@ -213,7 +217,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  onClick={() => setTab("preview")}
  aria-pressed={tab === "preview"}
  className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
- tab === "preview" ? "bg-white text-neutral-900" : "text-neutral-400 hover:text-white"
+ tab === "preview" ? "bg-[var(--ink)] text-[var(--card)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
  }`}
  >
  {labels.preview}
@@ -223,7 +227,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  onClick={() => setTab("code")}
  aria-pressed={tab === "code"}
  className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
- tab === "code" ? "bg-white text-neutral-900" : "text-neutral-400 hover:text-white"
+ tab === "code" ? "bg-[var(--ink)] text-[var(--card)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
  }`}
  >
  {labels.code}
@@ -309,12 +313,12 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  ) : tab === "code" ? (
  <CodeBlockView language={codeLanguage} content={content} wrap={wrap} />
  ) : row.type === "markdown" ? (
- <div className="text-sm leading-relaxed text-[var(--ink-emphasis)]">
+ <div className="text-sm leading-relaxed text-[var(--ink)]">
  <MarkdownText text={content} />
  </div>
  ) : row.type === "html" ? (
  <iframe
- title="Anteprima HTML"
+ title={labels.preview}
  srcDoc={hardenHtmlDocument(content)}
  sandbox="allow-scripts"
  referrerPolicy="no-referrer"
@@ -328,7 +332,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  dangerouslySetInnerHTML={{ __html: sanitizeSvg(content) }}
  />
  ) : row.type === "text" ? (
- <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-[var(--ink-emphasis)]">
+ <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-[var(--ink)]">
  {content}
  </pre>
  ) : (
@@ -345,7 +349,7 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold ${
  wrap
  ? "border-brand-500/40 bg-brand-500/10 text-brand-200"
- : "border-line surface-tint text-neutral-400 hover:text-white"
+ : "border-line surface-tint text-[var(--ink-muted)] hover:text-[var(--ink)]"
  }`}
  >
  <WrapText size={11} />
@@ -360,28 +364,28 @@ function FileDetail({ row, onClose }: { row: Row; onClose: () => void }) {
 export interface GeneratedFilesPanelProps {
  /** Slug dell'agente: mostra solo i file di quell'agente. */
  agentSlug?: string;
- className?: string;
 }
 
-export default function GeneratedFilesPanel({ agentSlug, className = "" }: GeneratedFilesPanelProps) {
- const { dict } = useLanguage();
+export default function GeneratedFilesPanel({ agentSlug }: GeneratedFilesPanelProps) {
+ const { dict, locale } = useLanguage();
  const labels = dict.chat.files;
+ const copy = dashboardWidgetsCopy(locale);
+ const days = new Intl.NumberFormat(DATE_LOCALES[locale], { style: "unit", unit: "day", unitDisplay: "long" });
  const [rows, setRows] = useState<Row[] | null>(null);
+ const [failed, setFailed] = useState(false);
  const [range, setRange] = useState<Range>("30");
  const [open, setOpen] = useState<string | null>(null);
 
  const load = useCallback(async () => {
+ setFailed(false);
  try {
  const query = agentSlug ? `?agent=${encodeURIComponent(agentSlug)}` : "";
  const res = await fetch(`/api/chat/files${query}`);
- if (!res.ok) {
- setRows([]);
- return;
- }
+ if (!res.ok) throw new Error(String(res.status));
  const data = (await res.json()) as { files?: Row[] };
  setRows(data.files ?? []);
  } catch {
- setRows([]);
+ setFailed(true);
  }
  }, [agentSlug]);
 
@@ -396,13 +400,10 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  const selected = useMemo(() => visible.find((r) => r.slug === open) ?? null, [visible, open]);
 
  return (
- <div className={`rounded-lg border border-line-hair surface-raised p-5 shadow-sm ${className}`}>
- <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
- <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
- <FileText size={18} className="text-brand-300" />
- {labels.conversationFiles}
- </h2>
- <div className="flex rounded-full border border-line surface-tint p-0.5 text-[11px] font-bold">
+ <WidgetCard
+ title={copy.files}
+ action={
+ <div className="flex rounded-full border border-line surface-tint p-0.5 text-xs font-semibold">
  {(["7", "30", "all"] as Range[]).map((r) => (
  <button
  key={r}
@@ -410,16 +411,23 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  onClick={() => setRange(r)}
  aria-pressed={range === r}
  className={`rounded-full px-2.5 py-1 transition-colors ${
- range === r ? "bg-white text-neutral-900" : "text-neutral-400 hover:text-white"
+ range === r ? "bg-[var(--ink)] text-[var(--card)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
  }`}
  >
- {r === "all" ? "—" : `${r}g`}
+ {r === "all" ? copy.allTime : days.format(Number(r))}
  </button>
  ))}
  </div>
- </div>
-
- {rows === null ? (
+ }
+ >
+ {failed ? (
+ <p role="alert" className="text-sm text-[var(--ink-muted)]">
+ {copy.filesError}{" "}
+ <button type="button" onClick={() => void load()} className="font-semibold text-[var(--ink)] underline underline-offset-2">
+ {labels.retry}
+ </button>
+ </p>
+ ) : rows === null ? (
  <div className="space-y-2" aria-hidden="true">
  {[0, 1, 2].map((i) => (
  <div key={i} className="h-12 animate-pulse rounded-lg surface-tint" />
@@ -428,13 +436,13 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  ) : visible.length === 0 ? (
  <p className="text-sm text-[var(--ink-muted)]">{labels.noFiles}</p>
  ) : (
- <ul className="space-y-1.5">
+ <ul className="max-h-96 divide-y divide-[var(--line)] overflow-y-auto">
  {visible.map((row) => {
  const video = videoOf(row);
  return (
  <li
  key={row.slug}
- className="flex items-center gap-3 rounded-lg border border-line-hair surface-tint-faint px-3 py-2"
+ className="flex items-center gap-3 py-2.5"
  >
  <FileText size={14} className="shrink-0 text-[var(--ink-faint)]" />
  <button
@@ -445,16 +453,15 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  <span className="block truncate text-sm font-semibold text-[var(--ink)]">
  {row.title || row.name}
  </span>
- <span className="block truncate text-[11px] text-[var(--ink-faint)]">
+ <span className="block truncate text-xs text-[var(--ink-muted)]">
  {row.name} ·{" "}
  {video
  ? videoDetails(video)
  : `${fill(labels.lines, { n: countLines(currentVersion(row).content) })} · ${formatBytes(byteLength(currentVersion(row).content))}`}
- {row.agentSlug ? ` · ${row.agentSlug}` : ""}
  </span>
  </button>
  {row.currentVersion > 1 && (
- <span className="shrink-0 rounded-full bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">
+ <span className="shrink-0 rounded-full surface-tint-soft px-1.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
  v{row.currentVersion}
  </span>
  )}
@@ -476,6 +483,6 @@ export default function GeneratedFilesPanel({ agentSlug, className = "" }: Gener
  )}
 
  {selected && <FileDetail key={selected.slug} row={selected} onClose={() => setOpen(null)} />}
- </div>
+ </WidgetCard>
  );
 }

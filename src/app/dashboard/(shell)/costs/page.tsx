@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Coins } from "@/components/icons";
 import DashboardShell from "@/components/DashboardShell";
 import RunsStatusBadge, { runStatusLabel } from "@/components/RunsStatusBadge";
 import { accountIdentityFromUser } from "@/lib/account-identity";
-import { getAgentBySlug, localizeAgent } from "@/lib/agents";
-import { resolveIsAdmin } from "@/lib/admin-access";
-import { getNextResetAt } from "@/lib/billing/free-limit";
-import { checkFreeUsage } from "@/lib/billing/free-usage";
-import { planByTier, tierFromPlanId } from "@/lib/billing/plan-change";
-import { getTokenPoolsForUser, getUsageWindows } from "@/lib/billing/token-pool";
+import { getAgentBySlug } from "@/lib/agents";
+import { agentDisplayName } from "@/lib/agents/display-name";
+import { readUsageLimits } from "@/lib/billing/read-usage-limits";
 import PlanLimits from "@/components/dashboard/PlanLimits";
 import PlanComparison from "@/components/dashboard/PlanComparison";
 import UsageSummary from "@/components/dashboard/UsageSummary";
@@ -61,11 +57,9 @@ export default async function CostsPage() {
   monthStart.setUTCHours(0, 0, 0, 0);
 
   const db = createAdminClient();
-  const [names, pools, usageWindows, isAdmin, shops, runs] = await Promise.all([
+  const [names, { limits, month, pools, tier, free }, shops, runs] = await Promise.all([
     readAgentNames(user.id),
-    getTokenPoolsForUser(user.id),
-    getUsageWindows(user.id),
-    resolveIsAdmin(user),
+    readUsageLimits(user),
     listShopifyConnections(user.id).catch(() => []),
     db
       ? fetchAllRows<RunRow>((from, to) =>
@@ -80,14 +74,8 @@ export default async function CostsPage() {
         )
       : [],
   ]);
-  const free = usageWindows || isAdmin ? null : await checkFreeUsage(user.id);
-  const tier = tierFromPlanId(usageWindows?.planId);
 
-  const agentName = (slug: string | null) => {
-    if (!slug || slug === "assistant" || slug === "demo") return copy.generalAssistant;
-    const agent = getAgentBySlug(slug);
-    return agent ? localizeAgent(agent, locale, names).shortName : slug;
-  };
+  const agentName = (slug: string | null) => agentDisplayName(slug, locale, names);
   const durationOf = (r: RunRow) => {
     const ms = runDurationMs(r);
     return ms ? formatDuration(ms) : "—";
@@ -105,49 +93,27 @@ export default async function CostsPage() {
   }
   const agentRows = [...byAgent.entries()].sort((a, b) => b[1].tokens - a[1].tokens);
 
-  const used = pools.reduce((sum, p) => sum + p.used, 0);
-  const limit = pools.reduce((sum, p) => sum + p.tokenLimit, 0);
-  const periodEnd = pools.map((p) => p.periodEnd).filter(Boolean).sort()[0] ?? null;
   const formatDate = (iso: string, withTime = false) =>
     new Date(iso).toLocaleString(dateLocale, withTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "long" });
 
   return (
     <DashboardShell email={user.email ?? ""} account={accountIdentityFromUser(user)}>
       <div className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
-        <header className="flex items-start gap-3 pt-10 pb-8 sm:pt-14">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/15">
-            <Coins size={20} className="text-brand-400" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{copy.title}</h1>
-            <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{copy.subtitle}</p>
-          </div>
+        <header className="pt-10 pb-8 sm:pt-14">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{copy.title}</h1>
+          <p className="mt-1 max-w-xl text-sm text-[var(--ink-muted)]">{copy.subtitle}</p>
         </header>
 
         <div className="space-y-5">
-          <PlanLimits
-            limits={{
-              windows: usageWindows && { ...usageWindows, planName: tier ? planByTier(tier).name : null },
-              trial: free?.trial
-                ? {
-                    used: free.used,
-                    limit: free.limit,
-                    endsAt: free.trial.endsAt,
-                    freeResetAt: free.onFreePlan ? getNextResetAt().toISOString() : null,
-                  }
-                : null,
-              unenforced: isAdmin,
-            }}
-            month={pools.length > 0 ? { used, limit, ratio: limit > 0 ? used / limit : 0, resetAt: periodEnd } : null}
-          />
+          <PlanLimits limits={limits} month={month} />
 
           <PlanComparison
             locale={locale}
             current={tier ?? (free ? "free" : null)}
             using={{
-              session: usageWindows?.session.used ?? null,
-              weekly: usageWindows?.weekly.used ?? null,
-              month: pools.length > 0 ? used : null,
+              session: limits.windows?.session.used ?? null,
+              weekly: limits.windows?.weekly.used ?? null,
+              month: month?.used ?? null,
               today: free?.onFreePlan ? free.used : null,
               agents: new Set(pools.flatMap((p) => p.agents)).size,
               stores: shops.filter((s) => s.connected).length,
@@ -176,7 +142,7 @@ export default async function CostsPage() {
                   <tbody>
                     {agentRows.map(([slug, row]) => (
                       <tr key={slug} className="border-b border-line last:border-0">
-                        <td className="py-2.5 font-semibold text-[var(--ink-emphasis)]">{agentName(slug)}</td>
+                        <td className="py-2.5 font-semibold text-[var(--ink)]">{agentName(slug)}</td>
                         <td className="py-2.5 text-end tabular-nums text-[var(--ink-muted)]">{row.runs}</td>
                         <td className="py-2.5 text-end tabular-nums text-[var(--ink-muted)]">{formatTokens(row.tokens)}</td>
                         <td className="py-2.5 text-end tabular-nums text-[var(--ink-muted)]">{row.credits}</td>
@@ -220,7 +186,7 @@ export default async function CostsPage() {
                         <td className="py-2.5 text-[var(--ink-muted)]">
                           <Link href={`/dashboard/runs/${r.id}`} className="hover:underline">{formatDate(r.started_at, true)}</Link>
                         </td>
-                        <td className="py-2.5 text-[var(--ink-emphasis)]">{agentName(r.agent_slug)}</td>
+                        <td className="py-2.5 text-[var(--ink)]">{agentName(r.agent_slug)}</td>
                         <td className="py-2.5 text-[var(--ink-muted)]">{copy.triggers[r.trigger ?? "chat"] ?? r.trigger ?? copy.triggers.chat}</td>
                         <td className="py-2.5">
                           <RunsStatusBadge status={r.status} label={runStatusLabel(runsDict, r.status)} />

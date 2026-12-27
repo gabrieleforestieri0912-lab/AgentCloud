@@ -1,81 +1,86 @@
 /**
- * Sezioni personalizzabili della dashboard — modulo SHARED.
+ * Riquadri personalizzabili della dashboard (puro, usato da server e client).
  *
- * L'utente può nascondere/mostrare e riordinare le sezioni della dashboard
- * (/dashboard): la configurazione è una preferenza utente (chiave
- * `agentcloud_dashboard_sections`), che vive in `localStorage` con copia sul
- * DB tramite la pipeline esistente delle preferenze.
- *
- * Il valore memorizzato è una stringa semplice ("stats,-charts,agents"):
- * ogni sezione compare sempre, nell'ordine scelto; il segno "-" davanti a
- * un id significa che è nascosta. Tutti gli id restano elencati (valore mai
- * vuoto: anche "tutto nascosto" si serializza) e il formato resta un
- * primitivo, così tutta la pipeline delle preferenze resta valida senza
- * estendere `isPreferenceValue`. Note: un valore senza "-" (es. il default
- * "budget,stats,…") elenca solo le visibili, gli id mancanti sono nascosti.
- *
- * Niente import di componenti né client Supabase: se il layout viene letto
- * sia dal server component della pagina sia dal client che lo riedita.
+ * L'utente sposta, nasconde e allarga ogni riquadro. La scelta è la
+ * preferenza `agentcloud_dashboard_sections`: una stringa corta come
+ * "saved:2,todo:1,-files:1", dove "-" vuol dire nascosto e il numero è la
+ * larghezza (1 = mezza riga, 2 = riga intera). Così resta un primitivo e
+ * passa dalla pipeline delle preferenze (al massimo 200 caratteri).
  */
 
-// "stats" è la sezione Risultati (tempo risparmiato, prossime esecuzioni,
-// cose da sistemare): apre la dashboard. L'id resta "stats" perché è già
-// salvato nei layout personalizzati degli utenti.
-export const DASHBOARD_SECTION_IDS = [
-  "stats",
-  "budget",
-  "skills",
-  "charts",
-  "agents",
+/** Ordine e larghezza di partenza. */
+const DEFAULT_WIDGETS = [
+  ["saved", 2],
+  ["todo", 1],
+  ["next", 1],
+  ["visitors", 2],
+  ["credits", 1],
+  ["activity", 1],
+  ["agents", 2],
+  ["byAgent", 1],
+  ["files", 1],
+  ["skills", 2],
+  ["times", 2],
 ] as const;
 
-export type DashboardSectionId = (typeof DASHBOARD_SECTION_IDS)[number];
+export type DashboardWidgetId = (typeof DEFAULT_WIDGETS)[number][0];
+export type DashboardWidget = { id: DashboardWidgetId; visible: boolean; span: 1 | 2 };
 
-/** Layout di default: tutte le sezioni visibili, nell'ordine storico. */
-export const DEFAULT_DASHBOARD_LAYOUT = DASHBOARD_SECTION_IDS.join(",");
+const DEFAULT_SPAN = Object.fromEntries(DEFAULT_WIDGETS) as Record<DashboardWidgetId, 1 | 2>;
 
-/** Elemento del layout: una sezione e se è visibile. */
-export type DashboardSectionItem = { id: DashboardSectionId; visible: boolean };
+/** I vecchi blocchi grossi, salvati prima che ogni riquadro fosse a sé. */
+const LEGACY: Record<string, DashboardWidgetId[]> = {
+  stats: ["saved", "todo", "next"],
+  budget: ["credits"],
+  charts: ["activity", "byAgent", "times"],
+  agents: ["agents", "files"],
+  skills: ["skills"],
+};
 
-/**
- * Legge il valore della preferenza e lo normalizza: dedupe, id sconosciuti
- * scartati, sezioni mancanti accodate come nascoste nell'ordine di default.
- * Un input invalido o vuoto ricade sul default (nessuna eccezione).
- */
-export function parseDashboardLayout(
-  raw: string | null | undefined,
-): DashboardSectionItem[] {
-  const source =
-    typeof raw === "string" && raw.trim().length > 0
-      ? raw
-      : DEFAULT_DASHBOARD_LAYOUT;
-  const seen = new Set<DashboardSectionId>();
-  const items: DashboardSectionItem[] = [];
-  for (const token of source.split(",")) {
-    const clean = token.trim();
-    if (clean.length === 0) continue;
-    const hidden = clean.startsWith("-");
-    const id = (hidden ? clean.slice(1) : clean) as DashboardSectionId;
-    if (!(DASHBOARD_SECTION_IDS as readonly string[]).includes(id)) continue;
-    if (seen.has(id)) continue;
-    seen.add(id);
-    items.push({ id, visible: !hidden });
-  }
-  for (const id of DASHBOARD_SECTION_IDS) {
-    if (!seen.has(id)) items.push({ id, visible: false });
-  }
-  return items;
+export function defaultDashboardLayout(): DashboardWidget[] {
+  return DEFAULT_WIDGETS.map(([id, span]) => ({ id, span, visible: true }));
 }
 
-/**
- * Serializza il layout: tutte le sezioni nell'ordine corrente, con "-" davanti
- * alle nascoste. Il risultato non è mai vuoto (almeno un id), quindi la
- * preferenza salvata non si confonde con l'assenza di configurazione.
- */
-export function serializeDashboardLayout(
-  items: DashboardSectionItem[],
-): string {
-  return items
-    .map((item) => (item.visible ? "" : "-") + item.id)
-    .join(",");
+/** Vecchio formato → nuovo. I visitatori stavano sempre in cima. */
+function upgradeLegacy(tokens: string[]): string[] {
+  const ids = tokens.map((token) => token.replace(/^-/, ""));
+  if (!ids.some((id) => id === "stats" || id === "budget" || id === "charts")) return tokens;
+  return [
+    "visitors",
+    ...tokens.flatMap((token) => {
+      const minus = token.startsWith("-") ? "-" : "";
+      return (LEGACY[token.slice(minus.length)] ?? []).map((id) => minus + id);
+    }),
+  ];
+}
+
+/** Legge la preferenza: scarta id ignoti e doppi, accoda come nascosti i riquadri mancanti. */
+export function parseDashboardLayout(raw: unknown): DashboardWidget[] {
+  if (typeof raw !== "string" || !raw.trim()) return defaultDashboardLayout();
+  const seen = new Set<string>();
+  const layout: DashboardWidget[] = [];
+  for (const token of upgradeLegacy(raw.split(",").map((part) => part.trim()))) {
+    const match = /^(-?)([a-zA-Z]+)(?::([12]))?$/.exec(token);
+    const id = match?.[2] as DashboardWidgetId | undefined;
+    if (!match || !id || !Object.hasOwn(DEFAULT_SPAN, id) || seen.has(id)) continue;
+    seen.add(id);
+    layout.push({ id, visible: !match[1], span: match[3] ? (Number(match[3]) as 1 | 2) : DEFAULT_SPAN[id] });
+  }
+  if (layout.length === 0) return defaultDashboardLayout();
+  for (const [id, span] of DEFAULT_WIDGETS) if (!seen.has(id)) layout.push({ id, span, visible: false });
+  return layout;
+}
+
+export function serializeDashboardLayout(layout: DashboardWidget[]): string {
+  return layout.map((w) => `${w.visible ? "" : "-"}${w.id}:${w.span}`).join(",");
+}
+
+/** Mette `id` al posto di `target`; gli altri scorrono. */
+export function moveWidget(layout: DashboardWidget[], id: DashboardWidgetId, target: DashboardWidgetId): DashboardWidget[] {
+  const from = layout.findIndex((w) => w.id === id);
+  const to = layout.findIndex((w) => w.id === target);
+  if (from < 0 || to < 0 || from === to) return layout;
+  const next = [...layout];
+  next.splice(to, 0, ...next.splice(from, 1));
+  return next;
 }

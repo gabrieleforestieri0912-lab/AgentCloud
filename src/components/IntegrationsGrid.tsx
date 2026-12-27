@@ -148,7 +148,7 @@ export default function IntegrationsGrid({
  onChange={(e) => setQuery(e.target.value)}
  placeholder={ig.searchPlaceholder}
  aria-label={ig.searchLabel}
- className="w-full rounded-xl border border-line surface-raised py-2.5 pe-3 ps-9 text-sm text-[var(--ink)] placeholder:text-neutral-600 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
+ className="w-full rounded-xl border border-line surface-raised py-2.5 pe-3 ps-9 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
  />
  </div>
 
@@ -165,7 +165,7 @@ export default function IntegrationsGrid({
  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 focus-visible:outline-none ${
  category === null
  ? "bg-brand-500 text-white"
- : "surface-tint text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
+ : "surface-tint text-[var(--ink-muted)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  }`}
  >
  {ig.allCategories}
@@ -179,7 +179,7 @@ export default function IntegrationsGrid({
  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 focus-visible:outline-none ${
  category === c
  ? "bg-brand-500 text-white"
- : "surface-tint text-neutral-400 hover:surface-tint-soft-hover hover:text-white"
+ : "surface-tint text-[var(--ink-muted)] hover:surface-tint-soft-hover hover:text-[var(--ink)]"
  }`}
  >
  {c}
@@ -302,7 +302,7 @@ export default function IntegrationsGrid({
  <details className="group" open={filteredComingSoon.length > 0 && filtersActive}>
  <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none">
  <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-300">
- {ig.comingSoon} · {filteredComingSoon.length}
+ {ig.comingSoon} ({filteredComingSoon.length})
  </span>
  <span className="text-xs font-semibold text-[var(--ink-faint)] group-open:hidden">{ig.show}</span>
  <span className="hidden text-xs font-semibold text-[var(--ink-faint)] group-open:inline">{ig.hide}</span>
