@@ -259,6 +259,12 @@ export const BRANDS: Record<string, Brand> = {
   zoom: official(siZoom),
   bookingcom: official(siBookingdotcom),
   atlassian: official(siAtlassian),
+  // Il logo vero è in public/brand-logos (BrandLogo): qui resta la sagoma del documento.
+  resumari: {
+    title: "Resumari",
+    path: "M5 2h10l4 4v16H5zM8 9h8v2H8zM8 13h8v2H8zM8 17h5v2H8z",
+    hex: "#7C3AED",
+  },
   slack: {
     title: "Slack",
     path: SLACK_PATH,
