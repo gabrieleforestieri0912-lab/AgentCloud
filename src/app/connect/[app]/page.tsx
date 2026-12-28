@@ -1,54 +1,63 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { isValidConnectRequest } from "@/lib/connect-resumari";
+import { notFound, redirect } from "next/navigation";
+import { connectAppName, isConnectApp, isValidConnectRequest } from "@/lib/connect-apps";
 import { getLocale } from "@/lib/i18n/locale";
 import { getSessionUser } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Resumari · AgentCloud", robots: { index: false } };
+type Params = Promise<{ app: string }>;
 
-// Solo italiano e inglese: sono le due lingue di Resumari, da cui si arriva qui.
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { app } = await params;
+  return { title: isConnectApp(app) ? `${connectAppName(app)} · AgentCloud` : "AgentCloud", robots: { index: false } };
+}
+
+// Solo italiano e inglese: sono le due lingue delle app da cui si arriva qui.
 const COPY = {
-  it: {
-    title: "Collegare Resumari ad AgentCloud?",
+  it: (name: string) => ({
+    title: `Collegare ${name} ad AgentCloud?`,
     account: "Account",
     points: [
-      "Da Resumari potrai passare un testo ai tuoi agenti e ricevere lì la risposta.",
+      `Da ${name} potrai passare un testo ai tuoi agenti e ricevere lì la risposta.`,
       "Ogni richiesta usa il piano o i crediti di questo account.",
-      "Gli agenti possono leggere dalle app che hai collegato. Le azioni che richiedono la tua conferma non partono da Resumari.",
-      "Puoi scollegarlo quando vuoi dalle chiavi API del tuo account o dalle impostazioni di Resumari.",
+      `Gli agenti possono leggere dalle app che hai collegato. Le azioni che richiedono la tua conferma non partono da ${name}.`,
+      `Puoi scollegarlo quando vuoi dalle chiavi API del tuo account o dalle impostazioni di ${name}.`,
     ],
     warning: "Se non hai avviato tu il collegamento, scegli Annulla.",
     allow: "Collega",
     deny: "Annulla",
-    invalid: "Questo link non è valido. Torna su Resumari e avvia di nuovo il collegamento.",
-  },
-  en: {
-    title: "Connect Resumari to AgentCloud?",
+    invalid: `Questo link non è valido. Torna su ${name} e avvia di nuovo il collegamento.`,
+  }),
+  en: (name: string) => ({
+    title: `Connect ${name} to AgentCloud?`,
     account: "Account",
     points: [
-      "From Resumari you can hand a text to your agents and get the answer there.",
+      `From ${name} you can hand a text to your agents and get the answer there.`,
       "Every request uses this account's plan or credits.",
-      "Agents can read from the apps you connected. Actions that need your confirmation do not run from Resumari.",
-      "You can disconnect it at any time from your account's API keys or from Resumari's settings.",
+      `Agents can read from the apps you connected. Actions that need your confirmation do not run from ${name}.`,
+      `You can disconnect it at any time from your account's API keys or from ${name}'s settings.`,
     ],
     warning: "If you did not start this connection, choose Cancel.",
     allow: "Connect",
     deny: "Cancel",
-    invalid: "This link is not valid. Go back to Resumari and start the connection again.",
-  },
+    invalid: `This link is not valid. Go back to ${name} and start the connection again.`,
+  }),
 };
 
-export default async function ConnectResumariPage({
+export default async function ConnectAppPage({
+  params,
   searchParams,
 }: {
+  params: Params;
   searchParams: Promise<{ state?: string; code_challenge?: string }>;
 }) {
+  const { app } = await params;
+  if (!isConnectApp(app)) notFound();
   const { state, code_challenge: challenge } = await searchParams;
-  const copy = (await getLocale()) === "it" ? COPY.it : COPY.en;
+  const copy = COPY[(await getLocale()) === "it" ? "it" : "en"](connectAppName(app));
   const valid = isValidConnectRequest(state, challenge);
   const user = valid ? await getSessionUser() : null;
   if (valid && !user) {
-    const next = `/connect/resumari?${new URLSearchParams({ state: state!, code_challenge: challenge! })}`;
+    const next = `/connect/${app}?${new URLSearchParams({ state: state!, code_challenge: challenge! })}`;
     redirect(`/login?next=${encodeURIComponent(next)}`);
   }
 
@@ -68,6 +77,7 @@ export default async function ConnectResumariPage({
             </ul>
             <p className="mt-5 text-sm text-[#9CA3AF]">{copy.warning}</p>
             <form method="post" action="/api/connect/authorize" className="mt-6 flex gap-3">
+              <input type="hidden" name="app" value={app} />
               <input type="hidden" name="state" value={state} />
               <input type="hidden" name="code_challenge" value={challenge} />
               <button

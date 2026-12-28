@@ -27,6 +27,7 @@ vi.mock("@/lib/supabase/admin", () => ({
         select: () => b,
         eq: (k: keyof Row, v: unknown) => (tests.push((r) => r[k] === v), b),
         neq: (k: keyof Row, v: unknown) => (tests.push((r) => r[k] !== v), b),
+        in: (k: keyof Row, v: unknown[]) => (tests.push((r) => v.includes(r[k])), b),
         is: (k: keyof Row, v: unknown) => (tests.push((r) => r[k] === v), b),
         single: async () => ({ data: inserted, error: null }),
         maybeSingle: async () => ({ data: hits()[0] ?? null, error: null }),
@@ -71,9 +72,9 @@ const redeem = async (code: string, code_verifier: string) => {
 const withKey = (url: string, key: string, method = "GET") =>
   new NextRequest(url, { method, headers: { authorization: `Bearer ${key}` } });
 
-async function connect() {
+async function connect(app = "resumari") {
   const { verifier, challenge } = pkce();
-  const res = await consent({ state: "s", code_challenge: challenge, decision: "allow" });
+  const res = await consent({ app, state: "s", code_challenge: challenge, decision: "allow" });
   return redeem(new URL(res.headers.get("location")!).searchParams.get("code")!, verifier);
 }
 
@@ -86,7 +87,7 @@ beforeEach(() => {
 describe("consenso per Resumari", () => {
   it("rimanda solo a Resumari e consegna una chiave usabile", async () => {
     const { verifier, challenge } = pkce();
-    const res = await consent({ state: "stato", code_challenge: challenge, decision: "allow" });
+    const res = await consent({ app: "resumari", state: "stato", code_challenge: challenge, decision: "allow" });
     const url = new URL(res.headers.get("location")!);
     expect(res.status).toBe(303);
     expect(url.origin + url.pathname).toBe("https://resumari.vercel.app/api/agentcloud/callback");
@@ -100,7 +101,7 @@ describe("consenso per Resumari", () => {
 
   it("un codice intercettato, alterato o nato per altro non vale", async () => {
     const { challenge, verifier } = pkce();
-    const res = await consent({ state: "s", code_challenge: challenge, decision: "allow" });
+    const res = await consent({ app: "resumari", state: "s", code_challenge: challenge, decision: "allow" });
     const code = new URL(res.headers.get("location")!).searchParams.get("code")!;
     expect((await redeem(code, pkce().verifier)).status).toBe(400);
     expect((await redeem(`${code}0`, verifier)).status).toBe(400);
@@ -109,12 +110,14 @@ describe("consenso per Resumari", () => {
   });
 
   it("serve la sessione, la nostra pagina e il sì dell'utente", async () => {
-    const fields = { state: "s", code_challenge: pkce().challenge, decision: "allow" };
+    const fields = { app: "resumari", state: "s", code_challenge: pkce().challenge, decision: "allow" };
     expect((await consent(fields, "https://evil.example")).status).toBe(403);
     const denied = new URL((await consent({ ...fields, decision: "deny" })).headers.get("location")!);
     expect(denied.searchParams.get("error")).toBe("access_denied");
     expect(denied.searchParams.get("code")).toBeNull();
     expect((await consent({ ...fields, code_challenge: "corta" })).status).toBe(400);
+    expect((await consent({ ...fields, app: "https://evil.example" })).status).toBe(400);
+    expect((await consent({ ...fields, app: "constructor" })).status).toBe(400);
     state.user = null;
     expect((await consent(fields)).status).toBe(401);
   });
@@ -134,6 +137,23 @@ describe("consenso per Resumari", () => {
     state.keys[0].name = "Resumari (connected app)";
     expect((await revoke(withKey(url, body.key, "DELETE"))).status).toBe(200);
     expect((await revoke(withKey(url, body.key, "DELETE"))).status).toBe(401);
+  });
+});
+
+describe("consenso per Semplycode", () => {
+  it("rimanda solo a Semplycode e non tocca la chiave di Resumari", async () => {
+    await connect("resumari");
+    const { verifier, challenge } = pkce();
+    const res = await consent({ app: "semplycode", state: "s", code_challenge: challenge, decision: "allow" });
+    const url = new URL(res.headers.get("location")!);
+    expect(url.origin + url.pathname).toBe("https://semplycode.vercel.app/api/agentcloud/callback");
+    const { body } = await redeem(url.searchParams.get("code")!, verifier);
+    expect(state.keys.map((k) => [k.name, k.revoked_at])).toEqual([
+      ["Resumari (connected app)", null],
+      ["Semplycode (connected app)", null],
+    ]);
+    expect((await revoke(withKey(`${SITE}/api/connect/token`, body.key, "DELETE"))).status).toBe(200);
+    expect(state.keys.map((k) => k.revoked_at === null)).toEqual([true, false]);
   });
 });
 

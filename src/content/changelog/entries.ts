@@ -16,6 +16,10 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
         tag: "New",
       },
       {
+        text: "Connect Semplycode: send a code analysis to an agent and read its answer in the Semplycode chat.",
+        tag: "New",
+      },
+      {
         text: "New Pricing and Goals pack by Vertex Startup: persuasive pricing and a method to turn a goal into a dated plan.",
         tag: "New",
       },
