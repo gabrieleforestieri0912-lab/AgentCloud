@@ -5,12 +5,20 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     id: "2026-12-28-folder-files-next-to-the-chat",
     date: "December 28, 2026",
     isoDate: "2026-12-28",
-    title: "Open Your Folder's Files Right Next to the Chat",
+    title: "Fork Any Chat, Pin Replies and Listen to Them",
     summary:
-      "Browse the folder your agents work on without leaving the conversation, and keep your theme on every device.",
+      "Take a conversation in a new direction without losing the original, and open your folder's files right next to the chat.",
     tags: ["New", "Improved", "Fixed"],
     showPopup: false,
     changes: [
+      {
+        text: "Fork a chat from any message: continue in a new chat, or edit your question and send it again. The original stays as it is.",
+        tag: "New",
+      },
+      {
+        text: "Pin the AI replies you want to find again, or have them read aloud.",
+        tag: "New",
+      },
       {
         text: "Desktop app: browse the folder you linked and open its files next to the chat. Files that may hold passwords or keys stay closed.",
         tag: "New",
