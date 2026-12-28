@@ -6,6 +6,7 @@ import {
   ArrowDown,
   ArrowUp,
   Bot,
+  ChevronRight,
   Cpu,
   DiffIcon,
   EyeOff,
@@ -222,7 +223,7 @@ export default function SummarySidebar({
                 <p className="text-[13px] text-[var(--ink-muted)]">—</p>
               ))}
             {id === "environment" && (
-              <EnvironmentSection copy={copy} status={sandboxStatus} folder={folder} conversationId={conversationId} onDetails={() => onOpenPanel("environment")} />
+              <EnvironmentSection copy={copy} status={sandboxStatus} folder={folder} conversationId={conversationId} onDetails={() => onOpenPanel("environment")} onFiles={() => onOpenPanel("files")} />
             )}
             {id === "background" && (
               <BackgroundSection copy={copy} conversationId={conversationId} chatId={chatId} onOpen={() => onOpenPanel("background")} />
@@ -294,12 +295,14 @@ function EnvironmentSection({
   folder,
   conversationId,
   onDetails,
+  onFiles,
 }: {
   copy: ChatToolsCopy;
   status: SandboxStatus | null;
   folder: DesktopLinkedFolder | null;
   conversationId: string | null;
   onDetails: () => void;
+  onFiles: () => void;
 }) {
   const sandboxOn = status?.allowed;
   return (
@@ -327,9 +330,11 @@ function EnvironmentSection({
       )}
       {folder && (
         <>
-          <Row icon={FolderGit2}>
-            {folder.name}
-          </Row>
+          <button type="button" onClick={onFiles} title={copy.files.title} className="block w-full rounded-md text-start hover:surface-tint-faint">
+            <Row icon={FolderGit2} action={<ChevronRight size={13} className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />}>
+              {folder.name}
+            </Row>
+          </button>
           {folder.branch && <Row icon={GitBranch}>{folder.branch}</Row>}
         </>
       )}

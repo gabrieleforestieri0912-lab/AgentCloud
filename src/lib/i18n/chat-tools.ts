@@ -104,6 +104,9 @@ export type ChatToolsCopy = {
     empty: string;
     stopped: string;
     truncated: string;
+    protected: string;
+    tooLarge: string;
+    capped: string;
     binary: string;
     outputs: string;
     loading: string;
@@ -497,7 +500,10 @@ const it: ChatToolsCopy = {
     title: "File",
     empty: "Cartella vuota.",
     stopped: "La sandbox è spenta: i file compaiono quando si riaccende.",
-    truncated: "Anteprima troncata a 200 KB.",
+    truncated: "Il file è lungo: qui vedi solo la prima parte.",
+    protected: "Può contenere password o chiavi: non si apre qui.",
+    tooLarge: "File troppo grande per l'anteprima.",
+    capped: "Sono mostrati solo i primi 500 elementi.",
     binary: "File binario: anteprima non disponibile.",
     outputs: "Output della chat",
     loading: "Carico…",
@@ -915,7 +921,10 @@ const en: ChatToolsCopy = {
     title: "Files",
     empty: "Empty folder.",
     stopped: "The sandbox is off: files show up when it starts again.",
-    truncated: "Preview cut at 200 KB.",
+    truncated: "This file is long: only the first part is shown.",
+    protected: "It may contain passwords or keys, so it doesn't open here.",
+    tooLarge: "This file is too large to preview.",
+    capped: "Only the first 500 items are shown.",
     binary: "Binary file: no preview.",
     outputs: "Chat outputs",
     loading: "Loading…",
@@ -1333,7 +1342,10 @@ const es: ChatToolsCopy = {
     title: "Archivos",
     empty: "Carpeta vacía.",
     stopped: "El sandbox está apagado: los archivos aparecen cuando se enciende.",
-    truncated: "Vista previa cortada a 200 KB.",
+    truncated: "El archivo es largo: solo se muestra la primera parte.",
+    protected: "Puede contener contraseñas o claves: no se abre aquí.",
+    tooLarge: "Archivo demasiado grande para la vista previa.",
+    capped: "Solo se muestran los primeros 500 elementos.",
     binary: "Archivo binario: sin vista previa.",
     outputs: "Resultados del chat",
     loading: "Cargando…",
@@ -1751,7 +1763,10 @@ const de: ChatToolsCopy = {
     title: "Dateien",
     empty: "Leerer Ordner.",
     stopped: "Die Sandbox ist aus: Dateien erscheinen, sobald sie wieder läuft.",
-    truncated: "Vorschau bei 200 KB abgeschnitten.",
+    truncated: "Die Datei ist lang: Hier steht nur der erste Teil.",
+    protected: "Sie kann Passwörter oder Schlüssel enthalten und wird hier nicht geöffnet.",
+    tooLarge: "Die Datei ist zu groß für die Vorschau.",
+    capped: "Nur die ersten 500 Einträge werden angezeigt.",
     binary: "Binärdatei: keine Vorschau.",
     outputs: "Ergebnisse des Chats",
     loading: "Wird geladen…",
@@ -2169,7 +2184,10 @@ const fr: ChatToolsCopy = {
     title: "Fichiers",
     empty: "Dossier vide.",
     stopped: "La sandbox est éteinte : les fichiers apparaissent à son redémarrage.",
-    truncated: "Aperçu coupé à 200 Ko.",
+    truncated: "Le fichier est long : seule la première partie est affichée.",
+    protected: "Il peut contenir des mots de passe ou des clés : il ne s'ouvre pas ici.",
+    tooLarge: "Fichier trop volumineux pour l'aperçu.",
+    capped: "Seuls les 500 premiers éléments sont affichés.",
     binary: "Fichier binaire : pas d'aperçu.",
     outputs: "Résultats du chat",
     loading: "Chargement…",

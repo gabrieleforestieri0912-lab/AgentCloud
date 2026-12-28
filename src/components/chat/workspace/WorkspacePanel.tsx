@@ -232,7 +232,15 @@ export default function WorkspacePanel({
         />
       )}
       {current === "files" && (
-        <FilesView conversationId={conversationId} sandboxEnabled={sandboxAllowed} copy={copy.files}>
+        <FilesView
+          key={folderId}
+          conversationId={conversationId}
+          sandboxEnabled={sandboxAllowed}
+          folders={desktop?.folders ?? null}
+          folder={folder}
+          agentRunning={agentRunning}
+          copy={copy.files}
+        >
           <OutputsView copy={{ ...copy.env, back: copy.workspace.back }} folders={desktop?.folders ?? null} onAsk={onAsk} />
         </FilesView>
       )}
