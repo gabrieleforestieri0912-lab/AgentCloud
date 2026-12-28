@@ -324,6 +324,14 @@ const copy: ChatToolsCopy = {
     progress: "{done}/{total}",
     done: "完了",
   },
+  messageActions: {
+    fork: "ここから分岐",
+    pin: "ピン留め",
+    unpin: "ピン留めを外す",
+    readAloud: "読み上げる",
+    stopReading: "読み上げを停止",
+    pinned: "ピン留め済み",
+  },
   stats: {
     tokens: "{n} トークン",
     detail: "読み取りトークン：{input} · 生成：{output}",

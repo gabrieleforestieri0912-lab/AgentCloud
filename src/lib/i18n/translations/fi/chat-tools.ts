@@ -324,6 +324,14 @@ const copy: ChatToolsCopy = {
     progress: "{done}/{total}",
     done: "valmis",
   },
+  messageActions: {
+    fork: "Haaroita tästä",
+    pin: "Kiinnitä",
+    unpin: "Poista kiinnitys",
+    readAloud: "Lue ääneen",
+    stopReading: "Lopeta lukeminen",
+    pinned: "Kiinnitetyt",
+  },
   stats: {
     tokens: "{n} tokenia",
     detail: "Luetut tokenit: {input} · kirjoitetut: {output}",

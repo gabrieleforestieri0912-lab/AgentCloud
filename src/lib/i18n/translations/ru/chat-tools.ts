@@ -324,6 +324,14 @@ const copy: ChatToolsCopy = {
     progress: "{done} из {total}",
     done: "готово",
   },
+  messageActions: {
+    fork: "Ответвить отсюда",
+    pin: "Закрепить",
+    unpin: "Открепить",
+    readAloud: "Прочитать вслух",
+    stopReading: "Остановить чтение",
+    pinned: "Закреплённые",
+  },
   stats: {
     tokens: "{n} токенов",
     detail: "Прочитано токенов: {input} · написано: {output}",

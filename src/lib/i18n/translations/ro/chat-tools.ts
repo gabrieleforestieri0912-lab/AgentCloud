@@ -324,6 +324,14 @@ const copy: ChatToolsCopy = {
     progress: "{done} din {total}",
     done: "gata",
   },
+  messageActions: {
+    fork: "Ramifică de aici",
+    pin: "Fixează",
+    unpin: "Anulează fixarea",
+    readAloud: "Citește cu voce tare",
+    stopReading: "Oprește citirea",
+    pinned: "Fixate",
+  },
   stats: {
     tokens: "{n} tokenuri",
     detail: "Tokenuri citite: {input} · scrise: {output}",

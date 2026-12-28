@@ -324,6 +324,14 @@ const copy: ChatToolsCopy = {
     progress: "{done}/{total}",
     done: "已完成",
   },
+  messageActions: {
+    fork: "从此处分叉",
+    pin: "固定",
+    unpin: "取消固定",
+    readAloud: "朗读",
+    stopReading: "停止朗读",
+    pinned: "已固定",
+  },
   stats: {
     tokens: "{n} 个 token",
     detail: "读取 token：{input} · 生成：{output}",

@@ -22,11 +22,15 @@ stripConnectMarkers,
 import {
 Check,
 Copy,
+GitFork,
+Pin,
 Plug,
 RotateCcw,
+Square,
 ThumbsDown,
 ThumbsUp,
 MessagesSquare,
+Volume2,
 Wrench
 } from "@/components/icons";
 import Cloudy from "@/components/Cloudy";
@@ -49,6 +53,9 @@ stripDisconnectedMarkers,
 type LocalMessage
 } from "./chat-model";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
+
+const ACTION_BUTTON =
+ "flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:surface-tint-soft-hover hover:text-[var(--ink)]";
 
 export type MessageListProps = {
  activeId: string | null;
@@ -82,6 +89,12 @@ export type MessageListProps = {
  /** Messaggi scritti mentre l'agente risponde, non ancora inviati. */
  queuedMsgs: Record<string, "waiting" | "merging">;
  statsCopy: ChatToolsCopy["stats"];
+ actionsCopy: ChatToolsCopy["messageActions"];
+ /** Assente in modalità Ghost: la chat nuova verrebbe salvata. */
+ forkMessage?: (msg: LocalMessage) => void;
+ toggleMessagePin: (id: string) => void;
+ readingMsgId: string | null;
+ readMessageAloud: (msg: LocalMessage) => void;
  /** Inizio della risposta in corso, per i secondi in diretta. */
  liveSince: number | null;
  /** Risposte inviate dalla card delle domande di un messaggio. */
@@ -118,12 +131,29 @@ export default function MessageList({
  queueCopy,
  queuedMsgs,
  statsCopy,
+ actionsCopy,
+ forkMessage,
+ toggleMessagePin,
+ readingMsgId,
+ readMessageAloud,
  liveSince,
  answerQuestions,
  canInstallApps,
 }: MessageListProps) {
  // Le bolle in coda stanno sotto la risposta che cresce: l'ultimo messaggio
  // della conversazione è quello prima di loro.
+ const forkButton = (msg: LocalMessage) =>
+ forkMessage && (
+ <button
+ type="button"
+ onClick={() => forkMessage(msg)}
+ aria-label={actionsCopy.fork}
+ title={actionsCopy.fork}
+ className={ACTION_BUTTON}
+ >
+ <GitFork size={14} />
+ </button>
+ );
  const lastSentIndex = messages.findLastIndex((m) => !queuedMsgs[m.id]);
  return (
  messages.map((msg, msgIndex) => {
@@ -186,6 +216,7 @@ export default function MessageList({
  return (
  <div
  key={msg.id}
+ id={`msg-${msg.id}`}
  className={`flex items-start gap-3 ${
  msg.role === "user" ? "justify-end" : "justify-start"
  }${msg.role === "user" && msg.id === justSentId ? " animate-msg-send" : ""}`}
@@ -383,7 +414,7 @@ export default function MessageList({
  );
  }
  return (
- <div className="mt-1 flex items-center gap-0.5 text-[var(--ink-faint)]">
+ <div className="mt-1 flex flex-wrap items-center gap-0.5 text-[var(--ink-faint)]">
  <button
  type="button"
  onClick={() => void copyMessageContent(msg)}
@@ -432,6 +463,28 @@ export default function MessageList({
  <RotateCcw size={14} />
  </button>
  )}
+ {forkButton(msg)}
+ <button
+ type="button"
+ onClick={() => toggleMessagePin(msg.id)}
+ aria-pressed={Boolean(msg.pinned)}
+ aria-label={actionsCopy.pin}
+ title={msg.pinned ? actionsCopy.unpin : actionsCopy.pin}
+ className={`${ACTION_BUTTON} ${msg.pinned ? "text-[var(--ink)]" : ""}`}
+ >
+ <Pin size={14} fill={msg.pinned ? "currentColor" : "none"} />
+ </button>
+ {"speechSynthesis" in window && (
+ <button
+ type="button"
+ onClick={() => readMessageAloud(msg)}
+ aria-label={readingMsgId === msg.id ? actionsCopy.stopReading : actionsCopy.readAloud}
+ title={readingMsgId === msg.id ? actionsCopy.stopReading : actionsCopy.readAloud}
+ className={`${ACTION_BUTTON} ${readingMsgId === msg.id ? "text-[var(--ink)]" : ""}`}
+ >
+ {readingMsgId === msg.id ? <Square size={14} /> : <Volume2 size={14} />}
+ </button>
+ )}
  <span className="ms-1.5 text-[10px] text-neutral-600">
  {formatRelativeTime(msg.created_at, locale)}
  </span>
@@ -449,13 +502,16 @@ export default function MessageList({
  );
  })()
  ) : (
- <p
- className={`text-[10px] text-neutral-600 mt-1 ${
- msg.role === "user" ? "text-right" : "text-left"
+ <div
+ className={`mt-1 flex items-center gap-1 text-[var(--ink-faint)] ${
+ msg.role === "user" ? "justify-end" : "justify-start"
  }`}
  >
+ {msg.role === "user" && !queuedMsgs[msg.id] && forkButton(msg)}
+ <span className="text-[10px] text-neutral-600">
  {queuedMsgs[msg.id] ? queueCopy[queuedMsgs[msg.id]] : formatTime(msg.created_at)}
- </p>
+ </span>
+ </div>
  )}
  </div>
  </div>

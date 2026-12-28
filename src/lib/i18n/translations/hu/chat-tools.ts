@@ -324,6 +324,14 @@ const copy: ChatToolsCopy = {
     progress: "{done}/{total}",
     done: "kész",
   },
+  messageActions: {
+    fork: "Elágaztatás innen",
+    pin: "Kitűzés",
+    unpin: "Kitűzés megszüntetése",
+    readAloud: "Felolvasás",
+    stopReading: "Felolvasás leállítása",
+    pinned: "Kitűzött",
+  },
   stats: {
     tokens: "{n} token",
     detail: "Beolvasott tokenek: {input} · írt: {output}",

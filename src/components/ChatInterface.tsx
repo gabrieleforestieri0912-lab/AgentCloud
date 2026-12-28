@@ -165,6 +165,7 @@ import {
  generateId,
  insertBeforeQueued,
  mergeIntoMessage,
+ forkConversation,
  getConvTitle,
  hasAutoTitle,
  type LocalConversation,
@@ -182,6 +183,9 @@ import ProjectsView from "./chat/ProjectsView";
 import ChatSidebar from "./chat/ChatSidebar";
 import LiveSeconds from "./chat/LiveSeconds";
 import MessageList from "./chat/MessageList";
+import PinnedMessages from "./chat/PinnedMessages";
+import { useReadAloud } from "./chat/useReadAloud";
+import { speakableText } from "@/lib/read-aloud";
 import ChatComposer from "./chat/ChatComposer";
 import AutomationDialog, { type AutomationRequest } from "./chat/AutomationDialog";
 import ScheduledView from "./chat/ScheduledView";
@@ -662,6 +666,7 @@ export default function ChatInterface({
  // su/giù è una preferenza locale della conversazione (nessuna API di feedback
  // oggi: non inventiamo una chiamata che non esiste).
  const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
+ const { readingMsgId, toggleReadAloud } = useReadAloud(locale, activeId);
  const [msgFeedback, setMsgFeedback] = useState<Record<string, "up" | "down">>({});
  // Preferenze pollice su/giù ripristinate al mount: sopravvivono al reload
  // senza bisogno di un backend (vedi commento sopra).
@@ -2997,6 +3002,35 @@ export default function ChatInterface({
  }
  }
 
+ function toggleMessagePin(id: string) {
+ setConversations((prev) =>
+ prev.map((c) =>
+ c.id === activeId
+ ? { ...c, messages: c.messages.map((m) => (m.id === id ? { ...m, pinned: m.pinned ? undefined : true } : m)) }
+ : c,
+ ),
+ );
+ }
+
+ function openPinnedMessage(id: string) {
+ // Si va a leggere più su: la risposta in corso non deve riportare in fondo.
+ unpin();
+ document.getElementById(`msg-${id}`)?.scrollIntoView({ block: "center" });
+ }
+
+ /** Apre una chat nuova con la storia fino a questo messaggio; l'originale resta com'è. */
+ function forkMessage(msg: LocalMessage) {
+ const conv = conversationsRef.current.find((c) => c.id === activeId);
+ if (!conv || conv.ephemeral) return;
+ const fork = forkConversation(conv, msg.id, dict.chat.newChat, conversationsRef.current.map((c) => c.title));
+ if (!fork) return;
+ // Il segnaposto di un messaggio con soli allegati non è testo dell'utente.
+ const placeholder = msg.content === dict.common.imageAttached || msg.content === dict.common.fileAttached;
+ draftsRef.current[fork.id] = { input: msg.role === "user" && !placeholder ? msg.content : "", attachments: [] };
+ setConversations((prev) => [fork, ...prev]);
+ switchConversation(fork.id);
+ }
+
  /** Pollice su/giù: una sola preferenza per messaggio, riclicco per togliere.
  Vive in localStorage perché non esiste ancora un endpoint di feedback. */
  function toggleMessageFeedback(id: string, value: "up" | "down") {
@@ -4832,6 +4866,7 @@ export default function ChatInterface({
  transition={{ duration: 0.25, ease: "easeOut" }}
  className="relative flex-1 flex flex-col min-h-0"
  >
+ <PinnedMessages key={activeId} messages={messages} copy={toolsCopy.messageActions} onOpen={openPinnedMessage} onUnpin={toggleMessagePin} />
  <div
  ref={attachMessages}
  onScroll={handleMessagesScroll}
@@ -4868,6 +4903,11 @@ export default function ChatInterface({
  queueCopy={toolsCopy.queue}
  queuedMsgs={queuedMsgs}
  statsCopy={toolsCopy.stats}
+ actionsCopy={toolsCopy.messageActions}
+ forkMessage={activeIsEphemeral ? undefined : forkMessage}
+ toggleMessagePin={toggleMessagePin}
+ readingMsgId={readingMsgId}
+ readMessageAloud={(msg) => toggleReadAloud(msg.id, speakableText(msg.content))}
  liveSince={(activeId && turnStarts[activeId]) || null}
  answerQuestions={answerQuestions}
  />

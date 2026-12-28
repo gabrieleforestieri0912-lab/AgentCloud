@@ -64,6 +64,8 @@ export type LocalMessage = {
  fromSession?: { id: string; title: string };
  // Messaggio partito da solo: auto-correzione della pull request della chat.
  autofix?: boolean;
+ // Risposta fissata dall'utente: si ritrova in cima alla chat.
+ pinned?: boolean;
 };
 
 /** Millisecondi di lavoro (senza l'attesa delle conferme) e token letti/scritti. */
@@ -228,6 +230,35 @@ export function mergeIntoMessage(messages: LocalMessage[], targetId: string, mer
 
 export function generateId() {
  return Math.random().toString(36).substring(2, 15);
+}
+
+/**
+ * Biforcazione: una chat nuova con la storia fino a `messageId`. Da una risposta
+ * la comprende; da un messaggio dell'utente si ferma prima, perché quel testo
+ * torna nel campo di scrittura per essere cambiato e rimandato.
+ */
+export function forkConversation(
+ conv: LocalConversation,
+ messageId: string,
+ newChatTitle: string,
+ takenTitles: readonly string[],
+): LocalConversation | null {
+ const index = conv.messages.findIndex((m) => m.id === messageId);
+ if (index < 0) return null;
+ const kept = conv.messages.slice(0, conv.messages[index].role === "user" ? index : index + 1);
+ const base = conv.title.replace(/ \(\d+\)$/, "");
+ let n = 2;
+ while (takenTitles.includes(`${base} (${n})`)) n++;
+ // Niente link condiviso né pull request: due chat sulla stessa la correggerebbero due volte.
+ return {
+ id: generateId(),
+ title: kept.length > 0 ? `${base} (${n})` : newChatTitle,
+ messages: kept.map((m) => ({ ...m, id: generateId() })),
+ created_at: new Date().toISOString(),
+ agentSlugs: conv.agentSlugs,
+ projectId: conv.projectId,
+ context: conv.context,
+ };
 }
 
 /** Da dove arriva un messaggio che l'utente non ha scritto a mano. */

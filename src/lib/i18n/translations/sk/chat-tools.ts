@@ -328,6 +328,14 @@ const copy: ChatToolsCopy = {
     progress: "{done} z {total}",
     done: "hotovo",
   },
+  messageActions: {
+    fork: "Rozvetviť odtiaľto",
+    pin: "Pripnúť",
+    unpin: "Odopnúť",
+    readAloud: "Prečítať nahlas",
+    stopReading: "Zastaviť čítanie",
+    pinned: "Pripnuté",
+  },
   stats: {
     tokens: "{n} tokenov",
     detail: "Prečítané tokeny: {input} · napísané: {output}",

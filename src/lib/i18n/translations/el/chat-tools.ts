@@ -331,6 +331,14 @@ const copy: ChatToolsCopy = {
     progress: "{done} από {total}",
     done: "έγινε",
   },
+  messageActions: {
+    fork: "Διακλάδωση από εδώ",
+    pin: "Καρφίτσωμα",
+    unpin: "Ξεκαρφίτσωμα",
+    readAloud: "Ανάγνωση δυνατά",
+    stopReading: "Διακοπή ανάγνωσης",
+    pinned: "Καρφιτσωμένα",
+  },
   stats: {
     tokens: "{n} token",
     detail: "Token που διαβάστηκαν: {input} · γράφτηκαν: {output}",

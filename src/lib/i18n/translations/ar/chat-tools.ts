@@ -324,6 +324,14 @@ const copy: ChatToolsCopy = {
     progress: "{done} من {total}",
     done: "تم",
   },
+  messageActions: {
+    fork: "تفريع من هنا",
+    pin: "تثبيت",
+    unpin: "إلغاء التثبيت",
+    readAloud: "قراءة بصوت عالٍ",
+    stopReading: "إيقاف القراءة",
+    pinned: "المثبّتة",
+  },
   stats: {
     tokens: "{n} رمز",
     detail: "الرموز المقروءة: {input} · المكتوبة: {output}",

@@ -332,6 +332,7 @@ export type ChatToolsCopy = {
   queue: { waiting: string; merging: string };
   /** Sotto una risposta. `tokens`: "{n} token"; `detail`: {input} e {output}. */
   stats: { tokens: string; detail: string };
+  messageActions: Record<"fork" | "pin" | "unpin" | "readAloud" | "stopReading" | "pinned", string>;
   /** Istruzioni salvate (pagina Personalizzazione). */
   memory: Record<"title" | "hint" | "placeholder" | "add" | "empty" | "remove" | "error" | "secret" | "full", string>;
   env: {
@@ -735,6 +736,14 @@ const it: ChatToolsCopy = {
     title: "Piano",
     progress: "{done} di {total}",
     done: "fatto",
+  },
+  messageActions: {
+    fork: "Biforca da qui",
+    pin: "Fissa",
+    unpin: "Non fissare più",
+    readAloud: "Leggi ad alta voce",
+    stopReading: "Ferma la lettura",
+    pinned: "Fissati",
   },
   stats: {
     tokens: "{n} token",
@@ -1157,6 +1166,14 @@ const en: ChatToolsCopy = {
     progress: "{done} of {total}",
     done: "done",
   },
+  messageActions: {
+    fork: "Fork from here",
+    pin: "Pin",
+    unpin: "Unpin",
+    readAloud: "Read aloud",
+    stopReading: "Stop reading",
+    pinned: "Pinned",
+  },
   stats: {
     tokens: "{n} tokens",
     detail: "Tokens read: {input} · written: {output}",
@@ -1577,6 +1594,14 @@ const es: ChatToolsCopy = {
     title: "Plan",
     progress: "{done} de {total}",
     done: "hecho",
+  },
+  messageActions: {
+    fork: "Bifurcar desde aquí",
+    pin: "Fijar",
+    unpin: "Dejar de fijar",
+    readAloud: "Leer en voz alta",
+    stopReading: "Detener la lectura",
+    pinned: "Fijados",
   },
   stats: {
     tokens: "{n} tokens",
@@ -1999,6 +2024,14 @@ const de: ChatToolsCopy = {
     progress: "{done} von {total}",
     done: "erledigt",
   },
+  messageActions: {
+    fork: "Ab hier verzweigen",
+    pin: "Anheften",
+    unpin: "Loslösen",
+    readAloud: "Vorlesen",
+    stopReading: "Vorlesen stoppen",
+    pinned: "Angeheftet",
+  },
   stats: {
     tokens: "{n} Token",
     detail: "Gelesene Token: {input} · geschriebene: {output}",
@@ -2419,6 +2452,14 @@ const fr: ChatToolsCopy = {
     title: "Plan",
     progress: "{done} sur {total}",
     done: "fait",
+  },
+  messageActions: {
+    fork: "Bifurquer à partir d’ici",
+    pin: "Épingler",
+    unpin: "Désépingler",
+    readAloud: "Lire à voix haute",
+    stopReading: "Arrêter la lecture",
+    pinned: "Épinglés",
   },
   stats: {
     tokens: "{n} tokens",

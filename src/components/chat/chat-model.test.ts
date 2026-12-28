@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   extractCartSlugs,
   extractDisconnectedProviders,
+  forkConversation,
   getConvTitle,
   hasAutoTitle,
   lastAgentSlugFor,
@@ -102,5 +103,40 @@ describe("messaggi in coda", () => {
   it("i messaggi collegati confluiscono in quello iniziale", () => {
     const merged = mergeIntoMessage([msg("u1"), msg("a1", "assistant"), msg("u2"), msg("u3")], "u1", ["u2"]);
     expect(merged.map((m) => m.content)).toEqual(["u1\n\nu2", "a1", "u3"]);
+  });
+});
+
+describe("biforcazione", () => {
+  const conv: LocalConversation = {
+    id: "c",
+    title: "Prezzi",
+    created_at: "2026-01-01T00:00:00Z",
+    agentSlugs: ["a"],
+    projectId: "p",
+    pinned: true,
+    shareToken: "t",
+    github: { owner: "o", repo: "r", at: 0 },
+    messages: [
+      msg({ id: "1", content: "domanda" }),
+      msg({ id: "2", role: "assistant", content: "risposta" }),
+      msg({ id: "3", content: "altra" }),
+      msg({ id: "4", role: "assistant", content: "fine" }),
+    ],
+  };
+  const texts = (c: LocalConversation | null) => c?.messages.map((m) => m.content);
+
+  it("da una risposta la comprende, da un messaggio dell'utente si ferma prima", () => {
+    expect(texts(forkConversation(conv, "2", "Nuova", []))).toEqual(["domanda", "risposta"]);
+    expect(texts(forkConversation(conv, "3", "Nuova", []))).toEqual(["domanda", "risposta"]);
+    expect(forkConversation(conv, "1", "Nuova", [])).toMatchObject({ title: "Nuova", messages: [] });
+    expect(forkConversation(conv, "x", "Nuova", [])).toBeNull();
+  });
+
+  it("ha id e titolo propri e non eredita link condiviso e pull request", () => {
+    const fork = forkConversation({ ...conv, title: "Prezzi (2)" }, "4", "Nuova", ["Prezzi", "Prezzi (2)"])!;
+    expect(fork.title).toBe("Prezzi (3)");
+    expect(fork).toMatchObject({ agentSlugs: ["a"], projectId: "p" });
+    expect([fork.shareToken, fork.github, fork.pinned]).toEqual([undefined, undefined, undefined]);
+    expect(fork.messages.some((m) => conv.messages.some((o) => o.id === m.id))).toBe(false);
   });
 });
