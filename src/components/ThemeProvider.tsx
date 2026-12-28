@@ -1,8 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { MotionConfig } from "framer-motion";
-import { THEME_COLOR, THEME_STORAGE_KEY } from "@/lib/theme-script";
+import { isLandingPath, THEME_COLOR, THEME_STORAGE_KEY } from "@/lib/theme-script";
 
 export type Theme = "light" | "dark" | "system";
 
@@ -40,19 +41,21 @@ function applyTheme(theme: Theme) {
 }
 
 /**
- * Tema dell'utente, uguale su tutte le pagine (sito pubblico, login, app):
- * cambiare pagina non lo cambia. Senza una scelta salvata il sito è chiaro.
+ * Tema dell'utente, uguale su tutte le pagine tranne la landing, che è sempre
+ * chiara (la scelta resta salvata). Senza una scelta salvata il sito è chiaro.
  * Il primo disegno lo fa `themeInitScript` prima dell'idratazione.
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+ const landing = isLandingPath(usePathname());
  const [theme, setThemeState] = useState<Theme>(readStoredTheme);
- const [resolved, setResolved] = useState<"light" | "dark">(() => resolve(readStoredTheme()));
+ const [resolved, setResolved] = useState<"light" | "dark">(() => (landing ? "light" : resolve(readStoredTheme())));
 
  useEffect(() => {
- applyTheme(theme);
+ const shown = landing ? "light" : theme;
+ applyTheme(shown);
  // eslint-disable-next-line react-hooks/set-state-in-effect
- setResolved(resolve(theme));
- if (theme !== "system") return;
+ setResolved(resolve(shown));
+ if (shown !== "system") return;
  // In modalità "sistema" segue i cambi del sistema operativo.
  const mql = window.matchMedia("(prefers-color-scheme: light)");
  const onChange = () => {
@@ -61,7 +64,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
  };
  mql.addEventListener("change", onChange);
  return () => mql.removeEventListener("change", onChange);
- }, [theme]);
+ }, [theme, landing]);
 
  // Una scelta fatta in un'altra scheda vale anche qui.
  useEffect(() => {

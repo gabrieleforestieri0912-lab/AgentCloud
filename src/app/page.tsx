@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { alternates: localeAlternates("/", await getLocale()) };
 }
 
-// La landing usa i token del tema: chiara o scura secondo la scelta dell'utente (vedi theme-script).
+// La landing è sempre chiara, qualunque tema abbia scelto l'utente (vedi theme-script).
 export default function Home() {
   return (
     <div className="landing-page relative flex min-h-dvh flex-col overflow-x-clip surface-base">
