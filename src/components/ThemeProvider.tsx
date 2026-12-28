@@ -1,11 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { MotionConfig } from "framer-motion";
-import { isLandingPath, THEME_COLOR, THEME_STORAGE_KEY } from "@/lib/theme-script";
+import { loadAccountTheme } from "@/lib/account-theme";
+import { pushPreference } from "@/lib/preferences-sync";
+import { createClient } from "@/lib/supabase/client";
+import { isAlwaysLightPath, isTheme, THEME_COLOR, THEME_STORAGE_KEY, type Theme } from "@/lib/theme-script";
 
-export type Theme = "light" | "dark" | "system";
+export type { Theme };
 
 type ThemeContextValue = {
  theme: Theme;
@@ -23,7 +26,7 @@ function getSystemTheme(): "light" | "dark" {
 function readStoredTheme(): Theme {
  if (typeof window === "undefined") return "light";
  const s = localStorage.getItem(THEME_STORAGE_KEY);
- return s === "light" || s === "dark" || s === "system" ? s : "light";
+ return isTheme(s) ? s : "light";
 }
 
 function resolve(theme: Theme): "light" | "dark" {
@@ -41,17 +44,17 @@ function applyTheme(theme: Theme) {
 }
 
 /**
- * Tema dell'utente, uguale su tutte le pagine tranne la landing, che è sempre
- * chiara (la scelta resta salvata). Senza una scelta salvata il sito è chiaro.
+ * Tema dell'utente, salvato nell'account: all'accesso torna quello scelto, da
+ * disconnessi il sito è chiaro. Landing e pagine di accesso sono sempre chiare.
  * Il primo disegno lo fa `themeInitScript` prima dell'idratazione.
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
- const landing = isLandingPath(usePathname());
+ const alwaysLight = isAlwaysLightPath(usePathname());
  const [theme, setThemeState] = useState<Theme>(readStoredTheme);
- const [resolved, setResolved] = useState<"light" | "dark">(() => (landing ? "light" : resolve(readStoredTheme())));
+ const [resolved, setResolved] = useState<"light" | "dark">(() => (alwaysLight ? "light" : resolve(readStoredTheme())));
 
  useEffect(() => {
- const shown = landing ? "light" : theme;
+ const shown = alwaysLight ? "light" : theme;
  applyTheme(shown);
  // eslint-disable-next-line react-hooks/set-state-in-effect
  setResolved(resolve(shown));
@@ -64,7 +67,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
  };
  mql.addEventListener("change", onChange);
  return () => mql.removeEventListener("change", onChange);
- }, [theme, landing]);
+ }, [theme, alwaysLight]);
 
  // Una scelta fatta in un'altra scheda vale anche qui.
  useEffect(() => {
@@ -75,9 +78,36 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
  return () => window.removeEventListener("storage", onStorage);
  }, []);
 
+ // Una scelta fatta mentre si legge l'account vince su quella letta.
+ const chosen = useRef(false);
+
+ useEffect(() => {
+ let userId: string | null = null;
+ const { data: sub } = createClient().auth.onAuthStateChange((_event, session) => {
+ if (!session) {
+ userId = null;
+ chosen.current = false;
+ localStorage.removeItem(THEME_STORAGE_KEY);
+ setThemeState("light");
+ return;
+ }
+ // L'evento arriva anche a ogni rinnovo del token: l'account si legge una volta.
+ if (session.user.id === userId) return;
+ const id = (userId = session.user.id);
+ void loadAccountTheme().then((saved) => {
+ if (!saved || chosen.current || userId !== id) return;
+ localStorage.setItem(THEME_STORAGE_KEY, saved);
+ setThemeState(saved);
+ });
+ });
+ return () => sub.subscription.unsubscribe();
+ }, []);
+
  const setTheme = useCallback((next: Theme) => {
+ chosen.current = true;
  localStorage.setItem(THEME_STORAGE_KEY, next);
  setThemeState(next);
+ pushPreference(THEME_STORAGE_KEY, next);
  }, []);
 
  return (

@@ -23,8 +23,12 @@ describe("tema al primo disegno", () => {
     }
   });
 
+  it("le pagine di accesso sono sempre chiare", () => {
+    for (const path of ["/login", "/signup", "/reset", "/reset-password"]) expect(firstPaint(path, "dark")).toBe("light");
+  });
+
   it("le altre pagine seguono la scelta dell'utente", () => {
-    for (const path of ["/chat", "/dashboard", "/login", "/it/plans"]) expect(firstPaint(path, "dark")).toBe("dark");
+    for (const path of ["/chat", "/dashboard", "/it/plans"]) expect(firstPaint(path, "dark")).toBe("dark");
     expect(firstPaint("/chat", "system")).toBe("dark");
     expect(firstPaint("/chat", null)).toBe("light");
   });

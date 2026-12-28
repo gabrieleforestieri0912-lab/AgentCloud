@@ -26,6 +26,8 @@ export const PREFERENCE_KEYS = [
   "agentcloud_active_shop",
   // Suoni (vedi sounds.ts): un solo JSON con volume e interruttori.
   "agentcloud_sounds",
+  // Tema chiaro, scuro o di sistema (vedi account-theme.ts).
+  "agentcloud_theme",
 ] as const;
 
 export type PreferenceKey = (typeof PREFERENCE_KEYS)[number];

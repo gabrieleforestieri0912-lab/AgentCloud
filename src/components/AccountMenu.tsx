@@ -341,7 +341,7 @@ export default function AccountMenu({
  try {
  await createClient().auth.signOut();
  } catch {}
- // Il tema scelto resta anche dopo l'uscita: vale su tutto il sito.
+ // Il tema torna chiaro da solo: ci pensa ThemeProvider quando la sessione finisce.
  try {
  localStorage.removeItem("agentcloud_bg_style");
  } catch {}
