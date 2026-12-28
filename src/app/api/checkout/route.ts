@@ -68,6 +68,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: PAYMENTS_PAUSED_ERROR }, { status: 503 });
     }
 
+    // Prima l'account, poi il pagamento: senza un utente il webhook non saprebbe
+    // a chi attivare l'agente. La UI segue `url`.
+    if (!checkoutUser) {
+      return NextResponse.json({
+        url: `/login?${new URLSearchParams({ next: `/agents/${agentId}/deploy` })}`,
+      });
+    }
+
     // Un agente "coming soon" non si vende: chi paga deve poterlo usare
     // subito. Gli admin non arrivano qui (bypass sopra).
     if (!isAvailable(agentId)) {

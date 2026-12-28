@@ -34,6 +34,14 @@ export async function POST(req: Request) {
     // Acquisti in pausa: nessun checkout, la UI porta al form contatti.
     if (!paymentsEnabled()) return NextResponse.json({ error: PAYMENTS_PAUSED_ERROR }, { status: 503 });
 
+    // Prima l'account, poi il pagamento: senza un utente il webhook non saprebbe
+    // a chi attivare l'agente. La UI segue `url`.
+    if (!paypalUser) {
+      return NextResponse.json({
+        url: `/login?${new URLSearchParams({ next: `/agents/${agentId}/deploy` })}`,
+      });
+    }
+
     // Un agente "coming soon" non si vende.
     if (!isAvailable(agentId)) return NextResponse.json({ error: await apiErrorMessage("notSubscribed") }, { status: 400 });
 
