@@ -24,6 +24,7 @@ import {
 } from "@/components/icons";
 import Image from "next/image";
 import MobileNav from "./MobileNav";
+import DesktopNavButtons from "./DesktopNavButtons";
 import {
  AVAILABLE_AGENTS,
  getFeaturedAgents,
@@ -467,6 +468,7 @@ export default function Navbar({ marketplaceAgents }: NavbarProps) {
  }
  >
  <div className="flex h-16 items-center gap-6 px-3 sm:px-6">
+ <DesktopNavButtons />
  <Link href="/" className="group flex shrink-0 items-center gap-2.5">
  <div className="relative h-9 w-9">
  <Image

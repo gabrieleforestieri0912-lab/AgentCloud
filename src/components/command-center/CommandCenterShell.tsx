@@ -24,6 +24,7 @@ import {
   Users,
   X,
 } from "@/components/icons";
+import DesktopNavButtons from "@/components/DesktopNavButtons";
 import Dock, { type DockItem } from "@/components/Dock";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ccLang, commandCenterCopy, type CommandCenterCopy } from "@/lib/i18n/command-center";
@@ -69,6 +70,7 @@ function Frame({ copy }: { copy: CommandCenterCopy }) {
       <CcStyles />
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-zinc-200 bg-white/90 px-4 backdrop-blur lg:px-8">
+          <DesktopNavButtons />
           <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-brand-500" aria-label="AgentCloud">
             <Image src="/agentcloud.png" alt="" width={22} height={22} />
             <span className="hidden text-[15px] font-semibold tracking-tight md:inline">AgentCloud</span>

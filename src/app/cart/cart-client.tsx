@@ -5,6 +5,7 @@ import { PAYMENTS_PAUSED_ERROR, PAYMENTS_PAUSED_PATH } from "@/lib/billing/payme
 import { useState, useEffect, useMemo } from "react";
 import { Trash2, ShoppingCart, ArrowRight, Loader2, Package, Users, ShieldCheck, Sparkles, Check, Tag } from "@/components/icons";
 import { useCart, type CartItem } from "@/components/CartProvider";
+import DesktopNavButtons from "@/components/DesktopNavButtons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import AgentFace from "@/components/AgentFace";
@@ -128,10 +129,13 @@ export default function CartPageClient() {
  <section className="relative z-content px-4 pb-16 pt-8 sm:px-6 lg:px-8">
  {/* Torna alla home: allineato al bordo sinistro della pagina, non
  alla colonna del contenuto. */}
- <Link href="/" className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors">
+ <div className="mb-8 flex items-center gap-3">
+ <DesktopNavButtons />
+ <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors">
  <ArrowRight size={14} className="rotate-180" />
  {dict.cartPage.backToHome}
  </Link>
+ </div>
  <div className="mx-auto max-w-4xl">
  <div className="mb-8 flex items-center gap-3">
  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">

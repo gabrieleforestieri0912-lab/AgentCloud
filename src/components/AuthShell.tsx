@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check } from "@/components/icons";
 import BrandLogo from "./BrandLogo";
+import DesktopNavButtons from "./DesktopNavButtons";
 import { useLanguage } from "./LanguageProvider";
 
 const APPS = ["shopify", "gmail", "googlecalendar", "hubspot", "slack", "notion"];
@@ -26,7 +27,10 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     // Nell'app desktop (html[data-desktop-app], vedi layout e globals.css)
     // la parte promozionale sparisce: solo il form al centro, col logo sopra.
-    <main className="auth-shell grid min-h-dvh bg-[#f7f9fc] text-[#1c2333] [color-scheme:light] lg:grid-cols-2">
+    <main className="auth-shell relative grid min-h-dvh bg-[#f7f9fc] text-[#1c2333] [color-scheme:light] lg:grid-cols-2">
+      <div className="absolute start-4 top-4">
+        <DesktopNavButtons />
+      </div>
       <AuthAside logo={logo} />
       <div className="flex flex-col px-5 pb-10 pt-6 lg:pt-0">
         <div className="auth-shell-logo lg:hidden">{logo}</div>

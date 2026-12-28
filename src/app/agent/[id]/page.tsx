@@ -15,6 +15,7 @@ import {
  FileText,
 } from "@/components/icons";
 import { getAgentRuntimeConfig } from "@/lib/agents/registry";
+import DesktopNavButtons from "@/components/DesktopNavButtons";
 import { useLanguage } from "@/components/LanguageProvider";
 import MarkdownText from "@/components/MarkdownText";
 import { PUBLIC_SUPPORT_EMAIL } from "@/lib/email-config";
@@ -250,6 +251,7 @@ export default function AgentChatPage() {
  <div className="min-h-dvh surface-base flex flex-col">
  <header className="border-b border-line-hair surface-glass-50 backdrop-blur-sm px-6 py-3 flex items-center justify-between">
  <div className="flex items-center gap-3">
+ <DesktopNavButtons />
  <div className="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center">
  <Bot size={18} className="text-[var(--ink)]" />
  </div>

@@ -213,6 +213,8 @@ import { playSound } from "@/lib/sounds";
 import { GIT_COMMANDS, isGitCommand, matchAgent, type GitCommandId, type SlashCommandId } from "./chat/slash-commands";
 import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
+import { useDesktopChatHistory } from "@/lib/useDesktopChatHistory";
+import DesktopNavButtons from "@/components/DesktopNavButtons";
 import { usageMeterCopy } from "@/lib/i18n/usage-meter";
 import { ContextRing } from "./chat/ContextMeter";
 import type { UsageLimits } from "@/lib/billing/describe-limits";
@@ -2443,6 +2445,14 @@ export default function ChatInterface({
  // deep-link potrebbe anticipare la cronologia e impedirne il caricamento
  // (il check `prev.length > 0` non la caricerebbe più).
  if (!initialQuery || initializedRef.current) return;
+ // App desktop: si è tornati qui con Indietro/Avanti, la domanda
+ // nell'indirizzo è già stata inviata (vedi useDesktopChatHistory).
+ const alreadySent = Boolean(window.history.state?.chatPlace);
+ if (alreadySent && (chatAccountReady || isAuthenticated)) {
+ // La cronologia salvata riapre la chat: qui si svuota solo l'input.
+ setInput((prev) => (prev === initialQuery ? "" : prev));
+ return;
+ }
  if (!chatAccountReady) {
  if (!landingStart || isAuthenticated) return;
  // Ospite dalla landing: la domanda parte subito e riceve una risposta
@@ -2459,6 +2469,8 @@ export default function ChatInterface({
  setConversations([conv]);
  setActiveId(conv.id);
  setInput("");
+ // L'ospite non ha cronologia salvata: riparte da una chat vuota.
+ if (alreadySent) return;
  setInputCentered(false);
  setTimeout(() => handleSendWithText(initialQuery, conv.id), 100);
  return;
@@ -2621,6 +2633,13 @@ export default function ChatInterface({
  // fallback to current global selection
  }
  }
+
+ useDesktopChatHistory(activeId && !isGhostMode ? { id: activeId, view: sidebarView } : null, (place) => {
+ if (!conversations.some((c) => c.id === place.id && !c.deleted_at)) return false;
+ switchConversation(place.id);
+ setSidebarView(place.view);
+ return true;
+ });
 
  /**
  * Crea una conversazione NUOVA (normale) e la rende attiva.
@@ -4411,7 +4430,7 @@ export default function ChatInterface({
  : "chat-fade-top"
  } px-3 pb-5 pt-2 sm:px-6`}
  >
- <div className={`flex min-w-0 items-center gap-1 sm:gap-2 ${!sidebarVisible ? "lg:pl-44" : ""}`}>
+ <div className={`flex min-w-0 items-center gap-1 sm:gap-2 ${!sidebarVisible ? "lg:pl-44 lg:[html[data-desktop-app]_&]:pl-60" : ""}`}>
  {/* Trigger drawer cronologia (solo mobile/tablet senza sidebar): */}
  {!isGhostMode && (
  <button
@@ -4423,6 +4442,11 @@ export default function ChatInterface({
  >
  <Menu size={18} />
  </button>
+ )}
+ {!isGhostMode && (
+ <div className="lg:hidden">
+ <DesktopNavButtons />
+ </div>
  )}
  <p className="truncate text-sm font-bold text-[var(--ink)]">
  {activeConv?.title ?? dict.chat.newChat}
@@ -4569,6 +4593,7 @@ export default function ChatInterface({
  <PanelLeftOpen size={16} />
  </button>
  )}
+ {!isGhostMode && <DesktopNavButtons />}
  </div>
  )}
 

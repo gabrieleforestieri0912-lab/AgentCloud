@@ -1,6 +1,7 @@
 "use client";
 
 import AccountMenu from "@/components/AccountMenu";
+import DesktopNavButtons from "@/components/DesktopNavButtons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import {
@@ -198,6 +199,8 @@ export default function ChatSidebar({
  />
  <span className="text-sm font-bold tracking-tight text-[var(--ink)]">AgentCloud</span>
  </Link>
+ <div className="flex items-center">
+ <DesktopNavButtons />
  <button
  onClick={() => {
  // Su mobile il bottone chiude il drawer; su desktop restringe la
@@ -212,6 +215,7 @@ export default function ChatSidebar({
  >
  <PanelLeftClose size={16} />
  </button>
+ </div>
  </div>
 
  {/* Navigazione principale: solo nuova chat, progetti, artefatti e

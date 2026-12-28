@@ -32,6 +32,7 @@ import {
 } from "@/components/icons";
 import MarkdownText from "@/components/MarkdownText";
 import PublishDialog from "./PublishDialog";
+import DesktopNavButtons from "@/components/DesktopNavButtons";
 import { useLanguage } from "@/components/LanguageProvider";
 import { createCopy } from "@/lib/i18n/create";
 import { t } from "@/lib/i18n/interpolate";
@@ -517,6 +518,7 @@ export default function CreateStudio() {
       {chatOpen && (
         <aside className="relative z-20 flex w-full shrink-0 flex-col border-r border-[var(--line)] bg-[var(--card)] sm:w-[380px]">
           <header className="flex h-14 items-center gap-3 border-b border-[var(--line)] px-4">
+            <DesktopNavButtons />
             <Link href="/dashboard" className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-[var(--accent-from)]">
               <img src="/agentcloud-transparent.png" alt="AgentCloud" className="h-7 w-7 object-contain" />
             </Link>
@@ -690,6 +692,7 @@ export default function CreateStudio() {
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-2 p-3">
           {!chatOpen && (
             <Floating>
+              <DesktopNavButtons />
               <IconButton label={copy.openChat} onClick={() => setChatOpen(true)}>
                 <PanelLeftOpen className="h-4 w-4" />
               </IconButton>

@@ -26,6 +26,7 @@ import { usePathname } from "next/navigation";
 import type { AccountIdentity } from "@/lib/account-identity";
 import AppHeader from "./AppHeader";
 import DashboardOnboarding from "./DashboardOnboarding";
+import DesktopNavButtons from "./DesktopNavButtons";
 import { useLanguage } from "./LanguageProvider";
 import Dock, { type DockItem } from "./Dock";
 import BusinessSwitcher from "./dashboard/BusinessSwitcher";
@@ -173,12 +174,13 @@ function ShellFrame({ children, email }: ShellProps) {
  {/* In alto a sinistra: l'attività attiva (si cambia e si aggiunge da
  qui) e le due destinazioni principali, Home e Crea. */}
  <div className="pointer-events-none absolute left-4 top-3 z-header flex items-center gap-2 sm:left-6">
- <div className="pointer-events-auto">
+ <div className="pointer-events-auto flex items-center gap-2">
+ <DesktopNavButtons />
  <BusinessSwitcher />
  </div>
  <nav
  aria-label={ds.navDashboard}
- className="pointer-events-auto hidden items-center gap-1 rounded-full border border-line surface-glass-80 p-1 shadow-lg shadow-black/10 backdrop-blur-xl md:flex"
+ className="pointer-events-auto hidden items-center gap-1 rounded-full border border-line surface-glass-80 p-1 shadow-lg shadow-black/10 backdrop-blur-xl md:flex max-lg:[html[data-desktop-app]_&]:hidden"
  >
  {[
  { href: "/dashboard", label: homeLabel, Icon: Home },
