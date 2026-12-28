@@ -712,6 +712,11 @@ export default function DeployAgentClient({
  ...(claimedCoupon ? { couponCode: claimedCoupon } : {}),
  }),
  });
+ // Senza accesso il proxy risponde 401: prima l'account, poi si torna qui.
+ if (res.status === 401) {
+   window.location.href = `/login?${new URLSearchParams({ next: window.location.pathname })}`;
+   return;
+ }
  const data = await res.json();
  if (data.url) {
  window.location.href = data.url;
