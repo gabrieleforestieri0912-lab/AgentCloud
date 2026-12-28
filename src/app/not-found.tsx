@@ -1,296 +1,237 @@
 "use client";
 
-import Link from "@/components/LocaleLink";
-import Image from "next/image";
-import { ArrowLeft, Home, MessageSquare, Store, CreditCard, Compass } from "@/components/icons";
-import Navbar from "@/components/Navbar";
+import { useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
+import Cloudy from "@/components/Cloudy";
 import Footer from "@/components/Footer";
+import { ArrowUp } from "@/components/icons";
+import Link from "@/components/LocaleLink";
 import { useLanguage } from "@/components/LanguageProvider";
+import Navbar from "@/components/Navbar";
 import { fillLocales } from "@/lib/i18n/fallback";
-import type { Locale } from "@/lib/i18n/constants";
+import { landingChatUrl } from "@/lib/landing-chat";
 
 type NotFoundCopy = {
- badge: string;
- title: string;
- description: string;
- homeBtn: string;
- chatBtn: string;
- agentsBtn: string;
- pricingBtn: string;
- quickLinks: string;
+  title: string;
+  description: string;
+  ask: string;
+  home: string;
+  agents: string;
+  pricing: string;
 };
 
+const COPY = fillLocales<NotFoundCopy>({
+  it: {
+    title: "Questa pagina non esiste",
+    description: "Il link è sbagliato o la pagina è stata spostata. Scrivi cosa ti serve e continuiamo in chat.",
+    ask: "Cosa stavi cercando?",
+    home: "Torna alla home",
+    agents: "Catalogo agenti",
+    pricing: "Piani e prezzi",
+  },
+  en: {
+    title: "This page doesn't exist",
+    description: "The link is wrong or the page has moved. Write what you need and we'll carry on in chat.",
+    ask: "What were you looking for?",
+    home: "Back to home",
+    agents: "Agent catalog",
+    pricing: "Plans and pricing",
+  },
+  es: {
+    title: "Esta página no existe",
+    description: "El enlace es incorrecto o la página se ha movido. Escribe lo que necesitas y seguimos en el chat.",
+    ask: "¿Qué estabas buscando?",
+    home: "Volver al inicio",
+    agents: "Catálogo de agentes",
+    pricing: "Planes y precios",
+  },
+  de: {
+    title: "Diese Seite gibt es nicht",
+    description: "Der Link ist falsch oder die Seite wurde verschoben. Schreib, was du brauchst, und wir machen im Chat weiter.",
+    ask: "Wonach hast du gesucht?",
+    home: "Zur Startseite",
+    agents: "Agenten-Katalog",
+    pricing: "Tarife und Preise",
+  },
+  fr: {
+    title: "Cette page n'existe pas",
+    description: "Le lien est incorrect ou la page a été déplacée. Écrivez ce qu'il vous faut et on continue dans le chat.",
+    ask: "Que cherchiez-vous ?",
+    home: "Retour à l'accueil",
+    agents: "Catalogue d'agents",
+    pricing: "Plans et tarifs",
+  },
+  zh: {
+    title: "这个页面不存在",
+    description: "链接有误，或页面已被移动。写下你的需求，我们在聊天中继续。",
+    ask: "你在找什么？",
+    home: "返回首页",
+    agents: "智能体目录",
+    pricing: "方案与价格",
+  },
+  ja: {
+    title: "このページは存在しません",
+    description: "リンクが間違っているか、ページが移動しました。必要なことを書いていただければ、チャットで続けます。",
+    ask: "何をお探しでしたか？",
+    home: "ホームに戻る",
+    agents: "エージェント一覧",
+    pricing: "プランと料金",
+  },
+  ru: {
+    title: "Такой страницы нет",
+    description: "Ссылка неверна или страница перемещена. Напишите, что вам нужно, и продолжим в чате.",
+    ask: "Что вы искали?",
+    home: "На главную",
+    agents: "Каталог агентов",
+    pricing: "Тарифы и цены",
+  },
+  fi: {
+    title: "Tätä sivua ei ole",
+    description: "Linkki on virheellinen tai sivu on siirretty. Kirjoita, mitä tarvitset, niin jatketaan chatissa.",
+    ask: "Mitä olit etsimässä?",
+    home: "Takaisin etusivulle",
+    agents: "Agenttiluettelo",
+    pricing: "Paketit ja hinnat",
+  },
+  ro: {
+    title: "Pagina aceasta nu există",
+    description: "Linkul este greșit sau pagina a fost mutată. Scrie de ce ai nevoie și continuăm în chat.",
+    ask: "Ce căutai?",
+    home: "Înapoi la pagina principală",
+    agents: "Catalog de agenți",
+    pricing: "Planuri și prețuri",
+  },
+  hu: {
+    title: "Ez az oldal nem létezik",
+    description: "Hibás a link, vagy az oldalt áthelyeztük. Írd meg, mire van szükséged, és a chatben folytatjuk.",
+    ask: "Mit kerestél?",
+    home: "Vissza a főoldalra",
+    agents: "Ügynökkatalógus",
+    pricing: "Csomagok és árak",
+  },
+  ar: {
+    title: "هذه الصفحة غير موجودة",
+    description: "الرابط غير صحيح أو نُقلت الصفحة. اكتب ما تحتاجه ونكمل في الدردشة.",
+    ask: "عمّ كنت تبحث؟",
+    home: "العودة إلى الرئيسية",
+    agents: "كتالوج الوكلاء",
+    pricing: "الخطط والأسعار",
+  },
+  sk: {
+    title: "Táto stránka neexistuje",
+    description: "Odkaz je nesprávny alebo bola stránka presunutá. Napíš, čo potrebuješ, a budeme pokračovať v chate.",
+    ask: "Čo hľadáš?",
+    home: "Späť na úvod",
+    agents: "Katalóg agentov",
+    pricing: "Plány a ceny",
+  },
+  pl: {
+    title: "Ta strona nie istnieje",
+    description: "Link jest nieprawidłowy albo strona została przeniesiona. Napisz, czego potrzebujesz, a dokończymy na czacie.",
+    ask: "Czego szukasz?",
+    home: "Wróć na stronę główną",
+    agents: "Katalog agentów",
+    pricing: "Plany i ceny",
+  },
+  el: {
+    title: "Αυτή η σελίδα δεν υπάρχει",
+    description: "Ο σύνδεσμος είναι λάθος ή η σελίδα έχει μετακινηθεί. Γράψε τι χρειάζεσαι και συνεχίζουμε στο chat.",
+    ask: "Τι έψαχνες;",
+    home: "Πίσω στην αρχική",
+    agents: "Κατάλογος πρακτόρων",
+    pricing: "Πλάνα και τιμές",
+  },
+});
+
+const noop = () => () => {};
+
+/** La 404 è uno scambio in chat: l'indirizzo cercato è il messaggio, Cloudy risponde. */
 export default function NotFound() {
- const { locale } = useLanguage();
+  const { locale, dict } = useLanguage();
+  const router = useRouter();
+  const [text, setText] = useState("");
+  // La 404 è prerenderizzata: l'indirizzo vero lo conosce solo il browser. Resta
+  // codificato, così un link malevolo non può scrivere frasi leggibili nella pagina.
+  const path = useSyncExternalStore(noop, () => window.location.pathname, () => "");
+  const copy = COPY[locale];
+  const prompt = text.trim();
 
- const COPY: Record<Locale, NotFoundCopy> = fillLocales<NotFoundCopy>({
- it: {
- badge: "Errore 404",
- title: "Pagina non trovata",
- description:
- "La risorsa che stai cercando non esiste, è stata spostata o l'indirizzo inserito non è corretto.",
- homeBtn: "Torna alla Home",
- chatBtn: "Apri la Chat AI",
- agentsBtn: "Catalogo Agenti",
- pricingBtn: "Piani & Prezzi",
- quickLinks: "Collegamenti rapidi",
- },
- en: {
- badge: "404 Error",
- title: "Page not found",
- description:
- "The page you are looking for doesn't exist, has been moved, or the link is broken.",
- homeBtn: "Back to Home",
- chatBtn: "Open AI Chat",
- agentsBtn: "Agent Catalog",
- pricingBtn: "Plans & Pricing",
- quickLinks: "Quick links",
- },
- es: {
- badge: "Error 404",
- title: "Página no encontrada",
- description:
- "La página que buscas no existe, ha sido movida o el enlace es incorrecto.",
- homeBtn: "Volver al Inicio",
- chatBtn: "Abrir Chat IA",
- agentsBtn: "Catálogo de Agentes",
- pricingBtn: "Planes y Precios",
- quickLinks: "Enlaces rápidos",
- },
- de: {
- badge: "Fehler 404",
- title: "Seite nicht gefunden",
- description:
- "Die gesuchte Seite existiert nicht, wurde verschoben oder die URL ist ungültig.",
- homeBtn: "Zur Startseite",
- chatBtn: "KI-Chat öffnen",
- agentsBtn: "Agenten-Katalog",
- pricingBtn: "Preise & Tarife",
- quickLinks: "Schnellzugriff",
- },
- fr: {
- badge: "Erreur 404",
- title: "Page introuvable",
- description:
- "La page que vous cherchez n'existe pas, a été déplacée ou l'adresse est incorrecte.",
- homeBtn: "Retour à l'accueil",
- chatBtn: "Ouvrir le Chat IA",
- agentsBtn: "Catalogue d'agents",
- pricingBtn: "Plans & Tarifs",
- quickLinks: "Liens rapides",
- },
- zh: {
- badge: "404 错误",
- title: "页面不存在",
- description:
- "你访问的页面不存在、已被移动，或链接有误。",
- homeBtn: "返回首页",
- chatBtn: "打开 AI 聊天",
- agentsBtn: "智能体目录",
- pricingBtn: "方案与价格",
- quickLinks: "快速链接",
- },
- ja: {
- badge: "404 エラー",
- title: "ページが見つかりません",
- description:
- "お探しのページは存在しないか、移動したか、リンクが正しくありません。",
- homeBtn: "ホームに戻る",
- chatBtn: "AI チャットを開く",
- agentsBtn: "エージェント一覧",
- pricingBtn: "プランと料金",
- quickLinks: "クイックリンク",
- },
- ru: {
- badge: "Ошибка 404",
- title: "Страница не найдена",
- description:
- "Такой страницы нет, она перемещена или ссылка неверна.",
- homeBtn: "На главную",
- chatBtn: "Открыть AI-чат",
- agentsBtn: "Каталог агентов",
- pricingBtn: "Тарифы и цены",
- quickLinks: "Быстрые ссылки",
- },
- fi: {
- badge: "Virhe 404",
- title: "Sivua ei löytynyt",
- description:
- "Etsimääsi sivua ei ole, se on siirretty tai linkki on virheellinen.",
- homeBtn: "Takaisin etusivulle",
- chatBtn: "Avaa AI-chat",
- agentsBtn: "Agenttiluettelo",
- pricingBtn: "Paketit ja hinnat",
- quickLinks: "Pikalinkit",
- },
- ro: {
- badge: "Eroare 404",
- title: "Pagina nu a fost găsită",
- description:
- "Pagina pe care o cauți nu există, a fost mutată sau linkul este greșit.",
- homeBtn: "Înapoi la pagina principală",
- chatBtn: "Deschide chatul AI",
- agentsBtn: "Catalog de agenți",
- pricingBtn: "Planuri și prețuri",
- quickLinks: "Linkuri rapide",
- },
- hu: {
- badge: "404-es hiba",
- title: "Az oldal nem található",
- description:
- "A keresett oldal nem létezik, áthelyeztük, vagy hibás a link.",
- homeBtn: "Vissza a főoldalra",
- chatBtn: "AI-chat megnyitása",
- agentsBtn: "Ügynökkatalógus",
- pricingBtn: "Csomagok és árak",
- quickLinks: "Gyorslinkek",
- },
- ar: {
- badge: "خطأ 404",
- title: "الصفحة غير موجودة",
- description:
- "الصفحة التي تبحث عنها غير موجودة أو نُقلت أو أن الرابط غير صحيح.",
- homeBtn: "العودة إلى الرئيسية",
- chatBtn: "افتح دردشة AI",
- agentsBtn: "كتالوج الوكلاء",
- pricingBtn: "الخطط والأسعار",
- quickLinks: "روابط سريعة",
- },
- sk: {
- badge: "Chyba 404",
- title: "Stránka sa nenašla",
- description:
- "Stránka, ktorú hľadáš, neexistuje, bola presunutá alebo je odkaz nesprávny.",
- homeBtn: "Späť na úvod",
- chatBtn: "Otvoriť AI chat",
- agentsBtn: "Katalóg agentov",
- pricingBtn: "Plány a ceny",
- quickLinks: "Rýchle odkazy",
- },
- pl: {
- badge: "Błąd 404",
- title: "Nie znaleziono strony",
- description:
- "Strona, której szukasz, nie istnieje, została przeniesiona albo link jest nieprawidłowy.",
- homeBtn: "Wróć na stronę główną",
- chatBtn: "Otwórz czat AI",
- agentsBtn: "Katalog agentów",
- pricingBtn: "Plany i ceny",
- quickLinks: "Szybkie linki",
- },
- el: {
- badge: "Σφάλμα 404",
- title: "Η σελίδα δεν βρέθηκε",
- description:
- "Η σελίδα που ψάχνεις δεν υπάρχει, έχει μετακινηθεί ή ο σύνδεσμος είναι λανθασμένος.",
- homeBtn: "Πίσω στην αρχική",
- chatBtn: "Άνοιξε το AI chat",
- agentsBtn: "Κατάλογος πρακτόρων",
- pricingBtn: "Πλάνα και τιμές",
- quickLinks: "Γρήγοροι σύνδεσμοι",
- },
- });
- const copy = COPY[locale];
+  return (
+    <div className="flex min-h-dvh flex-col overflow-x-clip surface-base text-[var(--ink)]">
+      <Navbar />
 
- return (
- <div className="relative flex min-h-dvh flex-col overflow-x-hidden surface-base text-[var(--ink)]">
- {/* Sfondo sfumato e ambient glow */}
- <div className="pointer-events-none fixed inset-0 z-0">
- <div className="absolute inset-0 opacity-70 page-aurora" />
- <div
- className="absolute inset-0"
- style={{
- backgroundImage:
- "linear-gradient(to bottom, color-mix(in srgb, var(--bg) 40%, transparent), color-mix(in srgb, var(--bg) 95%, transparent))",
- }}
- />
- </div>
+      <main id="main-content" className="flex flex-1 items-center px-4 pb-20 pt-28 sm:px-6">
+        <div className="mx-auto w-full max-w-4xl">
+          <p className="flex justify-end">
+            <span
+              dir="ltr"
+              className={`max-w-[85%] truncate rounded-[22px] rounded-ee-sm border border-line surface-tint px-5 py-3 text-base font-medium text-[var(--ink-muted)] sm:text-lg ${
+                path ? "animate-msg-send" : "invisible"
+              }`}
+            >
+              {path || "/"}
+            </span>
+          </p>
 
- <Navbar />
+          <div className="animate-msg-send mt-6 flex items-end gap-2 [animation-delay:250ms] sm:gap-4">
+            <Cloudy size={88} className="h-12 w-12 sm:h-22 sm:w-22" />
+            <h1 className="hero-title-badge min-w-0 text-balance rounded-[22px] rounded-es-sm px-5 py-4 text-[clamp(1.75rem,7.4vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-fixed-white sm:px-8 sm:pb-7 sm:pt-6">
+              {copy.title}
+            </h1>
+          </div>
 
- <main className="relative z-content flex flex-1 items-center justify-center px-4 pt-28 pb-20 sm:px-6">
- <div className="mx-auto w-full max-w-xl text-center">
- {/* Logo AgentCloud trasparente con animazione di fluttuazione */}
- <div className="relative mb-6 flex justify-center">
- <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl border border-line surface-tint-hair p-4 backdrop-blur-2xl ">
- <Image
- src="/agentcloud-transparent.png"
- alt="AgentCloud"
- width={84}
- height={84}
- className="h-auto w-auto object-contain"
- priority
- />
- </div>
- </div>
+          <div className="mt-8 sm:ps-26">
+            <p className="max-w-xl text-base font-medium leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+              {copy.description}
+            </p>
 
- {/* Badge 404 */}
- <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs font-bold text-brand-300 shadow-sm">
- <Compass size={13} className="text-brand-400" />
- <span>{copy.badge}</span>
- </div>
+            <form
+              className="o3d-panel mt-6 flex items-center gap-2 rounded-full border border-line py-2 pe-2 ps-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (prompt) router.push(landingChatUrl(prompt));
+              }}
+            >
+              <input
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                aria-label={copy.ask}
+                placeholder={copy.ask}
+                className="no-focus-ring min-w-0 flex-1 bg-transparent text-base font-medium text-[var(--ink)] outline-none placeholder:text-[var(--ink-muted)]"
+              />
+              <button
+                type="submit"
+                aria-label={dict.cta.send}
+                disabled={!prompt}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${
+                  prompt ? "bg-brand-500 text-white hover:bg-brand-600" : "surface-sunken text-[var(--ink-faint)]"
+                }`}
+              >
+                <ArrowUp size={18} aria-hidden="true" />
+              </button>
+            </form>
 
- {/* Titolo e descrizione */}
- <h1 className="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
- {copy.title}
- </h1>
- <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--ink-muted)]">
- {copy.description}
- </p>
+            <nav aria-label={copy.title} className="mt-6 flex flex-wrap gap-2.5">
+              {[
+                ["/", copy.home],
+                ["/agents", copy.agents],
+                ["/plans", copy.pricing],
+                ["/dashboard", "Dashboard"],
+              ].map(([href, label]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="o3d-button o3d-button--white inline-flex items-center rounded-full px-4 text-[13px] font-semibold"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </main>
 
- {/* Pulsanti di azione principali */}
- <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
- <Link
- href="/"
- className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-brand-500 to-secondary-700 px-6 py-3 text-sm font-bold text-[var(--ink)] transition-colors active:scale-[0.98]"
- >
- <Home size={16} />
- {copy.homeBtn}
- </Link>
-
- <Link
- href="/chat"
- className="inline-flex items-center gap-2 rounded-full border border-line surface-tint px-5 py-3 text-sm font-bold text-[var(--ink)] backdrop-blur-md transition-colors hover:border-line-strong-hover hover:surface-tint-soft-hover"
- >
- <MessageSquare size={16} className="text-brand-400" />
- {copy.chatBtn}
- </Link>
- </div>
-
- {/* Sezione collegamenti secondari */}
- <div className="mt-12 rounded-2xl border border-line surface-glass-60 p-5 backdrop-blur-xl">
- <p className="mb-3 text-xs font-bold text-[var(--ink-faint)]">
- {copy.quickLinks}
- </p>
- <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
- <Link
- href="/agents"
- className="flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
- >
- <Store size={14} className="text-brand-400" />
- {copy.agentsBtn}
- </Link>
- <Link
- href="/plans"
- className="flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
- >
- <CreditCard size={14} className="text-emerald-400" />
- {copy.pricingBtn}
- </Link>
- <Link
- href="/dashboard"
- className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 rounded-xl border border-line-hair surface-tint-faint px-3 py-2.5 text-xs font-semibold text-[var(--ink-quiet)] transition-colors hover:border-line-hover hover:surface-tint-hover hover:text-[var(--ink)]"
- >
- <ArrowLeft size={14} className="text-purple-400" />
- Dashboard
- </Link>
- </div>
- </div>
- </div>
- </main>
-
- <Footer />
- </div>
- );
+      <Footer />
+    </div>
+  );
 }
-
