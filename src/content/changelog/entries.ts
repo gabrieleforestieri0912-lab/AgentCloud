@@ -2,6 +2,38 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-28-folder-files-next-to-the-chat",
+    date: "December 28, 2026",
+    isoDate: "2026-12-28",
+    title: "Open Your Folder's Files Right Next to the Chat",
+    summary:
+      "Browse the folder your agents work on without leaving the conversation, and keep your theme on every device.",
+    tags: ["New", "Improved", "Fixed"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Desktop app: browse the folder you linked and open its files next to the chat. Files that may hold passwords or keys stay closed.",
+        tag: "New",
+      },
+      {
+        text: "Desktop app: go back and forward between pages with two new buttons.",
+        tag: "New",
+      },
+      {
+        text: "Connect Semplycode: send a code analysis to an agent and read its answer in the Semplycode chat.",
+        tag: "New",
+      },
+      {
+        text: "Your light or dark theme is now saved in your account and follows you on every device.",
+        tag: "Improved",
+      },
+      {
+        text: "Buying an agent without being signed in now takes you to sign in, then back to the same page.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-12-27-usage-page-and-support-agent",
     date: "December 27, 2026",
     isoDate: "2026-12-27",
@@ -13,10 +45,6 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     changes: [
       {
         text: "Connect Resumari: your agents transcribe YouTube videos, and you can send a Resumari answer to an agent.",
-        tag: "New",
-      },
-      {
-        text: "Connect Semplycode: send a code analysis to an agent and read its answer in the Semplycode chat.",
         tag: "New",
       },
       {
