@@ -31,13 +31,6 @@ export function newBusinessId(random: () => string = () => crypto.randomUUID()):
   return `biz-${random().replace(/-/g, "").slice(0, 24).toLowerCase()}`;
 }
 
-/** Iniziali per il segnaposto del logo: "Studio Yoga Luna" → "SY". */
-export function businessInitials(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "?";
-  return (words.length === 1 ? words[0].slice(0, 2) : words[0][0] + words[1][0]).toUpperCase();
-}
-
 /** Plan tier che permettono più di un'attività. */
 const MULTI_BUSINESS_TIERS = new Set(["growth", "scale"]);
 

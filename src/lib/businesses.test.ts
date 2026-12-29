@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  businessInitials,
   canAddBusiness,
   cleanBusinessName,
   cleanWebsite,
@@ -42,11 +41,5 @@ describe("attività", () => {
     expect(resolveActiveBusiness(list, "biz-abcdefgh12")).toBe("biz-abcdefgh12");
     expect(resolveActiveBusiness(list, "biz-sparita0000")).toBe("default");
     expect(resolveActiveBusiness([], "default")).toBeNull();
-  });
-
-  it("iniziali del segnaposto", () => {
-    expect(businessInitials("Studio Yoga Luna")).toBe("SY");
-    expect(businessInitials("Fiorista")).toBe("FI");
-    expect(businessInitials("")).toBe("?");
   });
 });

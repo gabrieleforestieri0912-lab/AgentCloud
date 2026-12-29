@@ -7,12 +7,39 @@
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Lock, Pencil, Plus } from "@/components/icons";
-import { businessInitials, writeActiveBusinessLocal, type Business } from "@/lib/businesses";
+import { Check, ChevronDown, Globe, Lock, Pencil, Plus } from "@/components/icons";
+import { writeActiveBusinessLocal, type Business } from "@/lib/businesses";
 import { fetchBrain } from "@/lib/business-brain";
 import { useLanguage } from "../LanguageProvider";
 
 type State = { businesses: Business[]; activeId: string | null; canAdd: boolean };
+
+/** Logo del sito dell'attività; finché non arriva, o se manca, il mappamondo come nel browser. */
+function BusinessLogo({ business }: { business: Business }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg ${
+        loaded ? "bg-white" : "surface-tint text-[var(--ink-muted)]"
+      }`}
+    >
+      {!loaded && <Globe size={16} />}
+      {business.website && (
+        // eslint-disable-next-line @next/next/no-img-element -- logo di siti terzi, dimensione fissa
+        <img
+          // `v` cambia con il sito: la cache del browser non mostra il logo vecchio.
+          src={`/api/businesses/logo?id=${business.id}&v=${encodeURIComponent(business.website)}`}
+          alt=""
+          width={28}
+          height={28}
+          onLoad={() => setLoaded(true)}
+          className={loaded ? "h-full w-full object-contain" : "hidden"}
+        />
+      )}
+    </span>
+  );
+}
 
 export default function BusinessSwitcher() {
   const { dict } = useLanguage();
@@ -113,14 +140,16 @@ export default function BusinessSwitcher() {
           state ? "" : "[&>span]:opacity-0"
         }`}
       >
-        <span
-          aria-hidden="true"
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${
-            active ? "bg-brand-500 text-white" : "text-[var(--ink-muted)]"
-          }`}
-        >
-          {active ? businessInitials(active.name) : <Plus size={16} />}
-        </span>
+        {active ? (
+          <BusinessLogo key={`${active.id} ${active.website}`} business={active} />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="flex h-7 w-7 shrink-0 items-center justify-center text-[var(--ink-muted)]"
+          >
+            <Plus size={16} />
+          </span>
+        )}
         <span className="truncate text-sm font-bold tracking-tight max-sm:hidden text-[var(--ink)]">
           {active ? active.name : t.add}
         </span>
@@ -144,9 +173,7 @@ export default function BusinessSwitcher() {
                     onClick={() => void choose(b.id)}
                     className="menu-row"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-[11px] font-bold text-brand-300">
-                      {businessInitials(b.name)}
-                    </span>
+                    <BusinessLogo business={b} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate">{b.name}</span>
                       {b.website && (
