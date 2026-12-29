@@ -9,6 +9,7 @@ import { registerEnvVaultIpc } from "./env-vault";
 import { attachMcpWindow, registerMcpIpc } from "./mcp-local";
 import { handleInstallLink, registerAppScheme, startArtifactApps } from "./artifact-manager";
 import { registerArtifactIpc } from "./artifact-ipc-handlers";
+import { registerUpdateIpc } from "./updater";
 
 /**
  * Processo main: una finestra, navigazione esterna nel browser di sistema,
@@ -156,6 +157,7 @@ if (!gotLock) {
     registerApprovalIpc(trusted);
     registerEnvVaultIpc(trusted);
     registerMcpIpc(trusted);
+    registerUpdateIpc(trusted);
     // Artefatti installati come app: finestre isolate, permessi e barra di sistema.
     registerArtifactIpc();
     await startArtifactApps({ webUrl: web, showMainWindow }, trusted).catch((error: unknown) =>

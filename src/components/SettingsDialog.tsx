@@ -28,6 +28,7 @@ import {
  Moon,
  Palette,
  Shield,
+ Store,
  Sun,
  X,
 } from "@/components/icons";
@@ -37,6 +38,8 @@ import SoundSettings from "@/components/SoundSettings";
 import Switch from "./ui/Switch";
 import { pushPreference } from "@/lib/preferences-sync";
 import AssistantSettingsPanel from "./settings/AssistantSettingsPanel";
+import BusinessSettings from "./brain/BusinessSettings";
+import { BUSINESS_SETTINGS_COPY } from "@/lib/i18n/business-settings";
 import { assistantSettingsCopy } from "@/lib/i18n/assistant-settings";
 import { useTheme, type Theme } from "./ThemeProvider";
 import { t } from "@/lib/i18n/interpolate";
@@ -46,7 +49,7 @@ import {
  type NotificationCategory,
 } from "@/lib/notification-rules";
 
-type TabId = "assistant" | "appearance" | "language" | "notifications" | "privacy";
+type TabId = "assistant" | "business" | "appearance" | "language" | "notifications" | "privacy";
 
 export default function SettingsDialog({
  email,
@@ -201,6 +204,7 @@ export default function SettingsDialog({
 
  const tabs: { id: TabId; label: string; icon: typeof Palette }[] = [
  { id: "assistant", label: assistantSettingsCopy(locale).tab, icon: Bot },
+ { id: "business", label: BUSINESS_SETTINGS_COPY[locale].tab, icon: Store },
  { id: "appearance", label: dict.chat.settingsAppearance, icon: Palette },
  { id: "language", label: dict.chat.settingsLanguage, icon: Languages },
  { id: "notifications", label: dict.chat.settingsNotifications, icon: Bell },
@@ -269,6 +273,8 @@ export default function SettingsDialog({
  {/* Contenuto della sezione */}
  <div className="min-w-0 flex-1 overflow-y-auto p-5">
  {tab === "assistant" && <AssistantSettingsPanel />}
+
+ {tab === "business" && <BusinessSettings />}
 
  {tab === "appearance" && (
  <section>

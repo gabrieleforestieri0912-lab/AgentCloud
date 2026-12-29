@@ -17,21 +17,24 @@ import {
  KeyRound,
  Settings,
  Trash2,
+ Store,
 } from "@/components/icons";
 import type { AccountIdentity } from "@/lib/account-identity";
 import DashboardShell from "./DashboardShell";
 import { useLanguage } from "./LanguageProvider";
+import { BUSINESS_SETTINGS_COPY } from "@/lib/i18n/business-settings";
 
 type Item = {
  id: string;
  /** Pagina dedicata: il link punta alla rotta invece che all'ancora. */
  route?: string;
  icon: React.ComponentType<{ size?: number; className?: string }>;
- labelKey: "navProfile" | "navPlan" | "navConnections" | "navSecurity" | "navApi" | "navPreferences" | "navDanger";
+ labelKey: "business" | "navProfile" | "navPlan" | "navConnections" | "navSecurity" | "navApi" | "navPreferences" | "navDanger";
 };
 
 const ITEMS: Item[] = [
  { id: "profile", icon: User, labelKey: "navProfile" },
+ { id: "business", icon: Store, labelKey: "business" },
  { id: "plan", icon: CreditCard, labelKey: "navPlan" },
  { id: "connections", icon: Plug, labelKey: "navConnections" },
  { id: "security", icon: Shield, labelKey: "navSecurity" },
@@ -50,7 +53,9 @@ export default function SettingsShell({
  /** Identità risolta lato server, per la sidebar dell'app. */
  account?: AccountIdentity | null;
 }) {
- const { dict } = useLanguage();
+ const { dict, locale } = useLanguage();
+ const labelOf = (key: Item["labelKey"]) =>
+ key === "business" ? BUSINESS_SETTINGS_COPY[locale].tab : dict.accountPage[key];
  const pathname = usePathname();
  const onDeveloperPage = pathname.startsWith("/account/developer");
  const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
@@ -119,7 +124,7 @@ export default function SettingsShell({
  }`}
  >
  <Icon size={13} />
- {dict.accountPage[labelKey]}
+ {labelOf(labelKey)}
  </Link>
  ))}
  </div>
@@ -139,7 +144,7 @@ export default function SettingsShell({
  }`}
  >
  <Icon size={14} className={active === id ? "text-brand-400" : ""} />
- {dict.accountPage[labelKey]}
+ {labelOf(labelKey)}
  </Link>
  </li>
  ))}

@@ -36,6 +36,8 @@ export type ChatComposerProps = {
  compact: boolean;
  /** Contenuto sopra la casella (es. menu dei comandi "/"). */
  aboveInput?: React.ReactNode;
+ /** Contesto usato, accanto ad agente e impegno: solo a chat avviata. */
+ contextRing?: React.ReactNode;
  /** Etichetta del bottone che apre i comandi "/". */
  activeGithubRepo: GithubRepoLink | null;
  activeId: string | null;
@@ -128,6 +130,7 @@ export default function ChatComposer({
  canAutomateChat,
  compact,
  aboveInput,
+ contextRing,
 }: ChatComposerProps) {
  return (
  <div>
@@ -209,6 +212,7 @@ export default function ChatComposer({
   }}
   disabled={isTyping}
  />
+ {contextRing}
  </div>
  <AttachmentChips
  items={attach.attachments}

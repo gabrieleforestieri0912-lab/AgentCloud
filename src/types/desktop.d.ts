@@ -187,6 +187,11 @@ export type DesktopBridge = {
   mcp?: DesktopMcpBridge;
   /** App dagli artefatti: dal desktop 0.6. */
   apps?: DesktopAppsBridge;
+  /** Aggiornamento dal pulsante in chat: dal desktop 0.8. */
+  update?: {
+    install: () => Promise<{ ok: true } | { ok: false; error: string }>;
+    onProgress: (cb: (percent: number) => void) => () => void;
+  };
   versions: { app: string; electron: string; platform: string };
 };
 

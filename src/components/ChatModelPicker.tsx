@@ -64,6 +64,8 @@ export default function ChatModelPicker({
  const [open, setOpen] = useState(false);
  // Telefono: pannello dal basso, fuori dal composer che lo taglierebbe.
  const [sheet, setSheet] = useState(false);
+ /** Misure prese all'apertura: l'elenco agenti resta tutto dentro lo schermo. */
+ const [fit, setFit] = useState({ room: 0, height: 0, stacked: false });
  const [showAgents, setShowAgents] = useState(false);
  const [showEfforts, setShowEfforts] = useState(false);
  const [search, setSearch] = useState("");
@@ -98,6 +100,24 @@ export default function ChatModelPicker({
   triggerRef.current?.focus();
  }
 
+ /**
+  * Quanto spazio c'è sopra il pulsante e a sinistra. In una chat vuota la
+  * casella sta a metà schermo: sopra non c'è posto per tutto l'elenco.
+  */
+ function measure() {
+  const trigger = triggerRef.current;
+  if (!trigger) return;
+  // Il testo della chat ingrandito usa `zoom`: le misure vanno riportate a scala.
+  const zoom = (trigger as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom || 1;
+  const box = trigger.getBoundingClientRect();
+  const chatLeft = trigger.closest("main")?.getBoundingClientRect().left ?? 0;
+  setFit({
+   room: box.top / zoom - 16,
+   height: Math.min(496, window.innerHeight / zoom - 24),
+   stacked: (box.right - chatLeft) / zoom < 650,
+  });
+ }
+
  const inPlace = (node: ReactNode) => (sheet ? createPortal(node, document.body) : node);
 
  return (
@@ -108,6 +128,7 @@ export default function ChatModelPicker({
     disabled={disabled}
     onClick={() => {
      setSheet(window.matchMedia("(max-width: 639px)").matches);
+     measure();
      setOpen((value) => !value);
     }}
     onKeyDown={(event) => {
@@ -145,7 +166,7 @@ export default function ChatModelPicker({
       <div className={sheet ? "fixed inset-x-3 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-modal" : "absolute bottom-full end-0 z-modal mb-2 flex items-end gap-2"}>
        <motion.section
         // L'entrata la fa framer: quella del pannello la coprirebbe.
-        style={{ animation: "none" }}
+        style={{ animation: "none", maxHeight: sheet ? undefined : fit.room }}
         key="picker-main"
         role="dialog"
         aria-label={copy.title}
@@ -156,7 +177,7 @@ export default function ChatModelPicker({
         onKeyDown={(event) => {
          if (event.key === "Escape") closePicker();
         }}
-        className={`max-h-[calc(100dvh-5rem)] w-[min(19rem,calc(100vw-1.5rem))] overflow-y-auto max-sm:w-full menu-panel ${showAgents ? "hidden sm:block" : "block"}`}
+        className={`max-h-[calc(100dvh-5rem)] w-[min(19rem,calc(100vw-1.5rem))] overflow-y-auto max-sm:w-full menu-panel ${showAgents ? (fit.stacked ? "hidden" : "hidden sm:block") : "block"}`}
        >
         <div className="px-4 pb-2 pt-3">
          <h2 className="text-sm font-bold text-[var(--ink)]">{copy.title}</h2>
@@ -242,7 +263,8 @@ export default function ChatModelPicker({
         {showAgents && (
          <motion.section
         // L'entrata la fa framer: quella del pannello la coprirebbe.
-        style={{ animation: "none" }}
+        // Se sopra non c'è posto scende sopra la casella, invece di uscire dallo schermo.
+        style={{ animation: "none", ...(sheet ? {} : { height: fit.height, maxHeight: "none", bottom: -Math.max(0, fit.height - fit.room) }) }}
           key="picker-agents"
           role="dialog"
           aria-label={copy.otherAgents}
@@ -253,14 +275,14 @@ export default function ChatModelPicker({
           onKeyDown={(event) => {
            if (event.key === "Escape") closePicker();
           }}
-          className="absolute bottom-0 end-full me-2 flex max-sm:me-0 max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden max-sm:static max-sm:w-full menu-panel"
+          className={`${fit.stacked ? "relative" : "absolute end-full me-2"} bottom-0 flex max-sm:me-0 max-h-[min(31rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1.5rem))] flex-col overflow-hidden max-sm:static max-sm:w-full menu-panel`}
          >
           <div className="flex items-center gap-2 border-b border-line-hair px-3 py-2.5">
            <button
             type="button"
             onClick={() => setShowAgents(false)}
             aria-label={copy.back}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:hidden"
+            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:surface-tint-hover hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${fit.stacked ? "" : "sm:hidden"}`}
            >
             <ArrowLeft size={14} aria-hidden="true" />
            </button>

@@ -130,7 +130,7 @@ export function ContextRing({
   const label = fill(copy.indicator, { percent });
   const tone = usage.ratio >= COMPACT_THRESHOLD ? "text-amber-500" : "text-[var(--ink-muted)]";
   return (
-    <div ref={root} className="sm:relative">
+    <div ref={root} className="relative shrink-0">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -156,7 +156,7 @@ export function ContextRing({
         <span className="max-sm:hidden">{percent}%</span>
       </button>
       {open && (
-        <div className="absolute end-0 top-full z-50 mt-2 w-72 rounded-xl border border-line surface-raised p-3 shadow-lg">
+        <div className="absolute bottom-full end-0 z-50 mb-2 w-72 rounded-xl border border-line surface-raised p-3 shadow-lg">
           <ContextBreakdown usage={usage} copy={copy} locale={locale} compacting={compacting} onCompact={onCompact} />
         </div>
       )}

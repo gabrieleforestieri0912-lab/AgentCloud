@@ -184,6 +184,11 @@ export type DesktopApi = {
   onApproval: (cb: (event: { agent: string; pending: boolean }) => void) => () => void;
   /** Artefatti installati come app: il main chiede i permessi e apre la finestra. */
   apps: { install: (artifactId: string) => Promise<{ ok: boolean }> };
+  /** Scarica, installa la nuova versione e riavvia; `onProgress` riceve la percentuale. */
+  update: {
+    install: () => Promise<{ ok: true } | { ok: false; error: string }>;
+    onProgress: (cb: (percent: number) => void) => () => void;
+  };
   versions: { app: string; electron: string; platform: string };
 };
 
@@ -297,6 +302,10 @@ const api: DesktopApi = {
   onApproval: (cb) => listen("agentcloud:approval", cb),
   apps: {
     install: (artifactId) => ipcRenderer.invoke("agentcloud:apps:install", artifactId) as Promise<{ ok: boolean }>,
+  },
+  update: {
+    install: () => ipcRenderer.invoke("agentcloud:update:install") as Promise<{ ok: true } | { ok: false; error: string }>,
+    onProgress: (cb) => listen("agentcloud:update:progress", cb),
   },
   versions: {
     app: __APP_VERSION__,

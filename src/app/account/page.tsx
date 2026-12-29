@@ -15,7 +15,9 @@ import { listShopifyConnections } from "@/lib/shopify/connections";
 import { getGoogleConnectionSummary } from "@/lib/google/connections";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AGENTS, localizeAgent } from "@/lib/agents";
-import { KeyRound } from "@/components/icons";
+import BusinessSettings from "@/components/brain/BusinessSettings";
+import { BUSINESS_SETTINGS_COPY } from "@/lib/i18n/business-settings";
+import { KeyRound, Store } from "@/components/icons";
 
 export default async function AccountPage() {
  const locale = await getLocale();
@@ -79,6 +81,17 @@ export default async function AccountPage() {
  locale={locale}
  />
  </div>
+
+ <section id="business" aria-labelledby="business-title" className="mt-6 scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">
+ <h2 id="business-title" className="flex items-center gap-2 text-lg font-bold text-[var(--ink)]">
+ <Store size={16} className="text-[var(--ink-faint)]" aria-hidden />
+ {BUSINESS_SETTINGS_COPY[locale].tab}
+ </h2>
+ <p className="mb-5 mt-2 max-w-[70ch] text-sm text-[var(--ink-muted)]">
+ {BUSINESS_SETTINGS_COPY[locale].hint}
+ </p>
+ <BusinessSettings />
+ </section>
 
  {/* Area riservata: la generazione di credenziali non è più inlinea */}
  <div id="developer" className="mt-6 scroll-mt-24 rounded-2xl border border-line-hair surface-raised p-6">

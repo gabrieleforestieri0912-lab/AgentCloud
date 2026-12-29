@@ -38,6 +38,20 @@ export function parseSignedPlatforms(body: string | null | undefined): DesktopPl
     .filter((s): s is DesktopPlatform => s === "mac" || s === "win" || s === "linux");
 }
 
+/**
+ * Puro: `candidate` è una versione più alta di `current`. Stessa regola di
+ * `isNewer` nel programma (desktop/src/main/update-policy.ts), che è un
+ * pacchetto a parte e non si può importare dal sito.
+ */
+export function isNewerVersion(candidate: string, current: string): boolean {
+  const parse = (v: string) => /^(\d+)\.(\d+)\.(\d+)$/.exec(v)?.slice(1).map(Number);
+  const a = parse(candidate);
+  const b = parse(current);
+  if (!a || !b) return false;
+  const i = a.findIndex((n, k) => n !== b[k]);
+  return i !== -1 && a[i] > b[i];
+}
+
 const REPO = process.env.DESKTOP_RELEASES_REPO || "gabvertex/AgentCloud";
 // Su Linux electron-builder scrive l'architettura alla maniera del formato:
 // `x86_64` per AppImage, `amd64` per deb (e `aarch64` / `arm64` su ARM).

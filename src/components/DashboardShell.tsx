@@ -21,6 +21,7 @@ import {
  Earth,
  Home,
  PenLine,
+ MonitorDown,
 } from "@/components/icons";
 import { usePathname } from "next/navigation";
 import type { AccountIdentity } from "@/lib/account-identity";
@@ -87,6 +88,7 @@ const TINT = {
  account: ["#b9bec7", "#6b7280"],
  visitors: ["#56c8ff", "#0a74c9"],
  create: ["#f7c334", "#dd8d00"],
+ apps: ["#7aa2ff", "#3552d6"],
 } as const;
 
 function ShellFrame({ children, email }: ShellProps) {
@@ -154,6 +156,7 @@ function ShellFrame({ children, email }: ShellProps) {
  item("/skills", ds.navSkills, Sparkles, "skills", { onboard: "dashboard-dock-skills" }),
  item("/plugins", ds.navPlugins, Blocks, "plugins"),
  item("/dashboard/connections", ds.navConnections, Plug, "connections"),
+ item("/apps", dict.navbar.appsLabel, MonitorDown, "apps"),
  ],
  [
  item("/agents", ds.navMarketplace, Store, "marketplace"),

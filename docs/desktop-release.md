@@ -73,6 +73,6 @@ Ogni invio allo Store richiede una `version` più alta. Le icone sono in `deskto
 
 ## Da sapere
 
-- **Aggiornamenti:** l'app non ha aggiornamenti automatici. Chi l'ha installata deve scaricare a mano la nuova versione dalla pagina.
+- **Aggiornamenti:** dentro il programma la chat mostra «Aggiorna il programma» quando esce una versione nuova. Dalla 0.8 il pulsante la scarica, controlla l'impronta SHA-256, la installa e riavvia (Windows e AppImage). Fino alla 0.7, con il pacchetto .deb e su macOS apre la pagina di download.
 - **Avviso di sicurezza:** su Windows senza firma compare sempre «Windows ha protetto il PC», per questo il sito non lo offre. Anche con un certificato OV, SmartScreen può avvisare per le prime installazioni, finché il file non acquisisce reputazione.
 - **Collegamento `agentcloud://`:** lo registra l'app al primo avvio e serve al ritorno dall'accesso con Google. La disinstallazione non lo toglie: resta innocuo, ma punta a un file che non c'è più.

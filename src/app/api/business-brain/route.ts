@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { cleanWebsite, isBusinessId } from "@/lib/businesses";
 import { getSessionUser } from "@/lib/supabase/server";
 
 /**
@@ -58,6 +59,20 @@ export async function POST(req: Request) {
 
   const db = createAdminClient();
   if (!db) return NextResponse.json({ error: "no db" }, { status: 500 });
+
+  // Il sito sta in `extra`: si cambia solo se arriva, senza perdere il resto.
+  let extra: Record<string, unknown> | undefined;
+  if (typeof fields.website === "string" && isBusinessId(projectId)) {
+    const { data: existing, error: readError } = await db
+      .from("business_brains")
+      .select("extra")
+      .eq("tenant_id", user.id)
+      .eq("project_id", projectId)
+      .maybeSingle();
+    if (readError) return NextResponse.json({ error: "db_error" }, { status: 500 });
+    extra = { ...((existing?.extra as Record<string, unknown> | null) ?? {}), website: cleanWebsite(fields.website) };
+  }
+
   const { data, error } = await db
     .from("business_brains")
     .upsert(
@@ -70,6 +85,7 @@ export async function POST(req: Request) {
         target_audience: text(fields.targetAudience),
         decisions: list(fields.decisions),
         assets: list(fields.assets),
+        ...(extra ? { extra } : {}),
         updated_at: new Date().toISOString(),
       },
       { onConflict: "tenant_id,project_id" },

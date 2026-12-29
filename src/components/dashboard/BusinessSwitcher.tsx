@@ -7,39 +7,13 @@
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Globe, Lock, Pencil, Plus } from "@/components/icons";
-import { writeActiveBusinessLocal, type Business } from "@/lib/businesses";
+import { Check, ChevronDown, Lock, Pencil, Plus } from "@/components/icons";
+import { BUSINESSES_CHANGED, writeActiveBusinessLocal, type Business } from "@/lib/businesses";
 import { fetchBrain } from "@/lib/business-brain";
 import { useLanguage } from "../LanguageProvider";
+import BusinessLogo from "./BusinessLogo";
 
 type State = { businesses: Business[]; activeId: string | null; canAdd: boolean };
-
-/** Logo del sito dell'attività; finché non arriva, o se manca, il mappamondo come nel browser. */
-function BusinessLogo({ business }: { business: Business }) {
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <span
-      aria-hidden="true"
-      className={`flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg ${
-        loaded ? "bg-white" : "surface-tint text-[var(--ink-muted)]"
-      }`}
-    >
-      {!loaded && <Globe size={16} />}
-      {business.website && (
-        // eslint-disable-next-line @next/next/no-img-element -- logo di siti terzi, dimensione fissa
-        <img
-          // `v` cambia con il sito: la cache del browser non mostra il logo vecchio.
-          src={`/api/businesses/logo?id=${business.id}&v=${encodeURIComponent(business.website)}`}
-          alt=""
-          width={28}
-          height={28}
-          onLoad={() => setLoaded(true)}
-          className={loaded ? "h-full w-full object-contain" : "hidden"}
-        />
-      )}
-    </span>
-  );
-}
 
 export default function BusinessSwitcher() {
   const { dict } = useLanguage();
@@ -65,6 +39,8 @@ export default function BusinessSwitcher() {
 
   useEffect(() => {
     void load();
+    window.addEventListener(BUSINESSES_CHANGED, load);
+    return () => window.removeEventListener(BUSINESSES_CHANGED, load);
   }, []);
 
   // Chiusura al clic fuori o con Esc.
@@ -141,7 +117,7 @@ export default function BusinessSwitcher() {
         }`}
       >
         {active ? (
-          <BusinessLogo key={`${active.id} ${active.website}`} business={active} />
+          <BusinessLogo business={active} />
         ) : (
           <span
             aria-hidden="true"

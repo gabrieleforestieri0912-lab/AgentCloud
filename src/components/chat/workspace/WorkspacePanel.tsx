@@ -59,7 +59,6 @@ export default function WorkspacePanel({
   onAsk,
   onOpenSideChat,
   onClose,
-  besideSummary,
 }: {
   tab: WorkspaceTab;
   onTab: (tab: WorkspaceTab) => void;
@@ -81,8 +80,6 @@ export default function WorkspacePanel({
   onAsk: (text: string) => void;
   onOpenSideChat: () => void;
   onClose: () => void;
-  /** Accanto c'è la barra Riepilogo: metà dello spazio che resta. */
-  besideSummary: boolean;
 }) {
   const folderId = folder?.id ?? null;
   const [width, setWidth] = useState<number | null>(null);
@@ -156,7 +153,7 @@ export default function WorkspacePanel({
         // Sotto sm il pannello copre lo schermo (la larghezza in linea non vale).
         fullscreen
           ? "fixed inset-0 z-modal"
-          : `relative w-1/2 min-w-80 shrink-0 ${besideSummary ? "xl:w-[calc(50%-9.25rem)]" : ""} pt-16 max-sm:fixed max-sm:inset-0 max-sm:z-50 max-sm:!w-auto max-sm:border-s-0 max-sm:min-w-0 max-sm:pt-0`
+          : `relative w-1/2 min-w-80 shrink-0 pt-16 max-sm:fixed max-sm:inset-0 max-sm:z-50 max-sm:!w-auto max-sm:border-s-0 max-sm:min-w-0 max-sm:pt-0`
       }`}
     >
       {!fullscreen && (

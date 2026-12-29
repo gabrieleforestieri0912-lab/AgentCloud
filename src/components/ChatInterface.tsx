@@ -219,6 +219,7 @@ import type { AutomateChoice } from "./ChatPlusMenu";
 import { chatToolsCopy } from "@/lib/i18n/chat-tools";
 import { useDesktopChatHistory } from "@/lib/useDesktopChatHistory";
 import DesktopNavButtons from "@/components/DesktopNavButtons";
+import dynamic from "next/dynamic";
 import { usageMeterCopy } from "@/lib/i18n/usage-meter";
 import { ContextRing } from "./chat/ContextMeter";
 import type { UsageLimits } from "@/lib/billing/describe-limits";
@@ -233,6 +234,9 @@ import type { ContextSnapshot } from "@/lib/llm/context-window";
 import { capCompactMessages } from "@/lib/chat/compaction";
 import { EVENTS, trackOnce } from "@/lib/analytics";
 import { instructionsFromConversation } from "@/lib/agents/schedule-draft";
+
+// Caricato a parte: porta con sé i testi delle novità.
+const ChatUpdates = dynamic(() => import("@/components/chat/ChatUpdates"), { ssr: false });
 
 /**
  * Quanto della conversazione deve uscire dalla vista prima di mostrare
@@ -4258,6 +4262,18 @@ export default function ChatInterface({
  /** Barra input unica: casella a pillola con le opzioni sopra ("+", voce,
  selettore agente), il testo al centro e l'invio in basso a destra,
  disclaimer sotto la casella. Stesso blocco in chat vuota, progetto e thread. */
+ const contextRing =
+  activeContextUsage && activeId && messages.length > 0 ? (
+  <ContextRing
+  usage={activeContextUsage}
+  copy={toolsCopy.context}
+  locale={locale}
+  compacting={compactingConvs.includes(activeId)}
+  onCompact={() => {
+  if (!streamingRef.current.has(activeId)) void compactConversation(activeId, { manual: true });
+  }}
+  />
+  ) : null;
  const renderChatInput = () => {
  const canSend =
  (input.trim().length > 0 || attach.attachments.length > 0) && !attach.uploading && !isTyping && !!activeId;
@@ -4269,6 +4285,7 @@ export default function ChatInterface({
   onOpenWorkspace={workspaceAvailable ? () => openWorkspace("launcher") : undefined}
   canAutomateChat={messages.some((m) => m.role === "user")}
   compact={messages.length > 0}
+  contextRing={contextRing}
   aboveInput={
   <>
   <SlashCommandMenu
@@ -4527,6 +4544,7 @@ export default function ChatInterface({
  )}
  </div>
  <div className="relative flex shrink-0 items-center gap-1">
+ <ChatUpdates />
  <GhostModeButton
  active={isGhostMode}
  label={isGhostMode ? dict.chat.ghost.exit : dict.chat.ghost.enter}
@@ -4545,17 +4563,6 @@ export default function ChatInterface({
  >
  <PanelRight size={15} />
  </button>
- )}
- {activeContextUsage && activeId && messages.length > 0 && (
- <ContextRing
- usage={activeContextUsage}
- copy={toolsCopy.context}
- locale={locale}
- compacting={compactingConvs.includes(activeId)}
- onCompact={() => {
- if (!streamingRef.current.has(activeId)) void compactConversation(activeId, { manual: true });
- }}
- />
  )}
  {/* Condividere una chat vuota non ha senso: il bottone compare
  solo quando la conversazione è iniziata. Sul telefono sta nel menu
@@ -5150,13 +5157,12 @@ export default function ChatInterface({
  copy={toolsCopy}
  agentRunning={isTyping}
  onClose={closeWorkspace}
- besideSummary={summaryVisible}
  onStopAgent={() => activeId && stopStreaming(activeId)}
  />
  )}
- {summaryVisible && (
+ {/* Lascia il posto al pannello di destra, quando se ne apre uno. */}
+ {summaryVisible && !workspaceOpen && !activePreviewFile && (
  <SummarySidebar
- showClass={activePreviewFile ? "2xl:flex" : workspaceOpen ? "xl:flex" : "lg:flex"}
  copy={toolsCopy}
  conversationId={sandboxConversationId}
  chatId={activeId}
@@ -5165,18 +5171,6 @@ export default function ChatInterface({
  totals={changeTotals(workspaceSandbox.changes, latestAssistantFileChanges)}
  folder={activeLocalFolder}
  onOpenPanel={openWorkspace}
- context={
- activeContextUsage && activeId
- ? {
- usage: activeContextUsage,
- locale,
- compacting: compactingConvs.includes(activeId),
- onCompact: () => {
- if (!streamingRef.current.has(activeId)) void compactConversation(activeId, { manual: true });
- },
- }
- : undefined
- }
  />
  )}
  <AnimatePresence>

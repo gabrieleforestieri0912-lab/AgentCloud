@@ -29,6 +29,7 @@ export async function businessBrainBlockForTenant(tenantId: string): Promise<str
       id: string;
       project_id: string;
       brand_name: string | null;
+      extra: { website?: unknown } | null;
       tone_of_voice: string | null;
       offer: string | null;
       target_audience: string | null;
@@ -40,6 +41,7 @@ export async function businessBrainBlockForTenant(tenantId: string): Promise<str
       id: row.id,
       projectId: row.project_id,
       brandName: row.brand_name ?? "",
+      website: typeof row.extra?.website === "string" ? row.extra.website : "",
       toneOfVoice: row.tone_of_voice ?? "",
       offer: row.offer ?? "",
       targetAudience: row.target_audience ?? "",

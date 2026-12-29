@@ -13,6 +13,8 @@
  */
 
 export const DEFAULT_BUSINESS_ID = "default";
+/** Evento della finestra: nome o sito di un'attività sono cambiati, chi li mostra rilegge. */
+export const BUSINESSES_CHANGED = "agentcloud:businesses-changed";
 export const ACTIVE_BUSINESS_PREF = "agentcloud_active_business" as const;
 
 export type Business = {

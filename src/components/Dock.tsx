@@ -11,7 +11,7 @@
  * nascondeva più di metà delle sezioni.
  * Con la tastiera l'icona a fuoco si ingrandisce come al passaggio del mouse.
  */
-import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -151,6 +151,20 @@ function DesktopDock({ groups }: { groups: DockItem[][] }) {
   const left = useTransform(layout, (l) => -l.growLeft);
   const right = useTransform(layout, (l) => -l.growRight);
 
+  // Se con tutti i nomi la barra esce dallo schermo (finestre strette, lingue
+  // con parole lunghe) restano le icone: il nome compare al passaggio.
+  useLayoutEffect(() => {
+    const fit = () => {
+      const bar = barRef.current;
+      if (!bar) return;
+      bar.removeAttribute("data-compact");
+      bar.toggleAttribute("data-compact", bar.scrollWidth > bar.clientWidth);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [groups]);
+
   /** Le posizioni a riposo si leggono una volta, quando il puntatore entra. */
   const measure = () => {
     const bar = barRef.current;
@@ -185,7 +199,7 @@ function DesktopDock({ groups }: { groups: DockItem[][] }) {
       onMouseLeave={hide}
       onFocus={focusIn}
       onBlur={hide}
-      className="pointer-events-auto relative hidden h-[84px] max-w-full items-end gap-1.5 px-2.5 pb-2 lg:flex"
+      className="group/dock pointer-events-auto relative hidden h-[84px] max-w-full items-end gap-1.5 px-2.5 pb-2 lg:flex"
     >
       <motion.li
         aria-hidden
@@ -233,7 +247,7 @@ function DockBadge({ count }: { count?: number }) {
 function DockLabel({ active, children }: { active?: boolean; children: ReactNode }) {
   return (
     <span
-      className={`mt-1 line-clamp-2 max-w-full px-0.5 text-center text-[11px] leading-[14px] [overflow-wrap:anywhere] lg:block lg:max-w-none lg:whitespace-nowrap lg:leading-4 ${
+      className={`mt-1 line-clamp-2 max-w-full px-0.5 text-center text-[11px] leading-[14px] [overflow-wrap:anywhere] lg:block lg:max-w-none lg:whitespace-nowrap lg:leading-4 group-data-[compact]/dock:flex group-data-[compact]/dock:w-0 group-data-[compact]/dock:justify-center group-data-[compact]/dock:overflow-visible group-data-[compact]/dock:px-0 group-data-[compact]/dock:opacity-0 group-hover:!opacity-100 group-focus-visible:!opacity-100 ${
         active ? "font-semibold text-[var(--ink)]" : "text-[var(--ink-muted)] group-hover:text-[var(--ink)]"
       }`}
     >

@@ -4,6 +4,8 @@ export type BusinessBrain = {
   id: string;
   projectId: string;
   brandName: string;
+  /** Sito dell'attività; i progetti della chat non ce l'hanno. */
+  website?: string;
   toneOfVoice: string;
   offer: string;
   targetAudience: string;
@@ -48,6 +50,7 @@ export async function fetchBrain(projectId: string): Promise<BusinessBrain | nul
       id: data.id,
       projectId: data.project_id,
       brandName: data.brand_name ?? "",
+      website: typeof data.extra?.website === "string" ? data.extra.website : "",
       toneOfVoice: data.tone_of_voice ?? "",
       offer: data.offer ?? "",
       targetAudience: data.target_audience ?? "",
@@ -71,7 +74,7 @@ export async function persistBrain(brain: BusinessBrain): Promise<boolean> {
     const res = await fetch("/api/business-brain", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ projectId: brain.projectId, brandName: brain.brandName, toneOfVoice: brain.toneOfVoice, offer: brain.offer, targetAudience: brain.targetAudience, decisions: brain.decisions, assets: brain.assets }),
+      body: JSON.stringify({ projectId: brain.projectId, brandName: brain.brandName, website: brain.website, toneOfVoice: brain.toneOfVoice, offer: brain.offer, targetAudience: brain.targetAudience, decisions: brain.decisions, assets: brain.assets }),
     });
     return res.ok;
   } catch {
@@ -95,6 +98,7 @@ export function createBrain(projectId: string, partial: Partial<Omit<BusinessBra
     id: (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : Math.random().toString(36).slice(2),
     projectId,
     brandName: partial.brandName ?? "",
+    website: partial.website ?? "",
     toneOfVoice: partial.toneOfVoice ?? "",
     offer: partial.offer ?? "",
     targetAudience: partial.targetAudience ?? "",
@@ -108,6 +112,7 @@ export function brainContextBlock(brain: BusinessBrain | null): string {
   if (!brain) return "";
   const lines = [
     brain.brandName && `Brand: ${brain.brandName}`,
+    brain.website && `Sito: ${brain.website}`,
     brain.toneOfVoice && `Tono di voce: ${brain.toneOfVoice}`,
     brain.offer && `Offerta: ${brain.offer}`,
     brain.targetAudience && `Target: ${brain.targetAudience}`,

@@ -153,6 +153,40 @@ async function artifactApps(app, win, temp) {
   );
 }
 
+/** Aggiornamento dal pulsante in chat: GitHub e l'installer sono finti, non si installa nulla. */
+async function selfUpdate(app, win) {
+  const install = async (goodDigest) => {
+    await app.evaluate(({ app: electronApp, net }, good) => {
+      const load = process.mainModule.require;
+      const body = Buffer.from("fake installer");
+      const digest = good ? load("node:crypto").createHash("sha256").update(body).digest("hex") : "0".repeat(64);
+      const name = "AgentCloud-99.0.0-win-x64.exe";
+      const url = `https://github.com/gabvertex/AgentCloud/releases/download/desktop-v99.0.0/${name}`;
+      const releases = [{ tag_name: "desktop-v99.0.0", assets: [{ name, browser_download_url: url, digest: `sha256:${digest}`, size: body.length }] }];
+      net.fetch = async (target) => (target === url ? new Response(body) : new Response(JSON.stringify(releases)));
+      globalThis.spawned = [];
+      load("node:child_process").spawn = (file, args) => {
+        globalThis.spawned.push([load("node:fs").readFileSync(file, "utf8"), ...args]);
+        return { once: (event, cb) => event === "spawn" && cb(), unref() {} };
+      };
+      globalThis.realQuit ??= electronApp.quit.bind(electronApp);
+      electronApp.quit = () => { globalThis.quitAsked = true; };
+    }, goodDigest);
+    return JSON.stringify(await win.evaluate(() => window.agentcloud.update.install()));
+  };
+  if (process.platform !== "win32" || process.env.EXPECT_STORE) {
+    expect("update: opens the download page here", await install(true), /unsupported/);
+    return;
+  }
+  expect("update: wrong checksum refused", await install(false), /"error":"failed"/);
+  expect("update: nothing started", JSON.stringify(await app.evaluate(() => globalThis.spawned)), /^\[\]$/);
+  expect("update: installed", await install(true), /"ok":true/);
+  expect("update: installer started", JSON.stringify(await app.evaluate(() => globalThis.spawned)), /^\[\["fake installer","--updated","\/S","--force-run"\]\]$/);
+  await new Promise((r) => setTimeout(r, 800));
+  expect("update: program closes", String(await app.evaluate(() => globalThis.quitAsked)), /^true$/);
+  await app.evaluate(({ app: electronApp }) => { electronApp.quit = globalThis.realQuit; });
+}
+
 (async () => {
   const server = http.createServer((req, res) => {
     if (req.url?.startsWith("/api/")) return api(req, res);
@@ -204,6 +238,7 @@ async function artifactApps(app, win, temp) {
     expect("terminal read", await term("terminal_read_output", { lines: 20 }), /smoke-ok/);
 
     await artifactApps(app, win, temp);
+    await selfUpdate(app, win);
   } finally {
     await app.close();
     server.close();
