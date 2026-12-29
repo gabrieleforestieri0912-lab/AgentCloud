@@ -174,9 +174,11 @@ async function selfUpdate(app, win) {
     }, goodDigest);
     return JSON.stringify(await win.evaluate(() => window.agentcloud.update.install()));
   };
+  // Senza il quit vero, la chiusura finale del test resterebbe appesa.
+  const restoreQuit = () => app.evaluate(({ app: electronApp }) => { electronApp.quit = globalThis.realQuit; });
   if (process.platform !== "win32" || process.env.EXPECT_STORE) {
     expect("update: opens the download page here", await install(true), /unsupported/);
-    return;
+    return restoreQuit();
   }
   expect("update: wrong checksum refused", await install(false), /"error":"failed"/);
   expect("update: nothing started", JSON.stringify(await app.evaluate(() => globalThis.spawned)), /^\[\]$/);
@@ -184,7 +186,7 @@ async function selfUpdate(app, win) {
   expect("update: installer started", JSON.stringify(await app.evaluate(() => globalThis.spawned)), /^\[\["fake installer","--updated","\/S","--force-run"\]\]$/);
   await new Promise((r) => setTimeout(r, 800));
   expect("update: program closes", String(await app.evaluate(() => globalThis.quitAsked)), /^true$/);
-  await app.evaluate(({ app: electronApp }) => { electronApp.quit = globalThis.realQuit; });
+  await restoreQuit();
 }
 
 (async () => {
