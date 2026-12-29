@@ -2,6 +2,42 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-29-update-the-desktop-app-from-the-chat",
+    date: "December 29, 2026",
+    isoDate: "2026-12-29",
+    title: "Update the Desktop App Right from the Chat",
+    summary:
+      "New versions, news and your business details are now easier to reach, without leaving what you are doing.",
+    tags: ["New", "Improved", "Fixed"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Desktop app: a button in the chat tells you when a new version is out. From version 0.8, Windows and the Linux AppImage install it without leaving the app.",
+        tag: "New",
+      },
+      {
+        text: "See what's new without leaving the chat: open the latest updates from the top bar.",
+        tag: "New",
+      },
+      {
+        text: "Your businesses now show their website's logo, so you can tell them apart at a glance.",
+        tag: "New",
+      },
+      {
+        text: "Edit each business from Settings: name, website, tone of voice and what you sell. Agents now know your website too.",
+        tag: "Improved",
+      },
+      {
+        text: "Reach all AgentCloud apps and extensions straight from the dashboard.",
+        tag: "Improved",
+      },
+      {
+        text: "Fixed the list of agents being cut off at the top of the chat.",
+        tag: "Fixed",
+      },
+    ],
+  },
+  {
     id: "2026-12-28-folder-files-next-to-the-chat",
     date: "December 28, 2026",
     isoDate: "2026-12-28",
