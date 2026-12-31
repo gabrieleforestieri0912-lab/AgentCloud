@@ -2,6 +2,21 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2026-12-31-connect-maxthenics",
+    date: "December 31, 2026",
+    isoDate: "2026-12-31",
+    title: "Connect Maxthenics to Your Agents",
+    summary: "Your workout plans and your agents now work together.",
+    tags: ["New"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Connect Maxthenics: your agents read your workout plans, and you can send a plan to an agent.",
+        tag: "New",
+      },
+    ],
+  },
+  {
     id: "2026-12-29-update-the-desktop-app-from-the-chat",
     date: "December 29, 2026",
     isoDate: "2026-12-29",
