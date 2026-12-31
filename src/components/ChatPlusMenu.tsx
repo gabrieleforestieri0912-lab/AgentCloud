@@ -205,6 +205,8 @@ export async function captureScreenFile(): Promise<File> {
  }
 }
 
+const scrollIntoPanel = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" });
+
 /**
  * Voci del menu. I sottomenu si aprono IN LINEA sotto la voce (fisarmonica):
  * un pannello a comparsa a fianco veniva tagliato dal pannello stesso e
@@ -263,7 +265,13 @@ function MenuItems({
  className={`menu-mark transition-transform motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
  />
  </button>
- {open && <MenuItems items={item.items} onClose={onClose} nested />}
+ {open && (
+ // Il pannello è basso quando la chat è vuota: senza scorrere, le voci
+ // dell'ultimo ramo si aprivano sotto il bordo e non si vedevano.
+ <div ref={scrollIntoPanel}>
+ <MenuItems items={item.items} onClose={onClose} nested />
+ </div>
+ )}
  </div>
  );
  }
@@ -523,6 +531,75 @@ export default function ChatPlusMenu({
  void handleScreenshot();
  },
  },
+ // Sul sito, da computer: la voce c'è lo stesso e porta al programma, che è
+ // l'unico a poter leggere le cartelle.
+ ...(!localFolders && typeof window !== "undefined" && !window.agentcloud && window.innerWidth >= 768
+ ? [
+ {
+ type: "action" as const,
+ id: "local-folder",
+ label: labels.localFolder,
+ icon: <Folder size={15} />,
+ hint: "Desktop",
+ onSelect: () => {
+ window.open("/desktop", "_blank", "noopener");
+ },
+ },
+ ]
+ : []),
+ ...(localFolders && localFolders.folders.length === 0
+ ? [
+ {
+ type: "action" as const,
+ id: "local-folder",
+ label: labels.linkLocalFolder,
+ icon: <Folder size={15} />,
+ onSelect: () => localFolders.onPick(),
+ },
+ ]
+ : []),
+ ...(localFolders?.folders.length
+ ? [
+ {
+ type: "submenu" as const,
+ id: "local-folder",
+ label: localFolders.active
+ ? `${labels.localFolder} · ${localFolders.active.name}`
+ : labels.localFolder,
+ icon: <Folder size={15} />,
+ items: [
+ ...localFolders.folders.map((f) => ({
+ type: "toggle" as const,
+ id: `folder-${f.id}`,
+ label: `${f.name}${f.branch ? ` · ${f.branch}` : ""}`,
+ icon: <Folder size={15} />,
+ checked: localFolders.active?.id === f.id,
+ onSelect: () => localFolders.onSelect(localFolders.active?.id === f.id ? null : f),
+ })),
+ {
+ type: "action" as const,
+ id: "folder-link",
+ label: labels.linkLocalFolder,
+ icon: <Plus size={15} />,
+ onSelect: () => localFolders.onPick(),
+ },
+ ...(localFolders.active
+ ? [
+ {
+ type: "action" as const,
+ id: "folder-unlink",
+ label: `${labels.unlinkLocalFolder} ${localFolders.active.name}`,
+ icon: <Trash2 size={15} />,
+ onSelect: () => {
+ if (localFolders.active) localFolders.onUnlink(localFolders.active);
+ },
+ },
+ ]
+ : []),
+ ],
+ },
+ ]
+ : []),
  { type: "separator", id: "line-context" },
  {
  type: "submenu",
@@ -775,59 +852,6 @@ export default function ChatPlusMenu({
  : []),
  ],
  },
- ...(localFolders
- ? [
- {
- type: "submenu" as const,
- id: "local-folder",
- label: localFolders.active
- ? `${labels.localFolder} · ${localFolders.active.name}`
- : labels.localFolder,
- icon: <Folder size={15} />,
- items: [
- ...(localFolders.folders.length
- ? localFolders.folders.map((f) => ({
- type: "toggle" as const,
- id: `folder-${f.id}`,
- label: `${f.name}${f.branch ? ` · ${f.branch}` : ""}`,
- icon: <Folder size={15} />,
- checked: localFolders.active?.id === f.id,
- onSelect: () => localFolders.onSelect(localFolders.active?.id === f.id ? null : f),
- }))
- : [
- {
- type: "action" as const,
- id: "folder-empty",
- label: labels.noLocalFolders,
- icon: <Folder size={15} />,
- disabled: true,
- onSelect: () => {},
- },
- ]),
- {
- type: "action" as const,
- id: "folder-link",
- label: labels.linkLocalFolder,
- icon: <Plus size={15} />,
- onSelect: () => localFolders.onPick(),
- },
- ...(localFolders.active
- ? [
- {
- type: "action" as const,
- id: "folder-unlink",
- label: `${labels.unlinkLocalFolder} ${localFolders.active.name}`,
- icon: <Trash2 size={15} />,
- onSelect: () => {
- if (localFolders.active) localFolders.onUnlink(localFolders.active);
- },
- },
- ]
- : []),
- ],
- },
- ]
- : []),
  ];
 
  return (

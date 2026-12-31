@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Globe, Lock, LockOpen, MoreVertical, Plus, RotateCw, X } from "@/components/icons";
 
+import { addressToUrl } from "@/lib/workspace/dev-servers";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
 import type { DesktopBrowserBridge, DesktopBrowserState } from "@/types/desktop";
 import { AgentStatusBar, iconBtn } from "./shared";
@@ -19,6 +20,7 @@ export default function BrowserView({
   hidden,
   agentRunning,
   onStopAgent,
+  renderStart,
 }: {
   bridge: DesktopBrowserBridge;
   copy: ChatToolsCopy["browser"];
@@ -26,6 +28,8 @@ export default function BrowserView({
   hidden: boolean;
   agentRunning: boolean;
   onStopAgent: () => void;
+  /** Pagina iniziale (server del progetto); senza, il browser apre la sua home. */
+  renderStart?: (openUrl: (url: string) => void) => React.ReactNode;
 }) {
   const [state, setState] = useState<DesktopBrowserState>({ tabs: [], activeId: null, busy: false });
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,19 +37,29 @@ export default function BrowserView({
   const [editing, setEditing] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  const active = state.tabs.find((t) => t.id === state.activeId) ?? null;
-  const viewHidden = hidden || menuOpen;
+  // `null` finché il programma non risponde: la home non deve lampeggiare.
+  const [loaded, setLoaded] = useState(false);
+  const [startOpen, setStartOpen] = useState(false);
+  const showStart = Boolean(renderStart) && (startOpen || state.tabs.length === 0);
+  const active = showStart ? null : (state.tabs.find((t) => t.id === state.activeId) ?? null);
+  const viewHidden = hidden || menuOpen || showStart || !loaded;
 
   // Il main segna "busy" solo durante la singola azione: il giro dell'agente
   // dura finché la chat genera, se nel frattempo ha toccato il browser.
   const [usedThisRun, setUsedThisRun] = useState(false);
   if (state.busy && !usedThisRun) setUsedThisRun(true);
+  // L'agente apre una pagina: si guarda quella, non la pagina iniziale.
+  if (state.busy && startOpen) setStartOpen(false);
   if (!agentRunning && !state.busy && usedThisRun) setUsedThisRun(false);
   const agentActive = state.busy || (agentRunning && usedThisRun);
 
   useEffect(() => {
     let alive = true;
-    bridge.state().then((s) => alive && setState(s)).catch(() => {});
+    bridge
+      .state()
+      .then((s) => alive && setState(s))
+      .catch(() => {})
+      .finally(() => alive && setLoaded(true));
     const off = bridge.onState(setState);
     return () => {
       alive = false;
@@ -92,7 +106,7 @@ export default function BrowserView({
       {/* Schede */}
       <div className="flex h-9 shrink-0 items-center gap-1 overflow-x-auto px-2 pt-1" role="tablist">
         {state.tabs.map((tab) => {
-          const selected = tab.id === state.activeId;
+          const selected = tab.id === active?.id;
           return (
             <div
               key={tab.id}
@@ -104,7 +118,10 @@ export default function BrowserView({
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => void bridge.activate(tab.id)}
+                onClick={() => {
+                  setStartOpen(false);
+                  void bridge.activate(tab.id);
+                }}
                 title={tab.title || tab.url}
                 className="flex min-w-0 flex-1 items-center gap-1.5"
               >
@@ -128,7 +145,7 @@ export default function BrowserView({
             </div>
           );
         })}
-        <button type="button" onClick={() => void bridge.newTab()} aria-label={copy.newTab} title={copy.newTab} className={iconBtn}>
+        <button type="button" onClick={() => (renderStart ? setStartOpen(true) : void bridge.newTab())} aria-label={copy.newTab} title={copy.newTab} className={iconBtn}>
           <Plus size={14} />
         </button>
       </div>
@@ -148,7 +165,9 @@ export default function BrowserView({
           className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-full border border-line px-2.5 focus-within:border-[var(--brand)]"
           onSubmit={(e) => {
             e.preventDefault();
-            if (draft.trim()) void bridge.navigate(draft.trim());
+            const typed = addressToUrl(draft);
+            if (typed) void (startOpen ? bridge.newTab(typed) : bridge.navigate(typed));
+            setStartOpen(false);
             setEditing(false);
             (document.activeElement as HTMLElement | null)?.blur();
           }}
@@ -189,7 +208,7 @@ export default function BrowserView({
               <div className="fixed inset-0 z-dropdown" onClick={() => setMenuOpen(false)} aria-hidden="true" />
               <div role="menu" className="menu-panel absolute end-0 top-full z-dropdown mt-1 w-56 p-1.5">
                 {[
-                  { label: copy.newTab, run: () => bridge.newTab() },
+                  { label: copy.newTab, run: () => (renderStart ? setStartOpen(true) : bridge.newTab()) },
                   { label: copy.clearData, run: () => bridge.clearData() },
                 ].map((item) => (
                   <button
@@ -223,7 +242,13 @@ export default function BrowserView({
       )}
 
       {/* Qui sopra l'app disegna la pagina (vista isolata). */}
-      <div ref={contentRef} className="min-h-0 flex-1 bg-white" />
+      <div ref={contentRef} className={showStart ? "hidden" : "min-h-0 flex-1 bg-white"} />
+      {showStart &&
+        loaded &&
+        renderStart?.((target) => {
+          setStartOpen(false);
+          void bridge.newTab(target);
+        })}
     </div>
   );
 }

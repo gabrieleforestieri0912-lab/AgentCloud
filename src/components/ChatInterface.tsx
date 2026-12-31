@@ -194,6 +194,7 @@ import PendingApprovals from "./PendingApprovals";
 import AgentStatusPill from "./chat/AgentStatusPill";
 import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
+import { DEV_SERVERS_COPY } from "./chat/workspace/dev-servers-copy";
 import WorkspacePanel, { type WorkspaceTab } from "./chat/workspace/WorkspacePanel";
 import { changeTotals, useSandboxChanges } from "./chat/workspace/ChangesView";
 import SummarySidebar from "./chat/workspace/SummarySidebar";
@@ -594,8 +595,10 @@ export default function ChatInterface({
  setLocalFolders(await bridge.list());
  persistActiveFolderId(folder.id);
  setActiveLocalFolder(folder);
- } catch {
- // Selettore chiuso o ponte non disponibile: niente da collegare.
+ } catch (error) {
+ // Chi annulla riceve `null`: qui è andato storto qualcosa, e va detto.
+ console.error("Cartella non collegata:", error);
+ setSlashNotice(DEV_SERVERS_COPY[locale].linkFailed);
  }
  }
 
@@ -5143,6 +5146,8 @@ export default function ChatInterface({
  terminal={terminalBridge}
  desktop={desktopBridge}
  folder={activeLocalFolder}
+ folderLabel={dict.chat.plusMenu.linkLocalFolder}
+ onPickFolder={() => void pickLocalFolder()}
  isAuthenticated={isAuthenticated}
  conversationId={sandboxConversationId}
  chatId={activeId}

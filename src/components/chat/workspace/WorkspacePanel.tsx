@@ -13,6 +13,7 @@ import type { DesktopBridge, DesktopBrowserBridge, DesktopLinkedFolder, DesktopT
 import BackgroundView, { liveCommands } from "./BackgroundView";
 import BrowserView from "./BrowserView";
 import ChangesView, { changeTotals, type SandboxChangesState } from "./ChangesView";
+import DevServers from "./DevServers";
 import EnvironmentView, { PermissionModeSelect } from "./EnvironmentView";
 import FilesView from "./FilesView";
 import Launcher, { type LauncherItem } from "./Launcher";
@@ -47,6 +48,8 @@ export default function WorkspacePanel({
   terminal,
   desktop,
   folder,
+  folderLabel,
+  onPickFolder,
   isAuthenticated,
   conversationId,
   chatId,
@@ -66,6 +69,9 @@ export default function WorkspacePanel({
   terminal: DesktopTerminalBridge | null;
   desktop: DesktopBridge | null;
   folder: DesktopLinkedFolder | null;
+  /** "Collega una cartella…", per la pagina iniziale del browser. */
+  folderLabel: string;
+  onPickFolder: () => void;
   isAuthenticated: boolean;
   conversationId: string | null;
   /** Conversazione aperta (anche Ghost e desktop): i subagenti sono i suoi. */
@@ -82,6 +88,7 @@ export default function WorkspacePanel({
   onClose: () => void;
 }) {
   const folderId = folder?.id ?? null;
+  const folders = desktop?.folders;
   const [width, setWidth] = useState<number | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -210,7 +217,31 @@ export default function WorkspacePanel({
         />
       )}
       {current === "browser" && browser && (
-        <BrowserView bridge={browser} copy={copy.browser} hidden={dragging} agentRunning={agentRunning} onStopAgent={onStopAgent} />
+        <BrowserView
+          bridge={browser}
+          copy={copy.browser}
+          hidden={dragging}
+          agentRunning={agentRunning}
+          onStopAgent={onStopAgent}
+          renderStart={
+            terminal && desktop && folders
+              ? (onOpenUrl) => (
+                  <DevServers
+                    key={folderId}
+                    folders={folders}
+                    terminal={terminal}
+                    windows={desktop.versions.platform === "win32"}
+                    folder={folder}
+                    folderLabel={folderLabel}
+                    onPickFolder={onPickFolder}
+                    locale={locale}
+                    onOpenUrl={onOpenUrl}
+                    stopLabel={copy.browser.stop}
+                  />
+                )
+              : undefined
+          }
+        />
       )}
       {current === "terminal" &&
         (terminal ? (
