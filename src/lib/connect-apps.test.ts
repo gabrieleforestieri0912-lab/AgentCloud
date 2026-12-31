@@ -168,6 +168,17 @@ describe("consenso per Maxthenics", () => {
   });
 });
 
+describe("consenso per Curriculuxe", () => {
+  it("rimanda solo a Curriculuxe e crea una chiave a suo nome", async () => {
+    const { verifier, challenge } = pkce();
+    const res = await consent({ app: "curriculuxe", state: "s", code_challenge: challenge, decision: "allow" });
+    const url = new URL(res.headers.get("location")!);
+    expect(url.origin + url.pathname).toBe("https://curriculuxe.vercel.app/api/agentcloud/callback");
+    expect((await redeem(url.searchParams.get("code")!, verifier)).status).toBe(200);
+    expect(state.keys.map((k) => k.name)).toEqual(["Curriculuxe (connected app)"]);
+  });
+});
+
 describe("GET /api/v1/agents", () => {
   const url = `${SITE}/api/v1/agents?locale=it`;
 

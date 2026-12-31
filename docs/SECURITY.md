@@ -29,7 +29,7 @@ header, CSRF) sono trattate nella sezione 2 e nel codice applicativo.
 | 1 | Chat web | `src/app/api/chat/route.ts` | sessione Supabase o anteprima pubblica agente | `conversationMessages` (messaggi user) + history | rate limit `agent-{id}-tenant` da manifest, per tenant |
 | 2 | Agent run da UI | `src/app/api/agent/run/route.ts` | sessione | prompt + parametri agente | guardrail policy del manifest |
 | 3 | API esterna | `src/app/api/v1/run/route.ts` | API key `ack_…` / `act_…` in header `Bearer` | prompt + `agentId` | quota per key / per tenant |
-| 3b | Collegamento Resumari, Semplycode e Maxthenics | `src/app/api/connect/*`, `src/lib/connect-apps.ts` | consenso con sessione + CSRF, codice firmato + PKCE; rilascia una API key `ack_…` | testo scelto dall'utente nell'app, poi `/api/v1/run` | come API esterna |
+| 3b | Collegamento Resumari, Semplycode, Maxthenics e Curriculuxe | `src/app/api/connect/*`, `src/lib/connect-apps.ts` | consenso con sessione + CSRF, codice firmato + PKCE; rilascia una API key `ack_…` | testo scelto dall'utente nell'app, poi `/api/v1/run` | come API esterna |
 | 4 | Worker background | `src/lib/agents/background/runner.ts` | interno (cron/worker) | job payload | nessun input utente diretto: solo dati già persistiti |
 | 5 | Tool call | `src/lib/agents/tools.ts` (`executeTool`) | contesto del run | input JSON dei tool | audit + injection guard |
 
