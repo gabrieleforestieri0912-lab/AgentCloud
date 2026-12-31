@@ -179,6 +179,17 @@ describe("consenso per Curriculuxe", () => {
   });
 });
 
+describe("consenso per CaptionBoost", () => {
+  it("rimanda solo a CaptionBoost e crea una chiave a suo nome", async () => {
+    const { verifier, challenge } = pkce();
+    const res = await consent({ app: "captionboost", state: "s", code_challenge: challenge, decision: "allow" });
+    const url = new URL(res.headers.get("location")!);
+    expect(url.origin + url.pathname).toBe("https://captionboost.vercel.app/api/agentcloud/callback");
+    expect((await redeem(url.searchParams.get("code")!, verifier)).status).toBe(200);
+    expect(state.keys.map((k) => k.name)).toEqual(["CaptionBoost (connected app)"]);
+  });
+});
+
 describe("GET /api/v1/agents", () => {
   const url = `${SITE}/api/v1/agents?locale=it`;
 

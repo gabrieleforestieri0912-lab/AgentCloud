@@ -16,6 +16,7 @@ const APPS = {
   semplycode: { name: "Semplycode", url: process.env.SEMPLYCODE_URL || "https://semplycode.vercel.app" },
   maxthenics: { name: "Maxthenics", url: process.env.MAXTHENICS_URL || "https://maxthenics.vercel.app" },
   curriculuxe: { name: "Curriculuxe", url: process.env.CURRICULUXE_URL || "https://curriculuxe.vercel.app" },
+  captionboost: { name: "CaptionBoost", url: process.env.CAPTIONBOOST_URL || "https://captionboost.vercel.app" },
 };
 export type ConnectApp = keyof typeof APPS;
 

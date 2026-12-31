@@ -18,6 +18,7 @@ import { BRANDS } from "@/lib/brands";
 const MULTICOLOR = new Set([
  "resumari",
  "maxthenics",
+ "captionboost",
  "canva",
  "clickup",
  "freshdesk",

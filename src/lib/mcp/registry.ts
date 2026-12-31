@@ -156,6 +156,18 @@ export const MCP_REGISTRY = [
     scopes: [],
   },
   {
+    id: "captionboost",
+    name: "CaptionBoost",
+    icon: "captionboost",
+    description: "I sottotitoli tradotti dei video YouTube salvati nel tuo account, in sola lettura.",
+    category: "Productivity",
+    type: "mcp",
+    transport: "streamable_http",
+    url: "https://captionboost.vercel.app/api/mcp",
+    auth: "oauth2",
+    scopes: [],
+  },
+  {
     id: "linear",
     name: "Linear",
     icon: "linear",

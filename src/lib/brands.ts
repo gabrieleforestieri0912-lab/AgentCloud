@@ -271,6 +271,12 @@ export const BRANDS: Record<string, Brand> = {
     path: "M2 9h2v6H2zM5 6h3v12H5zM8 11h8v2H8zM16 6h3v12h-3zM20 9h2v6h-2z",
     hex: "#EF4444",
   },
+  // Come Resumari: il logo vero è in public/brand-logos, qui c'è un riquadro con i sottotitoli.
+  captionboost: {
+    title: "CaptionBoost",
+    path: "M2 4h20v16H2zM5 13v2h6v-2zM13 13v2h6v-2zM5 9v2h10V9z",
+    hex: "#4C94FF",
+  },
   slack: {
     title: "Slack",
     path: SLACK_PATH,
