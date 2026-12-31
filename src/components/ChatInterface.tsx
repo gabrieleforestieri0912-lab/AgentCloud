@@ -196,6 +196,7 @@ import SlashCommandMenu, { useSlashCommands } from "./chat/SlashCommandMenu";
 import SideChatPanel, { type SideChatSource } from "./chat/SideChatPanel";
 import { DEV_SERVERS_COPY } from "./chat/workspace/dev-servers-copy";
 import WorkspacePanel, { type WorkspaceTab } from "./chat/workspace/WorkspacePanel";
+import { pickToFiles } from "@/lib/workspace/page-pick";
 import { changeTotals, useSandboxChanges } from "./chat/workspace/ChangesView";
 import SummarySidebar from "./chat/workspace/SummarySidebar";
 import { useWorkspaceShortcuts } from "./chat/workspace/shortcuts";
@@ -5157,6 +5158,10 @@ export default function ChatInterface({
  onOpenSideChat={openSideChatFromLauncher}
  onAsk={(text) => {
  setInput(text);
+ setTimeout(() => inputRef.current?.focus(), 0);
+ }}
+ onPick={(pick) => {
+ void attach.addFiles(pickToFiles(pick), attachLabels);
  setTimeout(() => inputRef.current?.focus(), 0);
  }}
  copy={toolsCopy}

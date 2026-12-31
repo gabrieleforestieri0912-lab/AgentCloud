@@ -8,6 +8,15 @@ import {
 } from "electron";
 import { cancelApprovals, decide, deniedMessage, italian as it } from "./approvals";
 import { criticalActionReason, hostOf, isCriticalHost, normalizeUrl } from "./browser-policy";
+import {
+  INSPECT_WORLD,
+  cancelInspectScript,
+  componentNames,
+  componentsScript,
+  inspectScript,
+  type InspectLabels,
+  type PagePick,
+} from "./browser-inspect";
 import { call, focusScript, scrollScript, snapshotScript, targetScript, type PageSnapshot, type TargetDetails } from "./browser-page";
 
 /**
@@ -55,6 +64,8 @@ const MAX_TEXT = 3000;
 const MAX_EXTRACT = 20000;
 /** Basta per leggere la pagina e tiene la richiesta sotto i 4,5 MB del server. */
 const SCREENSHOT_WIDTH = 1280;
+/** Le annotazioni sono dettagli piccoli: come il lato massimo delle immagini in chat. */
+const INSPECT_WIDTH = 1600;
 
 let win: BrowserWindow | null = null;
 const tabs: Tab[] = [];
@@ -123,6 +134,7 @@ function openTab(url: string): number {
     wc.on(ev as "did-stop-loading", emit);
   }
   win.contentView.addChildView(view);
+  cancelInspect();
   tabs.push({ id, view });
   activeId = id;
   layout();
@@ -305,6 +317,54 @@ async function runTool(name: string, input: Record<string, unknown>): Promise<st
   return snapshot(wc);
 }
 
+const inWorld = (wc: WebContents, code: string) => wc.executeJavaScriptInIsolatedWorld(INSPECT_WORLD, [{ code }]);
+let inspecting: WebContents | null = null;
+
+/** Toglie "Seleziona e annota" dalla pagina: chi aspetta la scelta riceve `null`. */
+function cancelInspect(): void {
+  const wc = inspecting;
+  inspecting = null;
+  if (wc && !wc.isDestroyed()) void inWorld(wc, call(cancelInspectScript)).catch(() => undefined);
+}
+
+/** "Seleziona e annota": cosa ha indicato l'utente e la foto della pagina con i suoi segni. */
+async function inspect(labels: InspectLabels): Promise<(PagePick & { components: string[]; image: string | null }) | null> {
+  const wc = active()?.view.webContents;
+  if (!wc || !bounds) return null;
+  cancelInspect();
+  inspecting = wc;
+  wc.focus();
+  let left = () => {};
+  // Se la pagina cambia o si chiude, lo script sparisce senza rispondere.
+  const gone = new Promise<null>((resolve) => {
+    left = () => resolve(null);
+    wc.once("did-navigate", left);
+    wc.once("render-process-gone", left);
+    wc.once("destroyed", left);
+  });
+  try {
+    const pick = (await Promise.race([inWorld(wc, call(inspectScript, labels)), gone])) as PagePick | null;
+    if (!pick || inspecting !== wc) return null;
+    const shot = await wc.capturePage();
+    const image = shot.getSize().width > INSPECT_WIDTH ? shot.resize({ width: INSPECT_WIDTH }) : shot;
+    // La tastiera torna alla chat: se no il messaggio si scriverebbe nella pagina.
+    win?.webContents.focus();
+    const raw = pick.element ? await wc.executeJavaScript(call(componentsScript, pick.element.selector)).catch(() => []) : [];
+    return {
+      ...pick,
+      components: componentNames(raw),
+      image: shot.isEmpty() ? null : `data:image/jpeg;base64,${image.toJPEG(85).toString("base64")}`,
+    };
+  } finally {
+    if (!wc.isDestroyed()) {
+      wc.off("did-navigate", left);
+      wc.off("render-process-gone", left);
+      wc.off("destroyed", left);
+    }
+    if (inspecting === wc) cancelInspect();
+  }
+}
+
 /** La finestra che ospita le schede (ricreata su macOS con "activate"). */
 export function attachBrowserWindow(window: BrowserWindow): void {
   win = window;
@@ -338,7 +398,22 @@ export function registerBrowserIpc(isTrustedSender: (url: string) => boolean): v
   });
   handle("newTab", (url) => openTab(normalizeUrl(String(url ?? "")) ?? HOME));
   handle("closeTab", (id) => closeTab(Number(id)));
+  handle("inspect", (raw) => {
+    const labels = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+    const text = (key: keyof InspectLabels) => String(labels[key] ?? key).slice(0, 120);
+    return inspect({
+      select: text("select"),
+      pencil: text("pencil"),
+      rect: text("rect"),
+      text: text("text"),
+      clear: text("clear"),
+      cancel: text("cancel"),
+      send: text("send"),
+    });
+  });
+  handle("cancelInspect", () => cancelInspect());
   handle("activate", (id) => {
+    cancelInspect();
     if (tabs.some((t) => t.id === Number(id))) activeId = Number(id);
     layout();
     emit();
@@ -367,6 +442,8 @@ export function registerBrowserIpc(isTrustedSender: (url: string) => boolean): v
     const run = async (): Promise<string> => {
       stopped = false;
       busy = true;
+      // Lo strumento copre la pagina: prenderebbe lui i clic dell'agente.
+      cancelInspect();
       agent = typeof by === "string" && by ? by.slice(0, 60) : "main";
       emit();
       try {

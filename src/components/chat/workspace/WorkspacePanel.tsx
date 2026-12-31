@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n/constants";
 import { isSubagentActive, useConversationSubagents } from "@/lib/workspace/subagents";
 import type { SandboxChange, SandboxStatus } from "@/lib/workspace/sandbox-client";
 import { useSandboxCommands } from "@/lib/workspace/sandbox-terminal";
-import type { DesktopBridge, DesktopBrowserBridge, DesktopLinkedFolder, DesktopTerminalBridge } from "@/types/desktop";
+import type { DesktopBridge, DesktopBrowserBridge, DesktopBrowserPick, DesktopLinkedFolder, DesktopTerminalBridge } from "@/types/desktop";
 import BackgroundView, { liveCommands } from "./BackgroundView";
 import BrowserView from "./BrowserView";
 import ChangesView, { changeTotals, type SandboxChangesState } from "./ChangesView";
@@ -20,6 +20,7 @@ import Launcher, { type LauncherItem } from "./Launcher";
 import OutputsView from "./OutputsView";
 import SandboxTerminalView from "./SandboxTerminalView";
 import TerminalView from "./TerminalView";
+import { PAGE_PICK_COPY } from "./page-pick-copy";
 import { iconBtn } from "./shared";
 import { useIsMac, useLayoutKey } from "./shortcuts";
 
@@ -60,6 +61,7 @@ export default function WorkspacePanel({
   agentRunning,
   onStopAgent,
   onAsk,
+  onPick,
   onOpenSideChat,
   onClose,
 }: {
@@ -84,6 +86,8 @@ export default function WorkspacePanel({
   onStopAgent: () => void;
   /** "Chiedi modifica" dagli Output: testo da mettere nel composer. */
   onAsk: (text: string) => void;
+  /** "Seleziona e annota" nel browser: da allegare al messaggio. */
+  onPick: (pick: DesktopBrowserPick) => void;
   onOpenSideChat: () => void;
   onClose: () => void;
 }) {
@@ -223,6 +227,8 @@ export default function WorkspacePanel({
           hidden={dragging}
           agentRunning={agentRunning}
           onStopAgent={onStopAgent}
+          pickCopy={PAGE_PICK_COPY[locale]}
+          onPick={onPick}
           renderStart={
             terminal && desktop && folders
               ? (onOpenUrl) => (

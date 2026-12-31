@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Globe, Lock, LockOpen, MoreVertical, Plus, RotateCw, X } from "@/components/icons";
+import { ArrowLeft, ArrowRight, Globe, Lock, LockOpen, MousePointer2, MoreVertical, Plus, RotateCw, X } from "@/components/icons";
 
 import { addressToUrl } from "@/lib/workspace/dev-servers";
 import type { ChatToolsCopy } from "@/lib/i18n/chat-tools";
-import type { DesktopBrowserBridge, DesktopBrowserState } from "@/types/desktop";
+import type { DesktopBrowserBridge, DesktopBrowserPick, DesktopBrowserState } from "@/types/desktop";
+import type { PAGE_PICK_COPY } from "./page-pick-copy";
 import { AgentStatusBar, iconBtn } from "./shared";
 
 /**
@@ -21,6 +22,8 @@ export default function BrowserView({
   agentRunning,
   onStopAgent,
   renderStart,
+  pickCopy,
+  onPick,
 }: {
   bridge: DesktopBrowserBridge;
   copy: ChatToolsCopy["browser"];
@@ -30,11 +33,15 @@ export default function BrowserView({
   onStopAgent: () => void;
   /** Pagina iniziale (server del progetto); senza, il browser apre la sua home. */
   renderStart?: (openUrl: (url: string) => void) => React.ReactNode;
+  pickCopy: (typeof PAGE_PICK_COPY)["en"];
+  /** "Seleziona e annota": ciò che l'utente ha indicato sulla pagina. */
+  onPick: (pick: DesktopBrowserPick) => void;
 }) {
   const [state, setState] = useState<DesktopBrowserState>({ tabs: [], activeId: null, busy: false });
   const [menuOpen, setMenuOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [editing, setEditing] = useState(false);
+  const [picking, setPicking] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
   // `null` finché il programma non risponde: la home non deve lampeggiare.
@@ -89,7 +96,26 @@ export default function BrowserView({
     };
   }, [bridge, viewHidden, agentActive]);
 
-  useEffect(() => () => void bridge.setBounds(null), [bridge]);
+  useEffect(
+    () => () => {
+      void bridge.cancelInspect?.();
+      void bridge.setBounds(null);
+    },
+    [bridge],
+  );
+
+  async function togglePick() {
+    if (picking) return void bridge.cancelInspect?.();
+    setPicking(true);
+    try {
+      const pick = await bridge.inspect?.(pickCopy);
+      if (pick) onPick(pick);
+    } catch {
+      // La pagina non si lascia leggere (per esempio un PDF): si torna a prima.
+    } finally {
+      setPicking(false);
+    }
+  }
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -192,6 +218,19 @@ export default function BrowserView({
             className="min-w-0 flex-1 bg-transparent text-xs text-[var(--ink)] outline-none placeholder:text-[var(--ink-faint)]"
           />
         </form>
+        {bridge.inspect && (
+          <button
+            type="button"
+            onClick={() => void togglePick()}
+            disabled={!active || agentActive}
+            aria-pressed={picking}
+            aria-label={pickCopy.open}
+            title={pickCopy.open}
+            className={`${iconBtn} ${picking ? "bg-brand-500/15 text-brand-500!" : ""}`}
+          >
+            <MousePointer2 size={15} />
+          </button>
+        )}
         <div className="relative">
           <button
             type="button"

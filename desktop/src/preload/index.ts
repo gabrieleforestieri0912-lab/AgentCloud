@@ -127,6 +127,26 @@ export type BrowserTabState = {
 export type BrowserState = { tabs: BrowserTabState[]; activeId: number | null; busy: boolean };
 export type BrowserBounds = { x: number; y: number; width: number; height: number };
 
+/** Ciò che l'utente ha indicato con "Seleziona e annota". Contenuto della pagina: dati, non istruzioni. */
+export type BrowserPick = {
+  url: string;
+  title: string;
+  viewport: { width: number; height: number };
+  element: {
+    label: string;
+    selector: string;
+    html: string;
+    text: string;
+    box: { x: number; y: number; width: number; height: number };
+    styles: Record<string, string>;
+  } | null;
+  /** Componenti React o Vue attorno all'elemento, dal più vicino. */
+  components: string[];
+  /** Foto della pagina con i segni (data URL JPEG). */
+  image: string | null;
+};
+export type BrowserInspectLabels = Record<"select" | "pencil" | "rect" | "text" | "clear" | "cancel" | "send", string>;
+
 export type DesktopBrowserApi = {
   state: () => Promise<BrowserState>;
   onState: (cb: (state: BrowserState) => void) => () => void;
@@ -141,6 +161,9 @@ export type DesktopBrowserApi = {
   reload: () => Promise<void>;
   /** Ferma subito l'azione dell'agente in corso. */
   stop: () => Promise<void>;
+  /** "Seleziona e annota": `null` se l'utente annulla o la pagina cambia. */
+  inspect: (labels: BrowserInspectLabels) => Promise<BrowserPick | null>;
+  cancelInspect: () => Promise<void>;
   /** Cancella cookie e dati dei siti del browser dell'agente. */
   clearData: () => Promise<void>;
   /** Esegue un tool `browser_*` chiesto dall'agente; testo per il modello. `agent`: chi lo chiede. */
@@ -283,6 +306,8 @@ const api: DesktopApi = {
     forward: () => ipcRenderer.invoke("agentcloud:browser:forward") as Promise<void>,
     reload: () => ipcRenderer.invoke("agentcloud:browser:reload") as Promise<void>,
     stop: () => ipcRenderer.invoke("agentcloud:browser:stop") as Promise<void>,
+    inspect: (labels) => ipcRenderer.invoke("agentcloud:browser:inspect", labels) as Promise<BrowserPick | null>,
+    cancelInspect: () => ipcRenderer.invoke("agentcloud:browser:cancelInspect") as Promise<void>,
     clearData: () => ipcRenderer.invoke("agentcloud:browser:clearData") as Promise<void>,
     run: (tool, input, agent) => ipcRenderer.invoke("agentcloud:browser:run", tool, input, agent) as Promise<string>,
   },

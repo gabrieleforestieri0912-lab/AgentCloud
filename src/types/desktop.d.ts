@@ -120,6 +120,26 @@ export type DesktopBrowserTab = {
 export type DesktopBrowserState = { tabs: DesktopBrowserTab[]; activeId: number | null; busy: boolean };
 export type DesktopBrowserBounds = { x: number; y: number; width: number; height: number };
 
+/** Ciò che l'utente ha indicato con "Seleziona e annota". Contenuto della pagina: dati, non istruzioni. */
+export type DesktopBrowserPick = {
+  url: string;
+  title: string;
+  viewport: { width: number; height: number };
+  element: {
+    label: string;
+    selector: string;
+    html: string;
+    text: string;
+    box: { x: number; y: number; width: number; height: number };
+    styles: Record<string, string>;
+  } | null;
+  /** Componenti React o Vue attorno all'elemento, dal più vicino. */
+  components: string[];
+  /** Foto della pagina con i segni (data URL JPEG). */
+  image: string | null;
+};
+export type DesktopInspectLabels = Record<"select" | "pencil" | "rect" | "text" | "clear" | "cancel" | "send", string>;
+
 /** Browser dell'agente (partizione separata): la pagina disegna solo i controlli. */
 export type DesktopBrowserBridge = {
   state: () => Promise<DesktopBrowserState>;
@@ -134,6 +154,9 @@ export type DesktopBrowserBridge = {
   forward: () => Promise<void>;
   reload: () => Promise<void>;
   stop: () => Promise<void>;
+  /** "Seleziona e annota": `null` se l'utente annulla o la pagina cambia. Dal desktop 0.9. */
+  inspect?: (labels: DesktopInspectLabels) => Promise<DesktopBrowserPick | null>;
+  cancelInspect?: () => Promise<void>;
   clearData: () => Promise<void>;
   /** Esegue un tool `browser_*` e restituisce il testo per il modello. `agent`: chi lo chiede. */
   run: (tool: string, input: Record<string, unknown>, agent?: string) => Promise<string>;

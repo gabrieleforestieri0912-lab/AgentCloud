@@ -81,6 +81,41 @@ function expect(label, text, pattern) {
   console.log(`ok  ${label}`);
 }
 
+/** "Seleziona e annota": clic su un elemento, invio, e la pagina torna com'era. */
+async function inspectPage(app, win, base) {
+  await win.evaluate((url) => window.agentcloud.browser.run("browser_navigate", { url }), `${base}/shop?codice=1`);
+  const picked = win.evaluate(() => window.agentcloud.browser.inspect({ send: "Add to chat" }));
+  await new Promise((r) => setTimeout(r, 500));
+  await app.evaluate(async ({ webContents }) => {
+    const wc = webContents.getAllWebContents().find((w) => w.getURL().includes("/shop"));
+    const click = (x, y) => {
+      for (const type of ["mouseMove", "mouseDown", "mouseUp"]) wc.sendInputEvent({ type, x, y, button: "left", clickCount: 1 });
+      return new Promise((r) => setTimeout(r, 300));
+    };
+    const [x, y] = await wc.executeJavaScript(
+      "(() => { const r = document.querySelector('form button').getBoundingClientRect(); return [Math.round(r.left + 5), Math.round(r.top + 5)]; })()",
+    );
+    await click(x, y);
+    // La barra sta in uno shadow chiuso: il pulsante si trova solo dal protocollo di debug.
+    wc.debugger.attach();
+    const { root } = await wc.debugger.sendCommand("DOM.getDocument", { depth: -1, pierce: true });
+    const search = (n) =>
+      n.nodeName === "BUTTON" && n.attributes?.includes("Add to chat")
+        ? n
+        : [...(n.children ?? []), ...(n.shadowRoots ?? [])].reduce((hit, c) => hit ?? search(c), null);
+    const { model } = await wc.debugger.sendCommand("DOM.getBoxModel", { nodeId: search(root).nodeId });
+    wc.debugger.detach();
+    await click(Math.round((model.border[0] + model.border[4]) / 2), Math.round((model.border[1] + model.border[5]) / 2));
+  });
+  const pick = await picked;
+  expect("inspect element", `${pick?.url} ${pick?.element?.html}`, /\/shop <button>Acquista ora<\/button>$/);
+  expect("inspect image", String(pick.image), /^data:image\/jpeg;base64,\/9j\//);
+  const clean = await app.evaluate(({ webContents }) =>
+    webContents.getAllWebContents().find((w) => w.getURL().includes("/shop")).executeJavaScript("document.documentElement.lastElementChild === document.body"),
+  );
+  expect("inspect leaves the page clean", String(clean), /^true$/);
+}
+
 /** Artefatti installati come app: dal ponte della pagina alla finestra isolata. */
 async function artifactApps(app, win, temp) {
   const folder = path.join(temp, "project");
@@ -231,6 +266,8 @@ async function selfUpdate(app, win) {
     expect("link click", await run("browser_click", { element_id: 1 }), /Title: Done/);
     expect("extract", await run("browser_extract_content", {}), /ok/);
     expect("screenshot", await run("browser_screenshot", {}), /^data:image\/jpeg;base64,\/9j\//);
+
+    await inspectPage(app, win, base);
 
     // Terminale (PTY vero): sola lettura senza chiedere, il resto passa dalla finestra (qui "Blocca").
     const term = (tool, input) => win.evaluate(([t, i]) => window.agentcloud.terminal.run(t, i, "main", null), [tool, input]);
