@@ -144,6 +144,18 @@ export const MCP_REGISTRY = [
     scopes: [],
   },
   {
+    id: "maxthenics",
+    name: "Maxthenics",
+    icon: "maxthenics",
+    description: "Le tue schede di allenamento e il catalogo dei programmi di calisthenics, in sola lettura.",
+    category: "Productivity",
+    type: "mcp",
+    transport: "streamable_http",
+    url: "https://maxthenics.vercel.app/api/mcp",
+    auth: "oauth2",
+    scopes: [],
+  },
+  {
     id: "linear",
     name: "Linear",
     icon: "linear",

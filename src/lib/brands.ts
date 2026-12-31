@@ -265,6 +265,12 @@ export const BRANDS: Record<string, Brand> = {
     path: "M5 2h10l4 4v16H5zM8 9h8v2H8zM8 13h8v2H8zM8 17h5v2H8z",
     hex: "#7C3AED",
   },
+  // Come Resumari: il logo vero è in public/brand-logos, qui c'è un manubrio.
+  maxthenics: {
+    title: "Maxthenics",
+    path: "M2 9h2v6H2zM5 6h3v12H5zM8 11h8v2H8zM16 6h3v12h-3zM20 9h2v6h-2z",
+    hex: "#EF4444",
+  },
   slack: {
     title: "Slack",
     path: SLACK_PATH,
