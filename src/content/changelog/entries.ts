@@ -5,14 +5,35 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     id: "2026-12-31-connect-maxthenics",
     date: "December 31, 2026",
     isoDate: "2026-12-31",
-    title: "Connect Maxthenics to Your Agents",
-    summary: "Your workout plans and your agents now work together.",
-    tags: ["New"],
+    title: "Start Your Project from the Chat, and a Smoother Terminal App",
+    summary:
+      "Run your project next to the chat, link your folders without trouble, and sign in to the terminal app from your browser again.",
+    tags: ["New", "Fixed"],
     showPopup: false,
     changes: [
       {
         text: "Connect Maxthenics: your agents read your workout plans, and you can send a plan to an agent.",
         tag: "New",
+      },
+      {
+        text: "Desktop app: start your project's server from the built-in browser with one click, once its folder is linked.",
+        tag: "New",
+      },
+      {
+        text: "Desktop app: you can link a folder from a new, empty chat again.",
+        tag: "Fixed",
+      },
+      {
+        text: "Terminal app: signing in from the browser works again.",
+        tag: "Fixed",
+      },
+      {
+        text: "Terminal app: updates now install on Windows. If you have version 0.8.1 on Windows, reinstall it once to get 0.8.2.",
+        tag: "Fixed",
+      },
+      {
+        text: "Terminal app: deleting text on Mac and Linux and pasting several lines now work as expected.",
+        tag: "Fixed",
       },
     ],
   },
