@@ -40,6 +40,9 @@ function secret(): string {
   return (
     process.env.AGENTCLOUD_CLI_SECRET ||
     process.env.INTEGRATIONS_STATE_SECRET ||
+    // Stessa catena di tool-confirmation.ts: senza, il login dal browser
+    // rispondeva "Server non configurato" dove le prime due non ci sono.
+    process.env.TENANT_STORE_KEY ||
     ""
   );
 }

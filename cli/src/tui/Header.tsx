@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Text, useStdout } from "ink";
+import { Box, Text } from "ink";
 import { theme } from "./theme.js";
 
 /**
@@ -12,14 +12,15 @@ export function Header({
   email,
   plan,
   authenticated,
+  width,
 }: {
   version: string;
   email?: string | null;
   plan?: string | null;
   authenticated: boolean;
+  /** Colonne della chat: con il pannello dei file aperto sono meno del terminale. */
+  width: number;
 }) {
-  const { stdout } = useStdout();
-  const width = stdout?.columns ?? 80;
   return (
     <Box flexDirection="column">
       <Box justifyContent="space-between" paddingX={1}>

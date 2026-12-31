@@ -21,7 +21,7 @@ const CONFIG_FILE = path.join(CONFIG_DIR, "config.json");
 const CREDENTIALS_FILE = path.join(CONFIG_DIR, "credentials.json");
 
 const DEFAULT_CONFIG: CliConfig = {
-  apiUrl: process.env.AGENTCLOUD_API_URL || "https://www.agentcloud.agency",
+  apiUrl: "https://www.agentcloud.agency",
   defaultAgent: "support-agent",
 };
 
@@ -29,20 +29,36 @@ function ensureDir() {
   if (!fs.existsSync(CONFIG_DIR)) fs.mkdirSync(CONFIG_DIR, { recursive: true });
 }
 
-export function loadConfig(): CliConfig {
+function readConfigFile(): Partial<CliConfig> {
   try {
-    const raw = fs.readFileSync(CONFIG_FILE, "utf8");
-    return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
+    return JSON.parse(fs.readFileSync(CONFIG_FILE, "utf8")) as Partial<CliConfig>;
   } catch {
-    return { ...DEFAULT_CONFIG };
+    return {};
+  }
+}
+
+export function loadConfig(): CliConfig {
+  // La variabile d'ambiente vince sul file: serve a puntare altrove una volta sola.
+  const env = process.env.AGENTCLOUD_API_URL ? { apiUrl: process.env.AGENTCLOUD_API_URL } : {};
+  return { ...DEFAULT_CONFIG, ...readConfigFile(), ...env };
+}
+
+export const CONFIG_URL_ERROR = "Indirizzo non valido: serve un indirizzo https:// (http:// solo per localhost).";
+
+/** Qui viaggiano le credenziali: niente http in chiaro fuori dal proprio computer. */
+export function isApiUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname));
+  } catch {
+    return false;
   }
 }
 
 export function saveConfig(updates: Partial<CliConfig>): CliConfig {
   ensureDir();
-  const next = { ...loadConfig(), ...updates };
-  fs.writeFileSync(CONFIG_FILE, JSON.stringify(next, null, 2), "utf8");
-  return next;
+  fs.writeFileSync(CONFIG_FILE, JSON.stringify({ ...readConfigFile(), ...updates }, null, 2), "utf8");
+  return loadConfig();
 }
 
 export function loadCredentials(): UserCredentials | null {

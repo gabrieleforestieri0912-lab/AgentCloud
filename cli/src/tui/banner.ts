@@ -1,5 +1,5 @@
 /**
- * Marchio "AGENTCLOUD" della schermata iniziale, con funzioni PURE.
+ * Logo e marchio "AGENTCLOUD" della schermata iniziale, con funzioni PURE.
  *
  * Ogni lettera è un disegno a pixel 5×6; due righe di pixel diventano una
  * riga di terminale con i mezzi blocchi (▀ ▄ █), così il marchio è alto 3
@@ -28,6 +28,28 @@ const GLYPHS: Record<string, string[]> = {
   D: ["####.", "#...#", "#...#", "#...#", "#...#", "####."],
 };
 
+/** Il logo: nuvola con la "A" dentro e i tre fili del circuito che scendono. */
+const CLOUD = [
+  ".........#########.........",
+  ".......####.....####.......",
+  "......##...........##......",
+  "......##...........##......",
+  "...#####....###....#####...",
+  ".####......##.##......####.",
+  "##........##...##........##",
+  "##.......##.....##.......##",
+  "##......##..###..##......##",
+  "##.....##..#...#..#####..##",
+  ".##...##...#...#...##...##.",
+  "..#####.....###.....#####..",
+  "...........#.#.#...........",
+  "..........#..#..#..........",
+  ".........#...#...#.........",
+  ".########....#....########.",
+  ".##..........#..........##.",
+  "............###............",
+];
+
 const HALF: Record<string, string> = { "00": " ", "10": "▀", "01": "▄", "11": "█" };
 
 /** Marchio composto: null se manca un glifo. Spazio di 1 colonna tra lettere. */
@@ -38,8 +60,26 @@ export function bannerDesign(word = "AGENTCLOUD"): BannerDesign | null {
     if (!glyph) return null;
     for (let y = 0; y < 6; y++) pixels[y] += (i > 0 ? "." : "") + glyph[y];
   }
+  return halfBlocks(pixels);
+}
+
+/** La nuvola del logo, alta 9 righe. */
+export function cloudDesign(): BannerDesign {
+  return halfBlocks(CLOUD);
+}
+
+/**
+ * Sotto le 28 righe la nuvola non entra: con intestazione, nome, input e
+ * barra di stato lo schermo sforerebbe e resta solo il nome.
+ */
+export function cloudFits(rows: number): boolean {
+  return rows >= 28;
+}
+
+/** Due righe di pixel in una riga di terminale. */
+function halfBlocks(pixels: string[]): BannerDesign {
   const rows: string[] = [];
-  for (let y = 0; y < 6; y += 2) {
+  for (let y = 0; y < pixels.length; y += 2) {
     let line = "";
     for (let x = 0; x < pixels[y].length; x++) {
       line += HALF[`${pixels[y][x] === "#" ? 1 : 0}${pixels[y + 1][x] === "#" ? 1 : 0}`];

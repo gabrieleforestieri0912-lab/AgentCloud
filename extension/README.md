@@ -14,7 +14,8 @@ Il pannello laterale è **l'unica UI** dell'estensione: non esiste più il popup
 - **Tasto destro su un testo selezionato:** "Chiedi ad AgentCloud" apre il pannello con il testo come contesto del prossimo messaggio (permesso `contextMenus`).
 - **Eventi della chat come sul sito:** carrello aggiornato, integrazione scollegata, file creati, domande dell'agente con le opzioni da cliccare, conferma delle azioni che modificano contenuti.
 - **Account senza agenti:** mostra il catalogo statico (`shared/catalog.js`, sincronizzato con `src/lib/agents.ts` e `docs/BILLING.md`). Il checkout non è mai eseguito nell'estensione: ogni card apre il marketplace web.
-- **Account con agenti:** lista degli agenti posseduti con bottone **Usa**: apre una **nuova scheda operativa** (`/agents/<slug>`) dove l'agente lavora e mostra il **cursore reattivo** che attua davvero le operazioni sulla pagina (evidenzia, clicca, compila input, scrolla). La selezione è persistita in `chrome.storage.local` (`ac_selected_agent`), la tab operativa in `ac_operating_tab_id`.
+- **Account con agenti:** lista degli agenti posseduti con bottone **Usa**: apre la chat con quell'agente, accanto alla pagina già aperta. La selezione è persistita in `chrome.storage.local` (`ac_selected_agent`).
+- **Il mouse dell'agente:** quando il compito riguarda la pagina accanto, l'agente la legge, ci scorre, clicca e scrive con un cursore visibile (`content/agent-cursor.js`), e segue i link che aprono una scheda nuova. Serve il piano Pro o Max, o la prova gratuita, come per il browser in chat. Chiede conferma prima di aprire un altro sito, sui siti bancari, e prima di pagare, inviare, pubblicare o eliminare (`shared/page-policy.js`); non scrive mai password. Si ferma con **Stop** nel pannello o **Esc** sulla pagina.
 - **Chat reale:** `POST /api/agent/run` con il contratto web `{ agentId, messages }`, streaming SSE inoltrato parola per parola al pannello tramite `AGENT_STREAM`.
 - **Contesto privacy-first:** il pulsante "Usa selezione" legge solo su richiesta titolo, URL e testo selezionato della scheda attiva via `chrome.scripting`, quindi serve il permesso `activeTab` concesso dal click sull'icona: non esiste alcun content script sempre attivo e non viene fatto scraping automatico del DOM.
 - **Gestione limiti:** gli errori 401, 402 e 429 vengono mostrati con invito ad accedere o gestire il piano dalla dashboard.
@@ -71,6 +72,8 @@ I file JavaScript sono vanilla per evitare di includere il bundle Next.js nell'e
 
 ```bash
 node --check extension/background/service-worker.js
+node --check extension/background/page-tools.js
+node --check extension/shared/page-policy.js
 node --check extension/shared/catalog.js
 node --check extension/sidepanel/sidepanel.js
 npm run typecheck
@@ -79,8 +82,9 @@ npm run typecheck
 ## Contratti backend
 
 - `GET /api/extension/session` → `401 { authenticated:false, owned:[] }` oppure `200 { authenticated:true, owned:string[], email, name }`.
-- `POST /api/agent/run` → `{ agentId, messages, files? }`, risposta `text/event-stream` con eventi `text`, `tool_start`, `tool_done`, `file`, `connection`, `tool_confirm`, `awaiting_confirmation`, `done` o `error`.
+- `POST /api/agent/run` → `{ agentId, messages, files?, browser: "extension" }`, risposta `text/event-stream` con eventi `text`, `tool_start`, `tool_done`, `file`, `connection`, `tool_confirm`, `awaiting_confirmation`, `done` o `error`.
 - **Conferma umana**: quando un'azione modifica contenuto esistente (es. `word_append`) il server mette in pausa la run con `tool_confirm` + `awaiting_confirmation` e un `token` firmato. Il pannello mostra Approva/Annulla e, se approvi, ripete la stessa richiesta con `approval: { token }`. Il token è firmato lato server: l'estensione non può cambiare tool né argomenti.
+- **Lavoro sulla pagina**: con `browser: "extension"` il server manda `client_tool` (`token`, `uses`) e si ferma; il pannello fa eseguire le azioni a `background/page-tools.js` e ripete la richiesta con `approval: { token }` e `clientToolResults: [{ id, content }]`, al massimo 25 volte.
 - Autenticazione API → cookie di sessione AgentCloud inviati con `credentials: include` e, se presente, `Authorization: Bearer <access_token Supabase>` (sessione creata dall'accesso email+password o codice).
 - **Accesso con codice:** il pannello chiama direttamente Supabase — `POST /auth/v1/otp` per inviare il codice e `POST /auth/v1/verify` con `{ type: "email", email, token }` per confermarlo — usando la **anon key** pubblica. L'email è inviata dallo SMTP di Supabase: nessuna chiave Resend nell'estensione.
 
@@ -92,8 +96,11 @@ Nessuna chiave Anthropic, Stripe, Supabase service role o password deve essere i
 extension/
   manifest.json            # MV3: action senza default_popup + side_panel
   background/service-worker.js  # apre il pannello, sessione, run agente SSE
+  background/page-tools.js      # azioni dell'agente sulla pagina accanto
   sidepanel/               # unica UI (login, agenti, chat)
   shared/catalog.js        # catalogo agenti condiviso
+  shared/page-policy.js    # quando chiedere conferma prima di agire
+  content/agent-cursor.js  # il mouse dell'agente
   content/content.js       # helper di lettura pagina (non registrato come content script)
   icons/
 ```

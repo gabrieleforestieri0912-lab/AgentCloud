@@ -6,7 +6,7 @@
 import React from "react";
 import { Box, Text } from "ink";
 import { theme, colorLevel, supportsUnicode } from "./theme.js";
-import { bannerVariant, bannerDesign, fillHexAt } from "./banner.js";
+import { bannerVariant, bannerDesign, cloudDesign, cloudFits, fillHexAt, type BannerDesign } from "./banner.js";
 
 /** Una riga del marchio in span di colore (celle adiacenti con lo stesso colore unite). */
 function rowRuns(row: string, width: number): Array<{ text: string; color?: string }> {
@@ -21,25 +21,38 @@ function rowRuns(row: string, width: number): Array<{ text: string; color?: stri
   return runs;
 }
 
+function PixelArt({ design }: { design: BannerDesign }) {
+  return (
+    <Box flexDirection="column">
+      {design.rows.map((row, y) => (
+        <Text key={y} wrap="truncate">
+          {rowRuns(row, design.width).map((run, i) => (
+            <Text key={i} color={run.color}>
+              {run.text}
+            </Text>
+          ))}
+        </Text>
+      ))}
+    </Box>
+  );
+}
+
 /**
- * Benvenuto della chat vuota: il marchio a pixel nel gradiente del sito e
- * una riga che dice a cosa serve. Senza Unicode o sotto le 64 colonne resta
+ * Benvenuto della chat vuota: la nuvola del logo, il marchio a pixel nel
+ * gradiente del sito e una riga che dice a cosa serve. Senza Unicode o sotto le 64 colonne resta
  * il nome in grassetto, su una riga sola.
  */
-export function StartScreen({ columns }: { columns: number }) {
+export function StartScreen({ columns, rows }: { columns: number; rows: number }) {
   const design = supportsUnicode() && bannerVariant(columns) === "pixel" ? bannerDesign() : null;
   return (
     <Box flexDirection="column" alignItems="center">
+      {design && cloudFits(rows) ? (
+        <Box marginBottom={1}>
+          <PixelArt design={cloudDesign()} />
+        </Box>
+      ) : null}
       {design ? (
-        design.rows.map((row, y) => (
-          <Text key={y} wrap="truncate">
-            {rowRuns(row, design.width).map((run, i) => (
-              <Text key={i} color={run.color}>
-                {run.text}
-              </Text>
-            ))}
-          </Text>
-        ))
+        <PixelArt design={design} />
       ) : (
         <Text bold color={colorLevel() > 0 ? theme.primary : undefined}>
           AgentCloud

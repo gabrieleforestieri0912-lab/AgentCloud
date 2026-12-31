@@ -375,7 +375,7 @@ export const COMMANDS: CommandDef[] = [
     // L'agente mancante si sceglie dal popup, il prompt si scrive dopo.
     picker: true,
     handler: async (ctx, args, rest) => {
-      const slug = (args[0] ?? "").trim();
+      const slug = (args[0] ?? "").trim().toLowerCase();
       const prompt = rest.slice(slug.length).trim();
       if (!slug) {
         // Senza agente: si sceglie dal popup, poi il prompt si scrive.
@@ -493,10 +493,14 @@ export function findCommand(name: string): CommandDef | undefined {
   return COMMANDS.find((c) => c.name.toLowerCase() === name.trim().toLowerCase());
 }
 
-/** Testo scritto dopo "/" (minuscolo, senza slash iniziale). */
-export function commandBody(draft: string): string {
-  const body = draft.startsWith("/") ? draft.slice(1) : draft;
-  return body.trim().toLowerCase();
+/** Testo scritto dopo "/", con le maiuscole dell'utente (servono agli argomenti). */
+export function commandText(draft: string): string {
+  return (draft.startsWith("/") ? draft.slice(1) : draft).trim();
+}
+
+/** Come `commandText`, in minuscolo: serve solo a riconoscere il comando. */
+function commandBody(draft: string): string {
+  return commandText(draft).toLowerCase();
 }
 
 /**

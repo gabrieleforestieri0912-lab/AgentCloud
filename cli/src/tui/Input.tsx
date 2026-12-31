@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Box, Text, useInput } from "ink";
+import { Box, Text, useInput, useStdin } from "ink";
 import { theme, supportsUnicode } from "./theme.js";
 
 export type ConfirmState = { toolName: string } | null;
@@ -120,6 +120,32 @@ export function ChatInput({
     setCol(0);
   };
 
+  // Ink chiama "delete" sia Canc sia il Backspace di Mac, Linux e dei Node
+  // recenti su Windows (\x7f): si guarda il byte arrivato, prima di `useInput`.
+  const { internal_eventEmitter: rawInput } = useStdin();
+  const forwardDelete = useRef(false);
+  useEffect(() => {
+    const onRaw = (data: string) => {
+      forwardDelete.current = data.startsWith("\x1b[3");
+    };
+    rawInput?.prependListener("input", onRaw);
+    return () => {
+      rawInput?.removeListener("input", onRaw);
+    };
+  }, [rawInput]);
+
+  const insertText = (text: string) => {
+    // Un incolla su più righe arriva con \r (o \r\n) dentro lo stesso blocco.
+    const parts = text.replace(/\r\n?/g, "\n").replace(/\t/g, "  ").split("\n");
+    const current = lines[row] ?? "";
+    const added = [...parts];
+    added[0] = current.slice(0, col) + added[0];
+    added[added.length - 1] += current.slice(col);
+    setLines([...lines.slice(0, row), ...added, ...lines.slice(row + 1)]);
+    setRow(row + parts.length - 1);
+    setCol(parts[parts.length - 1].length + (parts.length === 1 ? col : 0));
+  };
+
   useInput((input, key) => {
     // Focus altrove (sidebar) o overlay diff aperto: nessun tasto all'editor.
     if (!focused) return;
@@ -229,7 +255,7 @@ export function ChatInput({
     }
     if (key.backspace || key.delete) {
       const current = lines[row] ?? "";
-      if (key.backspace) {
+      if (!forwardDelete.current) {
         if (col > 0) {
           setLines(lines.map((l, i) => (i === row ? l.slice(0, col - 1) + l.slice(col) : l)));
           setCol(col - 1);
@@ -254,8 +280,7 @@ export function ChatInput({
     }
     if (key.tab) return; // menu comandi (passo 4)
     if (!key.ctrl && !key.meta && input) {
-      setLines(lines.map((l, i) => (i === row ? l.slice(0, col) + input + l.slice(col) : l)));
-      setCol(col + input.length);
+      insertText(input);
     }
   });
 

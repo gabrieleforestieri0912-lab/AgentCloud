@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { clearCredentials, loadConfig, loadCredentials, saveConfig } from "./config.js";
+import { CONFIG_URL_ERROR, clearCredentials, isApiUrl, loadConfig, loadCredentials, saveConfig } from "./config.js";
 import { loadChatSession, resumeHint, saveChatSession, type ChatSession } from "./sessions.js";
 import { localVersion, maybeNotifyUpdate, runUpdate } from "./update.js";
 import { browserLoginWithFallback, deviceLoginFlow } from "./auth/flows.js";
@@ -44,6 +44,21 @@ program
         .replace(/^Commands:/m, bold(brand("Comandi:")))
         .replace(/^Arguments:/m, bold(brand("Argomenti:")))
         .replace(/display help for command/g, "Mostra l'aiuto"),
+  })
+  .configureOutput({
+    // Gli errori di scrittura del comando arrivano da commander in inglese.
+    outputError: (text, write) =>
+      write(
+        text
+          .replace(/^error: /, "Errore: ")
+          .replace("unknown command", "comando sconosciuto")
+          .replace("unknown option", "opzione sconosciuta")
+          .replace("missing required argument", "manca l'argomento")
+          .replace("too many arguments", "troppi argomenti")
+          .replace(/required option (.+) not specified/, "manca l'opzione $1")
+          .replace(/option (.+) argument missing/, "manca il valore di $1")
+          .replace("Did you mean", "Volevi dire"),
+      ),
   });
 // Dopo configureHelp: i sottocomandi ereditano l'aiuto in italiano solo se creati dopo.
 const agents = program.command("agents").description("I tuoi agenti e il catalogo");
@@ -52,7 +67,7 @@ const admin = program.command("admin").description("Operazioni amministrative (r
 function printError(error: unknown): never {
   if (error instanceof ApiError) {
     console.error(`Errore ${error.status}: ${error.message}`);
-    if (error.status === 401) console.error("Suggerimento: esegui `agentcloud login`.");
+    if (error.status === 401 && !error.message.includes("agentcloud login")) console.error("Suggerimento: esegui `agentcloud login`.");
     if (error.status === 402 && !loadCredentials()) console.error("Con un account hai 7 giorni di prova gratuita: `agentcloud login`.");
     else if (error.status === 402 || error.status === 429) console.error(`Gestisci il piano: ${SITE}/dashboard/subscriptions`);
   } else console.error(`Errore: ${error instanceof Error ? error.message : String(error)}`);
@@ -101,8 +116,12 @@ async function askSecret(prompt: string): Promise<string> {
 
 async function askCredentials() {
   const rl = readline.createInterface({ input, output });
-  const email = (await rl.question("Email: ")).trim();
+  // A input finito `question` non risponde più: senza questo il comando usciva
+  // in silenzio, come se il login fosse riuscito.
+  const ended = new Promise<string>((resolve) => rl.once("close", () => resolve("")));
+  const email = (await Promise.race([rl.question("Email: "), ended])).trim();
   rl.close();
+  if (!email) throw new Error("Nessuna email ricevuta. Negli script usa `agentcloud login --token act_…` oppure AGENTCLOUD_TOKEN.");
   const password = await askSecret("Password: ");
   return { email, password };
 }
@@ -192,12 +211,14 @@ agents.command("catalog").description("Agenti e prezzi; l'attivazione avviene su
 type StreamState = {
   answer: string;
   pending: { token: string; toolName: string } | null;
+  /** `run --json`: stdout deve contenere solo il JSON finale. */
+  quiet?: boolean;
 };
 
 /** Gestore eventi SSE condiviso da `run` e `chat`. */
 function handleEvent(event: Record<string, unknown>, state: StreamState): void {
   if (event.type === "text" && typeof event.content === "string") {
-    process.stdout.write(event.content);
+    if (!state.quiet) process.stdout.write(event.content);
     state.answer += event.content;
   } else if (event.type === "tool_start") {
     process.stderr.write(yellow(`\n[tool: ${String(event.toolName)}] `));
@@ -220,7 +241,8 @@ function handleEvent(event: Record<string, unknown>, state: StreamState): void {
 
 /** Chiede conferma all'utente per un tool che modifica contenuto esistente. */
 async function confirmTool(toolName: string): Promise<boolean> {
-  const rl = readline.createInterface({ input, output });
+  // Domanda su stderr: con `run --json` stdout resta pulito.
+  const rl = readline.createInterface({ input, output: process.stderr });
   const answer = await rl.question(`\nConfermi l'esecuzione di "${toolName}"? [y/N] `);
   rl.close();
   return answer.trim().toLowerCase() === "y";
@@ -234,9 +256,9 @@ async function confirmTool(toolName: string): Promise<boolean> {
 async function runWithApproval(
   agent: string,
   messages: Array<{ role: "user" | "assistant"; content: string }>,
-  options: { autoApprove?: boolean } = {},
+  options: { autoApprove?: boolean; quiet?: boolean; confirm?: (toolName: string) => Promise<boolean> } = {},
 ): Promise<string> {
-  const state: StreamState = { answer: "", pending: null };
+  const state: StreamState = { answer: "", pending: null, quiet: options.quiet };
   let token: string | undefined;
   // Limite di sicurezza: una run non deve poter chiedere conferme all'infinito.
   for (let round = 0; round < 5; round++) {
@@ -249,7 +271,7 @@ async function runWithApproval(
 
     let approved: boolean;
     if (options.autoApprove) approved = true;
-    else if (input.isTTY) approved = await confirmTool(pending.toolName);
+    else if (input.isTTY) approved = await (options.confirm ?? confirmTool)(pending.toolName);
     else {
       console.error(`\nConferma richiesta per "${pending.toolName}": nessun terminale interattivo. Usa --yes per autorizzare.`);
       approved = false;
@@ -266,15 +288,16 @@ async function runWithApproval(
 
 program.command("run").description("Fai una domanda a un agente (senza account: demo di 5 messaggi al giorno)").argument("<agent-slug>").argument("<messaggio>").option("--yes", "Approva automaticamente le azioni che richiedono conferma").option("--json", "Risposta in JSON (per script e pipeline)").action(async (agent: string, message: string, options: { yes?: boolean; json?: boolean }) => {
   try {
-    const answer = await runWithApproval(agent, [{ role: "user", content: message }], { autoApprove: Boolean(options.yes) });
+    const answer = await runWithApproval(agent, [{ role: "user", content: message }], { autoApprove: Boolean(options.yes), quiet: Boolean(options.json) });
     if (options.json) {
       console.log(JSON.stringify({ agent, answer, ok: true }));
       return;
     }
     if (!answer) console.log("Nessuna risposta ricevuta."); else console.log("\n");
   } catch (error) {
-    if (options.json && error instanceof ApiError) {
-      console.log(JSON.stringify({ agent, ok: false, status: error.status, error: error.message }));
+    if (options.json) {
+      const status = error instanceof ApiError ? error.status : 0;
+      console.log(JSON.stringify({ agent, ok: false, status, error: error instanceof Error ? error.message : String(error) }));
       process.exitCode = 1;
       return;
     }
@@ -365,6 +388,8 @@ program.command("chat").description("Avvia una chat interattiva (l'agente si sce
   }
 
   const rl = readline.createInterface({ input, output });
+  let closed = false;
+  rl.once("close", () => { closed = true; });
   // Ctrl+C: la readline da sola perderebbe la cronologia, quindi si salva qui.
   // Solo nel percorso classico: nella TUI Ctrl+C è gestito dentro l'App,
   // altrimenti l'handler scatterebbe con lo schermo alternativo attivo.
@@ -380,15 +405,26 @@ program.command("chat").description("Avvia una chat interattiva (l'agente si sce
     console.log(`${bold(`Chat con ${agentName}`)} ${dim(`(${slug})`)}`);
     console.log(dim('Scrivi e premi Invio   "exit" per uscire   all\'uscita ricevi il codice per riprendere'));
     console.log(hr());
+    // Iteratore e non `question`: con l'input da pipe le righe arrivate durante
+    // una risposta andrebbero perse, e a input finito resterebbe appeso.
+    const lines = rl[Symbol.asyncIterator]();
+    const ask = async (prompt: string): Promise<string | null> => {
+      rl.setPrompt(prompt);
+      if (!closed) rl.prompt();
+      const next = await lines.next();
+      return next.done ? null : next.value;
+    };
+    const confirm = async (toolName: string) =>
+      ((await ask(`\nConfermi l'esecuzione di "${toolName}"? [y/N] `)) ?? "").trim().toLowerCase() === "y";
     while (true) {
-      const raw = (await rl.question(bold(cyan("tu › ")))) as unknown as string | null;
-      if (raw === null) break; // Ctrl+D / EOF
+      const raw = await ask(bold(cyan("tu › ")));
+      if (raw === null) break; // Ctrl+D, Ctrl+C o fine dell'input
       const message = raw.trim();
       if (message.toLowerCase() === "exit") break;
       if (!message) continue;
       history.push({ role: "user", content: message });
       output.write(green(`${slug} › `));
-      const answer = await runWithApproval(slug, history);
+      const answer = await runWithApproval(slug, history, { confirm });
       console.log(`\n${hr()}`);
       if (answer) history.push({ role: "assistant", content: answer });
     }
@@ -447,6 +483,10 @@ admin.command("flags").description("Feature flags (sola lettura)").command("show
 program.command("config").description("Mostra o aggiorna configurazione non sensibile").option("--url <url>", "Indirizzo del sito/API").option("--agent <slug>", "Agente con cui si apre la chat").action((options: { url?: string; agent?: string }) => {
   if (options.agent && !CATALOG.some((a) => a.slug === options.agent)) {
     console.error(`Agente sconosciuto: ${options.agent}. Vedi gli slug con \`agentcloud agents catalog\`.`);
+    process.exit(1);
+  }
+  if (options.url && !isApiUrl(options.url)) {
+    console.error(CONFIG_URL_ERROR);
     process.exit(1);
   }
   if (options.url || options.agent) saveConfig({ ...(options.url ? { apiUrl: options.url } : {}), ...(options.agent ? { defaultAgent: options.agent } : {}) });

@@ -21,7 +21,7 @@ import { LoginScreen } from "./LoginScreen.js";
 import { CATALOG } from "../catalog.js";
 import {
   commandArgs,
-  commandBody,
+  commandText,
   matchCommands,
   type CommandContext,
   type CommandDef,
@@ -204,7 +204,9 @@ function stripFlags(messages: ChatMessage[]): Array<{ role: "user" | "assistant"
   // Il riepilogo della compattazione sì, ma come contesto utente (con
   // l'intestazione che spiega da dove viene), non come turno della chat.
   return messages
-    .filter((m) => !m.system)
+    // Il segnaposto vuoto della risposta in arrivo non è un turno: alcuni
+    // modelli rifiutano un messaggio dell'assistente senza testo.
+    .filter((m) => !m.system && m.content !== "")
     .map((m) =>
       m.kind === "compaction"
         ? {
@@ -575,7 +577,7 @@ export function App({
     // Overlay aperti (help/sessioni/diff): possiedono i loro tasti.
     if (helpOpen || diffView || loginOpen) return;
     if (tab.menuOpen) {
-      const body = commandBody(tab.draft);
+      const body = commandText(tab.draft);
       const list = menuList;
       if (key.upArrow) {
         tab.menuSelected = list.length ? (tab.menuSelected - 1 + list.length) % list.length : 0;
@@ -1280,6 +1282,16 @@ function formatDuration(ms: number): string {
         approvalToken = pending.token;
       }
       t.online = true;
+      // Titolo automatico dopo il primo scambio riuscito (max ~6 parole dal
+      // primo messaggio). Una sola volta: /rename lo cambia a mano.
+      if (!t.titleTouched) {
+        const firstUser = t.messages.find((m) => m.role === "user");
+        const auto = firstUser ? makeTitle(firstUser.content) : "";
+        if (auto) {
+          t.titleTouched = true;
+          t.title = auto;
+        }
+      }
     } catch (error) {
       if ((error as Error)?.name === "AbortError" || ctrl.signal.aborted) {
         patchLastOf(t, (m) => ({
@@ -1293,22 +1305,16 @@ function formatDuration(ms: number): string {
         // la connessione c'è.
         dropLastOf(t);
         t.notice = friendlyApiError(error.status, error.message, !loggedIn);
-        t.online = true;
-        // Titolo automatico dopo il primo scambio riuscito (max ~6 parole dal
-        // primo messaggio). Una sola volta: /rename (passo 4) lo cambia a mano.
-        if (!t.titleTouched) {
-          const firstUser = t.messages.find((m) => m.role === "user");
-          if (firstUser) {
-            t.titleTouched = true;
-            const auto = makeTitle(firstUser.content);
-            if (auto) t.title = auto;
-          }
-        }
+        t.online = error.status !== 0;
         touch();
       } else {
+        // `fetch` segnala la rete assente con un TypeError; il resto è un
+        // errore dell'agente, arrivato da un sito che risponde.
+        const offline = error instanceof TypeError;
+        const why = (error as Error)?.message || String(error);
         dropLastOf(t);
-        t.notice = `Errore di connessione: ${(error as Error)?.message || String(error)}`;
-        t.online = false;
+        t.notice = offline ? `Errore di connessione: ${why}` : `L'agente si è fermato: ${why}`;
+        t.online = !offline;
         touch();
       }
     } finally {
@@ -1380,7 +1386,8 @@ function formatDuration(ms: number): string {
   // Il popup di selezione sta sopra l'input, come il menu: le sue righe
   // escono dal budget della chat, altrimenti il layout sfora.
   const popupRowsShown = popup
-    ? Math.min(popup.items.length, MAX_POPUP_ROWS) + (popup.items.length > MAX_POPUP_ROWS ? 2 : 0) // ↑ sopra + ↓ sotto
+    ? Math.max(1, Math.min(popup.items.length, MAX_POPUP_ROWS)) // elenco vuoto = una riga di testo
+      + (popup.items.length > MAX_POPUP_ROWS ? 2 : 0) // ↑ sopra + ↓ sotto
     : 0;
   const popupH = popup ? popupRowsShown + 4 : 0; // +2 bordi, +1 titolo, +1 footer
   const chatHeight = Math.max(3, rows - chrome - menuH - popupH);
@@ -1478,7 +1485,7 @@ function formatDuration(ms: number): string {
     <Box flexDirection="row" height={rows}>
       <Box flexDirection="column" flexGrow={1}>
         {showHeader ? (
-          <Header version={localVersion()} email={info?.email} plan={info?.plan} authenticated={loggedIn} />
+          <Header version={localVersion()} email={info?.email} plan={info?.plan} authenticated={loggedIn} width={chatWidth} />
         ) : null}
         {tabBarH ? (
           <Box flexDirection="row" paddingX={1}>
@@ -1510,7 +1517,7 @@ function formatDuration(ms: number): string {
                 // Con menu o popup aperti il marchio lascia il posto: insieme
                 // superavano l'altezza dello schermo e Ink tagliava l'header.
                 <Box alignSelf="center">
-                  <StartScreen columns={chatWidth} />
+                  <StartScreen columns={chatWidth} rows={rows} />
                 </Box>
               )}
               {tab.menuOpen ? (

@@ -140,7 +140,8 @@ import {
 } from "@/lib/agents/video-tools";
 import { sandboxAccess, sandboxEnabled } from "@/lib/sandbox/access";
 import { isValidConversationId } from "@/lib/sandbox/naming";
-import { hasActiveSubscription } from "@/lib/sandbox/subscription";
+import { hasActiveSubscription, hasProPlan } from "@/lib/sandbox/subscription";
+import { BROWSER_TOOL_DEFINITIONS, buildBrowserContext } from "@/lib/agents/browser-tools";
 
 /** Il render di un video può occupare quasi tutta la risposta. */
 export const maxDuration = 300;
@@ -213,6 +214,8 @@ export async function POST(req: Request) {
     localFolder?: unknown;
     /** Risultati delle operazioni locali, alla ripresa dopo `client_tool`. */
     clientToolResults?: unknown;
+    /** Estensione del browser: l'agente lavora sulla pagina accanto (tool `browser_*`). */
+    browser?: "extension";
     /** Ricerca web accesa dal menu "+": espone il tool `web_search`. */
     webSearch?: boolean;
     /** Effort selezionato dall'utente nel composer chat. */
@@ -490,6 +493,10 @@ export async function POST(req: Request) {
   // esegue il client (il server non vede il disco dell'utente).
   const folderRef = parseLocalFolder(localFolder);
 
+  // Pagina accanto all'estensione: stessa regola del browser in chat (Pro, Max, prova o admin).
+  const browserAsked = body.browser === "extension" && !isSubagent;
+  const browserOn = browserAsked && sessionUser !== null && (isAdmin || (await hasProPlan(sessionUser.id)));
+
   // Rispetta i feature flag: espone solo gli strumenti abilitati per l'agente.
   let enabledToolNames = getEnabledToolsForAgent(agentId);
 
@@ -632,6 +639,7 @@ export async function POST(req: Request) {
   if (folderRef) {
     enabledTools.push(...Object.values(LOCAL_FOLDER_TOOL_DEFINITIONS));
   }
+  if (browserOn) enabledTools.push(...Object.values(BROWSER_TOOL_DEFINITIONS));
 
   // Ricerca web accesa dal menu "+": il tool entra anche se l'agente non lo
   // aveva tra i suoi default. L'utente l'ha chiesto esplicitamente.
@@ -681,6 +689,7 @@ export async function POST(req: Request) {
   // scoperti e il modello non li usa mai).
   const repoContext = buildGithubRepoContext(repoRef);
   const folderContext = buildLocalFolderContext(folderRef);
+  const browserContext = buildBrowserContext(browserOn ? "on" : browserAsked ? "plan" : "off", "extension");
 
   const encoder = new TextEncoder();
   const conversationId = crypto.randomUUID();
@@ -923,6 +932,7 @@ export async function POST(req: Request) {
               (toneBlock ? `\n\n${toneBlock}` : "") +
               (repoContext ? `\n\n${repoContext}` : "") +
               (folderContext ? `\n\n${folderContext}` : "") +
+              (browserContext ? `\n\n${browserContext}` : "") +
               (videoOn ? `\n\n${buildVideoContext(true)}` : "") +
               (memoryBlock ? `\n\n${memoryBlock}` : "") +
               (summaryBlock ? `\n\n${summaryBlock}` : "") +
@@ -1055,7 +1065,7 @@ export async function POST(req: Request) {
             // precedenza sulla conferma: un tool del server che chiede
             // conferma nello stesso batch non viene eseguito alla ripresa e
             // il modello lo richiama da solo (vedi `resolveResumedBatch`).
-            const localIndex = folderRef || subagentsOn || sessionsMode ? clientToolIndex(response.toolUses) : -1;
+            const localIndex = folderRef || browserOn || subagentsOn || sessionsMode ? clientToolIndex(response.toolUses) : -1;
             if (localIndex >= 0) {
               await emitter.flush();
               subagentMeter?.addStep();

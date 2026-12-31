@@ -40,7 +40,8 @@ export async function deviceLoginFlow(apiUrl: string, onStatus?: LoginStatus): P
   say(`Codice: ${start.user_code} — apri ${verifyUrl} da qualunque dispositivo e inserisci il codice.`);
   say("In attesa di approvazione…");
   const intervalMs = Math.max(2, start.interval || 5) * 1000;
-  const deadline = Date.now() + Math.min(15 * 60 * 1000, start.expires_in || 10 * 60 * 1000);
+  // `expires_in` arriva in secondi, come da standard.
+  const deadline = Date.now() + Math.min(15 * 60, start.expires_in || 10 * 60) * 1000;
 
   while (Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, intervalMs));
@@ -61,11 +62,11 @@ export async function deviceLoginFlow(apiUrl: string, onStatus?: LoginStatus): P
       say(`Accesso effettuato come ${data.email || "(email non disponibile)"}`);
       return;
     }
-    if (response.status === 400 || response.status === 404) {
-      // device_code non riconosciuto o scaduto: nonHa senso proseguire.
+    if (response.status === 400 || response.status === 404 || response.status === 410) {
+      // device_code non riconosciuto o scaduto: non ha senso proseguire.
       throw new Error("Device login scaduto o non valido: riprova.");
     }
     // 202/pending o errori transitori: si riprova fino alla deadline.
   }
-  throw new Error("Tempo scaduto in attesa di approvazione del device login (15 minuti).");
+  throw new Error("Tempo scaduto in attesa di approvazione del device login: rilancia il comando.");
 }

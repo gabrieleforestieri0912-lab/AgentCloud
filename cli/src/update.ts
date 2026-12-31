@@ -8,8 +8,12 @@ import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 
 const PACKAGE = "agentcloud-cli";
-// Su Windows `npm` è un .cmd: senza shell execFile non lo trova.
-const NPM = process.platform === "win32" ? "npm.cmd" : "npm";
+const NPM = "npm";
+// Su Windows `npm` è un .cmd e Node lo avvia solo dentro una shell (altrimenti
+// EINVAL). Gli argomenti sono tutti costanti: nessun testo dell'utente qui.
+// Comando in una stringa sola: con argomenti separati Node stampa un avviso.
+const npm = (...args: string[]): [string, string[], { shell: boolean }] =>
+  process.platform === "win32" ? [[NPM, ...args].join(" "), [], { shell: true }] : [NPM, args, { shell: false }];
 
 const execFileAsync = promisify(execFile);
 
@@ -46,7 +50,8 @@ export function compareVersions(a: string, b: string): number {
 export async function latestVersion(): Promise<string> {
   let stdout: string;
   try {
-    ({ stdout } = await execFileAsync(NPM, ["view", PACKAGE, "version"]));
+    const [cmd, args, options] = npm("view", PACKAGE, "version");
+    ({ stdout } = await execFileAsync(cmd, args, options));
   } catch (error) {
     if ((error as NodeJS.ErrnoException)?.code === "ENOENT") {
       throw new Error("npm non trovato: installa Node.js 20+ per aggiornare la CLI.");
@@ -88,7 +93,8 @@ export async function runUpdate(checkOnly: boolean): Promise<void> {
     // spawn con stdio inherit: l'output di npm resta visibile così, se
     // fallisce, l'utente vede il perché senza nostri giri di parole.
     await new Promise<void>((resolve, reject) => {
-      const child = spawn(NPM, ["install", "-g", `${PACKAGE}@latest`], { stdio: "inherit" });
+      const [cmd, args, options] = npm("install", "-g", `${PACKAGE}@latest`);
+      const child = spawn(cmd, args, { stdio: "inherit", ...options });
       child.on("error", reject);
       child.on("close", (code) =>
         code === 0 ? resolve() : reject(new Error(`npm install uscito con codice ${code}`)),
@@ -137,7 +143,8 @@ function writeCheckCache(cache: UpdateCheckCache): void {
 /** Ultima versione pubblicata, o null se offline (mai un'eccezione). */
 async function fetchLatestQuiet(): Promise<string | null> {
   try {
-    const { stdout } = await execFileAsync(NPM, ["view", PACKAGE, "version"], { timeout: 4000 });
+    const [cmd, args, options] = npm("view", PACKAGE, "version");
+    const { stdout } = await execFileAsync(cmd, args, { timeout: 4000, ...options });
     const version = stdout.trim().split("\n").pop()?.trim() || "";
     return version || null;
   } catch {
@@ -211,7 +218,8 @@ export async function maybeNotifyUpdate(argv: string[]): Promise<void> {
  */
 async function relaunchOrExit(argv: string[]): Promise<never> {
   try {
-    const { stdout } = await execFileAsync(NPM, ["root", "-g"]);
+    const [cmd, args, options] = npm("root", "-g");
+    const { stdout } = await execFileAsync(cmd, args, options);
     const globalRoot = stdout.trim().toLowerCase();
     const bin = path.join(stdout.trim(), PACKAGE, "dist", "index.js");
     const here = fileURLToPath(import.meta.url).toLowerCase();

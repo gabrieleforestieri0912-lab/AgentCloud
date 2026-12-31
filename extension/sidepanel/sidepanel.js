@@ -45,6 +45,12 @@ let scanning = false;
 // con il token firmato per riprendere (stessa semantica della chat web).
 let pendingApproval = null;
 let lastRequest = null;
+// Lavoro sulla pagina accanto: la run in corso è stata fermata (Stop o Esc)?
+// Quale domanda aspetta un sì o un no? Quali siti l'utente ha già permesso?
+let runStopped = false;
+let pageAnswer = null;
+const allowedHosts = new Set();
+const MAX_PAGE_ROUNDS = 25;
 let extMode = "login";
 // Demo senza account: come sul sito, 5 messaggi al giorno contati dal server.
 let guest = false;
@@ -373,7 +379,7 @@ function resetContext() {
 function renderWelcome() {
   if (!messagesEl) return;
   messagesEl.innerHTML = "";
-  addMessage("assistant", `Ciao! Sono ${getAgentName()}. Posso analizzare l'intera pagina che stai visualizzando o operarci sopra: premi "Analizza pagina" (o scrivi "analizza la pagina") oppure dimmi cosa vuoi fare.`);
+  addMessage("assistant", `Ciao! Sono ${getAgentName()}. Posso analizzare l'intera pagina che stai visualizzando (premi "Analizza pagina") oppure lavorarci io con il mio mouse: dimmi cosa vuoi fare.`);
 }
 
 function setComposerEnabled(enabled) {
@@ -447,6 +453,8 @@ function openChat() {
   if (guest) setStatus("Ospite", "warn");
   else setStatus("Connesso", "ok");
   setNotice("");
+  stopRun();
+  setBusy(false);
   setComposerEnabled(true);
   resetContext();
   messages = [];
@@ -460,7 +468,7 @@ function openChat() {
   applyPendingAsk();
 }
 
-/** Entra nella chat come ospite, senza aprire la pagina operativa. */
+/** Entra nella chat come ospite. */
 async function startGuestChat(slug) {
   guest = true;
   agentId = slug || agentId || GUEST_DEFAULT_AGENT;
@@ -504,19 +512,6 @@ async function selectAgent(slug) {
   agentId = slug;
   await api.storage.local.set({ [SELECTED_AGENT_KEY]: slug });
   openChat();
-  // L'agente scelto apre una NUOVA scheda operativa dove il cursore reattivo
-  // attua davvero le operazioni (click/input/scroll su elementi reali).
-  setNotice("Apro la pagina operativa dove l'agente lavorerà…");
-  try {
-    const res = await send({ action: "OPEN_OPERATING_PAGE", payload: { agentId: slug } });
-    if (res?.success) {
-      setNotice("Pagina operativa pronta: il cursore mostra dal vivo ogni azione dell'agente.");
-    } else {
-      setNotice(res?.error || "Impossibile aprire la pagina operativa: l'agente userà la scheda attiva.");
-    }
-  } catch (e) {
-    setNotice("Impossibile aprire la pagina operativa: l'agente userà la scheda attiva.");
-  }
 }
 
 async function loadSession(force = false) {
@@ -567,6 +562,26 @@ function setBusy(busy) {
   sendBtn.disabled = busy;
   selectionBtn.disabled = busy;
   typingEl.classList.toggle("hidden", !busy);
+  if (stopScanBtn) {
+    stopScanBtn.textContent = busy ? "Stop" : "Stop analisi";
+    stopScanBtn.classList.toggle("hidden", !busy && !scanning);
+  }
+}
+
+/** Ferma l'agente: interrompe la risposta e l'azione in attesa non parte. */
+function stopRun() {
+  runStopped = true;
+  if (requestId) send({ action: "STOP_RUN" });
+  answerPage(false);
+}
+
+/** La scheda accanto al pannello (anche quando il pannello è una finestra a sé). */
+async function pageTab() {
+  if (!api.tabs?.query) return null;
+  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
+  if (tab && !(tab.url || "").startsWith(api.runtime.getURL(""))) return tab;
+  const others = await api.tabs.query({ active: true, windowType: "normal" });
+  return others.find((t) => !(t.url || "").startsWith(api.runtime.getURL(""))) || null;
 }
 
 // ─── Eventi UI ─────────────────────────────────────────────────────────────
@@ -600,8 +615,7 @@ function setScanning(on) {
  * l'avanzamento e lasciamo sempre una via d'uscita (Stop o Esc).
  */
 async function scanCurrentPage() {
-  const tabs = await (api.tabs?.query ? api.tabs.query({ active: true, currentWindow: true }) : Promise.resolve([]));
-  const tabId = tabs[0]?.id;
+  const tabId = (await pageTab())?.id;
   if (tabId == null) throw new Error("Nessuna scheda attiva da analizzare.");
 
   setScanning(true);
@@ -632,8 +646,7 @@ async function scanCurrentPage() {
 /** Fallback storico: titolo, URL e selezione se la scansione non parte. */
 async function useSelectionFallback(error) {
   try {
-    const tabs = await (api.tabs?.query ? api.tabs.query({ active: true, currentWindow: true }) : Promise.resolve([]));
-    const response = await send({ action: "GET_PAGE_CONTEXT", tabId: tabs[0]?.id });
+    const response = await send({ action: "GET_PAGE_CONTEXT", tabId: (await pageTab())?.id });
     if (response?.success) {
       renderContext(response.data);
       setNotice(`Analisi completa non disponibile (${error?.message || "errore"}): inviati solo titolo, URL e selezione.`);
@@ -652,6 +665,10 @@ if (selectionBtn) selectionBtn.addEventListener("click", async () => {
 });
 
 if (stopScanBtn) stopScanBtn.addEventListener("click", async () => {
+  if (requestId && !scanning) {
+    stopRun();
+    return;
+  }
   if (!scanning) return;
   stopScanBtn.disabled = true;
   setNotice("Interruzione richiesta: ripristino scroll e cursore…");
@@ -697,32 +714,129 @@ if (composerEl) composerEl.addEventListener("submit", async (event) => {
     }
   }
 
-  // Recupera tab attiva per far operare il cursore AgentCloud sulla pagina affianco (la apre se non è aperta)
-  let tabId = null;
-  try {
-    const tabs = await (api.tabs?.query ? api.tabs.query({ active: true, currentWindow: true }) : Promise.resolve([]));
-    tabId = tabs[0]?.id ?? null;
-  } catch {}
+  // L'agente lavora sulla scheda aperta accanto: usarla lì è già il permesso
+  // per quel sito (non per banche e pagamenti, che si chiedono sempre).
+  const tab = await pageTab().catch(() => null);
+  const host = pageHost(tab?.url || "");
+  if (host && !isCriticalPageHost(host)) allowedHosts.add(host);
 
   // La cronologia pre-run viene conservata in `lastRequest`: alla ripresa dopo
   // una conferma va rimandato lo stesso body più il token firmato.
-  lastRequest = { agentId, messages: history, context, tabId };
+  lastRequest = { agentId, messages: history, context, tabId: tab?.id ?? null };
   await startRun(lastRequest);
 });
+
+/** Chiede all'utente con la stessa card delle conferme; Stop vale come no. */
+function askPage(text) {
+  return new Promise((resolve) => {
+    pageAnswer = resolve;
+    approvalText.textContent = text;
+    approvalCard.classList.remove("hidden");
+    typingEl.classList.add("hidden");
+  });
+}
+
+function answerPage(yes) {
+  if (!pageAnswer) return;
+  const resolve = pageAnswer;
+  pageAnswer = null;
+  approvalCard.classList.add("hidden");
+  typingEl.classList.remove("hidden");
+  resolve(yes);
+}
+
+/** Esegue sulla pagina le azioni chieste dall'agente, una alla volta. */
+async function runPageTools(uses, page) {
+  const results = [];
+  for (const use of uses) {
+    let content = "";
+    const approved = [];
+    while (!content) {
+      if (runStopped) {
+        content = "Stopped by the user: do not continue the task on the page unless they ask again.";
+        break;
+      }
+      const response = await send({
+        action: "PAGE_TOOL",
+        payload: { tabId: page.tabId, name: use.name, input: use.input, approved, hosts: [...allowedHosts] },
+      });
+      const data = response?.data;
+      if (data?.ask) {
+        if (await askPage(data.ask.text)) {
+          approved.push(data.ask.text);
+          if (data.ask.host) allowedHosts.add(data.ask.host);
+        } else if (!runStopped) content = "Denied by the user: this action was not done. Do not retry it; ask how to go on.";
+        continue;
+      }
+      content = data?.content || `Error: the action failed (${response?.error || "unknown error"}).`;
+      if (data?.did) {
+        page.used = true;
+        addMessage("tool", data.did);
+      }
+      if (data?.tabId != null) page.tabId = data.tabId;
+    }
+    results.push({ id: use.id, content });
+  }
+  return results;
+}
+
+/**
+ * Ogni ripresa porta al modello solo l'ultima azione: le precedenti si
+ * riassumono nell'ultimo messaggio, altrimenti l'agente rifarebbe il lavoro.
+ */
+function withDoneSteps(history, done) {
+  if (!done.length) return history;
+  const last = history[history.length - 1];
+  const steps = done.map((step, i) => `${i + 1}. ${step}`).join("\n");
+  return [...history.slice(0, -1), { ...last, content: `${last.content}\n\n[Steps you already did on the page for this request]\n${steps}` }];
+}
 
 /**
  * Esegue una run nel pannello (nuovo prompt o ripresa dopo conferma).
  * Apre una bolla assistant e lascia che gli eventi AGENT_STREAM la riempiano.
+ * Quando l'agente chiede di agire sulla pagina, lo fa e riprende la run.
  */
 async function startRun(request) {
-  requestId = crypto.randomUUID();
+  const runId = crypto.randomUUID();
+  requestId = runId;
+  runStopped = false;
   setBusy(true);
   setNotice("");
-  const bubble = addMessage("assistant", "");
+  const page = { tabId: request.tabId, used: false };
+  const done = [];
+  const texts = [];
+  let next = request;
+  let bubble;
+  let response;
 
-  const response = await send({ action: "RUN_AGENT", payload: { ...request, requestId } });
+  for (let round = 0; ; round++) {
+    bubble = addMessage("assistant", "");
+    typingEl.classList.remove("hidden");
+    response = await send({ action: "RUN_AGENT", payload: { ...next, requestId: runId } });
+    if (requestId !== runId) break;
+    const asked = response?.success ? response.data?.clientTools : null;
+    if (!asked) break;
+    texts.push(bubble.textContent);
+    if (!bubble.textContent) bubble.remove();
+    typingEl.classList.remove("hidden");
+    const results = await runPageTools(asked.uses, page);
+    if (requestId !== runId) break;
+    if (runStopped || round + 1 >= MAX_PAGE_ROUNDS) {
+      bubble = addMessage("assistant", runStopped ? "Mi sono fermato: la pagina resta com'è ora." : "Mi fermo qui: ho fatto molti passaggi. Scrivi \"continua\" per andare avanti.");
+      break;
+    }
+    next = { ...request, messages: withDoneSteps(request.messages, done), approvalToken: asked.token, clientToolResults: results };
+    asked.uses.forEach((use, i) => done.push(`${use.name} ${JSON.stringify(use.input || {}).slice(0, 200)} -> ${results[i].content.slice(0, 160).replace(/\s+/g, " ")}`));
+  }
+  if (page.used) send({ action: "PAGE_DONE", tabId: page.tabId });
+  // L'utente ha cambiato agente o ricominciato: questa run non lo riguarda più.
+  if (requestId !== runId) return;
+  // Se il server chiede una conferma, la ripresa deve ricordare i passi già fatti.
+  lastRequest = { ...request, messages: withDoneSteps(request.messages, done), tabId: page.tabId };
 
-  if (!response?.success) {
+  if (runStopped && !response?.success) {
+    bubble.textContent ||= "Mi sono fermato.";
+  } else if (!response?.success) {
     bubble.textContent = response?.error || "Impossibile completare la richiesta.";
     if (response?.status === 401) {
       setNotice("La sessione è scaduta: accedi di nuovo.");
@@ -745,7 +859,8 @@ async function startRun(request) {
     bubble.textContent = bubble.textContent.replace(/\[\[CONNECT:[\w-]+\]\]/g, "").trim();
     addMessage("tool", `Collega ${[...new Set(providers)].join(", ")} su agentcloud.agency/dashboard/integrations per sbloccare le azioni reali.`);
   }
-  messages.push({ role: "assistant", content: withAskedQuestions(bubble.textContent, askedQuestions) });
+  const said = [...texts, bubble.textContent].filter(Boolean).join("\n\n");
+  messages.push({ role: "assistant", content: withAskedQuestions(said, askedQuestions) });
   askedQuestions = null;
   if (guest) refreshGuestLimit();
   requestId = null;
@@ -771,8 +886,8 @@ function denyPendingRun() {
   setBusy(false);
 }
 
-if (approveBtn) approveBtn.addEventListener("click", () => { approvePendingRun(); });
-if (denyBtn) denyBtn.addEventListener("click", denyPendingRun);
+if (approveBtn) approveBtn.addEventListener("click", () => { if (pageAnswer) answerPage(true); else approvePendingRun(); });
+if (denyBtn) denyBtn.addEventListener("click", () => { if (pageAnswer) answerPage(false); else denyPendingRun(); });
 
 // ─── Domande dell'agente (ask_user) ─────────────────────────────────────────
 
@@ -827,6 +942,11 @@ function renderAskCard(questions) {
 api.runtime.onMessage.addListener((message) => {
   if (message.action === "ASK_SELECTION") {
     applyPendingAsk();
+    return;
+  }
+  // Esc premuto sulla pagina: ferma anche il lavoro dell'agente.
+  if (message.action === "AC_SCAN_ABORT") {
+    if (requestId) stopRun();
     return;
   }
   if (message.action === "SESSION_UPDATED") {

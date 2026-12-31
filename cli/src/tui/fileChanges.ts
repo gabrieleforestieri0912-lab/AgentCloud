@@ -125,7 +125,7 @@ export function unifiedDiff(filename: string, oldText: string, newText: string):
   });
   return patch
     .split("\n")
-    .filter((l) => !l.startsWith("---") && !l.startsWith("+++") && l !== "")
+    .filter((l) => !l.startsWith("---") && !l.startsWith("+++") && !l.startsWith("=====") && l !== "")
     .map((l): DiffLine => {
       if (l.startsWith("@@")) return { kind: "@", text: l };
       if (l.startsWith("+")) return { kind: "+", text: l.slice(1) };

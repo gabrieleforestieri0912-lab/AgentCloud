@@ -133,6 +133,13 @@
         else resolve();
       };
       frame = requestAnimationFrame(step);
+      // Scheda in secondo piano: i fotogrammi si fermano, il lavoro no.
+      setTimeout(() => {
+        if (!document.hidden) return;
+        cancelAnimationFrame(frame);
+        paint(to.x, to.y);
+        resolve();
+      }, duration + 200);
     });
     return arrival;
   }
@@ -155,6 +162,7 @@
 
   function hide() {
     visible = false;
+    working = false;
     cursor.classList.remove("on");
     clearHighlight();
     bar.classList.remove("on");
@@ -192,13 +200,24 @@
     return null;
   }
 
+  /** Aspetta che lo scorrimento finisca: la posizione letta resta uguale due volte. */
+  async function stopped(read) {
+    let top = NaN;
+    for (let i = 0; i < 15; i++) {
+      await wait(reducedMotion() ? 16 : 100);
+      const now = read();
+      if (now === top) return;
+      top = now;
+    }
+  }
+
   /** Porta l'elemento in vista, aspetta che lo scorrimento finisca, poi ci va sopra. */
   async function reach(el, label) {
     const r0 = el.getBoundingClientRect();
     const inView = r0.top >= 0 && r0.bottom <= window.innerHeight;
     if (!inView) {
       el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
-      await wait(reducedMotion() ? 0 : 420);
+      await stopped(() => el.getBoundingClientRect().top);
     }
     const r = el.getBoundingClientRect();
     await moveTo(r.left + Math.min(r.width / 2, 40), r.top + r.height / 2, label);
@@ -220,47 +239,100 @@
     highlightEl = null;
   }
 
-  async function click(selector, x, y, label) {
-    const el = selector ? findElement(selector) : null;
-    if (el) await reach(el, label);
-    else await moveTo(x, y, label);
-    await arrival;
+  /** Clic vero: molti menu ascoltano la pressione del puntatore, non solo il click. */
+  async function click(selector, label) {
+    const el = findElement(selector);
+    if (!el) return false;
+    await reach(el, label);
     clickEffect();
+    const at = { bubbles: true, cancelable: true, composed: true, clientX: pos.x, clientY: pos.y, button: 0 };
+    const pointer = { ...at, pointerId: 1, pointerType: "mouse", isPrimary: true };
+    el.dispatchEvent(new PointerEvent("pointerover", pointer));
+    el.dispatchEvent(new MouseEvent("mouseover", at));
+    el.dispatchEvent(new PointerEvent("pointerdown", { ...pointer, buttons: 1 }));
+    el.dispatchEvent(new MouseEvent("mousedown", { ...at, buttons: 1 }));
+    try { el.focus({ preventScroll: true }); } catch { /* elemento non focalizzabile */ }
     await wait(140);
-    if (el) {
-      try { el.focus({ preventScroll: true }); } catch { /* elemento non focalizzabile */ }
-      try { el.click(); } catch { /* la pagina può rifiutare il click */ }
-    }
+    el.dispatchEvent(new PointerEvent("pointerup", pointer));
+    el.dispatchEvent(new MouseEvent("mouseup", at));
+    el.click();
+    return true;
   }
 
   // Scrive come farebbe una persona; il setter nativo fa sì che anche i form
   // React/Vue vedano il nuovo valore (assegnare .value non basta).
-  async function typeInto(selector, text) {
-    const el = findElement(selector) || document.querySelector("input:not([type='hidden']):not([disabled]), textarea, [contenteditable='true']");
-    if (!el) return;
-    await highlight(el);
+  async function typeInto(selector, text, label) {
+    const el = findElement(selector);
+    if (!el) return false;
+    await highlight(el, label);
+    clickEffect();
     try { el.focus({ preventScroll: true }); } catch { /* ignora */ }
-    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+    const changed = () => el.dispatchEvent(new Event("change", { bubbles: true }));
+    if (el.tagName === "SELECT") {
+      const wanted = text.trim().toLowerCase();
+      const option = Array.from(el.options).find((o) => o.text.trim().toLowerCase() === wanted || o.value.toLowerCase() === wanted);
+      if (!option) return false;
+      el.value = option.value;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      changed();
+    } else if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
       const proto = el.tagName === "INPUT" ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
       const setValue = Object.getOwnPropertyDescriptor(proto, "value").set;
       const r = el.getBoundingClientRect();
       const perChar = Math.min(8, (r.width - 24) / Math.max(1, text.length));
+      // Al massimo 60 passi: un testo lungo non deve durare minuti.
+      const chunk = Math.max(1, Math.ceil(text.length / 60));
       setValue.call(el, "");
-      for (let i = 0; i < text.length; i++) {
-        setValue.call(el, text.slice(0, i + 1));
+      if (!text) el.dispatchEvent(new Event("input", { bubbles: true }));
+      for (let i = 0; i < text.length; i += chunk) {
+        const end = Math.min(text.length, i + chunk);
+        setValue.call(el, text.slice(0, end));
         el.dispatchEvent(new Event("input", { bubbles: true }));
-        paint(r.left + 12 + (i + 1) * perChar, r.top + r.height / 2);
+        paint(r.left + 12 + end * perChar, r.top + r.height / 2);
         if (!reducedMotion()) await wait(32);
       }
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-    } else {
-      el.textContent = text;
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-    }
+      changed();
+    } else if (el.isContentEditable) {
+      // Gli editor (Gmail, Notion…) seguono execCommand, non le modifiche al DOM.
+      getSelection().selectAllChildren(el);
+      document.execCommand(text ? "insertText" : "delete", false, text);
+    } else return false;
+    clearHighlight();
+    return true;
   }
 
-  function scrollTo(y) {
-    window.scrollTo({ top: y, behavior: reducedMotion() ? "auto" : "smooth" });
+  /** Invio nel campo: se la pagina non lo gestisce da sé, invia il modulo come fa il browser. */
+  function pressEnter(selector) {
+    const el = findElement(selector);
+    if (!el) return;
+    const key = { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true, composed: true };
+    const goOn = el.dispatchEvent(new KeyboardEvent("keydown", key)) && el.dispatchEvent(new KeyboardEvent("keypress", key));
+    el.dispatchEvent(new KeyboardEvent("keyup", key));
+    if (!goOn || el.tagName !== "INPUT" || !el.form) return;
+    const submit = el.form.querySelector("button:not([type]), [type=submit], [type=image]");
+    if (submit) submit.click();
+    else el.form.requestSubmit();
+  }
+
+  /** Scorre di qualche schermata la pagina, o il riquadro che scorre al suo posto (es. Gmail). */
+  async function scrollBy(dx, dy, label) {
+    await moveTo(window.innerWidth / 2, window.innerHeight / 2, label);
+    const fits = (n) => (dx ? n.scrollWidth > n.clientWidth + 4 : n.scrollHeight > n.clientHeight + 4);
+    const page = document.scrollingElement || document.documentElement;
+    let box = fits(page) ? page : document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+    while (box && box !== page && !(fits(box) && /auto|scroll|overlay/.test(getComputedStyle(box)[dx ? "overflowX" : "overflowY"]))) box = box.parentElement;
+    box = box || page;
+    box.scrollBy({ left: dx * box.clientWidth * 0.8, top: dy * box.clientHeight * 0.8, behavior: reducedMotion() ? "auto" : "smooth" });
+    await stopped(() => box.scrollTop + box.scrollLeft);
+  }
+
+  /** L'agente sta lavorando: si vede sulla pagina, con il modo per fermarlo. */
+  let working = false;
+  function work() {
+    working = true;
+    pct.textContent = "L'agente sta lavorando";
+    badge.classList.add("on");
+    show();
   }
 
   // ——— Analisi della pagina: barra in alto, badge e cursore che segue la lettura ———
@@ -290,7 +362,7 @@
     badge.classList.remove("on");
     setScanPercent(0);
     setLabel(payload.label || "Analisi completata");
-    setTimeout(() => { if (!scanActive) hide(); }, 1200);
+    setTimeout(() => { if (!scanActive && !working) hide(); }, 1200);
   }
 
   // ——— Messaggi dal background ———
@@ -302,13 +374,7 @@
         switch (msg.action) {
           case "AC_CURSOR_SHOW": show(msg.label || "AgentCloud sta operando"); break;
           case "AC_CURSOR_HIDE": hide(); break;
-          case "AC_CURSOR_MOVE": moveTo(msg.x, msg.y, msg.label); break;
-          case "AC_CURSOR_CLICK": click(msg.selector, msg.x, msg.y, msg.label); break;
-          case "AC_CURSOR_HIGHLIGHT": highlight(msg.selector || msg.text, msg.label); break;
-          case "AC_CURSOR_TYPE": typeInto(msg.selector, msg.text || ""); break;
-          case "AC_CURSOR_SCROLL": scrollTo(msg.y ?? 0); break;
           case "AC_CURSOR_LABEL": show(msg.label); break;
-          case "AC_CURSOR_CLEAR": clearHighlight(); break;
           case "AC_CURSOR_SCAN_START": scanStart(); break;
           case "AC_CURSOR_SCAN_STEP": scanProgress(msg); break;
           case "AC_CURSOR_SCAN_END": scanEnd(msg); break;
@@ -319,15 +385,15 @@
     });
   }
 
-  // Esc durante l'analisi: chiede al background di fermarsi.
+  // Esc durante l'analisi o il lavoro dell'agente: background e pannello si fermano.
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && scanActive) {
+    if (e.key === "Escape" && e.isTrusted && (scanActive || working)) {
       try { api?.runtime?.sendMessage?.({ action: "AC_SCAN_ABORT" }); } catch { /* ignora */ }
     }
   }, true);
 
   // API globale: la usa il fallback executeScript del background (e il debug).
-  window.__acCursor = { show, hide, moveTo, clickEffect, click, highlight, clearHighlight, typeInto, scrollTo, setPosition: paint, scanStart, scanProgress, scanEnd };
+  window.__acCursor = { show, hide, moveTo, clickEffect, click, highlight, clearHighlight, typeInto, pressEnter, scrollBy, work, setPosition: paint, scanStart, scanProgress, scanEnd };
 
   try { api?.runtime?.sendMessage?.({ action: "AC_CURSOR_READY" }); } catch { /* ignora */ }
 })();

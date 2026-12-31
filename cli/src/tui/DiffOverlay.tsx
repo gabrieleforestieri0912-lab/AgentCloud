@@ -54,7 +54,7 @@ export function DiffOverlay({
               key={offset + i}
               color={l.kind === "+" ? theme.success : l.kind === "-" ? theme.error : l.kind === "@" ? theme.accent : undefined}
             >
-              {l.kind === " " ? ` ${l.text}` : `${l.kind}${l.text}`}
+              {l.kind === "@" ? l.text : `${l.kind}${l.text}`}
             </Text>
           ))
         )}
