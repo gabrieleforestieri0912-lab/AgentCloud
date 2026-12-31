@@ -2,7 +2,9 @@ import { adminRequest, agentLimit, userRequest, userWhoAmI } from "../api.js";
 import { clearCredentials, loadConfig, loadCredentials } from "../config.js";
 import { compareVersions, latestVersion, localVersion } from "../update.js";
 import { currentThemeName } from "./theme.js";
-import type { ChatMessage } from "./Chat.js";
+
+/** Quello che serve ai comandi di un messaggio: senza importare i componenti, che il sito non sa compilare. */
+type ChatMessage = { role: "user" | "assistant"; content: string };
 
 /** Sito AgentCloud: i link di abbonamento agli agenti. */
 const SITE = "https://www.agentcloud.agency";
