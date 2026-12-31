@@ -2,6 +2,34 @@ import type { ChangelogEntry } from "@/lib/changelog";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: "2027-01-01-point-at-anything-on-a-page",
+    date: "January 1, 2027",
+    isoDate: "2027-01-01",
+    title: "Point at Anything on a Page and Ask Your Agent",
+    summary:
+      "Select an element in the built-in browser, draw on the page, and send it to the chat with your request.",
+    tags: ["New"],
+    showPopup: false,
+    changes: [
+      {
+        text: "Desktop app 0.9, for Windows and Linux: select anything on a page in the built-in browser and add it to your message, with a picture of the page.",
+        tag: "New",
+      },
+      {
+        text: "Draw on the page with a pencil, rectangles and text to show your agent exactly what you mean.",
+        tag: "New",
+      },
+      {
+        text: "Hold Alt to see sizes, margins and distances in pixels.",
+        tag: "New",
+      },
+      {
+        text: "Connect Curriculuxe to your AgentCloud account. Nothing is linked until you approve.",
+        tag: "New",
+      },
+    ],
+  },
+  {
     id: "2026-12-31-connect-maxthenics",
     date: "December 31, 2026",
     isoDate: "2026-12-31",
